@@ -1,4 +1,4 @@
-// LINT_TAG FBD6A44FE2DDC7B19004CAF864C7637624C6B96C5502725A5257D59E32CA163A
+// LINT_TAG 1BEE1A630F39C2233CF695FD08702CED827788DD6300A982A7A6F7CA040132C4
 'use strict';
 
 class woListService {
@@ -6,7 +6,7 @@ class woListService {
         this.dataService = dataService;
     }
 
-    getListGridColumns(lang) {
+    getListGridColumns(lang, isBUOracleERPIntegrated) {
         let columns = [
             {
                 "alignment": 'center',
@@ -148,11 +148,6 @@ class woListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'routeReleased',
-                "caption":   lang.ROUTING_RELEASED
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'templateRouteNumberUsed',
                 "caption":   lang.ROUTE_TEMPLATE_NUM
             },
@@ -252,6 +247,14 @@ class woListService {
                 "caption":   lang.HOST_WORK_ORDER_PRIORITY
             }
         ];
+        if (!isBUOracleERPIntegrated) {
+            columns.push({
+                "alignment": 'center',
+                "dataField": 'routeReleased',
+                "caption":   lang.ROUTING_RELEASED
+            });
+        }
+
         return columns;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG D097C9050B1F0C88E4179EDCA88734F901F89A60BDEA0BA1FB126516301D3343
+// LINT_TAG 779097339D35AFD12AF45A8DC78FC1F64B4E3D281338C81FFCB9E96E7696EAC0
 'use strict';
 
 class Enums {
@@ -252,6 +252,9 @@ class Enums {
             }, {
                 "key":     "PLR",
                 "display": "PLAN_REVISION"
+            }, {
+                "key":     "LC",
+                "display": "LOT_CODE"
             }
         ];
 

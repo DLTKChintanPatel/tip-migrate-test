@@ -1,4 +1,4 @@
-// LINT_TAG FF272B0FC7838DD2D0EFC890FFC15FB139B9970F00D4FCD706F9C48EEC7A2938
+// LINT_TAG F25AF6D1A61C1417AE066BA8EB1BE03969FF024F04F3D21559F62606700B148
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -143,6 +143,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.memoText = "";
         //$("#instructionsMemo").html("");
         $("#instructionsMemo").css("height", 200);
+        let maxHeight = window.innerHeight / 1.35;
         // $("#instructionsMemoContainer").dxHtmlEditor({ "height": 735 });
         this.instructionAttachSettings.attachmentGrp = 0;
         this.instructionAttachSettings.attachmentGrpList = 0;
@@ -161,8 +162,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     // $("#instructionsMemo").css("height", 735);
                     this.memoHeight = 735;
                     // $("#instructionsMemoContainer").dxHtmlEditor({ "height": 735 });
-                    $("#panelTest").css("height", 820);
-                    $("#ShopFloorSplitter").css("height", 820);
+                    $("#panelTest").css("height", maxHeight);
+                    $("#ShopFloorSplitter").css("height", maxHeight);
                 }
             } else {
                 let thisInstruction = this.instructionData.instructionData[this.currentIndex];
@@ -179,8 +180,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     this.instructionAttachSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp.concat(this.instructionData.nonViewableAttachments);
                     this.instructionAttachSettings.attachmentGrp = 0;
                     this.instructionAttachSettings.businessUnit = thisInstruction.attachmentGrpBusinessUnit;
-                    $("#panelTest").css("height", 820);
-                    $("#ShopFloorSplitter").css("height", 820);
+                    $("#panelTest").css("height", maxHeight);
+                    $("#ShopFloorSplitter").css("height", maxHeight);
                 }
             }
 
@@ -195,8 +196,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             this.customDataCaptureInstView = this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customElementsData : [];
             //this.buildCustomDataElements();
         } else {
-            $("#panelTest").css("height", 820);
-            $("#ShopFloorSplitter").css("height", 820);
+            $("#panelTest").css("height", maxHeight);
+            $("#ShopFloorSplitter").css("height", maxHeight);
             // $("#instructionsMemo").css("height", 735);
             this.memoHeight = 735;
             // $("#instructionsMemoContainer").dxHtmlEditor({ "height": 735 });

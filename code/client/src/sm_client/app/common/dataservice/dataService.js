@@ -1,4 +1,4 @@
-// LINT_TAG 7DBF4E9540D0D43B29B3D3B3A95A543749F6B5F4599B5AC881FDB4573A8BA31E
+// LINT_TAG A8BE176A09CC6126414A8317387EFF4FB49842A990C23EC2B2B905E069970C58
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8695,6 +8695,14 @@ class DataService {
 
     updateItemMasterUiConfig(params) {
         return this.doPut('securityGroup/updateItemMasterUiConfig', params);
+    }
+
+    checkEligibilityToShowRevisionChangeWarning(params) {
+        return this.doPut('sf/checkEligibilityToShowRevisionChangeWarning', params);
+    }
+
+    saveRevisionWarningAcknowledgment(params) {
+        return this.doPut('sf/saveRevisionWarningAcknowledgment', params);
     }
 
     static factory($q, $http, restService) {

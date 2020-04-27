@@ -1,4 +1,4 @@
-// LINT_TAG 3E1E4EEC46324047F7DE8706C3010F18556E03D700941F19FEC03718F0ED437B
+// LINT_TAG DEC0E040ECADEB79143EBD4E9209B74C4ADA26BEA31FC74FABBF7E13021EA930
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -91,6 +91,22 @@ class ItemMasterQueryController extends ItemMasterController {
             this.itemmasterdomain.accessType = 'E';
             this.initializeVariables();
         }
+
+        this.cureTypeArray = [
+            {
+                "displayValue": this.getVariMessage('N_A'),
+                "displayKey":   'N'
+            },
+            {
+                "displayValue": this.getVariMessage('SINGLE_CURE'),
+                "displayKey":   'S'
+            },
+            {
+                "displayValue": this.getVariMessage('MULTIPLE_CURE'),
+                "displayKey":   'M'
+            },
+        ];
+
         this.mslLevelArray = [ '', '1', '2', '3', '3a', '4', '5', '5a', '6' ];
         this.itemmasterdomain.deleteDisable = true;
         this.itemmasterdomain.createNewDisable = true;
@@ -188,103 +204,6 @@ class ItemMasterQueryController extends ItemMasterController {
 
     installMock() {
         this.uiConfig = {
-            "validateQueryPartNumber":                     "O",
-            "validateQueryPartRevision":                   "O",
-            "validateQueryPartIsOnHold":                   "O",
-            "validateQueryPartBuyer":                      "O",
-            "validateQueryPartPlanner":                    "O",
-            "validateQueryPartDesc":                       "O",
-            "validateQueryProdGroup":                      "O",
-            "validateQueryProductSubgroup":                "O",
-            "validateQueryDrawingNumber":                  "O",
-            "validateQueryMslLevel":                       "O",
-            "validateQueryPartCriticalityCode":            "O",
-            "validateQueryCommRefNum":                     "O",
-            "validateQueryModelNumber":                    "O",
-            "validateQueryClassCode":                      "O",
-            "validateQueryInvCode":                        "O",
-            "validateQueryPartGroup":                      "O",
-            "validateQueryFactoryCode":                    "O",
-            "validateQueryRouteCodeSn":                    "O",
-            "validateQueryRouteNumber":                    "O",
-            "validateQueryNationalStockNumber":            "O",
-            "validateQueryTimeControlledItem":             "O",
-            "validateQueryLifeCycleDuration":              "O",
-            "validateQueryShelfLife":                      "O",
-            "validateQuerySuppressMatAllocToHost":         "O",
-            "validateQueryTraceBySerialNumber":            "O",
-            "validateQueryTraceByHeatCode":                "O",
-            "validateQueryTraceByLotCode":                 "O",
-            "validateQueryTraceByTraceCode":               "O",
-            "validateQueryTraceByDateCode":                "O",
-            "validateQueryTraceByWorkOrder":               "O",
-            "validateQueryTraceByReceiverNumber":          "O",
-            "validateQueryTraceByUid":                     "O",
-            "validateQueryTraceByShelfLife":               "O",
-            "validateQueryTraceByInventoryItemNumber":     "O",
-            "validateQueryAppliesToFracas":                "O",
-            "validateQueryConfigurationRequired":          "O",
-            "validateQueryLineReplaceableUnit":            "O",
-            "validateQueryHazmatControlled":               "O",
-            "validateQueryMsdsNumber":                     "O",
-            "validateQueryCotsItem":                       "O",
-            "validateQuerySoftwareRequired":               "O",
-            "validateQuerySoftwareTypeNa":                 "O",
-            "validateQuerySoftwareTypeCsc":                "O",
-            "validateQuerySoftwareTypeCsci":               "O",
-            "validateQueryWhoModified":                    "O",
-            "validateQueryDateModifiedFromTo":             "O",
-            "validateQueryItemMake":                       "O",
-            "validateQueryItemBuy":                        "O",
-            "validateQueryItemCfeGfe":                     "O",
-            "validateQueryInspRequired":                   "O",
-            "validateQueryRiPlanningRequired":             "O",
-            "validateQuerySupplierPartNumber":             "O",
-            "validateQueryMfgPartNumber":                  "O",
-            "validateQueryPrvntWoCloseOpenIp":             "O",
-            "validateQueryPrvntWoCloseOpenNc":             "O",
-            "validateQueryPrvntWoCloseMissingConfig":      "O",
-            "validateQueryPrvntWoCloseIncompConfig":       "O",
-            "validateQueryPrvntWoCloseDeviceConfig":       "O",
-            "validateQueryPrvntWoCloseRoutedQty":          "O",
-            "validateQueryItemTypeEng":                    "O",
-            "validateQueryItemTypeManf":                   "O",
-            "validateQueryItemTypePhantom":                "O",
-            "validateQueryItemTypeRepair":                 "O",
-            "validateQueryProprietary":                    "O",
-            "validateQueryTariffCode":                     "O",
-            "validateQueryCountryCode":                    "O",
-            "validateQueryDesignAuthority":                "O",
-            "validateQueryEndUsePartModelNumberLoginId":   "O",
-            "validateQueryEmailReceipt":                   "O",
-            "validateQueryAutoGenSnOff":                   "O",
-            "validateQueryAutoGenSnScreen":                "O",
-            "validateQueryAutoGenSnInterface":             "O",
-            "validateQueryStartingSerialNumber":           "O",
-            "validateQueryLastSerialNumberUsed":           "O",
-            "validateQueryEndingSerialNumber":             "O",
-            "validateQuerySerialNumUniqnessPn":            "O",
-            "validateQuerySerialNumUniqnessSn":            "O",
-            "validateQuerySerialNumUniqnessFamily":        "O",
-            "validateQueryPartFamily":                     "O",
-            "validateQueryPatternNumber":                  "O",
-            "validateQueryPromptCustSnInfo":               "O",
-            "validateQueryAllowQtyGreaterThanOne":         "O",
-            "validateQueryManageByAssetNumber":            "O",
-            "validateQueryExternallyManaged":              "O",
-            "validateQueryAllowSnSpecialChars":            "O",
-            "validateQueryDurationOnlyLabel":              "O",
-            "validateQueryRevisionLabel":                  "O",
-            "validateQueryTraceByLabel":                   "O",
-            "validateQuerySoftwareTypeLabel":              "O",
-            "validateQueryRiPlanningLabel":                "O",
-            "validateQueryPItemTypeLabel":                 "O",
-            "validateQueryItemTypeLabel":                  "O",
-            "validateQueryExportControlLabel":             "O",
-            "validateQuerySnControlLabel":                 "O",
-            "validateQueryAutoGenerateSerialNumbersLabel": "O",
-            "validateQuerySnUniqueControlLabel":           "O",
-            "validateQuerySnMgmtPeriphLabel":              "O",
         };
     }
 
@@ -409,6 +328,9 @@ class ItemMasterQueryController extends ItemMasterController {
                 } else {
                     this.itemmasterdomain.clear();
                     this.itemmasterdomain.itemMasterGridData = data.itemMasterList;
+                    for (let item of this.itemmasterdomain.itemMasterGridData) {
+                        item.dateModified = item.dateModified ? this.frmtDateToDate(item.dateModified) : null;
+                    }
                     this.itemmasterdomain.newQueryExecuted = true;
                     this.itemmasterdomain.modifiedItemMasterRecord = null;
                     // this.itemmasterdomain.clear();
@@ -501,12 +423,12 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             "update": () => {
                 if (receiving) {
-                    view.map(function (i) {
-                        if (i.isLocked) {
-                            i.isLocked = false;
-                            self.updateUiConfig(self);
-                        }
-                    });
+                    // view.map(function (i) {
+                    //     if (i.isLocked) {
+                    //         i.isLocked = false;
+                    //         self.updateUiConfig(self);
+                    //     }
+                    // });
                     receiving = false;
                 }
             }
@@ -523,13 +445,13 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
-                    this.generalView.map(function (i) {
-                        if (i.validationType == 'D') {
-                            i.validationType = 'O';
-                            self.updateUiConfig(self);
-                        }
-                        return i.id;
-                    });
+                    // this.generalView.map(function (i) {
+                    //     if (i.validationType == 'D') {
+                    //         i.validationType = 'O';
+                    //         self.updateUiConfig(self);
+                    //     }
+                    //     return i.id;
+                    // });
                     this.receiving = false;
                 }
             }
@@ -546,13 +468,13 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
-                    this.revisionView.map(function (i) {
-                        if (i.validationType == 'D') {
-                            i.validationType = 'O';
-                            self.updateUiConfig(self);
-                        }
-                        return i.id;
-                    });
+                    // this.revisionView.map(function (i) {
+                    //     if (i.validationType == 'D') {
+                    //         i.validationType = 'O';
+                    //         self.updateUiConfig(self);
+                    //     }
+                    //     return i.id;
+                    // });
                     this.receiving = false;
                 }
             }
@@ -569,13 +491,13 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
-                    this.durationView.map(function (i) {
-                        if (i.validationType == 'D') {
-                            i.validationType = 'O';
-                            self.updateUiConfig(self);
-                        }
-                        return i.id;
-                    });
+                    // this.durationView.map(function (i) {
+                    //     if (i.validationType == 'D') {
+                    //         i.validationType = 'O';
+                    //         self.updateUiConfig(self);
+                    //     }
+                    //     return i.id;
+                    // });
                     this.receiving = false;
                 }
             }
@@ -592,13 +514,13 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
-                    this.traceView.map(function (i) {
-                        if (i.validationType == 'D') {
-                            i.validationType = 'O';
-                            self.updateUiConfig(self);
-                        }
-                        return i.id;
-                    });
+                    // this.traceView.map(function (i) {
+                    //     if (i.validationType == 'D') {
+                    //         i.validationType = 'O';
+                    //         self.updateUiConfig(self);
+                    //     }
+                    //     return i.id;
+                    // });
                     this.receiving = false;
                 }
             }
@@ -615,13 +537,13 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
-                    this.extraView.map(function (i) {
-                        if (i.validationType == 'D') {
-                            i.validationType = 'O';
-                            self.updateUiConfig(self);
-                        }
-                        return i.id;
-                    });
+                    // this.extraView.map(function (i) {
+                    //     if (i.validationType == 'D') {
+                    //         i.validationType = 'O';
+                    //         self.updateUiConfig(self);
+                    //     }
+                    //     return i.id;
+                    // });
                     this.receiving = false;
                 }
             }
@@ -638,13 +560,13 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
-                    this.riPlanningView.map(function (i) {
-                        if (i.validationType == 'D') {
-                            i.validationType = 'O';
-                            self.updateUiConfig(self);
-                        }
-                        return i.id;
-                    });
+                    // this.riPlanningView.map(function (i) {
+                    //     if (i.validationType == 'D') {
+                    //         i.validationType = 'O';
+                    //         self.updateUiConfig(self);
+                    //     }
+                    //     return i.id;
+                    // });
                     this.receiving = false;
                 }
             }
@@ -661,13 +583,13 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
-                    this.softwareTypeView.map(function (i) {
-                        if (i.validationType == 'D') {
-                            i.validationType = 'O';
-                            self.updateUiConfig(self);
-                        }
-                        return i.id;
-                    });
+                    // this.softwareTypeView.map(function (i) {
+                    //     if (i.validationType == 'D') {
+                    //         i.validationType = 'O';
+                    //         self.updateUiConfig(self);
+                    //     }
+                    //     return i.id;
+                    // });
                     this.receiving = false;
                 }
             }
@@ -684,13 +606,13 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
-                    this.itemTypeView.map(function (i) {
-                        if (i.validationType == 'D') {
-                            i.validationType = 'O';
-                            self.updateUiConfig(self);
-                        }
-                        return i.id;
-                    });
+                    // this.itemTypeView.map(function (i) {
+                    //     if (i.validationType == 'D') {
+                    //         i.validationType = 'O';
+                    //         self.updateUiConfig(self);
+                    //     }
+                    //     return i.id;
+                    // });
                     this.receiving = false;
                 }
             }
@@ -707,13 +629,13 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
-                    this.exportView.map(function (i) {
-                        if (i.validationType == 'D') {
-                            i.validationType = 'O';
-                            self.updateUiConfig(self);
-                        }
-                        return i.id;
-                    });
+                    // this.exportView.map(function (i) {
+                    //     if (i.validationType == 'D') {
+                    //         i.validationType = 'O';
+                    //         self.updateUiConfig(self);
+                    //     }
+                    //     return i.id;
+                    // });
                     this.receiving = false;
                 }
             }
@@ -730,13 +652,13 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
-                    this.snControlView.map(function (i) {
-                        if (i.validationType == 'D') {
-                            i.validationType = 'O';
-                            self.updateUiConfig(self);
-                        }
-                        return i.id;
-                    });
+                    // this.snControlView.map(function (i) {
+                    //     if (i.validationType == 'D') {
+                    //         i.validationType = 'O';
+                    //         self.updateUiConfig(self);
+                    //     }
+                    //     return i.id;
+                    // });
                     this.receiving = false;
                 }
             }
@@ -753,13 +675,13 @@ class ItemMasterQueryController extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
-                    this.prvntWoCloseView.map(function (i) {
-                        if (i.validationType == 'D') {
-                            i.validationType = 'O';
-                            self.updateUiConfig(self);
-                        }
-                        return i.id;
-                    });
+                    // this.prvntWoCloseView.map(function (i) {
+                    //     if (i.validationType == 'D') {
+                    //         i.validationType = 'O';
+                    //         self.updateUiConfig(self);
+                    //     }
+                    //     return i.id;
+                    // });
                     this.receiving = false;
                 }
             }
@@ -1058,124 +980,6 @@ class ItemMasterQueryController extends ItemMasterController {
     }
 
     enableDisableFields() {
-        this.setElementState("partNumber", "F", this.uiConfig.validateQueryPartNumber, "F");
-        this.setElementState("partRevision", "F", this.uiConfig.validateQueryPartRevision, "F");
-        this.setElementState("partIsOnHold", "F", this.uiConfig.validateQueryPartIsOnHold, "F");
-        this.setElementState("partBuyer", "F", this.uiConfig.validateQueryPartBuyer, "F");
-        this.setElementState("partPlanner", "F", this.uiConfig.validateQueryPartPlanner, "F");
-        this.setElementState("partDesc", "F", this.uiConfig.validateQueryPartDesc, "F");
-        this.setElementState("prodGroup", "F", this.uiConfig.validateQueryProdGroup, "F");
-        this.setElementState("productSubgroup", "F", this.uiConfig.validateQueryProductSubgroup, "F");
-        this.setElementState("drawingNumber", "F", this.uiConfig.validateQueryDrawingNumber, "F");
-        this.setElementState("mslLevel", "F", this.uiConfig.validateQueryMslLevel, "F");
-        this.setElementState("partCriticalityCode", "F", this.uiConfig.validateQueryPartCriticalityCode, "F");
-        // this.setElementState("unitOfMeasure", "F", this.uiConfig.validateQueryUnitOfMeasure, "F");
-        this.setElementState("commRefNum", "F", this.uiConfig.validateQueryCommRefNum, "F");
-        // this.setElementState("recevingOpportunityCount", "F", this.uiConfig.validateQueryRecevingOpportunityCount, "F");
-        // this.setElementState("partStdCost", "F", this.uiConfig.validateQueryPartStdCost, "F");
-        this.setElementState("modelNumber", "F", this.uiConfig.validateQueryModelNumber, "F");
-        this.setElementState("classCode", "F", this.uiConfig.validateQueryClassCode, "F");
-        this.setElementState("invCode", "F", this.uiConfig.validateQueryInvCode, "F");
-        this.setElementState("partGroup", "F", this.uiConfig.validateQueryPartGroup, "F");
-        this.setElementState("factoryCode", "F", this.uiConfig.validateQueryFactoryCode, "F");
-        this.setElementState("routeCodeSn", "F", this.uiConfig.validateQueryRouteCodeSn, "F");
-        this.setElementState("routeNumber", "F", this.uiConfig.validateQueryRouteNumber, "F");
-        this.setElementState("nationalStockNumber", "F", this.uiConfig.validateQueryNationalStockNumber, "F");
-        // this.setElementState("manufacturingPlanRequired", "F", this.uiConfig.validateQueryManufacturingPlanRequired, "F");
-        // this.setElementState("planningApprovalType", "F", this.uiConfig.validateQueryPlanningApprovalType, "F");
-        // this.setElementState("limitEditUserToChangeInventoryStatusOnly", "F", this.uiConfig.validateQueryLimitEditUserToChangeInventoryStatusOnly, "F");
-        this.setElementState("timeControlledItem", "F", this.uiConfig.validateQueryTimeControlledItem, "F");
-        this.setElementState("lifeCycleDuration", "F", this.uiConfig.validateQueryLifeCycleDuration, "F");
-        this.setElementState("shelfLife", "F", this.uiConfig.validateQueryShelfLife, "F");
-        // this.setElementState("shelfLifeWarningDays", "F", this.uiConfig.validateQueryShelfLifeWarningDays, "F");
-        // this.setElementState("shelfLifeDaysWip", "F", this.uiConfig.validateQueryShelfLifeDaysWip, "F");
-        // this.setElementState("lifeLimitDays", "F", this.uiConfig.validateQueryLifeLimitDays, "F");
-        // this.setElementState("requireManufactureDate", "F", this.uiConfig.validateQueryRequireManufactureDate, "F");
-        // this.setElementState("warnDaysPastManufacture", "F", this.uiConfig.validateQueryWarnDaysPastManufacture, "F");
-        // this.setElementState("temperatureControlledItem", "F", this.uiConfig.validateQueryTemperatureControlledItem, "F");
-        // this.setElementState("roomLifeMinutes", "F", this.uiConfig.validateQueryRoomLifeMinutes, "F");
-        // this.setElementState("roomLifeWarningMinutes", "F", this.uiConfig.validateQueryRoomLifeWarningMinutes, "F");
-        // this.setElementState("coolerLifeMinutes", "F", this.uiConfig.validateQueryCoolerLifeMinutes, "F");
-        // this.setElementState("minimumWarmupMinutes", "F", this.uiConfig.validateQueryMinimumWarmupMinutes, "F");
-        // this.setElementState("requalificationLimit", "F", this.uiConfig.validateQueryRequalificationLimit, "F");
-        this.setElementState("suppressMatAllocToHost", "F", this.uiConfig.validateQuerySuppressMatAllocToHost, "F");
-        // this.setElementState("cureType", "F", this.uiConfig.validateQueryCureType, "F");
-        this.setElementState("traceBySerialNumber", "F", this.uiConfig.validateQueryTraceBySerialNumber, "F");
-        this.setElementState("traceByHeatCode", "F", this.uiConfig.validateQueryTraceByHeatCode, "F");
-        this.setElementState("traceByLotCode", "F", this.uiConfig.validateQueryTraceByLotCode, "F");
-        this.setElementState("traceByTraceCode", "F", this.uiConfig.validateQueryTraceByTraceCode, "F");
-        this.setElementState("traceByDateCode", "F", this.uiConfig.validateQueryTraceByDateCode, "F");
-        this.setElementState("traceByWorkOrder", "F", this.uiConfig.validateQueryTraceByWorkOrder, "F");
-        this.setElementState("traceByReceiverNumber", "F", this.uiConfig.validateQueryTraceByReceiverNumber, "F");
-        this.setElementState("traceByUid", "F", this.uiConfig.validateQueryTraceByUid, "F");
-        this.setElementState("traceByShelfLife", "F", this.uiConfig.validateQueryTraceByShelfLife, "F");
-        this.setElementState("traceByInventoryItemNumber", "F", this.uiConfig.validateQueryTraceByInventoryItemNumber, "F");
-        // this.setElementState("itemType", "F", this.uiConfig.validateQueryItemType, "F");
-        this.setElementState("appliesToFracas", "F", this.uiConfig.validateQueryAppliesToFracas, "F");
-        this.setElementState("configurationRequired", "F", this.uiConfig.validateQueryConfigurationRequired, "F");
-        this.setElementState("lineReplaceableUnit", "F", this.uiConfig.validateQueryLineReplaceableUnit, "F");
-        this.setElementState("hazmatControlled", "F", this.uiConfig.validateQueryHazmatControlled, "F");
-        this.setElementState("msdsNumber", "F", this.uiConfig.validateQueryMsdsNumber, "F");
-        this.setElementState("cotsItem", "F", this.uiConfig.validateQueryCotsItem, "F");
-        // this.setElementState("customerReportable", "F", this.uiConfig.validateQueryCustomerReportable, "F");
-        this.setElementState("softwareRequired", "F", this.uiConfig.validateQuerySoftwareRequired, "F");
-        this.setElementState("softwareTypeNa", "F", this.uiConfig.validateQuerySoftwareTypeNa, "F");
-        this.setElementState("softwareTypeCsc", "F", this.uiConfig.validateQuerySoftwareTypeCsc, "F");
-        this.setElementState("softwareTypeCsci", "F", this.uiConfig.validateQuerySoftwareTypeCsci, "F");
-        this.setElementState("whoModified", "F", this.uiConfig.validateQueryWhoModified, "F");
-        this.setElementState("dateModifiedFromTo", "F", this.uiConfig.validateQueryDateModifiedFromTo, "F");
-        this.setElementState("itemMake", "F", this.uiConfig.validateQueryItemMake, "F");
-        this.setElementState("itemBuy", "F", this.uiConfig.validateQueryItemBuy, "F");
-        this.setElementState("itemCfeGfe", "F", this.uiConfig.validateQueryItemCfeGfe, "F");
-        this.setElementState("inspRequired", "F", this.uiConfig.validateQueryInspRequired, "F");
-        this.setElementState("riPlanningRequired", "F", this.uiConfig.validateQueryRiPlanningRequired, "F");
-        this.setElementState("supplierPartNumber", "F", this.uiConfig.validateQuerySupplierPartNumber, "F");
-        this.setElementState("mfgPartNumber", "F", this.uiConfig.validateQueryMfgPartNumber, "F");
-        this.setElementState("prvntWoCloseOpenIp", "F", this.uiConfig.validateQueryPrvntWoCloseOpenIp, "F");
-        this.setElementState("prvntWoCloseOpenNc", "F", this.uiConfig.validateQueryPrvntWoCloseOpenNc, "F");
-        this.setElementState("prvntWoCloseMissingConfig", "F", this.uiConfig.validateQueryPrvntWoCloseMissingConfig, "F");
-        this.setElementState("prvntWoCloseIncompConfig", "F", this.uiConfig.validateQueryPrvntWoCloseIncompConfig, "F");
-        this.setElementState("prvntWoCloseDeviceConfig", "F", this.uiConfig.validateQueryPrvntWoCloseDeviceConfig, "F");
-        this.setElementState("prvntWoCloseRoutedQty", "F", this.uiConfig.validateQueryPrvntWoCloseRoutedQty, "F");
-        this.setElementState("itemTypeEng", "F", this.uiConfig.validateQueryItemTypeEng, "F");
-        this.setElementState("itemTypeManf", "F", this.uiConfig.validateQueryItemTypeManf, "F");
-        this.setElementState("itemTypePhantom", "F", this.uiConfig.validateQueryItemTypePhantom, "F");
-        this.setElementState("itemTypeRepair", "F", this.uiConfig.validateQueryItemTypeRepair, "F");
-        this.setElementState("proprietary", "F", this.uiConfig.validateQueryProprietary, "F");
-        this.setElementState("tariffCode", "F", this.uiConfig.validateQueryTariffCode, "F");
-        this.setElementState("countryCode", "F", this.uiConfig.validateQueryCountryCode, "F");
-        this.setElementState("designAuthority", "F", this.uiConfig.validateQueryDesignAuthority, "F");
-        this.setElementState("endUsePartModelNumberLoginId", "F", this.uiConfig.validateQueryEndUsePartModelNumberLoginId, "F");
-        this.setElementState("emailReceipt", "F", this.uiConfig.validateQueryEmailReceipt, "F");
-        this.setElementState("autoGenSnOff", "F", this.uiConfig.validateQueryAutoGenSnOff, "F");
-        this.setElementState("autoGenSnScreen", "F", this.uiConfig.validateQueryAutoGenSnScreen, "F");
-        this.setElementState("autoGenSnInterface", "F", this.uiConfig.validateQueryAutoGenSnInterface, "F");
-        this.setElementState("startingSerialNumber", "F", this.uiConfig.validateQueryStartingSerialNumber, "F");
-        this.setElementState("lastSerialNumberUsed", "F", this.uiConfig.validateQueryLastSerialNumberUsed, "F");
-        this.setElementState("endingSerialNumber", "F", this.uiConfig.validateQueryEndingSerialNumber, "F");
-        this.setElementState("serialNumUniqnessPn", "F", this.uiConfig.validateQuerySerialNumUniqnessPn, "F");
-        this.setElementState("serialNumUniqnessSn", "F", this.uiConfig.validateQuerySerialNumUniqnessSn, "F");
-        this.setElementState("serialNumUniqnessFamily", "F", this.uiConfig.validateQuerySerialNumUniqnessFamily, "F");
-        this.setElementState("partFamily", "F", this.uiConfig.validateQueryPartFamily, "F");
-        this.setElementState("patternNumber", "F", this.uiConfig.validateQueryPatternNumber, "F");
-        this.setElementState("promptCustSnInfo", "F", this.uiConfig.validateQueryPromptCustSnInfo, "F");
-        this.setElementState("allowQtyGreaterThanOne", "F", this.uiConfig.validateQueryAllowQtyGreaterThanOne, "F");
-        this.setElementState("manageByAssetNumber", "F", this.uiConfig.validateQueryManageByAssetNumber, "F");
-        this.setElementState("externallyManaged", "F", this.uiConfig.validateQueryExternallyManaged, "F");
-        this.setElementState("allowSnSpecialChars", "F", this.uiConfig.validateQueryAllowSnSpecialChars, "F");
-
-        this.setElementState("durationOnlyLabel", "F", this.uiConfig.validateQueryDurationOnlyLabel, "F");
-        this.setElementState("revisionLabel", "F", this.uiConfig.validateQueryRevisionLabel, "F");
-        this.setElementState("traceByLabel", "F", this.uiConfig.validateQueryTraceByLabel, "F");
-        this.setElementState("softwareTypeLabel", "F", this.uiConfig.validateQuerySoftwareTypeLabel, "F");
-        this.setElementState("riPlanningLabel", "F", this.uiConfig.validateQueryRiPlanningLabel, "F");
-        this.setElementState("prvntWoCloseLabel", "F", this.uiConfig.validateQueryPItemTypeLabel, "F");
-        this.setElementState("itemTypeLabel", "F", this.uiConfig.validateQueryItemTypeLabel, "F");
-        this.setElementState("exportControlLabel", "F", this.uiConfig.validateQueryExportControlLabel, "F");
-        this.setElementState("snControlLabel", "F", this.uiConfig.validateQuerySnControlLabel, "F");
-        this.setElementState("autoGenerateSerialNumbersLabel", "F", this.uiConfig.validateQueryAutoGenerateSerialNumbersLabel, "F");
-        this.setElementState("snUniqueControlLabel", "F", this.uiConfig.validateQuerySnUniqueControlLabel, "F");
-        this.setElementState("snMgmtPeripLabel", "F", this.uiConfig.validateQuerySnMgmtPeriphLabel, "F");
     }
 
     /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
@@ -1188,131 +992,11 @@ class ItemMasterQueryController extends ItemMasterController {
     updateUiConfig(scope) {
         let self = scope;
         // self.updateCustomElementValidations(self);
-
-        self.uiConfig.validateQueryPartNumber = self.lookUpUIElementById.partNumber.validationType;
-        self.uiConfig.validateQueryPartRevision = self.lookUpUIElementById.partRevision.validationType;
-        self.uiConfig.validateQueryPartIsOnHold = self.lookUpUIElementById.partIsOnHold.validationType;
-        self.uiConfig.validateQueryPartBuyer = self.lookUpUIElementById.partBuyer.validationType;
-        self.uiConfig.validateQueryPartPlanner = self.lookUpUIElementById.partPlanner.validationType;
-        self.uiConfig.validateQueryPartDesc = self.lookUpUIElementById.partDesc.validationType;
-        self.uiConfig.validateQueryProdGroup = self.lookUpUIElementById.prodGroup.validationType;
-        self.uiConfig.validateQueryProductSubgroup = self.lookUpUIElementById.productSubgroup.validationType;
-        self.uiConfig.validateQueryDrawingNumber = self.lookUpUIElementById.drawingNumber.validationType;
-        self.uiConfig.validateQueryMslLevel = self.lookUpUIElementById.mslLevel.validationType;
-        self.uiConfig.validateQueryPartCriticalityCode = self.lookUpUIElementById.partCriticalityCode.validationType;
-        // self.uiConfig.validateQueryUnitOfMeasure = self.lookUpUIElementById.unitOfMeasure.validationType;
-        self.uiConfig.validateQueryCommRefNum = self.lookUpUIElementById.commRefNum.validationType;
-        // self.uiConfig.validateQueryRecevingOpportunityCount = self.lookUpUIElementById.recevingOpportunityCount.validationType;
-        // self.uiConfig.validateQueryPartStdCost = self.lookUpUIElementById.partStdCost.validationType;
-        self.uiConfig.validateQueryModelNumber = self.lookUpUIElementById.modelNumber.validationType;
-        self.uiConfig.validateQueryClassCode = self.lookUpUIElementById.classCode.validationType;
-        self.uiConfig.validateQueryInvCode = self.lookUpUIElementById.invCode.validationType;
-        self.uiConfig.validateQueryPartGroup = self.lookUpUIElementById.partGroup.validationType;
-        self.uiConfig.validateQueryFactoryCode = self.lookUpUIElementById.factoryCode.validationType;
-        self.uiConfig.validateQueryRouteCodeSn = self.lookUpUIElementById.routeCodeSn.validationType;
-        self.uiConfig.validateQueryRouteNumber = self.lookUpUIElementById.routeNumber.validationType;
-        self.uiConfig.validateQueryNationalStockNumber = self.lookUpUIElementById.nationalStockNumber.validationType;
-        // self.uiConfig.validateQueryManufacturingPlanRequired = self.lookUpUIElementById.manufacturingPlanRequired.validationType;
-        // self.uiConfig.validateQueryPlanningApprovalType = self.lookUpUIElementById.planningApprovalType.validationType;
-        // self.uiConfig.validateQueryLimitEditUserToChangeInventoryStatusOnly = self.lookUpUIElementById.limitEditUserToChangeInventoryStatusOnly.validationType;
-        self.uiConfig.validateQueryTimeControlledItem = self.lookUpUIElementById.timeControlledItem.validationType;
-        self.uiConfig.validateQueryLifeCycleDuration = self.lookUpUIElementById.lifeCycleDuration.validationType;
-        self.uiConfig.validateQueryShelfLife = self.lookUpUIElementById.shelfLife.validationType;
-        // self.uiConfig.validateQueryShelfLifeWarningDays = self.lookUpUIElementById.shelfLifeWarningDays.validationType;
-        // self.uiConfig.validateQueryShelfLifeDaysWip = self.lookUpUIElementById.shelfLifeDaysWip.validationType;
-        // self.uiConfig.validateQueryLifeLimitDays = self.lookUpUIElementById.lifeLimitDays.validationType;
-        // self.uiConfig.validateQueryRequireManufactureDate = self.lookUpUIElementById.requireManufactureDate.validationType;
-        // self.uiConfig.validateQueryWarnDaysPastManufacture = self.lookUpUIElementById.warnDaysPastManufacture.validationType;
-        // self.uiConfig.validateQueryTemperatureControlledItem = self.lookUpUIElementById.temperatureControlledItem.validationType;
-        // self.uiConfig.validateQueryRoomLifeMinutes = self.lookUpUIElementById.roomLifeMinutes.validationType;
-        // self.uiConfig.validateQueryRoomLifeWarningMinutes = self.lookUpUIElementById.roomLifeWarningMinutes.validationType;
-        // self.uiConfig.validateQueryCoolerLifeMinutes = self.lookUpUIElementById.coolerLifeMinutes.validationType;
-        // self.uiConfig.validateQueryMinimumWarmupMinutes = self.lookUpUIElementById.minimumWarmupMinutes.validationType;
-        // self.uiConfig.validateQueryRequalificationLimit = self.lookUpUIElementById.requalificationLimit.validationType;
-        self.uiConfig.validateQuerySuppressMatAllocToHost = self.lookUpUIElementById.suppressMatAllocToHost.validationType;
-        // self.uiConfig.validateQueryCureType = self.lookUpUIElementById.cureType.validationType;
-        self.uiConfig.validateQueryTraceBySerialNumber = self.lookUpUIElementById.traceBySerialNumber.validationType;
-        self.uiConfig.validateQueryTraceByHeatCode = self.lookUpUIElementById.traceByHeatCode.validationType;
-        self.uiConfig.validateQueryTraceByLotCode = self.lookUpUIElementById.traceByLotCode.validationType;
-        self.uiConfig.validateQueryTraceByTraceCode = self.lookUpUIElementById.traceByTraceCode.validationType;
-        self.uiConfig.validateQueryTraceByDateCode = self.lookUpUIElementById.traceByDateCode.validationType;
-        self.uiConfig.validateQueryTraceByWorkOrder = self.lookUpUIElementById.traceByWorkOrder.validationType;
-        self.uiConfig.validateQueryTraceByReceiverNumber = self.lookUpUIElementById.traceByReceiverNumber.validationType;
-        self.uiConfig.validateQueryTraceByUid = self.lookUpUIElementById.traceByUid.validationType;
-        self.uiConfig.validateQueryTraceByShelfLife = self.lookUpUIElementById.traceByShelfLife.validationType;
-        self.uiConfig.validateQueryTraceByInventoryItemNumber = self.lookUpUIElementById.traceByInventoryItemNumber.validationType;
-        // self.uiConfig.validateQueryItemType = self.lookUpUIElementById.itemType.validationType;
-        self.uiConfig.validateQueryAppliesToFracas = self.lookUpUIElementById.appliesToFracas.validationType;
-        self.uiConfig.validateQueryConfigurationRequired = self.lookUpUIElementById.configurationRequired.validationType;
-        self.uiConfig.validateQueryLineReplaceableUnit = self.lookUpUIElementById.lineReplaceableUnit.validationType;
-        self.uiConfig.validateQueryHazmatControlled = self.lookUpUIElementById.hazmatControlled.validationType;
-        self.uiConfig.validateQueryMsdsNumber = self.lookUpUIElementById.msdsNumber.validationType;
-        self.uiConfig.validateQueryCotsItem = self.lookUpUIElementById.cotsItem.validationType;
-        // self.uiConfig.validateQueryCustomerReportable = self.lookUpUIElementById.customerReportable.validationType;
-        self.uiConfig.validateQuerySoftwareRequired = self.lookUpUIElementById.softwareRequired.validationType;
-        self.uiConfig.validateQuerySoftwareTypeNa = self.lookUpUIElementById.softwareTypeNa.validationType;
-        self.uiConfig.validateQuerySoftwareTypeCsc = self.lookUpUIElementById.softwareTypeCsc.validationType;
-        self.uiConfig.validateQuerySoftwareTypeCsci = self.lookUpUIElementById.softwareTypeCsci.validationType;
-        self.uiConfig.validateQueryWhoModified = self.lookUpUIElementById.whoModified.validationType;
-        self.uiConfig.validateQueryDateModifiedFromTo = self.lookUpUIElementById.dateModifiedFromTo.validationType;
-        self.uiConfig.validateQueryItemMake = self.lookUpUIElementById.itemMake.validationType;
-        self.uiConfig.validateQueryItemBuy = self.lookUpUIElementById.itemBuy.validationType;
-        self.uiConfig.validateQueryItemCfeGfe = self.lookUpUIElementById.itemCfeGfe.validationType;
-        self.uiConfig.validateQueryInspRequired = self.lookUpUIElementById.inspRequired.validationType;
-        self.uiConfig.validateQueryRiPlanningRequired = self.lookUpUIElementById.riPlanningRequired.validationType;
-        self.uiConfig.validateQuerySupplierPartNumber = self.lookUpUIElementById.supplierPartNumber.validationType;
-        self.uiConfig.validateQueryMfgPartNumber = self.lookUpUIElementById.mfgPartNumber.validationType;
-        self.uiConfig.validateQueryPrvntWoCloseOpenIp = self.lookUpUIElementById.prvntWoCloseOpenIp.validationType;
-        self.uiConfig.validateQueryPrvntWoCloseOpenNc = self.lookUpUIElementById.prvntWoCloseOpenNc.validationType;
-        self.uiConfig.validateQueryPrvntWoCloseMissingConfig = self.lookUpUIElementById.prvntWoCloseMissingConfig.validationType;
-        self.uiConfig.validateQueryPrvntWoCloseIncompConfig = self.lookUpUIElementById.prvntWoCloseIncompConfig.validationType;
-        self.uiConfig.validateQueryPrvntWoCloseDeviceConfig = self.lookUpUIElementById.prvntWoCloseDeviceConfig.validationType;
-        self.uiConfig.validateQueryPrvntWoCloseRoutedQty = self.lookUpUIElementById.prvntWoCloseRoutedQty.validationType;
-        self.uiConfig.validateQueryItemTypeEng = self.lookUpUIElementById.itemTypeEng.validationType;
-        self.uiConfig.validateQueryItemTypeManf = self.lookUpUIElementById.itemTypeManf.validationType;
-        self.uiConfig.validateQueryItemTypePhantom = self.lookUpUIElementById.itemTypePhantom.validationType;
-        self.uiConfig.validateQueryItemTypeRepair = self.lookUpUIElementById.itemTypeRepair.validationType;
-        self.uiConfig.validateQueryProprietary = self.lookUpUIElementById.proprietary.validationType;
-        self.uiConfig.validateQueryTariffCode = self.lookUpUIElementById.tariffCode.validationType;
-        self.uiConfig.validateQueryCountryCode = self.lookUpUIElementById.countryCode.validationType;
-        self.uiConfig.validateQueryDesignAuthority = self.lookUpUIElementById.designAuthority.validationType;
-        self.uiConfig.validateQueryEndUsePartModelNumberLoginId = self.lookUpUIElementById.endUsePartModelNumberLoginId.validationType;
-        self.uiConfig.validateQueryEmailReceipt = self.lookUpUIElementById.emailReceipt.validationType;
-        self.uiConfig.validateQueryAutoGenSnOff = self.lookUpUIElementById.autoGenSnOff.validationType;
-        self.uiConfig.validateQueryAutoGenSnScreen = self.lookUpUIElementById.autoGenSnScreen.validationType;
-        self.uiConfig.validateQueryAutoGenSnInterface = self.lookUpUIElementById.autoGenSnInterface.validationType;
-        self.uiConfig.validateQueryStartingSerialNumber = self.lookUpUIElementById.startingSerialNumber.validationType;
-        self.uiConfig.validateQueryLastSerialNumberUsed = self.lookUpUIElementById.lastSerialNumberUsed.validationType;
-        self.uiConfig.validateQueryEndingSerialNumber = self.lookUpUIElementById.endingSerialNumber.validationType;
-        self.uiConfig.validateQuerySerialNumUniqnessPn = self.lookUpUIElementById.serialNumUniqnessPn.validationType;
-        self.uiConfig.validateQuerySerialNumUniqnessSn = self.lookUpUIElementById.serialNumUniqnessSn.validationType;
-        self.uiConfig.validateQuerySerialNumUniqnessFamily = self.lookUpUIElementById.serialNumUniqnessFamily.validationType;
-        self.uiConfig.validateQueryPartFamily = self.lookUpUIElementById.partFamily.validationType;
-        self.uiConfig.validateQueryPatternNumber = self.lookUpUIElementById.patternNumber.validationType;
-        self.uiConfig.validateQueryPromptCustSnInfo = self.lookUpUIElementById.promptCustSnInfo.validationType;
-        self.uiConfig.validateQueryAllowQtyGreaterThanOne = self.lookUpUIElementById.allowQtyGreaterThanOne.validationType;
-        self.uiConfig.validateQueryManageByAssetNumber = self.lookUpUIElementById.manageByAssetNumber.validationType;
-        self.uiConfig.validateQueryExternallyManaged = self.lookUpUIElementById.externallyManaged.validationType;
-        self.uiConfig.validateQueryAllowSnSpecialChars = self.lookUpUIElementById.allowSnSpecialChars.validationType;
-
-        self.uiConfig.validateQueryDurationOnlyLabel = self.lookUpUIElementById.durationOnlyLabel.validationType;
-        self.uiConfig.validateQueryRevisionLabel = self.lookUpUIElementById.revisionLabel.validationType;
-        self.uiConfig.validateQueryTraceByLabel = self.lookUpUIElementById.traceByLabel.validationType;
-        self.uiConfig.validateQuerySoftwareTypeLabel = self.lookUpUIElementById.softwareTypeLabel.validationType;
-        self.uiConfig.validateQueryRiPlanningLabel = self.lookUpUIElementById.riPlanningLabel.validationType;
-        self.uiConfig.validateQueryPItemTypeLabel = self.lookUpUIElementById.prvntWoCloseLabel.validationType;
-        self.uiConfig.validateQueryItemTypeLabel = self.lookUpUIElementById.itemTypeLabel.validationType;
-        self.uiConfig.validateQueryExportControlLabel = self.lookUpUIElementById.exportControlLabel.validationType;
-        self.uiConfig.validateQuerySnControlLabel = self.lookUpUIElementById.snControlLabel.validationType;
-        self.uiConfig.validateQueryAutoGenerateSerialNumbersLabel = self.lookUpUIElementById.autoGenerateSerialNumbersLabel.validationType;
-        self.uiConfig.validateQuerySnUniqueControlLabel = self.lookUpUIElementById.snUniqueControlLabel.validationType;
-        self.uiConfig.validateQuerySnMgmtPeriphLabel = self.lookUpUIElementById.snMgmtPeripLabel.validationType;
-
         self.scope.$emit('ITEM_MASTER_UI_CONFIG_EDITED');
         // self.itemmasterdomain.saveDataDisable = false;
     }
 
-    /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
+    /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock,validate, lookup... */
     activateTypeCodeSetup() {
         let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView ];
         super.activateTypeCodeSetup(combinedArrayOfAllSection);
@@ -1875,6 +1559,22 @@ class ItemMasterQueryController extends ItemMasterController {
         //     "isNullIconVisible":       false,
         //     "isValidationIconVisible": false
         // },
+        {
+            "id":                      "suppressMatAllocToHost",
+            "elementType":             "tristatecheckbox",
+            "displayLabelID":          "SUPPRESS_MATERIAL_ALLOCATION_TO_HOST",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "itemmasterdomain.queryObj",
+            "bindValue":               "suppressMatAllocToHost",
+            // "ngChangeEventName":       "dataChanged",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false
+        },
         ];
         this.durationView = [ {
             "id":                      "durationOnlyLabel",
@@ -1977,24 +1677,25 @@ class ItemMasterQueryController extends ItemMasterController {
         //     "isNullIconVisible":       false,
         //     "isValidationIconVisible": false
         // },
-        // {
-        //     "id":                      "shelfLifeDaysWip",
-        //     "elementType":             "number",
-        //     "displayLabelID":          "SHELF_LIFE_DAYS_WIP",
-        //     "isVisible":               true,
-        //     "drawRedBorder":           false,
-        //     "isReadOnly":              false,
-        //     "dataSourceName":          "itemmasterdomain.queryObj",
-        //     "bindValue":               "shelfLifeDaysWip",
-        //     // "ngChangeEventName":       "dataChanged",
-        //     "numMinValue":             -9999999999,
-        //     "numMaxValue":             9999999999,
-        //     "isLockIconVisible":       false,
-        //     "isRequiredIconVisible":   false,
-        //     "isLookupIconVisible":     false,
-        //     "isNullIconVisible":       false,
-        //     "isValidationIconVisible": false
-        // },
+        {
+            "id":                      "shelfLifeDaysWip",
+            "elementType":             "number",
+            "displayLabelID":          "SHELF_LIFE_DAYS_WIP",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "itemmasterdomain.queryObj",
+            "bindValue":               "shelfLifeDaysWip",
+            // "ngChangeEventName":       "dataChanged",
+            "helpName":                "Shelf_Life_Days",
+            "numMinValue":             -9999999999,
+            "numMaxValue":             9999999999,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false
+        },
         // {
         //     "id":                      "lifeLimitDays",
         //     "elementType":             "number",
@@ -2047,60 +1748,42 @@ class ItemMasterQueryController extends ItemMasterController {
         //     "isNullIconVisible":       false,
         //     "isValidationIconVisible": false
         // },
-        // {
-        //     "id":                      "temperatureControlledItem",
-        //     "elementType":             "number",
-        //     "displayLabelID":          "TEMPERATURE_CONTROLLED_ITEM",
-        //     "isVisible":               true,
-        //     "drawRedBorder":           false,
-        //     "isReadOnly":              false,
-        //     "dataSourceName":          "itemmasterdomain.queryObj",
-        //     "bindValue":               "temperatureControlledItem",
-        //     // "ngChangeEventName":       "dataChanged",
-        //     "numMinValue":             0,
-        //     "numMaxValue":             999999999,
-        //     "isLockIconVisible":       false,
-        //     "isRequiredIconVisible":   false,
-        //     "isLookupIconVisible":     false,
-        //     "isNullIconVisible":       false,
-        //     "isValidationIconVisible": false
-        // },
-        // {
-        //     "id":                      "roomLifeMinutes",
-        //     "elementType":             "number",
-        //     "displayLabelID":          "ROOM_LIFE_MINUTES",
-        //     "isVisible":               true,
-        //     "drawRedBorder":           false,
-        //     "isReadOnly":              false,
-        //     "dataSourceName":          "itemmasterdomain.queryObj",
-        //     "bindValue":               "roomLifeMinutes",
-        //     // "ngChangeEventName":       "dataChanged",
-        //     "numMinValue":             -9999999999,
-        //     "numMaxValue":             9999999999,
-        //     "isLockIconVisible":       false,
-        //     "isRequiredIconVisible":   false,
-        //     "isLookupIconVisible":     false,
-        //     "isNullIconVisible":       false,
-        //     "isValidationIconVisible": false
-        // },
-        // {
-        //     "id":                      "roomLifeWarningMinutes",
-        //     "elementType":             "number",
-        //     "displayLabelID":          "ROOM_LIFE_WARNING_MINUTES",
-        //     "isVisible":               true,
-        //     "drawRedBorder":           false,
-        //     "isReadOnly":              false,
-        //     "dataSourceName":          "itemmasterdomain.queryObj",
-        //     "bindValue":               "roomLifeWarningMinutes",
-        //     // "ngChangeEventName":       "dataChanged",
-        //     "numMinValue":             0,
-        //     "numMaxValue":             999999999,
-        //     "isLockIconVisible":       false,
-        //     "isRequiredIconVisible":   false,
-        //     "isLookupIconVisible":     false,
-        //     "isNullIconVisible":       false,
-        //     "isValidationIconVisible": false
-        // },
+        {
+            "id":                      "temperatureControlledItem",
+            "elementType":             "number",
+            "displayLabelID":          "TEMPERATURE_CONTROLLED_ITEM",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "itemmasterdomain.queryObj",
+            "bindValue":               "temperatureControlledItem",
+            // "ngChangeEventName":       "dataChanged",
+            "numMinValue":             0,
+            "numMaxValue":             999999999,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false
+        },
+        {
+            "id":                      "roomLifeMinutes",
+            "elementType":             "number",
+            "displayLabelID":          "ROOM_LIFE_MINUTES",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "itemmasterdomain.queryObj",
+            "bindValue":               "roomLifeMinutes",
+            // "ngChangeEventName":       "dataChanged",
+            "numMinValue":             -9999999999,
+            "numMaxValue":             9999999999,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false
+        },
         // {
         //     "id":                      "roomLifeWarningMinutes",
         //     "elementType":             "number",
@@ -2119,24 +1802,24 @@ class ItemMasterQueryController extends ItemMasterController {
         //     "isNullIconVisible":       false,
         //     "isValidationIconVisible": false
         // },
-        // {
-        //     "id":                      "coolerLifeMinutes",
-        //     "elementType":             "number",
-        //     "displayLabelID":          "COOLER_LIFE_MINUTES",
-        //     "isVisible":               true,
-        //     "drawRedBorder":           false,
-        //     "isReadOnly":              false,
-        //     "dataSourceName":          "itemmasterdomain.queryObj",
-        //     "bindValue":               "coolerLifeMinutes",
-        //     // "ngChangeEventName":       "dataChanged",
-        //     "numMinValue":             0,
-        //     "numMaxValue":             999999999,
-        //     "isLockIconVisible":       false,
-        //     "isRequiredIconVisible":   false,
-        //     "isLookupIconVisible":     false,
-        //     "isNullIconVisible":       false,
-        //     "isValidationIconVisible": false
-        // },
+        {
+            "id":                      "coolerLifeMinutes",
+            "elementType":             "number",
+            "displayLabelID":          "COOLER_LIFE_MINUTES",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "itemmasterdomain.queryObj",
+            "bindValue":               "coolerLifeMinutes",
+            // "ngChangeEventName":       "dataChanged",
+            "numMinValue":             0,
+            "numMaxValue":             999999999,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false
+        },
         // {
         //     "id":                      "minimumWarmupMinutes",
         //     "elementType":             "number",
@@ -2155,57 +1838,41 @@ class ItemMasterQueryController extends ItemMasterController {
         //     "isNullIconVisible":       false,
         //     "isValidationIconVisible": false
         // },
-        // {
-        //     "id":                      "requalificationLimit",
-        //     "elementType":             "number",
-        //     "displayLabelID":          "REQUALIFICATION_LIMIT",
-        //     "isVisible":               true,
-        //     "drawRedBorder":           false,
-        //     "isReadOnly":              false,
-        //     "dataSourceName":          "itemmasterdomain.queryObj",
-        //     "bindValue":               "requalificationLimit",
-        //     // "ngChangeEventName":       "dataChanged",
-        //     "numMinValue":             0,
-        //     "numMaxValue":             999999999,
-        //     "isLockIconVisible":       false,
-        //     "isRequiredIconVisible":   false,
-        //     "isLookupIconVisible":     false,
-        //     "isNullIconVisible":       false,
-        //     "isValidationIconVisible": false
-        // },
         {
-            "id":                      "suppressMatAllocToHost",
-            "elementType":             "tristatecheckbox",
-            "displayLabelID":          "SUPPRESS_MATERIAL_ALLOCATION_TO_HOST",
+            "id":                      "requalificationLimit",
+            "elementType":             "number",
+            "displayLabelID":          "REQUALIFICATION_LIMIT",
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSourceName":          "itemmasterdomain.queryObj",
-            "bindValue":               "suppressMatAllocToHost",
+            "bindValue":               "requalificationLimit",
             // "ngChangeEventName":       "dataChanged",
+            "numMinValue":             0,
+            "numMaxValue":             999999999,
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
-        // {
-        //     "id":                      "cureType",
-        //     "elementType":             "tristatecheckbox",
-        //     "displayLabelID":          "CURE_TYPE",
-        //     "isVisible":               true,
-        //     "drawRedBorder":           false,
-        //     "isReadOnly":              false,
-        //     "dataSourceName":          "itemmasterdomain.queryObj",
-        //     "bindValue":               "cureType",
-        //     // "ngChangeEventName":       "dataChanged",
-        //     "radioGroupOptions":       this.cureTypeArray,
-        //     "isLockIconVisible":       false,
-        //     "isRequiredIconVisible":   false,
-        //     "isLookupIconVisible":     false,
-        //     "isNullIconVisible":       false,
-        //     "isValidationIconVisible": false
-        // },
+        {
+            "id":                      "cureType",
+            "elementType":             "radiogroup",
+            "displayLabelID":          "CURE_TYPE",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "itemmasterdomain.queryObj",
+            "bindValue":               "cureType",
+            // "ngChangeEventName":       "dataChanged",
+            "radioGroupOptions":       this.cureTypeArray,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false
+        },
         ];
         this.revisionView = [ {
             "id":                      "revisionLabel",
@@ -2275,7 +1942,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "displayLabelID":          "SERIAL_NUMBER",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              false,
             "dataSourceName":          "itemmasterdomain.queryObj",
             "bindValue":               "traceBySerialNumber",
             // "ngChangeEventName":       "dataChanged",
@@ -2292,7 +1959,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "displayLabelID":          "HEAT_CODE",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              false,
             "dataSourceName":          "itemmasterdomain.queryObj",
             "bindValue":               "traceByHeatCode",
             // "ngChangeEventName":       "dataChanged",
@@ -2309,7 +1976,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "displayLabelID":          "LOT_CODE",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              false,
             "dataSourceName":          "itemmasterdomain.queryObj",
             "bindValue":               "traceByLotCode",
             // "ngChangeEventName":       "dataChanged",
@@ -2326,7 +1993,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "displayLabelID":          "TRACE_CODE",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              false,
             "dataSourceName":          "itemmasterdomain.queryObj",
             "bindValue":               "traceByTraceCode",
             // "ngChangeEventName":       "dataChanged",
@@ -2343,7 +2010,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "displayLabelID":          "DATE_CODE",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              false,
             "dataSourceName":          "itemmasterdomain.queryObj",
             "bindValue":               "traceByDateCode",
             // "ngChangeEventName":       "dataChanged",
@@ -2360,7 +2027,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "displayLabelID":          "WORK_ORDER",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              false,
             "dataSourceName":          "itemmasterdomain.queryObj",
             "bindValue":               "traceByWorkOrder",
             // "ngChangeEventName":       "dataChanged",
@@ -2377,7 +2044,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "displayLabelID":          "RECEIVER_NUMBER",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              false,
             "dataSourceName":          "itemmasterdomain.queryObj",
             "bindValue":               "traceByReceiverNumber",
             // "ngChangeEventName":       "dataChanged",
@@ -2394,7 +2061,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "displayLabelID":          "UID",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              false,
             "dataSourceName":          "itemmasterdomain.queryObj",
             "bindValue":               "traceByUid",
             // "ngChangeEventName":       "dataChanged",
@@ -2411,7 +2078,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "displayLabelID":          "SHELF_LIFE",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              false,
             "dataSourceName":          "itemmasterdomain.queryObj",
             "bindValue":               "traceByShelfLife",
             // "ngChangeEventName":       "dataChanged",
@@ -2428,7 +2095,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "displayLabelID":          "INVENTORY_ITEM_NUMBER",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              false,
             "dataSourceName":          "itemmasterdomain.queryObj",
             "bindValue":               "traceByInventoryItemNumber",
             // "ngChangeEventName":       "dataChanged",
@@ -2503,6 +2170,22 @@ class ItemMasterQueryController extends ItemMasterController {
                 "bindValue":               "lineReplaceableUnit",
                 // "ngChangeEventName":       "dataChanged",
                 "helpName":                "Line_Replaceable_Unit",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "suppressMatAllocToHost",
+                "elementType":             "tristatecheckbox",
+                "displayLabelID":          "SUPPRESS_MATERIAL_ALLOCATION_TO_HOST",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemmasterdomain.queryObj",
+                "bindValue":               "suppressMatAllocToHost",
+                // "ngChangeEventName":       "dataChanged",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,

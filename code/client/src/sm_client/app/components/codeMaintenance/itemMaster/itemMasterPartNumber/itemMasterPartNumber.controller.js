@@ -1,4 +1,4 @@
-// LINT_TAG C5E6836C8C98286690B6CDC58BE36441410021EF78C870F99A3FE4634E5ED7AD
+// LINT_TAG 731FA0F738249084F87336D6007D4EA27E42C1CDF010090162BD6CFAA8E369CA
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -223,132 +223,68 @@ class ItemMasterPartNumber extends ItemMasterController {
 
     installMock() {
         this.uiConfig = {
-            "lockPartNumber":                                   "F",
-            "validatePartNumber":                               "O",
-            "lockPartRevision":                                 "F",
-            "validatePartRevision":                             "O",
-            "lockPartIsOnHold":                                 "F",
-            "validatePartIsOnHold":                             "O",
-            "lockPartBuyer":                                    "F",
-            "validatePartBuyer":                                "O",
-            "lockPartPlanner":                                  "F",
-            "validatePartPlanner":                              "O",
-            "lockPartDesc":                                     "F",
-            "validatePartDesc":                                 "O",
-            "lockProdGroup":                                    "F",
-            "validateProdGroup":                                "O",
-            "lockProductSubgroup":                              "F",
-            "validateProductSubgroup":                          "O",
-            "lockDrawingNumber":                                "F",
-            "validateDrawingNumber":                            "O",
-            "lockMslLevel":                                     "F",
-            "validateMslLevel":                                 "O",
-            "lockPartCriticalityCode":                          "F",
-            "validatePartCriticalityCode":                      "O",
-            "lockUnitOfMeasure":                                "F",
-            "validateUnitOfMeasure":                            "O",
-            "lockCommRefNum":                                   "F",
-            "validateCommRefNum":                               "O",
-            "lockRecevingOpportunityCount":                     "F",
-            "validateRecevingOpportunityCount":                 "O",
-            "lockPartStdCost":                                  "F",
-            "validatePartStdCost":                              "O",
-            "lockModelNumber":                                  "F",
-            "validateModelNumber":                              "O",
-            "lockClassCode":                                    "F",
-            "validateClassCode":                                "O",
-            "lockInvCode":                                      "F",
-            "validateInvCode":                                  "O",
-            "lockPartGroup":                                    "F",
-            "validatePartGroup":                                "O",
-            "lockFactoryCode":                                  "F",
-            "validateFactoryCode":                              "O",
-            "lockRouteCodeSn":                                  "F",
-            "validateRouteCodeSn":                              "O",
-            "lockRouteNumber":                                  "F",
-            "validateRouteNumber":                              "O",
-            "lockNationalStockNumber":                          "F",
-            "validateNationalStockNumber":                      "O",
-            "lockManufacturingPlanRequired":                    "F",
-            "validateManufacturingPlanRequired":                "O",
-            "lockPlanningApprovalType":                         "F",
-            "validatePlanningApprovalType":                     "O",
-            "lockLimitEditUserToChangeInventoryStatusOnly":     "F",
-            "validateLimitEditUserToChangeInventoryStatusOnly": "O",
-            "lockTimeControlledItem":                           "F",
-            "validateTimeControlledItem":                       "O",
-            "lockLifeCycleDuration":                            "F",
-            "validateLifeCycleDuration":                        "O",
-            "lockShelfLife":                                    "F",
-            "validateShelfLife":                                "O",
-            "lockShelfLifeWarningDays":                         "F",
-            "validateShelfLifeWarningDays":                     "O",
-            "lockShelfLifeDaysWip":                             "F",
-            "validateShelfLifeDaysWip":                         "O",
-            "lockLifeLimitDays":                                "F",
-            "validateLifeLimitDays":                            "O",
-            "lockRequireManufactureDate":                       "F",
-            "validateRequireManufactureDate":                   "O",
-            "lockWarnDaysPastManufacture":                      "F",
-            "validateWarnDaysPastManufacture":                  "O",
-            "lockTemperatureControlledItem":                    "F",
-            "validateTemperatureControlledItem":                "O",
-            "lockRoomLifeMinutes":                              "F",
-            "validateRoomLifeMinutes":                          "O",
-            "lockRoomLifeWarningMinutes":                       "F",
-            "validateRoomLifeWarningMinutes":                   "O",
-            "lockCoolerLifeMinutes":                            "F",
-            "validateCoolerLifeMinutes":                        "O",
-            "lockMinimumWarmupMinutes":                         "F",
-            "validateMinimumWarmupMinutes":                     "O",
-            "lockRequalificationLimit":                         "F",
-            "validateRequalificationLimit":                     "O",
-            "lockSuppressMatAllocToHost":                       "F",
-            "validateSuppressMatAllocToHost":                   "O",
-            "lockCureType":                                     "F",
-            "validateCureType":                                 "O",
-            "lockTraceBySerialNumber":                          "F",
-            "validateTraceBySerialNumber":                      "O",
-            "lockTraceByHeatCode":                              "F",
-            "validateTraceByHeatCode":                          "O",
-            "lockTraceByLotCode":                               "F",
-            "validateTraceByLotCode":                           "O",
-            "lockTraceByTraceCode":                             "F",
-            "validateTraceByTraceCode":                         "O",
-            "lockTraceByDateCode":                              "F",
-            "validateTraceByDateCode":                          "O",
-            "lockTraceByWorkOrder":                             "F",
-            "validateTraceByWorkOrder":                         "O",
-            "lockTraceByReceiverNumber":                        "F",
-            "validateTraceByReceiverNumber":                    "O",
-            "lockTraceByUid":                                   "F",
-            "validateTraceByUid":                               "O",
-            "lockTraceByShelfLife":                             "F",
-            "validateTraceByShelfLife":                         "O",
-            "lockTraceByInventoryItemNumber":                   "F",
-            "validateTraceByInventoryItemNumber":               "O",
-            "lockItemType":                                     "F",
-            "validateItemType":                                 "O",
-            "lockAppliesToFracas":                              "F",
-            "validateAppliesToFracas":                          "O",
-            "lockConfigurationRequired":                        "F",
-            "validateConfigurationRequired":                    "O",
-            "lockLineReplaceableUnit":                          "F",
-            "validateLineReplaceableUnit":                      "O",
-            "lockHazmatControlled":                             "F",
-            "validateHazmatControlled":                         "O",
-            "lockMsdsNumber":                                   "F",
-            "validateMsdsNumber":                               "O",
-            "lockCotsItem":                                     "F",
-            "validateCotsItem":                                 "O",
-            "lockCustomerReportable":                           "F",
-            "validateCustomerReportable":                       "O",
-            "lockSoftwareRequired":                             "F",
-            "validateSoftwareRequired":                         "O",
-            "lockSoftwareType":                                 "F",
-            "validateSoftwareType":                             "O",
-            "validateDurationOnlyLabel":                        "O",
-            "validateTraceByLabel":                             "O",
+            "lockPartNumber":                               "F",
+            "lockPartRevision":                             "F",
+            "lockPartIsOnHold":                             "F",
+            "lockPartBuyer":                                "F",
+            "lockPartPlanner":                              "F",
+            "lockPartDesc":                                 "F",
+            "lockProdGroup":                                "F",
+            "lockProductSubgroup":                          "F",
+            "lockDrawingNumber":                            "F",
+            "lockMslLevel":                                 "F",
+            "lockPartCriticalityCode":                      "F",
+            "lockUnitOfMeasure":                            "F",
+            "lockCommRefNum":                               "F",
+            "lockRecevingOpportunityCount":                 "F",
+            "lockPartStdCost":                              "F",
+            "lockModelNumber":                              "F",
+            "lockClassCode":                                "F",
+            "lockInvCode":                                  "F",
+            "lockPartGroup":                                "F",
+            "lockFactoryCode":                              "F",
+            "lockRouteCodeSn":                              "F",
+            "lockRouteNumber":                              "F",
+            "lockNationalStockNumber":                      "F",
+            "lockManufacturingPlanRequired":                "F",
+            "lockPlanningApprovalType":                     "F",
+            "lockLimitEditUserToChangeInventoryStatusOnly": "F",
+            "lockTimeControlledItem":                       "F",
+            "lockLifeCycleDuration":                        "F",
+            "lockShelfLife":                                "F",
+            "lockShelfLifeWarningDays":                     "F",
+            "lockShelfLifeDaysWip":                         "F",
+            "lockLifeLimitDays":                            "F",
+            "lockRequireManufactureDate":                   "F",
+            "lockWarnDaysPastManufacture":                  "F",
+            "lockTemperatureControlledItem":                "F",
+            "lockRoomLifeMinutes":                          "F",
+            "lockRoomLifeWarningMinutes":                   "F",
+            "lockCoolerLifeMinutes":                        "F",
+            "lockMinimumWarmupMinutes":                     "F",
+            "lockRequalificationLimit":                     "F",
+            "lockSuppressMatAllocToHost":                   "F",
+            "lockCureType":                                 "F",
+            "lockTraceBySerialNumber":                      "F",
+            "lockTraceByHeatCode":                          "F",
+            "lockTraceByLotCode":                           "F",
+            "lockTraceByTraceCode":                         "F",
+            "lockTraceByDateCode":                          "F",
+            "lockTraceByWorkOrder":                         "F",
+            "lockTraceByReceiverNumber":                    "F",
+            "lockTraceByUid":                               "F",
+            "lockTraceByShelfLife":                         "F",
+            "lockTraceByInventoryItemNumber":               "F",
+            "lockItemType":                                 "F",
+            "lockAppliesToFracas":                          "F",
+            "lockConfigurationRequired":                    "F",
+            "lockLineReplaceableUnit":                      "F",
+            "lockHazmatControlled":                         "F",
+            "lockMsdsNumber":                               "F",
+            "lockCotsItem":                                 "F",
+            "lockCustomerReportable":                       "F",
+            "lockSoftwareRequired":                         "F",
+            "lockSoftwareType":                             "F",
         };
     }
 
@@ -583,13 +519,13 @@ class ItemMasterPartNumber extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
-                    this.generalView.map(function (i) {
-                        if (i.validationType == 'D') {
-                            i.validationType = 'O';
-                            self.updateUiConfig(self);
-                        }
-                        return i.id;
-                    });
+                    // this.generalView.map(function (i) {
+                    //     if (i.validationType == 'D') {
+                    //         i.validationType = 'O';
+                    //         self.updateUiConfig(self);
+                    //     }
+                    //     return i.id;
+                    // });
                     this.receiving = false;
                 }
             }
@@ -606,13 +542,13 @@ class ItemMasterPartNumber extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
-                    this.revisionView.map(function (i) {
-                        if (i.validationType == 'D') {
-                            i.validationType = 'O';
-                            self.updateUiConfig(self);
-                        }
-                        return i.id;
-                    });
+                    // this.revisionView.map(function (i) {
+                    //     if (i.validationType == 'D') {
+                    //         i.validationType = 'O';
+                    //         self.updateUiConfig(self);
+                    //     }
+                    //     return i.id;
+                    // });
                     this.receiving = false;
                 }
             }
@@ -629,13 +565,13 @@ class ItemMasterPartNumber extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
-                    this.durationView.map(function (i) {
-                        if (i.validationType == 'D') {
-                            i.validationType = 'O';
-                            self.updateUiConfig(self);
-                        }
-                        return i.id;
-                    });
+                    // this.durationView.map(function (i) {
+                    //     if (i.validationType == 'D') {
+                    //         i.validationType = 'O';
+                    //         self.updateUiConfig(self);
+                    //     }
+                    //     return i.id;
+                    // });
                     this.receiving = false;
                 }
             }
@@ -652,13 +588,13 @@ class ItemMasterPartNumber extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
-                    this.traceView.map(function (i) {
-                        if (i.validationType == 'D') {
-                            i.validationType = 'O';
-                            self.updateUiConfig(self);
-                        }
-                        return i.id;
-                    });
+                    // this.traceView.map(function (i) {
+                    //     if (i.validationType == 'D') {
+                    //         i.validationType = 'O';
+                    //         self.updateUiConfig(self);
+                    //     }
+                    //     return i.id;
+                    // });
                     this.receiving = false;
                 }
             }
@@ -675,13 +611,13 @@ class ItemMasterPartNumber extends ItemMasterController {
             },
             "update": () => {
                 if (this.receiving) {
-                    this.extraView.map(function (i) {
-                        if (i.validationType == 'D') {
-                            i.validationType = 'O';
-                            self.updateUiConfig(self);
-                        }
-                        return i.id;
-                    });
+                    // this.extraView.map(function (i) {
+                    //     if (i.validationType == 'D') {
+                    //         i.validationType = 'O';
+                    //         self.updateUiConfig(self);
+                    //     }
+                    //     return i.id;
+                    // });
                     this.receiving = false;
                 }
             }
@@ -969,71 +905,61 @@ class ItemMasterPartNumber extends ItemMasterController {
     }
 
     enableDisableFields() {
-        this.setElementState("partNumber", !this.itemMasterRecord ? "T" : (this.itemMasterRecord.gitemMasterPk > 0 ? "T" : this.uiConfig.lockPartNumber), this.uiConfig.validatePartNumber, "F");
-        this.setElementState("partRevision", this.uiConfig.lockPartRevision, this.uiConfig.validatePartRevision, "F");
-        this.setElementState("partIsOnHold", this.uiConfig.lockPartIsOnHold, this.uiConfig.validatePartIsOnHold, "F");
-        this.setElementState("partBuyer", this.uiConfig.lockPartBuyer, this.uiConfig.validatePartBuyer, "F");
-        this.setElementState("partPlanner", this.uiConfig.lockPartPlanner, this.uiConfig.validatePartPlanner, "F");
-        this.setElementState("partDesc", this.uiConfig.lockPartDesc, this.uiConfig.validatePartDesc, "F");
-        this.setElementState("prodGroup", this.uiConfig.lockProdGroup, this.uiConfig.validateProdGroup, "F");
-        this.setElementState("productSubgroup", this.uiConfig.lockProductSubgroup, this.uiConfig.validateProductSubgroup, "F");
-        this.setElementStateSyncField("drawingNumber", this.uiConfig.lockDrawingNumber, this.uiConfig.validateDrawingNumber, "F");
-        this.setElementState("mslLevel", this.uiConfig.lockMslLevel, this.uiConfig.validateMslLevel, "F");
-        this.setElementState("partCriticalityCode", this.uiConfig.lockPartCriticalityCode, this.uiConfig.validatePartCriticalityCode, "F");
-        this.setElementState("unitOfMeasure", this.uiConfig.lockUnitOfMeasure, this.uiConfig.validateUnitOfMeasure, "F");
-        this.setElementState("commRefNum", this.uiConfig.lockCommRefNum, this.uiConfig.validateCommRefNum, "F");
-        this.setElementState("recevingOpportunityCount", this.uiConfig.lockRecevingOpportunityCount, this.uiConfig.validateRecevingOpportunityCount, "F");
-        this.setElementState("partStdCost", this.uiConfig.lockPartStdCost, this.uiConfig.validatePartStdCost, "F");
-        this.setElementState("modelNumber", this.uiConfig.lockModelNumber, this.uiConfig.validateModelNumber, "F");
-        this.setElementState("classCode", this.uiConfig.lockClassCode, this.uiConfig.validateClassCode, "F");
-        this.setElementStateSyncField("invCode", this.uiConfig.lockInvCode, this.uiConfig.validateInvCode, "F");
-        this.setElementStateSyncField("partGroup", this.uiConfig.lockPartGroup, this.uiConfig.validatePartGroup, "F");
-        this.setElementState("factoryCode", this.uiConfig.lockFactoryCode, this.uiConfig.validateFactoryCode, "F");
-        this.setElementState("routeCodeSn", this.uiConfig.lockRouteCodeSn, this.uiConfig.validateRouteCodeSn, "F");
-        this.setElementState("routeNumber", this.uiConfig.lockRouteNumber, this.uiConfig.validateRouteNumber, "F");
-        this.setElementState("nationalStockNumber", this.uiConfig.lockNationalStockNumber, this.uiConfig.validateNationalStockNumber, "F");
-        this.setElementState("manufacturingPlanRequired", this.uiConfig.lockManufacturingPlanRequired, this.uiConfig.validateManufacturingPlanRequired, "F");
-        this.setElementState("planningApprovalType", this.domain.headerData.manufacturingPlanRequired == 'no' ? "T" : this.uiConfig.lockPlanningApprovalType, this.uiConfig.validatePlanningApprovalType, "F");
-        this.setElementState("limitEditUserToChangeInventoryStatusOnly", this.uiConfig.lockLimitEditUserToChangeInventoryStatusOnly, this.uiConfig.validateLimitEditUserToChangeInventoryStatusOnly, "F");
-        this.setElementState("timeControlledItem", this.uiConfig.lockTimeControlledItem, this.uiConfig.validateTimeControlledItem, "F");
-        this.setElementState("lifeCycleDuration", this.uiConfig.lockLifeCycleDuration, this.uiConfig.validateLifeCycleDuration, "F");
-        this.setElementState("shelfLife", this.uiConfig.lockShelfLife, this.uiConfig.validateShelfLife, "F");
-        this.setElementState("shelfLifeWarningDays", this.uiConfig.lockShelfLifeWarningDays, this.uiConfig.validateShelfLifeWarningDays, "F");
-        this.setElementState("shelfLifeDaysWip", this.uiConfig.lockShelfLifeDaysWip, this.uiConfig.validateShelfLifeDaysWip, "F");
-        this.setElementState("lifeLimitDays", this.uiConfig.lockLifeLimitDays, this.uiConfig.validateLifeLimitDays, "F");
-        this.setElementState("requireManufactureDate", this.uiConfig.lockRequireManufactureDate, this.uiConfig.validateRequireManufactureDate, "F");
-        this.setElementState("warnDaysPastManufacture", this.uiConfig.lockWarnDaysPastManufacture, this.uiConfig.validateWarnDaysPastManufacture, "F");
-        this.setElementState("temperatureControlledItem", this.uiConfig.lockTemperatureControlledItem, this.uiConfig.validateTemperatureControlledItem, "F");
-        this.setElementState("roomLifeMinutes", this.uiConfig.lockRoomLifeMinutes, this.uiConfig.validateRoomLifeMinutes, "F");
-        this.setElementState("roomLifeWarningMinutes", this.uiConfig.lockRoomLifeWarningMinutes, this.uiConfig.validateRoomLifeWarningMinutes, "F");
-        this.setElementState("coolerLifeMinutes", this.uiConfig.lockCoolerLifeMinutes, this.uiConfig.validateCoolerLifeMinutes, "F");
-        this.setElementState("minimumWarmupMinutes", this.uiConfig.lockMinimumWarmupMinutes, this.uiConfig.validateMinimumWarmupMinutes, "F");
-        this.setElementState("requalificationLimit", this.uiConfig.lockRequalificationLimit, this.uiConfig.validateRequalificationLimit, "F");
-        this.setElementState("suppressMatAllocToHost", this.uiConfig.lockSuppressMatAllocToHost, this.uiConfig.validateSuppressMatAllocToHost, "F");
-        this.setElementState("cureType", this.uiConfig.lockCureType, this.uiConfig.validateCureType, "F");
-        this.setElementState("traceBySerialNumber", this.uiConfig.lockTraceBySerialNumber, this.uiConfig.validateTraceBySerialNumber);
-        this.setElementState("traceByHeatCode", this.uiConfig.lockTraceByHeatCode, this.uiConfig.validateTraceByHeatCode);
-        this.setElementState("traceByLotCode", this.uiConfig.lockTraceByLotCode, this.uiConfig.validateTraceByLotCode);
-        this.setElementState("traceByTraceCode", this.uiConfig.lockTraceByTraceCode, this.uiConfig.validateTraceByTraceCode);
-        this.setElementState("traceByDateCode", this.uiConfig.lockTraceByDateCode, this.uiConfig.validateTraceByDateCode);
-        this.setElementState("traceByWorkOrder", this.uiConfig.lockTraceByWorkOrder, this.uiConfig.validateTraceByWorkOrder);
-        this.setElementState("traceByReceiverNumber", this.uiConfig.lockTraceByReceiverNumber, this.uiConfig.validateTraceByReceiverNumber);
-        this.setElementState("traceByUid", this.uiConfig.lockTraceByUid, this.uiConfig.validateTraceByUid);
-        this.setElementState("traceByShelfLife", this.uiConfig.lockTraceByShelfLife, this.uiConfig.validateTraceByShelfLife);
-        this.setElementState("traceByInventoryItemNumber", this.uiConfig.lockTraceByInventoryItemNumber, this.uiConfig.validateTraceByInventoryItemNumber);
-        this.setElementState("itemType", this.uiConfig.lockItemType, this.uiConfig.validateItemType, "F");
-        this.setElementState("appliesToFracas", this.uiConfig.lockAppliesToFracas, this.uiConfig.validateAppliesToFracas, "F");
-        this.setElementState("configurationRequired", this.uiConfig.lockConfigurationRequired, this.uiConfig.validateConfigurationRequired, "F");
-        this.setElementState("lineReplaceableUnit", this.uiConfig.lockLineReplaceableUnit, this.uiConfig.validateLineReplaceableUnit, "F");
-        this.setElementState("hazmatControlled", this.uiConfig.lockHazmatControlled, this.uiConfig.validateHazmatControlled, "F");
-        this.setElementState("msdsNumber", this.uiConfig.lockMsdsNumber, this.uiConfig.validateMsdsNumber, "F");
-        this.setElementState("cotsItem", this.uiConfig.lockCotsItem, this.uiConfig.validateCotsItem, "F");
-        this.setElementState("customerReportable", this.uiConfig.lockCustomerReportable, this.uiConfig.validateCustomerReportable, "F");
-        this.setElementState("softwareRequired", this.uiConfig.lockSoftwareRequired, this.uiConfig.validateSoftwareRequired, "F");
-        this.setElementState("softwareType", this.uiConfig.lockSoftwareType, this.uiConfig.validateSoftwareType, "F");
+        this.setElementState("partNumber", !this.itemMasterRecord ? "T" : (this.itemMasterRecord.gitemMasterPk > 0 ? "T" : this.uiConfig.lockPartNumber), "O", "F");
+        this.setElementState("partRevision", this.uiConfig.lockPartRevision, "O", "F");
+        this.setElementState("partIsOnHold", this.uiConfig.lockPartIsOnHold, "O", "F");
+        this.setElementState("partBuyer", this.uiConfig.lockPartBuyer, "O", "F");
+        this.setElementState("partPlanner", this.uiConfig.lockPartPlanner, "O", "F");
+        this.setElementState("partDesc", this.uiConfig.lockPartDesc, "O", "F");
+        this.setElementState("prodGroup", this.uiConfig.lockProdGroup, "O", "F");
+        this.setElementState("productSubgroup", this.uiConfig.lockProductSubgroup, "O", "F");
+        this.setElementStateSyncField("drawingNumber", this.uiConfig.lockDrawingNumber, "O", "F");
+        this.setElementState("mslLevel", this.uiConfig.lockMslLevel, "O", "F");
+        this.setElementState("partCriticalityCode", this.uiConfig.lockPartCriticalityCode, "O", "F");
+        this.setElementState("unitOfMeasure", this.uiConfig.lockUnitOfMeasure, "O", "F");
+        this.setElementState("commRefNum", this.uiConfig.lockCommRefNum, "O", "F");
+        this.setElementState("recevingOpportunityCount", this.uiConfig.lockRecevingOpportunityCount, "O", "F");
+        this.setElementState("partStdCost", this.uiConfig.lockPartStdCost, "O", "F");
+        this.setElementState("modelNumber", this.uiConfig.lockModelNumber, "O", "F");
+        this.setElementState("classCode", this.uiConfig.lockClassCode, "O", "F");
+        this.setElementStateSyncField("invCode", this.uiConfig.lockInvCode, "O", "F");
+        this.setElementStateSyncField("partGroup", this.uiConfig.lockPartGroup, "O", "F");
+        this.setElementState("factoryCode", this.uiConfig.lockFactoryCode, "O", "F");
+        this.setElementState("routeCodeSn", this.uiConfig.lockRouteCodeSn, "O", "F");
+        this.setElementState("routeNumber", this.uiConfig.lockRouteNumber, "O", "F");
+        this.setElementState("nationalStockNumber", this.uiConfig.lockNationalStockNumber, "O", "F");
+        this.setElementState("manufacturingPlanRequired", this.uiConfig.lockManufacturingPlanRequired, "O", "F");
+        this.setElementState("planningApprovalType", this.domain.headerData.manufacturingPlanRequired == 'no' ? "T" : this.uiConfig.lockPlanningApprovalType, "O", "F");
+        this.setElementState("limitEditUserToChangeInventoryStatusOnly", this.uiConfig.lockLimitEditUserToChangeInventoryStatusOnly, "O", "F");
+        this.setElementState("timeControlledItem", this.uiConfig.lockTimeControlledItem, "O", "F");
+        this.setElementState("lifeCycleDuration", this.uiConfig.lockLifeCycleDuration, "O", "F");
+        this.setElementState("shelfLife", this.uiConfig.lockShelfLife, "O", "F");
+        this.setElementState("shelfLifeWarningDays", this.uiConfig.lockShelfLifeWarningDays, "O", "F");
+        this.setElementState("shelfLifeDaysWip", this.uiConfig.lockShelfLifeDaysWip, "O", "F");
+        this.setElementState("lifeLimitDays", this.uiConfig.lockLifeLimitDays, "O", "F");
+        this.setElementState("requireManufactureDate", this.uiConfig.lockRequireManufactureDate, "O", "F");
+        this.setElementState("warnDaysPastManufacture", this.uiConfig.lockWarnDaysPastManufacture, "O", "F");
+        this.setElementState("temperatureControlledItem", this.uiConfig.lockTemperatureControlledItem, "O", "F");
+        this.setElementState("roomLifeMinutes", this.uiConfig.lockRoomLifeMinutes, "O", "F");
+        this.setElementState("roomLifeWarningMinutes", this.uiConfig.lockRoomLifeWarningMinutes, "O", "F");
+        this.setElementState("coolerLifeMinutes", this.uiConfig.lockCoolerLifeMinutes, "O", "F");
+        this.setElementState("minimumWarmupMinutes", this.uiConfig.lockMinimumWarmupMinutes, "O", "F");
+        this.setElementState("requalificationLimit", this.uiConfig.lockRequalificationLimit, "O", "F");
+        this.setElementState("suppressMatAllocToHost", this.uiConfig.lockSuppressMatAllocToHost, "O", "F");
+        this.setElementState("cureType", this.uiConfig.lockCureType, "O", "F");
+        this.setElementState("traceBySerialNumber", this.uiConfig.lockTraceBySerialNumber, "O", this.uiConfig.lockTraceByHeatCode, "O", this.uiConfig.lockTraceByLotCode, "O", this.uiConfig.lockTraceByTraceCode, "O", this.uiConfig.lockTraceByDateCode, "O", this.uiConfig.lockTraceByWorkOrder, "O", this.uiConfig.lockTraceByReceiverNumber, "O", this.uiConfig.lockTraceByUid, "O", this.uiConfig.lockTraceByShelfLife, "O", this.uiConfig.lockTraceByInventoryItemNumber, "O", this.uiConfig.lockItemType, "O", "F");
+        this.setElementState("appliesToFracas", this.uiConfig.lockAppliesToFracas, "O", "F");
+        this.setElementState("configurationRequired", this.uiConfig.lockConfigurationRequired, "O", "F");
+        this.setElementState("lineReplaceableUnit", this.uiConfig.lockLineReplaceableUnit, "O", "F");
+        this.setElementState("hazmatControlled", this.uiConfig.lockHazmatControlled, "O", "F");
+        this.setElementState("msdsNumber", this.uiConfig.lockMsdsNumber, "O", "F");
+        this.setElementState("cotsItem", this.uiConfig.lockCotsItem, "O", "F");
+        this.setElementState("customerReportable", this.uiConfig.lockCustomerReportable, "O", "F");
+        this.setElementState("softwareRequired", this.uiConfig.lockSoftwareRequired, "O", "F");
+        this.setElementState("softwareType", this.uiConfig.lockSoftwareType, "O", "F");
 
-        this.setElementState("durationOnlyLabel", "F", this.uiConfig.validateDurationOnlyLabel, "F");
-        this.setElementState("traceByLabel", "F", this.uiConfig.validateTraceByLabel, "F");
+        this.setElementState("durationOnlyLabel", "F", "O", "F");
+        this.setElementState("traceByLabel", "F", "O", "F");
     }
 
     /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
@@ -1048,132 +974,67 @@ class ItemMasterPartNumber extends ItemMasterController {
         // self.updateCustomElementValidations(self);
 
         self.uiConfig.lockPartNumber = self.lookUpUIElementById.partNumber.isLocked ? "T" : "F";
-        self.uiConfig.validatePartNumber = self.lookUpUIElementById.partNumber.validationType;
         self.uiConfig.lockPartRevision = self.lookUpUIElementById.partRevision.isLocked ? "T" : "F";
-        self.uiConfig.validatePartRevision = self.lookUpUIElementById.partRevision.validationType;
         self.uiConfig.lockPartIsOnHold = self.lookUpUIElementById.partIsOnHold.isLocked ? "T" : "F";
-        self.uiConfig.validatePartIsOnHold = self.lookUpUIElementById.partIsOnHold.validationType;
         self.uiConfig.lockPartBuyer = self.lookUpUIElementById.partBuyer.isLocked ? "T" : "F";
-        self.uiConfig.validatePartBuyer = self.lookUpUIElementById.partBuyer.validationType;
         self.uiConfig.lockPartPlanner = self.lookUpUIElementById.partPlanner.isLocked ? "T" : "F";
-        self.uiConfig.validatePartPlanner = self.lookUpUIElementById.partPlanner.validationType;
         self.uiConfig.lockPartDesc = self.lookUpUIElementById.partDesc.isLocked ? "T" : "F";
-        self.uiConfig.validatePartDesc = self.lookUpUIElementById.partDesc.validationType;
         self.uiConfig.lockProdGroup = self.lookUpUIElementById.prodGroup.isLocked ? "T" : "F";
-        self.uiConfig.validateProdGroup = self.lookUpUIElementById.prodGroup.validationType;
         self.uiConfig.lockProductSubgroup = self.lookUpUIElementById.productSubgroup.isLocked ? "T" : "F";
-        self.uiConfig.validateProductSubgroup = self.lookUpUIElementById.productSubgroup.validationType;
         self.uiConfig.lockDrawingNumber = self.lookUpUIElementById.drawingNumber.isLocked ? "T" : "F";
-        self.uiConfig.validateDrawingNumber = self.lookUpUIElementById.drawingNumber.validationType;
         self.uiConfig.lockMslLevel = self.lookUpUIElementById.mslLevel.isLocked ? "T" : "F";
-        self.uiConfig.validateMslLevel = self.lookUpUIElementById.mslLevel.validationType;
         self.uiConfig.lockPartCriticalityCode = self.lookUpUIElementById.partCriticalityCode.isLocked ? "T" : "F";
-        self.uiConfig.validatePartCriticalityCode = self.lookUpUIElementById.partCriticalityCode.validationType;
         self.uiConfig.lockUnitOfMeasure = self.lookUpUIElementById.unitOfMeasure.isLocked ? "T" : "F";
-        self.uiConfig.validateUnitOfMeasure = self.lookUpUIElementById.unitOfMeasure.validationType;
         self.uiConfig.lockCommRefNum = self.lookUpUIElementById.commRefNum.isLocked ? "T" : "F";
-        self.uiConfig.validateCommRefNum = self.lookUpUIElementById.commRefNum.validationType;
         self.uiConfig.lockRecevingOpportunityCount = self.lookUpUIElementById.recevingOpportunityCount.isLocked ? "T" : "F";
-        self.uiConfig.validateRecevingOpportunityCount = self.lookUpUIElementById.recevingOpportunityCount.validationType;
         self.uiConfig.lockPartStdCost = self.lookUpUIElementById.partStdCost.isLocked ? "T" : "F";
-        self.uiConfig.validatePartStdCost = self.lookUpUIElementById.partStdCost.validationType;
         self.uiConfig.lockModelNumber = self.lookUpUIElementById.modelNumber.isLocked ? "T" : "F";
-        self.uiConfig.validateModelNumber = self.lookUpUIElementById.modelNumber.validationType;
         self.uiConfig.lockClassCode = self.lookUpUIElementById.classCode.isLocked ? "T" : "F";
-        self.uiConfig.validateClassCode = self.lookUpUIElementById.classCode.validationType;
         self.uiConfig.lockInvCode = self.lookUpUIElementById.invCode.isLocked ? "T" : "F";
-        self.uiConfig.validateInvCode = self.lookUpUIElementById.invCode.validationType;
         self.uiConfig.lockPartGroup = self.lookUpUIElementById.partGroup.isLocked ? "T" : "F";
-        self.uiConfig.validatePartGroup = self.lookUpUIElementById.partGroup.validationType;
         self.uiConfig.lockFactoryCode = self.lookUpUIElementById.factoryCode.isLocked ? "T" : "F";
-        self.uiConfig.validateFactoryCode = self.lookUpUIElementById.factoryCode.validationType;
         self.uiConfig.lockRouteCodeSn = self.lookUpUIElementById.routeCodeSn.isLocked ? "T" : "F";
-        self.uiConfig.validateRouteCodeSn = self.lookUpUIElementById.routeCodeSn.validationType;
         self.uiConfig.lockRouteNumber = self.lookUpUIElementById.routeNumber.isLocked ? "T" : "F";
-        self.uiConfig.validateRouteNumber = self.lookUpUIElementById.routeNumber.validationType;
         self.uiConfig.lockNationalStockNumber = self.lookUpUIElementById.nationalStockNumber.isLocked ? "T" : "F";
-        self.uiConfig.validateNationalStockNumber = self.lookUpUIElementById.nationalStockNumber.validationType;
         self.uiConfig.lockManufacturingPlanRequired = self.lookUpUIElementById.manufacturingPlanRequired.isLocked ? "T" : "F";
-        self.uiConfig.validateManufacturingPlanRequired = self.lookUpUIElementById.manufacturingPlanRequired.validationType;
         self.uiConfig.lockPlanningApprovalType = self.lookUpUIElementById.planningApprovalType.isLocked ? "T" : "F";
-        self.uiConfig.validatePlanningApprovalType = self.lookUpUIElementById.planningApprovalType.validationType;
         self.uiConfig.lockLimitEditUserToChangeInventoryStatusOnly = self.lookUpUIElementById.limitEditUserToChangeInventoryStatusOnly.isLocked ? "T" : "F";
-        self.uiConfig.validateLimitEditUserToChangeInventoryStatusOnly = self.lookUpUIElementById.limitEditUserToChangeInventoryStatusOnly.validationType;
         self.uiConfig.lockTimeControlledItem = self.lookUpUIElementById.timeControlledItem.isLocked ? "T" : "F";
-        self.uiConfig.validateTimeControlledItem = self.lookUpUIElementById.timeControlledItem.validationType;
         self.uiConfig.lockLifeCycleDuration = self.lookUpUIElementById.lifeCycleDuration.isLocked ? "T" : "F";
-        self.uiConfig.validateLifeCycleDuration = self.lookUpUIElementById.lifeCycleDuration.validationType;
         self.uiConfig.lockShelfLife = self.lookUpUIElementById.shelfLife.isLocked ? "T" : "F";
-        self.uiConfig.validateShelfLife = self.lookUpUIElementById.shelfLife.validationType;
         self.uiConfig.lockShelfLifeWarningDays = self.lookUpUIElementById.shelfLifeWarningDays.isLocked ? "T" : "F";
-        self.uiConfig.validateShelfLifeWarningDays = self.lookUpUIElementById.shelfLifeWarningDays.validationType;
         self.uiConfig.lockShelfLifeDaysWip = self.lookUpUIElementById.shelfLifeDaysWip.isLocked ? "T" : "F";
-        self.uiConfig.validateShelfLifeDaysWip = self.lookUpUIElementById.shelfLifeDaysWip.validationType;
         self.uiConfig.lockLifeLimitDays = self.lookUpUIElementById.lifeLimitDays.isLocked ? "T" : "F";
-        self.uiConfig.validateLifeLimitDays = self.lookUpUIElementById.lifeLimitDays.validationType;
         self.uiConfig.lockRequireManufactureDate = self.lookUpUIElementById.requireManufactureDate.isLocked ? "T" : "F";
-        self.uiConfig.validateRequireManufactureDate = self.lookUpUIElementById.requireManufactureDate.validationType;
         self.uiConfig.lockWarnDaysPastManufacture = self.lookUpUIElementById.warnDaysPastManufacture.isLocked ? "T" : "F";
-        self.uiConfig.validateWarnDaysPastManufacture = self.lookUpUIElementById.warnDaysPastManufacture.validationType;
         self.uiConfig.lockTemperatureControlledItem = self.lookUpUIElementById.temperatureControlledItem.isLocked ? "T" : "F";
-        self.uiConfig.validateTemperatureControlledItem = self.lookUpUIElementById.temperatureControlledItem.validationType;
         self.uiConfig.lockRoomLifeMinutes = self.lookUpUIElementById.roomLifeMinutes.isLocked ? "T" : "F";
-        self.uiConfig.validateRoomLifeMinutes = self.lookUpUIElementById.roomLifeMinutes.validationType;
         self.uiConfig.lockRoomLifeWarningMinutes = self.lookUpUIElementById.roomLifeWarningMinutes.isLocked ? "T" : "F";
-        self.uiConfig.validateRoomLifeWarningMinutes = self.lookUpUIElementById.roomLifeWarningMinutes.validationType;
         self.uiConfig.lockCoolerLifeMinutes = self.lookUpUIElementById.coolerLifeMinutes.isLocked ? "T" : "F";
-        self.uiConfig.validateCoolerLifeMinutes = self.lookUpUIElementById.coolerLifeMinutes.validationType;
         self.uiConfig.lockMinimumWarmupMinutes = self.lookUpUIElementById.minimumWarmupMinutes.isLocked ? "T" : "F";
-        self.uiConfig.validateMinimumWarmupMinutes = self.lookUpUIElementById.minimumWarmupMinutes.validationType;
         self.uiConfig.lockRequalificationLimit = self.lookUpUIElementById.requalificationLimit.isLocked ? "T" : "F";
-        self.uiConfig.validateRequalificationLimit = self.lookUpUIElementById.requalificationLimit.validationType;
         self.uiConfig.lockSuppressMatAllocToHost = self.lookUpUIElementById.suppressMatAllocToHost.isLocked ? "T" : "F";
-        self.uiConfig.validateSuppressMatAllocToHost = self.lookUpUIElementById.suppressMatAllocToHost.validationType;
         self.uiConfig.lockCureType = self.lookUpUIElementById.cureType.isLocked ? "T" : "F";
-        self.uiConfig.validateCureType = self.lookUpUIElementById.cureType.validationType;
         self.uiConfig.lockTraceBySerialNumber = self.lookUpUIElementById.traceBySerialNumber.isLocked ? "T" : "F";
-        self.uiConfig.validateTraceBySerialNumber = self.lookUpUIElementById.traceBySerialNumber.validationType;
         self.uiConfig.lockTraceByHeatCode = self.lookUpUIElementById.traceByHeatCode.isLocked ? "T" : "F";
-        self.uiConfig.validateTraceByHeatCode = self.lookUpUIElementById.traceByHeatCode.validationType;
         self.uiConfig.lockTraceByLotCode = self.lookUpUIElementById.traceByLotCode.isLocked ? "T" : "F";
-        self.uiConfig.validateTraceByLotCode = self.lookUpUIElementById.traceByLotCode.validationType;
         self.uiConfig.lockTraceByTraceCode = self.lookUpUIElementById.traceByTraceCode.isLocked ? "T" : "F";
-        self.uiConfig.validateTraceByTraceCode = self.lookUpUIElementById.traceByTraceCode.validationType;
         self.uiConfig.lockTraceByDateCode = self.lookUpUIElementById.traceByDateCode.isLocked ? "T" : "F";
-        self.uiConfig.validateTraceByDateCode = self.lookUpUIElementById.traceByDateCode.validationType;
         self.uiConfig.lockTraceByWorkOrder = self.lookUpUIElementById.traceByWorkOrder.isLocked ? "T" : "F";
-        self.uiConfig.validateTraceByWorkOrder = self.lookUpUIElementById.traceByWorkOrder.validationType;
         self.uiConfig.lockTraceByReceiverNumber = self.lookUpUIElementById.traceByReceiverNumber.isLocked ? "T" : "F";
-        self.uiConfig.validateTraceByReceiverNumber = self.lookUpUIElementById.traceByReceiverNumber.validationType;
         self.uiConfig.lockTraceByUid = self.lookUpUIElementById.traceByUid.isLocked ? "T" : "F";
-        self.uiConfig.validateTraceByUid = self.lookUpUIElementById.traceByUid.validationType;
         self.uiConfig.lockTraceByShelfLife = self.lookUpUIElementById.traceByShelfLife.isLocked ? "T" : "F";
-        self.uiConfig.validateTraceByShelfLife = self.lookUpUIElementById.traceByShelfLife.validationType;
         self.uiConfig.lockTraceByInventoryItemNumber = self.lookUpUIElementById.traceByInventoryItemNumber.isLocked ? "T" : "F";
-        self.uiConfig.validateTraceByInventoryItemNumber = self.lookUpUIElementById.traceByInventoryItemNumber.validationType;
         self.uiConfig.lockItemType = self.lookUpUIElementById.itemType.isLocked ? "T" : "F";
-        self.uiConfig.validateItemType = self.lookUpUIElementById.itemType.validationType;
         self.uiConfig.lockAppliesToFracas = self.lookUpUIElementById.appliesToFracas.isLocked ? "T" : "F";
-        self.uiConfig.validateAppliesToFracas = self.lookUpUIElementById.appliesToFracas.validationType;
         self.uiConfig.lockConfigurationRequired = self.lookUpUIElementById.configurationRequired.isLocked ? "T" : "F";
-        self.uiConfig.validateConfigurationRequired = self.lookUpUIElementById.configurationRequired.validationType;
         self.uiConfig.lockLineReplaceableUnit = self.lookUpUIElementById.lineReplaceableUnit.isLocked ? "T" : "F";
-        self.uiConfig.validateLineReplaceableUnit = self.lookUpUIElementById.lineReplaceableUnit.validationType;
         self.uiConfig.lockHazmatControlled = self.lookUpUIElementById.hazmatControlled.isLocked ? "T" : "F";
-        self.uiConfig.validateHazmatControlled = self.lookUpUIElementById.hazmatControlled.validationType;
         self.uiConfig.lockMsdsNumber = self.lookUpUIElementById.msdsNumber.isLocked ? "T" : "F";
-        self.uiConfig.validateMsdsNumber = self.lookUpUIElementById.msdsNumber.validationType;
         self.uiConfig.lockCotsItem = self.lookUpUIElementById.cotsItem.isLocked ? "T" : "F";
-        self.uiConfig.validateCotsItem = self.lookUpUIElementById.cotsItem.validationType;
         self.uiConfig.lockCustomerReportable = self.lookUpUIElementById.customerReportable.isLocked ? "T" : "F";
-        self.uiConfig.validateCustomerReportable = self.lookUpUIElementById.customerReportable.validationType;
         self.uiConfig.lockSoftwareRequired = self.lookUpUIElementById.softwareRequired.isLocked ? "T" : "F";
-        self.uiConfig.validateSoftwareRequired = self.lookUpUIElementById.softwareRequired.validationType;
         self.uiConfig.lockSoftwareType = self.lookUpUIElementById.softwareType.isLocked ? "T" : "F";
-        self.uiConfig.validateSoftwareType = self.lookUpUIElementById.softwareType.validationType;
-
-        self.uiConfig.validateDurationOnlyLabel = self.lookUpUIElementById.durationOnlyLabel.validationType;
-        self.uiConfig.validateTraceByLabel = self.lookUpUIElementById.traceByLabel.validationType;
 
         self.scope.$emit('ITEM_MASTER_UI_CONFIG_EDITED');
         // self.itemmasterdomain.saveDataDisable = false;
@@ -1664,6 +1525,22 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
+        {
+            "id":                      "suppressMatAllocToHost",
+            "elementType":             "checkbox",
+            "displayLabelID":          "SUPPRESS_MATERIAL_ALLOCATION_TO_HOST",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "itemMasterRecord",
+            "bindValue":               "suppressMatAllocToHost",
+            "ngChangeEventName":       "dataChanged",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false
+        },
         ];
         this.durationView = [ {
             "id":                      "durationOnlyLabel",
@@ -1760,6 +1637,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             "ngChangeEventName":       "dataChanged",
             "numMinValue":             -9999999999,
             "numMaxValue":             9999999999,
+            "helpName":                "Shelf_Life_Days",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1778,6 +1656,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             "ngChangeEventName":       "dataChanged",
             "numMinValue":             -9999999999,
             "numMaxValue":             9999999999,
+            "helpName":                "Shelf_Life_Days",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1945,22 +1824,6 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isValidationIconVisible": false
         },
         {
-            "id":                      "suppressMatAllocToHost",
-            "elementType":             "checkbox",
-            "displayLabelID":          "SUPPRESS_MATERIAL_ALLOCATION_TO_HOST",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSourceName":          "itemMasterRecord",
-            "bindValue":               "suppressMatAllocToHost",
-            "ngChangeEventName":       "dataChanged",
-            "isLockIconVisible":       true,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
-        },
-        {
             "id":                      "cureType",
             "elementType":             "radiogroup",
             "displayLabelID":          "CURE_TYPE",
@@ -1979,6 +1842,19 @@ class ItemMasterPartNumber extends ItemMasterController {
         },
         ];
         this.revisionView = [ {
+            "id":                      "revisionLabel",
+            "elementType":             "label",
+            "displayLabelID":          "REVISION",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              true,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false
+        },
+        {
             "id":                      "whoModified",
             "elementType":             "input",
             "displayLabelID":          "REVISED_BY",
@@ -1997,7 +1873,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         },
         {
             "id":                      "dateModified",
-            "elementType":             "input",
+            "elementType":             "date",
             "displayLabelID":          "DATE_REVISED",
             "isVisible":               true,
             "drawRedBorder":           false,
@@ -2048,7 +1924,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             "displayLabelID":          "SERIAL_NUMBER",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              false,
             "dataSourceName":          "itemMasterRecord",
             "bindValue":               "traceBySerialNumber",
             "ngChangeEventName":       "dataChanged",
@@ -2065,7 +1941,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             "displayLabelID":          "HEAT_CODE",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              false,
             "dataSourceName":          "itemMasterRecord",
             "bindValue":               "traceByHeatCode",
             "ngChangeEventName":       "dataChanged",
@@ -2082,7 +1958,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             "displayLabelID":          "LOT_CODE",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              false,
             "dataSourceName":          "itemMasterRecord",
             "bindValue":               "traceByLotCode",
             "ngChangeEventName":       "dataChanged",
@@ -2099,7 +1975,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             "displayLabelID":          "TRACE_CODE",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              false,
             "dataSourceName":          "itemMasterRecord",
             "bindValue":               "traceByTraceCode",
             "ngChangeEventName":       "dataChanged",
@@ -2116,7 +1992,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             "displayLabelID":          "DATE_CODE",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              false,
             "dataSourceName":          "itemMasterRecord",
             "bindValue":               "traceByDateCode",
             "ngChangeEventName":       "dataChanged",
@@ -2133,7 +2009,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             "displayLabelID":          "WORK_ORDER",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              false,
             "dataSourceName":          "itemMasterRecord",
             "bindValue":               "traceByWorkOrder",
             "ngChangeEventName":       "dataChanged",
@@ -2150,7 +2026,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             "displayLabelID":          "RECEIVER_NUMBER",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              false,
             "dataSourceName":          "itemMasterRecord",
             "bindValue":               "traceByReceiverNumber",
             "ngChangeEventName":       "dataChanged",
@@ -2167,7 +2043,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             "displayLabelID":          "UID",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              false,
             "dataSourceName":          "itemMasterRecord",
             "bindValue":               "traceByUid",
             "ngChangeEventName":       "dataChanged",
@@ -2184,7 +2060,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             "displayLabelID":          "SHELF_LIFE",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              false,
             "dataSourceName":          "itemMasterRecord",
             "bindValue":               "traceByShelfLife",
             "ngChangeEventName":       "dataChanged",
@@ -2201,7 +2077,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             "displayLabelID":          "INVENTORY_ITEM_NUMBER",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              false,
             "dataSourceName":          "itemMasterRecord",
             "bindValue":               "traceByInventoryItemNumber",
             "ngChangeEventName":       "dataChanged",

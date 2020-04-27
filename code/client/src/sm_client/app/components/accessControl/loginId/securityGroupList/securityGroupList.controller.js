@@ -1,4 +1,4 @@
-// LINT_TAG 92746D8524C35F2260B028A44118413D741C1951DB0A7381F577A6A9975F6267
+// LINT_TAG 63203CACF35CC118BCCE0DD3820F7B00498407740F5CC23E85D967F362EC487A
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -78,23 +78,12 @@ class securityGroupListController extends LoginIdController {
         this.domain.securityGroupGridData = lodash.cloneDeep(this.unChangedSecurityGroupList);
     }
 
-    primarySecurityGroupChanged () {
-        if (!this.isLoading) {
-            this.domain.loginIdDataModified = true;
-            this.domain.isEditMode = true;
-        }
-    }
-
     loadData() {
-        this.isLoading = true;
         let params = {
             "loginId": this.domain.currentSelectedLoginIdRecord.loginid
         };
         if (this.domain.isCreatingNew) {
             this.domain.securityGroupGridData = this.domain.securityGroupGridData || [];
-            this.timeout(() => {
-                this.isLoading = false;
-            }, 250);
         } else {
             this.securityGroupListService.getSecurityGroupListData(params).then(data => {
                 if (data.securityGroupList) {
@@ -115,9 +104,6 @@ class securityGroupListController extends LoginIdController {
                 } else {
                     this.domain.securityGroupGridData = [];
                 }
-                this.timeout(() => {
-                    this.isLoading = false;
-                }, 250);
             });
         }
 
@@ -138,7 +124,8 @@ class securityGroupListController extends LoginIdController {
         }
 
         for (let group of processedSecurityGroups) {
-            if (group.acIdSecgrpRelPk && (group.allowMaintainPublicGrids != unchangedSecGroupById[group.acIdSecgrpRelPk].allowMaintainPublicGrids)) {
+            if (group.acIdSecgrpRelPk && ((group.allowMaintainPublicGrids != unchangedSecGroupById[group.acIdSecgrpRelPk].allowMaintainPublicGrids)
+                                          || (group.primarySecGroup != unchangedSecGroupById[group.acIdSecgrpRelPk].primarySecGroup))) {
                 group.allowMaintainPublicGrids = group.allowMaintainPublicGrids ? 'T' : 'F';
                 group.dateModified = new Date(group.dateModified);
                 params.updatedSecurityGroups.push(group);
@@ -239,7 +226,7 @@ class securityGroupListController extends LoginIdController {
             superCustomizeColumns(columns);
             columns.forEach(function (column) {
                 column.allowEditing = false;
-                if (column.dataField === 'allowMaintainPublicGrids') {
+                if (column.dataField === 'allowMaintainPublicGrids' || column.dataField == 'primarySecGroup') {
                     column.allowEditing = true;
                 }
             });
@@ -252,8 +239,27 @@ class securityGroupListController extends LoginIdController {
 
         gridConfig.onEditingStart = (row) => {};
 
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+            e.editorOptions.onValueChanged = function (args) {
+                if (e.dataField == "primarySecGroup") {
+                    $log.info('onValueChanged', args);
+                    if (e.row.data.primarySecGroup != 'T') {
+                        for (let row of self.domain.securityGroupGridData) {
+                            row.primarySecGroup = 'F';
+                        }
+                        e.row.data.primarySecGroup = args.value ? 'T' : 'F';
+                        self.domain.isEditMode = true;
+                    }
+                } else if (e.dataField == 'allowMaintainPublicGrids') {
+                    e.row.data.allowMaintainPublicGrids = args.value;
+                    self.domain.isEditMode = true;
+                }
+            };
+        };
+
         gridConfig.onRowUpdated = (row) => {
-            this.domain.isEditMode = true;
+            self.domain.isEditMode = true;
         };
 
         return gridConfig;
@@ -305,10 +311,6 @@ class securityGroupListController extends LoginIdController {
             group.dateModified = new Date(group.dateModified);
             group.allowMaintainPublicGrids = group.allowMaintainPublicGrids ? 'T' : 'F';
             this.deletedSecurityGroups.push(group);
-            if (this.domain.currentSelectedLoginIdDetail.primarySecGroup == group.securityGroup) {
-                this.domain.currentSelectedLoginIdDetail.primarySecGroup = this.domain.securityGroupGridData.length > 0 ? this.domain.securityGroupGridData[0].securityGroup : null;
-                this.domain.loginIdDataChanged = true;
-            }
         }
         this.currentRecordIndex = 0;
         this.domain.isEditMode = true;

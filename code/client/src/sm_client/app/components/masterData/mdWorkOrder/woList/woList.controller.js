@@ -1,4 +1,4 @@
-// LINT_TAG 762C374BADEF1A119DD054F70BAA06D7A3FF31BE9E052057BA5DA4CF378A3E5A
+// LINT_TAG 9CBC9983E020EE08A5175689F0F082B26A6C86C3CA020EB97B0A2024D1BC529
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -76,7 +76,7 @@ class WOListController extends MasterDataController {
 
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.woListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.woListService.getListGridColumns( this.vari[0], self.domain.isBUOracleERPIntegrated );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -148,7 +148,6 @@ class WOListController extends MasterDataController {
                         } );
                 }
             }
-            self.setVisibility(self.woListGridContainer, 'routeReleased', !self.domain.isBUOracleERPIntegrated);
         };
         gridConfig.onSelectionChanged = ( e ) => {
 
