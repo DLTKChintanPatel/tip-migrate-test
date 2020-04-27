@@ -1,4 +1,4 @@
-// LINT_TAG 731FA0F738249084F87336D6007D4EA27E42C1CDF010090162BD6CFAA8E369CA
+// LINT_TAG E41C10362E281934A55AD9873ABD374BE06A68DF6FD98A00346C8EAC8E245F14
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -139,6 +139,9 @@ class ItemMasterPartNumber extends ItemMasterController {
             this.itemmasterdomain.accessType = 'E';
         }
 
+        let displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("ItemMasterPartNumberParentId", displayAdminPane);
+
         this.itemmasterdomain.createNewDisable = false;
         this.itemmasterdomain.deleteDisable = false;
 
@@ -178,13 +181,15 @@ class ItemMasterPartNumber extends ItemMasterController {
         let durationView = this.getViewWithoutDataSources(this.durationView);
         let traceView = this.getViewWithoutDataSources(this.traceView);
         let extraView = this.getViewWithoutDataSources(this.extraView);
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
         let uiLayout = {
-            "generalView":  generalView,
-            "revisionView": revisionView,
-            "durationView": durationView,
-            "traceView":    traceView,
-            "extraView":    extraView,
+            "generalView":     generalView,
+            "revisionView":    revisionView,
+            "durationView":    durationView,
+            "traceView":       traceView,
+            "extraView":       extraView,
+            "adminDrawerView": adminDrawerView,
         };
         let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
@@ -496,14 +501,14 @@ class ItemMasterPartNumber extends ItemMasterController {
                 self.updateUiConfig(self);
             },
             "update": () => {
-                if (receiving) {
-                    view.map(function (i) {
+                if (this.receiving) {
+                    this.adminDrawerView.map(function (i) {
                         if (i.isLocked) {
                             i.isLocked = false;
                             self.updateUiConfig(self);
                         }
                     });
-                    receiving = false;
+                    this.receiving = false;
                 }
             }
         };
