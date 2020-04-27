@@ -1,4 +1,4 @@
-// LINT_TAG 9DAE1A2A8319E960D2C03C07A700DC645FA0F03ACFF03BC196A7DC72ECEE16F9
+// LINT_TAG 4D318AFEE0F232517E3D32A109A17F04D27A21533F6F82AD338D877D0C7B8DB6
 /**
  * Base controller class
  */
@@ -747,8 +747,8 @@ class ComponentController {
                     element.ngFocusEvent = (id) => {
                         this[element.ngfocusEventName](id);
                     };
-		}
-		if (element.helpName) {
+                }
+                if (element.helpName) {
                     element.labelMouseEnterEvent = (id) => {
                         this.openHelpInfo(element.helpName, this);
                     };
@@ -2038,6 +2038,16 @@ class ComponentController {
     setVisibility(gridContainer, dataField, shouldDisplay) {
         let dataGrid = getGridInstance( gridContainer );
         dataGrid.columnOption(dataField, 'visible', shouldDisplay);
+    }
+
+    performActionFromBarcode(id, isClickable) {
+        setTimeout(() => {
+            if (isClickable) {
+                angular.element('#' + id).trigger('click');
+            } else {
+                angular.element('#' + id).focus();
+            }
+        }, 50);
     }
 }
 
