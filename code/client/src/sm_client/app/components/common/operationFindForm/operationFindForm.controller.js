@@ -342,7 +342,13 @@ class OperationFindFormController extends ComponentController {
 
     clearFields () {
         $log.info( "clearFields" );
-        this.findForm = {};
+        if (lookupParams.appliesTo.indexOf("APPLIES_TO_NC") != -1) {
+            this.findForm = {};
+            this.findForm.appliesToNc = true;
+        } else {
+            this.findForm = {};
+        }
+
         this.operationRowData = {};
     }
 
