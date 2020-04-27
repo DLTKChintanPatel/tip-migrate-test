@@ -1,4 +1,4 @@
-// LINT_TAG 53B8D84C835E56A077690FFFD0E053F7A7BC3F0D35920F567E5140C6D1AE65CF
+// LINT_TAG FA21AA12673BC5362AE2EB8BB05D0D1726DA15D0986D48848EB777C7AC7CA613
 'use strict';
 
 class securityGroupListService {
@@ -7,92 +7,111 @@ class securityGroupListService {
     }
 
     getListGridColumns(lang) {
-        let columns = [{
-                alignment: 'center',
-                dataField: 'securityGroup',
-                caption: lang.SECURITY_GROUP
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'securityGroup',
+            "caption":   lang.SECURITY_GROUP
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'securityDesc',
+            "caption":   lang.DESCRIPTION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'allowMaintainPublicGrids',
+            "caption":   lang.MANAGE_PUBLIC_GRID_SETTINGS
+        },
+        {
+            "alignment":          'center',
+            "dataField":          'primarySecGroup',
+            "caption":            lang.PRIMARY_SECURITY_GROUP,
+            "calculateCellValue": (data) => {
+                let cellValue = (data.primarySecGroup == 'T') ? true : false;
+                return cellValue;
             },
-            {
-                alignment: 'center',
-                dataField: 'securityDesc',
-                caption: lang.DESCRIPTION
-            },
-            {
-                alignment: 'center',
-                dataField: 'allowMaintainPublicGrids',
-                caption: lang.MANAGE_PUBLIC_GRID_SETTINGS
-            }, {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_REVISED,
-                dataType : 'datetime'
-            },
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'whoModified',
+            "caption":   lang.REVISED_BY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dateModified',
+            "caption":   lang.DATE_REVISED,
+            "dataType":  'datetime'
+        },
         ];
         return columns;
     }
 
     getAllBusinessUnitsGridColumns(lang) {
-        let columns = [{
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            },
-            {
-                alignment: 'center',
-                dataField: 'allowAccess',
-                caption: lang.ALLOW_ACCESS
-            },
-            {
-                alignment: 'center',
-                dataField: 'securityGroup',
-                caption: lang.SECURITY_GROUP
-            },
-            {
-                alignment: 'center',
-                dataField: 'securityDesc',
-                caption: lang.DESCRIPTION
-            }
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'businessUnit',
+            "caption":   lang.BUSINESS_UNIT
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'allowAccess',
+            "caption":   lang.ALLOW_ACCESS
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'securityGroup',
+            "caption":   lang.SECURITY_GROUP
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'securityDesc',
+            "caption":   lang.DESCRIPTION
+        }
         ];
         return columns;
     }
 
     getAuditTrailGridColumns(lang) {
-        let columns = [{
-                alignment: 'center',
-                dataField: 'revisedBy',
-                caption: lang.REVISED_BY
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'revisedBy',
+            "caption":   lang.REVISED_BY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dateRevised',
+            "caption":   lang.DATE_REVISED,
+            "dataType":  'datetime'
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'securityGroup',
+            "caption":   lang.SECURITY_GROUP
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'securityDesc',
+            "caption":   lang.DESCRIPTION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'managePublicGridSettings',
+            "caption":   lang.MANAGE_PUBLIC_GRID_SETTINGS
+        },
+        {
+            "alignment":          'center',
+            "dataField":          'primarySecGroup',
+            "caption":            lang.PRIMARY_SECURITY_GROUP,
+            "calculateCellValue": (data) => {
+                let cellValue = (data.primarySecGroup == 'T') ? true : false;
+                return cellValue;
             },
-            {
-                alignment: 'center',
-                dataField: 'dateRevised',
-                caption: lang.DATE_REVISED,
-                dataType : 'datetime'
-            },
-            {
-                alignment: 'center',
-                dataField: 'securityGroup',
-                caption: lang.SECURITY_GROUP
-            },
-            {
-                alignment: 'center',
-                dataField: 'securityDesc',
-                caption: lang.DESCRIPTION
-            },
-            {
-                alignment: 'center',
-                dataField: 'managePublicGridSettings',
-                caption: lang.MANAGE_PUBLIC_GRID_SETTINGS
-            },
-            {
-                alignment: 'center',
-                dataField: 'recordStatus',
-                caption: lang.RECORD_STATUS
-            }
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'recordStatus',
+            "caption":   lang.RECORD_STATUS
+        }
         ];
         return columns;
     }
@@ -118,5 +137,5 @@ class securityGroupListService {
     }
 }
 
-securityGroupListService.factory.$inject = ['dataService'];
+securityGroupListService.factory.$inject = [ 'dataService' ];
 export default securityGroupListService;

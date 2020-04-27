@@ -1,4 +1,4 @@
-// LINT_TAG 4A78E64159C2128592E277518208AD048AB092039889AC60B5DE033A2DE5F747
+// LINT_TAG 63203CACF35CC118BCCE0DD3820F7B00498407740F5CC23E85D967F362EC487A
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -16,6 +16,7 @@ class securityGroupListController extends LoginIdController {
         super('loginidsecuritygrouplist', dataService, loginIdDomain, loginIdSecurityGroupListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
+        this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.securityGroupListService = loginIdSecurityGroupListService;
         this.domain = loginIdDomain;
@@ -27,6 +28,7 @@ class securityGroupListController extends LoginIdController {
         this.unChangedSecurityGroupList = [];
         this.deletedSecurityGroups = [];
         this.securityGroupGridData = [];
+        this.isLoading = true;
         this.setMenuItemAccess("ACtsSecurityGroups319");
         let self = this;
         self.securityGroupListGridCanEdit = !(self.domain.isScreenReadOnly);
@@ -122,7 +124,8 @@ class securityGroupListController extends LoginIdController {
         }
 
         for (let group of processedSecurityGroups) {
-            if (group.acIdSecgrpRelPk && (group.allowMaintainPublicGrids != unchangedSecGroupById[group.acIdSecgrpRelPk].allowMaintainPublicGrids)) {
+            if (group.acIdSecgrpRelPk && ((group.allowMaintainPublicGrids != unchangedSecGroupById[group.acIdSecgrpRelPk].allowMaintainPublicGrids)
+                                          || (group.primarySecGroup != unchangedSecGroupById[group.acIdSecgrpRelPk].primarySecGroup))) {
                 group.allowMaintainPublicGrids = group.allowMaintainPublicGrids ? 'T' : 'F';
                 group.dateModified = new Date(group.dateModified);
                 params.updatedSecurityGroups.push(group);
@@ -223,7 +226,7 @@ class securityGroupListController extends LoginIdController {
             superCustomizeColumns(columns);
             columns.forEach(function (column) {
                 column.allowEditing = false;
-                if (column.dataField === 'allowMaintainPublicGrids') {
+                if (column.dataField === 'allowMaintainPublicGrids' || column.dataField == 'primarySecGroup') {
                     column.allowEditing = true;
                 }
             });
@@ -236,8 +239,27 @@ class securityGroupListController extends LoginIdController {
 
         gridConfig.onEditingStart = (row) => {};
 
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+            e.editorOptions.onValueChanged = function (args) {
+                if (e.dataField == "primarySecGroup") {
+                    $log.info('onValueChanged', args);
+                    if (e.row.data.primarySecGroup != 'T') {
+                        for (let row of self.domain.securityGroupGridData) {
+                            row.primarySecGroup = 'F';
+                        }
+                        e.row.data.primarySecGroup = args.value ? 'T' : 'F';
+                        self.domain.isEditMode = true;
+                    }
+                } else if (e.dataField == 'allowMaintainPublicGrids') {
+                    e.row.data.allowMaintainPublicGrids = args.value;
+                    self.domain.isEditMode = true;
+                }
+            };
+        };
+
         gridConfig.onRowUpdated = (row) => {
-            this.domain.isEditMode = true;
+            self.domain.isEditMode = true;
         };
 
         return gridConfig;

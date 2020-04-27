@@ -65,6 +65,12 @@
                     <label>{{ vm.vari[0].PLAN_NUMBER}}</label>
                     <input type="number" max="999999999" min="0" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planNumber" readonly>
                 </div>
+                <div class="equal-margin margin-btn-rows" >
+                    <label>{{ vm.vari[0].RECORD_CHANGED}}</label>
+                    <input type="checkbox" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.recordChanged" 
+                        ng-true-value="'T'"
+                        ng-false-value="'F'" disabled>
+                </div>
             </div>
 
             <div class="col-md-4 col-sm-4">
