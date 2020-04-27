@@ -1,4 +1,4 @@
-// LINT_TAG 821849971D749FF7A01A21308A87BC4C94FCAD7DD886A5CBAC13C4D079A1BE5D
+// LINT_TAG 731FA0F738249084F87336D6007D4EA27E42C1CDF010090162BD6CFAA8E369CA
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -1525,6 +1525,22 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
+        {
+            "id":                      "suppressMatAllocToHost",
+            "elementType":             "checkbox",
+            "displayLabelID":          "SUPPRESS_MATERIAL_ALLOCATION_TO_HOST",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "itemMasterRecord",
+            "bindValue":               "suppressMatAllocToHost",
+            "ngChangeEventName":       "dataChanged",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false
+        },
         ];
         this.durationView = [ {
             "id":                      "durationOnlyLabel",
@@ -1801,22 +1817,6 @@ class ItemMasterPartNumber extends ItemMasterController {
             "ngChangeEventName":       "dataChanged",
             "numMinValue":             0,
             "numMaxValue":             999999999,
-            "isLockIconVisible":       true,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id":                      "suppressMatAllocToHost",
-            "elementType":             "checkbox",
-            "displayLabelID":          "SUPPRESS_MATERIAL_ALLOCATION_TO_HOST",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSourceName":          "itemMasterRecord",
-            "bindValue":               "suppressMatAllocToHost",
-            "ngChangeEventName":       "dataChanged",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
