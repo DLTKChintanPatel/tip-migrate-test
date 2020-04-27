@@ -1,4 +1,4 @@
-// LINT_TAG 6065116F4C96C1E14F48C509037A1919C757A0D7736A39ADA065000C969573A7
+// LINT_TAG 3B8CA0965C57962AFAB02DB5B9B0FF5176B17F11FE928D5DBE7FF5903E63C6F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,7 @@ import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.RecordAssetNumberValidationRequestDTO;
+import com.tiptech.tipqaservices.dto.CommonBooleanResponseDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeClockOnOffResponseDTO;
 import com.tiptech.tipqaservices.dto.MinStepSnRequestDTO;
@@ -404,6 +405,42 @@ public class ShopFloorController {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response = new SFEInstructionDataResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
+    @RequestMapping(value = "sf/checkEligibilityToShowRevisionChangeWarning", method = RequestMethod.PUT)
+    public CommonBooleanResponseDTO checkEligibilityToShowRevisionChangeWarning(@RequestBody SFEInstructionDataRequestDTO req) {
+        CommonBooleanResponseDTO response = new CommonBooleanResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.checkEligibilityToShowRevisionChangeWarning(req);
+            }
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new CommonBooleanResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
+    @RequestMapping(value = "sf/saveRevisionWarningAcknowledgment", method = RequestMethod.PUT)
+    public CommonBooleanResponseDTO saveRevisionWarningAcknowledgment(@RequestBody SFEInstructionDataRequestDTO req) {
+        CommonBooleanResponseDTO response = new CommonBooleanResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.saveRevisionWarningAcknowledgment(req);
+            }
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new CommonBooleanResponseDTO();
             response.setMessage("Service failed due to unexpected exception." + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -48,6 +48,11 @@
         <comment></comment>
       </column>
     </property>
+    <property name="primarySecGroup" type="string">
+      <column length="1" name="PRIMARY_SEC_GROUP ">
+        <comment>Primary security group</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

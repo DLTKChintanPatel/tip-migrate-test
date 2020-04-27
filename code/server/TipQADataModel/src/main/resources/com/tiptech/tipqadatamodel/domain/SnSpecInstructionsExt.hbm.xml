@@ -33,6 +33,10 @@
             <column name="ATTACH_GRP_APPR" precision="10" scale="0">
             </column>
         </property>
+        <property name="recordChanged" type="string">
+            <column name="RECORD_CHANGED" length="1" default="'F'">
+            </column>
+        </property>
     </class>
 
   <database-object>

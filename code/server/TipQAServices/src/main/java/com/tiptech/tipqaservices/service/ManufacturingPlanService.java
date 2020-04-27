@@ -1,4 +1,4 @@
-// LINT_TAG DBEAF10D352D876D13B7151CA963242F5199A0949047B8EF66EEB025C9AB6EAC
+// LINT_TAG 48914A678F11FF63735CFA6FA9C468C6FB31983C951535ADFD6467BE08358BF0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -655,6 +655,7 @@ public class ManufacturingPlanService {
                         instruction.setPlanNumber(req.getPlanNumber());
                         instruction.setPlanRevision(req.getPlanRevision());
                         instruction.setPlanApprovalStatus("NEW");
+                        instruction.setRecordChanged("F");
                         instruction.setWhoModified(userInfo.getLoginId());
                         instruction.setDateModified(dateUtils.getCurrentDBDate());
                         instruction.setPartNumber(plan.getPartNumber());
@@ -942,6 +943,7 @@ public class ManufacturingPlanService {
                         instruction.setPlanApprovalStatus("NEW");
                         instruction.setWhoModified(userInfo.getLoginId());
                         instruction.setDateModified(dateUtils.getCurrentDBDate());
+                        instruction.setRecordChanged("F");
                         instructionList.add(instruction);
                     }
                     
@@ -974,6 +976,7 @@ public class ManufacturingPlanService {
                             instruction.setPlanNumber(req.getPlanNumber());
                             instruction.setPlanRevision(req.getPlanRevision());
                             instruction.setPlanApprovalStatus("NEW");
+                            instruction.setRecordChanged("F");
                             instruction.setWhoModified(userInfo.getLoginId());
                             instruction.setDateModified(dateUtils.getCurrentDBDate());
                             instructionList.add(instruction);

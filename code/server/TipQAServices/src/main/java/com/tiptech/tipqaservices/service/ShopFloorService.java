@@ -1,4 +1,4 @@
-// LINT_TAG F07A5D630F8F9EC6AF658A894DEFA0F2346E977AE069C28D51CEA3525D40DA59
+// LINT_TAG 39A68ABDC6BA8F767A867DD484DDA3D0F6C64044685BA0BDDB30629E6AA079A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
+import com.tiptech.tipqadatamodel.dao.SnSpecInstReviewHistDAO;
 import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
 import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
@@ -73,6 +74,7 @@ import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstReviewHist;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
@@ -150,6 +152,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.CommonBooleanResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomDataFieldDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
@@ -411,6 +414,9 @@ public class ShopFloorService {
 
     @Autowired
     private GtPreventMaintenanceDAO gtPreventMaintenanceDAO;
+
+    @Autowired
+    private SnSpecInstReviewHistDAO snSpecInstReviewHistDAO;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -924,6 +930,7 @@ public class ShopFloorService {
                 specificInstructionResponse.setPlanRevision(specificInstructionToSave.getPlanRevision());
                 specificInstructionResponse.setPlanApprovalStatus(specificInstructionToSave.getPlanApprovalStatus());
                 specificInstructionResponse.setPlanningApprovalType(specificInstructionToSave.getPlanningApprovalType());
+                specificInstructionResponse.setRecordChanged(specificInstructionToSave.getRecordChanged());
                 response.setSnSpecificInstruction(specificInstructionResponse);
             } else {
                 response.setMessage("RECORD_NOT_FOUND");
@@ -994,6 +1001,14 @@ public class ShopFloorService {
                 instructions = instructions.stream()
                         .filter(inst -> instructionsExt.stream().filter(ext -> (ext.getSpecInstSn() == inst.getSpecInstSn() && ext.getSpecInstRev() == inst.getSpecInstRev())).findFirst().isPresent())
                         .collect(Collectors.toList());
+                for(SnSpecInstructions inst: instructions) {
+                    for(SnSpecInstructionsExt ext: instructionsExt) {
+                        if(ext.getSpecInstSn() == inst.getSpecInstSn() && ext.getSpecInstRev() == inst.getSpecInstRev()) {
+                            PropertyHelper.copyProperties( ext, inst );
+                            break;
+            }
+        }
+                }
             }
         }
         List<SnSpecInstructions> filteredInstructions = new ArrayList<>();
@@ -1082,6 +1097,59 @@ public class ShopFloorService {
         return response;
     }
     
+    public CommonBooleanResponseDTO saveRevisionWarningAcknowledgment(SFEInstructionDataRequestDTO req) throws Exception {
+        CommonBooleanResponseDTO response = new CommonBooleanResponseDTO();
+        SnSpecInstReviewHist snSpecInstReviewHist = new SnSpecInstReviewHist();
+        snSpecInstReviewHist.setAcknowledgedBy(req.getOperator());
+        snSpecInstReviewHist.setBusinessUnit(req.getBusinessUnit());
+        snSpecInstReviewHist.setDateAcknowledged(dateUtils.getCurrentDBDate());
+        snSpecInstReviewHist.setOperationCode(req.getOperationCode());
+        snSpecInstReviewHist.setStepOrder(req.getStepOrder());
+        snSpecInstReviewHist.setStepOrderSub(req.getSubStepOrder());
+        snSpecInstReviewHist.setWorkOrder(req.getWorkOrder());
+        response.setResponse(snSpecInstReviewHistDAO.saveOrUpdateSnSpecInstReviewHist(snSpecInstReviewHist));
+        return response;
+    }
+
+    public CommonBooleanResponseDTO checkEligibilityToShowRevisionChangeWarning(SFEInstructionDataRequestDTO req) {
+        CommonBooleanResponseDTO response = new CommonBooleanResponseDTO();
+        boolean eligible = false;
+        if(req.getPlanRevision() != null && req.getPlanRevision() > 1) {
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            SnSpecInstReviewHist snSpecInstReviewHist = snSpecInstReviewHistDAO.getSnSpecInstReviewHist(req.getWorkOrder(),
+                    req.getStepOrder(),
+                    req.getSubStepOrder(),
+                    req.getOperationCode(),
+                    req.getOperator(),
+                    req.getBusinessUnit());
+            if (snSpecInstReviewHist == null) {
+                List<Long> revisionListReviewedByCurrentLogin = shopFloorDAO.getPlanRevisionRelatedToSnTransHistOperatedByLoginId(req);
+                if (revisionListReviewedByCurrentLogin != null & !revisionListReviewedByCurrentLogin.isEmpty()) {
+                    eligible = true;
+                    for (Long revision : revisionListReviewedByCurrentLogin) {
+                        if (revision != null && revision >= req.getPlanRevision()){
+                            eligible = false;
+                            break;
+                        }
+                    }
+                    if(eligible) {
+                        List<SnSpecInstructions> snSpecInstructionsList = shopFloorDAO.getSpecificInstructionsForRecordChanged(req.getPlanNumber(),
+                                req.getPlanRevision(),
+                                businessUnitList,
+                                req.getStepOrder(),
+                                req.getSubStepOrder(),
+                                req.getOperationCode(),
+                                req.getPartNumber(),
+                                "A");
+                        eligible = !snSpecInstructionsList.isEmpty();
+                    }
+                }
+            }
+        }
+        response.setResponse(eligible);
+        return response;
+    }
+
     public SupervisorAuthenticateResponseDTO loginValidate ( SupervisorAuthenticateRequestDTO req ) throws SQLException, Exception {
         //included the AcId loginId
         SupervisorAuthenticateResponseDTO response = new SupervisorAuthenticateResponseDTO();

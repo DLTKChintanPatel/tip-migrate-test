@@ -1,4 +1,4 @@
-// LINT_TAG FBF485A6757D272583E7B43A59776B544EE654DB449565BB27F38774F7511F2C
+// LINT_TAG 50BB4290176E7CB11289128B70FAB7B0A32AC448B1145FC8C0531F841A09233
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -19,6 +19,7 @@ public class AcIdSecgrpRel  extends DomainBase {
      private String whoModified;
      private String recordStatus;
      private String allowMaintainPublicGrids;
+     private String primarySecGroup;
 
     public String getAllowMaintainPublicGrids() {
         return allowMaintainPublicGrids;
@@ -98,9 +99,13 @@ public class AcIdSecgrpRel  extends DomainBase {
         this.recordStatus = recordStatus;
     }
 
+    public String getPrimarySecGroup() {
+        return primarySecGroup;
+    }
 
-
-
+    public void setPrimarySecGroup(String primarySecGroup) {
+        this.primarySecGroup = primarySecGroup;
+    }
 }
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG D18F51C7282B59B13755BC19C9078A5726A46C8AC9E5E256734CF70F7654722F
+// LINT_TAG 18A58B2D42172CDCD2105121F4E0420F659C210AB5E2360568055AC3D819F9D
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -496,6 +496,7 @@ public class OperationCodeService {
                         instruction.setStepOrderSub(req.getStepOrderSub());
                         instruction.setWhoModified(userInfo.getLoginId());
                         instruction.setDateModified(dateUtils.getCurrentDBDate());
+                        instruction.setRecordChanged("F");
 
                         snSpecInstDAO.saveOrUpdateSnSpecInstruction(instruction);
                     }

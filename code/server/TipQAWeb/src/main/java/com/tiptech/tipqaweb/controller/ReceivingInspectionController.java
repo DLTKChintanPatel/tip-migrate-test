@@ -1,20 +1,32 @@
-// LINT_TAG 31D82EE34901AE59251794B3ED234E548263E13FAE9645316BFBBEB360F3266C
+// LINT_TAG BD79FB73720E0DB44EEFA7E271367D66BBC07FC2576F254F4924E2F59A08AED9
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AssociatedSubTierListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AssociatedSubTierListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RIIdentificationRecordDTO;
+import com.tiptech.tipqadatamodel.dto.RiFaiRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiMaintainLocByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiRecordAuditListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecordDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RiSpecCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiSpecificCriteriaHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.RiTransactHistListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleRiSpecCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveRiSubTierAssociationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateRiSpecCritRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
@@ -80,26 +92,15 @@ import com.tiptech.tipqaservices.dto.SrReceiverUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
+import com.tiptech.tipqaservices.service.ReceivingInspectionService;
+import com.tiptech.tipqaservices.service.RiToolUsageService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
-import com.tiptech.tipqaservices.service.ReceivingInspectionService;
-import com.tiptech.tipqaservices.service.RiToolUsageService;
-import com.tiptech.tipqadatamodel.dto.RiRecordAuditListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RiSkipLotTmplListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RiTransactHistListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AssociatedInventoryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.AssociatedSubTierListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AssociatedSubTierListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SaveRiSubTierAssociationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.springframework.beans.factory.annotation.Autowired;
 
 @RestController(value = "ReceivingInspectionController")
 public class ReceivingInspectionController {
@@ -1175,6 +1176,22 @@ public class ReceivingInspectionController {
             response = new ReprocessForAutomationRespDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/queryRecordsInRange", method = RequestMethod.PUT)
+    public SuccessDTO queryRecordsInRange (@RequestBody RiFaiRequestDTO req ) {
+        SuccessDTO response = null;
+        try {
+            if ( req != null && req.validate() ) {
+                response = receivingInspectionService.queryRecordsInRange(req);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SuccessDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
