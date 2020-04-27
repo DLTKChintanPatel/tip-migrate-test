@@ -5,17 +5,17 @@
           <input type="text" maxlength="50" id="planningType" class="form-control" ng-change="vm.dataModified()" ng-model="vm.record.planningType" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord' ng-change="vm.dataModified()" capitalize="true"/>
       </div>
       <div class="col-md-3 col-sm-12">
-        <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
+        <label ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
         <input type="text" id="businessUnit" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord' ng-change="vm.dataModified()" capitalize="true" readonly/>
         </div>
   </div>
   <div class="row equal-margin">
       <div class="col-md-3 col-sm-12">
-          <label>{{vm.vari[0].DESCRIPTION}}</label>
+          <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
           <input type="text" maxlength="240" class="form-control" ng-change="vm.dataModified()" ng-model="vm.record.planningDesc" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()" />
       </div>
       <div class="col-md-3 col-sm-12">
-        <label>{{vm.vari[0].REVISED_BY}}</label>
+        <label ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
         <input type="text" class="form-control" ng-model="vm.record.whoModified" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()" readonly/>
         </div>
   </div>
@@ -29,7 +29,7 @@
             </label>
         </div>
         <div class="col-md-3 col-sm-12">
-          <label>{{vm.vari[0].DATE_REVISED}}</label>
+          <label ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
           <input type="text" class="form-control" ng-model="vm.record.dateModifiedValue" ng-disabled='true' ng-change="vm.dataModified()" readonly/>
         </div>
   </div>

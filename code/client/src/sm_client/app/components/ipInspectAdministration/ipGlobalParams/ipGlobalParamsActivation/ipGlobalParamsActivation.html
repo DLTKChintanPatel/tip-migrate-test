@@ -15,7 +15,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12 col-sm-12 col-xs-12 ">
-                        <label ng-mouseenter="vm.openHelpInfo('replace', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENABLE_CRITERIA_IMPORT}}</label>
+                        <label>{{vm.vari[0].ENABLE_CRITERIA_IMPORT}}</label>
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.enableIpCriteriaImport"/>
                     </div>
                 </div>

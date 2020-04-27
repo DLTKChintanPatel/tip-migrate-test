@@ -27,7 +27,7 @@
                     <div class="row">
                         <div class="col-md-2">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showReportTitle"/>
-                            <label>{{vm.vari[0].SHOW_REPORT_TITLE_APP}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Show_Report_Title', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_REPORT_TITLE_APP}}</label>
                         </div>
                         <div class="col-md-9">
                             <label ng-mouseenter="vm.openHelpInfo('Title', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TITLE}}</label>
@@ -61,7 +61,7 @@
                     <div class="row">
                         <div class="col-md-2">
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showIntroMtsn"/>
-                            <label>{{vm.vari[0].SHOW_INTRODUCTION_APP}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Show_Intro', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_INTRODUCTION_APP}}</label>
                         </div>
                         <div class="col-md-9">
                                 <!-- introMtsn -->
