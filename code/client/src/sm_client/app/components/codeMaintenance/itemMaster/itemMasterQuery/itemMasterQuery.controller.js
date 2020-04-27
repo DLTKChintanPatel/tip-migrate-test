@@ -1,4 +1,4 @@
-// LINT_TAG 3F2C3F73330A154B11895E79A936419697E64552AB3997664FD3652ADC15D433
+// LINT_TAG DEC0E040ECADEB79143EBD4E9209B74C4ADA26BEA31FC74FABBF7E13021EA930
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -1559,6 +1559,22 @@ class ItemMasterQueryController extends ItemMasterController {
         //     "isNullIconVisible":       false,
         //     "isValidationIconVisible": false
         // },
+        {
+            "id":                      "suppressMatAllocToHost",
+            "elementType":             "tristatecheckbox",
+            "displayLabelID":          "SUPPRESS_MATERIAL_ALLOCATION_TO_HOST",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "itemmasterdomain.queryObj",
+            "bindValue":               "suppressMatAllocToHost",
+            // "ngChangeEventName":       "dataChanged",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false
+        },
         ];
         this.durationView = [ {
             "id":                      "durationOnlyLabel",
@@ -1834,22 +1850,6 @@ class ItemMasterQueryController extends ItemMasterController {
             // "ngChangeEventName":       "dataChanged",
             "numMinValue":             0,
             "numMaxValue":             999999999,
-            "isLockIconVisible":       false,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id":                      "suppressMatAllocToHost",
-            "elementType":             "tristatecheckbox",
-            "displayLabelID":          "SUPPRESS_MATERIAL_ALLOCATION_TO_HOST",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSourceName":          "itemmasterdomain.queryObj",
-            "bindValue":               "suppressMatAllocToHost",
-            // "ngChangeEventName":       "dataChanged",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
