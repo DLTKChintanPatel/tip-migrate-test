@@ -1,4 +1,4 @@
-// LINT_TAG 48E5E8ED01A0FFC160D4FAB488BDD062706B4E873F183362F3127307C74233EE
+// LINT_TAG 197FD1A47E2AB008FC509456B9AB9BEF144ED4A490F0587BD4FCACD1323BD875
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -2195,6 +2195,29 @@ public class CriteriaDAO extends BaseDAO{
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<RiCommToCrit> response = session.createQuery(criteria).getResultList();
+        return response;
+    }
+
+    public List<RiPgrpToCrit> getRiPartGroupToCritList(String partGroup, String critCode, String warehouse, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiPgrpToCrit> criteria = builder.createQuery(RiPgrpToCrit.class);
+        Root<RiPgrpToCrit> root = criteria.from(RiPgrpToCrit.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("partGroup"), partGroup));
+        predicates.add(builder.equal(root.get("critCode"), critCode));
+
+        if(!isNullorEmpty(warehouse)){
+            Predicate wareHouseNullPredicate = builder.isNull(root.get("warehouse"));
+            Predicate warehouseValueCheckPredicate = builder.equal(root.get("warehouse"), warehouse);
+            Predicate warehousePredicate = builder.or(wareHouseNullPredicate, warehouseValueCheckPredicate);
+
+            predicates.add(warehousePredicate);
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<RiPgrpToCrit> response = session.createQuery(criteria).getResultList();
         return response;
     }
 

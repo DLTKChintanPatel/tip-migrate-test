@@ -1,4 +1,4 @@
-// LINT_TAG DA6F8F1DCBF6435509DCB31EBB32B834A3C2416A6F4C8C73A9C444C31A2B053B
+// LINT_TAG 2A77E1422CD9FF25A8272032AACE877442576CC4F58DB023A63962390934AEAA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1234,6 +1234,14 @@ public class ReceivingInspectionCodeMaintenanceService {
             if (!isNull(comCrit)) {
                 RiPgrpToCrit critRelRecord = new RiPgrpToCrit();
                 copyProperties(request.getPartGrpToCommCritList().get(i), critRelRecord);
+                List<RiPgrpToCrit> existingCriteria = criteriaDAO.getRiPartGroupToCritList(critRelRecord.getPartGroup(), critRelRecord.getCritCode(), critRelRecord.getWarehouse(), businessUnitList);
+                if(!request.getPartGrpToCommCritList().get(i).isIsDeleting()
+                        && ((request.getPartGrpToCommCritList().get(i).isIsCreating() && existingCriteria.size() > 0 )
+                        || (existingCriteria.size() > 0 && !isNullorEmpty(existingCriteria.get(0).getWarehouse()))
+                        || existingCriteria.size() > 1 )){
+                    response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
+                    return response;
+                }
                 if (request.getPartGrpToCommCritList().get(i).isIsDeleting()) {
                     criteriaDAO.deleteObject(critRelRecord);
                     RiPgrpToCritExt ext = criteriaDAO.getRiPgrpToCritExt(businessUnitList, critRelRecord.getRiPgrpToCritPk());
