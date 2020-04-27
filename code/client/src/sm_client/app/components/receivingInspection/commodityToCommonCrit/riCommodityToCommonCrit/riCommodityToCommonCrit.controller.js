@@ -1,4 +1,4 @@
-// LINT_TAG 3C5D347B068C186093DFC7AB8707A32A11BF3D82D4401681C9DF6BA8B02FB159
+// LINT_TAG C6D94123C8EAD8C2B989F9513B27AB85DDC8DF4E9D7DE9D8D62AEE01413A9A01
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../riCommodityToCommonRelation.controller';
@@ -331,13 +331,7 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
         angular.element('#commonCriteriaQuery').modal('hide');
 
         if (selectedCriterias && selectedCriterias.length) {
-            const currentCritCodes = this.riCommodityToCommonCritListGridData.map(crit => crit.critCode);
-            const hasDuplicate = selectedCriterias.some(crit => currentCritCodes.includes(crit.critCode));
-
-            if (hasDuplicate) {
-                this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                angular.element('#commodityCritWarningModal').modal('show');
-            } else if (!this.multiSelectCommonCritFindForm) {
+            if (!this.multiSelectCommonCritFindForm) {
                 this.locationGridKey.critCode = selectedCriterias[0].critCode;
                 this.locationGridKey.critDesc = selectedCriterias[0].critDesc;
                 // this.locationGridKey.critCodeOrder = selectedCriterias[0].critCodeOrder;

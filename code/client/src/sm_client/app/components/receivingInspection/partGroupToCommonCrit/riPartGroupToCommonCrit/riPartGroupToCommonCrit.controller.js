@@ -1,4 +1,4 @@
-// LINT_TAG 780E48FB756CA684DFCFECFF1E26F08006D9503E650C2156348734932509E1B4
+// LINT_TAG F26CAE12234E8894AF494B03ED16444EBA5502D9FAFB78639E85C7D877F05355
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
@@ -329,13 +329,7 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         angular.element('#commonCriteriaQuery').modal('hide');
 
         if (selectedCriterias && selectedCriterias.length) {
-            const currentCritCodes = this.riPartGroupToCommonCritListGridData.map(crit => crit.critCode);
-            const hasDuplicate = selectedCriterias.some(crit => currentCritCodes.includes(crit.critCode));
-
-            if (hasDuplicate) {
-                this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                angular.element('#partGroupCritWarningModal').modal('show');
-            } else if (!this.multiSelectCommonCritFindForm) {
+            if (!this.multiSelectCommonCritFindForm) {
                 this.locationGridKey.critCode = selectedCriterias[0].critCode;
                 this.locationGridKey.critDesc = selectedCriterias[0].critDesc;
                 this.locationGridKey.critCodeOrder = selectedCriterias[0].critCodeOrder;

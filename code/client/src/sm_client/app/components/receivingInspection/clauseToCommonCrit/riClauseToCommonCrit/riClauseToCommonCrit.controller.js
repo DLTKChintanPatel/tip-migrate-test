@@ -1,4 +1,4 @@
-// LINT_TAG 941138336C54D2908E70AB390696EFFABEB6CDE9F298DC1BCC6E47D8D749FEF5
+// LINT_TAG CC73E793152A14FE617B4D694D382ABA3E777E1CB720571FBF093A152A3E9C99
 'use strict';
 import $log from 'hlog';
 import ClauseToCommonRelation from '../riClauseToCommonRelation.controller';
@@ -328,13 +328,7 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
         angular.element('#commonCriteriaQuery').modal('hide');
 
         if (selectedCriterias && selectedCriterias.length) {
-            const currentCritCodes = this.riClauseToCommonCritListGridData.map(crit => crit.critCode);
-            const hasDuplicate = selectedCriterias.some(crit => currentCritCodes.includes(crit.critCode));
-
-            if (hasDuplicate) {
-                this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                angular.element('#clauseCritWarningModal').modal('show');
-            } else if (!this.multiSelectCommonCritFindForm) {
+            if (!this.multiSelectCommonCritFindForm) {
                 this.locationGridKey.critCode = selectedCriterias[0].critCode;
                 this.locationGridKey.critDesc = selectedCriterias[0].critDesc;
                 this.locationGridKey.critCodeOrder = selectedCriterias[0].critCodeOrder;
