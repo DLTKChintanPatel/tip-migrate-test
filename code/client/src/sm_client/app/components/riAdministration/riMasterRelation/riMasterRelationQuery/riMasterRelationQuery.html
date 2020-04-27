@@ -216,7 +216,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CURRENT_LEVEL_REVISION}}" ng-mouseenter="vm.openHelpInfo('Current_Level_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CURRENT_LEVEL_REVISION}}</label>
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
-                        <input type="text" class="form-control " ng-model="vm.domain.queryObject.currentLevelRevision" name="none" autocomplete="off">
+                        <input type="number" min="0" step="1" class="form-control " ng-model="vm.domain.queryObject.currentLevelRevision" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
