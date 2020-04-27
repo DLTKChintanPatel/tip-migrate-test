@@ -1,4 +1,4 @@
-// LINT_TAG 4F1C71B197AA8A805354F6E95F65C72B339504BE63B60E4D015B7C0E97E70938
+// LINT_TAG 1E5DBD687EB1400625B6EC26217B0C1A08B6422A98414FD3DFBF2A87583BADC2
 'use strict';
 
 class TraceableResultService {
@@ -93,7 +93,7 @@ class TraceableResultService {
         },
         {
             "alignment": 'center',
-            "dataField": 'unknown',
+            "dataField": 'ncStatus',
             "caption":   lang.STATUS
         },
         {

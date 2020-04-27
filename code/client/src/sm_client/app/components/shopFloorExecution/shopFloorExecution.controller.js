@@ -1,4 +1,4 @@
-// LINT_TAG A0A8C85FD681DEB5836A740E623C4332E7FA29F293225BA00EBD88FAAAAD2266
+// LINT_TAG 87A69F87ACB789157961B97DF74E410E629A82681ED54631495DF6D9007CE668
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -626,6 +626,16 @@ class ShopFloorExecutionController extends ComponentController {
                 case 'PLR':
                     params.queryType = 'SFE_WO';
                     tempCondition.columnValue = '833';
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.QEValue ];
+                    if ('SFE_WO' !== curType) {
+                        this.domain.setQueryType('SFE_WO');
+                        this.saveSessionVars();
+                    }
+                    break;
+                case 'LC':
+                    params.queryType = 'SFE_WO';
+                    tempCondition.columnValue = '892';
                     tempCondition.operationValue = op;
                     tempCondition.criteriaValue = [ this.QEValue ];
                     if ('SFE_WO' !== curType) {
@@ -2934,7 +2944,9 @@ class ShopFloorExecutionController extends ComponentController {
         //gridConfig.paging = {
         //  "pageSize": 10
         //};
-        gridConfig.height = 850;
+        gridConfig.height = function() {
+            return window.innerHeight / 1.35;
+        };
 
         gridConfig.scrolling = {
             "mode":           'standard',
