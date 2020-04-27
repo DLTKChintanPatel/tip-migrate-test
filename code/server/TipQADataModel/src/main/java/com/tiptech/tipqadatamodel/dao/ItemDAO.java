@@ -1,4 +1,4 @@
-// LINT_TAG 1C898D423110A9E8EFAD452F043B9192AEE5B55BC6ACD98F4468597C015C00DC
+// LINT_TAG 481CB09CFF105449A4C6A09149C3816E91AF885BD821E64D52659640AA40B5F4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -3123,8 +3123,11 @@ public class ItemDAO extends BaseDAO {
         String llQuery = getBOMUpperLevelQueryListLL(req);
         if(!isNullorEmpty(llQuery)) {
            sql.append(" AND (up.ULSN IN ( SELECT lw.LL_ULSN FROM SN_BOM_LOWER lw \n " +
-                   " LEFT JOIN G_ITEM_MASTER lwitem ON lwitem.PART_NUMBER = lw.LL_PART_NUMBER and lwitem.BUSINESS_UNIT = lw.BUSINESS_UNIT \n " +
-                   " WHERE 1=1 AND lw.BUSINESS_UNIT = :businessUnit \n ");
+                   " LEFT JOIN G_ITEM_MASTER lwitem ON lwitem.PART_NUMBER = lw.LL_PART_NUMBER and lwitem.BUSINESS_UNIT = lw.BUSINESS_UNIT \n ");
+           if(req.getCureStepOrder() != null) {
+               sql.append(" LEFT JOIN SN_BOM_LOWER_EXT lwext ON lw.SN_BOM_LOWER_PK = lwext.SN_BOM_LOWER_PK \n ");
+           }
+           sql.append(" WHERE 1=1 AND lw.BUSINESS_UNIT = :businessUnit \n ");
            sql.append( llQuery );
            sql.append(" ) ) \n ");
         }
@@ -3360,6 +3363,12 @@ public class ItemDAO extends BaseDAO {
         }
         if(req.getLlItemType().size() > 0){
             sql.append(" and lw.ITEM_TYPE IN (" + req.getLlItemType() + ") \n");
+        }
+        if(req.getStepOrder() != null) {
+            sql.append(" and lw.STEP_ORDER = '" + req.getStepOrder() + "' \n");
+        }
+        if(req.getCureStepOrder() != null) {
+            sql.append(" and lwext.CURE_STEP_ORDER = '" + req.getCureStepOrder() + "' \n");
         }
 
         return sql.toString();

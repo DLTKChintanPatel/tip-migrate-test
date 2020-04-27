@@ -9911,3 +9911,6 @@ STOPPED_RUNNING_AGENT = Since the agent is already running this change will be i
 LIFE_LIMIT_DAYS_NOTE_NO_LIMIT = Life Limit Days *Note: 0 represents no limit.
 ITEM_MASTER_UI_CONFIG=Item Master UI Configuration
 PRIMARY_SECURITY_GROUP = Primary Security Group
+CURE_STEP_ORDER = Cure Step Order
+CURE_SUB_STEP_ORDER = Cure Sub Step Order
+BOTH_CURE_STEP_AND_CURE_SUB_STEP_NEED_TO_BE_POPULATED = Both Cure Step and Cure Sub-Step need to be populated if either one is populated and the other is blank

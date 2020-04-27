@@ -1,4 +1,4 @@
-// LINT_TAG 1CFC2AF7EF4BF796CF32A89D2D393F0D6D82B5D88A3CC736E9EF7EE4B41B8695
+// LINT_TAG A599F06B820DE12CEB85B4E2016A6AB860C2FB37401C2E40177F15DCA1E9E91A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -70,7 +70,11 @@ public class SnBomLower  extends DomainBase {
      private String memoText;
      private boolean memoTextEdited;
      private SnBomLowerExt snBomLowerExt;
+
+     //Ext table's fields
      private String traceByInventoryItemNumber;
+     private Long cureStepOrder;
+     private Long cureSubStepOrder;
 
     public String getTraceByInventoryItemNumber() {
         return traceByInventoryItemNumber;
@@ -511,6 +515,21 @@ public class SnBomLower  extends DomainBase {
         this.memoTextEdited = memoTextEdited;
     }
 
+    public Long getCureStepOrder() {
+        return cureStepOrder;
+    }
+
+    public void setCureStepOrder(Long cureStepOrder) {
+        this.cureStepOrder = cureStepOrder;
+    }
+
+    public Long getCureSubStepOrder() {
+        return cureSubStepOrder;
+    }
+
+    public void setCureSubStepOrder(Long cureSubStepOrder) {
+        this.cureSubStepOrder = cureSubStepOrder;
+    }
 }
 
 

@@ -13,6 +13,16 @@
         <property name="traceByInventoryItemNumber" type="string">
             <column length="1" name="TRACE_BY_INVENTORY_ITEM_NUMBER" not-null="true" default="'F'"/>
         </property>
+        <property name="cureStepOrder" type="java.lang.Long">
+            <column name="CURE_STEP_ORDER" precision="10" scale="0">
+                <comment>A numerical value used to reference the Cure Step Order field.</comment>
+            </column>
+        </property>
+        <property name="cureSubStepOrder" type="java.lang.Long">
+            <column name="CURE_SUB_STEP_ORDER" precision="10" scale="0">
+                <comment>A numerical value used to reference the Cure Sub Step Order field.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
