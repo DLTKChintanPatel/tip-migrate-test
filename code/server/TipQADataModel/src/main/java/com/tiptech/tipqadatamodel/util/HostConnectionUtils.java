@@ -106,6 +106,7 @@ public final class HostConnectionUtils {
         prop.setProperty("hibernate.connection.url", connectionUrl);
         prop.setProperty("hibernate.connection.username", userName);
         prop.setProperty("hibernate.connection.password", password);
+        prop.setProperty("hibernate.connection.pool_size", "50");
 
         SessionFactory sessionFactoryHost = new Configuration()
                 .addPackage("com.tiptech.tipqadatamodel")
