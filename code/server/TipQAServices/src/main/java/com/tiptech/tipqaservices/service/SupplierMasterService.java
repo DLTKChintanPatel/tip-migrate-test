@@ -1,4 +1,4 @@
-// LINT_TAG F04ED02188427DC83179FBE871F849864D4ABFB2C4F77EA76B2CFEB89FFD5106
+// LINT_TAG 4DCBC53764A41D043BD73F3C2C4A6D717D506257C7E6316E0C0F701FE3CB781B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1116,7 +1116,7 @@ public class SupplierMasterService {
             if ( isNew ) {
                 //srPCode = new SrPCodes();
                 BeanUtils.copyProperties( supplierCapability, srPCode );
-                List<GProcessCodes> processCodes = gProcessCodesDAO.getProcessCodesForNc( businessUnitList );
+                List<GProcessCodes> processCodes = gProcessCodesDAO.getProcessCodesForSr( businessUnitList );
                 for ( int i = 0; i < processCodes.size(); i++ ) {
                     if ( processCodes.get( i ).getProcessCode().equalsIgnoreCase( supplierCapability.getProcessCode() ) ) {
                         canSave = true;
@@ -1171,7 +1171,7 @@ public class SupplierMasterService {
     public ProcessCodeListDTO getProcessCodes () {
         ProcessCodeListDTO response = new ProcessCodeListDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList( userInfo.getBusinessUnit() );
-        List<GProcessCodes> processCodes = gProcessCodesDAO.getProcessCodesForNc( businessUnitList );
+        List<GProcessCodes> processCodes = gProcessCodesDAO.getProcessCodesForSr( businessUnitList );
         response.setProcessCodesList( processCodes );
         return response;
     }
