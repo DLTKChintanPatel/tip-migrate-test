@@ -1,10 +1,11 @@
-// LINT_TAG E6E168F7DCF608F714B1425CC4B562F666BDFBC7A5DF16E29664585F7E5393B
+// LINT_TAG 4113782F319BCA160BEE4A575BAE7378623919508C3B1D879DA2D09E97B55935
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
 import { openMfgPlanFindForm } from '../../common/mfgPlanFindForm/mfgPlanFindForm.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { initializeFindFormSaveQuery, clearSavedQuery } from '../findFormSaveQuery/findFormSaveQuery.controller';
 
 var parentScope = {};
 var lookupParams = {};
@@ -27,6 +28,7 @@ class OperationFindFormController extends ComponentController {
     }
 
     setup () {
+        initializeFindFormSaveQuery(this, "findForm");
         this.userData = this.dataService.getUser().getUserData();
         if (!this.vari) {
             this.vari = this.dataService.returnLanguage();
@@ -350,6 +352,7 @@ class OperationFindFormController extends ComponentController {
         }
 
         this.operationRowData = {};
+        clearSavedQuery();
     }
 
     openMfgPlanFindForm () {
