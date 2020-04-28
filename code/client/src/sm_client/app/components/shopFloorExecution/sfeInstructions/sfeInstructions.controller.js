@@ -1,4 +1,4 @@
-// LINT_TAG F25AF6D1A61C1417AE066BA8EB1BE03969FF024F04F3D21559F62606700B148
+// LINT_TAG FF677491EC6755A26C0391ECDD9E03B4AE6FD073FAFDD58B7BB780CDEB005A68
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -59,6 +59,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 self.vari = self.dataService.returnLanguage();
             } );
         }
+
+        $scope.$on( 'FOCUS_ON_INSTRUCTION_DATA_SEGMENT', function ( event, arg ) {
+            self.setFocusFromBarcode();
+        } );
 
         $scope.$on( 'tip:logout', ( event ) => {
             $log.info( "sfe opNotes tip:logout" );
@@ -953,6 +957,12 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 break;
         }
         return doLogout;
+    }
+
+    setFocusFromBarcode() {
+        if (this.customDataCaptureInstView && this.customDataCaptureInstView.length > 0) {
+            $('#' + this.customDataCaptureInstView[0].elementId + ' input').focus();
+        }
     }
 }
 

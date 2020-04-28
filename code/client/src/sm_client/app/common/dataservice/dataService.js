@@ -1,4 +1,4 @@
-// LINT_TAG A8BE176A09CC6126414A8317387EFF4FB49842A990C23EC2B2B905E069970C58
+// LINT_TAG F1A3F5D90D4785968AE544385D64B9D6A7A5186933C938F1E8CE9449C6CF506
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1292,7 +1292,7 @@ class DataService {
         return this.doPut('deleteGridConfig', params, true);
     }
 
-    updateGridLayoutCofig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups) {
+    updateGridLayoutCofig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups, whereFrom) {
         if (gridSetting.selectedRowKeys) {
             delete gridSetting.selectedRowKeys;
         }
@@ -1305,7 +1305,8 @@ class DataService {
             "configName":      configName,
             "ldata":           settings,
             "isPublic":        isPublic,
-            "securityGroups":  securityGroups
+            "securityGroups":  securityGroups,
+            "whereFrom":       whereFrom
         };
         this.gridLayoutConfigCache = {};
         return this.doPut('updateGridLayout', params, true);
@@ -8688,7 +8689,7 @@ class DataService {
     getLoggedInUsersHist(params) {
         return this.doPut('getLoggedInUsersHist', params);
     }
-    
+
     getItemMasterUiConfig(params) {
         return this.doPut('securityGroup/getItemMasterUiConfig', params);
     }
