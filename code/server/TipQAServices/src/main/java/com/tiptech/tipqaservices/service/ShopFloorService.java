@@ -1,4 +1,4 @@
-// LINT_TAG 837833636AB4601BD6B9AF6D005B121F837CE23494DE6EC926A79FD54CAC8A0C
+// LINT_TAG DB24C6DF2C545A02EA1C1B5B7A8B2FFB8E891BDD902E6C79AD3F9F076224B82F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3047,6 +3047,8 @@ public class ShopFloorService {
                 gRouteOperationStepsNew.setRouteRev(gRouteCodeNew.getRouteRev());
                 if (record.getOperationCode() != null && record.getOperationCode().equals(gRouteOperationStepsNew.getOperationCode())) {
                    gRouteOperationStepsNew.setOpcodeRevision(request.getOperationRecord().getRevision());
+                } else if(request.getOperationRecord() != null && request.getOperationRecord().getOperationCode() != null && request.getOperationRecord().getOperationCode().equals(gRouteOperationStepsNew.getOperationCode())) {
+                    gRouteOperationStepsNew.setOpcodeRevision(request.getOperationRecord().getRevision());
                 }
                 /*logger.debug("Old route operation steps is : "+gRouteOperationStepsOld);
                 logger.debug("NEW route operation steps is : "+gRouteOperationStepsNew);*/
