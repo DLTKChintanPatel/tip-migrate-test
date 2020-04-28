@@ -1,4 +1,4 @@
-// LINT_TAG 6CC44A678B6B42928032772CEB0876E35329982400D9CE0E19544C705F842094
+// LINT_TAG 40EBBED9473C51C6A7AA34837FED354D764A2DDEE214DBEB1E088E036534D2E5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -170,7 +170,7 @@ class SupplierMasterController extends ComponentController {
     }
 
     getCurrentIndex() {
-        this.currentSiteCode = this.domain.getCurrentSiteCode();
+        this.currentSiteCode = this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() :  (!this.activateBySiteCode ? this.userData.businessUnitObj.defaultSiteCode : "");
         this.siteCodes = this.domain.getSiteCodeList();
         if (this.siteCodes && this.siteCodes.length > 0) {
             return this.siteCodes.indexOf(this.currentSiteCode);
