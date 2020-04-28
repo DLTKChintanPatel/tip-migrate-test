@@ -1,4 +1,4 @@
-// LINT_TAG 2DA162ADD5394AE104FAD686EC2678C2140B3A7ED0EB386B5146AE1A70A92B0F
+// LINT_TAG 911991489FEDFE98CC895B86EF06D201399D4BF19FC67C5C90046FBCE8F35157
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1330,7 +1330,7 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<ReceivingInspectionRecordDTO> queryRiList(List<String> buList, String customer, QueryOptionsDTO qOptions, String def1, String def2) throws Exception {
+    public List<ReceivingInspectionRecordDTO> queryRiList(List<String> buList, String customer, QueryOptionsDTO qOptions, String def1, String def2, String rStatus) throws Exception {
         List<ReceivingInspectionRecordDTO> results = new ArrayList<>();
 
         String defVal = def1 == null ? "N/A" : def1;
@@ -1475,7 +1475,11 @@ public class ReceivingDAO extends BaseDAO {
             sql.append("\n");
         }
 
-        sql.append("WHERE RI_RECORD.R_STATUS = 'A' \n");
+        if(!isNullorEmpty(rStatus) && "I".equals(rStatus)) {
+            sql.append("WHERE RI_RECORD.R_STATUS = 'I' \n");
+        } else {
+            sql.append("WHERE RI_RECORD.R_STATUS = 'A' \n");
+        }
         sql.append("  AND RI_RECORD.BUSINESS_UNIT = :busUnit \n");
         if(!isNull(customer) && !customer.isEmpty()) {
             sql.append("    AND (RI_RECORD.CUSTOMER_NUMBER = :customer) \n");

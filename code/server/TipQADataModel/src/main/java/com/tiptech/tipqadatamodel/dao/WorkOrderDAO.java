@@ -232,6 +232,23 @@ public class WorkOrderDAO extends BaseDAO {
         return responseList;
     }
 
+    public Long getMaxGWoOpStepsRouteRev(Session session, String workOrder, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select max(ROUTE_REV) from G_WORK_ORDER_OPERATION_STEPS op \n");
+        sql.append("where (WORK_ORDER = :WORK_ORDER) \n");
+        sql.append("and (BUSINESS_UNIT = :BUSINESS_UNIT)");
+
+        NativeQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("WORK_ORDER", workOrder);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        BigDecimal routeRev = (BigDecimal)query.uniqueResult();
+        if(isNull(routeRev)) {
+            return null;
+        } else {
+            return routeRev.longValue();
+        }
+    }
+
     public List<GWorkOrderOperationSteps> getHandheldWOOperationAndStepOrderSub(String workOrder, String businessUnit, long stepOrder) {
         StringBuilder sql = new StringBuilder(2048);
         //sql.append("select WORK_ORDER, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB, ROUTE_REV ");

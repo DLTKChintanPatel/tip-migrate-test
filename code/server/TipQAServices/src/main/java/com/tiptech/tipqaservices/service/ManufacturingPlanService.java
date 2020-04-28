@@ -1,4 +1,4 @@
-// LINT_TAG 48914A678F11FF63735CFA6FA9C468C6FB31983C951535ADFD6467BE08358BF0
+// LINT_TAG DD4F2B05D6F0709D8540CE1DF90F6B01D93919BD19ABDB0A6F25191F792D3DCE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2256,7 +2256,12 @@ public class ManufacturingPlanService {
                             long changeEventNum = gWorkOrders.getChangeEventNum();
                             gWorkOrders.setChangeEventNum(changeEventNum - 1);
                             long routeRev = gWorkOrders.getRouteRev();
-                            gWorkOrders.setRouteRev(routeRev + 1);
+                            Long newRouteRev = workOrderDAO.getMaxGWoOpStepsRouteRev(session, request.getItemValue(), gWorkOrders.getBusinessUnit());
+                            if(isNull(newRouteRev) || newRouteRev < routeRev) {
+                                newRouteRev = routeRev;
+                            }
+                            newRouteRev++;
+                            gWorkOrders.setRouteRev(newRouteRev);
                             gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision() + 1);
                             gWorkOrders.setPlanApprovalStatus("APPROVED");
                             session.update(gWorkOrders);
@@ -2276,6 +2281,26 @@ public class ManufacturingPlanService {
                             List<GWorkOrderOperationSteps> oldOperationRecords =
                                     workOrderDAO.getOldGWorkOrderOperationSteps(session, request.getItemValue(), request.getBusinessUnit(), changeEventNum - 1);
 
+                            List<GWorkOrderOperationSteps> filteredOperationSteps = new ArrayList<>();
+
+                            for(GWorkOrderOperationSteps record : oldOperationRecords) {
+                                GWorkOrderOperationSteps found = null;
+                                for(GWorkOrderOperationSteps record1 : filteredOperationSteps) {
+                                    if (record1.getStepOrder() == record.getStepOrder() && record1.getStepOrderSub() == record.getStepOrderSub()) {
+                                        found = record1;
+                                        break;
+                                    }
+                                }
+                                if(isNull(found)) {
+                                    filteredOperationSteps.add(record);
+                                } else {
+                                    if(found.getRouteRev() < record.getRouteRev()) {
+                                        filteredOperationSteps.remove(found);
+                                        filteredOperationSteps.add(record);
+                                    }
+                                }
+                            }
+
                             List<GWorkOrderOperationSteps> operationRecordsToRevert =
                                     workOrderDAO.getGWorkOrderOperationStepsAtChange(session, request.getItemValue(), request.getBusinessUnit(), changeEventNum);
 
@@ -2285,8 +2310,8 @@ public class ManufacturingPlanService {
                                 session.delete(record);
                             }
 
-                            for (GWorkOrderOperationSteps record : oldOperationRecords) {
-                                workOrderDAO.revertGWorkOrderOperationSteps(session, record, routeRev + 1, userInfo.getLoginId());
+                            for (GWorkOrderOperationSteps record : filteredOperationSteps) {
+                                workOrderDAO.revertGWorkOrderOperationSteps(session, record, newRouteRev, userInfo.getLoginId());
                             }
 
                             WorkOrderQueryResult result = new WorkOrderQueryResult();
