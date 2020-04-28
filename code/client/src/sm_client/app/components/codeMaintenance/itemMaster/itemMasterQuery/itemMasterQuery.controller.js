@@ -1,4 +1,4 @@
-// LINT_TAG DEC0E040ECADEB79143EBD4E9209B74C4ADA26BEA31FC74FABBF7E13021EA930
+// LINT_TAG 582DA83E1B8E03C2EDC7C9AE7B16E3B1FAD2411619249890C4C535B59AF00419
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -106,6 +106,9 @@ class ItemMasterQueryController extends ItemMasterController {
                 "displayKey":   'M'
             },
         ];
+
+        let displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("ItemMasterQueryParentId", displayAdminPane);
 
         this.mslLevelArray = [ '', '1', '2', '3', '3a', '4', '5', '5a', '6' ];
         this.itemmasterdomain.deleteDisable = true;
@@ -422,14 +425,14 @@ class ItemMasterQueryController extends ItemMasterController {
                 self.updateUiConfig(self);
             },
             "update": () => {
-                if (receiving) {
+                if (this.receiving) {
                     // view.map(function (i) {
                     //     if (i.isLocked) {
                     //         i.isLocked = false;
                     //         self.updateUiConfig(self);
                     //     }
                     // });
-                    receiving = false;
+                    this.receiving = false;
                 }
             }
         };

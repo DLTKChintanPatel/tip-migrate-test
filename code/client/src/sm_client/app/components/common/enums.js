@@ -1,4 +1,4 @@
-// LINT_TAG 779097339D35AFD12AF45A8DC78FC1F64B4E3D281338C81FFCB9E96E7696EAC0
+// LINT_TAG 29566F1336EC79EE70BA8659E8FC36CEF7CE14B8043CDB38B0D9DA0ABE5B749E
 'use strict';
 
 class Enums {
@@ -809,6 +809,8 @@ class Enums {
         this.TRACEABLE_BOM_UPPER_HISTORY_GRID_GENERIC_NAME = "traceableBOMUpperHistoryGridGenericName";
         this.TRACEABLE_BOM_LOWER_REL_GRID_CONTAINER = "traceableBOMLowerRelGridContainer";
         this.TRACEABLE_BOM_LOWER_REL_GRID_GENERIC_NAME = "traceableBOMLowerRelGridGenericName";
+        this.TRACEABLE_BOM_LOWER_HISTORY_GRID_CONTAINER = "traceableBOMLowerHistoryGridContainer";
+        this.TRACEABLE_BOM_LOWER_HISTORY_GRID_GENERIC_NAME = "traceableBOMLowerHistoryGridGenericName";
 
         //RI Code Maint RI Clause
         this.RI_CLAUSE_LIST_GRID_CONTAINER = "riClauseGridContainer";
