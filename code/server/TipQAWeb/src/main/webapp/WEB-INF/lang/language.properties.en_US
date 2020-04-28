@@ -9913,3 +9913,4 @@ ITEM_MASTER_UI_CONFIG=Item Master UI Configuration
 PRIMARY_SECURITY_GROUP = Primary Security Group
 SFE_WORK_ORDER_PLAN_REVISION_CHANGED_WARNING = Please review the instructions for the Step as they may have changed.\nSelecting "OK" acknowledges you have read the message and will allow you to continue.
 RECORD_CHANGED = Record Changed
+DELETE_SAVED_QUERY = Do you want to delete %1%
