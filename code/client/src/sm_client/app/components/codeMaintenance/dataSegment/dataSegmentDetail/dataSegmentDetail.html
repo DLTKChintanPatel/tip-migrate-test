@@ -190,7 +190,7 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ASSET_FAMILY_SELECT}}">{{vm.vari[0].ASSET_FAMILY_SELECT}}</legend>
                     <div class="col-sm-4">
                         <input type="radio" ng-model="vm.segmentRecord.assetInputType" value="assetNumber" ng-disabled="vm.domain.viewOnly" ng-change="vm.assetInputTypeChanged()"/>
-                        <label>{{vm.vari[0].ASSET_NUMBER}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Asset_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSET_NUMBER}}</label>
                     </div>
                     <div class="col-sm-4">
                         <input type="radio" ng-model="vm.segmentRecord.assetInputType" value="assetFamily" ng-disabled="vm.domain.viewOnly" ng-change="vm.assetInputTypeChanged()"/>
@@ -395,7 +395,7 @@
             <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
                 <div class="col-sm-6">
                     <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
-                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].MINIMUM}}">{{vm.vari[0].MINIMUM}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
+                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].MINIMUM}}" ng-mouseenter="vm.openHelpInfo('Minimum_Measurement', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MINIMUM}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
                         <input type="number" class="form-control" id="spcMinimum" ng-model="vm.segmentRecord.minimum" ng-disabled="vm.screenIsViewOnly || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();">
                     </div>
                     <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
@@ -403,7 +403,7 @@
                         <input type="number" class="form-control" id="spcTarget" ng-model="vm.segmentRecord.target" ng-disabled="vm.screenIsViewOnly || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();">
                     </div>
                     <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
-                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].MINIMUM}}">{{vm.vari[0].MAXIMUM}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
+                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].MINIMUM}}" ng-mouseenter="vm.openHelpInfo('Maximum_Measurement', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MAXIMUM}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
                         <input type="number" class="form-control" id="spcMaximum" ng-model="vm.segmentRecord.maximum" ng-disabled="vm.screenIsViewOnly || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();">
                     </div>
                 </div>

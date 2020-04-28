@@ -37,7 +37,7 @@
     <div class="row">
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}" >{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}" ng-mouseenter="vm.openHelpInfo('Date_Added_to_System', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}</label>
                 <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.sfePriority.dateAdded)" readonly >
             </div>
         </div>
@@ -45,7 +45,7 @@
     <div class="row">
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADDED_BY}}" >{{vm.vari[0].ADDED_BY}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADDED_BY}}" ng-mouseenter="vm.openHelpInfo('Added_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ADDED_BY}}</label>
                 <input type="text" readonly class="form-control" ng-model="vm.sfePriority.addedBy" capitalize="true">
             </div>
         </div>
@@ -53,7 +53,7 @@
     <div class="row">
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" >{{vm.vari[0].DATE_REVISED}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
                 <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.sfePriority.dateModified)" readonly name="none">
             </div>
         </div>
@@ -61,7 +61,7 @@
     <div class="row">
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" >{{vm.vari[0].REVISED_BY}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
                 <input type="text" readonly maxlength="20" class="form-control" ng-model="vm.sfePriority.whoModified" capitalize="true" >
             </div>
         </div>

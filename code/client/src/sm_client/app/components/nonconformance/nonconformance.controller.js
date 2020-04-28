@@ -546,7 +546,7 @@ class NonconformanceController extends ComponentController {
             return true;
         }
         if (this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.ncStatus === 'WCA' &&
-            !(this.checkCurrentPage('causecorrectiveaction') || this.checkCurrentPage('disposition') || this.checkCurrentPage('approvals') ||
+            !(this.checkCurrentPage('causecorrectiveaction') ||
                 this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
             return true;
         }

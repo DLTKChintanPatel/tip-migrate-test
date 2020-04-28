@@ -36,7 +36,7 @@
                         </select>
                     </div>
                     <div class="col-md-4">
-                        <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Clear_Existing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLEAR_EXISTING}}</label>
                         <div dx-check-box="{value: false}" ng-model="vm.clearExisting" ng-change="vm.clearExistingValues()"></div>
                     </div>
                 </div>

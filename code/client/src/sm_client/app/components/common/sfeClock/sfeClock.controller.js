@@ -1,4 +1,4 @@
-// LINT_TAG EDDF43EC69868AF0287761E2CC9D374350C8F71763A66D2ED530A6F7BA057C6D
+// LINT_TAG 766382CD9D4601C4DC2F828C1DCBB011783746298380B0269A9708C14C2933C3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -52,6 +52,7 @@ class SFEClockController extends ComponentController {
 
     sfeClockOnModalCancel() {
         angular.element("#sfeClockOnModal").modal("hide");
+        this.setFocusToBarcodeInput();
         let val = {
             "userId":    this.userId,
             "message":   null,
@@ -85,6 +86,7 @@ class SFEClockController extends ComponentController {
                     this.deferred.resolve(val);
                 }
             });
+            this.setFocusToBarcodeInput();
         }
     }
 
@@ -407,6 +409,7 @@ class SFEClockController extends ComponentController {
 
     sfeClockYesNoNo() {
         angular.element("#sfeClockYesNoModal").modal("hide");
+        this.setFocusToBarcodeInput();
         let val = {
             "userId":    this.userId,
             "message":   this.warningMessage,
@@ -434,6 +437,7 @@ class SFEClockController extends ComponentController {
     sfeClockYesNoYes() {
         var self = this;
         angular.element("#sfeClockYesNoModal").modal("hide");
+        this.setFocusToBarcodeInput();
         switch (this.ynBranch) {
             case 'WarnClockOn':
                 this.doExtendChecks = false;
@@ -849,6 +853,27 @@ class SFEClockController extends ComponentController {
         ];
 
         return columns;
+    }
+
+    setFocusToBarcodeInput() {
+        setTimeout(() => {
+            angular.element('#barCodeInput').focus();
+        }, 50);
+    }
+
+    barCodeEntered(isMultiClock) {
+        this.barCodeInput = "ok";
+        this.barCodeInputChanged();
+    }
+
+    barCodeInputChanged(keyEvent) {
+        if (keyEvent.keyCode == 13 || keyEvent.keyCode == 9) {
+            if (this.barCodeInput.toLowerCase() === 'ok') {
+                this.sfeClockOnModalOK();
+            } else if (this.barCodeInput.toLowerCase() === 'cancel') {
+                this.sfeClockOnModalCancel();
+            }
+        }
     }
 }
 
