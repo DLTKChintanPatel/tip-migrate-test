@@ -1,4 +1,4 @@
-// LINT_TAG E28DFA99A94F10A9A556EA188DEDE2BCE8D6CDF34EE0471216590E530C6E363D
+// LINT_TAG 5D92DAC0D8C560819630E420596976301BD66A9AEEA99E08B5BA4601CD492276
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -702,12 +702,13 @@ public class CustomDataCaptureService {
             List<GUiElementsRevisions> elementsSavedRevisionList = new ArrayList();
             if(request.getModuleSn() != 0 && !StringHelper.isNullorEmpty(request.getBusinessUnit())) {
                 if(session != null) {
-                    elementsSavedRevisionList = customElementDao.getAllElementsPkByModuleSn(session, request.getModuleSn(), request.getBusinessUnit());
+                    elementsSavedRevisionList = customElementDao.getAllElementsPkByModuleSn(session, request.getModuleSn(), request.getBusinessUnit(), request.getModuleName());
                 } else {
-                    elementsSavedRevisionList = customElementDao.getAllElementsPkByModuleSn(request.getModuleSn(), request.getBusinessUnit());
+                    elementsSavedRevisionList = customElementDao.getAllElementsPkByModuleSn(request.getModuleSn(), request.getBusinessUnit(), request.getModuleName());
                 }
             }
             List<Long> elementPkList = elementsSavedRevisionList.stream().map(GUiElementsRevisions::getElementPk).collect(Collectors.toList());
+            List<Long> revisionedElementIdList = elementsSavedRevisionList.stream().map(GUiElementsRevisions::getElementId).collect(Collectors.toList());
             if(elementPkList.isEmpty()) {
                 //If locked revision doesn't exist then get element with latest revision
                 if(session != null) {
@@ -721,6 +722,21 @@ public class CustomDataCaptureService {
                     uiElements = customElementDao.getAllElementsByPk(session, elementPkList);
                 } else {
                     uiElements = customElementDao.getAllElementsByPk(elementPkList);
+                }
+
+                //Remove all the elements from allElementIds which are already save by revision
+                //This occurs only if there is existing CA record with custom elements, and we migration legacy popup into that CA
+                allElementIds.removeAll(revisionedElementIdList);
+                if(!allElementIds.isEmpty()) {
+                    List<GUiElements> unRevisionedElements = new ArrayList<>();
+                    if(session != null) {
+                        unRevisionedElements = customElementDao.getLatestElementsByIds(session, allElementIds);
+                    } else {
+                        unRevisionedElements = customElementDao.getLatestElementsByIds(allElementIds);
+                    }
+                    if(!unRevisionedElements.isEmpty()) {
+                        uiElements.addAll(unRevisionedElements);
+                    }
                 }
             }
         }
@@ -1422,7 +1438,7 @@ public class CustomDataCaptureService {
         //Check for locked revisions of element
         List<GUiElementsRevisions> elementsSavedRevisionList = new ArrayList();
         if(moduleSn != 0 && !StringHelper.isNullorEmpty(businessUnit)) {
-            elementsSavedRevisionList = customElementDao.getAllElementsPkByModuleSn(moduleSn, businessUnit);
+            elementsSavedRevisionList = customElementDao.getAllElementsPkByModuleSn(moduleSn, businessUnit, "SN");
         }
         if(elementsSavedRevisionList.isEmpty()) {
             //Lock custom element revisions if not done already

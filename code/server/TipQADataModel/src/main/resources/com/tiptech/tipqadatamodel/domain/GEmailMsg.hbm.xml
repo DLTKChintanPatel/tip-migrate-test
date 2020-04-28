@@ -74,7 +74,7 @@
       <column length="20" name="REPORT_TYPE"/>
     </property>
     <property name="primaryLogins" type="string">
-      <column length="200" name="PRIMARY_LOGINS">
+      <column length="255" name="PRIMARY_LOGINS">
         <comment>The login ids of the users that the email will be sent to.</comment>
       </column>
     </property>

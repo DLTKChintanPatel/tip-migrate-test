@@ -1,3 +1,4 @@
+// LINT_TAG 2AD6F8FF98D89D977EA1BF90D0EA3BD716624E1C0C970097BD95BDF405731895
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +18,7 @@ public class GridConfigDTO extends GridLayoutDTO{
     private boolean isPublic;
     private List<String> securityGroups;
     private String businessUnit;
+    private String whereFrom;
     
     public GridConfigDTO(){}
 
@@ -62,7 +64,16 @@ public class GridConfigDTO extends GridLayoutDTO{
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
+
+    public String getWhereFrom() {
+        return whereFrom;
+    }
+
+    public void setWhereFrom(String whereFrom) {
+        this.whereFrom = whereFrom;
+    }
+
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {

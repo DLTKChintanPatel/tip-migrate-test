@@ -21,10 +21,7 @@ import com.tiptech.tipqaservices.dto.DashboardCountResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardReponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardRequestDTO;
 import com.tiptech.tipqaservices.service.DashboardService;
-//import com.tiptech.tipqaservices.service.SchedulerService;
 import com.tiptech.tipqaservices.service.UserInfo;
-import java.util.List;
-import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,6 +30,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+import java.util.Map;
+
+//import com.tiptech.tipqaservices.service.SchedulerService;
 
 /**
  *
@@ -125,7 +127,7 @@ public class DashboardController {
     }
 
     @RequestMapping(value = "/dashboard/listAllCharts", method = RequestMethod.PUT)
-    public List<DashboardResponseDTO> listAllCharts(@RequestBody DashboardQueryDTO request) {
+    public List<DashboardResponseDTO> listAllCharts() {
         return dashboardService.listAllcharts();
     }
 

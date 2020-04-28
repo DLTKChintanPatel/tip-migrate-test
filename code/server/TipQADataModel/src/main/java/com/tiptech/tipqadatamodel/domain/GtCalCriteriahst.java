@@ -60,8 +60,10 @@ public class GtCalCriteriahst  extends DomainBase {
      private String appliesToPmIntervals;
      private Long gtCalCriteriaPk;
      private Long minimumDecimalPrecision;
+     private String appliesToPmDays;
 
     public GtCalCriteriahst() {
+        this.appliesToPmDays = "F";
     }
 
 	
@@ -97,6 +99,7 @@ public class GtCalCriteriahst  extends DomainBase {
         this.allowAttributeSpecs = allowAttributeSpecs;
         this.appliesToPmUses = appliesToPmUses;
         this.appliesToPmIntervals = appliesToPmIntervals;
+        this.appliesToPmDays = "F";
     }
     public GtCalCriteriahst(long gtCalCriteriahstPk, long critSn, String toolNum, String critCode, long critRev, String critDesc, String measurementReq, 
             String alwNumValues, Date critDate, String whoModified, BigDecimal specMin, BigDecimal specMax, BigDecimal target, String newArticle, String calArticle, 
@@ -154,6 +157,7 @@ public class GtCalCriteriahst  extends DomainBase {
        this.appliesToPmIntervals = appliesToPmIntervals;
        this.gtCalCriteriaPk = gtCalCriteriaPk;
        this.minimumDecimalPrecision = minimumDecimalPrecision;
+       this.appliesToPmDays = "F";
     }
    
     public long getGtCalCriteriahstPk() {
@@ -492,6 +496,14 @@ public class GtCalCriteriahst  extends DomainBase {
 
     public void setMinimumDecimalPrecision(Long minimumDecimalPrecision) {
         this.minimumDecimalPrecision = minimumDecimalPrecision;
+    }
+
+    public String getAppliesToPmDays() {
+        return appliesToPmDays;
+    }
+
+    public void setAppliesToPmDays(String appliesToPmDays) {
+        this.appliesToPmDays = appliesToPmDays;
     }
 
     @Override

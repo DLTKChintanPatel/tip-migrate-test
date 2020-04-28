@@ -109,7 +109,9 @@
         <property name="locationDitBin" type="string">
           <column name="LOCATION_DIT_BIN" length="81"/>
         </property>
-
+        <property name="qtyReturned" type="big_decimal">
+            <column name="QTY_RETURNED" precision="14" scale="4"/>
+        </property>
     </class>
 
   <database-object>

@@ -1,4 +1,4 @@
-// LINT_TAG 7F3A9CBE07C03B61FA7EB40E75FE6E0053380AD844F219729E013088F2741F0F
+// LINT_TAG EB9C03B350F9EC2883572731D03D9B93A1209457EA97321054BE500E9D7F78D1
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -129,6 +129,7 @@ public class LowerLevelResponseDTO extends BaseDTO {
     //From gItemMasterExt
     private String tcmOverConsumptionValid;
     private String temperatureControlledItem;
+    private String suppressMatAllocToHost;
 
     public LowerLevelResponseDTO ( Object[] queryResult ) {
         this.llUlsn = queryResult[0] != null ? ( (BigDecimal) queryResult[0] ).longValue() : 0L;
@@ -220,6 +221,7 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.temperatureControlledItem = (String) queryResult[85];
         this.totalIssuedQuantity = queryResult[86] != null ? (BigDecimal) queryResult[86] : null;
         this.issuedQuantity = queryResult[87] != null ? (BigDecimal) queryResult[87] : null;
+        this.suppressMatAllocToHost = (String) queryResult[88];
         this.isDeleted = false;
         this.isModified = false;
         this.isInserted = false;
@@ -984,5 +986,12 @@ public class LowerLevelResponseDTO extends BaseDTO {
     public void setIssuedQuantity(BigDecimal issuedQuantity) {
         this.issuedQuantity = issuedQuantity;
     }
-    
+
+    public String getSuppressMatAllocToHost() {
+        return suppressMatAllocToHost;
+    }
+
+    public void setSuppressMatAllocToHost(String suppressMatAllocToHost) {
+        this.suppressMatAllocToHost = suppressMatAllocToHost;
+    }
 }
