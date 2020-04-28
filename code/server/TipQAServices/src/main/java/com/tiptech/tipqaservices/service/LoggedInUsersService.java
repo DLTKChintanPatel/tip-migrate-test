@@ -1,4 +1,4 @@
-// LINT_TAG FE8A2713861F965A0378E9A78FBB79E3ACBCB9C20D1408222065C5894D8B61F2
+// LINT_TAG 276B6670DD5862212A7E8EA223E1634F25683FF0348CC7F61B10140E16F808A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.LoggedInUsersDAO;
@@ -27,6 +27,25 @@ public class LoggedInUsersService {
         LoggedInUsersResponseDTO response = new LoggedInUsersResponseDTO();
         List<LoggedInUsersList> loggedInUsers = loggedInUsersDAO.getLoggedInUsers(request.isShowAllBu(), request.getBusinessUnit());
         response.setLoggedInUsersList(loggedInUsers);
+
+        String bu = request.isShowAllBu() ? "!!!" : request.getBusinessUnit();
+        Date date = utilDAO.getDBCurrentDate();
+
+        Object[] countCurrent = loggedInUsersDAO.getLicenseUsageCurrent(date, bu);
+        if(countCurrent != null){
+            response.setCurrentPeak(countCurrent[0] != null ? Long.parseLong(((Number) countCurrent[0]).toString()) : 0L);
+            response.setCurrentAvg(countCurrent[1] != null ? Long.parseLong(((Number) countCurrent[1]).toString()) : 0L);
+        }
+        Object[] countWeek = loggedInUsersDAO.getLicenseUsageWeek(date, bu);
+        if(countWeek != null){
+            response.setWeekPeak(countWeek[0] != null ? Long.parseLong(((Number) countWeek[0]).toString()) : 0L);
+            response.setWeekAvg(countWeek[1] != null ? Long.parseLong(((Number) countWeek[1]).toString()) : 0L);
+        }
+        Object[] countMonth = loggedInUsersDAO.getLicenseUsageMonth(date, bu);
+        if(countMonth != null){
+            response.setMonthPeak(countMonth[0] != null ? Long.parseLong(((Number) countMonth[0]).toString()) : 0L);
+            response.setMonthAvg(countMonth[1] != null ? Long.parseLong(((Number) countMonth[1]).toString()) : 0L);
+        }
         return response;
     }
 

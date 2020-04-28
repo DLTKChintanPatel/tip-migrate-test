@@ -1,4 +1,4 @@
-// LINT_TAG 35E8B168AFA7A7E5BFDEE95A20AA93B0F2FAD0A180F62CD0F90D894EDF1B8839
+// LINT_TAG 614708F9C08D6E4153FD0E6CE602AD18AD91AE87C5542C9B5C8EEC39FCCDDABD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
@@ -167,5 +167,80 @@ public class LoggedInUsersDAO extends BaseDAO {
             response.add(new LoggedInUserHistObjDTO(element));
         }
         return response;
+    }
+
+    public Object[] getLicenseUsageCurrent(Date date, String businessUnit) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT MAX(USER_COUNT) cnt, CAST(ROUND(AVG(USER_COUNT), 0) as decimal(12,0)) av \n");
+        sql.append("FROM G_AUDIT_HOURLY_CNT \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" WHERE DATE_HOUR >= DATEADD(day, DATEDIFF(day,0, :date),0) \n");
+            sql.append(" AND DATE_HOUR < DATEADD(day, DATEDIFF(day,0, :date )+1,0) \n");
+            sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
+        } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append(" to_char(DATE_HOUR, 'yyyy-mm-dd') \n");
+            sql.append(" FROM G_AUDIT_HOURLY_CNT \n");
+            sql.append(" WHERE DATE_HOUR >= :date \n");
+            sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
+        }
+
+        Session session = sessionFactory.openSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("date", date);
+
+        Object[] queryResponse = (Object[]) query.uniqueResult();
+        return queryResponse;
+    }
+
+    public Object[] getLicenseUsageWeek(Date date, String businessUnit) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT MAX(USER_COUNT) cnt, CAST(ROUND(AVG(USER_COUNT), 0) as decimal(12,0)) av \n");
+        sql.append("FROM G_AUDIT_HOURLY_CNT \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" WHERE DATE_HOUR >= DATEADD(day, DATEDIFF(day,0, :date)-7,0) \n");
+            sql.append(" AND DATE_HOUR < DATEADD(day, DATEDIFF(day,0, :date )+1,0) \n");
+            sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
+        } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append(" to_char(DATE_HOUR, 'yyyy-mm-dd') \n");
+            sql.append(" FROM G_AUDIT_HOURLY_CNT \n");
+            sql.append(" WHERE DATE_HOUR >= :date -7 \n");
+            sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
+        }
+
+        Session session = sessionFactory.openSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("date", date);
+
+        Object[] queryResponse = (Object[]) query.uniqueResult();
+        return queryResponse;
+    }
+
+    public Object[] getLicenseUsageMonth(Date date, String businessUnit) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT MAX(USER_COUNT) cnt, CAST(ROUND(AVG(USER_COUNT), 0) as decimal(12,0)) av \n");
+        sql.append("FROM G_AUDIT_HOURLY_CNT \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" WHERE DATE_HOUR >= DATEADD(day, DATEDIFF(day,0, :date)-30,0) \n");
+            sql.append(" AND DATE_HOUR < DATEADD(day, DATEDIFF(day,0, :date )+1,0) \n");
+            sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
+        } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append(" to_char(DATE_HOUR, 'yyyy-mm-dd') \n");
+            sql.append(" FROM G_AUDIT_HOURLY_CNT \n");
+            sql.append(" WHERE DATE_HOUR >= :date -30 \n");
+            sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
+        }
+
+        Session session = sessionFactory.openSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("date", date);
+
+        Object[] queryResponse = (Object[]) query.uniqueResult();
+        return queryResponse;
     }
 }

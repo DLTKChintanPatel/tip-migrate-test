@@ -9918,3 +9918,7 @@ DELETE_SAVED_QUERY = Do you want to delete %1%
 SHOW_ALL_BUSINESS_UNITS = Show All Business Units
 USER_COUNT_INFORMATION = User Count Information
 TOTAL_USER_COUNT = Total User Count
+MODULE_LICENSE_USAGE = Module License Usage
+CURRENT_DAY = Current Day
+PREVIOUS_7_DAYS = Previous 7 Days
+PREVIOUS_30_DAYS = Previous 30 Days
