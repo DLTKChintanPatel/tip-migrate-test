@@ -1,4 +1,4 @@
-// LINT_TAG 57198DED9AC315206177CF76809300540629BBE959D76B46601B02B6A4B855DE
+// LINT_TAG C96D85879A38D6F6F53E29A16C0405DE77A89CACAB17B602631F66B4FA6EB47B
 'use strict';
 import $log from 'hlog';
 import LoggedInUsersController from '../loggedInUsers.controller';
@@ -54,6 +54,12 @@ class LoggedInUsersListController extends LoggedInUsersController {
                 } else {
                     this.domain.loggedInUsersListGridData = [];
                 }
+                this.currentAvg = data.currentAvg;
+                this.currentPeak = data.currentPeak;
+                this.weekAvg = data.weekAvg;
+                this.weekPeak = data.weekPeak;
+                this.monthAvg = data.monthAvg;
+                this.monthPeak = data.monthPeak;
                 this.totalUserCount = this.domain.loggedInUsersListGridData.length;
             }
         });
