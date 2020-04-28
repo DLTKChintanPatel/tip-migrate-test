@@ -1,4 +1,4 @@
-// LINT_TAG F4A1A92E6BD40310DA6AA381378163F4D2A3D265BC8C8F8B98BE759CE9639686
+// LINT_TAG C83BB3DD8407950ED96EB3AA25820623ED8BCBF4D7EACEB65BA16D6B459B0FFF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1109,7 +1109,7 @@ public class ReceivingInspectionService {
             qOptions.getCriteria().add(sb.toString());
         }
 
-        List<ReceivingInspectionRecordDTO> tlist = receivingDAO.queryRiList(buList, userInfo.getRestrictCustomer(), qOptions, riSetup.getDfltKeyRelVal(), riSetup.getSubstPartRev());
+        List<ReceivingInspectionRecordDTO> tlist = receivingDAO.queryRiList(buList, userInfo.getRestrictCustomer(), qOptions, riSetup.getDfltKeyRelVal(), riSetup.getSubstPartRev(), req.getrStatus());
 
         List<ExportItemDTO<ReceivingInspectionRecordDTO>> explist = new ArrayList<>();
 

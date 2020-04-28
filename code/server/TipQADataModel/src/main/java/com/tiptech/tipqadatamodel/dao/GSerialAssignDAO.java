@@ -1825,14 +1825,16 @@ public class GSerialAssignDAO {
             GSerialAssignAudit gSerialAssignAudit = new GSerialAssignAudit();
             BeanUtils.copyProperties(gSerialAssign, gSerialAssignAudit);
             session.save(gSerialAssignAudit);
-            session.update(snTransCurr);
-            for(SnTransHist snTransHist: snTransHistList){
-                snTransHist.setSerialnum(sn);
-                snTransHist.setPartNumber(pn);
-                snTransHist.setPrevWorkOrder(snTransHist.getWorkOrder());
-                snTransHist.setWorkOrder(wo);
-                snTransHist.setOperator(operator);
-                session.update(snTransHist);
+            if (snTransCurr != null) {
+                session.update(snTransCurr);
+                for(SnTransHist snTransHist: snTransHistList){
+                    snTransHist.setSerialnum(sn);
+                    snTransHist.setPartNumber(pn);
+                    snTransHist.setPrevWorkOrder(snTransHist.getWorkOrder());
+                    snTransHist.setWorkOrder(wo);
+                    snTransHist.setOperator(operator);
+                    session.update(snTransHist);
+                }
             }
             tx.commit();
             session.close();
