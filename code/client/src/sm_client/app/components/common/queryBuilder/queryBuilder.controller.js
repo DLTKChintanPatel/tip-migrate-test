@@ -1,4 +1,4 @@
-// LINT_TAG 49EDA9B9A60B4A35EC57A1C4EED5F1035178B9806329A081A8B2092F7151241
+// LINT_TAG 6FFF0341B1CA2AB142CB24457D5F9FCA921D4AB766434F1BCAB3AF889EDD65E2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -2436,7 +2436,7 @@ class QueryBuilderController extends ComponentController {
 
     moveToQueryTab(event) {
         this.buildFindElements();
-        openTab(event, 'queryFind');
+        openQueryTab(event, 'queryFind');
     }
 }
 

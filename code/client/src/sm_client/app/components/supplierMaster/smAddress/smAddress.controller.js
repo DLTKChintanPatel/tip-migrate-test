@@ -1,4 +1,4 @@
-// LINT_TAG A54310BF250FC18B6F516CA29E80F3E985BA5CBE4377ED1D59E37D9A5BD3D688
+// LINT_TAG 8055F1B71B89851B0A7FB31AB996905620AE707E5CB5C0729E2B960CDBB249AB
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -590,7 +590,7 @@ class SmAddressController extends SupplierMasterController {
                     self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newrec = data.smRecord;
-                    if (newrec.isSuccess) {
+                    if (data.isSuccess) {
                         self.addressList.splice(self.addressIdx, 1);
                         if (self.addressList.length <= self.addressIdx) {
                             self.addressIdx--;

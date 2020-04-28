@@ -88,7 +88,7 @@
                 <legend class="scheduler-border">{{vm.vari[0].AUTHOR}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].SHOW_AUTHOR_APP}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Show_Author', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_AUTHOR_APP}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showAuthorValue"></div>

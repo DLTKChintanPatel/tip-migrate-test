@@ -1,4 +1,4 @@
-// LINT_TAG 3F2C3F73330A154B11895E79A936419697E64552AB3997664FD3652ADC15D433
+// LINT_TAG 582DA83E1B8E03C2EDC7C9AE7B16E3B1FAD2411619249890C4C535B59AF00419
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -106,6 +106,9 @@ class ItemMasterQueryController extends ItemMasterController {
                 "displayKey":   'M'
             },
         ];
+
+        let displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("ItemMasterQueryParentId", displayAdminPane);
 
         this.mslLevelArray = [ '', '1', '2', '3', '3a', '4', '5', '5a', '6' ];
         this.itemmasterdomain.deleteDisable = true;
@@ -422,14 +425,14 @@ class ItemMasterQueryController extends ItemMasterController {
                 self.updateUiConfig(self);
             },
             "update": () => {
-                if (receiving) {
+                if (this.receiving) {
                     // view.map(function (i) {
                     //     if (i.isLocked) {
                     //         i.isLocked = false;
                     //         self.updateUiConfig(self);
                     //     }
                     // });
-                    receiving = false;
+                    this.receiving = false;
                 }
             }
         };
@@ -1559,6 +1562,22 @@ class ItemMasterQueryController extends ItemMasterController {
         //     "isNullIconVisible":       false,
         //     "isValidationIconVisible": false
         // },
+        {
+            "id":                      "suppressMatAllocToHost",
+            "elementType":             "tristatecheckbox",
+            "displayLabelID":          "SUPPRESS_MATERIAL_ALLOCATION_TO_HOST",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "itemmasterdomain.queryObj",
+            "bindValue":               "suppressMatAllocToHost",
+            // "ngChangeEventName":       "dataChanged",
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false
+        },
         ];
         this.durationView = [ {
             "id":                      "durationOnlyLabel",
@@ -1834,22 +1853,6 @@ class ItemMasterQueryController extends ItemMasterController {
             // "ngChangeEventName":       "dataChanged",
             "numMinValue":             0,
             "numMaxValue":             999999999,
-            "isLockIconVisible":       false,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id":                      "suppressMatAllocToHost",
-            "elementType":             "tristatecheckbox",
-            "displayLabelID":          "SUPPRESS_MATERIAL_ALLOCATION_TO_HOST",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSourceName":          "itemmasterdomain.queryObj",
-            "bindValue":               "suppressMatAllocToHost",
-            // "ngChangeEventName":       "dataChanged",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,

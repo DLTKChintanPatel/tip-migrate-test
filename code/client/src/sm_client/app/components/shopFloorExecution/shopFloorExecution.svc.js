@@ -1,4 +1,4 @@
-// LINT_TAG F25FBC94BABF6419F2D456423B4CC9B327A5A9FBC088D914A34311BBEBF5529
+// LINT_TAG 2A3C30EC23CA682F9863B30C1740A6D7205D2BA26BFAB94D6269428E50FCA5A8
 'use strict';
 import $log from 'hlog';
 
@@ -393,7 +393,7 @@ class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'issuedQuantity',
                 "dataType":     'number',
-                "allowEditing": false,
+                "allowEditing": userCanEdit && !areInventoryItemAndLotCodeLocked,
                 "caption":      lang.ISSUED_QUANTITY
             },
             {

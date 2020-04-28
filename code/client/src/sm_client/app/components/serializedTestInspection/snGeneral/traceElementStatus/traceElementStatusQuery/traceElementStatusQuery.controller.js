@@ -1,4 +1,4 @@
-// LINT_TAG 8B9A23B7A315412CFA0FD0AE043FC113BE2541983FDACB57F33521DB873CBFAA
+// LINT_TAG C2BA0616510919CA3B59002B3D578B1985264BB97E7FB4B0DFA2904C457B2C05
 'use strict';
 import $log from 'hlog';
 import TraceElementStatusController from '../traceElementStatus.controller';
@@ -223,7 +223,7 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
     }
 
     openFactoryFindFormModal() {
-        openFactoryFindForm(this, "SN", false);
+        openFactoryFindForm(this);
     }
 
     factoryFindFormGridClickOK(selectedRows) {
