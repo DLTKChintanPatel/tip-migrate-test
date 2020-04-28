@@ -1,4 +1,4 @@
-// LINT_TAG C94C378FB8AFE71BD9F457F496D784DEF15F17B5B67A298B0160D05678953EB8
+// LINT_TAG F1A3F5D90D4785968AE544385D64B9D6A7A5186933C938F1E8CE9449C6CF506
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8689,7 +8689,7 @@ class DataService {
     getLoggedInUsersHist(params) {
         return this.doPut('getLoggedInUsersHist', params);
     }
-    
+
     getItemMasterUiConfig(params) {
         return this.doPut('securityGroup/getItemMasterUiConfig', params);
     }

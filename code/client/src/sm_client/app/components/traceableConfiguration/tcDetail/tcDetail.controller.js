@@ -1,4 +1,4 @@
-// LINT_TAG 9A66AF7551D95CA2CC3C5779FF57DEAEFFC03014685DFCAF373A783A5141FD85
+// LINT_TAG B1C1311CD0A614B48ED48BBEC38EE149BAFE4F957A2D7E9434CFAE2BE1AC999A
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2551,7 +2551,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     clickApplyChanges () {
-        // 40219 - remove sub step order validation and allow null. 
+        // 40219 - remove sub step order validation and allow null.
         // if (this.validateStepOrderSub()) {
         for (let row of this.tcLowerLevelList) {
             row.validateSerialNumber = row.traceBySerialNumber == 'T';
@@ -2564,7 +2564,7 @@ class TcDetailController extends TraceableConfigurationController {
         getGridInstance(this.tcLowerLevelGridContainer).saveEditData().then(() => {
             this.isApplyClicked = true;
             this.skipDupRowValidation = true;
-            // 40219 - remove sub step order validation and allow null. 
+            // 40219 - remove sub step order validation and allow null.
             // if (this.validateStepOrderSub()) {
             this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation);
             this.lowerEditingStart = false;

@@ -1,12 +1,12 @@
-// LINT_TAG E6E168F7DCF608F714B1425CC4B562F666BDFBC7A5DF16E29664585F7E5393B
+// LINT_TAG 1EC7E6FEE2A17751EB597984AF10985962A62425E96A597D833A366E73F54DFC
 'use strict';
 import $log from 'hlog';
-import ComponentController from './../../components.controller'
+import ComponentController from './../../components.controller';
 
 var parentScope = {};
 var findFormSaveQueryScope;
 
-class FindFormSaveQueryController extends ComponentController{
+class FindFormSaveQueryController extends ComponentController {
     constructor ( $stateParams, $state, $q, $scope, dataService, $timeout ) {
         super('findFormSaveQuery', dataService, $state, $q, $scope);
         this.dataService = dataService;
@@ -26,7 +26,7 @@ class FindFormSaveQueryController extends ComponentController{
         this.settingPkToQueryMap = {};
         this.currentSelectedQuery = {};
         this.savedQueries = [];
-        for(let i = 0; i < this.userData.securityGroups.length; i++) {
+        for (let i = 0; i < this.userData.securityGroups.length; i++) {
             let element = {
                 "group":   this.userData.securityGroups[i],
                 "enabled": false
@@ -43,9 +43,9 @@ class FindFormSaveQueryController extends ComponentController{
                 this.queryInfos = data;
                 let allowedSecurityGroups = this.queryInfos.securityGroups;
                 this.hasSecGroups = this.userData.securityGroups.length > 0;
-                if(allowedSecurityGroups && allowedSecurityGroups.length > 0) {
-                    for(let i = 0; i< this.securityGroups.length; i++) {
-                        if(allowedSecurityGroups.includes(this.securityGroups[i].group)) {
+                if (allowedSecurityGroups && allowedSecurityGroups.length > 0) {
+                    for (let i = 0; i < this.securityGroups.length; i++) {
+                        if (allowedSecurityGroups.includes(this.securityGroups[i].group)) {
                             this.securityGroups[i].enabled = true;
                         } else {
                             this.securityGroups[i].enabled = false;
@@ -57,7 +57,7 @@ class FindFormSaveQueryController extends ComponentController{
     }
 
     savedQueryChanged() {
-        if(this.selectedQuery) {
+        if (this.selectedQuery) {
             let selectedQuery = this.savedQueries.find(x => {
                 return x.configName == this.selectedQuery.configName;
             });
@@ -70,7 +70,7 @@ class FindFormSaveQueryController extends ComponentController{
     }
 
     saveQueryModalClickOk(confirm) {
-        angular.element('#' + this.findformname+'').modal('hide');
+        angular.element('#' + this.findformname + '').modal('hide');
         angular.element('#' + this.findformname + 'SavePrompt').modal('hide');
         for (let config in this.savedQueries) {
             if (this.savedQueries[config].configName === this.configName) {
@@ -116,8 +116,8 @@ class FindFormSaveQueryController extends ComponentController{
                 delete this.settingPkToQueryMap[result.data.gUserSettingsPk];
                 let element = {
                     "gUserSettingPk": result.data.gUserSettingsPk,
-                    "configName"    : newConfig.configName
-                }
+                    "configName":     newConfig.configName
+                };
                 this.currentSelectedQuery = angular.copy(element);
                 this.selectedQuery = element;
 
@@ -139,7 +139,7 @@ class FindFormSaveQueryController extends ComponentController{
 
     saveClicked() {
         this.canEdit = this.isNullOrEmpty(this.configName) ? false : true;
-        angular.element('#' + this.findformname+'').modal('show');
+        angular.element('#' + this.findformname + '').modal('show');
     }
 
     closeModal(modalName) {
@@ -177,7 +177,7 @@ class FindFormSaveQueryController extends ComponentController{
 export function initializeFindFormSaveQuery ( pageScope, queryObjetVarName ) {
     $log.info( "find form save query" );
     parentScope = pageScope;
-    if(findFormSaveQueryScope) {
+    if (findFormSaveQueryScope) {
         //setting the parent query param object variable name
         findFormSaveQueryScope.queryObjectVarName = queryObjetVarName;
         findFormSaveQueryScope.initiateSaveQueryFields();
@@ -185,7 +185,7 @@ export function initializeFindFormSaveQuery ( pageScope, queryObjetVarName ) {
 }
 
 export function clearSavedQuery() {
-    if(findFormSaveQueryScope) {
+    if (findFormSaveQueryScope) {
         findFormSaveQueryScope.selectedQuery = {};
         findFormSaveQueryScope.currentSelectedQuery = {};
     }
