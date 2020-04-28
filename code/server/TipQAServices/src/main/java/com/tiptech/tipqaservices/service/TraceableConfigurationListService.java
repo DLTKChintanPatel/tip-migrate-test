@@ -1,4 +1,4 @@
-// LINT_TAG B52302F87807D8939DD75613974CE1481704C59FD5AF7F2ACCCF3C0FB53FD462
+// LINT_TAG DC86070CCAA6F9E79E03FF2FD16CF2D14BE698E53CB82BD49969E12B818A32C8
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2256,8 +2256,8 @@ public class TraceableConfigurationListService {
 
             SnBomUpper bomUpperLevel = req.getUpper();
             List<SnBomLower> bomLowerList = req.getLowerList();
-            updateTcBomRecord(bomUpperLevel, bomLowerList, req.isModKeyData());
             TcBOMRequestDTO upperOldBomReqCheckDTO = buildTcBOMRequestDTO(bomUpperLevel);
+            updateTcBomRecord(bomUpperLevel, bomLowerList, req.isModKeyData());
             upperOldBomReqCheckDTO.setBusinessUnit(req.getBusinessUnit());
             //get old record to turn inactive
             SnBomUpper upperOld = itemDAO.getBomUpper(upperOldBomReqCheckDTO);
