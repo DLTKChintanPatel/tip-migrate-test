@@ -1,4 +1,4 @@
-// LINT_TAG 2D14E20464AF8CCCCE8B4228AFC1A8FD397B6DA643556313453C3DAB6AC688E4
+// LINT_TAG D849B6827990A95BADAE1DE7FC2B954F263CB43BEE0442719D2B0E9B966E659C
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -39,13 +39,19 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         });
         this.riMaintenanceGridConfig = this.getListGridConfig(this);
         0;
+        this.addCol = {};
+        this.addCol.active = {
+            "display": 'ACTIVE',
+            "val":     true
+        };
         this.queryArg = {
             "queryType":    'RI_M',
             "accessName":   '',
             "useDefault":   true,
             "loadFunction": this.handleQuery,
             "autoLoad":     true,
-            "ctx":          this
+            "ctx":          this,
+            "addCol":       this.addCol
         };
 
         $scope.$on('SEND_QB_PREP', function (event, arg) {
