@@ -1,4 +1,4 @@
-// LINT_TAG 2D20ED02BA88B7F8B37C9D40C7EE34A463E5ABB88E28B8E240040060ABF2A8D0
+// LINT_TAG D6368F5F40491A3AA16FA9AF8AE20F9B0A2347E13E5B334F66B489EF57A7EE46
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -546,7 +546,7 @@ class NonconformanceController extends ComponentController {
             return true;
         }
         if (this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.ncStatus === 'WCA' &&
-            !(this.checkCurrentPage('causecorrectiveaction') || this.checkCurrentPage('disposition') || this.checkCurrentPage('approvals') ||
+            !(this.checkCurrentPage('causecorrectiveaction') ||
                 this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
             return true;
         }
