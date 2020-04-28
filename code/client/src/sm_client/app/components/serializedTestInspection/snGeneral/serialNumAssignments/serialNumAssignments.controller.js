@@ -330,8 +330,22 @@ class SerialNumAssignmentsController extends ComponentController {
                 this.domain.selectedListRow.modelNumber = updatedRecord.modelNumber;
                 this.domain.selectedListRow.itemType = updatedRecord.itemType;
                 this.setRecord( this.domain.selectedListRow);
+                this.valueChanged = false;
             }
         });
+    }
+
+    cancelModifyKeyData () {
+        this.valueChanged = false;
+    }
+
+    recordChanged (newValue) {
+        this.valueChanged = false;
+        if (newValue && (newValue != this.domain.selectedListRow.serialnum)) {
+           this.valueChanged = true;
+        } else {
+           this.valueChanged = false;
+        }
     }
 
     getEditorConfig() {
