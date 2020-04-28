@@ -275,6 +275,7 @@ class SerialNumAssignmentsController extends ComponentController {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
         if (selectedRows && selectedRows.length > 0) {
             this.newPn = selectedRows[0].partNumber;
+            this.valueChanged = true;
         }
     }
 
@@ -287,6 +288,7 @@ class SerialNumAssignmentsController extends ComponentController {
         angular.element("#WorkOrderFind").modal("hide");
         if (selectedListRow) {
             this.newWo = selectedListRow.workOrder;
+            this.valueChanged = true;
         }
     }
 
@@ -339,12 +341,26 @@ class SerialNumAssignmentsController extends ComponentController {
         this.valueChanged = false;
     }
 
-    recordChanged (newValue) {
+    recordChanged(field, newValue) {
         this.valueChanged = false;
-        if (newValue && (newValue != this.domain.selectedListRow.serialnum)) {
-           this.valueChanged = true;
-        } else {
-           this.valueChanged = false;
+        switch (field) {
+            case "S":
+                if (newValue && newValue != this.domain.selectedListRow.serialnum) {
+                    this.valueChanged = true;
+                }
+                break;
+            case "P":
+                if (newValue && newValue != this.domain.selectedListRow.partNumber) {
+                    this.valueChanged = true;
+                }
+                break;
+            case "W":
+                if (newValue && newValue != this.domain.selectedListRow.workOrder) {
+                    this.valueChanged = true;
+                }
+                break;
+            default:
+                break;
         }
     }
 
@@ -352,7 +368,7 @@ class SerialNumAssignmentsController extends ComponentController {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 300;
-        editorConfig.readOnly = 'false';
+        editorConfig.readOnly = '!this.valueChanged ';
         editorConfig.bindingOptions = {
             "value":    'vm.modifyComment',
             "readOnly": 'false',
