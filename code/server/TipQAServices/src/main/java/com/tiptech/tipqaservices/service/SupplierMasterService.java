@@ -1116,7 +1116,7 @@ public class SupplierMasterService {
             if ( isNew ) {
                 //srPCode = new SrPCodes();
                 BeanUtils.copyProperties( supplierCapability, srPCode );
-                List<GProcessCodes> processCodes = gProcessCodesDAO.getProcessCodesForNc( businessUnitList );
+                List<GProcessCodes> processCodes = gProcessCodesDAO.getProcessCodesForSr( businessUnitList );
                 for ( int i = 0; i < processCodes.size(); i++ ) {
                     if ( processCodes.get( i ).getProcessCode().equalsIgnoreCase( supplierCapability.getProcessCode() ) ) {
                         canSave = true;
@@ -1171,7 +1171,7 @@ public class SupplierMasterService {
     public ProcessCodeListDTO getProcessCodes () {
         ProcessCodeListDTO response = new ProcessCodeListDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList( userInfo.getBusinessUnit() );
-        List<GProcessCodes> processCodes = gProcessCodesDAO.getProcessCodesForNc( businessUnitList );
+        List<GProcessCodes> processCodes = gProcessCodesDAO.getProcessCodesForSr( businessUnitList );
         response.setProcessCodesList( processCodes );
         return response;
     }
