@@ -35,12 +35,27 @@ Begin
 			BUSINESS_UNIT nvarchar(3) NOT NULL,
 			ACKNOWLEDGED_BY nvarchar(8) NOT NULL,
 			DATE_ACKNOWLEDGED datetime NOT NULL,
-      STEP_ORDER numeric(10,0) NOT NULL,
-	    STEP_ORDER_SUB numeric(10,0) NOT NULL
+            STEP_ORDER numeric(10,0) NOT NULL,
+	        STEP_ORDER_SUB numeric(10,0) NOT NULL
 			CONSTRAINT SN_SPEC_INST_REVIEW_HIST_PK PRIMARY KEY (SN_SPEC_INST_REVIEW_HIST_PK)
 		);
-		CREATE UNIQUE INDEX SN_SPEC_INST_REVIEW_HIST001 ON SN_SPEC_INST_REVIEW_HIST (STEP_ORDER,STEP_ORDER_SUB,ACKNOWLEDGED_BY,BUSINESS_UNIT,WORK_ORDER,OPERATION_CODE);
 	end;
+end
+go
+
+DECLARE @filename varchar(10)
+DECLARE @res int
+DECLARE @ex int
+select @filename = 'm200427a'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.12';
+if @res = 0
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	CREATE UNIQUE INDEX SN_SPEC_INST_REVIEW_HIST001 ON SN_SPEC_INST_REVIEW_HIST (STEP_ORDER,STEP_ORDER_SUB,ACKNOWLEDGED_BY,BUSINESS_UNIT,WORK_ORDER,OPERATION_CODE);
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
