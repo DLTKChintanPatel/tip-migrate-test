@@ -1,11 +1,24 @@
 <div role="tabpanel" class="tab-pane active" id="tab_detail" style="margin-bottom: 100px">
     <div class=" white-bk" style="padding:20px">
         <div class="row">
-            <div class='col-xs-12'>
+            <div class='col-xs-10'>
                 <tipgrid gridcontainer="vm.loggedInUsersGridContainer" gridconfig="vm.loggedInUsersGridConfig"
                     results="vm.domain.loggedInUsersListGridData" stategenericname="vm.loggedInUsersGenericName"
                     lang="vm.vari[0]" pagescope="vm">
                 </tipgrid>
+            </div>
+            <div class='col-xs-2'>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].USER_COUNT_INFORMATION}}">{{vm.vari[0].USER_COUNT_INFORMATION}}</legend>
+                    <div>
+                        <div id="buShowCheckBox" dx-check-box='{ onValueChanged: refresh}' ng-change="vm.refresh()" ng-model="vm.domain.showAllBu" ></div>
+                        <label>{{vm.vari[0].SHOW_ALL_BUSINESS_UNITS}}</label>
+                    </div>
+                    <div>
+                        <label>{{vm.vari[0].TOTAL_USER_COUNT}}</label>
+                        <input type="text" id="userCountTotal" class="form-control uppercase" ng-model="vm.totalUserCount" ng-readonly="true"  autocomplete="off">
+                    </div>
+                </fieldset>
             </div>
         </div>
     </div>
