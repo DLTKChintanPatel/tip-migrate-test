@@ -9907,9 +9907,14 @@ UPDATE_TRACEABLE_BOM = Update Traceable BOM
 YOU_ARE_CHANGING_TC_REQUIREMENTS_FOR_THIS_PART = You are changing Traceability Requirements For This Part
 PRESS_OK_TO_UPDATE_SN_TC_BOM_TO_MATCH_TC_CHANGES = Press OK to Update Selected SN Traceable BOM Records to Match Your Traceability Changes
 LOCKED_BOM_REC_WILL_NOT_BE_UPDATED = BOM records which are locked will not be updated from this screen. You may need to manually update the BOM's lower level record[s]
-STOPPED_RUNNING_AGENT = Since the agent is already running this change will be in affect after the current execution is completed.PEAK = Peak
+STOPPED_RUNNING_AGENT = Since the agent is already running this change will be in affect after the current execution is completed.
+PEAK = Peak
 LIFE_LIMIT_DAYS_NOTE_NO_LIMIT = Life Limit Days *Note: 0 represents no limit.
 ITEM_MASTER_UI_CONFIG=Item Master UI Configuration
 PRIMARY_SECURITY_GROUP = Primary Security Group
 SFE_WORK_ORDER_PLAN_REVISION_CHANGED_WARNING = Please review the instructions for the Step as they may have changed.\nSelecting "OK" acknowledges you have read the message and will allow you to continue.
 RECORD_CHANGED = Record Changed
+DELETE_SAVED_QUERY = Do you want to delete %1%
+SHOW_ALL_BUSINESS_UNITS = Show All Business Units
+USER_COUNT_INFORMATION = User Count Information
+TOTAL_USER_COUNT = Total User Count

@@ -1,4 +1,4 @@
-// LINT_TAG 9B7BFBA8EDE1C4B77224D4B8A2C16348672B81CE582A6CF28F10B69CC06F9CF6
+// LINT_TAG 13A60AF87952F2AE23E7A2B7AD6D0EA23665FA0A3E25A9E8C9FCF5F2022CA7E6
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -27,13 +27,17 @@ public class GridLayoutDAO extends BaseDAO{
     final String MODULE = "WEB";
     final String SPLITTER_SPECIFIC_NAME = "TIP_SPLITTER_STATE";
     
-    public GUserSettings getGUserSettings(String loginId, String screenName, String configName){
+    public GUserSettings getGUserSettings(String loginId, String screenName, String configName, String specificName){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GUserSettings.class);
         cr.add(Restrictions.eq("loginid", loginId));
         cr.add(Restrictions.eq("module", MODULE));
         cr.add(Restrictions.eq("version", VERSION));
-        cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
+        if(specificName != null && "FIND_FORM_SAVED_QUERY".equals(specificName)) {
+            cr.add(Restrictions.eq("specificName", specificName));
+        } else {
+            cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
+        }
         //NJP: Droped SETTING_TYPE from the criteria since it can be either 4 or 7
         cr.add(Restrictions.eq("genericName", screenName));
         if(!StringHelper.isNullorEmpty(configName)){
@@ -44,14 +48,18 @@ public class GridLayoutDAO extends BaseDAO{
         GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
         return gUserSettings;
     }
-    
-    public boolean updateGUserSettings(String loginId, String screenName, String configName, String ldata, boolean isPublic){
+
+    public boolean updateGUserSettings(String loginId, String screenName, String configName, String ldata, boolean isPublic, String whereFrom){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GUserSettings.class);
         cr.add(Restrictions.eq("loginid", loginId));
         cr.add(Restrictions.eq("module", MODULE));
         cr.add(Restrictions.eq("version", VERSION));
-        cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
+        if(whereFrom != null && "findFormSaveQuery".equals(whereFrom)) {
+            cr.add(Restrictions.eq("specificName", "FIND_FORM_SAVED_QUERY"));
+        } else {
+            cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
+        }
         //NJP: Droped SETTING_TYPE from the criteria since it can be either 4 or 7
 //        cr.add(Restrictions.eq("settingType", SETTING_TYPE));
         cr.add(Restrictions.eq("genericName", screenName));
@@ -68,7 +76,11 @@ public class GridLayoutDAO extends BaseDAO{
                 gUserSettings.setModule(MODULE);
                 gUserSettings.setSettingType(!isPublic? SETTING_TYPE : GLOBAL_SETTING_TYPE);
                 gUserSettings.setGenericName(screenName);
-                gUserSettings.setSpecificName(SPECIFIC_NAME);
+                if(whereFrom != null && "findFormSaveQuery".equals(whereFrom)) {
+                    gUserSettings.setSpecificName("FIND_FORM_SAVED_QUERY");
+                } else {
+                    gUserSettings.setSpecificName(SPECIFIC_NAME);
+                }
                 gUserSettings.setSData(configName);
                 gUserSettings.setVersion(VERSION);
                 // rjw: saving as hibernate, we need to convert to clob

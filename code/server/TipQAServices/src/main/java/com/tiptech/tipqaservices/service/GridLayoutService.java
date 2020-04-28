@@ -1,4 +1,4 @@
-// LINT_TAG 79A879ED3670D5BA8A58DF8C6471D6E58A2BBFA1978176228ACCC8D782620E0B
+// LINT_TAG 74E6784E1C8F7906416335E3A1D793441007A4AE4D25696D0C521B3C479466CA
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -40,7 +40,7 @@ public class GridLayoutService {
 //        String moduleId = getGridLayoutRequestDTO.getModuleId();
         String screenName = getGridLayoutRequestDTO.getScreenName();
         String configName = getGridLayoutRequestDTO.getConfigName();
-        GUserSettings gUserSettings = gridLayoutDAO.getGUserSettings(loginId, screenName, configName);
+        GUserSettings gUserSettings = gridLayoutDAO.getGUserSettings(loginId, screenName, configName, null);
         GridLayoutDTO response = new GridLayoutDTO(gUserSettings);
         return response;
     }
@@ -51,7 +51,7 @@ public class GridLayoutService {
         String configName = gridLayoutDTO.getConfigName();
         String ldata = gridLayoutDTO.getLdata();
         boolean isPublic = false;
-        boolean success = gridLayoutDAO.updateGUserSettings(loginId, screenName, configName, ldata, isPublic);
+        boolean success = gridLayoutDAO.updateGUserSettings(loginId, screenName, configName, ldata, isPublic, null);
         SetGridLayoutResponseDTO setGridLayoutResponseDTO = new SetGridLayoutResponseDTO();
         setGridLayoutResponseDTO.setSuccess(success);
         return setGridLayoutResponseDTO;
@@ -101,13 +101,18 @@ public class GridLayoutService {
         String ldata = request.getLdata();
         List<String> securityGroups = request.getSecurityGroups();
         //If private grid then just updateRelation G_USER_SETTINGS
-        boolean success = gridLayoutDAO.updateGUserSettings(loginId, screenName, configName, ldata, request.getIsPublic());
+        boolean success = gridLayoutDAO.updateGUserSettings(loginId, screenName, configName, ldata, request.getIsPublic(), request.getWhereFrom());
         GridConfigUpdateResponseDTO response = new GridConfigUpdateResponseDTO();
         
         //If public grid then updateRelation G_USER_SETTINGS_TO_SECURITY
         if(success){
-            GUserSettings gUserSettings = gridLayoutDAO.getGUserSettings(loginId, screenName, configName);
-                        
+            GUserSettings gUserSettings;
+            if(request.getWhereFrom() != null && "findFormSaveQuery".equals(request.getWhereFrom())) {
+                gUserSettings = gridLayoutDAO.getGUserSettings(loginId, screenName, configName, "FIND_FORM_SAVED_QUERY");
+            } else {
+                gUserSettings = gridLayoutDAO.getGUserSettings(loginId, screenName, configName, null);
+            }
+
             if(request.getgUserSettingsPk() == 0 && request.getIsPublic()){
                 List<AcSecurityGroup> publicGridSecurityGroups = securityDAO.getSecurityGroupsByNames(securityGroups, request.getBusinessUnit());
                 List<Long> secGroupPks = publicGridSecurityGroups.stream().map(AcSecurityGroup::getAcSecurityGroupPk).collect(Collectors.toList());

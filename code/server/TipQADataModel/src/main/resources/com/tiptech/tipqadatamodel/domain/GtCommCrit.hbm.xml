@@ -221,6 +221,9 @@
         <comment>Minimum Decimal Precision to Follow</comment>
       </column>
     </property>
+    <property name="appliesToPmDays" type="string">
+      <column length="1" name="APPLIES_TO_PM_DAYS" not-null="true" default="'F'"/>
+    </property>
   </class>
 
   <database-object>

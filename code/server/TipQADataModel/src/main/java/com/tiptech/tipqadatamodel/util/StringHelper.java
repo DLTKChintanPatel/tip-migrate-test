@@ -1,4 +1,4 @@
-// LINT_TAG 5A3D0D99E2CAAE218DBC60D7FFAE34D89F4A3D21233424E8DB23E37DF75C82DC
+// LINT_TAG 9B28EAB5CD5FA476DFA476B214BDFD595EC731BF673F1C70C01EC90EE849A95
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -269,7 +269,7 @@ public final class StringHelper {
             memoHtml = memoHtml.substring(start, end);
         }
         memoHtml = convertTextSizePxToPt(memoHtml);
-        return memoHtml.replaceAll("&quot;", "&quot#&").replaceAll("font-family\\s*:.*?;","").replaceAll("&quot#&", "&quot;");
+        return memoHtml;
     }
 
     public static String convertTextSizePxToPt(String text) {
