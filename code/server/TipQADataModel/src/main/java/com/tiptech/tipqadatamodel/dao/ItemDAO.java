@@ -1,4 +1,4 @@
-// LINT_TAG 1C898D423110A9E8EFAD452F043B9192AEE5B55BC6ACD98F4468597C015C00DC
+// LINT_TAG FDF0894E60AB786C11D1BDFBD8A174E181B8246E75CB1BF1BD26B6ACDBA38A84
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -308,7 +308,8 @@ public class ItemDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER_EXT.TCM_OVER_CONSUMPTION_VLD, \n" );
         sb.append( "G_ITEM_MASTER_EXT.TEMPERATURE_CONTROLLED_ITEM, \n" );
         sb.append(" G_WORK_ORDER_PICK_LIST_2.TOTAL_ISSUED_QUANTITY, ");
-        sb.append(" SN_LOWER_LEVEL.ISSUED_QUANTITY ");
+        sb.append(" SN_LOWER_LEVEL.ISSUED_QUANTITY, ");
+        sb.append(" G_ITEM_MASTER_EXT.SUPPRESS_MAT_ALLOC_TO_HOST ");
         sb.append(" FROM SN_LOWER_LEVEL  ");
         sb.append(" LEFT JOIN SN_LOWER_LEVEL_EXT ");
         sb.append("        ON (SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL_EXT.SN_LOWER_LEVEL_PK)  ");
