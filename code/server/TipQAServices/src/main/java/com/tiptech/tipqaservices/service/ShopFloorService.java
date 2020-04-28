@@ -1,4 +1,4 @@
-// LINT_TAG 39A68ABDC6BA8F767A867DD484DDA3D0F6C64044685BA0BDDB30629E6AA079A
+// LINT_TAG 837833636AB4601BD6B9AF6D005B121F837CE23494DE6EC926A79FD54CAC8A0C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1310,7 +1310,7 @@ public class ShopFloorService {
     
     public boolean startWorkOrderOperation(UpdateWorkOrderOperationStepsRequestDTO request) throws Exception {
         boolean success = false;
-        if(request.getOperationStatus().equals("W")) {
+        if(request.getOperationStatus().equals("W") || request.getOperationStatus().equals("A")) {
             request.setOperationStatus("S");
             boolean isSuccessWoSteps = workOrderDAO.startOperationStep(request, null);
             if( isSuccessWoSteps ) {

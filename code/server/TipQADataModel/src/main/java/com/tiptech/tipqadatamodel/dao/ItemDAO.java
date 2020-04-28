@@ -3135,6 +3135,13 @@ public class ItemDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
         
         query.setParameter("businessUnit", req.getBusinessUnit());
+        if(req.getLlSoftwareType() != null && req.getLlSoftwareType().size() > 0){
+            query.setParameterList("softwareType", req.getLlSoftwareType());
+        }
+
+        if(req.getLlItemType() != null && req.getLlItemType().size() > 0){
+            query.setParameterList("itemType", req.getLlItemType());
+        }
 //        query.setParameterList("businessUnits", businessUnitList);
         
         if(req.getActive() != null && req.getActive() == false){
@@ -3356,10 +3363,10 @@ public class ItemDAO extends BaseDAO {
             }
         }
         if(req.getLlSoftwareType().size() > 0){
-            sql.append(" and lw.SOFTWARE_TYPE IN (" + req.getLlSoftwareType() + ") \n");
+            sql.append(" and lw.SOFTWARE_TYPE IN (:softwareType) \n");
         }
         if(req.getLlItemType().size() > 0){
-            sql.append(" and lw.ITEM_TYPE IN (" + req.getLlItemType() + ") \n");
+            sql.append(" and lw.ITEM_TYPE IN (:itemType) \n");
         }
 
         return sql.toString();
