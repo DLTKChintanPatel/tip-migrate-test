@@ -1,4 +1,4 @@
-// LINT_TAG E80D414A575A10DC74EF619325E467A46A1BBD18230D2E0A43E64534036D48EE
+// LINT_TAG DC66D32CB3BB77F1997865F6B74438A41F241F1AC7D85466093D6A0FF890349C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -230,6 +230,23 @@ public class WorkOrderDAO extends BaseDAO {
         List<GWorkOrderOperationSteps> responseList = query.list();
 
         return responseList;
+    }
+
+    public Long getMaxGWoOpStepsRouteRev(Session session, String workOrder, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select max(ROUTE_REV) from G_WORK_ORDER_OPERATION_STEPS op \n");
+        sql.append("where (WORK_ORDER = :WORK_ORDER) \n");
+        sql.append("and (BUSINESS_UNIT = :BUSINESS_UNIT)");
+
+        NativeQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("WORK_ORDER", workOrder);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        BigDecimal routeRev = (BigDecimal)query.uniqueResult();
+        if(isNull(routeRev)) {
+            return null;
+        } else {
+            return routeRev.longValue();
+        }
     }
 
     public List<GWorkOrderOperationSteps> getHandheldWOOperationAndStepOrderSub(String workOrder, String businessUnit, long stepOrder) {
