@@ -1,4 +1,4 @@
-// LINT_TAG DD4F2B05D6F0709D8540CE1DF90F6B01D93919BD19ABDB0A6F25191F792D3DCE
+// LINT_TAG 2F17DA6C70A26D6B40777CF6AAA7A411F17D6CA5EDC21DC7BD4079F0BD523815
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2392,19 +2392,18 @@ public class ManufacturingPlanService {
                                 session.update(changeRecord);
                             }
 
-                            if (!isNull(request.getSpecInstSn()) && request.getSpecInstSn() > 0) {
-                                manufacturingPlanDAO.cancelGInstruction(request.getSpecInstSn(),
-                                        request.getBusinessUnit(),
-                                        userInfo.getLoginId(),
-                                        session);
+                            manufacturingPlanDAO.cancelGInstruction(request.getPlanNumber(),
+                                    request.getPlanRevision(),
+                                    request.getBusinessUnit(),
+                                    userInfo.getLoginId(),
+                                    session);
 
-                                changeRecord = updateChangeEventForAll(request.getPlanNumber(),
-                                        request.getPlanRevision(),
-                                        businessUnitList,
-                                        "S", "NEW");
-                                if (!isNull(changeRecord)) {
-                                    session.update(changeRecord);
-                                }
+                            changeRecord = updateChangeEventForAll(request.getPlanNumber(),
+                                    request.getPlanRevision(),
+                                    businessUnitList,
+                                    "S", "NEW");
+                            if (!isNull(changeRecord)) {
+                                session.update(changeRecord);
                             }
 
                             manufacturingPlanDAO.deletePlanApprs(request.getPlanNumber(), request.getPlanRevision(), request.getBusinessUnit(), session);
