@@ -1,4 +1,4 @@
-// LINT_TAG 7F3A9CBE07C03B61FA7EB40E75FE6E0053380AD844F219729E013088F2741F0F
+// LINT_TAG FBFCBD43873163DE16D66A6FD8D3E5B73BB7D1D1B4C53E7BC99EE61C62EDD22A
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -125,6 +125,8 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private String traceByInventoryItemNumber;
     private Date shelfLifeExpiration;
     private Date shelfLifeWipExpiration;
+    private Long cureStepOrder;
+    private Long cureSubStepOrder;
     
     //From gItemMasterExt
     private String tcmOverConsumptionValid;
@@ -220,6 +222,8 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.temperatureControlledItem = (String) queryResult[85];
         this.totalIssuedQuantity = queryResult[86] != null ? (BigDecimal) queryResult[86] : null;
         this.issuedQuantity = queryResult[87] != null ? (BigDecimal) queryResult[87] : null;
+        this.cureStepOrder = queryResult[88] != null ? ((Number) queryResult[88]).longValue() : null;
+        this.cureSubStepOrder = queryResult[89] != null ? ((Number) queryResult[89]).longValue() : null;
         this.isDeleted = false;
         this.isModified = false;
         this.isInserted = false;
@@ -984,5 +988,20 @@ public class LowerLevelResponseDTO extends BaseDTO {
     public void setIssuedQuantity(BigDecimal issuedQuantity) {
         this.issuedQuantity = issuedQuantity;
     }
-    
+
+    public Long getCureStepOrder() {
+        return cureStepOrder;
+    }
+
+    public void setCureStepOrder(Long cureStepOrder) {
+        this.cureStepOrder = cureStepOrder;
+    }
+
+    public Long getCureSubStepOrder() {
+        return cureSubStepOrder;
+    }
+
+    public void setCureSubStepOrder(Long cureSubStepOrder) {
+        this.cureSubStepOrder = cureSubStepOrder;
+    }
 }

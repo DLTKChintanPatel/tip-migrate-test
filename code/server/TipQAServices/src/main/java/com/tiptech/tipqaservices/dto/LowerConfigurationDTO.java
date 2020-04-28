@@ -1,4 +1,4 @@
-// LINT_TAG 52EC6A3DEF10C85B35352B933920799F36A7AB5769B9BAC85DE95A81488FE96
+// LINT_TAG 141BE38FD4E39ACF84BF03330496C07074492AAED1C1442B0F43B3098D418465
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -116,6 +116,8 @@ public class LowerConfigurationDTO {
     private Date shelfLifeExpiration;
     private Date shelfLifeWipExpiration;
     private Long stepOrderSub;;
+    private Long cureStepOrder;
+    private Long cureSubStepOrder;
 
     public void setContainer(String container) {
         this.container = container;
@@ -861,7 +863,23 @@ public class LowerConfigurationDTO {
     public void setIssuedQuantity(BigDecimal issuedQuantity) {
         this.issuedQuantity = issuedQuantity;
     }
-    
+
+    public Long getCureStepOrder() {
+        return cureStepOrder;
+    }
+
+    public void setCureStepOrder(Long cureStepOrder) {
+        this.cureStepOrder = cureStepOrder;
+    }
+
+    public Long getCureSubStepOrder() {
+        return cureSubStepOrder;
+    }
+
+    public void setCureSubStepOrder(Long cureSubStepOrder) {
+        this.cureSubStepOrder = cureSubStepOrder;
+    }
+
     @Override
     public String toString() {
         return "LowerConfigurationDTO{" + "llSerialNumber=" + llSerialNumber +

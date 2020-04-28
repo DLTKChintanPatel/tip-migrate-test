@@ -1,4 +1,4 @@
-// LINT_TAG 17ECB05B679F9B0D5350EA29F6031A5D93C36343FF153F8525BB94DB15C36E4B
+// LINT_TAG 1BCDFAFF398F229292EED728FF3007968F3E2D91CF709FFCFE1DA02640EEA8E2
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -13,6 +13,8 @@ public class SnLowerLevelExt extends DomainBase {
     private String traceByInventoryItemNumber;
     private Date shelfLifeExpiration;
     private Date shelfLifeWipExpiration;
+    private Long cureStepOrder;
+    private Long cureSubStepOrder;
     @JsonIgnore
     private SnLowerLevel snLowerLevel;
 
@@ -70,5 +72,21 @@ public class SnLowerLevelExt extends DomainBase {
 
     public SnLowerLevel getSnLowerLevel() {
         return snLowerLevel;
+    }
+
+    public Long getCureStepOrder() {
+        return cureStepOrder;
+    }
+
+    public void setCureStepOrder(Long cureStepOrder) {
+        this.cureStepOrder = cureStepOrder;
+    }
+
+    public Long getCureSubStepOrder() {
+        return cureSubStepOrder;
+    }
+
+    public void setCureSubStepOrder(Long cureSubStepOrder) {
+        this.cureSubStepOrder = cureSubStepOrder;
     }
 }
