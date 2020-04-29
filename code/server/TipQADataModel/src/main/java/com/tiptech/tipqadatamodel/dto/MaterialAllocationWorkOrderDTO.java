@@ -1,4 +1,4 @@
-// LINT_TAG 1832EF101CE12EC780722CBFF1C514C2DCA564214C48E4CE50EAE61B6B317F92
+// LINT_TAG E9BE330B28F049A56BEB1F9FDA82AD023969BD72010165663177A0B0874D269D
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -21,6 +21,8 @@ public class MaterialAllocationWorkOrderDTO {
     //G_ITEM_MASTER
     private String partDesc;
     private String traceBySerialNumber;
+
+    private boolean isSerialized;
     
     public MaterialAllocationWorkOrderDTO(Object[] element) {
         int i = 0;
@@ -36,5 +38,29 @@ public class MaterialAllocationWorkOrderDTO {
         i++;
         this.traceBySerialNumber = (String)element[i++];
         this.project = (String) element[i];
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public boolean isSerialized() {
+        return isSerialized;
+    }
+
+    public void setSerialized(boolean serialized) {
+        isSerialized = serialized;
     }
 }
