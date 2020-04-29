@@ -1,4 +1,4 @@
-// LINT_TAG A0A8C85FD681DEB5836A740E623C4332E7FA29F293225BA00EBD88FAAAAD2266
+// LINT_TAG 761C200F533FEB24F9D6EBD7774C06012D16DD04D0F34E6CD0A25C97B13A53FE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6642,6 +6642,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         let filteredUpperLevels = [];
         for (let upperLevel of upperLevels) {
+            upperLevel.allocationStatus = this.lowerLevelTransactionType;
             for (let lowerLevel of upperLevel.lowerConfigurationList) {
                 if (lowerLevel.isDeleted || lowerLevel.isModified || lowerLevel.isInserted) {
                     filteredUpperLevels.push(upperLevel);
