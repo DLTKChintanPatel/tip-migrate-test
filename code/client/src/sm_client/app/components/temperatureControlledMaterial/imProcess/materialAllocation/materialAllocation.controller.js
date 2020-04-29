@@ -1,4 +1,4 @@
-// LINT_TAG A45C33C2D6F799AA84ACCEBC11FDBF6CE9D71CF3F4F73F562392F9501FE39F34
+// LINT_TAG DB746FD49FB68ADE2E592E2BE8A583E930EE83053A06D2433F3F3A39170A8989
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -207,17 +207,7 @@ class MaterialAllocationController extends ComponentController {
     }
 
     initWorkingQty () {
-        if (this.workingQty) {
-            if (this.domain.currentUpperSelectedRecord && this.domain.currentUpperSelectedRecord.workingQty) {
-                this.workingQty = this.domain.currentUpperSelectedRecord.workingQty;
-            } else if (this.domain.currentUpperSelectedRecord && this.workingQty <= this.domain.currentUpperSelectedRecord.orderQty) {
-                this.domain.currentUpperSelectedRecord.workingQty = this.workingQty;
-            } else if (this.domain.currentUpperSelectedRecord) {
-                this.domain.currentUpperSelectedRecord.workingQty = this.domain.currentUpperSelectedRecord.orderQty;
-            }
-        } else if (this.domain.currentUpperSelectedRecord) {
-            this.workingQty = this.domain.currentUpperSelectedRecord.workingQty;
-        }
+        this.workingQty = this.domain.currentUpperSelectedRecord.workingQty;
     }
 
     getExpireWarining(record) {
@@ -330,6 +320,11 @@ class MaterialAllocationController extends ComponentController {
                     });
                 } else {
                     result.workOrder.orderQty = result.workOrder.orderQty == null ? 0 : result.workOrder.orderQty;
+                    if (result.workOrder.serialized) {
+                        result.workOrder.workingQty = 0;
+                    } else {
+                        result.workOrder.workingQty = result.workOrder.orderQty;
+                    }
                     this.domain.upperGridData.push(result.workOrder);
                     this.clearWorkOrder();
                     this.focusId('workOrderMetarialAllocation');
@@ -935,7 +930,7 @@ class MaterialAllocationController extends ComponentController {
     }
 
     validateWorkingQty () {
-        if (this.domain.selectedWorkOrderData && this.workingQty > this.domain.selectedWorkOrderData.orderQty) {
+        if (this.domain.currentUpperSelectedRecord && this.workingQty > this.domain.currentUpperSelectedRecord.orderQty) {
             this.messageDialogBoxService.show(this.vari[0].WORKING_QTY_CANNOT_BE_GREATER_THAN_WO_QTY, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#workingQty').focus();
             });
@@ -943,8 +938,10 @@ class MaterialAllocationController extends ComponentController {
             this.messageDialogBoxService.show(this.vari[0].WORKING_QTY_CANNOT_BE_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#workingQty').focus();
             });
-        } else if (this.domain.selectedWorkOrderData) {
-            this.domain.selectedWorkOrderData.workingQty = this.workingQty;
+        } else if (this.domain.currentUpperSelectedRecord) {
+            let currentRecordIndex = this.domain.upperGridData.indexOf(this.domain.currentUpperSelectedRecord);
+            this.domain.upperGridData[currentRecordIndex].workingQty = this.workingQty;
+            this.domain.currentUpperSelectedRecord.workingQty = this.workingQty;
         }
     }
 
