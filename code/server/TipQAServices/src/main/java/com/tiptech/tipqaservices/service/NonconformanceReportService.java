@@ -515,7 +515,6 @@ public class NonconformanceReportService {
         //NC Report Header Data
         ArrayList<LabelValuePairDTO> headerContents = new ArrayList<>();
         fillHeaderContents(headerContents, ncRecord, reportLabels);
-        JRBeanCollectionDataSource headerDataSource = new JRBeanCollectionDataSource(headerContents);
         
         //NC Identification Data
         ArrayList<Nonconform> ncIdentificationData = new ArrayList<>();
@@ -627,7 +626,7 @@ public class NonconformanceReportService {
         parameters.put("businessUnit", ncRecord.getBusinessUnit());
         parameters.put("ncQty", ncRecord.getNcQtyNc());
 
-        parameters.put("headerDataSource", headerDataSource);
+        parameters.put("headerDataSource", headerContents);
         parameters.put("supplierAddressDataSource", supplierAddressDataSource);
         parameters.put("ncIdentificationDataSource", ncIdentificationDataSource);
         parameters.put("ncProcessingDatesDataSource", ncProcessingDatesDataSource);
