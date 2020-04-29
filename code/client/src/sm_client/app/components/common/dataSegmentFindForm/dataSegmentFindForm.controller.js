@@ -313,11 +313,12 @@ class DataSegmentFindFormController {
     }
 }
 
-export function openDataSegmentFindForm( pageScope, selectionModeSingle, params, timedelay, embedded, fromSpecificInstruction) {
+export function openDataSegmentFindForm( pageScope, selectionModeSingle, params, timedelay, embedded, fromSpecificInstruction, fromOperationCode) {
     angular.element('#dataSegmentQuery').modal('show');
     angular.element('#fdatasegmentQuery').trigger('click');
     if (self) {
         self.isFromSpecificInstruction = fromSpecificInstruction;
+        self.isFromOperationCode = fromOperationCode;
         self.initialize();
     }
     parentScope = pageScope;
