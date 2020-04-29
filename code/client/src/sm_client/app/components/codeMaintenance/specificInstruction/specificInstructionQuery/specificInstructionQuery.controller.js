@@ -1,4 +1,4 @@
-// LINT_TAG 66E37133EDACC93B023D40F1E0B80BE544B3C2DD04ADE4518402B01B356B7D32
+// LINT_TAG DB782696381439F3F48748F071A5F358467B7F3C978F31EEF8BD21E094650E1B
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -112,6 +112,7 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
                 } else {
                     this.domain.specificInstructionGridData = [];
                 }
+                this.domain.activeRecords = this.specificInstructionQuery.activeRecords;
                 this.domain.firstLoad = true;
                 if (this.domain.specificInstructionGridData.length == 1) {
                     this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData[0];
