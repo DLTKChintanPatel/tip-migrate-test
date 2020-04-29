@@ -1,4 +1,4 @@
-// LINT_TAG C944531F5A93F5496DB3B0A0812D0CDDB7C46C3251B89C5C3BFCCF625B4EC911
+// LINT_TAG B383553AAA2550F215CC25DEDE38459F49DB6D263CC6A3DFD4F3EE7A1B8E7331
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -889,6 +889,7 @@ class NonconformanceController extends ComponentController {
     addNewNcRecord(ncRecord) {
         if (ncRecord) {
             this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
+            let row = ncRecord;
             row.ncDateClosed = ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null;
             row.ncDateCreated = ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null;
             row.ncNumber = ncRecord.ncnumber;
