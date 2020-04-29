@@ -1,4 +1,4 @@
-// LINT_TAG 5C99944FDD9D3884E1A819ADD7D0C75FAB29029D0351C33E76597688986CD16E
+// LINT_TAG 11569AD48E4E4B8C4395036C52D3A4B5D1CBCD0EBBA1DC25298E045B1511D24
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -167,7 +167,7 @@ class SupplierQueryController extends SupplierMasterController {
                     this.smRecord = self.smRowData;
                     self.domain.setCurrentSupplier(self.smRowData);
                     self.domain.setSupplierSelected(true);
-                    self.domain.setCurrentSiteCode(self.smRowData.siteCode);
+                    self.domain.setCurrentSiteCode(self.smRowData.siteCode ? self.smRowData.siteCode : (self.userData.businessUnitObj.activateSupplierBySiteCode !== 'T' ? self.userData.businessUnitObj.defaultSiteCode : ""));
                     $log.info("domain.supplierSelected: " + self.domain.supplierSelected);
                     self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
                     self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);

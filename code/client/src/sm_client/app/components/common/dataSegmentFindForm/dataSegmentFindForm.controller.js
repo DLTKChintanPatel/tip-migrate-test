@@ -57,7 +57,7 @@ class DataSegmentFindFormController {
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.dataCaptureLevel = "";
         this.findForm = {};
-        this.appliesToOperation = !!this.isFromSpecificInstruction;
+        this.appliesToOperation = true;
         self = this;
     }
 
@@ -298,7 +298,7 @@ class DataSegmentFindFormController {
         this.findForm = {} ;
         this.segmentName = "";
         this.segmentType = "";
-        this.appliesToOperation = !!this.isFromSpecificInstruction;
+        this.appliesToOperation = true;
         this.appliesToAM = undefined;
         this.appliesToDM = undefined;
         this.appliesToGT = undefined;
