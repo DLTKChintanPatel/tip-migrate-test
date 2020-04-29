@@ -16,6 +16,7 @@ class SerialNumAssignmentsController extends ComponentController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.serialnumassignmentsservice = serialnumassignmentsservice;
+        this.valueChanged = false;
         this.vari = this.dataService.returnLanguage();
 
         if ( !this.vari ) {
@@ -368,10 +369,10 @@ class SerialNumAssignmentsController extends ComponentController {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 300;
-        editorConfig.readOnly = '!this.valueChanged ';
+        editorConfig.readOnly = '!vm.valueChanged';
         editorConfig.bindingOptions = {
             "value":    'vm.modifyComment',
-            "readOnly": 'false',
+            "readOnly": '!vm.valueChanged',
             "disabled": 'false'
         };
         return editorConfig;
