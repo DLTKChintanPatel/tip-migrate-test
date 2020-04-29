@@ -5,7 +5,7 @@
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || vm.selectedCriteria.measurementType == 'A' || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-click="vm.manageRows()"> {{ vm.vari[0].MANAGE_ROWS }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || vm.inspectionData.ipPwadmin.inspectionData == 'F' || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-click="vm.openStandardRemarks()"> {{ vm.vari[0].STANDARD_REMARK }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-click="vm.createTimeStamp()"> {{ vm.vari[0].TIMESTAMP }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || !vm.selectedCriteria || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-click="vm.createTimeStamp()"> {{ vm.vari[0].TIMESTAMP }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-click="vm.ipRecordToolsClick()" data-toggle="modal" data-target="#ipRecordTools"> {{ vm.vari[0].RECORD_TOOLS }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.ipType.activateFaiButton == 'F'" ng-disabled="!vm.canEditIP() || vm.ipType.activateFaiButton == 'F' || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-click="vm.faiDetailOpen()"> {{ vm.vari[0].FAI_DETAIL }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.domain.ipSetup.enableIpCriteriaImport == 'T' || !vm.inspectionData.ipPwadmin.allowIpResultsImport == 'T'" ng-disabled="!vm.canEditIP() || vm.domain.inspectDetails.ipRec.inspStatus == 'W' || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-click="vm.importIpCriteriaResults()">{{vm.vari[0].IMPORT_CRITERIA_RESULTS}}</button>
@@ -73,7 +73,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12" id="resultRemarksContainer">
-                        <div id="resultRemarksContainer" dx-html-editor="vm.getEditorConfigForResult()"></div>
+                        <div id="resultRemarks" dx-html-editor="vm.getEditorConfigForResult()"></div>
                     </div>
                 </div>
                 <div class="row">

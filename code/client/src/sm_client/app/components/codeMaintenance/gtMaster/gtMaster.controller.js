@@ -1,4 +1,4 @@
-// LINT_TAG B65758B2DC5AED3205345BFE78B690A9ECC226428BC19F99AE10F66BD23B9C92
+// LINT_TAG A8AA31CC326832B4171CA299B04FC724F9E6C758D7E00B7C98FF04BB90E2C6C0
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -733,20 +733,7 @@ class GTMasterController extends CodeMaintenanceController {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.domain.copyWizardNewRecordList = [];
-                        let params = {
-                            'businessUnit': this.userData.businessUnit
-                        };
-                        this.gtMasterService.getGtMaster(params).then(data => {
-                            if (data.message) {
-                                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else {
-                                this.domain.originalGridData = data.gtMasterResponseList;
-                                this.domain.currentRecordIndex = null;
-                                this.domain.currentSelectedRecord = null;
-                            }
-                        });
+                        this.$state.go("app.gtmaster.gtmastergridview", { "refreshData": true }, { "reload": "app.gtmaster.gtmastergridview" } );
                     }
                 });
             }
