@@ -1,4 +1,4 @@
-// LINT_TAG 8A4D44930DAEAECEFCB44C8706482284A17F1C6D801AF0FF65BB14FDF07A7852
+// LINT_TAG A45C33C2D6F799AA84ACCEBC11FDBF6CE9D71CF3F4F73F562392F9501FE39F34
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -329,6 +329,7 @@ class MaterialAllocationController extends ComponentController {
                         this.focusId('workOrderMetarialAllocation');
                     });
                 } else {
+                    result.workOrder.orderQty = result.workOrder.orderQty == null ? 0 : result.workOrder.orderQty;
                     this.domain.upperGridData.push(result.workOrder);
                     this.clearWorkOrder();
                     this.focusId('workOrderMetarialAllocation');
@@ -447,6 +448,7 @@ class MaterialAllocationController extends ComponentController {
             if (data.data.message) {
                 this.showWarningMessage(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                result.materialAllocation.snBomLower = result.snBomLower;
                 if (!this.isNullOrEmpty(result.materialAllocation.shelfLifeExpirationDate) && new Date(data.data.currentDate) > new Date(result.materialAllocation.shelfLifeExpirationDate)) {
                     this.tempInventoryGridData = result.materialAllocation;
                     let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
@@ -456,16 +458,28 @@ class MaterialAllocationController extends ComponentController {
                     let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                     openMaterialExpirationWarningMessages(this, warningMessage, [ result.materialAllocation ]);
                 } else {
-                    result.materialAllocation.transactionQuantity = this.domain.currentUpperSelectedRecord.workingQty * result.snBomLower.llQuantity;
-                    result.materialAllocation.isNew = true;
-                    result.materialAllocation.key = this.domain.allocCount++;
-                    this.domain.lowerGridData.push(result.materialAllocation);
-                    this.domain.currentUpperSelectedRecord.lowerGridData.push(result.materialAllocation);
-                    this.domain.canSubmit = true;
+                    this.addMaterialAllocationToLowerGrid(result);
                     this.focusId('invItemNumberMaterialAllocation');
                 }
             }
         });
+    }
+
+    addMaterialAllocationToLowerGrid(item) {
+        item.materialAllocation.snBomLower.llQuantity = item.materialAllocation.snBomLower.llQuantity == null ? 0 : item.materialAllocation.snBomLower.llQuantity;
+        item.materialAllocation.totalWoQtyRequired = this.domain.currentUpperSelectedRecord.orderQty * item.materialAllocation.snBomLower.llQuantity;
+        if (this.domain.currentLowerSelectedRecord.workingQty == null) {
+            item.materialAllocation.totalQtyToAllocate = 0;
+            item.materialAllocation.transactionQuantity = 0;
+        } else {
+            item.materialAllocation.totalQtyToAllocate = this.domain.currentUpperSelectedRecord.workingQty * item.materialAllocation.snBomLower.llQuantity;
+            item.materialAllocation.transactionQuantity = this.domain.currentUpperSelectedRecord.workingQty * item.materialAllocation.snBomLower.llQuantity;
+        }
+        item.materialAllocation.isNew = true;
+        item.materialAllocation.key = this.domain.allocCount++;
+        this.domain.lowerGridData.push(item.materialAllocation);
+        this.domain.currentUpperSelectedRecord.lowerGridData.push(item.materialAllocation);
+        this.domain.canSubmit = true;
     }
 
     deleteInventoryList(flag) {
@@ -879,11 +893,10 @@ class MaterialAllocationController extends ComponentController {
                 "inventoryItemNumber":   this.tempInventoryGridData.inventoryItemNumber
             };
             this.materialExpirSupOverrides.push(params);
-            this.tempInventoryGridData.isNew = true;
-            this.tempInventoryGridData.key = this.domain.allocCount++;
-            this.domain.lowerGridData.push(this.tempInventoryGridData);
-            this.domain.currentUpperSelectedRecord.lowerGridData.push(this.tempInventoryGridData);
-            this.domain.canSubmit = true;
+            let item = {
+                "materialAllocation": this.tempInventoryGridData
+            };
+            this.addMaterialAllocationToLowerGrid(item);
             this.tempInventoryGridData = {};
             this.drawRedBorder = false;
             this.materialExpirSupOverrideFlag = false;
@@ -938,6 +951,8 @@ class MaterialAllocationController extends ComponentController {
     updateQtys () {
         this.domain.currentUpperSelectedRecord.totalWoQtyRequired = 0;
         for (let item of this.domain.lowerGridData) {
+            item.snBomLower = item.snBomLower ? snBomLower : {};
+            item.snBomLower.llQuantity = item.llQuantity == null ? 0 : item.llQuantity;
             item.totalWoQtyRequired = this.domain.currentUpperSelectedRecord.orderQty * item.snBomLower.llQuantity;
         }
         for (let item of this.domain.lowerGridData) {
