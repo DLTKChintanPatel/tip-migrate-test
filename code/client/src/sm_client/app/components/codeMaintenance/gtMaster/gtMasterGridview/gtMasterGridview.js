@@ -1,4 +1,4 @@
-// LINT_TAG 520F284F9957547B1CF0BBF3046A0EDF4C8901B47628ADA961E8292C14F1CA69
+// LINT_TAG 1E7783396883E0559F5B3BA5074BAB8AB8657BF305C2807DED68C48CF7984F11
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -19,7 +19,10 @@ let gtMasterGridView = angular.module('gtMasterGridView', [
 
         $stateProvider
             .state('app.gtmaster.gtmastergridview', {
-                "url":      '/gtmastergridview',
+                "url":    '/gtmastergridview',
+                "params": {
+                    "refreshData": null,
+                },
                 "template": '<gtmastergridview></gtmastergridview>'
             });
     })
