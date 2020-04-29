@@ -1,3 +1,4 @@
+// LINT_TAG 69EA18FBD8B99D0DF43E49F4D5AD6017DE32F6981CD9E392B8BC246F5265E30F
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -11,6 +12,7 @@ public class TraceableConfigurationUpdateLowerLevelRequestDTO extends BaseDTO {
     private long ulsn;
     private BigDecimal ulRev;
     private List<LowerConfigurationDTO> lowerConfigurationList;
+    private String allocationStatus;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -50,5 +52,13 @@ public class TraceableConfigurationUpdateLowerLevelRequestDTO extends BaseDTO {
 
     public void setLowerConfigurationList(List<LowerConfigurationDTO> lowerConfigurationDTOList) {
         this.lowerConfigurationList = lowerConfigurationDTOList;
+    }
+
+    public String getAllocationStatus() {
+        return allocationStatus;
+    }
+
+    public void setAllocationStatus(String allocationStatus) {
+        this.allocationStatus = allocationStatus;
     }
 }
