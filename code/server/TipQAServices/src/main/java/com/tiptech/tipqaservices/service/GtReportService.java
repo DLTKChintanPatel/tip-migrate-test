@@ -1,4 +1,4 @@
-// LINT_TAG C383EF9FE7666E0969B4B8700E0CF59E035931F92C27DB2535455E3B9BFC39FA
+// LINT_TAG 65FA1B5945367DE88C4C72B55A8A456507735CCBEC38E8609D60765F012A8075
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1530,6 +1530,14 @@ public class GtReportService {
             for(GtCriteriaDTO gtCriteria: gtPreviewCritResponse.getGtPreviewCriteria()) {
                 gtToolCriteriaDTO gtToolCriteria = new gtToolCriteriaDTO();
                 copyProperties(gtCriteria, gtToolCriteria);
+                gtToolCriteria.setInstructionMtsn(gtCriteria.getInstMtsn());
+
+                if (gtToolCriteria.getInstructionMtsn() != null) {
+                    String comment = memoService.getMemoText(new MemoRequestDTO("GT", "A", gtToolCriteria.getInstructionMtsn()), gtToolCriteria.getBusinessUnit()).getText();
+                    comment = StringHelper.filterMemoTextForPdf(comment);
+                    gtToolCriteria.setInstructionText(comment);
+                }
+
                 critList.add(gtToolCriteria);
             }
             gtProcessReportToolCriteriaList = prepareCriteriaDtoForReport(critList, businessUnits, null);
