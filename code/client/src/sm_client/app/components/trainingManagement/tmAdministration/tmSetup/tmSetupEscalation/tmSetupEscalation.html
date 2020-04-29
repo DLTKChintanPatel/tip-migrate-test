@@ -42,7 +42,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <input type="radio" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.currentSelectedRecord.escSentTo" value="S" ng-change="vm.dataChanged()"/>
-                            <label>{{vm.vari[0].SUPERVISOR }}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Supervisor', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPERVISOR }}</label>
                         </div>
                     </div>
                     <div class="row">
