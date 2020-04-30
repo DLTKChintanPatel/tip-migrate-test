@@ -309,7 +309,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                             if (data.message === "ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST") {
                                 this.refreshParentData();
                             }
-                        } else if (data.gPlanApprResponse.planApprovalStatus == "APPROVED" && data.workOrderList && data.workOrderList.length > 0) {
+                        } else if (data.gPlanApprResponse && data.gPlanApprResponse.planApprovalStatus == "APPROVED" && data.workOrderList && data.workOrderList.length > 0) {
                             let message = this.getVariMessage("THE_ROUTING_ASSOCIATED_TO_THIS_MANUFACTURING_PLAN_HAS_BEEN_APPLIED_TO_THE_FOLLOWING_RELEASED_WORK_ORDERS_LIST");
                             message = message.replace("%1%", data.workOrderList.join(','));
                             this.showWarningMessage(message).then(res => {
