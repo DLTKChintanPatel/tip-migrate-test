@@ -25,6 +25,16 @@
         <property name="shelfLifeWipExpiration" type="timestamp">
             <column length="7" name="SHELF_LIFE_WIP_EXPIRATION" />
         </property>
+        <property name="cureStepOrder" type="java.lang.Long">
+            <column name="CURE_STEP_ORDER" precision="10" scale="0">
+                <comment>A numerical value used to reference the Cure Step Order field.</comment>
+            </column>
+        </property>
+        <property name="cureSubStepOrder" type="java.lang.Long">
+            <column name="CURE_SUB_STEP_ORDER" precision="10" scale="0">
+                <comment>A numerical value used to reference the Cure Sub Step Order field.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

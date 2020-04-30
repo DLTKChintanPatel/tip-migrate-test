@@ -9922,5 +9922,9 @@ MODULE_LICENSE_USAGE = Module License Usage
 CURRENT_DAY = Current Day
 PREVIOUS_7_DAYS = Previous 7 Days
 PREVIOUS_30_DAYS = Previous 30 Days
-DUPLICATE_PLAN_EXISTS_WITH_ROUTE_CODE_AND_MRP_ROUTE_REV = Duplicate plan %3% exists with Route Code: %1% and MRP Revision: %2%PREVIOUS_30_DAYS = Previous 30 Days
+DUPLICATE_PLAN_EXISTS_WITH_ROUTE_CODE_AND_MRP_ROUTE_REV = Duplicate plan %3% exists with Route Code: %1% and MRP Revision: %2%
+CURE_STEP_ORDER = Cure Step Order
+CURE_SUB_STEP_ORDER = Cure Sub Step Order
+BOTH_CURE_STEP_AND_CURE_SUB_STEP_NEED_TO_BE_POPULATED = Both Cure Step and Cure Sub-Step need to be populated if either one is populated and the other is blank
+ONE_OR_MAT_ALLOC_HAS_NOT_BEEN_CURED = One or more Material Allocation records have not been marked as cured? Selecting 'Ok' will set all associated records as being cured
 NO_LABELS_DEFINED = No Labels Defined

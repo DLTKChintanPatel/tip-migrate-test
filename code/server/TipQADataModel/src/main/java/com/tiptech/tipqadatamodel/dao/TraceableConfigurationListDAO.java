@@ -1,4 +1,4 @@
-// LINT_TAG 2894EE5EC48A32D04BA537E466E91DDDBA93B28341B407D259650D4545BCD074
+// LINT_TAG 8E4A67782066FFAF928DA43FEF92B77F605DA58A9DAC15033B69728DE230D027
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -625,6 +625,8 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                             snBomLowerExt = bomLower.getSnBomLowerExt();
                             if(snBomLowerExt != null) {
                                 snLowerLevelExt.setTraceByInventoryItemNumber(snBomLowerExt.getTraceByInventoryItemNumber()!= null ? snBomLowerExt.getTraceByInventoryItemNumber() : "F");
+                                snLowerLevelExt.setCureStepOrder(snBomLowerExt.getCureStepOrder());
+                                snLowerLevelExt.setCureSubStepOrder(snBomLowerExt.getCureSubStepOrder());
                             } else {
                                 itemMasterExtList = itemDAO.getItemMasterExtList(snLowerLevel.getLlPartNumber(), buList);
                                 if(itemMasterExtList != null && itemMasterExtList.size() >= 1) {
