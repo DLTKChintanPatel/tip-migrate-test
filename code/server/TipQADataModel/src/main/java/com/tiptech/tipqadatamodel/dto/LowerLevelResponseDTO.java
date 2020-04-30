@@ -1,4 +1,4 @@
-// LINT_TAG EB9C03B350F9EC2883572731D03D9B93A1209457EA97321054BE500E9D7F78D1
+// LINT_TAG 5E7707B0CFD29A75A0E97B0CF45CE159C7B21FAE65E2926FE08851AD044FE0C7
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -125,6 +125,8 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private String traceByInventoryItemNumber;
     private Date shelfLifeExpiration;
     private Date shelfLifeWipExpiration;
+    private Long cureStepOrder;
+    private Long cureSubStepOrder;
     
     //From gItemMasterExt
     private String tcmOverConsumptionValid;
@@ -222,6 +224,8 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.totalIssuedQuantity = queryResult[86] != null ? (BigDecimal) queryResult[86] : null;
         this.issuedQuantity = queryResult[87] != null ? (BigDecimal) queryResult[87] : null;
         this.suppressMatAllocToHost = (String) queryResult[88];
+        this.cureStepOrder = queryResult[89] != null ? ((Number) queryResult[89]).longValue() : null;
+        this.cureSubStepOrder = queryResult[90] != null ? ((Number) queryResult[90]).longValue() : null;
         this.isDeleted = false;
         this.isModified = false;
         this.isInserted = false;
@@ -993,5 +997,21 @@ public class LowerLevelResponseDTO extends BaseDTO {
 
     public void setSuppressMatAllocToHost(String suppressMatAllocToHost) {
         this.suppressMatAllocToHost = suppressMatAllocToHost;
+    }
+
+    public Long getCureStepOrder() {
+        return cureStepOrder;
+    }
+
+    public void setCureStepOrder(Long cureStepOrder) {
+        this.cureStepOrder = cureStepOrder;
+    }
+
+    public Long getCureSubStepOrder() {
+        return cureSubStepOrder;
+    }
+
+    public void setCureSubStepOrder(Long cureSubStepOrder) {
+        this.cureSubStepOrder = cureSubStepOrder;
     }
 }

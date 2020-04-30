@@ -1,4 +1,4 @@
-// LINT_TAG 2F17DA6C70A26D6B40777CF6AAA7A411F17D6CA5EDC21DC7BD4079F0BD523815
+// LINT_TAG 926A1F1075BD313E15AA17AF39998F436B3271703FEBE6FE26BE0BCAF2759BD9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -550,6 +550,15 @@ public class ManufacturingPlanService {
 
     public RoutingUpdateResponseDTO addRouteToPlan(MfgPlanApplyRoutingStepsRequestDTO req) throws SQLException, Throwable {
         RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
+        if(req.getRouteCode().getMrpRouteRev() != null) {
+            List<GRouteCode> plansWithSameRouteCodeAndMrpRev = gRouteCodeDAO.getRouteCodeAssociatedToSomePlanByrouteCodeAndMrpRev(req.getRouteCode().getRouteCode(),
+                    req.getRouteCode().getMrpRouteRev(), req.getRouteCode().getBusinessUnit());
+            if(plansWithSameRouteCodeAndMrpRev != null && plansWithSameRouteCodeAndMrpRev.size() > 0) {
+                response.setMessage("DUPLICATE_PLAN_EXISTS_WITH_ROUTE_CODE_AND_MRP_ROUTE_REV");
+                response.setRouteCode(plansWithSameRouteCodeAndMrpRev.get(0));
+                return response;
+            }
+        }
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GRouteCode routeCode = gRouteCodeDAO.getRouteCode(
                 req.getRouteCode().getRouteCode(),
@@ -1802,6 +1811,10 @@ public class ManufacturingPlanService {
             specificInstRequest.setBusinessUnit(req.getBusinessUnit());
             specificInstRequest.setrStatus("A");
             GetSpecificInstructiosForPlanResponseDTO specificInstResponse = getSpecificInstructiosForPlan(specificInstRequest);
+            if(response.getWorkOrderList() == null) {
+                List<String> woList = new ArrayList<>();
+                response.setWorkOrderList(woList);
+            }
             
             manufacturingPlanDAO.saveUpdatePlanApprovals(saveObjectList, items, businessUnitList, dateUtils.getCurrentDBDate(), userInfo.getLoginId(), req.getWorkOrder());
             for (GPlanAppr item : items) {
@@ -1813,7 +1826,7 @@ public class ManufacturingPlanService {
                         item.getItemValue(),
                         item.getSpecInstSn());
                 if ("PLAN HEADER".equals(item.getPlanItem()) && "APPROVED".equals(item.getPlanApprovalStatus())) {
-                    response.setWorkOrderList(applyPlanRoutingToWorkOrders(item.getPlanNumber(), item.getPlanRevision(), businessUnitList));
+                    mergeAllWoOrdersForMFG(applyPlanRoutingToWorkOrders(item.getPlanNumber(), item.getPlanRevision(), businessUnitList), response.getWorkOrderList());
                 }
                 CreateUpdatePlanApprovalRequestDTO sortReqDto = new CreateUpdatePlanApprovalRequestDTO();
                 sortReqDto.setApprovalList(newApprovalList);
@@ -1838,6 +1851,12 @@ public class ManufacturingPlanService {
             }
         }
         return response;
+    }
+
+    private void mergeAllWoOrdersForMFG(List<String> newList, List<String> oldList) {
+        if(newList != null){
+            oldList.addAll(newList);
+        }
     }
 
     private List<String> applyPlanRoutingToWorkOrders(Long planNumber, Long planRevision, List<String> businessUnitList) throws SQLException {

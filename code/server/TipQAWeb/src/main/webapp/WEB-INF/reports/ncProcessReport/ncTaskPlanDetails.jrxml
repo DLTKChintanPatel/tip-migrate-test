@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncTaskPlanDetails" pageWidth="555" pageHeight="752" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="07cedfbd-6ff7-415a-b991-1baad712f7b4">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.zoom" value="1.4641000000000006"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
 	<queryString>
@@ -26,9 +26,9 @@
 	<field name="resultsAttachmentsNames" class="java.util.List"/>
 	<field name="instructionAttachmentsNames" class="java.util.List"/>
 	<columnHeader>
-		<band height="29">
+		<band height="52">
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="0" y="0" width="50" height="29" isPrintWhenDetailOverflows="true" uuid="040f2936-39f5-4801-a5c7-d6c01f42f6be">
+				<reportElement positionType="Float" x="0" y="21" width="50" height="29" isPrintWhenDetailOverflows="true" uuid="040f2936-39f5-4801-a5c7-d6c01f42f6be">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -40,7 +40,7 @@
 				<textFieldExpression><![CDATA["Task Code"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="50" y="0" width="85" height="29" isPrintWhenDetailOverflows="true" uuid="e84e6536-fed4-4b8d-8d0d-cfbe94bfba12">
+				<reportElement positionType="Float" x="50" y="21" width="85" height="29" isPrintWhenDetailOverflows="true" uuid="e84e6536-fed4-4b8d-8d0d-cfbe94bfba12">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -52,7 +52,7 @@
 				<textFieldExpression><![CDATA["Task Description"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="135" y="0" width="30" height="29" isPrintWhenDetailOverflows="true" uuid="d7815af5-61de-46cc-b4bf-80029022f003">
+				<reportElement positionType="Float" x="135" y="21" width="30" height="29" isPrintWhenDetailOverflows="true" uuid="d7815af5-61de-46cc-b4bf-80029022f003">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -64,7 +64,7 @@
 				<textFieldExpression><![CDATA["Sequence"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="165" y="0" width="20" height="29" isPrintWhenDetailOverflows="true" uuid="64ad526e-5e4b-4b53-83cb-7596569cef29">
+				<reportElement positionType="Float" x="165" y="21" width="20" height="29" isPrintWhenDetailOverflows="true" uuid="64ad526e-5e4b-4b53-83cb-7596569cef29">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -76,7 +76,7 @@
 				<textFieldExpression><![CDATA["NC Letter"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="185" y="0" width="30" height="29" isPrintWhenDetailOverflows="true" uuid="389e2c40-0e4f-497e-8ba8-8784be7d0cae">
+				<reportElement positionType="Float" x="185" y="21" width="30" height="29" isPrintWhenDetailOverflows="true" uuid="389e2c40-0e4f-497e-8ba8-8784be7d0cae">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -88,7 +88,7 @@
 				<textFieldExpression><![CDATA["Task Complete?"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="215" y="0" width="30" height="29" isPrintWhenDetailOverflows="true" uuid="07893e97-e84d-4e6e-9e12-8640cd0eac1f">
+				<reportElement positionType="Float" x="215" y="21" width="30" height="29" isPrintWhenDetailOverflows="true" uuid="07893e97-e84d-4e6e-9e12-8640cd0eac1f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -100,7 +100,7 @@
 				<textFieldExpression><![CDATA["Inspection Complete?"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="245" y="0" width="40" height="29" isPrintWhenDetailOverflows="true" uuid="5758b969-098b-41b2-9ff3-b6acd76366ce">
+				<reportElement positionType="Float" x="245" y="21" width="40" height="29" isPrintWhenDetailOverflows="true" uuid="5758b969-098b-41b2-9ff3-b6acd76366ce">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -112,7 +112,7 @@
 				<textFieldExpression><![CDATA["Assigned To"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="285" y="0" width="40" height="29" isPrintWhenDetailOverflows="true" uuid="10bd6d8e-5edf-4ab4-b1e1-d62991f7b86b">
+				<reportElement positionType="Float" x="285" y="21" width="40" height="29" isPrintWhenDetailOverflows="true" uuid="10bd6d8e-5edf-4ab4-b1e1-d62991f7b86b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -124,7 +124,7 @@
 				<textFieldExpression><![CDATA["Action Due"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="325" y="0" width="40" height="29" isPrintWhenDetailOverflows="true" uuid="4844a782-d7fe-4a4c-9b67-35dc090f1068">
+				<reportElement positionType="Float" x="325" y="21" width="40" height="29" isPrintWhenDetailOverflows="true" uuid="4844a782-d7fe-4a4c-9b67-35dc090f1068">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -136,7 +136,7 @@
 				<textFieldExpression><![CDATA["Extended"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="365" y="0" width="40" height="29" isPrintWhenDetailOverflows="true" uuid="30a7220b-4412-460a-a063-00940c5f6995">
+				<reportElement positionType="Float" x="365" y="21" width="40" height="29" isPrintWhenDetailOverflows="true" uuid="30a7220b-4412-460a-a063-00940c5f6995">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -148,7 +148,7 @@
 				<textFieldExpression><![CDATA["Ext. By"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="405" y="0" width="40" height="29" isPrintWhenDetailOverflows="true" uuid="be681ca8-3678-4d04-adc2-cf69ac80eac1">
+				<reportElement positionType="Float" x="405" y="21" width="40" height="29" isPrintWhenDetailOverflows="true" uuid="be681ca8-3678-4d04-adc2-cf69ac80eac1">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -160,7 +160,7 @@
 				<textFieldExpression><![CDATA["Date Completed"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="445" y="0" width="40" height="29" isPrintWhenDetailOverflows="true" uuid="a42718ad-cf65-4e8a-b798-05a89e1218e2">
+				<reportElement positionType="Float" x="445" y="21" width="40" height="29" isPrintWhenDetailOverflows="true" uuid="a42718ad-cf65-4e8a-b798-05a89e1218e2">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -172,7 +172,7 @@
 				<textFieldExpression><![CDATA["Completed By"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="485" y="0" width="40" height="29" isPrintWhenDetailOverflows="true" uuid="67325d44-d191-4282-af6a-5c0941741cfc">
+				<reportElement positionType="Float" x="485" y="21" width="40" height="29" isPrintWhenDetailOverflows="true" uuid="67325d44-d191-4282-af6a-5c0941741cfc">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -184,7 +184,7 @@
 				<textFieldExpression><![CDATA["Date Inspected"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="525" y="0" width="30" height="29" isPrintWhenDetailOverflows="true" uuid="e6321071-62af-4883-8481-a3df0f06e62a">
+				<reportElement positionType="Float" x="525" y="21" width="30" height="29" isPrintWhenDetailOverflows="true" uuid="e6321071-62af-4883-8481-a3df0f06e62a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -195,6 +195,16 @@
 					<font size="6" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Inspected By"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#A1A1A1" uuid="6a721669-6d7c-47e9-8b44-dd6740417230">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Task Plan Details"]]></textFieldExpression>
 			</textField>
 		</band>
 	</columnHeader>

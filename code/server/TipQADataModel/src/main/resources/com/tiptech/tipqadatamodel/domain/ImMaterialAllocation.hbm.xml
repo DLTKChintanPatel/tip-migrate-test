@@ -56,6 +56,11 @@
         <property name="lifeLimitExpDate" type="timestamp">
             <column name="LIFE_LIMIT_EXP_DATE" length="8"/>
         </property>
+        <property name="snLowerLevelPk" type="java.lang.Long">
+            <column name="SN_LOWER_LEVEL_PK" precision="10" scale="0">
+                <comment>A numerical value used to reference the Sn Lower Level Pk field.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

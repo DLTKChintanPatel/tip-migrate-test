@@ -1,4 +1,4 @@
-// LINT_TAG E50892CE63D5C2CF13F8D24EB8931A0AB350C506768DDB6A1F85E4D9D3A757ED
+// LINT_TAG EC1FFE6E70E73129E310CC2843EE980F1682DD4DF1DE5C1815D2F46F2DD95531
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
@@ -26,6 +27,7 @@ public class WoOperationStepCompletionQtyUpdateRequestDTO {
     private long planNumber;
     private long planRevision;
     private String batchNumber;
+    private List<ImMaterialAllocation> allocationToCure;
     
     public WoOperationStepCompletionQtyUpdateRequestDTO() {
     }
@@ -109,5 +111,13 @@ public class WoOperationStepCompletionQtyUpdateRequestDTO {
 
     public void setRouteRev(long routeRev) {
         this.routeRev = routeRev;
+    }
+
+    public List<ImMaterialAllocation> getAllocationToCure() {
+        return allocationToCure;
+    }
+
+    public void setAllocationToCure(List<ImMaterialAllocation> allocationToCure) {
+        this.allocationToCure = allocationToCure;
     }
 }
