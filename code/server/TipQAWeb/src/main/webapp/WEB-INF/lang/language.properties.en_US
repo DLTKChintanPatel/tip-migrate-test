@@ -9922,3 +9922,4 @@ MODULE_LICENSE_USAGE = Module License Usage
 CURRENT_DAY = Current Day
 PREVIOUS_7_DAYS = Previous 7 Days
 PREVIOUS_30_DAYS = Previous 30 Days
+DUPLICATE_PLAN_EXISTS_WITH_ROUTE_CODE_AND_MRP_ROUTE_REV = Duplicate plan %3% exists with Route Code: %1% and MRP Revision: %2%
