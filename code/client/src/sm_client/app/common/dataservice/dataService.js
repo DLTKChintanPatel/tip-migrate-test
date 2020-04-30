@@ -1,4 +1,4 @@
-// LINT_TAG 7DBF4E9540D0D43B29B3D3B3A95A543749F6B5F4599B5AC881FDB4573A8BA31E
+// LINT_TAG 4EB415D90F4AF4BC9809A64F40AC1E3FBEEEE739DA6E440D9CC9277E346BEB2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8695,6 +8695,10 @@ class DataService {
 
     updateItemMasterUiConfig(params) {
         return this.doPut('securityGroup/updateItemMasterUiConfig', params);
+    }
+
+    materialAllocationCureValidate(params) {
+        return this.doPut('sf/validateMaterialCureForWorkOrder', params);
     }
 
     static factory($q, $http, restService) {

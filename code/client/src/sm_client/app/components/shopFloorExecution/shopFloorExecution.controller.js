@@ -1,4 +1,4 @@
-// LINT_TAG 761C200F533FEB24F9D6EBD7774C06012D16DD04D0F34E6CD0A25C97B13A53FE
+// LINT_TAG 2275C0F5500ADE2D72F8BCA43A8CC9CA93DDEA5CB69C35EE65BA56731053223E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3749,9 +3749,26 @@ class ShopFloorExecutionController extends ComponentController {
                             this.checkForTimeLapseWarning(true, false, completeAll).then(() =>{
                                 if (this.validateCustomElementData(serialNumberList, this.completionQty, this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg, completeAll)) {
                                     //success
+                                    this.failedMatAllocs = null;
                                     if (workOrderOperationStep.operationStatus === 'C') {
                                         this.submitAllSpcData().then(() => {
-                                            this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList, completeAll);
+                                            if (this.workOrderSerializable && this.isLastStep(workOrderOperationStep)) {
+                                                this.materialAllocationCureValidation(workOrderOperationStep, serialNumberList).then(() => {
+                                                    if (this.failedMatAllocs != null && this.failedMatAllocs.length > 0) {
+                                                        this.domain.messageDialogBoxService.show(this.getVariMessage("ONE_OR_MAT_ALLOC_HAS_NOT_BEEN_CURED"), this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
+                                                            if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                                                                this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList, completeAll);
+                                                            } else {
+                                                                return;
+                                                            }
+                                                        });
+                                                    } else {
+                                                        this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList, completeAll);
+                                                    }
+                                                });
+                                            } else {
+                                                this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList, completeAll);
+                                            }
                                         });
                                     } else {
                                         this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList, completeAll);
@@ -3778,7 +3795,8 @@ class ShopFloorExecutionController extends ComponentController {
             "routeRev":               this.domain.selectedWorkOrderData.routeRev,
             "planNumber":             this.domain.selectedWorkOrderData.planNumber,
             "planRevision":           this.domain.selectedWorkOrderData.planRevision,
-            "batchNumber":            !completeAll ? (!this.objectIsEmpty(this.currentSelectedBatch) && !this.isNullOrEmpty (this.currentSelectedBatch.batchNumber)) ? this.currentSelectedBatch.batchNumber : null : null
+            "batchNumber":            !completeAll ? (!this.objectIsEmpty(this.currentSelectedBatch) && !this.isNullOrEmpty (this.currentSelectedBatch.batchNumber)) ? this.currentSelectedBatch.batchNumber : null : null,
+            "allocationToCure":       this.failedMatAllocs
         };
         this.dataService.updateCompletionQuantities(params).then(data => {
             if (data.data.message == "NOT_SAVED") {
@@ -9968,6 +9986,33 @@ class ShopFloorExecutionController extends ComponentController {
             params.requiredAssetNumOrFamily = null;
         }
         return params;
+    }
+
+    materialAllocationCureValidation(workOrderOperationStep, serialNumberList) {
+        let params = {
+            "workOrderOperationStep": workOrderOperationStep,
+            "serialNumbers":          serialNumberList ? serialNumberList : []
+        };
+        return this.dataService.materialAllocationCureValidate(params).then(data => {
+            if (data.data.validationSuccess) {
+                this.failedMatAllocs = null;
+            } else if (data.data.notCuredMatAllocs && data.data.notCuredMatAllocs.length > 0) {
+                this.failedMatAllocs = data.data.notCuredMatAllocs;
+            }
+        });
+    }
+
+    isLastStep(workOrderOperationStep) {
+        for (let i = 0; i < this.domain.originalOperationGridData.length; i++) {
+            let operation = this.domain.originalOperationGridData[i];
+            if (operation.operationStatus != 'C'
+            && (operation.operationCode != workOrderOperationStep.operationCode
+            || operation.stepOrder != workOrderOperationStep.stepOrder
+            || operation.stepOrderSub != workOrderOperationStep.stepOrderSub)) {
+                return false;
+            }
+        }
+        return true;
     }
 }
 
