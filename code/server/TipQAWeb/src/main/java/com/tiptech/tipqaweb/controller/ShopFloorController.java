@@ -1,4 +1,4 @@
-// LINT_TAG 3B8CA0965C57962AFAB02DB5B9B0FF5176B17F11FE928D5DBE7FF5903E63C6F
+// LINT_TAG AD80F077B47F0D1B6AEA4FB0761110BAE77096399012BACBB6421638BC32F808
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDT
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -1198,6 +1199,20 @@ public class ShopFloorController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/validateMaterialCureForWorkOrder", method = RequestMethod.PUT)
+    public MatAllocCureValidationForWoResponseDTO validateMaterialCureForWorkOrder(@RequestBody  WoOperationStepCompletionQtyUpdateRequestDTO request) {
+        MatAllocCureValidationForWoResponseDTO response = null;
+        try {
+            response = shopFloorService.validateMaterialCureForWorkOrder(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new MatAllocCureValidationForWoResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

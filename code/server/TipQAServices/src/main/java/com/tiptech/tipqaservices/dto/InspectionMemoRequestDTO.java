@@ -1,3 +1,4 @@
+// LINT_TAG 336DFC17C1112068D96EBF8F873A8D3435412D3B614F6F83C5F71E1855B92630
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +7,6 @@
 package com.tiptech.tipqaservices.dto;
 
 /**
- *
  * @author avmin
  */
 public class InspectionMemoRequestDTO {
@@ -16,7 +16,7 @@ public class InspectionMemoRequestDTO {
     private long critRev;
     private String businessUnit;
     private String reqCritApproval;
-    
+
     private MemoRequestDTO memoRequestDTO;
 
     public String getCritType() {
@@ -70,35 +70,27 @@ public class InspectionMemoRequestDTO {
     public String getReqCritApproval() {
         return reqCritApproval;
     }
+
     public void setReqCritApproval(String reqCritApproval) {
         this.reqCritApproval = reqCritApproval;
     }
-    
+
     @Override
-    public String toString(){
-        StringBuilder strBu = new StringBuilder(100)
-                .append("Class : ")
-                .append(getClass().getCanonicalName())
-                .append("/n critType : ")
-                .append(this.critType)
-                .append("/n critSN : ")
-                .append(this.critSN)
-                .append("/n critCode : ")
-                .append(this.critCode)
-                .append("/n critRev : ")
-                .append(this.critRev)
-                .append("/n businessUnit : ")
-                .append(this.businessUnit)
-                .append("/n reqCritApproval : ")
-                .append(this.reqCritApproval);
-                  
-            return strBu.toString(); 
+    public String toString() {
+        StringBuilder strBu = new StringBuilder(100).append("Class : ").append(getClass().getCanonicalName()).append(
+                "/n critType : ").append(this.critType).append("/n critSN : ").append(this.critSN).append(
+                "/n critCode : ").append(this.critCode).append("/n critRev : ").append(this.critRev).append(
+                "/n businessUnit : ").append(this.businessUnit).append("/n reqCritApproval : ").append(
+                this.reqCritApproval);
+
+        return strBu.toString();
     }
-    
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {
-            String message = "Inspection Memo request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            String message = "Inspection Memo request expects a value for the following : \nReceived the values " +
+                    ":\nBusiness Unit : " + getBusinessUnit();
             throw new IllegalArgumentException(message);
         }
         result = true;

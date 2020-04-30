@@ -1,4 +1,4 @@
-// LINT_TAG DB24C6DF2C545A02EA1C1B5B7A8B2FFB8E891BDD902E6C79AD3F9F076224B82F
+// LINT_TAG 8314A384EFDF57B8ED2851B26A339FDAD4D6E53D23C21E7223676E96F860B148
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
+import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
@@ -82,6 +83,7 @@ import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -148,6 +150,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
@@ -417,6 +420,9 @@ public class ShopFloorService {
 
     @Autowired
     private SnSpecInstReviewHistDAO snSpecInstReviewHistDAO;
+
+    @Autowired
+    private TcmInventoryDAO tcmInventoryDAO;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -2539,6 +2545,7 @@ public class ShopFloorService {
         }
         
         this.updateSnTransToSpecificInstructionRelation(request);
+        this.markMaterialAllocationAsCured(request);
         response = performCompletionUpdates(request);
         return response;
     }
@@ -4271,5 +4278,43 @@ public class ShopFloorService {
                 updateToolUsageSN(req);
             }
         }
+    }
+
+    public void markMaterialAllocationAsCured(WoOperationStepCompletionQtyUpdateRequestDTO request) {
+        List<ImMaterialAllocation> associatedAllocations = shopFloorDAO.findMaterialAllocationWithCompletionsSerials(request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getStepOrder(), request.getWorkOrderOperationStep().getStepOrderSub(),
+                request.getWorkOrderOperationStep().getBusinessUnit(), request.getSerialNumbers());
+        if(request.getAllocationToCure() != null && request.getAllocationToCure().size() > 0) {
+            associatedAllocations.addAll(request.getAllocationToCure());
+        }
+        List<ImMaterialAllocation> allocationsToUpdate = new ArrayList<>();
+        if(associatedAllocations != null && associatedAllocations.size() > 0) {
+            for(ImMaterialAllocation material : associatedAllocations) {
+                material.setIsCured("T");
+                material.setDateCured(dateUtils.getCurrentDBDate());
+                material.setCureLoginId(userInfo.getLoginId());
+                allocationsToUpdate.add(material);
+            }
+        }
+        shopFloorDAO.saveOrUpdateObjects(allocationsToUpdate);
+    }
+
+    public MatAllocCureValidationForWoResponseDTO validateMaterialCureForWorkOrder(WoOperationStepCompletionQtyUpdateRequestDTO request) {
+        MatAllocCureValidationForWoResponseDTO response = new MatAllocCureValidationForWoResponseDTO();
+        List<ImMaterialAllocation> woMaterialAllocations = tcmInventoryDAO.getNotCuredMaterialAllocationForWorkOrder(request.getWorkOrderOperationStep().getWorkOrder(),
+                request.getWorkOrderOperationStep().getBusinessUnit());
+        boolean allCured = true;
+        if(woMaterialAllocations != null && woMaterialAllocations.size() > 0) {
+            List<ImMaterialAllocation> matAllocAssociatedToCurrentOp = shopFloorDAO.findMaterialAllocationWithCompletionsSerials(request.getWorkOrderOperationStep().getWorkOrder(), request.getWorkOrderOperationStep().getStepOrder(), request.getWorkOrderOperationStep().getStepOrderSub(),
+                    request.getWorkOrderOperationStep().getBusinessUnit(), request.getSerialNumbers());
+            //Remove operation specific allocation from all allocation list
+            List<Long> opSpecificAllocPks = matAllocAssociatedToCurrentOp.stream().map(ImMaterialAllocation::getImMaterialAllocationPk).collect(Collectors.toList());
+            woMaterialAllocations = woMaterialAllocations.stream().filter(record -> !opSpecificAllocPks.contains(new Long(record.getImMaterialAllocationPk()))).collect(Collectors.toList());
+            if(woMaterialAllocations.size() > 0) {
+                allCured = false;
+            }
+        }
+        response.setValidationSuccess(allCured);
+        response.setNotCuredMatAllocs(woMaterialAllocations);
+        return response;
     }
 }

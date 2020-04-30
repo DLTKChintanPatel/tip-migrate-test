@@ -1,4 +1,4 @@
-// LINT_TAG 1C97F1A368F51FBE6764F8B526842944AB55786D77CC7B181EEDDE71C059A05
+// LINT_TAG C0C78DC11AAB9C9AD4042C049B2323383BEB37030CB74984F8B44DDFE8D8C6DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -93,6 +93,7 @@ import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
@@ -1304,7 +1305,14 @@ public class WorkOrderService {
         ActiveWorkOrderResponseDTO response = new ActiveWorkOrderResponseDTO();
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(request.getBusinessUnit());
-        response.setWorkOrder(workOrderDAO.getMaterialAllocationWorkOrder(request.getWorkOrder(), businessUnitList));
+        MaterialAllocationWorkOrderDTO workOrder = workOrderDAO.getMaterialAllocationWorkOrder(request.getWorkOrder(), businessUnitList);
+        List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getSerialAssignRecordForWo(workOrder, request.getBusinessUnit());
+        if (gSerialAssignList.isEmpty()) {
+            workOrder.setSerialized(false);
+        } else {
+            workOrder.setSerialized(true);
+        }
+        response.setWorkOrder(workOrder);
         return response;
     }
 

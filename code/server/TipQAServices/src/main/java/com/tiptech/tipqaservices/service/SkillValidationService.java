@@ -1,4 +1,4 @@
-// LINT_TAG 4167C7D49DB7B5D59BB38879073E8437B2ADA620BFA0A39F6D4A8D53AA999A35
+// LINT_TAG 40369EBF07101B1135D6F1189A0DCF789F9B5A11462FC14F4E350168CD3A6ADE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,13 +17,14 @@ import com.tiptech.tipqadatamodel.dto.UserSkillLevelAccessInfo;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SkillLevelOverrideDTO;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -93,7 +94,7 @@ public class SkillValidationService {
         return skillList;
     }
     
-    public BaseDTO saveSkillOverride(SkillLevelOverrideDTO overriddenSkill) throws SQLException{
+    public BaseDTO saveSkillOverride(SkillLevelOverrideDTO overriddenSkill) throws SQLException {
         BaseDTO resp = new BaseDTO();
         if(overriddenSkill != null) {
             GSkillLevelOverride req = new GSkillLevelOverride();

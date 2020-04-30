@@ -1,4 +1,4 @@
-// LINT_TAG FDF0894E60AB786C11D1BDFBD8A174E181B8246E75CB1BF1BD26B6ACDBA38A84
+// LINT_TAG 194EB3C643206E8CA5DD416DF05AC08BBC409E403DDB65543CEEFB184F49DFE2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -309,7 +309,9 @@ public class ItemDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER_EXT.TEMPERATURE_CONTROLLED_ITEM, \n" );
         sb.append(" G_WORK_ORDER_PICK_LIST_2.TOTAL_ISSUED_QUANTITY, ");
         sb.append(" SN_LOWER_LEVEL.ISSUED_QUANTITY, ");
-        sb.append(" G_ITEM_MASTER_EXT.SUPPRESS_MAT_ALLOC_TO_HOST ");
+        sb.append(" G_ITEM_MASTER_EXT.SUPPRESS_MAT_ALLOC_TO_HOST, ");
+        sb.append(" SN_LOWER_LEVEL_EXT.CURE_STEP_ORDER, ");
+        sb.append(" SN_LOWER_LEVEL_EXT.CURE_SUB_STEP_ORDER ");
         sb.append(" FROM SN_LOWER_LEVEL  ");
         sb.append(" LEFT JOIN SN_LOWER_LEVEL_EXT ");
         sb.append("        ON (SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL_EXT.SN_LOWER_LEVEL_PK)  ");
@@ -3124,8 +3126,11 @@ public class ItemDAO extends BaseDAO {
         String llQuery = getBOMUpperLevelQueryListLL(req);
         if(!isNullorEmpty(llQuery)) {
            sql.append(" AND (up.ULSN IN ( SELECT lw.LL_ULSN FROM SN_BOM_LOWER lw \n " +
-                   " LEFT JOIN G_ITEM_MASTER lwitem ON lwitem.PART_NUMBER = lw.LL_PART_NUMBER and lwitem.BUSINESS_UNIT = lw.BUSINESS_UNIT \n " +
-                   " WHERE 1=1 AND lw.BUSINESS_UNIT = :businessUnit \n ");
+                   " LEFT JOIN G_ITEM_MASTER lwitem ON lwitem.PART_NUMBER = lw.LL_PART_NUMBER and lwitem.BUSINESS_UNIT = lw.BUSINESS_UNIT \n ");
+           if(req.getCureStepOrder() != null) {
+               sql.append(" LEFT JOIN SN_BOM_LOWER_EXT lwext ON lw.SN_BOM_LOWER_PK = lwext.SN_BOM_LOWER_PK \n ");
+           }
+           sql.append(" WHERE 1=1 AND lw.BUSINESS_UNIT = :businessUnit \n ");
            sql.append( llQuery );
            sql.append(" ) ) \n ");
         }
@@ -3368,6 +3373,12 @@ public class ItemDAO extends BaseDAO {
         }
         if(req.getLlItemType().size() > 0){
             sql.append(" and lw.ITEM_TYPE IN (:itemType) \n");
+        }
+        if(req.getStepOrder() != null) {
+            sql.append(" and lw.STEP_ORDER = '" + req.getStepOrder() + "' \n");
+        }
+        if(req.getCureStepOrder() != null) {
+            sql.append(" and lwext.CURE_STEP_ORDER = '" + req.getCureStepOrder() + "' \n");
         }
 
         return sql.toString();

@@ -32,7 +32,7 @@
 	<field name="ncFactoryCode" class="java.lang.String"/>
 	<field name="workCenter" class="java.lang.String"/>
 	<detail>
-		<band height="349" splitType="Stretch">
+		<band height="328" splitType="Stretch">
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="122" y="0" width="429" height="25" uuid="69c56f8d-1950-4de7-b3f9-cd93b6358c70">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>

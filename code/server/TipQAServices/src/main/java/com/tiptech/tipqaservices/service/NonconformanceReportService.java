@@ -1,4 +1,4 @@
-// LINT_TAG BFF973E2F4A751E7BBF2EE172CC742BCC8F09089111E358F60204BA981E75597
+// LINT_TAG DA0223B11C412E35CC5E97E19F61BE749E21B69E33334829E1CAE770DE22172E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,9 @@
 
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.core.JsonFactory;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.core.JsonToken;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
@@ -49,6 +52,8 @@ import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
+import com.tiptech.tipqadatamodel.domain.NcCustomData;
+import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -80,6 +85,8 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.VendorContactDTO;
+import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -115,6 +122,10 @@ import com.tiptech.tipqaservices.dto.NcDispositionReportDTO;
 import com.tiptech.tipqaservices.dto.NcReportRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
+import com.tiptech.tipqaservices.dto.NcCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Collections;
@@ -226,6 +237,9 @@ public class NonconformanceReportService {
     
     @Autowired
     private SupplierMasterService supplierMasterService;
+
+    @Autowired
+    private CustomDataCaptureService customDataCaptureService;
     
     private <T> List<Triple<Long, ReportResponseDTO, T>> emailReport(Session session, List<Triple<Long, ReportResponseDTO, T>> reports, String busUnit, String reportType) {
         List<Triple<Long, ReportResponseDTO, T>> unsent = new ArrayList<>();
@@ -448,7 +462,7 @@ public class NonconformanceReportService {
         return response;
     }
     
-    private ReportResponseDTO fillJasperReportFromUI(Session session, String compiledReportFilePath, NcReportRequestDTO request, List<Long> attachmentList) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
+    private ReportResponseDTO fillJasperReportFromUI(Session session, String compiledReportFilePath, NcReportRequestDTO request, List<Long> attachmentList) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(session, request.getNcsn(), request.getBusinessUnit());
         GItemMaster itemMaster = itemDAO.getItemMaster(ncRecord.getNcPn(), buList, session);
@@ -457,6 +471,10 @@ public class NonconformanceReportService {
         }
         if(itemMaster != null) {
             ncRecord.setNcPnDesc(itemMaster.getPartDesc());
+        }
+        NcType ncType = null;
+        if (!isNull(ncRecord)) {
+            ncType = ncTypeDAO.getNcType(ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
         }
         //Using a default ncProcessReportType. Will use type from request DTO after that is completed.
         NcProcessReport ncProcessReport = ncProcessReportDAO.getNcProcessReportRecordData(session, request.getReportType(), request.getBusinessUnit()); 
@@ -515,21 +533,29 @@ public class NonconformanceReportService {
         //NC Report Header Data
         ArrayList<LabelValuePairDTO> headerContents = new ArrayList<>();
         fillHeaderContents(headerContents, ncRecord, reportLabels);
-        JRBeanCollectionDataSource headerDataSource = new JRBeanCollectionDataSource(headerContents);
         
         //NC Identification Data
         ArrayList<Nonconform> ncIdentificationData = new ArrayList<>();
         //fillIdentificationData(ncIdentificationData, ncRecord, reportLabels);
         ncIdentificationData.add(ncRecord);
         JRBeanCollectionDataSource ncIdentificationDataSource = new JRBeanCollectionDataSource(ncIdentificationData);
-        
+        CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
+                new CustomElementGetRequestDTO(ncType.getNcTypePk(), ncType.getTypeRev(), "NC",
+                        "ncIdentification", ncRecord.getNcsn(), ncRecord.getBusinessUnit()));
+        List <DataSegmentForReportDTO> identificationDataSegmentList = null;
+        if (!isNull(customElementResponse) && !isNull(customElementResponse.getElements()) && customElementResponse.getElements().size() > 0) {
+            identificationDataSegmentList = getDataSegmentFieldsList(customElementResponse, ncRecord.getNcsn(),
+                    "ncIdentification", null, 0, ncRecord.getBusinessUnit(), attachmentList);
+        }
+
+
         ArrayList<Nonconform> ncProcessingDatesData = new ArrayList<>();
         ncProcessingDatesData.add(ncRecord);
         JRBeanCollectionDataSource ncProcessingDatesDataSource = new JRBeanCollectionDataSource(ncProcessingDatesData);
         
         //NC Create/Predisp data
         ArrayList<NcCreatePreDispPrintDTO> ncPredispData = new ArrayList<>();
-        fillCreatePreDispDataFromUI(ncPredispData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getSuppressSubassy()), attachmentList);
+        fillCreatePreDispDataFromUI(ncPredispData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getSuppressSubassy()), attachmentList, ncType.getNcTypePk());
          // OT - 39335 - Commented code 
 //        if(ncPredispData.isEmpty()) {
 //            ncProcessReport.setShowCreatePre("F");
@@ -538,7 +564,7 @@ public class NonconformanceReportService {
         
         //NC Disposition data
         ArrayList<NcDispositionReportDTO> ncDispositionData = new ArrayList<>();
-        fillDispositionDataFromUI(ncDispositionData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getShowBlankWd()), "T".equals(ncProcessReport.getSuppressSubassy()), attachmentList);
+        fillDispositionDataFromUI(ncDispositionData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getShowBlankWd()), "T".equals(ncProcessReport.getSuppressSubassy()), attachmentList, ncType.getNcTypePk());
         JRBeanCollectionDataSource ncDispositionDataSource = null;
         
         // OT - 39335 - Commented code 
@@ -553,7 +579,7 @@ public class NonconformanceReportService {
         
         //NC Cause/Corrective action data
         ArrayList<NcCauseCaPrintDTO> ncCauseCa = new ArrayList<>();
-        fillNcCauseCaFromUI(session, ncCauseCa, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWca()), attachmentList);
+        fillNcCauseCaFromUI(session, ncCauseCa, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWca()), attachmentList, ncType.getNcTypePk());
          // OT - 39335 - Commented code 
 //        if(("F".equals(ncProcessReport.getShowCauseCa()) && "F".equals(ncProcessReport.getShowBlankWca())) || ncCauseCa.isEmpty()) {
 //            ncProcessReport.setShowCauseCa("F");
@@ -581,7 +607,7 @@ public class NonconformanceReportService {
         
         //NC Closure Data        
         ArrayList<NcClosureReportDTO> ncClosureData = new ArrayList<>();
-        fillNcClosureDataFromUI(ncClosureData, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWcl()), attachmentList);
+        fillNcClosureDataFromUI(ncClosureData, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWcl()), attachmentList, ncType.getNcTypePk());
          // OT - 39335 - Commented code 
 //        if(("F".equals(ncProcessReport.getShowClosure()) && "F".equals(ncProcessReport.getShowBlankWcl())) || approvalRows.isEmpty()) {
 //            ncProcessReport.setShowClosure("F");
@@ -598,7 +624,7 @@ public class NonconformanceReportService {
         //NC Task Plan Data        
         ArrayList<NcTaskPlanReportDTO> ncTaskPlanData = new ArrayList<>();
         fillTaskPlanData(ncTaskPlanData, ncRecord);
-        JRBeanCollectionDataSource ncTaskPlanDataSource = new JRBeanCollectionDataSource(ncTaskPlanData);
+        JRBeanCollectionDataSource ncTaskPlanDataSource = !ncTaskPlanData.isEmpty() ? new JRBeanCollectionDataSource(ncTaskPlanData) : null;
         
         Map parameters = new HashMap();
         byte dearr[] = userInfo.getReportHeaderImage();
@@ -623,11 +649,11 @@ public class NonconformanceReportService {
 //        parameters.put("assignedToName", "Niraj Patel");
         parameters.put("initiatedBy", ncRecord.getNcInspector());
 //        parameters.put("initiatedByName", "Niraj Patel");
-        parameters.put("status", ncRecord.getNcStatus());
+        parameters.put("status", getConvertedNcStatus(ncRecord.getNcStatus()));
         parameters.put("businessUnit", ncRecord.getBusinessUnit());
         parameters.put("ncQty", ncRecord.getNcQtyNc());
 
-        parameters.put("headerDataSource", headerDataSource);
+        parameters.put("headerDataSource", headerContents);
         parameters.put("supplierAddressDataSource", supplierAddressDataSource);
         parameters.put("ncIdentificationDataSource", ncIdentificationDataSource);
         parameters.put("ncProcessingDatesDataSource", ncProcessingDatesDataSource);
@@ -647,6 +673,7 @@ public class NonconformanceReportService {
         String showPartCostAcIdsBum = acIdsBum != null ?  acIdsBum.getPrintPartCost() : "F";
         parameters.put("showPartStdCost", "T".equals(ncProcessReport.getShowPartCost()) && "T".equals(showPartCostAcIdsBum));
         parameters.put("showGraphicHeader", request.isHeaderImage() ? "T": "F");
+        parameters.put("identificationDataSegmentList", identificationDataSegmentList);
         
         if (!isNull(ncProcessReport.getIntroMtsn())) {
             String introText = memoService.getMemoText(session, new MemoRequestDTO("NC", "A", ncProcessReport.getIntroMtsn()), ncProcessReport.getBusinessUnit(), false).getMemoHtml();
@@ -767,7 +794,7 @@ public class NonconformanceReportService {
 //        parameters.put("assignedToName", "Niraj Patel");
         parameters.put("initiatedBy", ncRecord.getNcInspector());
 //        parameters.put("initiatedByName", "Niraj Patel");
-        parameters.put("status", ncRecord.getNcStatus());
+        parameters.put("status", getConvertedNcStatus(ncRecord.getNcStatus()));
         parameters.put("businessUnit", ncRecord.getBusinessUnit());
         parameters.put("ncQty", ncRecord.getNcQtyNc());
 
@@ -910,7 +937,7 @@ public class NonconformanceReportService {
             headerContents.add(new LabelValuePairDTO(reportLabels.get("identification.ncQtyNc"), String.valueOf(ncRecord.getNcQtyNc())));
         }
         if(!isNullorEmpty(ncRecord.getNcStatus())){
-            headerContents.add(new LabelValuePairDTO(reportLabels.get("identification.ncStatus"), ncRecord.getNcStatus()));
+            headerContents.add(new LabelValuePairDTO(reportLabels.get("identification.ncStatus"), getConvertedNcStatus(ncRecord.getNcStatus())));
         }
         if(!isNullorEmpty(ncRecord.getNcnumber())){
             headerContents.add(new LabelValuePairDTO("barcode", ncRecord.getNcnumber()));
@@ -1012,9 +1039,14 @@ public class NonconformanceReportService {
         return "";
     }
     
-    private void fillCreatePreDispDataFromUI(ArrayList<NcCreatePreDispPrintDTO> createPreDispData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean suppressAssy, List <Long> attachmentList) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+    private void fillCreatePreDispDataFromUI(ArrayList<NcCreatePreDispPrintDTO> createPreDispData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean suppressAssy, List <Long> attachmentList, long ncTypePk) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<Ncline> nclines = nonconformanceDAO.getNclines(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(ncRecord.getBusinessUnit());
+        CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
+                new CustomElementGetRequestDTO(ncTypePk, ncRecord.getNcTypeRev(), "NC",
+                        "ncDiscrepancy", ncRecord.getNcsn(), ncRecord.getBusinessUnit()));
+        List <DataSegmentForReportDTO> dataSegmentList = null;
+
         for(Ncline ncLine : nclines){
             if(selectedLetters != null && !selectedLetters.contains(ncLine.getNcLetter())) {
                 continue;
@@ -1072,11 +1104,11 @@ public class NonconformanceReportService {
                 }
                 List<SubassyComponentPartInfoDTO> subAssyList = new ArrayList<>();
                 subAssyList.add(subAssyInfo);
-                if(!(suppressAssy 
-                        && subAssyInfo.getPartNumber() == null 
+                if(!(suppressAssy ||
+                        (subAssyInfo.getPartNumber() == null
                         && subAssyInfo.getSerialNumber() == null 
                         && subAssyInfo.getChildNcNumber() == null
-                        && subAssyInfo.getReferenceDesignator() == null)) {
+                        && subAssyInfo.getReferenceDesignator() == null))) {
                     letter.setSubassyInfo(subAssyList);
                 }
             }
@@ -1132,13 +1164,23 @@ public class NonconformanceReportService {
                 letter.setAttachmentNames2(reportService.getAttachmentFileNameList(ncLine.getAttachmentGrp(), ncRecord.getBusinessUnit(), "A","NC"));
                 attachmentList.add(ncLine.getAttachmentGrp());
             }
+            if (!isNull(customElementResponse) && !isNull(customElementResponse.getElements()) && customElementResponse.getElements().size() > 0) {
+                dataSegmentList = getDataSegmentFieldsList(customElementResponse, ncRecord.getNcsn(),
+                        "ncDiscrepancy", ncLine.getNcLetter(), 0, ncRecord.getBusinessUnit(), attachmentList);
+                letter.setDataSegmentList(dataSegmentList);
+            }
             createPreDispData.add(letter);
         }
     }
     
-     private void fillNcCauseCaFromUI(Session session, ArrayList<NcCauseCaPrintDTO> createPreDispData, Nonconform ncRecord, List<String> selectedLetters, boolean printIfNoData, List <Long> attachmentList) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+     private void fillNcCauseCaFromUI(Session session, ArrayList<NcCauseCaPrintDTO> createPreDispData, Nonconform ncRecord, List<String> selectedLetters, boolean printIfNoData, List <Long> attachmentList, long ncTypePk) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
          List<NclineC> nclinesCaCo = nonconformanceDAO.getNclinesCaCo(session, ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(session, ncRecord.getBusinessUnit());
+         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
+                 new CustomElementGetRequestDTO(ncTypePk, ncRecord.getNcTypeRev(), "NC",
+                         "ncCauseCorrectiveAction", ncRecord.getNcsn(), ncRecord.getBusinessUnit()));
+         List <DataSegmentForReportDTO> dataSegmentList = null;
+
          for (NclineC ncLineC : nclinesCaCo) {
             if(selectedLetters != null && !selectedLetters.contains(ncLineC.getNcLetter())) {
                 continue;
@@ -1164,7 +1206,12 @@ public class NonconformanceReportService {
              }
              if (!isNull(ncLineC.getAttachGrpCa()) && (ncLineC.getAttachGrpCa() > 0)) {
                  letter.setAttachmentNames2(reportService.getAttachmentFileNameList(session, ncLineC.getAttachGrpCa(), ncLineC.getBusinessUnit(), "A", "NC"));
-                 attachmentList.add(ncLineC.getAttachGrpCause());
+                 attachmentList.add(ncLineC.getAttachGrpCa());
+             }
+             if (!isNull(customElementResponse) && !isNull(customElementResponse.getElements()) && customElementResponse.getElements().size() > 0) {
+                 dataSegmentList = getDataSegmentFieldsList(customElementResponse, ncRecord.getNcsn(),
+                         "ncCauseCorrectiveAction", ncLineC.getNcLetter(), 0, ncRecord.getBusinessUnit(), attachmentList);
+                 letter.setDataSegmentList(dataSegmentList);
              }
              createPreDispData.add(letter);
          }
@@ -1182,9 +1229,14 @@ public class NonconformanceReportService {
        }
      }
      
-     private void fillDispositionDataFromUI(ArrayList<NcDispositionReportDTO> dispositionData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean printIfNoData, boolean suppressAssy, List<Long> attachmentList) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+     private void fillDispositionDataFromUI(ArrayList<NcDispositionReportDTO> dispositionData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean printIfNoData, boolean suppressAssy, List<Long> attachmentList, long ncTypePk) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
          List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(ncRecord.getBusinessUnit());
+         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
+                 new CustomElementGetRequestDTO(ncTypePk, ncRecord.getNcTypeRev(), "NC",
+                         "ncDisposition", ncRecord.getNcsn(), ncRecord.getBusinessUnit()));
+         List <DataSegmentForReportDTO> dataSegmentList = null;
+
          for(NclineD ncLineD : nclinesD){
             if(selectedLetters != null && !selectedLetters.contains(ncLineD.getNcLetter())) {
                 continue;
@@ -1290,14 +1342,19 @@ public class NonconformanceReportService {
                 }
                 List<SubassyComponentPartInfoDTO> subAssyList = new ArrayList<>();
                 subAssyList.add(subAssyInfo);
-                if(!(suppressAssy 
-                        && subAssyInfo.getPartNumber() == null 
+                if(!(suppressAssy ||
+                        (subAssyInfo.getPartNumber() == null
                         && subAssyInfo.getSerialNumber() == null 
                         && subAssyInfo.getChildNcNumber() == null
-                        && subAssyInfo.getReferenceDesignator() == null)) {
+                        && subAssyInfo.getReferenceDesignator() == null))) {
                     letter.setNcSubAssayList(subAssyList);
                 }
             }
+             if (!isNull(customElementResponse) && !isNull(customElementResponse.getElements()) && customElementResponse.getElements().size() > 0) {
+                 dataSegmentList = getDataSegmentFieldsList(customElementResponse, ncRecord.getNcsn(),
+                         "ncDisposition", ncLineD.getNcLetter(), ncLineD.getLineNumber(), ncRecord.getBusinessUnit(), attachmentList);
+                 letter.setDataSegmentList(dataSegmentList);
+             }
 //            letter.setNcSubAssayList(null);
             dispositionData.add(letter);
         }
@@ -1314,8 +1371,12 @@ public class NonconformanceReportService {
         }
     }
     
-    private void fillNcClosureDataFromUI(ArrayList<NcClosureReportDTO> closureData, Nonconform ncRecord, List<String> selectedLetters, boolean printIfNoData, List<Long> attachmentList) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+    private void fillNcClosureDataFromUI(ArrayList<NcClosureReportDTO> closureData, Nonconform ncRecord, List<String> selectedLetters, boolean printIfNoData, List<Long> attachmentList, long ncTypePk) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
+        CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
+                new CustomElementGetRequestDTO(ncTypePk, ncRecord.getNcTypeRev(), "NC",
+                        "ncClosure", ncRecord.getNcsn(), ncRecord.getBusinessUnit()));
+        List <DataSegmentForReportDTO> dataSegmentList = null;
          for(NclineCls nclineCls : nclinesCls){
             if(selectedLetters != null && !selectedLetters.contains(nclineCls.getNcLetter())) {
                 continue;
@@ -1370,6 +1431,11 @@ public class NonconformanceReportService {
             if (traceableItems != null && traceableItems.length() > 0) {
                 letter.setTraceableItemsAlloc(traceableItems.toString());
             }
+             if (!isNull(customElementResponse) && !isNull(customElementResponse.getElements()) && customElementResponse.getElements().size() > 0) {
+                 dataSegmentList = getDataSegmentFieldsList(customElementResponse, ncRecord.getNcsn(),
+                         "ncClosure", nclineCls.getNcLetter(), nclineCls.getLineNumber(), ncRecord.getBusinessUnit(), attachmentList);
+                 letter.setDataSegmentList(dataSegmentList);
+             }
             closureData.add(letter);
         }
         if(printIfNoData && closureData.isEmpty()) {
@@ -2335,6 +2401,144 @@ public class NonconformanceReportService {
             } 
         }        
         return responseList;
+    }
+
+    private List<DataSegmentForReportDTO> fillDataSegmentData(List<CustomElementDTO> customElements, List<NcCustomData> customElementsData, List <Long> attachmentList) throws SQLException {
+        ArrayList<DataSegmentForReportDTO> dataSegmentFieldsList = new ArrayList<>();
+        for (CustomElementDTO customElement : customElements) {
+            NcCustomData customElementData = customElementsData.stream().filter(element -> element.getElementId() == customElement.getElementId()).findFirst().orElse(null);
+            if (!isNull(customElementData)) {
+                DataSegmentForReportDTO dataSegmentForReport = new DataSegmentForReportDTO();
+                dataSegmentForReport.setFieldLabel(customElement.getLabel());
+                dataSegmentForReport.setAttachmentType(false);
+
+                switch (customElement.getElementType()) {
+                    case "input":
+                    case "checkbox":
+                    case "dropdown":
+                    case "radiogroup":
+                        dataSegmentForReport.setFieldValue(customElementData.getTextValue());
+                        dataSegmentFieldsList.add(dataSegmentForReport);
+                        break;
+                    case "textarea":
+                        dataSegmentForReport.setFieldValue(memoService.getMemoText(new MemoRequestDTO("NC", "A", customElementData.getTextMtsn(), customElementData.getBusinessUnit()), customElementData.getBusinessUnit()).getText());
+                        dataSegmentFieldsList.add(dataSegmentForReport);
+                        break;
+                    case "attachmentbarWithTextarea":
+                        dataSegmentForReport.setFieldValue(memoService.getMemoText(new MemoRequestDTO("NC", "A", customElementData.getTextMtsn(), customElementData.getBusinessUnit()), customElementData.getBusinessUnit()).getText());
+                        if (!isNull(customElementData.getAttachmentGrp()) && (customElementData.getAttachmentGrp() > 0)) {
+                            dataSegmentForReport.setAttachmentNames(reportService.getAttachmentFileNameList(customElementData.getAttachmentGrp(), customElementData.getBusinessUnit(), "A", "NC"));
+                            dataSegmentForReport.setAttachmentType(true);
+                            attachmentList.add(customElementData.getAttachmentGrp());
+                        }
+                        dataSegmentFieldsList.add(dataSegmentForReport);
+                        break;
+                    case "number":
+                        if (!isNull(customElementData.getNumberValue())) {
+                            dataSegmentForReport.setFieldValue(customElementData.getNumberValue().toString());
+                        }
+                        dataSegmentFieldsList.add(dataSegmentForReport);
+                        break;
+                    case "date":
+                    case "datetime":
+                        if (!isNull(customElementData.getDateValue())) {
+                            dataSegmentForReport.setFieldValue(formatDateToString(customElementData.getDateValue()));
+                        }
+                        dataSegmentFieldsList.add(dataSegmentForReport);
+                        break;
+                    case "timeControlled":
+                        dataSegmentFieldsList.add(dataSegmentForReport);
+                        dataSegmentForReport = new DataSegmentForReportDTO(getLabelsForTimeControlledDataSegment("startTime"), formatDateToString(customElementData.getStartTime()));
+                        dataSegmentFieldsList.add(dataSegmentForReport);
+                        dataSegmentForReport = new DataSegmentForReportDTO(getLabelsForTimeControlledDataSegment("endTime"), formatDateToString(customElementData.getEndTime()));
+                        dataSegmentFieldsList.add(dataSegmentForReport);
+                        dataSegmentForReport = new DataSegmentForReportDTO(getLabelsForTimeControlledDataSegment("elaspedTime"),
+                                isNull(customElementData.getElapsedTime()) ? null : customElementData.getElapsedTime().toString());
+                        dataSegmentFieldsList.add(dataSegmentForReport);
+                        JsonFactory factory = new JsonFactory();
+                        JsonParser parser  = null;
+                        try {
+                            parser = factory.createParser(customElement.getAttributes());
+                        while(!parser.isClosed()){
+                            JsonToken jsonToken = parser.nextToken();
+
+                            if(JsonToken.FIELD_NAME.equals(jsonToken)){
+                                String fieldName = parser.getCurrentName();
+                                System.out.println(fieldName);
+                                jsonToken = parser.nextToken();
+                                if ("duration".equals(fieldName) || "minDuration".equals(fieldName) || "maxDuration".equals(fieldName)) {
+                                    dataSegmentForReport = new DataSegmentForReportDTO(getLabelsForTimeControlledDataSegment(fieldName), parser.getValueAsString());
+                                    dataSegmentFieldsList.add(dataSegmentForReport);
+                                }
+                            }
+                        }
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
+                        break;
+                    default:
+                        break;
+
+                }
+            }
+        }
+        return dataSegmentFieldsList;
+    }
+
+    private List<DataSegmentForReportDTO> getDataSegmentFieldsList(CustomElementGetResponseDTO customElementResponse, long ncsn, String screenName, String ncLetter, long ncLine, String businessUnit, List <Long> attachmentList) throws SQLException {
+        List<Long> elementIdList = customElementResponse.getElements().stream()
+                .map(object -> object.getElementId())
+                .collect(Collectors.toList());
+        NcCustomDataGetRequestDTO ncCustomDataGetRequestDTO = new NcCustomDataGetRequestDTO();
+        ncCustomDataGetRequestDTO.setElementId(elementIdList);
+        ncCustomDataGetRequestDTO.setBusinessUnit(businessUnit);
+        ncCustomDataGetRequestDTO.setNcsn(ncsn);
+        ncCustomDataGetRequestDTO.setScreenName(screenName);
+        ncCustomDataGetRequestDTO.setNcLetter(ncLetter);
+        ncCustomDataGetRequestDTO.setNcLine(ncLine);
+        NcCustomDataGetResponseDTO ncCustomDataResponse = customDataCaptureService.getNcCustomElementsData(ncCustomDataGetRequestDTO);
+        if (!isNull(ncCustomDataResponse) && !isNull(ncCustomDataResponse.getCustomElementsData()) && ncCustomDataResponse.getCustomElementsData().size() > 0) {
+            return fillDataSegmentData(customElementResponse.getElements(), ncCustomDataResponse.getCustomElementsData(), attachmentList);
+        }
+        return null;
+    }
+
+    private String getConvertedNcStatus(String status){
+        switch(status) {
+            case "SPR":
+                return "Supervisor Review";
+            case "WPD":
+                return "Pre Disposition";
+            case "WD":
+                return "Disposition";
+            case "WA":
+                return "Approval";
+            case "WCL":
+                return "Closure";
+            case "CLS":
+                return "Closed";
+            default:
+                return status;
+        }
+    }
+
+    private String getLabelsForTimeControlledDataSegment(String fieldName){
+        switch(fieldName) {
+            case "startTime":
+                return "Start Time";
+            case "endTime":
+                return "End Time";
+            case "elaspedTime":
+                return "Elapsed Time(in Minutes)";
+            case "minDuration":
+                return "Minimum Duration";
+            case "maxDuration":
+                return "Maximum Duration";
+            case "duration":
+                return "Duration";
+            default:
+                return fieldName;
+        }
     }
 
 }

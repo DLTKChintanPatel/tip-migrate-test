@@ -1,4 +1,4 @@
-// LINT_TAG DC86070CCAA6F9E79E03FF2FD16CF2D14BE698E53CB82BD49969E12B818A32C8
+// LINT_TAG 8D14F3B04F8A92A937D48F1FCF4ACEF578966671D07E4A0F7B9BD8E66A541D6D
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
+import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
@@ -26,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
+import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
@@ -267,6 +269,9 @@ public class TraceableConfigurationListService {
     
     @Autowired
     private InspectionService inspectionService;
+
+    @Autowired
+    private TcmInventoryDAO tcmInventoryDAO;
 
     @Transactional
     public BaseDTO updateDrillDownOperations(UpdateDrillDownOperationsRequestDTO req) throws Exception {
@@ -1054,6 +1059,15 @@ public class TraceableConfigurationListService {
                 .collect(Collectors.toList());
         if(requestDTO.getLowerConfigurationList() != null) {
             List<LowerConfigurationDTO> responseConfigList = new ArrayList();
+            List<String> workOrderList = new ArrayList<>();
+            List<String> inventoryItemList = requestDTO.getLowerConfigurationList().stream().map(item -> item.getInventoryItemNumber())
+                    .collect(Collectors.toList());
+            workOrderList.add(newSnUpperLevel.getWorkOrder());
+            List<Long> ignoreSnLowerLevelPkList = tcmInventoryDAO.getMaterialAllocationList(workOrderList,
+                    inventoryItemList, requestDTO.getBusinessUnit())
+                    .stream().map(item -> item.getSnLowerLevelPk())
+                    .collect(Collectors.toList());
+
             for(LowerConfigurationDTO lowerConfigurationDTO : requestDTO.getLowerConfigurationList()) {
                 LowerConfigurationDTO responseConfig = new LowerConfigurationDTO();
                 lowerConfigurationDTO.setUlRev(UlRev);
@@ -1118,6 +1132,11 @@ public class TraceableConfigurationListService {
                     addedLowerLevelConfigurations.add(lowerConfigurationDTO);
                     BeanUtils.copyProperties(responseConfig, newSnLowerLevel);
                     responseConfigList.add(responseConfig);
+                    if(isMaterialAllocationNeededToAdd(ignoreSnLowerLevelPkList, newSnLowerLevel)) {
+                        saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
+                                newSnUpperLevel.getWorkOrder(), requestDTO.getAllocationStatus(),
+                                requestDTO.getBusinessUnit(), now);
+                    }
                 } else if(lowerConfigurationDTO.isIsModified()) {
                     SnLowerLevel oldSnLowerLevel = traceableConfigurationListDAO.getSnLowerLevel(requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlsn());
                     SnLowerLevel newSnLowerLevel = new SnLowerLevel();
@@ -1148,6 +1167,11 @@ public class TraceableConfigurationListService {
                     traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(newSnLowerLevel);
                     BeanUtils.copyProperties(responseConfig, newSnLowerLevel);
                     responseConfigList.add(responseConfig);
+                    if(isMaterialAllocationNeededToAdd(ignoreSnLowerLevelPkList, newSnLowerLevel)) {
+                        saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
+                                newSnUpperLevel.getWorkOrder(), requestDTO.getAllocationStatus(),
+                                requestDTO.getBusinessUnit(), now);
+                    }
 
                     //Insert old revision back into table for history - audit trail.
                     long llsn = traceableConfigurationListDAO.getLlsn(requestDTO.getBusinessUnit());
@@ -1175,6 +1199,32 @@ public class TraceableConfigurationListService {
             response.setSuccess("F");
         }
         return response;
+    }
+
+    private boolean isMaterialAllocationNeededToAdd(List<Long> ignoreSnLowerLevelPkList, SnLowerLevel newSnLowerLevel) {
+        boolean response = false;
+        if(newSnLowerLevel.getSnLowerLevelExt() != null && !isNullorEmpty(newSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber())
+//                && newSnLowerLevel.getIssuedQuantity() != null && !newSnLowerLevel.getIssuedQuantity().equals(BigDecimal.ZERO)
+                && ignoreSnLowerLevelPkList.stream().filter(item -> item != null && (item).equals(newSnLowerLevel.getSnLowerLevelPk()))
+                .collect(Collectors.toList()).size() == 0) {
+            response = true;
+        }
+        return response;
+    }
+
+    private void saveMaterialAllocationForLowerLevel(List<Long> ignoreSnLowerLevelPkList, SnLowerLevel newSnLowerLevel,
+                                                     String workOrder, String allocStatus, String businessUnit, Date now) {
+        ImMaterialAllocation imMaterialAllocation = new ImMaterialAllocation();
+        imMaterialAllocation.setWorkOrder(workOrder);
+        imMaterialAllocation.setInventoryItemNumber(newSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber());
+        imMaterialAllocation.setSnLowerLevelPk(newSnLowerLevel.getSnLowerLevelPk());
+        imMaterialAllocation.setAllocationStatus(allocStatus);
+        imMaterialAllocation.setBusinessUnit(businessUnit);
+        imMaterialAllocation.setWhoModified(userInfo.getLoginId());
+        imMaterialAllocation.setDateModified(now);
+        imMaterialAllocation.setImMaterialAllocationPk(0);
+        tcmInventoryDAO.saveOrUpdate(imMaterialAllocation);
+        ignoreSnLowerLevelPkList.add(newSnLowerLevel.getSnLowerLevelPk());
     }
 
     private void resetSerialLotAndHeatCodeInformationOnDuplicatePartSerialRecords(String businessUnit, List<LowerConfigurationDTO> lowerConfigDTOList) {
@@ -2386,6 +2436,8 @@ public class TraceableConfigurationListService {
             } else {
                 snBomLowerExt.setTraceByInventoryItemNumber("F");
             }
+            snBomLowerExt.setCureStepOrder(bomLowerList.get(i).getCureStepOrder());
+            snBomLowerExt.setCureSubStepOrder(bomLowerList.get(i).getCureSubStepOrder());
             snBomLowerExt.setSnBomLower(bomLowerList.get(i));
             bomLowerList.get(i).setSnBomLowerExt(snBomLowerExt);
             

@@ -1,4 +1,4 @@
-// LINT_TAG 42952DE79BC0A794261FA0E9A257E888F0A0FE0B39086F54801F077B32B7A474
+// LINT_TAG 8B4AFE663C2B643FEC255A5447C6C46888AAEF282B99767A1EE6C3EE51016CD6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,12 +8,13 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
 import com.tiptech.tipqadatamodel.dto.SubassyComponentPartInfoDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
-import java.util.Date;
 import java.util.List;
+import java.util.Date;
 
 
 public class NcDispositionReportDTO {
@@ -36,6 +37,7 @@ public class NcDispositionReportDTO {
     private String attachment;
     private String traceableItemsAlloc;
     private List<SubassyComponentPartInfoDTO> ncSubAssayList;
+    private List<DataSegmentForReportDTO> dataSegmentList;
 
     public List<SubassyComponentPartInfoDTO> getNcSubAssayList() {
         return ncSubAssayList;
@@ -171,5 +173,12 @@ public class NcDispositionReportDTO {
     public void setCostOfQuality(BigDecimal costOfQuality) {
         this.costOfQuality = costOfQuality;
     }
-    
+
+    public List<DataSegmentForReportDTO> getDataSegmentList() {
+        return dataSegmentList;
+    }
+
+    public void setDataSegmentList(List<DataSegmentForReportDTO> dataSegmentList) {
+        this.dataSegmentList = dataSegmentList;
+    }
 }
