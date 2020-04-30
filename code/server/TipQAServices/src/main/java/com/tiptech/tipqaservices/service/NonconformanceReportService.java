@@ -1,4 +1,4 @@
-// LINT_TAG 488AF887361CE3D8BA4F5CC9637CF7A1CAAA43FECADA49AB784B3E3EF56B092C
+// LINT_TAG 5CACC47C03EB2644944B04A11B52E786ECE718DD65525D3AEEAC1DF6AFCFC03E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2434,7 +2434,7 @@ public class NonconformanceReportService {
                         dataSegmentFieldsList.add(dataSegmentForReport);
                         break;
                     case "number":
-                        if (!isNull(customElementData.getNumberValuehea())) {
+                        if (!isNull(customElementData.getNumberValue())) {
                             dataSegmentForReport.setFieldValue(customElementData.getNumberValue().toString());
                         }
                         dataSegmentFieldsList.add(dataSegmentForReport);
@@ -2442,17 +2442,18 @@ public class NonconformanceReportService {
                     case "date":
                     case "datetime":
                         if (!isNull(customElementData.getDateValue())) {
-                            dataSegmentForReport.setFieldValue(customElementData.getDateValue().toString());
+                            dataSegmentForReport.setFieldValue(formatDateToString(customElementData.getDateValue()));
                         }
                         dataSegmentFieldsList.add(dataSegmentForReport);
                         break;
                     case "timeControlled":
                         dataSegmentFieldsList.add(dataSegmentForReport);
-                        dataSegmentForReport = new DataSegmentForReportDTO("Start Time", customElementData.getStartTime().toString());
+                        dataSegmentForReport = new DataSegmentForReportDTO(getLabelsForTimeControlledDataSegment("startTime"), formatDateToString(customElementData.getStartTime()));
                         dataSegmentFieldsList.add(dataSegmentForReport);
-                        dataSegmentForReport = new DataSegmentForReportDTO("End Time", customElementData.getEndTime().toString());
+                        dataSegmentForReport = new DataSegmentForReportDTO(getLabelsForTimeControlledDataSegment("endTime"), formatDateToString(customElementData.getEndTime()));
                         dataSegmentFieldsList.add(dataSegmentForReport);
-                        dataSegmentForReport = new DataSegmentForReportDTO("Elapsed Time(in Minutes)", customElementData.getElapsedTime().toString());
+                        dataSegmentForReport = new DataSegmentForReportDTO(getLabelsForTimeControlledDataSegment("elaspedTime"),
+                                isNull(customElementData.getElapsedTime()) ? null : customElementData.getElapsedTime().toString());
                         dataSegmentFieldsList.add(dataSegmentForReport);
                         JsonFactory factory = new JsonFactory();
                         JsonParser parser  = null;
@@ -2466,7 +2467,7 @@ public class NonconformanceReportService {
                                 System.out.println(fieldName);
                                 jsonToken = parser.nextToken();
                                 if ("duration".equals(fieldName) || "minDuration".equals(fieldName) || "maxDuration".equals(fieldName)) {
-                                    dataSegmentForReport = new DataSegmentForReportDTO(fieldName, parser.getValueAsString());
+                                    dataSegmentForReport = new DataSegmentForReportDTO(getLabelsForTimeControlledDataSegment(fieldName), parser.getValueAsString());
                                     dataSegmentFieldsList.add(dataSegmentForReport);
                                 }
                             }
@@ -2518,6 +2519,25 @@ public class NonconformanceReportService {
                 return "Closed";
             default:
                 return status;
+        }
+    }
+
+    private String getLabelsForTimeControlledDataSegment(String fieldName){
+        switch(fieldName) {
+            case "startTime":
+                return "Start Time";
+            case "endTime":
+                return "End Time";
+            case "elaspedTime":
+                return "Elapsed Time(in Minutes)";
+            case "minDuration":
+                return "Minimum Duration";
+            case "maxDuration":
+                return "Maximum Duration";
+            case "duration":
+                return "Duration";
+            default:
+                return fieldName;
         }
     }
 
