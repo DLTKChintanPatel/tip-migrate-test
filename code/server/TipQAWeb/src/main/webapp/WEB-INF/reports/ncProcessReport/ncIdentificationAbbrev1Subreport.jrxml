@@ -21,6 +21,7 @@
 	<field name="ncPnRev" class="java.lang.String"/>
 	<detail>
 		<band height="32" splitType="Stretch">
+			<printWhenExpression><![CDATA[new Boolean($F{ncSummary} != null && !$F{ncSummary}.trim().isEmpty())]]></printWhenExpression>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="121" y="0" width="429" height="25" uuid="69c56f8d-1950-4de7-b3f9-cd93b6358c70">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
