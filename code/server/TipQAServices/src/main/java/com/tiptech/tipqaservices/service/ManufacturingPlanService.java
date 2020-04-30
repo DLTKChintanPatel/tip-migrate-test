@@ -1,4 +1,4 @@
-// LINT_TAG 2F17DA6C70A26D6B40777CF6AAA7A411F17D6CA5EDC21DC7BD4079F0BD523815
+// LINT_TAG C3BDF75B1DDE5A681C2956049FB428E3C167D4E15FA0A5C71712412C6A3CE0E3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1802,6 +1802,10 @@ public class ManufacturingPlanService {
             specificInstRequest.setBusinessUnit(req.getBusinessUnit());
             specificInstRequest.setrStatus("A");
             GetSpecificInstructiosForPlanResponseDTO specificInstResponse = getSpecificInstructiosForPlan(specificInstRequest);
+            if(response.getWorkOrderList() == null) {
+                List<String> woList = new ArrayList<>();
+                response.setWorkOrderList(woList);
+            }
             
             manufacturingPlanDAO.saveUpdatePlanApprovals(saveObjectList, items, businessUnitList, dateUtils.getCurrentDBDate(), userInfo.getLoginId(), req.getWorkOrder());
             for (GPlanAppr item : items) {
@@ -1813,7 +1817,7 @@ public class ManufacturingPlanService {
                         item.getItemValue(),
                         item.getSpecInstSn());
                 if ("PLAN HEADER".equals(item.getPlanItem()) && "APPROVED".equals(item.getPlanApprovalStatus())) {
-                    response.setWorkOrderList(applyPlanRoutingToWorkOrders(item.getPlanNumber(), item.getPlanRevision(), businessUnitList));
+                    mergeAllWoOrdersForMFG(applyPlanRoutingToWorkOrders(item.getPlanNumber(), item.getPlanRevision(), businessUnitList), response.getWorkOrderList());
                 }
                 CreateUpdatePlanApprovalRequestDTO sortReqDto = new CreateUpdatePlanApprovalRequestDTO();
                 sortReqDto.setApprovalList(newApprovalList);
@@ -1838,6 +1842,12 @@ public class ManufacturingPlanService {
             }
         }
         return response;
+    }
+
+    private void mergeAllWoOrdersForMFG(List<String> newList, List<String> oldList) {
+        if(newList != null){
+            oldList.addAll(newList);
+        }
     }
 
     private List<String> applyPlanRoutingToWorkOrders(Long planNumber, Long planRevision, List<String> businessUnitList) throws SQLException {
