@@ -33,6 +33,7 @@
 	<field name="parentDocumentModule" class="java.lang.String"/>
 	<field name="parentDocumentSN" class="java.lang.String"/>
 	<field name="subassyInfo" class="java.util.List"/>
+	<field name="dataSegmentList" class="java.util.List"/>
 	<group name="ReportContents"/>
 	<background>
 		<band splitType="Stretch"/>
@@ -228,6 +229,15 @@
 				<textFieldExpression><![CDATA[$F{parentDocumentModule}]]></textFieldExpression>
 			</textField>
 		</band>
+		<band height="23">
+			<subreport>
+				<reportElement positionType="Float" x="0" y="0" width="555" height="17" uuid="10acb613-91a8-4a4e-aeec-813053e251cb">
+					<printWhenExpression><![CDATA[new Boolean($F{dataSegmentList} != null)]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{dataSegmentList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncDataSegmentSubReport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
 		<band height="7">
 			<subreport isUsingCache="true">
 				<reportElement positionType="Float" x="0" y="0" width="555" height="5" uuid="9b0f5983-2d22-4576-aa90-3037b9be5f25">
@@ -240,7 +250,7 @@
 		<band height="35">
 			<printWhenExpression><![CDATA[new Boolean($F{descriptionText1} != null && !$F{descriptionText1}.trim().isEmpty())]]></printWhenExpression>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="4" width="555" height="15" backcolor="#F0F0F0" uuid="d534ef36-c22d-4c9f-89e4-94010f474710">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#F0F0F0" uuid="d534ef36-c22d-4c9f-89e4-94010f474710">
 					<printWhenExpression><![CDATA[new Boolean($F{descriptionText1} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
@@ -249,7 +259,7 @@
 				<textFieldExpression><![CDATA["Nonconformance Description"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="0" y="19" width="555" height="15" uuid="7dd8fc34-402e-409b-9887-e100eb5e4e40">
+				<reportElement positionType="Float" x="0" y="15" width="555" height="15" uuid="7dd8fc34-402e-409b-9887-e100eb5e4e40">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{descriptionText1} != null)]]></printWhenExpression>
 				</reportElement>
@@ -257,7 +267,7 @@
 				<textFieldExpression><![CDATA[$F{descriptionText1}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="31">
+		<band height="32">
 			<printWhenExpression><![CDATA[new Boolean($F{attachmentNames1} != null)]]></printWhenExpression>
 			<staticText>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#F0F0F0" uuid="06ecefa6-e9b0-400c-bda6-1ca1becfded5">
@@ -279,6 +289,14 @@
 		</band>
 		<band height="32">
 			<printWhenExpression><![CDATA[new Boolean($F{descriptionText2} != null && !$F{descriptionText2}.trim().isEmpty())]]></printWhenExpression>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement key="" positionType="Float" x="0" y="15" width="555" height="15" uuid="3118fe32-761a-48d0-87b1-1e15b7793579">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{descriptionText2} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html"/>
+				<textFieldExpression><![CDATA[$F{descriptionText2}]]></textFieldExpression>
+			</textField>
 			<staticText>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#F0F0F0" uuid="e00db370-015a-455c-8a62-fbb48fe71fe8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -289,14 +307,6 @@
 				</textElement>
 				<text><![CDATA[Investigation]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement key="" positionType="Float" x="0" y="15" width="555" height="15" uuid="3118fe32-761a-48d0-87b1-1e15b7793579">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($F{descriptionText2} != null)]]></printWhenExpression>
-				</reportElement>
-				<textElement markup="html"/>
-				<textFieldExpression><![CDATA[$F{descriptionText2}]]></textFieldExpression>
-			</textField>
 		</band>
 		<band height="35">
 			<printWhenExpression><![CDATA[new Boolean($F{attachmentNames2} != null)]]></printWhenExpression>
@@ -322,14 +332,6 @@
 		</band>
 		<band height="30">
 			<printWhenExpression><![CDATA[new Boolean($F{traceableItems} != null)]]></printWhenExpression>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="0" y="15" width="555" height="15" uuid="26f33f7e-f197-45d0-be8d-c89edc00214e">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($F{traceableItems} != null)]]></printWhenExpression>
-				</reportElement>
-				<textElement markup="html"/>
-				<textFieldExpression><![CDATA[$F{traceableItems}]]></textFieldExpression>
-			</textField>
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" isPrintInFirstWholeBand="true" backcolor="#F0F0F0" uuid="138b64f5-21e7-497b-8dc6-a628946ca37e">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -339,6 +341,14 @@
 					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Traceable Items Allocated " + $F{letter}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="0" y="15" width="555" height="15" uuid="26f33f7e-f197-45d0-be8d-c89edc00214e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{traceableItems} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html"/>
+				<textFieldExpression><![CDATA[$F{traceableItems}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

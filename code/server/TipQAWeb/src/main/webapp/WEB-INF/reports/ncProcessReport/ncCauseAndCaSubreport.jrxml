@@ -21,6 +21,7 @@
 	<field name="caCode" class="java.lang.String"/>
 	<field name="caCodeDesc" class="java.lang.String"/>
 	<field name="revision" class="java.lang.String"/>
+	<field name="dataSegmentList" class="java.util.ArrayList"/>
 	<group name="ReportContents2"/>
 	<background>
 		<band splitType="Stretch"/>
@@ -120,6 +121,16 @@
 				<textFieldExpression><![CDATA[$F{fullName}]]></textFieldExpression>
 			</textField>
 		</band>
+		<band height="25">
+			<printWhenExpression><![CDATA[new Boolean($F{dataSegmentList} != null)]]></printWhenExpression>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="4" width="555" height="17" uuid="49f6491e-7782-4fe3-a119-ebb4b3f5b3b8">
+					<printWhenExpression><![CDATA[new Boolean($F{dataSegmentList} != null)]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{dataSegmentList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncDataSegmentSubReport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
 		<band height="31">
 			<printWhenExpression><![CDATA[new Boolean($F{descriptionText1} != null)]]></printWhenExpression>
 			<textField>
@@ -184,7 +195,7 @@
 		<band height="34">
 			<printWhenExpression><![CDATA[new Boolean($F{attachmentNames2} != null)]]></printWhenExpression>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="15" width="555" height="19" uuid="413e19aa-b4b5-4567-93db-ca00b0ce5f5d">
+				<reportElement positionType="Float" x="0" y="15" width="555" height="19" uuid="0a54590c-c002-4c23-a0b1-4fdd46057562">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{attachmentNames2} != null)]]></printWhenExpression>
@@ -193,7 +204,7 @@
 				<subreportExpression><![CDATA["TextFieldListSubReport.jasper"]]></subreportExpression>
 			</subreport>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#F0F0F0" uuid="6997b845-388e-4ff5-842d-1adc668bca71">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#F0F0F0" uuid="9cd241ad-39ab-414a-ac08-2bcc687a1bea">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{attachmentNames2} != null)]]></printWhenExpression>
 				</reportElement>

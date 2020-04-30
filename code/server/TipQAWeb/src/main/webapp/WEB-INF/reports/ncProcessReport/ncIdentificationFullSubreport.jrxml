@@ -3,10 +3,11 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.1000000000000008"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="0"/>
+	<property name="ireport.y" value="47"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<parameter name="showPartStdCost" class="java.lang.Boolean"/>
+	<parameter name="identificationDataSegmentList" class="java.util.ArrayList"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -824,6 +825,13 @@
 				</textElement>
 				<text><![CDATA[Failure Chain]]></text>
 			</staticText>
+			<subreport>
+				<reportElement positionType="Float" x="13" y="329" width="555" height="17" uuid="8d562766-0716-401c-a7e8-64cf5a76cc22">
+					<printWhenExpression><![CDATA[new Boolean($P{identificationDataSegmentList} != null)]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{identificationDataSegmentList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncDataSegmentSubReport.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 	</detail>
 </jasperReport>

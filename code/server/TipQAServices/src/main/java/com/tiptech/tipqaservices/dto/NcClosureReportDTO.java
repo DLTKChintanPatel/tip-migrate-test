@@ -1,4 +1,4 @@
-// LINT_TAG 646D1B5CD141531D7B2EED7F54AF3B28DAF599E247C1939E2FFD5D7C8A30E0A7
+// LINT_TAG 3BA8F82763B4D9B933013C12FA4DB5F2165FB0B700D6A63EF7727262E6A02A3B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,9 +8,11 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Date;
 
 
@@ -26,6 +28,7 @@ public class NcClosureReportDTO {
     private String attachment;
     private String traceableItemsAlloc;
     private String revisedBy;
+    private List<DataSegmentForReportDTO> dataSegmentList;
 
     public String getRevisedBy() {
         return revisedBy;
@@ -97,5 +100,13 @@ public class NcClosureReportDTO {
 
     public void setTraceableItemsAlloc(String traceableItemsAlloc) {
         this.traceableItemsAlloc = traceableItemsAlloc;
+    }
+
+    public List<DataSegmentForReportDTO> getDataSegmentList() {
+        return dataSegmentList;
+    }
+
+    public void setDataSegmentList(List<DataSegmentForReportDTO> dataSegmentList) {
+        this.dataSegmentList = dataSegmentList;
     }
 }

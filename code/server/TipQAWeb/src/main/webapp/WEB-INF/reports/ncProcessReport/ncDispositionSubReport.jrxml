@@ -3,7 +3,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.6528925619834725"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="199"/>
+	<property name="ireport.y" value="110"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<style name="table">
@@ -47,6 +47,7 @@
 	<field name="ncSubAssayList" class="java.util.ArrayList"/>
 	<field name="investigation" class="java.lang.String"/>
 	<field name="investigationAttachment" class="java.lang.String"/>
+	<field name="dataSegmentList" class="java.util.ArrayList"/>
 	<title>
 		<band splitType="Stretch"/>
 	</title>
@@ -188,6 +189,15 @@
 			</textField>
 		</band>
 		<band height="23" splitType="Stretch">
+			<subreport>
+				<reportElement positionType="Float" x="1" y="0" width="555" height="17" uuid="a850b95a-44f0-45bd-8902-909ab52220f9">
+					<printWhenExpression><![CDATA[new Boolean($F{dataSegmentList} != null)]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{dataSegmentList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncDataSegmentSubReport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="23" splitType="Stretch">
 			<staticText>
 				<reportElement mode="Opaque" x="4" y="0" width="550" height="18" backcolor="#A1A1A1" uuid="23a69a25-a7fa-4016-8876-ab0cd04ae6ee">
 					<printWhenExpression><![CDATA[new Boolean($F{ncSubAssayList}!= null)]]></printWhenExpression>
@@ -251,7 +261,7 @@
 				<textFieldExpression><![CDATA[$F{investigation}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="40" splitType="Stretch">
+		<band height="41" splitType="Stretch">
 			<printWhenExpression><![CDATA[new Boolean($F{investigationAttachment}!= null && !$F{investigationAttachment}.trim().isEmpty())]]></printWhenExpression>
 			<staticText>
 				<reportElement mode="Opaque" x="1" y="0" width="555" height="18" backcolor="#A1A1A1" uuid="104a2e65-4e4a-4d8d-a4c8-1022d09c4dc8">
@@ -266,22 +276,22 @@
 				<textFieldExpression><![CDATA[$F{investigationAttachment}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="41" splitType="Stretch">
+		<band height="41">
 			<printWhenExpression><![CDATA[new Boolean($F{traceableItemsAlloc}!= null && !$F{traceableItemsAlloc}.trim().isEmpty())]]></printWhenExpression>
 			<staticText>
-				<reportElement mode="Opaque" x="1" y="0" width="148" height="18" backcolor="#A1A1A1" uuid="b4b7f14f-8e30-42e5-846c-62ad692dbab4">
+				<reportElement mode="Opaque" x="0" y="0" width="148" height="18" backcolor="#A1A1A1" uuid="b4b7f14f-8e30-42e5-846c-62ad692dbab4">
 					<printWhenExpression><![CDATA[new Boolean($F{traceableItemsAlloc}!= null)]]></printWhenExpression>
 				</reportElement>
 				<text><![CDATA[Traceable Items Allocated]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true">
-				<reportElement mode="Opaque" x="149" y="0" width="406" height="18" backcolor="#A1A1A1" uuid="a7f48301-d729-41fb-b105-7ab8ecb64cca">
+				<reportElement mode="Opaque" x="148" y="0" width="406" height="18" backcolor="#A1A1A1" uuid="a7f48301-d729-41fb-b105-7ab8ecb64cca">
 					<printWhenExpression><![CDATA[new Boolean($F{traceableItemsAlloc}!= null)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{letter}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="1" y="19" width="553" height="22" uuid="7165d825-672e-4609-80be-a6bb631b63ef">
+				<reportElement x="0" y="19" width="553" height="22" uuid="7165d825-672e-4609-80be-a6bb631b63ef">
 					<printWhenExpression><![CDATA[new Boolean($F{traceableItemsAlloc}!= null)]]></printWhenExpression>
 				</reportElement>
 				<textElement markup="html"/>
