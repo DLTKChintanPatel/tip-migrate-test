@@ -1,3 +1,4 @@
+// LINT_TAG 1B498D3A4136E5AEFDD18A6D4BA7F83F72B1515F9517EF04015DEDBED18783EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +17,8 @@ public class NcMultipleNcsnRequestDTO {
     private String businessUnit;
     private List<Long> ncsn;
     private String checkedStatus;
+    private String locationCode;
+    private String comments;
 
     public String getLoginId() {
         return loginId;
@@ -60,5 +63,19 @@ public class NcMultipleNcsnRequestDTO {
         return result;
     }
 
+    public String getLocationCode() {
+        return locationCode;
+    }
 
+    public void setLocationCode(String locationCode) {
+        this.locationCode = locationCode;
+    }
+
+    public String getComments() {
+        return comments;
+    }
+
+    public void setComments(String comments) {
+        this.comments = comments;
+    }
 }

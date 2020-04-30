@@ -1,3 +1,4 @@
+// LINT_TAG 7E73F6F3EC83D216EFF21D6D099E9B30C5973819BD1517EE68C00BD703455921
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +17,7 @@ public class NonconformanceLinkedCreateRequestDTO extends BaseNonconformanceDTO 
     private long parentSN;
     private List<TraceableElementDTO> traceableElements;
     private List<DefectDTO> defects;
+    private boolean userAcceptedAllWarnings;
 
     public long getParentSN() {
         return parentSN;
@@ -54,5 +56,13 @@ public class NonconformanceLinkedCreateRequestDTO extends BaseNonconformanceDTO 
         result = true;
 
         return result;
+    }
+
+    public boolean isUserAcceptedAllWarnings() {
+        return userAcceptedAllWarnings;
+    }
+
+    public void setUserAcceptedAllWarnings(boolean userAcceptedAllWarnings) {
+        this.userAcceptedAllWarnings = userAcceptedAllWarnings;
     }
 }
