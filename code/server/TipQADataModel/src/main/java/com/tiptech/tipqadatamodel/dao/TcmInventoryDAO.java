@@ -1,4 +1,4 @@
-// LINT_TAG EC3B434F72586AC508A1138F5AE9916A521E677EEA5FBED8220370BA646E186C
+// LINT_TAG CC6815B393433416CD578207787898F4112605F4A1EB09E46422A6A2AA92B509
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1544,11 +1544,18 @@ public class TcmInventoryDAO extends BaseDAO{
 
     @Transactional
     public List<ImMaterialAllocation> getNotCuredMaterialAllocationForWorkOrder(String workOrder, String businessUnit) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.NE, "isCured", "T"));
-        List<ImMaterialAllocation> inventory =  queryList(ImMaterialAllocation.class, conditions);
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ImMaterialAllocation> criteria = builder.createQuery(ImMaterialAllocation.class);
+        Root<ImMaterialAllocation> root = criteria.from(ImMaterialAllocation.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("workOrder"), workOrder));
+        predicates.add(builder.or(builder.notEqual(root.get("isCured"), "T"), builder.isNull(root.get("isCured"))));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<ImMaterialAllocation> inventory = session.createQuery(criteria).getResultList();
         return inventory;
     }
 }
