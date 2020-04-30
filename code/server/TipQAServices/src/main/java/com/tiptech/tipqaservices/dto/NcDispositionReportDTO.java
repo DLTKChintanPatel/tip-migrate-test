@@ -1,4 +1,4 @@
-// LINT_TAG 8B4AFE663C2B643FEC255A5447C6C46888AAEF282B99767A1EE6C3EE51016CD6
+// LINT_TAG 1DF5E52EB002BC0E717A05DEEF09111C1B32540077B252916B1F7F5D23711594
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,6 +36,8 @@ public class NcDispositionReportDTO {
     private String dispInst;
     private String attachment;
     private String traceableItemsAlloc;
+    private String dispositionDesc;
+    private String causeCodeDesc;
     private List<SubassyComponentPartInfoDTO> ncSubAssayList;
     private List<DataSegmentForReportDTO> dataSegmentList;
 
@@ -180,5 +182,21 @@ public class NcDispositionReportDTO {
 
     public void setDataSegmentList(List<DataSegmentForReportDTO> dataSegmentList) {
         this.dataSegmentList = dataSegmentList;
+    }
+
+    public String getDispositionDesc() {
+        return dispositionDesc;
+    }
+
+    public void setDispositionDesc(String dispositionDesc) {
+        this.dispositionDesc = dispositionDesc;
+    }
+
+    public String getCauseCodeDesc() {
+        return causeCodeDesc;
+    }
+
+    public void setCauseCodeDesc(String causeCodeDesc) {
+        this.causeCodeDesc = causeCodeDesc;
     }
 }

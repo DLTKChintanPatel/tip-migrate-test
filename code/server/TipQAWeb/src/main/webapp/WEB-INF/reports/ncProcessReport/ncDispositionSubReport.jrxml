@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="590" leftMargin="5" rightMargin="0" topMargin="5" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.6528925619834725"/>
@@ -48,6 +49,8 @@
 	<field name="investigation" class="java.lang.String"/>
 	<field name="investigationAttachment" class="java.lang.String"/>
 	<field name="dataSegmentList" class="java.util.ArrayList"/>
+	<field name="dispositionDesc" class="java.lang.String"/>
+	<field name="causeCodeDesc" class="java.lang.String"/>
 	<title>
 		<band splitType="Stretch"/>
 	</title>
@@ -117,16 +120,22 @@
 				<text><![CDATA[Disposition Code]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="150" y="0" width="406" height="14" uuid="e477c391-235b-4035-bf23-a0c01800f50d">
+				<reportElement x="150" y="0" width="92" height="14" uuid="e477c391-235b-4035-bf23-a0c01800f50d">
 					<printWhenExpression><![CDATA[new Boolean($F{dispositionCode}!= null)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{dispositionCode}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="253" y="0" width="299" height="14" uuid="5df363da-1f4a-44d1-878e-039b4f8989fd">
+					<printWhenExpression><![CDATA[new Boolean($F{causeCode}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{dispositionDesc}]]></textFieldExpression>
 			</textField>
 		</band>
 		<band height="28">
 			<printWhenExpression><![CDATA[new Boolean($F{causeCode}!= null && !$F{causeCode}.trim().isEmpty())]]></printWhenExpression>
 			<textField>
-				<reportElement x="149" y="0" width="406" height="14" uuid="c73648bc-9c97-4405-8d3c-23e338f56a52">
+				<reportElement x="149" y="0" width="93" height="14" uuid="c73648bc-9c97-4405-8d3c-23e338f56a52">
 					<printWhenExpression><![CDATA[new Boolean($F{causeCode}!= null)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{causeCode}]]></textFieldExpression>
@@ -135,6 +144,12 @@
 				<reportElement x="80" y="0" width="56" height="14" uuid="51fdccae-7492-45d4-b1bc-d0dde473c00e"/>
 				<text><![CDATA[Cause Code]]></text>
 			</staticText>
+			<textField>
+				<reportElement x="253" y="0" width="299" height="14" uuid="6fc893b1-7a9a-4b8a-9a26-491b2dc26e44">
+					<printWhenExpression><![CDATA[new Boolean($F{causeCode}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{causeCodeDesc}]]></textFieldExpression>
+			</textField>
 		</band>
 		<band height="28">
 			<printWhenExpression><![CDATA[new Boolean($F{revisedBy}!= null && !$F{revisedBy}.trim().isEmpty())]]></printWhenExpression>
