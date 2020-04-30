@@ -39,11 +39,12 @@
 	<field name="closCom" class="java.lang.String"/>
 	<field name="attachment" class="java.lang.String"/>
 	<field name="traceableItemsAlloc" class="java.lang.String"/>
+	<field name="dataSegmentList" class="java.util.ArrayList"/>
 	<title>
 		<band splitType="Stretch"/>
 	</title>
 	<detail>
-		<band height="100" splitType="Stretch">
+		<band height="113" splitType="Stretch">
 			<staticText>
 				<reportElement x="57" y="24" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<text><![CDATA[Date Revised]]></text>
@@ -106,6 +107,13 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{letter}]]></textFieldExpression>
 			</textField>
+			<subreport>
+				<reportElement positionType="Float" x="1" y="93" width="555" height="17" uuid="95461f86-5c59-4ac2-9d52-2edba1959335">
+					<printWhenExpression><![CDATA[new Boolean($F{dataSegmentList} != null)]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{dataSegmentList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncDataSegmentSubReport.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 		<band height="64" splitType="Stretch">
 			<staticText>

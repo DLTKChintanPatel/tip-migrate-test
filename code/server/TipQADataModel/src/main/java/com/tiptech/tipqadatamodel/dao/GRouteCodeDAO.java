@@ -1,4 +1,4 @@
-// LINT_TAG 253C85B4F0E0168A79F1A61D1B64D828E065A059EBC864A3BB48B50A20DBB6E2
+// LINT_TAG 2AA6A3653267A556266B767A0C44F06336552584FE02DF4736F63ACCDBF92EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1389,6 +1389,44 @@ public class GRouteCodeDAO extends BaseDAO{
         query.setParameter("rStatus", "A");
         String maxRouteRev = (String) query.uniqueResult();
         return maxRouteRev;
+    }
+
+    public List<GRouteCode> getRouteCodeAssociatedToSomePlanByrouteCodeAndMrpRev(String routeCode, String mrpRevision, String businessUnit) {
+        StringBuilder sql = new StringBuilder(11024);
+        sql.append( "SELECT rc.*\n ");
+        sql.append( "FROM G_ROUTE_CODE rc\n ");
+        sql.append( "JOIN G_MANUFACTURING_PLAN  gmp \n ");
+        sql.append( "ON rc.PLAN_NUMBER = gmp.PLAN_NUMBER\n ");
+        sql.append( "AND rc.PLAN_REVISION = gmp.PLAN_REVISION\n ");
+        sql.append( "AND rc.BUSINESS_UNIT = gmp.BUSINESS_UNIT\n ");
+        sql.append(" AND ((rc.MRP_ROUTE_REV = gmp.MRP_ROUTE_REV)\n");
+        sql.append(" OR (rc.MRP_ROUTE_REV is NULL AND gmp.MRP_ROUTE_REV is NULL))\n");
+        sql.append(" AND ((rc.ALTERNATE = gmp.ALTERNATE)\n");
+        sql.append(" OR (rc.ALTERNATE is NULL AND  gmp.ALTERNATE is NULL))\n");
+        sql.append( "WHERE rc.ROUTE_CODE = :routeCode\n ");
+        if(mrpRevision != null) {
+            sql.append( " AND rc.MRP_ROUTE_REV = :mrpRouteRev\n ");
+        } else {
+            sql.append(" AND rc.MRP_ROUTE_REV is NULL");
+        }
+        sql.append( "AND rc.PLAN_NUMBER != 0 \n ");
+        sql.append( "AND rc.PLAN_REVISION != 0\n ");
+        sql.append( "AND rc.BUSINESS_UNIT = :businessUnit\n ");
+        sql.append( "AND rc.R_STATUS = 'A'\n ");
+        sql.append( "AND gmp.R_STATUS = 'A'\n ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("routeCode", routeCode);
+        if(mrpRevision != null) {
+            query.setParameter("mrpRouteRev", mrpRevision);
+        }
+        query.setParameter("businessUnit", businessUnit);
+
+        query.addEntity(GRouteCode.class);
+        List<GRouteCode> result = query.list();
+
+        return result;
     }
 
 }

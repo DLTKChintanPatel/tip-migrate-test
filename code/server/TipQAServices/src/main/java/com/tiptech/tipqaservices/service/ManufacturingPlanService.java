@@ -1,4 +1,4 @@
-// LINT_TAG C3BDF75B1DDE5A681C2956049FB428E3C167D4E15FA0A5C71712412C6A3CE0E3
+// LINT_TAG 926A1F1075BD313E15AA17AF39998F436B3271703FEBE6FE26BE0BCAF2759BD9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -550,6 +550,15 @@ public class ManufacturingPlanService {
 
     public RoutingUpdateResponseDTO addRouteToPlan(MfgPlanApplyRoutingStepsRequestDTO req) throws SQLException, Throwable {
         RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
+        if(req.getRouteCode().getMrpRouteRev() != null) {
+            List<GRouteCode> plansWithSameRouteCodeAndMrpRev = gRouteCodeDAO.getRouteCodeAssociatedToSomePlanByrouteCodeAndMrpRev(req.getRouteCode().getRouteCode(),
+                    req.getRouteCode().getMrpRouteRev(), req.getRouteCode().getBusinessUnit());
+            if(plansWithSameRouteCodeAndMrpRev != null && plansWithSameRouteCodeAndMrpRev.size() > 0) {
+                response.setMessage("DUPLICATE_PLAN_EXISTS_WITH_ROUTE_CODE_AND_MRP_ROUTE_REV");
+                response.setRouteCode(plansWithSameRouteCodeAndMrpRev.get(0));
+                return response;
+            }
+        }
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GRouteCode routeCode = gRouteCodeDAO.getRouteCode(
                 req.getRouteCode().getRouteCode(),
