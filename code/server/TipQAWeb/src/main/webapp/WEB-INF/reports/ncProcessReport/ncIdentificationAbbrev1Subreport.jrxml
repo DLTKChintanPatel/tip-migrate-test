@@ -39,7 +39,7 @@
 			</staticText>
 		</band>
 		<band height="45">
-			<printWhenExpression><![CDATA[new Boolean(($F{ncRecNum} != null) && ($F{ncRecNum} != ""))]]></printWhenExpression>
+			<printWhenExpression><![CDATA[new Boolean(($F{ncRecNum} != null) && !$F{ncRecNum}.trim().isEmpty())]]></printWhenExpression>
 			<staticText>
 				<reportElement x="49" y="23" width="86" height="20" uuid="64eb5ef7-a203-4c29-81a9-1aef598bab0e"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
@@ -84,7 +84,7 @@
 			</textField>
 		</band>
 		<band height="21">
-			<printWhenExpression><![CDATA[new Boolean($F{workOrder} != null && $F{workOrder} != "")]]></printWhenExpression>
+			<printWhenExpression><![CDATA[new Boolean($F{workOrder} != null && !$F{workOrder}.trim().isEmpty())]]></printWhenExpression>
 			<textField isBlankWhenNull="true">
 				<reportElement x="142" y="0" width="100" height="20" uuid="45440d27-fe80-4bd5-a8ea-9614a9652dc5"/>
 				<textElement verticalAlignment="Middle">
@@ -101,8 +101,8 @@
 			</staticText>
 		</band>
 		<band height="61">
-			<printWhenExpression><![CDATA[new Boolean((($F{ncPn} != null) && ($F{ncPn} != ""))
-|| (($F{planner} != null) && ($F{planner} != "")))]]></printWhenExpression>
+			<printWhenExpression><![CDATA[new Boolean((($F{ncPn} != null) && !$F{ncPn}.trim().isEmpty())
+|| (($F{planner} != null) && !$F{planner}.trim().isEmpty()))]]></printWhenExpression>
 			<staticText>
 				<reportElement x="65" y="0" width="71" height="20" uuid="57f8910a-e43c-4328-827d-22c18a95d11d"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
