@@ -1,4 +1,4 @@
-// LINT_TAG EB9C03B350F9EC2883572731D03D9B93A1209457EA97321054BE500E9D7F78D1
+// LINT_TAG 269CFBDE3667ECD3CF8F61FE57AD43918ABCF20891CE3A2844059E6AB5C836F5
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -990,8 +990,6 @@ public class LowerLevelResponseDTO extends BaseDTO {
     public void setIssuedQuantity(BigDecimal issuedQuantity) {
         this.issuedQuantity = issuedQuantity;
     }
-    
-}
 
     public String getSuppressMatAllocToHost() {
         return suppressMatAllocToHost;
