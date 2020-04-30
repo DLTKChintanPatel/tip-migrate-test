@@ -1,4 +1,4 @@
-// LINT_TAG 2A833ECBD0370DB6485A3E16EC664D6161D95FE3181D8B1578F8BFB329569634
+// LINT_TAG E62F33E21676D48BF7D3EBA6C3D381EE6B8E36366B502598CAF7E0C2C45982DB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9994,7 +9994,7 @@ class ShopFloorExecutionController extends ComponentController {
         return this.dataService.materialAllocationCureValidate(params).then(data => {
             if (data.data.message) {
                 let msg = data.data.message;
-                this.domain.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.domain.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.data.validationSuccess) {
                 this.failedMatAllocs = null;
             } else if (data.data.notCuredMatAllocs && data.data.notCuredMatAllocs.length > 0) {
