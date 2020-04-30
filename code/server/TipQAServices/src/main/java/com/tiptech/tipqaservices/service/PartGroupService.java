@@ -1,4 +1,4 @@
-// LINT_TAG A6B99E0DCFE60FB05FB5E3120D29DD5C5E97EAF39A30FCC3D55FCD3382EB8754
+// LINT_TAG F84C21DCFD45F2DA1551D166F935671461386B74029300E4DF4AE4E9DEE3577
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,15 +9,20 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.domain.IpPgrpToCrit;
+import com.tiptech.tipqadatamodel.domain.IpPgrpToCritExt;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaResponseDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
+
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -44,6 +49,9 @@ public class PartGroupService {
     
     @Autowired
     private CriteriaDAO criteriaDAO;
+
+    @Autowired
+    private DateUtils dateUtils;
     
     public GetPartGroupResponseDTO getPartGroupList(){
         
@@ -82,15 +90,17 @@ public class PartGroupService {
     public BaseDTO createOrUpdatePartGroupToCommonCriteria(PartGroupToCommonCriteriaRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<IpPgrpToCrit> existingCriteria = criteriaDAO.getIpPgrpToCritList(request.getPartGroup(), request.getCriteriaCode(), request.getWarehouse(), businessUnitList);
+        if((request.isIsNew() && existingCriteria.size() > 0 )
+                || existingCriteria.size() > 0 && !StringHelper.isNullorEmpty(existingCriteria.get(0).getWarehouse())
+                || existingCriteria.size() > 1 ){
+            response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
+            return response;
+        }
         if(request.isIsNew()){
             boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
             if(!critExists){
                 response.setMessage("No Active Part Group Exists");
-                return response;
-            }
-            boolean pgToCritExists = (criteriaDAO.getPartGroupToCommonCriteria(request.getPartGroup(), request.getCriteriaCode(), businessUnitList) != null);
-            if(pgToCritExists == true){
-                response.setMessage("Part Group Relation Exists");
                 return response;
             }
         }
@@ -105,7 +115,28 @@ public class PartGroupService {
                 return response;
             }
         }
-        criteriaDAO.createOrUpdatePartGroupToCommonCriteria(request, businessUnitList);
+        IpPgrpToCrit ipPgrpToCrit = new IpPgrpToCrit();
+        IpPgrpToCritExt ipPgrpToCritExt = new IpPgrpToCritExt();
+        BeanUtils.copyProperties(request, ipPgrpToCrit);
+        ipPgrpToCrit.setCritCode(request.getCriteriaCode());
+        long ipPgrpToCritPk = 0L;
+        if(!request.isIsNew()){
+            ipPgrpToCritPk = existingCriteria.get(0).getIpPgrpToCritPk();
+            ipPgrpToCrit.setIpPgrpToCritPk(ipPgrpToCritPk);
+        }
+        criteriaDAO.saveOrUpdate(ipPgrpToCrit);
+
+        BeanUtils.copyProperties(request, ipPgrpToCritExt);
+        ipPgrpToCritExt.setRevisedBy(request.getLoginId());
+        ipPgrpToCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+        ipPgrpToCritExt.setRStatus("A");
+
+        if(ipPgrpToCritPk == 0L){
+            ipPgrpToCritPk = criteriaDAO.getIpPgrptoCrit(request.getPartGroup(), request.getCriteriaCode(), request.getWarehouse(), request.getBusinessUnit()).getIpPgrpToCritPk();
+        }
+        ipPgrpToCritExt.setIpPgrpToCritPk(ipPgrpToCritPk);
+
+        criteriaDAO.saveOrUpdate(ipPgrpToCritExt);
         
         return response;
     }
