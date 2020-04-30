@@ -1,4 +1,4 @@
-// LINT_TAG 37C80A2EAB9AF9378BE4BA60C28E8ECDD890698EB52BA42EF99AB7142BFB80B0
+// LINT_TAG 3B8CFB0466FBA1208A3E2450BF83C52631D49841D278376F290A0FEA29424677
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -347,11 +347,11 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                     } else {
                         this.warningMessage = this.getVariMessage(data.message);
                     }
-                    row.critCodeOrder = this.currentCriteriaRecord.critCodeOrder;
-                    row.operationCode = this.currentCriteriaRecord.operationCode;
-                    this.relationDataEdited = false;
-                    this.relationNewRecord = false;
-                    reject([]);
+                    // row.critCodeOrder = this.currentCriteriaRecord.critCodeOrder;
+                    // row.operationCode = this.currentCriteriaRecord.operationCode;
+                    // this.relationDataEdited = false;
+                    // this.relationNewRecord = false;
+                    // reject([]);
                     angular.element("#pgrpToCommonRelWarningModal").modal("show");
                 } else {
                     // let params2 = {
@@ -436,46 +436,18 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
             "pgToCritList": []
         };
         if (this.isNewRow) {
-            let exists = false;
-            for (let j = 0; j < this.partGroupToCommonCriteriaGridData.length; j++) {
-                if (this.partGroupToCommonCriteriaGridData[j].criteriaCode == data[0].critCode) {
-                    if (this.partGroupToCommonCriteriaGridData[j] != this.currentCriteriaRecord) {
-                        exists = true;
-                        break;
-                    }
-                }
-            }
-            if (exists) {
-                this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                angular.element("#pgrpToCommonRelWarningModal").modal("show");
-            } else {
-                this.currentCriteriaRecord.criteriaCode = data[0].critCode;
-                this.currentCriteriaRecord.description = data[0].critDesc;
-            }
+            this.currentCriteriaRecord.criteriaCode = data[0].critCode;
+            this.currentCriteriaRecord.description = data[0].critDesc;
         } else {
             for (let i = 0; i < data.length; i++) {
-                let exists = false;
-                for (let j = 0; j < this.partGroupToCommonCriteriaGridData.length; j++) {
-                    exists = false;
-                    if (this.partGroupToCommonCriteriaGridData[j].criteriaCode == data[i].critCode) {
-                        exists = true;
-                        break;
-                    }
-                }
-                if (!exists) {
-                    var opToCrit = {
-                        "partGroup":    this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
-                        "criteriaCode": data[i].critCode,
-                        "warehouse":    row.warehouse ? row.warehouse : null,
-                        "businessUnit": this.userData.businessUnit,
-                        "loginId":      this.userData.loginId
-                    };
-                    params.pgToCritList.push(opToCrit);
-                } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_RELATION_WARN;
-                    angular.element("#pgrpToCommonRelWarningModal").modal("show");
-                    return;
-                }
+                var opToCrit = {
+                    "partGroup":    this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
+                    "criteriaCode": data[i].critCode,
+                    "warehouse":    row.warehouse ? row.warehouse : null,
+                    "businessUnit": this.userData.businessUnit,
+                    "loginId":      this.userData.loginId
+                };
+                params.pgToCritList.push(opToCrit);
             }
             this.partGroupToCommonCriteriaService.saveMultiplePartGroupToCommonCriteria(params).then(data2 => {
                 if (data2.message) {
