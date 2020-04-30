@@ -7,7 +7,7 @@ import riskAssessmentLevelComponent from './caRiskAssessmentLevel.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import riskAssessmentLevelService from './caRiskAssessmentLevel.svc';
 import riskAssessmentLevelQuery from './caRiskAssessmentLevelQuery/caRiskAssessmentLevelQuery';
 import riskAssessmentLevelList from './caRiskAssessmentLevelList/caRiskAssessmentLevelList';

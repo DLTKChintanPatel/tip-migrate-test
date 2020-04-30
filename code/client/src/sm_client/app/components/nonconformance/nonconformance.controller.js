@@ -12,7 +12,7 @@ import { hideFirstPane, showFirstPane } from '../splitter/splitter';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/linkedCaCreationPrompt.controller';
 import { openStepOrderFindForm } from './../common/stepOrderFindForm/stepOrderFindForm.controller';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 
 class NonconformanceController extends ComponentController {
     constructor(name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService) {
@@ -1527,7 +1527,7 @@ class NonconformanceController extends ComponentController {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
 
-            let query = dx.data.query(this.ncSubscriptionGridData);
+            let query=  DevExpress.data.query(this.ncSubscriptionGridData); 
             if (filterExpr) {
                 query = query.filter(filterExpr);
             }
@@ -2198,7 +2198,7 @@ class NonconformanceController extends ComponentController {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
 
-            let query = dx.data.query(this.keyDataGridData);
+            let query=  DevExpress.data.query(this.ncSubscriptionGridData); 
             if (filterExpr) {
                 query = query.filter(filterExpr);
             }

@@ -4,7 +4,7 @@ import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
 import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridGetSelectedRowsDataAll, gridGetRowIndexByKey, gridDeleteRow } from '../../../../grid/grid.controller';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 
 class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
     constructor(ncTypeSetupTaskPlanTemplateService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout, $compile) {
@@ -534,7 +534,7 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
 
-            let query = dx.data.query(this.taskPlanTemplateNcTypeList);
+            let query = DevExpress.data.query(this.taskPlanTemplateNcTypeList);
             if (filterExpr) {
                 query = query.filter(filterExpr);
             }

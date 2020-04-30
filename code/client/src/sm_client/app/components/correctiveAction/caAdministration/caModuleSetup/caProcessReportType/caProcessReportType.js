@@ -7,7 +7,7 @@ import 'angular-ui-sortable';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import caProcessReportTypeComponent from './caProcessReportType.component';
 import caProcessReportTypeService from './caProcessReportType.svc';
 import caProcessReportTypeDomain from './caProcessReportType.domain';
