@@ -1,4 +1,4 @@
-// LINT_TAG DC86070CCAA6F9E79E03FF2FD16CF2D14BE698E53CB82BD49969E12B818A32C8
+// LINT_TAG E723A5BB42814C59078F3D0E5EB2D194F550D292C504CB72FC2158E1BCD451D8
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1204,7 +1204,7 @@ public class TraceableConfigurationListService {
     private boolean isMaterialAllocationNeededToAdd(List<Long> ignoreSnLowerLevelPkList, SnLowerLevel newSnLowerLevel) {
         boolean response = false;
         if(newSnLowerLevel.getSnLowerLevelExt() != null && !isNullorEmpty(newSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber())
-                && newSnLowerLevel.getIssuedQuantity() != null && !newSnLowerLevel.getIssuedQuantity().equals(BigDecimal.ZERO)
+//                && newSnLowerLevel.getIssuedQuantity() != null && !newSnLowerLevel.getIssuedQuantity().equals(BigDecimal.ZERO)
                 && ignoreSnLowerLevelPkList.stream().filter(item -> item != null && (item).equals(newSnLowerLevel.getSnLowerLevelPk()))
                 .collect(Collectors.toList()).size() == 0) {
             response = true;
