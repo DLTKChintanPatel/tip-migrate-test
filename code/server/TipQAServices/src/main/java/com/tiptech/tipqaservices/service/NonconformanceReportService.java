@@ -1,4 +1,4 @@
-// LINT_TAG CBB835FBAB22EB2CF4B41488FC8FF6E875D3621672CFB8D613BB4E79851DA6C9
+// LINT_TAG 488AF887361CE3D8BA4F5CC9637CF7A1CAAA43FECADA49AB784B3E3EF56B092C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2434,12 +2434,16 @@ public class NonconformanceReportService {
                         dataSegmentFieldsList.add(dataSegmentForReport);
                         break;
                     case "number":
-                        dataSegmentForReport.setFieldValue(customElementData.getNumberValue().toString());
+                        if (!isNull(customElementData.getNumberValuehea())) {
+                            dataSegmentForReport.setFieldValue(customElementData.getNumberValue().toString());
+                        }
                         dataSegmentFieldsList.add(dataSegmentForReport);
                         break;
                     case "date":
                     case "datetime":
-                        dataSegmentForReport.setFieldValue(customElementData.getDateValue().toString());
+                        if (!isNull(customElementData.getDateValue())) {
+                            dataSegmentForReport.setFieldValue(customElementData.getDateValue().toString());
+                        }
                         dataSegmentFieldsList.add(dataSegmentForReport);
                         break;
                     case "timeControlled":
