@@ -1,4 +1,4 @@
-// LINT_TAG D18F51C7282B59B13755BC19C9078A5726A46C8AC9E5E256734CF70F7654722F
+// LINT_TAG B7CD556EDECBB57684EAA56B0DFB098FD5D9A91A55182F5772D12FCC957264E4
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.IpOperationToCrit;
+import com.tiptech.tipqadatamodel.domain.IpOperationToCritExt;
 import com.tiptech.tipqadatamodel.domain.OpCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -37,6 +38,8 @@ import com.tiptech.tipqadatamodel.dto.OperationToCommonCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CloneOperationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
@@ -668,19 +671,44 @@ public class OperationCodeService {
     public BaseDTO createOrUpdateOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<IpOperationToCrit> existingCriteria = criteriaDAO.getIpOperationtoCritList(request.getOperationCode(), request.getCriteriaCode(), request.getWarehouse(), businessUnitList);
+        if((request.isIsNew() && existingCriteria.size() > 0 )
+                || existingCriteria.size() > 0 && !StringHelper.isNullorEmpty(existingCriteria.get(0).getWarehouse())
+                || existingCriteria.size() > 1 ){
+            response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
+            return response;
+        }
         if(request.isIsNew()){
             boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
             if(!critExists){
                 response.setMessage("No Active Criteria Exists");
                 return response;
             }
-            boolean opToCritExists = (criteriaDAO.getOperationCodeToCommonCriteria(request.getOperationCode(), request.getCriteriaCode(), businessUnitList) != null);
-            if(opToCritExists == true){
-                response.setMessage("Criteria Relation Exists");
-                return response;
             }
+
+        IpOperationToCrit ipOpToCrit = new IpOperationToCrit();
+        IpOperationToCritExt ipOpToCritExt = new IpOperationToCritExt();
+
+        BeanUtils.copyProperties(request, ipOpToCrit);
+        ipOpToCrit.setCritCode(request.getCriteriaCode());
+
+        long ipOpToCritPk = 0L;
+        if(!request.isIsNew()){
+            ipOpToCritPk = existingCriteria.get(0).getIpOperationToCritPk();
+            ipOpToCrit.setIpOperationToCritPk(ipOpToCritPk);
         }
-        criteriaDAO.createOrUpdateOperationCodeToCommonCriteria(request, businessUnitList);
+        criteriaDAO.saveOrUpdate(ipOpToCrit);
+
+        ipOpToCritExt.setRevisedBy(request.getLoginId());
+        ipOpToCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+        ipOpToCritExt.setRStatus("A");
+
+       if(ipOpToCritPk == 0L){
+            ipOpToCritPk = criteriaDAO.getIpOperationtoCrit(request.getOperationCode(), request.getCriteriaCode(), request.getWarehouse(), request.getBusinessUnit()).getIpOperationToCritPk();
+        }
+
+        ipOpToCritExt.setIpOperationToCritPk(ipOpToCritPk);
+        criteriaDAO.saveOrUpdate(ipOpToCritExt);
         
         return response;
     }
