@@ -1,4 +1,4 @@
-// LINT_TAG BC22FE65D6C87AA303246E82E67247165DE5D0EAAE2BB69ADF6960457058EB76
+// LINT_TAG AD411D24935581B9BA33CB694E2EF5AB9F9EEF819ADADC8909241E4748206BF7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -597,7 +597,7 @@ public class NonconformanceReportService {
         //NC Task Plan Data        
         ArrayList<NcTaskPlanReportDTO> ncTaskPlanData = new ArrayList<>();
         fillTaskPlanData(ncTaskPlanData, ncRecord);
-        JRBeanCollectionDataSource ncTaskPlanDataSource = new JRBeanCollectionDataSource(ncTaskPlanData);
+        JRBeanCollectionDataSource ncTaskPlanDataSource = !ncTaskPlanData.isEmpty() ? new JRBeanCollectionDataSource(ncTaskPlanData) : null;
         
         Map parameters = new HashMap();
         byte dearr[] = userInfo.getReportHeaderImage();
@@ -622,7 +622,7 @@ public class NonconformanceReportService {
 //        parameters.put("assignedToName", "Niraj Patel");
         parameters.put("initiatedBy", ncRecord.getNcInspector());
 //        parameters.put("initiatedByName", "Niraj Patel");
-        parameters.put("status", ncRecord.getNcStatus());
+        parameters.put("status", getConvertedNcStatus(ncRecord.getNcStatus()));
         parameters.put("businessUnit", ncRecord.getBusinessUnit());
         parameters.put("ncQty", ncRecord.getNcQtyNc());
 
@@ -766,7 +766,7 @@ public class NonconformanceReportService {
 //        parameters.put("assignedToName", "Niraj Patel");
         parameters.put("initiatedBy", ncRecord.getNcInspector());
 //        parameters.put("initiatedByName", "Niraj Patel");
-        parameters.put("status", ncRecord.getNcStatus());
+        parameters.put("status", getConvertedNcStatus(ncRecord.getNcStatus()));
         parameters.put("businessUnit", ncRecord.getBusinessUnit());
         parameters.put("ncQty", ncRecord.getNcQtyNc());
 
@@ -909,7 +909,7 @@ public class NonconformanceReportService {
             headerContents.add(new LabelValuePairDTO(reportLabels.get("identification.ncQtyNc"), String.valueOf(ncRecord.getNcQtyNc())));
         }
         if(!isNullorEmpty(ncRecord.getNcStatus())){
-            headerContents.add(new LabelValuePairDTO(reportLabels.get("identification.ncStatus"), ncRecord.getNcStatus()));
+            headerContents.add(new LabelValuePairDTO(reportLabels.get("identification.ncStatus"), getConvertedNcStatus(ncRecord.getNcStatus())));
         }
         if(!isNullorEmpty(ncRecord.getNcnumber())){
             headerContents.add(new LabelValuePairDTO("barcode", ncRecord.getNcnumber()));
@@ -1071,11 +1071,11 @@ public class NonconformanceReportService {
                 }
                 List<SubassyComponentPartInfoDTO> subAssyList = new ArrayList<>();
                 subAssyList.add(subAssyInfo);
-                if(!(suppressAssy 
-                        && subAssyInfo.getPartNumber() == null 
+                if(!(suppressAssy ||
+                        (subAssyInfo.getPartNumber() == null
                         && subAssyInfo.getSerialNumber() == null 
                         && subAssyInfo.getChildNcNumber() == null
-                        && subAssyInfo.getReferenceDesignator() == null)) {
+                        && subAssyInfo.getReferenceDesignator() == null))) {
                     letter.setSubassyInfo(subAssyList);
                 }
             }
@@ -1289,11 +1289,11 @@ public class NonconformanceReportService {
                 }
                 List<SubassyComponentPartInfoDTO> subAssyList = new ArrayList<>();
                 subAssyList.add(subAssyInfo);
-                if(!(suppressAssy 
-                        && subAssyInfo.getPartNumber() == null 
+                if(!(suppressAssy ||
+                        (subAssyInfo.getPartNumber() == null
                         && subAssyInfo.getSerialNumber() == null 
                         && subAssyInfo.getChildNcNumber() == null
-                        && subAssyInfo.getReferenceDesignator() == null)) {
+                        && subAssyInfo.getReferenceDesignator() == null))) {
                     letter.setNcSubAssayList(subAssyList);
                 }
             }
@@ -2334,6 +2334,25 @@ public class NonconformanceReportService {
             } 
         }        
         return responseList;
+    }
+
+    private String getConvertedNcStatus(String status){
+        switch(status) {
+            case "SPR":
+                return "Supervisor Review";
+            case "WPD":
+                return "Pre Disposition";
+            case "WD":
+                return "Disposition";
+            case "WA":
+                return "Approval";
+            case "WCL":
+                return "Closure";
+            case "CLS":
+                return "Closed";
+            default:
+                return status;
+        }
     }
 
 }
