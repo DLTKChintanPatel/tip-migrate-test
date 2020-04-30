@@ -1,4 +1,5 @@
-// LINT_TAG 341DC4C36A28667F39EFC937EF6680A74FB8A23B5865ACCB27D49AB5F3916A54
+
+// LINT_TAG 4FA7C20C204765F57C30B39DDA9EE914320307B2425BC101196357312267F420
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -28,6 +29,7 @@ class SpecificInstructionDomain {
         this.showCurrentOperationSelected = true;
         this.reloadOpSteps = true;
         this.goToFormViewWithSingleInst = true;
+        this.activeRecords = true;
 
         this.hideField = {
             "routeCode":      true,

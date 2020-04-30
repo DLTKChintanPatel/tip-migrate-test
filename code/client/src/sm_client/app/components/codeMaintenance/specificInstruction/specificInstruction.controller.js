@@ -1,4 +1,4 @@
-// LINT_TAG D2FFF16F142F662C4670CA1FC096B126CA624DA55313E2DB9BCE2A56A8CC9239
+// LINT_TAG 883223ED7D2044B42D3FC214C48DAFDFDF72D86971C01CCBF5D75F5A73CA6ED5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -184,6 +184,10 @@ class SpecificInstructionController extends ComponentController {
         this.specificInstructionScope.$broadcast('DELETE_SPECIFIC_INSTRUCTION');
     }
 
+    reactivateSpecificInstruction() {
+        this.specificInstructionScope.$broadcast('REACTIVATE_SPECIFIC_INSTRUCTION');
+    }
+
     saveData() {
         this.specificInstructionScope.$broadcast('SAVE_DATA');
     }
@@ -193,10 +197,6 @@ class SpecificInstructionController extends ComponentController {
             this.displayDetail = false;
         }
         this.specificInstructionScope.$broadcast('CANCEL_CHANGES');
-    }
-
-    reactivateSpecificInstruction() {
-        this.specificInstructionScope.$broadcast('REACTIVATE_SPECIFIC_INSTRUCTION');
     }
 
     openPartNumber() {

@@ -560,6 +560,22 @@ class ShopFloorExecutionService {
                         container.css('background-color', '#3693F8');
                     }
                 }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'cureStepOrder',
+                "allowEditing": false,
+                "visible":      true,
+                "caption":      lang.CURE_STEP_ORDER,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'cureSubStepOrder',
+                "allowEditing": false,
+                "visible":      true,
+                "caption":      lang.CURE_SUB_STEP_ORDER,
+                "cssClass":     'readonly'
             }
         ];
         return columns;

@@ -134,7 +134,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REASON_CHANGED}}" ng-mouseenter="vm.openHelpInfo('Reason_Changed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REASON_CHANGED}}</label>
                     </div>
                     <div class="col-md-5 col-sm-2">
-                        <input type="text" id="skipChngReasonFld" class="form-control" ng-model="vm.massUpdateParams.skipChngReason" name="skipChngReasonFld" autocomplete="off">
+                        <input type="text" id="skipChngReasonFld" maxlength="60" class="form-control" ng-model="vm.massUpdateParams.skipChngReason" name="skipChngReasonFld" autocomplete="off">
                     </div>
                 </div>
             </div>

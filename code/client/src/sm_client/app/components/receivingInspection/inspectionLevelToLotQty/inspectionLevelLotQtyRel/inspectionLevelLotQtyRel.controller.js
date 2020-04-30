@@ -1,4 +1,4 @@
-// LINT_TAG 8226DAE015B232754F64FAC8909864D1852071F698FDAC09D48E892419129442
+// LINT_TAG 543A8F3D5FDF87B6C61BBFC69BFFD115A3B71AAE508F7643754520E65A6A1B4F
 'use strict';
 import $log from 'hlog';
 import InspectionLevelToLotQtyController from '../inspectionLevelToLotQty.controller';
@@ -11,6 +11,7 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
         super('riinspectionLevelLotQtyRel', riinspectionLevelToLotQtyService, dataService, $state, riinspectionLevelToLotQtyDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         // super.activate();
         this.inspectionLevelLotQtyRelListGridContainer = 'riinspectionLevelLotQtyRelListGridContainer';
+        this.inspectionLevelLotQtyRelListGenericName = 'riinspectionLevelLotQtyRelGenericName';
         this.dataService = dataService;
         this.isScreenReadOnly = false;
         this.$compile = $compile;
@@ -128,9 +129,9 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
                 }
             }
         };
-        gridConfig.stateStoring = initGridStateStoring(self, self.inspectionLevelLotQtyRelListGridContainer, self.inspectionLevelListGenericName);
+        gridConfig.stateStoring = initGridStateStoring(self, self.inspectionLevelLotQtyRelListGridContainer, self.inspectionLevelLotQtyRelListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.inspectionLevelLotQtyRelListGridContainer, self.inspectionLevelListGenericName, self.inspectionLevelLotQtyRelListGridConfig, self.vari[0]);
+            getToolBarConfig(e, self, self.inspectionLevelLotQtyRelListGridContainer, self.inspectionLevelLotQtyRelListGenericName, self.inspectionLevelLotQtyRelListGridConfig, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
             if (!this.domain.relationDataEdited || this.currentSelectedRecord == e.data) {

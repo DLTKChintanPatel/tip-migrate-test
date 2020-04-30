@@ -241,7 +241,7 @@
                         </span>
                     </div>
                     <div class="col-sm-2">
-                        <label for="dateReleased">{{vm.vari[0].DATE_RELEASED}}</label>
+                        <label for="dateReleased" ng-mouseenter="vm.openHelpInfo('Date_Released', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_RELEASED}}</label>
                     </div>
                     <div class="col-sm-2 " >
                         <input type="text" class="form-control input-sm" size="10" id="dateReleased" readonly ng-model="vm.dateReleased" name="dateReleased" name="dateReleased" autocomplete="off">

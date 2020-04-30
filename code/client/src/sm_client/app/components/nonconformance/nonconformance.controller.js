@@ -1,4 +1,4 @@
-// LINT_TAG D6368F5F40491A3AA16FA9AF8AE20F9B0A2347E13E5B334F66B489EF57A7EE46
+// LINT_TAG B383553AAA2550F215CC25DEDE38459F49DB6D263CC6A3DFD4F3EE7A1B8E7331
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -869,43 +869,12 @@ class NonconformanceController extends ComponentController {
     updateWithNcRecord(ncRecord) {
         if (ncRecord) {
             this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
-            let row = {
-                "businessUnit":   ncRecord.businessUnit,
-                "manufacturer":   ncRecord.manufacturer,
-                "ncContract":     ncRecord.ncContract,
-                "ncDateClosed":   ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
-                "ncDateCreated":  ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
-                "ncFactoryCode":  ncRecord.ncFactoryCode,
-                "ncLn":           ncRecord.ncLn,
-                "ncLocation":     ncRecord.ncLocation,
-                "ncLotQty":       ncRecord.ncLotQty,
-                "ncNumber":       ncRecord.ncnumber,
-                "ncPartNumber":   ncRecord.ncPn,
-                "ncPnRev":        ncRecord.ncPnRev,
-                "ncPo":           ncRecord.ncPo,
-                "ncProject":      ncRecord.ncProject,
-                "ncQtyNc":        ncRecord.ncQtyNc,
-                "ncRev":          ncRecord.ncRev,
-                "ncStatus":       ncRecord.ncStatus,
-                "ncSummary":      ncRecord.ncSummary,
-                "ncSupplier":     ncRecord.ncSupplier,
-                "ncType":         ncRecord.ncType,
-                "ncTypeRev":      ncRecord.ncTypeRev,
-                "ncWhoResp":      ncRecord.ncWhoResp,
-                "operationCode":  ncRecord.operationCode,
-                "stepOrder":      ncRecord.stepOrder,
-                "stepOrderSub":   ncRecord.stepOrderSub,
-                "workCenter":     ncRecord.workCenter,
-                "workOrder":      ncRecord.workOrder,
-                "ncsn":           ncRecord.ncsn,
-                "releaseNum":     ncRecord.releaseNum,
-                "siteCode":       ncRecord.siteCode,
-                "ncCommodity":    ncRecord.ncCommodity,
-                "isNcViewOnly":   false,
-                "workCenterDesc": ncRecord.workCenterDesc,
-                "ncInspector":    ncRecord.ncInspector,
-                "lotNumber":      ncRecord.lotNumber
-            };
+            let row = ncRecord;
+            row.ncDateClosed = ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null;
+            row.ncDateCreated = ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null;
+            row.ncNumber = ncRecord.ncnumber;
+            row.ncPartNumber = ncRecord.ncPn;
+            row.isNcViewOnly = false;
             let ncList = this.domain.getNcList();
             let index = ncList.indexOf(this.domain.getSelectedListRow());
             if (index != -1) {
@@ -920,43 +889,12 @@ class NonconformanceController extends ComponentController {
     addNewNcRecord(ncRecord) {
         if (ncRecord) {
             this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
-            let row = {
-                "businessUnit":   ncRecord.businessUnit,
-                "manufacturer":   ncRecord.manufacturer,
-                "ncContract":     ncRecord.ncContract,
-                "ncDateClosed":   ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
-                "ncDateCreated":  ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
-                "ncFactoryCode":  ncRecord.ncFactoryCode,
-                "ncLn":           ncRecord.ncLn,
-                "ncLocation":     ncRecord.ncLocation,
-                "ncLotQty":       ncRecord.ncLotQty,
-                "ncNumber":       ncRecord.ncnumber,
-                "ncPartNumber":   ncRecord.ncPn,
-                "ncPnRev":        ncRecord.ncPnRev,
-                "ncPo":           ncRecord.ncPo,
-                "ncProject":      ncRecord.ncProject,
-                "ncQtyNc":        ncRecord.ncQtyNc,
-                "ncRev":          ncRecord.ncRev,
-                "ncStatus":       ncRecord.ncStatus,
-                "ncSummary":      ncRecord.ncSummary,
-                "ncSupplier":     ncRecord.ncSupplier,
-                "ncType":         ncRecord.ncType,
-                "ncTypeRev":      ncRecord.ncTypeRev,
-                "ncWhoResp":      ncRecord.ncWhoResp,
-                "operationCode":  ncRecord.operationCode,
-                "stepOrder":      ncRecord.stepOrder,
-                "stepOrderSub":   ncRecord.stepOrderSub,
-                "workCenter":     ncRecord.workCenter,
-                "workOrder":      ncRecord.workOrder,
-                "ncsn":           ncRecord.ncsn,
-                "releaseNum":     ncRecord.releaseNum,
-                "siteCode":       ncRecord.siteCode,
-                "ncCommodity":    ncRecord.ncCommodity,
-                "isNcViewOnly":   false,
-                "workCenterDesc": ncRecord.workCenterDesc,
-                "ncInspector":    ncRecord.ncInspector,
-                "lotNumber":      ncRecord.lotNumber
-            };
+            let row = ncRecord;
+            row.ncDateClosed = ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null;
+            row.ncDateCreated = ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null;
+            row.ncNumber = ncRecord.ncnumber;
+            row.ncPartNumber = ncRecord.ncPn;
+            row.isNcViewOnly = false;
             let ncList = this.domain.getNcList();
             ncList.push(row);
             this.domain.setNcList(ncList);

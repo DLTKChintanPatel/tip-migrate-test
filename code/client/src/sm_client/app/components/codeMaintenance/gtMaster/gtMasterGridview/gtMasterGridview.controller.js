@@ -1,4 +1,4 @@
-// LINT_TAG F5C8D6B1134F6E047E835B7F6EF16C46B6E3C117112EC5642479E23237DE99FC
+// LINT_TAG FC36FD016805817C1124726BFA6964934DD4BF1810A9A4D467E9CB4607448B4A
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -58,6 +58,11 @@ class GTMasterGridViewController extends GTMasterController {
         this.routingListGridData = [];
         if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
+        }
+
+        if ($stateParams.refreshData) {
+            this.queryArg.autoLoad = false;
+            this.loadGTMasterData(this.domain.lastQuery);
         }
 
         $scope.$on('RECORD_CHANGED', function () {
@@ -251,6 +256,7 @@ class GTMasterGridViewController extends GTMasterController {
                 params.stockRoom = this.userData.gtData.stockRoom;
                 params.toolType = this.userData.gtData.gtype;
             }
+            this.domain.lastQuery = params;
             this.queryGtMaster(params).then(data => {
                 $log.info("loadGTMasterData results: ", data);
                 if (data.message) {

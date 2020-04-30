@@ -161,7 +161,7 @@
                                 <label ng-mouseenter="vm.openHelpInfo('Validate_Obtain_CompPN', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_USE_REFDESIG_COMP_FROM_BOM}}</label>
                             </div>
                             <div>
-                                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}" ng-mouseenter="vm.openHelpInfo('replace', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}</label>
+                                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}">{{vm.vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}</label>
                                 <select class="form-control" ng-model="vm.domain.ncType.invokeTraceControl" ng-disabled="vm.screenIsViewOnly" style="max-width:140px" ng-options="x.id as x.name for x in vm.nmpOptions"
                                     ng-change="vm.domain.setEditedNcType('invokeTraceControl', vm.domain.ncType.invokeTraceControl);" />
                             </div>
