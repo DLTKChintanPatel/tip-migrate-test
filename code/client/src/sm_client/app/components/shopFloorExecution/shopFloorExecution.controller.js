@@ -1,4 +1,4 @@
-// LINT_TAG 30B09BCF28FE3D6DF793BC62410C664EF058B3180DB1424158F9FC13B68EF7CB
+// LINT_TAG A792900A1BBC9ADDE90D0020FBB68366088B6AC2A786BDE79C097A767CE69DE2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9000,7 +9000,7 @@ class ShopFloorExecutionController extends ComponentController {
                         });
                         return;
                     }
-                    if (lotCodeList.indexOf(this.currentLowerRecord.lotCode) == -1) {
+                    if (lotCodeList.indexOf(this.currentSelectedTransactionModalRecord.lotNumber) == -1) {
                         this.domain.messageDialogBoxService.show(this.getVariMessage('LOT_CODE_ON_IIN_NOT_MATCH_SELECTED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.openInventoryItemNumberPrompt();
                         });
