@@ -1,4 +1,4 @@
-// LINT_TAG 40E3D5CDDCB07063FC5DC6275BAE5C684936096188415C889C003453F38FDD42
+// LINT_TAG B504E34E37E93A53037092DA1256BDA92BE9371C8C7C48AFCD6632026166986C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRequestDTO;
@@ -2242,5 +2243,40 @@ public class ShopFloorDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return querySingle(session, SfeBatchRecords.class, conditions);
+    }
+
+    public List<ImMaterialAllocation> findMaterialAllocationWithCompletionsSerials(String workOrder, Long stepOrder, Long subStepOrder, String businessUnit,
+                                                                                   List<String> serialNums) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append( " SELECT IMA.*\n");
+        sql.append( " FROM IM_MATERIAL_ALLOCATION IMA\n");
+        sql.append( " JOIN SN_LOWER_LEVEL SLL ON\n");
+        sql.append( " IMA.SN_LOWER_LEVEL_PK = SLL.SN_LOWER_LEVEL_PK\n");
+        sql.append( " JOIN SN_UPPER_LEVEL SUL ON\n");
+        sql.append( " SUL.ULSN = SLL.LL_ULSN\n");
+        sql.append( " AND SUL.UL_REV = SLL.UL_REV\n");
+        sql.append( " AND SUL.BUSINESS_UNIT = SLL.BUSINESS_UNIT\n");
+        sql.append( " JOIN SN_LOWER_LEVEL_EXT SLLE ON\n");
+        sql.append( " SLL.SN_LOWER_LEVEL_PK = SLLE.SN_LOWER_LEVEL_PK\n");
+        sql.append( " WHERE SUL.WORK_ORDER = :selectedWo\n");
+        sql.append( " AND SUL.BUSINESS_UNIT = :businessUnit\n");
+        sql.append( " AND SLLE.CURE_STEP_ORDER = :selectedStep\n");
+        sql.append( " AND SLLE.CURE_SUB_STEP_ORDER = :selectedSubStep\n");
+        sql.append( " AND SUL.R_STATUS = 'A'\n");
+        sql.append( " AND SUL.UL_SERIAL_NUMBER IN (:serialNumList)\n");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("selectedWo", workOrder);
+        query.setParameter("selectedStep", stepOrder);
+        query.setParameter("selectedSubStep", subStepOrder);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("serialNumList", serialNums);
+
+        query.addEntity(ImMaterialAllocation.class);
+
+        List<ImMaterialAllocation> response = query.list();
+
+        return response;
+
     }
 }

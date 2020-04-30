@@ -9914,3 +9914,4 @@ PRIMARY_SECURITY_GROUP = Primary Security Group
 CURE_STEP_ORDER = Cure Step Order
 CURE_SUB_STEP_ORDER = Cure Sub Step Order
 BOTH_CURE_STEP_AND_CURE_SUB_STEP_NEED_TO_BE_POPULATED = Both Cure Step and Cure Sub-Step need to be populated if either one is populated and the other is blank
+ONE_OR_MAT_ALLOC_HAS_NOT_BEEN_CURED = One or more Material Allocation records have not been marked as cured? Selecting 'Ok' will set all associated records as being cured

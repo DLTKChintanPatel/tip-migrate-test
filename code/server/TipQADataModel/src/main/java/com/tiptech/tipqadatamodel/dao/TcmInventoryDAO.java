@@ -1,4 +1,4 @@
-// LINT_TAG D5756F81DFC6834CC75BD15FA4086E0B6AE5326F0E6DB3D9ED669261BD8B254
+// LINT_TAG 1061081D26987CF86F892E8270262CE5593726615C3585B2558A8781F2658E14
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1540,5 +1540,15 @@ public class TcmInventoryDAO extends BaseDAO{
             session.close();
         }
         return isSuccess;
+    }
+
+    @Transactional
+    public List<ImMaterialAllocation> getCuredMaterialAllocationByWorkOrder(String workOrder, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.NE, "isCured", "T"));
+        List<ImMaterialAllocation> inventory =  queryList(ImMaterialAllocation.class, conditions);
+        return inventory;
     }
 }
