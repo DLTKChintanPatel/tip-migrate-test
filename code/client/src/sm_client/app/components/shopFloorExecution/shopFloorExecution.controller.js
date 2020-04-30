@@ -1,4 +1,4 @@
-// LINT_TAG A6B6790A58B1358B8B5504BAD57C4572C270496D5264911AAB54C31F412D5FD6
+// LINT_TAG 30B09BCF28FE3D6DF793BC62410C664EF058B3180DB1424158F9FC13B68EF7CB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4399,12 +4399,6 @@ class ShopFloorExecutionController extends ComponentController {
                             if (this.customDataCaptureView[i].elementType === 'datetime') {
                                 this.customDataCaptureView[i].showStampUnStampButton = true;
                             }
-                            if (this.customDataCaptureView[i].elementType === 'recordAsset') {
-                                this.customDataCaptureView[i].ngBlurEventName = 'assetNumberLostFocus';
-                                this.customDataCaptureView[i].ngfocusEventName = 'assetNumberGotFocus';
-                                this.customDataCaptureView[i].maxlength = 32;
-                                this.customDataCaptureView[i].hasValidInput = true;
-                            }
                             this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].elementId;
                             this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].elementId + 'ev2';
                             this.customDataCaptureView[i].bindValue3 = this.customDataCaptureView[i].elementId + 'ev3';
@@ -4459,6 +4453,20 @@ class ShopFloorExecutionController extends ComponentController {
                                 this.customDataCaptureView[i].disableMachineEvent = this.isMachineDisabled;
                                 this.customDataCaptureView[i].machineEventName = 'machine';
                                 this.customDataCaptureView[i].acceptPolingValueEventName = 'acceptPolingValueForMachineFunction';
+                            }
+                            if (this.customDataCaptureView[i].elementType === 'recordAsset') {
+                                this.customDataCaptureView[i].ngBlurEventName = 'assetNumberLostFocus';
+                                this.customDataCaptureView[i].ngfocusEventName = 'assetNumberGotFocus';
+                                this.customDataCaptureView[i].maxlength = 32;
+                                this.customDataCaptureView[i].hasValidInput = true;
+                                this.customDataCaptureView[i].labelOrig = this.customDataCaptureView[i].label;
+                                if (this.customDataCaptureView[i].assetInputType == 'assetNumber') {
+                                    let label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED;
+                                    this.customDataCaptureView[i].label = label.replace('%1%', this.customDataCaptureView[i].assetNumber || '');
+                                } else if (this.customDataCaptureView[i].assetInputType == 'assetFamily') {
+                                    let label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
+                                    this.customDataCaptureView[i].label = label.replace('%1%', this.customDataCaptureView[i].assetFamily || '');
+                                }
                             }
                             if (this.customDataCaptureView[i].elementType === 'timeLapseEvent') {
                                 this.getMinStepSn().then(minStepSn => {

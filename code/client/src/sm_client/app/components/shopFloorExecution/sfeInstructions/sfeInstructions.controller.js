@@ -1,4 +1,4 @@
-// LINT_TAG FF677491EC6755A26C0391ECDD9E03B4AE6FD073FAFDD58B7BB780CDEB005A68
+// LINT_TAG 792E0A6F6D4A58FA69C058FCD3A9B7D20A7A5EA12F0DAE6F133CE58E4C82E25C
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -337,6 +337,14 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     element.ngfocusEventName = 'assetNumberGotFocus';
                     element.maxlength = 32;
                     element.hasValidInput = true;
+                    element.labelOrig = element.label;
+                    if (element.assetInputType == 'assetNumber') {
+                        let label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED;
+                        element.label = label.replace('%1%', element.assetNumber || '');
+                    } else if (element.assetInputType == 'assetFamily') {
+                        let label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
+                        element.label = label.replace('%1%', element.assetFamily || '');
+                    }
                 }
             });
             //this.assignUILayoutDataSources(this.customDataCaptureInstView);
