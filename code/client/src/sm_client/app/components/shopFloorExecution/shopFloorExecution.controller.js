@@ -1,4 +1,4 @@
-// LINT_TAG 30B09BCF28FE3D6DF793BC62410C664EF058B3180DB1424158F9FC13B68EF7CB
+// LINT_TAG A792900A1BBC9ADDE90D0020FBB68366088B6AC2A786BDE79C097A767CE69DE2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3689,9 +3689,24 @@ class ShopFloorExecutionController extends ComponentController {
                             this.checkForTimeLapseWarning(true, false, completeAll).then(() =>{
                                 if (this.validateCustomElementData(serialNumberList, this.completionQty, this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg, completeAll)) {
                                     //success
+                                    this.failedMatAllocs = null;
                                     if (workOrderOperationStep.operationStatus === 'C') {
                                         this.submitAllSpcData().then(() => {
-                                            this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList, completeAll);
+                                            if (this.workOrderSerializable && this.isLastStep(workOrderOperationStep)) {
+                                                this.materialAllocationCureValidation(workOrderOperationStep, serialNumberList).then(() => {
+                                                    if (this.failedMatAllocs != null && this.failedMatAllocs.length > 0) {
+                                                        this.domain.messageDialogBoxService.show(this.getVariMessage("ONE_OR_MAT_ALLOC_HAS_NOT_BEEN_CURED"), this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
+                                                            if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                                                                this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList, completeAll);
+                                                            }
+                                                        });
+                                                    } else {
+                                                        this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList, completeAll);
+                                                    }
+                                                });
+                                            } else {
+                                                this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList, completeAll);
+                                            }
                                         });
                                     } else {
                                         this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList, completeAll);
@@ -3718,7 +3733,8 @@ class ShopFloorExecutionController extends ComponentController {
             "routeRev":               this.domain.selectedWorkOrderData.routeRev,
             "planNumber":             this.domain.selectedWorkOrderData.planNumber,
             "planRevision":           this.domain.selectedWorkOrderData.planRevision,
-            "batchNumber":            !completeAll ? (!this.objectIsEmpty(this.currentSelectedBatch) && !this.isNullOrEmpty (this.currentSelectedBatch.batchNumber)) ? this.currentSelectedBatch.batchNumber : null : null
+            "batchNumber":            !completeAll ? (!this.objectIsEmpty(this.currentSelectedBatch) && !this.isNullOrEmpty (this.currentSelectedBatch.batchNumber)) ? this.currentSelectedBatch.batchNumber : null : null,
+            "allocationToCure":       this.failedMatAllocs
         };
         this.dataService.updateCompletionQuantities(params).then(data => {
             if (data.data.message == "NOT_SAVED") {
@@ -6605,6 +6621,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         let filteredUpperLevels = [];
         for (let upperLevel of upperLevels) {
+            upperLevel.allocationStatus = this.lowerLevelTransactionType;
             for (let lowerLevel of upperLevel.lowerConfigurationList) {
                 if (lowerLevel.isDeleted || lowerLevel.isModified || lowerLevel.isInserted) {
                     filteredUpperLevels.push(upperLevel);
@@ -8983,7 +9000,7 @@ class ShopFloorExecutionController extends ComponentController {
                         });
                         return;
                     }
-                    if (lotCodeList.indexOf(this.currentLowerRecord.lotCode) == -1) {
+                    if (lotCodeList.indexOf(this.currentSelectedTransactionModalRecord.lotNumber) == -1) {
                         this.domain.messageDialogBoxService.show(this.getVariMessage('LOT_CODE_ON_IIN_NOT_MATCH_SELECTED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.openInventoryItemNumberPrompt();
                         });
@@ -10274,6 +10291,36 @@ class ShopFloorExecutionController extends ComponentController {
     serialNumbersModalClickOk() {
         angular.element("#serialNumbersModal").modal("hide");
         this.setFocusToBarcodeInput();
+    }
+
+    materialAllocationCureValidation(workOrderOperationStep, serialNumberList) {
+        let params = {
+            "workOrderOperationStep": workOrderOperationStep,
+            "serialNumbers":          serialNumberList ? serialNumberList : []
+        };
+        return this.dataService.materialAllocationCureValidate(params).then(data => {
+            if (data.data.message) {
+                let msg = data.data.message;
+                this.domain.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.data.validationSuccess) {
+                this.failedMatAllocs = null;
+            } else if (data.data.notCuredMatAllocs && data.data.notCuredMatAllocs.length > 0) {
+                this.failedMatAllocs = data.data.notCuredMatAllocs;
+            }
+        });
+    }
+
+    isLastStep(workOrderOperationStep) {
+        for (let i = 0; i < this.domain.originalOperationGridData.length; i++) {
+            let operation = this.domain.originalOperationGridData[i];
+            if (operation.operationStatus != 'C'
+            && (operation.operationCode != workOrderOperationStep.operationCode
+            || operation.stepOrder != workOrderOperationStep.stepOrder
+            || operation.stepOrderSub != workOrderOperationStep.stepOrderSub)) {
+                return false;
+            }
+        }
+        return true;
     }
 }
 
