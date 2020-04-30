@@ -3728,7 +3728,8 @@ class DataService {
     }
 
     getAllCharts(params) {
-        return this.doPut("dashboard/listAllCharts", params);
+        //return this.doPut("dashboard/listAllCharts", params);
+        return this.doPut('dashboard/listAllCharts');
     }
 
     getDashboardPreferencesForUserType(params) {

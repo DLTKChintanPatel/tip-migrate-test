@@ -8,7 +8,7 @@ import operationCodeDefectRelationService from '../../../../codeMaintenance/oper
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import 'angular-ui-sortable';
 import grid from '../../../../grid/grid';
 import defectCodeFindForm from '../../../../common/defectCodeFindForm/defectCodeFindForm';

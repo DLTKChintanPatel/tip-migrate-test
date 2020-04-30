@@ -6,7 +6,7 @@ import pivotGridComponent from './pivotGrid.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 
 let pivotGridModule = angular.module('pivotgrid', [
     'ui.router', 'ui.bootstrap', 'app.common'

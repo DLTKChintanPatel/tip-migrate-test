@@ -4665,6 +4665,11 @@ div.camera-modal > div.modal-dialog {
     font-size: 22px;
 } 
 
+.dx-datagrid-rowsview .dx-selection.dx-row:hover > tr > td {
+  background-color: #307abb;
+  color: white;
+}
+
 .filterApplied {
   background-color: lemonchiffon;
 }

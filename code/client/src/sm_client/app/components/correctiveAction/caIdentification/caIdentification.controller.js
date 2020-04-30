@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
 import { openComplaintFindForm } from '../../common/complaintFindForm/complaintFindForm.controller';
@@ -2935,7 +2935,7 @@ class CaIdentificationController extends CorrectiveActionController {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
 
-            let query = dx.data.query(this.caLinkedDocumentGridData);
+            let query = DevExpress.data.query(this.caLinkedDocumentGridData);
             if (filterExpr) {
                 query = query.filter(filterExpr);
             }

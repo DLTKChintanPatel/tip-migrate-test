@@ -1,5 +1,5 @@
 // LINT_TAG 3353386DA731E7489EDDF1EEE5645474B1D670772472AD7F2913E704B9C2B3AC
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1328,7 +1328,7 @@ class CorrectiveActionController extends ComponentController {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
 
-            let query = dx.data.query(this.caSubscriptionGridData);
+            let query = DevExpress.data.query(this.caSubscriptionGridData);
             if (filterExpr) {
                 query = query.filter(filterExpr);
             }

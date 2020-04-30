@@ -7,7 +7,7 @@ import riMaintenanceComponent from './riMaintenance.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import riMaintenanceList from './riMaintenanceList/riMaintenanceList';
 import riMaintenanceIdentification from './riMaintenanceIdentification/riMaintenanceIdentification';
 import riMaintenanceDateDetail from './riMaintenanceDateDetail/riMaintenanceDateDetail';

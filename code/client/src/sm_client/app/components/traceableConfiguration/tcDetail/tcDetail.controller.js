@@ -3533,7 +3533,7 @@ class TcDetailController extends TraceableConfigurationController {
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
         };
-        editorConfig.readOnly = 'false';
+        editorConfig.readOnly = 'vm.isScreenViewOnly';
         editorConfig.bindingOptions = {
             "value":    'vm.modifyTcRecord.upperLevelComments',
             "readOnly": 'vm.isScreenViewOnly',

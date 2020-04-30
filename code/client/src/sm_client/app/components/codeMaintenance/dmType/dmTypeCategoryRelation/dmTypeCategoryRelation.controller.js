@@ -5,7 +5,7 @@ import dmTypeController from '../dmType.controller';
 import { openDMCategoryFindForm } from '../../../common/dmCategoryFindForm/dmCategoryFindForm.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, gridGetSelectedRowsDataAll, gridGetRowIndexByKey, gridDeleteRow } from '../../../grid/grid.controller';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 
 class dmCategoryController extends dmTypeController {
     constructor(ncTypeSetupTaskPlanTemplateService, dataService, $state, dmtypedomain, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
@@ -389,7 +389,7 @@ class dmCategoryController extends dmTypeController {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
 
-            let query = dx.data.query(this.categoryDmTypeList);
+            let query = DevExpress.data.query(this.categoryDmTypeList);
             if (filterExpr) {
                 query = query.filter(filterExpr);
             }
