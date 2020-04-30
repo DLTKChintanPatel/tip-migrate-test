@@ -6,7 +6,6 @@
 	<property name="ireport.y" value="0"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
-	<parameter name="identificationDataSegmentList" class="java.util.ArrayList"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -33,7 +32,7 @@
 	<field name="ncFactoryCode" class="java.lang.String"/>
 	<field name="workCenter" class="java.lang.String"/>
 	<detail>
-		<band height="349" splitType="Stretch">
+		<band height="328" splitType="Stretch">
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="122" y="0" width="429" height="25" uuid="69c56f8d-1950-4de7-b3f9-cd93b6358c70">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -339,13 +338,6 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncRecNum}]]></textFieldExpression>
 			</textField>
-			<subreport>
-				<reportElement positionType="Float" x="1" y="330" width="555" height="17" uuid="e77a424d-d685-4423-8939-fca1c32cf17b">
-					<printWhenExpression><![CDATA[new Boolean($P{identificationDataSegmentList} != null)]]></printWhenExpression>
-				</reportElement>
-				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{identificationDataSegmentList})]]></dataSourceExpression>
-				<subreportExpression><![CDATA["ncDataSegmentSubReport.jasper"]]></subreportExpression>
-			</subreport>
 		</band>
 	</detail>
 </jasperReport>

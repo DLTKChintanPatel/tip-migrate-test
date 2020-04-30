@@ -3,11 +3,10 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.1000000000000008"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="47"/>
+	<property name="ireport.y" value="36"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<parameter name="showPartStdCost" class="java.lang.Boolean"/>
-	<parameter name="identificationDataSegmentList" class="java.util.ArrayList"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -474,7 +473,7 @@
 				<text><![CDATA[End Use Part/Model Number]]></text>
 			</staticText>
 		</band>
-		<band height="353">
+		<band height="329">
 			<staticText>
 				<reportElement x="50" y="145" width="71" height="20" uuid="fee8b477-280c-4fc3-ae7e-470b423709f5"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
@@ -825,13 +824,6 @@
 				</textElement>
 				<text><![CDATA[Failure Chain]]></text>
 			</staticText>
-			<subreport>
-				<reportElement positionType="Float" x="13" y="329" width="555" height="17" uuid="8d562766-0716-401c-a7e8-64cf5a76cc22">
-					<printWhenExpression><![CDATA[new Boolean($P{identificationDataSegmentList} != null)]]></printWhenExpression>
-				</reportElement>
-				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{identificationDataSegmentList})]]></dataSourceExpression>
-				<subreportExpression><![CDATA["ncDataSegmentSubReport.jasper"]]></subreportExpression>
-			</subreport>
 		</band>
 	</detail>
 </jasperReport>

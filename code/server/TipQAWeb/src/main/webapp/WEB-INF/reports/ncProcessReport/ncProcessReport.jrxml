@@ -3,7 +3,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.2100000000000006"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="73"/>
+	<property name="ireport.y" value="0"/>
 	<property name="net.sf.jasperreports.awt.ignore.missing.font" value="true"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
@@ -162,9 +162,6 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showIdentification}) && "B".equals($F{reportIdType}))]]></printWhenExpression>
 				</reportElement>
-				<subreportParameter name="identificationDataSegmentList">
-					<subreportParameterExpression><![CDATA[$P{identificationDataSegmentList}]]></subreportParameterExpression>
-				</subreportParameter>
 				<dataSourceExpression><![CDATA[$P{ncIdentificationDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncIdentificationAbbrev2Subreport.jasper"]]></subreportExpression>
 			</subreport>
@@ -175,9 +172,6 @@
 				</reportElement>
 				<subreportParameter name="showPartStdCost">
 					<subreportParameterExpression><![CDATA[$P{showPartStdCost}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="identificationDataSegmentList">
-					<subreportParameterExpression><![CDATA[$P{identificationDataSegmentList}]]></subreportParameterExpression>
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[$P{ncIdentificationDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncIdentificationFullSubreport.jasper"]]></subreportExpression>
@@ -201,7 +195,7 @@
 				<subreportExpression><![CDATA["ncProcessingDates.jasper"]]></subreportExpression>
 			</subreport>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="187" y="0" width="175" height="15" backcolor="#A1A1A1" uuid="65d5a575-899c-4d10-803b-97e031cc676c">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="554" height="15" backcolor="#A1A1A1" uuid="65d5a575-899c-4d10-803b-97e031cc676c">
 					<printWhenExpression><![CDATA[new Boolean("F".equals($F{excludeProcessingDates}))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
