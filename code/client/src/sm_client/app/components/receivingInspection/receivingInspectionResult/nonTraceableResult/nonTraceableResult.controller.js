@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
 import GridController, { gridDoubleClick } from '../../../grid/grid.controller';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import {
     getGridInstance,
     getToolBarConfig,
@@ -202,7 +202,7 @@ class NonTraceableResultController extends RIResultController {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
 
-            let query = dx.data.query(this.domain.RINonTraceableResultData);
+            let query = DevExpress.data.query(this.domain.RINonTraceableResultData);
             if (filterExpr) {
                 query = query.filter(filterExpr);
             }

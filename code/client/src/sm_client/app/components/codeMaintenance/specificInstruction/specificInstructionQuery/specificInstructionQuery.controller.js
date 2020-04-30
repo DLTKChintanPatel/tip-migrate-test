@@ -1,4 +1,4 @@
-// LINT_TAG DB782696381439F3F48748F071A5F358467B7F3C978F31EEF8BD21E094650E1B
+// LINT_TAG FFE5A14C67702599A69299EB43A859FA247A30C8A3A8371150B7F7CF37620DE9
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -121,7 +121,7 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
                     } else {
                         this.state.go('app.codemaintenance.specificinstruction.specificinstructiondetails');
                     }
-                } else if (this.domain.specificInstructionGridData.length > 1) {
+                } else if (this.domain.specificInstructionGridData.length > 1 || (this.domain.specificInstructionGridData.length == 0 && !fromOperationScreen)) {
                     this.domain.currentSelectedSpecificInstructionRecord = {};
                     if (this.isInMfgPlanSpecificInstruction()) {
                         this.state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');

@@ -1,4 +1,4 @@
-// LINT_TAG 881EF9EE97B137ADA774E1E9FA08C0B7442A71E82F4BBFA02A7351570147F055
+// LINT_TAG A76D747A29009F4EBE796095259B62AC1833536133FACE62DB5650F203BE43C4
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -165,6 +165,7 @@ class OperationCodeDetailsController extends OperationCodeController {
     }
 
     createNewOperationCode () {
+        this.domain.isNewOperationCodeMode = false;
         this.originalOperationRecord = this.domain.currentSelectedOperationRecord;
         this.operationRecord = {};
         this.domain.currentSelectedOperationRecord = this.operationRecord;

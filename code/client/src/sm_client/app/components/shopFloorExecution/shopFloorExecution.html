@@ -1873,7 +1873,7 @@
                             <div class="row">
                                 <div class="form-group" style="margin-top:5px;">
                                     <label ng-hide="vm.hideAvailableQuantity">{{vm.vari[0].TOTAL_QTY_AVAILABLE}}</label>
-                                    <input type="number" class="form-control" ng-hide="vm.hideAvailableQuantity" ng-model="vm.currentLowerRecord.availableQuantity" readonly />
+                                    <input type="number" class="form-control no-spin" ng-hide="vm.hideAvailableQuantity" ng-model="vm.currentLowerRecord.availableQuantity" readonly />
                                 </div>
                             </div>
                         </form>
@@ -1883,7 +1883,7 @@
                             <div class="row">
                                 <div class="form-group">
                                     <label>{{vm.vari[0].TOTAL_WO_QTY_REQUIRED}}</label>
-                                    <input type="number" class="form-control" ng-model="vm.totalQtyRequired" readonly />
+                                    <input type="number" class="form-control no-spin" ng-model="vm.totalQtyRequired" readonly />
                                 </div>
                             </div>
                             <div class="row">
@@ -1899,7 +1899,7 @@
                             <div class="row">
                                 <div class="form-group">
                                     <label>{{vm.vari[0].QTY_PER_ASSEMBLY}}</label>
-                                    <input type="number" class="form-control" ng-model="vm.llQuantity" readonly />
+                                    <input type="number" class="form-control no-spin" ng-model="vm.llQuantity" readonly />
                                 </div>
                             </div>
                             <div class="row">

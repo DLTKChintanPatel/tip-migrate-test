@@ -10,7 +10,7 @@ import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.c
 import { runClockOn } from '../common/sfeClock/sfeClock.controller';
 import { hideFirstPane, showFirstPane } from '../splitter/splitter';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/linkedCaCreationPrompt.controller';
 import { openLinkedNcCreationPrompt } from './../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 
@@ -1173,7 +1173,7 @@ class ComplaintHandlingController extends ComponentController {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
 
-            let query = dx.data.query(this.chSubscriptionGridData);
+            let query = DevExpress.data.query(this.chSubscriptionGridData);
             if (filterExpr) {
                 query = query.filter(filterExpr);
             }
@@ -1719,7 +1719,7 @@ class ComplaintHandlingController extends ComponentController {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
 
-            let query = dx.data.query(this.keyDataGridData);
+            let query = DevExpress.data.query(this.keyDataGridData);
             if (filterExpr) {
                 query = query.filter(filterExpr);
             }

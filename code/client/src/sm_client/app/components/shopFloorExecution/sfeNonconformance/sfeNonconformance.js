@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import SfeClock from '../../common/sfeClock/sfeClock';
 import ncList from './sfeNcList/sfeNcList';
 import ncIdentification from './sfeNcIdentification/sfeNcIdentification';

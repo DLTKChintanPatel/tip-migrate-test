@@ -7,7 +7,7 @@ import sampleAdjustComponent from './sampleAdjust.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import sampleAdjustQuery from './sampleAdjustQuery/sampleAdjustQuery';
 import sampleAdjustList from './sampleAdjustList/sampleAdjustList';
 import sampleAdjustDetail from './sampleAdjustDetail/sampleAdjustDetail';

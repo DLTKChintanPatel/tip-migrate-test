@@ -2,10 +2,10 @@
     <div id="ncListNav" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="vm.checkOutDisabled()" ng-click="vm.checkOutSelected()" >{{vm.vari[0].CHECK_OUT}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="vm.checkInDisabled()" ng-click="vm.checkInSelected()">{{vm.vari[0].CHECK_IN}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="vm.checkInDisabled()" ng-click="vm.releaseSelected()">{{vm.vari[0].RELEASE}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="vm.unReleaseDisabled()" ng-click="vm.unReleaseSelected()">{{vm.vari[0].UNRELEASE}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="vm.hidePhysicalAccountability || vm.ncPwAdmin.allowPhysicalAccountProcess != 'T'" ng-disabled="vm.checkOutDisabled()" ng-click="vm.checkOutSelected()" >{{vm.vari[0].CHECK_OUT}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="vm.hidePhysicalAccountability || vm.ncPwAdmin.allowPhysicalAccountProcess != 'T'" ng-disabled="vm.checkInDisabled()" ng-click="vm.checkInSelected()">{{vm.vari[0].CHECK_IN}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="vm.hidePhysicalAccountability || vm.ncPwAdmin.allowPhysicalAccountProcess != 'T'" ng-disabled="vm.checkInDisabled()" ng-click="vm.releaseSelected()">{{vm.vari[0].RELEASE}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="vm.hidePhysicalAccountability || vm.ncPwAdmin.allowPhysicalAccountProcess != 'T'" ng-disabled="vm.unReleaseDisabled()" ng-click="vm.unReleaseSelected()">{{vm.vari[0].UNRELEASE}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-if="vm.createNcRecCopyAllowed()" ng-click="vm.createNcRecCopy()" ng-disabled="!vm.domain.userHasEditAccess" >{{vm.vari[0].COPY_NC}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-if="vm.massCommentsReassignEnable()" ng-click="vm.openMassCommentReass()" >{{vm.vari[0].MASS_COMMENTS_REASSIGN}}</button>
             </div>
@@ -84,9 +84,110 @@
     ng-if= "vm.findFormLoaded.pivotGrid">
 </tippivotgrid>
 
+<!-- Physical Accountablility Check in -->
+<div class="modal3" id="physicalAccountablilityConfirmation" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 ng-hide="vm.physAcctStatus != 'I'" class="modal-title text-center">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY_CHECK_IN_CONFIRMATION}}</h4>
+                <h4 ng-hide="vm.physAcctStatus != 'O'" class="modal-title text-center">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY_CHECK_OUT_CONFIRMATION}}</h4>
+                <h4 ng-hide="vm.physAcctStatus != 'R'" class="modal-title text-center">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY_RELEASE_CONFIRMATION}}</h4>
+                <h4 ng-hide="vm.physAcctStatus != 'U'" class="modal-title text-center">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY_UNRELEASE_CONFIRMATION}}</h4>
+            </div>
+            <div class="modal-body"">
+                <div ng-hide="vm.physAcctStatus != 'O'" class="row">
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIND_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
+                            <input type="text" class="form-control" ng-blur="vm.verifyLogin()" ng-model="vm.physAcctObj.loginId" name="none" autocomplete="off">
+                            <span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;margin-top: -4px;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="equal-margin has-feedback">
+                            <div class="pull-right">
+                                <label>{{vm.vari[0].CLEAR_LOCATION_CODE_FOR_SELECTED_RECORDS}}</label>
+                                <div dx-check-box='{value: false}' ng-change="vm.clearPhysLocation()" ng-model="vm.physAcctObj.clearLocation" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
+                            <input type="text" class="form-control" ng-disabled="vm.physAcctObj.clearLocation" ng-model="vm.physAcctObj.locationCode" capitalize="true" name="none" autocomplete="off">
+                            <span ng-click="vm.openLocationForm()" style="pointer-events: auto;cursor:pointer;margin-top: -4px;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="equal-margin has-feedback">
+                            <div class="pull-right">
+                                <label>{{vm.vari[0].CLEAR_COMMENTS_FOR_SELECTED_RECORDS}}</label>
+                                <!-- <input type="checkbox" ng-model="vm.physAcctObj.clearComments" /> -->
+                                <div dx-check-box='{value: false}' ng-change="vm.clearPhysComments()" ng-model="vm.physAcctObj.clearComments" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label ng-mouseenter="vm.openHelpInfo('Physical_Accountability_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY_COMMENTS}}</label>
+                        <textarea id="paComments" ng-disabled="vm.physAcctObj.clearComments" name="paComments" maxlength="255" class="form-control form-control-static ng-pristine ng-valid ng-touched ng-valid-maxlength"
+                            ng-model="vm.physAcctObj.paComments"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.massUpdatePhysAcct()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length">{{ vm.vari[0].CANCEL }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="changeApprovalModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="container" role="document" style="margin-top: 160px;">
+        <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
+            <div class="panel panel-info" >
+                <div class="modal-header" style="background-color:#3f4f62;">
+                    <div class="modal-title text-center" style="color:white;">{{vm.vari[0].CHANGE_APPR}}</div>
+                </div>
+                <div style="padding-top:30px" class="panel-body" >
+                    <form  class="form-horizontal" role="form">
+                        <div style="margin-bottom: 25px" class="input-group">
+                            <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
+                            <input  type="text" class="form-control" ng-model="vm.physAcctObj.loginId" name="username" value="" placeholder="username" autocomplete="off" readonly>
+                        </div>
+                        <div style="margin-bottom: 25px" class="input-group">
+                            <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
+                            <input type="password" class="form-control" ng-model="vm.ApprPassword" name="password" placeholder="password">
+                        </div>
+                        <div style="margin-top:10px" class="form-group">
+                            <!-- Button -->
+                            <div class="col-sm-12 controls">
+                                <a href="#" class="btn btn-success" ng-click="vm.changeAppr()" ng-attr-title="{{vm.vari[0].OK }}">{{vm.vari[0].OK}}</a>
+                                <a href="#" class="btn btn-primary" ng-click="vm.apprModelCancel()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
 
 <tipcopymultincform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.copyMultiNc"></tipcopymultincform>
 
 <tipmassreasscommforncca lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.massReassComm"></tipmassreasscommforncca>
+
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.loginId"></tiploginidfindform>
+
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.location"></tiplocationfindform>
 

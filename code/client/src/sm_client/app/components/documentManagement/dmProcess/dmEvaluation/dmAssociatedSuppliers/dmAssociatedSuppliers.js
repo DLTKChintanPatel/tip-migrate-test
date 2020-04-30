@@ -5,7 +5,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import dmAssociatedSuppliersComponent from './dmAssociatedSuppliers.component';
 import dmAssociatedSuppliersService from './dmAssociatedSuppliers.svc';
 // import caCategoryFindFormModule from '../../../../common/caCategoryFindForm/caCategoryFindForm';

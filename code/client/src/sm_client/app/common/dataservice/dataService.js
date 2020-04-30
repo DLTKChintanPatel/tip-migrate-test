@@ -8707,6 +8707,10 @@ class DataService {
         return this.doPut('sf/saveRevisionWarningAcknowledgment', params);
     }
 
+    materialAllocationCureValidate(params) {
+        return this.doPut('sf/validateMaterialCureForWorkOrder', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

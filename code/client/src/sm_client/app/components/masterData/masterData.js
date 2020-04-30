@@ -7,7 +7,7 @@ import masterDataComponent from './masterData.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import masterDataService from './masterData.svc';
 import mdWorkOrder from './mdWorkOrder/mdWorkOrder';
 import workOrder from './mdWorkOrder/workOrder/workOrder';

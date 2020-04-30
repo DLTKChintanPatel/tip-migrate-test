@@ -7,7 +7,7 @@ import subscriptionIdentifierComponent from './subscriptionIdentifier.component'
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import subscriptionIdentifierQuery from './subscriptionIdentifierQuery/subscriptionIdentifierQuery';
 import subscriptionIdentifierList from './subscriptionIdentifierList/subscriptionIdentifierList';
 import subscriptionIdentifierFormView from './subscriptionIdentifierFormView/subscriptionIdentifierFormView';

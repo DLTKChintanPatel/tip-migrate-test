@@ -7,7 +7,7 @@ import riPartGroupQueryComponent from './riPartGroupQuery.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import riPartGroupQueryService from './riPartGroupQuery.svc';
 import 'angular-ui-sortable';
 import Grid from '../../../grid/grid';

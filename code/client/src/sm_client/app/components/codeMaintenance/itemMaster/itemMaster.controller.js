@@ -1,4 +1,4 @@
-// LINT_TAG 98059B2CC713D7C6306C8251B61E770E2A2975FF1DD660A5BA84755C94B8578
+// LINT_TAG 6ADAA598FF687365EF295B1DAD7E11CCFCB0CF74C5F491B8DA8D3933F3465E39
 
 'use strict';
 import $log from 'hlog';
@@ -373,8 +373,14 @@ class ItemMasterController extends ComponentController {
                 }
             }
 
+            var updateSeletedListRow = angular.copy(this.domain.selectedListRow);
+
+            if (updateSeletedListRow.dateModified) {
+                updateSeletedListRow.dateModified = this.dateToFrmtDateDetailedWithoutAmPm(updateSeletedListRow.dateModified);
+            }
+
             const params = {
-                "itemMaster":       this.domain.selectedListRow,
+                "itemMaster":       updateSeletedListRow,
                 "upperLevelPkList": upperLevelPkList,
                 "lowerLevelPkList": lowerLevelPkList,
                 "businessUnit":     this.userData.businessUnit
