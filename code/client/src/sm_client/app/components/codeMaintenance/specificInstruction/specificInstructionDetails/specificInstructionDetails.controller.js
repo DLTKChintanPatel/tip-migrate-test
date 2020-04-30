@@ -1,4 +1,4 @@
-// LINT_TAG 42E967C3834BF86EA76C2C991F3497AD08687C6635CAA81C01853FB1D27C52BF
+// LINT_TAG 9277CFEE3C5DB674EF510C0F5BAED6987C0F52AACF7FAD4B3311E60998AB6777
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -665,7 +665,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         this.domain.isCreatingNewSpecificInstruction = false;
                         this.domain.isDataModified = false;
                         this.domain.saveDataDisable = true;
-                        this.domain.isCopyHeaderDisable = false;
+                        this.domain.isCopyHeaderDisable = true;
                         data.snSpecificInstruction.specificInstruction = angular.copy(this.specificInstructionRecord.specificInstruction);
                         this.specificInstructionRecord = data.snSpecificInstruction;
                         this.dateModified = this.specificInstructionRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null;
