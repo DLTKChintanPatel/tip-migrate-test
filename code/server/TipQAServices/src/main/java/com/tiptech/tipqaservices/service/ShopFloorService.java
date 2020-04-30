@@ -1,4 +1,4 @@
-// LINT_TAG AF0077BB0178514010604F40F7C1AEE26CB855B4C0B7B4993F6E9BD5E7D99719
+// LINT_TAG 711FFCED7203E1C5511CF74728662CA76FE3AF4810B9487F5E6FCDC3D5C5165F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4216,7 +4216,7 @@ public class ShopFloorService {
 
     public MatAllocCureValidationForWoResponseDTO validateMaterialCureForWorkOrder(WoOperationStepCompletionQtyUpdateRequestDTO request) {
         MatAllocCureValidationForWoResponseDTO response = new MatAllocCureValidationForWoResponseDTO();
-        List<ImMaterialAllocation> woMaterialAllocations = tcmInventoryDAO.getCuredMaterialAllocationByWorkOrder(request.getWorkOrderOperationStep().getWorkOrder(),
+        List<ImMaterialAllocation> woMaterialAllocations = tcmInventoryDAO.getNotCuredMaterialAllocationForWorkOrder(request.getWorkOrderOperationStep().getWorkOrder(),
                 request.getWorkOrderOperationStep().getBusinessUnit());
         boolean allCured = true;
         if(woMaterialAllocations != null && woMaterialAllocations.size() > 0) {
