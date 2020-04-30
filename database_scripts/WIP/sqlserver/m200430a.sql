@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 04/27/2020
+       date: 04/30/2020
    versions: 10.0.0.12
       issue: TQ-2521
        desc: Adding Cure Step Order and Cure Sub Step Order to SN BOM LEVEL EXT table
@@ -12,7 +12,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm200427a'
+select @filename = 'm200430a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.12';
 if @res = 1

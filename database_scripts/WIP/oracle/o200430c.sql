@@ -2,10 +2,10 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 04/27/2020
+       date: 04/30/2020
    versions: 10.0.0.12
-      issue: TQ-2521
-       desc: Adding Cure Step Order and Cure Sub Step Order to SN BOM LOWER EXT table
+      issue: TQ-2520
+       desc: Adding SN Lower Level PK to IM MATERIAL ALLOCATION table
 */
 
 
@@ -17,7 +17,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o200427a';
+  filename := 'o200430c';
   res := update_begin_step(filename, '10.0.0.12');
   if res = 1 then
     Begin
@@ -32,19 +32,11 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 	  BEGIN
-		Execute Immediate 'ALTER TABLE SN_BOM_LOWER_EXT ADD CURE_STEP_ORDER NUMBER(10,0)';
+		Execute Immediate 'ALTER TABLE IM_MATERIAL_ALLOCATION ADD SN_LOWER_LEVEL_PK NUMBER(10,0)';
 	  EXCEPTION
 	    WHEN column_exists THEN
 		  NULL;
 	  END;
-	  
-	  BEGIN
-		Execute Immediate 'ALTER TABLE SN_BOM_LOWER_EXT ADD CURE_SUB_STEP_ORDER NUMBER(10,0)';
-	  EXCEPTION
-	    WHEN column_exists THEN
-		  NULL;
-	  END;
-	  
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
