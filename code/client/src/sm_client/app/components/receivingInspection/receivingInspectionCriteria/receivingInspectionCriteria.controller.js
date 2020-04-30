@@ -807,8 +807,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         overrideNoEdit = true;
                     }
                 }
-                if ((e.data.measurementType === 'V' || (e.data.measurementType === 'A' && (this.countRIResultRows(e.data.riResultPk) != 1 || e.data.sampleSize <= 1)))
-                            && !overrideNoEdit) {
+                if (e.data.measurementType === 'V' && !overrideNoEdit) {
                     e.cancel = true;
                 }
             }

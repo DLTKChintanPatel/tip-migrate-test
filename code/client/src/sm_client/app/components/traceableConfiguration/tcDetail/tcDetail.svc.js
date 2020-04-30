@@ -1,4 +1,4 @@
-// LINT_TAG 3A7B09E365780778231571BA1699B6FE436AE69D24CD4E314EB508E36B2BB0F3
+// LINT_TAG 56495B38C185F022C014FBD36D90A51BD33A25875861DA649CD94184B2DCDDE1
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -1754,7 +1754,9 @@ class tcDetailService {
             'shelfLifeExpiration',
             'shelfLifeWipExpiration',
             'stepOrderSub',
-            'issuedQuantity'
+            'issuedQuantity',
+            'cureStepOrder',
+            'cureSubStepOrder'
         ];
         let rowCopy = this.cloneFields( row, fields );
         rowCopy.isDeleted = isDeleted;

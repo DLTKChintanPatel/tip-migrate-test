@@ -1,4 +1,4 @@
-// LINT_TAG BC208B37BAC086F17D5C007245BDD89DB2F61C358D75B487EFB1AF621BF2B3F9
+// LINT_TAG A2EB4FD85965C31C8340C2543D9F0BAE7F3DE794E2F4F40E64796FB771DAC45A
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -134,7 +134,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
 
                         if ( data.customRecordDetail ) {
                             this.enableCustomDataCaptureOriginal = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
-                            this.dateModified = data.customRecordDetail.dateModified;
+                            this.dateModified = data.customRecordDetail.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm(data.customRecordDetail.dateModified) : null;
                             this.whoModified = data.customRecordDetail.whoModified;
                             this.customRecordRev = data.customRecordDetail.revision;
                         }
@@ -185,7 +185,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             && this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision == operationRecord.planRevision) {
             if (this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode) {
                 let params = {
-                    "routeCodeTemplateList": [ this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode ],
+                    "routeCodeTemplateList": [ this.mdManufacturingPlanDomain.currentSelectedRecord ],
                     "operationRecord":       operationRecord
                 };
                 this.dataService.updateRouteCodeTemplateList( params ).then( data =>{
