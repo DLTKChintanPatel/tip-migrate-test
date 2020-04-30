@@ -1,4 +1,4 @@
-// LINT_TAG 4EB415D90F4AF4BC9809A64F40AC1E3FBEEEE739DA6E440D9CC9277E346BEB2
+// LINT_TAG F1A3F5D90D4785968AE544385D64B9D6A7A5186933C938F1E8CE9449C6CF506
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1292,7 +1292,7 @@ class DataService {
         return this.doPut('deleteGridConfig', params, true);
     }
 
-    updateGridLayoutCofig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups) {
+    updateGridLayoutCofig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups, whereFrom) {
         if (gridSetting.selectedRowKeys) {
             delete gridSetting.selectedRowKeys;
         }
@@ -1305,7 +1305,8 @@ class DataService {
             "configName":      configName,
             "ldata":           settings,
             "isPublic":        isPublic,
-            "securityGroups":  securityGroups
+            "securityGroups":  securityGroups,
+            "whereFrom":       whereFrom
         };
         this.gridLayoutConfigCache = {};
         return this.doPut('updateGridLayout', params, true);
@@ -8688,13 +8689,21 @@ class DataService {
     getLoggedInUsersHist(params) {
         return this.doPut('getLoggedInUsersHist', params);
     }
-    
+
     getItemMasterUiConfig(params) {
         return this.doPut('securityGroup/getItemMasterUiConfig', params);
     }
 
     updateItemMasterUiConfig(params) {
         return this.doPut('securityGroup/updateItemMasterUiConfig', params);
+    }
+
+    checkEligibilityToShowRevisionChangeWarning(params) {
+        return this.doPut('sf/checkEligibilityToShowRevisionChangeWarning', params);
+    }
+
+    saveRevisionWarningAcknowledgment(params) {
+        return this.doPut('sf/saveRevisionWarningAcknowledgment', params);
     }
 
     materialAllocationCureValidate(params) {

@@ -1,4 +1,4 @@
-// LINT_TAG 821849971D749FF7A01A21308A87BC4C94FCAD7DD886A5CBAC13C4D079A1BE5D
+// LINT_TAG 4911FDA2B3D5F715F96E6ACCC199A359B302A228FE3E7925BDBC97F59AFE8312
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -139,6 +139,9 @@ class ItemMasterPartNumber extends ItemMasterController {
             this.itemmasterdomain.accessType = 'E';
         }
 
+        let displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("ItemMasterPartNumberParentId", displayAdminPane);
+
         this.itemmasterdomain.createNewDisable = false;
         this.itemmasterdomain.deleteDisable = false;
 
@@ -178,13 +181,15 @@ class ItemMasterPartNumber extends ItemMasterController {
         let durationView = this.getViewWithoutDataSources(this.durationView);
         let traceView = this.getViewWithoutDataSources(this.traceView);
         let extraView = this.getViewWithoutDataSources(this.extraView);
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
         let uiLayout = {
-            "generalView":  generalView,
-            "revisionView": revisionView,
-            "durationView": durationView,
-            "traceView":    traceView,
-            "extraView":    extraView,
+            "generalView":     generalView,
+            "revisionView":    revisionView,
+            "durationView":    durationView,
+            "traceView":       traceView,
+            "extraView":       extraView,
+            "adminDrawerView": adminDrawerView,
         };
         let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
@@ -496,14 +501,14 @@ class ItemMasterPartNumber extends ItemMasterController {
                 self.updateUiConfig(self);
             },
             "update": () => {
-                if (receiving) {
-                    view.map(function (i) {
+                if (this.receiving) {
+                    this.adminDrawerView.map(function (i) {
                         if (i.isLocked) {
                             i.isLocked = false;
                             self.updateUiConfig(self);
                         }
                     });
-                    receiving = false;
+                    this.receiving = false;
                 }
             }
         };
@@ -1525,6 +1530,22 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
+        {
+            "id":                      "suppressMatAllocToHost",
+            "elementType":             "checkbox",
+            "displayLabelID":          "SUPPRESS_MATERIAL_ALLOCATION_TO_HOST",
+            "isVisible":               true,
+            "drawRedBorder":           false,
+            "isReadOnly":              false,
+            "dataSourceName":          "itemMasterRecord",
+            "bindValue":               "suppressMatAllocToHost",
+            "ngChangeEventName":       "dataChanged",
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     false,
+            "isNullIconVisible":       false,
+            "isValidationIconVisible": false
+        },
         ];
         this.durationView = [ {
             "id":                      "durationOnlyLabel",
@@ -1801,22 +1822,6 @@ class ItemMasterPartNumber extends ItemMasterController {
             "ngChangeEventName":       "dataChanged",
             "numMinValue":             0,
             "numMaxValue":             999999999,
-            "isLockIconVisible":       true,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id":                      "suppressMatAllocToHost",
-            "elementType":             "checkbox",
-            "displayLabelID":          "SUPPRESS_MATERIAL_ALLOCATION_TO_HOST",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSourceName":          "itemMasterRecord",
-            "bindValue":               "suppressMatAllocToHost",
-            "ngChangeEventName":       "dataChanged",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,

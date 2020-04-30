@@ -458,7 +458,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         let findFormParams = {
             "appliesTo": "OPERATION"
         };
-        openDataSegmentFindForm(this, false, findFormParams, this.$timeout);
+        openDataSegmentFindForm(this, false, findFormParams, this.$timeout, false, false, true);
     }
 
     openCustomElementEditingModal ( element ) {

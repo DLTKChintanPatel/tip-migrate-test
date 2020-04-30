@@ -1,4 +1,4 @@
-// LINT_TAG 59AD7FA8D5EDB9CC81228CB0DC7CB64BAE72E3802318480E0621527DA87584AD
+// LINT_TAG 881EF9EE97B137ADA774E1E9FA08C0B7442A71E82F4BBFA02A7351570147F055
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -616,7 +616,7 @@ class OperationCodeDetailsController extends OperationCodeController {
             && this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision == operationRecord.planRevision) {
             if (this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode) {
                 let params = {
-                    "routeCodeTemplateList": [ this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode ],
+                    "routeCodeTemplateList": [ this.mdManufacturingPlanDomain.currentSelectedRecord ],
                     "operationRecord":       operationRecord
                 };
                 this.dataService.updateRouteCodeTemplateList( params ).then( data =>{

@@ -1,4 +1,4 @@
-// LINT_TAG DA3CAFEFFC05BA967D320A65B477E7071DD4EC6FEC0EC24A3FA68CC6F04AA93E
+// LINT_TAG 2F35ED56D5CD6D15C19DD4149000F9627BCAB76BE2608DABB1A0AB71FB327705
 'use strict';
 import $log from 'hlog';
 import Enums from '../common/enums';
@@ -80,6 +80,8 @@ class ShopFloorExecutionDomain {
         this.sfeOperationsgridCanEdit = false;
         this.sfeOperationsGenericName;
         this.travelerReportSelectedSteps = [];
+        this.revisionChangeWarningData = {};
+        this.revisionChangeWarningInitializationInProgress = false;
     }
 
     clear () {
@@ -232,6 +234,59 @@ class ShopFloorExecutionDomain {
 
     getSfeOperationNotesData () {
         return this.sfeOperationNotesData;
+    }
+
+    clearRevisionChangeWarningData() {
+        this.revisionChangeWarningData = {};
+    }
+
+    getRevisionChangeWarningData() {
+        return this.revisionChangeWarningData;
+    }
+
+    initRevisionChangeWarningDataForWorkOrder(workOrder) {
+        if (!this.revisionChangeWarningData) {
+            this.clearRevisionChangeWarningData();
+        }
+        this.revisionChangeWarningData[workOrder] = {
+            "acknowledgedBySteps": [],
+            "lastSelectedStep":    {}
+        };
+    }
+
+    setLastStepRevisionChangeWarning(workOrder, stepOrder, stepOrderSub, operationCode) {
+        if (this.revisionChangeWarningData && this.revisionChangeWarningData[workOrder]) {
+            this.revisionChangeWarningData[workOrder].lastSelectedStep = { stepOrder, stepOrderSub, operationCode };
+        }
+    }
+
+    didAcknowledgeRevisionChangeWarning(workOrder, stepOrder, stepOrderSub, operationCode) {
+        let acknowledged = false;
+        if (this.revisionChangeWarningData && this.revisionChangeWarningData[workOrder]) {
+            acknowledged = Boolean(this.revisionChangeWarningData[workOrder]
+                .acknowledgedBySteps
+                .find(step => step.stepOrder == stepOrder && step.stepOrderSub == stepOrderSub && step.operationCode == operationCode));
+        }
+        return acknowledged;
+    }
+
+    acknowledgedRevisionChangeWarning(workOrder, stepOrder, stepOrderSub, operationCode) {
+        if (this.revisionChangeWarningData) {
+            if (!this.revisionChangeWarningData[workOrder]) {
+                this.initRevisionChangeWarningDataForWorkOrder(workOrder);
+            }
+            this.revisionChangeWarningData[workOrder]
+                .acknowledgedBySteps
+                .push({ stepOrder, stepOrderSub, operationCode });
+        }
+    }
+
+    isRevisionChangeWarningInitializationInProgress() {
+        return this.revisionChangeWarningInitializationInProgress == true;
+    }
+
+    setRevisionChangeWarningInitializationInProgress(inProgress) {
+        this.revisionChangeWarningInitializationInProgress = inProgress;
     }
 
     static factory () {

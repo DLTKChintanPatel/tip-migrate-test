@@ -1,4 +1,4 @@
-// LINT_TAG 1A00F09B355E592FC16B5A8BB1E06F2D46196AF347DEEE00666AE0FD2CD61E5A
+// LINT_TAG 95607DA97819BB11415EE4B6C3F11D8DDCC73E55AC0042933AEC8A536441CCAF
 'use strict';
 import $log from 'hlog';
 import LoggedInUsersController from '../loggedInUsers.controller';
@@ -17,13 +17,13 @@ class LoggedInUsersChartController extends LoggedInUsersController {
         let self = this;
 
         $scope.$on('LOGGED_IN_USERS_REFRESH', function() {
-            self.refreshLoggedInUsersList();
+            self.loadData();
         });
         this.gridChoice = "line";
         this.configRadio(this);
         this.loginHistData = [];
         this.loadData();
-        this.configGrids();
+        //this.configGrids();
     }
 
     configRadio(self) {
@@ -41,18 +41,19 @@ class LoggedInUsersChartController extends LoggedInUsersController {
         let params = {
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
-            "showAllBu":    true
+            "showAllBu":    this.domain.showAllBu,
         };
         this.loggedInUsersChartService.getLoggedInUsersHist(params).then(data => {
             if (data.message) {
                 this.warningMessage = data.message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data.loggedInUsersList) {
-                    this.domain.loginHistData = data.loginHistData;
+                if (data.loginHistData) {
+                    this.loginHistData = data.loginHistData;
                 } else {
-                    this.domain.loginHistData = [];
+                    this.loginHistData = [];
                 }
+                this.configGrids();
             }
         });
     }
@@ -62,8 +63,13 @@ class LoggedInUsersChartController extends LoggedInUsersController {
     }
 
     configGrids() {
-        this.loginHistLineChart = this.loginHistLineChart();
+        let self = this;
+        this.loginHistLineChartInstance = {};
+        this.loginHistLineChart = this.loginHistLineChartConfig(self);
         this.loginHistBarChart = this.loginHistBarChartConfig();
+        // setTimeout(() => {
+        //     self.loginHistLineChartInstance.repaint();
+        // }, 0);
     }
 
     loginHistBarChartConfig() {
@@ -101,7 +107,7 @@ class LoggedInUsersChartController extends LoggedInUsersController {
         return chartOptions;
     }
 
-    loginHistLineChart() {
+    loginHistLineChartConfig(self) {
         let chartOptions = {
             "palette":              "Violet",
             "dataSource":           this.loginHistData,
@@ -141,6 +147,9 @@ class LoggedInUsersChartController extends LoggedInUsersController {
             },
             "tooltip": {
                 "enabled": true
+            },
+            "onInitialized": function (e) {
+                self.loginHistLineChartInstance = e.component;
             }
         };
         return chartOptions;

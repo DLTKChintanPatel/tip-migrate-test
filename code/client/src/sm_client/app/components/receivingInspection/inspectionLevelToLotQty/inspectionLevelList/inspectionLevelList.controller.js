@@ -1,4 +1,4 @@
-// LINT_TAG E64B871C78DFE22AE1D600498CF67C8B11AF34294479AE8EC6630B50297F6A05
+// LINT_TAG 9325C45922B7EECF00D3A7B9A0600506E181AC0A3642CF81B250BBF1780298E0
 'use strict';
 import $log from 'hlog';
 import InspectionLevelToLotQtyController from '../inspectionLevelToLotQty.controller';
@@ -154,6 +154,8 @@ class InspectionLevelListController extends InspectionLevelToLotQtyController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.inspectionLevelListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        let element = dataGrid.getRowElement(dataGrid.getRowIndexByKey(this.domain.currentSelectedRecord));
+        dataGrid.getScrollable().scrollToElement(element);
     }
 }
 

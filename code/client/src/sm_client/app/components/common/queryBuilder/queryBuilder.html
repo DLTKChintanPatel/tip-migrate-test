@@ -1,3 +1,33 @@
+<script>
+        function openQueryTab(evt, idName, specificTab, tablinksClass) {
+            console.log(evt, idName);
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("querytabcontent");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("querytablinks");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+                tablinks[i].className = tablinks[i].className.replace("active", "");
+                tablinks[i].style.height = "";
+            }
+            document.getElementById(idName).style.display = "block";
+    
+            // if(!evt.currentTarget){
+            $("#" + idName + "Tab").css("height", "40px");
+            $("#" + idName + "Tab").addClass("active");
+            // }
+            // else{
+            evt.target.style.height = "40px";
+            evt.currentTarget.className += " active";
+            // }
+
+
+             
+        }    
+</script>
+    
 <div class="panel-group" id="accordion" ng-if="vm.internalUser">
     <div class="col-sm-12 ">
         <div class="pull-right" style="width: 45%">
@@ -9,19 +39,19 @@
         
         <div class="panel panel-default panel-border" id="panel1">
             <ul class="nav nav-tabs" role="tablist">
-                <li id="QueryFinderTab" role="presentation" class="tablinks active" ng-click="vm.moveToQueryTab($event)">
+                <li id="QueryFinderTab" role="presentation" class="querytablinks active" ng-click="vm.moveToQueryTab($event)">
                     <a id="queryFindTab" ng-attr-title="{{vm.vari[0].FIND}}" class="inner_tab wrap-lablel " aria-controls="">
                         {{vm.vari[0].FIND}}
                     </a>
                 </li>
-                <li id="QueryBuilderTab" role="presentation" class="tablinks" onclick="openTab(event, 'queryBuilder')">
+                <li id="QueryBuilderTab" role="presentation" class="querytablinks" onclick="openQueryTab(event, 'queryBuilder')">
                     <a id="queryBuildTab" ng-attr-title="{{vm.vari[0].QUERY_BUILDER}}" class="inner_tab wrap-lablel " aria-controls="">
                         {{vm.vari[0].QUERY_BUILDER}}
                     </a>
                 </li>
             </ul>
             <!-- Find Panel-->
-            <div id="queryFind" class="tabcontent white-bk" style="display: block;">
+            <div id="queryFind" class="querytabcontent white-bk" style="display: block;">
                 <div class="row">
                     <div class="form-group {{element.width}}" ng-class="{'col-xs-3': element.width == null}" ng-repeat="element in vm.quickFindView">
                         <tipqaui element="element" lang="vm.lang"></tipqaui>
@@ -76,7 +106,7 @@
                 </div>
             </div>
             <!-- Query Builder Panel-->
-            <div id="queryBuilder" class="tabcontent white-bk" style="display: block;">
+            <div id="queryBuilder" class="querytabcontent white-bk" style="display: block;">
                 <div>
                     <div class="row">
                         <div class="col-sm-4">
