@@ -384,6 +384,7 @@ public class NcType  extends DomainBase {
      private String isCommentRevised;
      private String isAttachmentModified;
      private String commentText;
+     private String limitSpecificOperationSteps;
      
     public NcType() {
     }
@@ -2971,7 +2972,15 @@ public class NcType  extends DomainBase {
 
     public void setrNmbrValidate(String rNmbrValidate) {
         this.rNmbrValidate = rNmbrValidate;
-    }    
+    }
+
+    public String getLimitSpecificOperationSteps() {
+        return limitSpecificOperationSteps;
+    }
+
+    public void setLimitSpecificOperationSteps(String limitSpecificOperationSteps) {
+        this.limitSpecificOperationSteps = limitSpecificOperationSteps;
+    }
 
     @Override
     public String toString() {

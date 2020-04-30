@@ -1,4 +1,4 @@
-// LINT_TAG EE83248F8A3B031DDD8FEB51DF78440A81C11C780F0F34AB76C8A0EA1E793B7C
+// LINT_TAG FDF0894E60AB786C11D1BDFBD8A174E181B8246E75CB1BF1BD26B6ACDBA38A84
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -309,6 +309,7 @@ public class ItemDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER_EXT.TEMPERATURE_CONTROLLED_ITEM, \n" );
         sb.append(" G_WORK_ORDER_PICK_LIST_2.TOTAL_ISSUED_QUANTITY, ");
         sb.append(" SN_LOWER_LEVEL.ISSUED_QUANTITY, ");
+        sb.append(" G_ITEM_MASTER_EXT.SUPPRESS_MAT_ALLOC_TO_HOST, ");
         sb.append(" SN_LOWER_LEVEL_EXT.CURE_STEP_ORDER, ");
         sb.append(" SN_LOWER_LEVEL_EXT.CURE_SUB_STEP_ORDER ");
         sb.append(" FROM SN_LOWER_LEVEL  ");
@@ -3140,6 +3141,13 @@ public class ItemDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
         
         query.setParameter("businessUnit", req.getBusinessUnit());
+        if(req.getLlSoftwareType() != null && req.getLlSoftwareType().size() > 0){
+            query.setParameterList("softwareType", req.getLlSoftwareType());
+        }
+
+        if(req.getLlItemType() != null && req.getLlItemType().size() > 0){
+            query.setParameterList("itemType", req.getLlItemType());
+        }
 //        query.setParameterList("businessUnits", businessUnitList);
         
         if(req.getActive() != null && req.getActive() == false){
@@ -3361,10 +3369,10 @@ public class ItemDAO extends BaseDAO {
             }
         }
         if(req.getLlSoftwareType().size() > 0){
-            sql.append(" and lw.SOFTWARE_TYPE IN (" + req.getLlSoftwareType() + ") \n");
+            sql.append(" and lw.SOFTWARE_TYPE IN (:softwareType) \n");
         }
         if(req.getLlItemType().size() > 0){
-            sql.append(" and lw.ITEM_TYPE IN (" + req.getLlItemType() + ") \n");
+            sql.append(" and lw.ITEM_TYPE IN (:itemType) \n");
         }
         if(req.getStepOrder() != null) {
             sql.append(" and lw.STEP_ORDER = '" + req.getStepOrder() + "' \n");

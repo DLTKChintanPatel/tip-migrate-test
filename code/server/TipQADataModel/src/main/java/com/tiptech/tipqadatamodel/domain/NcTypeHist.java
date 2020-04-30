@@ -379,6 +379,7 @@ public class NcTypeHist extends DomainBase {
     private String binLocationValidate;
     private String suppressMrpDispUpdates;
     private String validateOnSubassyAppliesTo;
+    private String limitSpecificOperationSteps;
     // one-to-one
     private NcTypeExtHist ncTypeExtHist;
 
@@ -3287,6 +3288,14 @@ public class NcTypeHist extends DomainBase {
 
     public void setrNmbrValidate(String rNmbrValidate) {
         this.rNmbrValidate = rNmbrValidate;
+    }
+
+    public String getLimitSpecificOperationSteps() {
+        return limitSpecificOperationSteps;
+    }
+
+    public void setLimitSpecificOperationSteps(String limitSpecificOperationSteps) {
+        this.limitSpecificOperationSteps = limitSpecificOperationSteps;
     }
 
     public NcTypeExtHist getNcTypeExtHist() {

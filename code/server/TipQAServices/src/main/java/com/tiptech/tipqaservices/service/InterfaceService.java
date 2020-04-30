@@ -1,4 +1,4 @@
-// LINT_TAG 606BAD7A53898B8F066CD8CB395A229B6D1A6EB6A536A687F28A5008EBE1D7F6
+// LINT_TAG DBF1ACD495E5ED8DD6A745BD161D5ABAF8D3442F4F09F2A645174DB0EF927747
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -326,14 +326,7 @@ public class InterfaceService {
 
             Date nextStartTime = null;
             if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(request.getStatus())) {
-                try{
-                       nextStartTime = dateUtils.addOrSubtractSeconds(dateUtils.getCurrentDBDate(), 60);
-                      
-                }catch(Exception ex){
-                    isChangeStatus = false;
-                    response.setMessage("NEXT_RUN_TIME_CALCULATION_FAILED");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                }              
+                nextStartTime = dateUtils.getCurrentDBDate();
             }
             
             if(isChangeStatus){

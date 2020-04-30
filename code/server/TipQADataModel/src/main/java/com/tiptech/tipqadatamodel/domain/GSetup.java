@@ -64,12 +64,15 @@ public class GSetup extends DomainBase {
      private String overrideSsoForTi;
      private Long clientEnabledModules;
      private String enableExternalTransLogging;
+     private String storeAttachmentsToFile;
+     private String fileStoragePath;
 
      //nonDb Field
      private String dbVersionInfo;
 
     public GSetup() {
         super();
+        this.storeAttachmentsToFile = "F";
     }
 
     public long getGSetupPk() {
@@ -402,6 +405,22 @@ public class GSetup extends DomainBase {
 
     public void setEnableExternalTransLogging(String enableExternalTransLogging) {
         this.enableExternalTransLogging = enableExternalTransLogging;
+    }
+
+    public String getStoreAttachmentsToFile() {
+        return storeAttachmentsToFile;
+    }
+
+    public void setStoreAttachmentsToFile(String storeAttachmentsToFile) {
+        this.storeAttachmentsToFile = storeAttachmentsToFile;
+    }
+
+    public String getFileStoragePath() {
+        return fileStoragePath;
+    }
+
+    public void setFileStoragePath(String fileStoragePath) {
+        this.fileStoragePath = fileStoragePath;
     }
 
     @Override

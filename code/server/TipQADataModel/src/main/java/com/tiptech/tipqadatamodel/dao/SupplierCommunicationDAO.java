@@ -1,3 +1,4 @@
+// LINT_TAG 172EF758F7DCCF08D36ACC99867AF71F4ACFC2CAEEE5073EEF956769D710EF9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
@@ -44,11 +45,7 @@ public class SupplierCommunicationDAO extends BaseDAO{
             session.saveOrUpdate(letterSetup);
             
             if (isNewRecord){
-                if ("ORACLE".equals(databaseType.toUpperCase())){
-                    letterSetupQm.setSrVendorLetterPk(letterSetup.getSrVendorLetterPk() + 1);
-                } else {
-                    letterSetupQm.setSrVendorLetterPk(letterSetup.getSrVendorLetterPk());                    
-                }
+                letterSetupQm.setSrVendorLetterPk(letterSetup.getSrVendorLetterPk());
             }
                         
             session.saveOrUpdate(letterSetupQm);

@@ -1,4 +1,4 @@
-// LINT_TAG 711FFCED7203E1C5511CF74728662CA76FE3AF4810B9487F5E6FCDC3D5C5165F
+// LINT_TAG DB24C6DF2C545A02EA1C1B5B7A8B2FFB8E891BDD902E6C79AD3F9F076224B82F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
+import com.tiptech.tipqadatamodel.dao.SnSpecInstReviewHistDAO;
 import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
 import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
@@ -74,6 +75,7 @@ import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstReviewHist;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
@@ -153,6 +155,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.CommonBooleanResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomDataFieldDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
@@ -414,6 +417,9 @@ public class ShopFloorService {
 
     @Autowired
     private GtPreventMaintenanceDAO gtPreventMaintenanceDAO;
+
+    @Autowired
+    private SnSpecInstReviewHistDAO snSpecInstReviewHistDAO;
 
     @Autowired
     private TcmInventoryDAO tcmInventoryDAO;
@@ -930,6 +936,7 @@ public class ShopFloorService {
                 specificInstructionResponse.setPlanRevision(specificInstructionToSave.getPlanRevision());
                 specificInstructionResponse.setPlanApprovalStatus(specificInstructionToSave.getPlanApprovalStatus());
                 specificInstructionResponse.setPlanningApprovalType(specificInstructionToSave.getPlanningApprovalType());
+                specificInstructionResponse.setRecordChanged(specificInstructionToSave.getRecordChanged());
                 response.setSnSpecificInstruction(specificInstructionResponse);
             } else {
                 response.setMessage("RECORD_NOT_FOUND");
@@ -1000,6 +1007,14 @@ public class ShopFloorService {
                 instructions = instructions.stream()
                         .filter(inst -> instructionsExt.stream().filter(ext -> (ext.getSpecInstSn() == inst.getSpecInstSn() && ext.getSpecInstRev() == inst.getSpecInstRev())).findFirst().isPresent())
                         .collect(Collectors.toList());
+                for(SnSpecInstructions inst: instructions) {
+                    for(SnSpecInstructionsExt ext: instructionsExt) {
+                        if(ext.getSpecInstSn() == inst.getSpecInstSn() && ext.getSpecInstRev() == inst.getSpecInstRev()) {
+                            PropertyHelper.copyProperties( ext, inst );
+                            break;
+            }
+        }
+                }
             }
         }
         List<SnSpecInstructions> filteredInstructions = new ArrayList<>();
@@ -1088,6 +1103,59 @@ public class ShopFloorService {
         return response;
     }
     
+    public CommonBooleanResponseDTO saveRevisionWarningAcknowledgment(SFEInstructionDataRequestDTO req) throws Exception {
+        CommonBooleanResponseDTO response = new CommonBooleanResponseDTO();
+        SnSpecInstReviewHist snSpecInstReviewHist = new SnSpecInstReviewHist();
+        snSpecInstReviewHist.setAcknowledgedBy(req.getOperator());
+        snSpecInstReviewHist.setBusinessUnit(req.getBusinessUnit());
+        snSpecInstReviewHist.setDateAcknowledged(dateUtils.getCurrentDBDate());
+        snSpecInstReviewHist.setOperationCode(req.getOperationCode());
+        snSpecInstReviewHist.setStepOrder(req.getStepOrder());
+        snSpecInstReviewHist.setStepOrderSub(req.getSubStepOrder());
+        snSpecInstReviewHist.setWorkOrder(req.getWorkOrder());
+        response.setResponse(snSpecInstReviewHistDAO.saveOrUpdateSnSpecInstReviewHist(snSpecInstReviewHist));
+        return response;
+    }
+
+    public CommonBooleanResponseDTO checkEligibilityToShowRevisionChangeWarning(SFEInstructionDataRequestDTO req) {
+        CommonBooleanResponseDTO response = new CommonBooleanResponseDTO();
+        boolean eligible = false;
+        if(req.getPlanRevision() != null && req.getPlanRevision() > 1) {
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            SnSpecInstReviewHist snSpecInstReviewHist = snSpecInstReviewHistDAO.getSnSpecInstReviewHist(req.getWorkOrder(),
+                    req.getStepOrder(),
+                    req.getSubStepOrder(),
+                    req.getOperationCode(),
+                    req.getOperator(),
+                    req.getBusinessUnit());
+            if (snSpecInstReviewHist == null) {
+                List<Long> revisionListReviewedByCurrentLogin = shopFloorDAO.getPlanRevisionRelatedToSnTransHistOperatedByLoginId(req);
+                if (revisionListReviewedByCurrentLogin != null & !revisionListReviewedByCurrentLogin.isEmpty()) {
+                    eligible = true;
+                    for (Long revision : revisionListReviewedByCurrentLogin) {
+                        if (revision != null && revision >= req.getPlanRevision()){
+                            eligible = false;
+                            break;
+                        }
+                    }
+                    if(eligible) {
+                        List<SnSpecInstructions> snSpecInstructionsList = shopFloorDAO.getSpecificInstructionsForRecordChanged(req.getPlanNumber(),
+                                req.getPlanRevision(),
+                                businessUnitList,
+                                req.getStepOrder(),
+                                req.getSubStepOrder(),
+                                req.getOperationCode(),
+                                req.getPartNumber(),
+                                "A");
+                        eligible = !snSpecInstructionsList.isEmpty();
+                    }
+                }
+            }
+        }
+        response.setResponse(eligible);
+        return response;
+    }
+
     public SupervisorAuthenticateResponseDTO loginValidate ( SupervisorAuthenticateRequestDTO req ) throws SQLException, Exception {
         //included the AcId loginId
         SupervisorAuthenticateResponseDTO response = new SupervisorAuthenticateResponseDTO();
@@ -1248,7 +1316,7 @@ public class ShopFloorService {
     
     public boolean startWorkOrderOperation(UpdateWorkOrderOperationStepsRequestDTO request) throws Exception {
         boolean success = false;
-        if(request.getOperationStatus().equals("W")) {
+        if(request.getOperationStatus().equals("W") || request.getOperationStatus().equals("A")) {
             request.setOperationStatus("S");
             boolean isSuccessWoSteps = workOrderDAO.startOperationStep(request, null);
             if( isSuccessWoSteps ) {
@@ -2933,7 +3001,21 @@ public class ShopFloorService {
             routeCodeRequest.setRoutingNumber(record.getRouteNumber());
             routeCodeRequest.setBusinessUnit(record.getBusinessUnit());
             routeCodeRequest.setHostOrganization(record.getHostOrganization());
-            routeCodeRequest.setPlanNumber(0L);
+            if(record.getPlanNumber() != 0){
+                routeCodeRequest.setPlanNumber(record.getPlanNumber());
+            } else {
+                routeCodeRequest.setPlanNumber(0L);
+            }
+            if(record.getRouteRev() != 0){
+                routeCodeRequest.setRouteRev(record.getRouteRev());
+            } else {
+                routeCodeRequest.setRouteRev(0L);
+            }
+            if(record.getPlanRevision() != 0){
+                routeCodeRequest.setPlanRevision(record.getPlanRevision());
+            } else {
+                routeCodeRequest.setPlanRevision(0L);
+            }
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(record.getBusinessUnit());
             List<GRouteCode> gRouteCodes = routeCodeDAO.getRouteCodeList(routeCodeRequest, businessUnitList);
@@ -2970,8 +3052,10 @@ public class ShopFloorService {
                 BeanUtils.copyProperties(gRouteOperationStepsOld, gRouteOperationStepsNew);
                 gRouteOperationStepsNew.setGRouteOperationStepsPk(0);
                 gRouteOperationStepsNew.setRouteRev(gRouteCodeNew.getRouteRev());
-                if (record.getOperationCode().equals(gRouteOperationStepsNew.getOperationCode())) {
+                if (record.getOperationCode() != null && record.getOperationCode().equals(gRouteOperationStepsNew.getOperationCode())) {
                    gRouteOperationStepsNew.setOpcodeRevision(request.getOperationRecord().getRevision());
+                } else if(request.getOperationRecord() != null && request.getOperationRecord().getOperationCode() != null && request.getOperationRecord().getOperationCode().equals(gRouteOperationStepsNew.getOperationCode())) {
+                    gRouteOperationStepsNew.setOpcodeRevision(request.getOperationRecord().getRevision());
                 }
                 /*logger.debug("Old route operation steps is : "+gRouteOperationStepsOld);
                 logger.debug("NEW route operation steps is : "+gRouteOperationStepsNew);*/

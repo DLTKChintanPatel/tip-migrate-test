@@ -1,4 +1,4 @@
-// LINT_TAG B504E34E37E93A53037092DA1256BDA92BE9371C8C7C48AFCD6632026166986C
+// LINT_TAG C87248385B0C6491C5B77145CA5DCC6BAF60FF50D5630E1B5419D9A723E3513A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -828,6 +828,60 @@ public class ShopFloorDAO extends BaseDAO {
         return specificInstructions;
     }
 
+    public List<SnSpecInstructions> getSpecificInstructionsForRecordChanged(long planNumber,
+                                                                            long planRevision,
+                                                                            List<String> businessUnitList,
+                                                                            long stepOrder,
+                                                                            long stepOrderSub,
+                                                                            String operationCode,
+                                                                            String partNumber,
+                                                                            String rStatus) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
+        sql.append("        INNER JOIN ( SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) AS SPEC_INST_REV");
+        sql.append("        FROM SN_SPEC_INSTRUCTIONS GROUP BY SPEC_INST_SN, BUSINESS_UNIT) B");
+        sql.append("        ON A.SPEC_INST_SN = B.SPEC_INST_SN");
+        sql.append("        AND A.SPEC_INST_REV = B.SPEC_INST_REV");
+        sql.append("        AND A.BUSINESS_UNIT = B.BUSINESS_UNIT");
+        sql.append("        LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
+        sql.append("        ON A.SPEC_INST_SN = EXT.SPEC_INST_SN");
+        sql.append("        AND A.SPEC_INST_REV = EXT.SPEC_INST_REV");
+        sql.append("        AND A.BUSINESS_UNIT = EXT.BUSINESS_UNIT");
+        sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
+        sql.append("        AND EXT.PLAN_REVISION = :planRevision");
+        sql.append("        AND A.STEP_ORDER = :stepOrder");
+        sql.append("        AND A.STEP_ORDER_SUB = :stepOrderSub");
+        sql.append("        AND A.PART_NUMBER in (:pnList)");
+        sql.append("        AND A.OPERATION_CODE = :operationCode");
+        sql.append("        AND EXT.RECORD_CHANGED = 'T'");
+
+        if(!isNullorEmpty(rStatus)) {
+            sql.append("        AND A.R_STATUS = :rStatus");
+        }
+
+
+        List<String> pnList = new ArrayList<>();
+        pnList.add(partNumber);
+        pnList.add("N/A");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", planRevision);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameterList("pnList", pnList);
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("stepOrderSub", stepOrderSub);
+        query.setParameter("operationCode", operationCode);
+        if(!isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
+
+        List<SnSpecInstructions> specificInstructions = query.list();
+
+        return specificInstructions;
+    }
+
     public boolean saveSnTransSpecInst ( SnTransSpecInstRel snTransSpecInstRel ) throws Exception {
         Transaction tx = null;
         boolean isSuccess = false;
@@ -863,6 +917,36 @@ public class ShopFloorDAO extends BaseDAO {
 
         List<SnTransHist> response = cr.list();
 
+        return response;
+    }
+
+    public List<Long> getPlanRevisionRelatedToSnTransHistOperatedByLoginId ( SFEInstructionDataRequestDTO req ) {
+
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder();
+        sb.append(" SELECT G_WORK_ORDERS.PLAN_REVISION FROM SN_TRANS_HIST\n")
+                .append("LEFT JOIN G_WORK_ORDERS \n")
+                .append("ON SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n")
+                .append("AND SN_TRANS_HIST.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n")
+                .append("WHERE SN_TRANS_HIST.PART_NUMBER = :partNumber\n")
+                .append("AND SN_TRANS_HIST.STEP_ORDER = :stepOrder\n")
+                .append("AND SN_TRANS_HIST.STEP_ORDER_SUB = :stepOrderSub\n")
+                .append("AND SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit\n")
+                .append("AND SN_TRANS_HIST.OPERATOR = :operator\n")
+                .append("AND G_WORK_ORDERS.PLAN_NUMBER = :planNumber\n")
+                .append("ORDER BY SN_TRANS_HIST.OPDATETIME DESC ");
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter( "partNumber", req.getPartNumber() );
+        query.setParameter( "stepOrder", req.getStepOrder() );
+        query.setParameter( "stepOrderSub", req.getSubStepOrder() );
+        query.setParameter( "businessUnit", req.getBusinessUnit() );
+        query.setParameter( "operator", req.getOperator() );
+        query.setParameter( "planNumber", req.getPlanNumber() == null ? 0: req.getPlanNumber() );
+        List<Object> queryResponse = query.list();
+        List<Long> response = new ArrayList<>();
+        for(Object element: queryResponse) {
+            response.add(((BigDecimal) element  ).longValue());
+        }
         return response;
     }
 

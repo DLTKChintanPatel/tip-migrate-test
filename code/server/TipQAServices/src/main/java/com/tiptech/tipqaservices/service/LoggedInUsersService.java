@@ -1,4 +1,4 @@
-// LINT_TAG 67440C223F0C09A43A3931A9E483BC3FB4C2CD94EC007C29689B759F14F47DBF
+// LINT_TAG BA9C53AE113C0625B24DC229A4E1475EE225975985242041D81CC20919677BB1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.LoggedInUsersDAO;
@@ -9,11 +9,9 @@ import com.tiptech.tipqadatamodel.dto.LoggedInUserHistObjDTO;
 import com.tiptech.tipqadatamodel.dto.LoggedInUsersHistResponseDTO;
 import com.tiptech.tipqaservices.dto.LoggedInUsersRequestDTO;
 import com.tiptech.tipqaservices.dto.LoggedInUsersResponseDTO;
-import com.tiptech.tipqaservices.util.NextDateInRange;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -25,13 +23,29 @@ public class LoggedInUsersService {
     @Autowired
     private UtilDAO utilDAO;
 
-    @Autowired
-    private NextDateInRange nextDateInRange;
-
     public LoggedInUsersResponseDTO getLoggedInUsersList(LoggedInUsersRequestDTO request) throws Throwable {
         LoggedInUsersResponseDTO response = new LoggedInUsersResponseDTO();
         List<LoggedInUsersList> loggedInUsers = loggedInUsersDAO.getLoggedInUsers(request.isShowAllBu(), request.getBusinessUnit());
         response.setLoggedInUsersList(loggedInUsers);
+
+        String bu = request.isShowAllBu() ? "!!!" : request.getBusinessUnit();
+        Date date = utilDAO.getDBCurrentDate();
+
+        Object[] countCurrent = loggedInUsersDAO.getLicenseUsageCurrent(date, bu);
+        if(countCurrent != null){
+            response.setCurrentPeak(countCurrent[0] != null ? Long.parseLong(((Number) countCurrent[0]).toString()) : 0L);
+            response.setCurrentAvg(countCurrent[1] != null ? Long.parseLong(((Number) countCurrent[1]).toString()) : 0L);
+        }
+        Object[] countWeek = loggedInUsersDAO.getLicenseUsageWeek(date, bu);
+        if(countWeek != null){
+            response.setWeekPeak(countWeek[0] != null ? Long.parseLong(((Number) countWeek[0]).toString()) : 0L);
+            response.setWeekAvg(countWeek[1] != null ? Long.parseLong(((Number) countWeek[1]).toString()) : 0L);
+        }
+        Object[] countMonth = loggedInUsersDAO.getLicenseUsageMonth(date, bu);
+        if(countMonth != null){
+            response.setMonthPeak(countMonth[0] != null ? Long.parseLong(((Number) countMonth[0]).toString()) : 0L);
+            response.setMonthAvg(countMonth[1] != null ? Long.parseLong(((Number) countMonth[1]).toString()) : 0L);
+        }
         return response;
     }
 
@@ -54,15 +68,10 @@ public class LoggedInUsersService {
 
     public LoggedInUsersHistResponseDTO getLoggedInUsersHist(LoggedInUsersRequestDTO request) {
         LoggedInUsersHistResponseDTO response = new LoggedInUsersHistResponseDTO();
-        List<LoggedInUserHistObjDTO> histDataList = new ArrayList<>();
         String bu = request.isShowAllBu() ? "!!!" : request.getBusinessUnit();
         Date date = utilDAO.getDBCurrentDate();
-        for(int i=0; i<=30;i++){
-            LoggedInUserHistObjDTO obj = loggedInUsersDAO.getUserHistObject(date ,bu);
-            histDataList.add(obj);
-            date = nextDateInRange.calculateNextDate(date, -1, request.getBusinessUnit());
-        }
-        response.setLoginHistData(histDataList);
+        List<LoggedInUserHistObjDTO> objList = loggedInUsersDAO.getUserHistObject(date ,bu);
+        response.setLoginHistData(objList);
         return response;
     }
 }

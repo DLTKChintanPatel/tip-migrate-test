@@ -1,4 +1,4 @@
-// LINT_TAG FBFCBD43873163DE16D66A6FD8D3E5B73BB7D1D1B4C53E7BC99EE61C62EDD22A
+// LINT_TAG EB9C03B350F9EC2883572731D03D9B93A1209457EA97321054BE500E9D7F78D1
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -131,6 +131,7 @@ public class LowerLevelResponseDTO extends BaseDTO {
     //From gItemMasterExt
     private String tcmOverConsumptionValid;
     private String temperatureControlledItem;
+    private String suppressMatAllocToHost;
 
     public LowerLevelResponseDTO ( Object[] queryResult ) {
         this.llUlsn = queryResult[0] != null ? ( (BigDecimal) queryResult[0] ).longValue() : 0L;
@@ -222,8 +223,9 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.temperatureControlledItem = (String) queryResult[85];
         this.totalIssuedQuantity = queryResult[86] != null ? (BigDecimal) queryResult[86] : null;
         this.issuedQuantity = queryResult[87] != null ? (BigDecimal) queryResult[87] : null;
-        this.cureStepOrder = queryResult[88] != null ? ((Number) queryResult[88]).longValue() : null;
-        this.cureSubStepOrder = queryResult[89] != null ? ((Number) queryResult[89]).longValue() : null;
+        this.suppressMatAllocToHost = (String) queryResult[88];
+        this.cureStepOrder = queryResult[89] != null ? ((Number) queryResult[89]).longValue() : null;
+        this.cureSubStepOrder = queryResult[90] != null ? ((Number) queryResult[90]).longValue() : null;
         this.isDeleted = false;
         this.isModified = false;
         this.isInserted = false;
@@ -987,6 +989,16 @@ public class LowerLevelResponseDTO extends BaseDTO {
 
     public void setIssuedQuantity(BigDecimal issuedQuantity) {
         this.issuedQuantity = issuedQuantity;
+    }
+    
+}
+
+    public String getSuppressMatAllocToHost() {
+        return suppressMatAllocToHost;
+    }
+
+    public void setSuppressMatAllocToHost(String suppressMatAllocToHost) {
+        this.suppressMatAllocToHost = suppressMatAllocToHost;
     }
 
     public Long getCureStepOrder() {

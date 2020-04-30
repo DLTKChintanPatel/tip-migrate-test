@@ -1,12 +1,12 @@
-// LINT_TAG 9E9D02EF4394C3399DBF531AC1477D0B40B4107F50ABEBF15C46298826223DA1
+// LINT_TAG 39961E90D2CCB7C378944345F7D9A1946915F2BFF65B93601BF030C3A9A25B49
 package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -18,8 +18,8 @@ public class GUiCustomRecords  extends DomainBase {
      private long GUiCustomRecordsPk;
      private long revision;
      private String whoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
      private Date dateModified;
      private String RStatus;
      private String moduleName;

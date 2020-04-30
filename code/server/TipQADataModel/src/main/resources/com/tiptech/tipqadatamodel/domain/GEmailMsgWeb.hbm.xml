@@ -50,7 +50,7 @@
             <column name="REPORT_TYPE" length="20"/>
         </property>
         <property name="primaryLogins" type="string">
-            <column name="PRIMARY_LOGINS" length="200"/>
+            <column name="PRIMARY_LOGINS" length="255"/>
         </property>
         <property name="ccLogins" type="string">
             <column name="CC_LOGINS" length="1000"/>

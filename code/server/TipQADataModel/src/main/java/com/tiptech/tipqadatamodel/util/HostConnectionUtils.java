@@ -1,4 +1,4 @@
-// LINT_TAG D1297D4BD63574E57D553D1A2C97A72C858D710CB55048200DE7CC6D25C852CE
+// LINT_TAG 2D3674C541C81E149B0247E1156A3C26D2809FF5DC9EEAB137EE2317CF75CDEB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -106,6 +106,7 @@ public final class HostConnectionUtils {
         prop.setProperty("hibernate.connection.url", connectionUrl);
         prop.setProperty("hibernate.connection.username", userName);
         prop.setProperty("hibernate.connection.password", password);
+        prop.setProperty("hibernate.connection.pool_size", "50");
 
         SessionFactory sessionFactoryHost = new Configuration()
                 .addPackage("com.tiptech.tipqadatamodel")

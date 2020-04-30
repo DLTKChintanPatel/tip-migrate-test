@@ -1,4 +1,4 @@
-// LINT_TAG AE69E68DB6B2737181CEB6A847C7E25E3160A487612320215E63AEF55C257F85
+// LINT_TAG 11C51D017A7739113470271B13C1FE72BA7A24EB10ACA2172E8D3DB54C252566
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -46,6 +46,7 @@ public class SnSpecInstructions extends DomainBase {
     private String planApprovalStatus;
     private Long approvalMtsn;
     private Long attachGrpAppr;
+    private String recordChanged;
 
     //Non DB fields
     private String planningApprovalType;
@@ -311,5 +312,13 @@ public class SnSpecInstructions extends DomainBase {
 
     public void setChangeEventNum(long changeEventNum) {
         this.changeEventNum = changeEventNum;
+    }
+
+    public String getRecordChanged() {
+        return recordChanged;
+    }
+
+    public void setRecordChanged(String recordChanged) {
+        this.recordChanged = recordChanged;
     }
 }

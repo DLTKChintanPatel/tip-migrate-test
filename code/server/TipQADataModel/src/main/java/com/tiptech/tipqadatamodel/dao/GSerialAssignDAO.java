@@ -1,4 +1,4 @@
-// LINT_TAG D433F28741890739853B1A9849A44714A73F091F75C5E2F76B5B2239A623CE33
+// LINT_TAG 506F61C3D604E99A934629DB602CC55C247431CAACBDECD36DFA9F4A54E5AF8E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseObj;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
+import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
 import edu.emory.mathcs.backport.java.util.Collections;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1825,14 +1826,16 @@ public class GSerialAssignDAO {
             GSerialAssignAudit gSerialAssignAudit = new GSerialAssignAudit();
             BeanUtils.copyProperties(gSerialAssign, gSerialAssignAudit);
             session.save(gSerialAssignAudit);
-            session.update(snTransCurr);
-            for(SnTransHist snTransHist: snTransHistList){
-                snTransHist.setSerialnum(sn);
-                snTransHist.setPartNumber(pn);
-                snTransHist.setPrevWorkOrder(snTransHist.getWorkOrder());
-                snTransHist.setWorkOrder(wo);
-                snTransHist.setOperator(operator);
-                session.update(snTransHist);
+            if (snTransCurr != null) {
+                session.update(snTransCurr);
+                for(SnTransHist snTransHist: snTransHistList){
+                    snTransHist.setSerialnum(sn);
+                    snTransHist.setPartNumber(pn);
+                    snTransHist.setPrevWorkOrder(snTransHist.getWorkOrder());
+                    snTransHist.setWorkOrder(wo);
+                    snTransHist.setOperator(operator);
+                    session.update(snTransHist);
+                }
             }
             tx.commit();
             session.close();
@@ -1841,6 +1844,25 @@ public class GSerialAssignDAO {
             session.close();
             throw e;
         }                
+    }
+
+    public List<GSerialAssign> getSerialAssignRecordForWo(MaterialAllocationWorkOrderDTO workOrder, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GSerialAssign> criteria = builder.createQuery(GSerialAssign.class);
+        Root<GSerialAssign> root = criteria.from(GSerialAssign.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("workOrder"), workOrder.getWorkOrder()));
+        predicates.add(builder.equal(root.get("partNumber"), workOrder.getPartNumber()));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<GSerialAssign> records = session.createQuery(criteria).getResultList();
+
+        return records;
     }
     
 }

@@ -1,4 +1,4 @@
-// LINT_TAG A87648C03DFC796DA4A757368F073FBDB246BA015BE594474F129802A875A305
+// LINT_TAG BC1DB842E4A0EF44C230C6F0DC2CE5EB2DC7644CBB90AC9042272E1EC53E7E12
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1595,7 +1595,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     nextSequence = getNextSequenceFromPoRcvInterface(agentInfo, session, logId, logs);
                     status = acceptReject[iter];
                     BigDecimal quantity = qtyValues.get(iter);
-                    if(quantity.longValue() == 0L){
+                    BigDecimal zeroAsDecimal = new BigDecimal("0.0");
+                    if(quantity.compareTo(zeroAsDecimal) ==0 ){
                         continue;
                     }
 

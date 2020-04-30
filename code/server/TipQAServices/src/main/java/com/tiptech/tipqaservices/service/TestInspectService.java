@@ -1081,10 +1081,12 @@ public class TestInspectService {
         }
 
         SnTransCurr snTransCurr = snProcDAO.getSnTranCurrRecord(requestData.getPartNumber(), requestData.getSerialnum(), requestData.getBusinessUnit());
-        snTransCurr.setSerialnum(gSnFromDb.getSerialnum());
-        snTransCurr.setPartNumber(gSnFromDb.getPartNumber());
-        snTransCurr.setPrevWorkOrder(snTransCurr.getWorkOrder());
-        snTransCurr.setWorkOrder(gSnFromDb.getWorkOrder());
+        if (snTransCurr != null) {
+            snTransCurr.setSerialnum(gSnFromDb.getSerialnum());
+            snTransCurr.setPartNumber(gSnFromDb.getPartNumber());
+            snTransCurr.setPrevWorkOrder(snTransCurr.getWorkOrder());
+            snTransCurr.setWorkOrder(gSnFromDb.getWorkOrder());
+        }
 
         List<SnTransHist> snTransHistList = snProcDAO.getSnTransHistList(requestData.getSerialnum(), requestData.getPartNumber(), requestData.getBusinessUnit());
 

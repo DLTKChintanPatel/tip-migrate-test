@@ -1,4 +1,4 @@
-// LINT_TAG F9D9926064B4B1E6AEA673D67FF8CAF8B7AC2AC4BCD29D1D7A842C73EDD5845C
+// LINT_TAG 4C3B4B8643FE1EB7703B5867FA90A3C25CD5055246802A1781F43BD4C5C81320
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1138,7 +1138,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             newSn.setPartRev(workOrder.getPartRevision());
             newSn.setLotCode(workOrder.getWorkOrder());
             newSn.setRStatus("A");
-            newSn.setOperation(snSetup.getDfltLabelOpCode());
+            newSn.setOperation(snSetup.getDefaultOpcodeConfig());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setOperator("system");
             newSn.setFromHost("T");
@@ -1444,8 +1444,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 IntSnTransTmp intSnTransTmp = new IntSnTransTmp();
                 populateIntSnTransTmpFieldsFromWorkOrder(intSnTransTmp, workOrder);
                 intSnTransTmp.setBusinessUnit(agentInfo.getBusinessUnit());
-                if (snSetup.getDfltLabelOpCode() != null) {
-                    intSnTransTmp.setOperation(snSetup.getDfltLabelOpCode());
+                if (snSetup.getDefaultOpcodeConfig() != null) {
+                    intSnTransTmp.setOperation(snSetup.getDefaultOpcodeConfig());
                 } else {
                     intSnTransTmp.setOperation(EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
                 }

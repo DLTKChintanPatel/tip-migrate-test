@@ -1,4 +1,4 @@
-// LINT_TAG E7C90B15293EE2E84F78304DF270CE4589EF9FD765882045177B791A9595A9A7
+// LINT_TAG 9B28EAB5CD5FA476DFA476B214BDFD595EC731BF673F1C70C01EC90EE849A95
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -269,7 +269,7 @@ public final class StringHelper {
             memoHtml = memoHtml.substring(start, end);
         }
         memoHtml = convertTextSizePxToPt(memoHtml);
-        return memoHtml.replaceAll("&quot;", "&quot#&").replaceAll("font-family\\s*:.*?;","").replaceAll("&quot#&", "&quot;");
+        return memoHtml;
     }
 
     public static String convertTextSizePxToPt(String text) {
@@ -288,7 +288,7 @@ public final class StringHelper {
             if (map.containsKey(fontSizeStr)) { // If we converted the same pixel value before, no need to do it again
                 continue;
             }
-            String pxStr = fontSizeStr.substring(10, fontSizeStr.length() - 3).trim(); // Parsing the pixel's numeric value as string from font size String
+            String pxStr = fontSizeStr.substring(10, fontSizeStr.length() - 2).trim(); // Parsing the pixel's numeric value as string from font size String
             Double px = Double.parseDouble(pxStr);
             Double pt = px * 0.75; // Converting the pixel value into point(pt) unit.
             pt = (double) Math.round(pt * 100) / 100;
