@@ -1,4 +1,4 @@
-// LINT_TAG BE835D6921787F4409DE0313704E78E456FA109FC2EB081CFE86658FB09F7AA5
+// LINT_TAG 90C9BBC94F5B9CC5EED5224A999353B84350CF7CD2BEB939DA0BC3FFFAA01ED
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -229,7 +229,7 @@ class IpInspectResultController extends IpInspectController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady( e );
+            superOnContentReady( e, true );
             var dataGrid = getGridInstance( this.ipInspectResultGridContainer );
             var lastSelectedRow = self.ipResultTransRow;
             var keys = dataGrid.getSelectedRowKeys();
@@ -251,6 +251,19 @@ class IpInspectResultController extends IpInspectController {
             if ( e.key ) {
                 self.ipResultTransRow = e.key;
                 self.updateButtonStatus( self );
+            }
+        };
+        gridConfig.onRowClick = (e) => {
+            if (gridDoubleClick(e)) {
+                let rowData = e.data;
+                if (rowData && rowData.childNcsn) {
+                    this.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.childNcsn });
+                }
+            } else {
+                if ( e.key ) {
+                    self.ipResultTransRow = e.key;
+                    self.updateButtonStatus( self );
+                }
             }
         };
         gridConfig.onSelectionChanged = ( selectedRows ) => {
@@ -1680,19 +1693,21 @@ class IpInspectResultController extends IpInspectController {
 
     printLabel () {
         if ( this.domain.inspectDetails.ipTypeObj.labelPrompt === "T" ) {
-            this.modalContinue = () => {
-                this.modalContinue = () => null;
-                this.modalNo = () => null;
-                this.doDownload();
-            };
-            this.modalNo = () => {
-                this.modalContinue = () => null;
-                this.modalNo = () => null;
-            };
-            this.warningMessage = this.vari[0].PRINT_A_LABEL;
-            angular.element( '#warningMessageYesNo' ).modal( 'show' );
+            this.messageDialogBoxService.show("PRINT_A_LABEL", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (this.userData.businessUnitObj.printCsvLblFile == 'T') {
+                        this.doDownload();
+                    } else {
+                        this.messageDialogBoxService.show("NO_LABELS_DEFINED", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                }
+            });
         } else {
-            this.doDownload();
+            if (this.userData.businessUnitObj.printCsvLblFile == 'T') {
+                this.doDownload();
+            } else {
+                this.messageDialogBoxService.show("NO_LABELS_DEFINED", this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
         }
     }
 
@@ -1821,8 +1836,7 @@ class IpInspectResultController extends IpInspectController {
                 }, 250 );
             }
         } else {
-            let warningMessage = this.vari[0].NO_FAILED_CRITERIA;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show("NO_FAILED_CRITERIA", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -2108,7 +2122,7 @@ class IpInspectResultController extends IpInspectController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e);
+            superOnContentReady(e, true);
             var dataGrid = getGridInstance( this.ncTypeListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -2385,9 +2399,9 @@ class IpInspectResultController extends IpInspectController {
         if ( this.traceableRecord ) {
             //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the NC create screen
             if ( this.processMode == "update" ) {
-                super.updateNC( defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
+                this.updateNC( defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
             } else {
-                super.createNewNCFromIP( this.ncNumber, this.inspectionData, nonconformanceListDto, this.selectedNcType );
+                this.createNewNCFromIP( this.ncNumber, this.inspectionData, nonconformanceListDto, this.selectedNcType );
                 // this.navigateToCreate(null, nonconformanceListDto, null, this.inspectionData, this.selectedNcType);
             }
         } else {
@@ -2408,9 +2422,9 @@ class IpInspectResultController extends IpInspectController {
                 nonconformanceListDto.ncQty = 1;
                 nonconformanceListDto.inspectionQty = 1;
                 if ( this.processMode == "update" ) {
-                    super.updateNC( defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
+                    this.updateNC( defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
                 } else {
-                    super.createNewNCFromIP( this.ncNumber, this.inspectionData, nonconformanceListDto, this.selectedNcType );
+                    this.createNewNCFromIP( this.ncNumber, this.inspectionData, nonconformanceListDto, this.selectedNcType );
                 }
             } else {
                 this.quantitySelectPrompt( this.ncNumber, this.inspectionData, nonconformanceListDto, this.selectedNcType );
@@ -2489,7 +2503,7 @@ class IpInspectResultController extends IpInspectController {
             }
             //mwi 6/7/2016 #31965 - call updateNC to update an existing Nc if we are in update mode
             if ( this.processMode == "update" ) {
-                super.updateNC( this.tempNonconformanceListDto.defects, this.tempNonconformanceListDto.traceableElements, this.tempNonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
+                this.updateNC( this.tempNonconformanceListDto.defects, this.tempNonconformanceListDto.traceableElements, this.tempNonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
             } else {
                 this.createNewNCFromIP( this.ncNumber, this.inspectionData, this.tempNonconformanceListDto, this.selectedNcType );
             }
@@ -2526,7 +2540,9 @@ class IpInspectResultController extends IpInspectController {
             "mode": "virtual"
         };
         gridConfig.height = 250;
+        let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            superContentReady(e, true);
             $log.info( 'onContentReady', e );
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -2549,7 +2565,9 @@ class IpInspectResultController extends IpInspectController {
             "mode": "virtual"
         };
         gridConfig.height = 250;
+        let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            superContentReady(e, true);
             $log.info( 'onContentReady', e );
         };
         gridConfig.onSelectionChanged = ( e ) => {

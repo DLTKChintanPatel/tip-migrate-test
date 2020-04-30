@@ -1,4 +1,4 @@
-// LINT_TAG 9080FA861DF2E091852058DB3CBCAD50D57A9CF61E725C480A840E83FB44E276
+// LINT_TAG 83414CFB764C9ACD8EFE94D069473E4B4C2FB29E19D5D375889BC2869C2F750
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -203,7 +203,7 @@ class IpInspectListController extends IpInspectController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e, true );
-            var dataGrid = getGridInstance( this.gridContainer );
+            var dataGrid = e.component;
 
             let filter = dataGrid.getCombinedFilter();
             $log.info( 'filter', filter );
@@ -257,7 +257,7 @@ class IpInspectListController extends IpInspectController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if ( e.key ) {
-                let dataGrid = getGridInstance( this.gridContainer );
+                let dataGrid = e.component;
                 var keys = dataGrid.getSelectedRowKeys();
                 var keysSelected =  keys.filter(row => (row.ipsn === e.key.ipsn));
                 if (keysSelected.length == 0) {
