@@ -1,4 +1,4 @@
-// LINT_TAG 6941D6B512F1E81878D08343FDD9B4361BFF5F2347EAE3927B5F06CBF8E387C8
+// LINT_TAG C7B5678786C9E5A0989063707EEDA09A9083F6DC8E95214C297A56568F6C6A8A
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -18,25 +18,27 @@ import serialAssignFindForm from '../../../../common/serialAssignFindForm/serial
 import projectFindForm from '../../../../common/projectFindForm/projectFindForm';
 import contractFindForm from '../../../../common/contractFindForm/contractFindForm';
 import customerFindForm from '../../../../common/customerFindForm/customerFindForm';
+import loginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm';
 
 let serialNumAssignmentsQuery = angular.module('serialNumAssignmentsQuery', [
-    'ui.router','dx','ngSanitize','app.common', 
-    'grid', 'partnumberfindform', 'operationfindform','workorderfindform',
-    'locationfindform','modelnumberfindform','serialassignfindform','projectfindform','contractfindform','customerfindform'
+    'ui.router', 'dx', 'ngSanitize', 'app.common',
+    'grid', 'partnumberfindform', 'operationfindform', 'workorderfindform',
+    'locationfindform', 'modelnumberfindform', 'serialassignfindform', 'projectfindform', 'contractfindform', 'customerfindform',
+    loginIdFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.serialnumassignments.serialnumassignmentsquery', {
-                url: '/serialnumassignmentsquery',
-                template: '<serialnumassignmentsquery></serialnumassignmentsquery>',
-                params: {
-                    accessType : null, 
+                "url":      '/serialnumassignmentsquery',
+                "template": '<serialnumassignmentsquery></serialnumassignmentsquery>',
+                "params":   {
+                    "accessType": null,
                 },
             });
     })
-.directive('serialnumassignmentsquery', serialNumAssignmentsQueryComponent)
-.factory('serialNumAssignmentsQueryService', serialNumAssignmentsQueryService.factory);
+    .directive('serialnumassignmentsquery', serialNumAssignmentsQueryComponent)
+    .factory('serialNumAssignmentsQueryService', serialNumAssignmentsQueryService.factory);
 
 export default serialNumAssignmentsQuery;
