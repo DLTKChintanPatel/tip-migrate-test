@@ -749,12 +749,14 @@ class ComponentController {
                     };
                 }
                 if (element.helpName) {
-                    element.labelMouseEnterEvent = (id) => {
+                    /*element.labelMouseEnterEvent = (id) => {
                         this.openHelpInfo(element.helpName, this);
                     };
                     element.labelMouseLeaveEvent = (id) => {
                         this.cleanHelpTimer(this.timer);
-                    };
+                    };*/
+                    element.labelMouseEnterEvent = (id) => {};
+                    element.labelMouseLeaveEvent = (id) => {};
                 } else {
                     element.labelMouseEnterEvent = (id) => {};
                     element.labelMouseLeaveEvent = (id) => {};
