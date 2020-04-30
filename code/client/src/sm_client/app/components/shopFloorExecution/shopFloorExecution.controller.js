@@ -1,4 +1,4 @@
-// LINT_TAG 2275C0F5500ADE2D72F8BCA43A8CC9CA93DDEA5CB69C35EE65BA56731053223E
+// LINT_TAG 2A833ECBD0370DB6485A3E16EC664D6161D95FE3181D8B1578F8BFB329569634
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3758,8 +3758,6 @@ class ShopFloorExecutionController extends ComponentController {
                                                         this.domain.messageDialogBoxService.show(this.getVariMessage("ONE_OR_MAT_ALLOC_HAS_NOT_BEEN_CURED"), this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
                                                             if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                                                                 this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList, completeAll);
-                                                            } else {
-                                                                return;
                                                             }
                                                         });
                                                     } else {
@@ -9994,7 +9992,10 @@ class ShopFloorExecutionController extends ComponentController {
             "serialNumbers":          serialNumberList ? serialNumberList : []
         };
         return this.dataService.materialAllocationCureValidate(params).then(data => {
-            if (data.data.validationSuccess) {
+            if (data.data.message) {
+                let msg = data.data.message;
+                this.domain.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.data.validationSuccess) {
                 this.failedMatAllocs = null;
             } else if (data.data.notCuredMatAllocs && data.data.notCuredMatAllocs.length > 0) {
                 this.failedMatAllocs = data.data.notCuredMatAllocs;
