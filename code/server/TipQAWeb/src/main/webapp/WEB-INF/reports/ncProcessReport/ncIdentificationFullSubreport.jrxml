@@ -3,7 +3,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.1000000000000008"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="0"/>
+	<property name="ireport.y" value="36"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<parameter name="showPartStdCost" class="java.lang.Boolean"/>
@@ -473,7 +473,7 @@
 				<text><![CDATA[End Use Part/Model Number]]></text>
 			</staticText>
 		</band>
-		<band height="353">
+		<band height="329">
 			<staticText>
 				<reportElement x="50" y="145" width="71" height="20" uuid="fee8b477-280c-4fc3-ae7e-470b423709f5"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
