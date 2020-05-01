@@ -1,4 +1,4 @@
-// LINT_TAG 37F0BB60D16C8D1585A1838780A487AB7C819446147D193CBEAC775EDB226B95
+// LINT_TAG 7B300C60D6BED089B99B83F5ECE633364E9D81FDDD184FF2DC46896AC48B0181
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -36,16 +36,6 @@ class IpTypeParamsCriteriaController extends IpTypeParamsController {
             self.vari = self.dataService.returnLanguage();
         } );
 
-        this.messageTypeArray = [ {
-            "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE
-        }, {
-            "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE
-        }, {
-            "id":   'P',
-            "name": this.vari[0].NMP_PREVENT
-        } ];
         this.displayOrderArray = [ "", "1", "2", "3", "4", "5" ];
         // $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
         //     self.changeSelectedRow();
