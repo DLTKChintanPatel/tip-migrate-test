@@ -1,4 +1,4 @@
-// LINT_TAG E1B1AD7B45457B23F675DCC2DBE5919043D367A4B73F31B62DEFE49D6F484701
+// LINT_TAG 967174184CE72D4A2FCE9B26A6F327D10E11401DFE969C942C0A003ACA38976C
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1588,8 +1588,8 @@ class IpInspectIdentController extends IpInspectController {
         this.ipIdentService.saveIPInspectDTO( params ).then( data => {
             $log.info( "saveIpIdent: ", data );
             if ( data.message ) {
-                super.setLookupObj( self.lookUpUIElementById );
-                super.setIpDto( self.domain.inspectDetails );
+                this.setLookupObj( self.lookUpUIElementById );
+                this.setIpDto( self.domain.inspectDetails );
                 self.handleValidationErrors( data.message );
             } else {
                 if ( data ) {
@@ -1600,7 +1600,7 @@ class IpInspectIdentController extends IpInspectController {
                     this.saveCustomElementsData().then(() => {
                         self.domain.setFlagChange( false );
                         this.unlockIP( false );
-                        super.ipDataWasSaved();
+                        this.ipDataWasSaved();
                     });
                 }
                 //TODO
@@ -1716,11 +1716,12 @@ class IpInspectIdentController extends IpInspectController {
 
     canAddOrRemoveTraceability() {
         //nontraceable button should always be avaliable
-        return (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.inspStatus != "W" && ((this.domain.inspectDetails.ipRec.isSerialized == 'T') ? (this.domain.inspectDetails.serialList && this.domain.inspectDetails.serialList.length) : true));
+        return (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && (this.domain.inspectDetails.ipRec.inspStatus != "W") && ((this.domain.inspectDetails.ipRec.isSerialized == 'T') ? (this.domain.inspectDetails.serialList && this.domain.inspectDetails.serialList.length) : true));
     }
 
     canAddOrRemoveSerial() {
-        return (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.inspStatus != "W");
+        let res = this.domain.inspectDetails && this.domain.inspectDetails.ipRec && (this.domain.inspectDetails.ipRec.inspStatus != "W");
+        return (res);
     }
 
     getInspectionIdentSerialConfig () {
