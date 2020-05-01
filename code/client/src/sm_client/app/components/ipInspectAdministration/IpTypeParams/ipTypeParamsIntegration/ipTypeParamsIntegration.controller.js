@@ -1,4 +1,4 @@
-// LINT_TAG E595D7E9E53B40B3DE80A6CFE39CC0A279DB5B8D6DC65D2EF833397F2BBBE088
+// LINT_TAG E0C02A0B9FB5AD1EFAF768576786FC3F096B018BD79EFFE02D4F02ECF20FB7EB
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -14,7 +14,7 @@ class IpTypeParamsIntegrationController extends IpTypeParamsController {
         this.ipTypeParamsIntegrationService = ipTypeParamsIntegrationService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
         var self = this;
 
@@ -32,22 +32,18 @@ class IpTypeParamsIntegrationController extends IpTypeParamsController {
             }
         });
 
-
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
-        
-        this.messageTypeArray = ["M","N","P"];
+
         // $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
         //     self.changeSelectedRow();
         //  });
-
     }
 
     cleanup ( eventType, event ) {
-       return this.cleanupHandlerEvent ( eventType, event ) ;
+        return this.cleanupHandlerEvent ( eventType, event ) ;
     }
-  
 }
 
 export default IpTypeParamsIntegrationController;

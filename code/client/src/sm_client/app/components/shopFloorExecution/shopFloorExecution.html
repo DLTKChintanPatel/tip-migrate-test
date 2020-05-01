@@ -255,8 +255,8 @@
         <button id="completeAllButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.completionDisabled || vm.domain.customElementsUpdated" ng-click="vm.completions(true)" ng-hide="!vm.completionsVisible || vm.domain.sfeViewOnly"> {{ vm.vari[0].COMPLETE_ALL }}</button>
         <button id="completeParialButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.completionDisabled || vm.domain.customElementsUpdated" ng-click="vm.completions(false)" ng-hide="!vm.completionsVisible || vm.domain.sfeViewOnly"> {{ vm.vari[0].COMPLETE_PARTIAL }}</button>
         <button id="shopDataButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
-        <button id="assetUsageButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.domain.currentOperationInfo.operation.launchExternalType !== 'N'" ng-click="vm.assetUsage()"> {{vm.getVariMessage('ASSET_USAGE')}}</button>
-        <button id="traceabilityButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons" ng-click="vm.recordTraceability()"> {{vm.getVariMessage('TRACEABILITY')}}</button>
+        <button id="assetUsageButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.shopDataDisabled || vm.domain.currentOperationInfo.operation.launchExternalType !== 'N'" ng-click="vm.assetUsage()"> {{vm.getVariMessage('ASSET_USAGE')}}</button>
+        <button id="traceabilityButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.shopDataDisabled" ng-click="vm.recordTraceability()"> {{vm.getVariMessage('TRACEABILITY')}}</button>
         <button id="serialNumberButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
         <!-- for witness, remove operationStatus== 'S' if not needed-->
         <button id="witnessButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.isWitnessDisabled || !vm.domain.selectedWorkOrderData || !vm.domain.selectedWorkOrderData.workOrder || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
@@ -421,7 +421,7 @@
             <div class="modal-header">
                 <h5 class="modal-title">{{vm.vari[0].WORK_ORDER_ASSIGNED_TRACEABILITY}}</h5>
                 <div class="pull-right">
-                    <input type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'serialNumbersModal')" ng-model="vm.barCodeInput" autofocus />
+                    <input id="barCodeInputSerialModal" type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'serialNumbersModal')" ng-model="vm.barCodeInput" autofocus />
                 </div> 
             </div>
             <div class="modal-body">
@@ -499,7 +499,7 @@
             <div class="modal-header">
                 <h5 class="modal-title">{{vm.vari[0].SHOP_DATA_COLLECTION}}</h5>
                 <div class="pull-right">
-                    <input type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'shopDataModal')" ng-model="vm.barCodeInput" autofocus />
+                    <input id="barCodeInputShopDataModal" type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'shopDataModal')" ng-model="vm.barCodeInput" autofocus />
                 </div> 
             </div>
             <div class="modal-body">
@@ -1097,7 +1097,7 @@
             <div class="modal-header">
                 <h5 class="modal-title">{{vm.vari[0].OPERATION_WITNESS}}</h5>
                 <div class="pull-right">
-                    <input type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'witnessModal')" ng-model="vm.barCodeInput" autofocus />
+                    <input id="barCodeInputWitnessModal" type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'witnessModal')" ng-model="vm.barCodeInput" autofocus />
                 </div> 
             </div>
             <div class="modal-body">
@@ -2221,7 +2221,7 @@
             <div class="modal-header">
                 <h5 class="modal-title">{{vm.vari[0].TOOL_USAGE_ENTRY}}</h5>
                 <div class="pull-right">
-                    <input type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'assetUsageModal')" ng-model="vm.barCodeInput" autofocus />
+                    <input id="barCodeInputAssetUsageModal" type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'assetUsageModal')" ng-model="vm.barCodeInput" autofocus />
                 </div> 
             </div>
             <div class="modal-body">
@@ -2270,7 +2270,7 @@
             <div class="modal-header">
                 <h5 class="modal-title">{{vm.vari[0].RECORD_TRACEABILITY}}</h5>
                 <div class="pull-right">
-                    <input type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'recordTraceabilityModal')" ng-model="vm.barCodeInput" autofocus />
+                    <input id="barCodeInputTraceabilityModal" type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'recordTraceabilityModal')" ng-model="vm.barCodeInput" autofocus />
                 </div> 
             </div>
             <div class="modal-body">

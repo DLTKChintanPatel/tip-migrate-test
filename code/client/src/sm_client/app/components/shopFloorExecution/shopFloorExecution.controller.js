@@ -1,4 +1,4 @@
-// LINT_TAG 1835BAEC596484933405DAFDFAEE8B361AF679596DA64B19C334B4DA9D4E23A1
+// LINT_TAG AFDDE785BB96061CA8A3AB55AE3A19AABD838895768DFB78B92765A6BC89CC4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1377,7 +1377,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
         dataGrid.selectRows(this.domain.currentOperationInfo.woOperationStepRecord.stepSn, false);
-        this.setFocusToBarcodeInput();
+        this.setFocusToBarcodeInput("barCodeInput");
     }
 
     enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow, parentScope) {
@@ -1764,6 +1764,7 @@ class ShopFloorExecutionController extends ComponentController {
                     angular.element("#warningModalParent").modal("show");
                 } else {
                     angular.element("#serialNumbersModal").modal("show");
+                    this.setFocusToBarcodeInput("barCodeInputSerialModal");
                     if (data.data.assignedSerialNumberList) {
                         this.serialNumbersGridData = data.data.assignedSerialNumberList;
                     }
@@ -1772,6 +1773,7 @@ class ShopFloorExecutionController extends ComponentController {
             });
         } else {
             angular.element("#serialNumbersModal").modal("show");
+            this.setFocusToBarcodeInput("barCodeInputSerialModal");
             this.serialNumbersGridData = [];
             this.serialNumbersGridConfig = this.getSerialNumbersGridConfigs();
         }
@@ -2115,6 +2117,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     shopData() {
         angular.element("#shopDataModal").modal("show");
+        this.setFocusToBarcodeInput("barCodeInputShopDataModal");
         this.loadPartNumberRecord();
         this.customCalcNeedToBeSaved = false;
         this.currentSelectedBatchIndex = 0;
@@ -2565,6 +2568,7 @@ class ShopFloorExecutionController extends ComponentController {
                 } else {
                     if (openShopDataModal) {
                         angular.element("#assetUsageModal").modal("show");
+                        this.setFocusToBarcodeInput("barCodeInputAssetUsageModal");
                     }
                     if (data.data.sfeToolUsage) {
                         this.shopToolsGridData = data.data.sfeToolUsage;
@@ -4036,6 +4040,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.witnessComments = "";
         this.witnessAuthenticated = false;
         angular.element("#witnessModal").modal("show");
+        this.setFocusToBarcodeInput("barCodeInputWitnessModal");
     }
 
     disableWitness() {
@@ -4115,7 +4120,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.witnessAuthenticated = false;
         this.witnessLoginId = "";
         this.witnessPassword = "";
-        this.setFocusToBarcodeInput();
+        this.setFocusToBarcodeInput("barCodeInput");
     }
 
     clockOffWitness() {
@@ -4263,7 +4268,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.witnessSerialSet = false;
         });
         angular.element('#witnessModal').modal("hide");
-        this.setFocusToBarcodeInput();
+        this.setFocusToBarcodeInput("barCodeInput");
     }
 
     validateWitnessSkillLevel() {
@@ -5146,7 +5151,7 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element('#sfeWarningMess').modal('show');
         } else {
             angular.element("#shopDataModal").modal("hide");
-            this.setFocusToBarcodeInput();
+            this.setFocusToBarcodeInput("barCodeInput");
         }
     }
 
@@ -6773,7 +6778,7 @@ class ShopFloorExecutionController extends ComponentController {
                 [ "traceByWorkOrder", true ]
             ];
             comboFilter.push(tiOnlyFilter);
-        } 
+        }
 
         let dataGrid = getGridInstance(self.tcLowerLevelGridContainer);
         if (dataGrid && comboFilter.length > 0) {
@@ -10117,6 +10122,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.shopToolsGridConfig = this.getShopToolsGridConfig();
             this.sfeRequiredToolListingGridConfiguration = this.getSfeRequiredToolListingGridConfig(this);
             angular.element("#assetUsageModal").modal("show");
+            this.setFocusToBarcodeInput("barCodeInputAssetUsageModal");
         }
     }
 
@@ -10191,6 +10197,7 @@ class ShopFloorExecutionController extends ComponentController {
             dataGrid.endUpdate();
         }
         angular.element("#recordTraceabilityModal").modal("show");
+        this.setFocusToBarcodeInput("barCodeInputTraceabilityModal");
     }
 
     okRecordTraceability() {
@@ -10199,7 +10206,7 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element('#sfeWarningMess').modal('show');
         } else {
             angular.element("#recordTraceabilityModal").modal("hide");
-            this.setFocusToBarcodeInput();
+            this.setFocusToBarcodeInput("barCodeInput");
         }
     }
 
@@ -10312,20 +10319,20 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    setFocusToBarcodeInput() {
+    setFocusToBarcodeInput(id) {
         setTimeout(() => {
-            angular.element('#barCodeInput').focus();
+            angular.element('#' + id).focus();
         }, 50);
     }
 
     assetUsageModalClickOk() {
         angular.element("#assetUsageModal").modal("hide");
-        this.setFocusToBarcodeInput();
+        this.setFocusToBarcodeInput("barCodeInput");
     }
 
     serialNumbersModalClickOk() {
         angular.element("#serialNumbersModal").modal("hide");
-        this.setFocusToBarcodeInput();
+        this.setFocusToBarcodeInput("barCodeInput");
     }
 
     materialAllocationCureValidation(workOrderOperationStep, serialNumberList) {
