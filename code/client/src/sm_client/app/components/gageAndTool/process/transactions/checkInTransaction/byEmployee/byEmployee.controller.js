@@ -1,4 +1,4 @@
-// LINT_TAG 37BE9F9207B4C81066115BD8D95F7065718188EA35E276A6161FE4514224448D
+// LINT_TAG 68F90811644AD879A87B2E23AD4CB9844C76D5B675911234EFCD71F37D692282
 'use strict';
 import CheckInTransactionController from '../checkInTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -24,7 +24,10 @@ class ByEmployeeController extends CheckInTransactionController {
         this.childList = {};
         this.visited = {};
         this.domain.header = {};
-        this.domain.requestingEmployee = {};
+        this.domain.header = {
+            ...this.domain.currentUserData
+        };
+        this.domain.requestingEmployee = { ...this.domain.currentUserData };
         this.currentSelectedRecord = {};
         this.currentCustomerFindFormField = '';
         this.domain.screenName = "ByEmployee";

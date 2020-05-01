@@ -1,4 +1,4 @@
-// LINT_TAG E8A3B649662C99FCDF4EA5F4487D70371E8032AE1C5EDBEE3B1FF027F0355BA3
+// LINT_TAG 39097FF9DC0FB6FC8B6B511ABE5967B0F4493B5A40816926215B4DCA9E77DAD6
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -729,7 +729,7 @@ class CheckInTransactionController extends ComponentController {
     resetScreenData() {
         this.commentsInMemoText = "";
         this.commentsOutMemoText = "";
-        this.domain.header = {};
+        // this.domain.header = {};
     }
 
     validateCheckInServerSide(failsList) {
