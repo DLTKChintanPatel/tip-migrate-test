@@ -1772,7 +1772,6 @@ VALUE_ELEMENT=Value
 DATE_NC_CCA=Date Cause / CA
 GT_=GT
 CREATE_PREDISPOSITION_SUPERVISOR_REVIEW=Create / Predisposition  (Supervisor Review)
-DUPLICATE_RELATION_WARN=One or more duplicate records have not been added.
 DATE_TO=To\:
 EXPORT_DATA=Export Data
 IF_NO_DATA_EXISTS=If No Data Exists

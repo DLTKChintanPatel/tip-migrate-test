@@ -5267,7 +5267,6 @@ SHOW_CAUSE_CA=Mostrar Causa / CA
 SHOW_QUALITY_PERFORMANCE_CHART=Cuadro de rendimiento Calidad
 PDF_FILE=Archivo PDF
 PCT_EARLY=temprano por ciento
-DUPLICATE_RELATION_WARN=No se han añadido uno o más registros duplicados.
 ALLOW_EDITING_COMMENTS_WITHOUT_REVERSE=Permitir la edición comentarios sin reversa
 FIND_ASSET_STATUS=Encuentra estado de los activos
 ACTIVE_CALIBRATION=calibración activa
