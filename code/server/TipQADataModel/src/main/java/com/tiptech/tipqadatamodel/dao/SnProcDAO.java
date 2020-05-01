@@ -1,4 +1,4 @@
-// LINT_TAG BCA2E03017AD1308279AED5BE58D0C0A818A7154ABB5754A81E8E341F00D7DDA
+// LINT_TAG E7D6E765A87FBD2EE0F928EC830D7AAAF02E07936152F35C7CF9EC53533B8B3D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1276,16 +1276,16 @@ public class SnProcDAO extends BaseDAO {
                                                                            String workCenter, Date dateOfOperationFrom, Date dateofOperationTo, String itemTypeE, String itemTypeM, String itemTypeP, String priority, String woStatus, String project, String routeTempUsed, Long routeTempRev,
                                                                            String planner, Date dateReleasedFrom, Date dateReleasedTo, Date schedCompDatefrom, Date schedCompDateTo, String businessUnit, List<String> businessUnitList, String checkProjectAccess, String loginId) throws Exception {
         Session session = sessionFactory.getCurrentSession();
-//        List<String> itemTypeList = new ArrayList<>();
-//        if(!isNullorEmpty(itemTypeE) && "T".equals(itemTypeE)){
-//            itemTypeList.add("E");
-//        }
-//        if(!isNullorEmpty(itemTypeM) && "T".equals(itemTypeM)){
-//            itemTypeList.add("M");
-//        }
-//        if(!isNullorEmpty(itemTypeP) && "T".equals(itemTypeP)){
-//            itemTypeList.add("P");
-//        }
+        List<String> itemTypeList = new ArrayList<>();
+        if(!isNullorEmpty(itemTypeE) && "T".equals(itemTypeE)){
+            itemTypeList.add("E");
+        }
+        if(!isNullorEmpty(itemTypeM) && "T".equals(itemTypeM)){
+            itemTypeList.add("M");
+        }
+        if(!isNullorEmpty(itemTypeP) && "T".equals(itemTypeP)){
+            itemTypeList.add("P");
+        }
         StringBuilder sql = new StringBuilder( 2048 );
         sql.append( "SELECT SN_TRANS_CURR.*,\n" +
                     "       G_ITEM_MASTER.ITEM_TYPE,\n" +
@@ -1501,9 +1501,9 @@ public class SnProcDAO extends BaseDAO {
         if(!isNull(schedCompDateTo)){
             sql.append(" AND (G_WORK_ORDERS.SCH_COMPLETE_DATE <= :schedCompDateTo) \n");
         }
-//        if(!isNull(itemTypeList) && !itemTypeList.isEmpty()){
-//            sql.append(" AND (G_ITEM_MASTER.ITEM_TYPE IN (:itemTypeList)) \n");
-//        }
+        if(!isNull(itemTypeList) && !itemTypeList.isEmpty()){
+            sql.append(" AND (G_ITEM_MASTER.ITEM_TYPE IN (:itemTypeList)) \n");
+        }
         
         if("T".equals(checkProjectAccess)){
             sql.append(projectAccess.createProjectSQL("G_WORK_ORDERS.PROJECT", loginId, businessUnit, true));

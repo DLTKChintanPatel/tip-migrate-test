@@ -1,4 +1,4 @@
-// LINT_TAG C36EE63075EEDB38A4AD23780484B77C42B0931B2CB93A5B013A407E5737C17D
+// LINT_TAG C6407C9870B57289EB022357B7E3B957057810584B2452C65AC6C24B3E4BB619
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -163,7 +163,7 @@ public class StgReceiverDAO {
         receiver.setAttachmentOnlyUpdate(receiver.validate("ATTACHMENT_ONLY_UPDATE", receiver.getAttachmentOnlyUpdate(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         receiver.setReceiptNum(receiver.validate("RECEIPT_NUM", receiver.getReceiptNum(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
         receiver.setInspOrigin(receiver.validate("INSP_ORIGIN", receiver.getInspOrigin(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
-        receiver.setTransactionType(receiver.validate("TRANSACTION_TYPE", receiver.getTransactionType(), 12, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setTransactionType(receiver.validate("TRANSACTION_TYPE", receiver.getTransactionType(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
         receiver.setParentTransactionId(receiver.validate("PARENT_TRANSACTION_ID", receiver.getParentTransactionId(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
         receiver.setLotNumber(receiver.validate("LOT_NUMBER", receiver.getLotNumber(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
         receiver.setTransType(receiver.validate("TRANS_TYPE", receiver.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));

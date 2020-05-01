@@ -1,4 +1,4 @@
-// LINT_TAG 194EB3C643206E8CA5DD416DF05AC08BBC409E403DDB65543CEEFB184F49DFE2
+// LINT_TAG 249BF6BAB21A7B34A51D5DF67FAC527F0C35B89FC02A1BA28CA20B886B15EF9C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2107,7 +2107,7 @@ public class ItemDAO extends BaseDAO {
         }
         
         if(!isNull(request.getShelfLife())){
-            sql.append(" AND (COUNTRY_CODE = :countryCode) ");
+            sql.append(" AND (SHELF_LIFE = :shelfLife) ");
         }
         
         if(!isNullorEmpty(request.getPatternNumber())){

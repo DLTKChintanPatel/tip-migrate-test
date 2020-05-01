@@ -1,4 +1,4 @@
-// LINT_TAG DA0223B11C412E35CC5E97E19F61BE749E21B69E33334829E1CAE770DE22172E
+// LINT_TAG 7E3477C4E0C6E7C8B2C92866E243C0CD5B0F8929CE1E8489433B27699D2403A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1248,6 +1248,8 @@ public class NonconformanceReportService {
             letter.setDateRev(ncLineD.getNdate()); //Not sure
             letter.setDispositionCode(ncLineD.getDisposition());
             letter.setCauseCode(ncLineD.getCauseCode());
+            letter.setDispositionDesc(getDispositionCodeDesc(ncLineD.getDisposition(), buList));
+            letter.setCauseCodeDesc(getCauseCodeDesc(ncLineD.getCauseCode(), buList));
             letter.setRevisedBy(ncLineD.getLoginid()+"  "+getLoginIdFullName(ncLineD.getLoginid()));
             letter.setRouteCode(ncLineD.getRouteCode());
             letter.setDetailTaskPlan(ncLineD.getDetailTaskPlanReq());

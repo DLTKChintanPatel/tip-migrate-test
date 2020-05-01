@@ -1,3 +1,4 @@
+// LINT_TAG CC18E8A261D539604AC9B3AC6D7C9A66B46BAB0CB822014C024F666D88A485C6
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.dto;
 
@@ -9,6 +10,7 @@ public class GetGridLayoutRequestDTO extends BaseDTO{
     private String screenName;
     private String configName;
     private String businessUnit;
+    private String whereFrom;
 
     public String getLoginId() {
         return loginId;
@@ -48,6 +50,14 @@ public class GetGridLayoutRequestDTO extends BaseDTO{
 
     public void setConfigName(String configName) {
         this.configName = configName;
+    }
+
+    public String getWhereFrom() {
+        return whereFrom;
+    }
+
+    public void setWhereFrom(String whereFrom) {
+        this.whereFrom = whereFrom;
     }
     
     @Override

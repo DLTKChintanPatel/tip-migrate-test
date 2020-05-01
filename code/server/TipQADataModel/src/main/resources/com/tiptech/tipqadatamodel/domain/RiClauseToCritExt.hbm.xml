@@ -4,23 +4,21 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.RiClauseToCritExt" optimistic-lock="version" table="RI_CLAUSE_TO_CRIT_EXT">
         <comment>EXTENSION TABLE FOR NEW WEB Clause to Crit</comment>
-        <composite-id>
-          <key-property name="revisedBy" type="string">
-            <column length="8" name="REVISED_BY" not-null="true">
-              <comment>Revised By</comment>
-            </column>
-          </key-property>
-          <key-property name="businessUnit" type="string">
+        <id name="riClauseToCritPk" type="long">
+        <column name="RI_CLAUSE_TO_CRIT_PK" precision="10" scale="0" not-null="true">
+          <comment>Parent tables pk value</comment>
+        </column>
+        </id>
+        <property name="businessUnit" type="string">
             <column length="3" name="BUSINESS_UNIT" not-null="true">
-              <comment>Business Unit</comment>
+                <comment>Business Unit</comment>
             </column>
-          </key-property>
-          <key-property name="riClauseToCritPk" type="long">
-            <column name="RI_CLAUSE_TO_CRIT_PK" precision="10" scale="0" not-null="true">
-              <comment>Parent tables pk value</comment>
+        </property>
+        <property name="revisedBy" type="string">
+            <column length="8" name="REVISED_BY" not-null="true">
+                <comment>Revised By</comment>
             </column>
-          </key-property>
-        </composite-id>
+        </property>
         <property name="dateRevised" type="timestamp">
           <column length="7" name="DATE_REVISED" not-null="true">
             <comment>Date Revised</comment>

@@ -1,4 +1,4 @@
-// LINT_TAG 926A1F1075BD313E15AA17AF39998F436B3271703FEBE6FE26BE0BCAF2759BD9
+// LINT_TAG 9A80CEB373579BCA2619C467A6EDE2FAA910520E5845BAB13E12E499BEB9024E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1500,6 +1500,7 @@ public class ManufacturingPlanService {
                     .stream().map(SFEWorkOrderDTO::getWorkOrder).collect(Collectors.toList());
             if(workOrders != null && workOrders.size() > 0) {
                 updateWorkOrderWithRouting(request.getManufacturingPlan(), workOrders, request.getBusinessUnit());
+                response.setWorkOrderList(workOrders);
             }
         }
         

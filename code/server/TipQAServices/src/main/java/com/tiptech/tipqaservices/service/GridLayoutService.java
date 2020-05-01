@@ -1,4 +1,4 @@
-// LINT_TAG 74E6784E1C8F7906416335E3A1D793441007A4AE4D25696D0C521B3C479466CA
+// LINT_TAG 14E3804B5355E68A07A53D7E68C37251504206CE3FC929AC5F340A8B48A43884
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -62,9 +62,10 @@ public class GridLayoutService {
         List<GridConfigDTO> gridConfigList = new ArrayList<>();
         String loginId = getGridLayoutRequestDTO.getLoginId();
         String screenName = getGridLayoutRequestDTO.getScreenName();
+        String whereFrom = getGridLayoutRequestDTO.getWhereFrom();
         
         //Get private grid configs
-        List<GUserSettings> gUserSettings = gridLayoutDAO.getPrivateGridConfigs(loginId, screenName);
+        List<GUserSettings> gUserSettings = gridLayoutDAO.getPrivateGridConfigs(loginId, screenName, whereFrom);
         for(GUserSettings configs: gUserSettings){
             GridConfigDTO config = new GridConfigDTO(configs);
             gridConfigList.add(config);
