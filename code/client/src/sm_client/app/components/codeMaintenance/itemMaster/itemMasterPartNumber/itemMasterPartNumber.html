@@ -11,9 +11,15 @@
                     <div style="clear: both;"></div>
                 </div>
             </div>
-            <div class="col-md-4" ng-if="vm.isFromUIConfig || (vm.durationView && vm.durationView.length > 0)">
-                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsDurationView" ng-model="vm.durationView" ng-if="vm.isFromUIConfig || (vm.durationView && vm.durationView.length > 0)">
+            <div class="col-md-4">
+                <div class="tipitem margin-betn-divs" ng-if="vm.isFromUIConfig || (vm.durationView && vm.durationView.length > 0)" ui-sortable="vm.sortableOptionsDurationView" ng-model="vm.durationView" ng-if="vm.isFromUIConfig || (vm.durationView && vm.durationView.length > 0)">
                     <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.durationView">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+                <div class="tipitem margin-betn-divs" ng-if="vm.isFromUIConfig || (vm.temperatureControlView && vm.temperatureControlView.length > 0)" ui-sortable="vm.sortableOptionsTemperatureControlView" ng-model="vm.temperatureControlView" ng-if="vm.isFromUIConfig || (vm.temperatureControlView && vm.temperatureControlView.length > 0)">
+                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.temperatureControlView">
                         <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                     </div>
                     <div style="clear: both;"></div>
