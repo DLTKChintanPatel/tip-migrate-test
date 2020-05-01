@@ -1,4 +1,4 @@
-// LINT_TAG 9AABFE9E164F4473DB500FE66FADF2BAEEFF1DECADB390A25BC502E7C5208B9B
+// LINT_TAG 349B8B590674837DDDAA37BCB2C55B3768F1EF7160AB763FF20594CC5995800D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -224,7 +224,8 @@ class IpInspectController extends ComponentController {
     }
 
     getMyGridConfig ( columns ) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        let temp = new GridController().getGridDefaultConfig();  //Load default config from Grid Component
+        let gridConfig = angular.copy(temp);
         gridConfig.columns = columns;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
