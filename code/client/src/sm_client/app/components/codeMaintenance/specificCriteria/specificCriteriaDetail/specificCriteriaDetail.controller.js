@@ -1,4 +1,4 @@
-// LINT_TAG 8BF09453FFF9CDCE133445D5662F713BA0E11EF98A05900F480629BEFC5B13F8
+// LINT_TAG A418FA90CBE01097A561EA74974A92C90D02F6267CB8CA3465CA43ED44515AD1
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -152,6 +152,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         if (this.$state.current.name.includes("workinstruction")) {
             $("#workInstructionIpSpecificCriteria").addClass("active");
         }
+
+        this.domain.disableCopyHeader = false;
 
         console.log(`this.specificcriteriadomain.accessType: ${this.specificcriteriadomain.accessType}`);
         this.timeout = $timeout;

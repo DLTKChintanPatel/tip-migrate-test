@@ -1,4 +1,4 @@
-// LINT_TAG BFF117C27FF695646305DC5CCCFBBD4289662C3236C9AD34A25EFA7845F426C4
+// LINT_TAG 257156CAE0035E1D57A02CB4635BBEE52CB3AB45DC0273C302FDB99D8E7283D7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -64,6 +64,8 @@ class SpecificCriteriaController extends ComponentController {
         this.prevSpecCritGridConfig = this.getPrevSpecCritWizListGridConfig();
         this.prevSpecCritGenericName = this.enums.PREV_SPEC_CRIT_WIZ_LIST_GENERIC_NAME;
         this.isCritCreated = false;
+
+        this.domain.disableCopyHeader = true;
 
         this.showError = false;
 
