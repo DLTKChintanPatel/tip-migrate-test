@@ -1,4 +1,4 @@
-// LINT_TAG 34C7C195E0957562B94A6BCB00F96CD2FDC3F6729505AFC700FBC117E2541B9D
+// LINT_TAG 64C4FA33820A334F79A4E5FC98303A4B6D65C2FA12B4752C194BAC68279D7C67
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -905,6 +905,9 @@ public class InspectionService {
         }
         if ( isNullorEmpty(reqRec.getPartNumber())) {
             reqRec.setPartNumber( ipSetup.getDfltKeyValue() );
+        }
+        if ( isNullorEmpty(reqRec.getProcessCode())) {
+            reqRec.setProcessCode( ipSetup.getDfltKeyValue() );
         }
         if ( isNullorEmpty(reqRec.getReinspect()) ) {
             reqRec.setReinspect( "F" );
