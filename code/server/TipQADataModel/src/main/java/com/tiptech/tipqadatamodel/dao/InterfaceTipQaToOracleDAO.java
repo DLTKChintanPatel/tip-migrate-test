@@ -1148,7 +1148,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         } 
         return nextSequence;
     }
-
+    
 
     public Long getNextSequenceFromMTLItemLocation(AgentInfoDTO agentInfo, Session session, Long logId, List<AgentLogDTO> logs) throws Exception {
         Long nextSequence = null;
@@ -1544,7 +1544,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Warehouse " + record.getWarehouse() + " is not configured for Delivery Transactions. Please configure Warehouse " + record.getWarehouse(), logs);
             }
-            else{
+            else{   
             Object[] receiverData = getReceiverRecordFromView(session, record.getInspOrigin(), record.getHostOrderNumber());
             Long groupId = getNextGroupIDForRcvInterface(agentInfo, session, logId, logs);
             Object[] locatorFields = getLocatorFields(session, record, orgId, iter, status, now, logId, logs, agentInfo);
@@ -2269,8 +2269,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             BigDecimal poLocationId = null;
             if (tipQaReceiverValues.size() > 0) {
                 poHeaderId = tipQaReceiverValues.get(0);
-                poLineId = tipQaReceiverValues.get(1);
-                poLocationId = tipQaReceiverValues.get(2);
+                poLineId = tipQaReceiverValues.size() > 1 ? tipQaReceiverValues.get(1) : null;
+                poLocationId = tipQaReceiverValues.size() > 2 ? tipQaReceiverValues.get(2) : null;
             }
             Boolean enableOkay = true;
             try {
@@ -3334,7 +3334,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 }
                 return swapStatus;
             });
-
+            
             for (GHostTrans gHostTransItemForCorrection : gHostTrans) {
                 if (!anyQtyHasNegativeValue(agentInfo, gHostTransItemForCorrection, logId, logs) && "R".equals(gHostTransItemForCorrection.getTranstat())) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
