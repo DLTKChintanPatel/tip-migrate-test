@@ -1,4 +1,4 @@
-// LINT_TAG BC1DB842E4A0EF44C230C6F0DC2CE5EB2DC7644CBB90AC9042272E1EC53E7E12
+// LINT_TAG D61BCC22F6DE165410F7769031210B4289F41CF896141C1B0CF718BB4BA5F91F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1585,8 +1585,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             BigDecimal poLocationId = null;
             if (tipQaReceiverValues.size() > 0) {
                 poHeaderId = tipQaReceiverValues.get(0);
-                poLineId = tipQaReceiverValues.get(1);
-                poLocationId = tipQaReceiverValues.get(2);
+                poLineId = tipQaReceiverValues.size() > 1 ? tipQaReceiverValues.get(1) : null;
+                poLocationId = tipQaReceiverValues.size() > 2 ? tipQaReceiverValues.get(2) : null;
             }
             Boolean enableOkay = true;
             try {
