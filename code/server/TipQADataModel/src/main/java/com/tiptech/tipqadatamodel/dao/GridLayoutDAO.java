@@ -1,4 +1,4 @@
-// LINT_TAG 13A60AF87952F2AE23E7A2B7AD6D0EA23665FA0A3E25A9E8C9FCF5F2022CA7E6
+// LINT_TAG C46950DF08AEF071E985CEDD7E3DDC8DF5920069F8A69BF201F2668B8826F86F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -116,7 +116,7 @@ public class GridLayoutDAO extends BaseDAO{
         }
     }
     
-    public List<GUserSettings> getPrivateGridConfigs(String loginId, String screenName){
+    public List<GUserSettings> getPrivateGridConfigs(String loginId, String screenName, String whereFrom){
         Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(GUserSettings.class);
@@ -125,7 +125,11 @@ public class GridLayoutDAO extends BaseDAO{
         }
         cr.add(Restrictions.eq("module", MODULE));
         cr.add(Restrictions.eq("version", VERSION));
-        cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
+        if("findFormSaveQuery".equals(whereFrom)) {
+            cr.add(Restrictions.eq("specificName", "FIND_FORM_SAVED_QUERY"));
+        } else {
+            cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
+        }
         cr.add(Restrictions.eq("settingType", SETTING_TYPE));
         cr.add(Restrictions.eq("genericName", screenName));
         cr.add(Restrictions.isNotNull("SData"));
