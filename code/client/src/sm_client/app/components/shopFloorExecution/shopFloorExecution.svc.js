@@ -1,4 +1,4 @@
-// LINT_TAG F25FBC94BABF6419F2D456423B4CC9B327A5A9FBC088D914A34311BBEBF5529
+// LINT_TAG 430E7B650D2532AC040055512BD8C581F198590E9A33583B1A23DC3D7CA82217
 'use strict';
 import $log from 'hlog';
 
@@ -393,7 +393,7 @@ class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'issuedQuantity',
                 "dataType":     'number',
-                "allowEditing": false,
+                "allowEditing": userCanEdit && !areInventoryItemAndLotCodeLocked,
                 "caption":      lang.ISSUED_QUANTITY
             },
             {
@@ -559,6 +559,130 @@ class ShopFloorExecutionService {
                     if (options.data.traceByInventoryItemNumber === 'T') {
                         container.css('background-color', '#3693F8');
                     }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'cureStepOrder',
+                "allowEditing": false,
+                "visible":      true,
+                "caption":      lang.CURE_STEP_ORDER,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'cureSubStepOrder',
+                "allowEditing": false,
+                "visible":      true,
+                "caption":      lang.CURE_SUB_STEP_ORDER,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByDateCode',
+                "allowEditing":       false,
+                "caption":            lang.TRACE_BY_DATE_CODE,
+                "dataType":           'boolean',
+                "cssClass":           'readonly',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByDateCode == 'T' || data.traceByDateCode == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByHeatCode',
+                "allowEditing":       false,
+                "caption":            lang.TRACE_BY_HEAT_CODE,
+                "dataType":           'boolean',
+                "cssClass":           'readonly',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByHeatCode == 'T' || data.traceByHeatCode == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByLotCode',
+                "dataType":           'boolean',
+                "allowEditing":       false,
+                "caption":            lang.TRACE_BY_LOT_CODE,
+                "cssClass":           'readonly',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByLotCode == 'T' || data.traceByLotCode == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByReceiverNumber',
+                "allowEditing":       false,
+                "caption":            lang.TRACE_BY_RECEIVER_NUMBER,
+                "dataType":           'boolean',
+                "cssClass":           'readonly',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByReceiverNumber == 'T' || data.traceByReceiverNumber == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceBySerialNumber',
+                "allowEditing":       false,
+                "caption":            lang.TRACE_BY_SERIAL_NUMBER,
+                "dataType":           'boolean',
+                "cssClass":           'readonly',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceBySerialNumber == 'T' || data.traceBySerialNumber == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByShelfLife',
+                "allowEditing":       false,
+                "caption":            lang.TRACE_BY_SHELF_LIFE,
+                "dataType":           'boolean',
+                "cssClass":           'readonly',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByShelfLife == 'T' || data.traceByShelfLife == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByTraceCode',
+                "allowEditing":       false,
+                "caption":            lang.TRACE_BY_TRACE_CODE,
+                "dataType":           'boolean',
+                "cssClass":           'readonly',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByTraceCode == 'T' || data.traceByTraceCode == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByUid',
+                "allowEditing":       false,
+                "caption":            lang.TRACE_BY_UID,
+                "dataType":           'boolean',
+                "cssClass":           'readonly',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByUid == 'T' || data.traceByUid == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByWorkOrder',
+                "allowEditing":       false,
+                "caption":            lang.TRACE_BY_WORK_ORDER,
+                "dataType":           'boolean',
+                "cssClass":           'readonly',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByWorkOrder == 'T' || data.traceByWorkOrder == true ) ? true : false;
+                    return cellvalue;
                 }
             }
         ];

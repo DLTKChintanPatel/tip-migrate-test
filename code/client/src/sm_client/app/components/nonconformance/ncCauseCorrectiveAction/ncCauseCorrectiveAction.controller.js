@@ -1,4 +1,4 @@
-// LINT_TAG 7B20E5435E6E4D05E31C6E19ADD7DB65F1565C7E41074914B271D6A8215039F3
+// LINT_TAG C4BB74F43E66532813335087E9AA3F0B0F4106197639F9C71D259B1DD2D04644
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -394,10 +394,12 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.ncLineItem.causeCodeList = [];
         if ( this.ncDomainData.ncCauseCodes ) {
             this.ncLineItem.causeCodeList = this.ncDomainData.ncCauseCodes.filter(row => row.ncTraceCauseScr === "T") ;
+            this.ncLineItem.causeCodeList.sort((a, b) => (a.causeCode > b.causeCode) ? 1 : -1);
         }
         this.ncLineItem.correctCodeList = [];
         if ( this.ncDomainData.ncCaCodes ) {
             this.ncLineItem.correctCodeList =  this.ncDomainData.ncCaCodes;
+            this.ncLineItem.correctCodeList.sort((a, b) => (a.correctCode > b.correctCode) ? 1 : -1);
         }
 
         this.ncLineItem.subtierSupplierList = [];
@@ -406,6 +408,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             for ( let i = 0; i < this.ncDomainData.subtierSuppliers.length; i++ ) {
                 this.ncLineItem.subtierSupplierList.push( this.ncDomainData.subtierSuppliers[i] );
             }
+            this.ncLineItem.subtierSupplierList.sort();
         }
     }
 

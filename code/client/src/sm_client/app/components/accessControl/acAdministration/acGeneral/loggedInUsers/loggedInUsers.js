@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 import loggedInUsersComponent from './loggedInUsers.component';
@@ -14,13 +14,15 @@ import loggedInUsersDomain from './loggedInUsers.domain';
 import loggedInUsersService from './loggedInUsers.svc';
 
 import loggedInUsersList from './loggedInUsersList/loggedInUsersList';
+import loggedInUsersChart from './loggedInUsersChart/loggedInUsersChart';
 
 let loggedInUsersModule = angular.module( 'loggedInUsers', [
     'dx', 'ngSanitize', 'app.common',
     'ui.router',
     'ui.bootstrap', 'dx',
     messageDialogBox.name,
-    loggedInUsersList.name
+    loggedInUsersList.name,
+    loggedInUsersChart.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

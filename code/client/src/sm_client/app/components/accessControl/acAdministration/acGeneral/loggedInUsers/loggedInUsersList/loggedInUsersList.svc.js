@@ -33,14 +33,14 @@ class loggedInUsersListListService {
                 "alignment": "center",
                 "dataField": 'connectTime',
                 "dataType":  "date",
-                "format":    "dd/MM/yyyy HH:mm:ss",
+                "format":    "MM/dd/yyyy HH:mm:ss",
                 "caption":   lang.CONNECT_TIME
             },
             {
                 "alignment": "center",
                 "dataField": "lastActive",
                 "dataType":  "date",
-                "format":    "dd/MM/yyyy HH:mm:ss",
+                "format":    "MM/dd/yyyy HH:mm:ss",
                 "caption":   lang.LAST_ACTIVE
             }
         ];

@@ -1,9 +1,9 @@
-// LINT_TAG C9535B562DC3163471E37DB7A83A4658754E7F7BE37AB310D646CECE826FFF88
+// LINT_TAG B245A91C313BE6891C58349A25ED3AB021B646F7D0FAE408DB7A12EC1342EF3E
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
 import { openComplaintFindForm } from '../../common/complaintFindForm/complaintFindForm.controller';
@@ -1405,6 +1405,7 @@ class CaIdentificationController extends CorrectiveActionController {
                     }
                 }
             }
+            this.caRecord.supplierList.sort();
 
             this.updateFactoryList();
             this.updateSiteCode();
@@ -1455,6 +1456,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caData.gfracasIdentifierList.forEach(function (code) {
                 self.caRecord.fracasIdentifierList.push(code.fracasIdentifier);
             });
+            self.caRecord.fracasIdentifierList.sort();
         } else {
             let params = {
                 "rStatus":      "A",
@@ -1481,6 +1483,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caData.gpartCriticalityList.forEach(function (code) {
                 self.caRecord.partCriticalityList.push(code.partCriticalityCode);
             });
+            self.caRecord.partCriticalityList.sort();
         }
     }
 
@@ -1539,10 +1542,12 @@ class CaIdentificationController extends CorrectiveActionController {
                 } else {
                     this.caRecord.locationCodeList = data.locationCodesStringList;
                     this.domain.locationCodeList = data.locationCodesStringList;
+                    this.caRecord.locationCodeList.sort();
                 }
             });
         } else {
             this.caRecord.locationCodeList = this.domain.locationCodeList;
+            this.caRecord.locationCodeList.sort();
         }
     }
 
@@ -2930,7 +2935,7 @@ class CaIdentificationController extends CorrectiveActionController {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
 
-            let query = dx.data.query(this.caLinkedDocumentGridData);
+            let query = DevExpress.data.query(this.caLinkedDocumentGridData);
             if (filterExpr) {
                 query = query.filter(filterExpr);
             }

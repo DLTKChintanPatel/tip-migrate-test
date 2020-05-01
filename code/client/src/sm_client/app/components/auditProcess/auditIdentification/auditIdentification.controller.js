@@ -1,4 +1,4 @@
-// LINT_TAG 55D408C9C90E7B87C31CAA20B0589120D8C359F4ED6F80B1E8461ACB98EB624
+// LINT_TAG F5C98B95062D44F333C9F3194817178CF334F5816D32C8D3540B9908FDCE3F56
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -421,6 +421,7 @@ class AuditIdentificationController extends AuditProcessController {
 
     updateLocationList() {
         this.auditIdentificationData.amRecord.locationCodeList = this.domain.locationCodes;
+        this.auditIdentificationData.amRecord.locationCodeList.sort();
     }
 
     updateFactoryCodeList() {
@@ -429,6 +430,7 @@ class AuditIdentificationController extends AuditProcessController {
 
     updateFracasIdentifierList() {
         this.auditIdentificationData.amRecord.fracasIdentifierList = this.domain.fracasIdentifierList;
+        this.auditIdentificationData.amRecord.locationCodeList.sort();
     }
 
     populateSiteCodes() {
@@ -459,6 +461,9 @@ class AuditIdentificationController extends AuditProcessController {
                 this.auditIdentificationData.amRecord.siteCodeList.push("");
             } else {
                 this.validateSupplierAndGetSiteCodes();
+            }
+            if (this.auditIdentificationData.amRecord.siteCodeList) {
+                this.auditIdentificationData.amRecord.siteCodeList.sort();
             }
         }
     }

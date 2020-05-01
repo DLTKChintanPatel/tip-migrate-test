@@ -8,7 +8,7 @@ import 'angular-sanitize';
 import 'angular-ui-sortable';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import mdManufacturingPlanOperationCodeList from './mdManufacturingPlanOperationCodeList/mdManufacturingPlanOperationCodeList';
 import mdManufacturingPlanOperationCodeQuery from './mdManufacturingPlanOperationCodeQuery/mdManufacturingPlanOperationCodeQuery';

@@ -1,4 +1,4 @@
-// LINT_TAG 8A212D377212F9623B3D99B033D33687BF2BFA9D427899888E716E0653447DFD
+// LINT_TAG 2CB57549C5931D517E4A66FE966BA5CCC31EAC5D8E076C28E9E73246BF695C23
 'use strict';
 import $log from 'hlog';
 
@@ -41,6 +41,10 @@ class ncListService {
             "isNcViewOnly":   data.isNcViewOnly
         };
         return this.dataService.getNcRecord(request).then(result => result.data);
+    }
+
+    validateApprovedGrp(param) {
+        return this.dataService.validateApprovedGrp(param).then(result => result.data);
     }
 
     getListGridColumns(lang, $scope, $compile) {
@@ -442,6 +446,12 @@ class ncListService {
                 "dataField": 'ncDatePre',
                 "dataType":  "date",
                 "caption":   lang.DATE_NC_PRE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncDateDis',
+                "dataType":  "date",
+                "caption":   lang.DATE_DISPOSITIONED
             },
             {
                 "alignment": 'center',

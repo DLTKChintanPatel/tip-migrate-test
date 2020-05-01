@@ -1,4 +1,4 @@
-// LINT_TAG 6FEDDB590862EC887F9E8BAEB4160BFCA4FEC71C96E1EC01C876B0CEA71EF81
+// LINT_TAG F1A3F5D90D4785968AE544385D64B9D6A7A5186933C938F1E8CE9449C6CF506
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -35,7 +35,7 @@ class DataService {
         this.listDelimiters = ',';
         this.mruMapLoaded = false;
         this.startMs = null;
-        this.lastUserActivityUpdated = new Date().getTime();
+        this.lastUserActivityUpdated = 0;
         this.userActivityCheckInterval = 20 * 60 * 1000;
     }
 
@@ -1292,7 +1292,7 @@ class DataService {
         return this.doPut('deleteGridConfig', params, true);
     }
 
-    updateGridLayoutCofig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups) {
+    updateGridLayoutCofig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups, whereFrom) {
         if (gridSetting.selectedRowKeys) {
             delete gridSetting.selectedRowKeys;
         }
@@ -1305,7 +1305,8 @@ class DataService {
             "configName":      configName,
             "ldata":           settings,
             "isPublic":        isPublic,
-            "securityGroups":  securityGroups
+            "securityGroups":  securityGroups,
+            "whereFrom":       whereFrom
         };
         this.gridLayoutConfigCache = {};
         return this.doPut('updateGridLayout', params, true);
@@ -3727,7 +3728,8 @@ class DataService {
     }
 
     getAllCharts(params) {
-        return this.doPut("dashboard/listAllCharts", params);
+        //return this.doPut("dashboard/listAllCharts", params);
+        return this.doPut('dashboard/listAllCharts');
     }
 
     getDashboardPreferencesForUserType(params) {
@@ -5932,6 +5934,14 @@ class DataService {
         return this.doPut('/tc/getSnBOMLower', params);
     }
 
+    getLowerLevelListByPartNumber(params) {
+        return this.doPut('tc/getLowerLevelListByPartNumber', params);
+    }
+
+    updateTcBomRecordsForItemMasterTcReqChange(params) {
+        return this.doPut('tc/updateTcBomRecordsForItemMasterTcReqChange', params);
+    }
+
     listLocationCodes(params) {
         return this.doPut('cm/getLocationCodeList', params);
     }
@@ -6738,6 +6748,10 @@ class DataService {
 
     saveRiResult(params) {
         return this.doPut('ri/saveRiResult', params);
+    }
+
+    riRecordsinRange(params) {
+        return this.doPut('ri/queryRecordsInRange', params);
     }
 
     getRiMaster(params) {
@@ -8671,6 +8685,30 @@ class DataService {
 
     validateAllRecordAssetElementData(params) {
         return this.doPut('sf/validateAllRecordAssetElementData', params);
+    }
+
+    getLoggedInUsersHist(params) {
+        return this.doPut('getLoggedInUsersHist', params);
+    }
+
+    getItemMasterUiConfig(params) {
+        return this.doPut('securityGroup/getItemMasterUiConfig', params);
+    }
+
+    updateItemMasterUiConfig(params) {
+        return this.doPut('securityGroup/updateItemMasterUiConfig', params);
+    }
+
+    checkEligibilityToShowRevisionChangeWarning(params) {
+        return this.doPut('sf/checkEligibilityToShowRevisionChangeWarning', params);
+    }
+
+    saveRevisionWarningAcknowledgment(params) {
+        return this.doPut('sf/saveRevisionWarningAcknowledgment', params);
+    }
+
+    materialAllocationCureValidate(params) {
+        return this.doPut('sf/validateMaterialCureForWorkOrder', params);
     }
 
     static factory($q, $http, restService) {

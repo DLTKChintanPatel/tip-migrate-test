@@ -1,4 +1,4 @@
-// LINT_TAG 12688FF23618296AEDD1026FE80A900824D4DBFF5F3F0A23788E180534A63102
+// LINT_TAG 31A3D8E3A24B8EA35AD52260F69A20C3EABF51215A81C97838286148F16E011C
 'use strict';
 import $log from 'hlog';
 
@@ -22,6 +22,30 @@ class IpInspectDomain {
         this.queryCheckBoxData = {};
         this.clearQueryCheckBoxData();
         this.allSelectedListRows = [];
+
+        this.displayLabelID = {
+            "workOrder":         'WORK_ORDER',
+            "ncRecNum":          'RECEIVER_NUMBER',
+            "ncPn":              'PART_NUMBER',
+            "ncFactoryCode":     'FACTORY_CODE',
+            "operationCode":     'OPERATION_CODE',
+            "ncLocation":        'LOCATION',
+            "ncProgramcode":     'PROGRAM_CODE',
+            "ncPartCriticality": 'PART_CRITICALITY',
+            "workCenter":        'WORK_CENTER',
+            "ncContract":        'CONTRACT',
+            "manufacturer":      'MANUFACTURER',
+            "customerNumber":    'CUSTOMER_NUMBER',
+            "workSupervisor":    'WORK_SUPERVISOR',
+            "processCode":       'PROCESS_CODE',
+            "partFamily":        'PART_FAMILY',
+            "ncToolNum":         'TOOL_NUMBER',
+            "binLocationCode":   'BIN_LOCATION',
+            "ncPo":              'PO',
+            "ncProject":         'PROJECT',
+            "ncSupplier":        'SUPPLIER',
+            "siteCode":          'SITE_CODE'
+        };
     }
 
     clear () {

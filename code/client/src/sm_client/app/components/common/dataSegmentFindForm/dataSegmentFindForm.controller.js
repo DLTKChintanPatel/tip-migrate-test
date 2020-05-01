@@ -57,7 +57,7 @@ class DataSegmentFindFormController {
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.dataCaptureLevel = "";
         this.findForm = {};
-        this.appliesToOperation = !!this.isFromSpecificInstruction;
+        this.appliesToOperation = true;
         self = this;
     }
 
@@ -298,7 +298,7 @@ class DataSegmentFindFormController {
         this.findForm = {} ;
         this.segmentName = "";
         this.segmentType = "";
-        this.appliesToOperation = !!this.isFromSpecificInstruction;
+        this.appliesToOperation = true;
         this.appliesToAM = undefined;
         this.appliesToDM = undefined;
         this.appliesToGT = undefined;
@@ -313,11 +313,12 @@ class DataSegmentFindFormController {
     }
 }
 
-export function openDataSegmentFindForm( pageScope, selectionModeSingle, params, timedelay, embedded, fromSpecificInstruction) {
+export function openDataSegmentFindForm( pageScope, selectionModeSingle, params, timedelay, embedded, fromSpecificInstruction, fromOperationCode) {
     angular.element('#dataSegmentQuery').modal('show');
     angular.element('#fdatasegmentQuery').trigger('click');
     if (self) {
         self.isFromSpecificInstruction = fromSpecificInstruction;
+        self.isFromOperationCode = fromOperationCode;
         self.initialize();
     }
     parentScope = pageScope;

@@ -1,4 +1,4 @@
-// LINT_TAG 9411F1F8CF78F12CE40BAE73BD763CCB19C8F74B1644D87C19ED23556F6E8012
+// LINT_TAG C71A0B8B539A8330226DA50AA534B61BB3F4B1978DB0B1F3114E7B91AA10A051
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -36,6 +36,7 @@ class OperationCodeQueryController extends OperationCodeController {
 
     initializeVariables() {
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+        this.segmentTypeList = this.segmentTypeList.sort((a, b) => (a.name > b.name) ? 1 : -1);
         this.operationMethodList = {
             "":  this.vari[0].BLANK,
             "I": this.vari[0].IN_PROCESS_INSPECTION,

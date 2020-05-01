@@ -1,4 +1,4 @@
-// LINT_TAG 762F447BD83FF1C0B83676B4F6A46D3274767C51B8E562DDFA6F8282F11F5007
+// LINT_TAG 73310A1424DCBB0C00866048DA05902A15DD0124C240B581E1E381AC6E8E7CF1
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -612,7 +612,15 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                     .then(data => {
                         if (data.message) {
                             this.warningMessage = data.message;
-                            this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                            if (this.warningMessage == "DUPLICATE_PLAN_EXISTS_WITH_ROUTE_CODE_AND_MRP_ROUTE_REV") {
+                                let msg = this.getVariMessage(this.warningMessage);
+                                msg = msg.replace("%1%", this.domain.routingData.gRouteCode.routeCode);
+                                msg = msg.replace("%2%", this.domain.routingData.gRouteCode.mrpRouteRev);
+                                msg = msg.replace("%3%", data.routeCode.planNumber);
+                                this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                            }
                         } else {
                             this.domain.oldRouteCode = this.domain.routingData.gRouteCode;
                             if (data.routeCode) {

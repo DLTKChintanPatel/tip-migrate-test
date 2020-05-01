@@ -1,4 +1,4 @@
-// LINT_TAG E2B2D59416B37D610EB8D4BC224D65E5708E6FCCD65EBD1D272F74CE316527DD
+// LINT_TAG CF3A20716FF6892AB8547638D1254C14865C6C441F26BFAEB27528B52135B10D
 'use strict';
 import $log from 'hlog';
 import RiMaintainLocByInspectionController from './../riMaintainLocByInspection.controller';
@@ -125,6 +125,7 @@ class RiMaintainLocByInspectionQueryController extends RiMaintainLocByInspection
                 if (this.siteCodes && this.domain.query.siteCode && this.siteCodes.indexOf(this.domain.query.siteCode) < 0) {
                     this.domain.query.siteCode = "";
                 }
+                this.siteCodes.sort();
             });
         }
     }

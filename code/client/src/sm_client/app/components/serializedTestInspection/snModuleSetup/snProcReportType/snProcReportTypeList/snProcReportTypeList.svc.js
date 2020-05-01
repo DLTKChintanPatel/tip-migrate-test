@@ -65,7 +65,7 @@ class snProcReportTypeListService {
             {
                 alignment: 'center',
                 dataField: 'listTiSummary',
-                caption: lang.LIST_TEST_INSPECT_SUMMARY,
+                caption: lang.LIST_TEST_INPSECTION_SUMMARY,
                 dataType: "boolean",
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.listTiSummary == 'T' || data.listTiSummary == true ) ? true : false;

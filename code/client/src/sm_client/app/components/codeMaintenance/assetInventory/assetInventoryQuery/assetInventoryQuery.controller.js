@@ -1,4 +1,4 @@
-// LINT_TAG CF0D57CF87A439A74AD8B93ADF3A98A27C3CDE0381D0F2D4BF5A52C51E2FC31
+// LINT_TAG D362D8B197DD783E12DBBE9A977FCE2B436BD7C562F9FE0168D0A95EC617E0B9
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../assetInventory.controller';
@@ -142,6 +142,7 @@ class AssetInventoryQueryController extends AssetInventoryController {
                 data = data.data;
                 this.domain.queryData.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
                 this.domain.queryData.siteCode = siteCode;
+                this.domain.queryData.siteCode.sort();
             });
         } else {
             this.domain.queryData.siteCodeList = [];

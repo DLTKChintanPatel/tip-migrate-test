@@ -1,4 +1,4 @@
-// LINT_TAG 11AE435532267F5C404D411D94F912B395F19CAA80D0E93B0EF5CC8800C038C9
+// LINT_TAG EE8418CF9780F6AABE6F3CC3A713B342257E0C95801F817725668048137033DA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -232,7 +232,9 @@ class IpInspectController extends ComponentController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            superOnContentReady(e, true);
             $log.info( 'onContentReady', e );
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -1534,7 +1536,7 @@ class IpInspectController extends ComponentController {
                 } else {
                     self.newRec.enumTypes = self.enums.iptype;
                 }
-
+                self.newRec.enumTypes.sort();
                 if (this.domain.locus == "SFE") {
                     this.loadCreateUILayout ();
                     this.headerText();
@@ -1550,6 +1552,7 @@ class IpInspectController extends ComponentController {
             } );
         } else {
             self.newRec.enumTypes = self.enums.iptype;
+            self.newRec.enumTypes.sort();
             self.iptypeSetFlag = false;
             self.domain.ipDto.faiIpsn = null;
             if (this.domain.locus == "SFE") {
@@ -1690,6 +1693,7 @@ class IpInspectController extends ComponentController {
                 this.newRec.ipTypes.push( { "id":   this.domain.ipTypes[i].typeCode,
                     "name": this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc } );
             }
+            this.newRec.ipTypes.sort((a, b) => (a.name > b.name) ? 1 : -1);
             if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
                 this.newRec.typeCode = this.userData.businessUnitObj.ipTypeCodeDefault;
                 let ipType = this.getIPType( this.newRec.typeCode );
@@ -1918,7 +1922,7 @@ class IpInspectController extends ComponentController {
                 this.newRec.ipTypes.push( { "id":   this.domain.ipTypes[i].typeCode,
                     "name": this.domain.ipTypes[i].typeCode + ' - ' + this.domain.ipTypes[i].typeDesc } );
             }
-
+            this.newRec.ipTypes.sort((a, b) => (a.name > b.name) ? 1 : -1);
             if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
                 this.newRec.typeCode = this.userData.businessUnitObj.ipTypeCodeDefault;
                 let ipType = this.getIPType( this.newRec.typeCode );
@@ -1928,6 +1932,7 @@ class IpInspectController extends ComponentController {
             }
         }
 
+        this.newRec.enumTypes.sort();
         this.traceBySerialGridData = [];
         this.workOrderModified = false;
         this.iptypeChange();
@@ -2996,7 +3001,8 @@ class IpInspectController extends ComponentController {
         }
     }
 
-    createNewNCFromIP ( ncNumber, inspectionData, nonconformanceListDto, selectedNcType ) {
+    createNewNCFromIP ( ncNumber, inspectionData, nonconformanceListDto, selectedNcType, acceptedAllWarnings ) {
+        this.domain.newNcFromIP = [ ncNumber, inspectionData, nonconformanceListDto, selectedNcType ];
         let ncQtyNc = 0;
         let ncLotQty = 0;
         let ncInspQty = 0;
@@ -3012,31 +3018,31 @@ class IpInspectController extends ComponentController {
             ncLotQty = nonconformanceListDto.lotQty;
         }
         let params = {
-            "ncnumber":          "",
-            "businessUnit":      inspectionData.ipRec.businessUnit,
-            "loginId":           this.userData.loginId,
-            "modLinkFrom":       "IP",
-            "modLinkSn":         inspectionData.ipRec.ipsn,
-            "defects":           nonconformanceListDto.defects,
-            "traceableElements": nonconformanceListDto.traceableElements,
-            "operationCode":     inspectionData.ipRec.operationCode,
-            "stepOrder":         inspectionData.ipRec.stepOrder,
-            "stepOrderSub":      inspectionData.ipRec.stepOrderSub,
-            "workOrder":         inspectionData.ipRec.workOrder,
-            "ncPn":              inspectionData.ipRec.partNumber,
-            "ncPnRev":           inspectionData.ipRec.partRevision,
-            "ncType":            selectedNcType.typeCode,
-            "ncTypeRev":         selectedNcType.typeRev,
-            "ncQtyInsp":         ncInspQty,
-            "ncQtyNc":           ncQtyNc,
-            "ncLotQty":          ncLotQty,
-            "isFromSFE":         true,
-            "isIPReinspect":     inspectionData.ipRec.reinspect == "T"
+            "ncnumber":                "",
+            "businessUnit":            inspectionData.ipRec.businessUnit,
+            "loginId":                 this.userData.loginId,
+            "modLinkFrom":             "IP",
+            "modLinkSn":               inspectionData.ipRec.ipsn,
+            "defects":                 nonconformanceListDto.defects,
+            "traceableElements":       nonconformanceListDto.traceableElements,
+            "operationCode":           inspectionData.ipRec.operationCode,
+            "stepOrder":               inspectionData.ipRec.stepOrder,
+            "stepOrderSub":            inspectionData.ipRec.stepOrderSub,
+            "workOrder":               inspectionData.ipRec.workOrder,
+            "ncPn":                    inspectionData.ipRec.partNumber,
+            "ncPnRev":                 inspectionData.ipRec.partRevision,
+            "ncType":                  selectedNcType.typeCode,
+            "ncTypeRev":               selectedNcType.typeRev,
+            "ncQtyInsp":               ncInspQty,
+            "ncQtyNc":                 ncQtyNc,
+            "ncLotQty":                ncLotQty,
+            "isFromSFE":               true,
+            "isIPReinspect":           (inspectionData.ipRec.reinspect == "T" ? true : false),
+            "userAcceptedAllWarnings": (acceptedAllWarnings ? true : false)
         };
         this.dataService.nonconformanceCreateFromLinked( params ).then( data =>{
             if ( data.data.message ) {
-                this.setIpInspectMessage( data.data.message );
-                angular.element( "#ipInspectWarn" ).modal( 'show' );
+                this.handleNcValidationErrors( data.data.message );
             } else {
                 this.getNcRecordInfoAndNavigate( data.data.ncnumber, inspectionData.ipRec.businessUnit, this.userData.loginId, data.data.ncsn );
             }
@@ -3911,6 +3917,83 @@ class IpInspectController extends ComponentController {
                 this.domain.downloadReportScope = undefined;
                 angular.element('#downloadCommentsModel').modal('hide');
             });
+        }
+    }
+
+    handleNcValidationErrors(message) {
+        let errors;
+        let isJson = true;
+        let self = this;
+        try {
+            errors = JSON.parse(message);
+        } catch (e) {
+            isJson = false;
+        }
+        if (message.indexOf("exception") >= 0 || !isJson) {
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            let validData = true;
+            this.domain.savedDataConfirmMsgs = [];
+
+            let str = "";
+            let errorMsg = "";
+            let ekey = "";
+            let dkey = self.vari[0].ENTER_VALID_VARIABLE;
+
+            let keyArr = Object.keys(errors);
+            keyArr.forEach(key => {
+                let valType = errors[key];
+                if (valType == 'V' || valType == 'N') {
+                    validData = false;
+                    if ( key == 'ncRcvrWoPn' ) {
+                        errorMsg += self.vari[0].RCVR_WO_PN_ERROR + '\n';
+                    } else {
+                        ekey = this.domain.displayLabelID[key];
+                        str = dkey.replace("%1%", self.vari[0][ekey]);
+                        errorMsg += str + '\n';
+                    }
+                } else {
+                    ekey = this.domain.displayLabelID[key];
+                    let pair = [ key, ekey ];
+                    self.domain.savedDataConfirmMsgs.push(pair);
+                }
+            });
+
+            if (!validData) {
+                // If there are Errors, user cannot continue.
+                this.domain.savedDataConfirmMsgs = [];
+                this.messageDialogBoxService.show(errorMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (this.domain.savedDataConfirmMsgs.length) {
+                    this.showNextNcWarningMessage();
+                }
+            }
+        }
+    }
+
+    showNextNcWarningMessage() {
+        if (this.domain.savedDataConfirmMsgs.length) {
+            let key = this.domain.savedDataConfirmMsgs[0][0];
+            let ekey = this.domain.savedDataConfirmMsgs[0][1];
+
+            let createWarningMessage;
+
+            if (key == 'ncRcvrWoPn') {
+                createWarningMessage = this.vari[0].RCVR_WO_PN_ERROR + " " + this.vari[0].DO_YOU_WISH_TO_CONTINUE;
+            } else {
+                let dkey = this.vari[0].YES_NO_VARIABLE;
+                createWarningMessage = dkey.replace("%1%", this.vari[0][ekey]);
+            }
+            this.messageDialogBoxService.show(createWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.domain.savedDataConfirmMsgs.splice(0, 1);
+                    this.showNextNcWarningMessage();
+                }
+            });
+        } else {
+            //this.domain.newNcFromIP = [ncNumber, inspectionData, nonconformanceListDto, selectedNcType];
+            this.createNewNCFromIP ( this.domain.newNcFromIP[0], this.domain.newNcFromIP[1], this.domain.newNcFromIP[2], this.domain.newNcFromIP[3], true );
         }
     }
 }

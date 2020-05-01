@@ -1,4 +1,4 @@
-// LINT_TAG EE257E6D9777289C1453F1060AA4952FA08671FA6B2800F1745851A6DAC7532B
+// LINT_TAG BF0D649042FFF1ADA1125A4E868149B27BAEF277DE2602BC05B696F9EEDAF89
 'use strict';
 import $log from 'hlog';
 import SupplierStatusController from '../supplierStatus.controller';
@@ -169,6 +169,12 @@ class SupplierStatusListController extends SupplierStatusController {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT
+            },
+            {
+                "allowEditing": false,
+                "alignment":    'center',
+                "dataField":    'pnAslStatus',
+                "caption":      lang.PN_ASL_STATUS
             }
         ];
 

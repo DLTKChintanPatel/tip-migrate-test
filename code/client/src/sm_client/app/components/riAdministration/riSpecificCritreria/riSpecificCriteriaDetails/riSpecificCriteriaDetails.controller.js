@@ -1,4 +1,4 @@
-// LINT_TAG 48D9B968D76CDE8D52197198484D14869251AB7D8FF2AAC450616DF40660E39
+// LINT_TAG 71A334A96EBCD41A62E360805A1D41FB9388CF0237F05313B388709FA076D5C1
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -266,6 +266,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.rispecificcriteriadomain.saveDataDisable = this.rispecificcriteriadomain.recordCreationInProcess ? false : true;
         if ( !this.critRecord || this.rispecificcriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
+            this.isToolNumberDisable = true;
             this.rispecificcriteriadomain.deleteDisable = true;
             if (this.rispecificcriteriadomain.accessType != "E") {
                 this.rispecificcriteriadomain.createNewDisable = true;
@@ -616,7 +617,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     handleRequiredToolChanged () {
         if ( this.critRecord.toolNumbersRequired == "T" ) {
             this.critRecord.minimumNumberToolsRequired = 1;
-            this.isToolNumberDisable = false;
+            this.isToolNumberDisable = this.isScreenReadOnly;
             this.toolNumberBtnDisable.add = false;
             this.toolNumberBtnDisable.delete = false;
             this.toolNumberBtnDisable.save = true;
@@ -682,6 +683,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                             this.aqlArrayList.push(item.aql);
                         }
                     }
+                    this.aqlArrayList.sort();
                     deferred.resolve();
                 }
             } );
@@ -702,6 +704,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                         "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
                     } );
                 }
+                resultElementArrayList.sort((a, b) => (a.label > b.label) ? 1 : -1);
             } else {
                 resultElementArrayList.length = 0;
                 if (includeBlank) {
@@ -710,6 +713,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                     resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
                 }
+                resultElementArrayList.sort();
             }
         }
     }
@@ -1251,6 +1255,11 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                     };
                 }
             });
+        };
+
+        gridConfig.bindingOptions = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit',
         };
 
         gridConfig['editing'] = {

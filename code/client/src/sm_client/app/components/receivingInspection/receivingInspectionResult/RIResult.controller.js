@@ -1,4 +1,4 @@
-// LINT_TAG 75A00CC1EA5A8F2E4C7337C1C585FAA254DFE331527324DA01C959D0C37ABAEB
+// LINT_TAG D0F2C131C63BDC5B6B022AC58DC9D780FA4324A6BC75ABD1D5E269FA2B3B29DF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -16,6 +16,7 @@ import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessCon
 import { openLinkedNcCreationPrompt } from '../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import moment from 'moment';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 // For handling the common functionality
 class RIResultController extends ReceivingInspectionController {
@@ -107,6 +108,10 @@ class RIResultController extends ReceivingInspectionController {
             }, 300);
         }
         this.loadRiCritRequiredToolsValidationData();
+
+        this.inspectorRemarksTextEdit = () => {
+            this.valueChanged();
+        };
     }
 
     setAccess() {
@@ -661,6 +666,19 @@ class RIResultController extends ReceivingInspectionController {
     initializeFaiCompletion() {
         this.riFirstArticle.faiComplete = this.riFirstArticle.faiComplete ? this.riFirstArticle.faiComplete : 'F';
         this.riFirstArticle.partType = this.riFirstArticle.partType ? this.riFirstArticle.partType : 'D';
+        if (!this.riFirstArticle.vnumber) {
+            this.riFirstArticle.vnumber = this.domain.modifiedRiIdentRec.riRecord.supplier;
+        }
+        if (!this.riFirstArticle.siteCode) {
+            this.riFirstArticle.siteCode = this.domain.modifiedRiIdentRec.riRecord.siteCode;
+        }
+        if (!this.riFirstArticle.poNumber) {
+            this.riFirstArticle.poNumber = this.domain.modifiedRiIdentRec.riRecord.poNumber;
+        }
+        if (!this.riFirstArticle.poLine) {
+            this.riFirstArticle.poLine = this.domain.modifiedRiIdentRec.riRecord.lineNumber;
+        }
+
         //this.riFirstArticle.faiType = this.riFirstArticle.faiType ? this.riFirstArticle.faiType : 'P';
         angular.element('#faiCompletionModal').modal('show');
         this.updateSiteCode();
@@ -1577,6 +1595,20 @@ class RIResultController extends ReceivingInspectionController {
     formatDate(riRecord) {
         riRecord.dateInsp = riRecord.dateInsp ? new Date(riRecord.dateInsp) : null;
         riRecord.dateCreated = riRecord.dateCreated ? new Date(riRecord.dateCreated) : null;
+    }
+
+    openZoomMemo( ) {
+        this.inspectorRemarkElement = {
+            "id":            "resultText",
+            "isReadOnly":    this.fieldReadOnly,
+            "dataSource":    this.domain.modifiedRiIdentRec.riRecord,
+            "bindValue":     'resultText',
+            "ngChangeEvent": this.inspectorRemarksTextEdit,
+        };
+
+        this.zoomElement = this.inspectorRemarkElement;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
     }
 }
 

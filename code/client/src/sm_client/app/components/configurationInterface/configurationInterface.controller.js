@@ -1,4 +1,4 @@
-// LINT_TAG A2C732F26FC199DB248CB7AF37A5AEC7D1893741FC190FDA7F99826A0EC5E054
+// LINT_TAG 71E569122D6529CD2CDCCB41460A661B4B2368190F0E77DF16CC05AE6531ABD8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -169,9 +169,12 @@ class configurationInterfaceController extends ComponentController {
             .then(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
-                } else {
+                }
+
+                if (!data.message || (data.message && data.messageType == 'INFO')) {
                     this.Scope.$broadcast('AGENT_STATUS_CHANGED');
                 }
+
                 this.getResults();
             });
     }

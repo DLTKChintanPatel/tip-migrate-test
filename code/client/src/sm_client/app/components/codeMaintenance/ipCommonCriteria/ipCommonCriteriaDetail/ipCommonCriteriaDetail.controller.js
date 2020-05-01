@@ -1,4 +1,4 @@
-// LINT_TAG 320E9ACA7654E5100B1040F078680548E301B9B4198A4C329FAFBF8E8F9CF483
+// LINT_TAG 4CC841E45FB1FC68A416FCE697E1CDD3023C4F4B1B5C7638011A1C5D910391AE
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -784,6 +784,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                             this.aqlArrayList.push(item.aql);
                         }
                     }
+                    this.aqlArrayList.sort();
                     deferred.resolve();
                 }
             } );
@@ -800,6 +801,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                 resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }
+            resultElementArrayList.sort();
         }
     }
 

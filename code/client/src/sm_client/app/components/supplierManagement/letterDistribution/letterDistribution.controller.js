@@ -1,4 +1,4 @@
-// LINT_TAG 2EFA894A7AAD1424B7C927E27CD4948E01BF3C466E8A67B57F1B378099119DDF
+// LINT_TAG 26EFE10BE1BD94301A70EDD0E12EE88123AFD18565520640F54ED143C909EDC5
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -43,6 +43,7 @@ class LetterDistributionController extends SupplierManagementController {
                 this.letterSetupTypeList = data.letterSetupList;
                 this.setupType = this.letterSetupTypeList[0];
                 $log.info('RESULTS: ', this.letterSetupTypeList);
+                this.letterSetupTypeList.sort((a, b) => (a.configName > b.configName) ? 1 : -1);
             });
 
         this.supplierTypeList = this.letterDistributionService.getSupplierTypeList(params)
@@ -53,6 +54,7 @@ class LetterDistributionController extends SupplierManagementController {
                 }
                 this.supplierTypeList = data.srVendorTypeList;
                 $log.info('RESULTS: ', this.supplierTypeList);
+                this.supplierTypeList.sort((a, b) => (a.vendorTypeDesc > b.vendorTypeDesc) ? 1 : -1);
             });
 
         this.srCategoryList = this.letterDistributionService.getsrCategoryList(params)
@@ -63,6 +65,7 @@ class LetterDistributionController extends SupplierManagementController {
                 }
                 this.srCategoryList = data.srCategoryList;
                 $log.info('RESULTS: ', this.srCatagoryList);
+                this.srCategoryList.sort((a, b) => (a.srCategory > b.srCategory) ? 1 : -1);
             });
     }
 

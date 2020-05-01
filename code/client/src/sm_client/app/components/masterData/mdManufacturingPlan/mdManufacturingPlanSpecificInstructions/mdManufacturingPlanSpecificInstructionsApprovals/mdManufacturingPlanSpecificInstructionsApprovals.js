@@ -8,7 +8,7 @@ import 'angular-sanitize';
 import 'angular-ui-sortable';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import grid from '../../../../grid/grid';
 
 import specificInstructionApprovalsComponent from '../../../../codeMaintenance/specificInstruction/specificInstructionApprovals/specificInstructionApprovals.component';

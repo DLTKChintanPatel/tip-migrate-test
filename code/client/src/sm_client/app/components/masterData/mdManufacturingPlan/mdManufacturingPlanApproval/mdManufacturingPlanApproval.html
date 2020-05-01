@@ -2,10 +2,10 @@
   <div class="row">
     <div class="col-md-3"></div>
     <div class="col-md-3">
-      <label for="{{vm.vari[0].DATE_COMPLETED}}">{{vm.vari[0].DATE_COMPLETED}}</label>
+      <label for="{{vm.vari[0].DATE_COMPLETED}}" ng-mouseenter="vm.openHelpInfo('Date_Completed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_COMPLETED}}</label>
     </div>
     <div class="col-md-3">
-      <label for="{{vm.vari[0].COMPLETED_BY}}">{{vm.vari[0].COMPLETED_BY}}</label>
+      <label for="{{vm.vari[0].COMPLETED_BY}}" ng-mouseenter="vm.openHelpInfo('Completed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMPLETED_BY}}</label>
     </div>
   </div>
   

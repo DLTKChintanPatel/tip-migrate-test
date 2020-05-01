@@ -405,6 +405,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         if (selectedListRow) {
             if (this.fldName == "WO") {
                 this.record.workOrder = selectedListRow.workOrder;
+                this.record.partNumber = selectedListRow.partNumber;
                 this.fldName = "";
                 this.dataModified();
             } else if ( this.fldName == "PWO") {
@@ -490,7 +491,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
     }
 
     openFactoryFindFormModal() {
-        openFactoryFindForm(this, "SN", false);
+        openFactoryFindForm(this);
     }
 
     factoryFindFormGridClickOK(selectedRows) {

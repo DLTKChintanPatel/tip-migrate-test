@@ -1,4 +1,4 @@
-// LINT_TAG 8FBB52479D0D796369EE2F970A68D53EE06BACD145ED91A9CF20E660155C6DED
+// LINT_TAG A8AA31CC326832B4171CA299B04FC724F9E6C758D7E00B7C98FF04BB90E2C6C0
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -165,6 +165,7 @@ class GTMasterController extends CodeMaintenanceController {
                 } );
         } else {
             this.domain.gtMaster.assetClassificationList = this.domain.assetClassificationList;
+            this.domain.gtMaster.assetClassificationList.sort((a, b) => (a.toolClass > b.toolClass) ? 1 : -1);
         }
     }
 
@@ -184,6 +185,7 @@ class GTMasterController extends CodeMaintenanceController {
                         this.domain.assetStatusList = data.statusList;
                         if (this.domain.gtMaster ) {
                             this.domain.gtMaster.assetStatusList = data.statusList;
+                            this.domain.gtMaster.assetStatusList.sort((a, b) => (a.gtStatusCode > b.gtStatusCode) ? 1 : -1);
                         }
 
                         this.generateListStatusWithRecalDueDate();
@@ -192,6 +194,7 @@ class GTMasterController extends CodeMaintenanceController {
         } else {
             if (this.domain.gtMaster ) {
                 this.domain.gtMaster.assetStatusList = this.domain.assetStatusList;
+                this.domain.gtMaster.assetStatusList.sort((a, b) => (a.gtStatusCode > b.gtStatusCode) ? 1 : -1);
             }
             this.generateListStatusWithRecalDueDate();
         }
@@ -212,10 +215,12 @@ class GTMasterController extends CodeMaintenanceController {
                     } else {
                         this.domain.fedSupplyCodeList = data.gtFedSupplyCodeList;
                         this.domain.gtMaster.fedSupplyCodeList = data.gtFedSupplyCodeList;
+                        this.domain.gtMaster.fedSupplyCodeList.sort((a, b) => (a.fedSupplyCode > b.fedSupplyCode) ? 1 : -1);
                     }
                 } );
         } else {
             this.domain.gtMaster.fedSupplyCodeList = this.domain.fedSupplyCodeList;
+            this.domain.gtMaster.fedSupplyCodeList.sort((a, b) => (a.fedSupplyCode > b.fedSupplyCode) ? 1 : -1);
         }
     }
 
@@ -234,10 +239,12 @@ class GTMasterController extends CodeMaintenanceController {
                     } else {
                         this.domain.fedSupplyClassificationList = data.gtFedSupplyClassList;
                         this.domain.gtMaster.fedSupplyClassificationList = data.gtFedSupplyClassList;
+                        this.domain.gtMaster.fedSupplyClassificationList.sort((a, b) => (a.fedSupplyClass > b.fedSupplyClass) ? 1 : -1);
                     }
                 } );
         } else {
             this.domain.gtMaster.fedSupplyClassificationList = this.domain.fedSupplyClassificationList;
+            this.domain.gtMaster.fedSupplyClassificationList.sort((a, b) => (a.fedSupplyClass > b.fedSupplyClass) ? 1 : -1);
         }
     }
 
@@ -256,10 +263,12 @@ class GTMasterController extends CodeMaintenanceController {
                     } else {
                         this.domain.securityClassificationList = data.gtIndustrialSecClassList;
                         this.domain.gtMaster.securityClassificationList = data.gtIndustrialSecClassList;
+                        this.domain.gtMaster.securityClassificationList.sort((a, b) => (a.industrialSecClass > b.industrialSecClass) ? 1 : -1);
                     }
                 } );
         } else {
             this.domain.gtMaster.securityClassificationList = this.domain.securityClassificationList;
+            this.domain.gtMaster.securityClassificationList.sort((a, b) => (a.industrialSecClass > b.industrialSecClass) ? 1 : -1);
         }
     }
 
@@ -724,20 +733,7 @@ class GTMasterController extends CodeMaintenanceController {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.domain.copyWizardNewRecordList = [];
-                        let params = {
-                            'businessUnit': this.userData.businessUnit
-                        };
-                        this.gtMasterService.getGtMaster(params).then(data => {
-                            if (data.message) {
-                                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else {
-                                this.domain.originalGridData = data.gtMasterResponseList;
-                                this.domain.currentRecordIndex = null;
-                                this.domain.currentSelectedRecord = null;
-                            }
-                        });
+                        this.$state.go("app.gtmaster.gtmastergridview", { "refreshData": true }, { "reload": "app.gtmaster.gtmastergridview" } );
                     }
                 });
             }

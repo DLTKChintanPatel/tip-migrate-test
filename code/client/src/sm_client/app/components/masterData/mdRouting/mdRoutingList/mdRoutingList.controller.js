@@ -1,4 +1,4 @@
-// LINT_TAG E50B3964EF26BDF98E797D65A723B2F876C3AD6452796670BA34ECA85D91FFAA
+// LINT_TAG 23C2557874D5453FC04A78B5B149329CD004511EC8C4A61796EA6AC65EFD487
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -55,7 +55,7 @@ class mdRoutingListController extends mdRoutingController {
 
     getListGridConfigs (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.getListGridColumns( this.vari[0],  self.isBUOracleERPIntegrated);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -75,7 +75,6 @@ class mdRoutingListController extends mdRoutingController {
                 self.domain.selectedRouting = (self.domain.routingList && self.domain.routingList.length > 0) ? self.domain.routingList[0] : {};
                 self.getRouteCodeData(self.domain.selectedRouting, false);
             }
-            self.setVisibility(self.gridListContainer, 'routeReleased', !self.isBUOracleERPIntegrated);
         };
 
         let superOnRowScroll = gridConfig.onRowScroll;
@@ -128,7 +127,7 @@ class mdRoutingListController extends mdRoutingController {
         }
     }
 
-    getListGridColumns(lang) {
+    getListGridColumns(lang, isBUOracleERPIntegrated) {
         let columns = [
             {
                 "alignment": 'center',
@@ -144,11 +143,6 @@ class mdRoutingListController extends mdRoutingController {
                 "alignment": 'center',
                 "dataField": 'routeRev',
                 "caption":   lang.ROUTING_REVISION
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'routeReleased',
-                "caption":   lang.ROUTING_RELEASED
             },
             {
                 "alignment": 'center',
@@ -248,6 +242,13 @@ class mdRoutingListController extends mdRoutingController {
                 "caption":   lang.PLAN_REVISION
             }
         ];
+        if (!isBUOracleERPIntegrated) {
+            columns.push({
+                "alignment": 'center',
+                "dataField": 'routeReleased',
+                "caption":   lang.ROUTING_RELEASED
+            });
+        }
         return columns;
     }
 }

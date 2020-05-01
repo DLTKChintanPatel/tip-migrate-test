@@ -1,4 +1,4 @@
-// LINT_TAG BB05ECB813F5DB60459EF0BB9630A03240909F972A939E597574A42F91666A0A
+// LINT_TAG CC6779ACD91C7B2BFEA016CEF6F0511A2BBDE18F3591CBED76E16C1766FECD7C
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -330,6 +330,7 @@ class SmCommodityController extends SupplierMasterController {
                     this.$state.go('error', { "data": data.message });
                 } else {
                     this.comodityCodeList = data.data.commCodeList;
+                    this.comodityCodeList.sort((a, b) => (a.commRefNum > b.commRefNum) ? 1 : -1);
                 }
             });
     }
@@ -366,6 +367,7 @@ class SmCommodityController extends SupplierMasterController {
                     angular.element("#warningMess").modal("show");
                 } else {
                     this.supplierStatusList1 = data.data;
+                    this.supplierStatusList1.supplierStatusCodes.sort((a, b) => (a.supplierStatus > b.supplierStatus) ? 1 : -1);
                 }
             });
     }

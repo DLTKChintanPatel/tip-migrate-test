@@ -1,4 +1,4 @@
-// LINT_TAG 66E37133EDACC93B023D40F1E0B80BE544B3C2DD04ADE4518402B01B356B7D32
+// LINT_TAG B7F8E40A76705ACFF6D2AE3533D98422E6D81F5411824AC47335DF8E27D79433
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -112,6 +112,7 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
                 } else {
                     this.domain.specificInstructionGridData = [];
                 }
+                this.domain.activeRecords = this.specificInstructionQuery.activeRecords;
                 this.domain.firstLoad = true;
                 if (this.domain.specificInstructionGridData.length == 1) {
                     this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData[0];
@@ -120,8 +121,10 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
                     } else {
                         this.state.go('app.codemaintenance.specificinstruction.specificinstructiondetails');
                     }
-                } else if (this.domain.specificInstructionGridData.length > 1) {
-                    this.domain.currentSelectedSpecificInstructionRecord = {};
+                } else if (this.domain.specificInstructionGridData.length > 1 || (this.domain.specificInstructionGridData.length == 0 && !fromOperationScreen)) {
+                    if (this.domain.specificInstructionGridData.length > 1) {
+                        this.setRecord(this.domain.specificInstructionGridData[0]);
+                    }
                     if (this.isInMfgPlanSpecificInstruction()) {
                         this.state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
                     } else {

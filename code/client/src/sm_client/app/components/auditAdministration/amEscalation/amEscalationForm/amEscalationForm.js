@@ -8,7 +8,7 @@ import amEscalationFormComponent from './amEscalationForm.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import loginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
 import amEscalationFormService from './amEscalationForm.svc';
 
