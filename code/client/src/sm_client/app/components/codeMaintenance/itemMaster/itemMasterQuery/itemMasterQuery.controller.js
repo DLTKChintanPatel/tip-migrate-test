@@ -1,4 +1,4 @@
-// LINT_TAG 582DA83E1B8E03C2EDC7C9AE7B16E3B1FAD2411619249890C4C535B59AF00419
+// LINT_TAG 56538782E06B842C215360A25B6FA3BD68E80239677B229CD937FB9D6535F9B0
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -95,15 +95,15 @@ class ItemMasterQueryController extends ItemMasterController {
         this.cureTypeArray = [
             {
                 "displayValue": this.getVariMessage('N_A'),
-                "displayKey":   'N'
+                "displayKey":   'N/A'
             },
             {
                 "displayValue": this.getVariMessage('SINGLE_CURE'),
-                "displayKey":   'S'
+                "displayKey":   'Single Cure'
             },
             {
                 "displayValue": this.getVariMessage('MULTIPLE_CURE'),
-                "displayKey":   'M'
+                "displayKey":   'Multiple Cure'
             },
         ];
 
@@ -832,6 +832,7 @@ class ItemMasterQueryController extends ItemMasterController {
     loadUILayout() {
         //let self = this;
         this.defaultUiFields();
+        this.assignUILayoutDataSources(this.temperatureControlView);
         let securityGroup;
         if (this.isFromUIConfig) {
             securityGroup = this.itemmasteruiconfigdomain.securityGroup;
@@ -1582,7 +1583,7 @@ class ItemMasterQueryController extends ItemMasterController {
         this.durationView = [ {
             "id":                      "durationOnlyLabel",
             "elementType":             "label",
-            "displayLabelID":          "DURATION_ONLY",
+            "displayLabelID":          "SHELF_LIFE",
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              true,
@@ -1688,7 +1689,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSourceName":          "itemmasterdomain.queryObj",
-            "bindValue":               "shelfLifeDaysWip",
+            "bindValue":               "shelfLifeWip",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Shelf_Life_Days",
             "numMinValue":             -9999999999,
@@ -1751,42 +1752,6 @@ class ItemMasterQueryController extends ItemMasterController {
         //     "isNullIconVisible":       false,
         //     "isValidationIconVisible": false
         // },
-        {
-            "id":                      "temperatureControlledItem",
-            "elementType":             "number",
-            "displayLabelID":          "TEMPERATURE_CONTROLLED_ITEM",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSourceName":          "itemmasterdomain.queryObj",
-            "bindValue":               "temperatureControlledItem",
-            // "ngChangeEventName":       "dataChanged",
-            "numMinValue":             0,
-            "numMaxValue":             999999999,
-            "isLockIconVisible":       false,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id":                      "roomLifeMinutes",
-            "elementType":             "number",
-            "displayLabelID":          "ROOM_LIFE_MINUTES",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSourceName":          "itemmasterdomain.queryObj",
-            "bindValue":               "roomLifeMinutes",
-            // "ngChangeEventName":       "dataChanged",
-            "numMinValue":             -9999999999,
-            "numMaxValue":             9999999999,
-            "isLockIconVisible":       false,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
-        },
         // {
         //     "id":                      "roomLifeWarningMinutes",
         //     "elementType":             "number",
@@ -1805,24 +1770,6 @@ class ItemMasterQueryController extends ItemMasterController {
         //     "isNullIconVisible":       false,
         //     "isValidationIconVisible": false
         // },
-        {
-            "id":                      "coolerLifeMinutes",
-            "elementType":             "number",
-            "displayLabelID":          "COOLER_LIFE_MINUTES",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSourceName":          "itemmasterdomain.queryObj",
-            "bindValue":               "coolerLifeMinutes",
-            // "ngChangeEventName":       "dataChanged",
-            "numMinValue":             0,
-            "numMaxValue":             999999999,
-            "isLockIconVisible":       false,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
-        },
         // {
         //     "id":                      "minimumWarmupMinutes",
         //     "elementType":             "number",
@@ -1841,41 +1788,103 @@ class ItemMasterQueryController extends ItemMasterController {
         //     "isNullIconVisible":       false,
         //     "isValidationIconVisible": false
         // },
-        {
-            "id":                      "requalificationLimit",
-            "elementType":             "number",
-            "displayLabelID":          "REQUALIFICATION_LIMIT",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSourceName":          "itemmasterdomain.queryObj",
-            "bindValue":               "requalificationLimit",
-            // "ngChangeEventName":       "dataChanged",
-            "numMinValue":             0,
-            "numMaxValue":             999999999,
-            "isLockIconVisible":       false,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id":                      "cureType",
-            "elementType":             "radiogroup",
-            "displayLabelID":          "CURE_TYPE",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSourceName":          "itemmasterdomain.queryObj",
-            "bindValue":               "cureType",
-            // "ngChangeEventName":       "dataChanged",
-            "radioGroupOptions":       this.cureTypeArray,
-            "isLockIconVisible":       false,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
-        },
+        ];
+        this.temperatureControlView = [
+            {
+                "id":                      "temperatureControlLabel",
+                "elementType":             "label",
+                "displayLabelID":          "TEMPERATURE_CONTROL",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              true,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "temperatureControlledItem",
+                "elementType":             "checkbox",
+                "displayLabelID":          "TEMPERATURE_CONTROLLED_ITEM",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemmasterdomain.queryObj",
+                "bindValue":               "temperatureControlledItem",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "roomLifeMinutes",
+                "elementType":             "number",
+                "displayLabelID":          "ROOM_LIFE_MINUTES",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemmasterdomain.queryObj",
+                "bindValue":               "roomLifeMinutes",
+                "numMinValue":             -9999999999,
+                "numMaxValue":             9999999999,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "coolerLifeMinutes",
+                "elementType":             "number",
+                "displayLabelID":          "COOLER_LIFE_MINUTES",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemmasterdomain.queryObj",
+                "bindValue":               "coolerLifeMinutes",
+                "numMinValue":             0,
+                "numMaxValue":             999999999,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "requalificationLimit",
+                "elementType":             "number",
+                "displayLabelID":          "REQUALIFICATION_LIMIT",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemmasterdomain.queryObj",
+                "bindValue":               "requalificationLimit",
+                "numMinValue":             0,
+                "numMaxValue":             999999999,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "cureType",
+                "elementType":             "radiogroup",
+                "displayLabelID":          "CURE_TYPE",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemmasterdomain.queryObj",
+                "bindValue":               "cureType",
+                "radioGroupOptions":       this.cureTypeArray,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
         ];
         this.revisionView = [ {
             "id":                      "revisionLabel",
