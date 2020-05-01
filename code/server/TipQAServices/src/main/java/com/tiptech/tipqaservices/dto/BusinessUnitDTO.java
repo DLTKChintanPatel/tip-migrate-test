@@ -1,4 +1,4 @@
-// LINT_TAG 8761EE494C949F1A84CCF38B033746071223E8111B092D0DAF0E987EF35FFE72
+// LINT_TAG BFEBD100401F56AF5784E8175F0D7A5562646D56D967D9255BD8F06CE012AF02
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -178,6 +178,9 @@ public class BusinessUnitDTO{
      private String useCauseCodePaymentDisp;
      private String materialTransaction;
      private String allowMultiTime;
+    private String hostOrganizationAslDefault;
+    private String hostOrganizationAslEnabled;
+    private String hostOrganizationAslList;
      
      // Non db field for tree list AC
      private String parentId;
@@ -1456,6 +1459,30 @@ public class BusinessUnitDTO{
 
     public void setAllowMultiTime(String allowMultiTime) {
         this.allowMultiTime = allowMultiTime;
+    }
+
+    public String getHostOrganizationAslDefault() {
+        return hostOrganizationAslDefault;
+    }
+
+    public void setHostOrganizationAslDefault(String hostOrganizationAslDefault) {
+        this.hostOrganizationAslDefault = hostOrganizationAslDefault;
+    }
+
+    public String getHostOrganizationAslEnabled() {
+        return hostOrganizationAslEnabled;
+    }
+
+    public void setHostOrganizationAslEnabled(String hostOrganizationAslEnabled) {
+        this.hostOrganizationAslEnabled = hostOrganizationAslEnabled;
+    }
+
+    public String getHostOrganizationAslList() {
+        return hostOrganizationAslList;
+    }
+
+    public void setHostOrganizationAslList(String hostOrganizationAslList) {
+        this.hostOrganizationAslList = hostOrganizationAslList;
     }
 
     @Override
