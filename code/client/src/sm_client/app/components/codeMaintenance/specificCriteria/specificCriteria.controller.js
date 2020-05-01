@@ -1,4 +1,4 @@
-// LINT_TAG A1F7E7829E75953930660B3D181DBBAD2CB98946CD4768DC30A006C30403917F
+// LINT_TAG 257156CAE0035E1D57A02CB4635BBEE52CB3AB45DC0273C302FDB99D8E7283D7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -64,6 +64,8 @@ class SpecificCriteriaController extends ComponentController {
         this.prevSpecCritGridConfig = this.getPrevSpecCritWizListGridConfig();
         this.prevSpecCritGenericName = this.enums.PREV_SPEC_CRIT_WIZ_LIST_GENERIC_NAME;
         this.isCritCreated = false;
+
+        this.domain.disableCopyHeader = true;
 
         this.showError = false;
 
@@ -289,6 +291,7 @@ class SpecificCriteriaController extends ComponentController {
         if (rowData && rowData.length > 0 && rowData[0] && rowData[0].partNumber) {
             if (this.findFormTarget == 'main') {
                 this.domain.headerData.partNumber = rowData[0].partNumber;
+                this.domain.headerData.partRevision = rowData[0].partRevision;
             } else if (this.findFormTarget == 'copyCriteria') {
                 this.copyWizQuery.partNumber = rowData[0].partNumber;
                 //this.copyWizQuery.partRevision = rowData[0].partRevision;
@@ -299,6 +302,18 @@ class SpecificCriteriaController extends ComponentController {
                 }
             }
         }
+    }
+
+    populateForPartNumber () {
+        let params = {
+            "partNumber":   this.domain.headerData.partNumber,
+            "businessUnit": this.userData.businessUnit,
+        };
+        this.dataService.getItemMaster(params).then(result => result.data).then(data => {
+            if (!data.message && data.itemMaster) {
+                this.domain.headerData.partRevision = data.itemMaster.partRevision;
+            }
+        });
     }
 
     openCustomerFindForm () {

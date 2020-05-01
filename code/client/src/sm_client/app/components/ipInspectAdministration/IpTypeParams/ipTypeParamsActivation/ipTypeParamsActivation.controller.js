@@ -1,4 +1,4 @@
-// LINT_TAG D18B0790DCFFD6F4164742A0B46AD485D04E62CFAAA1D607CB3282479616449B
+// LINT_TAG 6D803D42AAD37C5D462118B3AC155758EC8092485563AAAB3AC9837CD3CB1F65
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -14,7 +14,7 @@ class IpTypeParamsActivationController extends IpTypeParamsController {
         this.ipTypeParamsActivationService = ipTypeParamsActivationService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
         var self = this;
 
@@ -32,44 +32,44 @@ class IpTypeParamsActivationController extends IpTypeParamsController {
             }
         });
 
-
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
-        
 
-        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.displayRevisedDate();
-         });
+        });
 
-        this.displayInspMenuItemsArray = ["N","I","C","B"]
+        this.displayInspMenuItemsArray = [
+            { "id": "N", "name": "None" },
+            { "id": "I", "name": "IP History" },
+            { "id": "C", "name": "NC History" },
+            { "id": "B", "name": "Both" }
+        ];
         this.displayRevisedDate();
-        setTimeout($("#typeCodeFld").focus(),500);
-
+        setTimeout($("#typeCodeFld").focus(), 500);
     }
 
-    displayRevisedDate(){
-        this.revisionDate = this.dataService.dateToFrmtDateDetailed(this.domain.selectedListRow? this.domain.selectedListRow.revisionDate: null)
+    displayRevisedDate() {
+        this.revisionDate = this.dataService.dateToFrmtDateDetailed(this.domain.selectedListRow ? this.domain.selectedListRow.revisionDate : null);
     }
 
-    validateIpTypeExist(){
-
+    validateIpTypeExist() {
         if (this.domain.selectedListRow.typeCode == null || this.domain.selectedListRow.typeCode.trim() == "") {
             this.scope.$broadcast('PREVENT_ADDING_EMPTY_INSPECTION_TYPE');
-        } else {       
-            if(this.domain.allowIpTypeValidation && this.domain.selectedListRow.ipTypePk == 0){
+        } else {
+            if (this.domain.allowIpTypeValidation && this.domain.selectedListRow.ipTypePk == 0) {
                 let params = {
-                    businessUnit: this.userData.businessUnit,
-                    typeCode: this.domain.selectedListRow.typeCode
-                }
+                    "businessUnit": this.userData.businessUnit,
+                    "typeCode":     this.domain.selectedListRow.typeCode
+                };
                 this.ipTypeParamsActivationService.validateIpTypeExist(params).then(data =>{
-                    if(data.message){
-                        if(data.message == "ACTIVE_IP_TYPE_EXISTS"){
+                    if (data.message) {
+                        if (data.message == "ACTIVE_IP_TYPE_EXISTS") {
                             this.warningMessage = this.vari[0].ACTIVE_IP_TYPE_EXISTS;
                             angular.element("#ipTypeParamsActivationWarningModal").modal("show");
                             this.domain.allowIpTypeValidation = false;
-                        }
-                        else if(data.message == "INACTIVE_IP_TYPE_EXISTS"){
+                        } else if (data.message == "INACTIVE_IP_TYPE_EXISTS") {
                             this.warningYesNoMessage =  this.vari[0].INACTIVE_IP_TYPE_EXISTS;
                             angular.element("#ipTypeParamsActivationYesNoWarningModal").modal("show");
                             this.inactiveIpType = data.ipTypeRecord;
@@ -82,7 +82,7 @@ class IpTypeParamsActivationController extends IpTypeParamsController {
         }
     }
 
-    setInActiveRecord(){
+    setInActiveRecord() {
         this.domain.selectedListRow = this.inactiveIpType;
         this.domain.selectedListRow.rstatus = "A";
         this.domain.selectedListRow.ipTypePk = 0;
@@ -90,17 +90,14 @@ class IpTypeParamsActivationController extends IpTypeParamsController {
         this.domain.allowIpTypeValidation = false;
     }
 
-    ipTypeChanged(){
+    ipTypeChanged() {
         this.domain.allowIpTypeValidation = true;
-        this.dataChanged()
+        this.dataChanged();
     }
-
-
 
     cleanup ( eventType, event ) {
-       return this.cleanupHandlerEvent ( eventType, event ) ;
+        return this.cleanupHandlerEvent ( eventType, event ) ;
     }
-  
 }
 
 export default IpTypeParamsActivationController;
