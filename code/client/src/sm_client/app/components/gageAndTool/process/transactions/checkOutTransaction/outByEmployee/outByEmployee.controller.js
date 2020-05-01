@@ -1,4 +1,4 @@
-// LINT_TAG BBC82971FCF72D8A8DB5C9CD620B7B32411549AAE6F9045D64C2CB39C1741CE5
+// LINT_TAG 64A1DE5FBDE485FED390709A3A040820C7E1C1C3AA7EBAA61160B091735E3729
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -34,6 +34,7 @@ class OutByEmployeeController extends CheckOutTransactionController {
         this.restService = restService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.domain.header = {};
+        this.domain.header.loginId = this.userData.loginId;
         this.domain.requestingEmployee = {};
         this.currentSelectedRecord = {};
         this.currentCustomerFindFormField = '';
