@@ -5,7 +5,7 @@
        date: 05/01/2020
    versions: 10.0.0.12
       issue: TQ-2618
-       desc: Remove erroneous data from and add Unique Index to RI_CLAUSE_TO_CRIT_EXT
+       desc: Remove erroneous data from and add Unique Index to RI_COMM_TO_CRIT_EXT
 */
 
 
@@ -18,7 +18,7 @@ DECLARE
   table_does_not_exist EXCEPTION;
   PRAGMA EXCEPTION_INIT(table_does_not_exist, -942);
 BEGIN
-  filename := 'o200501a';
+  filename := 'o200501b';
   res := update_begin_step(filename, '10.0.0.12');
   if res = 1 then
     Begin
@@ -33,23 +33,23 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  
 	   BEGIN
-			BEGIN
-				Execute IMMEDIATE 'DELETE FROM RI_CLAUSE_TO_CRIT_EXT
+		   BEGIN
+				Execute IMMEDIATE 'DELETE FROM RI_COMM_TO_CRIT_EXT
 									WHERE NOT EXISTS (
 										SELECT * FROM (
-											SELECT RI_CLAUSE_TO_CRIT_PK CRITPK,  MAX(DATE_REVISED) MAXDATEREVISED
-											FROM RI_CLAUSE_TO_CRIT_EXT
-											GROUP BY(RI_CLAUSE_TO_CRIT_PK)
+											SELECT RI_COMM_TO_CRIT_PK CRITPK,  MAX(DATE_REVISED) MAXDATEREVISED
+											FROM RI_COMM_TO_CRIT_EXT
+											GROUP BY(RI_COMM_TO_CRIT_PK)
 											) MAXQUERY
-										WHERE RI_CLAUSE_TO_CRIT_EXT.RI_CLAUSE_TO_CRIT_PK = MAXQUERY.CRITPK 
-										AND RI_CLAUSE_TO_CRIT_EXT.DATE_REVISED = MAXQUERY.MAXDATEREVISED
+										WHERE RI_COMM_TO_CRIT_EXT.RI_COMM_TO_CRIT_PK = MAXQUERY.CRITPK 
+										AND RI_COMM_TO_CRIT_EXT.DATE_REVISED = MAXQUERY.MAXDATEREVISED
 									)';
-	   		Execute Immediate 'ALTER TABLE RI_CLAUSE_TO_CRIT_EXT ADD CONSTRAINT RI_CLAUSE_TO_CRIT_EXT_PK PRIMARY KEY (RI_CLAUSE_TO_CRIT_PK)';
+	   		Execute Immediate 'ALTER TABLE RI_COMM_TO_CRIT_EXT ADD CONSTRAINT RI_COMM_TO_CRIT_EXT_PK PRIMARY KEY (RI_COMM_TO_CRIT_PK)';
 	   		EXCEPTION
 	   			WHEN table_does_not_exist THEN
 	        		NULL;
 			END;
-	   END
+	   END;
 
 		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

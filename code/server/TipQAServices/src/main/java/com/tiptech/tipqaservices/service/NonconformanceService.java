@@ -6306,11 +6306,19 @@ public class NonconformanceService {
         BaseDTO response = new BaseDTO();
         String checkedStatus = "";
         Date checkedDate = dateUtils.getCurrentDBDate();
-        long mtsn = memoService.saveMemo("NC", req.getBusinessUnit(), req.getComments(), 0L);
         for (Long ncsn : req.getNcsn()) {
             Nonconform record = nonconformanceDAO.getNonconformance(ncsn, req.getBusinessUnit());
             checkedStatus = req.getCheckedStatus().toUpperCase();
             record.setCheckedStatus(checkedStatus);
+            MemoResponseDTO prevMemo = memoService.getMemoText(new MemoRequestDTO("NC", "A", record.getPhysAccountMtsn(), req.getBusinessUnit()), req.getBusinessUnit());
+            String updatedMemo = "";
+            if(!isNullorEmpty(req.getComments())) {
+                updatedMemo = req.getComments();
+            }
+            if(!isNullorEmpty(prevMemo.getText())){
+                updatedMemo = updatedMemo + "\n ******************** \n" + prevMemo.getText();
+            }
+            long mtsn = memoService.saveMemo("NC", req.getBusinessUnit(), updatedMemo, record.getPhysAccountMtsn());
             record.setPhysAccountMtsn(mtsn);
             switch (checkedStatus) {
                 case "O":
