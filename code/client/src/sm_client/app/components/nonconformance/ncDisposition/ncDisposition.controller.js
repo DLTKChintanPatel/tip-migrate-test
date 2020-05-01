@@ -1,4 +1,4 @@
-// LINT_TAG 40DAC891A9DEEE11F0D17D03BDFB6D82C2D6CA00CA2AA39848B4126BD35A91EC
+// LINT_TAG ED1F9EB9D0F341374A23FC5890937BEA4A8E6DA9ACA06507C549041A129E0811
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -3012,6 +3012,17 @@ class ncDispositionController extends NonconformanceController {
         };
         gridConfig.selection = {
             "mode": 'multiple'
+        };
+
+        let dataGrid = getGridInstance(this.traceGridContainer);
+        dataGrid.refresh();
+
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            var keys = e.component.getSelectedRowKeys();
+            if (keys.length > 0) {
+                this.enableDisableSplitButton(keys[0]);
+            }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClickForTrace', e );
