@@ -1,4 +1,4 @@
-// LINT_TAG A1F7E7829E75953930660B3D181DBBAD2CB98946CD4768DC30A006C30403917F
+// LINT_TAG BFF117C27FF695646305DC5CCCFBBD4289662C3236C9AD34A25EFA7845F426C4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -289,6 +289,7 @@ class SpecificCriteriaController extends ComponentController {
         if (rowData && rowData.length > 0 && rowData[0] && rowData[0].partNumber) {
             if (this.findFormTarget == 'main') {
                 this.domain.headerData.partNumber = rowData[0].partNumber;
+                this.domain.headerData.partRevision = rowData[0].partRevision;
             } else if (this.findFormTarget == 'copyCriteria') {
                 this.copyWizQuery.partNumber = rowData[0].partNumber;
                 //this.copyWizQuery.partRevision = rowData[0].partRevision;
@@ -299,6 +300,18 @@ class SpecificCriteriaController extends ComponentController {
                 }
             }
         }
+    }
+
+    populateForPartNumber () {
+        let params = {
+            "partNumber":   this.domain.headerData.partNumber,
+            "businessUnit": this.userData.businessUnit,
+        };
+        this.dataService.getItemMaster(params).then(result => result.data).then(data => {
+            if (!data.message && data.itemMaster) {
+                this.domain.headerData.partRevision = data.itemMaster.partRevision;
+            }
+        });
     }
 
     openCustomerFindForm () {
