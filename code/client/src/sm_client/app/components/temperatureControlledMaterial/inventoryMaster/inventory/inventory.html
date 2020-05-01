@@ -37,7 +37,7 @@
                 <span class="required" ng-show="vm.showToolNumAsterisk()">*</span>
             </div>
             <div class="row">
-                <input id="toolNumInput" ng-disabled="vm.disableFldBasedOnCondition()" maxlength="50"
+                <input id="toolNumInput" ng-disabled="vm.disableFldBasedOnCondition()" capitalize="true" maxlength="50"
                        ng-change="vm.dataChanged()" class="form-control" ng-class="{'required-field': vm.showToolNumAsterisk()}" type="text" ng-model="vm.record.toolNum"
                        style="width:80%" name="toolNumInput" autocomplete="off"><span
                 ng-hide="vm.disableFldBasedOnCondition()"
