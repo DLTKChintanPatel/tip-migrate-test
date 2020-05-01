@@ -11,7 +11,19 @@ class AmPassFailCodeFormController extends AmPassFailCodeController {
 
         var self = this;
 
-        
+        this.statusOptions = [ {
+            "id":   '',
+            "name": ''
+        },{
+            "id":   'P',
+            "name": 'Pass' 
+        }, {
+            "id":   'F',
+            "name": 'Fail'
+        }, {
+            "id":   'N',
+            "name": 'N/A'
+        } ];
 
         $scope.$on('AMPF_RECORD_CREATE', function (event, arg) {
             self.createNewPfCode();

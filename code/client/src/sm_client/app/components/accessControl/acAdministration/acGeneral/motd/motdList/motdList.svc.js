@@ -1,4 +1,4 @@
-// LINT_TAG BA85339A0E813C0C2EC3B901C37957171961B00EDCCB20E1B540134B44AE52B0
+// LINT_TAG 5F8D3E48E33433167874BD6056EC111DB3A97B5D8109FE5905DE6CA12A305D0E
 'use strict';
 import $log from 'hlog';
 
@@ -18,6 +18,7 @@ class motdListService {
             {
                 "alignment": "center",
                 "dataField": 'expireDateValue',
+                "dataType":  'date',
                 "caption":   lang.MOTD_DATE_EXPIRE
             },
             {

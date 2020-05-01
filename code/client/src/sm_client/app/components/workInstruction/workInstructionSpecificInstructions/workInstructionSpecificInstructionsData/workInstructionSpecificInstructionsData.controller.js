@@ -395,7 +395,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         let findFormParams = {
             "appliesTo": "OPERATION"
         };
-        openDataSegmentFindForm(this, true, findFormParams, this.$timeout, true);
+        openDataSegmentFindForm(this, true, findFormParams, this.$timeout, true, true);
     }
 
     dataSegmentFindFormGridClickOK(row) {

@@ -1,4 +1,4 @@
-// LINT_TAG 2B4F5C70C7F37B00937F743168380DCBD3C3E4522D8ED01330AEFEE6EB13B389
+// LINT_TAG 13DCFBC88C67C31057DD3C55B098438C37899D868A6EBBC28E9ADC15DFE8C785
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignments from '../serialNumAssignments.controller';
@@ -31,7 +31,6 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
 
         var self = this;
 
-
         $scope.$on( 'tip:logout', () => {
             $log.info("serialNumAssignmentsFormView tip:logout");
             self.removeOrAddListeners(false);
@@ -56,9 +55,11 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
 
         this.initAttachmentBars();
 
+        this.serialNumAssignmentsHistoryListGridConfig = this.getHistoryListGridConfig(this);
+
         this.timeout(() => {
- this.loadCommentData(); 
-}, 0);
+            this.loadCommentData();
+        }, 0);
     }
 
     initAttachmentBars () {
@@ -224,7 +225,7 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
         });
     }
 
-    getHistoryListGridConfig (  ) {
+    getHistoryListGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.serialNumAssignmentsFormViewService.getHistoryListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -259,7 +260,6 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
         };
         return gridConfig;
     }
-
 
     cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );

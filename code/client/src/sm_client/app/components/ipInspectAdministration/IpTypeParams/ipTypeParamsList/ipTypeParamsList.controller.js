@@ -1,4 +1,4 @@
-// LINT_TAG 872AC803E405D447840BE550276114024BB1C3691B1F426F589CB6C18DF9AA8
+// LINT_TAG 9710AC08669D6EC709DBCEE6F735A5B05738C1D291CE8CEA69931C6B8ADF1F6B
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class IpTypeParamsListController extends IpTypeParamsController {
     constructor(ipTypeParamsListService, dataService, $state, iptypeparamsdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super('ipTypeParamsList', dataService, iptypeparamsdomain, ipTypeParamsListService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
+        super('ipTypeParamsList', dataService, iptypeparamsdomain, ipTypeParamsListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -76,8 +76,7 @@ class IpTypeParamsListController extends IpTypeParamsController {
         } else {
             this.ipTypeParamsListService.getIPTypeList().then(data =>{
                 if (data.message) {
-                    this.warningMessage = data.message;
-                    angular.element("#ipTypeParamsListWarningModal").modal("show");
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     for (let type of data.types) {
                         if (type.labelSn === 0) {
@@ -203,8 +202,7 @@ class IpTypeParamsListController extends IpTypeParamsController {
                     this.changeSelectedRow();
                 }
             } else {
-                this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                angular.element( '#ipTypeParamsListWarningModal' ).modal( 'show' );
+                self.messageDialogBoxService.show("SAVE_DATA_WARNING", self.enums.MESSAGE_DIALOG_BOX.OK);
                 e.preventDefault();
             }
         };

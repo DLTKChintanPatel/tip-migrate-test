@@ -11,8 +11,17 @@ class gtTypeCalibrationController extends gtTypeController {
         this.scope = $scope;
         this.domain = gttypedomain;
         this.gtTypeCalibrationService = gtTypeCalibrationService;
-        //this.validationTypes = ['O','L','V', 'N', 'D'];
-        this.validationTypes = [ 'T', 'C', 'D' ];
+        // this.validationTypes = [ 'T', 'C', 'D' ];
+        this.validationTypes = [ {
+            "id":   'T',
+            "name": 'Today'
+        }, {
+            "id":   'C',
+            "name": 'Current Calibration/PM Due Date'
+        }, {
+            "id":   'D',
+            "name": 'Date Completed'
+        } ];
         this.nmpOptions = [ {
             "id":   'N',
             "name": this.vari[0].NMP_NO_MESSAGE 

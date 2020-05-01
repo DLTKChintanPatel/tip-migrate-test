@@ -118,8 +118,7 @@
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].FREQUENCY_TYPE}}" ng-mouseenter="vm.openHelpInfo('Frequency_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FREQUENCY_TYPE
                             }}</label>
                         <select class="form-control" style="width:140px;" ng-change="frequencyNumberDisable()"
-                            ng-model="vm.domain.dmType.frequencyType" ng-disabled="vm.screenIsViewOnly">
-                            <option ng-repeat="select in vm.frequencyTypeList" value="{{select}}">{{select}}</option>
+                            ng-model="vm.domain.dmType.frequencyType" ng-options="x.id as x.name for x in vm.frequencyTypeList" ng-disabled="vm.screenIsViewOnly">
                         </select>
                     </div>
                     <div class="col-md-12">

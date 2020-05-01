@@ -13,7 +13,15 @@ class AmTypeCriteriaController extends AmTypeController{
         this.domain = amTypeDomain;
         this.parentScope = $scope.$parent.$parent;
 		this.amTypeService = amTypeService;
-		this.displayOrderRange = Array.from(Array(5), (_, i) => i + 1);
+        this.displayOrderRange = Array.from(Array(5), (_, i) => i + 1);
+        
+        this.auditScoreList = [{
+            "id":   'O',
+            "name": 'On'
+        }, {
+            "id":   'D',
+            "name": 'Disable'
+        } ];
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "amTypeCriteria tip:logout" );
