@@ -1,4 +1,4 @@
-// LINT_TAG C66EBD16D412793EBD4CDDA14D6B874F80AA1AE8980EBAD47213308C2FC58E8C
+// LINT_TAG 5A64D991959DABFC651F3F8299154E9E99C57202C7D13E776341A88E8E9E503F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4472,6 +4472,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgReceiver.setAttachmentGrp(0);
                     stgReceiver.setAttachmentOnlyUpdate("F");
                     stgReceiver.setTransType("A");
+
+                    if(EnumTypes.RECEIVER_TRANSACTION_TYPE.RETURN_TO_RECEIVING.getValue().equals(stgReceiver.getTransactionType())) {
+                        populateProjectTaskIdFormReceiver(sessionFactoryORA, stgReceiver);
+                    }
+
                     response = stgReceiverDAO.saveReceiver(stgReceiver,true,logId, agentInfo, logs);
                     if(hostRecordDate.after(currentDate)) {
                         currentDate = hostRecordDate;
@@ -4493,6 +4498,50 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent Receiver");
         return  response;
+    }
+
+    private void populateProjectTaskIdFormReceiver(SessionFactory sessionFactoryORA, StgReceiver stgReceiver) throws Exception {
+        Object[] hostTransactionRecord = getHostPoTransactionRecord(sessionFactoryORA,stgReceiver.getParentTransactionId());
+        if(hostTransactionRecord == null) {
+            stgReceiver.setrStatus("C");
+            return;
+        }
+        String hostOrderNumber = hostTransactionRecord[1] == null ? null : ((BigDecimal) hostTransactionRecord[1]).toString();
+        Long projectId = hostTransactionRecord[2] == null ? null :((BigDecimal) hostTransactionRecord[2]).longValue();
+        Long taskId =  hostTransactionRecord[3] == null ? null : ((BigDecimal) hostTransactionRecord[3]).longValue();
+
+        //if project id or task id is null then there is no Return process needed.
+        if(projectId == null || taskId == null || projectId == 0 || taskId == 0) {
+            stgReceiver.setrStatus("C");
+            return;
+        }
+        stgReceiver.setHostOrderNumber(hostOrderNumber);
+        stgReceiver.setTaskId(taskId);
+        stgReceiver.setProjectId(projectId);
+
+    }
+
+    private Object[] getHostPoTransactionRecord(SessionFactory sessionFactoryORA, String parentTransactionId) throws Exception {
+        Session session = null;
+        try {
+            session = sessionFactoryORA.openSession();
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("select TRANSACTION_ID, PARENT_TRANSACTION_ID, PROJECT_ID, TASK_ID " +
+                    " from APPS.RCV_TRANSACTIONS " +
+                    " where TRANSACTION_ID = :parentTransactionId ");
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameter("parentTransactionId", parentTransactionId);
+            List<Object[]> hostRecords = query.list();
+            if (hostRecords != null && !hostRecords.isEmpty()) {
+                return hostRecords.get(0);
+            }
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+
+        return  null;
     }
 
     private List<Object[]> getHostReceiver(SessionFactory sessionFactoryORA, StringBuilder sql, List<String> orgIds, Date lastRan) {

@@ -1,4 +1,4 @@
-// LINT_TAG DD70F1A69C5CAA83611C3EF9ED684B867A08C5AD29B8E009B2E03856F4A04294
+// LINT_TAG BCE2A336F9391F6F614D0E15FE8A68B1529D00E90233910BABE07F42BE256D14
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -12,7 +12,7 @@ public class RiPoDistributions extends DomainBase {
     private String rStatus;
     private String project;
     private BigDecimal quantityOrdered;
-    private Long quantityDelivered;
+    private BigDecimal quantityDelivered;
     private String transactionType;
     private String hostOrderNumber;
     private String hostMrpType;
@@ -90,11 +90,11 @@ public class RiPoDistributions extends DomainBase {
         this.quantityOrdered = quantityOrdered;
     }
 
-    public Long getQuantityDelivered() {
+    public BigDecimal getQuantityDelivered() {
         return quantityDelivered;
     }
 
-    public void setQuantityDelivered(Long quantityDelivered) {
+    public void setQuantityDelivered(BigDecimal quantityDelivered) {
         this.quantityDelivered = quantityDelivered;
     }
 

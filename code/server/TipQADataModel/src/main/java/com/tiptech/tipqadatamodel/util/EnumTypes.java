@@ -1,4 +1,4 @@
-// LINT_TAG AF8948BDFF3315FDDC6B38ABA9121D76A08C3C01B88CBFF110516573BE22DAA5
+// LINT_TAG F6561ABBB7BDCAC5AE219B2DCA9E9AE5AEFF11F8951B1701F5DDFA136AA6E8AD
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -706,4 +706,20 @@ public final class EnumTypes {
             return value;
         }
     };
+
+    public static enum RECEIVER_TRANSACTION_TYPE {
+        RECEIVE("RECEIVE"),
+        CORRECT("CORRECT"),
+        TRANSFER("TRANSFER"),
+        RETURN_TO_RECEIVING("RETURN TO RECEIVING");
+        private final String value;
+
+        private RECEIVER_TRANSACTION_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
 }
