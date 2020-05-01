@@ -1,6 +1,7 @@
 // LINT_TAG 5BD17B0A1B81E7732885C265B77858F82D64F52EC430D35DB3BFC1909EFB8165
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.LoggedInUsersHistResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.LoggedInUsersRequestDTO;
 import com.tiptech.tipqaservices.dto.LoggedInUsersResponseDTO;
@@ -25,7 +26,7 @@ public class LoggedInUsersController {
     public LoggedInUsersResponseDTO getLoggedInUsers(@RequestBody LoggedInUsersRequestDTO request) {
         LoggedInUsersResponseDTO response;
         try {
-            response = loggedInUsersService.getLoggedInUsersList();
+            response = loggedInUsersService.getLoggedInUsersList(request);
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new LoggedInUsersResponseDTO();
@@ -58,5 +59,19 @@ public class LoggedInUsersController {
             e.printStackTrace();
             logger.error(e.getMessage(), e);
         }
+    }
+
+    @RequestMapping(value = "/getLoggedInUsersHist", method = RequestMethod.PUT)
+    public LoggedInUsersHistResponseDTO getLoggedInUsersHist(@RequestBody LoggedInUsersRequestDTO request) {
+        LoggedInUsersHistResponseDTO response;
+        try {
+            response = loggedInUsersService.getLoggedInUsersHist(request);
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new LoggedInUsersHistResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
     }
 }

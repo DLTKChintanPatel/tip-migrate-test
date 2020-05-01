@@ -1,4 +1,4 @@
-// LINT_TAG DBEAF10D352D876D13B7151CA963242F5199A0949047B8EF66EEB025C9AB6EAC
+// LINT_TAG 926A1F1075BD313E15AA17AF39998F436B3271703FEBE6FE26BE0BCAF2759BD9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -550,6 +550,15 @@ public class ManufacturingPlanService {
 
     public RoutingUpdateResponseDTO addRouteToPlan(MfgPlanApplyRoutingStepsRequestDTO req) throws SQLException, Throwable {
         RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
+        if(req.getRouteCode().getMrpRouteRev() != null) {
+            List<GRouteCode> plansWithSameRouteCodeAndMrpRev = gRouteCodeDAO.getRouteCodeAssociatedToSomePlanByrouteCodeAndMrpRev(req.getRouteCode().getRouteCode(),
+                    req.getRouteCode().getMrpRouteRev(), req.getRouteCode().getBusinessUnit());
+            if(plansWithSameRouteCodeAndMrpRev != null && plansWithSameRouteCodeAndMrpRev.size() > 0) {
+                response.setMessage("DUPLICATE_PLAN_EXISTS_WITH_ROUTE_CODE_AND_MRP_ROUTE_REV");
+                response.setRouteCode(plansWithSameRouteCodeAndMrpRev.get(0));
+                return response;
+            }
+        }
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GRouteCode routeCode = gRouteCodeDAO.getRouteCode(
                 req.getRouteCode().getRouteCode(),
@@ -655,6 +664,7 @@ public class ManufacturingPlanService {
                         instruction.setPlanNumber(req.getPlanNumber());
                         instruction.setPlanRevision(req.getPlanRevision());
                         instruction.setPlanApprovalStatus("NEW");
+                        instruction.setRecordChanged("F");
                         instruction.setWhoModified(userInfo.getLoginId());
                         instruction.setDateModified(dateUtils.getCurrentDBDate());
                         instruction.setPartNumber(plan.getPartNumber());
@@ -942,6 +952,7 @@ public class ManufacturingPlanService {
                         instruction.setPlanApprovalStatus("NEW");
                         instruction.setWhoModified(userInfo.getLoginId());
                         instruction.setDateModified(dateUtils.getCurrentDBDate());
+                        instruction.setRecordChanged("F");
                         instructionList.add(instruction);
                     }
                     
@@ -974,6 +985,7 @@ public class ManufacturingPlanService {
                             instruction.setPlanNumber(req.getPlanNumber());
                             instruction.setPlanRevision(req.getPlanRevision());
                             instruction.setPlanApprovalStatus("NEW");
+                            instruction.setRecordChanged("F");
                             instruction.setWhoModified(userInfo.getLoginId());
                             instruction.setDateModified(dateUtils.getCurrentDBDate());
                             instructionList.add(instruction);
@@ -1799,6 +1811,10 @@ public class ManufacturingPlanService {
             specificInstRequest.setBusinessUnit(req.getBusinessUnit());
             specificInstRequest.setrStatus("A");
             GetSpecificInstructiosForPlanResponseDTO specificInstResponse = getSpecificInstructiosForPlan(specificInstRequest);
+            if(response.getWorkOrderList() == null) {
+                List<String> woList = new ArrayList<>();
+                response.setWorkOrderList(woList);
+            }
             
             manufacturingPlanDAO.saveUpdatePlanApprovals(saveObjectList, items, businessUnitList, dateUtils.getCurrentDBDate(), userInfo.getLoginId(), req.getWorkOrder());
             for (GPlanAppr item : items) {
@@ -1810,7 +1826,7 @@ public class ManufacturingPlanService {
                         item.getItemValue(),
                         item.getSpecInstSn());
                 if ("PLAN HEADER".equals(item.getPlanItem()) && "APPROVED".equals(item.getPlanApprovalStatus())) {
-                    response.setWorkOrderList(applyPlanRoutingToWorkOrders(item.getPlanNumber(), item.getPlanRevision(), businessUnitList));
+                    mergeAllWoOrdersForMFG(applyPlanRoutingToWorkOrders(item.getPlanNumber(), item.getPlanRevision(), businessUnitList), response.getWorkOrderList());
                 }
                 CreateUpdatePlanApprovalRequestDTO sortReqDto = new CreateUpdatePlanApprovalRequestDTO();
                 sortReqDto.setApprovalList(newApprovalList);
@@ -1835,6 +1851,12 @@ public class ManufacturingPlanService {
             }
         }
         return response;
+    }
+
+    private void mergeAllWoOrdersForMFG(List<String> newList, List<String> oldList) {
+        if(newList != null){
+            oldList.addAll(newList);
+        }
     }
 
     private List<String> applyPlanRoutingToWorkOrders(Long planNumber, Long planRevision, List<String> businessUnitList) throws SQLException {
@@ -2253,7 +2275,12 @@ public class ManufacturingPlanService {
                             long changeEventNum = gWorkOrders.getChangeEventNum();
                             gWorkOrders.setChangeEventNum(changeEventNum - 1);
                             long routeRev = gWorkOrders.getRouteRev();
-                            gWorkOrders.setRouteRev(routeRev + 1);
+                            Long newRouteRev = workOrderDAO.getMaxGWoOpStepsRouteRev(session, request.getItemValue(), gWorkOrders.getBusinessUnit());
+                            if(isNull(newRouteRev) || newRouteRev < routeRev) {
+                                newRouteRev = routeRev;
+                            }
+                            newRouteRev++;
+                            gWorkOrders.setRouteRev(newRouteRev);
                             gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision() + 1);
                             gWorkOrders.setPlanApprovalStatus("APPROVED");
                             session.update(gWorkOrders);
@@ -2273,6 +2300,26 @@ public class ManufacturingPlanService {
                             List<GWorkOrderOperationSteps> oldOperationRecords =
                                     workOrderDAO.getOldGWorkOrderOperationSteps(session, request.getItemValue(), request.getBusinessUnit(), changeEventNum - 1);
 
+                            List<GWorkOrderOperationSteps> filteredOperationSteps = new ArrayList<>();
+
+                            for(GWorkOrderOperationSteps record : oldOperationRecords) {
+                                GWorkOrderOperationSteps found = null;
+                                for(GWorkOrderOperationSteps record1 : filteredOperationSteps) {
+                                    if (record1.getStepOrder() == record.getStepOrder() && record1.getStepOrderSub() == record.getStepOrderSub()) {
+                                        found = record1;
+                                        break;
+                                    }
+                                }
+                                if(isNull(found)) {
+                                    filteredOperationSteps.add(record);
+                                } else {
+                                    if(found.getRouteRev() < record.getRouteRev()) {
+                                        filteredOperationSteps.remove(found);
+                                        filteredOperationSteps.add(record);
+                                    }
+                                }
+                            }
+
                             List<GWorkOrderOperationSteps> operationRecordsToRevert =
                                     workOrderDAO.getGWorkOrderOperationStepsAtChange(session, request.getItemValue(), request.getBusinessUnit(), changeEventNum);
 
@@ -2282,8 +2329,8 @@ public class ManufacturingPlanService {
                                 session.delete(record);
                             }
 
-                            for (GWorkOrderOperationSteps record : oldOperationRecords) {
-                                workOrderDAO.revertGWorkOrderOperationSteps(session, record, routeRev + 1, userInfo.getLoginId());
+                            for (GWorkOrderOperationSteps record : filteredOperationSteps) {
+                                workOrderDAO.revertGWorkOrderOperationSteps(session, record, newRouteRev, userInfo.getLoginId());
                             }
 
                             WorkOrderQueryResult result = new WorkOrderQueryResult();
@@ -2364,19 +2411,18 @@ public class ManufacturingPlanService {
                                 session.update(changeRecord);
                             }
 
-                            if (!isNull(request.getSpecInstSn()) && request.getSpecInstSn() > 0) {
-                                manufacturingPlanDAO.cancelGInstruction(request.getSpecInstSn(),
-                                        request.getBusinessUnit(),
-                                        userInfo.getLoginId(),
-                                        session);
+                            manufacturingPlanDAO.cancelGInstruction(request.getPlanNumber(),
+                                    request.getPlanRevision(),
+                                    request.getBusinessUnit(),
+                                    userInfo.getLoginId(),
+                                    session);
 
-                                changeRecord = updateChangeEventForAll(request.getPlanNumber(),
-                                        request.getPlanRevision(),
-                                        businessUnitList,
-                                        "S", "NEW");
-                                if (!isNull(changeRecord)) {
-                                    session.update(changeRecord);
-                                }
+                            changeRecord = updateChangeEventForAll(request.getPlanNumber(),
+                                    request.getPlanRevision(),
+                                    businessUnitList,
+                                    "S", "NEW");
+                            if (!isNull(changeRecord)) {
+                                session.update(changeRecord);
                             }
 
                             manufacturingPlanDAO.deletePlanApprs(request.getPlanNumber(), request.getPlanRevision(), request.getBusinessUnit(), session);

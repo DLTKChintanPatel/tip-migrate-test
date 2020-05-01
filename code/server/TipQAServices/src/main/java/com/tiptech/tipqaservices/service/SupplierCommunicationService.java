@@ -1,4 +1,4 @@
-// LINT_TAG AFD5F0C06D47816DD3FAEE4D9CECABBB216A717B098A13066F586439FE700F73
+// LINT_TAG 22BF3BAF6E4ABE48373BE23CDB677E02B30786DECE450D8E054FDD5DC73FDC12
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -171,13 +171,6 @@ public class SupplierCommunicationService {
         letterSetup.setRevisedBy(request.getLoginId());
         letterSetup.setRevisionDate(dateUtils.getCurrentDBDate());
         response = supplierCommunicationDao.saveLetterSetup(letterSetup, request.getLetterSetupQm(), request.getDatabaseType());
-        
-        if (isNewRecord && "ORACLE".equals(request.getDatabaseType().toUpperCase())){
-            SrVendorLetter newLetterSetup = response.getLetterSetup();
-            newLetterSetup.setSrVendorLetterPk(newLetterSetup.getSrVendorLetterPk() + 1);
-            response.setLetterSetup(newLetterSetup);
-        }
-        
         return response;
     } 
     

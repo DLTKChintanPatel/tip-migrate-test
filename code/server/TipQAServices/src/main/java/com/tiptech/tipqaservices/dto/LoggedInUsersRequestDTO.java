@@ -5,6 +5,7 @@ public class LoggedInUsersRequestDTO {
     private String loginId;
     private String businessUnit;
     private String api;
+    private boolean showAllBu;
 
     public String getApi() {
         return api;
@@ -36,5 +37,13 @@ public class LoggedInUsersRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public boolean isShowAllBu() {
+        return showAllBu;
+    }
+
+    public void setShowAllBu(boolean showAllBu) {
+        this.showAllBu = showAllBu;
     }
 }

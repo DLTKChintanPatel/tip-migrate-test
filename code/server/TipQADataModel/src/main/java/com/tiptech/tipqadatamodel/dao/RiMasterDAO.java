@@ -1,4 +1,4 @@
-// LINT_TAG 3DC1B86226F5947F562A1DE2694C775E42E0EA08E5691EB4E59E6FBD454A0807
+// LINT_TAG 67C747776D2068B5E92B86BBD63C563847DCF488FDF83E89ED0C60D643CEC534
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -234,10 +234,10 @@ public class RiMasterDAO extends BaseDAO {
     
     @Transactional
     public List<RiMasterQueryResultRecordDTO> getRiMasterQueryResultList(List<String> businessUnitList, String businessUnit, String partNumber, String partRevision, String supplier, String siteCode, String manufacturer, String partFamily, String partCriticalityCode, Date dateOfFirstReceipt,
-            String currentLevel, String previous, String changeDirection, String revisedBy, String changeSource, String reasonChangedSampling, String currentLevelRevision, Date dateRevised,
+            String currentLevel, String previous, String changeDirection, String revisedBy, String changeSource, String reasonChangedSampling, Long currentLevelRevision, Date dateRevised,
             Long lotsSkipped, Long qualificationLots, Long skipLots, String reasonChangedSkipLot, Long qualifyingLotsRequested, Long overrideNumberOfDays, Date dateLastInspected, Date dateLastSkipped, String discontinueSampling, String recordUsedInSampling, String recordUsedInFirstReceiptChecking, String recordUsedInSkipLotChecking, String rStatus) {
         boolean isSamplingFieldFilled = false;
-        if(!isNullorEmpty(currentLevel) || !isNullorEmpty(previous) || !isNullorEmpty(changeDirection) || !isNullorEmpty(revisedBy) || !isNullorEmpty(changeSource) || !isNullorEmpty(reasonChangedSampling) || !isNullorEmpty(currentLevelRevision) || !isNull(dateRevised) || !isNullorEmpty(discontinueSampling) || !isNullorEmpty(recordUsedInSampling)){
+        if(!isNullorEmpty(currentLevel) || !isNullorEmpty(previous) || !isNullorEmpty(changeDirection) || !isNullorEmpty(revisedBy) || !isNullorEmpty(changeSource) || !isNullorEmpty(reasonChangedSampling) || !isNull(currentLevelRevision) || !isNull(dateRevised) || !isNullorEmpty(discontinueSampling) || !isNullorEmpty(recordUsedInSampling)){
             isSamplingFieldFilled = true;
         }
         StringBuilder sql = new StringBuilder(2048);
@@ -355,12 +355,8 @@ public class RiMasterDAO extends BaseDAO {
                 }
             }
             
-            if(!isNullorEmpty(currentLevelRevision)) {
-                if(currentLevelRevision.contains("%") || currentLevelRevision.contains("_")) {
-                    sql.append(" AND (RI_SAMP_LEVEL.CURR_LVL_REV like :currentLevelRevision)");
-                } else {
-                    sql.append(" AND (RI_SAMP_LEVEL.CURR_LVL_REV = :currentLevelRevision)");
-                }
+            if(currentLevelRevision != null) {
+                sql.append(" AND (RI_SAMP_LEVEL.CURR_LVL_REV = :currentLevelRevision)");
             }
 
             if(!isNullorEmpty(changeDirection)) {
@@ -515,7 +511,7 @@ public class RiMasterDAO extends BaseDAO {
                 query.setParameter("discontinueSampling", discontinueSampling);
             }
             
-            if(!isNullorEmpty(currentLevelRevision)) {
+            if(currentLevelRevision != null) {
                 query.setParameter("currentLevelRevision", currentLevelRevision);
             }
             

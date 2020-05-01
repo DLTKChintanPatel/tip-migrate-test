@@ -1,4 +1,4 @@
-// LINT_TAG D6C7DB4B1098ECB5CB1BB4BEC62785B55558B3735F217B24FF26749D40D011A0
+// LINT_TAG A74048C3CFC4883D10E837358E5D1A65BBCB4B798473106CC9E3F843F1444110
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1372,48 +1372,48 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return response;
     }
 
-    public SnSpecInstructions cancelGInstruction(Long specInstSn, String businessUnit, String loginId, Session session) throws Exception{
+    public void cancelGInstruction(long planNumber, long planRevision, String businessUnit, String loginId, Session session) throws Exception{
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
-        SnSpecInstructions response = null;
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", specInstSn));
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-        SnSpecInstructions snSpecInstructionRecord  = querySingle(session, SnSpecInstructions.class, conditions);
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        List<SnSpecInstructionsExt> results = queryList(SnSpecInstructionsExt.class, conditions, session);
 
-        if(snSpecInstructionRecord != null) {
-            SnSpecInstructionsExt ext = getSpecificInstructionExt(snSpecInstructionRecord.getSpecInstSn(), snSpecInstructionRecord.getSpecInstRev(), snSpecInstructionRecord.getBusinessUnit());
-            if(ext != null) {
+        for(SnSpecInstructionsExt ext : results) {
+            conditions.clear();
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.EQ, "specInstSn", ext.getSpecInstSn()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "specInstRev", ext.getSpecInstRev()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+            SnSpecInstructions snSpecInstructionRecord = querySingle(session, SnSpecInstructions.class, conditions);
+
+            if (snSpecInstructionRecord != null) {
                 BeanUtils.copyProperties(ext, snSpecInstructionRecord);
+                Long revision = snSpecInstructionRecord.getSpecInstRev();
+                try {
+                    SnSpecInstructions newInstruction = new SnSpecInstructions();
+                    BeanUtils.copyProperties(snSpecInstructionRecord, newInstruction);
+                    snSpecInstructionRecord.setRStatus("I");
+                    session.update(snSpecInstructionRecord);
+                    newInstruction.setSnSpecInstructionsPk(0);
+                    newInstruction.setPlanApprovalStatus("NEW");
+                    newInstruction.setDateModified(dateUtils.getCurrentDBDate());
+                    newInstruction.setWhoModified(loginId);
+                    newInstruction.setSpecInstRev(revision + 1);
+                    newInstruction.setRStatus("A");
+                    SnSpecInstructionsExt newExt = new SnSpecInstructionsExt();
+                    BeanUtils.copyProperties(newInstruction, newExt);
+                    session.saveOrUpdate(newInstruction);
+                    newExt.setSnSpecInstructionsPk(newInstruction.getSnSpecInstructionsPk());
+                    session.save(newExt);
+                } catch (Exception e) {
+                    throw e;
+                }
             }
         }
-        Long revision = snSpecInstructionRecord.getSpecInstRev();
-        try{
-            SnSpecInstructions newInstruction = new SnSpecInstructions();
-            BeanUtils.copyProperties(snSpecInstructionRecord, newInstruction);
-            snSpecInstructionRecord.setRStatus("I");
-            session.update(snSpecInstructionRecord);
-            newInstruction.setSnSpecInstructionsPk(0);
-            newInstruction.setPlanApprovalStatus("NEW");
-            newInstruction.setDateModified(dateUtils.getCurrentDBDate());
-            newInstruction.setWhoModified(loginId);
-            newInstruction.setSpecInstRev(revision + 1);
-            newInstruction.setRStatus("A");
-            SnSpecInstructionsExt ext = new SnSpecInstructionsExt();
-            BeanUtils.copyProperties(newInstruction, ext);
-            session.saveOrUpdate(newInstruction);
-            response = querySingle(session, SnSpecInstructions.class, conditions);
-            ext.setSnSpecInstructionsPk(response.getSnSpecInstructionsPk());
-            session.save(ext);
-        }
-        catch(Exception e){
-            throw e;
-        }
-
-
-        return response;
     }
 
     public BaseDTO revertGInstruction(Long specInstSn, String businessUnit, Session session) throws Exception{
@@ -1502,11 +1502,13 @@ public class ManufacturingPlanDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         GRouteCode gRouteCodeRecord = querySingle(session, GRouteCode.class, conditions);
 
-        gRouteCodeRecord.setPlanApprovalStatus("NEW");
-        gRouteCodeRecord.setDateModified(dateUtils.getCurrentDBDate());
-        gRouteCodeRecord.setWhoModified(loginId);
-        session.saveOrUpdate(gRouteCodeRecord);
-        response = querySingle(session, GRouteCode.class, conditions);
+        if(!isNull(gRouteCodeRecord)) {
+            gRouteCodeRecord.setPlanApprovalStatus("NEW");
+            gRouteCodeRecord.setDateModified(dateUtils.getCurrentDBDate());
+            gRouteCodeRecord.setWhoModified(loginId);
+            session.saveOrUpdate(gRouteCodeRecord);
+            response = querySingle(session, GRouteCode.class, conditions);
+        }
 
         return response;
     }

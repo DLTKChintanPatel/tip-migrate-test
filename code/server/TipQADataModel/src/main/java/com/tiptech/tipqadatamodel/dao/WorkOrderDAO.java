@@ -1,4 +1,4 @@
-// LINT_TAG E80D414A575A10DC74EF619325E467A46A1BBD18230D2E0A43E64534036D48EE
+// LINT_TAG 16D0D42737368FEAD540ACD21E470101CE388B0999AA44DB0A9C6123D0C7E81
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -230,6 +230,23 @@ public class WorkOrderDAO extends BaseDAO {
         List<GWorkOrderOperationSteps> responseList = query.list();
 
         return responseList;
+    }
+
+    public Long getMaxGWoOpStepsRouteRev(Session session, String workOrder, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select max(ROUTE_REV) from G_WORK_ORDER_OPERATION_STEPS op \n");
+        sql.append("where (WORK_ORDER = :WORK_ORDER) \n");
+        sql.append("and (BUSINESS_UNIT = :BUSINESS_UNIT)");
+
+        NativeQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("WORK_ORDER", workOrder);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        BigDecimal routeRev = (BigDecimal)query.uniqueResult();
+        if(isNull(routeRev)) {
+            return null;
+        } else {
+            return routeRev.longValue();
+        }
     }
 
     public List<GWorkOrderOperationSteps> getHandheldWOOperationAndStepOrderSub(String workOrder, String businessUnit, long stepOrder) {
@@ -2736,7 +2753,7 @@ public class WorkOrderDAO extends BaseDAO {
         // Second type: Operation having no plan details and is common operation
         sb.append(" AND ( \n ");
         sb.append(" (G_OPERATION_HIST.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION_HIST.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) \n ");
-        sb.append(" OR (G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (SELECT COUNT(1) FROM G_OPERATION WHERE G_OPERATION.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE AND G_OPERATION.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) = 0 ) \n ");
+        sb.append(" OR ( (SELECT COUNT(1) FROM G_OPERATION WHERE G_OPERATION.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE AND G_OPERATION.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) = 0 ) \n ");
         sb.append(" ) \n ");
         sb.append(" ORDER BY STEP_ORDER, STEP_ORDER_SUB ");
 

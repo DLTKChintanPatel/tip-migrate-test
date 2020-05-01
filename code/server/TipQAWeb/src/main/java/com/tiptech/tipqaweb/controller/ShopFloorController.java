@@ -1,4 +1,4 @@
-// LINT_TAG 6065116F4C96C1E14F48C509037A1919C757A0D7736A39ADA065000C969573A7
+// LINT_TAG 991D5E000A1D99165E33D47A6BE4C85C289A901736683FF82A5695BE8946D602
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDT
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetSfeBatchRecordsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MatAllocCureValidationForWoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -46,6 +47,7 @@ import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.RecordAssetNumberValidationRequestDTO;
+import com.tiptech.tipqaservices.dto.CommonBooleanResponseDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeClockOnOffResponseDTO;
 import com.tiptech.tipqaservices.dto.MinStepSnRequestDTO;
@@ -404,6 +406,42 @@ public class ShopFloorController {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response = new SFEInstructionDataResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
+    @RequestMapping(value = "sf/checkEligibilityToShowRevisionChangeWarning", method = RequestMethod.PUT)
+    public CommonBooleanResponseDTO checkEligibilityToShowRevisionChangeWarning(@RequestBody SFEInstructionDataRequestDTO req) {
+        CommonBooleanResponseDTO response = new CommonBooleanResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.checkEligibilityToShowRevisionChangeWarning(req);
+            }
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new CommonBooleanResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
+    @RequestMapping(value = "sf/saveRevisionWarningAcknowledgment", method = RequestMethod.PUT)
+    public CommonBooleanResponseDTO saveRevisionWarningAcknowledgment(@RequestBody SFEInstructionDataRequestDTO req) {
+        CommonBooleanResponseDTO response = new CommonBooleanResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.saveRevisionWarningAcknowledgment(req);
+            }
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new CommonBooleanResponseDTO();
             response.setMessage("Service failed due to unexpected exception." + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -1161,6 +1199,20 @@ public class ShopFloorController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/validateMaterialCureForWorkOrder", method = RequestMethod.PUT)
+    public MatAllocCureValidationForWoResponseDTO validateMaterialCureForWorkOrder(@RequestBody  WoOperationStepCompletionQtyUpdateRequestDTO request) {
+        MatAllocCureValidationForWoResponseDTO response = null;
+        try {
+            response = shopFloorService.validateMaterialCureForWorkOrder(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new MatAllocCureValidationForWoResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

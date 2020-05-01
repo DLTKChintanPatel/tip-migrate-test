@@ -1,4 +1,4 @@
-// LINT_TAG EE93902B516656688F649A353BB685D2698A016A699BF009AB407C96B2D32BA3
+// LINT_TAG 6EAC28F24F6381ECC8A03C7A2CA196E04DDBFB60BB55FC07A4C7BEB7946282F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2239,8 +2239,11 @@ public class GageAndToolService {
                     
                     //Updateing GT_MASTER
                     oldGtMaster.setToolNumRev(oldGtMaster.getToolNumRev() + 1);
-                    oldGtMaster.setTotalNumUses(oldGtMaster.getTotalNumUses() + 1);
-                    oldGtMaster.setCalUses(oldGtMaster.getCalUses() + 1);
+                    GtType gtType = toolDAO.getGtType(oldGtMaster.getGtype(), oldGtMaster.getStockRoom(), businessUnitList);
+                    if("Uses".equalsIgnoreCase(oldGtMaster.getFrequencyType()) && gtType != null && ("T".equalsIgnoreCase(gtType.getCalculateToolUsage()) || "B".equalsIgnoreCase(gtType.getCalculateToolUsage()))) {
+                        oldGtMaster.setTotalNumUses(oldGtMaster.getTotalNumUses() + 1);
+                        oldGtMaster.setCalUses(oldGtMaster.getCalUses() + 1);
+                    }
                     oldGtMaster.setCalDueDate(null);
                     oldGtMaster.setDateModified(dateUtils.getCurrentDBDate());
                     oldGtMaster.setWhoModified(userInfo.getLoginId());
@@ -2753,9 +2756,11 @@ public class GageAndToolService {
 
                     // DDD: Saw int he database trace hence inplemented following
                     gtMaster.setToolNumRev(gtMaster.getToolNumRev() != null? gtMaster.getToolNumRev() + 1 : 1);
-                    gtMaster.setTotalNumUses(gtMaster.getTotalNumUses() != null? gtMaster.getTotalNumUses() + 1 : 1);
-                    gtMaster.setCalUses(gtMaster.getCalUses() != null? gtMaster.getCalUses() + 1 : 1);
-                    
+                    if(("T".equals(gtType.getCalculateToolUsage()) || "B".equals(gtType.getCalculateToolUsage())) && "Uses".equalsIgnoreCase(gtMaster.getFrequencyType())) {
+                        gtMaster.setTotalNumUses(gtMaster.getTotalNumUses() != null ? gtMaster.getTotalNumUses() + 1 : 1);
+                        gtMaster.setCalUses(gtMaster.getCalUses() != null ? gtMaster.getCalUses() + 1 : 1);
+                    }
+
                     gtMaster.setCalStatus("C");
                     gtMaster.setDateModified(today);
                     gtMaster.setWhoModified(userInfo.getLoginId());
@@ -3069,11 +3074,12 @@ public class GageAndToolService {
             gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(record, false);
         }
 
-
-        gtMaster.setToolNumRev(gtMaster.getToolNumRev() != null? gtMaster.getToolNumRev() + 1 : 1);
-        gtMaster.setTotalNumUses(gtMaster.getTotalNumUses() != null? gtMaster.getTotalNumUses() + 1 : 1);
-        if(!isCalUsesZero){
-            gtMaster.setCalUses(gtMaster.getCalUses() != null? gtMaster.getCalUses() + 1 : 1);
+        if(("T".equals(gtType.getCalculateToolUsage()) || "B".equals(gtType.getCalculateToolUsage())) && "Uses".equalsIgnoreCase(gtMaster.getFrequencyType())) {
+            gtMaster.setToolNumRev(gtMaster.getToolNumRev() != null ? gtMaster.getToolNumRev() + 1 : 1);
+            gtMaster.setTotalNumUses(gtMaster.getTotalNumUses() != null ? gtMaster.getTotalNumUses() + 1 : 1);
+            if (!isCalUsesZero) {
+                gtMaster.setCalUses(gtMaster.getCalUses() != null ? gtMaster.getCalUses() + 1 : 1);
+            }
         }
         gtCalRecordFromReq.setPmComplete("T");
         gtMaster.setPmStatus("C");
@@ -3163,7 +3169,7 @@ public class GageAndToolService {
         if(!isNull(req.getGtCalRecord()) && req.getGtCalRecord().getGtsn() > 0){
             GtCalRecord reqCal = req.getGtCalRecord();
             reqCal.setDateModified(dateUtils.getCurrentDBDate());
-            reqCal.setWhoModified(req.getProcessInit().isFromInterface() ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
+            reqCal.setWhoModified(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
             logger.info("saveUpdateGtProcess: saveUpdateGtCalRecord start");
             gtCalRecordDAO.saveUpdateGtCalRecord(reqCal);
             logger.info("saveUpdateGtProcess: saveUpdateGtCalRecord end");
@@ -3277,7 +3283,7 @@ public class GageAndToolService {
             } else if (crit.isIsNewMeasurement()) {
                 gtToolCriteriaDTO gtCriteriaDTO = new gtToolCriteriaDTO();
                 copyProperties( crit, gtCriteriaDTO );
-                appendMeasurement ( gtCriteriaDTO, crit.getGtsn(), !isNullorEmpty(crit.getPiece()) ? Integer.parseInt(crit.getPiece()) : 0, crit.getRowOrder() );
+                appendMeasurement ( gtCriteriaDTO, gtMaster.getBusinessUnit(), crit.getGtsn(), !isNullorEmpty(crit.getPiece()) ? Integer.parseInt(crit.getPiece()) : 0, crit.getRowOrder() );
                 copyProperties( crit, updateCalRecord );
             } else if (crit.isIsEdited()) {
                 //default just updated row
@@ -3524,7 +3530,7 @@ public class GageAndToolService {
         for(GtCommToCrit rel : comCritList) {
             logger.info("saveUpdateGtProcess: CritCode: "+rel.getCritCode());
             GtCommCrit comm = gtCommCritDAO.getCommonCalibration(rel.getCritCode(), businessUnitList);
-            if((("N").equals(toolsType) && ("T").equals(comm.getNewArticle())) || (("I").equals(toolsType) && ("T").equals(comm.getCalArticle()))){
+            if(comm != null && (("N").equals(toolsType) && ("T").equals(comm.getNewArticle())) || (("I").equals(toolsType) && ("T").equals(comm.getCalArticle()))){
                 GtCriteriaDTO gtCriteriaDTO = new GtCriteriaDTO();
                 copyProperties( comm, gtCriteriaDTO );
                 gtCriteriaDTO.setCritType("C");
@@ -3643,14 +3649,14 @@ public class GageAndToolService {
                 gtToolCriteriaDTO toolCriteria = new gtToolCriteriaDTO();
                 copyProperties( crit, toolCriteria );
                 toolCriteria.setGtsn(gtCalRecord.getGtsn());
-                response.addAll( generateRequiredMeasurementRows( toolCriteria, gtCalRecord.getGtsn()) );
+                response.addAll( generateRequiredMeasurementRows( toolCriteria, gtCalRecord.getGtsn(), gtCalRecord.getBusinessUnit()) );
             }
         }
         
         return response;
     }
     
-    private List<gtToolCriteriaSaveDTO> generateRequiredMeasurementRows ( gtToolCriteriaDTO inputCriteriaDTO, long gtsn ) throws Exception {
+    private List<gtToolCriteriaSaveDTO> generateRequiredMeasurementRows ( gtToolCriteriaDTO inputCriteriaDTO, long gtsn, String businessUnit ) throws Exception {
         if ( isNull( inputCriteriaDTO ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString( inputCriteriaDTO, gtToolCriteriaDTO.class ) );
         }
@@ -3680,14 +3686,14 @@ public class GageAndToolService {
 //                    }
 //                    break;
                 case "1":
-                    gtNumResult = appendMeasurement( dto, gtsn, 0, displayNum++ );
+                    gtNumResult = appendMeasurement( dto, businessUnit, gtsn, 0, displayNum++ );
                     critList.add( mergeBackGtNumResult( dto, gtNumResult ) );
                     break;
                 case "S":
-                    numRows = dto.getNumberRowsPerPiece() == 0 ? 1 : dto.getNumberRowsPerPiece();
+                    numRows = (dto.getNumberRowsPerPiece() == null || dto.getNumberRowsPerPiece() == 0) ? 1 : dto.getNumberRowsPerPiece();
                     for ( int i = 1; i <= sampleSize; i++ ) {
                         for ( int j = 1; j <= numRows; j++ ) {
-                            gtNumResult = appendMeasurement( dto, gtsn, i, displayNum++ );
+                            gtNumResult = appendMeasurement( dto, businessUnit, gtsn, i, displayNum++ );
                             critList.add( mergeBackGtNumResult( dto, gtNumResult ) );
                         }
                     }
@@ -3696,13 +3702,13 @@ public class GageAndToolService {
                     break;
             }
         } else if ( inputCriteriaDTO.getCritType().equals( "X" ) ) {
-            gtNumResult = appendMeasurement( dto, gtsn, 0, displayNum++ );
+            gtNumResult = appendMeasurement( dto, businessUnit, gtsn, 0, displayNum++ );
             critList.add( mergeBackGtNumResult( dto, gtNumResult ) );
         }
         return critList;
     }
     
-    private GtNumResult appendMeasurement ( gtToolCriteriaDTO dto, long gtsn, int piece, long displayNum ) throws Exception {
+    private GtNumResult appendMeasurement ( gtToolCriteriaDTO dto, String businessUnit, long gtsn, int piece, long displayNum ) throws Exception {
         if ( isNull( dto ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString( dto, gtToolCriteriaDTO.class ) );
         }
@@ -3713,7 +3719,7 @@ public class GageAndToolService {
         gtNumResult.setRStatus( "A" );
         gtNumResult.setCritType( dto.getCritType() );
         gtNumResult.setCritSn( dto.getCritSn() );
-        gtNumResult.setBusinessUnit( dto.getBusinessUnit() );
+        gtNumResult.setBusinessUnit( businessUnit );
         if ( piece > 0 ) {
             gtNumResult.setPiece( String.format( "%03d", piece ) );
         } else {
@@ -4567,7 +4573,7 @@ public class GageAndToolService {
                             updated = true;
                             break;
                         case "S":
-                            numRows = (gtCalResultInfoObj.getNumberRowsPerPiece() == 0) ? 1 : gtCalResultInfoObj.getNumberRowsPerPiece();
+                            numRows = (gtCalResultInfoObj.getNumberRowsPerPiece() == null || gtCalResultInfoObj.getNumberRowsPerPiece() == 0) ? 1 : gtCalResultInfoObj.getNumberRowsPerPiece();
                             int order = 0;
                             for ( int i = 1; i <= sampleSize; i++ ) {
                                 for ( int j = 1; j <= numRows; j++ ) {
@@ -4627,7 +4633,7 @@ public class GageAndToolService {
                             insertMeasurement( gtCalResultInfoObj, gtsn, 0, displayNum++ );
                             break;
                         case "S":
-                            numRows = (gtCalResultInfoObj.getNumberRowsPerPiece() == 0) ? 1 : gtCalResultInfoObj.getNumberRowsPerPiece();
+                            numRows = (gtCalResultInfoObj.getNumberRowsPerPiece() == null || gtCalResultInfoObj.getNumberRowsPerPiece() == 0) ? 1 : gtCalResultInfoObj.getNumberRowsPerPiece();
                             for ( int i = 1; i <= sampleSize; i++ ) {
                                 for ( int j = 1; j <= numRows; j++ ) {
                                     insertMeasurement( gtCalResultInfoObj, gtsn, i, displayNum++ );

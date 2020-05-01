@@ -1,4 +1,4 @@
-// LINT_TAG 6FDE9541B9D537A5CF576C91859605E3305F8BD47C6D1FFB4363BC436E7F09D7
+// LINT_TAG AC23430315BFA50A9ED209DB31AC2CCFB43E662ACC330901FB651052042BEE65
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,7 +50,8 @@ public class TcBOMUpperQueryRequestDTO extends BaseRequestDTO{
     private String llPhantomNextAssembly;
     private String llEcpNumber;
     private String llExternallyManaged;
-    
+    private Long stepOrder;
+    private Long cureStepOrder;
     private Boolean active;
 
     public Boolean getActive() {
@@ -284,5 +285,20 @@ public class TcBOMUpperQueryRequestDTO extends BaseRequestDTO{
     public void setLlExternallyManaged(String llExternallyManaged) {
         this.llExternallyManaged = llExternallyManaged;
     }
-    
+
+    public Long getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(Long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public Long getCureStepOrder() {
+        return cureStepOrder;
+    }
+
+    public void setCureStepOrder(Long cureStepOrder) {
+        this.cureStepOrder = cureStepOrder;
+    }
 }

@@ -4,18 +4,16 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.RiPgrpToCritExt" optimistic-lock="version" table="RI_PGRP_TO_CRIT_EXT">
         <comment>EXTENSION TABLE FOR NEW WEB COMM TO CRIT </comment>
-        <composite-id>
-          <key-property name="businessUnit" type="string">
+        <id name="riPgrpToCritPk" type="long">
+        <column name="RI_PGRP_TO_CRIT_PK" precision="10" scale="0" not-null="true">
+          <comment>Parent tables pk value</comment>
+        </column>
+        </id>
+        <property name="businessUnit" type="string">
             <column length="3" name="BUSINESS_UNIT" not-null="true">
-              <comment>Business Unit</comment>
+                <comment>Business Unit</comment>
             </column>
-          </key-property>
-          <key-property name="riPgrpToCritPk" type="long">
-            <column name="RI_PGRP_TO_CRIT_PK" precision="10" scale="0" not-null="true">
-              <comment>Parent tables pk value</comment>
-            </column>
-          </key-property>
-        </composite-id>
+        </property>
         <property name="revisedBy" type="string">
             <column length="8" name="REVISED_BY" not-null="true">
                 <comment>Revised By</comment>

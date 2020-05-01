@@ -1,4 +1,4 @@
-// LINT_TAG 4E41E31EA7B3FDA5D6D76FC537C60A8F567E48B67122E63E4180BD8C98F6F41C
+// LINT_TAG 1A2D59CD049E7F0C77526C2828D2EE7C342CEDBD83465AAB3BF7C34B9211FCF0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6306,22 +6306,24 @@ public class NonconformanceService {
         BaseDTO response = new BaseDTO();
         String checkedStatus = "";
         Date checkedDate = dateUtils.getCurrentDBDate();
-
+        long mtsn = memoService.saveMemo("NC", req.getBusinessUnit(), req.getComments(), 0L);
         for (Long ncsn : req.getNcsn()) {
             Nonconform record = nonconformanceDAO.getNonconformance(ncsn, req.getBusinessUnit());
             checkedStatus = req.getCheckedStatus().toUpperCase();
-
             record.setCheckedStatus(checkedStatus);
+            record.setPhysAccountMtsn(mtsn);
             switch (checkedStatus) {
                 case "O":
                     record.setCheckedInBy(null);
                     record.setDateCheckedIn(null);
                     record.setCheckedOutBy(req.getLoginId());
                     record.setDateCheckedOut(checkedDate);
+                    record.setNcLocation(req.getLocationCode());
                     break;
                 case "I":
                     record.setCheckedInBy(req.getLoginId());
                     record.setDateCheckedIn(checkedDate);
+                    record.setNcLocation(req.getLocationCode());
                     break;
                 case "R":
                     record.setCheckedInBy(null);
@@ -6330,6 +6332,7 @@ public class NonconformanceService {
                     record.setDateCheckedOut(null);
                     record.setReleasedBy(req.getLoginId());
                     record.setDateReleased(checkedDate);
+                    record.setNcLocation(req.getLocationCode());
                     break;
                 case "U":
                     record.setCheckedStatus("O");
@@ -6337,6 +6340,7 @@ public class NonconformanceService {
                     record.setDateReleased(null);
                     record.setCheckedOutBy(req.getLoginId());
                     record.setDateCheckedOut(checkedDate);
+                    record.setNcLocation(req.getLocationCode());
                     break;
                 default:
                     continue;

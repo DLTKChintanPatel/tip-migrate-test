@@ -1,10 +1,11 @@
-// LINT_TAG 3977275DAFEC99A00F7A3C363BC45369B9611F511392154C9353EADC01CCDEC5
+// LINT_TAG 9215CAEE49ABB93AE8442A5A414AF5FD5D7851B03954B0D4402CC294F6635232
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.AcItemMasterUiConfig;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
@@ -47,6 +48,7 @@ import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
+import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -63,6 +65,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
 
 @Repository(value = "SecurityDAO")
 @Transactional
@@ -1252,7 +1256,29 @@ public class SecurityDAO extends BaseDAO {
         AcIdSecgrpRel acIdSecgrpRel = (AcIdSecgrpRel) cr.uniqueResult();
         return acIdSecgrpRel;
     }
-    
+
+    public AcIdSecgrpRel getPrimarySecurityGroup (String businessUnit, String loginid) {
+        Session session = sessionFactory.getCurrentSession();
+        return getPrimarySecurityGroup(session, businessUnit, loginid);
+    }
+
+    public AcIdSecgrpRel getPrimarySecurityGroup (Session session, String businessUnit, String loginid) {
+        Criteria cr = session.createCriteria(AcIdSecgrpRel.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.in("loginid", loginid));
+        List<AcIdSecgrpRel> acIdSecgrpRelList = cr.list();
+        if(!isNull(acIdSecgrpRelList) && !acIdSecgrpRelList.isEmpty()) {
+            for (AcIdSecgrpRel acIdSecgrpRel : acIdSecgrpRelList) {
+                if ("T".equals(acIdSecgrpRel.getPrimarySecGroup())) {
+                    return acIdSecgrpRel;
+                }
+            }
+            return acIdSecgrpRelList.get(0);
+        } else {
+            return null;
+        }
+    }
+
     public List<SecGroupLoginRelDTO> getSecGrpToLoginIdList(String securityGroup, String businessUnit) {
         List<SecGroupLoginRelDTO> response = new ArrayList<>();
         StringBuilder sb = new StringBuilder(2000);
@@ -1383,5 +1409,25 @@ public class SecurityDAO extends BaseDAO {
         }
         
         return result;
+    }
+
+    public AcItemMasterUiConfig getItemMasterUiConfig(Session session, String securityGroup) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AcItemMasterUiConfig> criteria = builder.createQuery(AcItemMasterUiConfig.class);
+        Root<AcItemMasterUiConfig> root = criteria.from(AcItemMasterUiConfig.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(root.get("securityGroup"), securityGroup));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.desc(root.get("uiConfigRev")));
+        Query<AcItemMasterUiConfig> query = session.createQuery(criteria);
+        query.setFirstResult(0);
+        query.setMaxResults(1);
+        List<AcItemMasterUiConfig> items = query.getResultList();
+        if(!items.isEmpty()) {
+            return items.get(0);
+        } else {
+            return null;
+        }
     }
 }

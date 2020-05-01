@@ -1,4 +1,4 @@
-// LINT_TAG AC22C5C60C749B6A8819E03223E51814416E8358F180F4ADECFE03F660216D2C
+// LINT_TAG B147D7FF0552DB17FF3274CA1152943BB454AB2E4CB990ABCA870C56D2233C5
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.List;
@@ -17,6 +17,7 @@ public class NcCauseCaPrintDTO {
     private String caCode;
     private String caCodeDesc;
     private String revision;
+    private List<DataSegmentForReportDTO> dataSegmentList;
 
     public String getLetter() {
         return letter;
@@ -120,5 +121,13 @@ public class NcCauseCaPrintDTO {
 
     public void setRevision(String revision) {
         this.revision = revision;
+    }
+
+    public List<DataSegmentForReportDTO> getDataSegmentList() {
+        return dataSegmentList;
+    }
+
+    public void setDataSegmentList(List<DataSegmentForReportDTO> dataSegmentList) {
+        this.dataSegmentList = dataSegmentList;
     }
 }

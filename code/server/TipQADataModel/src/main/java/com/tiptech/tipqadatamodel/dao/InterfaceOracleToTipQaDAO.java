@@ -1,4 +1,4 @@
-// LINT_TAG 24973D0805680082253F0E5D224017D45F690EA1CEC2E0FDFD6F626478FE0E4C
+// LINT_TAG C66EBD16D412793EBD4CDDA14D6B874F80AA1AE8980EBAD47213308C2FC58E8C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1441,7 +1441,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
                 sql.append(" ( ")
                         .append(" WIP_OPERATION = :wipOperation" + i)
-                        .append(" AND UPPER(WIP_TRANS_TYPE) = :wipTransType" + i)
+                        .append(" AND UPPER(WIP_TRANS_TYPE) = :wipreprocessForAutomationTransType" + i)
                         .append(" AND ORGANIZATION_ID IN :orgFilter" + i)
                         .append(" ) ");
             }
@@ -1460,11 +1460,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 return false;
             }
             NativeQuery query = session.createNativeQuery(sql.toString());
-            if (!isNull(lastRan)) {
-                query.setParameter("lastUpdateDate", lastRan);
-            } else {
+            if (isNull(lastRan)) {
                 lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
             }
+
+            query.setParameter("lastUpdateDate", lastRan);
             for (int i = 0; i < transTypeList.size(); i++) {
                 SNAssignTransTypeList transType = transTypeList.get(i);
                 String[] orgCodes;
@@ -1508,7 +1508,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 newSn.setHostOrganization(element[1] == null ? "" : element[1].toString());
                 newSn.setComponent((String) element[6]);
                 newSn.setRStatus("A");
-                newSn.setOperation(snSetup.getDfltLabelOpCode() != null ? snSetup.getDfltLabelOpCode(): EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
+                newSn.setOperation(snSetup.getDefaultOpcodeConfig() != null ? snSetup.getDefaultOpcodeConfig(): EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
                 newSn.setOpdatetime(dateUtils.getCurrentDBDate());
                 newSn.setOperator("system");
                 newSn.setFromHost("T");
@@ -2172,8 +2172,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             intSnTransTmp.setCreateConfiguration("T");
             intSnTransTmp.setBusinessUnit(agentInfo.getBusinessUnit());
             intSnTransTmp.setAttachmentGrp(0L);
-            if (snSetup.getDfltLabelOpCode() != null) {
-                intSnTransTmp.setOperation(snSetup.getDfltLabelOpCode());
+            if (snSetup.getDefaultOpcodeConfig() != null) {
+                intSnTransTmp.setOperation(snSetup.getDefaultOpcodeConfig());
             } else {
                 intSnTransTmp.setOperation(EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
             }

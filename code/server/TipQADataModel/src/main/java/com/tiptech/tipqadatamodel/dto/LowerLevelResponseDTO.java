@@ -1,4 +1,4 @@
-// LINT_TAG 7F3A9CBE07C03B61FA7EB40E75FE6E0053380AD844F219729E013088F2741F0F
+// LINT_TAG 29C06F6A9691446308CB5D80F1E2BC3D6E49339221992A6151989D2D59055D3F
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -125,10 +125,13 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private String traceByInventoryItemNumber;
     private Date shelfLifeExpiration;
     private Date shelfLifeWipExpiration;
+    private Long cureStepOrder;
+    private Long cureSubStepOrder;
     
     //From gItemMasterExt
     private String tcmOverConsumptionValid;
     private String temperatureControlledItem;
+    private String suppressMatAllocToHost;
 
     public LowerLevelResponseDTO ( Object[] queryResult ) {
         this.llUlsn = queryResult[0] != null ? ( (BigDecimal) queryResult[0] ).longValue() : 0L;
@@ -220,6 +223,9 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.temperatureControlledItem = (String) queryResult[85];
         this.totalIssuedQuantity = queryResult[86] != null ? (BigDecimal) queryResult[86] : null;
         this.issuedQuantity = queryResult[87] != null ? (BigDecimal) queryResult[87] : null;
+        this.suppressMatAllocToHost = (String) queryResult[88];
+        this.cureStepOrder = queryResult[89] != null ? ((Number) queryResult[89]).longValue() : null;
+        this.cureSubStepOrder = queryResult[90] != null ? ((Number) queryResult[90]).longValue() : null;
         this.isDeleted = false;
         this.isModified = false;
         this.isInserted = false;
@@ -984,5 +990,28 @@ public class LowerLevelResponseDTO extends BaseDTO {
     public void setIssuedQuantity(BigDecimal issuedQuantity) {
         this.issuedQuantity = issuedQuantity;
     }
-    
+
+    public String getSuppressMatAllocToHost() {
+        return suppressMatAllocToHost;
+    }
+
+    public void setSuppressMatAllocToHost(String suppressMatAllocToHost) {
+        this.suppressMatAllocToHost = suppressMatAllocToHost;
+    }
+
+    public Long getCureStepOrder() {
+        return cureStepOrder;
+    }
+
+    public void setCureStepOrder(Long cureStepOrder) {
+        this.cureStepOrder = cureStepOrder;
+    }
+
+    public Long getCureSubStepOrder() {
+        return cureSubStepOrder;
+    }
+
+    public void setCureSubStepOrder(Long cureSubStepOrder) {
+        this.cureSubStepOrder = cureSubStepOrder;
+    }
 }

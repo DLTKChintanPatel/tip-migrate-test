@@ -57,8 +57,10 @@ public class GtCommCritHist  extends DomainBase {
      private String appliesToPmIntervals;
      private Long gtCommCritPk;
      private Long minimumDecimalPrecision;
+     private String appliesToPmDays;
 
     public GtCommCritHist() {
+        this.appliesToPmDays = "F";
     }
 
 	
@@ -89,6 +91,7 @@ public class GtCommCritHist  extends DomainBase {
         this.allowAttributeSpecs = allowAttributeSpecs;
         this.appliesToPmUses = appliesToPmUses;
         this.appliesToPmIntervals = appliesToPmIntervals;
+        this.appliesToPmDays = "F";
     }
     public GtCommCritHist(long gtCommCritHistPk, long critSn, String critCode, long critRev, String critDesc, String measurementReq, String alwNumValues, Date critDate, 
             String whoModified, BigDecimal specMin, BigDecimal specMax, BigDecimal target, String newArticle, String calArticle, Long instMtsn, String skillLevel, 
@@ -142,6 +145,7 @@ public class GtCommCritHist  extends DomainBase {
        this.appliesToPmIntervals = appliesToPmIntervals;
        this.gtCommCritPk = gtCommCritPk;
        this.minimumDecimalPrecision = minimumDecimalPrecision;
+        this.appliesToPmDays = "F";
     }
    
     public long getGtCommCritHistPk() {
@@ -459,6 +463,14 @@ public class GtCommCritHist  extends DomainBase {
 
     public void setMinimumDecimalPrecision(Long minimumDecimalPrecision) {
         this.minimumDecimalPrecision = minimumDecimalPrecision;
+    }
+
+    public String getAppliesToPmDays() {
+        return appliesToPmDays;
+    }
+
+    public void setAppliesToPmDays(String appliesToPmDays) {
+        this.appliesToPmDays = appliesToPmDays;
     }
 }
 

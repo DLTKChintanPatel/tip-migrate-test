@@ -1,4 +1,4 @@
-// LINT_TAG 51B0C77E35309470335AC152E3BD1C6230DE6ADC1AB8F86F8B533EFA8C9DD26B
+// LINT_TAG 9A67D2336DAA033233C70ADF18C49FC024964A65C8DFC95341C4953628DB76C0
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -21,7 +21,6 @@ import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-//import com.tiptech.tipqaservices.dto.IPSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.AddCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.AutoFillInspectionProcessCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
@@ -85,9 +84,11 @@ import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
-import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -100,7 +101,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
-import org.springframework.http.ContentDisposition;
+
+//import com.tiptech.tipqaservices.dto.IPSetupRequestDTO;
 
 @RestController(value = "IPInspectionController")
 public class IPInspectionController {
@@ -156,8 +158,12 @@ public class IPInspectionController {
         } catch (Throwable th) {
             System.out.println(req.toString());
             logger.error("Exception Occured : " + th.getMessage(), th);
+            String message = th.getMessage();
+            if (StringUtils.isEmpty(message)) {
+                message = th.getClass().getName();
+            }
             response = new IPInspectionResponseDTO();
-            response.setMessage(th.getMessage());
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

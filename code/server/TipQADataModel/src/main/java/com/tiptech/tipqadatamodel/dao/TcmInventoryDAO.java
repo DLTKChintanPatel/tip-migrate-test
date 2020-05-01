@@ -1,4 +1,4 @@
-// LINT_TAG AB2E89D0E2C9D1E18B1AB6E0FE780EDD5E6DDE95AE3EBDF67F27AFEB53324E6D
+// LINT_TAG 2C55A260D07DF449D7EDBB0BC1C27B79B8AE3BC275936BCB2FF272212F9B765C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -617,6 +617,16 @@ public class TcmInventoryDAO extends BaseDAO{
     public List<ImMaterialAllocation> getMaterialAllocationByInventory(String inventoryItemNumber, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", inventoryItemNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<ImMaterialAllocation> inventory =  queryList(ImMaterialAllocation.class, conditions);
+        return inventory;
+    }
+
+    @Transactional
+        public List<ImMaterialAllocation> getMaterialAllocationList(List<String> workOrderList, List<String> inventoryItemNumberList, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "workOrder", workOrderList));
+        conditions.add(new QueryCondition(ConditionType.IN, "inventoryItemNumber", inventoryItemNumberList));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         List<ImMaterialAllocation> inventory =  queryList(ImMaterialAllocation.class, conditions);
         return inventory;
@@ -1530,5 +1540,22 @@ public class TcmInventoryDAO extends BaseDAO{
             session.close();
         }
         return isSuccess;
+    }
+
+    @Transactional
+    public List<ImMaterialAllocation> getNotCuredMaterialAllocationForWorkOrder(String workOrder, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ImMaterialAllocation> criteria = builder.createQuery(ImMaterialAllocation.class);
+        Root<ImMaterialAllocation> root = criteria.from(ImMaterialAllocation.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("workOrder"), workOrder));
+        predicates.add(builder.or(builder.notEqual(root.get("isCured"), "T"), builder.isNull(root.get("isCured"))));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<ImMaterialAllocation> inventory = session.createQuery(criteria).getResultList();
+        return inventory;
     }
 }

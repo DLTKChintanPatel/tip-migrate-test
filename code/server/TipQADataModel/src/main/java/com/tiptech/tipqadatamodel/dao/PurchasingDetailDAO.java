@@ -1,4 +1,4 @@
-// LINT_TAG CB01BB359AEFEB17E15E17E26C753EDF035A3CEC45912D14D936B05F65DAD4C7
+// LINT_TAG 14AE4825B677235614CED16882464097F749A2033B4B228E425B17F995DBB26D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,9 +8,9 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostPurchaseUpdates;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailClause;
-import com.tiptech.tipqadatamodel.domain.PurchasingDetailUpdatePo;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailReceipt;
 import com.tiptech.tipqadatamodel.domain.PurchasingDetailShipment;
+import com.tiptech.tipqadatamodel.domain.PurchasingDetailUpdatePo;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItemAudit;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
@@ -28,13 +28,6 @@ import com.tiptech.tipqadatamodel.dto.PurchasingDetailRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.INSP_PLAN_CRIT_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.lang.reflect.InvocationTargetException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-import static java.util.Objects.isNull;
-import java.util.Set;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -48,6 +41,15 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import static java.util.Objects.isNull;
 
 @Repository(value = "PurchasingDetailDAO")
 public class PurchasingDetailDAO extends BaseDAO {
@@ -911,7 +913,9 @@ public class PurchasingDetailDAO extends BaseDAO {
     }
     
     public List<InspectionPlanDTO> getInspectionPlanForSpecificCriteria(Session session, List<String> businessUnits,  
-            String ignorePartRev, String reqCritApproval, InspectionPlanRequestDTO request, String customer, List<String> faiIncomplete) { 
+            String ignorePartRev, String reqCritApproval, InspectionPlanRequestDTO request, String customer, List<String> faiIncomplete) {
+
+        if(isNull(reqCritApproval)) {}
 
         List<InspectionPlanDTO> response = new ArrayList<>();
 
@@ -1023,20 +1027,20 @@ public class PurchasingDetailDAO extends BaseDAO {
             }
             
 //            if (("T").equals(reqCritApproval)) {
-//                sql.append(" AND CRIT_REV = ");
-//                sql.append("  (SELECT MAX (CRIT_REV)");
-//                sql.append("   FROM RI_CRITERIA b");
-//                sql.append("   WHERE b.CRIT_SN       = RI_CRITERIA.CRIT_SN");
-//                sql.append("     AND b.BUSINESS_UNIT = RI_CRITERIA.BUSINESS_UNIT");
-//                sql.append("     AND CRIT_STATUS     = 'A'");
-//                sql.append("  ) ");
-//                sql.append("  AND EXISTS ");
-//                sql.append("  (SELECT CRIT_SN ");
-//                sql.append("   FROM RI_CRITERIA c");
-//                sql.append("   WHERE c.CRIT_SN       = RI_CRITERIA.CRIT_SN");
-//                sql.append("     AND c.BUSINESS_UNIT = RI_CRITERIA.BUSINESS_UNIT");
-//                sql.append("     AND c.R_STATUS      = 'A' ");
-//                sql.append("  ) ");
+            sql.append(" AND CRIT_REV = ");
+            sql.append("  (SELECT MAX (CRIT_REV)");
+            sql.append("   FROM RI_CRITERIA b");
+            sql.append("   WHERE b.CRIT_SN       = RIC.CRIT_SN");
+            sql.append("     AND b.BUSINESS_UNIT = RIC.BUSINESS_UNIT");
+            sql.append("     AND CRIT_STATUS     = 'A'");
+            sql.append("  ) ");
+            sql.append("  AND EXISTS ");
+            sql.append("  (SELECT CRIT_SN ");
+            sql.append("   FROM RI_CRITERIA c");
+            sql.append("   WHERE c.CRIT_SN       = RIC.CRIT_SN");
+            sql.append("     AND c.BUSINESS_UNIT = RIC.BUSINESS_UNIT");
+            sql.append("     AND c.R_STATUS      = 'A' ");
+            sql.append("  ) ");
 //            }
 
             sql.append("ORDER BY DISPLAY_ORDER");
@@ -1124,6 +1128,8 @@ public class PurchasingDetailDAO extends BaseDAO {
     private List<InspectionPlanDTO> getInspectionPlanCommonCriteriaFor(Session session, INSP_PLAN_CRIT_TYPE critType,   
             List<String> businessUnits, String reqCritApproval, InspectionPlanRequestDTO request, String clauseCode, List<String> faiIncomplete) { 
 
+        if(isNull(reqCritApproval)) {}
+
         List<InspectionPlanDTO> response = new ArrayList<>();
 
         if (!isNull(faiIncomplete) && faiIncomplete.isEmpty()) {
@@ -1157,12 +1163,12 @@ public class PurchasingDetailDAO extends BaseDAO {
         
         sql.append(getCommonCriteriaSelectSql(critType));
 
-        if (("T").equals(reqCritApproval)) {
-            sql.append("FROM RI_COMM_CRIT_HIST COMM ");
-        }
-        else {
-            sql.append("FROM RI_COMM_CRIT COMM ");
-        }
+//        if (("T").equals(reqCritApproval)) {
+        sql.append("FROM RI_COMM_CRIT_HIST COMM ");
+//        }
+//        else {
+//            sql.append("FROM RI_COMM_CRIT COMM ");
+//        }
         sql.append(String.format("INNER JOIN %s CRT ON CRT.CRIT_CODE = COMM.CRIT_CODE AND CRT.BUSINESS_UNIT IN (:businessUnits) ", criteriaRelationTable));
 
         sql.append("WHERE (COMM.BUSINESS_UNIT in (:businessUnits)) \n");
@@ -1195,9 +1201,9 @@ public class PurchasingDetailDAO extends BaseDAO {
         }
 
 
-        if (("T").equals(reqCritApproval)) {
-            sql.append(getCommonCriteriaApprovalSql());
-        }
+//        if (("T").equals(reqCritApproval)) {
+        sql.append(getCommonCriteriaApprovalSql());
+//        }
 
         sql.append("ORDER BY CRT.CRIT_CODE_ORDER");
         

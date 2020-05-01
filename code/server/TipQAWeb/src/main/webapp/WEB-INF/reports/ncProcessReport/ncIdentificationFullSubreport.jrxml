@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.1000000000000008"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="0"/>
+	<property name="ireport.y" value="36"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<parameter name="showPartStdCost" class="java.lang.Boolean"/>
@@ -77,7 +78,7 @@
 	<field name="ncModelNumber" class="java.lang.String"/>
 	<field name="ncPnCost" class="java.math.BigDecimal"/>
 	<detail>
-		<band height="414" splitType="Immediate">
+		<band height="415" splitType="Immediate">
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="132" y="0" width="429" height="25" uuid="69c56f8d-1950-4de7-b3f9-cd93b6358c70">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -427,7 +428,7 @@
 				<text><![CDATA[Unit of Measure]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="131" y="141" width="100" height="15" uuid="ea16a043-d1ea-4f5b-be65-c6d955a72561"/>
+				<reportElement stretchType="RelativeToTallestObject" x="131" y="141" width="430" height="15" uuid="ea16a043-d1ea-4f5b-be65-c6d955a72561"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
@@ -472,8 +473,36 @@
 				</textElement>
 				<text><![CDATA[End Use Part/Model Number]]></text>
 			</staticText>
+			<staticText>
+				<reportElement x="313" y="340" width="79" height="20" uuid="cd42a639-3695-47b8-be00-954a1b22aab7"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Contract]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="400" y="340" width="100" height="20" uuid="0c753346-ba63-43c7-a329-f13a30aa52d3"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ncContract}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="310" y="360" width="82" height="20" uuid="1fd6b675-b39c-4109-a50a-8c6c7e5c8715"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Project]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="399" y="360" width="100" height="20" uuid="13164cca-f207-454d-a394-e12b99c17875"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ncProject}]]></textFieldExpression>
+			</textField>
 		</band>
-		<band height="353">
+		<band height="329">
 			<staticText>
 				<reportElement x="50" y="145" width="71" height="20" uuid="fee8b477-280c-4fc3-ae7e-470b423709f5"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">

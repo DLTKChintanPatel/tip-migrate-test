@@ -1,4 +1,4 @@
-// LINT_TAG 588F73AB134D85C2FB1B052FB9B89D6A8B122CDFD2B7F0086F245AEF6D4509A9
+// LINT_TAG B7FA0970C18855A172D42252294E4F252AAD1671F0049ACBA26FCFC849CF312
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.List;
@@ -29,6 +29,7 @@ public class NcCreatePreDispPrintDTO {
     private String defectLocation;
     private String parentDocumentModule;
     private String parentDocumentSN;
+    private List<DataSegmentForReportDTO> dataSegmentList;
 
     public String getLetter() {
         return letter;
@@ -230,5 +231,11 @@ public class NcCreatePreDispPrintDTO {
         this.parentDocumentSN = parentDocumentSN;
     }
 
-    
+    public List<DataSegmentForReportDTO> getDataSegmentList() {
+        return dataSegmentList;
+    }
+
+    public void setDataSegmentList(List<DataSegmentForReportDTO> dataSegmentList) {
+        this.dataSegmentList = dataSegmentList;
+    }
 }

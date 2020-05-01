@@ -1,4 +1,4 @@
-// LINT_TAG 168BF8C81C43E88311C6975556E4E3ED683B3A39C2FCEA4AF2E6234AA89AE8E4
+// LINT_TAG CD5FB926F1E620ABC0A4517CA9D76E62884F125982C3C37F316F0B532AE5E2D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,17 +7,33 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiTransact;
+
 import java.util.List;
-import lombok.Getter;
-import lombok.Setter;
 
 /**
  *
  * @author rafiul
  */
-@Getter
-@Setter
 public class RiTransactWithInventoriesDTO extends BaseDTO{
     private RiTransact transact;
     private List<String> inventoryList;
+
+    public RiTransactWithInventoriesDTO() {
+    }
+
+    public RiTransact getTransact() {
+        return transact;
+    }
+
+    public void setTransact(RiTransact transact) {
+        this.transact = transact;
+    }
+
+    public List<String> getInventoryList() {
+        return inventoryList;
+    }
+
+    public void setInventoryList(List<String> inventoryList) {
+        this.inventoryList = inventoryList;
+    }
 }

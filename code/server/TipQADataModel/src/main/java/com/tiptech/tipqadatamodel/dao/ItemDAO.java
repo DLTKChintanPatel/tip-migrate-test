@@ -1,4 +1,4 @@
-// LINT_TAG A992F3C2FEDCAC2C35BBC8D2C6A95459A95E76478620CCF6A14C94482C6C81B
+// LINT_TAG 249BF6BAB21A7B34A51D5DF67FAC527F0C35B89FC02A1BA28CA20B886B15EF9C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -307,7 +308,10 @@ public class ItemDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER_EXT.TCM_OVER_CONSUMPTION_VLD, \n" );
         sb.append( "G_ITEM_MASTER_EXT.TEMPERATURE_CONTROLLED_ITEM, \n" );
         sb.append(" G_WORK_ORDER_PICK_LIST_2.TOTAL_ISSUED_QUANTITY, ");
-        sb.append(" SN_LOWER_LEVEL.ISSUED_QUANTITY ");
+        sb.append(" SN_LOWER_LEVEL.ISSUED_QUANTITY, ");
+        sb.append(" G_ITEM_MASTER_EXT.SUPPRESS_MAT_ALLOC_TO_HOST, ");
+        sb.append(" SN_LOWER_LEVEL_EXT.CURE_STEP_ORDER, ");
+        sb.append(" SN_LOWER_LEVEL_EXT.CURE_SUB_STEP_ORDER ");
         sb.append(" FROM SN_LOWER_LEVEL  ");
         sb.append(" LEFT JOIN SN_LOWER_LEVEL_EXT ");
         sb.append("        ON (SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK = SN_LOWER_LEVEL_EXT.SN_LOWER_LEVEL_PK)  ");
@@ -2103,7 +2107,7 @@ public class ItemDAO extends BaseDAO {
         }
         
         if(!isNull(request.getShelfLife())){
-            sql.append(" AND (COUNTRY_CODE = :countryCode) ");
+            sql.append(" AND (SHELF_LIFE = :shelfLife) ");
         }
         
         if(!isNullorEmpty(request.getPatternNumber())){
@@ -3122,8 +3126,11 @@ public class ItemDAO extends BaseDAO {
         String llQuery = getBOMUpperLevelQueryListLL(req);
         if(!isNullorEmpty(llQuery)) {
            sql.append(" AND (up.ULSN IN ( SELECT lw.LL_ULSN FROM SN_BOM_LOWER lw \n " +
-                   " LEFT JOIN G_ITEM_MASTER lwitem ON lwitem.PART_NUMBER = lw.LL_PART_NUMBER and lwitem.BUSINESS_UNIT = lw.BUSINESS_UNIT \n " +
-                   " WHERE 1=1 AND lw.BUSINESS_UNIT = :businessUnit \n ");
+                   " LEFT JOIN G_ITEM_MASTER lwitem ON lwitem.PART_NUMBER = lw.LL_PART_NUMBER and lwitem.BUSINESS_UNIT = lw.BUSINESS_UNIT \n ");
+           if(req.getCureStepOrder() != null) {
+               sql.append(" LEFT JOIN SN_BOM_LOWER_EXT lwext ON lw.SN_BOM_LOWER_PK = lwext.SN_BOM_LOWER_PK \n ");
+           }
+           sql.append(" WHERE 1=1 AND lw.BUSINESS_UNIT = :businessUnit \n ");
            sql.append( llQuery );
            sql.append(" ) ) \n ");
         }
@@ -3134,6 +3141,13 @@ public class ItemDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
         
         query.setParameter("businessUnit", req.getBusinessUnit());
+        if(req.getLlSoftwareType() != null && req.getLlSoftwareType().size() > 0){
+            query.setParameterList("softwareType", req.getLlSoftwareType());
+        }
+
+        if(req.getLlItemType() != null && req.getLlItemType().size() > 0){
+            query.setParameterList("itemType", req.getLlItemType());
+        }
 //        query.setParameterList("businessUnits", businessUnitList);
         
         if(req.getActive() != null && req.getActive() == false){
@@ -3355,10 +3369,16 @@ public class ItemDAO extends BaseDAO {
             }
         }
         if(req.getLlSoftwareType().size() > 0){
-            sql.append(" and lw.SOFTWARE_TYPE IN (" + req.getLlSoftwareType() + ") \n");
+            sql.append(" and lw.SOFTWARE_TYPE IN (:softwareType) \n");
         }
         if(req.getLlItemType().size() > 0){
-            sql.append(" and lw.ITEM_TYPE IN (" + req.getLlItemType() + ") \n");
+            sql.append(" and lw.ITEM_TYPE IN (:itemType) \n");
+        }
+        if(req.getStepOrder() != null) {
+            sql.append(" and lw.STEP_ORDER = '" + req.getStepOrder() + "' \n");
+        }
+        if(req.getCureStepOrder() != null) {
+            sql.append(" and lwext.CURE_STEP_ORDER = '" + req.getCureStepOrder() + "' \n");
         }
 
         return sql.toString();
@@ -3730,5 +3750,68 @@ public class ItemDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GItemMasterExt.class);
         cr.add(Restrictions.eq("gItemMasterPk", itemMasterPk));
         return  (GItemMasterExt) cr.uniqueResult();
+    }
+
+    @Transactional
+    public List<Object[]> getAllLowerLevelListByPN(List<String> businessUnit, String partNumber) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT SN_BOM_LOWER.SN_BOM_LOWER_PK, \n");
+        sql.append("	SN_BOM_LOWER.LL_ULSN, \n");
+        sql.append("	SN_BOM_LOWER.LL_PART_NUMBER, \n");
+        sql.append("	SN_BOM_LOWER.LL_PART_PLANNER, \n");
+        sql.append("	SN_BOM_LOWER.TRACE_BY_DATE_CODE, \n");
+        sql.append("	SN_BOM_LOWER.TRACE_BY_HEAT_CODE, \n");
+        sql.append("	SN_BOM_LOWER.TRACE_BY_LOT_CODE, \n");
+        sql.append("	SN_BOM_LOWER.TRACE_BY_RECEIVER_NUMBER, \n");
+        sql.append("	SN_BOM_LOWER.TRACE_BY_SERIAL_NUMBER, \n");
+        sql.append("	SN_BOM_LOWER.TRACE_BY_SHELF_LIFE, \n");
+        sql.append("	SN_BOM_LOWER.TRACE_BY_TRACE_CODE, \n");
+        sql.append("	SN_BOM_LOWER.TRACE_BY_UID, \n");
+        sql.append("	SN_BOM_LOWER.TRACE_BY_WORK_ORDER, \n");
+        sql.append("	SN_BOM_LOWER.LIFE_CYCLE_DURATION, \n");
+        sql.append("	SN_BOM_LOWER.TIME_CONTROLLED_ITEM, \n");
+        sql.append("	SN_BOM_LOWER.SOFTWARE_REQUIRED, \n");
+        sql.append("	SN_BOM_LOWER.SOFTWARE_TYPE, \n");
+        sql.append("	SN_BOM_LOWER.ITEM_TYPE, \n");
+        sql.append("	SN_BOM_UPPER.SN_BOM_UPPER_PK, \n");
+        sql.append("	SN_BOM_UPPER.UL_PART_NUMBER, \n");
+        sql.append("	SN_BOM_UPPER.UL_PART_PLANNER, \n");
+        sql.append("	SN_BOM_UPPER.UL_PART_REV, \n");
+        sql.append("	SN_BOM_UPPER.WORK_ORDER \n");
+        sql.append("FROM SN_BOM_LOWER \n");
+        sql.append("INNER JOIN ( \n");
+        sql.append("	SELECT BUSINESS_UNIT, \n");
+        sql.append("		ULSN, \n");
+        sql.append("		MAX(UL_REV) UL_REV \n");
+        sql.append("	FROM SN_BOM_UPPER \n");
+        sql.append("    WHERE R_STATUS = 'A' \n");
+        sql.append("	GROUP BY BUSINESS_UNIT, ULSN, WORK_ORDER, UL_PART_NUMBER, UL_PART_REV) SN_UL ON \n");
+        sql.append("	( SN_BOM_LOWER.BUSINESS_UNIT = SN_UL.BUSINESS_UNIT \n");
+        sql.append("	AND SN_BOM_LOWER.LL_ULSN = SN_UL.ULSN \n");
+        sql.append("	AND SN_BOM_LOWER.UL_REV = SN_UL.UL_REV ) \n");
+        sql.append("LEFT JOIN SN_BOM_UPPER ON \n");
+        sql.append("	( SN_BOM_LOWER.BUSINESS_UNIT = SN_BOM_UPPER.BUSINESS_UNIT \n");
+        sql.append("	AND SN_BOM_LOWER.LL_ULSN = SN_BOM_UPPER.ULSN \n");
+        sql.append("	AND SN_BOM_LOWER.UL_REV = SN_BOM_UPPER.UL_REV ) \n");
+        sql.append("WHERE SN_BOM_LOWER.LL_PART_NUMBER = :partNumber \n");
+        sql.append("    AND SN_BOM_LOWER.BUSINESS_UNIT IN (:BuList) \n");
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("BuList", businessUnit);
+        query.setParameter("partNumber", partNumber);
+
+        List<Object[]> objList = query.list();
+
+        return objList;
+    }
+
+    @Transactional
+    public List<SnBomUpper> getSnBomUpperByPk(List<Long> bomUpperPkList) throws SQLException {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "snBomUpperPk", bomUpperPkList));
+        List<SnBomUpper> snBomUpperList = queryList(SnBomUpper.class, conditions);
+        return snBomUpperList;
     }
 }

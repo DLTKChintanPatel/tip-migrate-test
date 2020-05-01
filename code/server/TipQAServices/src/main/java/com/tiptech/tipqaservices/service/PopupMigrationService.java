@@ -1,4 +1,4 @@
-// LINT_TAG EBAEDE6031D874ACA13AB38D697E9FF5F334951E71547B715E1CCF3C6E32AC
+// LINT_TAG 9C88BCB398C16CB37D6C2E1638CF043A66FA4921AE48C55FA72C8771A153919C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -137,7 +137,7 @@ public class PopupMigrationService {
                                     GUiCustomRecords record = popupMigrationDao.getGUiCustomRecord(prevRevision, ncTypePk, ncTypeHist.getTypeRev(), session, "NC");
                                     if (record == null) {
                                         //Create G_UI_CUSTOM_RECORDS record
-                                        record = new GUiCustomRecords(prevRevision, "system", dateNow, "A", module, ncTypeHist.getNcTypePk(), ncTypeHist.getTypeRev(), "T");
+                                        record = new GUiCustomRecords(prevRevision, "system", dateNow, "A", module, ncTypePk, ncTypeHist.getTypeRev(), "T");
                                         customElementDao.createOrUpdateCustomRecord(session, record);
                                     }
                                     prevRevision++;
@@ -520,7 +520,7 @@ public class PopupMigrationService {
                                     GUiCustomRecords record = popupMigrationDao.getGUiCustomRecord(prevRevision, caTypePk, caTypeHist.getTypeRev(), session, "CA");
                                     if(record == null) {
                                         //Create G_UI_CUSTOM_RECORDS record
-                                        record = new GUiCustomRecords(prevRevision, "system", dateNow, "A", module, caTypeHist.getCaTypePk(), caTypeHist.getTypeRev(), "T");
+                                        record = new GUiCustomRecords(prevRevision, "system", dateNow, "A", module, caTypePk, caTypeHist.getTypeRev(), "T");
                                         customElementDao.createOrUpdateCustomRecord(session, record);
                                     }
                                     prevRevision++;

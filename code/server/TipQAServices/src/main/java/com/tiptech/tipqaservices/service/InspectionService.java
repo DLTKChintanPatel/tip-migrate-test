@@ -1,4 +1,4 @@
-// LINT_TAG 1A73A8AB115BB7E9B68C4FB682E2D9E077DA718D01959DC35DC48D7830B26F0D
+// LINT_TAG 34C7C195E0957562B94A6BCB00F96CD2FDC3F6729505AFC700FBC117E2541B9D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -477,7 +477,7 @@ public class InspectionService {
             serialDTO.setSerialNum( (String) queryObject[3] );
             Long childNcsn = ( queryObject[4] != null ) ? ( (BigDecimal) queryObject[4] ).longValue() : null;
             serialDTO.setChildNcsn( childNcsn );
-            if ( !isNull( childNcsn ) ) {
+            if ( !isNull( childNcsn ) && childNcsn > 0) {
                 Nonconform nonconform = nonconformanceDAO.getNonconformance( childNcsn, (String) queryObject[10] );
                 serialDTO.setChildNcsnStatus( nonconform.getNcStatus() );
             } else {
@@ -1857,31 +1857,6 @@ public class InspectionService {
                 inspectionCriteriaDTO.setFirstarticle( "F" );
             }
 
-            // get Memo Text
-            if ( !isNull( inspectionCriteriaDTO.getResultMtsn() ) && inspectionCriteriaDTO.getResultMtsn() != 0 ) {
-                MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
-                memoRequestDTO.setModuleType( "IP" );
-                memoRequestDTO.setrStatus( "A" );
-                
-                memoRequestDTO.setMtsn( inspectionCriteriaDTO.getResultMtsn() );
-                inspectionCriteriaDTO.setResult( memoService.getMemoText( memoRequestDTO, inspectionCriteriaDTO.getBusinessUnit(), false ).getText() );
-            } else {
-                inspectionCriteriaDTO.setResult( "" );
-            }
-
-            // get Instructions
-            IpCommCritIntfc critCode = inspectionDAO.getCriteria( inspectionCriteriaDTO.getCritCode(), inspectionCriteriaDTO.getCritRev(), inspectionCriteriaDTO.getBusinessUnit(), ( "T".equalsIgnoreCase( ipSetup.getReqCritApproval() ) ) );
-            if ( !isNull( critCode ) && !isNull( critCode.getInstMtsn() ) && critCode.getInstMtsn() != 0 ) {
-                MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
-                memoRequestDTO.setModuleType( "IP" );
-                memoRequestDTO.setrStatus( "A" );
-                
-                memoRequestDTO.setMtsn( critCode.getInstMtsn() );
-                inspectionCriteriaDTO.setInstructions( memoService.getMemoText( memoRequestDTO, inspectionCriteriaDTO.getBusinessUnit(), false ).getMemoHtml() );
-            } else {
-                inspectionCriteriaDTO.setResult( "" );
-            }
-
             // load existing ip criteria
             if ( "X".equals( ipResult.getCritType() ) ) {
                 inspectionCriteriaDTO.setBlankInstructionsMTSN( ipResult.getBlankInstMtsn() );
@@ -1892,6 +1867,16 @@ public class InspectionService {
                 } else {
                     inspectionCriteriaDTO.setBlankCritDesc( ipResult.getBlankCritDesc() );
                     inspectionCriteriaDTO.setCritDesc( ipResult.getBlankCritDesc() );
+                }
+
+                if ( ipResult.getBlankInstMtsn() != null && ipResult.getBlankInstMtsn() > 0) {
+                    MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
+                    memoRequestDTO.setModuleType( "IP" );
+                    memoRequestDTO.setrStatus( "A" );
+
+                    memoRequestDTO.setMtsn( inspectionCriteriaDTO.getBlankInstructionsMTSN() );
+                    inspectionCriteriaDTO.setBlankInstructions( memoService.getMemoText( memoRequestDTO, inspectionCriteriaDTO.getBusinessUnit(), false ).getMemoHtml() );
+                    inspectionCriteriaDTO.setInstructions(inspectionCriteriaDTO.getBlankInstructions());
                 }
                 //JPC 3/11/16 Inserted blank criteria have no tolernace type and the client receives blank instead of null. In web we will treat it as "T".
                 inspectionCriteriaDTO.setToleranceType( "T" );
@@ -1969,12 +1954,12 @@ public class InspectionService {
                 }
             }
             
-            if(inspectionCriteriaDTO.getResultMtsn() != null && inspectionCriteriaDTO.getResultMtsn() != 0){
-                MemoRequestDTO resultMemoReq = new MemoRequestDTO("IP","A",inspectionCriteriaDTO.getResultMtsn());
+            if(inspectionCriteriaDTO.getResultMtsn() != null && inspectionCriteriaDTO.getResultMtsn() > 0){
+                MemoRequestDTO resultMemoReq = new MemoRequestDTO("IP",null,inspectionCriteriaDTO.getResultMtsn());
                 inspectionCriteriaDTO.setResult(memoService.getMemoText(resultMemoReq, inspectionCriteriaDTO.getBusinessUnit()).getText());
             }
-            if(inspectionCriteriaDTO.getInstructionsMTSN() != null && inspectionCriteriaDTO.getInstructionsMTSN() != 0){
-                MemoRequestDTO resultMemoReq = new MemoRequestDTO("IP","A",inspectionCriteriaDTO.getInstructionsMTSN());
+            if(inspectionCriteriaDTO.getInstructionsMTSN() != null && inspectionCriteriaDTO.getInstructionsMTSN() > 0){
+                MemoRequestDTO resultMemoReq = new MemoRequestDTO("IP",null,inspectionCriteriaDTO.getInstructionsMTSN());
                 inspectionCriteriaDTO.setInstructions(memoService.getMemoText(resultMemoReq, inspectionCriteriaDTO.getBusinessUnit()).getMemoHtml());
             }
             /**

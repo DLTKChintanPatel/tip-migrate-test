@@ -263,6 +263,9 @@
     <property name="allowViewPurchDetailsBtn" type="string">
       <column length="1" name="ALLOW_VIEW_PURCH_DETAILS_BTN" not-null="true"/>
     </property>
+    <property name="limitHoldOperations" type="string">
+      <column length="1" name="LIMIT_HOLD_OPERATIONS" not-null="true" default="'F'"/>
+    </property>
   </class>
 
   <database-object>

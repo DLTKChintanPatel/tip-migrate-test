@@ -1,4 +1,4 @@
-// LINT_TAG 40E3D5CDDCB07063FC5DC6275BAE5C684936096188415C889C003453F38FDD42
+// LINT_TAG 6A718092C2F17013FFCA7BE2FACFF42394B9C09958544FAECFB401D6327E974D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRequestDTO;
@@ -827,6 +828,60 @@ public class ShopFloorDAO extends BaseDAO {
         return specificInstructions;
     }
 
+    public List<SnSpecInstructions> getSpecificInstructionsForRecordChanged(long planNumber,
+                                                                            long planRevision,
+                                                                            List<String> businessUnitList,
+                                                                            long stepOrder,
+                                                                            long stepOrderSub,
+                                                                            String operationCode,
+                                                                            String partNumber,
+                                                                            String rStatus) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
+        sql.append("        INNER JOIN ( SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) AS SPEC_INST_REV");
+        sql.append("        FROM SN_SPEC_INSTRUCTIONS GROUP BY SPEC_INST_SN, BUSINESS_UNIT) B");
+        sql.append("        ON A.SPEC_INST_SN = B.SPEC_INST_SN");
+        sql.append("        AND A.SPEC_INST_REV = B.SPEC_INST_REV");
+        sql.append("        AND A.BUSINESS_UNIT = B.BUSINESS_UNIT");
+        sql.append("        LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
+        sql.append("        ON A.SPEC_INST_SN = EXT.SPEC_INST_SN");
+        sql.append("        AND A.SPEC_INST_REV = EXT.SPEC_INST_REV");
+        sql.append("        AND A.BUSINESS_UNIT = EXT.BUSINESS_UNIT");
+        sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
+        sql.append("        AND EXT.PLAN_REVISION = :planRevision");
+        sql.append("        AND A.STEP_ORDER = :stepOrder");
+        sql.append("        AND A.STEP_ORDER_SUB = :stepOrderSub");
+        sql.append("        AND A.PART_NUMBER in (:pnList)");
+        sql.append("        AND A.OPERATION_CODE = :operationCode");
+        sql.append("        AND EXT.RECORD_CHANGED = 'T'");
+
+        if(!isNullorEmpty(rStatus)) {
+            sql.append("        AND A.R_STATUS = :rStatus");
+        }
+
+
+        List<String> pnList = new ArrayList<>();
+        pnList.add(partNumber);
+        pnList.add("N/A");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", planRevision);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameterList("pnList", pnList);
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("stepOrderSub", stepOrderSub);
+        query.setParameter("operationCode", operationCode);
+        if(!isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
+
+        List<SnSpecInstructions> specificInstructions = query.list();
+
+        return specificInstructions;
+    }
+
     public boolean saveSnTransSpecInst ( SnTransSpecInstRel snTransSpecInstRel ) throws Exception {
         Transaction tx = null;
         boolean isSuccess = false;
@@ -862,6 +917,36 @@ public class ShopFloorDAO extends BaseDAO {
 
         List<SnTransHist> response = cr.list();
 
+        return response;
+    }
+
+    public List<Long> getPlanRevisionRelatedToSnTransHistOperatedByLoginId ( SFEInstructionDataRequestDTO req ) {
+
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder();
+        sb.append(" SELECT G_WORK_ORDERS.PLAN_REVISION FROM SN_TRANS_HIST\n")
+                .append("LEFT JOIN G_WORK_ORDERS \n")
+                .append("ON SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n")
+                .append("AND SN_TRANS_HIST.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n")
+                .append("WHERE SN_TRANS_HIST.PART_NUMBER = :partNumber\n")
+                .append("AND SN_TRANS_HIST.STEP_ORDER = :stepOrder\n")
+                .append("AND SN_TRANS_HIST.STEP_ORDER_SUB = :stepOrderSub\n")
+                .append("AND SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit\n")
+                .append("AND SN_TRANS_HIST.OPERATOR = :operator\n")
+                .append("AND G_WORK_ORDERS.PLAN_NUMBER = :planNumber\n")
+                .append("ORDER BY SN_TRANS_HIST.OPDATETIME DESC ");
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter( "partNumber", req.getPartNumber() );
+        query.setParameter( "stepOrder", req.getStepOrder() );
+        query.setParameter( "stepOrderSub", req.getSubStepOrder() );
+        query.setParameter( "businessUnit", req.getBusinessUnit() );
+        query.setParameter( "operator", req.getOperator() );
+        query.setParameter( "planNumber", req.getPlanNumber() == null ? 0: req.getPlanNumber() );
+        List<Object> queryResponse = query.list();
+        List<Long> response = new ArrayList<>();
+        for(Object element: queryResponse) {
+            response.add(((BigDecimal) element  ).longValue());
+        }
         return response;
     }
 
@@ -2242,5 +2327,40 @@ public class ShopFloorDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return querySingle(session, SfeBatchRecords.class, conditions);
+    }
+
+    public List<ImMaterialAllocation> findMaterialAllocationWithCompletionsSerials(String workOrder, Long stepOrder, Long subStepOrder, String businessUnit,
+                                                                                   List<String> serialNums) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append( " SELECT IMA.*\n");
+        sql.append( " FROM IM_MATERIAL_ALLOCATION IMA\n");
+        sql.append( " JOIN SN_LOWER_LEVEL SLL ON\n");
+        sql.append( " IMA.SN_LOWER_LEVEL_PK = SLL.SN_LOWER_LEVEL_PK\n");
+        sql.append( " JOIN SN_UPPER_LEVEL SUL ON\n");
+        sql.append( " SUL.ULSN = SLL.LL_ULSN\n");
+        sql.append( " AND SUL.UL_REV = SLL.UL_REV\n");
+        sql.append( " AND SUL.BUSINESS_UNIT = SLL.BUSINESS_UNIT\n");
+        sql.append( " JOIN SN_LOWER_LEVEL_EXT SLLE ON\n");
+        sql.append( " SLL.SN_LOWER_LEVEL_PK = SLLE.SN_LOWER_LEVEL_PK\n");
+        sql.append( " WHERE SUL.WORK_ORDER = :selectedWo\n");
+        sql.append( " AND SUL.BUSINESS_UNIT = :businessUnit\n");
+        sql.append( " AND SLLE.CURE_STEP_ORDER = :selectedStep\n");
+        sql.append( " AND SLLE.CURE_SUB_STEP_ORDER = :selectedSubStep\n");
+        sql.append( " AND SUL.R_STATUS = 'A'\n");
+        sql.append( " AND SUL.UL_SERIAL_NUMBER IN (:serialNumList)\n");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("selectedWo", workOrder);
+        query.setParameter("selectedStep", stepOrder);
+        query.setParameter("selectedSubStep", subStepOrder);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("serialNumList", serialNums);
+
+        query.addEntity(ImMaterialAllocation.class);
+
+        List<ImMaterialAllocation> response = query.list();
+
+        return response;
+
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG A011C3DA23CB7E724D7A028929F02E0F3B099717F5D4254BC278E6B40361DBA4
+// LINT_TAG C0C78DC11AAB9C9AD4042C049B2323383BEB37030CB74984F8B44DDFE8D8C6DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -93,6 +93,7 @@ import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
@@ -815,8 +816,12 @@ public class WorkOrderService {
             AddWoOpStepRelation(workOrderNew, mfgPlanSpecific);
         }
     }
-    
-    public void AddWoOpStepRelation(GWorkOrders workOrder, boolean mfgPlanSpecific) throws SQLException{
+
+    public void AddWoOpStepRelation(GWorkOrders workOrder, boolean mfgPlanSpecific) throws SQLException {
+        AddWoOpStepRelation(workOrder, mfgPlanSpecific, userInfo.getLoginId());
+    }
+
+    public void AddWoOpStepRelation(GWorkOrders workOrder, boolean mfgPlanSpecific, String loginId) throws SQLException{
         //Remove old Records 
         List<String> businessUnits = businessUnitService.getBusinessUnitList(workOrder.getBusinessUnit());
         workOrderDAO.deleteWoStepRelation(workOrder.getWorkOrder(), null, businessUnits);
@@ -856,7 +861,7 @@ public class WorkOrderService {
                 }
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
-                gWorkOrderOperationSteps.setWhoModifiedStep(userInfo.getLoginId());
+                gWorkOrderOperationSteps.setWhoModifiedStep(loginId);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
         } else if(!StringHelper.isNullorEmpty(workOrder.getWoRoutingTemplate())) {
@@ -880,11 +885,12 @@ public class WorkOrderService {
                 }
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
-                gWorkOrderOperationSteps.setWhoModifiedStep(userInfo.getLoginId());
+                gWorkOrderOperationSteps.setWhoModifiedStep(loginId);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
         }
     }
+
 
     public BaseDTO deleteWorkOrderData(WorkOrderQueryRequestDTO req) throws Exception {
         BaseDTO response = new BaseDTO();
@@ -1299,7 +1305,14 @@ public class WorkOrderService {
         ActiveWorkOrderResponseDTO response = new ActiveWorkOrderResponseDTO();
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(request.getBusinessUnit());
-        response.setWorkOrder(workOrderDAO.getMaterialAllocationWorkOrder(request.getWorkOrder(), businessUnitList));
+        MaterialAllocationWorkOrderDTO workOrder = workOrderDAO.getMaterialAllocationWorkOrder(request.getWorkOrder(), businessUnitList);
+        List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getSerialAssignRecordForWo(workOrder, request.getBusinessUnit());
+        if (gSerialAssignList.isEmpty()) {
+            workOrder.setSerialized(false);
+        } else {
+            workOrder.setSerialized(true);
+        }
+        response.setWorkOrder(workOrder);
         return response;
     }
 

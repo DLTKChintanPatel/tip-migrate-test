@@ -1,4 +1,4 @@
-// LINT_TAG 2BC7938F5407CDD21AD76F3515BCA830CB61B2383C1481467DE28B50CCB51273
+// LINT_TAG C379AD609264E3D690EC0E6DA480256995D1E6160CB75FDD9E41E38561852388
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
@@ -21,6 +21,7 @@ public class ImMaterialAllocation {
     private Long remainingCoolerMinutes;
     private String suppressMatAllocToHost;
     private Date lifeLimitExpDate;
+    private Long snLowerLevelPk;
 
     public String getSuppressMatAllocToHost() {
         return suppressMatAllocToHost;
@@ -154,5 +155,13 @@ public class ImMaterialAllocation {
 
     public void setLifeLimitExpDate(Date lifeLimitExpDate) {
         this.lifeLimitExpDate = lifeLimitExpDate;
+    }
+
+    public Long getSnLowerLevelPk() {
+        return snLowerLevelPk;
+    }
+
+    public void setSnLowerLevelPk(Long snLowerLevelPk) {
+        this.snLowerLevelPk = snLowerLevelPk;
     }
 }

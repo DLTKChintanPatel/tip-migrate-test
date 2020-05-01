@@ -1,4 +1,4 @@
-// LINT_TAG 213E46E8AFC23C973368FE0507FD91293D8174BC9D2D56F994310FA015815A96
+// LINT_TAG 85AE89B734981F3233E789CF618F27D91D9BBC0735A619578EFA854BBFD15490
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
+import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
@@ -26,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
+import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
@@ -60,12 +62,14 @@ import com.tiptech.tipqadatamodel.dto.TraceableIndenturedViewRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SnBOMResponse;
 import com.tiptech.tipqaservices.dto.SnBOMResponseListDTO;
 import com.tiptech.tipqaservices.dto.SnBomLowerRequestDTO;
+import com.tiptech.tipqaservices.dto.GetTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.StandaloneTcCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMDrilldownRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMLowerRequestDTO;
@@ -108,6 +112,9 @@ import com.tiptech.tipqaservices.dto.UpperLowerPartRevRequestDTO;
 import com.tiptech.tipqaservices.dto.UpperLowerPartRevResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.traceableConfigurationCompleteRequestDTO;
+import com.tiptech.tipqaservices.dto.LowerLevelListResponseDTO;
+import com.tiptech.tipqaservices.dto.SnLowerLevelByPnDTO;
+import com.tiptech.tipqaservices.dto.UpdateTcBomRecordsRequestDTO;
 import com.tiptech.tipqaservices.util.CSVField;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
@@ -262,6 +269,9 @@ public class TraceableConfigurationListService {
     
     @Autowired
     private InspectionService inspectionService;
+
+    @Autowired
+    private TcmInventoryDAO tcmInventoryDAO;
 
     @Transactional
     public BaseDTO updateDrillDownOperations(UpdateDrillDownOperationsRequestDTO req) throws Exception {
@@ -1049,6 +1059,15 @@ public class TraceableConfigurationListService {
                 .collect(Collectors.toList());
         if(requestDTO.getLowerConfigurationList() != null) {
             List<LowerConfigurationDTO> responseConfigList = new ArrayList();
+            List<String> workOrderList = new ArrayList<>();
+            List<String> inventoryItemList = requestDTO.getLowerConfigurationList().stream().map(item -> item.getInventoryItemNumber())
+                    .collect(Collectors.toList());
+            workOrderList.add(newSnUpperLevel.getWorkOrder());
+            List<Long> ignoreSnLowerLevelPkList = tcmInventoryDAO.getMaterialAllocationList(workOrderList,
+                    inventoryItemList, requestDTO.getBusinessUnit())
+                    .stream().map(item -> item.getSnLowerLevelPk())
+                    .collect(Collectors.toList());
+
             for(LowerConfigurationDTO lowerConfigurationDTO : requestDTO.getLowerConfigurationList()) {
                 LowerConfigurationDTO responseConfig = new LowerConfigurationDTO();
                 lowerConfigurationDTO.setUlRev(UlRev);
@@ -1113,6 +1132,11 @@ public class TraceableConfigurationListService {
                     addedLowerLevelConfigurations.add(lowerConfigurationDTO);
                     BeanUtils.copyProperties(responseConfig, newSnLowerLevel);
                     responseConfigList.add(responseConfig);
+                    if(isMaterialAllocationNeededToAdd(ignoreSnLowerLevelPkList, newSnLowerLevel)) {
+                        saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
+                                newSnUpperLevel.getWorkOrder(), requestDTO.getAllocationStatus(),
+                                requestDTO.getBusinessUnit(), now);
+                    }
                 } else if(lowerConfigurationDTO.isIsModified()) {
                     SnLowerLevel oldSnLowerLevel = traceableConfigurationListDAO.getSnLowerLevel(requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlsn());
                     SnLowerLevel newSnLowerLevel = new SnLowerLevel();
@@ -1143,6 +1167,11 @@ public class TraceableConfigurationListService {
                     traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(newSnLowerLevel);
                     BeanUtils.copyProperties(responseConfig, newSnLowerLevel);
                     responseConfigList.add(responseConfig);
+                    if(isMaterialAllocationNeededToAdd(ignoreSnLowerLevelPkList, newSnLowerLevel)) {
+                        saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
+                                newSnUpperLevel.getWorkOrder(), requestDTO.getAllocationStatus(),
+                                requestDTO.getBusinessUnit(), now);
+                    }
 
                     //Insert old revision back into table for history - audit trail.
                     long llsn = traceableConfigurationListDAO.getLlsn(requestDTO.getBusinessUnit());
@@ -1170,6 +1199,32 @@ public class TraceableConfigurationListService {
             response.setSuccess("F");
         }
         return response;
+    }
+
+    private boolean isMaterialAllocationNeededToAdd(List<Long> ignoreSnLowerLevelPkList, SnLowerLevel newSnLowerLevel) {
+        boolean response = false;
+        if(newSnLowerLevel.getSnLowerLevelExt() != null && !isNullorEmpty(newSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber())
+//                && newSnLowerLevel.getIssuedQuantity() != null && !newSnLowerLevel.getIssuedQuantity().equals(BigDecimal.ZERO)
+                && ignoreSnLowerLevelPkList.stream().filter(item -> item != null && (item).equals(newSnLowerLevel.getSnLowerLevelPk()))
+                .collect(Collectors.toList()).size() == 0) {
+            response = true;
+        }
+        return response;
+    }
+
+    private void saveMaterialAllocationForLowerLevel(List<Long> ignoreSnLowerLevelPkList, SnLowerLevel newSnLowerLevel,
+                                                     String workOrder, String allocStatus, String businessUnit, Date now) {
+        ImMaterialAllocation imMaterialAllocation = new ImMaterialAllocation();
+        imMaterialAllocation.setWorkOrder(workOrder);
+        imMaterialAllocation.setInventoryItemNumber(newSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber());
+        imMaterialAllocation.setSnLowerLevelPk(newSnLowerLevel.getSnLowerLevelPk());
+        imMaterialAllocation.setAllocationStatus(allocStatus);
+        imMaterialAllocation.setBusinessUnit(businessUnit);
+        imMaterialAllocation.setWhoModified(userInfo.getLoginId());
+        imMaterialAllocation.setDateModified(now);
+        imMaterialAllocation.setImMaterialAllocationPk(0);
+        tcmInventoryDAO.saveOrUpdate(imMaterialAllocation);
+        ignoreSnLowerLevelPkList.add(newSnLowerLevel.getSnLowerLevelPk());
     }
 
     private void resetSerialLotAndHeatCodeInformationOnDuplicatePartSerialRecords(String businessUnit, List<LowerConfigurationDTO> lowerConfigDTOList) {
@@ -2251,8 +2306,8 @@ public class TraceableConfigurationListService {
 
             SnBomUpper bomUpperLevel = req.getUpper();
             List<SnBomLower> bomLowerList = req.getLowerList();
-            updateTcBomRecord(bomUpperLevel, bomLowerList, req.isModKeyData());
             TcBOMRequestDTO upperOldBomReqCheckDTO = buildTcBOMRequestDTO(bomUpperLevel);
+            updateTcBomRecord(bomUpperLevel, bomLowerList, req.isModKeyData());
             upperOldBomReqCheckDTO.setBusinessUnit(req.getBusinessUnit());
             //get old record to turn inactive
             SnBomUpper upperOld = itemDAO.getBomUpper(upperOldBomReqCheckDTO);
@@ -2381,6 +2436,8 @@ public class TraceableConfigurationListService {
             } else {
                 snBomLowerExt.setTraceByInventoryItemNumber("F");
             }
+            snBomLowerExt.setCureStepOrder(bomLowerList.get(i).getCureStepOrder());
+            snBomLowerExt.setCureSubStepOrder(bomLowerList.get(i).getCureSubStepOrder());
             snBomLowerExt.setSnBomLower(bomLowerList.get(i));
             bomLowerList.get(i).setSnBomLowerExt(snBomLowerExt);
             
@@ -3502,7 +3559,97 @@ public class TraceableConfigurationListService {
             }
         }
     }
-    
+
+    public LowerLevelListResponseDTO getAllLowerLevelListByPN(GetTcBomRecordsRequestDTO req) {
+        LowerLevelListResponseDTO response = new LowerLevelListResponseDTO();
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<Object[]> objList = itemDAO.getAllLowerLevelListByPN(buList, req.getPartNumber());
+        List<SnLowerLevelByPnDTO> lowerLevelList = new ArrayList<>();
+        for (Object[] obj : objList) {
+            int i = 0;
+            SnLowerLevelByPnDTO snObj = new SnLowerLevelByPnDTO();
+            snObj.setSnLowerLevelpk(((Number) obj[i++]).longValue());
+            snObj.setLlUlsn(((Number) obj[i++]).longValue());
+            snObj.setLlPartNumber((String) obj[i++]);
+            snObj.setLlPartPlanner((String) obj[i++]);
+            snObj.setTraceByDateCode((String) obj[i++]);
+            snObj.setTraceByHeatCode((String) obj[i++]);
+            snObj.setTraceByLotCode((String) obj[i++]);
+            snObj.setTraceByReceiverNumber((String) obj[i++]);
+            snObj.setTraceBySerialNumber((String) obj[i++]);
+            snObj.setTraceByShelfLife((String) obj[i++]);
+            snObj.setTraceByTraceCode((String) obj[i++]);
+            snObj.setTraceByUid((String) obj[i++]);
+            snObj.setTraceByWorkOrder((String) obj[i++]);
+            if (obj[i] != null) {
+                snObj.setLifeCycleDuration(((Number) obj[i]).longValue());
+            }
+            ++i;
+            snObj.setTimeControlledItem((String) obj[i++]);
+            snObj.setSoftwareRequired((String) obj[i++]);
+            snObj.setSoftwareType((String) obj[i++]);
+            snObj.setItemType((String) obj[i++]);
+            snObj.setSnUpperLevelpk(((Number) obj[i++]).longValue());
+            snObj.setUlPartNumber((String) obj[i++]);
+            snObj.setUlPartPlanner((String) obj[i++]);
+            snObj.setUlPartRev((String) obj[i++]);
+            snObj.setUlWorkOrder((String) obj[i++]);
+
+            lowerLevelList.add(snObj);
+        }
+        response.setSnLowerLevelList(lowerLevelList);
+        return response;
+    }
+
+    public BaseDTO updateTcBomRecordsForItemMasterTcReqChange(UpdateTcBomRecordsRequestDTO req) throws Exception {
+        BaseDTO response = new BaseDTO();
+        List<Long> lowerLevelPkList = req.getLowerLevelPkList();
+        GetItemMasterQueryResponseObject itemMaster = req.getItemMaster();
+
+        Date currentDate = dateUtils.getCurrentDBDate();
+        List<SnBomUpper> snUpperLevelList = itemDAO.getSnBomUpperByPk(req.getUpperLevelPkList());
+        for (SnBomUpper oldUpperLevel : snUpperLevelList) {
+            BigDecimal newUlRev = oldUpperLevel.getUlRev().add(new BigDecimal("0.001"));
+
+            oldUpperLevel.setWhoModified(userInfo.getLoginId());
+            oldUpperLevel.setDateModified(currentDate);
+
+            SnBomUpper newUpperLevel = new SnBomUpper();
+            BeanUtils.copyProperties(newUpperLevel, oldUpperLevel);
+
+            oldUpperLevel.setRStatus("I");
+
+            newUpperLevel.setSnBomUpperPk(0);
+            newUpperLevel.setUlRev(newUlRev);
+
+            List<SnBomLower> snBomLowerForSave = new ArrayList<>();
+            List<SnBomLower> snLowerLevelList = itemDAO.getsnBomLowerList(oldUpperLevel.getBusinessUnit(), oldUpperLevel.getUlsn(), oldUpperLevel.getUlRev());
+            for (SnBomLower oldLowerLevel : snLowerLevelList) {
+                SnBomLower newLowerLevel = new SnBomLower();
+                BeanUtils.copyProperties(newLowerLevel, oldLowerLevel);
+
+                newLowerLevel.setUlRev(newUlRev);
+                newLowerLevel.setSnBomLowerPk(0);
+                if (lowerLevelPkList.contains(oldLowerLevel.getSnBomLowerPk())) {
+                    newLowerLevel.setTraceByDateCode(itemMaster.getTraceByDateCode());
+                    newLowerLevel.setTraceByHeatCode(itemMaster.getTraceByHeatCode());
+                    newLowerLevel.setTraceByLotCode(itemMaster.getTraceByLotCode());
+                    newLowerLevel.setTraceByReceiverNumber(itemMaster.getTraceByReceiverNumber());
+                    newLowerLevel.setTraceBySerialNumber(itemMaster.getTraceBySerialNumber());
+                    newLowerLevel.setTraceByShelfLife(itemMaster.getTraceByShelfLife());
+                    newLowerLevel.setTraceByUid(itemMaster.getTraceByUid());
+                    newLowerLevel.setTraceByTraceCode(itemMaster.getTraceByTraceCode());
+                    newLowerLevel.setTraceByWorkOrder(itemMaster.getTraceByWorkOrder());
+                }
+                snBomLowerForSave.add(newLowerLevel);
+            }
+
+            itemDAO.updateTraceableBom(newUpperLevel, snBomLowerForSave, oldUpperLevel);
+        }
+
+        return response;
+    }
+
     private void writePdf(String filePath, byte[] pdfData) throws FileNotFoundException, IOException {
         OutputStream pdfOutStream = new FileOutputStream(filePath);
         pdfOutStream.write(pdfData);

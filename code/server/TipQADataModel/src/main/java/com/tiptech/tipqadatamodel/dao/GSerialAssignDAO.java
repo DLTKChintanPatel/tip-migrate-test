@@ -1,4 +1,4 @@
-// LINT_TAG D433F28741890739853B1A9849A44714A73F091F75C5E2F76B5B2239A623CE33
+// LINT_TAG 169F50ACD63BAE30F832A346D5A657DF1D08FC69F7CC6332F2EFE8C9E06BAD7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TraceElemTransactionsQueryResponseObj;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
+import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
 import edu.emory.mathcs.backport.java.util.Collections;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1644,49 +1645,27 @@ public class GSerialAssignDAO {
                 
                 sql.append("  AND (SN_TRANS_CURR.STEP_ORDER_SUB = :subStepOrder )) \n" ); 
         }
-        
-        if(!isNullorEmpty(itemTypeE) || !isNullorEmpty(itemTypeM) || !isNullorEmpty(itemTypeP)){
-            sql.append(" AND ( ");
-            sql.append("    G_SERIAL_ASSIGN.PART_NUMBER IN\n" +
-                        "                     (SELECT G_ITEM_MASTER.PART_NUMBER\n" +
-                        "                        FROM G_ITEM_MASTER\n" +
-                        "                       WHERE     G_ITEM_MASTER.PART_NUMBER =\n" +
-                        "                                     G_SERIAL_ASSIGN.PART_NUMBER\n" +
-                        "                             AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:buList))\n");
-                if("T".equals(itemTypeE)){
-                    sql.append("  AND (G_ITEM_MASTER.ITEM_TYPE = 'E' )) \n" ); 
-                }
-                else{
-                    sql.append("  AND (G_ITEM_MASTER.ITEM_TYPE <> 'E' )) \n" ); 
-                }
-                
-                sql.append("    OR  G_SERIAL_ASSIGN.PART_NUMBER IN\n" +
-                            "                     (SELECT G_ITEM_MASTER.PART_NUMBER\n" +
-                            "                        FROM G_ITEM_MASTER\n" +
-                            "                       WHERE     G_ITEM_MASTER.PART_NUMBER =\n" +
-                            "                                     G_SERIAL_ASSIGN.PART_NUMBER\n" +
-                            "                             AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:buList))\n" );
-                
-                if("T".equals(itemTypeM)){
-                    sql.append("  AND (G_ITEM_MASTER.ITEM_TYPE = 'M' )) \n" ); 
-                }
-                else{
-                    sql.append("  AND (G_ITEM_MASTER.ITEM_TYPE <> 'M' )) \n" ); 
-                }
 
-                sql.append("    OR  G_SERIAL_ASSIGN.PART_NUMBER IN\n" +
-                            "                     (SELECT G_ITEM_MASTER.PART_NUMBER\n" +
-                            "                        FROM G_ITEM_MASTER\n" +
-                            "                       WHERE     G_ITEM_MASTER.PART_NUMBER =\n" +
-                            "                                     G_SERIAL_ASSIGN.PART_NUMBER\n" +
-                            "                             AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:buList))\n" );
-                
-                if("T".equals(itemTypeP)){
-                    sql.append("  AND (G_ITEM_MASTER.ITEM_TYPE = 'P' )) \n" ); 
-                }
-                else{
-                    sql.append("  AND (G_ITEM_MASTER.ITEM_TYPE <> 'P' )) )\n" ); 
-                }
+        List<String> itemTypes = new ArrayList<>();
+        if (!isNullorEmpty(itemTypeE) && "T".equals(itemTypeE)) {
+            itemTypes.add("E");
+        }
+        if (!isNullorEmpty(itemTypeM) && "T".equals(itemTypeM)) {
+            itemTypes.add("M");
+        }
+        if (!isNullorEmpty(itemTypeP) && "T".equals(itemTypeP)) {
+            itemTypes.add("P");
+        }
+
+        if(!itemTypes.isEmpty()){
+            sql.append("            AND G_SERIAL_ASSIGN.PART_NUMBER IN\n" +
+                    "                 (SELECT G_ITEM_MASTER.PART_NUMBER\n" +
+                    "                    FROM G_ITEM_MASTER\n" +
+                    "                   WHERE     G_ITEM_MASTER.PART_NUMBER =\n" +
+                    "                                 G_SERIAL_ASSIGN.PART_NUMBER\n" +
+                    "                         AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnit, 'NULL')) \n");
+
+            sql.append(" AND (G_ITEM_MASTER.ITEM_TYPE IN (:itemTypes))) \n" );
         }
         
         if(!isNullorEmpty(endUsePartModelNumber)){
@@ -1737,6 +1716,9 @@ public class GSerialAssignDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("buList", buList);
+        if(!itemTypes.isEmpty()) {
+            query.setParameterList("itemTypes", itemTypes);
+        }
         if(!isNullorEmpty(internalSerialNumber)){
             query.setParameter("internalSerialNumber", internalSerialNumber);
         }
@@ -1825,14 +1807,16 @@ public class GSerialAssignDAO {
             GSerialAssignAudit gSerialAssignAudit = new GSerialAssignAudit();
             BeanUtils.copyProperties(gSerialAssign, gSerialAssignAudit);
             session.save(gSerialAssignAudit);
-            session.update(snTransCurr);
-            for(SnTransHist snTransHist: snTransHistList){
-                snTransHist.setSerialnum(sn);
-                snTransHist.setPartNumber(pn);
-                snTransHist.setPrevWorkOrder(snTransHist.getWorkOrder());
-                snTransHist.setWorkOrder(wo);
-                snTransHist.setOperator(operator);
-                session.update(snTransHist);
+            if (snTransCurr != null) {
+                session.update(snTransCurr);
+                for(SnTransHist snTransHist: snTransHistList){
+                    snTransHist.setSerialnum(sn);
+                    snTransHist.setPartNumber(pn);
+                    snTransHist.setPrevWorkOrder(snTransHist.getWorkOrder());
+                    snTransHist.setWorkOrder(wo);
+                    snTransHist.setOperator(operator);
+                    session.update(snTransHist);
+                }
             }
             tx.commit();
             session.close();
@@ -1841,6 +1825,25 @@ public class GSerialAssignDAO {
             session.close();
             throw e;
         }                
+    }
+
+    public List<GSerialAssign> getSerialAssignRecordForWo(MaterialAllocationWorkOrderDTO workOrder, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GSerialAssign> criteria = builder.createQuery(GSerialAssign.class);
+        Root<GSerialAssign> root = criteria.from(GSerialAssign.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("workOrder"), workOrder.getWorkOrder()));
+        predicates.add(builder.equal(root.get("partNumber"), workOrder.getPartNumber()));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<GSerialAssign> records = session.createQuery(criteria).getResultList();
+
+        return records;
     }
     
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 9965179BD55BC89C853AD8A543477F7C775301D6341752D1142218650999101E
+// LINT_TAG C83BB3DD8407950ED96EB3AA25820623ED8BCBF4D7EACEB65BA16D6B459B0FFF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1109,7 +1109,7 @@ public class ReceivingInspectionService {
             qOptions.getCriteria().add(sb.toString());
         }
 
-        List<ReceivingInspectionRecordDTO> tlist = receivingDAO.queryRiList(buList, userInfo.getRestrictCustomer(), qOptions, riSetup.getDfltKeyRelVal(), riSetup.getSubstPartRev());
+        List<ReceivingInspectionRecordDTO> tlist = receivingDAO.queryRiList(buList, userInfo.getRestrictCustomer(), qOptions, riSetup.getDfltKeyRelVal(), riSetup.getSubstPartRev(), req.getrStatus());
 
         List<ExportItemDTO<ReceivingInspectionRecordDTO>> explist = new ArrayList<>();
 
@@ -7130,4 +7130,13 @@ public class ReceivingInspectionService {
         return true;
     }
 
+    public SuccessDTO queryRecordsInRange (RiFaiRequestDTO req ) {
+        SuccessDTO response = new SuccessDTO();
+
+        boolean success = receivingDAO.hasRecordsInRange(req.getBusinessUnit(), req.getPartNumber(), req.getPartRevision(),
+                req.getVNumber(), req.getSiteCode(), req.getManufacturer(), req.getDateCompleted());
+        response.setSuccess(success);
+
+        return response;
+    }
 }

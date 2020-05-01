@@ -1,4 +1,4 @@
-// LINT_TAG 86707253195AD512692627B55DA1C762029220B5F7C3701723C081B870040473
+// LINT_TAG 3C99D526CE297AF16C01159BB6BAC2019A94741869F5C73351EB98AABAC75036
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -58,6 +58,7 @@ public class RiTransactDTO {
     private String manufacturerDesc;
     private String configCreated;
     private String ncnumber;
+    private String ncStatus;
 
     public RiTransactDTO() {
     }
@@ -372,6 +373,14 @@ public class RiTransactDTO {
 
     public void setNcnumber(String ncnumber) {
         this.ncnumber = ncnumber;
+    }
+
+    public String getNcStatus() {
+        return ncStatus;
+    }
+
+    public void setNcStatus(String ncStatus) {
+        this.ncStatus = ncStatus;
     }
 
     @Override
