@@ -3115,7 +3115,7 @@ public class ItemDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
         sql.append(" SELECT up.UL_PART_NUMBER, item.PART_DESC, up.UL_PART_REV, item.EXTERNALLY_MANAGED, item.PART_CRITICALITY_CODE, up.WHO_MODIFIED, up.DATE_MODIFIED, up.BOM_REVISION, \n " +
-                " up.HOST_ORGANIZATION, up.ALTERNATE, up.WORK_ORDER, up.BOM_CONFIG_ID, up.LINE_REPLACEABLE_UNIT, up.CUSTOMER_REPORTABLE, up.UL_PART_PLANNER, up.ULSN, up.BUSINESS_UNIT, \n " +
+                " up.HOST_ORGANIZATION, up.ALTERNATE, up.WORK_ORDER, up.BOM_CONFIG_ID, up.LINE_REPLACEABLE_UNIT, up.CUSTOMER_REPORTABLE, up.UL_PART_PLANNER, up.ULSN, up.BUSINESS_UNIT, up.R_STATUS, \n " +
                 " up.UL_REV \n " +
                 " FROM SN_BOM_UPPER up \n " +
                 " LEFT JOIN G_ITEM_MASTER item ON item.PART_NUMBER = up.UL_PART_NUMBER and item.BUSINESS_UNIT = up.BUSINESS_UNIT \n " +
@@ -3183,7 +3183,10 @@ public class ItemDAO extends BaseDAO {
             result.setUlPartPlanner((String) temp[14]);
             result.setUlsn(((Number) temp[15]).longValue());
             result.setBusinessUnit((String) temp[16]);
-            result.setUlRev(!isNull(temp[17]) ? new BigDecimal(temp[17].toString()) : null);
+            if(temp[17] != null) {
+                result.setRStatus((String) temp[17]);
+            }
+            result.setUlRev(!isNull(temp[18]) ? new BigDecimal(temp[18].toString()) : null);
             response.add(result);
         }
         return response;
