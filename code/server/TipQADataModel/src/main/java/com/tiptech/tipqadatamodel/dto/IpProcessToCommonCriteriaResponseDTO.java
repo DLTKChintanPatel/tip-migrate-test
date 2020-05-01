@@ -1,3 +1,4 @@
+// LINT_TAG CD76B6FB8566DC5CFA179C1F0261D166E0E1A84B1200DCC5213B40EC38AC70F4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +27,7 @@ public class IpProcessToCommonCriteriaResponseDTO extends BaseDTO{
     private Date dateRevised;
     private String originatingBusinessUnit;
     private String businessUnit;
+    private String warehouse;
 
     public String getCriteriaCode() {
         return criteriaCode;
@@ -90,6 +92,12 @@ public class IpProcessToCommonCriteriaResponseDTO extends BaseDTO{
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
-    
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
 }
