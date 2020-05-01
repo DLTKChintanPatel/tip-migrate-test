@@ -116,7 +116,7 @@
             <column name="INSP_ORIGIN" length="1"/>
         </property>
         <property name="transactionType" type="string">
-            <column name="TRANSACTION_TYPE" length="12"/>
+            <column name="TRANSACTION_TYPE" length="20"/>
         </property>
         <property name="parentTransactionId" type="string">
             <column name="PARENT_TRANSACTION_ID" length="50"/>
@@ -156,6 +156,12 @@
         </property>
         <property name="stepOrderDesc" type="string">
             <column name="STEP_ORDER_DESC" length="60"/>
+        </property>
+        <property name="projectId" type="java.lang.Long">
+            <column name="PROJECT_ID" precision="10" scale="0"/>
+        </property>
+        <property name="taskId" type="java.lang.Long">
+            <column name="TASK_ID" precision="10" scale="0"/>
         </property>
     </class>
 

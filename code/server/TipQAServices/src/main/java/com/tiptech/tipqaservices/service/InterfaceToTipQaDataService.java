@@ -1,4 +1,4 @@
-// LINT_TAG 97AB98F62A13BF7D1B5CB60D81EF8A42EFE5F1E4677EC2BE797A4297525B5BF8
+// LINT_TAG B856EA695360E4ED88424F19D6AF5E9CBDF172940AB444E279AC80B9CB3CE26A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5716,10 +5716,12 @@ public class InterfaceToTipQaDataService {
                 Boolean saveResult = true;
                 String errorMessage = null;
                 try {
-                    if ("CORRECT".equals(stgReceiver.getTransactionType())) {
+                    if (EnumTypes.RECEIVER_TRANSACTION_TYPE.CORRECT.getValue().equals(stgReceiver.getTransactionType())) {
                         processTransactionTypeCorrect(agentInfo, stgReceiver, businessUnit, logId, logs);
-                    } else if ("TRANSFER".equals(stgReceiver.getTransactionType())) {
+                    } else if (EnumTypes.RECEIVER_TRANSACTION_TYPE.TRANSFER.getValue().equals(stgReceiver.getTransactionType())) {
                         processTransactionTypeTransfer(agentInfo, stgReceiver, businessUnit, logId, logs);
+                    } else  if(EnumTypes.RECEIVER_TRANSACTION_TYPE.RETURN_TO_RECEIVING.getValue().equals(stgReceiver.getTransactionType())) {
+                        processTransactionTypeReturnToReceiving(stgReceiver, agentInfo, logId, logs);
                     } else {// "RECEIVE" is default
                         Boolean response = processTransactionTypeReceive(stgReceiver, businessUnit, agentInfo, logId,
                                 logs);
@@ -5968,6 +5970,48 @@ public class InterfaceToTipQaDataService {
         }
     }
 
+
+    private void processTransactionTypeReturnToReceiving(StgReceiver stgReceiver, AgentInfoDTO agentInfo,
+                                                         long logId, List<AgentLogDTO> logs) throws Exception {
+
+        List<RiPoDistributions> riPoDistributionsList = riPoDistributionsDAO.getRiPoDistributionList(stgReceiver.getHostOrderNumber(),
+                stgReceiver.getProjectId(), stgReceiver.getTaskId(),
+                stgReceiver.getHostOrganization(), agentInfo.getBusinessUnit());
+
+        String logTrace = "HOST_ORDER_NUMBER: "+ stgReceiver.getHostOrderNumber() +"; BUSINESS_UNIT: "+ agentInfo.getBusinessUnit() +
+                            "Original HOST_ORDER_NUMBER: "+ stgReceiver.getParentTransactionId();
+        if(riPoDistributionsList.isEmpty()) {
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    "RETURN sent for "+ logTrace +" no matching RI_PO_DISTRIBUTIONS found, could not adjust Quantity Retuned.",
+                    logs);
+            return;
+        }
+
+        for(RiPoDistributions riPoDistributions: riPoDistributionsList) {
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    "RETURN sent for "+ logTrace +" adjusting QTY_RETURNED by "+ stgReceiver.getLotQty(),
+                    logs);
+            BigDecimal logQty = stgReceiver.getLotQty();
+            if(logQty != null) {
+                BigDecimal qtyReturned = riPoDistributions.getQtyReturned();
+                BigDecimal newValue = qtyReturned == null ? logQty : qtyReturned.add(logQty);
+                riPoDistributions.setQtyReturned(newValue);
+            }
+
+            try {
+                riPoDistributionsDAO.savePoDistribution(riPoDistributions);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "RETURN sent for "+ logTrace +"  adjusted QTY_RETURNED by "+ stgReceiver.getLotQty(),
+                        logs);
+            } catch (Exception e) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                        "RETURN adjustment failed for "+ logTrace +" QTY_RETURNED by "+ stgReceiver.getLotQty(),
+                        logs);
+                throw e;
+            }
+        }
+    }
+
     private Boolean processTransactionTypeReceive(StgReceiver stgReceiver, String businessUnit, AgentInfoDTO agentInfo,
                                                   long logId, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
@@ -6018,6 +6062,10 @@ public class InterfaceToTipQaDataService {
             BigDecimal totalLot = riRecord.getLotQty();
             String[] propertiesToSkip = {"hostOrderNumber", "lotQty", "qtyOpen", "partNumber", "factoryCode",
             "commRefNum", "partBuyer", "unitOfMeasure"};
+            String currentReceiverNum = null;
+            if(!newRecord) {
+                currentReceiverNum = riRecord.getReceiverNum();
+            }
 
             applyOverwriteSettings(logId, agentInfo, stgReceiver, riRecord, newRecord, new HashMap<>(),
                     propertiesToSkip);
@@ -6071,6 +6119,9 @@ public class InterfaceToTipQaDataService {
 
             if (isCombined) {
                 riRecord.setHostOrderNumber("MULTIPLE");
+                if(currentReceiverNum != null && currentReceiverNum.compareTo(riRecord.getReceiverNum()) > 0) {
+                    riRecord.setReceiverNum(currentReceiverNum);
+                }
             } else {
                 riRecord.setHostOrderNumber(stgReceiver.getHostOrderNumber());
             }
@@ -6204,13 +6255,17 @@ public class InterfaceToTipQaDataService {
             } finally {
                 session.close();
             }
-            if (!EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())) {
+
+            String receiptNumParam = stgReceiver.getReceiptNum();
+            if (prefixReceiver) {
+                receiptNumParam = stgReceiver.getWarehouse() + "-" + receiptNumParam;
+            }
+
+            boolean alreadyProcessedHostOrderNumber = isCombined && shouldSkipSrReceiver(stgReceiver.getHostOrderNumber(), receiptNumParam , businessUnits);
+
+            if (!EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && !alreadyProcessedHostOrderNumber) {
                 srReceiverDAO.updateSaveSrReceiver(srReceiver, isNewSrReceiberRecord);
                 if (isCombined) {
-                    String receiptNumParam = stgReceiver.getReceiptNum();
-                    if (prefixReceiver) {
-                        receiptNumParam = stgReceiver.getWarehouse() + "-" + receiptNumParam;
-                    }
                     srReceiverDAO.updateSrReceiverRecordWithReiptNum(receiptNumParam, stgReceiver.getReceiverNum(),
                             businessUnit);
                 }
@@ -6220,6 +6275,17 @@ public class InterfaceToTipQaDataService {
         return response;
     }
 
+    private boolean shouldSkipSrReceiver(String hostOrderNumber, String receiptNum,  List<String> businessUnits) {
+        boolean shouldSkip = false;
+        List<SrReceiver> srReceiverList = srReceiverDAO.getSrReceiverList(hostOrderNumber, businessUnits);
+        for(SrReceiver srReceiver: srReceiverList) {
+            if("T".equals(srReceiver.getCombined()) && !srReceiver.getReceiverNum().startsWith(receiptNum) ) {
+                shouldSkip = true;
+                break;
+            }
+        }
+        return shouldSkip;
+    }
 
     private void updateTraceableTransactions(String businessUnit, AgentInfoDTO agentInfo, long logId,
                                              StgReceiver receiver, List<AgentLogDTO> logs) throws Exception {

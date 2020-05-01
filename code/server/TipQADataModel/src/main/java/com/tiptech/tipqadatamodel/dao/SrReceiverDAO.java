@@ -1,4 +1,4 @@
-// LINT_TAG 31D7EF02262EEA9A65A29102C67000B81BBA3CCBCC2E48A84FBDE95B53A75F7F
+// LINT_TAG 6DFD47D1414B85DDA12013922D500623BB6FD51D11817E75B9083E5559E5E13F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -136,7 +136,7 @@ public class SrReceiverDAO extends BaseDAO {
 //        return true;
 //    }
     public void updateSrReceiverRecordWithReiptNum(String receiptNum, String receiverNum, String businessUnit) {
-        Session session = sessionFactory.openSession();;
+        Session session = sessionFactory.openSession();
         Transaction tx = null;
         StringBuilder sql = new StringBuilder(1024);
         sql.append("UPDATE  SR_RECEIVER ");
