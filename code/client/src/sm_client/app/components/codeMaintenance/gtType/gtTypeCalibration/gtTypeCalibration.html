@@ -11,7 +11,7 @@
                         <div class=" col-sm-2 col-md-2 col-lg-2">
 
                             <select class="form-control" ng-model="vm.domain.gtType.calDueConfig"
-                                ng-change="vm.domain.setRecordEdited()" ng-options="item for item in vm.validationTypes" ng-disabled="vm.domain.screenIsViewOnly">
+                                ng-change="vm.domain.setRecordEdited()" ng-options="item.id as item.name for item in vm.validationTypes" ng-disabled="vm.domain.screenIsViewOnly">
                                 <option value="{{item}}">{{item}}</option>
                             </select>
                             <!-- <select class="form-control" ng-model="vm.domain.gtType.ncdComplete" ng-change="vm.domain.setRecordEdited()"

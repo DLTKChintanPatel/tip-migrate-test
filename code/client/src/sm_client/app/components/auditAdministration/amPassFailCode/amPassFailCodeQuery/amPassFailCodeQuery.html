@@ -30,7 +30,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <label ng-mouseenter="vm.openHelpInfo('Pass_Fail_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STATUS}}</label>
-            <select class="form-control input-sm" ng-model="vm.domain.pfCodeStatQuery" ng-options="x for x in ['','P','F','N']" style="width:80px; display:inline-block"></select>
+            <select class="form-control input-sm" ng-model="vm.domain.pfCodeStatQuery"  ng-options="x.id as x.name for x in vm.statusOptions" style="width:80px; display:inline-block"></select>
         </div>
     </div>
 </div>

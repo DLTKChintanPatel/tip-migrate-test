@@ -116,8 +116,7 @@
                     <label style="float:right" ng-mouseenter="vm.openHelpInfo('Pull_Part_Revision_from', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PULL_UPPER_LEVEL_PART_REVISION_FROM_TRACEABLE_BOM_OR_RECEIVER_WO_NEITHER}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                    <select class="form-control" ng-model="vm.domain.selectedListRow.revFromBomRecv" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                        <option ng-repeat="select in ['T','R','N']" value="{{select}}">{{select}}</option>
+                    <select class="form-control" ng-model="vm.domain.selectedListRow.revFromBomRecv" ng-options="item.id as item.name for item in vm.trnOptions" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                     </select>
                 </div>
             </div>
@@ -126,8 +125,7 @@
                     <label style="float:right" ng-mouseenter="vm.openHelpInfo('Pull_Part_Revision_from', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PULL_LOWER_LEVEL_PART_REVISION_FROM_TRACEABLE_BOM_OR_RECEIVER_WO_NEITHER}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                    <select class="form-control" ng-model="vm.domain.selectedListRow.lowerRevFromBomRecv" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                        <option ng-repeat="select in ['T','R','N']" value="{{select}}">{{select}}</option>
+                    <select class="form-control" ng-model="vm.domain.selectedListRow.lowerRevFromBomRecv" ng-options="item.id as item.name for item in vm.trnOptions" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                     </select>
                 </div>
             </div>
