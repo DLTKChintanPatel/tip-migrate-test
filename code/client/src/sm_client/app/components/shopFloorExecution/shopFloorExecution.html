@@ -2294,6 +2294,11 @@
                                 </label>
                             </div>
                         </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-md-12">
+                                <label ng-mouseenter="vm.openHelpInfo('Traceable_Items_Only', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly"/>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}</label>
+                            </div>
+                        </div>
                     </div>
                     <div class="col-xs-2 col-sm-2 col-md-2">
                         <label>{{vm.vari[0].TRACEABLE_ITEM}}</label>

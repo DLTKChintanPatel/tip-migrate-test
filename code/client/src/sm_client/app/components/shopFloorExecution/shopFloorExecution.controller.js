@@ -1,4 +1,4 @@
-// LINT_TAG A792900A1BBC9ADDE90D0020FBB68366088B6AC2A786BDE79C097A767CE69DE2
+// LINT_TAG 4397A0C2806ADF3382397B1D78C09C720EC0658D8AEC44DEBE3040598D8E82D4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6720,6 +6720,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
         let opFilter = null;
+        let tiOnlyFilter = null;
         let comboFilter = [];
 
         if (self.showCurrentOperationSelected) {
@@ -6750,6 +6751,29 @@ class ShopFloorExecutionController extends ComponentController {
             ];
             comboFilter.push(opFilter);
         }
+
+        if ( self.tiOnly ) {
+            tiOnlyFilter = [
+                [ "traceByDateCode", true ],
+                "or",
+                [ "traceByHeatCode", true ],
+                "or",
+                [ "traceByLotCode", true ],
+                "or",
+                [ "traceByReceiverNumber", true ],
+                "or",
+                [ "traceBySerialNumber", true ],
+                "or",
+                [ "traceByShelfLife", true ],
+                "or",
+                [ "traceByTraceCode", true ],
+                "or",
+                [ "traceByUid", true ],
+                "or",
+                [ "traceByWorkOrder", true ]
+            ];
+            comboFilter.push(tiOnlyFilter);
+        } 
 
         let dataGrid = getGridInstance(self.tcLowerLevelGridContainer);
         if (dataGrid && comboFilter.length > 0) {
@@ -10132,6 +10156,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.showCurrentOperationSelected = true;
         this.showOpenQuantityOnly = false;
         this.showTcmItemsOnly = false;
+        this.tiOnly = false;
         this.isOperationalizedBom = false; //Initializing this flag
         this.gridCanEdit = !this.recordIsViewOnly;
         this.tcLowerLevelGridContainer = 'tcLowerLevelShopDataGridContainer';
