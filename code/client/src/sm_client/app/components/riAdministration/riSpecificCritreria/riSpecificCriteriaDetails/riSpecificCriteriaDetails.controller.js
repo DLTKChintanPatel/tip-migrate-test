@@ -1,4 +1,4 @@
-// LINT_TAG 5908C29A3B988DC708E7617AE18B3C221FB57CB0416395C4C35A04D78779EE29
+// LINT_TAG 71A334A96EBCD41A62E360805A1D41FB9388CF0237F05313B388709FA076D5C1
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -266,6 +266,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.rispecificcriteriadomain.saveDataDisable = this.rispecificcriteriadomain.recordCreationInProcess ? false : true;
         if ( !this.critRecord || this.rispecificcriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
+            this.isToolNumberDisable = true;
             this.rispecificcriteriadomain.deleteDisable = true;
             if (this.rispecificcriteriadomain.accessType != "E") {
                 this.rispecificcriteriadomain.createNewDisable = true;
@@ -616,7 +617,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     handleRequiredToolChanged () {
         if ( this.critRecord.toolNumbersRequired == "T" ) {
             this.critRecord.minimumNumberToolsRequired = 1;
-            this.isToolNumberDisable = false;
+            this.isToolNumberDisable = this.isScreenReadOnly;
             this.toolNumberBtnDisable.add = false;
             this.toolNumberBtnDisable.delete = false;
             this.toolNumberBtnDisable.save = true;
@@ -1254,6 +1255,11 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                     };
                 }
             });
+        };
+
+        gridConfig.bindingOptions = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit',
         };
 
         gridConfig['editing'] = {
