@@ -1,4 +1,4 @@
-// LINT_TAG 8024C566E8ACF070648DBAF99C4C7546F29B4AE5CFD98A8612EFD40F05B82251
+// LINT_TAG 34A5FA25876DECBE308479C0C6F7BB740275FCECBAE04D33203B9E731853C6D8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiPoDistributions;
@@ -10,7 +10,13 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import javax.transaction.Transactional;
+import java.util.ArrayList;
+import java.util.List;
 
 @Repository(value = "RiPoDistributionsDAO")
 @Transactional
@@ -48,4 +54,37 @@ public class RiPoDistributionsDAO {
         }
         return isSuccess;
     }
+
+    public List<RiPoDistributions> getRiPoDistributionList(String hostOrderNumber, Long projectId, Long taskId, String hostOrganization, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiPoDistributions> criteria = builder.createQuery(RiPoDistributions.class);
+        Root<RiPoDistributions> root = criteria.from(RiPoDistributions.class);
+
+        criteria.select(root).where(
+                builder.equal(root.get("hostOrderNumber"), hostOrderNumber),
+                builder.equal(root.get("projectId"), projectId),
+                builder.equal(root.get("taskId"), taskId),
+                builder.equal(root.get("businessUnit"), businessUnit),
+                builder.equal(root.get("hostOrganization"), hostOrganization)
+        );
+        List<RiPoDistributions> poDistributionsList = session.createQuery(criteria).list();
+        return poDistributionsList;
+    }
+
+    public List<RiPoDistributions> getRiPoDistributionListByReceiverAndHostOrderNum(String receiverNum, String hostOrderNum, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiPoDistributions> criteria = builder.createQuery(RiPoDistributions.class);
+        Root<RiPoDistributions> root = criteria.from(RiPoDistributions.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("receiverNum"), receiverNum));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        if(!"MULTIPLE".equals(hostOrderNum)) {
+            predicates.add(builder.equal(root.get("hostOrderNumber"), hostOrderNum));
+        }
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        return session.createQuery(criteria).list();
+    }
+
 }

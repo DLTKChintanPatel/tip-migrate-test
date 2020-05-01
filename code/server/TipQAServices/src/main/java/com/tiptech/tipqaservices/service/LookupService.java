@@ -1,4 +1,4 @@
-// LINT_TAG 3C7C6BA1BB8424FD910352D85024EC197791866821E6A0B1A99FC96ED89B2484
+// LINT_TAG 78B41A0AA559EA93DC6C52B01DC7EC70A4A60ED022E4692011FCF5420DEF8BBC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -233,6 +233,7 @@ import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -1017,7 +1018,7 @@ public class LookupService {
         }
 
         //opRequest.setOpCodeList(new ArrayList<>());
-        if(req.getFilterOpcodeFindForm().equals("T")){
+        if(req.getFilterOpcodeFindForm().equals("T") && StringUtils.isNotEmpty(req.getWorkOrder())){
             List<GWorkOrderOperationSteps> woOpList = routeCodeDAO.getOpCodesFromWo(req.getWorkOrder(), businessUnits);
             if(woOpList != null && woOpList.size() > 0) {
                 opRequest.setPlanNumber(woOpList.get(0).getPlanNumber());
