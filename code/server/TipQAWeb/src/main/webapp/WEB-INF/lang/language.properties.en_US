@@ -9936,3 +9936,4 @@ PHYSICAL_ACCOUNTABILITY_CHECK_OUT_CONFIRMATION = Physical Accountability Check O
 PHYSICAL_ACCOUNTABILITY_RELEASE_CONFIRMATION = Physical Accountability Release Confirmation
 PHYSICAL_ACCOUNTABILITY_UNRELEASE_CONFIRMATION = Physical Accountability UnRelease Confirmation
 PLEASE_ENTER_ISSUED_QTY = Please enter an Issued Quantity
+ROUTE_FROM_PRIOR_PLAN_REVISION_APPLIED_WO = The Routing Associated to Prior Manufacturing Plan Revision has been applied to the following released work orders %1%
