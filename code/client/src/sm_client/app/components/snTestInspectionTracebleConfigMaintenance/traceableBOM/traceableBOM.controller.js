@@ -589,6 +589,7 @@ class TraceableBOMController extends ComponentController {
                 "ulPartNumber": this.domain.currentSelectedRecord.ulPartNumber,
                 "ulPartRev":    this.domain.currentSelectedRecord.ulPartRev,
                 "workOrder":    this.domain.currentSelectedRecord.workOrder,
+                "rStatus":      this.domain.currentSelectedRecord.rstatus,
                 "businessUnit": this.userData.businessUnit
             };
 
