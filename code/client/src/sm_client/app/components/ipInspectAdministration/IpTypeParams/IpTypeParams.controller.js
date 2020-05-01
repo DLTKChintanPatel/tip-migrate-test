@@ -1,4 +1,4 @@
-// LINT_TAG E32A045EF57BF198EE4174106B40CBB31A382BFBD1F8EE8049752B61B635F38E
+// LINT_TAG B5FBC649C5BA86615D580508B9D99465F0D3B62607CCF97248FFE0CEE77F5611
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -212,7 +212,6 @@ class IpTypeParamsController extends ComponentController {
                     }
                 } else if (params.isCreating) {
                     this.domain.ipTypeParamsGridData.push( data.data.ipTypeRecord );
-                    this.domain.currentGridResults.push(data.data.ipTypeRecord);
                     this.domain.currentIpTypeParamsRecordIndex = this.domain.currentGridResults.length - 1;
                 } else if (params.isDeleting) {
                     // if ( this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0 ) {
