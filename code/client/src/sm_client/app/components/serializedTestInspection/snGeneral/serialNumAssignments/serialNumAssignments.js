@@ -1,4 +1,4 @@
-// LINT_TAG 9EB70CDE8587273ED60941B72C0784E6D3F80F14783B03E9985A57F78E0BEAD
+// LINT_TAG 5F57A7EC69C105A897AC50DCA3F01BF14FC5D1EB5D3690EEDE9D84186761808F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,8 +16,6 @@ import serialNumAssignmentsFormView from './serialNumAssignmentsFormView/serialN
 import partNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 import workOrderFindForm from '../../../common/workOrderFindForm/workOrderFindForm';
 
-
-
 let serialNumAssignments = angular.module( 'app.serialnumassignments', [
     'ui.router',
     'ui.bootstrap',
@@ -26,7 +24,7 @@ let serialNumAssignments = angular.module( 'app.serialnumassignments', [
     serialNumAssignmentsFormView.name,
     // serialNumAssignmentsTrans.name,
     'partnumberfindform',
-    'workorderfindform'
+    'workorderfindform',
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
