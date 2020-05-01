@@ -1,4 +1,4 @@
-// LINT_TAG F1A3F5D90D4785968AE544385D64B9D6A7A5186933C938F1E8CE9449C6CF506
+// LINT_TAG EE224FB79424FAEF1E83FDA0FB0EA14990B1196AE5360BA4B4E6852650DDDB7B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1264,13 +1264,14 @@ class DataService {
     }
     // Splitter Settings Save Process End Here
 
-    getGridLayoutConfigList(user, gridName) {
+    getGridLayoutConfigList(user, gridName, whereFrom) {
         let d = $.Deferred();
         const params = {
             "loginId":      user.getLoginId(),
             "moduleId":     'WEB',
             "screenName":   gridName,
-            "businessUnit": user.getUserData().businessUnit
+            "businessUnit": user.getUserData().businessUnit,
+            "whereFrom":    whereFrom
         };
         let key = JSON.stringify(params);
         if (this.gridLayoutConfigCache[key]) {

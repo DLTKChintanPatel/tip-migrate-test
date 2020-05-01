@@ -1,4 +1,4 @@
-// LINT_TAG 1D29580CBBC229CC558DB950E99759C10C567A790213FE761B8FD38EE5563BD8
+// LINT_TAG E32A045EF57BF198EE4174106B40CBB31A382BFBD1F8EE8049752B61B635F38E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -19,6 +19,18 @@ class IpTypeParamsController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        this.messageTypeArray = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
+
         let self = this;
 
         $scope.$on( 'LANGUAGE_READY', function () {
