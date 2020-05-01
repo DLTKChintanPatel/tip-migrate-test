@@ -28,13 +28,13 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}" ng-mouseenter="vm.openHelpInfo('Date_Next_Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}</label>
                         <div class="row">
                             <div class="col-sm-1">
-                                <label class="wrap-lablel">{{vm.vari[0].DATE_FROM}}</label>
+                                <label class="wrap-lablel" ng-mouseenter="vm.openHelpInfo('Date_Next_Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_FROM}}</label>
                             </div>
                             <div class="col-sm-5">
                                 <input type="date" class="form-control" ng-model="vm.domain.queryData.nextEscDateFrom" ng-change="vm.dateChanged('nextEscDateFrom')">
                             </div>
                             <div class="col-sm-1">
-                                <label class="wrap-lablel">{{vm.vari[0].DATE_TO}}</label>
+                                <label class="wrap-lablel" ng-mouseenter="vm.openHelpInfo('Date_Next_Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_TO}}</label>
                             </div>
                             <div class="col-sm-5" style="padding-left: 0 !important;">
                                 <input type="date" class="form-control" ng-model="vm.domain.queryData.nextEscDateTo" ng-change="vm.dateChanged('nextEscDateTo')">

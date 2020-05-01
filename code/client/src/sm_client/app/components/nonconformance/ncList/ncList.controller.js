@@ -770,6 +770,8 @@ class NcListController extends NonconformanceController {
                 "loginId":       this.userData.loginId,
                 "businessUnit":  this.userData.businessUnit,
                 "checkedStatus": status,
+                "locationCode":  this.physAcctObj.locationCode,
+                "comments":      this.physAcctObj.paComments,
                 "ncsn":          [],
             };
 
