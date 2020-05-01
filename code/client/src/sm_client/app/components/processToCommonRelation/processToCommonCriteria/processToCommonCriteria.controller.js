@@ -1,4 +1,4 @@
-// LINT_TAG 48AB0F15D1B9B05F2F5697AFA1E697BF1DDBE5175CFA946000FD685C38C5605B
+// LINT_TAG EA892F3D7926DE5BC074AC8F2088FB066B7C13CFF37BCA7BCDE28E93488AA8F9
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -362,48 +362,22 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
     commonCriteriaFindFormGridClickOK ( data ) {
         angular.element( '#commonCriteriaQuery' ).modal( 'hide' );
         if ( this.criteriaFindFormOpen == "single") {
-            let exists = false;
-            for ( let j = 0; j < this.processToCommonCriteriaGridData.length; j++ ) {
-                if ( this.processToCommonCriteriaGridData[j].criteriaCode == data[0].critCode ) {
-                    exists = true;
-                    break;
-                }
-            }
-            if (exists) {
-                let warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                // add to row
-                let gi = getGridInstance( this.processToCommonCriteriaGridContainer );
-                gi.cellValue(0, 'criteriaCode', data[0].critCode);
-                gi.cellValue(0, 'description', data[0].critDesc);
-            }
+            // add to row
+            let gi = getGridInstance( this.processToCommonCriteriaGridContainer );
+            gi.cellValue(0, 'criteriaCode', data[0].critCode);
+            gi.cellValue(0, 'description', data[0].critDesc);
         } else {
             let params = {
                 "processToCritList": []
             };
             for ( let i = 0; i < data.length; i++ ) {
-                let exists = false;
-                for ( let j = 0; j < this.processToCommonCriteriaGridData.length; j++ ) {
-                    exists = false;
-                    if ( this.processToCommonCriteriaGridData[j].criteriaCode == data[i].critCode ) {
-                        exists = true;
-                        break;
-                    }
-                }
-                if ( exists ) {
-                    let warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return;
-                } else {
-                    let processToCrit = {
-                        "processCode":  this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
-                        "criteriaCode": data[i].critCode,
-                        "businessUnit": this.userData.businessUnit,
-                        "loginId":      this.userData.loginId
-                    };
-                    params.processToCritList.push( processToCrit );
-                }
+                let processToCrit = {
+                    "processCode":  this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
+                    "criteriaCode": data[i].critCode,
+                    "businessUnit": this.userData.businessUnit,
+                    "loginId":      this.userData.loginId
+                };
+                params.processToCritList.push( processToCrit );
             }
             this.processToCommonCriteriaService.saveMultipleProcessToCommonCriteria( params ).then( data2 =>{
                 if ( data2.message ) {
