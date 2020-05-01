@@ -1,4 +1,4 @@
-// LINT_TAG C2BA0616510919CA3B59002B3D578B1985264BB97E7FB4B0DFA2904C457B2C05
+// LINT_TAG B7F912129AF8FCF6B28E61FB19140CF36D3DF135EB8F8B325AD2D3A15C6E382
 'use strict';
 import $log from 'hlog';
 import TraceElementStatusController from '../traceElementStatus.controller';
@@ -144,9 +144,9 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
             "operator":            this.domain.queryObject.operator,
             "ncSeqNumber":         this.domain.queryObject.ncSeqNumber,
             "workCenter":          this.domain.queryObject.workCenter,
-            // engineering: this.domain.queryObject.engineering,
-            // manufacturing: this.domain.queryObject.manufacturing,
-            // phatom: this.domain.queryObject.phatom,
+            "engineering":         this.domain.queryObject.engineering,
+            "manufacturing":       this.domain.queryObject.manufacturing,
+            "phatom":              this.domain.queryObject.phatom,
             "dateCode":            this.domain.queryObject.dateCode,
             "lotCode":             this.domain.queryObject.lotCode,
             "heatCode":            this.domain.queryObject.heatCode,

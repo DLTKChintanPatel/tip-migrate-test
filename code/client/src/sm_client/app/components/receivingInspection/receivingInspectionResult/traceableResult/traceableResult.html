@@ -7,6 +7,7 @@
                         <label ng-mouseenter="vm.openHelpInfo('Inspectors_Remarks', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].INSPECTORS_REMARKS }}</label>
                         <!-- <textarea id="lotResult" name="" ng-model="vm.domain.modifiedRiIdentRec.riRecord.resultText"
                             class="form-control" style="height:150px" ng-change="vm.valueChanged()" ng-disabled="vm.fieldReadOnly"></textarea> -->
+                        <label ng-click="vm.openZoomMemo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen pull-right"></label>
                         <div id="lotResultContainer" dx-html-editor="vm.getEditorConfigForLotRes()"></div>
                     </div>
                 </div>
@@ -588,3 +589,4 @@
         </div>
     </div>
 </div>
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>

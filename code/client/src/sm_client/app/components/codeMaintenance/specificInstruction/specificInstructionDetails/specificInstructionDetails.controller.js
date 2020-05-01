@@ -1,4 +1,4 @@
-// LINT_TAG 42E967C3834BF86EA76C2C991F3497AD08687C6635CAA81C01853FB1D27C52BF
+// LINT_TAG D61A887CC13EB610C9BC260DC7512EA4EC8C7A84C58C6294C68B239C4703FAC3
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -22,7 +22,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
         this.getSnSetUp ();
         let self = this;
-        this.$timeout = $timeout;
+        this.timeout = $timeout;
         this.$scope = $scope;
         this.$compile = $compile;
         this.customDataCaptureView = [];
@@ -286,7 +286,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.isSpecificInstructionCommentUpdated = true;
         }
         this.specificInstructionRecord.recordChanged = "F";
-        setTimeout( function () {
+        this.timeout( function () {
             $('.note-editable').attr('contenteditable', true);
             $('#summernote').summernote('enable');
         }, 500 );
@@ -606,7 +606,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 self.specificInstructionRecord.specificInstruction = '';
                 self.domain.cancelDataModified();
             }
-            setTimeout(() => {
+            this.timeout(() => {
                 if (this.screenIsViewOnly) {
                     $('.note-editable').attr('contenteditable', false);
                     $('#summernote').summernote('disable');
@@ -665,7 +665,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         this.domain.isCreatingNewSpecificInstruction = false;
                         this.domain.isDataModified = false;
                         this.domain.saveDataDisable = true;
-                        this.domain.isCopyHeaderDisable = false;
+                        this.domain.isCopyHeaderDisable = true;
                         data.snSpecificInstruction.specificInstruction = angular.copy(this.specificInstructionRecord.specificInstruction);
                         this.specificInstructionRecord = data.snSpecificInstruction;
                         this.dateModified = this.specificInstructionRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null;
@@ -863,12 +863,12 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     warningModalClickOk () {
         if ( this.domain.isCreatingNewSpecificInstruction && this.vari[0].ENTER_OPERATION_CODE == this.warningMessage ) {
-            setTimeout( function () {
+            this.timeout( function () {
                 $( "#operationCodeField" ).focus();
             }, 250 );
         }
         if (this.domain.isCreatingNewSpecificInstruction && this.vari[0].PLEASE_ENTER_A_VALID_ROUTE_CODE_ROUTING_NUMBER_COMBINATION_BEFORE_CONTINUING == this.warningMessage) {
-            setTimeout(function () {
+            this.timeout(function () {
                 $("#specificInstructionRouteCodeTextField").focus();
             }, 250);
         }
@@ -880,7 +880,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         let findFormParams = {
             "appliesTo": "OPERATION"
         };
-        openDataSegmentFindForm(this, true, findFormParams, this.$timeout, true, true);
+        openDataSegmentFindForm(this, true, findFormParams, this.timeout, true, true);
     }
 
     openAssetFamilyFindForm () {
@@ -938,7 +938,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             } else {
                 angular.element('#assetTypeDataSegmentModal').modal('hide');
                 this.prepareElementToDisplay(newElementToAdd);
-                this.$timeout(()=> {
+                this.timeout(()=> {
                     this.createHtml(newElementToAdd);
                     this.dataSegmentFindFormClickCancel();
                 }, 100);
@@ -956,7 +956,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         } else {
             angular.element('#assetTypeDataSegmentModal').modal('hide');
             this.prepareElementToDisplay(newElementToAdd);
-            this.$timeout(()=> {
+            this.timeout(()=> {
                 this.createHtml(newElementToAdd);
                 this.dataSegmentFindFormClickCancel();
             }, 100);
@@ -1046,7 +1046,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 this.customDataCaptureView.push(elementToView);
             }
             this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( '<span style="display:none">%&amp;@&amp;%</span>', '&nbsp<span id="' + elementToView.elementId + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp' );
-            setTimeout(() => {
+            this.timeout(() => {
                 let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
                 let element = document.getElementById(elementToView.elementId);
                 element = angular.element(element);

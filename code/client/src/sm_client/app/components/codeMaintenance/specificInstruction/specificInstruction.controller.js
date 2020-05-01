@@ -1,4 +1,4 @@
-// LINT_TAG 883223ED7D2044B42D3FC214C48DAFDFDF72D86971C01CCBF5D75F5A73CA6ED5
+// LINT_TAG D1D85EA06CBD3C7130A1940115309985279A5D3474BBEAA4E836EC90AD8AC8D6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -22,6 +22,7 @@ class SpecificInstructionController extends ComponentController {
         this.specificInstructionService = specificInstructionService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.$scope = $scope;
         if (this.displayDetail == null) {
             this.displayDetail = true;
         }
@@ -117,7 +118,11 @@ class SpecificInstructionController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedSpecificInstructionRecord = record;
-        this.specificInstructionScope.$broadcast('SPECIFIC_INSTRUCTION_RECORD_CHANGED');
+        setTimeout(() => {
+            this.$scope.$apply(() => {
+                this.specificInstructionScope.$broadcast('SPECIFIC_INSTRUCTION_RECORD_CHANGED');
+            });
+        }, 0);
     }
 
     auditTrail() {

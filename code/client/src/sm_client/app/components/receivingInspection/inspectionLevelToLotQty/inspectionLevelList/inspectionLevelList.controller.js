@@ -1,4 +1,4 @@
-// LINT_TAG 9325C45922B7EECF00D3A7B9A0600506E181AC0A3642CF81B250BBF1780298E0
+// LINT_TAG E868DDCCEA6166D6A9C1C75EC524005C5C70968C2C8CE7B6FDBDA318F89EAC66
 'use strict';
 import $log from 'hlog';
 import InspectionLevelToLotQtyController from '../inspectionLevelToLotQty.controller';
@@ -82,6 +82,9 @@ class InspectionLevelListController extends InspectionLevelToLotQtyController {
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
+        gridConfig.paging = {
+            "enabled": false
+        };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
@@ -104,6 +107,7 @@ class InspectionLevelListController extends InspectionLevelToLotQtyController {
                     if (self.inspectionLevelRowData) {
                         this.domain.currentSelectedRecord = self.inspectionLevelRowData;
                         this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                        this.changeSelectedRow();
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
