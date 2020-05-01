@@ -1,4 +1,4 @@
-// LINT_TAG 4397A0C2806ADF3382397B1D78C09C720EC0658D8AEC44DEBE3040598D8E82D4
+// LINT_TAG 1835BAEC596484933405DAFDFAEE8B361AF679596DA64B19C334B4DA9D4E23A1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8931,8 +8931,8 @@ class ShopFloorExecutionController extends ComponentController {
                 let lowerLevelToUpdate = this.tcLowerLevelList.find(x => x.stepOrder == lowerRecord.stepOrder
                     && x.stepOrderSub == lowerRecord.stepOrderSub
                     && x.llPartNumber == lowerRecord.llPartNumber
-                    && x.lotCode == null
-                    && x.llSerialNumber == null);
+                    && x.lotCode == lowerRecord.lotCode
+                    && x.llSerialNumber == lowerRecord.llSerialNumber);
                 if (!lowerLevelToUpdate) { // for safety; if not exist add new row with current record details
                     lowerLevelToUpdate = angular.copy(lowerRecord);
                     lowerLevelToUpdate.issuedQuantity = 0;
@@ -9235,6 +9235,16 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     saveRecordTraceabilityGridChanges() {
+        if ((!this.isNullOrEmpty(this.currentLowerRecord.lotCode) || !this.isNullOrEmpty(this.currentLowerRecord.inventoryItemNumber))
+            && this.currentLowerRecord.issuedQuantity == null) {
+            this.domain.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_ISSUED_QTY"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                let grid = getGridInstance(this.tcLowerLevelGridContainer);
+                let rowIndex = grid.getRowIndexByKey(this.currentLowerRecord.id);
+                grid.editRow(rowIndex);
+                grid.focus(grid.getCellElement(rowIndex, "issuedQuantity"));
+            });
+            return;
+        }
         getGridInstance(this.tcLowerLevelGridContainer).saveEditData().then(() => {
             this.recordTraceabilityIsApplyClicked = true;
             this.skipDupRowValidation = true;
