@@ -47,7 +47,7 @@
             </div>
             <div class="col-md-4">
                 <div class="col-md-8" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" ng-click="vm.AcceptAllTraceable()" ng-attr-title="{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}" ng-disabled="(vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion ) || vm.domain.inspectDetails.ipRec.inspStatus == 'C'"><div class="fixed-length" style="width: 100%; font-size:12px" >{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" ng-click="vm.AcceptAllTraceable()" ng-attr-title="{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}" ng-disabled="!vm.canEditIP() || (vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion ) || vm.domain.inspectDetails.ipRec.inspStatus == 'C'"><div class="fixed-length" style="width: 100%; font-size:12px" >{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
                 </div>
                 <!-- ng-disabled="vm.isCreateNcDisable" -->
                 <div class="col-md-4" style="padding-top:10px">
