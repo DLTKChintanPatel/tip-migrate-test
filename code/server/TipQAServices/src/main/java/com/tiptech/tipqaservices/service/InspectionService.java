@@ -1,4 +1,4 @@
-// LINT_TAG 34C7C195E0957562B94A6BCB00F96CD2FDC3F6729505AFC700FBC117E2541B9D
+// LINT_TAG 7603982A1C679D8F4D3D898B4A6DBEC73D11EFC3EDA4F75342A1575387E78BFA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -905,6 +905,9 @@ public class InspectionService {
         }
         if ( isNullorEmpty(reqRec.getPartNumber())) {
             reqRec.setPartNumber( ipSetup.getDfltKeyValue() );
+        }
+        if ( isNullorEmpty(reqRec.getProcessCode())) {
+            reqRec.setProcessCode( ipSetup.getDfltKeyValue() );
         }
         if ( isNullorEmpty(reqRec.getReinspect()) ) {
             reqRec.setReinspect( "F" );
@@ -2689,9 +2692,12 @@ public class InspectionService {
     
     public BaseDTO deleteIpRecord(IpRecordDeleteRequestDTO req) throws Exception {
         BaseDTO response = new BaseDTO();
-       IpRecord record = inspectionDAO.getIpRecord(req.getBusinessUnit(), req.getIpsn() );
+        IpRecord record = inspectionDAO.getIpRecord(req.getBusinessUnit(), req.getIpsn() );
         if(!isNull(record)) {
             record.setRStatus("I");
+            record.setWhoModified(userInfo.getLoginId());
+            record.setDateModified(dateUtils.getCurrentDBDate());
+            record.setRevision(record.getRevision() + 1);
             inspectionDAO.saveIpRecord(record);
         } else {
             response.setMessage("RECORD_NOT_FOUND");
