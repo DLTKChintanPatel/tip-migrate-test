@@ -1,4 +1,4 @@
-// LINT_TAG 349B8B590674837DDDAA37BCB2C55B3768F1EF7160AB763FF20594CC5995800D
+// LINT_TAG 6F298FED2B2FE088A429EE7BEB7DFC01C77D3FD42937C4309D020E959CF99D4E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3644,32 +3644,17 @@ class IpInspectController extends ComponentController {
         };
         this.ipInspectService.deleteIpRecord(params).then(data => {
             if (data.message) {
-                let message = this.getVariMessage(data.message);
-                this.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let visibleIndex = this.domain.currentIpGridResults.indexOf(this.domain.ipSelectRow);
+                // deal with real result list here
                 let index = this.domain.ipInspectListGridData.indexOf(this.domain.ipSelectRow);
-                if (index != -1) {
+                if (index >= 0) {
                     this.domain.ipInspectListGridData.splice(index, 1);
-                    if (visibleIndex != -1) {
-                        if (this.$state.current.name.indexOf('list') == -1) {
-                            this.domain.currentIpGridResults.splice(visibleIndex, 1);
-                        }
-                    } else {
-                        visibleIndex = this.domain.currentIpRecordIndex;
-                    }
-                    if (visibleIndex > 0) {
-                        visibleIndex -= 1;
-                        this.domain.currentIpRecordIndex = visibleIndex;
-                        // doRecordChange () {
-                        this.setRecord(this.domain.currentIpGridResults[visibleIndex]);
-                    } else if (visibleIndex == 0) {
-                        if (this.$state.current.name.indexOf('list') == -1) {
-                            this.setRecord(this.domain.currentIpGridResults[1]);
-                        } else {
-                            this.setRecord(this.domain.currentIpGridResults[0]);
-                        }
-                    }
+                }
+                if (this.domain.ipInspectListGridData.length) {
+                    this.domain.currentIpRecordIndex = 0;
+                    this.doRecordChange();
                 }
             }
         });

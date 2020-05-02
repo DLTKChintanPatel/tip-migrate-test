@@ -1,4 +1,4 @@
-// LINT_TAG 5329B4D126E32E7663750A8B5C9292883EB91C09BB85D67333D4649ECB2A7E37
+// LINT_TAG E62A57D855116A6053E8DDD45AE56243599634F38E47D7FD0D64B03FD891ACF2
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class RiCommonCriteriaUsageController extends RiCommonCriteriaController {
     constructor(riCommonCriteriaUsageService, dataService, $state, ricommoncriteriadomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('riCommonCriteriaUsage', dataService, ricommoncriteriadomain,riCommonCriteriaUsageService, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('riCommonCriteriaUsage', dataService, ricommoncriteriadomain, riCommonCriteriaUsageService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -16,17 +16,17 @@ class RiCommonCriteriaUsageController extends RiCommonCriteriaController {
         this.riCommonCriteriaUsageService = riCommonCriteriaUsageService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
-        this.riCommonCommodityRelListGridContainer = this.enums.RI_COMMON_COMMODITY_REL_LIST_GRID_CONTAINER
-        this.riCommonCommodityRelListGenericName = this.enums.RI_COMMON_COMMODITY_REL_LIST_GENERIC_NAME
-        this.riCommonCommodityRelList = []
+        this.riCommonCommodityRelListGridContainer = this.enums.RI_COMMON_COMMODITY_REL_LIST_GRID_CONTAINER;
+        this.riCommonCommodityRelListGenericName = this.enums.RI_COMMON_COMMODITY_REL_LIST_GENERIC_NAME;
+        this.riCommonCommodityRelList = [];
         this.riCommonPartGroupRelListGridContainer = this.enums.RI_COMMON_PART_GROUP_REL_LIST_GRID_CONTAINER;
         this.riCommonPartGroupRelListGenericName = this.enums.RI_COMMON_PART_GROUP_REL_LIST_GENERIC_NAME;
-        this.riCommonPartGroupRelList = []
+        this.riCommonPartGroupRelList = [];
         this.riCommonClauseRelListGridContainer = this.enums.RI_COMMON_CLAUSE_REL_LIST_GRID_CONTAINER;
         this.riCommonClauseRelListGenericName = this.enums.RI_COMMON_CLAUSE_REL_LIST_GENERIC_NAME;
-        this.riCommonClauseRelList = []
+        this.riCommonClauseRelList = [];
         this.gridCanEdit = false;
         this.noListExpanded = true;
 
@@ -63,33 +63,32 @@ class RiCommonCriteriaUsageController extends RiCommonCriteriaController {
             } );
         }
 
-        $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
-            self.loadListData(); 
-         });
+        $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
+            self.loadListData();
+        });
 
         // this.domain.createNewDisable = true;
-        this.critRecord ={}
+        this.critRecord = {};
         //     // this.domain.deleteDisable = true;
-        this.loadListData()
+        this.loadListData();
     }
 
-    loadListData(){
+    loadListData() {
         this.critRecord = this.domain.selectedListRow ? angular.copy( this.domain.selectedListRow ) : null;
-        if(this.critRecord && this.critRecord.riCommCritPk > 0){
-            let params={
-                businessUnit: this.critRecord.businessUnit,
-                critCode: this.critRecord.critCode
-            }
+        if (this.critRecord && this.critRecord.riCommCritPk > 0) {
+            let params = {
+                "businessUnit": this.critRecord.businessUnit,
+                "critCode":     this.critRecord.critCode
+            };
             this.riCommonCriteriaUsageService.getRiCommonCriteriaUsageList(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message
-                    angular.element("#rCommonCritUsageWarningModal").modal("show")
-                }
-                else{
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element("#rCommonCritUsageWarningModal").modal("show");
+                } else {
                     let gridData = data.commonCritUsageList;
                     this.generateDifferentRelations(gridData);
                 }
-            })
+            });
         }
     }
 
@@ -105,11 +104,11 @@ class RiCommonCriteriaUsageController extends RiCommonCriteriaController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
         };
-        gridConfig.stateStoring = initGridStateStoring( self, self.riCommonCriteriaUsageGridContainer, self.riCommonCriteriaUsageGenericName );
+        gridConfig.stateStoring = initGridStateStoring( self, self.riCommonCommodityRelListGridContainer, self.riCommonCommodityRelListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.riCommonCriteriaUsageGridContainer, self.riCommonCriteriaUsageGenericName, self.gridConfigList, self.vari[0], false );
+            getToolBarConfig( e, self, self.riCommonCommodityRelListGridContainer, self.riCommonCommodityRelListGenericName, self.gridConfigList, self.vari[0], false );
             //Add pivot grid button
             activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.riCommonCommodityRelList );
         };
@@ -128,11 +127,11 @@ class RiCommonCriteriaUsageController extends RiCommonCriteriaController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
         };
-        gridConfig.stateStoring = initGridStateStoring( self, self.riCommonCriteriaUsageGridContainer, self.riCommonPartGroupRelListGenericName );
+        gridConfig.stateStoring = initGridStateStoring( self, self.riCommonPartGroupRelListGridContainer, self.riCommonPartGroupRelListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.riCommonCriteriaUsageGridContainer, self.riCommonPartGroupRelListGenericName, self.gridConfigList, self.vari[0], false );
+            getToolBarConfig( e, self, self.riCommonPartGroupRelListGridContainer, self.riCommonPartGroupRelListGenericName, self.gridConfigList, self.vari[0], false );
             //Add pivot grid button
             activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.riCommonPartGroupRelList );
         };
@@ -151,7 +150,7 @@ class RiCommonCriteriaUsageController extends RiCommonCriteriaController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.riCommonClauseRelListGridContainer, self.riCommonClauseRelListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -194,38 +193,34 @@ class RiCommonCriteriaUsageController extends RiCommonCriteriaController {
         this.commodityCodeListExpanded = false;
         this.partGroupListExpanded = false;
         this.clauseCodeListExpanded = false;
-        if(commodityCodeListWasExpanded) {
+        if (commodityCodeListWasExpanded) {
             getGridInstance(this.riCommonCommodityRelListGridContainer).option('height', 250);
         }
-        if(partGroupListWasExpanded) {
+        if (partGroupListWasExpanded) {
             getGridInstance(this.riCommonPartGroupRelListGridContainer).option('height', 250);
         }
-        if(caluseCodeListWasExpanded) {
+        if (caluseCodeListWasExpanded) {
             getGridInstance(this.riCommonClauseRelListGridContainer).option('height', 250);
         }
     }
 
-    generateDifferentRelations(gridData){
+    generateDifferentRelations(gridData) {
         this.riCommonCommodityRelList = [];
         this.riCommonPartGroupRelList = [];
         this.riCommonClauseRelList = [];
-        if(gridData){
-            for(let i=0;i<gridData.length;i++){
-                gridData[i].critBusinessUnit = this.critRecord.businessUnit
-                if(gridData[i].critType == "C"){
+        if (gridData) {
+            for (let i = 0; i < gridData.length; i++) {
+                gridData[i].critBusinessUnit = this.critRecord.businessUnit;
+                if (gridData[i].critType == "C") {
                     this.riCommonCommodityRelList.push(gridData[i]);
-                }
-                else if(gridData[i].critType == "P"){
+                } else if (gridData[i].critType == "P") {
                     this.riCommonPartGroupRelList.push(gridData[i]);
-                }
-                else if(gridData[i].critType == "Q"){
+                } else if (gridData[i].critType == "Q") {
                     this.riCommonClauseRelList.push(gridData[i]);
-
                 }
             }
         }
     }
-  
 }
 
 export default RiCommonCriteriaUsageController;
