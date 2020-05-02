@@ -5267,7 +5267,6 @@ SHOW_CAUSE_CA=Afficher Cause / CA
 SHOW_QUALITY_PERFORMANCE_CHART=Graphique Performance Qualité
 PDF_FILE=Fichier PDF
 PCT_EARLY=Au début pour cent
-DUPLICATE_RELATION_WARN=Un ou plusieurs enregistrements en double n'a pas été ajouté.
 ALLOW_EDITING_COMMENTS_WITHOUT_REVERSE=Autoriser la modification des commentaires sans arrière
 FIND_ASSET_STATUS=Trouver État d'actifs
 ACTIVE_CALIBRATION=L'étalonnage actif

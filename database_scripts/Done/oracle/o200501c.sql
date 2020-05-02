@@ -49,7 +49,7 @@ BEGIN
 	   			WHEN table_does_not_exist THEN
 	        		NULL;
 			END;
-	   END
+	   END;
 
 		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

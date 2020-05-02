@@ -1,4 +1,4 @@
-// LINT_TAG 1A2D59CD049E7F0C77526C2828D2EE7C342CEDBD83465AAB3BF7C34B9211FCF0
+// LINT_TAG 2BBC08997269AB38D9B4CCD8FF29143152DD6AED0F5B4CBB0F5FA5C1FCF4B4A1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5839,13 +5839,13 @@ public class NonconformanceService {
 //                }
             }
             //only allowed to approve if login is part of this list, if list does not exist ignore 
-            if(allowedLogins.size()>0 && !allowedLogins.contains(req.getNcWhoResp()) && hasProgram && hasProject) {
+            if(allowedLogins.size()>0 && !allowedLogins.contains(req.getLoginId()) && hasProgram && hasProject) {
                 response.setMessage("USER_NOT_ASSIGNED_TO_PROGRAM_PROJECT_APPR_REL");
                 return response;
-            } else if (allowedLogins.size()>0 && !allowedLogins.contains(req.getNcWhoResp()) && hasProgram) {
+            } else if (allowedLogins.size()>0 && !allowedLogins.contains(req.getLoginId()) && hasProgram) {
                 response.setMessage("USER_NOT_ASSIGNED_TO_PROGRAM_APPR_REL");
                 return response;
-            } else if (allowedLogins.size()>0 && !allowedLogins.contains(req.getNcWhoResp()) && hasProject) {
+            } else if (allowedLogins.size()>0 && !allowedLogins.contains(req.getLoginId()) && hasProject) {
                 response.setMessage("USER_NOT_ASSIGNED_TO_PROJECT_APPR_REL");
                 return response;
             }
@@ -6306,11 +6306,19 @@ public class NonconformanceService {
         BaseDTO response = new BaseDTO();
         String checkedStatus = "";
         Date checkedDate = dateUtils.getCurrentDBDate();
-        long mtsn = memoService.saveMemo("NC", req.getBusinessUnit(), req.getComments(), 0L);
         for (Long ncsn : req.getNcsn()) {
             Nonconform record = nonconformanceDAO.getNonconformance(ncsn, req.getBusinessUnit());
             checkedStatus = req.getCheckedStatus().toUpperCase();
             record.setCheckedStatus(checkedStatus);
+            MemoResponseDTO prevMemo = memoService.getMemoText(new MemoRequestDTO("NC", "A", record.getPhysAccountMtsn(), req.getBusinessUnit()), req.getBusinessUnit());
+            String updatedMemo = "";
+            if(!isNullorEmpty(req.getComments())) {
+                updatedMemo = req.getComments();
+            }
+            if(!isNullorEmpty(prevMemo.getText())){
+                updatedMemo = updatedMemo + "\n ******************** \n" + prevMemo.getText();
+            }
+            long mtsn = memoService.saveMemo("NC", req.getBusinessUnit(), updatedMemo, record.getPhysAccountMtsn());
             record.setPhysAccountMtsn(mtsn);
             switch (checkedStatus) {
                 case "O":
