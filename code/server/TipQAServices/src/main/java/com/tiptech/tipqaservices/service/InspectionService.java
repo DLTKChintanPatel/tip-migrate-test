@@ -1,4 +1,4 @@
-// LINT_TAG 64C4FA33820A334F79A4E5FC98303A4B6D65C2FA12B4752C194BAC68279D7C67
+// LINT_TAG 7603982A1C679D8F4D3D898B4A6DBEC73D11EFC3EDA4F75342A1575387E78BFA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2692,9 +2692,12 @@ public class InspectionService {
     
     public BaseDTO deleteIpRecord(IpRecordDeleteRequestDTO req) throws Exception {
         BaseDTO response = new BaseDTO();
-       IpRecord record = inspectionDAO.getIpRecord(req.getBusinessUnit(), req.getIpsn() );
+        IpRecord record = inspectionDAO.getIpRecord(req.getBusinessUnit(), req.getIpsn() );
         if(!isNull(record)) {
             record.setRStatus("I");
+            record.setWhoModified(userInfo.getLoginId());
+            record.setDateModified(dateUtils.getCurrentDBDate());
+            record.setRevision(record.getRevision() + 1);
             inspectionDAO.saveIpRecord(record);
         } else {
             response.setMessage("RECORD_NOT_FOUND");
