@@ -69,7 +69,7 @@ class SnParamsHistListController extends SnParamsController {
     }
 
     loadListData() {
-        if (this.domain.snParamsGridData && this.domain.snParamsGridData.length > 0 && this.$state.previousState.name.includes("snparams")) {
+        if (this.domain.snParamsGridData && this.domain.snParamsGridData.length > 0 ) {
             this.snParamsHistList = this.domain.snParamsGridData ? this.domain.snParamsGridData : [];
             this.resetGridSettings();
         } else {
@@ -107,17 +107,18 @@ class SnParamsHistListController extends SnParamsController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            "enabled": true
+            "enabled": true,
         };
         gridConfig.paging = {
-            "enabled": false
+            "enabled": false,
+            "pageSize": 14
         };
         gridConfig.scrolling = {
             "mode": "virtual"
         };
-        gridConfig.headerFilter = { "visible": false };
+        // gridConfig.headerFilter = { "visible": false };
         gridConfig.height = 500;
-        gridConfig.pageSize = 10;
+        // gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
             'editing.allowUpdating': false,
@@ -137,6 +138,7 @@ class SnParamsHistListController extends SnParamsController {
                     self.snParamsRowData = e.component.getSelectedRowsData( 0 )[0];
                     self.domain.setSelectedListRow( self.snParamsRowData );
                     this.domain.currentSnParamsRecordIndex = this.domain.snParamsGridData.indexOf( self.snParamsRowData );
+                    this.domain.selectedListRow =   this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex];
                     this.domain.selectedListRow.revisionDateString = this.dateToFrmtDateDetailed(this.domain.selectedListRow.revisionDate);
                     // self.updateHeaderInfo(self.ipGlobalRowData);
                 } else if ( lastSelectedRow ) {
@@ -171,7 +173,7 @@ class SnParamsHistListController extends SnParamsController {
 
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.snParamsHistListGridContainer );
-        dataGrid.selectRows( [ this.domain.selectedListRow ], false );
+        dataGrid.selectRows( this.domain.selectedListRow, false );
         this.scrollToSelectedListRow( dataGrid, this.domain.currentSnParamsRecordIndex );
         this.domain.selectedListRow.revisionDateString = this.dateToFrmtDateDetailed(this.domain.selectedListRow.revisionDate);
     }
