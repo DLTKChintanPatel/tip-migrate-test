@@ -38,7 +38,16 @@ class ncTypeSetupValidationController extends ncTypeSetupController {
             "id":   'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
-        this.cdbOptions = ['C','D','B'];
+        this.cdbOptions = [ {
+            "id":   'C',
+            "name": "Create" 
+        }, {
+            "id":   'D',
+            "name": "Dispostion"
+        }, {
+            "id":   'B',
+            "name": "Both"
+        } ];
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.manageScreenAccess();

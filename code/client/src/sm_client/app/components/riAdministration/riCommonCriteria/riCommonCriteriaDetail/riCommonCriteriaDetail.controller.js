@@ -1,4 +1,4 @@
-// LINT_TAG 9C1369278228D5A08B39C13DC06BBBFBDDABF232CEC0B655F82C9DC2E51ABE41
+// LINT_TAG A9E866B84FFF7D6B909309AB45EF054755509D173175866C556E9D594053AB05
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -503,7 +503,9 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
 
     handleRequiredToolChanged () {
         if ( this.domain.selectedListRow.toolNumbersRequired == "T" ) {
-            this.domain.selectedListRow.minimumNumberToolsRequired = 1;
+            if (!this.domain.selectedListRow.minimumNumberToolsRequired || this.domain.selectedListRow.minimumNumberToolsRequired < 1) {
+                this.domain.selectedListRow.minimumNumberToolsRequired = 1;
+            }
             // this.isToolNumberDisable = false;
             this.toolNumberBtnDisable.add = false;
             this.toolNumberBtnDisable.delete = false;

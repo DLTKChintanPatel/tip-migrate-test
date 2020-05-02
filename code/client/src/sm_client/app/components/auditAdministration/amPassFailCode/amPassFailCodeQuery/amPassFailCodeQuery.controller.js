@@ -8,6 +8,20 @@ class AmPassFailCodeQueryController extends AmPassFailCodeController {
         super('amPassFailCodeQuery', dataService, ampassfailcodedomain, amPassFailCodeQueryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.amPassFailCodeQueryService = amPassFailCodeQueryService;
+        
+        this.statusOptions = [ {
+            "id":   '',
+            "name": ''
+        },{
+            "id":   'P',
+            "name": 'Pass' 
+        }, {
+            "id":   'F',
+            "name": 'Fail'
+        }, {
+            "id":   'N',
+            "name": 'N/A'
+        } ];
     }
 
     isEmpty(obj) {

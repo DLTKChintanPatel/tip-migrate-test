@@ -313,12 +313,11 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12 col-xs-12 ">
                         <div class="row margin-btn-rows">
-                            <div class="col-md-9 col-sm-8 col-xs-10">
+                            <div class="col-md-8 col-sm-8 col-xs-9">
                                 <label style="float:right" ng-mouseenter="vm.openHelpInfo('Internal_Assembly_Unq_SN', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].UNIQUE_SERIAL_NUMBER_OR_UNIQUE_SERIAL_PART_COMBO}}</label>
                             </div>
-                            <div class="col-md-3 col-sm-4 col-xs-2 ">
-                                <select class="form-control" ng-model="vm.domain.selectedListRow.snUniqueOrSnPn" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                                    <option ng-repeat="select in ['S','P']" value="{{select}}">{{select}}</option>
+                            <div class="col-md-4 col-sm-4 col-xs-3 ">
+                                <select class="form-control" ng-model="vm.domain.selectedListRow.snUniqueOrSnPn" ng-options="item.id as item.name for item in vm.SerialPartNumberOptions" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                                 </select>
                             </div>
                         </div>
@@ -399,12 +398,11 @@
                                 <fieldset class="scheduler-border">
                                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CUSTOMER_ASSEMBLY}}">{{vm.vari[0].CUSTOMER_ASSEMBLY}}</legend>
                                     <div class="row margin-btn-rows">
-                                        <div class="col-md-9 col-sm-8 col-xs-10">
+                                        <div class="col-md-8 col-sm-8 col-xs-9">
                                             <label style="float:right" ng-mouseenter="vm.openHelpInfo('Customer_Assembly_Unique_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].UNIQUE_SERIAL_NUMBER_OR_UNIQUE_SERIAL_PART_NUMBER_COMB}}</label>
                                         </div>
-                                        <div class="col-md-3 col-sm-4 col-xs-2 ">
-                                            <select class="form-control" ng-model="vm.domain.selectedListRow.csnUniqOrSnPn" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                                                <option ng-repeat="select in ['S','P']" value="{{select}}">{{select}}</option>
+                                        <div class="col-md-4 col-sm-4 col-xs-3 ">
+                                            <select class="form-control" ng-model="vm.domain.selectedListRow.csnUniqOrSnPn" ng-options="item.id as item.name for item in vm.SerialPartNumberOptions" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                                             </select>       
                                         </div>
                                     </div>
