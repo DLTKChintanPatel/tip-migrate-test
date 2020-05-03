@@ -1,4 +1,4 @@
-// LINT_TAG EA69CCBB1B1E54DD92173E112E41A20C54B608F9BAC65CFD15923BCFEEF7EA43
+// LINT_TAG 4EA7855A0B81BBA35B276D35A9F32C95B9B0295812D325A468DA3AFE0F7C57DA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
@@ -203,6 +203,24 @@ public class RiResultDAO extends BaseDAO {
         }
         return riList.get(0);
     }
+
+    @Transactional
+    public RiSrcResult getRiSrcResult(long pk) {
+        Session session = sessionFactory.getCurrentSession();
+        return getRiSrcResult(session, pk);
+    }
+
+    public RiSrcResult getRiSrcResult(Session session, long pk) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiSrcResult> criteria = builder.createQuery(RiSrcResult.class);
+        Root<RiSrcResult> root = criteria.from(RiSrcResult.class);
+        criteria.select(root).where(builder.equal(root.get("riSrcResultPk"), pk));
+        List<RiSrcResult> riList = session.createQuery(criteria).getResultList();
+        if(riList.isEmpty()) {
+            return null;
+        }
+        return riList.get(0);
+    }
     
     @Transactional
     public RiResult getRiResult(String businessUnit, long risn, String critCode, long critSn, String critType) {
@@ -244,6 +262,16 @@ public class RiResultDAO extends BaseDAO {
         session.saveOrUpdate(riResult);
         RiResultAudit audit = new RiResultAudit();
         org.apache.commons.beanutils.BeanUtils.copyProperties(audit, riResult);
+        session.save(audit);
+    }
+
+    public void saveRiSrcResult(Session session, RiSrcResult riSrcResult) throws Exception {
+        long rev = riSrcResult.getRevision();
+        rev++;
+        riSrcResult.setRevision(rev);
+        session.saveOrUpdate(riSrcResult);
+        RiSrcResultAudit audit = new RiSrcResultAudit();
+        org.apache.commons.beanutils.BeanUtils.copyProperties(audit, riSrcResult);
         session.save(audit);
     }
     

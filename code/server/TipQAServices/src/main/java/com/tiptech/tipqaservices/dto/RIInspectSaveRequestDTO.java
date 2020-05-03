@@ -1,4 +1,4 @@
-// LINT_TAG 5EEC170F5D3E68F97FA011DF8BF9A709CF872817E28B9721BDAB83AC3D18754F
+// LINT_TAG 18EF1EC00047D91FAFE8BEAEF311889B8497D83B306193D8FA606057E93A4F41
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.RICriteriaRecordDTO;
@@ -16,6 +16,7 @@ public class RIInspectSaveRequestDTO extends RequestDTO {
     private Long risn;
     private List<RICriteriaRecordDTO> riCriteriaRecords;
     private List<String> userAcceptedWarnings;
+    private String inspOrigin;
 
     public RIInspectSaveRequestDTO() {
     }
@@ -50,6 +51,14 @@ public class RIInspectSaveRequestDTO extends RequestDTO {
 
     public void setUserAcceptedWarnings(List<String> userAcceptedWarnings) {
         this.userAcceptedWarnings = userAcceptedWarnings;
+    }
+
+    public String getInspOrigin() {
+        return inspOrigin;
+    }
+
+    public void setInspOrigin(String inspOrigin) {
+        this.inspOrigin = inspOrigin;
     }
 
     @Override
