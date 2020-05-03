@@ -1,4 +1,4 @@
-// LINT_TAG 6F298FED2B2FE088A429EE7BEB7DFC01C77D3FD42937C4309D020E959CF99D4E
+// LINT_TAG 7980C606BEFC53756EBC2EB8FD71BEAC44FC0739B2D0D4286A319CAED62E928D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -962,7 +962,7 @@ class IpInspectController extends ComponentController {
             this.dataService.getIPInspectListForPartNumber(partNumber).then(data => {
                 this.ipInspectGridData = data.data.records;
                 this.continueUserSelectedIpRow();
-            }, data => {
+            }, () => {
                 this.ipInspectGridData = [];
                 this.continueUserSelectedIpRow();
             });
@@ -979,7 +979,7 @@ class IpInspectController extends ComponentController {
             } else {
                 this.navigateToTab();
             }
-        }, data => {
+        }, () => {
             this.ncGridData = [];
             if ( this.displayIPInspectList || this.displayNCList ) {
                 angular.element( "#historyModal" ).modal( "show" );
