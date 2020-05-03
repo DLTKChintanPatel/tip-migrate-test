@@ -137,8 +137,8 @@ public class ReportService {
     
     public void createLableValuePairForReport(List<LabelValuePairDTO> objectToFill, Object objectToPrint, Map<String,String> lablesToPrint, String screenPrefix) throws IllegalArgumentException, IllegalAccessException{
         Object fieldValueObject;
-        DateFormat dateFormat = new SimpleDateFormat("M/d/yyyy hh:mm:ss a");
-        DateFormat dateFormat1 = new SimpleDateFormat("M/d/yyyy");
+//        DateFormat dateFormat = new SimpleDateFormat("M/d/yyyy hh:mm:ss a");
+        DateFormat dateFormat = new SimpleDateFormat("M/d/yyyy");
         List<Field> allFields = getAllFields(new ArrayList(), objectToPrint.getClass());
         for (Field field : allFields){
             String key = StringHelper.isNullorEmpty(screenPrefix)? field.getName() : screenPrefix+"."+field.getName();
@@ -146,11 +146,7 @@ public class ReportService {
                 field.setAccessible(true);
                 fieldValueObject = field.get(objectToPrint);
                 if(fieldValueObject instanceof Date){
-                    if(key.equals("identification.caDateReq")) {
-                        fieldValueObject = dateFormat1.format(fieldValueObject);
-                    } else {
-                        fieldValueObject = dateFormat.format(fieldValueObject);
-                    }
+                    fieldValueObject = dateFormat.format(fieldValueObject);
                 }
                 if (fieldValueObject != null) {
                    objectToFill.add(new LabelValuePairDTO(lablesToPrint.get(key), fieldValueObject.toString()));
