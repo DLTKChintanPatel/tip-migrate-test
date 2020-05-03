@@ -1,4 +1,4 @@
-// LINT_TAG 257156CAE0035E1D57A02CB4635BBEE52CB3AB45DC0273C302FDB99D8E7283D7
+// LINT_TAG E79DC485094E0AEEF46A7509E1B8104C1CA78AE524B2634000A22B0575BD01D7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -314,6 +314,20 @@ class SpecificCriteriaController extends ComponentController {
                 this.domain.headerData.partRevision = data.itemMaster.partRevision;
             }
         });
+    }
+
+    populateNewHeaderForPartNumber () {
+        if (this.domain.ipSetup.ignorePartRev != 'T') {
+            let params = {
+                "partNumber":   this.newHeaderObj.partNumber,
+                "businessUnit": this.userData.businessUnit,
+            };
+            this.dataService.getItemMaster(params).then(result => result.data).then(data => {
+                if (!data.message && data.itemMaster) {
+                    this.newHeaderObj.partRevision = data.itemMaster.partRevision;
+                }
+            });
+        }
     }
 
     openCustomerFindForm () {
@@ -878,6 +892,10 @@ class SpecificCriteriaController extends ComponentController {
             this.warningMessage = this.vari[0].SELECT_ATLEAST_ONE_CRITERIA_TO_PROCEED;
             angular.element("#specCriteriaParentWarningModal").modal("show");
         }
+    }
+
+    clearWizQuery () {
+        this.copyWizQuery = {};
     }
 
     clearNewHeader() {
