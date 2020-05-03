@@ -1,4 +1,4 @@
-// LINT_TAG 4C3EC28AE316E4C76A37280FA7BA0AA31F8F2322FF35D38D75834417FDA7A615
+// LINT_TAG 2DB9B5DCC53CB32BC111BE637BDFD5887529E22F905910A79ACDB5C17D27981E
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -734,11 +734,6 @@ class FaiInspectController extends FaiController {
             // save
             if ( self.domain.isNewRecord ) {
                 let params = angular.copy(self.domain.currentRecord);
-                params.firstDate = this.frmtDateDetailedToDate(params.firstDate);
-                params.dateModified = this.frmtDateDetailedToDate(params.dateModified);
-                params.reviewDate = this.frmtDateDetailedToDate(params.reviewDate);
-                params.dateCompleted = this.frmtDateDetailedToDate(params.dateCompleted);
-                params.configEffectiveDate = this.frmtDateDetailedToDate(params.configEffectiveDate);
                 // new record
                 self.service.saveFirstReceipt(params).then( data => {
                     $log.info( "saveRecord: ", data );
