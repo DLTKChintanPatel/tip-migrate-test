@@ -132,7 +132,10 @@ class TcListController extends TraceableConfigurationController {
         this.domain.partList = [];
         this.domain.partNumberList.push(this.domain.tcSelectedRow.ulPartNumber);
         this.domain.partList.push({ "partNo": this.domain.tcSelectedRow.ulPartNumber, "ulsn": this.domain.tcSelectedRow.ulsn });
-        getGridInstance(this.tcListGridContainer).selectRows(this.domain.tcSelectedRow, false);
+        // getGridInstance(this.tcListGridContainer).selectRows(this.domain.tcSelectedRow, false);
+        let dataGrid = getGridInstance(this.tcListGridContainer);
+        dataGrid.selectRows(this.domain.tcSelectedRow, false);
+        this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex );
     }
 
     getListGridConfig ( vari ) {
@@ -145,6 +148,10 @@ class TcListController extends TraceableConfigurationController {
         };
         gridConfig.selection = {
             "mode": 'single'
+        };
+        gridConfig['paging'] = {
+            "enabled":  false,
+            "pageSize": 7
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
@@ -161,6 +168,7 @@ class TcListController extends TraceableConfigurationController {
                     this.domain.partNumberList.push(this.domain.tcSelectedRow.ulPartNumber);
                     this.domain.partList.push({ "partNo": this.domain.tcSelectedRow.ulPartNumber, "ulsn": this.domain.tcSelectedRow.ulsn });
                     e.component.selectRows(this.domain.tcSelectedRow, false);
+                    e.component.selectRowsByIndexes(0);
                 }
             }
         };
@@ -221,6 +229,17 @@ class TcListController extends TraceableConfigurationController {
                         this.domain.tcList = this.traceableConfigList;
                     }
                 });
+            }
+        }
+    }
+
+    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
+    scrollToSelectedListRow(dataGrid, rowIndex) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
             }
         }
     }
