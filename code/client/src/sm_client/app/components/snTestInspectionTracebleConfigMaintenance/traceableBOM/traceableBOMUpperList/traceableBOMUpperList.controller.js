@@ -52,11 +52,20 @@ class TraceableBOMUpperListController extends TraceableBOMController {
 
         $scope.$on('TRACEABLE_BOM_RECORD_CHANGED', this.changeSelectedRow.bind(this));
 
+        $scope.$on( 'DELETE_DATA', function ( ) {
+            self.updateGridRow();
+        } );
+
         this.loadData();
     }
 
     loadData() {
         this.traceableBOMUpperListGridConfig = this.getTraceableBOMUpperListGridConfig(this);
+    }
+
+    updateGridRow() {
+        let dataGrid = getGridInstance( this.traceableBOMUpperListGridContainer );
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
 
     getTraceableBOMUpperListGridConfig(self) {
