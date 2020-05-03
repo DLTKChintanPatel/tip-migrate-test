@@ -427,8 +427,8 @@
 				</textElement>
 				<text><![CDATA[Unit of Measure]]></text>
 			</staticText>
-			<textField isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="131" y="141" width="430" height="15" uuid="ea16a043-d1ea-4f5b-be65-c6d955a72561"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="131" y="141" width="429" height="15" uuid="ea16a043-d1ea-4f5b-be65-c6d955a72561"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
