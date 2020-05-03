@@ -1,4 +1,4 @@
-// LINT_TAG AFDDE785BB96061CA8A3AB55AE3A19AABD838895768DFB78B92765A6BC89CC4
+// LINT_TAG 787A3BA89780D9C9F13A5FCD452A15509F096D0CD33E508C0C58186CCBB64CC0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6312,8 +6312,11 @@ class ShopFloorExecutionController extends ComponentController {
                 this.currentLowerRecord = row;
             }
         };
+
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             if (e.selectedRowsData && e.selectedRowsData.length == 0) {
                 e.component.selectRowsByIndexes( 0 );
             }
