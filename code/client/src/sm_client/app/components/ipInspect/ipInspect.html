@@ -11,7 +11,7 @@
                 <button id="offlineButton" ng-click="vm.clickOfflineIpRecords()" class="btn btn-primary btn-md" name="button" ng-disabled="vm.isOfflineDisabled()" ng-if="vm.vari[0].IP_OFFLINE_ENABLED == 'TRUE'">
                     <i class="fa fa-dashboard"></i>
                 </button>
-                <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].INITIATE}}" ng-disabled="!vm.domain.ipSelectRow || vm.domain.ipSelectRow.inspStatus != 'W' " ng-click="vm.initiateIPModal()">
+                <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].INITIATE}}" ng-disabled="!vm.canEditIP() || !vm.domain.ipSelectRow || vm.domain.ipSelectRow.inspStatus != 'W' " ng-click="vm.initiateIPModal()">
                         {{ vm.vari[0].INITIATE }}
                 </button>
                 <button class="btn btn-primary" ng-attr-title="{{vm.domain.recordLockStatusMessage}}" ng-click="" ng-hide="vm.domain.lockedSn == 0 && !vm.domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
@@ -40,7 +40,7 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.cancelIpChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.canEditIP || !vm.domain.inspectDetails || !vm.domain.inspectDetails.ipPwadmin || !vm.domain.inspectDetails.ipRec || vm.domain.inspectDetails.ipRec.inspStatus == 'W' || vm.domain.inspectDetails.ipPwadmin.allowInspectReverse != 'T' "
+                <button class="btn" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.canEditIP() || !vm.domain.inspectDetails || !vm.domain.inspectDetails.ipPwadmin || !vm.domain.inspectDetails.ipRec || vm.domain.inspectDetails.ipRec.inspStatus == 'W' || vm.domain.inspectDetails.ipPwadmin.allowInspectReverse != 'T' "
                     ng-click="vm.reverseIP()">
                     {{ vm.vari[0].REVERSE }}
                 </button>

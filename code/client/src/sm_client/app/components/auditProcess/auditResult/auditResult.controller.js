@@ -1,4 +1,4 @@
-// LINT_TAG 2B7BE98A5EC3C9334BA2B9DEEAB5601621EFEFA4D173FF7A07B473874D27CE7E
+// LINT_TAG BE2C53FF26CB71E05D6A85A8359B4CBBF9E95B9ADE02E46E20CA8F91F66AF983
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -34,7 +34,7 @@ class AuditResultController extends AuditProcessController {
         } else if (this.params) {
             this.params.isAuditViewOnly = true;
         }
-
+        this.hasRequiredSkill = true;
         this.state = $state;
         this.stateParams = $stateParams;
         this.defaultContacts = [];

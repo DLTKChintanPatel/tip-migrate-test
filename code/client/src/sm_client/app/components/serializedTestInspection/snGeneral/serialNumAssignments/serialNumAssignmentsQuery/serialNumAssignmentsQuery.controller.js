@@ -1,4 +1,4 @@
-// LINT_TAG 72A34AAEB15D403FA8F43ECFFC57971989C8D1A4DAF299E2B1C0652746BD8E4
+// LINT_TAG EFA2A4D86FA5298271FF5B965884C0D118F302683C06F5EA02742088E4649555
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignmentsController from '../serialNumAssignments.controller';
@@ -228,7 +228,20 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
         angular.element('#projectQuery').modal("hide");
         if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.project = selectedRows[0].project;
+            this.domain.queryObject.contract = selectedRows[0].contract;
         }
+    }
+
+    populateContract () {
+        let params = {
+            "project":      this.domain.queryObject.project,
+            "businessUnit": this.userData.businessUnit,
+        };
+        this.dataService.getProjectList(params).then(data =>{
+            if (!data.data.message && data.data.projectList && data.data.projectList.length > 0) {
+                this.domain.queryObject.contract = data.data.projectList[0].contract;
+            }
+        });
     }
 
     openContractFindFormModal() {
@@ -240,6 +253,7 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
         angular.element('#contractQuery').modal("hide");
         if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.contract = selectedRows[0].contract;
+            this.domain.queryObject.project = selectedRows[0].project;
         }
     }
 
