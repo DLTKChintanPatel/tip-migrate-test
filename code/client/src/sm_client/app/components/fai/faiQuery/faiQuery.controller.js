@@ -1,4 +1,4 @@
-// LINT_TAG A5512A6DCAFCB0AC4F8AF0C18C8D8EA43508D06CA402133DFE33928B64EB8D7E
+// LINT_TAG A3E2A32E7DD20C92D501056E0ABF6257E2BD31FF7A0064DC43D66C93F43EA1AB
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -30,7 +30,7 @@ class FaiQueryController extends FaiController {
                 this.domain.userCanEdit = false;
             }
         }
-        
+
         this.domain.userViewOnly = !this.domain.userCanEdit;
         this.domain.recAreActive = false;
 
@@ -99,7 +99,6 @@ class FaiQueryController extends FaiController {
                 this.springlogout();
             }
         } );
-
     }
 
     checkBoxToggled(e) {
@@ -262,43 +261,43 @@ class FaiQueryController extends FaiController {
                 "dropdownselection": "faiTypeChoice"
             },
             {
-                "id":             "faiComplete",
-                "elementType":    "uiquerycheckbox",
-                "displayLabelID": "FIRST_ARTICLE_INSPECTION_COMPLETE",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "domain.queryData",
-                "bindValue":      "faiComplete",
-                "ngChangeEventName":  "checkBoxToggled"
+                "id":                "faiComplete",
+                "elementType":       "uiquerycheckbox",
+                "displayLabelID":    "FIRST_ARTICLE_INSPECTION_COMPLETE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.queryData",
+                "bindValue":         "faiComplete",
+                "ngChangeEventName": "checkBoxToggled"
             },
             {
-                "id":             "hardCopy",
-                "elementType":    "uiquerycheckbox",
-                "displayLabelID": "HARD_COPY_PRINTOUT_ON_FILE",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "domain.queryData",
-                "bindValue":      "hardCopy",
-                "ngChangeEventName":  "checkBoxToggled"
+                "id":                "hardCopy",
+                "elementType":       "uiquerycheckbox",
+                "displayLabelID":    "HARD_COPY_PRINTOUT_ON_FILE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.queryData",
+                "bindValue":         "hardCopy",
+                "ngChangeEventName": "checkBoxToggled"
             }
         ];
 
         this.eventView = [
             {
-                "id":             "designChange",
-                "elementType":    "uiquerycheckbox",
-                "displayLabelID": "DESIGN_CHANGE",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "domain.queryData",
-                "bindValue":      "designChange",
-                "ngChangeEventName":  "checkBoxToggled"
+                "id":                "designChange",
+                "elementType":       "uiquerycheckbox",
+                "displayLabelID":    "DESIGN_CHANGE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.queryData",
+                "bindValue":         "designChange",
+                "ngChangeEventName": "checkBoxToggled"
             },
             {
                 "id":             "configEffectiveDate",
@@ -313,40 +312,40 @@ class FaiQueryController extends FaiController {
                 // "ngChangeEventName":  "checkBoxToggled"
             },
             {
-                "id":             "productionLapse",
-                "elementType":    "uiquerycheckbox",
-                "displayLabelID": "PRODUCTION_LAPSE",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "domain.queryData",
-                "bindValue":      "productionLapse",
-                "ngChangeEventName":  "checkBoxToggled"
+                "id":                "productionLapse",
+                "elementType":       "uiquerycheckbox",
+                "displayLabelID":    "PRODUCTION_LAPSE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.queryData",
+                "bindValue":         "productionLapse",
+                "ngChangeEventName": "checkBoxToggled"
             },
             {
-                "id":             "naturalManMadeEvent",
-                "elementType":    "uiquerycheckbox",
-                "displayLabelID": "NATURAL_MAN_MADE_EVENT",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "domain.queryData",
-                "bindValue":      "naturalManMadeEvent",
-                "ngChangeEventName":  "checkBoxToggled"
+                "id":                "naturalManMadeEvent",
+                "elementType":       "uiquerycheckbox",
+                "displayLabelID":    "NATURAL_MAN_MADE_EVENT",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.queryData",
+                "bindValue":         "naturalManMadeEvent",
+                "ngChangeEventName": "checkBoxToggled"
             },
             {
-                "id":             "toolingMaterials",
-                "elementType":    "uiquerycheckbox",
-                "displayLabelID": "TOOLING_MATERIALS",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "domain.queryData",
-                "bindValue":      "toolingMaterials",
-                "ngChangeEventName":  "checkBoxToggled"
+                "id":                "toolingMaterials",
+                "elementType":       "uiquerycheckbox",
+                "displayLabelID":    "TOOLING_MATERIALS",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.queryData",
+                "bindValue":         "toolingMaterials",
+                "ngChangeEventName": "checkBoxToggled"
             },
             {
                 "id":             "faiOther",
@@ -365,91 +364,91 @@ class FaiQueryController extends FaiController {
 
         this.mfgView = [
             {
-                "id":             "mfgSources",
-                "elementType":    "uiquerycheckbox",
-                "displayLabelID": "MANUFACTURING_SOURCES",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "domain.queryData",
-                "bindValue":      "mfgSources",
-                "ngChangeEventName":  "checkBoxToggled"
+                "id":                "mfgSources",
+                "elementType":       "uiquerycheckbox",
+                "displayLabelID":    "MANUFACTURING_SOURCES",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.queryData",
+                "bindValue":         "mfgSources",
+                "ngChangeEventName": "checkBoxToggled"
             },
             {
-                "id":             "mfgProcesses",
-                "elementType":    "uiquerycheckbox",
-                "displayLabelID": "MANUFACTURING_PROCESSES",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "domain.queryData",
-                "bindValue":      "mfgProcesses",
-                "ngChangeEventName":  "checkBoxToggled"
+                "id":                "mfgProcesses",
+                "elementType":       "uiquerycheckbox",
+                "displayLabelID":    "MANUFACTURING_PROCESSES",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.queryData",
+                "bindValue":         "mfgProcesses",
+                "ngChangeEventName": "checkBoxToggled"
             },
             {
-                "id":             "mfgInspMethods",
-                "elementType":    "uiquerycheckbox",
-                "displayLabelID": "MANUFACTURING_INSPECTION_METHODS",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "domain.queryData",
-                "bindValue":      "mfgInspMethods",
-                "ngChangeEventName":  "checkBoxToggled"
+                "id":                "mfgInspMethods",
+                "elementType":       "uiquerycheckbox",
+                "displayLabelID":    "MANUFACTURING_INSPECTION_METHODS",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.queryData",
+                "bindValue":         "mfgInspMethods",
+                "ngChangeEventName": "checkBoxToggled"
             },
             {
-                "id":             "mfgLocation",
-                "elementType":    "uiquerycheckbox",
-                "displayLabelID": "MANUFACTURING_LOCATION",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "domain.queryData",
-                "bindValue":      "mfgLocation",
-                "ngChangeEventName":  "checkBoxToggled"
+                "id":                "mfgLocation",
+                "elementType":       "uiquerycheckbox",
+                "displayLabelID":    "MANUFACTURING_LOCATION",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.queryData",
+                "bindValue":         "mfgLocation",
+                "ngChangeEventName": "checkBoxToggled"
             }
         ];
 
         this.customerView = [
             {
-                "id":             "customerApprovalReq",
-                "elementType":    "uiquerycheckbox",
-                "displayLabelID": "CUSTOMER_APPROVAL_REQUIRED",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "domain.queryData",
-                "bindValue":      "customerApprovalReq",
-                "ngChangeEventName":  "checkBoxToggled"
+                "id":                "customerApprovalReq",
+                "elementType":       "uiquerycheckbox",
+                "displayLabelID":    "CUSTOMER_APPROVAL_REQUIRED",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.queryData",
+                "bindValue":         "customerApprovalReq",
+                "ngChangeEventName": "checkBoxToggled"
             },
             {
-                "id":             "customerEngEval",
-                "elementType":    "uiquerycheckbox",
-                "displayLabelID": "CUSTOMER_ENGINEERING_EVALUATION",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "domain.queryData",
-                "bindValue":      "customerEngEval",
-                "ngChangeEventName":  "checkBoxToggled"
+                "id":                "customerEngEval",
+                "elementType":       "uiquerycheckbox",
+                "displayLabelID":    "CUSTOMER_ENGINEERING_EVALUATION",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.queryData",
+                "bindValue":         "customerEngEval",
+                "ngChangeEventName": "checkBoxToggled"
             },
             {
-                "id":             "customerOversightReq",
-                "elementType":    "uiquerycheckbox",
-                "displayLabelID": "CUSTOMER_OVERSIGHT_REQUIRED",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "domain.queryData",
-                "bindValue":      "customerOversightReq",
-                "ngChangeEventName":  "checkBoxToggled"
+                "id":                "customerOversightReq",
+                "elementType":       "uiquerycheckbox",
+                "displayLabelID":    "CUSTOMER_OVERSIGHT_REQUIRED",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.queryData",
+                "bindValue":         "customerOversightReq",
+                "ngChangeEventName": "checkBoxToggled"
             }
         ];
 
@@ -528,6 +527,7 @@ class FaiQueryController extends FaiController {
         params.firstDate = this.dateToFrmtDate(this.domain.queryData.firstDate);
         params.reviewDate = this.dateToFrmtDate(this.domain.queryData.reviewDate);
         params.reviewedBy = this.domain.queryData.reviewedBy;
+        params.partType = this.domain.queryData.partType;
         params.faiType = this.domain.queryData.faiType;
         params.faiComplete = this.selectTForAny(this.domain.queryData.faiComplete);
         params.hardCopy = this.selectTForAny(this.domain.queryData.hardCopy);
