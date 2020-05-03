@@ -457,6 +457,7 @@ class TraceableBOMController extends ComponentController {
                 if (this.domain.traceableBOMUpperListGridData.length) {
                     this.domain.currentSelectedRecord = this.domain.traceableBOMUpperListGridData[0];
                     this.domain.currentRecordIndex = 0;
+                    this.Scope.$broadcast('DELETE_DATA');
                 }
                 this.domain.clearFlags();
             }
