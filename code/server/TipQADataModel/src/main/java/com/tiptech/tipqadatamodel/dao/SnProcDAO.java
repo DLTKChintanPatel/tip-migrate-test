@@ -1,4 +1,4 @@
-// LINT_TAG E7D6E765A87FBD2EE0F928EC830D7AAAF02E07936152F35C7CF9EC53533B8B3D
+// LINT_TAG 2860A8F6C8C7BCDFD2D02D7BF2E6D35810D7A4E6EEEF8270FF2EC7D0C0DADA48
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1616,9 +1616,9 @@ public class SnProcDAO extends BaseDAO {
         if(!isNull(schedCompDateTo)){
             query.setParameter("schedCompDateTo", schedCompDateTo);
         }
-//        if(!isNull(itemTypeList) && !itemTypeList.isEmpty()){
-//            query.setParameterList("itemTypeList", itemTypeList);
-//        }
+        if(!isNull(itemTypeList) && !itemTypeList.isEmpty()){
+            query.setParameterList("itemTypeList", itemTypeList);
+        }
         
         List<Object[]> qlist = query.list();
         TraceElementStatusQueryResponseDTO response = new TraceElementStatusQueryResponseDTO();
