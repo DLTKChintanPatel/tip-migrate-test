@@ -259,6 +259,7 @@ class PurchasingDetailService {
         this.purchaseData.transactionStatus = "";
         this.purchaseData.inspectionRequired = undefined;
         this.purchaseData.dateMrpNeeded = null;
+        this.purchaseData.activeStatus = true;
     }
 
     dateToFrmtDate(dateObj) {

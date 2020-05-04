@@ -1,4 +1,4 @@
-// LINT_TAG 94A1D8541B7AA83F45D8260D68E783254D374EE17AC4F7C1F7F2EA87F50E156C
+// LINT_TAG 3EF39ACCBF0CE0E2376191541F7C5A01DEDA845957DE14B746B8BDBE3FAD8A9C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -175,6 +175,8 @@ class IpDefaultCriteriaController extends ComponentController {
             this.dmTemplateAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
             this.instructionAttachSettings.attachmentGrp = this.critRecord.attachmentGrp;
             this.visibleAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpViewable;
+            this.populateDescriptionField("classificationCodeDesc", "description", "classification", this.classCodeList);
+            this.populateDescriptionField("skillLevelDesc", "skillDesc", "skillLevel", this.skillLevelList);
             this.classCodeChanged();
             this.skillLevelChanged();
             // this.enableDisableFrequencyFields();
@@ -203,8 +205,15 @@ class IpDefaultCriteriaController extends ComponentController {
         this.dataChanged();
     }
 
+    inspectLevelChanged () {
+        this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
+        this.dataChanged();
+    }
+
     dataChanged() {
-        this.recordEdited = true;
+        if (!this.dataLoading) {
+            this.recordEdited = true;
+        }
     }
 
     loadInstructionMemoText() {
@@ -362,7 +371,6 @@ class IpDefaultCriteriaController extends ComponentController {
         this.getAqlSampleListByPlanCode();
         this.enableDisableBasedOnPlanCode();
         this.dependentListPopulateDefault();
-        this.dataChanged();
     }
 
     populateDescriptionField(descToBeSet, descProperty, codePropertyNeedToBeMatched, listOfObjects) {
@@ -453,10 +461,14 @@ class IpDefaultCriteriaController extends ComponentController {
 
                 switch (level) {
                     case 'Minor':
-                        this.critRecord.inspectionLevel = this.domain.ipSetup.initMinorSampLvl1916;
+                        if (!this.dataLoading) {
+                            this.critRecord.inspectionLevel = this.domain.ipSetup.initMinorSampLvl1916;
+                        }
                         break;
                     case 'Major':
-                        this.critRecord.inspectionLevel = this.domain.ipSetup.initMajorSampLvl1916;
+                        if (!this.dataLoading) {
+                            this.critRecord.inspectionLevel = this.domain.ipSetup.initMajorSampLvl1916;
+                        }
                         break;
                     case 'Critical':
                         tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
@@ -567,8 +579,10 @@ class IpDefaultCriteriaController extends ComponentController {
             this.negativeToleranceDisable = true;
             this.targetDisable = true;
         }
-        this.emptyCharecteristicFields();
-        this.dataChanged();
+        if (!this.dataLoading) {
+            this.emptyCharecteristicFields();
+            this.dataChanged();
+        }
     }
 
     getFieldValue(fieldName, value, indexField, listOfObjects) {
@@ -659,6 +673,7 @@ class IpDefaultCriteriaController extends ComponentController {
     defectLocationFindFormGridClickOK(selectedRow) {
         angular.element('#defectLocationQuery').modal('hide');
         this.critRecord.defectLocation = selectedRow.defectLocation;
+        this.dataChanged();
     }
 
     getEditorConfig() {
