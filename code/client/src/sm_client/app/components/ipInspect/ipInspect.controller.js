@@ -1,4 +1,4 @@
-// LINT_TAG 7980C606BEFC53756EBC2EB8FD71BEAC44FC0739B2D0D4286A319CAED62E928D
+// LINT_TAG BF8EF445B3E2337DDB9DB2F3948397CC2C8F2AFE2B86D9AB30EF992875E4385C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -998,31 +998,44 @@ class IpInspectController extends ComponentController {
     }
 
     checkSaveRecord() {
+        this.workOrderLotInteg = false;
         //check part hold sfe only atm
         if (this.domain.locus == "SFE") {
             if (this.domain.externalDomain.selectedWorkOrderData.partIsOnHold == 'T') {
                 checkItemMasterControl(this, this.newRec.partNumber, null, true );
             } else {
-                this.saveNewIpRecord();
+                this.checkForWorkOrderLotCodeIntegration();
             }
         } else {
-            if (!this.isNullOrEmpty(this.newRec.workOrder)  && !this.isNullOrEmpty(this.newRec.lotCode) && this.domain.part.traceByLotCode == 'T') {
-                this.messageDialogBoxService.show(this.getVariMessage("LOT_CODE_EXISTS_FOR_WO_WISH_TO_ALLOCATE_TO_INSPECTION"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        let element = {
-                            "lotCode":  this.newRec.lotCode,
-                            "quantity": this.newRec.lotQty
-                        };
-                        this.ipTraceGridData = [];
-                        this.ipTraceGridData.push(element);
-                        this.saveTraceable();
-                        this.workOrderLotInteg = true;
-                        this.traceability();
+            this.checkForWorkOrderLotCodeIntegration();
+        }
+    }
+
+    checkForWorkOrderLotCodeIntegration() {
+        if (!this.isNullOrEmpty(this.newRec.workOrder)  && !this.isNullOrEmpty(this.newRec.lotCode) && this.domain.part.traceByLotCode == 'T') {
+            this.messageDialogBoxService.show(this.getVariMessage("LOT_CODE_EXISTS_FOR_WO_WISH_TO_ALLOCATE_TO_INSPECTION"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let element = {
+                        "lotCode":  this.newRec.lotCode,
+                        "quantity": this.newRec.lotQty
+                    };
+                    this.ipTraceGridData = [];
+                    this.ipTraceGridData.push(element);
+                    this.saveTraceable();
+                    this.workOrderLotInteg = true;
+                    this.traceability();
+                } else {
+                    if (this.domain.locus == "SFE") {
+                        this.saveNewIpRecord();
                     } else {
                         this.loadIpAndNcHistoryList();
                         this.saveNewIpRecord();
                     }
-                });
+                }
+            });
+        } else {
+            if (this.domain.locus == "SFE") {
+                this.saveNewIpRecord();
             } else {
                 this.loadIpAndNcHistoryList();
                 this.saveNewIpRecord();
@@ -1670,6 +1683,7 @@ class IpInspectController extends ComponentController {
             this.newRec.stepOrder = step.stepOrder;
             this.newRec.stepOrderSub = step.stepOrderSub;
             this.newRec.workCenter = step.workCenter;
+            this.newRec.lotCode = woInfo.lotCode;
 
             this.newRec.contract = woInfo.contract;
             this.newRec.partNumber = woInfo.partNumber;

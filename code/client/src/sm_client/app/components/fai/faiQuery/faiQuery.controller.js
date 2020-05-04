@@ -1,4 +1,4 @@
-// LINT_TAG A3E2A32E7DD20C92D501056E0ABF6257E2BD31FF7A0064DC43D66C93F43EA1AB
+// LINT_TAG 353BF177BB00051111C6030FB01440AD4FEAD36930F4A61B39E8D047E17BF8B7
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -303,7 +303,7 @@ class FaiQueryController extends FaiController {
                 "id":             "configEffectiveDate",
                 "elementType":    "date",
                 "displayLabelID": "CONF_EFFECTIVE_DATE",
-                "isVisible":      true,
+                "IsVisible":      true,
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
@@ -524,15 +524,15 @@ class FaiQueryController extends FaiController {
         params.workOrder = this.domain.queryData.workOrder;
         params.operationCode = this.domain.queryData.operationCode;
         params.factoryCode = this.domain.queryData.factoryCode;
-        params.firstDate = this.dateToFrmtDate(this.domain.queryData.firstDate);
-        params.reviewDate = this.dateToFrmtDate(this.domain.queryData.reviewDate);
+        params.firstDate = this.dateToFrmtDateDetailed(this.domain.queryData.firstDate);
+        params.reviewDate = this.dateToFrmtDateDetailed(this.domain.queryData.reviewDate);
         params.reviewedBy = this.domain.queryData.reviewedBy;
         params.partType = this.domain.queryData.partType;
         params.faiType = this.domain.queryData.faiType;
         params.faiComplete = this.selectTForAny(this.domain.queryData.faiComplete);
         params.hardCopy = this.selectTForAny(this.domain.queryData.hardCopy);
         params.designChange = this.selectTForAny(this.domain.queryData.designChange);
-        params.configEffectiveDate = this.dateToFrmtDate( this.domain.queryData.configEffectiveDate );
+        params.configEffectiveDate = this.dateToFrmtDateDetailed( this.domain.queryData.configEffectiveDate );
         params.productionLapse = this.selectTForAny(this.domain.queryData.productionLapse);
         params.naturalManMadeEvent = this.selectTForAny(this.domain.queryData.naturalManMadeEvent);
         params.toolingMaterials = this.selectTForAny(this.domain.queryData.toolingMaterials);
@@ -548,7 +548,7 @@ class FaiQueryController extends FaiController {
         params.poNumber = this.domain.queryData.poNumber;
         params.ipsn = this.domain.queryData.ipsn;
         params.completedBy = this.domain.queryData.completedBy;
-        params.dateCompleted = this.dateToFrmtDate( this.domain.queryData.dateCompleted );
+        params.dateCompleted = this.dateToFrmtDateDetailed( this.domain.queryData.dateCompleted );
 
         // execute/store/goto list
         var self = this;

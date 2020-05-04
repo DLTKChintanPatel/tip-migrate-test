@@ -1,4 +1,4 @@
-// LINT_TAG 2DB9B5DCC53CB32BC111BE637BDFD5887529E22F905910A79ACDB5C17D27981E
+// LINT_TAG 3CF360AEFADC64F6480376BC4D8D55D66E9FFD96819681273E188A4FCD06611D
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -240,7 +240,7 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":                "firstDate",
-                "elementType":       "datetime",
+                "elementType":       "date",
                 "displayLabelID":    "DATE_FAI",
                 "isVisible":         true,
                 "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
@@ -265,7 +265,7 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":             "reviewDate",
-                "elementType":    "datetime",
+                "elementType":    "date",
                 "displayLabelID": "DATE_REVIEW",
                 "isVisible":      true,
                 "isReadOnly":     true,
@@ -373,7 +373,7 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":                "dateCompleted",
-                "elementType":       "datetime",
+                "elementType":       "date",
                 "displayLabelID":    "DATE_COMPLETED",
                 "isVisible":         true,
                 "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
@@ -412,7 +412,7 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":                "configEffectiveDate",
-                "elementType":       "datetime",
+                "elementType":       "date",
                 "displayLabelID":    "CONF_EFFECTIVE_DATE",
                 "isVisible":         true,
                 "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
@@ -755,11 +755,6 @@ class FaiInspectController extends FaiController {
                     self.domain.currentRecord.isFaiScopeTextRevised = 'T';
                 }
                 let params = angular.copy(self.domain.currentRecord);
-                params.firstDate = this.frmtDateDetailedToDate(params.firstDate);
-                params.dateModified = this.frmtDateDetailedToDate(params.dateModified);
-                params.reviewDate = this.frmtDateDetailedToDate(params.reviewDate);
-                params.dateCompleted = this.frmtDateDetailedToDate(params.dateCompleted);
-                params.configEffectiveDate = this.frmtDateDetailedToDate(params.configEffectiveDate);
                 this.service.saveFirstReceipt(params).then( data => {
                     $log.info( "saveRecord: ", data );
                     if ( data.message ) {

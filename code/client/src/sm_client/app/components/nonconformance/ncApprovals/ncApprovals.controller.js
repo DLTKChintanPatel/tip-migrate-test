@@ -1,4 +1,4 @@
-// LINT_TAG 43515E2ED42CA13F85D81544E630458FF8CE12B55D16050000F31AFFDE9635A2
+// LINT_TAG 601B02CF76FA8FAE519047954E4BA923F4DF133F256AD1286ECD638338EA30AE
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -561,6 +561,7 @@ class NcApprovalsController extends NonconformanceController {
             "asmntOrder":                 this.nextOrder,
             "markNoNaAppr":               this.ncApprovalsGridData && this.ncApprovalsGridData.length > 0 ? "F" : "T",
             "isCreateApprovalGroup":      true,
+            "ncWhoResp":                  this.userData.loginId
         };
         this.createApproval( params ).then( data => {
             let message = data.message;

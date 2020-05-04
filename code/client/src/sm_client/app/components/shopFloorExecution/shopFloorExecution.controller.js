@@ -1,4 +1,4 @@
-// LINT_TAG 787A3BA89780D9C9F13A5FCD452A15509F096D0CD33E508C0C58186CCBB64CC0
+// LINT_TAG 111B81A4C2582BF7F186D28C5404D2833201E5C6E9D332EBDE0645ADC9A73037
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2212,10 +2212,10 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
-    applyInventoryItemNumber(inventoryItem) {
+    applyInventoryItemNumber(inventoryItem, fromTransact) {
         for (let row of gridGetSelectedRowsDataAll(this.tcLowerLevelGridContainer)) {
             row.inventoryItemNumber = this.selectedInventoryItemNumber;
-            row.lotCode = inventoryItem.lotCode;
+            row.lotCode = fromTransact ? row.lotCode : inventoryItem.lotCode;
             row.container = inventoryItem.container;
             row.shelfLifeExpirationDate = inventoryItem.shelfLifeExpirationDate;
             row.shelfLifeWipExpirationDate = inventoryItem.shelfLifeWipExpirationDate;
@@ -9038,7 +9038,7 @@ class ShopFloorExecutionController extends ComponentController {
                         });
                         return;
                     }
-                    this.applyInventoryItemNumber(inventoryList[0]);
+                    this.applyInventoryItemNumber(inventoryList[0], true);
                     this.transactMaterialModalClickTransactMain();
                 } else {
                     this.domain.messageDialogBoxService.show(this.getVariMessage('CANNOT_FIND_IIN'), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -9078,7 +9078,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
             angular.element("#transactMaterialModal").modal("hide");
-            this.calculateTransaction(true);
+            this.calculateTransaction(this.issuedQuantityValidation);
         } else {
             let currentRows = angular.copy(rows);
             this.sendTransactionEmailNotification = false;
@@ -9095,7 +9095,7 @@ class ShopFloorExecutionController extends ComponentController {
                         }
                     }
                     angular.element("#transactMaterialModal").modal("hide");
-                    this.calculateTransaction(true);
+                    this.calculateTransaction(this.issuedQuantityValidation);
                 } else {
                     let currentRow = currentRows[0];
                     currentRows.splice(0, 1);
