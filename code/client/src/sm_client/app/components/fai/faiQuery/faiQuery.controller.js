@@ -1,4 +1,4 @@
-// LINT_TAG DB37C15294D6ABC084C9B42194FA66492605037C8EDFE8C7C774021E85B54360
+// LINT_TAG 353BF177BB00051111C6030FB01440AD4FEAD36930F4A61B39E8D047E17BF8B7
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -204,7 +204,7 @@ class FaiQueryController extends FaiController {
             },
             {
                 "id":             "firstDate",
-                "elementType":    "datetime",
+                "elementType":    "date",
                 "displayLabelID": "DATE_FAI",
                 "isVisible":      true,
                 "isReadOnly":     false,
@@ -227,7 +227,7 @@ class FaiQueryController extends FaiController {
             },
             {
                 "id":             "reviewDate",
-                "elementType":    "datetime",
+                "elementType":    "date",
                 "displayLabelID": "DATE_REVIEW",
                 "isVisible":      true,
                 "isReadOnly":     false,
@@ -301,9 +301,9 @@ class FaiQueryController extends FaiController {
             },
             {
                 "id":             "configEffectiveDate",
-                "elementType":    "datetime",
+                "elementType":    "date",
                 "displayLabelID": "CONF_EFFECTIVE_DATE",
-                "isVisible":      true,
+                "IsVisible":      true,
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
@@ -500,7 +500,7 @@ class FaiQueryController extends FaiController {
             },
             {
                 "id":             "dateCompleted",
-                "elementType":    "datetime",
+                "elementType":    "date",
                 "displayLabelID": "DATE_COMPLETED",
                 "isVisible":      true,
                 "isReadOnly":     false,
