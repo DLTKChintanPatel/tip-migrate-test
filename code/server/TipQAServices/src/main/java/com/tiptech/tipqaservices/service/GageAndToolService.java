@@ -1142,6 +1142,13 @@ public class GageAndToolService {
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("location", validation.getText());
         }
+
+        //locationCode
+        validation = ValidationType.fromString(gtType.getIssuedToValidate());
+        resultPair = validationService.validateLocationCode(gtMaster.getLocationCode(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("locationCode", validation.getText());
+        }
         
         //CategoryCode
         validation = ValidationType.fromString(gtType.getCategoryValidate());
