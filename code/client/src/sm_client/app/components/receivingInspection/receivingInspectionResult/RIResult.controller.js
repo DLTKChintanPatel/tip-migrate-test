@@ -1,4 +1,4 @@
-// LINT_TAG D0F2C131C63BDC5B6B022AC58DC9D780FA4324A6BC75ABD1D5E269FA2B3B29DF
+// LINT_TAG 79105DCD3BC9C1F175E6FBF861F43E883169739AD19FA02ECD432AD2F407C133
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -376,6 +376,9 @@ class RIResultController extends ReceivingInspectionController {
     //Validate required tools usage
     validateRequiredTools() {
         let isValid = true;
+        if (this.riCritRequiredToolsList == null) {
+            this.riCritRequiredToolsList = [];
+        }
         this.reqToolSatisfied(this.riToolUsageList, this.riCritRequiredToolsList, this.riCriteriaRecordList);
         let unSatisfiedRequiredTools = this.riCritRequiredToolsList.filter(item => item.req_satisfied == false);
         if (unSatisfiedRequiredTools.length > 0) {
@@ -415,9 +418,11 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     normalizeAllReqAsset(critRequiredToolsData) {
-        critRequiredToolsData.forEach(item => {
-            item.req_satisfied = false;
-        });
+        if (critRequiredToolsData != null) {
+            critRequiredToolsData.forEach(item => {
+                item.req_satisfied = false;
+            });
+        }
     }
 
     compareToolNumAndAssetNum(toolUsageData, critRequiredToolsData) {
