@@ -1,4 +1,4 @@
-// LINT_TAG B856EA695360E4ED88424F19D6AF5E9CBDF172940AB444E279AC80B9CB3CE26A
+// LINT_TAG 86B2F3D0A4D2B54EAF116AB61D6EA62BE362BBE1E8CF3030886D00D492DEDE73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6030,11 +6030,13 @@ public class InterfaceToTipQaDataService {
 
         RiRecord riRecord = null;
         if (isCombined) {
+            //  get the ri record with which current stg receiver can be combined
             riRecord = stgReceiverDAO.getCombineRecord(stgReceiver, prefixReceiver);
-            isCombined = riRecord != null;
         }
 
         if (riRecord == null) {
+            isCombined = false;
+            //receiver can not be combined. so get existing ri record if exist
             riRecord = riRecordDAO.getRiRecordByReceiverNum(stgReceiver.getReceiverNum(), businessUnit,
                     stgReceiver.getHostOrderNumber());
         }
