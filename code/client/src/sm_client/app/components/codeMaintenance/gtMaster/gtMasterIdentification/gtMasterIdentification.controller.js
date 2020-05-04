@@ -712,6 +712,7 @@ class GTMasterIdentificationController extends GTMasterController {
         }
         this.setElementState("stockRoom", "F", gtType.locValidate, "F");
         this.setElementState("location", "F", gtType.locValidate, "F");
+        this.setElementState("locationCode", "F", gtType.issuedToValidate, "F");
         this.setElementState("category", "F", gtType.categoryValidate, "F");
         this.setElementState("fedSupplyCode", "F", gtType.fedSupplyCodeValidate, "F");
         this.setElementState("fedSupplyClass", "F", gtType.fedSupplyClassValidate, "F");

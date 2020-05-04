@@ -126,7 +126,7 @@ class traceableElementTransactionsListController extends traceableElementTransac
             "enabled": true
         };
         gridConfig.paging = {
-            "pageSize": 10
+            "pageSize": 7
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -178,14 +178,14 @@ class traceableElementTransactionsListController extends traceableElementTransac
             $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-            this.domain.currentRecordIndex = e.dataIndex;
-            this.selectedGridRow = e.data;
-            this.setSelectedGridRow(this.selectedGridRow);
-            this.domain.originalRecord = angular.copy(this.domain.selectedGridRow);
-            this.changeSelectedRow();
             if (gridDoubleClick(e)) {
                 this.navigateToFormViewTab();
+            } else {
+                this.domain.currentRecordIndex = this.domain.transDataGridResults.indexOf( e.data );
+                this.selectedGridRow = e.data;
+                this.setSelectedGridRow( this.domain.transDataGridResults[this.domain.currentRecordIndex]);
+                this.domain.originalRecord = angular.copy(this.domain.selectedGridRow);
+                this.changeSelectedRow()
             }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.transGridContainer, self.transGenericName );

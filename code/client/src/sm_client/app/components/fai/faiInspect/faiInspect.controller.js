@@ -1,4 +1,4 @@
-// LINT_TAG 17BE799841BDA44AA141FB8EC0E1858FACFE6D57A4D700D09F3D13E42DB7D47
+// LINT_TAG 3CF360AEFADC64F6480376BC4D8D55D66E9FFD96819681273E188A4FCD06611D
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -240,7 +240,7 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":                "firstDate",
-                "elementType":       "datetime",
+                "elementType":       "date",
                 "displayLabelID":    "DATE_FAI",
                 "isVisible":         true,
                 "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
@@ -265,7 +265,7 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":             "reviewDate",
-                "elementType":    "datetime",
+                "elementType":    "date",
                 "displayLabelID": "DATE_REVIEW",
                 "isVisible":      true,
                 "isReadOnly":     true,
@@ -373,7 +373,7 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":                "dateCompleted",
-                "elementType":       "datetime",
+                "elementType":       "date",
                 "displayLabelID":    "DATE_COMPLETED",
                 "isVisible":         true,
                 "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
@@ -412,7 +412,7 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":                "configEffectiveDate",
-                "elementType":       "datetime",
+                "elementType":       "date",
                 "displayLabelID":    "CONF_EFFECTIVE_DATE",
                 "isVisible":         true,
                 "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
