@@ -1,4 +1,4 @@
-// LINT_TAG 2BBC08997269AB38D9B4CCD8FF29143152DD6AED0F5B4CBB0F5FA5C1FCF4B4A1
+// LINT_TAG DBBC20C2DC367BE816ED1F3A8D490CBA443A661F371627099A7EF31EAAF431D2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5839,13 +5839,13 @@ public class NonconformanceService {
 //                }
             }
             //only allowed to approve if login is part of this list, if list does not exist ignore 
-            if(allowedLogins.size()>0 && !allowedLogins.contains(req.getLoginId()) && hasProgram && hasProject) {
+            if(allowedLogins.size()>0 && !allowedLogins.contains(req.getNcWhoResp()) && hasProgram && hasProject) {
                 response.setMessage("USER_NOT_ASSIGNED_TO_PROGRAM_PROJECT_APPR_REL");
                 return response;
-            } else if (allowedLogins.size()>0 && !allowedLogins.contains(req.getLoginId()) && hasProgram) {
+            } else if (allowedLogins.size()>0 && !allowedLogins.contains(req.getNcWhoResp()) && hasProgram) {
                 response.setMessage("USER_NOT_ASSIGNED_TO_PROGRAM_APPR_REL");
                 return response;
-            } else if (allowedLogins.size()>0 && !allowedLogins.contains(req.getLoginId()) && hasProject) {
+            } else if (allowedLogins.size()>0 && !allowedLogins.contains(req.getNcWhoResp()) && hasProject) {
                 response.setMessage("USER_NOT_ASSIGNED_TO_PROJECT_APPR_REL");
                 return response;
             }
@@ -5857,9 +5857,9 @@ public class NonconformanceService {
         ncAppr.setRevision(isNullorEmpty(req.getRevision())? nonconform.getNcRev() : req.getRevision());
         if(req.getApprovalStatus()!= null){
             ncAppr.setDatetimeAppr(dateUtils.getCurrentDBDate());
+            ncAppr.setApprovedby(req.getNcWhoResp());
             isUpdate = true;
         }
-        ncAppr.setApprovedby(req.getNcWhoResp());
         ncAppr.setApprovalStatus(req.getApprovalStatus());
         ncAppr.setNcApprPk(req.getNcApprPk());
         ncAppr.setBusinessUnit(nonconform.getBusinessUnit());

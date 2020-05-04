@@ -1,4 +1,4 @@
-// LINT_TAG 78B41A0AA559EA93DC6C52B01DC7EC70A4A60ED022E4692011FCF5420DEF8BBC
+// LINT_TAG 40F40CE94A99734253FD5465555C9B135C6347028643E945318D83AC91CC551A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -241,8 +241,10 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -685,7 +687,11 @@ public class LookupService {
         }
 
         List<FindFormLoginIdDTO> loginIdList = userDAO.getLoginIdList(req, businessUnits);
-        response.setLoginIdList(loginIdList);
+        Set<String> loginIdSet = new HashSet<>();
+        List<FindFormLoginIdDTO> distinctLoginId = loginIdList.stream()
+                .filter(e -> loginIdSet.add(e.getLoginId()))
+                .collect(Collectors.toList());
+        response.setLoginIdList(distinctLoginId);
         return response;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 7E3477C4E0C6E7C8B2C92866E243C0CD5B0F8929CE1E8489433B27699D2403A6
+// LINT_TAG 479EF968F811ADE808AD8220A099ACB17BC603DF9198E03F78DF6198631F2B8E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,6 +72,7 @@ import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcProcessreportHeaderContentDTO;
 import com.tiptech.tipqadatamodel.dto.NcSupplierInformationDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcToCaRelDataSourceDTO;
@@ -240,6 +241,9 @@ public class NonconformanceReportService {
 
     @Autowired
     private CustomDataCaptureService customDataCaptureService;
+
+    @Autowired
+    private UserService userService;
     
     private <T> List<Triple<Long, ReportResponseDTO, T>> emailReport(Session session, List<Triple<Long, ReportResponseDTO, T>> reports, String busUnit, String reportType) {
         List<Triple<Long, ReportResponseDTO, T>> unsent = new ArrayList<>();
@@ -483,9 +487,6 @@ public class NonconformanceReportService {
             selectedLetters = request.getSelectedLetters();
         }
         List <NcProcessReport> ncProcessReportTypeDataSource = new ArrayList<>();
-        String webAppContextPath = context.getRealPath("");
-        String fileForLabels = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.properties";
-        Map<String,String> reportLabels = reportService.getLabelsForReport(fileForLabels);
         boolean printSubassy = request.isShowSubassy();
         List<NcSupplierInformationDTO> supplierData = null;
         if("N".equals(ncProcessReport.getNcRptIntExt()) && ncRecord.getNcSupplier() != null) {
@@ -530,14 +531,23 @@ public class NonconformanceReportService {
         }
         JRBeanCollectionDataSource supplierAddressDataSource = new JRBeanCollectionDataSource(supplierData);
         
-        //NC Report Header Data
-        ArrayList<LabelValuePairDTO> headerContents = new ArrayList<>();
-        fillHeaderContents(headerContents, ncRecord, reportLabels);
+        //NC Report Header Datas
+        ArrayList<NcProcessreportHeaderContentDTO> headerContents = new ArrayList<>();
+        headerContents.add(getHeaderContents(ncRecord));
         
         //NC Identification Data
         ArrayList<Nonconform> ncIdentificationData = new ArrayList<>();
         //fillIdentificationData(ncIdentificationData, ncRecord, reportLabels);
+
+        // Retrieving multiple associated work order and printing them together to save space
+        List<String> multipleWo = nonconformanceDAO.getAssociatedWorkOrders(ncRecord.getNcsn(), ncRecord.getBusinessUnit(),
+                userService.getParentBusinessUnit(ncRecord.getBusinessUnit())).stream().map(x -> x.getWorkOrder()).collect(Collectors.toList());
+        multipleWo.add(ncRecord.getWorkOrder());
+        multipleWo = multipleWo.stream().distinct().collect(Collectors.toList());
+        ncRecord.setWorkOrder(multipleWo.size() > 0 ? String.join(", ", multipleWo) : null);
+
         ncIdentificationData.add(ncRecord);
+
         JRBeanCollectionDataSource ncIdentificationDataSource = new JRBeanCollectionDataSource(ncIdentificationData);
         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
                 new CustomElementGetRequestDTO(ncType.getNcTypePk(), ncType.getTypeRev(), "NC",
@@ -2541,6 +2551,30 @@ public class NonconformanceReportService {
             default:
                 return fieldName;
         }
+    }
+
+    private NcProcessreportHeaderContentDTO getHeaderContents(Nonconform ncRecord) {//NOPMD
+        NcProcessreportHeaderContentDTO headerContent = new NcProcessreportHeaderContentDTO();
+
+        if(!isNullorEmpty(ncRecord.getNcnumber())){
+            headerContent.setNcNumber(ncRecord.getNcnumber());
+        }
+        if(!isNull(ncRecord.getRevision())){
+            headerContent.setRevision(ncRecord.getRevision());
+        }
+        if(!isNull(ncRecord.getNcQtyNc())){
+            headerContent.setNcQtyNc(ncRecord.getNcQtyNc());
+        }
+        if(!isNullorEmpty(ncRecord.getNcStatus())) {
+            headerContent.setNcStatus(getConvertedNcStatus(ncRecord.getNcStatus()));
+        }
+        if(!isNullorEmpty(ncRecord.getNcWhoResp())){
+            headerContent.setNcWhoResp(ncRecord.getNcWhoResp());
+        }
+        if(!isNullorEmpty(ncRecord.getNcInspector())){
+            headerContent.setNcInspector(ncRecord.getNcInspector());
+        }
+        return headerContent;
     }
 
 }
