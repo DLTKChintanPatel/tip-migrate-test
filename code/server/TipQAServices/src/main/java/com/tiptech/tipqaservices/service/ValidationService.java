@@ -2769,6 +2769,20 @@ public class ValidationService {
         }
         return resultPair;
     }
+
+    public ResultAndMessage validateLocationCode(String locateCode, List<String> aBusinessUnits, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        if(commonValidate(locateCode, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GLocationCodes aRecord = gLocationCodeDAO.getLocationCode(locateCode, aBusinessUnits);
+            resultPair.isSuccessful = (!isNull(aRecord) && locateCode.equals(aRecord.getLocateCode()) && "A".equals(aRecord.getRStatus()) && "T".equals(aRecord.getAppliesToGt()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Location Code", locateCode);
+            }
+        }
+        return resultPair;
+    }
     
     public ResultAndMessage validateCategoryCode(String value,  List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();

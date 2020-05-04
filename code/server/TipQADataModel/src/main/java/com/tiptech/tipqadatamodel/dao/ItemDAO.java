@@ -1,4 +1,4 @@
-// LINT_TAG 249BF6BAB21A7B34A51D5DF67FAC527F0C35B89FC02A1BA28CA20B886B15EF9C
+// LINT_TAG A3B8E1572AE3CA6C145E5617508880811A8F276B890E138E41D0F9C1E2B18343
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2532,6 +2532,10 @@ public class ItemDAO extends BaseDAO {
 
         if(!isNullorEmpty(request.getCureType())){
             sql.append(" AND (CURE_TYPE = :cureType)\n");
+        }
+
+        if(!isNullorEmpty(request.getRiPlanningRequired())){
+            sql.append(" AND (RI_PLANNING_REQUIRED = :riPlanningRequired)\n");
         }
 
         if(!isNull(request.getShelfLifeWip())) {

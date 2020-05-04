@@ -132,7 +132,7 @@
 			</subreport>
 		</band>
 		<band height="31">
-			<printWhenExpression><![CDATA[new Boolean($F{descriptionText1} != null)]]></printWhenExpression>
+			<printWhenExpression><![CDATA[new Boolean($F{descriptionText1} != null && $F{descriptionText1}.trim().isEmpty())]]></printWhenExpression>
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#F0F0F0" uuid="d534ef36-c22d-4c9f-89e4-94010f474710">
 					<printWhenExpression><![CDATA[new Boolean($F{descriptionText1} != null)]]></printWhenExpression>
@@ -172,7 +172,7 @@
 			</staticText>
 		</band>
 		<band height="30">
-			<printWhenExpression><![CDATA[new Boolean($F{descriptionText2} != null)]]></printWhenExpression>
+			<printWhenExpression><![CDATA[new Boolean($F{descriptionText2} != null && $F{descriptionText2}.trim().isEmpty())]]></printWhenExpression>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement key="" positionType="Float" x="0" y="15" width="555" height="15" uuid="3118fe32-761a-48d0-87b1-1e15b7793579">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
