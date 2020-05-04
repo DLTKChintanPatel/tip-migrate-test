@@ -1,4 +1,4 @@
-// LINT_TAG C4D3F0BC9BD5DE307831F056CEB2BA255E778501338ACC2F1601C6E6FFDA4365
+// LINT_TAG 7D5D6FF65FE75EF70E1AC2D009CD853C156C49FE773963A1CDB7F62F740A2EAB
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -19,6 +19,7 @@ class RiMaintenanceSerialNumberController extends RiMaintenanceController {
         this.currentSelectedSNRecord = {};
         this.RISerialGridContainer = this.enums.RI_ADD_REMOVE_SERIAL_NUMBER_GRID_CONTAINER;
         childScope = this;
+        this.domain = riMaintenanceDomain;
         this.loadSerialGrid();
     }
 
