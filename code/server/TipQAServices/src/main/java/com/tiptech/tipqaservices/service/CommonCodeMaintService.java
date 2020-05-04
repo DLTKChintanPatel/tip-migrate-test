@@ -1,4 +1,4 @@
-// LINT_TAG 12EFAB6896E1B1375B7AA74DA4E275E972C7C9842A78BCCCFAF6EE8C0F611C53
+// LINT_TAG AE4B0D903F7A7E2904E109A4F200A79D8A1E40CD7C571FDBE309387182FAFC3C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3966,7 +3966,7 @@ public class CommonCodeMaintService {
                     sb.append("AND (GT_CAL_RECORD.CAL_TYPE = 'P') \n");
                     sb.append("AND (GT_CAL_RECORD.PM_COMPLETE = 'F') \n");
                     sb.append("AND (GT_PREVENT_MAINTENANCE.PM_STATUS = 'S') \n");
-                    sb.append("AND (GT_PREVENT_MAINTENANCE.PM_COMPLETE = 'F') \n");
+//                    sb.append("AND (GT_PREVENT_MAINTENANCE.PM_COMPLETE = 'F') \n");
 //                    sb.append("AND (GT_PREVENT_MAINTENANCE.PM_DUE_DATE IS NOT NULL) \n");
                     break;
                 case "C":

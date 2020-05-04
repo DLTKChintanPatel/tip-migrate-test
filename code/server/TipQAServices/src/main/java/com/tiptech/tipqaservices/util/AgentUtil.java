@@ -1,4 +1,4 @@
-// LINT_TAG 95C8DA4AC1363543D41D694E53269B3BB9A952A45E3B76B80CDD7EC35386D7F2
+// LINT_TAG CBBB343E4C8F5D1641DF69C232C728E3663A4F2A705CD1C6B719AD4034EC3F7C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
+import com.tiptech.tipqadatamodel.domain.TAutoSampOptions;
 import com.tiptech.tipqadatamodel.domain.TDpmResultsOptions;
 import com.tiptech.tipqadatamodel.domain.TEscalationOptions;
 import com.tiptech.tipqadatamodel.domain.TPODetailOptions;
@@ -220,6 +221,10 @@ public class AgentUtil {
                         TEscalationOptions tEscalationOptions = agent.getAgentOptions().tEscalationOptions;
                         scheduleType = tEscalationOptions.scheduleType;
                         break;
+                    case "AUTOSAMP":
+                        TAutoSampOptions autoSampOptions = agent.getAgentOptions().autoSampOptions;
+                        scheduleType = autoSampOptions.scheduleType;
+                        break;
                     default:
                         break;
                 }
@@ -269,6 +274,10 @@ public class AgentUtil {
                     case "ESCALATION":
                         TEscalationOptions tEscalationOptions = agent.getAgentOptions().tEscalationOptions;
                         scheduleInterval = tEscalationOptions.scheduleInterval;
+                        break;
+                    case "AUTOSAMP":
+                        TAutoSampOptions autoSampOptions = agent.getAgentOptions().autoSampOptions;
+                        scheduleInterval = autoSampOptions.scheduleInterval;
                         break;
                     default:
                         break;

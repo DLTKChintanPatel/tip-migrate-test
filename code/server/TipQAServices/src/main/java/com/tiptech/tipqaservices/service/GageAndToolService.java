@@ -1,4 +1,4 @@
-// LINT_TAG 6EAC28F24F6381ECC8A03C7A2CA196E04DDBFB60BB55FC07A4C7BEB7946282F7
+// LINT_TAG 8809779B4A8E4895FE3FB2B23C4C5712B490E8DC4F0A6753E87AD4331C640F87
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1141,6 +1141,13 @@ public class GageAndToolService {
         resultPair = validationService.validateStockRoomLocation(gtMaster.getLocation(), gtMaster.getStockRoom(), gtMaster.getGtype(), businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("location", validation.getText());
+        }
+
+        //locationCode
+        validation = ValidationType.fromString(gtType.getIssuedToValidate());
+        resultPair = validationService.validateLocationCode(gtMaster.getLocationCode(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("locationCode", validation.getText());
         }
         
         //CategoryCode
@@ -3086,6 +3093,7 @@ public class GageAndToolService {
         gtMaster.setDateModified(today);
         gtMaster.setLastPmBy(userInfo.getLoginId());
         gtMaster.setWhoModified(userInfo.getLoginId());
+        gtMaster.setToolNumRev(gtMaster.getToolNumRev()+1);
         gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
     }
     
