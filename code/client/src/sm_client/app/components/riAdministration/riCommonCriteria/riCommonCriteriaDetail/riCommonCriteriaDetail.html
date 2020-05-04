@@ -161,7 +161,7 @@
                             <div class="col-sm-6">
                                 <div>
                                     <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.toolNumbersRequired" ></div> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label> -->
-                                    <label ng-mouseenter="vm.openHelpInfo('Tool_Usage_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-model="vm.domain.selectedListRow.toolNumbersRequired" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.handleRequiredToolChanged()"> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Tool_Usage_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input ng-disabled="vm.isScreenReadOnly" type="checkbox" ng-model="vm.domain.selectedListRow.toolNumbersRequired" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.handleRequiredToolChanged()"> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
                                 </div>
                                 <div class="col-sm-12" >
                                     <label class="fixed-length" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}" ng-mouseenter="vm.openHelpInfo('Unit_of_Measure', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
@@ -176,10 +176,10 @@
                                     <div class="row">
                                         <div id="navBar"class="col-sm-12">
                                             <button class="btn" title="New" ng-click="vm.addNewRequiredTool()"
-                                                ng-disabled=" vm.isToolNumberDisable || vm.toolNumberBtnDisable.add"><i class=" glyphicon glyphicon-plus
+                                                ng-disabled=" vm.isScreenReadOnly || vm.isToolNumberDisable || vm.toolNumberBtnDisable.add"><i class=" glyphicon glyphicon-plus
                                                 noMargin"></i></button>
                                             <button class="btn" title="Delete" ng-click="vm.deleteRequiredTool()"
-                                                ng-disabled=" vm.isToolNumberDisable || vm.toolNumberBtnDisable.delete"><i
+                                                ng-disabled=" vm.isScreenReadOnly || vm.isToolNumberDisable || vm.toolNumberBtnDisable.delete"><i
                                                     class="glyphicon glyphicon-minus noMargin"></i></button>
                                             <button class="btn" title="Save" ng-click="vm.saveRequiredToolRecord()"
                                                 ng-disabled=" vm.isToolNumberDisable || vm.toolNumberBtnDisable.save" ><i class=" glyphicon glyphicon-ok
@@ -231,7 +231,7 @@
                         <div class="col-sm-6" >
                             <div>
                                 <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.allowAttributeSpecs" ></div> {{vm.vari[0].SHOW_MEASUREMENT_LIMITS}}</label> -->
-                                <label ng-mouseenter="vm.openHelpInfo('Show_Measurement_Limits', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.domain.selectedListRow.measurementReq != 'T'" ng-model="vm.domain.selectedListRow.allowAttributeSpecs" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].SHOW_MEASUREMENT_LIMITS}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Show_Measurement_Limits', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementReq != 'T'" ng-model="vm.domain.selectedListRow.allowAttributeSpecs" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].SHOW_MEASUREMENT_LIMITS}}</label>
                             </div>                 
                         </div>
                     </div>
@@ -239,39 +239,39 @@
                     <div class="tipitem margin-betn-divs">
                         <div class="row">
                             <div class="col-sm-6">
-                                <label><input type="checkbox" ng-disabled="vm.domain.selectedListRow.measurementReq != 'T'" ng-model="vm.domain.selectedListRow.machineCapable" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.enableDisableMeasurmentReq()"> {{ vm.vari[0].MACHINE_CAPABLE }}</label><br>
+                                <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementReq != 'T'" ng-model="vm.domain.selectedListRow.machineCapable" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.enableDisableMeasurmentReq()"> {{ vm.vari[0].MACHINE_CAPABLE }}</label><br>
                             </div>
                             <div class="col-sm-6">
                                 <label class="wrap-lablel">{{ vm.vari[0].TEST_NAME }}</label>
-                                <input type="text" ng-model="vm.domain.selectedListRow.machineDataTestName" ng-disabled="vm.domain.selectedListRow.machineCapable != 'T'" ng-change="vm.dataChanged()" capitalize="true" class="form-control" maxlength="40"/>
+                                <input type="text" ng-model="vm.domain.selectedListRow.machineDataTestName" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.machineCapable != 'T'" ng-change="vm.dataChanged()" capitalize="true" class="form-control" maxlength="40"/>
                             </div>
                         </div>
                         <label>{{ vm.vari[0].RETRIEVAL_METHOD }}</label>
                         <div class="tipitem margin-betn-divs">
                             <div class="col-sm-4" >
                                 <label class="fixed-length">
-                                    <input type="radio" ng-disabled="vm.domain.selectedListRow.machineCapable != 'T'" ng-model="vm.domain.selectedListRow.machineDataRetrievalMethod" value="S" ng-change="vm.enableDisableMeasurmentReq()"> {{ vm.vari[0].STATIC }}
+                                    <input type="radio" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.machineCapable != 'T'" ng-model="vm.domain.selectedListRow.machineDataRetrievalMethod" value="S" ng-change="vm.enableDisableMeasurmentReq()"> {{ vm.vari[0].STATIC }}
                                 </label>                
                             </div>
                             <div class="col-sm-4" >
                                 <label class="fixed-length">
-                                    <input type="radio" ng-disabled="vm.domain.selectedListRow.machineCapable != 'T'" ng-model="vm.domain.selectedListRow.machineDataRetrievalMethod" value="P" ng-change="vm.enableDisableMeasurmentReq()"> {{ vm.vari[0].POLLING }}
+                                    <input type="radio" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.machineCapable != 'T'" ng-model="vm.domain.selectedListRow.machineDataRetrievalMethod" value="P" ng-change="vm.enableDisableMeasurmentReq()"> {{ vm.vari[0].POLLING }}
                                 </label>                
                             </div>
                             <div class="col-sm-4" >
                                 <label class="fixed-length">
-                                    <input type="radio" ng-disabled="vm.domain.selectedListRow.machineCapable != 'T'" ng-model="vm.domain.selectedListRow.machineDataRetrievalMethod" value="A" ng-change="vm.enableDisableMeasurmentReq()"> {{ vm.vari[0].AUTO_ACCEPT }}
+                                    <input type="radio" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.machineCapable != 'T'" ng-model="vm.domain.selectedListRow.machineDataRetrievalMethod" value="A" ng-change="vm.enableDisableMeasurmentReq()"> {{ vm.vari[0].AUTO_ACCEPT }}
                                 </label>                
                             </div>
                         </div>
                         <div>
                             <label class="wrap-lablel">{{ vm.vari[0].DEVICE_ID }}</label>
-                            <input type="text" ng-model="vm.domain.selectedListRow.machineDataDeviceId" ng-disabled="vm.domain.selectedListRow.machineCapable != 'T'" ng-change="vm.enableDisableMeasurmentReq()" class="form-control" maxlength="40"/>
+                            <input type="text" ng-model="vm.domain.selectedListRow.machineDataDeviceId" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.machineCapable != 'T'" ng-change="vm.enableDisableMeasurmentReq()" class="form-control" maxlength="40"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
-                            <button class="btn btn-md btn-primary" ng-disabled="vm.disableCustomFunction()" ng-click="vm.loadCustomElements()">
+                            <button class="btn btn-md btn-primary" ng-disabled="vm.isScreenReadOnly || vm.disableCustomFunction()" ng-click="vm.loadCustomElements()">
                                 {{vm.vari[0].CUSTOM}}
                             </button>
                         </div>
