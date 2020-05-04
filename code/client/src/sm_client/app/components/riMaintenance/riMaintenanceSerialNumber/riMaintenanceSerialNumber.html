@@ -35,7 +35,7 @@
                                 <label ng-attr-title="{{vm.vari[0].SN_PATTERN_FORMAT}}" ng-mouseenter="vm.openHelpInfo('SN_Pattern_Format', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
                             </div>
                             <div class="col-md-8">
-                                <input type="text" class="form-control input-width" ng-model="vm.serialNumberParams.serialPattern"
+                                <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control input-width" ng-model="vm.serialNumberParams.serialPattern"
                                     capitalize="true" name="none" autocomplete="off">
                             </div>
                         </div>
@@ -44,7 +44,7 @@
                                 <label ng-attr-title="{{vm.vari[0].STARTING_SERIAL_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Starting_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-md-8">
-                                <input type="text" class="form-control input-width" ng-model="vm.serialNumberParams.startSerialNum"
+                                <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control input-width" ng-model="vm.serialNumberParams.startSerialNum"
                                     capitalize="true" name="none" autocomplete="off">
                             </div>
                         </div>
@@ -53,7 +53,7 @@
                                 <label ng-attr-title="{{vm.vari[0].ENDING_SERIAL_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Ending_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-md-8">
-                                <input type="text" class="form-control input-width" ng-model="vm.serialNumberParams.endSerialNum"
+                                <input type="text" ng-disabled="vm.domain.isScreenReadOnly" class="form-control input-width" ng-model="vm.serialNumberParams.endSerialNum"
                                     capitalize="true" name="none" autocomplete="off">
                             </div>
                         </div>
@@ -63,26 +63,26 @@
 
                         <div class="row">
                             <div class="col-sm-3">
-                                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR }}"
+                                <button type="button" ng-disabled="vm.domain.isScreenReadOnly" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR }}"
                                     ng-click="vm.clearSerialFields()">
                                     <div class="fixed-length" style="width: 40px;">{{ vm.vari[0].CLEAR }}</div>
                                 </button>
                             </div>
                             <div class="col-sm-3">
-                                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].ADD }}"
+                                <button type="button" ng-disabled="vm.domain.isScreenReadOnly" class="btn btn-default" ng-attr-title="{{vm.vari[0].ADD }}"
                                     ng-click="vm.generateSerialNums()">
                                     <div class="fixed-length" style="width: 40px;">{{ vm.vari[0].ADD }}</div>
                                 </button>
                             </div>
                             <div class="col-sm-3">
-                                <button type="button" class="btn btn-default" 
+                                <button type="button" ng-disabled="vm.domain.isScreenReadOnly" class="btn btn-default" 
                                     ng-attr-title="{{vm.vari[0].REMOVE }}" ng-click="vm.removeSerialNum()">{{
                                     vm.vari[0].REMOVE }} </button>
                             </div>
                         </div>
                         <div class="row" style="margin-top: 5px;">
                             <div class="col-sm-6">
-                                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].ADD_SERIALS_FROM_FILE}}" ng-click="vm.addSerialsFromFile()">
+                                <button type="button" ng-disabled="vm.domain.isScreenReadOnly" class="btn btn-default" ng-attr-title="{{vm.vari[0].ADD_SERIALS_FROM_FILE}}" ng-click="vm.addSerialsFromFile()">
                                     <div class="fixed-length" style="width: 160px;">{{vm.vari[0].ADD_SERIALS_FROM_FILE}}</div>
                                 </button>
                                 <label class="smallText" ng-attr-title="{{vm.vari[0].TXT_FILES_ONLY}}">{{vm.vari[0].TXT_FILES_ONLY}}</label>

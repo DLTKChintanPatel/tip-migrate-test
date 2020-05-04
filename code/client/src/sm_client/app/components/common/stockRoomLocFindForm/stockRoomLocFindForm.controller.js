@@ -1,4 +1,4 @@
-// LINT_TAG F746BCA6E129CF53F119073E82A057227C56EE2B4A723A2F4443A2A39843949E
+// LINT_TAG BCD4944AA7E6076DABB57A694E15EA07A701357279A1B108BE056C2ADFF6B5D4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -104,12 +104,12 @@ class StockRoomLocFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'location',
-                "caption":   'STOCK_ROOM_LOCATION',
+                "caption":   lang.STOCK_ROOM_LOCATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'locationDesc',
-                "caption":   'DESCRIPTION'
+                "caption":   lang.DESCRIPTION
             },
 
         ];

@@ -1,4 +1,4 @@
-// LINT_TAG 9171E44F108B9C0630D8F6413809EB4509917861DC3576C0515F5858CCAA998B
+// LINT_TAG D66211DB673F931C00A4F336C510921FC582139405AEDD1580F301A9628E3093
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -25,6 +25,11 @@ class RITraceabilityController extends ReceivingInspectionController {
         this.riTraceGridCanEdit = true; // TODO:
         ritc = this;
         this.RiTraceCount = 0;
+        this.domain = receivingInspectionDomain;
+        this.isViewOnly = false;
+        if (this.domain && this.domain.isScreenReadOnly) {
+            this.isViewOnly = true;
+        }
     }
 
     populateGridIfMultipleShipment() {  //Populate the grid with host number so quantity gets delivered to host correctly, If user want to split the qty within a host order number then it can be done in RI Result screen
