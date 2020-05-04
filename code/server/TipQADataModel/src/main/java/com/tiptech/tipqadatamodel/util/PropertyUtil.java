@@ -80,9 +80,9 @@ public final class PropertyUtil {
             String propertyFilesDir = contextPath + File.separator + "WEB-INF" + File.separator;
             File systemPropFileToLoad = new File(propertyFilesDir + "system.properties");
             FileInputStream fileInput = null;
-            JasperReportsContext jasperReportsContext = DefaultJasperReportsContext.getInstance();
-            JRPropertiesUtil jrPropertiesUtil = JRPropertiesUtil.getInstance(jasperReportsContext);
-            jrPropertiesUtil.setProperty("net.sf.jasperreports.awt.ignore.missing.font", "true");
+//            JasperReportsContext jasperReportsContext = DefaultJasperReportsContext.getInstance();
+//            JRPropertiesUtil jrPropertiesUtil = JRPropertiesUtil.getInstance(jasperReportsContext);
+//            jrPropertiesUtil.setProperty("net.sf.jasperreports.awt.ignore.missing.font", "true");
             if (systemPropFileToLoad.isFile() && systemPropFileToLoad.exists() && systemPropFileToLoad.canRead()) {
                 fileInput = new FileInputStream(systemPropFileToLoad);
                 systemProperties = new Properties();
