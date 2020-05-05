@@ -1,6 +1,7 @@
-// LINT_TAG BF8EF445B3E2337DDB9DB2F3948397CC2C8F2AFE2B86D9AB30EF992875E4385C
+// LINT_TAG F660DB332BA5C835B92D12300F4140259B5EBCA147974787D0228A7AB3532E6C
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import ComponentController from '../components.controller';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 import { openFactoryFindForm } from '../common/factoryFindForm/factoryFindForm.controller';
@@ -20,7 +21,7 @@ import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegme
 import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFindForm.controller';
 import Enums from '../common/enums';
 import GridController from '../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../grid/grid.controller';
+import { getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../grid/grid.controller';
 
 class IpInspectController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
@@ -104,8 +105,8 @@ class IpInspectController extends ComponentController {
         this.ipInspectGridData = [];
         this.ncGridData = [];
         this.timeout(() => {
-            this.ipInspectGridConfig = this.getMyGridConfig( this.getIPInspectGridColumns( this.vari[0] ) );
-            this.ncGridConfig = this.getMyGridConfig( this.getNCGridColumns( this.vari[0] ) );
+            this.ipInspectGridConfig = this.getIpGridConfig( this.getIPInspectGridColumns( this.vari[0] ) );
+            this.ncGridConfig = this.getNcGridConfig( this.getNCGridColumns( this.vari[0] ) );
         }, 0);
     }
 
@@ -223,9 +224,8 @@ class IpInspectController extends ComponentController {
         return columns;
     }
 
-    getMyGridConfig ( columns ) {
-        let temp = new GridController().getGridDefaultConfig();  //Load default config from Grid Component
-        let gridConfig = angular.copy(temp);
+    getIpGridConfig ( columns ) {
+        let gridConfig = new GridController().getGridDefaultConfig();  //Load default config from Grid Component
         gridConfig.columns = columns;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -233,9 +233,32 @@ class IpInspectController extends ComponentController {
         gridConfig.editing = {
             "mode": 'row'
         };
-        let superOnContentReady = gridConfig.onContentReady;
+        //let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            superOnContentReady(e, true);
+            //superOnContentReady(e, true);
+            $log.info( 'onContentReady', e );
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+        };
+        return gridConfig;
+    }
+
+    getNcGridConfig ( columns ) {
+        let gridConfig = new GridController().getGridDefaultConfig();  //Load default config from Grid Component
+        gridConfig.columns = columns;
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 300;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        //let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            //superOnContentReady(e, true);
             $log.info( 'onContentReady', e );
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -2662,17 +2685,20 @@ class IpInspectController extends ComponentController {
     }
 
     canEditIP () {
+        let returnVal = true;
         if (this.domain.lockedByOther) {
-            return false;
+            returnVal = false;
+        } else if ( this.domain.IPAccess != 'E' ) {
+            returnVal = false;
+        } else if ( this.domain.locus === 'SFE' ) {
+            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' ;
+        } else if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipPwadmin &&
+                    this.domain.inspectDetails.ipPwadmin.allowViewEditInspections != 'T' &&
+                    this.domain.inspectDetails.ipRec.startedBy != this.userData.loginId &&
+                    this.domain.inspectDetails.ipRec.inspBy != this.userData.loginId) {
+            returnVal = false;
         }
-        if ( this.domain.IPAccess != 'E' ) {
-            return false;
-        }
-        if ( this.domain.locus === 'SFE' ) {
-            return this.domain.sfePwAdmin.shopFloorInspection === 'T' ;
-        } else {
-            return true;
-        }
+        return returnVal;
     }
 
     iptypeChange () {

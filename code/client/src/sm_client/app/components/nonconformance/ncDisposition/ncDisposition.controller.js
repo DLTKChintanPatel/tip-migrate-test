@@ -1,4 +1,4 @@
-// LINT_TAG ED1F9EB9D0F341374A23FC5890937BEA4A8E6DA9ACA06507C549041A129E0811
+// LINT_TAG CF30259BE80C27F3084D0BD2FEE30E39EFE4C10F5AB99968B5D5827843BB943
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1478,7 +1478,8 @@ class ncDispositionController extends NonconformanceController {
                     nclinesDQtyTotal = nclinesDQtyTotal + this.ncData.nclinesD[j].lineQty;
                 }
             }
-            if (nclinesDQtyTotal != this.ncData.nclines[i].lineQty) {
+
+            if (!this.compareDecimalEqual(nclinesDQtyTotal, this.ncData.nclines[i].lineQty)) {
                 this.warningMessage = this.vari[0].QTY_NOT_VALID_FOR_DIS + ' ' + this.ncData.nclines[i].ncLetter;
                 //angular.element( '#warningMessNcDisp' ).modal( 'show' );
                 this.displayErrorMessage(this.warningMessage);
@@ -3022,12 +3023,19 @@ class ncDispositionController extends NonconformanceController {
             var keys = e.component.getSelectedRowKeys();
             if (keys.length > 0) {
                 this.enableDisableSplitButton(keys[0]);
+            } else {
+                this.isSplitDisabled = true;
             }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClickForTrace', e );
             this.setDataToGlobalVar( e );
-            this.enableDisableSplitButton(e.data);
+            var keys = e.component.getSelectedRowKeys();
+            if (keys.length > 0) {
+                this.enableDisableSplitButton(keys[0]);
+            } else {
+                this.isSplitDisabled = true;
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -4614,6 +4622,11 @@ class ncDispositionController extends NonconformanceController {
     cancleDisable() {
         let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsDisposition349.accessType == 'V';
         return isDisable;
+    }
+
+    //https://dev.to/alldanielscott/how-to-compare-numbers-correctly-in-javascript-1l4i
+    compareDecimalEqual(a, b, delta = Number.EPSILON) {
+        return Math.abs(a - b) < delta;
     }
 }
 
