@@ -12,12 +12,14 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
 
 import attachmentBarModule from '../../../attachmentBar/attachmentBar';
+import messageDialogBox from "../../../messageDialogBox/messageDialogBox";
 
 let sfeTestInspectCreateModule = angular.module('sfetestinspectcreate', [
 	'attachmentBar', 
     'ui.router',
     'infodrilldownform',
-    'sfeclock'
+    'sfeclock',
+    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

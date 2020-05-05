@@ -11,7 +11,7 @@ import SfeTestInspectController from '../sfetestinspect.controller';
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
 class SfeTestInspectCreateController extends SfeTestInspectController {
-    constructor(sfeTestInspectCreateService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, restService) {
+    constructor(sfeTestInspectCreateService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, restService, messageDialogBoxService) {
         super('sfeTestinspectcreate', dataService, shopfloorexecutiondomain, sfeTestInspectCreateService, $state, $stateParams, $q, $scope, $timeout);
         // this.$compile = $compile;
         this.$scope = $scope;
@@ -36,6 +36,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.initMiscObjects();
         this.disableStartingSN = false;
         this.disOkButton = false;
+        this.messageDialogBoxService = messageDialogBoxService;
 
         this.activate();
         // this.loadCustomElements();
@@ -1159,6 +1160,12 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
     saveTestInspect(params) {
         this.service.saveTestInspect(params).then(response => {
+            let woCloseVerificationMsgPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
+            if(response && response.data && !this.isNullOrEmpty(response.data.woCloseVerificationMsg)) {
+                woCloseVerificationMsgPromise = this.messageDialogBoxService.show(response.data.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+            woCloseVerificationMsgPromise.then(modalEndAction => {
+
             this.dataObject.ncsn = null; //Clear out any saved nonconformance.
             if (this.needsFailChain) { //TI record needs to generate a Fail Chain (FC)
                 if (this.isMultiple && !this.dataObject.isMultipleDefectFC) { //Multiple Defects and the parent can have multiple child FCs. Here we setup the first FC and the list of defects to generate the rest.
@@ -1236,6 +1243,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 // this.$scope.$emit('UPDATE_STEP_NC_STATUS');
                 this.updateOperationStepRow();
             }
+
+            });
             // this.$scope.$emit('UPDATE_OP_STATUS');
         });
     }

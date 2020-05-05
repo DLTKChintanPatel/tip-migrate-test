@@ -1397,6 +1397,11 @@ class IpInspectResultController extends IpInspectController {
                 };
                 this.domain.setFlagChange( false );
                 this.unlockIP( false );
+                let woCloseVerificationMsgPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
+                if(data && !this.isNullOrEmpty(data.woCloseVerificationMsg)) {
+                    woCloseVerificationMsgPromise = this.messageDialogBoxService.show(data.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                woCloseVerificationMsgPromise.then(modalCloseAction => {
                 if (this.domain.locus == "SFE") {
                     runClockOff(this.userData.loginId, this.domain.externalDomain, this).then(result => {
                         if ( result.clockedOff ) {
@@ -1405,6 +1410,7 @@ class IpInspectResultController extends IpInspectController {
                     });
                     this.$scope.$emit('UPDATE_STEP_NC_STATUS');
                 }
+                });
 
                 this.getData();
             }

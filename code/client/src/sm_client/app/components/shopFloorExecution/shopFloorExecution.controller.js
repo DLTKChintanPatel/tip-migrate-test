@@ -3777,6 +3777,12 @@ class ShopFloorExecutionController extends ComponentController {
                 }
                 this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
                 this.moveNextOperation();
+                
+                let woCloseVerificationMsgPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
+                if(data.data && !this.isNullOrEmpty(data.data.woCloseVerificationMsg)) {
+                    woCloseVerificationMsgPromise = this.domain.messageDialogBoxService.show(data.data.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                woCloseVerificationMsgPromise.then(modalCloseAction => {
                 if (this.clockOnActive && data.data.isStepComplete == true) {
                     if (this.userData.businessUnitObj.allowMultiTime != "T") {
                         this.clockOff();
@@ -3784,6 +3790,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.performMultiClock();
                     }
                 }
+                });
             }
         });
     }
