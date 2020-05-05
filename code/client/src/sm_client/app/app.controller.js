@@ -177,6 +177,9 @@ class AppController extends ComponentController {
 
         $(document).keydown(function (e) {
             let isEscape = false;
+            if (e.isComposing || e.keyCode === 229) {
+                return;
+            }
             if ("Key" in e) {
                 isEscape = (e.key === "Escape" || e.key === "Esc");
             } else {
@@ -202,6 +205,15 @@ class AppController extends ComponentController {
                             return false;
                         }
                         break;
+                    case 81:    //Q key
+                        if (e.altKey) {
+                            if ( $(e.target.helpName)) {
+                                let helpName = $(e.target.helpName);
+                                openHelpInfo(element.helpName, self);
+                            }
+                            event.stopPropagation();
+                            event.preventDefault();
+                        }
                 }
             }
         });

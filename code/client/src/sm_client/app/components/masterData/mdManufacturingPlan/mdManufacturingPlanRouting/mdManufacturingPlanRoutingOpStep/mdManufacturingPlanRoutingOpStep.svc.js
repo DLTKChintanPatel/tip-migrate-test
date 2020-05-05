@@ -23,9 +23,10 @@ class MdManufacturingPlanRoutingOpStepService {
             "caption":   lang.SUB_STEP_ORDER
         },
         {
-            "alignment": 'center',
-            "dataField": 'operationCode',
-            "caption":   lang.OPERATION_CODE
+            "alignment":    'center',
+            "dataField":    'operationCode',
+            "caption":      lang.OPERATION_CODE,
+            "allowEditing": false
         },
         {
             "alignment": 'center',

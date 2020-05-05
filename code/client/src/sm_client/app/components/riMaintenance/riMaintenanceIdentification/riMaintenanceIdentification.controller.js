@@ -1,4 +1,4 @@
-// LINT_TAG A65713214DBD9A73EEA611C464F4F3911EDDF5A9607AFD58BB423A68FB0CC90B
+// LINT_TAG 6D41C1453CB882D50EC2879703A8CDACAEB206343FF6807079CC60C1B9768C10
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -1288,7 +1288,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
+                "maxlength":               3,
                 "bindValue":               "countryOfMelt",
                 "ngChangeEventName":       "valueChanged",
                 "isLockIconVisible":       false,

@@ -1,4 +1,4 @@
-// LINT_TAG D61A887CC13EB610C9BC260DC7512EA4EC8C7A84C58C6294C68B239C4703FAC3
+// LINT_TAG 4AE28429A24DC274CC9277F070EA8996BF68A4970B87302AAB6883FD72BEA749
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -49,6 +49,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             }
         } );
 
+        if (this.displaySpecInstHeader == null) {
+            this.displaySpecInstHeader = true;
+        }
+
         if (this.isInMfgPlanSpecificInstruction()) {
             if (!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
                 this.domain.clearDomain();
@@ -57,11 +61,13 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             }
         } else if (!this.$state.previousState.name.includes("app.codemaintenance.specificinstruction")) {
             this.domain.clearDomain();
+            this.displaySpecInstHeader = false;
         }
 
         if (this.stateParams.invokeCreateNew) {
             self.createNewSpecificInstruction(false, this.stateParams.initialValues ? this.stateParams.initialValues : {});
         }
+
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             self.saveData();
         } );
@@ -194,6 +200,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     createNewSpecificInstruction ( isForCopyHeader, initialValues ) {
+        if (this.isInMfgPlanSpecificInstruction()) {
+            this.displaySpecInstHeader = true;
+        }
         this.originalSpecificInstruction = this.domain.currentSelectedSpecificInstructionRecord;
         this.domain.currentSelectedSpecificInstructionRecord = {};
         this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
@@ -298,6 +307,13 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         //this.domain.isDataModified = false;
         this.domain.isCreatingNewSpecificInstruction = false;
         this.domain.isSpecficInstructionAddToPlan = false;
+        if (this.isInMfgPlanSpecificInstruction()) {
+            this.displaySpecInstHeader = false;
+        }
+    }
+
+    toggleSpecInstHeader() {
+        this.displaySpecInstHeader = !this.displaySpecInstHeader;
     }
 
     deleteSpecificInstruction () {
