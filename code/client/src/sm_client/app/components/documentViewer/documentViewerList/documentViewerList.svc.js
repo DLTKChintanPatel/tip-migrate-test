@@ -51,7 +51,8 @@ class documentViewerListService {
                     } else if (options.data.dmStatus == 'OBS') {
                         container.addClass( 'tip-red-background' );
                     }
-                    container[0].innerText = options.data.docRev ? options.data.docRev : "";
+                    //container[0].innerText = options.data.docRev ? options.data.docRev : "";
+                    container[0].innerText = options.data.documentRevision ? options.data.documentRevision : "";
                 },
             },
             {
@@ -61,7 +62,7 @@ class documentViewerListService {
             },
             {
                 "alignment": "center",
-                "dataField": 'revision',
+                "dataField": 'docRev',
                 "caption":   lang.DM_REVISION
             },
             {
