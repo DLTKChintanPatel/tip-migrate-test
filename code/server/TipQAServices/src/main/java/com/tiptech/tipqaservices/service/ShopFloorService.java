@@ -1,4 +1,4 @@
-// LINT_TAG 68B1BD8EBF6CF8E2B28A54DE6197D282064FC521D76DFD9B94A0ACD2455AD26A
+// LINT_TAG BD7FAF65113C727E2077F30876F0ADEAE819CD0E6D268994FD4BC211F63BE46B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2415,12 +2415,7 @@ public class ShopFloorService {
 
     public WoOperationStepCompletionQtyUpdateResponseDTO updateWoOperationStepBasedOnCompletionQty(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException, Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
-        boolean isValid = checkValidationForStepOrder(request);
-
-        if(!isValid) {
-            response.setMessage("NOT SAVED");
-        }
-        else if(request.isSerializedWorkOrder()){
+        if(request.isSerializedWorkOrder()){
             response= serializedWoCompletionUpdate(request);
         }
         else {//non-serialized WO
@@ -2429,30 +2424,33 @@ public class ShopFloorService {
         return response;
     }
 
-    private boolean checkValidationForStepOrder(WoOperationStepCompletionQtyUpdateRequestDTO request) {
-        Boolean isLastStepToComplete = isLastStep(request);
-        boolean isValid = true;
-        if(isLastStepToComplete) {
-            WorkOrderCompleteRequest req = new WorkOrderCompleteRequest();
-            req.setBusinessUnit(request.getCurrentWoOperationStep().getBusinessUnit());
-            req.setOrderNum(request.getWorkOrderOperationStep().getWorkOrder());
-            WorkOrderCompleteResponse resp = new WorkOrderCompleteResponse();
-            try {
-                resp = workOrderService.calculateWorkOrderComplete(req, true);
-            } catch (Exception e) {
-                logger.error("Exception occurred during WO Complete verification", e);
-                resp.setCanClose("N");
-            }
-            if("N".equals(resp.getCanClose())){
-                isValid = false;
+    public WorkOrderCompleteResponse checkValidationForLastOperationStep(String workOrder, long routeRev, String operationStatus, String businessUnit) {
+        WorkOrderCompleteResponse response = new WorkOrderCompleteResponse();
+        response.setCanClose("N");
+        response.setChangeOperationStatusToS(false);
+        if("C".equals(operationStatus)) {
+            Boolean isLastStepToComplete = isLastStep(workOrder, routeRev);
+            if(isLastStepToComplete) {
+                WorkOrderCompleteRequest req = new WorkOrderCompleteRequest();
+                req.setBusinessUnit(businessUnit);
+                req.setOrderNum(workOrder);
+                try {
+                    response = workOrderService.calculateWorkOrderComplete(req, true);
+                } catch (Exception e) {
+                    logger.error("Exception occurred during WO Complete verification", e);
+                    response.setCanClose("N");
+                }
+                if("N".equals(response.getCanClose())) {
+                    response.setChangeOperationStatusToS(true);
+                }
             }
         }
-        return isValid;
+        return response;
     }
 
-    private boolean isLastStep(WoOperationStepCompletionQtyUpdateRequestDTO request) {
+    private boolean isLastStep(String workOrder, long routeRev) {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        WorkOrderOperationsListResponseDTO operationList = workOrderDAO.getWorkOrderOperationsList(request.getWorkOrderOperationStep().getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getWorkOrderOperationStep().getRouteRev(), false);
+        WorkOrderOperationsListResponseDTO operationList = workOrderDAO.getWorkOrderOperationsList(workOrder, userInfo.getBusinessUnit(), businessUnitList, routeRev, false);
         int totalIncompleteSteps = 0;
         for(WorkOrderOperationsResponseDTO operation : operationList.getWorkOrderOperationsList()){
             if(!operation.getOperationStatus().equals("C")){
@@ -2621,7 +2619,14 @@ public class ShopFloorService {
 
     private WoOperationStepCompletionQtyUpdateResponseDTO performCompletionUpdates(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException, Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
-
+        WorkOrderCompleteResponse wocvResponse = checkValidationForLastOperationStep(request.getWorkOrderOperationStep().getWorkOrder(),
+                request.getWorkOrderOperationStep().getRouteRev(),
+                request.getWorkOrderOperationStep().getOperationStatus(),
+                request.getWorkOrderOperationStep().getBusinessUnit());
+        if(wocvResponse.isChangeOperationStatusToS()) {
+            request.getWorkOrderOperationStep().setOperationStatus("S");
+            response.setWoCloseVerificationMsg(String.join("\n", wocvResponse.getResults()));
+        }
         boolean success = workOrderDAO.updateMfgQtyForWOCompletion(request.getWorkOrderOperationStep());
         checkUpdateParentOperation(request);
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());

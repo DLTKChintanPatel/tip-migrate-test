@@ -1264,7 +1264,7 @@ public class AttachmentsDAO extends BaseDAO {
                     ur.setStoreDoc(oldAt.getStoreDoc());
                     ur.setStoreFile(oldAt.getStoreFile());
                     ur.setAttachment(oldAt.getAttachment());
-                    ur.setDmsn(oldAt.getDmsn());
+                    ur.setDmsn(oldAt.getDmsn() != null ? oldAt.getDmsn() : 0L);
                     ur.setDmsnBusinessUnit(oldAt.getDmsnBusinessUnit());
 
                     Long dmsn = oldAt.getDmsn();

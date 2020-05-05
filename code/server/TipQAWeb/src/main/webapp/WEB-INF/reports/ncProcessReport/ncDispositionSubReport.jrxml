@@ -51,66 +51,59 @@
 	<field name="dataSegmentList" class="java.util.ArrayList"/>
 	<field name="dispositionDesc" class="java.lang.String"/>
 	<field name="causeCodeDesc" class="java.lang.String"/>
-	<title>
-		<band splitType="Stretch"/>
-	</title>
-	<pageHeader>
-		<band height="23">
-			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="45" y="0" width="507" height="20" backcolor="#A1A1A1" uuid="dd719878-7425-4329-a8e9-d76c09f2c6e6"/>
-				<textElement verticalAlignment="Middle">
-					<font size="12" isBold="true" pdfFontName="Helvetica-Bold"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{letter}]]></textFieldExpression>
-			</textField>
-			<staticText>
-				<reportElement mode="Opaque" x="0" y="0" width="45" height="20" backcolor="#A1A1A1" uuid="ce77e51e-b537-47ac-8a66-fa38740902c6"/>
-				<textElement verticalAlignment="Middle"/>
-				<text><![CDATA[Letter]]></text>
-			</staticText>
-		</band>
-	</pageHeader>
 	<detail>
-		<band height="50" splitType="Stretch">
+		<band height="62" splitType="Stretch">
 			<staticText>
-				<reportElement x="57" y="0" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
+				<reportElement x="57" y="21" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
 				<text><![CDATA[Date Revised]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="80" y="24" width="56" height="14" uuid="5d9bc3e1-5add-492b-80b2-bfa92d640482"/>
+				<reportElement x="80" y="45" width="56" height="14" uuid="5d9bc3e1-5add-492b-80b2-bfa92d640482"/>
 				<text><![CDATA[Quantity]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="344" y="0" width="56" height="14" uuid="20e734a4-45fe-4faa-8392-bfa7ad52ef20"/>
+				<reportElement x="344" y="21" width="56" height="14" uuid="20e734a4-45fe-4faa-8392-bfa7ad52ef20"/>
 				<text><![CDATA[Revision]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="325" y="24" width="75" height="14" uuid="a90f22c5-b118-4bcc-9d50-3f27477bea23"/>
+				<reportElement x="325" y="45" width="75" height="14" uuid="a90f22c5-b118-4bcc-9d50-3f27477bea23"/>
 				<text><![CDATA[Cost of Quality]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="149" y="0" width="176" height="14" uuid="397d5b9d-77a2-47c4-9734-0a434b676d49">
+				<reportElement x="149" y="21" width="176" height="14" uuid="397d5b9d-77a2-47c4-9734-0a434b676d49">
 					<printWhenExpression><![CDATA[new Boolean($F{dateRev}!= null)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{dateRev}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="149" y="24" width="153" height="14" uuid="6753edcf-c39e-4680-8e5b-b7767611920d">
+				<reportElement x="149" y="45" width="153" height="14" uuid="6753edcf-c39e-4680-8e5b-b7767611920d">
 					<printWhenExpression><![CDATA[new Boolean($F{quantity}!= null)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{quantity}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="410" y="0" width="145" height="14" uuid="7fdd677a-7675-4e1d-87db-768bde66592d">
+				<reportElement x="410" y="21" width="145" height="14" uuid="7fdd677a-7675-4e1d-87db-768bde66592d">
 					<printWhenExpression><![CDATA[new Boolean($F{revision}!= null)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{revision}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="410" y="24" width="145" height="14" uuid="00551305-4a21-4289-a759-04ebdab34bd3">
+				<reportElement x="410" y="45" width="145" height="14" uuid="00551305-4a21-4289-a759-04ebdab34bd3">
 					<printWhenExpression><![CDATA[new Boolean($F{costOfQuality}!= null)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{costOfQuality}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="0" width="41" height="20" backcolor="#A1A1A1" uuid="ce77e51e-b537-47ac-8a66-fa38740902c6"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Letter]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="41" y="0" width="514" height="20" backcolor="#A1A1A1" uuid="dd719878-7425-4329-a8e9-d76c09f2c6e6"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{letter}]]></textFieldExpression>
 			</textField>
 		</band>
 		<band height="28" splitType="Stretch">
