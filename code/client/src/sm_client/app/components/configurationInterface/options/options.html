@@ -378,12 +378,24 @@
                                         <input type="radio" ng-change="vm.valueChanged()"
                                             ng-attr-title="{{vm.vari[0].SEND_DELIVER_TRANSACTIONS_TO_SUBINVENTORY_LOCATIONS}}"
                                             ng-model="vm.outboundAgentOptionsData.TransactionOption" data-ng-value="2"
-                                            ng-disabled="vm.screenIsViewOnly">
+                                            ng-disabled="vm.screenIsViewOnly"
+                                            ng-click = "vm.showReceiverOutDeliverWarning()">
                                         {{vm.vari[0].SEND_DELIVER_TRANSACTIONS_TO_SUBINVENTORY_LOCATIONS}}
                                     </label>
                                 </div>
                             </div>
                         </fieldset>
+                        <div class="row margin-btn-rows">  
+                            <div class="col-md-5" style="text-align:right">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SEND_ONLY_COMPLETED_RECEIVER}}">
+                                    {{vm.vari[0].SEND_ONLY_COMPLETED_RECEIVER}}
+                                    <input type="checkbox" 
+                                        ng-change="vm.valueChanged()" 
+                                        ng-disabled="vm.screenIsViewOnly || vm.outboundAgentOptionsData.TransactionOption == 2"
+                                        ng-model="vm.outboundAgentOptionsData.SendOnlyCompletedReceiver">
+                                </label>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -656,3 +668,18 @@
 </div>
 
 <tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm" ></tipnotificationtemplatefindform>
+
+<!-- Yes/No Warning Model -->
+<div class="modal" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" >
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" data-dismiss="modal" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" data-dismiss="modal" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

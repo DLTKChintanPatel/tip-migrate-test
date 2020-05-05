@@ -1,19 +1,19 @@
-// LINT_TAG 4329AB317F25580016EA179AED8234E18285C51912A35169E21932EE838A20B
+// LINT_TAG 8927B7F4831D251EC125978186F5D5A08DC889F0DEC91C5F2E49E26C339402DB
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance } from '../../../grid/grid.controller';
 
-class LetterListController extends SupplierCommAdminController{
-    constructor(letterListService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
+class LetterListController extends SupplierCommAdminController {
+    constructor(letterListService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout) {
         super(letterListService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout);
-        this.domain = suppliermanagementdomain;        
-        this.dataService = dataService;  
-        this.letterListService = letterListService;   
-        this.vari = this.dataService.returnLanguage();    
-        
-        $log.info('letterListService', letterListService); 
+        this.domain = suppliermanagementdomain;
+        this.dataService = dataService;
+        this.letterListService = letterListService;
+        this.vari = this.dataService.returnLanguage();
+
+        $log.info('letterListService', letterListService);
 
         this.gridContainer = 'gridContainer';
         let self = this;
@@ -27,18 +27,17 @@ class LetterListController extends SupplierCommAdminController{
         }
         this.gridcanedit = false;
 
-        this.letterListService.addLetter = false; 
+        this.letterListService.addLetter = false;
         this.letterListService.isLetterUpdated = false;
 
         this.loadData();
-        
-        $scope.$on('UPDATE_LANG',function(event,arg){
+
+        $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
-        });          
-                          
+        });
     }
 
-    listGridConfig(){
+    listGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.letterListService.getLetterListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
@@ -46,26 +45,25 @@ class LetterListController extends SupplierCommAdminController{
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.gridContainer);
-            if(this.letterSetupListData){
-                if(this.letterSetupListData.length > 0){
+            if (this.letterListService.letterSetupData) {
+                if (this.letterListService.letterSetupData.length > 0) {
                     e.component.selectRowsByIndexes(0);
                     this.letterListService.commAdminData = e.component.getSelectedRowsData(0)[0];
                     this.getLetterSetupDetails(this.letterListService.commAdminData);
                     this.letterListService.isLetterReadOnly = !(this.letterListService.commAdminData.businessUnit == this.userData.businessUnit);
-                    this.letterListService.origIsLetterReadOnly = this.letterListService.isLetterReadOnly; 
+                    this.letterListService.origIsLetterReadOnly = this.letterListService.isLetterReadOnly;
                 } else {
-                    this.letterListService.isLetterReadOnly = true;
-                    this.letterListService.origIsLetterReadOnly = true;
+                    this.letterListService.isLetterReadOnly = false;
+                    this.letterListService.origIsLetterReadOnly = false;
                 }
             } else {
-                this.letterListService.isLetterReadOnly = true;
-                this.letterListService.origIsLetterReadOnly = true;
-            } 
-
-        }
-        gridConfig['onRowClick'] = (e) => {    
+                this.letterListService.isLetterReadOnly = false;
+                this.letterListService.origIsLetterReadOnly = false;
+            }
+        };
+        gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             var dataGrid = getGridInstance(this.gridContainer);
             this.letterListService.commAdminData = e.data;
@@ -73,53 +71,52 @@ class LetterListController extends SupplierCommAdminController{
             this.letterListService.isLetterReadOnly = !(this.letterListService.commAdminData.businessUnit == this.userData.businessUnit);
             this.letterListService.origIsLetterReadOnly = this.letterListService.isLetterReadOnly;
             this.navigateToHeader();
-        }
-        return gridConfig;   
+        };
+        return gridConfig;
     }
 
-    loadData(){
+    loadData() {
         var params = {
-            "businessUnit" : this.userData.businessUnit,
-            "allowQueryLbu" : this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-        }
+            "businessUnit":  this.userData.businessUnit,
+            "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+        };
         this.letterListService.letterSetupData = this.letterListService.getLetterSetupListData(params)
-        .then(data => {
-            $log.info('Received: ', data);
-            if (data.message) {
-                this.$state.go('error', { data: data.message });                    
-            }
-            this.letterListService.letterSetupData = data.letterSetupList;
-            this.letterSetupListData = this.letterListService.letterSetupData;
-        });
-    }
-
-    getLetterSetupDetails(rowData){
-        if (!this.letterListService.addLetter){
-            var params = {
-                "configName" : rowData.configName,
-                "businessUnit" : rowData.businessUnit,
-                "srVendorLetterPk" : rowData.srVendorLetterPk,
-                "addressMtsn" : rowData.addressMtsn,
-                "introMtsn" : rowData.introMtsn,
-                "trendsMtsn" : rowData.trendsMtsn,
-                "goalsMtsn" : rowData.goalsMtsn,
-                "closeMtsn" : rowData.closeMtsn
-            }
-            this.letterListService.getLetterSetupDetails(params)
             .then(data => {
                 $log.info('Received: ', data);
-                if (data.message){
-                    this.$state.go('error', { data: data.message });
+                if (data.message) {
+                    this.$state.go('error', { "data": data.message });
                 }
-                this.letterListService.letterSetupQmData = data.letterSetupQm;
-                this.letterListService.commAdminMemoData = data.memoText;
-                this.letterListService.origCommAdminData = JSON.stringify(this.letterListService.commAdminData);
-                this.letterListService.origCommAdminMemoData = JSON.stringify(this.letterListService.commAdminMemoData);
-                this.letterListService.origLetterSetupQmData = JSON.stringify(this.letterListService.letterSetupQmData); 
+                this.letterListService.letterSetupData = data.letterSetupList;
+                this.letterSetupListData = this.letterListService.letterSetupData;
             });
+    }
+
+    getLetterSetupDetails(rowData) {
+        if (!this.letterListService.addLetter) {
+            var params = {
+                "configName":       rowData.configName,
+                "businessUnit":     rowData.businessUnit,
+                "srVendorLetterPk": rowData.srVendorLetterPk,
+                "addressMtsn":      rowData.addressMtsn,
+                "introMtsn":        rowData.introMtsn,
+                "trendsMtsn":       rowData.trendsMtsn,
+                "goalsMtsn":        rowData.goalsMtsn,
+                "closeMtsn":        rowData.closeMtsn
+            };
+            this.letterListService.getLetterSetupDetails(params)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message) {
+                        this.$state.go('error', { "data": data.message });
+                    }
+                    this.letterListService.letterSetupQmData = data.letterSetupQm;
+                    this.letterListService.commAdminMemoData = data.memoText;
+                    this.letterListService.origCommAdminData = JSON.stringify(this.letterListService.commAdminData);
+                    this.letterListService.origCommAdminMemoData = JSON.stringify(this.letterListService.commAdminMemoData);
+                    this.letterListService.origLetterSetupQmData = JSON.stringify(this.letterListService.letterSetupQmData);
+                });
         }
     }
-    
 }
 
 export default LetterListController;
