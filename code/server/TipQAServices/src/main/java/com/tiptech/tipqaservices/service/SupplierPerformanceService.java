@@ -1,4 +1,4 @@
-// LINT_TAG A438A68B16542B0FA534E674D7FBF04273D836666459C10F6C59620710334684
+// LINT_TAG 678B2EBA3F729E3A5B3EF9046C6AE9B2B6CAA8148F3D74690EF7E76C6B083E22
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -326,7 +326,7 @@ public class SupplierPerformanceService {
                             childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
                     logger.debug("executePoDeliveryRating");
                     poDeliveries = supplierPerformancePoService.executePoDeliveryRating(
-                            spSupplierSearch, request, srSetup, spSupplierRatingResult, 
+                            spSupplierSearch, request, srSetup, spSupplierRatingResult,
                             childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
                     logger.debug("executeCaRating");
                     caTransactions = supplierPerformanceCaService.executeCaRating(
@@ -388,7 +388,7 @@ public class SupplierPerformanceService {
                                             riQualities, supplierSite.getSiteCode(), spSiteRatingResult);
                                 logger.debug("executePoSiteDeliveryRating");
                                 supplierPerformancePoService.executePoSiteDeliveryRating(
-                                            spSupplierSearch, request, srSetup, 
+                                            spSupplierSearch, request, srSetup,
                                             poDeliveries, supplierSite.getSiteCode(), spSiteRatingResult);
                                 logger.debug("executeCaSiteRating");
                                 supplierPerformanceCaService.executeCaSiteRating(srSetup, caTransactions, 

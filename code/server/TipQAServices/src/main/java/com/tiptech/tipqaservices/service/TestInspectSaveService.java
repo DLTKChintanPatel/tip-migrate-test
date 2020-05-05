@@ -1,4 +1,4 @@
-// LINT_TAG 9A6BC57C4B089D6FD719F4EC2A819F7CDC71D4652584FE0451DE016CCA73762F
+// LINT_TAG E5FE81D99F5FF355AC6DC74B297F6D190CB254AA44B74A5137A3BB3A830A3AC4
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -200,9 +200,9 @@ public class TestInspectSaveService {
                                                         requestDTO.getWorkOrder(), 
                                                         requestDTO.getOperationCode(), 
                                                         requestDTO.getStepOrder(), 
-                                                        requestDTO.getStepOrderSub())); 
- 
-        inspectionUtilService.updateWOAndWOOperationStepRecords(
+                                                        requestDTO.getStepOrderSub()));
+
+        String wocvMsg = inspectionUtilService.updateWOAndWOOperationStepRecords(
                 requestDTO.getWorkOrder(), 
                 requestDTO.getBusinessUnit(), 
                 ((requestDTO.getMasterBusinessUnit() != null) ? requestDTO.getMasterBusinessUnit(): ""), 
@@ -214,6 +214,7 @@ public class TestInspectSaveService {
                 BigDecimal.ZERO,    //No need to update scrap qty from T/I. Linked NC is responsible to update the scrap serial
                 requestDTO.getLoginId(),
                 currentDBDate);
+        responseDTO.setWoCloseVerificationMsg(wocvMsg);
         return responseDTO;
     }
 
