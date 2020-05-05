@@ -1,4 +1,4 @@
-// LINT_TAG 111B81A4C2582BF7F186D28C5404D2833201E5C6E9D332EBDE0645ADC9A73037
+// LINT_TAG F5427BFFB69FC740CE794A725EECC8A355366F298E1A62E43EB72596E5061ED8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3777,19 +3777,19 @@ class ShopFloorExecutionController extends ComponentController {
                 }
                 this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
                 this.moveNextOperation();
-                
+
                 let woCloseVerificationMsgPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
-                if(data.data && !this.isNullOrEmpty(data.data.woCloseVerificationMsg)) {
+                if (data.data && !this.isNullOrEmpty(data.data.woCloseVerificationMsg)) {
                     woCloseVerificationMsgPromise = this.domain.messageDialogBoxService.show(data.data.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 woCloseVerificationMsgPromise.then(modalCloseAction => {
-                if (this.clockOnActive && data.data.isStepComplete == true) {
-                    if (this.userData.businessUnitObj.allowMultiTime != "T") {
-                        this.clockOff();
-                    } else {
-                        this.performMultiClock();
+                    if (this.clockOnActive && data.data.isStepComplete == true) {
+                        if (this.userData.businessUnitObj.allowMultiTime != "T") {
+                            this.clockOff();
+                        } else {
+                            this.performMultiClock();
+                        }
                     }
-                }
                 });
             }
         });

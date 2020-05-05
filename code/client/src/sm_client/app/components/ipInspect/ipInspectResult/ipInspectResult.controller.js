@@ -1,4 +1,4 @@
-// LINT_TAG 90C9BBC94F5B9CC5EED5224A999353B84350CF7CD2BEB939DA0BC3FFFAA01ED
+// LINT_TAG 3A0C12CD4E60CFC42CA8B43F16A54A698B7FEA114005BFE228F35AEE767696F1
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1398,18 +1398,18 @@ class IpInspectResultController extends IpInspectController {
                 this.domain.setFlagChange( false );
                 this.unlockIP( false );
                 let woCloseVerificationMsgPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
-                if(data && !this.isNullOrEmpty(data.woCloseVerificationMsg)) {
+                if (data && !this.isNullOrEmpty(data.woCloseVerificationMsg)) {
                     woCloseVerificationMsgPromise = this.messageDialogBoxService.show(data.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 woCloseVerificationMsgPromise.then(modalCloseAction => {
-                if (this.domain.locus == "SFE") {
-                    runClockOff(this.userData.loginId, this.domain.externalDomain, this).then(result => {
-                        if ( result.clockedOff ) {
-                            this.getFinalClockState();
-                        }
-                    });
-                    this.$scope.$emit('UPDATE_STEP_NC_STATUS');
-                }
+                    if (this.domain.locus == "SFE") {
+                        runClockOff(this.userData.loginId, this.domain.externalDomain, this).then(result => {
+                            if ( result.clockedOff ) {
+                                this.getFinalClockState();
+                            }
+                        });
+                        this.$scope.$emit('UPDATE_STEP_NC_STATUS');
+                    }
                 });
 
                 this.getData();
