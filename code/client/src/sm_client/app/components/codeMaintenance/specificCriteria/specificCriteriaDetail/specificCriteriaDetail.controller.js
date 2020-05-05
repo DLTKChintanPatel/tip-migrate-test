@@ -1,4 +1,4 @@
-// LINT_TAG A418FA90CBE01097A561EA74974A92C90D02F6267CB8CA3465CA43ED44515AD1
+// LINT_TAG A113BA8FE68CD8B5F25B5A51E64A6342F563077C09136F71A748DB6705B54E54
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -464,11 +464,11 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.defectLocationList = data.defectLocationList;
                 this.methodList = data.methodList;
                 this.levelList = data.inspectionLevelList;
-                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
-                this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
-                this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation" );
-                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", false );
-                // this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel" );
+                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
+                this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel", "skillDesc" );
+                this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation", "defectLocDesc" );
+                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", "planName", false );
+                // this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel",  "inspLevelName");
                 if (this.critRecord && this.critRecord.planCode) {
                     this.dependentListPopulateDefault();
                 }
@@ -479,7 +479,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     classCodeChanged () {
-        this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
+        // this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
         if ( this.critRecord.planCode == "1916" ) {
             this.dependentListPopulateDefault();
         }
@@ -487,7 +487,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     skillLevelChanged () {
-        this.populateDescriptionField( "skillLevelDesc", "skillDesc", "skillLevel", this.skillLevelList );
+        // this.populateDescriptionField( "skillLevelDesc", "skillDesc", "skillLevel", this.skillLevelList );
         this.dataChanged();
     }
 
@@ -500,7 +500,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 return;
             }
         }
-        this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
+        // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
         this.getAqlSampleListByPlanCode();
         this.enableDisableBasedOnPlanCode();
         this.dependentListPopulateDefault();
@@ -519,12 +519,12 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         let sampMethod = this.specificcriteriadomain.ipSetup.sampMthdDflt ? this.specificcriteriadomain.ipSetup.sampMthdDflt : "";
         $log.info( "resetMethod: ", sampMethod );
         this.critRecord.planCode = sampMethod;
-        this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
+        // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
     }
 
     inspectLevelChanged () {
         $log.info( "inspectLevelChanged" );
-        this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
+        // this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
         this.dataChanged();
     }
 
@@ -537,9 +537,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         switch ( pcode ) {
             case "1916": {
                 let tempArray = this.classCodeList.filter( item => item.classification );
-                this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification" );
+                this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification", "description" );
                 tarr = this.levelList.filter( item => item.planCode == "1916" );
-                this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel" );
+                this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
 
                 if (!tarr.map(item => item.inspectionLevel).includes(this.critRecord.inspectionLevel)) {
                     switch ( level ) {
@@ -551,7 +551,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                             break;
                         case 'Critical':
                             tarr = this.levelList.filter( item => item.inspectionLevel == "1916-VII" );
-                            this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel" );
+                            this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
                             this.critRecord.inspectionLevel = "1916-VII";
                             break;
                         default:
@@ -559,21 +559,21 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                     }
                 } else if (level == 'Critical') {
                     tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
-                    this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel");
+                    this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName");
                     this.critRecord.inspectionLevel = "1916-VII";
                 }
                 break;
             }
             case "Z14":
             default:
-                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
+                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
                 tarr = this.levelList.filter( item => item.planCode == pcode || (!this.isPlanCodeSpecial() && !item.planCode) );
-                this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel" );
+                this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
                 break;
         }
-        if (this.critRecord.inspectionLevel) {
-            this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
-        }
+        // if (this.critRecord.inspectionLevel) {
+        //     this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
+        // }
     }
 
     enableDisableBasedOnPlanCode () {
@@ -701,16 +701,30 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         return deferred.promise;
     }
 
-    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName, includeBlank = true ) {
+    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName, fieldDesc, includeBlank = true ) {
         if ( objectArrayToBeConverted ) {
-            resultElementArrayList.length = 0;
-            if (includeBlank) {
-                resultElementArrayList.push( "" );
+            if (fieldDesc) {
+                resultElementArrayList.length = 0;
+                if (includeBlank) {
+                    resultElementArrayList.push({ "value": '', "label": '' });
+                }
+                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                    resultElementArrayList.push( {
+                        "value": objectArrayToBeConverted[i][fieldName],
+                        "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
+                    } );
+                }
+                resultElementArrayList.sort((a, b) => (a.label > b.label) ? 1 : -1);
+            } else {
+                resultElementArrayList.length = 0;
+                if (includeBlank) {
+                    resultElementArrayList.push( "" );
+                }
+                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                    resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
+                }
+                resultElementArrayList.sort();
             }
-            for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
-                resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
-            }
-            resultElementArrayList.sort();
         }
     }
 
@@ -870,17 +884,17 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.handleTolearenceTypeSelection();
         this.updateHeaderInfo( this.critRecord );
         if ( this.critRecord.planCode ) {
-            this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
+            // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
             this.getAqlSampleListByPlanCode();
             this.enableDisableBasedOnPlanCode();
             this.dependentListPopulateDefault();
         }
-        if (this.critRecord.inspectionLevel) {
-            this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
-        }
-        if ( this.critRecord.classification ) {
-            this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
-        }
+        // if (this.critRecord.inspectionLevel) {
+        //     this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
+        // }
+        // if ( this.critRecord.classification ) {
+        //     this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
+        // }
         this.specificcriteriadomain.modifiedCritRecord = angular.copy(this.critRecord);
         this.dataChanged();
         this.manageScreenAccess();
