@@ -1,4 +1,4 @@
-// LINT_TAG 3530A1B6D11D6BA0114148093EDF19B659FEB9E728FFE4BDDB0E20D9B1BBC7D5
+// LINT_TAG DDD15B30ED2DCF4820F30C3CEA6C320EB1D8CD62DDCC3558DA4466F65B345016
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -1013,6 +1013,7 @@ class SmGeneralController extends SupplierMasterController {
     saveCommentsAttachments(attachmentGrp) {
         this.smRecord.attachmentGrp = attachmentGrp;
         this.smRecord.isAttachmentRevised = 'T';
+        this.dataModified();
     }
 
     updateCommentsText() {

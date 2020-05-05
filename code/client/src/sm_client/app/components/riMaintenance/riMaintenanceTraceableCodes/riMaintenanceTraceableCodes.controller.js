@@ -1,4 +1,4 @@
-// LINT_TAG 4CF312197BFC4B2AE147918B0374C4B6AA5A8596EED8BEB2B34B0B2D0046C6A0
+// LINT_TAG 1955BB0B5C9EE136BB6C187D311528BB3983BF4B29C147C6FDD4DAAC5B684B1B
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -104,7 +104,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
     }
 
     initializeUILayout() {
-        this.riMaintenanceTraceableCodesListGridConfig = this.riMaintenanceTraceableCodesSetGridConfig();
+        this.riMaintenanceTraceableCodesListGridConfig = this.riMaintenanceTraceableCodesSetGridConfig(this);
         if (getGridInstance(this.riMaintenanceTraceableCodesListGridContainer)) {
             getGridInstance(this.riMaintenanceTraceableCodesListGridContainer).refresh();
         }
@@ -232,9 +232,9 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
         };
-        gridConfig.stateStoring = initGridStateStoring( this, this.riMaintenanceTraceableCodesListGridContainer, this.riMaintenanceTraceableCodesListGenericName );
+        gridConfig.stateStoring = initGridStateStoring( self, self.riMaintenanceTraceableCodesListGridContainer, self.riMaintenanceTraceableCodesListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, this, this.riMaintenanceTraceableCodesListGridContainer, this.riMaintenanceTraceableCodesListGenericName, this.riMaintenanceTraceableCodesListGridConfig, this.vari[0], this.qyeryButton );
+            getToolBarConfig( e, self, self.riMaintenanceTraceableCodesListGridContainer, self.riMaintenanceTraceableCodesListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }

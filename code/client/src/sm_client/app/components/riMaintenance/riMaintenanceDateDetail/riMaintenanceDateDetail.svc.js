@@ -1,4 +1,4 @@
-// LINT_TAG 88D6EC8691B481A8E45DB3AFF7F86FBD918DEB71917D5ACEB028158EB864FE
+// LINT_TAG 3D1269AE974D48ACF4E008D9AF890833CFBAF24F7DEEC54B478B552F7314FD2D
 'use strict';
 
 class ReceivingInspectionDateDetailService {
@@ -9,7 +9,7 @@ class ReceivingInspectionDateDetailService {
     getRIIdent(params) {
         return this.dataService.getRIIdent(params).then(result => result.data);
     }
-    
+
     saveRITransactList(params) {
         return this.dataService.saveRITransactList(params).then(result => result.data);
     }
@@ -18,41 +18,42 @@ class ReceivingInspectionDateDetailService {
         return this.dataService.updateSaveSrReceiver(params).then(result => result.data);
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
             {
-                allowEditing: true,
-                alignment: 'center',
-                dataField: 'lotQty',
-                caption: lang.LOT_QUANTITY
+                "allowEditing": true,
+                "alignment":    'center',
+                "dataField":    'lotQty',
+                "dataType":     'number',
+                "caption":      lang.LOT_QUANTITY,
             },
             {
-                allowEditing: true,
-                alignment: 'center',
-                dataField: 'scheduleDate',
-                dataType: 'date',
-                caption: lang.DATE_SCHEDULED
+                "allowEditing": true,
+                "alignment":    'center',
+                "dataField":    'scheduleDate',
+                "dataType":     'date',
+                "caption":      lang.DATE_SCHEDULED
             },
             {
-                allowEditing: true,
-                alignment: 'center',
-                dataField: 'dateOrgPromised',
-                dataType: 'date',
-                caption: lang.DATE_ORIGINALLY_PROMISED
+                "allowEditing": true,
+                "alignment":    'center',
+                "dataField":    'dateOrgPromised',
+                "dataType":     'date',
+                "caption":      lang.DATE_ORIGINALLY_PROMISED
             },
             {
-                allowEditing: true,
-                alignment: 'center',
-                dataField: 'hostOrderNumber',
-                caption: lang.HOST_ORDER_NUMBER
+                "allowEditing": true,
+                "alignment":    'center',
+                "dataField":    'hostOrderNumber',
+                "caption":      lang.HOST_ORDER_NUMBER
             },
             {
-                allowEditing: true,
-                alignment: 'center',
-                dataField: 'shipmentNum',
-                caption: lang.SHIPMENT_NUMBER
+                "allowEditing": true,
+                "alignment":    'center',
+                "dataField":    'shipmentNum',
+                "caption":      lang.SHIPMENT_NUMBER
             },
-        ]
+        ];
         return columns;
     }
 
@@ -61,5 +62,5 @@ class ReceivingInspectionDateDetailService {
     }
 }
 
-ReceivingInspectionDateDetailService.factory.$inject = ['dataService'];
+ReceivingInspectionDateDetailService.factory.$inject = [ 'dataService' ];
 export default ReceivingInspectionDateDetailService;
