@@ -1,4 +1,4 @@
-// LINT_TAG 197E8224923FD3B069D510B873F58C23D67E205D2621010116B639F78AADA75F
+// LINT_TAG 1D7EDFEDDDA713A205AF7B8D8E7A49869BB999770D08BEB11BD8B427F0A3CBA3
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -47,6 +47,20 @@ class SupplierCommAdminController extends SupplierManagementController {
                     this.$state.go('error', { "data": data.message });
                 }
                 if (data.isSuccess) {
+                    let idx = this.supplierCommAdminService.letterSetupData.findIndex(row => row.configName == this.supplierCommAdminService.commAdminData.configName);
+                    if (idx >= 0) {
+                        this.supplierCommAdminService.letterSetupData.splice(idx, 1);
+                        if (this.supplierCommAdminService.letterSetupData.length == 0) {
+                            this.supplierCommAdminService.reset();
+                            this.supplierCommAdminService.isLetterUpdated = false;
+                            this.supplierCommAdminService.isLetterReadOnly = false;
+                        } else if (idx < this.supplierCommAdminService.letterSetupData.length) {
+                            this.supplierCommAdminService.commAdminData = this.supplierCommAdminService.letterSetupData[idx];
+                        } else {
+                            idx = this.supplierCommAdminService.letterSetupData.length - 1;
+                            this.supplierCommAdminService.commAdminData = this.supplierCommAdminService.letterSetupData[idx];
+                        }
+                    }
                     angular.element('#tabLetterList').trigger('click');
                 }
             });

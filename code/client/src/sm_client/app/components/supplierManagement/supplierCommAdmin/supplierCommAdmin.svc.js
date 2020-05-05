@@ -1,28 +1,15 @@
+// LINT_TAG 8F955878CFD5AA3BD282FD6C39CEDA3F9DCC0EC348C6E62CC55312FCB969BCB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 
-
 class SupplierCommAdminService {
-
     constructor(dataService) {
         this.dataService = dataService;
-        this.commAdminData = {};
-        this.origCommAdminData = {};
-        this.letterSetupData = [];
-        this.commAdminMemoData = {};
-        this.origCommAdminMemoData = {};
-        this.letterSetupQmData = {};
-        this.origLetterSetupQmData = {};
-        this.addLetter = false;
-        this.isLetterUpdated = true;
-        this.isLetterReadOnly = true;
-        this.origIsLetterReadOnly = true;
-        this.resetCommAdminData();
-        this.resetCommAdminMemoData();
+        this.reset();
     }
 
-    resetCommAdminMemoData(){
+    resetCommAdminMemoData() {
         this.commAdminMemoData.addressText = "";
         this.commAdminMemoData.updateAddressText = false;
         this.commAdminMemoData.introText = "";
@@ -35,7 +22,7 @@ class SupplierCommAdminService {
         this.commAdminMemoData.updateCloseText = false;
     }
 
-    resetLetterSetupQmData(){
+    resetLetterSetupQmData() {
         this.letterSetupQmData.configName = "";
         this.letterSetupQmData.businessUnit = "";
         this.letterSetupQmData.srVendorLetterPk = "";
@@ -45,11 +32,9 @@ class SupplierCommAdminService {
         this.letterSetupQmData.showPoDeliveryLate = "F";
         this.letterSetupQmData.showPoDeliveryOutstanding = "F";
         this.letterSetupQmData.periodsPoDelivery = 12;
-
     }
 
-    resetCommAdminData()
-    {
+    resetCommAdminData() {
         //Main Page Variables
         this.commAdminData.configName = "";
         this.commAdminData.businessUnit = "";
@@ -97,7 +82,7 @@ class SupplierCommAdminService {
         this.commAdminData.showLate = "F";
         this.commAdminData.showOntime = "F";
         this.commAdminData.showGoalsMtsn = "F";
-        this.commAdminData.goalsMtsn = 0;       
+        this.commAdminData.goalsMtsn = 0;
 
         //Chart Variables
         this.commAdminData.showDelvryChart = "F";
@@ -123,50 +108,49 @@ class SupplierCommAdminService {
         this.commAdminData.revisedBy = "";
         this.commAdminData.revisionDate = "";
         this.commAdminData.showGoalSummary = "F";
-
     }
 
-    getAvailablePeriods(){    
-        return [1, 3, 6, 12, 24]
+    getAvailablePeriods() {
+        return [ 1, 3, 6, 12, 24 ];
     }
 
     getLetterListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'configName',
-                caption: lang.LETTER_SETUP_TYPE,
+                "alignment": 'center',
+                "dataField": 'configName',
+                "caption":   lang.LETTER_SETUP_TYPE,
             },
             {
-                alignment: 'center',
-                dataField: 'reportTitle',
-                caption: lang.REPORT_TITLE,
+                "alignment": 'center',
+                "dataField": 'reportTitle',
+                "caption":   lang.REPORT_TITLE,
             },
             {
-                alignment: 'center',
-                dataField: 'attention',
-                caption: lang.ATTENTION_LINE
+                "alignment": 'center',
+                "dataField": 'attention',
+                "caption":   lang.ATTENTION_LINE
             },
             {
-                alignment: 'center',
-                dataField: 'subjectLine',
-                caption: lang.SUBJECT_LINE,
+                "alignment": 'center',
+                "dataField": 'subjectLine',
+                "caption":   lang.SUBJECT_LINE,
             },
             {
-                alignment: 'center',
-                dataField: 'salutation',
-                caption: lang.SALUTATION,
+                "alignment": 'center',
+                "dataField": 'salutation',
+                "caption":   lang.SALUTATION,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             }
         ];
         return columns;
     }
 
-    getLetterSetupDetails(params){
+    getLetterSetupDetails(params) {
         return this.dataService.getLetterSetupDetails(params).then(result => result.data);
     }
 
@@ -174,22 +158,37 @@ class SupplierCommAdminService {
         return this.dataService.getLetterSetupList(params).then(result => result.data);
     }
 
-    deleteLetterSetup(params){
+    deleteLetterSetup(params) {
         return this.dataService.deleteLetterSetup(params).then(result => result.data);
     }
 
-    saveLetterSetup(params){
+    saveLetterSetup(params) {
         return this.dataService.saveLetterSetup(params).then(result => result.data);
     }
-    checkForDuplicateLetterType(params){
+    checkForDuplicateLetterType(params) {
         return this.dataService.checkForDuplicateLetterType(params).then(result => result.data);
+    }
+
+    reset() {
+        this.commAdminData = {};
+        this.origCommAdminData = {};
+        this.letterSetupData = [];
+        this.commAdminMemoData = {};
+        this.origCommAdminMemoData = {};
+        this.letterSetupQmData = {};
+        this.origLetterSetupQmData = {};
+        this.addLetter = false;
+        this.isLetterUpdated = true;
+        this.isLetterReadOnly = true;
+        this.origIsLetterReadOnly = true;
+        this.resetCommAdminData();
+        this.resetCommAdminMemoData();
     }
 
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new SupplierCommAdminService(dataService);
     }
-
 }
-SupplierCommAdminService.factory.$inject = ['dataService'];
+SupplierCommAdminService.factory.$inject = [ 'dataService' ];
 export default SupplierCommAdminService;
