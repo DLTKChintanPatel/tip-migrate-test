@@ -1,4 +1,4 @@
-// LINT_TAG 59D3FA3C840C31412A43346491702B55FA863AE976F68F771014412CB6B2175E
+// LINT_TAG BAC9684AD5BDDB35CDA5C0F227DAE6B145883115B833301180F2F3786F81AD07
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -41,6 +41,10 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     private String inspectorRemarks;
     private boolean remarksUpdated;
     private Long inspectorAttachment;
+
+    // if the operation step related to inspection is last step and step is going to complete for this save
+    // and Work order close verification failed then it will contains the failure message
+    private String woCloseVerificationMsg;
 
     public SaveInspectionRowRequestDTO(long ipsn, boolean isCompleting, String inspStatus, BigDecimal qtyAccepted, BigDecimal qtyRejected, BigDecimal qtyMrb, String hostOrderNumber, List<SerialNumberSaveDTO> serialNumbers, String inspBy, boolean remarksUpdated, Long inspectorAttachment) {
         this.ipsn = ipsn;
@@ -304,7 +308,15 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
         
             return strBu.toString(); 
     }
-    
+
+    public String getWoCloseVerificationMsg() {
+        return woCloseVerificationMsg;
+    }
+
+    public void setWoCloseVerificationMsg(String woCloseVerificationMsg) {
+        this.woCloseVerificationMsg = woCloseVerificationMsg;
+    }
+
     @Override
     public boolean validate() throws Exception {
         boolean result = super.validate(); //To change body of generated methods, choose Tools | Templates.
