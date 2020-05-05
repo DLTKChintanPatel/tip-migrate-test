@@ -209,7 +209,7 @@ class AppController extends ComponentController {
                         if (e.altKey) {
                             if ( $(e.target.helpName)) {
                                 let helpName = $(e.target.helpName);
-                                openHelpInfo(element.helpName, self);
+                                self.openHelpInfo(element.helpName, self);
                             }
                             event.stopPropagation();
                             event.preventDefault();
