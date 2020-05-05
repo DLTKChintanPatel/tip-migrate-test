@@ -1,4 +1,4 @@
-// LINT_TAG 3A0C12CD4E60CFC42CA8B43F16A54A698B7FEA114005BFE228F35AEE767696F1
+// LINT_TAG 9DFEF6264A73D37FD3AFEDD5796004C54555E11DEB6897F4D2AFE4CF0A2D8DDF
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -532,7 +532,7 @@ class IpInspectResultController extends IpInspectController {
                         "elementType":             "input",
                         "displayLabelID":          "INSPECTED_BY",
                         "isVisible":               true,
-                        "isReadOnly":              true,
+                        "isReadOnly":              !this.canEditIP() || this.domain.inspectDetails.ipRec.inspStatus == 'C' || this.domain.inspectDetails.ipPwadmin.allowEditInspectBy != 'T',
                         "dataSourceName":          "domain.inspectDetails.ipRec",
                         "bindValue":               "inspBy",
                         "isDrilldown":             true,
@@ -701,7 +701,7 @@ class IpInspectResultController extends IpInspectController {
                         "elementType":             "input",
                         "displayLabelID":          "INSPECTED_BY",
                         "isVisible":               true,
-                        "isReadOnly":              true,
+                        "isReadOnly":              !this.canEditIP() || this.domain.inspectDetails.ipRec.inspStatus == 'C' || this.domain.inspectDetails.ipPwadmin.allowEditInspectBy != 'T',
                         "dataSourceName":          "domain.inspectDetails.ipRec",
                         "bindValue":               "inspBy",
                         "isDrilldown":             true,
@@ -3209,10 +3209,10 @@ class IpInspectResultController extends IpInspectController {
                 }
             });
         };
-        editorConfig.readOnly = '!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == "C" && this.domain.inspectDetails.ipPwadmin.editClosedInsp == "F")';
+        editorConfig.readOnly = '!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == "C" && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == "F")';
         editorConfig.bindingOptions = {
             "value":    'vm.currentInspectorRemarks',
-            "readOnly": '!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == "C" && this.domain.inspectDetails.ipPwadmin.editClosedInsp == "F")',
+            "readOnly": '!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == "C" && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == "F")',
             "disabled": 'false'
         };
         return editorConfig;
