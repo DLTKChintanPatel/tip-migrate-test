@@ -1,4 +1,4 @@
-// LINT_TAG EEC0A09449235473864487CEC183DB3A00D9E5888056F11DBCFB9C9B8A03E1F8
+// LINT_TAG 11CA71439DEB12DB18EB16588D9BC56C717B7F5F7DCC6A4E5CADBF5F1C7422BB
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
@@ -14,7 +14,7 @@ class WorkInstructionListController extends WorkInstructionController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-
+        this.clickTimer = null;
         this.routeListGridData = [];
         this.routeListGridContainer = 'routeListGridContainer';
         this.routeListGridConfig = this.routeListGridConfig(this);
@@ -161,6 +161,22 @@ class WorkInstructionListController extends WorkInstructionController {
             // self.getWoStepRelation(self.domain.workInstructions.selectedWo);
             // this.domain.workInstructions.header.partNumber = self.domain.workInstructions.selectedWo.partNumber;
             // this.domain.workInstructions.header.partRevision = self.domain.workInstructions.selectedWo.partRevision;
+            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                clearTimeout(this.clickTimer);
+                this.clickTimer = null;
+                this.lastRowCLickedId = e.rowIndex;
+                // console.log('double');
+                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                    self.navigateToSpecificInstructionTab();
+                }
+            } else {
+                this.clickTimer = setTimeout(function () {
+                    if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                        //do nothing here
+                    }
+                }, 350);
+            }
+            this.lastRowCLickedId = e.rowIndex;
         };
         return gridConfig;
     }
