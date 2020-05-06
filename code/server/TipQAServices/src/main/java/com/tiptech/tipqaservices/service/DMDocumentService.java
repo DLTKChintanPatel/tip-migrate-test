@@ -1,4 +1,4 @@
-// LINT_TAG 1712B2A05A4C9F8B691942AFBCB899DB0EF1A91736C231963FEC1727F240A6C3
+// LINT_TAG 69E1D0EB2274F72BE829493508B13B651BAF55A5108B4DD8E4FAEB147EE4F2DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1050,9 +1050,9 @@ public class DMDocumentService {
             getNcRecordForDm(saveDocument);
             
             response.setDmDocument(saveDocument);
-            agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), req.getDmStatus(),
-                                saveDocument.getWhoResp(), " ", saveDocument.getDocRev(),
-                                req.getComments(), userInfo.getLoginId(), saveDocument.getBusinessUnit());
+//            agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), req.getDmStatus(),
+//                                saveDocument.getWhoResp(), " ", saveDocument.getDocRev(),
+//                                req.getComments(), userInfo.getLoginId(), saveDocument.getBusinessUnit());
             
             //drop autolink
             if(req.isDropAutoLink()){
@@ -1116,9 +1116,9 @@ public class DMDocumentService {
                 dmDocument.setDateModified(now);
                 dmDocument.setWhoModified(req.getLoginId());
                 dmDocumentDAO.saveDmDocument(dmDocument);
-                agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
-                    dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
-                    req.getAgingComments(), userInfo.getLoginId(), dmDocument.getBusinessUnit());
+//                agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
+//                    dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
+//                    req.getAgingComments(), userInfo.getLoginId(), dmDocument.getBusinessUnit());
             }
             getNcRecordForDm(dmDocument);
             response.setDmDocument(dmDocument);
