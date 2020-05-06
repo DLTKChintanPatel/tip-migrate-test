@@ -1,4 +1,4 @@
-// LINT_TAG EE224FB79424FAEF1E83FDA0FB0EA14990B1196AE5360BA4B4E6852650DDDB7B
+// LINT_TAG B65EAD4EF6B1EBA18BCEACED1646A8D05A0377C278CA41842466AAD37E316AD6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1213,8 +1213,14 @@ class DataService {
             }
             if (gridSettingDeepCopy.columns) {
                 for (var i = 0; i < gridSettingDeepCopy.columns.length; i++) {
-                    if (gridSettingDeepCopy.columns[i].filterValue) {
-                        delete gridSettingDeepCopy.columns[i].filterValue;
+                    if (gridSettingDeepCopy.columns[i].filterValues) {
+                        delete gridSettingDeepCopy.columns[i].filterValues;
+                    }
+                    if (gridSettingDeepCopy.columns[i].sortIndex) {
+                        delete gridSettingDeepCopy.columns[i].sortIndex;
+                    }
+                    if (gridSettingDeepCopy.columns[i].sortOrder) {
+                        delete gridSettingDeepCopy.columns[i].sortOrder;
                     }
                 }
             }
