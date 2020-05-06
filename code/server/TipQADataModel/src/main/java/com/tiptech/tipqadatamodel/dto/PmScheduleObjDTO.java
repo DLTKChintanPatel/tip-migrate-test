@@ -10,6 +10,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -35,7 +37,8 @@ public class PmScheduleObjDTO {
     private String gtStatusCode;
     private String statusCodeLogin;
     private String intervalType;
-    private String pmIntervalFrequancy;
+    private Long pmFrequancy;
+    private BigDecimal pmIntervalFrequancy;
     private String masterStatus;
     private String pmStatus;
     private String locationDesc;
@@ -63,16 +66,17 @@ public class PmScheduleObjDTO {
         this.gtStatusCode = (String)item[13];
         this.statusCodeLogin = (String)item[14];
         this.intervalType = (String)item[15];
-        this.pmIntervalFrequancy = (String)item[16];
-        this.masterStatus = (String)item[17];
-        this.pmStatus = (String)item[18];
-        this.locationDesc = (String)item[19];
-        this.workCenter = (String)item[20];
-        this.statCodeLoginFullName = (String)item[21];
-        this.preventToolsFromReport = (String)item[22];
+        this.pmFrequancy = item[16] != null ? ((BigDecimal)item[16]).longValue() : null;
+        this.pmIntervalFrequancy = (BigDecimal)item[17];
+        this.masterStatus = (String)item[18];
+        this.pmStatus = (String)item[19];
+        this.locationDesc = (String)item[20];
+        this.workCenter = (String)item[21];
+        this.statCodeLoginFullName = (String)item[22];
+        this.preventToolsFromReport = (String)item[23];
     }
 
-    public PmScheduleObjDTO(Long count, String gType, String pmType, String stockRoom, String toolNum, String category, String location, String businessUnit, String locationCode, String toolNumDesc, String commRefNum, Date pmDueDate, String maintainedIntOrExt, String gtStatusCode, String statusCodeLogin, String intervalType, String pmIntervalFrequancy, String masterStatus, String pmStatus, String locationDesc, String workCenter, String statCodeLoginFullName, String preventToolsFromReport) {
+    public PmScheduleObjDTO(Long count, String gType, String pmType, String stockRoom, String toolNum, String category, String location, String businessUnit, String locationCode, String toolNumDesc, String commRefNum, Date pmDueDate, String maintainedIntOrExt, String gtStatusCode, String statusCodeLogin, String intervalType, Long pmFrequancy, BigDecimal pmIntervalFrequancy, String masterStatus, String pmStatus, String locationDesc, String workCenter, String statCodeLoginFullName, String preventToolsFromReport) {
         this.count = count;
         this.gType = gType;
         this.pmType = pmType;
@@ -89,6 +93,7 @@ public class PmScheduleObjDTO {
         this.gtStatusCode = gtStatusCode;
         this.statusCodeLogin = statusCodeLogin;
         this.intervalType = intervalType;
+        this.pmFrequancy = pmFrequancy;
         this.pmIntervalFrequancy = pmIntervalFrequancy;
         this.masterStatus = masterStatus;
         this.pmStatus = pmStatus;
@@ -226,11 +231,19 @@ public class PmScheduleObjDTO {
         this.intervalType = intervalType;
     }
 
-    public String getPmIntervalFrequancy() {
+    public Long getPmFrequancy() {
+        return pmFrequancy;
+    }
+
+    public void setPmFrequancy(Long pmFrequancy) {
+        this.pmFrequancy = pmFrequancy;
+    }
+
+    public BigDecimal getPmIntervalFrequancy() {
         return pmIntervalFrequancy;
     }
 
-    public void setPmIntervalFrequancy(String pmIntervalFrequancy) {
+    public void setPmIntervalFrequancy(BigDecimal pmIntervalFrequancy) {
         this.pmIntervalFrequancy = pmIntervalFrequancy;
     }
 

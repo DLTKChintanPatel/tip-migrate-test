@@ -645,7 +645,7 @@ public class NonconformanceReportService {
         }
         parameters.put("reportHeader", "Nonconformance Process Report");
         parameters.put("ncNumber", ncRecord.getNcnumber());
-        parameters.put("revision", String.valueOf(ncRecord.getRevision()));
+        parameters.put("revision", String.valueOf(ncRecord.getNcRev()));
         parameters.put("assignedTo", ncRecord.getNcWhoResp());
         
         if("N".equals(ncProcessReport.getNcRptIntExt()) && !isNullorEmpty(ncRecord.getNcSupplier())){
