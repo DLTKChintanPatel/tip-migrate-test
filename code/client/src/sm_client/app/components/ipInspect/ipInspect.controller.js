@@ -1,4 +1,4 @@
-// LINT_TAG F660DB332BA5C835B92D12300F4140259B5EBCA147974787D0228A7AB3532E6C
+// LINT_TAG 72F93F1FE07C3F9E8427FF437C52B18AAB8F6F5DBCF85012879E3732E6871D25
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2692,11 +2692,6 @@ class IpInspectController extends ComponentController {
             returnVal = false;
         } else if ( this.domain.locus === 'SFE' ) {
             returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' ;
-        } else if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipPwadmin &&
-                    this.domain.inspectDetails.ipPwadmin.allowViewEditInspections != 'T' &&
-                    this.domain.inspectDetails.ipRec.startedBy != this.userData.loginId &&
-                    this.domain.inspectDetails.ipRec.inspBy != this.userData.loginId) {
-            returnVal = false;
         }
         return returnVal;
     }
