@@ -701,7 +701,6 @@ class NcApprovalsController extends NonconformanceController {
                     if ( data.message ) {
                         if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
                             this.getApprovalData(data.ncRecord.ncWhoResp, "N/A");
-                            // super.unlockNc(this.ncRecord.ncsn);
                         } else {
                             this.warningMessage = data.message;
                             angular.element( '#warningMessNcAppr' ).modal( 'show' );
@@ -768,7 +767,6 @@ class NcApprovalsController extends NonconformanceController {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
                         if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
-                            // super.unlockNc(this.ncRecord.ncsn);
                             this.getApprovalData(data.ncRecord.ncWhoResp, "ACC");
                         } else if ( data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_PROJECT_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROJECT_APPR_REL" ) {
                             let warningMessage = this.vari[0][data.message];
@@ -960,7 +958,6 @@ class NcApprovalsController extends NonconformanceController {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
                         if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
-                            // super.unlockNc(this.ncRecord.ncsn);
                             this.getApprovalData(this.selectedRowData.presp, "REJ");
                         } else if ( data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_PROJECT_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROJECT_APPR_REL" ) {
                             let warningMessage = this.vari[0][data.message];
