@@ -1,4 +1,4 @@
-// LINT_TAG 3AE83C378BA25BF9AE8B2158D6B1A131C415F3B2288FE793FE1A0BA4FB974ABE
+// LINT_TAG 4E23B43CA1A6C20497252FAB0AFC24FEE949E5CDAB905EAB3FE689D4E93FB68F
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -104,11 +104,11 @@ class RiAuditTrailController extends ReceivingInspectionController {
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.riIdentAuditGridContainer, this.riIdentAuditGenericName );
         gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e,
-            this,
-            this.riIdentAuditGridContainer,
-            this.riIdentAuditGenericName,
-            this.gridConfigList,
-            this.vari[0]);
+            self,
+            self.riIdentAuditGridContainer,
+            self.riIdentAuditGenericName,
+            self.gridConfigList,
+            self.vari[0]);
 
         return gridConfig;
     }

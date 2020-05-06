@@ -1,4 +1,4 @@
-// LINT_TAG 3CF360AEFADC64F6480376BC4D8D55D66E9FFD96819681273E188A4FCD06611D
+// LINT_TAG 1C8127696249EF3A4776D5640D58E9B9326316FC53B86A8FCD66B007490C059B
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -185,7 +185,8 @@ class FaiInspectController extends FaiController {
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "partNumber",
                 "ngClickEventName":  "openPartFind",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "ngBlurEventName":   "partBlurred"
             },
             {
                 "id":                "partRevision",
@@ -200,17 +201,18 @@ class FaiInspectController extends FaiController {
                 "ngChangeEventName": "valChanged"
             },
             {
-                "id":                "workOrder",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "WORK_ORDER",
-                "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || !this.domain.isNewRecord || this.domain.userViewOnly,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSourceName":    "domain.currentRecord",
-                "bindValue":         "workOrder",
-                "ngClickEventName":  "openWorkOrderFind",
-                "ngChangeEventName": "valChanged"
+                "id":             "workOrder",
+                "elementType":    "input",
+                // "elementType":       "searchableinput",
+                "displayLabelID": "WORK_ORDER",
+                "isVisible":      true,
+                "isReadOnly":     false, // this.userViewOnly || !this.domain.isNewRecord || this.domain.userViewOnly,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.currentRecord",
+                "bindValue":      "workOrder",
+                // "ngClickEventName":  "openWorkOrderFind",
+                // "ngChangeEventName": "valChanged"
             },
             {
                 "id":                "operationCode",
@@ -228,9 +230,10 @@ class FaiInspectController extends FaiController {
             {
                 "id":                "factoryCode",
                 "elementType":       "searchableinput",
+                // "elementType":       "searchableinput",
                 "displayLabelID":    "FACTORY_CODE",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.isNewRecord || this.domain.userViewOnly,
+                "isReadOnly":        true, //this.userViewOnly || this.domain.isNewRecord || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -363,7 +366,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "mixedcasesearchableinput",
                 "displayLabelID":    "COMPLETED_BY",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.isNewRecord || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -376,7 +379,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "date",
                 "displayLabelID":    "DATE_COMPLETED",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.isNewRecord || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -993,6 +996,19 @@ class FaiInspectController extends FaiController {
         $log.info( "openStandardRemarks" );
     }
 
+    partBlurred () {
+        if (!this.userViewOnly && !this.turnOffPartRev && !this.domain.userViewOnly) {
+            let params = {
+                "partNumber":   this.domain.currentRecord.partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getItemMaster(params).then(result => result.data).then(data => {
+                if (!data.message && data.itemMaster) {
+                    this.domain.currentRecord.partRevision = data.itemMaster.partRevision;
+                }
+            });
+        }
+    }
     openPartFind () {
         openPartNumberFindForm ( this, true );
     }
@@ -1002,6 +1018,9 @@ class FaiInspectController extends FaiController {
             this.valChanged();
         }
         this.domain.currentRecord.partNumber = selectedRows[0].partNumber;
+        if (!this.userViewOnly && !this.turnOffPartRev && !this.domain.userViewOnly) {
+            this.domain.currentRecord.partRevision = selectedRows[0].partRevision;
+        }
     }
     partNumberFindFormClickCancel () {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
