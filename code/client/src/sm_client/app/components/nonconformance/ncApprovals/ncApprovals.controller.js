@@ -112,9 +112,11 @@ class NcApprovalsController extends NonconformanceController {
             if ( this.ncRecord.approvalMtsn ) {
                 this.loadCommentMemoText();
             }
-            if (!this.getIsStatusViewOnly()) {
-                super.lockNc( this.ncRecord.ncsn );
-            }
+
+            // 40707 - Unlock record at WA status
+            // if (!this.getIsStatusViewOnly()) {
+            //     super.lockNc( this.ncRecord.ncsn );
+            // }
         }
     }
 
@@ -171,6 +173,10 @@ class NcApprovalsController extends NonconformanceController {
                 super.unlockNc(this.ncRecord.ncsn);
             }
         }
+    }
+
+    unlockRecord() {
+        super.unlockNc(this.ncRecord.ncsn);
     }
 
     getIsStatusViewOnly () {
@@ -295,6 +301,7 @@ class NcApprovalsController extends NonconformanceController {
 
     addMemoText () {
         this.updatecommentsAttachSettings.attachmentGrp = this.ncRecord.attachGrpAppr;
+        super.lockNc(this.ncRecord.ncsn);
         angular.element( '#approvalCommentsModel' ).modal( 'show' );
     }
 
@@ -313,10 +320,12 @@ class NcApprovalsController extends NonconformanceController {
             .then( data => {
                 this.ncRecord = data.ncRecord;
                 this.domain.ncData.ncRecord = this.ncRecord;
+                super.unlockNc(this.ncRecord.ncsn);
                 angular.element( '#approvalCommentsModel' ).modal( 'hide' );
             } );
     }
     addRequirement () {
+        super.lockNc(this.ncRecord.ncsn);
         this.addApprovalGrp = true;
         this.findFormLoaded.reassign = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
@@ -576,10 +585,15 @@ class NcApprovalsController extends NonconformanceController {
                 angular.element( '#findAssigneeModel' ).modal( 'hide' );
                 this.ncData.ncRecord = data.ncRecord;
                 this.updateWithNcRecord( this.ncData.ncRecord );
+                super.unlockNc(this.ncRecord.ncsn);
                 super.navigateToPage( 'ncapprovals', {}, true );
                 // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
             }
         } );
+    }
+
+    approvalGroupFindFormGridClickCancel () {
+        super.unlockNc(this.ncRecord.ncsn);
     }
 
     incrementOrd () {
@@ -657,6 +671,7 @@ class NcApprovalsController extends NonconformanceController {
     }
 
     markNotApplicable ( markedTrue, approvalGroup ) {
+        super.lockNc(this.ncRecord.ncsn);
         if ( !markedTrue ) {
             if ( this.selectedRowData.na != null ) {
                 this.warningMessage = "This approval has already been marked.";
@@ -693,6 +708,7 @@ class NcApprovalsController extends NonconformanceController {
                     } else {
                         this.ncData.ncRecord = data.ncRecord;
                         super.setHeaderInfo( this.ncData.ncRecord, this.parentScope );
+                        super.unlockNc(this.ncRecord.ncsn);
                         super.navigateToPage( 'ncapprovals', { 'canAutoProcess': true }, true );
                         // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
                         angular.element( '#findAssigneeModel' ).modal( 'hide' );
@@ -702,6 +718,7 @@ class NcApprovalsController extends NonconformanceController {
     }
 
     markAsApprove ( clickedYes, approvalGroup ) {
+        super.lockNc(this.ncRecord.ncsn);
         if ( !clickedYes ) {
             if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
                 this.warningMessage = "This approval has already been marked.";
@@ -769,6 +786,7 @@ class NcApprovalsController extends NonconformanceController {
                     } else {
                         this.apprModelClear();
                         this.ncData.ncRecord = data.ncRecord;
+                        super.unlockNc(this.ncRecord.ncsn);
                         super.setHeaderInfo( this.ncData.ncRecord, this.parentScope );
                         super.navigateToPage( 'ncapprovals', { 'canAutoProcess': true }, true );
                         // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
@@ -857,6 +875,7 @@ class NcApprovalsController extends NonconformanceController {
 
     forceLoginIdModalClickCancel() {
         //do nothing else for now this might be disabled in the future - rjs
+        super.unlockNc(this.ncRecord.ncsn);
         angular.element( '#forceLoginIdModal' ).modal( 'hide' );
     }
 
@@ -867,6 +886,7 @@ class NcApprovalsController extends NonconformanceController {
 
     forceLoginIdModalRejClickCancel() {
         //do nothing else for now this might be disabled in the future - rjs
+        super.unlockNc(this.ncRecord.ncsn);
         angular.element( '#forceLoginIdModalRej' ).modal( 'hide' );
     }
 
@@ -877,6 +897,7 @@ class NcApprovalsController extends NonconformanceController {
 
     forceLoginIdModalNaClickCancel() {
         //do nothing else for now this might be disabled in the future - rjs
+        super.unlockNc(this.ncRecord.ncsn);
         angular.element( '#forceLoginIdModalNa' ).modal( 'hide' );
     }
 
@@ -887,6 +908,7 @@ class NcApprovalsController extends NonconformanceController {
 
     //copyed functionality not ideal but works for now
     markAsReject( clickedYes, approvalGroup ) {
+        super.lockNc(this.ncRecord.ncsn);
         if ( !clickedYes ) {
             if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
                 this.warningMessage = "This approval has already been marked.";
@@ -955,6 +977,7 @@ class NcApprovalsController extends NonconformanceController {
                     } else {
                         this.apprModelClear();
                         this.ncData.ncRecord = data.ncRecord;
+                        super.unlockNc(this.ncRecord.ncsn);
                         super.setHeaderInfo( this.ncData.ncRecord, this.parentScope );
                         super.navigateToPage( 'ncapprovals', {}, true );
                         // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
