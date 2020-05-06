@@ -1,4 +1,4 @@
-// LINT_TAG A4E135959FC9B49F9DB0540F65A48273A483DC54DBAA09FDBD644673E68839B9
+// LINT_TAG 471E059570FC28FC118C4DA6AA6751B3219C98D6AD96BCECB033513E5A2C4DEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ public class DmDocumentRequestDTO {
      private boolean byPassSecondary = false;
      private boolean byPassParent = false;
      private String byPassUpdateChild;
+    private String useSystemCalculatedDate;
 
     public DmDocumentRequestDTO(String businessUnit, Long dmsn, String dmStatus) {
         this.businessUnit = businessUnit;
@@ -93,7 +94,15 @@ public class DmDocumentRequestDTO {
     public void setDmStatus(String dmStatus) {
         this.dmStatus = dmStatus;
     }
-     
+
+    public String getUseSystemCalculatedDate() {
+        return useSystemCalculatedDate;
+    }
+
+    public void setUseSystemCalculatedDate(String useSystemCalculatedDate) {
+        this.useSystemCalculatedDate = useSystemCalculatedDate;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {
