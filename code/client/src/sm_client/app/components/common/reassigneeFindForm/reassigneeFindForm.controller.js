@@ -97,6 +97,8 @@ class ReassigneeFindFormController {
                 parentScope.createCAApprovalGroup(this.userData.loginId);
             } else if (fromModuleScreen == "NC_APPROVALS") {
                 parentScope.createNCApprovalGroup(this.userData.loginId);
+            } else if (fromModuleScreen == "NC_APPROVALS_NO_DEFAULT") {
+                parentScope.approvalGroupFindFormGridClickCancel();
             }
         } else if (fromModuleScreen.startsWith("QB-")) {
             parentScope.approvalGroupFindFormGridClickCancel();
