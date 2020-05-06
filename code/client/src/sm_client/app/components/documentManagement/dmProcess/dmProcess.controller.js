@@ -1,4 +1,4 @@
-// LINT_TAG C398CCFD70F3A6315D5A62C0B5E32408CA6819C74EE9A67D2924F60C3114E49
+// LINT_TAG E34B40FB97D4FEFA2528E1779FFC6E7F7220C45DCA1BEEF6A694CE92D58B53A9
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -844,12 +844,13 @@ class dmProcessController extends ComponentController {
 
     processDm() {
         let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "dmsn":              this.domain.dmData.dmRecord.dmsn,
-            "dmStatus":          this.domain.dmData.dmRecord.dmStatus,
-            "byPassSecondary":   this.dmProcessValid.byPassSecondary,
-            "byPassParent":      this.dmProcessValid.byPassParent,
-            "byPassUpdateChild": this.dmProcessValid.byPassUpdateChild
+            "businessUnit":            this.userData.businessUnit,
+            "dmsn":                    this.domain.dmData.dmRecord.dmsn,
+            "dmStatus":                this.domain.dmData.dmRecord.dmStatus,
+            "byPassSecondary":         this.dmProcessValid.byPassSecondary,
+            "byPassParent":            this.dmProcessValid.byPassParent,
+            "byPassUpdateChild":       this.dmProcessValid.byPassUpdateChild,
+            "useSystemCalculatedDate": this.dmProcessValid.useSystemCalculatedDate
         };
         this.dataService.documentProcessToNextStatus(params).then(data => {
             if (data.data.message) {
@@ -911,6 +912,26 @@ class dmProcessController extends ComponentController {
                         this.dmProcessValid.byPassUpdateChild = "T";
                         this.processDm();
                     };
+                    angular.element("#warningMessYesNoDm").modal("show");
+                } else if (data.data.message == "DATE_PERIODIC_DOCUMENT_REVIEW_WARN") {
+                    this.warningMessage = this.vari[0].DATE_PERIODIC_DOCUMENT_REVIEW_WARN;
+                    //bypass secondary warning and reprocess
+                    this.yesAction = () => {
+                        //Use system calculated date
+                        angular.element('#warningMessYesNoDm').modal('hide');
+                        this.dmProcessValid.useSystemCalculatedDate = "T";
+                        this.processDm();
+                    };
+                    this.noAction = () => {
+                        //Use the date entered by user
+                        angular.element('#warningMessYesNoDm').modal('hide');
+                        this.dmProcessValid.useSystemCalculatedDate = "F";
+                        this.processDm();
+                    };
+                    angular.element("#warningMessYesNoDm").modal("show");
+                } else if (data.data.message == "DATE_PERIODIC_DOCUMENT_REVIEW_ERROR") {
+                    this.warningMessage = this.vari[0].DATE_PERIODIC_DOCUMENT_REVIEW_ERROR;
+                    angular.element("#warningMessDm").modal("show");
                 } else {
                     this.warningMessage = data.data.message;
                     angular.element("#warningMessDm").modal("show");
