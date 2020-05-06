@@ -1,4 +1,4 @@
-// LINT_TAG E05A9C52EE723EF983CA4EFFC30CECC3F0866241C24A6434FC065B1C4FB5FAFF
+// LINT_TAG E5DDEACB83D6689F7035B2197B1F1220CDEA8EF0A2A87F4E8031D3EF7401BFC8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -183,12 +183,12 @@ public class SupplierPerformanceCaService {
             Date startDateOfMonth, Date endDateOfMonth) throws Exception {
         
         CaTransactionsByPenaltyType caTransactions = new CaTransactionsByPenaltyType();
-        if ((!isNull(srSetup.getCaPoints()) && srSetup.getCaPoints().compareTo(BigDecimal.ZERO) > 0)
-                || (!isNull(srSetup.getCaPoints())&& srSetup.getCaLateFlwPnts().compareTo(BigDecimal.ZERO) > 0
-                ) || (!isNull(srSetup.getCaPoints()) && srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0)) {
+//        if ((!isNull(srSetup.getCaPoints()) && srSetup.getCaPoints().compareTo(BigDecimal.ZERO) > 0)
+//                || (!isNull(srSetup.getCaPoints())&& srSetup.getCaLateFlwPnts().compareTo(BigDecimal.ZERO) > 0
+//                ) || (!isNull(srSetup.getCaPoints()) && srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0)) {
             caTransactions = calculateCaRating(spSupplierSearch, srSetup, spSupplierRatingResult, 
                 childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
-        }
+//        }
         
         return caTransactions;
     }

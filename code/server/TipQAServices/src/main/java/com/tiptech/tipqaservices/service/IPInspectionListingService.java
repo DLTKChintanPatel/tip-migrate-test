@@ -1,9 +1,11 @@
-// LINT_TAG 950E2A0C9EABF704A702983C03093FF82F610C9A2C75F5B3FF54800DEBF398A9
+// LINT_TAG AF1B4E0D41F6C8BC4BB3EC48D7EC55ED2B1C7B84A8D3A0DF06810EDFF1FACBD5
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -19,16 +21,17 @@ import com.tiptech.tipqaservices.dto.InspectListResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionListingResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldRequestDTO;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.List;
 
 @Service( value = "IPInspectionListingService" )
 @Scope( "singleton" )
@@ -53,6 +56,9 @@ public class IPInspectionListingService {
     
     @Autowired
     private QueryService queryService;
+
+    @Autowired
+    private SecurityDAO securityDAO;
     
     @Autowired
     private TestInspectListService testInspectListService;
@@ -250,8 +256,20 @@ public class IPInspectionListingService {
     
     public InspectListResponseDTO queryIPInspectList(QueryRequestDTO req) throws Throwable {
         InspectListResponseDTO response = new InspectListResponseDTO();
+
+        IpPwadmin ipPwadmin = securityDAO.getIpPwadmin( userInfo.getSecurityGroups(), userInfo.getBusinessUnit() );
         
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
+
+        if (ipPwadmin == null || !"T".equals(ipPwadmin.getAllowViewEditInspections())) {
+            StringBuilder sb = new StringBuilder();
+            sb.append("AND (IP_RECORD.STARTED_BY = ");
+            sb.append(StringHelper.stringToSQLString(userInfo.getLoginId()));
+            sb.append(" OR IP_RECORD.INSP_BY = ");
+            sb.append(StringHelper.stringToSQLString(userInfo.getLoginId()));
+            sb.append(")");
+            qOptions.getCriteria().add(sb.toString());
+        }
         
         List<String> buList = new ArrayList();
         buList.add( userInfo.getBusinessUnit() );
