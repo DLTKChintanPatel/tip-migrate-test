@@ -1,4 +1,4 @@
-// LINT_TAG 4F95FC26A49B1A7C29F4232ADB679EB08C90A7A76C2E6E3FC029299F34727F
+// LINT_TAG 9A0179551440F5FF3FFEAFF75382DFB0A9F3CB8ABCAD15B3BDEC69ED66E42458
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2720,8 +2720,7 @@ public class InspectionService {
         IpSetup ipSetup = inspectionDAO.getIpSetup( ipRecord.getBusinessUnit() );
         
         boolean isSerializedInspection = ( req.getSerialNumbers() != null && !req.getSerialNumbers().isEmpty() );
-        
-        
+
         boolean writeWoUpdates = false;
         
         if ( ipRecord == null ) {
@@ -2869,11 +2868,15 @@ public class InspectionService {
                     IpTransact ipTransact = transactionDAO.getIpTransact(req.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn() );
                     if ( ipTransact == null ) {
                         ipTransact = new IpTransact();
+                        BeanUtils.copyProperties( ipTransact, ipRecord );
                     }
-                    BeanUtils.copyProperties( ipTransact, ipRecord );
-                    BeanUtils.copyProperties( ipTransact, serialNumberSaveDTO );
+
+                    copyProperties(serialNumberSaveDTO, ipTransact, PropertyHelper.getNullPropertyNames(serialNumberSaveDTO));
                     ipTransact.setDateTransact( currentDBDate );
                     ipTransact.setMrpStatus( serialNumberSaveDTO.getMrpStatus() );
+                    ipTransact.setHeatCode( serialNumberSaveDTO.getHeatCode() );
+                    ipTransact.setDateCode( serialNumberSaveDTO.getDateCode() );
+                    ipTransact.setLotCode( serialNumberSaveDTO.getLotCode() );
                     ipTransact.setWhoResp(req.getInspBy() );
                     ipTransact.setUidConfirmed( "F" );
                     transactionDAO.saveIpTransact( ipTransact );

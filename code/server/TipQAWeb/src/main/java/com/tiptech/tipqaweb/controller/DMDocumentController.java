@@ -1,4 +1,4 @@
-// LINT_TAG 6499DA300DE161C5040E265105CA7A0880FD83A0F7A54674FCDAEDFE574AA92D
+// LINT_TAG 7E35401DD04586082F40D735DE91CAA680ECE4C0C128DB0ADD35A2772722501A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1086,7 +1086,7 @@ public class DMDocumentController {
     
     @RequestMapping(value = "dm/unlockLogout", method = RequestMethod.PUT)
     public @ResponseBody RecordLockingResponseDTO dmUnlockLogout(@RequestBody DmRecordGetRequestDTO aRequest, HttpServletRequest request) {
-        RecordLockingResponseDTO response = null;
+        RecordLockingResponseDTO response = new RecordLockingResponseDTO();
         try {
             if (aRequest != null && aRequest.validate()) {
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
