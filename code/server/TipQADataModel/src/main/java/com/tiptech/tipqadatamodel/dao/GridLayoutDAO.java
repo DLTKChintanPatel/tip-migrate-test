@@ -1,4 +1,4 @@
-// LINT_TAG C46950DF08AEF071E985CEDD7E3DDC8DF5920069F8A69BF201F2668B8826F86F
+// LINT_TAG 6456388E545C4BBD8D657FA2B37EEF507FB6E96B0E195D1F4769D389D1E005B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -163,7 +163,7 @@ public class GridLayoutDAO extends BaseDAO{
         return publicGridConfigs.size() > 0? publicGridConfigs.get(0) : null;
     }
     
-    public List<GUserSettings> getPublicGridConfigs(List<Long> securityGroups, String screenName){
+    public List<GUserSettings> getPublicGridConfigs(List<Long> securityGroups, String screenName, String whereFrom){
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sb = new StringBuilder(2000);
@@ -184,7 +184,11 @@ public class GridLayoutDAO extends BaseDAO{
         query.setParameterList("SECURITY_GROUPS", securityGroups);
         query.setParameter("GLOBAL_SETTING_TYPE", GLOBAL_SETTING_TYPE);
         query.setParameter("SCREEN_NAME", screenName);
-        query.setParameter("SPECIFIC_NAME", SPECIFIC_NAME);
+        if("findFormSaveQuery".equals(whereFrom)) {
+            query.setParameter("SPECIFIC_NAME", "FIND_FORM_SAVED_QUERY");
+        } else {
+            query.setParameter("SPECIFIC_NAME", SPECIFIC_NAME);
+        }
         query.setParameter("VERSION", VERSION);
         List<GUserSettings> publicGridConfigs = query.list();
         return publicGridConfigs;
