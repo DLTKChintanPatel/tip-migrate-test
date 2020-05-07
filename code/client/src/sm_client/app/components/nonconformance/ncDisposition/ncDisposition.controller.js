@@ -1,4 +1,4 @@
-// LINT_TAG CF30259BE80C27F3084D0BD2FEE30E39EFE4C10F5AB99968B5D5827843BB943
+// LINT_TAG 9131A998D910D09C4BE655D0E29828CAF37248BE5AAA6296A1702F8CF586EEF0
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -4622,11 +4622,6 @@ class ncDispositionController extends NonconformanceController {
     cancleDisable() {
         let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsDisposition349.accessType == 'V';
         return isDisable;
-    }
-
-    //https://dev.to/alldanielscott/how-to-compare-numbers-correctly-in-javascript-1l4i
-    compareDecimalEqual(a, b, delta = Number.EPSILON) {
-        return Math.abs(a - b) < delta;
     }
 }
 

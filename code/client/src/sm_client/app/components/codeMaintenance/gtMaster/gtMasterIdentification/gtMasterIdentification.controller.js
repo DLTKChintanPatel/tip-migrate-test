@@ -1,4 +1,4 @@
-// LINT_TAG 4642BE1C341386FABB14D9A10E969071E4B4C0368BEB2DC0239B9E149886EC8
+// LINT_TAG C8F862843139010EBB120B425B172354C7300E92FA2AE4780171A76E43D6BA40
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -1771,6 +1771,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "dataSourceName":          "domain.gtMaster",
                 "bindValue":               "invDate",
                 "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "dateOfInventoryFieldClicked",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -2332,6 +2333,13 @@ class GTMasterIdentificationController extends GTMasterController {
             }
         }
         return doLogout;
+    }
+
+    dateOfInventoryFieldClicked() {
+        if (this.domain.gtMaster.invDate == null || this.domain.gtMaster.invDate == undefined) {
+            this.domain.gtMaster.invDate = new Date(this.dateToFrmtDateDetailedWithoutSecMillisec(new Date()));
+            this.dataModified();
+        }
     }
 }
 

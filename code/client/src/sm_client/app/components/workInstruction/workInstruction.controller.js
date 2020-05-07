@@ -1,4 +1,4 @@
-// LINT_TAG 3A2F7318E15ED35404227044432ACBDAC37275217BB4D38357DDA9FEC57E9843
+// LINT_TAG FC8BD6574036B61A98DAB8FB222B6074DEC299196BD9376AD4BF57C717783775
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -147,6 +147,8 @@ class WorkInstructionController extends ComponentController {
         if (this.$state.current.name.includes("app.workinstruction.workinstructionsteprelation")) {
             this.$state.go( 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist' );
         } else if (this.$state.current.name.includes("app.workinstruction.workordersteprelation")) {
+            this.$state.go('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
+        } else if (this.$state.current.name.includes("app.workinstruction.workinstructionlist")) {
             this.$state.go('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
         }
     }

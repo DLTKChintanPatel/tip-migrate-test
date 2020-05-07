@@ -1,4 +1,4 @@
-// LINT_TAG F660DB332BA5C835B92D12300F4140259B5EBCA147974787D0228A7AB3532E6C
+// LINT_TAG AB153DCC02DE995380AE3588A9298D5BCED9DA92D4C27816A72A4BC4A1C3F895
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -40,6 +40,8 @@ class IpInspectController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.notificationService = notificationService;
         this.inspectionProcessCodeGridContainer = "inspectionProcessCodeGridContainer";
+        this.keyDataGridContainer = "IpModifyKeyDataListGridContainer";
+        this.currentKeyDataResults = [];
         this.traceBySerialGridContainer = 'traceBySerialGridContainer';
         this.inspectionProcessCodeGridData = [];
         this.disableProcessCodeDelete = true;
@@ -2692,11 +2694,6 @@ class IpInspectController extends ComponentController {
             returnVal = false;
         } else if ( this.domain.locus === 'SFE' ) {
             returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' ;
-        } else if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipPwadmin &&
-                    this.domain.inspectDetails.ipPwadmin.allowViewEditInspections != 'T' &&
-                    this.domain.inspectDetails.ipRec.startedBy != this.userData.loginId &&
-                    this.domain.inspectDetails.ipRec.inspBy != this.userData.loginId) {
-            returnVal = false;
         }
         return returnVal;
     }
@@ -4031,6 +4028,141 @@ class IpInspectController extends ComponentController {
             //this.domain.newNcFromIP = [ncNumber, inspectionData, nonconformanceListDto, selectedNcType];
             this.createNewNCFromIP ( this.domain.newNcFromIP[0], this.domain.newNcFromIP[1], this.domain.newNcFromIP[2], this.domain.newNcFromIP[3], true );
         }
+    }
+
+    getKeyDataGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        let self = this;
+        gridConfig.columns = this.ipInspectService.getModifyKeyDataColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": true
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = e.component;
+
+            if (this.keyDataList.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = dataGrid.getDataSource().sort();
+
+                let lastSelectedRow = self.currentSelectedKeyData;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                    dataGrid.selectRowsByIndexes(0);
+                    this.currentSelectedKeyData = dataGrid.getSelectedRowsData(0)[0];
+                } else if (lastSelectedRow) {
+                    this.changeSelectedKeyData();
+                }
+
+                self.keyDataMapSource.filter(filter ? filter : null);
+                self.keyDataMapSource.sort(sortOptions ? sortOptions : null);
+
+                self.currentKeyDataResults = self.keyDataMapSource.store()._array;
+
+                if (filter || sortOptions) {
+                    self.keyDataMapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.currentKeyDataResults = items;
+                        });
+                }
+                if (self.firstKeyResultLoad) {
+                    self.currentSelectedKeyDataIndex = 0;
+                    self.currentSelectedKeyData = self.currentKeyDataResults[self.currentSelectedKeyDataIndex];
+                    self.changeSelectedKeyData();
+                    self.firstKeyResultLoad = false;
+                }
+            }
+        };
+        gridConfig.onRowClick = (e) => {
+            this.currentSelectedKeyData = e.data;
+            this.currentSelectedKeyDataIndex = this.currentKeyDataResults.findIndex(row => row.riTransactPk == e.data.riTransactPk);
+            this.changeSelectedKeyData();
+        };
+        gridConfig.onRowUpdated = () => {
+            this.keyDataModified = true;
+        };
+        return gridConfig;
+    }
+
+    changeSelectedKeyData() {
+        let dataGrid = getGridInstance(this.keyDataGridContainer);
+        dataGrid.selectRows(this.currentSelectedKeyData, false);
+    }
+
+    allowKeyDataPrev() {
+        return this.currentSelectedKeyDataIndex != 0 && this.currentKeyDataResults.length;
+    }
+
+    allowKeyDataNext() {
+        return this.currentSelectedKeyDataIndex != this.currentKeyDataResults.length - 1 && this.currentKeyDataResults.length;
+    }
+
+    firstKeyData() {
+        this.currentSelectedKeyDataIndex = 0;
+        this.currentSelectedKeyData = this.currentKeyDataResults[this.currentSelectedKeyDataIndex];
+        this.changeSelectedKeyData();
+    }
+
+    prevKeyData() {
+        this.currentSelectedKeyDataIndex--;
+        this.currentSelectedKeyData = this.currentKeyDataResults[this.currentSelectedKeyDataIndex];
+        this.changeSelectedKeyData();
+    }
+
+    nextKeyData() {
+        this.currentSelectedKeyDataIndex++;
+        this.currentSelectedKeyData = this.currentKeyDataResults[this.currentSelectedKeyDataIndex];
+        this.changeSelectedKeyData();
+    }
+
+    lastKeyData() {
+        this.currentSelectedKeyDataIndex = this.currentKeyDataResults.length - 1;
+        this.currentSelectedKeyData = this.currentKeyDataResults[this.currentSelectedKeyDataIndex];
+        this.changeSelectedKeyData();
+    }
+
+    showModifyKeyData() {
+        this.keyDataList = angular.copy(this.domain.inspectDetails.serialList);
+        this.firstKeyResultLoad = true;
+
+        if ( this.keyDataList && this.keyDataList.length > 0) {
+            this.keyDataMapSource = new DevExpress.data.DataSource( {
+                "store":    this.keyDataList,
+                "paginate": false
+            } );
+            this.keyDataGridConfig = this.getKeyDataGridConfig();
+            angular.element( '#modifyKeyDataModal' ).modal( 'show' );
+        }
+    }
+
+    modifyKeyDataClickOk() {
+        $log.info("modifyKeyDataClickOk");
+        angular.element( '#modifyKeyDataModal' ).modal( 'hide' );
+        let dataGrid = getGridInstance( this.keyDataGridContainer );
+        dataGrid.saveEditData().then( () => {
+            let params = {
+                "serialNums": this.keyDataList
+            };
+            this.dataService.updateIpKeyData(params).then( result => {
+                let data = result.data;
+                if (data.message) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.success) {
+                        this.getInspectionData();
+                    } else {
+                        this.messageDialogBoxService.show("UPDATE_FAILED", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                }
+            });
+        });
     }
 }
 

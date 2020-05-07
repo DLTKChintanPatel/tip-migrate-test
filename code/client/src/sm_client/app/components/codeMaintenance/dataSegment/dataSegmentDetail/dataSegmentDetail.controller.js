@@ -1,4 +1,4 @@
-// LINT_TAG E17179B843C94ABF46E1D74FE936AAE7CF801A40F2E8BAFB611F9AD4E0CAE94B
+// LINT_TAG 7D5E924907817188AF82DA79DE6DB2CB103AF16DE6EC16D1DF9D4AE2FAE13973
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -1663,6 +1663,25 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.assetInputType = 'assetNumber';
         this.clearAssetInputs(true);
         this.setAssetInputLabel();
+    }
+
+    testConnection() {
+        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
+            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
+            let params = {
+                "deviceId":      this.segmentRecord.machineDataDeviceId ? this.segmentRecord.machineDataDeviceId : "",
+                "testName":      this.segmentRecord.machineDataTestName ? this.segmentRecord.machineDataTestName : "",
+                "orderNumber":   "",
+                "operationCode": ""
+            };
+            this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.value) {
+                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        }
     }
 }
 
