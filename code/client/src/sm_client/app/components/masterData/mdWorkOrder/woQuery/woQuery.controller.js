@@ -339,7 +339,7 @@ class WOQueryController extends MasterDataController {
             'planningGroup':           this.dataObject.planningGroup || null,
             'lotCode':                 this.dataObject.lotCode ? this.dataObject.lotCode : null,
             'projectPriorityRating':   this.dataObject.projectPriorityRating || null,
-            'prioritySn':              this.dataObject.prioritySn || null,
+            'prioritySequence':        this.dataObject.prioritySequence || null,
             'hostWorkOrderPriority':   this.dataObject.hostWorkOrderPriority || null
         };
     }
