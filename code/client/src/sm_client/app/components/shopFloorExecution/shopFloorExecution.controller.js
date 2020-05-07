@@ -1,4 +1,4 @@
-// LINT_TAG 26368CBFAB746FBB94F9C14E2FADCD9D782906D96A13C8A7C86C817DFB2495E8
+// LINT_TAG DD2E4E825C7F68D12B2A14E224C645DDB54ECFFA261DE7E30CBB604227B3C54A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10127,6 +10127,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.enableSerialNumbers(this, false);
         if (!this.checkShopDataInEditState()) {
             this.enableShopData(this, false);
+            this.domain.currentOperationInfo.isOperationReadOnly = true;
+            this.scope.$broadcast('OPERATION_CHANGED');
         }
     }
 
