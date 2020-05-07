@@ -118,7 +118,7 @@ class CaApprovalsController extends CorrectiveActionController {
         if ( this.caRecord && this.caRecord.casn > 0 ) {
             this.applyMenuItemAccess();
             this.loadCommentMemoText();
-            super.lockCa( this.caRecord.casn );
+            // super.lockCa( this.caRecord.casn );
             super.setHeaderInfo(this.caRecord, this.parentScope);
         }
 
@@ -261,11 +261,16 @@ class CaApprovalsController extends CorrectiveActionController {
     }
 
     addRequirement () {
+        super.lockCa( this.caRecord.casn );
         this.findFormLoaded.reassign = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.addApprovalGrp = true;
             openPersonApprovalGroupModal( this, "CA_APPROVALS_NO_DEFAULT" );
         }, 0);
+    }
+
+    approvalGroupFindFormGridClickCancel () {
+        super.unlockCa( this.caRecord.casn );
     }
 
     createCAApprovalGroup ( newWhoResp ) {
@@ -297,6 +302,7 @@ class CaApprovalsController extends CorrectiveActionController {
                 angular.element( '#findAssigneeModel' ).modal( 'hide' );
                 this.caData.caResults = data.caRecord;
                 super.setHeaderInfo( this.caData.caResults, this.parentScope );
+                super.unlockCa( this.caRecord.casn );
                 this.$state.go( 'app.correctiveaction.caapprovals', {}, { "reload": 'app.correctiveaction.caapprovals' } );
             }
         } );
@@ -313,6 +319,10 @@ class CaApprovalsController extends CorrectiveActionController {
 
     createApproval ( params ) {
         return this.dataService.createOrUpdateCaApproval( params ).then( result => result.data );
+    }
+
+    unlockRecord() {
+        super.unlockCa( this.caRecord.casn );
     }
 
     initDragging ( $gridElement, self ) {
@@ -363,6 +373,7 @@ class CaApprovalsController extends CorrectiveActionController {
     }
 
     markNotAppli () {
+        super.lockCa( this.caRecord.casn );
         if ( this.selectedRowData.datetimeAppr != null ) {
             this.warningMessage = "This approval has already been marked.";
             angular.element( '#warningMessCaAppr' ).modal( 'show' );
@@ -408,12 +419,14 @@ class CaApprovalsController extends CorrectiveActionController {
                 } else {
                     this.caData.caResults = data.caRecord;
                     super.setHeaderInfo( this.caData.caResults, this.parentScope );
+                    super.unlockCa( this.caRecord.casn );
                     this.$state.go( 'app.correctiveaction.caapprovals', { 'canAutoProcess': true }, { "reload": 'app.correctiveaction.caapprovals' } );
                 }
             } );
     }
 
     markAsApprove () {
+        super.lockCa( this.caRecord.casn );
         if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
             this.warningMessage = "This approval has already been marked.";
             angular.element( '#warningMessCaAppr' ).modal( 'show' );
@@ -444,6 +457,7 @@ class CaApprovalsController extends CorrectiveActionController {
     }
 
     markAsReject () {
+        super.lockCa( this.caRecord.casn );
         if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
             this.warningMessage = "This approval has already been marked.";
             angular.element( '#warningMessCaAppr' ).modal( 'show' );
@@ -613,6 +627,7 @@ class CaApprovalsController extends CorrectiveActionController {
 
     forceLoginIdApprCancel() {
         this.forceLoginIdApprAction = null;
+        super.unlockCa( this.caRecord.casn );
         angular.element( '#forceLoginIdApprModal' ).modal( 'hide' );
     }
 
@@ -666,6 +681,7 @@ class CaApprovalsController extends CorrectiveActionController {
                     this.caData.caResults = data.caRecord;
                     this.apprModelClear();
                     super.setHeaderInfo( this.caData.caResults, this.parentScope );
+                    super.unlockCa( this.caRecord.casn );
                     this.$state.go( 'app.correctiveaction.caapprovals', { 'canAutoProcess': true }, { "reload": 'app.correctiveaction.caapprovals' } );
                 }
             } );
@@ -707,6 +723,7 @@ class CaApprovalsController extends CorrectiveActionController {
                     this.caData.caResults = data.caRecord;
                     this.apprModelClear();
                     super.setHeaderInfo( this.caData.caResults, this.parentScope );
+                    super.unlockCa( this.caRecord.casn );
                     this.$state.go( 'app.correctiveaction.caapprovals', {}, { "reload": 'app.correctiveaction.caapprovals' } );
                 }
             } );
@@ -727,6 +744,7 @@ class CaApprovalsController extends CorrectiveActionController {
 
     addMemoText () {
         this.updatecommentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
+        super.lockCa( this.caRecord.casn );
         angular.element( '#approvalCommentsModel' ).modal( 'show' );
     }
 
@@ -746,6 +764,7 @@ class CaApprovalsController extends CorrectiveActionController {
         this.caApprovalsService.updateApprovalComment( descriptionMemoReqDto )
             .then( data => {
                 this.domain.setCaRecord( data.caRecord );
+                super.unlockCa( this.caRecord.casn );
                 angular.element( '#approvalCommentsModel' ).modal( 'hide' );
             } );
     }
