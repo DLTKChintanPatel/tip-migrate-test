@@ -1,4 +1,4 @@
-// LINT_TAG 1F39FF3830B660E08C386A75BDE631432EC1D038BE17F09BF022CA2B94899838
+// LINT_TAG E382476637973B045C6C4FCE61160168F7B87648EADD78AB32E97DED038F214A
 package com.tiptech.tipqaservices.dto;
 
 import java.util.Date;
@@ -6,6 +6,7 @@ import java.util.Date;
 
 public class RecordLockFindFormRequestDTO {
     private Long lockSn;
+    private String lockValue;
     private String lockBy;
     private Date lockDateFrom;
     private Date lockDateTo;
@@ -16,6 +17,14 @@ public class RecordLockFindFormRequestDTO {
 
     public void setLockSn(Long lockSn) {
         this.lockSn = lockSn;
+    }
+
+    public String getLockValue() {
+        return lockValue;
+    }
+
+    public void setLockValue(String lockValue) {
+        this.lockValue = lockValue;
     }
 
     public void setLockBy(String lockBy) {

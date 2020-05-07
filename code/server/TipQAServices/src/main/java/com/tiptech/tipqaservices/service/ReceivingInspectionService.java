@@ -2461,7 +2461,7 @@ public class ReceivingInspectionService {
             int qtyCompare = 0;
             int totalQtyCompare = 1;
             int qtyPlusOneCompare = 1;
-            if (riCriteria.getQuantity() != null && riCriteria.getQuantityCount().intValueExact() != 0 ) {
+            if (riCriteria.getQuantity() != null ) {
                 qtyCompare = ((new BigDecimal(0L)).compareTo(riCriteria.getQuantity()));
                 totalQtyCompare = totalQuantity.compareTo(riCriteria.getQuantity());
                 qtyPlusOneCompare = qtyCountPlusOne.compareTo(riCriteria.getQuantity());
