@@ -1,4 +1,4 @@
-// LINT_TAG 6456388E545C4BBD8D657FA2B37EEF507FB6E96B0E195D1F4769D389D1E005B
+// LINT_TAG 5593F7A201C5910C7066FF1961E45B0944FBA731156E417045683C296842957C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -125,7 +125,7 @@ public class GridLayoutDAO extends BaseDAO{
         }
         cr.add(Restrictions.eq("module", MODULE));
         cr.add(Restrictions.eq("version", VERSION));
-        if("findFormSaveQuery".equals(whereFrom)) {
+        if(whereFrom != null && "findFormSaveQuery".equals(whereFrom)) {
             cr.add(Restrictions.eq("specificName", "FIND_FORM_SAVED_QUERY"));
         } else {
             cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
@@ -184,7 +184,7 @@ public class GridLayoutDAO extends BaseDAO{
         query.setParameterList("SECURITY_GROUPS", securityGroups);
         query.setParameter("GLOBAL_SETTING_TYPE", GLOBAL_SETTING_TYPE);
         query.setParameter("SCREEN_NAME", screenName);
-        if("findFormSaveQuery".equals(whereFrom)) {
+        if(whereFrom != null && "findFormSaveQuery".equals(whereFrom)) {
             query.setParameter("SPECIFIC_NAME", "FIND_FORM_SAVED_QUERY");
         } else {
             query.setParameter("SPECIFIC_NAME", SPECIFIC_NAME);
