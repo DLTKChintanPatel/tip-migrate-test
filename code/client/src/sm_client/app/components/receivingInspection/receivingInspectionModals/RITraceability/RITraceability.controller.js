@@ -1,4 +1,4 @@
-// LINT_TAG D66211DB673F931C00A4F336C510921FC582139405AEDD1580F301A9628E3093
+// LINT_TAG C5CCC14397A6A05AA37CEDD82C138524839E25459C5F9D8E195DA7909A668BC1
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -381,8 +381,10 @@ class RITraceabilityController extends ReceivingInspectionController {
     }
 
     openManufacturerFindForm() {
-        openManufacturerFindForm(this);
-        angular.element('#manufacturerQuery').modal('show');
+        if (!this.isViewOnly) {
+            openManufacturerFindForm(this);
+            angular.element('#manufacturerQuery').modal('show');
+        }
     }
     manufacturerFindFormGridClickOK(data) {
         let record = data[0];

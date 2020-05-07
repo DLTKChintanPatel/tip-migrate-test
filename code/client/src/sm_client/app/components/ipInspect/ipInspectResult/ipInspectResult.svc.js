@@ -1,5 +1,6 @@
-// LINT_TAG BC62C70E2187371844254C5FAB15C501DD3AC046E2310626EA633BD158DBE4F9
+// LINT_TAG 6B6FD337CDDF4B96A526C73F48665E9485E2494BD78D810F50A4EB0B879837E0
 'use strict';
+import $log from 'hlog';
 
 class ipInspectResultService {
     constructor ( dataService, $q ) {
@@ -69,7 +70,7 @@ class ipInspectResultService {
         return this.dataService.listCriteria(request).then(result => result.data);
     }
 
-    getDispositionListColumns ( lang, $scope, $compile ) {
+    getDispositionListColumns ( lang, self, $scope, $compile ) {
         //toad call for this page calls these tables, not sure which are needed:
         //IP_TYPE
         //G_ITEM_MASTER
@@ -95,34 +96,49 @@ class ipInspectResultService {
                 }
             },
             {
-                "alignment": "center",
-                "dataField": 'serialNum', //IP_TRANSACT.SERIAL_NUM
-                "caption":   lang.SERIAL_NUMBER
+                "alignment":    "center",
+                "dataField":    'serialNum', //IP_TRANSACT.SERIAL_NUM
+                "caption":      lang.SERIAL_NUMBER,
+                "allowEditing": false
             },
             {
-                "alignment": "center",
-                "dataField": 'heatCode', //IP_TRANSACT.HEAT_CODE
-                "caption":   lang.HEAT_CODE
+                "alignment":     "center",
+                "dataField":     'heatCode', //IP_TRANSACT.HEAT_CODE
+                "caption":       lang.HEAT_CODE,
+                "allowEditing":  (self.canEditIP() && self.domain.inspectDetails.ipRec.inspStatus == 'C' && self.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T'),
+                "customizeText": function(cell) {
+                    return cell.valueText.toUpperCase();
+                }
             },
             {
-                "alignment": "center",
-                "dataField": 'dateCode', //IP_TRANSACT.DATE_CODE
-                "caption":   lang.DATE_CODE
+                "alignment":     "center",
+                "dataField":     'dateCode', //IP_TRANSACT.DATE_CODE
+                "caption":       lang.DATE_CODE,
+                "allowEditing":  (self.canEditIP() && self.domain.inspectDetails.ipRec.inspStatus == 'C' && self.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T'),
+                "customizeText": function(cell) {
+                    return cell.valueText.toUpperCase();
+                }
             },
             {
-                "alignment": "center",
-                "dataField": 'lotCode', //IP_TRANSACT.LOT_CODE
-                "caption":   lang.LOT_CODE
+                "alignment":     "center",
+                "dataField":     'lotCode', //IP_TRANSACT.LOT_CODE
+                "caption":       lang.LOT_CODE,
+                "allowEditing":  (self.canEditIP() && self.domain.inspectDetails.ipRec.inspStatus == 'C' && self.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T'),
+                "customizeText": function(cell) {
+                    return cell.valueText.toUpperCase();
+                }
             },
             {
-                "alignment": "center",
-                "dataField": 'quantity', //IP_TRANSACT.QUANTITY
-                "caption":   lang.QUANTITY
+                "alignment":    "center",
+                "dataField":    'quantity', //IP_TRANSACT.QUANTITY
+                "caption":      lang.QUANTITY,
+                "allowEditing": false
             },
             {
-                "alignment": "center",
-                "dataField": 'mrpStatus', //IP_TRANSACT.MRP_STATUS
-                "caption":   lang.DISPOSITION_CODE
+                "alignment":    "center",
+                "dataField":    'mrpStatus', //IP_TRANSACT.MRP_STATUS
+                "caption":      lang.DISPOSITION_CODE,
+                "allowEditing": false
             },
             {
                 "alignment":    "center",
@@ -133,34 +149,40 @@ class ipInspectResultService {
                         container.append( `${options.data.whoResp} ` );
                         container.append( $compile( `<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>` )( $scope ) );
                     }
-                }
+                },
+                "allowEditing": false
             },
             {
-                "alignment": "center",
-                "dataField": 'dateTransact', //IP_TRANSACT.DATE_TRANSACT
-                "dataType":  'date',
-                "caption":   lang.DATE_TRANSACTED
+                "alignment":    "center",
+                "dataField":    'dateTransact', //IP_TRANSACT.DATE_TRANSACT
+                "dataType":     'date',
+                "caption":      lang.DATE_TRANSACTED,
+                "allowEditing": false
                 //need hours/min/seconds
             },
             {
-                "alignment": "center",
-                "dataField": 'childNcsn',
-                "caption":   lang.NC_NUMBER
+                "alignment":    "center",
+                "dataField":    'childNcsn',
+                "caption":      lang.NC_NUMBER,
+                "allowEditing": false
             },
             {
-                "alignment": "center",
-                "dataField": 'storedUid', //IP_TRANSACT.STORED_UID
-                "caption":   lang.STORED_UID
+                "alignment":    "center",
+                "dataField":    'storedUid', //IP_TRANSACT.STORED_UID
+                "caption":      lang.STORED_UID,
+                "allowEditing": false
             },
             {
-                "alignment": "center",
-                "dataField": 'concatenatedUid', //IP_TRANSACT.CONCATENATED_UID
-                "caption":   lang.CONCAT_UID
+                "alignment":    "center",
+                "dataField":    'concatenatedUid', //IP_TRANSACT.CONCATENATED_UID
+                "caption":      lang.CONCAT_UID,
+                "allowEditing": false
             },
             {
-                "alignment": "center",
-                "dataField": 'uidConfirmed', //IP_TRANSACT.UID_CONFIRMED
-                "caption":   lang.UID_CONFIRMED
+                "alignment":    "center",
+                "dataField":    'uidConfirmed', //IP_TRANSACT.UID_CONFIRMED
+                "caption":      lang.UID_CONFIRMED,
+                "allowEditing": false
             }
         ];
     }
