@@ -1,16 +1,11 @@
-// LINT_TAG 543774208F58787106B0E0D69FC161A17671070B521A2602E04084E0B25DFF39
+// LINT_TAG EFD681D67D12B55DDA131CC7F17FB4B94FB4A7AC283DFA305732A94B9E0D674E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.RiTransactHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
@@ -18,6 +13,16 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 @Repository(value = "TransactionDAO")
 @Transactional
@@ -57,7 +62,7 @@ public class TransactionDAO extends BaseDAO {
         sb.append("				  and (STEP_ORDER_SUB = :STEP_ORDER_SUB)) ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("OPERATION_CODE", operation);
@@ -84,7 +89,7 @@ public class TransactionDAO extends BaseDAO {
         sb.append("	and (STEP_ORDER_SUB = :STEP_ORDER_SUB) ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("OPERATION", operation);
@@ -110,6 +115,31 @@ public class TransactionDAO extends BaseDAO {
             list = new ArrayList<>();
         }
         return list;
+    }
+
+    public IpTransact getIpTransact(long pk) {
+        Session session = sessionFactory.getCurrentSession();
+        return getIpTransact(session, pk);
+    }
+
+    public IpTransact getIpTransact(Session session, long pk) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<IpTransact> criteria = builder.createQuery(IpTransact.class);
+        Root<IpTransact> root = criteria.from(IpTransact.class);
+
+        final List<Predicate> predicates = new ArrayList<>(1);
+
+        predicates.add(builder.equal(root.get("ipTransactPk"), pk));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<IpTransact> rlist = session.createQuery(criteria).getResultList();
+
+        IpTransact response = null;
+        if (!rlist.isEmpty()) {
+            response = rlist.get(0);
+        }
+        return response;
     }
 
     public IpTransact getIpTransact(String businessUnit, long sn) {
@@ -162,7 +192,7 @@ public class TransactionDAO extends BaseDAO {
         sb.append("			  and WORK_ORDER = :WORK_ORDER) ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("OPERATION", operation);
@@ -269,7 +299,7 @@ public class TransactionDAO extends BaseDAO {
                     "AND IP_TRANSACT.IPSN            = :IPSN");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("IPSN", ipsn);
         List<Object[]> result = query.list();
