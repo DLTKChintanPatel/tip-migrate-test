@@ -1,4 +1,4 @@
-// LINT_TAG 4113782F319BCA160BEE4A575BAE7378623919508C3B1D879DA2D09E97B55935
+// LINT_TAG D2E1EBBB8FCDB16BBE6284099323B4EB334DDB6FBBE03E844AA20A4C1E51BC04
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -344,7 +344,8 @@ class OperationFindFormController extends ComponentController {
 
     clearFields () {
         $log.info( "clearFields" );
-        if (lookupParams.appliesTo.indexOf("APPLIES_TO_NC") != -1) {
+        if (lookupParams && lookupParams.appliesTo
+            && lookupParams.appliesTo.indexOf("APPLIES_TO_NC") != -1) {
             this.findForm = {};
             this.findForm.appliesToNc = true;
         } else {

@@ -1,4 +1,4 @@
-// LINT_TAG A9E866B84FFF7D6B909309AB45EF054755509D173175866C556E9D594053AB05
+// LINT_TAG E663D1352C6923556CB32C5FA4EDBA111EA2316AAA9ACE494746A0C837A14DDA
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -1616,6 +1616,25 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             this.htmlEditor.option('height', '1000px');
         } else {
             this.htmlEditor.option('height', '250px');
+        }
+    }
+
+    testConnection() {
+        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
+            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
+            let params = {
+                "deviceId":      this.domain.selectedListRow.machineDataDeviceId ? this.domain.selectedListRow.machineDataDeviceId : "",
+                "testName":      this.domain.selectedListRow.machineDataTestName ? this.domain.selectedListRow.machineDataTestName : "",
+                "orderNumber":   "",
+                "operationCode": ""
+            };
+            this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.value) {
+                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
         }
     }
 }

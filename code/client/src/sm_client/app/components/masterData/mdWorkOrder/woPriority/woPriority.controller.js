@@ -61,7 +61,7 @@ class WoPriorityController extends  MasterDataController {
                 if (data.data.message) {
                     this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.setSfePriority(data.data.sfePriority);
+                    this.setSfePriority(data.data);
                 }
             });
     }
@@ -75,6 +75,7 @@ class WoPriorityController extends  MasterDataController {
             "whoModified":  "",
             "priority":     ""
         };
+        this.prioritySequence = "";
         this.dataChanged();
     }
 
@@ -82,9 +83,10 @@ class WoPriorityController extends  MasterDataController {
         this.recordEdited = true;
     }
 
-    setSfePriority(sfePriority) {
-        this.sfePriority = sfePriority;
-        this.curresntSfePriority = angular.copy(sfePriority);
+    setSfePriority(sfePriorityData) {
+        this.sfePriority = sfePriorityData.sfePriority;
+        this.sfePriority.prioritySequence = sfePriorityData.prioritySequence;
+        this.curresntSfePriority = angular.copy(this.sfePriority);
     }
 
     cancelChange() {
@@ -115,9 +117,10 @@ class WoPriorityController extends  MasterDataController {
                 if (data.data.message) {
                     this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.setSfePriority(data.data.sfePriority);
+                    this.setSfePriority(data.data);
                     this.recordEdited = false;
                     this.domain.currentGridResults[this.domain.currentWoRecordIndex].priority = this.sfePriority.priority;
+                    this.domain.currentGridResults[this.domain.currentWoRecordIndex].prioritySequence = this.sfePriority.prioritySequence;
                 }
             });
     }
