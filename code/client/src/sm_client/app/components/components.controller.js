@@ -1,4 +1,4 @@
-// LINT_TAG E5DF2933D91808074F23FB3BE613B9ED7755234FB26A2F24449E3F0B07E91E0B
+// LINT_TAG 5E85A2E1196DD5C0EC466E25BCFA5A3E545BE06F1A493A06EB2330937BB418E7
 /**
  * Base controller class
  */
@@ -2078,6 +2078,11 @@ class ComponentController {
                 angular.element('#' + id).focus();
             }
         }, 50);
+    }
+
+    //https://dev.to/alldanielscott/how-to-compare-numbers-correctly-in-javascript-1l4i
+    compareDecimalEqual(a, b, delta = Number.EPSILON) {
+        return Math.abs(a - b) < delta;
     }
 }
 
