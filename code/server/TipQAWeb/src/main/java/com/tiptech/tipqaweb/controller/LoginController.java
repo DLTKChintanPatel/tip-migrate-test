@@ -278,10 +278,16 @@ public class LoginController {
             logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));
             requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
             logger.info("RelayState attribute:"+ credential.getRelayState());
-            if(StringHelper.isNullorEmpty(credential.getRelayState())) {
+            if(!isNull(userLoginRequestDTO) && !StringHelper.isNullorEmpty(userLoginRequestDTO.getModuleId())) {
+                //when switching to SFE from TIPQA
+                requestDTO.setModuleId(userLoginRequestDTO.getModuleId());
+                applicationId = userLoginRequestDTO.getModuleId();
+            } else if(StringHelper.isNullorEmpty(credential.getRelayState())) {
+                //saml/login
                 requestDTO.setModuleId(credential.getAttributeAsString("moduleId"));
                 applicationId = credential.getAttributeAsString("moduleId");
             } else {
+                //saml/login?moduleId=SFE
                 requestDTO.setModuleId(credential.getRelayState().toUpperCase());
                 applicationId = credential.getRelayState().toUpperCase();
             }
@@ -289,7 +295,11 @@ public class LoginController {
         } catch(Exception e){
             logger.info(e.getMessage());
             requestDTO.setLoginId(authentication.getName());
-            applicationId = userInfo.getApplicationId().toString();
+            if(!isNull(userLoginRequestDTO) && !StringHelper.isNullorEmpty(userLoginRequestDTO.getModuleId())) {
+                applicationId = userLoginRequestDTO.getModuleId();
+            } else {
+                applicationId = userInfo.getApplicationId().toString();
+            }
             if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getBusinessUnit())){
                 requestDTO.setBusinessUnit(userLoginRequestDTO.getBusinessUnit());
             } else if( !isNull(userLoginRequestDTO) && isNullorEmpty(userLoginRequestDTO.getBusinessUnit()) ) {
