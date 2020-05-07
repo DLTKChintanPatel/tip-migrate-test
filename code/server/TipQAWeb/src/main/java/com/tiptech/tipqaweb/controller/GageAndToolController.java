@@ -1,4 +1,4 @@
-// LINT_TAG 54224F2751A5A216D61E62BD042CD58E7CA320585FF3A693B41EF6996F233A6E
+// LINT_TAG A7B2F8C9327C065C95288CCA43944171675BD343A149C58BBE464001050C6B4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,9 +9,50 @@ package com.tiptech.tipqaweb.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CopyWizardGtmasterRecordsSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DeleteGtProcessRowRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
+import com.tiptech.tipqadatamodel.dto.GetAssetStatusListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetCalRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetCalRecordResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetHistoryDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalibrationHistoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
+import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
+import com.tiptech.tipqadatamodel.dto.GtInactiveToolsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmHistoryReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
+import com.tiptech.tipqadatamodel.dto.GtPreviewCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtPreviewCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtResultToolUsageRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtResultToolUsageResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolCurrentlyInUseReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolFamilyRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolUsageSaveResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.StandardToolUsedHistoryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.CopyWizardGtmasterRecordsSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutRequestDTO;
+import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutResponseDTO;
+import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.GageRRDetailsRequestDTO;
+import com.tiptech.tipqaservices.dto.GageRRDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAssetStatusListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetGtToolUseResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInByEmployeeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInByEmployeeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromCustomerListRequestDTO;
@@ -21,56 +62,50 @@ import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListResponseDTO
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
-import com.tiptech.tipqaservices.dto.GtIntervalResultResponseListDTO;
-import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
-import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
-import com.tiptech.tipqaservices.dto.GtTransactionInByEmployeeResponseDTO;
-import com.tiptech.tipqaservices.dto.GtTypeGetRequestDTO;
-import com.tiptech.tipqaservices.dto.GtTypeRespDTO;
-import com.tiptech.tipqaservices.dto.SaveGtIntervalResultRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveGtTransactionInByEmployeeRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromCustomerRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromCustomerResponseDTO;
-import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromSupplierRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromSupplierResponseDTO;
-import com.tiptech.tipqaservices.dto.SaveGtTransactionInTransferInResponseDTO;
-import com.tiptech.tipqaservices.dto.SaveUpdateRecordToolUsagesRequestDTO;
-import com.tiptech.tipqaservices.service.GageAndToolService;
-import com.tiptech.tipqaservices.service.SaveGtTransactionInTransferInRequestDTO;
-import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
-import com.tiptech.tipqaservices.dto.CopyWizardGtmasterRecordsSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutRequestDTO;
-import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutResponseDTO;
-import com.tiptech.tipqaservices.dto.GageRRDetailsRequestDTO;
-import com.tiptech.tipqaservices.dto.GageRRDetailsResponseDTO;
-import com.tiptech.tipqaservices.dto.GetGtToolUseResponseDTO;
-import com.tiptech.tipqaservices.dto.GtCriteriaReqToolListRequestDTO;
-import com.tiptech.tipqaservices.dto.GtCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCalResultResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalibStdToolSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.GtCriteriaReqToolListRequestDTO;
+import com.tiptech.tipqaservices.dto.GtCriteriaReqToolListResponseDTO;
+import com.tiptech.tipqaservices.dto.GtIntervalResultResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtMasterReportRequestDTO;
+import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.GtProcessReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRAnalysisReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRValuesDTO;
 import com.tiptech.tipqaservices.dto.GtReverseRequestDTO;
+import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
 import com.tiptech.tipqaservices.dto.GtToolFamilyListResponseDTO;
+import com.tiptech.tipqaservices.dto.GtTransactionInByEmployeeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTransactionOutByEmployeeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTransactionOutToCustResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTransactionOutToSupResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTransactionOutToTransResponseDTO;
+import com.tiptech.tipqaservices.dto.GtTypeGetRequestDTO;
+import com.tiptech.tipqaservices.dto.GtTypeRespDTO;
 import com.tiptech.tipqaservices.dto.GtUpdateCaliResultsRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveGtIntervalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveGtTransactionInByEmployeeRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromCustomerRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromCustomerResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromSupplierRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveGtTransactionInFromSupplierResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveGtTransactionInTransferInResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionOutRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveUpdateRecordToolUsagesRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.service.GageAndToolService;
 import com.tiptech.tipqaservices.service.GtReportService;
-import java.util.ArrayList;
-import java.util.List;
-import javax.servlet.http.HttpServletRequest;
+import com.tiptech.tipqaservices.service.RecordLockingService;
+import com.tiptech.tipqaservices.service.SaveGtTransactionInTransferInRequestDTO;
+import com.tiptech.tipqaweb.service.PushNotificationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -78,7 +113,6 @@ import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -86,6 +120,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import javax.servlet.http.HttpServletRequest;
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
 @RestController(value = "GageAndToolController")
 public class GageAndToolController {
@@ -97,7 +137,13 @@ public class GageAndToolController {
     
     @Autowired
     private GtReportService gtReportService;
-    
+
+    @Autowired
+    private RecordLockingService recordLockingService;
+
+    @Autowired
+    private PushNotificationService pushNotificationService;
+
     @Loggable
     @RequestMapping(value = "gt/toolTypeStockRoomRel", method = RequestMethod.PUT)
     public @ResponseBody GtStockRoomListResponse getCustomer(@RequestBody BaseRequestDTO req){
@@ -1296,6 +1342,47 @@ public class GageAndToolController {
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/gt/unlockGtMaster", method = RequestMethod.PUT)
+    public @ResponseBody
+    RecordLockingResponseDTO unlockGtMaster(@RequestBody RecordLockingRequestDTO aRequest) {
+        RecordLockingResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                return recordLockingService.unLockRecordWithValue(0, "GT", aRequest.getLoginId(), aRequest.getLockValue(), aRequest.getBusinessUnit());
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            //RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+            response = new RecordLockingResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            //return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/gt/lockGtMaster", method = RequestMethod.PUT)
+    public @ResponseBody
+    RecordLockingResponseDTO lockGtMaster(@RequestBody RecordLockingRequestDTO aRequest) {
+        RecordLockingResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = recordLockingService.lockRecordWithValue(0, "GT", aRequest.getLoginId(), aRequest.getLockValue(), aRequest.getBusinessUnit(), false);
+                if(response.isSuccess()) {
+                    pushNotificationService.publish("GT"+aRequest.getLockValue()+aRequest.getBusinessUnit(), response.getLockStatus());
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            //RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+            response = new RecordLockingResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            //return response;
         }
         return response;
     }
