@@ -72,8 +72,8 @@ class QueryBuildController extends PurchasingDetailController {
         for (let field in this.purchaseData) {
             this.purchaseData[field] = undefined;
         }
-        this.purchaseData.activeStatus = true;
         this.queryBuildService.resetPurchaseDataFilters();
+        this.purchaseData = this.queryBuildService.purchaseData;
     }
 
     getParamBase() {
