@@ -1,4 +1,4 @@
-// LINT_TAG E492B53A09D3A8C73E9A8D78C35DC3DC596F079B2A142528A272452BEA4BE314
+// LINT_TAG 26368CBFAB746FBB94F9C14E2FADCD9D782906D96A13C8A7C86C817DFB2495E8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4463,7 +4463,7 @@ class ShopFloorExecutionController extends ComponentController {
                                 }
                                 let sampleSize = this.customDataCaptureView[i].sampleSize > 1 ? this.customDataCaptureView[i].sampleSize : 1;
                                 if (this.customDataCaptureView[i].method === '%') {
-                                    this.customDataCaptureView[i].sampleQty = Math.ceil((this.domain.selectedWorkOrderData.orderQty * 100) / sampleSize);
+                                    this.setSpcDataEntrySampleQtyForPercentage(this.customDataCaptureView[i]);
                                 } else {
                                     this.customDataCaptureView[i].sampleQty = sampleSize;
                                 }
@@ -9818,6 +9818,20 @@ class ShopFloorExecutionController extends ComponentController {
 
     batchRecordChanged() {
         this.isBatchRecordEdited = true;
+        this.customDataCaptureView.forEach(element => {
+            if (element.elementType === 'spcDataEntry' && element.method === '%') {
+                this.setSpcDataEntrySampleQtyForPercentage(element);
+            }
+        });
+    }
+
+    setSpcDataEntrySampleQtyForPercentage(element) {
+        let sampleSize = element.sampleSize > 1 ? element.sampleSize : 1;
+        let quantity = this.domain.selectedWorkOrderData.orderQty;
+        if (this.currentSelectedBatch && this.currentSelectedBatch.quantity && this.currentSelectedBatch.quantity < quantity) {
+            quantity = this.currentSelectedBatch.quantity;
+        }
+        element.sampleQty = Math.ceil(quantity * sampleSize / 100);
     }
 
     setElementReadOnly(element) {
