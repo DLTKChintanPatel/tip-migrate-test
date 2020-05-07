@@ -908,7 +908,7 @@
                                     <label ng-mouseenter="vm.openHelpInfo('Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].QUANTITY}}</label>
                                 </div>
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <input class="form-control" ng-model="vm.newTcRecord.quantity" type="number">
+                                    <input class="form-control no-spin" ng-model="vm.newTcRecord.quantity" type="number" min="1">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">

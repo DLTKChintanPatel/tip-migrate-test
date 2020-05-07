@@ -2868,7 +2868,9 @@ class TcDetailController extends TraceableConfigurationController {
     serialAssignFindFormGridClickOK(selectedRow) {
         if (selectedRow && selectedRow.serialnum) {
             this.newTcRecord.ulSerialNumber = selectedRow.serialnum;
+            this.newTcRecord.workOrder = selectedRow.workOrder;
             this.newTcRecord.ulPartNumber = selectedRow.partNumber;
+            this.newTcRecord.quantity = 1;
         }
     }
 
