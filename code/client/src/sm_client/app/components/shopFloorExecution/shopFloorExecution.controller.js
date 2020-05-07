@@ -1,4 +1,4 @@
-// LINT_TAG F5427BFFB69FC740CE794A725EECC8A355366F298E1A62E43EB72596E5061ED8
+// LINT_TAG E492B53A09D3A8C73E9A8D78C35DC3DC596F079B2A142528A272452BEA4BE314
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8777,6 +8777,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     transactMaterialModalClickCancel() {
+        if (this.traceabilityEdited) {
+            this.cancelRecordTraceability();
+        }
         angular.element("#transactMaterialModal").modal("hide");
     }
 
@@ -9078,7 +9081,8 @@ class ShopFloorExecutionController extends ComponentController {
         let rows = getGridInstance(this.tcLowerLevelGridContainer).getSelectedRowsData();
         if (this.currentLowerLevelTransactionType.transactionType === 'N') {
             for (let row of rows) {
-                if (this.transactMaterialPartQuantity > row.totalRequiredQuantity) {
+                let issuedQuantity = row.issuedQuantity ? row.issuedQuantity : 0;
+                if (this.transactMaterialPartQuantity > issuedQuantity) {
                     let message = this.vari[0].CANNOT_DEALLOCATE_MORE_MATERIAL_THAN_HAS_BEEN_ISSUED;
                     this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
@@ -9092,7 +9096,8 @@ class ShopFloorExecutionController extends ComponentController {
             let testRow = () => {
                 if (currentRows.length == 0) {
                     for (let currentRow of angular.copy(rows)) {
-                        if (this.transactMaterialPartQuantity > currentRow.totalRequiredQuantity) {
+                        let totalIssuedQuantity = currentRow.totalIssuedQuantity ? currentRow.totalIssuedQuantity : 0;
+                        if (this.transactMaterialPartQuantity + totalIssuedQuantity > currentRow.totalRequiredQuantity) {
                             if (currentRow.tcmOverConsumptionValid === 'P') {
                                 this.sendTransactionEmailNotification = true;
                                 this.overConsumptionAuthorizationFromTransactionModal = true;
@@ -9105,8 +9110,9 @@ class ShopFloorExecutionController extends ComponentController {
                     this.calculateTransaction(this.issuedQuantityValidation);
                 } else {
                     let currentRow = currentRows[0];
+                    let totalIssuedQuantity = currentRow.totalIssuedQuantity ? currentRow.totalIssuedQuantity : 0;
                     currentRows.splice(0, 1);
-                    if (this.transactMaterialPartQuantity > currentRow.totalRequiredQuantity) {
+                    if (this.transactMaterialPartQuantity + totalIssuedQuantity > currentRow.totalRequiredQuantity) {
                         if (currentRow.tcmOverConsumptionValid === 'M') {
                             var warningMessage = this.vari[0].THE_REQUIRED_QUANTITY_FOR_THIS_ITEM_IS_RQ_AND_YOU_ARE_TRANSACTING_TQ;
                             warningMessage = warningMessage.replace('%1%', currentRow.totalRequiredQuantity);
