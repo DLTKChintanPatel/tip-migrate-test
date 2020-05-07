@@ -1,4 +1,4 @@
-// LINT_TAG 6A718092C2F17013FFCA7BE2FACFF42394B9C09958544FAECFB401D6327E974D
+// LINT_TAG 51FBE328D6E5E6D1CE4F6A063D1444AB825675C13972DC9D4B7C515A55BF02F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -193,9 +193,9 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_PROJECT_TASK.TASK_NAME, \n" );
         sb.append( "G_WORK_ORDERS.ALTERNATE, \n" );
         sb.append( "G_WORK_ORDERS.LOT_CODE, \n" );
-        sb.append("G_PROJECT.PRIORITY_RATING, \n ");
-        sb.append("SFE_PRIORITY.PRIORITY_SN ,\n ");
-        sb.append("G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY \n ");
+        sb.append(" G_PROJECT.PRIORITY_RATING, \n ");
+        sb.append(" SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE ,\n ");
+        sb.append(" G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY \n ");
         sb.append( "FROM G_WORK_ORDERS \n" );
 
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
@@ -203,6 +203,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.PART_NUMBER = G_WORK_ORDERS.PART_NUMBER AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN (:buList) \n" );
         sb.append( "LEFT JOIN G_PROJECT_TASK ON G_PROJECT_TASK.PROJECT_ID = G_WORK_ORDERS.PROJECT_ID AND G_PROJECT_TASK.TASK_ID = G_WORK_ORDERS.TASK_ID AND G_PROJECT_TASK.BUSINESS_UNIT IN (:buList) \n" );
         sb.append(" LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = G_WORK_ORDERS.PROJECT AND G_PROJECT.BUSINESS_UNIT IN (:buList) \n");
+        sb.append(" LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT IN (:buList) \n");
         for ( String join : qOptions.getJoins() ) {
             sb.append( join );
             sb.append( "\n" );
@@ -345,7 +346,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setLotCode((String) item[65]);
             dto.setProjectPriorityRating((String) item[66]);
             if(item[67] != null) {
-                dto.setPrioritySn(((BigDecimal)item[67]).longValue());
+                dto.setPrioritySequence(((BigDecimal)item[67]).longValue());
             }
             if(item[68] != null) {
                 dto.setHostWorkOrderPriority(((BigDecimal)item[68]).longValue());

@@ -1,4 +1,4 @@
-// LINT_TAG C0C78DC11AAB9C9AD4042C049B2323383BEB37030CB74984F8B44DDFE8D8C6DE
+// LINT_TAG 99425A854733ECC762CE3FF76FE81354CA4E87AB832DD55350338669E7905C41
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SFEToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.SfePriorityDAO;
+import com.tiptech.tipqadatamodel.dao.SfeWorkOrderPriorityDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
@@ -41,6 +42,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SfePriority;
+import com.tiptech.tipqadatamodel.domain.SfeWorkOrderPriority;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
@@ -241,6 +243,9 @@ public class WorkOrderService {
     
     @Autowired
     private SfePriorityDAO sfePriorityDAO;
+
+    @Autowired
+    private SfeWorkOrderPriorityDAO sfeWorkOrderPriorityDAO;
 
 //    @Autowired
 //    private ShopFloorDAO shopFloorDAO;
@@ -551,7 +556,9 @@ public class WorkOrderService {
         SfePriorityResponseDTO response = new SfePriorityResponseDTO();
         SfePriority sfePriority = sfePriorityDAO.getWorkOrderSFEPriority(request.getWorkOrder(),
                 request.getBusinessUnit());
+        SfeWorkOrderPriority sfeWorkOrderPriority = sfeWorkOrderPriorityDAO.getSfeWorkOrderPriority(sfePriority.getPriority());
         response.setSfePriority(sfePriority);
+        response.setPrioritySequence(sfeWorkOrderPriority.getPrioritySequence());
         return response;
     }
 
@@ -561,7 +568,9 @@ public class WorkOrderService {
                 userInfo.getLoginId(), request.getBusinessUnit());
         SfePriority sfePriority = sfePriorityDAO.getWorkOrderSFEPriority(request.getWorkOrder(),
                 request.getBusinessUnit());
+        SfeWorkOrderPriority sfeWorkOrderPriority = sfeWorkOrderPriorityDAO.getSfeWorkOrderPriority(sfePriority.getPriority());
         response.setSfePriority(sfePriority);
+        response.setPrioritySequence(sfeWorkOrderPriority.getPrioritySequence());
         return response;
     }
 
