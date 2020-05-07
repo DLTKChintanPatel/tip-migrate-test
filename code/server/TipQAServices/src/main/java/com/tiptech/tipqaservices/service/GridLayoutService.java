@@ -1,4 +1,4 @@
-// LINT_TAG 14E3804B5355E68A07A53D7E68C37251504206CE3FC929AC5F340A8B48A43884
+// LINT_TAG 2473F7BC7D682CB6FA4477109FD25FC0EB5EABAD1EA6CA9B5B1AEC23D2341A5
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -74,7 +74,7 @@ public class GridLayoutService {
         //Get public grid configs
         List<AcSecurityGroupDTO> securityGroupList = securityDAO.getSecurityGroups(loginId, getGridLayoutRequestDTO.getBusinessUnit());
         List<Long> secGroupPks = securityGroupList.stream().map(AcSecurityGroupDTO::getAcSecurityGroupPk).collect(Collectors.toList());
-        List<GUserSettings> publicGridSettings = gridLayoutDAO.getPublicGridConfigs(secGroupPks, screenName);
+        List<GUserSettings> publicGridSettings = gridLayoutDAO.getPublicGridConfigs(secGroupPks, screenName, whereFrom);
         for(GUserSettings configs: publicGridSettings){
             GridConfigDTO config = new GridConfigDTO(configs);
             config.setIsPublic(Boolean.TRUE);

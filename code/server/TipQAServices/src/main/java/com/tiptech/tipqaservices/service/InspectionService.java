@@ -1,4 +1,4 @@
-// LINT_TAG 4F95FC26A49B1A7C29F4232ADB679EB08C90A7A76C2E6E3FC029299F34727F
+// LINT_TAG 3D1F15AD3E6EAAA151E7753C4931AC9BC54DC762D6C451EC855BAEE6AA72FD20
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -144,6 +144,7 @@ import com.tiptech.tipqaservices.dto.IpCriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
+import com.tiptech.tipqaservices.dto.IpModifyKeyDataRequestDTO;
 import com.tiptech.tipqaservices.dto.IpNcHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.IpNumCustDataCalcHistDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
@@ -177,6 +178,7 @@ import com.tiptech.tipqaservices.dto.SerialDTO;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialMapDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UploadIpCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.DTOHelper;
 import com.tiptech.tipqaservices.enums.ValidationType;
@@ -224,6 +226,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -2720,8 +2723,7 @@ public class InspectionService {
         IpSetup ipSetup = inspectionDAO.getIpSetup( ipRecord.getBusinessUnit() );
         
         boolean isSerializedInspection = ( req.getSerialNumbers() != null && !req.getSerialNumbers().isEmpty() );
-        
-        
+
         boolean writeWoUpdates = false;
         
         if ( ipRecord == null ) {
@@ -2869,11 +2871,15 @@ public class InspectionService {
                     IpTransact ipTransact = transactionDAO.getIpTransact(req.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn() );
                     if ( ipTransact == null ) {
                         ipTransact = new IpTransact();
+                        BeanUtils.copyProperties( ipTransact, ipRecord );
                     }
-                    BeanUtils.copyProperties( ipTransact, ipRecord );
-                    BeanUtils.copyProperties( ipTransact, serialNumberSaveDTO );
+
+                    copyProperties(serialNumberSaveDTO, ipTransact, PropertyHelper.getNullPropertyNames(serialNumberSaveDTO));
                     ipTransact.setDateTransact( currentDBDate );
                     ipTransact.setMrpStatus( serialNumberSaveDTO.getMrpStatus() );
+                    ipTransact.setHeatCode( serialNumberSaveDTO.getHeatCode() );
+                    ipTransact.setDateCode( serialNumberSaveDTO.getDateCode() );
+                    ipTransact.setLotCode( serialNumberSaveDTO.getLotCode() );
                     ipTransact.setWhoResp(req.getInspBy() );
                     ipTransact.setUidConfirmed( "F" );
                     transactionDAO.saveIpTransact( ipTransact );
@@ -5749,5 +5755,49 @@ public class InspectionService {
 
     private Long getMtsnForMemoHist(String moduleType, String businessUnit, Long mtsn) throws IOException {
         return (mtsn == null || mtsn == 0) ? 0L : this.memoService.copyMemoForHistRecord(moduleType, businessUnit, mtsn);
+    }
+
+    @Transactional
+    public SuccessDTO ipModifyKeyData(IpModifyKeyDataRequestDTO req) {
+        SuccessDTO response = new SuccessDTO();
+
+        Session session = sessionFactory.getCurrentSession();
+
+        boolean chg = false;
+
+        for (SerialDTO item : req.getSerialNums()) {
+            if (item.getIpTransactPk() <= 0) {
+                continue;
+            }
+            IpTransact t = transactionDAO.getIpTransact(session, item.getIpTransactPk());
+            if (t == null) {
+                throw new IllegalArgumentException("IpTransact not found");
+            }
+            if (!Objects.equals(item.getSerialNum(), t.getSerialNum())) {
+                t.setSerialNum(item.getSerialNum());
+                chg = true;
+            }
+            if (!Objects.equals(item.getDateCode(), t.getDateCode())) {
+                t.setDateCode(item.getDateCode());
+                chg = true;
+            }
+            if (!Objects.equals(item.getHeatCode(), t.getHeatCode())) {
+                t.setHeatCode(item.getHeatCode());
+                chg = true;
+            }
+            if (!Objects.equals(item.getLotCode(), t.getLotCode())) {
+                t.setLotCode(item.getLotCode());
+                chg = true;
+            }
+            if ( chg ) {
+                t.setWhoResp(userInfo.getLoginId());
+                session.flush();
+                chg = false;
+            }
+        }
+
+        response.setSuccess(true);
+
+        return response;
     }
 }
