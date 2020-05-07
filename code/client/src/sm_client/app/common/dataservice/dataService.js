@@ -1,4 +1,4 @@
-// LINT_TAG B65EAD4EF6B1EBA18BCEACED1646A8D05A0377C278CA41842466AAD37E316AD6
+// LINT_TAG E7A0EE2E3D9E2CF60BE331128F523FBA25DA795988B3B703C960536D5FD45200
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -704,6 +704,10 @@ class DataService {
 
     updateIpRecord(params) {
         return this.doPut('ip/update', params);
+    }
+
+    updateIpKeyData(params) {
+        return this.doPut('ip/modifyKeyData', params);
     }
 
     deleteIpRecord(params) {
