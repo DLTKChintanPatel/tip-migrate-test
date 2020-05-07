@@ -1,4 +1,4 @@
-// LINT_TAG B65EAD4EF6B1EBA18BCEACED1646A8D05A0377C278CA41842466AAD37E316AD6
+// LINT_TAG 348DD47F09823ED6ACEA4D7E7B8B64AC8544F0D06463301E960E804508278329
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -986,6 +986,10 @@ class DataService {
 
     recordLockStatus(recordLockRequestDto) {
         return this.doPut('recordLockStatus', recordLockRequestDto);
+    }
+
+    recordLockStatusWithValue(recordLockRequestDto) {
+        return this.doPut('recordLockStatusWithValue', recordLockRequestDto);
     }
 
     //@RequestMapping(value = "/Nonconformances/Unlock", method = RequestMethod.PUT)
@@ -8716,6 +8720,14 @@ class DataService {
 
     materialAllocationCureValidate(params) {
         return this.doPut('sf/validateMaterialCureForWorkOrder', params);
+    }
+
+    lockGtMaster(params) {
+        return this.doPut('gt/lockGtMaster', params);
+    }
+
+    unlockGtMaster(params) {
+        return this.doPut('gt/unlockGtMaster', params);
     }
 
     static factory($q, $http, restService) {
