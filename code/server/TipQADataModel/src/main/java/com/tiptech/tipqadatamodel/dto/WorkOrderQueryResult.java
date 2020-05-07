@@ -1,4 +1,4 @@
-// LINT_TAG B73738EFF03083C608B2A11B36C2811DFFA03CA7AE93BDD9CFA00E8EECD727B4
+// LINT_TAG 9304576E57BB135E2610AFA09F2DEF310650B464A631FB8E7DEB26C734EED959
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -106,7 +106,9 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String lotCode;
     //SfePriority
     private String priority;
-    private Long prioritySn;
+
+    //sfeWorkOrderPriority
+    private Long prioritySequence;
 
     //GProject
     private String projectPriorityRating;
@@ -654,12 +656,12 @@ public class WorkOrderQueryResult extends BaseDTO{
         this.projectPriorityRating = projectPriorityRating;
     }
 
-    public Long getPrioritySn() {
-        return prioritySn;
+    public Long getPrioritySequence() {
+        return prioritySequence;
     }
 
-    public void setPrioritySn(Long prioritySn) {
-        this.prioritySn = prioritySn;
+    public void setPrioritySequence(Long prioritySequence) {
+        this.prioritySequence = prioritySequence;
     }
 
     public Long getHostWorkOrderPriority() {
