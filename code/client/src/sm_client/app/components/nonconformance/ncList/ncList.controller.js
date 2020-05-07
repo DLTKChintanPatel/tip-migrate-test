@@ -1,4 +1,4 @@
-// LINT_TAG C3FC557734C84FEE969C7E6BFFC1511BDD7683819384301B08B4DF027CCCEC48
+// LINT_TAG EF908054AEF0B600845EAA652F11BA91B364A13FC8916A039F62CC9A16722625
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -125,6 +125,10 @@ class NcListController extends NonconformanceController {
                 "paginate": false,
                 "pageSize": 8
             });
+            setTimeout(() => {
+                //add data segments in the grid columns
+                self.buildAdditionalGridColumns(self);
+            }, 0);
         } else {
             var params;
             if (this.domain.query) {
