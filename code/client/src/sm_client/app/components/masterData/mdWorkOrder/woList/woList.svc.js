@@ -238,7 +238,7 @@ class woListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'prioritySn',
+                "dataField": 'prioritySequence',
                 "caption":   lang.PRIORITY_SEQ
             },
             {
