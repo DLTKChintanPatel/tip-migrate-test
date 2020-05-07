@@ -1,4 +1,4 @@
-// LINT_TAG 4CDBFC1A205F6757E241D87CB4638996FB520EAC4F9881D2BB5ECA21BE8E4532
+// LINT_TAG 7C103EFDEB1A016734419D2CFEBDF653A1879FD29EFEFFDB77468288D005BE77
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -114,6 +114,10 @@ class ChListController extends ComplaintHandlingController {
                 "store":    this.chListGridData,
                 "paginate": false
             });
+            setTimeout(() => {
+                //add data segments in the grid columns
+                self.buildAdditionalGridColumns(self);
+            }, 0);
         } else {
             if (this.domain.query) {
                 this.queryArg.autoLoad = false;

@@ -1,4 +1,4 @@
-// LINT_TAG BE2C53FF26CB71E05D6A85A8359B4CBBF9E95B9ADE02E46E20CA8F91F66AF983
+// LINT_TAG A6BE65730CA7CBB4A7B15C2EA9CE5CF16B4090C501D1BD2B85E044B3A2741680
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -2485,6 +2485,10 @@ class AuditResultController extends AuditProcessController {
         req.businessUnit = this.params.businessUnit;
         req.auditApproved = 'F';
         this.updateApproved(req);
+    }
+
+    dataModified() {
+        this.recChanged();
     }
 
     recChanged() {

@@ -1,4 +1,4 @@
-// LINT_TAG 91336410FD5624B1C25987D4EDED7EA541459D7D25F38C756D6A85BB03BD21C3
+// LINT_TAG 353A449E89E0D14193959DDFF4959F35F6F2F9F3C6375B16467264233A40A3E7
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -69,6 +69,10 @@ class AuditListController extends AuditProcessController {
                 "store":    this.auditListGridData,
                 "paginate": false
             });
+            setTimeout(() => {
+                //add data segments in the grid columns
+                self.buildAdditionalGridColumns(self);
+            }, 0);
         } else {
             this.refreshData();
         }
