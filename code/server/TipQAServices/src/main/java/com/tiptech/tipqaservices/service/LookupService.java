@@ -1,4 +1,4 @@
-// LINT_TAG 40F40CE94A99734253FD5465555C9B135C6347028643E945318D83AC91CC551A
+// LINT_TAG F3C464D800F5B9E0CD1A7B064CA9574BFF6C3493016BC994723CA77417F7337E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1193,9 +1193,9 @@ public class LookupService {
     public RecordLockFindFormResponseDTO getRecordLocks(RecordLockFindFormRequestDTO request) {
         RecordLockFindFormResponseDTO recordLockFindFormResponseDTO = new RecordLockFindFormResponseDTO();
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-        recordLockFindFormResponseDTO.setLockFileList(recordLockingDAO.getRecordLocks(request.getLockSn(),
+        recordLockFindFormResponseDTO.setLockFileList(recordLockingDAO.getRecordLocksWithValue(request.getLockSn(),
                 request.getLockBy(), request.getLockDateFrom(), request.getLockDateTo(),
-                request.getModuleCode(), request.getRecordLocked(), request.getLockedForOffline(), businessUnits));
+                request.getModuleCode(), request.getRecordLocked(), request.getLockedForOffline(), request.getLockValue(), businessUnits));
         return recordLockFindFormResponseDTO;
     }
 
