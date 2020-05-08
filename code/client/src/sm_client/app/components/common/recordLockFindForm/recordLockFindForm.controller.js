@@ -1,4 +1,4 @@
-// LINT_TAG D863EC08FBE2F1E5E00464788E5C057ECC20925E47643F15A92ED5F067C346F8
+// LINT_TAG D7E17B9EC7B7037C9DC0DD3055F01E92BBD13C222656C1EFA39FC2E9397BEFDD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -69,6 +69,7 @@ class RecordLockFindFormController {
         this.recordLockFindFormGridData = [];
         let params = {
             "lockSn":           this.findForm.lockSn,
+            "lockValue":        this.findForm.lockValue,
             "lockBy":           this.findForm.lockBy,
             "lockDateFrom":     lockDateFrom,
             "lockDateTo":       lockDateTo,

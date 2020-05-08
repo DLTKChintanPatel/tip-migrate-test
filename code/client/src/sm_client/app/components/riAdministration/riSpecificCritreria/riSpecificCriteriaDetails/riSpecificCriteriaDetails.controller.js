@@ -1,4 +1,4 @@
-// LINT_TAG 71A334A96EBCD41A62E360805A1D41FB9388CF0237F05313B388709FA076D5C1
+// LINT_TAG 1E822E4DE865A82877225220BE98B4ABF6FCA60446F5FBD7343097B4279295E4
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -1769,6 +1769,25 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.htmlEditor.option('height', '1000px');
         } else {
             this.htmlEditor.option('height', '250px');
+        }
+    }
+
+    testConnection() {
+        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
+            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
+            let params = {
+                "deviceId":      this.critRecord.machineDataDeviceId ? this.critRecord.machineDataDeviceId : "",
+                "testName":      this.critRecord.machineDataTestName ? this.critRecord.machineDataTestName : "",
+                "orderNumber":   "",
+                "operationCode": ""
+            };
+            this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.value) {
+                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
         }
     }
 }

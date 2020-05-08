@@ -1,4 +1,4 @@
-// LINT_TAG D8DF8F6E9FF71512021E3B78D984C45BD4EF93EE8D92082ACD0A66A1E5FBACFF
+// LINT_TAG 50D4F2D1E65F301D6AB917CCEB1B746025EA2568969354E8A57CE5B1579EC91C
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -989,6 +989,7 @@ class RiSpecificCriteriaController extends ComponentController {
                 angular.element("#specCriteriaParentWarningModal").modal("show");
             } else {
                 this.isCritCreated = true;
+                angular.element("#copyWizardModal").modal("hide");
             }
         });
     }

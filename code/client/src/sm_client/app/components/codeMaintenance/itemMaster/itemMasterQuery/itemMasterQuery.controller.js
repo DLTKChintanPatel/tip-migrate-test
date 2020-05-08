@@ -1,4 +1,4 @@
-// LINT_TAG 56538782E06B842C215360A25B6FA3BD68E80239677B229CD937FB9D6535F9B0
+// LINT_TAG 26463A5DE748B3663AB34FBC0C381336C80EE136A9C7463A858BDCE4287F3F8D
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -148,6 +148,7 @@ class ItemMasterQueryController extends ItemMasterController {
         let durationView = this.getViewWithoutDataSources(this.durationView);
         let traceView = this.getViewWithoutDataSources(this.traceView);
         let extraView = this.getViewWithoutDataSources(this.extraView);
+        let temperatureControlView = this.getViewWithoutDataSources(this.temperatureControlView);
         let riPlanningView = this.getViewWithoutDataSources(this.riPlanningView);
         let softwareTypeView = this.getViewWithoutDataSources(this.softwareTypeView);
         let itemTypeView = this.getViewWithoutDataSources(this.itemTypeView);
@@ -157,18 +158,19 @@ class ItemMasterQueryController extends ItemMasterController {
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
         let uiLayout = {
-            "generalView":      generalView,
-            "revisionView":     revisionView,
-            "durationView":     durationView,
-            "traceView":        traceView,
-            "extraView":        extraView,
-            "riPlanningView":   riPlanningView,
-            "softwareTypeView": softwareTypeView,
-            "itemTypeView":     itemTypeView,
-            "prvntWoCloseView": prvntWoCloseView,
-            "exportView":       exportView,
-            "snControlView":    snControlView,
-            "adminDrawerView":  adminDrawerView,
+            "generalView":            generalView,
+            "revisionView":           revisionView,
+            "durationView":           durationView,
+            "traceView":              traceView,
+            "extraView":              extraView,
+            "temperatureControlView": temperatureControlView,
+            "riPlanningView":         riPlanningView,
+            "softwareTypeView":       softwareTypeView,
+            "itemTypeView":           itemTypeView,
+            "prvntWoCloseView":       prvntWoCloseView,
+            "exportView":             exportView,
+            "snControlView":          snControlView,
+            "adminDrawerView":        adminDrawerView,
         };
         let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
@@ -551,6 +553,29 @@ class ItemMasterQueryController extends ItemMasterController {
                 }
             }
         };
+        this.sortableOptionsTemperatureControlView = {
+            "connectWith": '#ItemMasterPartNumberParentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "stop": () => {
+                self.updateUiConfig(self);
+            },
+            "update": () => {
+                if (this.receiving) {
+                    // this.extraView.map(function (i) {
+                    //     if (i.validationType == 'D') {
+                    //         i.validationType = 'O';
+                    //         self.updateUiConfig(self);
+                    //     }
+                    //     return i.id;
+                    // });
+                    this.receiving = false;
+                }
+            }
+        };
         this.sortableOptionsRiPlanningView = {
             "connectWith": '#ItemMasterQueryParentId .tipitem',
             'ui-floating': true,
@@ -709,6 +734,9 @@ class ItemMasterQueryController extends ItemMasterController {
             this.sortableOptionsExtraView = {
                 "disabled": true
             };
+            this.sortableOptionsTemperatureControlView = {
+                "disabled": true
+            };
             this.sortableOptionsRiPlanningView = {
                 "disabled": true
             };
@@ -735,7 +763,7 @@ class ItemMasterQueryController extends ItemMasterController {
         // this.formatDate();
         // this.populateCodes(this.lookUpUIElementById);
         // this.queryObjOrig = angular.copy(this.itemMaster);
-        this.assignViewDataSources(this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView);
+        this.assignViewDataSources(this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView);
     }
 
     /**Set screen in view only mode */
@@ -749,7 +777,7 @@ class ItemMasterQueryController extends ItemMasterController {
         //         });
         //     }
         // });
-        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
         // if (this.ncData.message) {
         //     this.warningMessage = this.ncData.message;
@@ -832,7 +860,7 @@ class ItemMasterQueryController extends ItemMasterController {
     loadUILayout() {
         //let self = this;
         this.defaultUiFields();
-        this.assignUILayoutDataSources(this.temperatureControlView);
+        // this.assignUILayoutDataSources(this.temperatureControlView); // NO - BAD - WRONG
         let securityGroup;
         if (this.isFromUIConfig) {
             securityGroup = this.itemmasteruiconfigdomain.securityGroup;
@@ -854,8 +882,8 @@ class ItemMasterQueryController extends ItemMasterController {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.revisionView, uiLayoutObj.durationView, uiLayoutObj.traceView, uiLayoutObj.extraView, uiLayoutObj.riPlanningView, uiLayoutObj.softwareTypeView, uiLayoutObj.itemTypeView, uiLayoutObj.prvntWoCloseView, uiLayoutObj.exportView, uiLayoutObj.snControlView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.riPlanningView, this.softwareTypeView, this.itemTypeView, this.prvntWoCloseView, this.exportView, this.snControlView, this.adminDrawerView ]);
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.revisionView, uiLayoutObj.durationView, uiLayoutObj.traceView, uiLayoutObj.extraView, uiLayoutObj.temperatureControlView, uiLayoutObj.riPlanningView, uiLayoutObj.softwareTypeView, uiLayoutObj.itemTypeView, uiLayoutObj.prvntWoCloseView, uiLayoutObj.exportView, uiLayoutObj.snControlView, uiLayoutObj.adminDrawerView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView, this.itemTypeView, this.prvntWoCloseView, this.exportView, this.snControlView, this.adminDrawerView ]);
                         if (uiLayoutObj.generalView) {
                             this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
                         }
@@ -870,6 +898,9 @@ class ItemMasterQueryController extends ItemMasterController {
                         }
                         if (uiLayoutObj.extraView) {
                             this.extraView = this.mergeUiLayout(uiLayoutObj.extraView, this.extraView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.temperatureControlView) {
+                            this.temperatureControlView = this.mergeUiLayout(uiLayoutObj.temperatureControlView, this.temperatureControlView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.riPlanningView) {
                             this.riPlanningView = this.mergeUiLayout(uiLayoutObj.riPlanningView, this.riPlanningView, allSavedElements, allDefaultElements);
@@ -894,8 +925,8 @@ class ItemMasterQueryController extends ItemMasterController {
                         }
                     }
                 }
-                this.assignViewDataSources(this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView);
-                let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView ];
+                this.assignViewDataSources(this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView);
+                let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.manageScreenAccess();
                 this.enableDisableFields();
@@ -974,7 +1005,25 @@ class ItemMasterQueryController extends ItemMasterController {
                 this.extraView = this.extraView.filter(function (el) {
                     return el.id != element;
                 });
+                this.temperatureControlView = this.temperatureControlView.filter(function (el) {
+                    return el.id != element;
+                });
                 this.riPlanningView = this.riPlanningView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.softwareTypeView = this.softwareTypeView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.itemTypeView = this.itemTypeView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.prvntWoCloseView = this.prvntWoCloseView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.exportView = this.exportView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.snControlView = this.snControlView.filter(function (el) {
                     return el.id != element;
                 });
                 this.adminDrawerView.push(elmentToMove);
@@ -1002,22 +1051,23 @@ class ItemMasterQueryController extends ItemMasterController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock,validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView ];
         super.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the uiConfig in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView ];
         super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateUiConfig);
     }
 
-    assignViewDataSources(generalView, revisionView, durationView, traceView, extraView, riPlanningView, softwareTypeView,  itemTypeView, prvntWoCloseView,  exportView, snControlView, adminDrawerView) {
+    assignViewDataSources(generalView, revisionView, durationView, traceView, extraView, temperatureControlView, riPlanningView, softwareTypeView,  itemTypeView, prvntWoCloseView,  exportView, snControlView, adminDrawerView) {
         this.assignUILayoutDataSources(generalView);
         this.assignUILayoutDataSources(revisionView);
         this.assignUILayoutDataSources(durationView);
         this.assignUILayoutDataSources(traceView);
         this.assignUILayoutDataSources(extraView);
+        this.assignUILayoutDataSources(temperatureControlView);
         this.assignUILayoutDataSources(riPlanningView);
         this.assignUILayoutDataSources(softwareTypeView);
         this.assignUILayoutDataSources(itemTypeView);

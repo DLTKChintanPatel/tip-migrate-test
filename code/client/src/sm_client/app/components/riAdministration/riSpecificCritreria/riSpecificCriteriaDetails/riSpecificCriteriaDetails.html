@@ -296,6 +296,11 @@
                             {{vm.vari[0].CUSTOM}}
                         </button>
                     </div>
+                    <div class="col-md-3" style="padding-left: 0">
+                        <button type="button" class="btn btn-primary" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-click="vm.testConnection()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
+                            {{vm.vari[0].TEST_CONNECTION}}
+                        </button>
+                    </div>
                 </div>
             </div>
             <div class="tipitem margin-betn-divs">
@@ -307,7 +312,7 @@
                                 </div>
                                 <div class="col-sm-6">
                                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POS_TOLERANCE}}" ng-mouseenter="vm.openHelpInfo('Unit_of_Measure', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].UNIT_OF_MEASURE }}</label>
-                                    <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.units2" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"/> 
+                                    <input type="text" maxlength="4" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.units2" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"/> 
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">

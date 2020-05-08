@@ -1,4 +1,4 @@
-// LINT_TAG 94EA320B7C77AF80647FB456AEEBBC1A20695DC781B7550E01AB1962B8C7BC56
+// LINT_TAG FFB06A768FEC1237F4553A05153299E703525F2C430B1EFB89E1C497575E5190
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -177,6 +177,9 @@ class AppController extends ComponentController {
 
         $(document).keydown(function (e) {
             let isEscape = false;
+            if (e.isComposing || e.keyCode === 229) {
+                return;
+            }
             if ("Key" in e) {
                 isEscape = (e.key === "Escape" || e.key === "Esc");
             } else {
@@ -202,6 +205,15 @@ class AppController extends ComponentController {
                             return false;
                         }
                         break;
+                    case 81:    //Q key
+                        if (e.altKey) {
+                            if ( $(e.target.helpName)) {
+                                let helpName = $(e.target.helpName);
+                                self.openHelpInfo(element.helpName, self);
+                            }
+                            event.stopPropagation();
+                            event.preventDefault();
+                        }
                 }
             }
         });
@@ -241,11 +253,11 @@ class AppController extends ComponentController {
                 // console.log("self.vari.length ==> " + self.vari.length);
                 // console.log("self.vari.toString ==> " + self.vari[0].toString());
                 //  console.log("self.vari[0].ENVIRONMENT ==> " + self.vari[0].ENVIRONMENT);
-                if (!showSfe) {
-                    setTimeout(function () {
-                        $("#sfeMenu").remove();
-                    }, 1000);
-                }
+                // if (!showSfe) {
+                //     setTimeout(function () {
+                //         $("#sfeMenu").remove();
+                //     }, 1000);
+                // }
                 let hideNC = ((showSfe) || !this.userData.licenseInfo.nc);
                 if (hideNC) {
                     setTimeout(function () {
@@ -1048,6 +1060,57 @@ class AppController extends ComponentController {
     updateDocumentTitleDefault() {
         document.title = "TIPQA";
         this.$state.go("app.dashboard");
+    }
+
+    switchApplication(moduleId, confirm) {
+        if (this.userData.moduleId == moduleId && !confirm) {
+            return;
+        }
+        if (!confirm) {
+            this.warningMessage = this.vari[0].DO_YOU_WISH_TO_CHANGE_WORKFLOW;
+            angular.element("#warningMessageWorkflowSwitch").modal("show");
+        } else {
+            if (this.userData.moduleId == 'SFE') {
+                console.log("Switching to TIPQA");
+                this.loadUserOnSwitching("TIPQA");
+            } else {
+                console.log("Switching to TIPSFE");
+                if (!this.userData.licenseInfo.sfe) {
+                    this.warningMessage = this.vari[0].SHOP_FLOOR_EXECUTION_NOT_CURRENTLY_LICENSED;
+                    angular.element("#warningMessageAMIAccess").modal("show");
+                } else {
+                    this.loadUserOnSwitching("SFE");
+                }
+            }
+        }
+    }
+
+    loadUserOnSwitching(newModuleId) {
+        let self = this;
+        let buObj = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleId":     newModuleId
+        };
+        this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).then(result => {
+            // console.log("NEW User Data", result.data);
+            if (result.data.message) {
+                // angular.element("#selectBU").modal("hide");
+                // angular.element("#buChangeFailed").modal("hide");
+            } else {
+                this.dataService.getUser().setUserData(result.data);
+                this.openedModules = [];
+                this.userData = this.dataService.getUser().getUserData();
+                this.openItemsArray = [];
+                self.disableGT = true;
+                self.loadGtAllAccessItem = true;
+                // self.getUserFavorites();
+                self.getStockRoomLocation(true);
+                this.$state.go("app.transfer", {}, { "reload": 'app.transfer' });
+            }
+        });
+        $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
+        // $('#dashboard').addClass('active');
+        $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('active');
     }
 
     constructDownloadForm(path) {
@@ -2266,13 +2329,6 @@ class AppController extends ComponentController {
                                 "url":        "app.rifai.rifaiquery",
                                 "parentName": "app.rifai",
                                 "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiFirstArticle70 ? this.userData.menuAccessMap.RIfrmRiFirstArticle70.accessType : "N"
-                            },
-                            {
-                                "isVisible":  this.userCanViewPage('MDfrmInspLevelToLotQty953'),
-                                "name":       lang.INSPECTION_LEVEL_TO_LOT_QUANTITY_RELATION,
-                                "url":        "app.riinspectionleveltolotqty.inspectionlevellist",
-                                "parentName": "app.riinspectionleveltolotqty",
-                                "accessType": this.userData && this.userData.menuAccessMap.MDfrmInspLevelToLotQty953 ? this.userData.menuAccessMap.MDfrmInspLevelToLotQty953.accessType : "N"
                             },
                             {
                                 "isVisible":  this.userCanViewPage('RIfrmRiPgrpToCrit70'),

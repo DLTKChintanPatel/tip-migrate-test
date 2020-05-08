@@ -1,4 +1,4 @@
-// LINT_TAG BF6339FB716D7042701F2112A7F0E4631D81783216E8C0A1D4D50E384ABFF601
+// LINT_TAG C8F862843139010EBB120B425B172354C7300E92FA2AE4780171A76E43D6BA40
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -14,8 +14,8 @@ import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldo
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class GTMasterIdentificationController extends GTMasterController {
-    constructor(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain) {
-        super(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain);
+    constructor(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, notificationService) {
+        super(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, notificationService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -64,21 +64,21 @@ class GTMasterIdentificationController extends GTMasterController {
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         });
-        $scope.$on( '$stateChangeStart', function ( event ) {
-            if ( self.domain.recordEdited ) {
-                self.goingToStateWithoutSaving = self.getGoingToState();
-                $log.info("goingtostate=", self.getGoingToState());
-                if ((self.getGoingToState() == "app.gtmaster.gtmasterpropertyrecord") ||
-                    (self.getGoingToState() == "app.gtmaster.gtmastercalibration") ||
-                    (self.getGoingToState() == "app.gtmaster.gtmasteridentification")) {
-                    //Allos user to navigate
-                } else {
-                    event.preventDefault();
-                    self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                    angular.element('#warningMessGTMasterIdentification').modal('show');
-                }
-            }
-        } );
+        // $scope.$on( '$stateChangeStart', function ( event ) {
+        //     if ( self.domain.recordEdited ) {
+        //         self.goingToStateWithoutSaving = self.getGoingToState();
+        //         $log.info("goingtostate=", self.getGoingToState());
+        //         if ((self.getGoingToState() == "app.gtmaster.gtmasterpropertyrecord") ||
+        //             (self.getGoingToState() == "app.gtmaster.gtmastercalibration") ||
+        //             (self.getGoingToState() == "app.gtmaster.gtmasteridentification")) {
+        //             //Allos user to navigate
+        //         } else {
+        //             event.preventDefault();
+        //             self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+        //             angular.element('#warningMessGTMasterIdentification').modal('show');
+        //         }
+        //     }
+        // } );
 
         this.activate();
         var displayAdminPane = false;
@@ -432,7 +432,7 @@ class GTMasterIdentificationController extends GTMasterController {
         this.isStatusViewOnly = disabled;
         if (this.isStatusViewOnly) {
             if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
-                // super.unlockCh(this.domain.gtMaster.toolNum); //TODO
+                super.unlockGtMaster(this.domain.gtMaster.toolNum);
             }
         }
     }
@@ -614,12 +614,31 @@ class GTMasterIdentificationController extends GTMasterController {
             let combinedArrayOfAllSection = [ self.criticalView, self.poDetailView, self.contractView, self.inventoryView, self.GTDrawerView, self.commentsView, self.revisionHistoryView ];
             self.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             self.setAccess();
-            self.enableDisableFields();
-            if (self.domain.gtMaster && self.domain.gtMaster.toolNum) {
-                if (!self.getIsStatusViewOnly()) {
-                    // super.lockCh(this.domain.gtMaster.toolNum); //TODO
+            if (this.domain.gtMaster && this.domain.gtMaster.toolNum > 0) {
+                if (!this.getIsStatusViewOnly()) {
+                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                    this.checkRecordLockStatus(this.domain.gtMaster.toolNum).then(data => {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            angular.element('#warningMessGTMasterIdentification').modal('show');
+                        } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            angular.element('#warningMessGTMasterIdentification').modal('show');
+                            this.setScreenViewOnly(false);
+                        } else {
+                            if (this.notificationService) {
+                                this.notificationService.subscribe("GT" + this.domain.gtMaster.toolNum + this.userData.businessUnit, this);
+                            }
+                        }
+                    });
                 }
             }
+            self.enableDisableFields();
+            // if (self.domain.gtMaster && self.domain.gtMaster.toolNum) {
+            //     if (!self.getIsStatusViewOnly()) {
+            //         super.lockGtMaster(this.domain.gtMaster.toolNum);
+            //     }
+            // }
             $('#commentText').attr('contenteditable', !this.lookUpUIElementById["commentText"].isReadOnly);
             $('#catalogText').attr('contenteditable', !this.lookUpUIElementById["catalogText"].isReadOnly);
             if (self.isFromGtMasterUIConfig) {
@@ -766,8 +785,9 @@ class GTMasterIdentificationController extends GTMasterController {
     }
 
     dataModified() {
-        if (this.domain.gtMaster.toolNum && !this.dataLoading) {
+        if (this.domain.gtMaster && this.domain.gtMaster.toolNum && !this.dataLoading && !this.getIsStatusViewOnly()) {
             this.domain.recordIsEdited();
+            super.lockGtMaster(this.domain.gtMaster.toolNum);
         }
     }
 
@@ -1751,6 +1771,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "dataSourceName":          "domain.gtMaster",
                 "bindValue":               "invDate",
                 "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "dateOfInventoryFieldClicked",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -2117,57 +2138,6 @@ class GTMasterIdentificationController extends GTMasterController {
         this.doFocus();
     }
 
-    changeState() {
-        this.continueWithoutSaving = true;
-        angular.element('#warnOnUnSavedData').modal('hide');
-        if (this.goingToStateWithoutSaving) {
-            this.$state.go(this.goingToStateWithoutSaving, {});
-        }
-    }
-
-    cleanup(eventType, event) {
-        $log.info("cleanup eventType =" + eventType);
-        var doLogout = true;
-        if (this.domain.gtMaster) {
-            switch (eventType) {
-                case "stateChange":
-                    // if (event) {
-                    //Need to show warning when user wants to navigate to different screen without creating a CH
-                    //     if (!this.isFromGtMasterUIConfig && !this.domain.gtMaster.toolNum && !this.continueWithoutSaving) {
-                    //         this.goingToStateWithoutSaving = super.getGoingToState();
-                    //         event.preventDefault();
-                    //         doLogout = false;
-                    //         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                    //         angular.element('#warnOnUnSavedData').modal('show');
-                    //         break;
-                    //     }
-                    // }
-                    // super.cleanup();
-                    // $log.info("goingtostate=", super.getGoingToState());
-                    // this.saveData();
-                    // if ((!super.getGoingToState().includes("app.complainthandling") || super.getGoingToState().includes("app.complainthandling.chlist")) && this.domain.gtMaster && this.domain.gtMaster.toolNum) {
-                    // super.unlockCh(this.domain.gtMaster.toolNum); //TODO
-                    // }
-                    doLogout = false;
-                    break;
-                case "tip:download":
-                    doLogout = false;
-                    break;
-                case "unloadHandler":
-                case "tip:logout":
-                    $log.info("unloadHandler");
-                    super.cleanup();
-                    if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
-                        this.saveGtMasterDataToDb(true);
-                        // super.unlockCh(this.domain.gtMaster.toolNum);//TODO
-                    }
-                    doLogout = false;
-                    break;
-            }
-        }
-        return doLogout;
-    }
-
     updateCommentText () {
         this.domain.gtMaster.isCommentUpdated = true;
         this.dataModified();
@@ -2317,6 +2287,58 @@ class GTMasterIdentificationController extends GTMasterController {
             // setTimeout(() => {
             showInfoDrilldown(this, caption, params);
             // }, 0);
+        }
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        if (this.domain.gtMaster) {
+            switch (eventType) {
+                case "stateChange":
+                    if (event) {
+                        if (this.domain.recordEdited && this.domain.gtMaster.toolNum) {
+                            if ((this.getGoingToState() != "app.gtmaster.gtmasterpropertyrecord") &&
+                                    (this.getGoingToState() != "app.gtmaster.gtmastercalibration") &&
+                                    (this.getGoingToState() != "app.gtmaster.gtmasteridentification")) {
+                                this.goingToStateWithoutSaving = super.getGoingToState();
+                                event.preventDefault();
+                                doLogout = false;
+                                this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                                angular.element('#warningMessGTMasterIdentification').modal('show');
+                                break;
+                            }
+                        }
+                    }
+                    super.cleanup();
+                    $log.info("goingtostate=", super.getGoingToState());
+                    // this.saveData();
+                    this.checkNotGoingToLockedState();
+                    doLogout = false;
+                    break;
+                case "tip:download":
+                    doLogout = false;
+                    break;
+                case "unloadHandler":
+                case "tip:logout":
+                    $log.info("unloadHandler");
+                    super.cleanup();
+                    if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
+                        this.saveGtMasterDataToDb(true);
+                        super.unlockGtMaster(this.domain.gtMaster.toolNum);
+                        this.notificationService.unsubscribe("GT" + this.domain.gtMaster.toolNum + this.userData.businessUnit, this);
+                    }
+                    doLogout = false;
+                    break;
+            }
+        }
+        return doLogout;
+    }
+
+    dateOfInventoryFieldClicked() {
+        if (this.domain.gtMaster.invDate == null || this.domain.gtMaster.invDate == undefined) {
+            this.domain.gtMaster.invDate = new Date(this.dateToFrmtDateDetailedWithoutSecMillisec(new Date()));
+            this.dataModified();
         }
     }
 }

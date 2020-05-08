@@ -1,4 +1,4 @@
-// LINT_TAG EE224FB79424FAEF1E83FDA0FB0EA14990B1196AE5360BA4B4E6852650DDDB7B
+// LINT_TAG E7A0EE2E3D9E2CF60BE331128F523FBA25DA795988B3B703C960536D5FD45200
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -706,6 +706,10 @@ class DataService {
         return this.doPut('ip/update', params);
     }
 
+    updateIpKeyData(params) {
+        return this.doPut('ip/modifyKeyData', params);
+    }
+
     deleteIpRecord(params) {
         return this.doPut("IPInspection/deleteIpRecord", params);
     }
@@ -988,6 +992,10 @@ class DataService {
         return this.doPut('recordLockStatus', recordLockRequestDto);
     }
 
+    recordLockStatusWithValue(recordLockRequestDto) {
+        return this.doPut('recordLockStatusWithValue', recordLockRequestDto);
+    }
+
     //@RequestMapping(value = "/Nonconformances/Unlock", method = RequestMethod.PUT)
     //public @ResponseBody RecordLockingResponseDTO unlockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
     nonconformanceUnlock(nonconformanceGetRequestDto) {
@@ -1213,8 +1221,14 @@ class DataService {
             }
             if (gridSettingDeepCopy.columns) {
                 for (var i = 0; i < gridSettingDeepCopy.columns.length; i++) {
-                    if (gridSettingDeepCopy.columns[i].filterValue) {
-                        delete gridSettingDeepCopy.columns[i].filterValue;
+                    if (gridSettingDeepCopy.columns[i].filterValues) {
+                        delete gridSettingDeepCopy.columns[i].filterValues;
+                    }
+                    if (gridSettingDeepCopy.columns[i].sortIndex) {
+                        delete gridSettingDeepCopy.columns[i].sortIndex;
+                    }
+                    if (gridSettingDeepCopy.columns[i].sortOrder) {
+                        delete gridSettingDeepCopy.columns[i].sortOrder;
                     }
                 }
             }
@@ -8710,6 +8724,14 @@ class DataService {
 
     materialAllocationCureValidate(params) {
         return this.doPut('sf/validateMaterialCureForWorkOrder', params);
+    }
+
+    lockGtMaster(params) {
+        return this.doPut('gt/lockGtMaster', params);
+    }
+
+    unlockGtMaster(params) {
+        return this.doPut('gt/unlockGtMaster', params);
     }
 
     static factory($q, $http, restService) {

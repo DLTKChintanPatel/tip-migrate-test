@@ -1,4 +1,4 @@
-// LINT_TAG F228EEB79D9A8193271DB43C401521C81A7EF515E651D896CFCBEE652D82D3AB
+// LINT_TAG A3083A1638C71A98D1D134FB3BF4F25D2CE743944828BE59DA72B377001F7044
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1043,7 +1043,7 @@ class DmParentDocumentController extends dmEvaluationController {
                     angular.element("#warningMess").modal("show");
                 } else if (data.data.dmDocument) {
                     this.agingCommentModel = "";
-                    this.domain.dmData.dmRecord = data.data.dmDocument;
+                    this.domain.dmData.dmRecord = lodash.merge(this.domain.dmData.dmRecord, data.data.dmDocument);
                     this.domain.makeDmCopy();
                     this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
                 }
@@ -1065,7 +1065,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 this.warningMessage = this.getVariMessage(data.data.message);
                 angular.element("#warningMess").modal("show");
             } else if (data.data.dmDocument) {
-                this.domain.dmData.dmRecord = data.data.dmDocument;
+                this.domain.dmData.dmRecord = lodash.merge(this.domain.dmData.dmRecord, data.data.dmDocument);
                 this.domain.makeDmCopy();
                 this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
             }
@@ -1245,9 +1245,9 @@ class DmParentDocumentController extends dmEvaluationController {
                         angular.element("#warningMess").modal("show");
                     } else if (data.data.dmDocument) {
                         self.agingCommentModel = "";
-                        self.domain.dmData.dmRecord = data.data.dmDocument;
+                        self.domain.dmData.dmRecord = lodash.merge(self.domain.dmData.dmRecord, data.data.dmDocument);
                         self.domain.makeDmCopy();
-                        self.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
+                        self.loadUILayout(self.domain.dmData.dmType.dmTypeCode);
                     }
                 });
             } else {

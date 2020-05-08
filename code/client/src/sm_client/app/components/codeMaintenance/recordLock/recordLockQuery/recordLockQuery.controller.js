@@ -1,4 +1,4 @@
-// LINT_TAG 97A2DE5312848BEDF2AFFCBFD938E4C1F2AE3E9AF025F49895B7F9B7B60C5D04
+// LINT_TAG 1DAC036F2D0ABA5CD9071FE22AB8432644C2E033EE2B9AE1DD22B6C94099B0CF
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -39,6 +39,7 @@ class RecordLockQueryController extends RecordLockController {
 
         let params = {
             "lockSn":           this.domain.queryData.lockSn,
+            "lockValue":        this.domain.queryData.lockValue,
             "lockBy":           this.domain.queryData.lockBy,
             "lockDateFrom":     lockDateFrom,
             "lockDateTo":       lockDateTo,

@@ -1,0 +1,36 @@
+<div role="tabpanel" class="tab-pane active" id="tab_commodity_list">
+    <div id="" class="white-bk">
+        <div class="row ">
+            <div class="col-md-8 col-xs-12">
+                
+            </div>
+            <div class="col-md-4">
+                <div class="pull-right">
+                    <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.domain.currentSelectedOperationRecord || vm.relationDataEdited || vm.screenIsViewOnly)"
+                        ng-click="vm.addOperationCommonCrit()">
+                        <i class="glyphicon glyphicon-plus noMargin"></i>
+                    </button>
+                    <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(!vm.domain.currentSelectedOperationRecord || vm.relationDataEdited  || vm.screenIsViewOnly)"
+                        ng-click="vm.openDeleteConfirmationModal()">
+                        <i class="glyphicon glyphicon-minus noMargin"></i>
+                    </button>
+                    <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.relationDataEdited || vm.screenIsViewOnly"
+                        ng-click="vm.saveOperationToCommonCritData()">
+                        <i class="glyphicon glyphicon-ok noMargin"></i>
+                    </button>
+                    <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.relationDataEdited || vm.screenIsViewOnly"
+                        ng-click="vm.rowCancelChanges()">
+                        <i class="glyphicon glyphicon-remove noMargin"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-12">
+                <tipgrid gridcontainer="vm.operationToCommonCritListGridContainer" gridconfig="vm.operationToCommonCritListGridConfig" results="vm.operationToCommonCritListGridData"></tipgrid>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tipcommoncriteriafindform lang='vm.vari[0]' pagescope='vm'></tipcommoncriteriafindform>

@@ -1,4 +1,4 @@
-<div id="tab_identification" class="white-bk" style="padding:20px">
+    <div id="tab_identification" class="white-bk" style="padding:20px">
     <div id="ItemMasterPartNumberParentId" class="white-bk">
         <tipadminuidrawer ng-show="vm.isFromUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
 
@@ -11,7 +11,7 @@
                     <div style="clear: both;"></div>
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-4" ng-if="vm.isFromUIConfig || (vm.durationView && vm.durationView.length > 0) || (vm.temperatureControlView && vm.temperatureControlView.length > 0)">
                 <div class="tipitem margin-betn-divs" ng-if="vm.isFromUIConfig || (vm.durationView && vm.durationView.length > 0)" ui-sortable="vm.sortableOptionsDurationView" ng-model="vm.durationView" ng-if="vm.isFromUIConfig || (vm.durationView && vm.durationView.length > 0)">
                     <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.durationView">
                         <tipqaui element="element" lang="vm.vari[0]"></tipqaui>

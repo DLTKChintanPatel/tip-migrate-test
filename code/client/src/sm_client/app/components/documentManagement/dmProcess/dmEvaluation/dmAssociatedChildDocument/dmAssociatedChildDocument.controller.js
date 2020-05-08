@@ -1,4 +1,4 @@
-// LINT_TAG 96CED78B3DED382D293C93917DAF518347A692ABA44245932926AD636E90804D
+// LINT_TAG BB4A0E134846CB3C8BFA81CDF405B05356323BC651065551F59D955B08D03FAE
 'use strict';
 
 import $log from 'hlog';
@@ -648,7 +648,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
     }
 
     hasDuplicateChildRelation() {
-        const childDmsnList = this.gridData.map(rel => rel.dmsn);
+        const childDmsnList = this.gridData.map(rel => rel.childDmsn);
         return (new Set(childDmsnList)).size !== childDmsnList.length;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG A280BDA753DF3A5CF1943F1FD2F8B44F98660964CD2E1558D1CF499730BBB7E6
+// LINT_TAG FA4B149511297C7B2CD28D4836850562D83F805BAA9245979E0555A8F82227BE
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -72,8 +72,8 @@ class QueryBuildController extends PurchasingDetailController {
         for (let field in this.purchaseData) {
             this.purchaseData[field] = undefined;
         }
-        this.purchaseData.activeStatus = true;
         this.queryBuildService.resetPurchaseDataFilters();
+        this.purchaseData = this.queryBuildService.purchaseData;
     }
 
     getParamBase() {

@@ -1,4 +1,4 @@
-// LINT_TAG CB93BBB0BF1A5815A95184B0F191B673CBF8450F10720C60DEA168DA297C6AE2
+// LINT_TAG 444FFDBD675768950F64B32A0BD5EF11D59BB12D62E170DF329DF9DBD1B32EF9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1396,7 +1396,7 @@ class SupplierCategoryController extends ComponentController {
             this.UpdateWarningMessage = this.vari[0].SUPPLIER_CATEGORY_MODIFIED_WARNING_MESSAGE;
             angular.element('#SrCatUpdateWarningMess').modal('show');
         } else {
-            openTab(event1, 'list');
+            //openTab(event1, 'lstTab');
         }
     }
 

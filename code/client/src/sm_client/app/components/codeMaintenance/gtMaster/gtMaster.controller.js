@@ -1,10 +1,10 @@
-// LINT_TAG A8AA31CC326832B4171CA299B04FC724F9E6C758D7E00B7C98FF04BB90E2C6C0
+// LINT_TAG 86C67D3310AB13FC547640C2E148F7BD83297A450CA038894AAA204444199B56
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class GTMasterController extends CodeMaintenanceController {
-    constructor(gtmasterservice, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService) {
+    constructor(gtmasterservice, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService) {
         super('gtMaster', dataService, gtmasterdomain, $state, $stateParams, $q, $scope);
         this.domain = gtmasterdomain;
         this.Scope = $scope.vm;
@@ -15,6 +15,7 @@ class GTMasterController extends CodeMaintenanceController {
         this.vari = this.dataService.returnLanguage();
         this.focusId = "";
         this.messageDialogBoxService = messageDialogBoxService;
+        this.notificationService = notificationService;
 
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -110,6 +111,7 @@ class GTMasterController extends CodeMaintenanceController {
             this.domain.saveCancel();
             this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
             this.segmentScope.$broadcast('CANCEL_DATA');
+            this.unlockGtMaster(this.domain.gtMaster.toolNum);
         }
     }
 
@@ -595,24 +597,23 @@ class GTMasterController extends CodeMaintenanceController {
             gtMasterParams.dateConfirmed = this.dateToFrmtDate(gtMasterParams.dateConfirmed);
             gtMasterParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
             gtMasterParams.isNew = this.domain.newRecord;
-            if (cleanup) {
-                // if (!gtMasterParams.newRecord) {
-                //     super.saveAndCleanup(gtMasterParams, cleanup);
-                // }
-            } else {
+            if (!cleanup || !gMasterParams.newRecord) {
                 this.dataService.saveUpdateGTMaster(gtMasterParams)
                     .then(data => {
                         $log.info('Received: ', data);
                         let message = data.data.message;
                         if (message) {
-                            if (message == "DUPLICATE_GTMASTER") {
-                                this.focusId = 'toolNum';
-                                this.warningMessage = this.vari[0].DUPLICATE_GTMASTER;
-                                angular.element('#warningMessGTMasterIdentification').modal('show');
-                            } else {
-                                this.handleValidationErrors(message);
+                            if (!cleanup) {
+                                if (message == "DUPLICATE_GTMASTER") {
+                                    this.focusId = 'toolNum';
+                                    this.warningMessage = this.vari[0].DUPLICATE_GTMASTER;
+                                    angular.element('#warningMessGTMasterIdentification').modal('show');
+                                } else {
+                                    this.handleValidationErrors(message);
+                                }
                             }
                         } else {
+                            this.unlockGtMaster(this.domain.gtMaster.toolNum);
                             this.domain.gtMaster = data.data;
                             this.domain.currentSelectedRecord = angular.copy(this.domain.gtMaster);
                             this.domain.gtMasterOrig = angular.copy(this.domain.gtMaster);
@@ -629,6 +630,88 @@ class GTMasterController extends CodeMaintenanceController {
                         }
                     });
             }
+        }
+    }
+
+    lockGtMaster(toolNum) {
+        if (this.domain.lockedToolNum != toolNum || this.domain.lockedByOther) {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "lockValue":    toolNum,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.lockGtMaster(params).then( result => {
+                if ( result.data && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                    this.domain.lockedByOther = false;
+                }
+            });
+            this.domain.lockedToolNum = toolNum;
+        }
+    }
+
+    unlockGtMaster(toolNum) {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "lockValue":    toolNum,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.unlockGtMaster(params);
+        this.domain.lockedToolNum = 0;
+    }
+
+    checkRecordLockStatus(toolNum) {
+        this.domain.lockedByOther = false;
+        this.domain.recordLockStatusMessage = "";
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockValue":    toolNum,
+            "moduleCode":   "GT"
+        };
+        return this.dataService.recordLockStatusWithValue(params).then( result => {
+            if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                this.domain.lockedByOther = true;
+            } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                this.domain.lockedByOther = false;
+            }
+            return result.data;
+        });
+    }
+
+    checkEnableLock () {
+        if (this.$state.current.name.includes("app.gtmaster.gtmastergridview") ||
+            this.$state.current.name.includes('app.gtmaster.gtmastertoolusage') ||
+            this.$state.current.name.includes('app.gtmaster.gtmasterviewtransaction') ||
+            this.$state.current.name.includes("app.gtmaster.gtmasterrevisionhistory")) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+    checkNotGoingToLockedState() {
+        if (this.domain.gtMaster && this.domain.gtMaster.toolNum &&
+            (!super.getGoingToState().includes("app.gtmaster") ||
+            super.getGoingToState().includes("app.gtmaster.gtmastergridview") ||
+            super.getGoingToState().includes('app.gtmaster.gtmastertoolusage') ||
+            super.getGoingToState().includes('app.gtmaster.gtmasterviewtransaction') ||
+            super.getGoingToState().includes("app.gtmaster.gtmasterrevisionhistory"))) {
+            this.unlockGtMaster(this.domain.gtMaster.toolNum);
+            this.notificationService.unsubscribe("GT" + this.domain.gtMaster.toolNum + this.userData.businessUnit, this);
+        }
+    }
+
+    onNotificationArrived(data) {
+        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setScreenViewOnly(true);
+            let message = this.generateRecordLockInfoMessage(data);
+            this.domain.recordLockStatusMessage = angular.copy(message);
+            this.domain.lockedByOther = true;
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            });
         }
     }
 

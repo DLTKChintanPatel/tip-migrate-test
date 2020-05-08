@@ -1,4 +1,4 @@
-// LINT_TAG B2D574EF7AC2973662BA421C391E41D6F6052363EFC4B357C02F49F84B8E13EF
+// LINT_TAG AAF269ED45491151534471355F56F252FC5C5020D1C0E0376A7953585EDCB0BE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -97,6 +97,8 @@ class ReassigneeFindFormController {
                 parentScope.createCAApprovalGroup(this.userData.loginId);
             } else if (fromModuleScreen == "NC_APPROVALS") {
                 parentScope.createNCApprovalGroup(this.userData.loginId);
+            } else if ((fromModuleScreen == "NC_APPROVALS_NO_DEFAULT" || fromModuleScreen == "CA_APPROVALS_NO_DEFAULT") && parentScope.approvalGroupFindFormGridClickCancel) {
+                parentScope.approvalGroupFindFormGridClickCancel();
             }
         } else if (fromModuleScreen.startsWith("QB-")) {
             parentScope.approvalGroupFindFormGridClickCancel();
