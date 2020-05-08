@@ -1,4 +1,4 @@
-// LINT_TAG 658B639DC8B0F3DED653F480E24F33A6D059E67BE2C8C73B7AE0D03ADE63511
+// LINT_TAG 3A0D3AE76DCFB1947F7850B907ADC0E1BD3850AC01B079AB68B096263097858F
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -30,6 +30,8 @@ class TcDetailController extends TraceableConfigurationController {
         this.haveChangesBeenMade = false;
         // this.hasAddData = false;
         this.lowerLevelPartNumberEditingStart = false;
+        this.lowerLevelReceiverNumEditingStart = false;
+        this.lowerLevelWorkOrderEditingStart = false;
         this.defaultAllSelectedEdit = false;
         this.originalCurrentLowerRecord = {};
 
@@ -1069,20 +1071,58 @@ class TcDetailController extends TraceableConfigurationController {
                     };
                 } else if (col.dataField == 'workOrder') {
                     col.cellTemplate = (container, options) => {
-                        // container.append('<span style="color: white">');
-                        container.append(options.data.workOrder ? options.data.workOrder : '');
-                        // container.append('</span>');
-                        if (options.data.traceByWorkOrder != 'F') {
-                            container.css('background-color', '#3693F8');
+                        if (options.data.workOrder) {
+                            container.append(`${options.data.workOrder} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (self.gridCanEdit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click = "vm.openWorkOrderFindMoadlFromGrid()">`;
+                            template += `</i>`;
+                            container.append(self.$compile(template)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value": options.data.workOrder,
+                            });
+                        if (self.gridCanEdit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                                style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openWorkOrderFindMoadlFromGrid()">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 } else if (col.dataField == 'receiverNumber') {
                     col.cellTemplate = (container, options) => {
-                        // container.append('<span style="color: white">');
-                        container.append(options.data.receiverNumber ? options.data.receiverNumber : '');
-                        // container.append('</span>');
-                        if (options.data.traceByReceiverNumber != 'F') {
-                            container.css('background-color', '#3693F8');
+                        if (options.data.receiverNumber) {
+                            container.append(`${options.data.receiverNumber} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (self.gridCanEdit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click = "vm.openReceiverFindModlaFromGrid()">`;
+                            template += `</i>`;
+                            container.append(self.$compile(template)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value": options.data.receiverNumber,
+                            });
+                        if (self.gridCanEdit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                                style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openReceiverFindModlaFromGrid()">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 } else if (col.dataField == 'storedUid') {
@@ -1954,7 +1994,8 @@ class TcDetailController extends TraceableConfigurationController {
     hasEditData () {
         let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
         if (dataGrid) {
-            return (dataGrid.hasEditData() || this.lowerLevelPartNumberEditingStart === true || this.defaultAllSelectedEdit === true);
+            return (dataGrid.hasEditData() || this.lowerLevelPartNumberEditingStart === true || this.defaultAllSelectedEdit === true || this.lowerLevelReceiverNumEditingStart
+            || this.lowerLevelWorkOrderEditingStart);
         } else {
             return false;
         }
@@ -1967,9 +2008,11 @@ class TcDetailController extends TraceableConfigurationController {
             this.currentLowerRecord.totalQuantity = this.oldDataForCancel.totalQuantity;
             dataGrid.refresh();
         }
-        if (this.lowerLevelPartNumberEditingStart == true) {
+        if (this.lowerLevelPartNumberEditingStart == true || this.lowerLevelWorkOrderEditingStart || this.lowerLevelReceiverNumEditingStart) {
             this.lowerLevelPartNumberEditingStart = false;
-            this.currentLowerRecord = this.originalCurrentLowerRecord;
+            this.lowerLevelReceiverNumEditingStart = false;
+            this.lowerLevelWorkOrderEditingStart = false;
+            this.currentLowerRecord = angular.copy(this.originalCurrentLowerRecord);
             let index = dataGrid.getSelectedRowKeys()[0];
             if (index != -1) {
                 this.tcLowerLevelList[index] = this.currentLowerRecord;
@@ -2569,6 +2612,8 @@ class TcDetailController extends TraceableConfigurationController {
             this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation);
             this.lowerEditingStart = false;
             this.lowerLevelPartNumberEditingStart = false;
+            this.lowerLevelReceiverNumEditingStart = false;
+            this.lowerLevelWorkOrderEditingStart = false;
             this.defaultAllSelectedEdit = false;
             this.haveChangesBeenMade = true;
             if (!this.massDataEntry) {
@@ -2881,9 +2926,24 @@ class TcDetailController extends TraceableConfigurationController {
         openReceiverFindForm(this, this.newTcRecord.ulPartNumber);
     }
 
+    openReceiverFindModlaFromGrid() {
+        this.receiverFindFromLowerLevelGrid = true;
+        angular.element("#receiverQuery").modal("show");
+        openReceiverFindForm(this, this.currentLowerRecord.llPartNumber);
+    }
+
     receiverFindFormGridClickOK(selectedRow) {
         if (selectedRow && selectedRow.receiverNum) {
-            if (!this.forModifyKeyData) {
+            if (this.receiverFindFromLowerLevelGrid) {
+                if (this.lowerLevelReceiverNumEditingStart === false) {
+                    this.originalCurrentLowerRecord = angular.copy(this.currentLowerRecord);
+                }
+                this.currentLowerRecord.receiverNumber = selectedRow.receiverNum;
+                this.lowerEditingStart = true;
+                this.enableApplyChanges = true;
+                this.lowerLevelReceiverNumEditingStart = true;
+                this.receiverFindFromLowerLevelGrid = false;
+            } else if (!this.forModifyKeyData) {
                 this.newTcRecord.ulReceiverNumber = selectedRow.receiverNum;
                 this.newTcRecord.ulPartNumber = selectedRow.partNumber;
                 if (this.domain.snSetup.revFromBomRecv == "R") {
@@ -2904,9 +2964,24 @@ class TcDetailController extends TraceableConfigurationController {
         openWorkOrderFindForm(this, null, null);
     }
 
+    openWorkOrderFindMoadlFromGrid() {
+        this.woFindFromLowerLevelGrid = true;
+        angular.element("#WorkOrderFind").modal("show");
+        openWorkOrderFindForm(this, null, null);
+    }
+
     selectWorkOrderFind(selectedRow) {
         if (selectedRow && selectedRow.workOrder) {
-            if (!this.forModifyKeyData) {
+            if (this.woFindFromLowerLevelGrid) {
+                if (this.lowerLevelWorkOrderEditingStart === false) {
+                    this.originalCurrentLowerRecord = angular.copy(this.currentLowerRecord);
+                }
+                this.currentLowerRecord.workOrder = selectedRow.workOrder;
+                this.lowerEditingStart = true;
+                this.enableApplyChanges = true;
+                this.lowerLevelWorkOrderEditingStart = true;
+                this.woFindFromLowerLevelGrid = false;
+            } else if (!this.forModifyKeyData) {
                 this.newTcRecord.workOrder = selectedRow.workOrder;
                 this.newTcRecord.ulPartNumber = selectedRow.partNumber;
                 this.newTcRecord.quantity = selectedRow.orderQty;
