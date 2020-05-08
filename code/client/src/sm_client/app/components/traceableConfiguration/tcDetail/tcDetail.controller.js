@@ -1,4 +1,4 @@
-// LINT_TAG B1C1311CD0A614B48ED48BBEC38EE149BAFE4F957A2D7E9434CFAE2BE1AC999A
+// LINT_TAG 658B639DC8B0F3DED653F480E24F33A6D059E67BE2C8C73B7AE0D03ADE63511
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2823,6 +2823,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.lowerLevelPartNumberEditingStart = true;
             } else if (!this.forModifyKeyData) {
                 this.newTcRecord.ulPartNumber = selectedRows[0].partNumber;
+                this.newTcRecord.ulPartRevision = selectedRows[0].partRevision;
                 if (this.lowerLevelToSet && this.lowerLevelToSet.llPartNumber != selectedRows[0].partNumber) {
                     let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
                     dataGrid.saveEditData().then(() => {
@@ -2909,6 +2910,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.newTcRecord.workOrder = selectedRow.workOrder;
                 this.newTcRecord.ulPartNumber = selectedRow.partNumber;
                 this.newTcRecord.quantity = selectedRow.orderQty;
+                this.newTcRecord.ulPartRevision = selectedRow.partRevision;
                 if (this.domain.snSetup.revFromBomRecv == "R") {
                     this.newTcRecord.traceBomPartRev = selectedRow.partRevision;
                 } else {
