@@ -1,4 +1,4 @@
-// LINT_TAG DDC09C4E7A2C4119E6D084CBEC751B7DC140E486120A4AC3103C28203A5A67BC
+// LINT_TAG 2D41A6A535068AA9DD61BCA65E3B3E24009B3790D1E5788A45257C7EDA31C255
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -52,6 +52,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
+import static org.springframework.beans.BeanUtils.copyProperties;
+
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -63,7 +65,6 @@ import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
-import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -543,7 +544,7 @@ public class CriteriaDAO extends BaseDAO{
         
         try {
             AmCommToCritHist amCommToCritHist = new AmCommToCritHist();
-            BeanUtils.copyProperties(amCommToCrit, amCommToCritHist);
+            copyProperties(amCommToCrit, amCommToCritHist);
             if (isNewRecord) {
                 session.save(amCommToCrit);
             } else {
@@ -729,7 +730,7 @@ public class CriteriaDAO extends BaseDAO{
         
         try {
             AmProcessToCritHist amProcessToCritHist = new AmProcessToCritHist();
-            BeanUtils.copyProperties(amProcessToCrit, amProcessToCritHist);
+            copyProperties(amProcessToCrit, amProcessToCritHist);
             if (isNewRecord) {
                 session.save(amProcessToCrit);
             } else {
@@ -813,7 +814,7 @@ public class CriteriaDAO extends BaseDAO{
         
         try {
             AmAuditToCritHist amAuditToCritHist = new AmAuditToCritHist();
-            BeanUtils.copyProperties(amAuditToCrit, amAuditToCritHist);
+            copyProperties(amAuditToCrit, amAuditToCritHist);
             if (isNewRecord) {
                 session.save(amAuditToCrit);
             } else {
@@ -1254,6 +1255,7 @@ public class CriteriaDAO extends BaseDAO{
         sb.append(",ICC.BUSINESS_UNIT AS ORIGINATED_BUSINESS_UNIT \n");
         sb.append(",IP_OPERATION_TO_CRIT.BUSINESS_UNIT \n");
         sb.append(",IP_OPERATION_TO_CRIT.WAREHOUSE \n");
+        sb.append(",IP_OPERATION_TO_CRIT.IP_OPERATION_TO_CRIT_PK \n");
         sb.append("FROM IP_OPERATION_TO_CRIT \n");
         sb.append("INNER JOIN IP_COMM_CRIT ICC \n");
         sb.append("ON IP_OPERATION_TO_CRIT.CRIT_CODE = ICC.CRIT_CODE \n");
@@ -1282,6 +1284,7 @@ public class CriteriaDAO extends BaseDAO{
             opCodeComCrit.setOriginatingBusinessUnit( (String) item[5] );
             opCodeComCrit.setBusinessUnit( (String) item[6] );
             opCodeComCrit.setWarehouse( (String) item[7] );
+            opCodeComCrit.setIpOperationToCritPk(((BigDecimal) item[8]).longValue());
                         
             criteriaList.add(opCodeComCrit);
         }
@@ -1350,37 +1353,16 @@ public class CriteriaDAO extends BaseDAO{
         Transaction tx = null;
         Session session = sessionFactory.openSession();//change to getCurrentSession
         Boolean isSuccess = false;
-        
-        opCrit.setOperationCode(request.getOperationCode());
-        opCrit.setCritCode(request.getCriteriaCode());
-        opCrit.setCritCodeOrder(request.getCritCodeOrder());
-        opCrit.setBusinessUnit(request.getBusinessUnit());
-        opCrit.setWarehouse(request.getWarehouse());
-        
+
         try { 
             tx = session.beginTransaction(); 
-            tx.setTimeout(10000); 
-            Criteria opExistsCrit = session.createCriteria(IpOperationToCrit.class);
-            opExistsCrit.add(Restrictions.eq("operationCode", request.getOperationCode()));
-            opExistsCrit.add(Restrictions.eq("critCode", request.getCriteriaCode()));
-            opExistsCrit.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
-            
-            IpOperationToCrit opCritExists = (IpOperationToCrit) opExistsCrit.uniqueResult();
-            if(opCritExists != null){
-                opCritExists.setCritCodeOrder(request.getCritCodeOrder());
-                opCritExists.setWarehouse(request.getWarehouse());
-                session.update(opCritExists);
-            }else{
-                session.save(opCrit);
-            }
-            
-            Criteria cr = session.createCriteria(IpOperationToCrit.class);
-            cr.add(Restrictions.eq("operationCode", request.getOperationCode()));
-            cr.add(Restrictions.eq("critCode", request.getCriteriaCode()));
-            cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
-            IpOperationToCrit newOpCrit = (IpOperationToCrit) cr.uniqueResult();
-            
-            opCritExt.setIpOperationToCritPk(newOpCrit.getIpOperationToCritPk());
+            tx.setTimeout(10000);
+
+            copyProperties(request, opCrit);
+            opCrit.setCritCode(request.getCriteriaCode());
+            session.saveOrUpdate(opCrit);
+
+            opCritExt.setIpOperationToCritPk(opCrit.getIpOperationToCritPk());
             opCritExt.setRevisedBy(request.getLoginId());
             opCritExt.setDateRevised(dateUtils.getCurrentDBDate());
             opCritExt.setRStatus("A");
@@ -1426,20 +1408,9 @@ public class CriteriaDAO extends BaseDAO{
             Criteria cr2 = session.createCriteria(IpOperationToCritExt.class);
             cr2.add(Restrictions.eq("ipOperationToCritPk", newOpCrit.getIpOperationToCritPk()));
             opCritExt = (IpOperationToCritExt) cr2.uniqueResult();
-            
-            if(opCritExt != null){
-                opCritExt.setRStatus("I");
-                opCritExt.setRevisedBy(request.getLoginId());
-                opCritExt.setDateRevised(dateUtils.getCurrentDBDate());
-                session.update(opCritExt);
-            }else{
-                opCritExt = new IpOperationToCritExt();
-                opCritExt.setIpOperationToCritPk(newOpCrit.getIpOperationToCritPk());
-                opCritExt.setRStatus("I");
-                opCritExt.setRevisedBy(request.getLoginId());
-                opCritExt.setDateRevised(dateUtils.getCurrentDBDate());
-                session.saveOrUpdate(opCritExt);
-            }
+
+            session.delete(newOpCrit);
+            session.delete(opCritExt);
             
             tx.commit();
         } catch( Exception e ){

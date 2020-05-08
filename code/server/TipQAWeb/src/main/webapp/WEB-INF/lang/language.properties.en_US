@@ -9946,3 +9946,4 @@ ROUTE_FROM_PRIOR_PLAN_REVISION_APPLIED_WO = The Routing Associated to Prior Manu
 TRACEABILITY_INFO_MISSING = Traceability information is missing: %1%
 SEND_ONLY_COMPLETED_RECEIVER_WARNING = Selecting this option will check and disable the parameter "%1%". Do you wish to continue?
 TEMPORARY_DIS_CODE_USED = Warning! One or more of the disposition codes used are flagged as "Temporary". A reversal and change to a final disposition code(s) will be required to process further.
+INVALID_CRITERIA_CODE = Please provide a valid criteria code

@@ -1,3 +1,4 @@
+// LINT_TAG CD8F7C6A62FA779BB5E20D63FE7EAC1B316FAF6DEECF15674F45D165128E2804
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +11,7 @@ package com.tiptech.tipqadatamodel.dto;
  * @author aef
  */
 public class OperationToCommonCriteriaRequestDTO {
+    private long ipOperationToCritPk;
     private String operationCode;
     private String criteriaCode;
     private Long critCodeOrder; //nullable
@@ -81,6 +83,13 @@ public class OperationToCommonCriteriaRequestDTO {
 
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
-    }       
-    
+    }
+
+    public long getIpOperationToCritPk() {
+        return ipOperationToCritPk;
+    }
+
+    public void setIpOperationToCritPk(long ipOperationToCritPk) {
+        this.ipOperationToCritPk = ipOperationToCritPk;
+    }
 }
