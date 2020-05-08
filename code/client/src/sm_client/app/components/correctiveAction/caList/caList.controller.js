@@ -1,4 +1,4 @@
-// LINT_TAG D8F532BEEB144E100157EB3B003719AD67E416BE1CD6F5D1BF2D34F5897357AC
+// LINT_TAG 10C5C4E1DD57D1ED51689CA895A057E66FB19CEDCC33A820000B19DE46880BC7
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -96,6 +96,10 @@ class CaListController extends CorrectiveActionController {
                 "paginate": false,
                 "pageSize": 8
             } );
+            setTimeout(() => {
+                //add data segments in the grid columns
+                self.buildAdditionalGridColumns(self);
+            }, 0);
         } else {
             this.refreshData();
         }

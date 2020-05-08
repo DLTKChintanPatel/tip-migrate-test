@@ -1,4 +1,4 @@
-// LINT_TAG CFC2F3F9C39B90BB3E06C814248C7D54C255ECE94FF3992C2EDC89E18483FFF9
+// LINT_TAG 2C664FAEB600D3BCCDA8C7B2739F3E75CFA1EBCF41C7BAAB4C8835F26E8EC73C
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -8,8 +8,8 @@ import { openSupplierFindForm } from './../../../common/supplierFindForm/supplie
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class GTMasterCalibrationController extends GTMasterController {
-    constructor(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain) {
-        super(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $compile, gttypedomain);
+    constructor(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, notificationService) {
+        super(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $compile, gttypedomain, notificationService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -24,8 +24,6 @@ class GTMasterCalibrationController extends GTMasterController {
             this.isFromGtMasterUIConfig = true;
             this.gttypedomain = gttypedomain;
             this.gtType = gttypedomain.gtType;
-        } else {
-            this.isFromGtMasterUIConfig = false;
         }
 
         let self = this;
@@ -63,20 +61,20 @@ class GTMasterCalibrationController extends GTMasterController {
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         });
-        $scope.$on( '$stateChangeStart', function ( event ) {
-            if ( self.domain.recordEdited ) {
-                self.goingToStateWithoutSaving = self.getGoingToState();
-                $log.info("goingtostate=", self.getGoingToState());
-                if ((self.getGoingToState() == "app.gtmaster.gtmasteridentification") ||
-                    (self.getGoingToState() == "app.gtmaster.gtmasterpropertyrecord")) {
-                    //Allow user to navigate
-                } else {
-                    event.preventDefault();
-                    self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                    angular.element('#warningMessGTMasterIdentification').modal('show');
-                }
-            }
-        } );
+        // $scope.$on( '$stateChangeStart', function ( event ) {
+        //     if ( self.domain.recordEdited ) {
+        //         self.goingToStateWithoutSaving = self.getGoingToState();
+        //         $log.info("goingtostate=", self.getGoingToState());
+        //         if ((self.getGoingToState() == "app.gtmaster.gtmasteridentification") ||
+        //             (self.getGoingToState() == "app.gtmaster.gtmasterpropertyrecord")) {
+        //             //Allow user to navigate
+        //         } else {
+        //             event.preventDefault();
+        //             self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+        //             angular.element('#warningMessGTMasterIdentification').modal('show');
+        //         }
+        //     }
+        // } );
 
         this.activate();
         var displayAdminPane = false;
@@ -223,7 +221,7 @@ class GTMasterCalibrationController extends GTMasterController {
         this.isStatusViewOnly = disabled;
         if (this.isStatusViewOnly) {
             if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
-                // super.unlockCh(this.domain.gtMaster.toolNum); //TODO
+                super.unlockGtMaster(this.domain.gtMaster.toolNum);
             }
         }
     }
@@ -329,12 +327,26 @@ class GTMasterCalibrationController extends GTMasterController {
             let combinedArrayOfAllSection = [ this.criticalView, this.GTDrawerView ];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.setAccess();
-            this.enableDisableFields();
-            if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
+            if (this.domain.gtMaster && this.domain.gtMaster.toolNum > 0) {
                 if (!this.getIsStatusViewOnly()) {
-                    // super.lockCh(this.domain.gtMaster.toolNum); //TODO
+                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                    this.checkRecordLockStatus(this.domain.gtMaster.toolNum).then(data => {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            angular.element('#warningMessGTMasterIdentification').modal('show');
+                        } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            angular.element('#warningMessGTMasterIdentification').modal('show');
+                            this.setScreenViewOnly(false);
+                        } else {
+                            if (this.notificationService) {
+                                this.notificationService.subscribe("GT" + this.domain.gtMaster.toolNum + this.userData.businessUnit, this);
+                            }
+                        }
+                    });
                 }
             }
+            this.enableDisableFields();
             if (this.isFromGtMasterUIConfig) {
                 this.uiConfigSetup(); //Only for GtType maintenance
             }
@@ -435,8 +447,9 @@ class GTMasterCalibrationController extends GTMasterController {
     }
 
     dataModified() {
-        if (this.domain.gtMaster.toolNum && !this.dataLoading) {
+        if (this.domain.gtMaster && this.domain.gtMaster.toolNum && !this.dataLoading && !this.getIsStatusViewOnly()) {
             this.domain.recordIsEdited();
+            super.lockGtMaster(this.domain.gtMaster.toolNum);
         }
     }
 
@@ -834,37 +847,29 @@ class GTMasterCalibrationController extends GTMasterController {
         this.doFocus();
     }
 
-    changeState() {
-        this.continueWithoutSaving = true;
-        angular.element('#warnOnUnSavedData').modal('hide');
-        if (this.goingToStateWithoutSaving) {
-            this.$state.go(this.goingToStateWithoutSaving, {});
-        }
-    }
-
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         if (this.domain.gtMaster) {
             switch (eventType) {
                 case "stateChange":
-                    // if (event) {
-                    //Need to show warning when user wants to navigate to different screen without creating a CH
-                    //     if (!this.isFromGtMasterUIConfig && !this.domain.gtMaster.toolNum && !this.continueWithoutSaving) {
-                    //         this.goingToStateWithoutSaving = super.getGoingToState();
-                    //         event.preventDefault();
-                    //         doLogout = false;
-                    //         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                    //         angular.element('#warnOnUnSavedData').modal('show');
-                    //         break;
-                    //     }
-                    // }
-                    // super.cleanup();
-                    // $log.info("goingtostate=", super.getGoingToState());
+                    if (event) {
+                        if (this.domain.recordEdited && this.domain.gtMaster && this.domain.gtMaster.toolNum &&
+                                (this.getGoingToState() != "app.gtmaster.gtmasterpropertyrecord") &&
+                                (this.getGoingToState() != "app.gtmaster.gtmastercalibration") &&
+                                (this.getGoingToState() != "app.gtmaster.gtmasteridentification")) {
+                            this.goingToStateWithoutSaving = super.getGoingToState();
+                            event.preventDefault();
+                            doLogout = false;
+                            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                            angular.element('#warningMessGTMasterIdentification').modal('show');
+                            break;
+                        }
+                    }
+                    super.cleanup();
+                    $log.info("goingtostate=", super.getGoingToState());
                     // this.saveData();
-                    // if ((!super.getGoingToState().includes("app.complainthandling") || super.getGoingToState().includes("app.complainthandling.chlist")) && this.domain.gtMaster && this.domain.gtMaster.toolNum) {
-                    // super.unlockCh(this.domain.gtMaster.toolNum); //TODO
-                    // }
+                    this.checkNotGoingToLockedState();
                     doLogout = false;
                     break;
                 case "tip:download":
@@ -876,7 +881,7 @@ class GTMasterCalibrationController extends GTMasterController {
                     super.cleanup();
                     if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
                         this.saveGtMasterDataToDb(true);
-                        // super.unlockCh(this.domain.gtMaster.toolNum);//TODO
+                        super.unlockGtMaster(this.domain.gtMaster.toolNum);
                     }
                     doLogout = false;
                     break;

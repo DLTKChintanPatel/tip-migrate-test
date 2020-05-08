@@ -992,6 +992,10 @@ class DataService {
         return this.doPut('recordLockStatus', recordLockRequestDto);
     }
 
+    recordLockStatusWithValue(recordLockRequestDto) {
+        return this.doPut('recordLockStatusWithValue', recordLockRequestDto);
+    }
+
     //@RequestMapping(value = "/Nonconformances/Unlock", method = RequestMethod.PUT)
     //public @ResponseBody RecordLockingResponseDTO unlockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
     nonconformanceUnlock(nonconformanceGetRequestDto) {
@@ -8720,6 +8724,14 @@ class DataService {
 
     materialAllocationCureValidate(params) {
         return this.doPut('sf/validateMaterialCureForWorkOrder', params);
+    }
+
+    lockGtMaster(params) {
+        return this.doPut('gt/lockGtMaster', params);
+    }
+
+    unlockGtMaster(params) {
+        return this.doPut('gt/unlockGtMaster', params);
     }
 
     static factory($q, $http, restService) {

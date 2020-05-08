@@ -1,4 +1,4 @@
-// LINT_TAG 79105DCD3BC9C1F175E6FBF861F43E883169739AD19FA02ECD432AD2F407C133
+// LINT_TAG 1E88200ACEA4524494147C981997B19ABED7A431E73D8ADFE2577E4F7E8E6EEF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -358,7 +358,7 @@ class RIResultController extends ReceivingInspectionController {
                         // TODO:
                         this.openFaiCompletion();
                     } else {
-                        if (ignoreRequiredToolValidation || this.validateRequiredTools()) {
+                        if (ignoreRequiredToolValidation || this.domain.riSetup.toolNumbersEntered == "N" || this.validateRequiredTools()) {
                             this.submitSpcData().then(() => {
                                 this.isInspectionComplete = true;
                                 this.saveRiResult();
