@@ -1,4 +1,4 @@
-// LINT_TAG 3EB888B6AE9C42ECEC83202B5043665244B4373688C599E0A0F1F69A24B8C6BB
+// LINT_TAG FFB06A768FEC1237F4553A05153299E703525F2C430B1EFB89E1C497575E5190
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1087,7 +1087,7 @@ class AppController extends ComponentController {
 
     loadUserOnSwitching(newModuleId) {
         let self = this;
-        let buObj = { 
+        let buObj = {
             "businessUnit": this.userData.businessUnit,
             "moduleId":     newModuleId
         };
@@ -2329,13 +2329,6 @@ class AppController extends ComponentController {
                                 "url":        "app.rifai.rifaiquery",
                                 "parentName": "app.rifai",
                                 "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiFirstArticle70 ? this.userData.menuAccessMap.RIfrmRiFirstArticle70.accessType : "N"
-                            },
-                            {
-                                "isVisible":  this.userCanViewPage('MDfrmInspLevelToLotQty953'),
-                                "name":       lang.INSPECTION_LEVEL_TO_LOT_QUANTITY_RELATION,
-                                "url":        "app.riinspectionleveltolotqty.inspectionlevellist",
-                                "parentName": "app.riinspectionleveltolotqty",
-                                "accessType": this.userData && this.userData.menuAccessMap.MDfrmInspLevelToLotQty953 ? this.userData.menuAccessMap.MDfrmInspLevelToLotQty953.accessType : "N"
                             },
                             {
                                 "isVisible":  this.userCanViewPage('RIfrmRiPgrpToCrit70'),
