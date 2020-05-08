@@ -1,4 +1,4 @@
-// LINT_TAG 85AE89B734981F3233E789CF618F27D91D9BBC0735A619578EFA854BBFD15490
+// LINT_TAG F6E943E5106C479D07E81CB29CE0ACB4B234F40D4FADEBD7D4927F43338EAD4
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2562,7 +2562,11 @@ public class TraceableConfigurationListService {
                 if (bomUpperLevel == null || bomUpperLevel.isEmpty()) {
                     bomUpperLevel = itemDAO.getBomUpperLevelList(requestDTO.getUlPartNumber(), "N/A", requestDTO.getBusinessUnit());
                 }
-                if (bomUpperLevel.size() > 0) {
+                if (bomUpperLevel.size() == 1) {
+                    responseDTO.setUlPartRev(bomUpperLevel.get(0).getUlPartRev());
+                    responseDTO.setMessage("SINGLE_TC_BOM_FOUND");
+                    return responseDTO;
+                } else if (bomUpperLevel.size() > 1) {
                     responseDTO.setSnBomUpperList(bomUpperLevel);
                     responseDTO.setMessage("MULTIPLE_TRACEABLE_BOM_EXIST");
                     return responseDTO;
@@ -2601,6 +2605,11 @@ public class TraceableConfigurationListService {
                 }
                 if (bomUpperLevel == null || bomUpperLevel.isEmpty()) {
                     bomUpperLevel = itemDAO.getBomUpperLevelList(requestDTO.getUlPartNumber(), "N/A", substPartRev, requestDTO.getBusinessUnit());
+                }
+                if (bomUpperLevel != null && bomUpperLevel.size() == 1) {
+                    responseDTO.setUlPartRev(bomUpperLevel.get(0).getUlPartRev());
+                    responseDTO.setMessage("SINGLE_TC_BOM_FOUND");
+                    return responseDTO;
                 }
                 if(bomUpperLevel != null && bomUpperLevel.size() > 1) {
                     responseDTO.setMessage("MULTIPLE_TRACEABLE_BOM_EXIST");

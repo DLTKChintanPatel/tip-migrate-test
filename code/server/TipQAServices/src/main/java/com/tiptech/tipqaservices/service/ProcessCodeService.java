@@ -1,4 +1,4 @@
-// LINT_TAG 66CDC64017A9245AB56867455FA9291A0AB1114CAA21506D9F7D64995F00BFCA
+// LINT_TAG 6A0C621FBFD1DCA8B627B42F52FDA0CF2CD8B2F47D33789FF039867EF53A6F6E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -78,20 +78,21 @@ public class ProcessCodeService {
     public BaseDTO createOrUpdateIpProcessToCommonCriteria(IpProcessToCommonCriteriaRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
+        if(!critExists){
+            response.setMessage("PLEASE_ENTER_VALID_CRITERIA");
+            return response;
+        }
         if(request.isIsNew()){
-            boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
-            if(!critExists){
-                response.setMessage("PLEASE_ENTER_VALID_CRITERIA");
-                return response;
-            }
             boolean processCritExists = (criteriaDAO.getIpProcessToCommonCriteria(request.getProcessCode(), request.getCriteriaCode(), businessUnitList) != null);
             if(processCritExists == true){
                 response.setMessage("A_DUPLICATE_COMMON_CRITERIA_RELATION_ALREADY_EXISTS_IN_THE_DATABASE");
                 return response;
             }
+            criteriaDAO.createOrUpdateIpProcessToCommonCriteria(request, businessUnitList);
+        } else {
+            criteriaDAO.updateIpProcessToCommonCriteria(request);
         }
-        criteriaDAO.createOrUpdateIpProcessToCommonCriteria(request, businessUnitList);
-        
         return response;
     }
     

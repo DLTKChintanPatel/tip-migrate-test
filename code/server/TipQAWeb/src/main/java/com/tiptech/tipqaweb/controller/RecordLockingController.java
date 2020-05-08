@@ -1,4 +1,4 @@
-// LINT_TAG 6682CDAF35A825956B0DEF78A0BC4B3A55AB5B9AA339356001786B986A099505
+// LINT_TAG C493758AE29B5D8263FC85D0CF2034D50B9D381440347C190A7C3239A5566373
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -93,7 +93,22 @@ public class RecordLockingController {
         return response;
     }
 
-    
+    @RequestMapping(value = "/recordLockStatusWithValue", method = RequestMethod.PUT)
+    public @ResponseBody RecordLockStatusDTO getRecordLockStatusWithValue(@RequestBody RecordLockingRequestDTO aRequest) {
+        RecordLockStatusDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = recordLockingService.getRecordLockStatusWithValue(aRequest.getLockSN(), aRequest.getModuleCode(), aRequest.getLoginId(), aRequest.getLockValue(), aRequest.getBusinessUnit(), false);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RecordLockStatusDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/getRecordLockQueryResult", method = RequestMethod.PUT)
     public RecordLockQueryResponseDTO getRecordLockQueryResult(@RequestBody RecordLockQueryRequestDTO request) {
         RecordLockQueryResponseDTO response = null;

@@ -1,4 +1,4 @@
-// LINT_TAG DBBC20C2DC367BE816ED1F3A8D490CBA443A661F371627099A7EF31EAAF431D2
+// LINT_TAG 7E4582FB29AED1AA841811D3ECDF31F079C23731D6EE0E8815C697CB275B760E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3837,21 +3837,34 @@ public class NonconformanceService {
                 nonconformObj = processNcToWD(nonconformObj, acIdsBumObj, response, ncTypeHistObj, ncCauseCodes);
                 break;
             case WA:
-                
-                response = checkForApprovalGrp(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req);
-                if(response.getApprovalGroups() != null || req.isIsCreateApprovalGroup() || (!isNullorEmpty(req.getNcWhoResp()) && !isNullorEmpty(req.getApprGroup()) )){
-                    nonconformObj = processNcToWA(nonconformObj, acIdsBumObj, response, ncTypeHistObj, response.getApprovalGroups(), req, ncCauseCodes);
-                }else{
+                //do not allow lose if disposition codes prevent it.
+                BaseDTO validDispCode = getNcValidateDispositionCodes(nonconformObj.getNcsn(), nonconformObj.getBusinessUnit(), req.isFromInterface());
+                if(!isNullorEmpty(validDispCode.getMessage())){
+                    response.setMessage(validDispCode.getMessage());
                     doSave = false;
+                } else {
+                    response = checkForApprovalGrp(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req);
+                    if (response.getApprovalGroups() != null || req.isIsCreateApprovalGroup() || (!isNullorEmpty(req.getNcWhoResp()) && !isNullorEmpty(req.getApprGroup()))) {
+                        nonconformObj = processNcToWA(nonconformObj, acIdsBumObj, response, ncTypeHistObj, response.getApprovalGroups(), req, ncCauseCodes);
+                    } else {
+                        doSave = false;
+                    }
                 }
                 break;
             case WCL:
-                nonconformObj = processNcToWCL(nonconformObj, acIdsBumObj, response, ncTypeHistObj, ncCauseCodes);
-                this.resetRiMasterRelSkipLot(ncCauseCodes, nonconformObj, originalStatus.toString(), req.isFromInterface());
+                //do not allow lose if disposition codes prevent it.
+                validDispCode = getNcValidateDispositionCodes(nonconformObj.getNcsn(), nonconformObj.getBusinessUnit(), req.isFromInterface());
+                if(!isNullorEmpty(validDispCode.getMessage())){
+                    response.setMessage(validDispCode.getMessage());
+                    doSave = false;
+                } else {
+                    nonconformObj = processNcToWCL(nonconformObj, acIdsBumObj, response, ncTypeHistObj, ncCauseCodes);
+                    this.resetRiMasterRelSkipLot(ncCauseCodes, nonconformObj, originalStatus.toString(), req.isFromInterface());
+                }
                 break;
             case CLS:
                 //do not allow lose if disposition codes prevent it.
-                BaseDTO validDispCode = getNcValidateDispositionCodes(nonconformObj.getNcsn(), nonconformObj.getBusinessUnit(), req.isFromInterface());
+                validDispCode = getNcValidateDispositionCodes(nonconformObj.getNcsn(), nonconformObj.getBusinessUnit(), req.isFromInterface());
                 if(!isNullorEmpty(validDispCode.getMessage())){
                     response.setMessage(validDispCode.getMessage());
                 } else {
@@ -6798,17 +6811,35 @@ public class NonconformanceService {
 
         Nonconform nonconform = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
         List<NcLineDataDTO> ncLines = nonconformanceLineDAO.getOrderedNCLineDispositions(ncsn, businessUnit);
-        for(NcLineDataDTO line : ncLines){
+        for(NcLineDataDTO line : ncLines) {
             GDispCodes disp = dispositionCodesDAO.getDisposition(line.getDisposition(), businessUnitList);
             if(disp != null && ("P").equals(disp.getMrpDisCode())){
                 if(("WD").equals(nonconform.getNcStatus())){
                     response.setMessage("DISPOSITION_PREVENT_CLOSURE_ON_WD");
-                    return response;
-                } else {
+                } else if(("WCL").equals(nonconform.getNcStatus())) {
                     response.setMessage("DISPOSITION_PREVENT_CLOSURE_ON_WCL");
-                    return response;
                 }
-            } 
+            } else if(disp != null && ("T").equals(disp.getMrpDisCode())){
+                switch(NonconformanceStatus.valueOf(nonconform.getNcStatus())) {
+                    case NEW:
+                    case SPR:
+                    case WCA:
+                    case WPD:
+                    case CLS:
+                    case VD :
+                        //do nothing.
+                        break;
+                    case WD :
+                    case WA :
+                    case WCL:
+                    default:
+                        response.setMessage("TEMPORARY_DIS_CODE_USED");
+                        break;
+                }
+            }
+            if(response.getMessage() != null && response.getMessage().length() > 0) {
+                break;
+            }
         }
         return response;
     }

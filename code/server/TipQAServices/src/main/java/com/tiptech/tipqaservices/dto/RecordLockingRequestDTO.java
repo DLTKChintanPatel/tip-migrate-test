@@ -1,3 +1,4 @@
+// LINT_TAG ADB69A82B3C3319C0FFD945EE40A77CA4FA666CC2F64A411C361FA8887BEA031
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.dto;
 
@@ -8,6 +9,7 @@ public class RecordLockingRequestDTO extends BaseDTO {
     private long lockSN;
     private String moduleCode;
     private String loginId;
+    private String lockValue;
     private String businessUnit;
 
     public long getLockSN() {
@@ -40,6 +42,14 @@ public class RecordLockingRequestDTO extends BaseDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getLockValue() {
+        return lockValue;
+    }
+
+    public void setLockValue(String lockValue) {
+        this.lockValue = lockValue;
     }
 
     @Override

@@ -1,4 +1,4 @@
-// LINT_TAG 18A58B2D42172CDCD2105121F4E0420F659C210AB5E2360568055AC3D819F9D
+// LINT_TAG 7B870C4F479894ACC6F86B667271A4AF1E2804B42F51730DCCBF1E4A576AAC5D
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -669,17 +669,18 @@ public class OperationCodeService {
     public BaseDTO createOrUpdateOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-        if(request.isIsNew()){
+        if(request.isIsNew() || request.getIpOperationToCritPk() == 0L){
             boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
             if(!critExists){
                 response.setMessage("No Active Criteria Exists");
                 return response;
             }
-            boolean opToCritExists = (criteriaDAO.getOperationCodeToCommonCriteria(request.getOperationCode(), request.getCriteriaCode(), businessUnitList) != null);
-            if(opToCritExists == true){
-                response.setMessage("Criteria Relation Exists");
-                return response;
-            }
+        }
+
+        boolean opToCritExists = (criteriaDAO.getOperationCodeToCommonCriteria(request.getOperationCode(), request.getCriteriaCode(), businessUnitList) != null);
+        if(opToCritExists){
+            response.setMessage("DUPLICATE_CRITERIA_EXISTS");
+            return response;
         }
         criteriaDAO.createOrUpdateOperationCodeToCommonCriteria(request, businessUnitList);
         

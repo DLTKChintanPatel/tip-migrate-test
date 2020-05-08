@@ -1,4 +1,4 @@
-// LINT_TAG DBE1AF3E5CF774443AF032ECA8AEA0A18109977A8DD4A5915BF351994A523A67
+// LINT_TAG F6D1FB0AF4319ED477E79632D73BECA8BF63EB131C9B107C2B980CAD3E33998B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ public class OperationCodeToCommonCriteriaResponseDTO extends BaseDTO {
     private Date dateRevised;
     private String originatingBusinessUnit;
     private String businessUnit;
+    private long ipOperationToCritPk;
 
     public String getCriteriaCode() {
         return criteriaCode;
@@ -91,6 +92,12 @@ public class OperationCodeToCommonCriteriaResponseDTO extends BaseDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
-    
+
+    public long getIpOperationToCritPk() {
+        return ipOperationToCritPk;
+    }
+
+    public void setIpOperationToCritPk(long ipOperationToCritPk) {
+        this.ipOperationToCritPk = ipOperationToCritPk;
+    }
 }
