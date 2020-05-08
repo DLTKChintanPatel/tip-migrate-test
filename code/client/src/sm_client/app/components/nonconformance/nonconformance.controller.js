@@ -3770,11 +3770,34 @@ class NonconformanceController extends ComponentController {
             selectedNcType = this.domain.ncResults.map(item => item.ncType);
         }
 
+        this.filterNcTypeProccessReportListBystatus = this.domain.ncProcessTypeList;
+        for (let i = 0; i < this.domain.allSelectedListRows.length; i++) {
+            if (this.domain.allSelectedListRows[i].ncStatus == 'NEW') {
+                this.checkNcProcessReportTypeByStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'SPR') {
+                this.checkNcProcessReportTypeByStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'WPD') {
+                this.checkNcProcessReportTypeByStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'WCA') {
+                this.checkNcProcessReportTypeByStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'WD') {
+                this.checkNcProcessReportTypeByStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'WA') {
+                this.checkNcProcessReportTypeByStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'WCL') {
+                this.checkNcProcessReportTypeByStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'CLS') {
+                this.checkNcProcessReportTypeByStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'VD') {
+                this.checkNcProcessReportTypeByStatus(this.domain.allSelectedListRows[i].ncStatus);
+            }
+        }
+
         let reportTypeRelList = this.domain.ncTypeToNcProcessReportList
             .filter(item => selectedNcType.includes(item.ncType))
             .map(item => item.ncRptType);
 
-        this.reportTypeList = this.domain.ncProcessTypeList.map(item => item.ncRptType);
+        this.reportTypeList = this.filterNcTypeProccessReportListBystatus.map(item => item.ncRptType);
         if (reportTypeRelList != null && reportTypeRelList.length > 0) {
             this.reportTypeList = this.reportTypeList.filter(item => reportTypeRelList.includes(item));
         }
@@ -3783,6 +3806,40 @@ class NonconformanceController extends ComponentController {
             this.processReport.reportType = this.reportTypeList[0];
         }
         this.ncProcessReportTypeChanged();
+    }
+
+    checkNcProcessReportTypeByStatus (ncStatus) {
+        switch (ncStatus) {
+            case "NEW":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportNew === 'T');
+                break;
+            case "SPR":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportSpr === 'T');
+                break;
+            case "WPD":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportWpd === 'T');
+                break;
+            case "WCA":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportWca === 'T');
+                break;
+            case "WD":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportWd === 'T');
+                break;
+            case "WA":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportWa === 'T');
+                break;
+            case "WCL":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportWcl === 'T');
+                break;
+            case "CLS":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportCls === 'T');
+                break;
+            case "VD":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportVd === 'T');
+                break;
+            default:
+                break;
+        }
     }
 
     ncReportOptionChanged() {
