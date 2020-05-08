@@ -1,4 +1,4 @@
-// LINT_TAG EF4FBD33E5A883AC4897E1ED18257DB4EBB48945B5DF8FBA47E3E1ED9AB3807
+// LINT_TAG E1A87A54DE2BD56F502C5DFC416D11C0AD1EFAA20A7CAB63641B39C353976F89
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -1355,6 +1355,20 @@ class TraceableResultController extends RIResultController {
                 };
             } )
         };
+    }
+
+    getSelectedMrbSerials () {
+        let serials = [];
+        let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
+        if (dataGrid) {
+            let selectedSerials = dataGrid.getSelectedRowsData();
+            for (let serial of selectedSerials) {
+                if (serial.action == 'N' && !serial.riNcsn) {
+                    serials.push(serial);
+                }
+            }
+        }
+        return serials;
     }
 }
 

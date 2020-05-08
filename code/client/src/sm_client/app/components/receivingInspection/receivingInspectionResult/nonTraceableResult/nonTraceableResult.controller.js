@@ -1,4 +1,4 @@
-// LINT_TAG 9DFE6BE34EA6F72A7DBB9399463112A67B927564A865CE27A35A1AC1CAEDE20A
+// LINT_TAG 350E88362BE0C33E90653B99C658F4FF6C08B6E1E910CE215318902CEC98A336
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -532,6 +532,10 @@ class NonTraceableResultController extends RIResultController {
     }
 
     getMrbSerials () {
+        return [];
+    }
+
+    getSelectedMrbSerials () {
         return [];
     }
 

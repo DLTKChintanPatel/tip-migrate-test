@@ -1,4 +1,4 @@
-// LINT_TAG 79105DCD3BC9C1F175E6FBF861F43E883169739AD19FA02ECD432AD2F407C133
+// LINT_TAG 2058D04D8CFD3C0790FCCDE5C6FF8EF40BA342BBF43E618B92794A6CC9DA181A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1027,7 +1027,9 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     allowGenerateNc() {
-        return !this.fieldReadOnly && !this.domain.recordIsEdited && this.domain.riSetup.usingNcTrace === 'T' && this.domain.riIdentRec && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.qtyMrb > 0 && this.getInspStatus() == 'S';
+        return !this.fieldReadOnly && !this.domain.recordIsEdited && this.domain.riSetup.usingNcTrace === 'T'
+            && this.domain.riIdentRec && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.qtyMrb > 0
+            && this.getInspStatus() == 'S' && this.getSelectedMrbSerials().length > 0;
     }
 
     saveMultiRow(rowData) {
@@ -1266,7 +1268,7 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     askAboutQtysForNcGenerate() {
-        let mrbSerials = this.getMrbSerials();
+        let mrbSerials = this.getSelectedMrbSerials();
         if (mrbSerials.length == 0 && this.domain.riIdentRec.riRecord.lotQty > 1) {
             this.failedCriteriaQtyInsp = this.domain.riIdentRec.riRecord.lotQty || 0;
             this.failedCriteriaQtyMrb = this.domain.riIdentRec.riRecord.qtyMrb || 0;
@@ -1359,9 +1361,14 @@ class RIResultController extends ReceivingInspectionController {
         }
     }
 
-    actuallyGenerateNc(qtyInsp, qtyMrb) {
+    actuallyGenerateNc(qtyInsp, qtyMrb, isSerialNumValidated) {
         let evaluations = [];
         var uniqueCriterias = getUniqueCriterias(angular.copy(this.selectedFailedCriteria));
+        let mrbSerials = this.getSelectedMrbSerials();
+        if (this.domain.riSetup.requireSerialMeasurements === 'T' && !isSerialNumValidated && mrbSerials.length > 0) {
+            this.validateSerialNumForNC(mrbSerials, qtyInsp, qtyMrb);
+            return;
+        }
 
         for (let i = 0; i < uniqueCriterias.length; i++) {
             evaluations.push({
@@ -1405,7 +1412,6 @@ class RIResultController extends ReceivingInspectionController {
             "ncPartCriticality":    "partCriticalityCode",
             "ncPriority":           "inspPriority"
         };
-        let mrbSerials = this.getMrbSerials();
         // CH Sequence, Work Order Number, Part Number, Contract, Project, and Program Code
         let params = {
             "parentRecord":      riRecord,     //Object from where you want to copy data to NC identification
@@ -1423,7 +1429,7 @@ class RIResultController extends ReceivingInspectionController {
             "lotControlled":               this.isLotControlled(mrbSerials),
             "selectLinesNotSerialNumbers": true,
             "selectedFailedCriteria":      this.selectedFailedCriteria,
-            "transactionList":             this.getMrbSerials()
+            "transactionList":             this.getSelectedMrbSerials()
         };
         this.findFormLoaded.tiplinkednccreationprompt = true;
         this.timeout(() => {
@@ -1614,6 +1620,30 @@ class RIResultController extends ReceivingInspectionController {
         this.zoomElement = this.inspectorRemarkElement;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
+    }
+
+    validateSerialNumForNC(mrbSerials, qtyInsp, qtyMrb) {
+        let failedSerials = [];
+        mrbSerials.forEach(serial => {
+            let index = this.selectedFailedCriteria.findIndex(row => row.serialNum === serial.beginningSn);
+            if (index < 0) {
+                failedSerials.push(serial.beginningSn);
+            }
+        });
+
+        if (failedSerials.length > 0) {
+            let warningMessage = this.getVariMessage('ONE_OR_MORE_SERIAL_NUMBERS_NOT_ASSOCIATED_TO_FAILED_CRITERIA_CODE');
+            warningMessage += "\n";
+            failedSerials.forEach(serial => warningMessage += "\n" + serial);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.actuallyGenerateNc(qtyInsp, qtyMrb, true);
+                    }
+                });
+        } else {
+            this.actuallyGenerateNc(qtyInsp, qtyMrb, true);
+        }
     }
 }
 
