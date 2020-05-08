@@ -1,4 +1,4 @@
-// LINT_TAG 50D4F2D1E65F301D6AB917CCEB1B746025EA2568969354E8A57CE5B1579EC91C
+// LINT_TAG D0E660B209B7837790D3109750410B4E31AE5F98E461235B6B421ED11B41AFE0
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -784,7 +784,8 @@ class RiSpecificCriteriaController extends ComponentController {
             "manufacturer": this.copyWizQuery.manufacturer ? this.copyWizQuery.manufacturer.toUpperCase() : "",
             "poNumber":     this.copyWizQuery.poNumber ? this.copyWizQuery.poNumber.toUpperCase() : "",
             "poLine":       this.copyWizQuery.poLine,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "RStatus":      "A"
         };
         this.dataService.getRiSpecCriteriaList(params).then(data => {
             if (data.data.message) {

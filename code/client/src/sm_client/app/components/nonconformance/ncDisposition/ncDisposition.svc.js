@@ -1,4 +1,4 @@
-// LINT_TAG 276E7D654E97D1D9DFB3FAA43BFDB605A3DFE234B013A632A7FF363D2B8CAFA6
+// LINT_TAG 69DE0C1E3A5498F9CBCE5FABDFA61EA880F261C641EB43E8EC0F14F2DF7DCBE2
 'use strict';
 import $log from 'hlog';
 
@@ -37,6 +37,10 @@ class ncDispositionService {
 
     deleteNcSerialDisp(request) {
         return this.dataService.deleteNcSerialDisp(request).then(result => result.data);
+    }
+
+    getTaskPlanTemplate(request) {
+        return this.dataService.getNcTaskPlanTemplate(request).then(result => result.data);
     }
 
     // validatePartNum(request){
@@ -653,6 +657,93 @@ class ncDispositionService {
     }
 
     // END FROM DISPOSITION MANAGER
+
+    getTaskPlanGridTemplateUpperColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'ncTaskPlanTemplateUpper.templateName',
+                "caption":   lang.TASK_PLAN_TEMPLATES_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncTaskPlanTemplateUpper.templateDesc',
+                "caption":   lang.TASK_PLAN_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncTaskPlanTemplateUpper.businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            }
+        ];
+        return columns;
+    }
+
+    getTaskPlanGridTemplateLowerColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'taskCode',
+                "caption":   lang.TASK_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskDesc',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskSequence',
+                "caption":   lang.TASK_SEQUENCE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskSquence',
+                "caption":   lang.TASK_SEQUENCE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            }
+        ];
+        return columns;
+    }
+
+    saveNcTaskPlans(request, hideLoadPanel) {
+        return this.dataService.saveNcTaskPlans(request, hideLoadPanel).then(result => {
+            for (let i = 0; i < result.data.ncTaskPlans.length; i++) {
+                let taskPlan =  result.data.ncTaskPlans[i];
+                //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
+                // taskPlan.taskCompleteBool = (taskPlan.taskComplete == 'T' ? true : false);
+                // taskPlan.taskCompleteOriginal = taskPlan.taskComplete;
+                taskPlan.taskCompleteIsEditable = this.isTaskCompleteEditable(taskPlan.taskPlanType, request);
+
+                // taskPlan.inspectCompleteBool = (taskPlan.inspectComplete == 'T' ? true : false);
+                // taskPlan.inspectCompleteOriginal = taskPlan.inspectComplete;
+                taskPlan.inspectCompleteIsEditable = this.isInspectionCompleteEditable(taskPlan.taskPlanType, request);
+            }
+            return result.data;
+        });
+    }
+
+    isTaskCompleteEditable(taskPlanType, request) {
+        if ( (request.ncStatus.toLowerCase() == 'wpd' || request.ncStatus.toLowerCase() == 'wd' || request.ncStatus.toLowerCase() == 'wcl') ) {//&& request.ncPwadmin.allowMarkTaskComplete == 'T') {
+            switch (taskPlanType.toLowerCase()) {
+                case 't':
+                    return true;
+                case 'i':
+                    return false;
+                case 'b':
+                    return true;
+                default:
+                    $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
+                    return false;
+            }
+        } else {
+            return false;
+        }
+    }
 
     static factory(dataService) {
         return new ncDispositionService(dataService);

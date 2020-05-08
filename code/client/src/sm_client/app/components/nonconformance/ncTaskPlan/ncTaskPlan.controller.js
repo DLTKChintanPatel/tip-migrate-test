@@ -1,4 +1,4 @@
-// LINT_TAG F28F1FC9F327FE37D60E710BCBDFE81C83EA17AE72E7BEB8ACF7807A92441950
+// LINT_TAG FDDDDB6C67A0D9FBE1D6C9CB2D98F21A8B39FF05D483578438E9895F12E0C3D1
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -39,6 +39,7 @@ class NcTaskPlanController extends NonconformanceController {
         this.currentLetter = $stateParams.currentLetter;
         this.lineNumber = $stateParams.lineNumber;
         this.currentNumber = $stateParams.currentNumber;
+        this.currentDisp = $stateParams.currentDisp;
         let self = this;
         if ( this.vari ) {
             this.activate( self );
@@ -1098,7 +1099,7 @@ class NcTaskPlanController extends NonconformanceController {
         for ( var i = 0; i < selectedRows.length; i++ ) {
             let taskObject = {
                 "index":                   0,
-                "assignTo":                null,
+                "assignTo":                selectedRows[i].assignTo ? selectedRows[i].assignTo : null,
                 "attachGrpTaskPlan":       selectedRows[i].attachGrpTaskPlan,
                 "attachGrpResult":         0,
                 "businessUnit":            this.userData.businessUnit,
@@ -1275,6 +1276,7 @@ class NcTaskPlanController extends NonconformanceController {
         this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
         let request = {
             "ncType":       this.ncRecord.ncType,
+            "disposition":  this.currentDisp,
             "businessUnit": this.userData.businessUnit
         };
         this.taskPlanTemplates = this.ncTaskPlanService.getTaskPlanTemplate( request )
