@@ -41,10 +41,6 @@ Begin
       ALTER TABLE GT_TYPE_EXT_HIST ADD GT_PRG_NOTIF_TEMPLT nvarchar(100) DEFAULT 'Default GT Program Notification Template' NULL;
     end;
   
-	-- ----------------------------------------------------------------------
-	-- This EXECUTE MUST be here to prevent this batch from running again
-	-- ----------------------------------------------------------------------
-  execute update_end_step @p_update_filename = @filename;
 end
 go
 
