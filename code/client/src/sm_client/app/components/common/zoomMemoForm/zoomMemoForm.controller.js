@@ -21,6 +21,7 @@ class ZoomMemoFormController extends ComponentController {
     setElement ( element, header ) {
         this.zoomElement = element;
         this.header = header;
+        this.zoomMemoTextValue = this.zoomElement.dataSource[this.zoomElement.bindValue];
         $log.info( this.zoomElement.dataSource[this.zoomElement.bindValue] );
     }
 
@@ -41,11 +42,16 @@ class ZoomMemoFormController extends ComponentController {
         };
         editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.bindingOptions = {
-            "value":    'vm.zoomElement.dataSource[vm.zoomElement.bindValue]',
+            "value":    'vm.zoomMemoTextValue',
             "readOnly": 'vm.zoomElement.isReadOnly',
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    zoomMemoFormClickOk () {
+        this.zoomElement.dataSource[this.zoomElement.bindValue] = this.zoomMemoTextValue;
+        angular.element( "#zoomMemo" ).modal( "hide" );
     }
 }
 
