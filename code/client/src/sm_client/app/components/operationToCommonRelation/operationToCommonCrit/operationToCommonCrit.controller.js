@@ -1,0 +1,364 @@
+// LINT_TAG AAED48363F79737D18BAA7F253A7877F097AD6B259C8D7891880A62F9126084A
+'use strict';
+import $log from 'hlog';
+import OperationToCommonRelation from '../operationToCommonRelation.controller';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
+
+class OperationToCommonCritController extends OperationToCommonRelation {
+    constructor(operationToCommonCritService, dataService, $state, operationtocommonrelationdomain, $stateParams, $q, $scope, $compile, messageDialogBoxService) {
+        super('operationToCommonCrit', dataService, operationtocommonrelationdomain, operationToCommonCritService, $state, $stateParams, $q, $scope);
+        // super.activate();
+        this.operationToCommonCritListGridContainer = 'operationToCommonCritListGridContainer';
+        this.commonCritListGridContainer = 'commonCritListGridContainer';
+        this.dataService = dataService;
+        this.$compile = $compile;
+        this.scope = $scope;
+        this.operationToCommonCritService = operationToCommonCritService;
+        this.domain = operationtocommonrelationdomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.queryInactiveCriterias = false;
+
+        this.screenIsViewOnly = false;
+        if (this.domain.accessType == "V") {
+            this.screenIsViewOnly = true;
+        }
+        
+        this.originalGridData = [];
+        this.operationToCommonCritListGridData = [];
+        this.commonCritListGridData = [];
+        this.relatedCriteriaCodeList = [];
+        this.refreshMapSource();
+        this.operationToCommonCritListGridConfig = this.getOperationToCommonCritGridConfig();
+        this.gridcanupdate = !this.screenIsViewOnly;
+        this.relationDataEdited = false;
+        this.loadOpToCritList();
+        var self = this;
+        $scope.$on('OPERATION_RECORD_CHANGED', function(event, arg) {
+            self.loadOpToCritList();
+        });
+    }
+
+    refreshMapSource() {
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.operationToCommonCritListGridData.slice(),
+            "paginate": false
+        });
+    }
+
+    getActiveInactiveCriterias() {
+        this.loadOpToCritList();
+    }
+
+    loadOpToCritList() {
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
+        if ( this.domain.currentSelectedOperationRecord ) {
+            let params = {
+                "operation":    this.domain.currentSelectedOperationRecord.operationCode,
+                "businessUnit": this.userData.businessUnit,
+            };
+            this.operationToCommonCritService.getOperationToCommonCriteriaList( params ).then(data =>{
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                } else {
+                    this.operationToCommonCritListGridData = data.criteriaList;
+                    this.originalGridData = angular.copy(this.operationToCommonCritListGridData);
+                    this.refreshMapSource();
+                    this.relationDataEdited = false;
+                    if (this.operationToCommonCritListGridData.length) {
+                        this.currentSelectedRecord = this.operationToCommonCritListGridData[0];
+                        this.changeSelectedRow();
+                    }
+                }
+            });
+        }
+    }
+
+    getOperationToCommonCritGridConfig() {
+        const self = this;
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig['columns'] = this.operationToCommonCritService.getOperationToCommonCritListGridColumns(this.vari[0]);
+        gridConfig['paging'] = {
+            "pageSize": 10
+        };
+        gridConfig['height'] = 500;
+
+        gridConfig['bindingOptions'] =  {
+            "dataSource": 'vm.results'
+        };
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": !self.screenIsViewOnly,
+        };
+
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {
+            superOnContentReady(e);
+            $log.info('onContentReady', e);
+            let dataGrid = getGridInstance(this.operationToCommonCritListGridContainer);
+            let lastSelectedRow = self.currentSelectedRecord;
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                e.component.selectRowsByIndexes(0);
+            } else if (lastSelectedRow) {
+                this.changeSelectedRow();
+            }
+        };
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            if (!this.relationDataEdited) {
+                this.currentSelectedRecord = e.data;
+            }
+            this.changeSelectedRow();
+        };
+
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'criteriaCode') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.criteriaCode) {
+                            container.append(`${options.data.criteriaCode} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsViewOnly) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.criteriaCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsViewOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
+                }
+            });
+        };
+        gridConfig.onEditingStart = (row) => {
+            if (this.currentSelectedRecord != row.data && this.relationDataEdited) {
+                row.cancel = true;
+            } else if (row.data.businessUnit != this.userData.businessUnit) {
+                row.cancel = true;
+            } else {
+                this.currentSelectedRecord = row.data;
+                this.oldData = angular.copy(this.currentSelectedRecord);
+                this.changeSelectedRow();
+                row.cancel = false;
+            }
+        };
+        return gridConfig;
+    }
+
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.operationToCommonCritListGridContainer);
+        dataGrid.selectRows(this.currentSelectedRecord, false);
+    }
+
+    oneIfNull(x) {
+        if (x === null || x === undefined || x === '') {
+            return 1;
+        } else {
+            return x;
+        }
+    }
+
+    openCommonCritGridFindForm(index) {
+        let dataGrid = getGridInstance(this.operationToCommonCritListGridContainer);
+        this.locationGridKey = dataGrid.getKeyByRowIndex(index);
+        if ((this.relationDataEdited || this.relationNewRecord) && this.currentSelectedRecord != this.locationGridKey) {
+            return;
+        }
+        this.gridDataCopyBeforeInserting = angular.copy(this.operationToCommonCritListGridData);
+        this.oldRecord = this.locationGridKey;
+
+        this.multiSelectCommonCritFindForm = false;
+        angular.element('#commonCriteriaQuery').modal('show');
+        openCommonCriteriaFindForm(this, 'IP', false);
+    }
+
+    commonCriteriaFindFormGridClickOK (selectedCriterias) {
+        angular.element('#commonCriteriaQuery').modal('hide');
+
+        if (selectedCriterias && selectedCriterias.length) {
+            const currentCritCodes = this.operationToCommonCritListGridData.map(crit => crit.criteriaCode);
+            const hasDuplicate = selectedCriterias.some(crit => currentCritCodes.includes(crit.critCode));
+
+            if (hasDuplicate) {
+                this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+            } else if (!this.multiSelectCommonCritFindForm) {
+                this.locationGridKey.criteriaCode = selectedCriterias[0].critCode;
+                this.locationGridKey.critDesc = selectedCriterias[0].critDesc;
+                // this.locationGridKey.critCodeOrder = selectedCriterias[0].critCodeOrder;
+                this.locationGridKey.businessUnit = this.userData.businessUnit;
+                this.locationGridKey.origBusinessUnit = selectedCriterias[0].businessUnit;
+                this.locationGridKey.rStatus = 'A';
+                this.locationGridKey.operationCode = this.domain.currentSelectedOperationRecord.operationCode;
+                this.relationNewRecord = true;
+                this.relationDataEdited = true;
+            } else {
+                const newCriterias = [];
+                const maxCritCodeOrder = this.getMaxCritCodeOrder();
+                for (let i = 0;i < selectedCriterias.length ; i++) {
+                    let criteriaObj = {
+                        "criteriaCode":     selectedCriterias[i].criteriaCode,
+                        "critDesc":         selectedCriterias[i].critDesc,
+                        "critCodeOrder":    maxCritCodeOrder + 1 + i,
+                        "origBusinessUnit": selectedCriterias[i].businessUnit,
+                        "businessUnit":     this.userData.businessUnit,
+                        "operationCode":    this.domain.currentSelectedOperationRecord.operationCode,
+                    };
+                    newCriterias.push(criteriaObj);
+                }
+
+                this.saveOperationToCommonCritList(newCriterias);
+            }
+        }
+    }
+
+    openCommonCritQueryModal() {
+        this.gridDataCopyBeforeInserting = angular.copy(this.operationToCommonCritListGridData);
+
+        this.multiSelectCommonCritFindForm = true;
+        angular.element('#commonCriteriaQuery').modal('show');
+        openCommonCriteriaFindForm(this, 'IP', true);
+    }
+
+    clearFields() {
+        this.commonCritDescription = "";
+        this.commonCritCode = "";
+    }
+
+    closeCommonCritQueryModal() {
+        this.clearFields();
+    }
+
+    commonCritGridClickCancel() {
+        angular.element('#commonCriteriaQueryModal1').modal('hide');
+    }
+
+    saveOperationToCommonCritData() {
+        if(this.currentSelectedRecord.criteriaCode){
+            this.saveOperationToCommonCritList(this.currentSelectedRecord);
+        }else{
+            this.warningMessage = this.vari[0].INVALID_CRITERIA_CODE;
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+        }
+    }
+
+    saveOperationToCommonCritList(row) {
+        let params = {
+            "operationCode":       this.domain.currentSelectedOperationRecord.operationCode,
+            "criteriaCode":        row.criteriaCode,
+            "critCodeOrder":       row.critCodeOrder ? row.critCodeOrder : null,
+            "warehouse":           row.warehouse ? row.warehouse : null,
+            "businessUnit":        row.businessUnit,
+            "loginId":             this.userData.loginId,
+            "ipOperationtoCritPk": row.ipOperationCritToPk ? row.ipOperationtoCritPk : 0
+        };
+        this.operationToCommonCritService.saveOperationToCommonCritData(params).then(data =>{
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+            } else {
+                this.relationDataEdited = false;
+                this.loadOpToCritList();
+            }
+        });
+    }
+
+    openDeleteConfirmationModal() {
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOperationToCommonCritData();
+                }
+            });
+    }
+
+    deleteOperationToCommonCritData() {
+        let dataGrid = getGridInstance(this.operationToCommonCritListGridContainer);
+        let selectedCriteriaRelationToBeDeactivated = dataGrid.getSelectedRowsData();
+
+        selectedCriteriaRelationToBeDeactivated.forEach(crit => {
+            crit.isDeleting = true;
+        });
+
+        if (selectedCriteriaRelationToBeDeactivated[0].businessUnit == this.userData.businessUnit) {
+            let params = {
+                "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
+                "criteriaCode":  selectedCriteriaRelationToBeDeactivated[0].criteriaCode,
+                "businessUnit":  selectedCriteriaRelationToBeDeactivated[0].businessUnit,
+                "loginId":       this.userData.loginId
+            };
+            this.operationToCommonCritService.deleteOperationToCommonCriteria(params).then(data =>{
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                } else {
+                    this.relationDataEdited = false;
+                    this.loadOpToCritList();
+                }
+            });
+        }
+    }
+
+    getMaxCritCodeOrder () {
+        let maxCritCodeOrder = 0;
+        for (let item of this.operationToCommonCritListGridData) {
+            maxCritCodeOrder = Math.max(maxCritCodeOrder, this.oneIfNull(item.critCodeOrder));
+        }
+        return maxCritCodeOrder;
+    }
+
+    addOperationCommonCrit() {
+        const newOperationToCommonCrit = {
+            "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
+            "businessUnit":  this.userData.businessUnit,
+            "loginId":       this.userData.loginId,
+            "isNew":         true
+        };
+
+        this.operationToCommonCritListGridData.push(newOperationToCommonCrit);
+        this.refreshMapSource();
+        this.currentSelectedRecord = newOperationToCommonCrit;
+        this.changeSelectedRow();
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
+    }
+
+    rowCancelChanges() {
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
+        this.operationToCommonCritListGridData = angular.copy(this.originalGridData);
+        this.refreshMapSource();
+
+        if (this.operationToCommonCritListGridData.length) {
+            this.currentSelectedRecord = this.operationToCommonCritListGridData[0];
+            this.changeSelectedRow();
+        }
+    }
+}
+
+export default OperationToCommonCritController;
