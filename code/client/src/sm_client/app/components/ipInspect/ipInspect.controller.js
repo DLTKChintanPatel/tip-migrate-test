@@ -1,4 +1,4 @@
-// LINT_TAG AB153DCC02DE995380AE3588A9298D5BCED9DA92D4C27816A72A4BC4A1C3F895
+// LINT_TAG 9B9B2894942AD4353FBD2F7303009BED2C262D22E01F7579ABA7699BCA4E4E8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4156,7 +4156,14 @@ class IpInspectController extends ComponentController {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.success) {
-                        this.getInspectionData();
+                        let prom = this.getInspectionData();
+                        if (this.$state.current.name.includes( 'ipinspectresult') ) {
+                            if (prom) {
+                                prom.then( () => {
+                                    this.scope.$broadcast( 'IP_RECORD_CHANGED' );
+                                });
+                            }
+                        }
                     } else {
                         this.messageDialogBoxService.show("UPDATE_FAILED", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
