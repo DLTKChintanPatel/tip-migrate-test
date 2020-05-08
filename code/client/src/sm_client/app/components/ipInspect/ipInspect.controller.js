@@ -1,4 +1,4 @@
-// LINT_TAG ADBADE1B2AE4242C8A5EB8B11A7C045D2CB0074C9C39B16C81C7643665A62110
+// LINT_TAG 81747EEE4B44165F8DECFA0394C89D20717F25F77969645460C6CDBBED1C8AB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -235,9 +235,9 @@ class IpInspectController extends ComponentController {
         gridConfig.editing = {
             "mode": 'row'
         };
-        //let superOnContentReady = gridConfig.onContentReady;
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            //superOnContentReady(e, true);
+            superOnContentReady(e);
             $log.info( 'onContentReady', e );
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -254,6 +254,10 @@ class IpInspectController extends ComponentController {
         gridConfig.columns = columns;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.columnChooser = {
+            "visible": false,
+            "enabled": false
+        };
         gridConfig.height = 300;
         gridConfig.editing = {
             "mode": 'row'

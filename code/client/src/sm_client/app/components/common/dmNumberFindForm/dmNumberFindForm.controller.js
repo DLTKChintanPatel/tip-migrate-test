@@ -1,4 +1,4 @@
-// LINT_TAG 1773831EF26CBA8B2A48BF9376448D90EA5299A24A6F7CDF26E12D9FF22BD16A
+// LINT_TAG A369B88D7C37261E18550C905D62B2C1F255F30587E75FED8D1F807ED1DB59C1
 'use strict';
 import $log from 'hlog';
 import GridController, { gridDoubleClick, getGridInstance } from '../../grid/grid.controller';
