@@ -1,4 +1,4 @@
-// LINT_TAG 30A555C48E04981E6A3D7364D90E0A56C981D3D16236767721729658662C1C68
+// LINT_TAG E3DF7EE1591A672101D15327B37A95F9FE0CDB6E975D862BE425C71992DC2036
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -272,7 +272,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
-                                "value":     options.data.causeCode,
+                                "value":     options.data.criteriaCode,
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
