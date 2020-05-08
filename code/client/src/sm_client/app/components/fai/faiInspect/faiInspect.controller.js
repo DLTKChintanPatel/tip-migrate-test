@@ -1,4 +1,4 @@
-// LINT_TAG A530BAE47F03C486BF821008008267E9FA053B143DBB848A314505F7243878D3
+// LINT_TAG 643ECBF298525F2EAE28B0238E71D403FA0490D31EBF5B69BD0EEC4B14FEAD8B
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -67,9 +67,10 @@ class FaiInspectController extends FaiController {
         if ( this.domain.isNewRecord ) {
             this.newRecord( this );
         } else {
+            this.changeSelectedRow();
             this.initAttachmentBars();
-            this.getFaiScope();
-            this.loadUILayout( this );
+            // this.getFaiScope();
+            // this.loadUILayout( this );
         }
     }
 
