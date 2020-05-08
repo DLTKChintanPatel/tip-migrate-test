@@ -1,4 +1,4 @@
-// LINT_TAG F5C98B95062D44F333C9F3194817178CF334F5816D32C8D3540B9908FDCE3F56
+// LINT_TAG 547BE3D4E88EDB46909C5A2EE332A76BF63C76AA294C8EA37687629DFC0C847B
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1175,6 +1175,10 @@ class AuditIdentificationController extends AuditProcessController {
         }
     }
 
+    dataModified() {
+        this.dataUpdated();
+    }
+
     dataUpdated() {
         if (!this.domain.isAuditReadOnly) {
             this.dataChanged = true;
@@ -1552,12 +1556,14 @@ class AuditIdentificationController extends AuditProcessController {
                     if (this.auditIdentificationData.amRecord.amsn) {
                         this.auditIdentificationData = data.auditIdentificationData;
                         this.domain.amRecord = this.auditIdentificationData.amRecord;
+                        this.saveCustomElementsData();
                         this.bindDataToScreen(data.auditIdentificationData);
                         this.setHeaderInfo(data.auditIdentificationData.amRecord, this.parentScope);
                         this.setRecord(data.auditIdentificationData.amRecord, this.parentScope);
                     } else {
                         this.auditIdentificationData = data.auditIdentificationData;
                         this.domain.amRecord = this.auditIdentificationData.amRecord;
+                        this.saveCustomElementsData();
                         this.bindDataToScreen(data.auditIdentificationData);
                         this.setHeaderInfo(data.auditIdentificationData.amRecord, this.parentScope);
                         this.setRecord(data.auditIdentificationData.amRecord, this.parentScope);
@@ -1566,7 +1572,6 @@ class AuditIdentificationController extends AuditProcessController {
                         this.domain.setAuditList(auditList);
                         this.domain.currentAuditRecordIndex = (this.domain.getCurrentGridResults().length);
                     }
-                    this.saveCustomElementsData();
                     this.unlockAudit();
                     this.clearRecordChanged();
                 }

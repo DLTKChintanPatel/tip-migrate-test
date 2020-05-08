@@ -1,4 +1,4 @@
-// LINT_TAG 37B4259F532FBA14A1AEB93F6BFCFE2BF8F1CDC9CE7A534FD80CF020A9A236AF
+// LINT_TAG DF8CBB870259F1AE0AD8087FBD12414CCDD3F4E3CBBD7820EE0E1E78E44B1C2A
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -3312,6 +3312,12 @@ class ncDispositionController extends NonconformanceController {
             // if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
             // }
+            var keys = e.component.getSelectedRowKeys();
+            if (keys.length > 0) {
+                this.enableDisableSplitButton(keys[0]);
+            } else {
+                this.isSplitDisabled = true;
+            }
         };
         gridConfig.export = {
             "enabled": false

@@ -1,4 +1,4 @@
-// LINT_TAG 6ADAA598FF687365EF295B1DAD7E11CCFCB0CF74C5F491B8DA8D3933F3465E39
+// LINT_TAG EA1389405BA3748D83A1FFCE7414A18BDB273DAAB4278D440AFE1874BC1659D5
 
 'use strict';
 import $log from 'hlog';
@@ -333,7 +333,6 @@ class ItemMasterController extends ComponentController {
     showUpdTcBomModal() {
         this.domain.clearUpdateTcBomModalProperties();
         this.getAssociatedTcBomList();
-        angular.element('#updTcBomModal').modal('show');
     }
 
     getAssociatedTcBomList() {
@@ -355,6 +354,9 @@ class ItemMasterController extends ComponentController {
                     "store":    this.domain.updateTcBomLowerList,
                     "paginate": false
                 });
+                if (this.domain.updateTcBomLowerList.length > 0) {
+                    angular.element('#updTcBomModal').modal('show');
+                }
             }
         });
     }
