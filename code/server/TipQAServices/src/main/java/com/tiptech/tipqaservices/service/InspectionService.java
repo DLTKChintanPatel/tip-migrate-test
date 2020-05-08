@@ -1,4 +1,4 @@
-// LINT_TAG 3D1F15AD3E6EAAA151E7753C4931AC9BC54DC762D6C451EC855BAEE6AA72FD20
+// LINT_TAG 4079BDEF339E9EDE5C094956E9FA4EA709E0444D5626B02DCD2820C7B34B8773
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3131,7 +3131,7 @@ public class InspectionService {
         logger.log( Level.DEBUG, "callsaveGHostTrans" );
         saveGHostTrans( inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted() );
     }
-    
+
     @Transactional
     public InsertCommonCriteriaResponseDTO addCommonCriteria( AddCommonCriteriaRequestDTO req ) throws Exception {
         InsertCommonCriteriaResponseDTO response = new InsertCommonCriteriaResponseDTO();
@@ -3835,8 +3835,10 @@ public class InspectionService {
         rec.setDateModified( now );
         rec.setWhoModified( loginId );
     }
-    
-    private FaiDTO createFirstReceipt( FaiDTO req, IpSetup ipSetup ) throws Exception {
+
+    private FaiDTO createFirstReceipt(FaiDTO req, IpSetup ipSetup) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+
         List<String> warningsAccepted = new ArrayList<>();
         FaiDTO response = new FaiDTO();
         
@@ -3932,18 +3934,18 @@ public class InspectionService {
         rec.setFaiScopeMtsn( mtsn );
         
         updateModified( rec );
-        
-        inspectionDAO.saveIpFirstReceipt ( rec );
+
+        inspectionDAO.saveIpFirstReceipt ( session, rec );
         Long id = rec.getIpFirstRecptId();
         
-        IpFirstReceipt newrec = inspectionDAO.getIpFirstReceipt( id, rec.getRevision(), rec.getBusinessUnit() );
+        IpFirstReceipt newrec = inspectionDAO.getIpFirstReceipt( session, id, rec.getRevision(), rec.getBusinessUnit() );
         if ( newrec != null ) {
             copyProperties( newrec, response );
         }
         
         return response;
     }
-    
+
     private FaiDTO updateFirstReceipt( FaiDTO req, IpSetup ipSetup ) throws Exception {
         List<String> warningsAccepted = new ArrayList<>();
         IpFirstReceipt rec = inspectionDAO.getIpFirstReceipt( req.getIpFirstReceiptPk() );
@@ -3996,7 +3998,8 @@ public class InspectionService {
         
         return response;
     }
-    
+
+    @Transactional
     public FaiDTO saveFirstReceipt( FaiDTO req ) throws Exception {
         FaiDTO response = null;
         logger.debug( "saveFirstReceipt getIpFirstReceiptPk: " + req.getIpFirstReceiptPk() );
