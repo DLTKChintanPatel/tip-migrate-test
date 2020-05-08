@@ -1,4 +1,4 @@
-// LINT_TAG 9C9AB12207FFE9ECD1881E2F2E5F491130C0FE4C94894997751D32D8F728A0F7
+// LINT_TAG AC400D161B19074DD06CB0EB33AF1C880E131CF3F553D7478DF308B11B128A98
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -172,9 +172,10 @@ class RIInitiationController extends ReceivingInspectionController {
         let regPromise = null;
         let refDate = null;
         if (months) {
-            let milliMonth = (1000 * 60 * 60 * 24 * 30.42);
+            let milliMonth = 2628028800; //(1000 * 60 * 60 * 24 * 30.417)
             let now = new Date().getTime();
             refDate = new Date(now - (milliMonth * this.domain.riSetup.newFaiMonthsNoReceipts));
+            $log.info("refDate: ", refDate);
 
             params.dateCompleted = this.dateToFrmtDate(refDate);
             regPromise = this.dataService.riRecordsinRange(params).then( result => {
@@ -219,16 +220,21 @@ class RIInitiationController extends ReceivingInspectionController {
                 this.inspectionParams.iitype = this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L';
             } else if (this.domain.riSetup.activateFirstArticle == 'T') {
                 // We are using first article inspections
-                this.checkInspectType().then( data => {
-                    this.inspectionParams.faiIncomplete = data.completeFai ? false : true;
-                    if (data.doReactivate || !data.completeFai) {
-                        this.inspectionParams.iitype = 'F';
-                    } else if (data.completeFai && data.refDate && data.completeFai.dateCompleted < data.refDate && !data.hasReg) {
-                        this.inspectionParams.iitype = 'F';
+                this.checkInspectType().then( chkData => {
+                    let dateCompleted = null;
+                    if (chkData.completeFai && chkData.completeFai.dateCompleted) {
+                        dateCompleted = new Date(chkData.completeFai.dateCompleted);
                     }
-                    if (data.doReactivate) {
+                    this.inspectionParams.faiIncomplete = chkData.completeFai ? false : true;
+                    if (chkData.completeFai && chkData.refDate && dateCompleted && dateCompleted < chkData.refDate && !chkData.hasReg) {
+                        this.inspectionParams.iitype = 'F';
+                        this.initialFaiMessage();
+                    } else if (!chkData.completeFai) {
+                        this.inspectionParams.iitype = 'F';
+                        this.initialFaiMessage();
+                    } else if (chkData.doReactivate) {
                         let line1 = this.getVariMessage('REACTIVATED_FAI_1');
-                        let line2 = this.getVariMessage('REACTIVATED_FAI_2').replace('%1%', data.reactivateReason);
+                        let line2 = this.getVariMessage('REACTIVATED_FAI_2').replace('%1%', chkData.reactivateReason);
                         let line3 = this.getVariMessage('REACTIVATED_FAI_3');
                         this.messageDialogBoxService.show(`${line1}\n\n${line2}\n\n${line3}`, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then(choice => {
                             if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -241,8 +247,6 @@ class RIInitiationController extends ReceivingInspectionController {
                             }
                             this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
                         });
-                    } else if (this.inspectionParams.iitype == 'F') {
-                        this.initialFaiMessage();
                     }
                     this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
                 });
@@ -465,12 +469,7 @@ class RIInitiationController extends ReceivingInspectionController {
                     this.oldIitype = 'F';
                     this.modalHeader = this.vari[0][this.headerList['F']];
                     if (this.domain.riSetup.forceFiIfFirstArticle == 'T') {
-                        if (this.criticalView) {
-                            this.criticalView.forEach(obj => {
-                                if (obj.bindValue == 'iitype') obj.isReadOnly = true;
-                            });
-                        }
-                        this.assignUILayoutDataSources(this.criticalView);
+                        this.setIITypeRO();
                     }
                 } else {
                     this.inspectionParams.iitype = this.oldIiType;
@@ -479,6 +478,15 @@ class RIInitiationController extends ReceivingInspectionController {
                 }
             });
         }
+    }
+
+    setIITypeRO() {
+        if (this.criticalView) {
+            this.criticalView.forEach(obj => {
+                if (obj.bindValue == 'iitype') obj.isReadOnly = true;
+            });
+        }
+        this.assignUILayoutDataSources(this.criticalView);
     }
 
     inspectionTypeChanged() {
