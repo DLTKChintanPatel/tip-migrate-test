@@ -1,4 +1,4 @@
-// LINT_TAG D85CF71D3F8CAC17554BAE112B8FC32329408E32B28921091C85210D93A70EEC
+// LINT_TAG 816FE1777686F2A84EC730D4CFEEA04D6AEA0297F5624F7212163E4DE25F2721
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -49,6 +49,7 @@ class WorkInstructionQueryController extends WorkInstructionController {
         this.domain.workInstructions.disallowApprove = true;
 
         let self = this;
+        this.findFormLoaded = {};
 
         $scope.$on( 'tip:logout', () => {
             $log.info( " tip:logout" );

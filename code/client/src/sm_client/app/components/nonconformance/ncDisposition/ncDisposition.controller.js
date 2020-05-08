@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
-import GridController, { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
+import GridController, { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import NonconformanceGetRequestDto from '../../../common/dataservice/dataTransferObject/NonconformanceGetRequestDto';
 import MemoRequestDto from '../../../common/dataservice/dataTransferObject/memoRequestDto';
 import NcDispositionManagerSaveRequestDto from '../../../common/dataservice/dataTransferObject/ncDispositionManagerSaveRequestDto';
@@ -587,6 +587,17 @@ class ncDispositionController extends NonconformanceController {
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
+        this.ncTaskTemplateCodeAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "NC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
         // END FROM DISPOSITION MANAGER
 
         this.setupAttachBars( this.dispositionAttachSettings );
@@ -601,6 +612,7 @@ class ncDispositionController extends NonconformanceController {
         this.setupAttachBars( this.actionNeededAuditAttachSettings );
         this.setupAttachBars( this.actionTakenAuditAttachSettings );
         this.setupAttachBars( this.closureAttachmentSettings );
+        this.setupAttachBars( this.ncTaskTemplateCodeAttachSettings );
         // END FROM DISPOSITION MANAGER
     }
 
@@ -1163,7 +1175,8 @@ class ncDispositionController extends NonconformanceController {
                 "fromState":        self.$state.current.name,
                 "recordIsViewOnly": !(self.domain.userHasEditAccess && this.screenPerm),
                 "lineNumber":       self.ncLineItem.lineNumber,
-                "currentNumber":    this.scope.currentNumber
+                "currentNumber":    this.scope.currentNumber,
+                "currentDisp":      self.ncLineItem.disposition
             };
             // this.$state.go('app.nonconformance.nctaskplan', params);
             super.navigateToPage( 'nctaskplan', params );
@@ -1533,6 +1546,7 @@ class ncDispositionController extends NonconformanceController {
                     "businessUnit": this.userData.businessUnit,
                     "loginId":      this.userData.loginId
                 };
+                let currentLineD = angular.copy(this.ncLineItem);
                 if (cleanup) {
                     super.saveAndCleanup(params, cleanup);
                     resolve([]);
@@ -1565,13 +1579,17 @@ class ncDispositionController extends NonconformanceController {
                                 this.ncLineItem = this.getNCLine(this.scope.currentNumber);
                                 this.domain.setNcData(this.ncData);
                                 this.updateWithNcRecord(this.ncData.ncRecord);
+                                if (currentLineD && currentLineD.disposition && (!currentLineD.nclineDPk || currentLineD.nclineDPk == 0)) {
+                                    this.checkAddTaskTemplate();
+                                }
                                 if (!this.processClick) {
                                     this.checkFromState();
                                 }
                                 this.textLoadedSet.clear();
                                 this.investTextLoadedSet.clear();
+                                this.forceProcessChildNc = false;
                                 if (message == "FORCE_TO_CREATE_CHILD_NC") {
-                                    this.processChildNc();
+                                    this.forceProcessChildNc = true;
                                 } else {
                                     this.checkModifyNclineD();
                                     this.updateViews();
@@ -1588,6 +1606,257 @@ class ncDispositionController extends NonconformanceController {
                 reject([]);
             });
         });
+    }
+
+    checkAddTaskTemplate() {
+        this.taskPlanTemplates = [];
+        this.taskPlanTemplateLower = [];
+        this.taskPlanTemplateUpperGridContainer = 'taskPlanTemplateUpperGridContainer';
+        this.taskPlanTemplateLowerGridContainer = 'taskPlanTemplateLowerGridContainer';
+        this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
+        this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
+        let request = {
+            "ncType":       this.ncRecord.ncType,
+            "disposition":  this.ncLineItem.disposition,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.taskPlanTemplates = this.ncDispositionService.getTaskPlanTemplate( request )
+            .then( data => {
+                $log.info( 'Received: taskPlanTemplates', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    if (data.taskPlanTemplates && data.taskPlanTemplates.length > 0 && data.typeTemplateRel) {
+                        this.taskPlanTemplates = data.taskPlanTemplates;
+                        angular.element( '#taskPlanTemplateSelect' ).modal( 'show' );
+                    } else {
+                        if (this.forceProcessChildNc) {
+                            this.processChildNc();
+                        }
+                    }
+                }
+            } );
+    }
+
+    getTaskPlanTemplateUpperGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.ncDispositionService.getTaskPlanGridTemplateUpperColumns( this.vari[0] );
+        gridConfig.height = 250;
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            let rows = gridGetSelectedRowsDataAll( this.taskPlanTemplateUpperGridContainer );
+            this.taskPlanTemplateLower = rows[0].ncTaskPlanTemplateLower;
+        };
+        return gridConfig;
+    }
+
+    getTaskPlanTemplateLowerGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.ncDispositionService.getTaskPlanGridTemplateLowerColumns( this.vari[0] );
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+            let dataGrid = getGridInstance( this.taskPlanTemplateLowerGridContainer );
+            let keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                let ncTaskCodeRowData = e.component.getSelectedRowsData( 0 )[0];
+                $log.info( 'onContentRead Template', ncTaskCodeRowData );
+                if ( ncTaskCodeRowData ) {
+                    this.ncTaskTemplateCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan;
+                }
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            let ncTaskCodeRowData = e.data;
+            this.ncTaskTemplateCodeAttachSettings.attachmentGrp = ncTaskCodeRowData.attachGrpTaskPlan;
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged Template', e );
+            this.loadNcTaskTemplateCodeMemoText( e );
+        };
+
+        return gridConfig;
+    }
+
+    loadNcTaskTemplateCodeMemoText ( e ) {
+        var self = this;
+        e.currentSelectedRowKeys.forEach( function ( rowData ) {
+            let ncTaskTemplateCodeTextReqDto = {
+                "moduleType":   "NC",
+                "rStatus":      "A",
+                "mtsn":         rowData.taskPlanMtsn,
+                "businessUnit": self.userData.businessUnit
+            };
+            if ( ncTaskTemplateCodeTextReqDto.mtsn != null && ncTaskTemplateCodeTextReqDto.mtsn != 0 ) {
+                self.ncDispositionService.getMemoText( ncTaskTemplateCodeTextReqDto )
+                    .then( data => {
+                        rowData.ncTaskCodeText = data.text;
+                        self.ncTaskTemplateCodeText = data.text;
+                    } );
+            } else {
+                self.ncTaskTemplateCodeText = '';
+                rowData.ncTaskCodeText = '';
+            }
+        } );
+    }
+
+    insertTasksUsingTemplate() {
+        $log.info( 'insertTask Template' );
+        angular.element( '#taskPlanTemplateSelect' ).modal( 'hide' );
+        let lastSequence = 0;
+        let selectedRowsCopy = angular.copy(this.taskPlanTemplateLower);
+        this.updateAttachmentAndMemoText(selectedRowsCopy, lastSequence);
+    }
+
+    updateAttachmentAndMemoText( selectedRows, lastSequence ) {
+        var promiseList = [];
+        let self = this;
+        selectedRows.forEach( function ( rowData ) {
+            if (rowData.attachGrpTaskPlan) {
+                var copyAttachmentsDTO = {
+                    "copyFromAttachmentDTO": {},
+                    "copyToAttachmentDTO":   {}
+                };
+                copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = 'NC';
+                copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+                copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = rowData.businessUnit;
+                copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = rowData.attachGrpTaskPlan;
+                copyAttachmentsDTO.copyToAttachmentDTO.moduleType = 'NC';
+                copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+                copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = self.userData.businessUnit;
+                copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
+                let promise = self.dataService.copyAttachments( copyAttachmentsDTO )
+                    .then( result => {
+                        rowData.attachGrpTaskPlan = result.data;
+                    } );
+                promiseList.push(promise);
+            }
+        } );
+        selectedRows.forEach( function ( rowData ) {
+            if (rowData.taskPlanMtsn) {
+                let ncTaskCodeTextReqDto = {
+                    "moduleType":   "NC",
+                    "rStatus":      "A",
+                    "mtsn":         rowData.taskPlanMtsn,
+                    "businessUnit": rowData.businessUnit
+                };
+                if ( ncTaskCodeTextReqDto.mtsn != null && ncTaskCodeTextReqDto.mtsn != 0 ) {
+                    let promise = self.ncDispositionService.getMemoText( ncTaskCodeTextReqDto )
+                        .then( data => {
+                            rowData.ncTaskCodeText = data.text;
+                        } );
+                    promiseList.push(promise);
+                } else {
+                    rowData.ncTaskCodeText = '';
+                }
+            }
+        } );
+        Promise.all( promiseList ).then( function () {
+            self.insertTask( selectedRows, lastSequence );
+        } );
+    }
+
+    insertTask ( selectedRows, lastSequence ) {
+        this.ncTaskPlanGridData = [];
+        if ( !selectedRows ) {
+            return;
+        }
+
+        for ( var i = 0; i < selectedRows.length; i++ ) {
+            let taskObject = {
+                "index":                   0,
+                "assignTo":                selectedRows[i].assignTo ? selectedRows[i].assignTo : null,
+                "attachGrpTaskPlan":       selectedRows[i].attachGrpTaskPlan,
+                "attachGrpResult":         0,
+                "businessUnit":            this.userData.businessUnit,
+                "completedBy":             null,
+                "dateActionDue":           null,
+                "dateCompleted":           null,
+                "dateExtended":            null,
+                "dateInspected":           null,
+                "dateModified":            null,
+                "escsn":                   null,
+                "extendedBy":              null,
+                "inspectedBy":             null,
+                "inspectComplete":         "F",
+                "inspectCompleteBool":     false,
+                "isResultTextRevised":     "F",
+                "isTaskPlanTextRevised":   selectedRows[i].ncTaskCodeText ? "T" : "F",
+                "lastEscLoginid":          null,
+                "lineNumber":              this.ncLineItem.lineNumber ? this.ncLineItem.lineNumber : 1,
+                "ncsn":                    this.ncRecord.ncsn,
+                "ncLetter":                this.ncLineItem.ncLetter ? this.ncLineItem.ncLetter : 'A',
+                "ncLetterOrd":             0,
+                "nextEscDate":             null,
+                "parentTpsn":              0,
+                "predecessorId":           0,
+                "resultMtsn":              0,
+                "revision":                1,
+                "skillLevel":              selectedRows[i].skillLevel,
+                "taskCode":                selectedRows[i].taskCode,
+                "taskComplete":            "F",
+                "taskCompleteBool":        false,
+                "taskDesc":                selectedRows[i].taskDesc,
+                "taskId":                  1,
+                "taskPlanMtsn":            0,
+                "taskSequence":            ++lastSequence,
+                "tpsn":                    0,
+                "whoModified":             this.userData.loginId,
+                "resultsText":             '',
+                "taskPlanText":            selectedRows[i].ncTaskCodeText,
+                "taskPlanType":            selectedRows[i].taskPlanType,
+                "isEditable":              true,
+                "preventPriorTaskEditSeq": selectedRows[i].preventPriorTaskEditSeq
+            };
+            this.ncTaskPlanGridData.push( taskObject );
+        }
+        this.saveTaskPlans();
+    }
+
+    saveTaskPlans () {
+        let ncLettersList = [ this.ncLineItem.ncLetter ];
+        let lineNumbers = [ this.ncLineItem.lineNumber ];
+        $log.info( 'saveTaskPlans' );
+        let request = {
+            "businessUnit": this.userData.businessUnit,
+            "ncsn":         this.ncRecord.ncsn,
+            "loginId":      this.userData.loginId,
+            "ncTaskPlans":  this.ncTaskPlanGridData,
+            "ncStatus":     this.ncRecord.ncStatus,
+            "ncPwadmin":    this.ncPwadmin,
+            "letters":      ncLettersList,
+            "lineNumbers":  lineNumbers
+        };
+
+        return this.ncDispositionService.saveNcTaskPlans( request )
+            .then( data => {
+                $log.info( 'Received saveNcTaskPlans: ', data );
+                let message = data.message;
+                if ( message ) {
+                    if ( message.indexOf( "exception" ) >= 0 ) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                    }
+                    angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                } else {
+                    this.ncData.ncRecord = data.ncRecord;
+                    this.domain.setNcData(this.ncData);
+                    this.updateWithNcRecord(this.ncData.ncRecord);
+                    if (this.forceProcessChildNc) {
+                        this.processChildNc();
+                    }
+                }
+            } );
+    }
+
+    cancelTasksUsingTemplate() {
+        if (this.forceProcessChildNc) {
+            this.processChildNc();
+        }
     }
 
     processChildNc() {
