@@ -1,4 +1,4 @@
-// LINT_TAG BD7FAF65113C727E2077F30876F0ADEAE819CD0E6D268994FD4BC211F63BE46B
+// LINT_TAG C4AED58BE97D8F8ECE9566DA7F8F829EC275039E0B80EBAB1E8C6FEA27CE0886
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2648,8 +2648,9 @@ public class ShopFloorService {
             }
             
             if( ((operation.getOperationCode()).equals(request.getCurrentWoOperationStep().getOperationCode())) 
-                    && (operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder()) 
-                    && (operation.getStepOrderSub() != request.getCurrentWoOperationStep().getStepOrderSub()) 
+                    && (operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder())
+                    // if operation has sub steps they need to be completed before we send to host
+//                    && (operation.getStepOrderSub() != request.getCurrentWoOperationStep().getStepOrderSub())
                     && !operation.getOperationStatus().equals("C")){
                 performMrbUpload = false;
             }

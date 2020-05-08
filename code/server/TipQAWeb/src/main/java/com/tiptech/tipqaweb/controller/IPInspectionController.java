@@ -1,4 +1,4 @@
-// LINT_TAG 9A67D2336DAA033233C70ADF18C49FC024964A65C8DFC95341C4953628DB76C0
+// LINT_TAG 558695F7A3FA9EDBAD2E0ABCC7824B8E3D71DFB5930073461AD71E5490AEA435
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -53,6 +53,7 @@ import com.tiptech.tipqaservices.dto.IpCriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
+import com.tiptech.tipqaservices.dto.IpModifyKeyDataRequestDTO;
 import com.tiptech.tipqaservices.dto.IpNcHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IpRecordListResponseDTO;
@@ -75,6 +76,7 @@ import com.tiptech.tipqaservices.dto.SaveIpNumCustDataCalcHistRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpNumCustDataCalcHistResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMultipleIpSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialMapDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UploadIpCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.InspectionService;
@@ -1103,6 +1105,26 @@ public class IPInspectionController {
         } catch(Throwable e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ip/modifyKeyData", method = RequestMethod.PUT)
+    public SuccessDTO ipModifyKeyData(@RequestBody IpModifyKeyDataRequestDTO request) {
+        SuccessDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = inspectionService.ipModifyKeyData(request);
+            }
+        } catch(Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new SuccessDTO();
+            String message = e.getMessage();
+            if ( StringUtils.isEmpty(message)) {
+                message = e.getClass().getName();
+            }
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

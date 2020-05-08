@@ -1,4 +1,4 @@
-// LINT_TAG 2EEEC30BC6F5D8E6130AD999E58BE64870C87E5C464084E9EA55CF1104F1CB79
+// LINT_TAG 40DAFAE9E52034AA9053A1F30C1931937CB25AA7D962C77982585F773BADC1B7
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -137,12 +137,9 @@ public class NonconformanceTaskController {
     @RequestMapping(value = "/nc/getNcTaskPlanTemplate", method = RequestMethod.PUT)
     public NcTaskPlanTemplatesDTO getNcTaskPlanTemplate(@RequestBody NcBaseDTO req) {
         NcTaskPlanTemplatesDTO response = null;
-        List<NcTaskPlanTemplateResponseDTO> taskPlanTemplates = null;
         try {
             if (req != null && req.validate()) {
-                response = new NcTaskPlanTemplatesDTO();
-                taskPlanTemplates = nonconformanceTaskService.getTaskPlanTemplate(req);
-                response.setTaskPlanTemplates(taskPlanTemplates);
+                response = nonconformanceTaskService.getTaskPlanTemplate(req);
             }
         } catch (Exception e) {
             response = new NcTaskPlanTemplatesDTO();

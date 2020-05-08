@@ -1,4 +1,4 @@
-// LINT_TAG 52A3968B5FEC635266539AA6C14055E6FB39C5420C980632BF6FB729D8FB466A
+// LINT_TAG F1DA9A5FC9DB636592539DC983EF03B028CCDB6ADF1CD8AB67D612B7E500CC3D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1241,7 +1241,7 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "AND (C.DMSN = :DMSN) \n" );
         sb.append( "AND (C.BUSINESS_UNIT = :BUSINESS_UNIT) \n" );
         sb.append( "AND (C.CHILD_USE_GROUP = :DM_CHILD_USE_GROUP) \n" );
-        sb.append(" ORDER BY C.DATE_RELEASED DESC \n");
+        sb.append(" ORDER BY R.DATE_RELEASED DESC \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );

@@ -1,4 +1,4 @@
-// LINT_TAG 6FA87648A7F71C953A242F95C7C4A1BF3D9BD46F73D63B10A80E5B8AADA45162
+// LINT_TAG 69E1D0EB2274F72BE829493508B13B651BAF55A5108B4DD8E4FAEB147EE4F2DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1050,9 +1050,9 @@ public class DMDocumentService {
             getNcRecordForDm(saveDocument);
             
             response.setDmDocument(saveDocument);
-            agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), req.getDmStatus(),
-                                saveDocument.getWhoResp(), " ", saveDocument.getDocRev(),
-                                req.getComments(), userInfo.getLoginId(), saveDocument.getBusinessUnit());
+//            agingService.saveAgingInfo("DM", saveDocument.getDmsn(), saveDocument.getDmStatus(), req.getDmStatus(),
+//                                saveDocument.getWhoResp(), " ", saveDocument.getDocRev(),
+//                                req.getComments(), userInfo.getLoginId(), saveDocument.getBusinessUnit());
             
             //drop autolink
             if(req.isDropAutoLink()){
@@ -1116,9 +1116,9 @@ public class DMDocumentService {
                 dmDocument.setDateModified(now);
                 dmDocument.setWhoModified(req.getLoginId());
                 dmDocumentDAO.saveDmDocument(dmDocument);
-                agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
-                    dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
-                    req.getAgingComments(), userInfo.getLoginId(), dmDocument.getBusinessUnit());
+//                agingService.saveAgingInfo("DM", dmDocument.getDmsn(), dmDocument.getDmStatus(), dmDocument.getDmStatus(),
+//                    dmDocument.getWhoResp(), " ", dmDocument.getDocRev(),
+//                    req.getAgingComments(), userInfo.getLoginId(), dmDocument.getBusinessUnit());
             }
             getNcRecordForDm(dmDocument);
             response.setDmDocument(dmDocument);
@@ -1654,6 +1654,45 @@ public class DMDocumentService {
                     response.setMessage("CHILD_DOCS_NOT_READY_FOR_RELEASE");
                     response.setChildDocsFailures(validateWr);
                     return response;
+                }
+
+                //Validate Document Review Date
+                if("T".equals(dmType.getReqReviewScheduled()) && !isNullorEmpty(dmType.getFrequencyType()) && dmType.getFrequencyNumber() != null && dmDocument.getDocReviewDate() != null && (dmType.getAlwEditPeriodicReview() != null && "P".equals(dmType.getAlwEditPeriodicReview()))){
+                    response.setMessage("DATE_PERIODIC_DOCUMENT_REVIEW_ERROR");
+                    return response;
+                } else if(isNullorEmpty(req.getUseSystemCalculatedDate()) && "T".equals(dmType.getReqReviewScheduled()) && !isNullorEmpty(dmType.getFrequencyType()) && dmType.getFrequencyNumber() != null && dmDocument.getDocReviewDate() != null && (dmType.getAlwEditPeriodicReview() != null && "M".equals(dmType.getAlwEditPeriodicReview()))){
+                    response.setMessage("DATE_PERIODIC_DOCUMENT_REVIEW_WARN");
+                    return response;
+                } else if("F".equals(req.getUseSystemCalculatedDate()) && "T".equals(dmType.getReqReviewScheduled()) && !isNullorEmpty(dmType.getFrequencyType()) && dmType.getFrequencyNumber() != null && dmDocument.getDocReviewDate() != null && (dmType.getAlwEditPeriodicReview() != null && "M".equals(dmType.getAlwEditPeriodicReview()))){
+                    //Use the use entered date (leave the date as is)
+                } else if (("T".equals(dmType.getReqReviewScheduled()) && !isNullorEmpty(dmType.getFrequencyType()) && dmType.getFrequencyNumber() != null && !"N".equals(dmType.getAlwEditPeriodicReview())) || ("T".equals(dmType.getReqReviewScheduled()) && !isNullorEmpty(dmType.getFrequencyType()) && dmType.getFrequencyNumber() != null && "N".equals(dmType.getAlwEditPeriodicReview()) && dmDocument.getDocReviewDate() == null)){
+                    //Use the system calculated date
+                    Date revDate = null;
+                    Short sres = dmType.getFrequencyNumber();
+                    int cnt = sres != null ? sres : 0;
+                    Date now = dateUtils.getCurrentDBDate();
+                    Date tnow = DateUtils.truncate( now );
+                    switch ( dmType.getFrequencyType() ) {
+                        case "D":
+                            revDate = dateUtils.addDay( tnow, cnt );
+                            break;
+                        case "W":
+                            revDate = dateUtils.addDay( tnow, cnt * 7 );
+                            break;
+                        case "M":
+                            revDate = DateUtils.addOrSubtractMonths( tnow, cnt );
+                            break;
+                        case "Y":
+                            revDate = DateUtils.addOrSubtractMonths( tnow, cnt * 12 );
+                            break;
+                        default:
+                            revDate = tnow;
+                            break;
+                    }
+                    if ( revDate.before( now ) ) {
+                        revDate = now;
+                    }
+                    dmDocument.setDocReviewDate( revDate );
                 }
                 
                 dmDocument.setDmStatus("REL");

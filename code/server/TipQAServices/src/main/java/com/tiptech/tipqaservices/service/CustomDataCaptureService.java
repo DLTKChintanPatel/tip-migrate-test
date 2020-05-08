@@ -1,4 +1,4 @@
-// LINT_TAG 5D92DAC0D8C560819630E420596976301BD66A9AEEA99E08B5BA4601CD492276
+// LINT_TAG 5F1FECADBC8159B39A4BE113884141C9BB71FEFDEB10DF5DE32DC258EC3232C8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -489,34 +489,41 @@ public class CustomDataCaptureService {
         }
         
         String qType;
-        if("T".equals(elem.getAppliesToOperation())) {
+        if("T".equals(elem.getAppliesToOperation()) && "SN".equals(module)) {
             qType = "SFE_WO";
             getTypeField(session, qType, field, opGroup);
             qType = "SFE_TI";
             getTypeField(session, qType, field, opGroup);
         }
         
-        if("T".equals(elem.getAppliesToNC())) {
+        if("T".equals(elem.getAppliesToNC()) && "NC".equals(module)) {
             qType = "NC";
             getTypeField(session, qType, field, opGroup);
         }
         
-         if("T".equals(elem.getAppliesToCA())) {
+         if("T".equals(elem.getAppliesToCA()) && "CA".equals(module)) {
             qType = "CA";
             getTypeField(session, qType, field, opGroup);
         }
          
-        if("T".equals(elem.getAppliesToCH())) {
+        if("T".equals(elem.getAppliesToCH()) && "CH".equals(module)) {
             qType = "CH";
             getTypeField(session, qType, field, opGroup);
         }
-        
-        if("T".equals(elem.getAppliesToIP())) {
-            //TODO IP not implemented yet
+
+        if("T".equals(elem.getAppliesToAM()) && "AM".equals(module)) {
+            qType = "AM";
+            getTypeField(session, qType, field, opGroup);
         }
-        
-        if("T".equals(elem.getAppliesToRI())) {
-            //TODO RI not implemented yet
+
+        if("T".equals(elem.getAppliesToIP()) && "IP".equals(module)) {
+            qType = "IP";
+            getTypeField(session, qType, field, opGroup);
+        }
+
+        if("T".equals(elem.getAppliesToRI()) && "RI".equals(module)) {
+            qType = "RI";
+            getTypeField(session, qType, field, opGroup);
         }
     }
     

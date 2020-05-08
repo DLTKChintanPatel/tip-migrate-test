@@ -1,4 +1,4 @@
-// LINT_TAG 5A64D991959DABFC651F3F8299154E9E99C57202C7D13E776341A88E8E9E503F
+// LINT_TAG 51F77E1F28C1C120B3A67CCA654F14D6E57EC33310FC41CBA3C86AA35BA432D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2127,10 +2127,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                 }
             } finally {
-                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                 if (session != null) {
                     session.close();
                 }
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order PickList", logs);
             }
         }

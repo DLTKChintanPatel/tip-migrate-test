@@ -1,4 +1,4 @@
-// LINT_TAG 86B2F3D0A4D2B54EAF116AB61D6EA62BE362BBE1E8CF3030886D00D492DEDE73
+// LINT_TAG DAD4451AFDF47916DDFE9D1FDE89A287CFEEA6781E0908FB75204A57C49556CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2742,17 +2742,17 @@ public class InterfaceToTipQaDataService {
                         "Work Order Routing gItemMaster record(2074): " + gItemMaster.toString(), logs);
                 boolean shouldAssociateERPRoutingAndSteps = shouldRunWoRoutingForMfg(gWorkOrder, gItemMaster, true,
                         agentInfo, logId);
-                if (!shouldAssociateERPRoutingAndSteps) {
-                    stgWorkOrderRouteHeader.setrStatus("C");
-                    stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, false, logId,
-                            agentInfo, logs);
-                    stgWorkOrderOperationStepsDAO.updateRStatusForRouteHeader(
-                            stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(),
-                            stgWorkOrderRouteHeader.getBusinessUnit());
+                if (!shouldAssociateERPRoutingAndSteps || gWorkOrder.getPlanNumber() != 0) {
+                    statusUpdateForRouteHeader(stgWorkOrderRouteHeader, logId, agentInfo, logs);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                             "Work Order Routing record: " + stgWorkOrderRouteHeader.getWorkOrder() + "SUPPRESSING " +
                              "ROUTING",
                             logs);
+                    continue;
+                }
+
+                if(!("REL".equals(gWorkOrder.getWorkOrderStatus()))) {
+                    statusUpdateForRouteHeader(stgWorkOrderRouteHeader, logId, agentInfo, logs);
                     continue;
                 }
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
@@ -2795,6 +2795,15 @@ public class InterfaceToTipQaDataService {
         }
 
         return response;
+    }
+
+    private void statusUpdateForRouteHeader(StgWorkOrderRouteHeader stgWorkOrderRouteHeader, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
+        stgWorkOrderRouteHeader.setrStatus("C");
+        stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, false, logId,
+                agentInfo, logs);
+        stgWorkOrderOperationStepsDAO.updateRStatusForRouteHeader(
+                stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(),
+                stgWorkOrderRouteHeader.getBusinessUnit());
     }
 
     private void makeLogForWoRoutingRelation(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String msg) {
@@ -2909,7 +2918,11 @@ public class InterfaceToTipQaDataService {
                     stgWorkOrderRouteHeader.getWorkOrder(), stgWoOpStep.getStepOrder(),
                     stgWorkOrderRouteHeader.getHostOrganization(), 1L, 0L, businessUnit);
             boolean newOpStepsRecord = !(gWoOpSteps.getGWorkOrderOperStepsPk() > 0L);
-
+            if(!newOpStepsRecord && !"W".equals(gWoOpSteps.getOperationStatus()) && !"A".equals(gWoOpSteps.getOperationStatus())) {
+                stgWoOpStep.setrStatus("C");
+                stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWoOpStep, false, logId, agentInfo, logs);
+                continue;
+            }
             if ("D".equals(stgWoOpStep.getTransType())) {
                 gWoOpSteps.setRStatus("I");
             }
@@ -3099,6 +3112,9 @@ public class InterfaceToTipQaDataService {
         businessUnitList.add(gWorkOrders.getBusinessUnit());
         businessUnitList.add(businessUnitDAO.getGBusinessUnit(gWorkOrders.getBusinessUnit()).getParentBu());
 
+        if(gWorkOrders.getPlanNumber() != 0 || !"REL".equals(gWorkOrders.getWorkOrderStatus())) {
+           return;
+        }
         logger.debug("MFGDEBUG =>gItemMasterExt record is " + gItemMasterExt);
         if (itemMaster != null && gItemMasterExt != null && !isNullorEmpty(
                 gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals(

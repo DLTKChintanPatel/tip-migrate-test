@@ -1,4 +1,4 @@
-// LINT_TAG CE92550A1C38CF31B11F9A7583A8095BD0D1D6ED685E8C5D30F6077BD93C4048
+// LINT_TAG 932715831F41090E7D18369F2433F20644D03B69B5AE6F1ED2E293415D4A4F3B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,50 @@ public class SupplierPerformanceCaDAO {
     
     @Autowired
     DateUtils dateUtils;
+
+    private StringBuilder getCaSuppliersSetupSql(EnumTypes.CA_PENALTY_TYPES penaltyType) {
+        StringBuilder response = new StringBuilder(2048);
+        response.append(" AND (C.CA_TYPE = T.TYPE) AND (C.BUSINESS_UNIT = T.BUSINESS_UNIT) AND (T.APPLIES_TO_SR = 'T') ");
+        response.append(" AND (C.CA_STATUS IN ('WA', 'WFL', 'WCL', 'CLS')) ");  //Waiting Approval and up...
+        switch(penaltyType) {
+            case CA_CREATED:
+                response.append(" AND C.PROCESS_DATE_CCA >= :startDateOfMonth ");
+                response.append(" AND C.PROCESS_DATE_CCA <= :endDateOfMonth ");
+                break;
+            case LATE_RESPONSE:
+                String targetDate = "(CASE" +
+                        "  WHEN T.USE_DATE_RESPONSE_RECEIVED = 'T' THEN C.DATE_RESPONSE_RECEIVED" +
+                        "  ELSE C.PROCESS_DATE_CCA" +
+                        " END)";
+                response.append(String.format(" AND ((%s >= :startDateOfMonth) AND (%s <= :endDateOfMonth)) ", targetDate, targetDate));
+                break;
+            case LATE_ACTION:
+                response.append(" AND C.CA_FLW_ACTION_DUE >= :startDateOfMonth ");
+                response.append(" AND C.CA_FLW_ACTION_DUE <= :endDateOfMonth ");
+                break;
+            case LATE_ACTION_IN_TASK:
+                response.append("AND C.CASN IN\n ");
+                response.append("  (SELECT TP.CASN\n ");
+                response.append("  FROM CA_TASK_PLAN TP\n ");
+                response.append("  WHERE (TP.DATE_ACTION_DUE >= :startDateOfMonth)\n ");
+                response.append("  AND (TP.DATE_ACTION_DUE <= :endDateOfMonth)\n ");
+                response.append("  AND (TP.BUSINESS_UNIT = C.BUSINESS_UNIT)\n ");
+                response.append("  )");
+                break;
+            default:
+                break;
+        }
+
+        response.append(" AND C.CASN IN ");
+        response.append("  (SELECT A.CASN ");
+        response.append("   FROM CALINE_CA_CO A, G_CAUSE_CODES G ");
+        response.append("   WHERE (A.CAUSE_CODE = G.CAUSE_CODE) ");
+        /** @TODO : Need to verify this :BU_MBU_LIST */
+        response.append("     AND (G.BUSINESS_UNIT IN (:BU_MBU_LIST)) ");   // IN (C.BUSINESS_UNIT, :MBU))
+        response.append("     AND (A.BUSINESS_UNIT = C.BUSINESS_UNIT) and (G.CHARGE_V = 'T')) ");
+
+        return response;
+    }
      
     private StringBuilder getSetupSql(EnumTypes.CA_PENALTY_TYPES penaltyType, String statusRate, String useCauseCode) {
         if (isNull(penaltyType)) {
@@ -85,52 +129,6 @@ public class SupplierPerformanceCaDAO {
             response.append(" AND C.PROCESS_DATE_CLS >= :startDateOfMonth ");
             response.append(" AND C.PROCESS_DATE_CLS <= :endDateOfMonth ");
         }
-//        switch(penaltyType) {
-//            case CA_CREATED:
-//                if ("WCA".equals(statusRate)) {
-//                    response.append(" AND C.PROCESS_DATE_DIS >= :startDateOfMonth ");
-//                    response.append(" AND C.PROCESS_DATE_DIS <= :endDateOfMonth ");
-//                } else if ("WA".equals(statusRate)) {
-//                    response.append(" AND C.PROCESS_DATE_CCA >= :startDateOfMonth ");
-//                    response.append(" AND C.PROCESS_DATE_CCA <= :endDateOfMonth ");
-//                } else if("WFL".equals(statusRate)) {
-//                    response.append(" AND C.PROCESS_DATE_APPR >= :startDateOfMonth ");
-//                    response.append(" AND C.PROCESS_DATE_APPR <= :endDateOfMonth ");
-//                } else if("WCL".equals(statusRate)) {
-//                    response.append(" AND C.PROCESS_DATE_FLW >= :startDateOfMonth ");
-//                    response.append(" AND C.PROCESS_DATE_FLW <= :endDateOfMonth ");
-//                } else if("CLS".equals(statusRate)) {
-//                    response.append(" AND C.PROCESS_DATE_CLS >= :startDateOfMonth ");
-//                    response.append(" AND C.PROCESS_DATE_CLS <= :endDateOfMonth ");
-//                }
-//                break;
-//            case LATE_RESPONSE:
-////                String targetDate = "(CASE" +
-////                            "  WHEN T.USE_DATE_RESPONSE_RECEIVED = 'T' THEN C.DATE_RESPONSE_RECEIVED" +
-////                            "  ELSE C.PROCESS_DATE_CCA" +
-////                            " END)";
-//                String targetDate = "(CASE" +
-//                            "  WHEN C.CA_EXTENSION IS NOT NULL THEN C.CA_EXTENSION" +
-//                            "  ELSE C.CA_DATE_REQ" +
-//                            " END)";
-//                response.append(String.format(" AND ((%s >= :startDateOfMonth) AND (%s <= :endDateOfMonth)) ", targetDate, targetDate));
-//                break;
-//            case LATE_ACTION:
-//                response.append(" AND C.CA_FLW_ACTION_DUE >= :startDateOfMonth ");
-//                response.append(" AND C.CA_FLW_ACTION_DUE <= :endDateOfMonth ");
-//                break;
-//            case LATE_ACTION_IN_TASK:
-//                response.append("AND C.CASN IN\n ");
-//                response.append("  (SELECT TP.CASN\n ");
-//                response.append("  FROM CA_TASK_PLAN TP\n ");
-//                response.append("  WHERE (TP.DATE_ACTION_DUE >= :startDateOfMonth)\n ");
-//                response.append("  AND (TP.DATE_ACTION_DUE <= :endDateOfMonth)\n ");
-//                response.append("  AND (TP.BUSINESS_UNIT = C.BUSINESS_UNIT)\n ");
-//                response.append("  )");
-//                break;
-//            default:
-//                break;
-//        }
        
         if("T".equals(useCauseCode)) {
             response.append(" AND C.CASN IN ");
@@ -147,8 +145,7 @@ public class SupplierPerformanceCaDAO {
     
     public List<SpSupplierSearch> getCaSuppliersForRating(SupplierPerformanceRequestDTO request, 
             EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
-            Date startDateOfMonth, Date endDateOfMonth, List<String> businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES penaltyType,
-            SrSetup srSetup) {
+            Date startDateOfMonth, Date endDateOfMonth, List<String> businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES penaltyType) {
         
         StringBuilder sql = new StringBuilder(2048);
         StringBuilder sqlCommon = new StringBuilder(2048);
@@ -209,7 +206,7 @@ public class SupplierPerformanceCaDAO {
                 break;
         }
 
-        sqlCommon.append(getSetupSql(penaltyType, !isNull(srSetup) ? srSetup.getCaStatusRate() : "", !isNull(srSetup) ? srSetup.getUseCaCcaCode(): ""));
+        sqlCommon.append(getCaSuppliersSetupSql(penaltyType));
         sqlCommon.append(" AND V.PARENT_V_NUMBER is not NULL "); 
         sql.append(sqlCommon); 
         

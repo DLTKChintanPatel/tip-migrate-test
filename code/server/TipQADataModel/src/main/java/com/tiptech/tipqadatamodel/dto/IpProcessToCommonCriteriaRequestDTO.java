@@ -1,3 +1,4 @@
+// LINT_TAG 59266063C113D6E8AB5D9B53C1F1ABFAF7539D14F0CB69E6BF9E8C6F899C5F63
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +20,7 @@ public class IpProcessToCommonCriteriaRequestDTO{
     private String loginId;
     private boolean rStatus; //nullable
     private boolean isNew; //nullable
+    private Long ipProcessToCritPk;
     
 
     public String getProcessCode() {
@@ -92,6 +94,12 @@ public class IpProcessToCommonCriteriaRequestDTO{
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
     }
-    
-    
+
+    public Long getIpProcessToCritPk() {
+        return ipProcessToCritPk;
+    }
+
+    public void setIpProcessToCritPk(Long ipProcessToCritPk) {
+        this.ipProcessToCritPk = ipProcessToCritPk;
+    }
 }
