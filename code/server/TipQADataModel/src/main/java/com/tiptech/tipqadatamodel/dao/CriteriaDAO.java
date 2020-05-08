@@ -1,4 +1,4 @@
-// LINT_TAG 5A125800F56A39345F9426FFF624C47D7B842A6059B29CAC090483A1789218C7
+// LINT_TAG DDC09C4E7A2C4119E6D084CBEC751B7DC140E486120A4AC3103C28203A5A67BC
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -66,6 +66,8 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 
 @Repository(value = "CriteriaDAO")
 @Transactional
@@ -1881,6 +1883,7 @@ public class CriteriaDAO extends BaseDAO{
         sb.append(",ICC.BUSINESS_UNIT AS ORIGINATED_BUSINESS_UNIT \n");
         sb.append(",IP_PROCESS_TO_CRIT.BUSINESS_UNIT \n");
         sb.append(",IP_PROCESS_TO_CRIT.WAREHOUSE \n");
+        sb.append(",IP_PROCESS_TO_CRIT.IP_PROCESS_TO_CRIT_PK \n");
         sb.append("FROM IP_PROCESS_TO_CRIT \n");
         sb.append("INNER JOIN IP_COMM_CRIT ICC \n");
         sb.append("ON IP_PROCESS_TO_CRIT.CRIT_CODE = ICC.CRIT_CODE \n");
@@ -1908,7 +1911,7 @@ public class CriteriaDAO extends BaseDAO{
             IpProcessComCrit.setDateRevised( item[4] != null ? (Date)item[4] : null);
             IpProcessComCrit.setOriginatingBusinessUnit( (String) item[5] );
             IpProcessComCrit.setBusinessUnit( (String) item[6] );
-                        
+            IpProcessComCrit.setIpProcessToCritPk(item[8] != null ? ((BigDecimal) item[8]).longValue() : null);
             criteriaList.add(IpProcessComCrit);
         }
         response.setCriteriaList(criteriaList);
@@ -2022,6 +2025,45 @@ public class CriteriaDAO extends BaseDAO{
             throw e; 
         } 
         return isSuccess;
+    }
+
+    public void updateIpProcessToCommonCriteria(IpProcessToCommonCriteriaRequestDTO request) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(10000);
+            IpProcessToCrit processCrit = new IpProcessToCrit();
+            copyProperties(request, processCrit);
+            processCrit.setCritCode(request.getCriteriaCode());
+            session.update(processCrit);
+
+            Criteria ipProcessToCritExtQuery = session.createCriteria(IpProcessToCritExt.class);
+            ipProcessToCritExtQuery.add(Restrictions.eq("ipProcessToCritPk", request.getIpProcessToCritPk()));
+            IpProcessToCritExt ipProcessToCritExt = (IpProcessToCritExt) ipProcessToCritExtQuery.uniqueResult();
+            if(ipProcessToCritExt == null) {
+                ipProcessToCritExt = new IpProcessToCritExt();
+                ipProcessToCritExt.setRStatus("A");
+                ipProcessToCritExt.setIpProcessToCritPk(request.getIpProcessToCritPk());
+            }
+            ipProcessToCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+            ipProcessToCritExt.setRevisedBy(request.getLoginId());
+            session.saveOrUpdate(ipProcessToCritExt);
+
+            tx.commit();
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
     }
 
     public boolean deleteIpProcessToCommonCriteria(IpProcessToCommonCriteriaRequestDTO request) throws Exception {
