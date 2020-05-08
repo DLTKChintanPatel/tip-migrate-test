@@ -1,7 +1,7 @@
 // LINT_TAG 7525914D8BDF445896368B8C646E26C8B422F3D25692A380881E5651018FBD80
 'use strict';
 import $log from 'hlog';
-import GridController, { getGridInstance } from '../../grid/grid.controller';
+import GridController, { gridDoubleClick, getGridInstance } from '../../grid/grid.controller';
 var parentScope = {};
 
 class openDmNumberFindFormController {

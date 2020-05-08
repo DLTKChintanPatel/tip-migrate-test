@@ -784,7 +784,8 @@ class RiSpecificCriteriaController extends ComponentController {
             "manufacturer": this.copyWizQuery.manufacturer ? this.copyWizQuery.manufacturer.toUpperCase() : "",
             "poNumber":     this.copyWizQuery.poNumber ? this.copyWizQuery.poNumber.toUpperCase() : "",
             "poLine":       this.copyWizQuery.poLine,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "RStatus":      "A"
         };
         this.dataService.getRiSpecCriteriaList(params).then(data => {
             if (data.data.message) {

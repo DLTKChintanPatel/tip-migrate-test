@@ -584,6 +584,9 @@ class ReassigneeFindFormController {
 
     assigneeGridClickOK() {
         var dataGrid = getGridInstance(this.assigneeListGridContainer);
+        if (!dataGrid) {
+            return;
+        }
         let rows = dataGrid.getSelectedRowsData();
         let assigneeRowData = rows[0];
         let multiResults = [];
