@@ -1,4 +1,4 @@
-// LINT_TAG EF4FBD33E5A883AC4897E1ED18257DB4EBB48945B5DF8FBA47E3E1ED9AB3807
+// LINT_TAG 78295A631C160B4EC1AEC89C9A218E660CE597B05DBD65EC92EEC605B3CAC5FC
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -388,6 +388,7 @@ class TraceableResultController extends RIResultController {
             "id":                "country",
             "elementType":       "input",
             "displayLabelID":    "COUNTRY_OF_ORIGIN",
+            "maxlength":         3,
             "isVisible":         true,
             "isReadOnly":        this.fieldReadOnly,
             "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
@@ -397,6 +398,7 @@ class TraceableResultController extends RIResultController {
             "id":                "countryOfMelt",
             "elementType":       "input",
             "displayLabelID":    "COUNTRY_OF_MELT",
+            "maxlength":         3,
             "isVisible":         true,
             "isReadOnly":        this.fieldReadOnly,
             "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",

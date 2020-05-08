@@ -1,4 +1,4 @@
-// LINT_TAG 2B37AB06A793F3F8F0FCDA9A2B51E850A587D47A41F9BB48235595E07CD3512C
+// LINT_TAG 556B5BEB8D896C077D94CFA7C523E1956840511C5C17EB327A0F5BC87131380A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -385,6 +385,7 @@ class IpDefaultCriteriaController extends ComponentController {
         this.getAqlSampleListByPlanCode();
         this.enableDisableBasedOnPlanCode();
         this.dependentListPopulateDefault();
+        this.dataChanged();
     }
 
     populateDescriptionField(descToBeSet, descProperty, codePropertyNeedToBeMatched, listOfObjects) {

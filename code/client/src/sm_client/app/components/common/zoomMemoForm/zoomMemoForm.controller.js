@@ -1,4 +1,4 @@
-// LINT_TAG FC33B242FB093421AF332FEF32B89EB84BC36A57BF51BF13EA5503682DCE1FB3
+// LINT_TAG B7FADC7CC1C8AC88725DE79AEFCE09AF8AA876EEB36424719C78C492DCB7AF4B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -21,6 +21,7 @@ class ZoomMemoFormController extends ComponentController {
     setElement ( element, header ) {
         this.zoomElement = element;
         this.header = header;
+        this.zoomMemoTextValue = this.zoomElement.dataSource[this.zoomElement.bindValue];
         $log.info( this.zoomElement.dataSource[this.zoomElement.bindValue] );
     }
 
@@ -41,11 +42,16 @@ class ZoomMemoFormController extends ComponentController {
         };
         editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.bindingOptions = {
-            "value":    'vm.zoomElement.dataSource[vm.zoomElement.bindValue]',
+            "value":    'vm.zoomMemoTextValue',
             "readOnly": 'vm.zoomElement.isReadOnly',
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    zoomMemoFormClickOk () {
+        this.zoomElement.dataSource[this.zoomElement.bindValue] = this.zoomMemoTextValue;
+        angular.element( "#zoomMemo" ).modal( "hide" );
     }
 }
 
