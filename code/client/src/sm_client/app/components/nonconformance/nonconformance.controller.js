@@ -1,4 +1,4 @@
-// LINT_TAG B383553AAA2550F215CC25DEDE38459F49DB6D263CC6A3DFD4F3EE7A1B8E7331
+// LINT_TAG E0566CE4D5F426CDA395FBE7E480CCB793BA91ABBB2C7C40015CBE307B5E75B7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1527,7 +1527,7 @@ class NonconformanceController extends ComponentController {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
 
-            let query=  DevExpress.data.query(this.ncSubscriptionGridData); 
+            let query =  DevExpress.data.query(this.ncSubscriptionGridData);
             if (filterExpr) {
                 query = query.filter(filterExpr);
             }
@@ -2198,7 +2198,7 @@ class NonconformanceController extends ComponentController {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
 
-            let query=  DevExpress.data.query(this.ncSubscriptionGridData); 
+            let query =  DevExpress.data.query(this.ncSubscriptionGridData);
             if (filterExpr) {
                 query = query.filter(filterExpr);
             }

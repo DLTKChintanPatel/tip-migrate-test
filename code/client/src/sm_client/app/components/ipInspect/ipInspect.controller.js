@@ -1,4 +1,4 @@
-// LINT_TAG F91DDFAEB713A6A0CF2F9780EE3E8D109C37A7B3702E11C9944ADF05ECD8DC24
+// LINT_TAG 81747EEE4B44165F8DECFA0394C89D20717F25F77969645460C6CDBBED1C8AB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -235,9 +235,9 @@ class IpInspectController extends ComponentController {
         gridConfig.editing = {
             "mode": 'row'
         };
-        //let superOnContentReady = gridConfig.onContentReady;
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            //superOnContentReady(e, true);
+            superOnContentReady(e);
             $log.info( 'onContentReady', e );
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -254,6 +254,10 @@ class IpInspectController extends ComponentController {
         gridConfig.columns = columns;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.columnChooser = {
+            "visible": false,
+            "enabled": false
+        };
         gridConfig.height = 300;
         gridConfig.editing = {
             "mode": 'row'
@@ -4158,7 +4162,14 @@ class IpInspectController extends ComponentController {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.success) {
-                        this.getInspectionData();
+                        let prom = this.getInspectionData();
+                        if (this.$state.current.name.includes( 'ipinspectresult') ) {
+                            if (prom) {
+                                prom.then( () => {
+                                    this.scope.$broadcast( 'IP_RECORD_CHANGED' );
+                                });
+                            }
+                        }
                     } else {
                         this.messageDialogBoxService.show("UPDATE_FAILED", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
