@@ -1,4 +1,4 @@
-// LINT_TAG 1AC51FCAE52DFD9C19DB98E690A2B51010B4FF89FDE0D213976C6C9C7F930D89
+// LINT_TAG DB8803129728EBE945DF3063E3C064EE9D710E8C4DBC572F8C7757B89FF65754
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1141,9 +1141,7 @@ public class AuditService {
         }else{
             amResult.setIsTextRevised("F");
         };
-        if(request.getResultAttachmentGrp() != 0){
-           amResult.setResultAttachmentGrp(request.getResultAttachmentGrp());
-        }
+        amResult.setResultAttachmentGrp(request.getResultAttachmentGrp());
         logger.debug("AMResult : " + amResult + ", and Request: " + request);
         amResult.setCaRequired(((request.getCaRequired() == null) ? "F" : request.getCaRequired()));        
         amResult.setPfCode(request.getPassFailCode());
