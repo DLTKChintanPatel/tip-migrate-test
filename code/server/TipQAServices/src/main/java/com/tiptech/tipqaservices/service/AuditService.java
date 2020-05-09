@@ -1056,9 +1056,8 @@ public class AuditService {
         return amResultList;
     }
      
-    private CriteriaRowOrderResponseDTO getProcessByCriteria(String critCode, long amsn, List<String> businessUnits){
-        CriteriaRowOrderResponseDTO critRowOrder = auditDAO.getProcessByCriteria(critCode, amsn, businessUnits);
-        return critRowOrder;
+    private List<CriteriaRowOrderResponseDTO> getProcessByCriteria(String critCode, long amsn, List<String> businessUnits){
+        return auditDAO.getProcessByCriteria(critCode, amsn, businessUnits);
     }
     
     private AmResult getAmResultRecord(UpdateCriteriaRequestDTO request){
@@ -1228,16 +1227,27 @@ public class AuditService {
             
             CommonCriteriaQueryResponseDTO commonCrit = this.getAmCriteriaDetail(amResult.getCritSn(), amResult.getOrigBusinessUnit(), amResult.getCritRev(), amResult.getCritType());
             PropertyHelper.copyProperties(commonCrit, criteriaDetail);
-            
-            if(!amResult.getCritType().equals("Specific")){
-                CriteriaRowOrderResponseDTO criteriaRowOrder =  this.getProcessByCriteria(amResult.getCritCode(), amResult.getAmsn(), businessUnits);
-                PropertyHelper.copyProperties(criteriaRowOrder, criteriaDetail);
-            }
             if("X".equals(amResult.getCritType())) {
                 criteriaDetail.setCritDesc(amResult.getBlankCritDesc());
             }
-            
-            criteriaList.add(criteriaDetail);
+
+            if(!amResult.getCritType().equals("Specific")) {
+                List<CriteriaRowOrderResponseDTO> criteriaRowOrderByProcessCodes =  this.getProcessByCriteria(amResult.getCritCode(), amResult.getAmsn(), businessUnits);
+                CriteriaDetailsResponseDTO criteriaDetailByProcessCode = null;
+                for(int i=0; i<criteriaRowOrderByProcessCodes.size(); i++) {
+                    criteriaDetailByProcessCode = criteriaDetail;
+                    if(i>0) {
+                        criteriaDetailByProcessCode = new CriteriaDetailsResponseDTO();
+                        PropertyHelper.copyProperties(criteriaDetail, criteriaDetailByProcessCode);
+                    }
+                    CriteriaRowOrderResponseDTO criteriaRowOrder = criteriaRowOrderByProcessCodes.get(i);
+                    PropertyHelper.copyProperties(criteriaRowOrder, criteriaDetailByProcessCode);
+                    criteriaList.add(criteriaDetailByProcessCode);
+                }
+            } else {
+                criteriaList.add(criteriaDetail);
+            }
+
         }
         //ToDo: Order List<AmResult> by Crit_Group_Order, Crit_Code_Order, crit_code, crit_sn.
         criteriaList = sortCriteria(criteriaList);
@@ -2914,16 +2924,26 @@ public class AuditService {
             
             CommonCriteriaQueryResponseDTO commonCrit = this.getAmCriteriaDetail(amResult.getCritSn(), amResult.getOrigBusinessUnit(), amResult.getCritRev(), amResult.getCritType());
             PropertyHelper.copyProperties(commonCrit, criteriaDetail);
-            
-            if(!amResult.getCritType().equals("Specific")){
-                CriteriaRowOrderResponseDTO criteriaRowOrder =  this.getProcessByCriteria(amResult.getCritCode(), amsn, businessUnits);
-                PropertyHelper.copyProperties(criteriaRowOrder, criteriaDetail);
-            }
+
             if("X".equals(amResult.getCritType())) {
                 criteriaDetail.setCritDesc(amResult.getBlankCritDesc());
             }
-            
-            criteriaList.add(criteriaDetail);
+            if(!amResult.getCritType().equals("Specific")) {
+                List<CriteriaRowOrderResponseDTO> criteriaRowOrderByProcessCodes =  this.getProcessByCriteria(amResult.getCritCode(), amResult.getAmsn(), businessUnits);
+                CriteriaDetailsResponseDTO criteriaDetailByProcessCode = null;
+                for(int i=0; i<criteriaRowOrderByProcessCodes.size(); i++) {
+                    criteriaDetailByProcessCode = criteriaDetail;
+                    if(i>0) {
+                        criteriaDetailByProcessCode = new CriteriaDetailsResponseDTO();
+                        PropertyHelper.copyProperties(criteriaDetail, criteriaDetailByProcessCode);
+                    }
+                    CriteriaRowOrderResponseDTO criteriaRowOrder = criteriaRowOrderByProcessCodes.get(i);
+                    PropertyHelper.copyProperties(criteriaRowOrder, criteriaDetailByProcessCode);
+                    criteriaList.add(criteriaDetailByProcessCode);
+                }
+            } else {
+                criteriaList.add(criteriaDetail);
+            }
         }
         
         criteriaList = sortCriteria(criteriaList);

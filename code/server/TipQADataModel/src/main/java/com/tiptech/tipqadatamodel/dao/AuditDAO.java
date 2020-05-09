@@ -1290,7 +1290,7 @@ public class AuditDAO extends BaseDAO{
         return gOperationStatusList;
     }
     
-    public CriteriaRowOrderResponseDTO getProcessByCriteria(String critCode, long amsn, List<String> businessUnits){
+    public List<CriteriaRowOrderResponseDTO> getProcessByCriteria(String critCode, long amsn, List<String> businessUnits) {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT DISTINCT   \n" +
                 "         AM_PROCESS_TO_CRIT.PROCESS_CODE,\n" +
@@ -1313,11 +1313,15 @@ public class AuditDAO extends BaseDAO{
         query.setParameter("critCode", critCode);
         query.setParameter("amsn", amsn);
         query.setParameterList("businessUnits", businessUnits);
-        CriteriaRowOrderResponseDTO response = new CriteriaRowOrderResponseDTO();
-        Object[]  temp = (Object[]) query.uniqueResult();
-        if(temp != null) {
-            response.setProcessCode((String)temp[0]);
-            response.setRowOrder((temp[1] != null)?((BigDecimal)temp[1]).longValueExact() : 0);
+        List<CriteriaRowOrderResponseDTO> response = new ArrayList<>();
+        List<Object[]>  temp = (List<Object[]>) query.list();
+        if(temp != null && temp.size() > 0) {
+            for(Object[] queryResult:temp) {
+                CriteriaRowOrderResponseDTO criteriaRowOrderResponseDTO = new CriteriaRowOrderResponseDTO();
+                criteriaRowOrderResponseDTO.setProcessCode((String) queryResult[0]);
+                criteriaRowOrderResponseDTO.setRowOrder((queryResult[1] != null) ? ((BigDecimal) queryResult[1]).longValueExact() : 0);
+                response.add(criteriaRowOrderResponseDTO);
+            }
         }
         return response;
     }
