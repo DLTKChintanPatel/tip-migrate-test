@@ -1,4 +1,4 @@
-// LINT_TAG 643ECBF298525F2EAE28B0238E71D403FA0490D31EBF5B69BD0EEC4B14FEAD8B
+// LINT_TAG 370C6A910C9F3B5AF01BB9CD664167EB2DA74D9344BC0D567EE88CB6119158C6
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -207,7 +207,7 @@ class FaiInspectController extends FaiController {
                 // "elementType":       "searchableinput",
                 "displayLabelID": "WORK_ORDER",
                 "isVisible":      true,
-                "isReadOnly":     false, // this.userViewOnly || !this.domain.isNewRecord || this.domain.userViewOnly,
+                "isReadOnly":     this.userViewOnly || !this.domain.isNewRecord || this.domain.userViewOnly,
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.currentRecord",
