@@ -1,4 +1,4 @@
-// LINT_TAG 51F77E1F28C1C120B3A67CCA654F14D6E57EC33310FC41CBA3C86AA35BA432D1
+// LINT_TAG C7D65DC04F483A607AC154C0249A66EED83460365C8B63B2F7C0A0B206DC5F30
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3466,21 +3466,21 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 if ("PO_HEAD".equals(poLevel) || "PO_HEADERS".equals(poLevel) || "PO_VENDORS".equals(poLevel)) {
                                     if (!isNull(QR[23])) {
                                         headerText.append(QR[23].toString());
-                                        headerText.append("br br");
+                                        headerText.append("<br/><br/>");
                                     }
                                     if (!isNull(QR[22])) {
                                         headerText.append(QR[22].toString());
-                                        headerText.append("br br");
+                                        headerText.append("<br/><br/>");
                                     }
 
                                 } else if ("PO_LINES".equals(poLevel) || "MTL_SYSTEM_ITEMS".equals(poLevel)) {
                                     if (!isNull(QR[23])) {
                                         purchaseText.append(QR[23].toString());
-                                        purchaseText.append("br br");
+                                        purchaseText.append("<br/><br/>");
                                     }
                                     if (!isNull(QR[22])) {
                                         purchaseText.append(QR[22].toString());
-                                        purchaseText.append("br br");
+                                        purchaseText.append("<br/><br/>");
                                     }
                                 }
                             }
