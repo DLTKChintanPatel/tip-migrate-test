@@ -1,4 +1,4 @@
-// LINT_TAG D10E82893DED4B0C86320A72D69A12B4E1A1E8E26BE378E09BCEC81B2F4FE8C1
+// LINT_TAG 92C96CDBE844649A70D866DE93B514BC3CE1496B99C74715461A3F8145FE522F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -92,7 +92,8 @@ class DataSegmentFindFormController {
             "appliesToIP":            self.appliesToIP == true ? "T" : (self.appliesToIP == false ? 'F' : self.appliesToIP),
             "appliesToCH":            self.appliesToCH == true ? "T" : (self.appliesToCH == false ? 'F' : self.appliesToCH),
             "dataCaptureLevel":       self.dataCaptureLevel,
-            "isFromDataSegmentQuery": true
+            "isFromDataSegmentQuery": true,
+            "machineCapable":         self.isFromSpecificInstruction ? "F" : null
         };
         self.dataService.findCustomElement(params).then(data =>{
             if (data.data.message) {
@@ -334,6 +335,8 @@ export function openDataSegmentFindForm( pageScope, selectionModeSingle, params,
     }
     if (embedded && embedded == true) {
         embeddedHtml = embedded;
+    } else {
+        embeddedHtml = false;
     }
 }
 
