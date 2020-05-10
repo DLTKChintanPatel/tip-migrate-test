@@ -1,4 +1,4 @@
-// LINT_TAG 4079BDEF339E9EDE5C094956E9FA4EA709E0444D5626B02DCD2820C7B34B8773
+// LINT_TAG E86D23480D9241A0CC832B83090C24B815FD1A8662CB0352E3840A20BF53FF03
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3947,6 +3947,7 @@ public class InspectionService {
     }
 
     private FaiDTO updateFirstReceipt( FaiDTO req, IpSetup ipSetup ) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
         List<String> warningsAccepted = new ArrayList<>();
         IpFirstReceipt rec = inspectionDAO.getIpFirstReceipt( req.getIpFirstReceiptPk() );
         FaiDTO response = new FaiDTO();
@@ -3989,7 +3990,7 @@ public class InspectionService {
         
         updateModified( rec );
         
-        inspectionDAO.saveIpFirstReceipt ( rec );
+        inspectionDAO.saveIpFirstReceipt ( session, rec );
         
         copyProperties( rec, response );
         

@@ -1,4 +1,4 @@
-// LINT_TAG F1DA9A5FC9DB636592539DC983EF03B028CCDB6ADF1CD8AB67D612B7E500CC3D
+// LINT_TAG A811F561F89DFC04818A2AA8B84A83FC33A27101108018F8A81F5FA777BB2592
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1128,7 +1128,12 @@ public class DMDocumentDAO extends BaseDAO {
         
         for(int i = 0; i < histList.size(); i++) {
             if ("T".equals(histList.get(i).getRevSupersedesPreRev()) && i < histList.size() - 1) {
-                histList.get(i + 1).setDocSuperseded("T");
+                DmDocumentHist hist = histList.get(i + 1);
+                hist.setDocSuperseded("T");
+                DmReleased released = getDmReleased(hist.getBusinessUnit(), hist.getDmsn(), hist.getDocRev());
+                if (released != null) {
+                    released.setDocSuperseded("T");
+                }
             }
         }
         
