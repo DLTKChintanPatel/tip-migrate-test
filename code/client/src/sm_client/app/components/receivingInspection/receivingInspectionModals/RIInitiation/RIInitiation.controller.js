@@ -1,4 +1,4 @@
-// LINT_TAG C504D61B53101D4E63BF634436EA23B9A6596AC9DF4E197F443D9964FF82B8E4
+// LINT_TAG D590F6B38FB68AFBE4580702E233A361BB4601F474211134751693F30AC5A4C0
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -228,10 +228,10 @@ class RIInitiationController extends ReceivingInspectionController {
                     this.inspectionParams.faiIncomplete = chkData.completeFai ? false : true;
                     if (chkData.completeFai && chkData.refDate && dateCompleted && dateCompleted < chkData.refDate && !chkData.hasReg) {
                         this.inspectionParams.iitype = 'F';
-                        this.initialFaiMessage();
+                        this.initialFaiMessage('FAI_EXPIRED');
                     } else if (!chkData.completeFai) {
                         this.inspectionParams.iitype = 'F';
-                        this.initialFaiMessage();
+                        this.initialFaiMessage('FAI_NOT_ON_FILE');
                     } else if (chkData.doReactivate) {
                         let line1 = this.getVariMessage('REACTIVATED_FAI_1');
                         let line2 = this.getVariMessage('REACTIVATED_FAI_2').replace('%1%', chkData.reactivateReason);
@@ -460,22 +460,22 @@ class RIInitiationController extends ReceivingInspectionController {
         }
     }
 
-    initialFaiMessage () {
+    initialFaiMessage (key) {
         if (this.domain.riSetup.notifyFai == 'T') {
-            let msg = this.vari[0].FAI_NOT_ON_FILE.replace( "%1%", this.domain.modifiedRiIdentRec.riRecord.partNumber );
+            let msg = this.vari[0][key];
+            msg = msg.replace( "%1%", this.domain.modifiedRiIdentRec.riRecord.partNumber );
             this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                 if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.inspectionParams.iitype = 'F';
                     this.oldIitype = 'F';
-                    this.modalHeader = this.vari[0][this.headerList['F']];
                     if (this.domain.riSetup.forceFiIfFirstArticle == 'T') {
                         this.setIITypeRO();
                     }
                 } else {
                     this.inspectionParams.iitype = this.oldIiType;
-                    this.modalHeader = this.vari[0][this.headerList[this.oldIiType]];
                     $('#iitypeInitiation').focus();
                 }
+                this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
             });
         }
     }
