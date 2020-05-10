@@ -87,7 +87,7 @@
                 </a>
             </li>
             <li id="commIntro" role="presentation" ui-sref-active="active" style="max-width:9em">
-                <a id="tabReceipts" ng-attr-title="{{vm.vari[0].RECEIPTS}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermanagement.purchasingdetail.receipts"
+                <a id="tabReceipts" ng-attr-title="{{vm.vari[0].RECEIPTS}}" ng-hide="vm.hasOracleInterface != true" class="inner_tab wrap-lablel" ui-sref="app.suppliermanagement.purchasingdetail.receipts"
                     aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].RECEIPTS}} 
                 </a>
