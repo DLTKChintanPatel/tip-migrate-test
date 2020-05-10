@@ -1,4 +1,4 @@
-// LINT_TAG 12FD7A206EF22AB839EA754406F99CED740CF400B6F84147C6A80C0DD1CAF28B
+// LINT_TAG C3A2E9DC80760C42844B820835CF1C4B64CB784C525EDF949FEB9F6E911FFB3D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,11 @@ package com.tiptech.api.tcminventory;
 
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveTcmTransactionInRecordRequestDTO;
+import com.tiptech.tipqaservices.dto.TcmTransactionSnListResponseDTO;
 import com.tiptech.tipqaservices.service.TCMInventoryMasterService;
+import com.tiptech.tipqaservices.service.TemperatureControlledMaterialService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +34,9 @@ public class TcmInventoryController {
     
     @Autowired
     private TCMInventoryMasterService tcmInventoryMasterService;
+
+    @Autowired
+    private TemperatureControlledMaterialService temperatureControlledMaterialService;
     
     @RequestMapping(value = "/api/tcm/createInventoryRecord", method = RequestMethod.PUT)
     public @ResponseBody TCMInventorySaveOrUpdateResponseDTO createInventoryRecord(@RequestBody TCMInventorySaveOrUpdateRequestDTO req) throws Throwable {
@@ -40,6 +47,36 @@ public class TcmInventoryController {
             }
         } catch (Exception e) {
             response = new TCMInventorySaveOrUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/api/tcm/saveTcmTransactionInRecord", method = RequestMethod.PUT)
+    public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(@RequestBody SaveTcmTransactionInRecordRequestDTO req) {
+        TcmTransactionSnListResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = temperatureControlledMaterialService.saveTcmTransactionInRecord(req, true);
+            }
+        } catch (Exception e) {
+            response = new TcmTransactionSnListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/api/tcm/saveTcmTransactionOutRecord", method = RequestMethod.PUT)
+    public TcmTransactionSnListResponseDTO saveTcmTransactionOutRecord(@RequestBody GetInventoryRecordForTransactionOutResponseDTO req) {
+        TcmTransactionSnListResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = temperatureControlledMaterialService.saveTcmTransactionOutRecord(req);
+            }
+        } catch (Exception e) {
+            response = new TcmTransactionSnListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
