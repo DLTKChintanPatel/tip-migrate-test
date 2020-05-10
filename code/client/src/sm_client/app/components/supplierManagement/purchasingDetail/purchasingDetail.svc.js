@@ -734,7 +734,7 @@ class PurchasingDetailService {
         //mtsn
         let params = this.getParamBase();
         params.rStatus = 'A';
-        params.moduleType = "G";
+        params.moduleType = "RI";
         params.mtsn = mtsn;
         $log.info('getClauseIDNotes', params);
 
