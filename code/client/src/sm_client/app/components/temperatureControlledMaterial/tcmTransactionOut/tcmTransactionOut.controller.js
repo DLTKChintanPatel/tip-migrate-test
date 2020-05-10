@@ -1,4 +1,4 @@
-// LINT_TAG B3015DF78988B781D019906EABBEA133853BB31967E50CE6496E07F99B0660EE
+// LINT_TAG F0F4305D99CF2CD96BC25B63A80714C34545D22C44E58980E053BF14CD75C9F1
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -532,7 +532,8 @@ class TcmTransactionOutController extends ComponentController {
                 "allocationStatus":          this.currentRecord.allocationStatus,
                 "locationCode":              this.currentRecord.locationCode,
                 "businessUnit":              this.userData.businessUnit,
-                "materialExpirSupOverrides": this.materialExpirSupOverrides
+                "materialExpirSupOverrides": this.materialExpirSupOverrides,
+                "loginId":                   this.userData.loginId
             };
             this.tcmTransactionOutService.saveTcmTransactionOutRecord(params).then(data => {
                 if (data.message) {
