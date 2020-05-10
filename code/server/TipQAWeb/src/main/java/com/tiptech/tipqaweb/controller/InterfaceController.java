@@ -1,4 +1,4 @@
-// LINT_TAG C196B85385B42E41577AB891F75B9C89FF24BA8AEF91A6FE5D1702E702E349AF
+// LINT_TAG F23CFA665BD368B7F2737A712022263CB19914E72BFF6ECA48568F4A2CDCD8BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
@@ -636,6 +637,21 @@ public class InterfaceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/getSendCompleteInspectionEnabled", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO getSendCompleteInspectionEnabled(@RequestBody BaseRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        response.setMessage("F");
+        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        try {
+            response.setMessage(interfaceService.getSendCompleteInspectionEnabled(request));
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
         return response;
