@@ -1,4 +1,4 @@
-// LINT_TAG D48AF65ACD049254E49FF6216E91041F4D90783F8E3EBEECD8BEA2EA3755C8A8
+// LINT_TAG B12C61FF6108EB372A9F3106F3179F556150D958094D3EE2D93999AE66933452
 package com.tiptech.tipqadatamodel.util;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -80,9 +80,9 @@ public final class PropertyUtil {
             String propertyFilesDir = contextPath + File.separator + "WEB-INF" + File.separator;
             File systemPropFileToLoad = new File(propertyFilesDir + "system.properties");
             FileInputStream fileInput = null;
-//            JasperReportsContext jasperReportsContext = DefaultJasperReportsContext.getInstance();
-//            JRPropertiesUtil jrPropertiesUtil = JRPropertiesUtil.getInstance(jasperReportsContext);
-//            jrPropertiesUtil.setProperty("net.sf.jasperreports.awt.ignore.missing.font", "true");
+            JasperReportsContext jasperReportsContext = DefaultJasperReportsContext.getInstance();
+            JRPropertiesUtil jrPropertiesUtil = JRPropertiesUtil.getInstance(jasperReportsContext);
+            jrPropertiesUtil.setProperty("net.sf.jasperreports.awt.ignore.missing.font", "true");
             if (systemPropFileToLoad.isFile() && systemPropFileToLoad.exists() && systemPropFileToLoad.canRead()) {
                 fileInput = new FileInputStream(systemPropFileToLoad);
                 systemProperties = new Properties();
