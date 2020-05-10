@@ -145,7 +145,7 @@ class PoLineController extends PurchasingDetailController {
 
         this.clauseNotesAttachSettings = {
             "isViewOnly":          true,
-            "moduleType":          "G", // since the data is from G_Clause_Code
+            "moduleType":          "RI", // since the data is from G_Clause_Code
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -218,7 +218,7 @@ class PoLineController extends PurchasingDetailController {
             if (e.dataField == "clauseCode") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
-                    self.selectClause(args.value);
+                    self.selectClause(args.value, e);
                 };
             }
         };
@@ -352,7 +352,7 @@ class PoLineController extends PurchasingDetailController {
         this.poLineService.activeCancel = true;
     }
 
-    selectClause(val) {
+    selectClause(val, e) {
         var dataGrid = getGridInstance(this.gridContainer);
         let self = this;
         for (var i = 0; i < self.poLineService.clauseList.length; i++) {
@@ -371,6 +371,10 @@ class PoLineController extends PurchasingDetailController {
             dataGrid.cellValue(0, "gClauseCodePk", clauseInfo.gClauseCodePk);
             dataGrid.cellValue(0, "clauseCode", val);
             dataGrid.cellValue(0, "riPoLineItemClausePk", 0);
+            dataGrid.cellValue(0, "purchaseNotesMtsn", clauseInfo.clauseMtsn);
+
+            e.row.data.purchaseNotesMtsn = clauseInfo.clauseMtsn;
+            e.row.data.attachmentGrp = clauseInfo.attachmentGrp;
 
             break;
         }
