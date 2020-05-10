@@ -1,4 +1,4 @@
-// LINT_TAG FA21AA12673BC5362AE2EB8BB05D0D1726DA15D0986D48848EB777C7AC7CA613
+// LINT_TAG A85DD7E16864FBAFFCDB2EF41727D2A909241442662EDA6D8F987E7A850BF404
 'use strict';
 
 class securityGroupListService {
@@ -25,7 +25,7 @@ class securityGroupListService {
         {
             "alignment":          'center',
             "dataField":          'primarySecGroup',
-            "caption":            lang.PRIMARY_SECURITY_GROUP,
+            "caption":            lang.PRIMARY_ITEM_MASTER_UI,
             "calculateCellValue": (data) => {
                 let cellValue = (data.primarySecGroup == 'T') ? true : false;
                 return cellValue;
@@ -101,7 +101,7 @@ class securityGroupListService {
         {
             "alignment":          'center',
             "dataField":          'primarySecGroup',
-            "caption":            lang.PRIMARY_SECURITY_GROUP,
+            "caption":            lang.PRIMARY_ITEM_MASTER_UI,
             "calculateCellValue": (data) => {
                 let cellValue = (data.primarySecGroup == 'T') ? true : false;
                 return cellValue;

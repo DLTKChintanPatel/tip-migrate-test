@@ -1,4 +1,4 @@
-// LINT_TAG 63203CACF35CC118BCCE0DD3820F7B00498407740F5CC23E85D967F362EC487A
+// LINT_TAG 5709069AD0D25117C806759AD73CEF4106677F744B6A40E04D44D2B8A79522ED
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -237,20 +237,22 @@ class securityGroupListController extends LoginIdController {
             this.currentRecordIndex = this.domain.securityGroupGridData.indexOf(e.data);
         };
 
-        gridConfig.onEditingStart = (row) => {};
+        gridConfig.onEditingStart = (e) => {
+            if (e.column.dataField == 'primarySecGroup' && e.data.primarySecGroup == 'T') {
+                e.cancel = true;
+            }
+        };
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             e.editorOptions.onValueChanged = function (args) {
                 if (e.dataField == "primarySecGroup") {
                     $log.info('onValueChanged', args);
-                    if (e.row.data.primarySecGroup != 'T') {
-                        for (let row of self.domain.securityGroupGridData) {
-                            row.primarySecGroup = 'F';
-                        }
-                        e.row.data.primarySecGroup = args.value ? 'T' : 'F';
-                        self.domain.isEditMode = true;
+                    for (let row of self.domain.securityGroupGridData) {
+                        row.primarySecGroup = 'F';
                     }
+                    e.row.data.primarySecGroup = 'T';
+                    self.domain.isEditMode = true;
                 } else if (e.dataField == 'allowMaintainPublicGrids') {
                     e.row.data.allowMaintainPublicGrids = args.value;
                     self.domain.isEditMode = true;
@@ -293,6 +295,7 @@ class securityGroupListController extends LoginIdController {
                     securityGroup.allowMaintainPublicGrids = false;
                     securityGroup.businessUnit = selectedRows[0].businessUnit;
                     securityGroup.securityDesc = this.vari[0][selectedRows[0].securityDesc] ? this.vari[0][selectedRows[0].securityDesc] : selectedRows[0].securityDesc;
+                    securityGroup.primarySecGroup = this.domain.securityGroupGridData.length == 0 ? 'T' : 'F';
                     this.domain.securityGroupGridData.push(securityGroup);
                     this.domain.isEditMode = true;
                 }
