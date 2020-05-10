@@ -146,6 +146,12 @@ class TcManageIndentureController extends TraceableConfigurationController {
                 }
             }
         };
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {
+            superOnContentReady(e);
+            $log.info('onContentReady', e);
+            e.component.selectRowsByIndexes(0);
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info( 'onRowClick', e );
         };

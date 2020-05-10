@@ -1,4 +1,4 @@
-// LINT_TAG B37CC447B595817F46C06C20DED5E825AF49273F2EDA258B041BB479D1C366D1
+// LINT_TAG 29D700593E28F25FD49EB8D7927A1A11DFD407A41E369C7DF43863C9001E0C18
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -46,6 +46,14 @@ class PurchasingDetailController extends SupplierManagementController {
         this.pdService.shipLast = false;
         this.pdService.canDelete = false;
         this.pdService.canSave = false;
+        this.hasOracleInterface = false;
+        if (this.hasOracleInterface == null || this.hasOracleInterface == undefined) {
+            for (var i = 0; i < this.userData.interfaceProfileListForCurrentBU.length; i++) {
+                if (this.userData.interfaceProfileListForCurrentBU[i].interfaceDbType == 'Oracle') {
+                    this.hasOracleInterface = true;
+                }
+            }
+        }
 
         if (!this.userData.menuAccessMap.RIfrmRiPoLineItem2) {
             this.pdService.userCanEdit = false;
