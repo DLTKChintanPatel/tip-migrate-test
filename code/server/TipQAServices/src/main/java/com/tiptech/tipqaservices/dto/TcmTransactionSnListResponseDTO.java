@@ -1,4 +1,4 @@
-// LINT_TAG 2EB7BCA5BFDC9FC8D15FC7D97C3B1F7C7BA47546172873E2B7781B0CD5AD7967
+// LINT_TAG 142D07A37C1E1EF9D3A373DD1AAD133F2AEBFB7F7223689235CCEB7BABBDB67E
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -7,6 +7,7 @@ import java.util.List;
 public class TcmTransactionSnListResponseDTO extends BaseRequestDTO {
     private List<Long> transactionSnList;
     private List<Long> transactionPkList;
+    private List<String> invalidInventoryItems;
 
     public TcmTransactionSnListResponseDTO() {
     }
@@ -29,5 +30,13 @@ public class TcmTransactionSnListResponseDTO extends BaseRequestDTO {
 
     public void setTransactionPkList(List<Long> transactionPkList) {
         this.transactionPkList = transactionPkList;
+    }
+
+    public List<String> getInvalidInventoryItems() {
+        return invalidInventoryItems;
+    }
+
+    public void setInvalidInventoryItems(List<String> invalidInventoryItems) {
+        this.invalidInventoryItems = invalidInventoryItems;
     }
 }
