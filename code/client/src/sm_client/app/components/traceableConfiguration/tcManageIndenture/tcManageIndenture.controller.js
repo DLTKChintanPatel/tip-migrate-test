@@ -120,6 +120,14 @@ class TcManageIndentureController extends TraceableConfigurationController {
         gridConfig['bindingOptions'] =  {
             "dataSource": 'vm.results',
         };
+        gridConfig['columnChooser'] = {
+            "visible":        true,
+            "enabled":        true,
+            "height":         550,
+            "width":          400,
+            "mode":           'select',
+            "emptyPanelText": 'A place to hide the columns'
+        };
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['keyExpr'] = "keyId";
