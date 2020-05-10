@@ -1,4 +1,4 @@
-// LINT_TAG A811F561F89DFC04818A2AA8B84A83FC33A27101108018F8A81F5FA777BB2592
+// LINT_TAG E95C8EEFC378A800AF0A1633C9416C37AA72F18B904D74838257A289AC36749F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1121,11 +1121,16 @@ public class DMDocumentDAO extends BaseDAO {
             session = sessionFactory.getCurrentSession();
         }
         NativeQuery query = session.createNativeQuery( sb.toString() );
-        query.addEntity( DmDocumentHist.class );
         query.setParameter( "BUSINESS_UNIT", businessUnit );
         query.setParameter( "DMSN", dmsn );
-        List<DmDocumentHist> histList = query.list();
-        
+        List<DmDocumentHist> histList = new ArrayList<>();
+        //Execute query and get response:
+        List<Object[]> queryResponseList = query.list();
+        for ( Object[] element : queryResponseList ) {
+            DmDocumentHist record = new DmDocumentHist(element);
+            histList.add( record );
+        }
+
         for(int i = 0; i < histList.size(); i++) {
             if ("T".equals(histList.get(i).getRevSupersedesPreRev()) && i < histList.size() - 1) {
                 DmDocumentHist hist = histList.get(i + 1);
