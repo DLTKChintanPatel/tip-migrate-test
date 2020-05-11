@@ -170,13 +170,13 @@ class tcDetailService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'llDesignRevision',
+                "dataField":    'llPartRevision',
                 "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowEditDesignRev == 'T',
                 "caption":      lang.LOWER_LEVEL_DESIGN_REVISION
             },
             {
                 "alignment":    'center',
-                "dataField":    'llPartRevision',
+                "dataField":    'llDesignRevision',
                 "allowEditing": userCanEdit,
                 "caption":      lang.LOWER_LEVEL_BUILD_REVISION
             },
