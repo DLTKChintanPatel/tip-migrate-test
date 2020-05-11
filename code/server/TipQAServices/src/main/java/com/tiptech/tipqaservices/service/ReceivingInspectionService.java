@@ -3349,6 +3349,10 @@ public class ReceivingInspectionService {
             }
         }
 
+        if("F".equals(riSetup.getSkipCoOfMelt()) && !isNullorEmpty(riSetup.getCountryOfMelt()) && isNullorEmpty(riRecord.getCountryOfMelt())){
+            riRecord.setCountryOfMelt(riSetup.getCountryOfMelt());
+        }
+
         String message = "";
         Map<String, String[]> fails = validateRiRecord(session, riRecord, riSetup, dto.getUserAcceptedWarnings(), false);
         if(fails.size() > 0) {
