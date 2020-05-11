@@ -1,4 +1,4 @@
-// LINT_TAG 97A59AE6FF7B7DB8BB523BDD3184B5279BC579EA1F0C118BC4A13DCDD992F48C
+// LINT_TAG FB6CA68E78CA7C730FD1174673255583023318C172A56F79E18F917360F49DFA
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -762,7 +762,13 @@ class GtProcessCaliResultsController extends GtResultController {
     validateBeforeSave() {
         if (this.domain.gtType.supValidate == 'V' && !this.currentCalibRec.supplier) {
             this.warningMessage = this.vari[0].ENTER_VALID_SUPPLIER;
-            angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+            angular.element("#gtCalibResultsWarningModal").modal("show");
+            return false;
+        }
+        if (this.currentCalibRec.startDate && this.currentCalibRec.completeDate &&
+            (this.currentCalibRec.startDate > this.currentCalibRec.completeDate)) {
+            this.warningMessage = this.vari[0].COMPLETION_DATE_CANNOT_PRECEDE_START_DATE;
+            angular.element("#gtCalibResultsWarningModal").modal("show");
             return false;
         }
         return true;
@@ -791,6 +797,12 @@ class GtProcessCaliResultsController extends GtResultController {
             this.warningMessage = this.vari[0].INSPECTION_CANNOT_BE_COMPLETED_WITH_AN_OPEN_LINKED_NC;
             angular.element("#gtCalibResultsWarningModal").modal("show");
             return;
+        }
+        if (this.currentCalibRec.startDate && this.currentCalibRec.completeDate &&
+            (this.currentCalibRec.startDate > this.currentCalibRec.completeDate)) {
+            this.warningMessage = this.vari[0].COMPLETION_DATE_CANNOT_PRECEDE_START_DATE;
+            angular.element("#gtCalibResultsWarningModal").modal("show");
+            return false;
         }
         // Criteria validation  gtType.statusRequired == 'T'
 

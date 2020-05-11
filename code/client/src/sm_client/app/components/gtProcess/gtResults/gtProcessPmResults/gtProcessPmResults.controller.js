@@ -1,4 +1,4 @@
-// LINT_TAG D51342C3B6CDF3A7B104DE02F3162C89D4FEDC28BEFF47260237E1606C9E6D4
+// LINT_TAG E31FD48CDF24CC957A6B671E82C9C283675B4EF8606F5750C614DA2F3A51A834
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -122,14 +122,16 @@ class GtProcessPmResultsController extends GtResultController {
         }
     }
 
-    covertDateFieldsForDB() {
-        if (this.currentPrevMaintRec) {
-            // this.currentPrevMaintRec.dateModifiedString = this.dateToFrmtDateDetailed(this.currentPrevMaintRec.dateModified);
-            this.currentPrevMaintRec.completeDate = this.dateToFrmtDate(this.currentPrevMaintRec.completeDate);
-            this.currentPrevMaintRec.calDueDate = this.dateToFrmtDate(this.currentPrevMaintRec.calDueDate);
-            this.currentPrevMaintRec.nextCalDate = this.dateToFrmtDate(this.currentPrevMaintRec.nextCalDate);
-            this.currentPrevMaintRec.startDate = this.dateToFrmtDate(this.currentPrevMaintRec.startDate);
+    covertDateFieldsForDB(rec) {
+        rec = angular.copy(rec);
+        if (rec) {
+            // rec.dateModifiedString = this.dateToFrmtDateDetailed(rec.dateModified);
+            rec.completeDate = this.dateToFrmtDate(rec.completeDate);
+            rec.calDueDate = this.dateToFrmtDate(rec.calDueDate);
+            rec.nextCalDate = this.dateToFrmtDate(rec.nextCalDate);
+            rec.startDate = this.dateToFrmtDate(rec.startDate);
         }
+        return rec;
     }
 
     loadData() {
@@ -770,6 +772,12 @@ class GtProcessPmResultsController extends GtResultController {
             angular.element("#gtPrevMaintResultsWarningModal").modal("show");
             return false;
         }
+        if (this.currentPrevMaintRec.startDate && this.currentPrevMaintRec.completeDate &&
+            (this.currentPrevMaintRec.startDate > this.currentPrevMaintRec.completeDate)) {
+            this.warningMessage = this.vari[0].COMPLETION_DATE_CANNOT_PRECEDE_START_DATE;
+            angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+            return false;
+        }
         return true;
     }
 
@@ -797,6 +805,12 @@ class GtProcessPmResultsController extends GtResultController {
             angular.element("#gtPrevMaintResultsWarningModal").modal("show");
             return;
         }
+        if (this.currentPrevMaintRec.startDate && this.currentPrevMaintRec.completeDate &&
+            (this.currentPrevMaintRec.startDate > this.currentPrevMaintRec.completeDate)) {
+            this.warningMessage = this.vari[0].COMPLETION_DATE_CANNOT_PRECEDE_START_DATE;
+            angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+            return false;
+        }
         // Criteria validation  gtType.statusRequired == 'T'
 
         this.saveOrCompleteCalibration(true);
@@ -804,12 +818,12 @@ class GtProcessPmResultsController extends GtResultController {
 
     saveOrCompleteCalibration(isComplete) {
         if (this.domain.gtSelectRow.gtsn && this.currentPrevMaintRec.gtsn) {
-            this.covertDateFieldsForDB();
+            // this.covertDateFieldsForDB();
             this.currentPrevMaintRec.remarkText = this.removeHeadAndBodyTagsFromHTML(this.currentPrevMaintRec.remarkText);
             let params = {
                 "isCompleting":   isComplete ? true : false,
                 "isUpdating":     !isComplete,
-                "gtCalRecordDTO": this.currentPrevMaintRec,
+                "gtCalRecordDTO": this.covertDateFieldsForDB(this.currentPrevMaintRec),
 
                 "userAcceptedAllWarnings":  this.userAcceptedAllWarnings,
                 "gtType":                   this.userData.gtData.gtype,
