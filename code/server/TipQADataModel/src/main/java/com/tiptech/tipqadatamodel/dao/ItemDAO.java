@@ -1,7 +1,8 @@
-// LINT_TAG A3B8E1572AE3CA6C145E5617508880811A8F276B890E138E41D0F9C1E2B18343
+// LINT_TAG 7BF4C2316B04E03A56FB14BDED2E79C254091EFD66132610C1AD3633DC469C31
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
@@ -1354,7 +1355,7 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<Long> getRi(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
+    public List<Long> getRi(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit, GBusinessUnit buObject){
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT r.risn  \n");
         sb.append("FROM ri_record r, ri_transact rsm  \n");
@@ -1366,7 +1367,9 @@ public class ItemDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty( sn ) ) {
           sb.append("AND rsm.beginning_sn = :sn  \n");  
         }
-        if ( StringUtils.isNotEmpty( lotCode ) ) {
+        if(buObject != null && StringUtils.isNotEmpty( buObject.getReceiverAsLotCode() ) && buObject.getReceiverAsLotCode().equals("T") && StringUtils.isNotEmpty( lotCode )) {
+          sb.append("AND r.receiver_num like :lotCode");
+        } else if( StringUtils.isNotEmpty( lotCode ) ) {
           sb.append("AND rsm.lot_code = :lotCode  \n");  
         } 
         if ( StringUtils.isNotEmpty( heatCode ) ) {
@@ -1384,9 +1387,11 @@ public class ItemDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty( sn ) ) {
           query.setParameter("sn", sn);  
         }
-        if ( StringUtils.isNotEmpty( lotCode ) ) {
-          query.setParameter("lotCode", lotCode);   
-        } 
+        if(buObject != null && StringUtils.isNotEmpty( buObject.getReceiverAsLotCode() ) && buObject.getReceiverAsLotCode().equals("T") && StringUtils.isNotEmpty( lotCode )) {
+            query.setParameter("lotCode", lotCode + "%");
+        } else if( StringUtils.isNotEmpty( lotCode ) ) {
+            query.setParameter("lotCode", lotCode);
+        }
         if ( StringUtils.isNotEmpty( heatCode ) ) {
           query.setParameter("heatCode", heatCode);   
         }
