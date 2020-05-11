@@ -1,4 +1,4 @@
-// LINT_TAG 41DB5C09AB7A53D4B9971BBFD24115D5FE18A6D5898CE0922D604138D773B5EE
+// LINT_TAG EFEB2214F8C6C38E553B98D8669F9C812E9D988DCC18A8A27C33560BE9C0F3B7
 package com.tiptech.tipqadatamodel.dto;
 
 import java.text.DateFormat;
@@ -19,17 +19,19 @@ public class LoggedInUserHistObjDTO {
         this.avg = avg;
     }
 
-    public LoggedInUserHistObjDTO(Object[] obj) {
+    public LoggedInUserHistObjDTO(Object[] obj, String dateString) {
         if(obj[0] != null){
             this.peak = Long.parseLong(((Number) obj[0]).toString());
         }
         if(obj[1] != null){
             this.avg = Long.parseLong(((Number) obj[1]).toString());
         }
-        if(obj[2] != null){
+        if(obj[2] != null && dateString == null){
             DateFormat dateFormat = new SimpleDateFormat("MM-dd-yyyy");
             Date date = (Date) obj[2];
             this.date = dateFormat.format(date);
+        } else if (dateString != null) {
+            this.date = dateString;
         }
     }
 
