@@ -1,4 +1,4 @@
-// LINT_TAG 23D564D7994294D63EAF8F4B5692F71AC5993F055649315C45099E32BCEACC81
+// LINT_TAG FFE716A96E6DEE25E1446E54C5ADC7B01E827B2B7545AA265DB4C1498B8C7AD0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,10 @@ import com.tiptech.tipqadatamodel.dao.SupplierCommunicationDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceBlendDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformancePoDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceReportDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierPerformanceCaDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceRatingDAO;
+import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -74,6 +78,12 @@ public class SupplierPerformanceReportService {
     
     @Autowired
     SupplierPerformancePoDAO supplierPerformancePoDAO;
+
+    @Autowired
+    SupplierPerformanceCaDAO supplierPerformanceCaDAO;
+
+    @Autowired
+    NonconformanceRatingDAO nonconformanceRatingDAO;
     
     @Autowired
     SupplierRatingService supplierRatingService;
@@ -109,7 +119,11 @@ public class SupplierPerformanceReportService {
         Date fromDate = cal.getTime();
         List<PoDetailsDTO> poDetailsData =  supplierPerformancePoDAO.getPoDetailsForReport(supplierInfo.getSupplier(), supplierInfo.getSiteCode(), businessUnits, bySiteCode, fromDate, toDate);
         JRBeanCollectionDataSource dataSource6 = new JRBeanCollectionDataSource(poDetailsData);
-        
+        List<Correct> caDetailsData = supplierPerformanceCaDAO.getSupplierCaRecordsForReport(supplierInfo.getSupplier(), supplierInfo.getSiteCode(), businessUnits, bySiteCode, fromDate, toDate);
+        JRBeanCollectionDataSource dataSource7 = new JRBeanCollectionDataSource(caDetailsData);
+        List<Nonconform> ncDetailsData = nonconformanceRatingDAO.getSupplierNcRecordsForReport(supplierInfo.getSupplier(), supplierInfo.getSiteCode(), businessUnits, bySiteCode, fromDate, toDate, supplierInfo.getSrCategory());
+        JRBeanCollectionDataSource dataSource8 = new JRBeanCollectionDataSource(ncDetailsData);
+
         Map parameters = new HashMap();
         byte dearr[] = reportDto.getCompanyLogo();
         if(dearr != null){
@@ -136,6 +150,11 @@ public class SupplierPerformanceReportService {
         parameters.put("deliveryPerformanceDataSubreport2", dataSource2);
         parameters.put("qualityPerformanceDataSubreport3", dataSource3);
         parameters.put("poDetailsDataSubreport6", dataSource6);
+        parameters.put("caDetailsDataSubreport7", dataSource7);
+        parameters.put("ncDetailsDataSubreport8", dataSource8);
+        parameters.put("showDeliveryDetail", reportDto.getShowDeliveryDetail());
+        parameters.put("showCaSummary", reportDto.getShowCaSummary());
+        parameters.put("showNcSummary", reportDto.getShowNcSummary());
         try {
             long start = System.currentTimeMillis();
             jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
@@ -284,6 +303,9 @@ public class SupplierPerformanceReportService {
             reportDto.setAuthorTitle(reportSetup.getAuthTitle());
             reportDto.setQualityPerformanceChartlabel(reportSetup.getPrfmChartAvgLbl());
             reportDto.setTrendsText(trendsText != null ? trendsText : "");
+            reportDto.setShowCaSummary(reportSetup.getShowCaSummary());
+            reportDto.setShowNcSummary(reportSetup.getShowNcSummary());
+            reportDto.setShowDeliveryDetail(reportSetup.getShowDeliveryDtl());
             reportDtoList.add(reportDto);
         }
     }

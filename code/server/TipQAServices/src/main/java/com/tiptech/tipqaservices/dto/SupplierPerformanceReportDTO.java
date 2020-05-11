@@ -1,3 +1,4 @@
+// LINT_TAG 486708C3B877786DA51005F6E97E4E7860F3B28F3C534BA089ADA1E31279501E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +28,9 @@ public class SupplierPerformanceReportDTO {
     private String closingComment;
     private String qualityPerformanceChartlabel;
     private String trendsText;
+    private String showCaSummary;
+    private String showNcSummary;
+    private String showDeliveryDetail;
 
     public byte[] getCompanyLogo() {
         return companyLogo;
@@ -171,5 +175,28 @@ public class SupplierPerformanceReportDTO {
     public void setTrendsText(String trendsText) {
         this.trendsText = trendsText;
     }
-    
+
+    public String getShowCaSummary() {
+        return showCaSummary;
+    }
+
+    public void setShowCaSummary(String showCaSummary) {
+        this.showCaSummary = showCaSummary;
+    }
+
+    public String getShowNcSummary() {
+        return showNcSummary;
+    }
+
+    public void setShowNcSummary(String showNcSummary) {
+        this.showNcSummary = showNcSummary;
+    }
+
+    public String getShowDeliveryDetail() {
+        return showDeliveryDetail;
+    }
+
+    public void setShowDeliveryDetail(String showDeliveryDetail) {
+        this.showDeliveryDetail = showDeliveryDetail;
+    }
 }

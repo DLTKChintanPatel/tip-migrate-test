@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="supplierPerformanceReport" pageWidth="595" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
@@ -26,6 +27,11 @@
 	<parameter name="deliveryPerformanceDataSubreport2" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="qualityPerformanceDataSubreport3" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="poDetailsDataSubreport6" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="caDetailsDataSubreport7" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="ncDetailsDataSubreport8" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="showDeliveryDetail" class="java.lang.String"/>
+	<parameter name="showCaSummary" class="java.lang.String"/>
+	<parameter name="showNcSummary" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -131,7 +137,7 @@
 			</subreport>
 			<subreport isUsingCache="true" overflowType="Stretch">
 				<reportElement positionType="Float" x="0" y="180" width="555" height="20" uuid="69fd7669-5f8c-4240-975e-ff79c398f0c3">
-					<printWhenExpression><![CDATA[new Boolean($P{poDetailsDataSubreport6} != null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($P{showDeliveryDetail}) && $P{poDetailsDataSubreport6} != null)]]></printWhenExpression>
 				</reportElement>
 				<subreportParameter name="poDetailsDataSubreport6">
 					<subreportParameterExpression><![CDATA[$P{poDetailsDataSubreport6}]]></subreportParameterExpression>
@@ -140,14 +146,14 @@
 				<subreportExpression><![CDATA["poDetailsSubreport6.jasper"]]></subreportExpression>
 			</subreport>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="0" y="210" width="555" height="15" uuid="0605464d-a29c-440b-86ad-751559e6f04a">
+				<reportElement positionType="Float" x="0" y="251" width="555" height="15" uuid="0605464d-a29c-440b-86ad-751559e6f04a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$P{closingComment}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="1" y="247" width="140" height="15" isRemoveLineWhenBlank="true" uuid="8b88f6e0-db09-4f4f-a73d-9d77d816de77">
+				<reportElement positionType="Float" x="1" y="271" width="140" height="15" isRemoveLineWhenBlank="true" uuid="8b88f6e0-db09-4f4f-a73d-9d77d816de77">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[$P{complimentaryclose} != null && $P{complimentaryclose}.length() > 0]]></printWhenExpression>
 				</reportElement>
@@ -189,6 +195,26 @@
 				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$P{trendsText}]]></textFieldExpression>
 			</textField>
+			<subreport isUsingCache="true" overflowType="Stretch">
+				<reportElement positionType="Float" x="0" y="201" width="555" height="20" uuid="b77df3cf-577b-45b7-849a-38dd4de78735">
+					<printWhenExpression><![CDATA[new Boolean("T".equals($P{showCaSummary}) && $P{caDetailsDataSubreport7} != null)]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="caDetailsDataSubreport7">
+					<subreportParameterExpression><![CDATA[$P{caDetailsDataSubreport7}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{caDetailsDataSubreport7}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["caDetailsSubreport7.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport isUsingCache="true" overflowType="Stretch">
+				<reportElement positionType="Float" x="0" y="222" width="555" height="20" uuid="5718f593-e84c-4752-a8a3-025da0542153">
+					<printWhenExpression><![CDATA[new Boolean("T".equals($P{showNcSummary}) && $P{ncDetailsDataSubreport8} != null)]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="ncDetailsDataSubreport8">
+					<subreportParameterExpression><![CDATA[$P{ncDetailsDataSubreport8}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{ncDetailsDataSubreport8}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncDetailsSubreport8.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 	</summary>
 </jasperReport>

@@ -1,4 +1,4 @@
-// LINT_TAG 932715831F41090E7D18369F2433F20644D03B69B5AE6F1ED2E293415D4A4F3B
+// LINT_TAG 636C0D1A3B4E757BD1C6D025123A33EED552CFDD72CFB460C9E3C686430A0DDF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
@@ -26,6 +27,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -378,6 +380,66 @@ public class SupplierPerformanceCaDAO {
         }
         return result;
 
+    }
+
+    public List<Correct> getSupplierCaRecordsForReport(String supplier, String siteCode, List<String> businessUnits, boolean bySiteCode,
+                                                       Date fromDate, Date toDate) {
+
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("SELECT C.CANUMBER, ");
+        sql.append("  C.BUSINESS_UNIT,");
+        sql.append("  C.CA_PN,");
+        sql.append("  C.CA_PO,");
+        sql.append("  C.CA_LN,");
+        sql.append("  C.CA_DATE_CREAT,");
+        sql.append("  C.CA_EXTENSION,");
+        sql.append("  C.CA_DATE_REQ ");
+        sql.append("FROM CORRECT C ");
+        sql.append("LEFT JOIN CALINE_CA_CO CL ON (C.CASN = CL.CASN) AND (C.BUSINESS_UNIT = CL.BUSINESS_UNIT) ");
+        sql.append("LEFT JOIN G_CAUSE_CODES G ON (CL.CAUSE_CODE = G.CAUSE_CODE) AND (G.BUSINESS_UNIT IN (:BUSINESS_UNITS)) ");
+        sql.append("WHERE C.CA_SUPPLIER = :CA_SUPPLIER ");
+        if(bySiteCode) {
+            sql.append("AND C.SITE_CODE = :SITE_CODE ");
+        }
+        sql.append("AND G.CHARGE_V = 'T' ");
+        sql.append("AND (C.BUSINESS_UNIT IN (:BUSINESS_UNITS)) ");
+        sql.append("AND C.CA_TYPE in (SELECT TYPE FROM CA_TYPE WHERE (BUSINESS_UNIT in (:BUSINESS_UNITS)) and ALLOW_CA_IN_SR_RPT = 'T') ");
+        sql.append("AND (C.CA_STATUS IN ('WCA', 'WA', 'WFL', 'WCL', 'CLS')) ");
+        sql.append("AND((C.PROCESS_DATE_DIS >= :FROM_DATE) and (C.PROCESS_DATE_DIS < :TO_DATE)) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameterList("BUSINESS_UNITS", businessUnits);
+        query.setParameter("FROM_DATE", fromDate);
+        query.setParameter("TO_DATE", toDate);
+        query.setParameter("CA_SUPPLIER", supplier);
+        if(bySiteCode) {
+            query.setParameter("SITE_CODE", siteCode);
+        }
+
+        logger.debug("SQL query is : " + sql.toString());
+
+        List<Object[]> qryResponse = query.list();
+
+        List<Correct> resultList = new ArrayList<>();
+
+        if(qryResponse != null && !qryResponse.isEmpty()) {
+            for(Object[] item: qryResponse) {
+                Correct entry = new Correct();
+                entry.setCanumber((String)item[0]);
+                entry.setBusinessUnit((String)item[1]);
+                entry.setCaPn((String)item[2]);
+                entry.setCaPo((String)item[3]);
+                entry.setCaLn((item[4] != null) ? ((BigDecimal) item[4]).longValue() : null);
+                entry.setCaDateCreat((Date)item[5]);
+                entry.setCaDateReq((Date)item[6]);
+                entry.setCaExtension((Date)item[7]);
+                resultList.add(entry);
+            }
+        }
+        return resultList;
     }
 
 }
