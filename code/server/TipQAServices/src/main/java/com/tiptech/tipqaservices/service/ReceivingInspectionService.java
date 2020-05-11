@@ -1,4 +1,4 @@
-// LINT_TAG 2FDAD890C7235343C9BF4B3AA3C682DC0F72A78B889406FA072674B402A6A05E
+// LINT_TAG F2D859104FD283E303A9B0A5A46C60C972292B3F5ABBD63A34314A9B1D5DEB57
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4172,6 +4172,18 @@ public class ReceivingInspectionService {
         List<RiPriorityWithNamesDTO> newerRecords = receivingDAO.getRiPriorityList(listRequest, businessUnits);
         if(!newerRecords.isEmpty()) {
             response.setRiPriorityRecord(newerRecords.get(0));
+        }
+        response.setPriorityChangeList(receivingDAO.getRiRecordPerPriorityChange(newRecord.getPartNumber(), newRecord.getProject(), newRecord.getPoNumber(), newRecord.getLineNumber(), newRecord.getBusinessUnit()));
+        return response;
+    }
+
+    public RiPriorityUpdateResponseDTO updateRiRecordsPriority(RiPriorityUpdateRequestDTO req) throws Exception {
+        RiPriorityUpdateResponseDTO response = new RiPriorityUpdateResponseDTO();
+        List<RiRecord> priorityChangeList = receivingDAO.getRiRecordPerPriorityChange(req.getRiPriorityRecord().getPartNumber(), req.getRiPriorityRecord().getProject(), req.getRiPriorityRecord().getPoNumber(), req.getRiPriorityRecord().getLineNumber(), req.getRiPriorityRecord().getBusinessUnit());
+        for(RiRecord ri : priorityChangeList) {
+            ri.setInspPriority(req.getRiPriorityRecord().getInspPriority());
+            ri.setWhoModified(userInfo.getLoginId());
+            receivingDAO.saveRiRecord(ri);
         }
         return response;
     }

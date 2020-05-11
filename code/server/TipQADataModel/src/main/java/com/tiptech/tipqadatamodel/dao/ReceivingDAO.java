@@ -1,4 +1,4 @@
-// LINT_TAG 911991489FEDFE98CC895B86EF06D201399D4BF19FC67C5C90046FBCE8F35157
+// LINT_TAG A920D8102A75E8345CA0F1DDE3822ADE543686B27DB69B077FB0800808FBA8EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3350,5 +3350,28 @@ public class ReceivingDAO extends BaseDAO {
         long result = ((Number) query.uniqueResult()).longValue();
         boolean res = result > 0 ? true : false;
         return res;
+    }
+
+    @Transactional
+    public List<RiRecord> getRiRecordPerPriorityChange(String partNumber, String wdsProject, String poNumber, Long lineNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiRecord.class);
+        if(!isNullorEmpty(partNumber)){
+            cr.add(Restrictions.eq("partNumber", partNumber));
+        }
+        if(!isNullorEmpty(wdsProject)){
+            cr.add(Restrictions.eq("wdsProject", wdsProject));
+        }
+        if(!isNullorEmpty(poNumber)){
+            cr.add(Restrictions.eq("poNumber", poNumber));
+        }
+        if(lineNumber != null && lineNumber != 0){
+            cr.add(Restrictions.eq("lineNumber", lineNumber));
+        }
+        cr.add(Restrictions.ne("inspStatus", "C"));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<RiRecord> response = cr.list();
+        return response;
     }
 }
