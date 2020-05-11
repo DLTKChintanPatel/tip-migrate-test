@@ -1,52 +1,33 @@
 package com.tiptech.sqlviewutilty.controllers;
 
-import javafx.application.Platform;
+import com.tiptech.sqlviewutilty.entities.enums.Enums;
+import com.tiptech.sqlviewutilty.services.CopyDirectoryService;
+import com.tiptech.sqlviewutilty.utils.StringUtils;
+import javafx.collections.FXCollections;
 import javafx.concurrent.Task;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.StackPane;
-import javafx.scene.text.TextAlignment;
 import javafx.stage.DirectoryChooser;
-import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import com.tiptech.sqlviewutilty.entities.Settings;
 
 import java.io.File;
 
-import static java.util.Objects.isNull;
-
-public class MainWindowController{
+public class MainWindowController {
 
     MenuBar mainMenuBar;
     MenuBar aboutMenuBar;
-//    Menu dbMenu;
     Menu aboutMenu;
-//    MenuItem editConnectionMenuItem;
-    Button fileChooser;
-    TextField direcotryTxtBox;
-    StackPane progressStackPane;
-    TextField currentAction;
-    Button detailedLogButton;
-    Label currentActionLabel;
     AnchorPane mainAnchorPane;
-    Label totalPartNumberLabel;
-    Button startProcessButton;
     AnchorPane logPane;
     Label aboutMenuLabel;
 
-    TextField sourceDirecotryPathField;
-    TextField targetDirecotryPathField;
+    TextField sourceDirectoryPathField;
+    TextField targetDirectoryPathField;
 
-    Label copyFromDirectoryLabel;
-    Label copyToDirectoryLabel;
-    Label copyFromSelectedDirectoryLabel;
-    Label copyToSelectedDirectoryLabel;
     Label databaseTypeLabel;
     Label interfaceTypeLabel;
     Label mrpVersionLabel;
@@ -60,25 +41,26 @@ public class MainWindowController{
     Button targetDirectoryChooser;
 
     double scaleValue = 0.8;
-    int totalPartNumber;
     StringBuilder detailedLogScreenText;
+    AboutWindowController aboutWindowController;
+    CopyDirectoryService copyDirectoryService;
 
     Task<Void> logTask;
 
     public void initUiElements(Stage primaryStage) {
         this.scaleValue = Settings.SCALE_VALUE;
         mainAnchorPane = new AnchorPane();
-        mainAnchorPane.setMaxSize(Settings.WINDOW_HEIGHT*scaleValue, Settings.WINDOW_WIDTH*scaleValue);
-        mainAnchorPane.setMinSize(Settings.WINDOW_HEIGHT*scaleValue, Settings.WINDOW_WIDTH*scaleValue);
+        mainAnchorPane.setMaxSize(Settings.WINDOW_HEIGHT * scaleValue, Settings.WINDOW_WIDTH * scaleValue);
+        mainAnchorPane.setMinSize(Settings.WINDOW_HEIGHT * scaleValue, Settings.WINDOW_WIDTH * scaleValue);
         mainAnchorPane.setStyle("-fx-background-color: WHITE");
 
         mainMenuBar = new MenuBar();
-        mainMenuBar.setPrefSize(720.0*scaleValue, 30.0*scaleValue);
-        AnchorPane.setRightAnchor(mainMenuBar, 80.0*scaleValue);
+        mainMenuBar.setPrefSize(720.0 * scaleValue, 31.0 * scaleValue);
+        AnchorPane.setRightAnchor(mainMenuBar, 80.0 * scaleValue);
 
         aboutMenuBar = new MenuBar();
-        aboutMenuBar.setPrefSize(80.0*scaleValue, 30.0*scaleValue);
-        AnchorPane.setLeftAnchor(aboutMenuBar, 720.0*scaleValue);
+        aboutMenuBar.setPrefSize(80.0 * scaleValue, 30.0 * scaleValue);
+        AnchorPane.setLeftAnchor(aboutMenuBar, 720.0 * scaleValue);
 
         aboutMenu = new Menu();
         aboutMenu.setMnemonicParsing(false);
@@ -96,12 +78,12 @@ public class MainWindowController{
         AnchorPane.setTopAnchor(sourceDirectoryChooser, 70.0 * scaleValue);
         AnchorPane.setLeftAnchor(sourceDirectoryChooser, 50.0 * scaleValue);
 
-        sourceDirecotryPathField = new TextField();
-        sourceDirecotryPathField.setEditable(false);
-        sourceDirecotryPathField.setPrefSize(300 * scaleValue, 35 * scaleValue);
-        AnchorPane.setTopAnchor(sourceDirecotryPathField, 70.0 * scaleValue);
-        AnchorPane.setRightAnchor(sourceDirecotryPathField, 50.0 * scaleValue);
-        AnchorPane.setLeftAnchor(sourceDirecotryPathField, 250.0 * scaleValue);
+        sourceDirectoryPathField = new TextField();
+        sourceDirectoryPathField.setEditable(false);
+        sourceDirectoryPathField.setPrefSize(300 * scaleValue, 35 * scaleValue);
+        AnchorPane.setTopAnchor(sourceDirectoryPathField, 70.0 * scaleValue);
+        AnchorPane.setRightAnchor(sourceDirectoryPathField, 50.0 * scaleValue);
+        AnchorPane.setLeftAnchor(sourceDirectoryPathField, 250.0 * scaleValue);
 
         targetDirectoryChooser = new Button();
         sourceDirectoryChooser.setAlignment(Pos.CENTER);
@@ -112,12 +94,12 @@ public class MainWindowController{
         AnchorPane.setTopAnchor(targetDirectoryChooser, 110 * scaleValue);
         AnchorPane.setLeftAnchor(targetDirectoryChooser, 50 * scaleValue);
 
-        targetDirecotryPathField = new TextField();
-        targetDirecotryPathField.setEditable(false);
-        targetDirecotryPathField.setPrefSize(300 * scaleValue, 35 * scaleValue);
-        AnchorPane.setTopAnchor(targetDirecotryPathField, 110 * scaleValue);
-        AnchorPane.setRightAnchor(targetDirecotryPathField, 50.0 * scaleValue);
-        AnchorPane.setLeftAnchor(targetDirecotryPathField, 250 * scaleValue);
+        targetDirectoryPathField = new TextField();
+        targetDirectoryPathField.setEditable(false);
+        targetDirectoryPathField.setPrefSize(300 * scaleValue, 35 * scaleValue);
+        AnchorPane.setTopAnchor(targetDirectoryPathField, 110 * scaleValue);
+        AnchorPane.setRightAnchor(targetDirectoryPathField, 50.0 * scaleValue);
+        AnchorPane.setLeftAnchor(targetDirectoryPathField, 250 * scaleValue);
 
         databaseTypeLabel = new Label();
         databaseTypeLabel.setAlignment(Pos.CENTER_LEFT);
@@ -162,13 +144,11 @@ public class MainWindowController{
         mrpVersionComboBox.setLayoutY(230 * scaleValue);
         mrpVersionComboBox.setStyle("-fx-border-color: #D3D3D3; -fx-background-color: WHITE;");
         mrpVersionComboBox.setPrefSize(500 * scaleValue, 35 * scaleValue);
-        mrpVersionComboBox.setOnAction(event -> mrpVersionChanged());
-
 
         exportSqlButton = new Button();
         exportSqlButton.setPrefSize(100.0 * scaleValue, 40.0 * scaleValue);
         exportSqlButton.setText("Export SQL");
-        exportSqlButton.setOnAction(event -> startProcessClicked());
+        exportSqlButton.setOnAction(event -> exportSqlClicked());
         exportSqlButton.setStyle("-fx-background-color: #0288D1;-fx-text-fill: WHITE;-fx-font-weight: bold;");
         AnchorPane.setTopAnchor(exportSqlButton, 280 * scaleValue);
         AnchorPane.setRightAnchor(exportSqlButton, 290.0 * scaleValue);
@@ -185,9 +165,9 @@ public class MainWindowController{
                 mainMenuBar,
                 aboutMenuBar,
                 sourceDirectoryChooser,
-                sourceDirecotryPathField,
+                sourceDirectoryPathField,
                 targetDirectoryChooser,
-                targetDirecotryPathField,
+                targetDirectoryPathField,
                 databaseTypeLabel,
                 interfaceTypeLabel,
                 mrpVersionLabel,
@@ -199,14 +179,16 @@ public class MainWindowController{
         );
     }
 
+    private void aboutMenuClicked() {
+        aboutWindowController.start();
+    }
+
     private void openTargetDirectoryChooser(Stage primaryStage) {
         DirectoryChooser directoryChooser = new DirectoryChooser();
         File selectedDirectory = directoryChooser.showDialog(primaryStage);
 
-        if (selectedDirectory == null) {
-            targetDirecotryPathField.setText("Choose Directory");
-        } else {
-            targetDirecotryPathField.setText(selectedDirectory.getAbsolutePath());
+        if (selectedDirectory != null) {
+            targetDirectoryPathField.setText(selectedDirectory.getAbsolutePath());
         }
     }
 
@@ -214,74 +196,106 @@ public class MainWindowController{
         DirectoryChooser directoryChooser = new DirectoryChooser();
         File selectedDirectory = directoryChooser.showDialog(primaryStage);
 
-        if (selectedDirectory == null) {
-            sourceDirecotryPathField.setText("Choose Directory");
-        } else {
-            sourceDirecotryPathField.setText(selectedDirectory.getAbsolutePath());
+        if (selectedDirectory != null) {
+            sourceDirectoryPathField.setText(selectedDirectory.getAbsolutePath());
         }
-    }
-
-    private void mrpVersionChanged() {
     }
 
     private void databaseTypeChanged() {
+        String databaseType = getDatabaseType();
+
+        if (Enums.DATABASE_TYPE.ORACLE.equals(databaseType)) {
+            String interfaceTypes[] = {Enums.INTERFACE_TYPE.DELTEK.getValue(), Enums.INTERFACE_TYPE.ORACLE.getValue()};
+            interfaceTypeComboBox.setItems(FXCollections.observableArrayList(interfaceTypes));
+        } else if (Enums.DATABASE_TYPE.MSSQL.equals(databaseType)) {
+            String interfaceTypes[] = {Enums.INTERFACE_TYPE.DELTEK.getValue()};
+            interfaceTypeComboBox.setItems(FXCollections.observableArrayList(interfaceTypes));
+        }
+        interfaceTypeComboBox.valueProperty().set(null);
+        mrpVersionComboBox.valueProperty().set(null);
     }
 
     private void interfaceTypeChanged() {
+        String interfaceType = getInterfaceType();
+
+        if (Enums.INTERFACE_TYPE.DELTEK.equals(interfaceType)) {
+            String mrpVersions[] = {
+                    Enums.MRP_VERSION.V7p0.getValue(),
+                    Enums.MRP_VERSION.V7p1.getValue(),
+                    Enums.MRP_VERSION.V7p1p1p42.getValue()
+            };
+            mrpVersionComboBox.setItems(FXCollections.observableArrayList(mrpVersions));
+        } else if (Enums.INTERFACE_TYPE.ORACLE.equals(interfaceType)) {
+            String mrpVersions[] = {
+                    Enums.MRP_VERSION.R12.getValue(),
+                    Enums.MRP_VERSION.R12p2p5.getValue(),
+                    Enums.MRP_VERSION.V11p5p10.getValue()
+            };
+            mrpVersionComboBox.setItems(FXCollections.observableArrayList(mrpVersions));
+        }
+        mrpVersionComboBox.valueProperty().set(null);
     }
 
-    public void editConnectionClicked() {
-    }
+    public void exportSqlClicked() {
+        enableDisableInputFields(true);
 
-    public void chooseTipDirectory() {
-        Stage stage = (Stage) fileChooser.getScene().getWindow();
-        FileChooser fc = new FileChooser();
-        File selectedFile = fc.showOpenDialog(stage);
-        if (!isNull(selectedFile)) {
-            startProcessButton.setDisable(false);
-            detailedLogButton.setDisable(false);
-            direcotryTxtBox.setText(selectedFile.getAbsolutePath());
-            totalPartNumber = 100;
-            totalPartNumberLabel.setText("Total Part Number: " + totalPartNumber);
-            totalPartNumberLabel.setVisible(true);
+        try {
+            String databaseType = getDatabaseType();
+            String interfaceType = getInterfaceType();
+            String mrpVersion = getMrpVersion();
+
+            String source = getSourceDirectory() + "\\WEB-INF\\interface_setup\\" + interfaceType + "\\" + mrpVersion + "\\" + databaseType;
+            String destination = getTargetDirectory();
+
+            File src = new File(source);
+            File dst = new File(destination);
+            copyDirectoryService.copy(src, dst);
+        } catch (Exception e) {
+            System.out.println("Got Some Exceptions!");
+        } finally {
+            enableDisableInputFields(false);
         }
     }
 
-    public void startProcessClicked() {
-//        currentActionLabel.setDisable(false);
-//        currentAction.setDisable(false);
-//        detailedLogButton.setDisable(false);
-//        startProcessButton.setDisable(true);
-//        fileChooser.setDisable(true);
-//        mainMenuBar.setDisable(true);
-//        if (progressStackPane.getChildren().size() > 0) {
-//            progressStackPane.getChildren().clear();
-//        }
+    private void enableDisableInputFields(boolean value) {
+        sourceDirectoryChooser.setDisable(value);
+        targetDirectoryChooser.setDisable(value);
+        databaseTypeComboBox.setDisable(value);
+        interfaceTypeComboBox.setDisable(value);
+        mrpVersionComboBox.setDisable(value);
+        exportSqlButton.setDisable(value);
     }
 
-    public void detailedLogButtonClicked() {
+    private String getSourceDirectory() {
+        return StringUtils.toStringValue(this.sourceDirectoryPathField.getText());
+    }
+
+    private String getTargetDirectory() {
+        return StringUtils.toStringValue(this.targetDirectoryPathField.getText());
+    }
+
+    private String getDatabaseType() {
+        return StringUtils.toStringValue(this.databaseTypeComboBox.getValue());
+    }
+
+    private String getInterfaceType() {
+        return StringUtils.toStringValue(this.interfaceTypeComboBox.getValue());
+    }
+
+    private String getMrpVersion() {
+        return StringUtils.toStringValue(this.mrpVersionComboBox.getValue());
     }
 
     public void initialize(Stage primaryStage) {
         initUiElements(primaryStage);
-//        totalPartNumberLabel.setVisible(false);
-//        currentActionLabel.setDisable(true);
-//        currentAction.setDisable(true);
-//        detailedLogButton.setDisable(true);
-//        startProcessButton.setDisable(true);
-//            totalPartNumber = 100;
-//            totalPartNumberLabel.setText("Total Part Number: " + totalPartNumber);
-//            totalPartNumberLabel.setVisible(true);
-//            detailedLogButton.setDisable(false);
-//            startProcessButton.setDisable(false);
+        String databaseTypes[] = {Enums.DATABASE_TYPE.ORACLE.getValue(), Enums.DATABASE_TYPE.MSSQL.getValue()};
+        databaseTypeComboBox.setItems(FXCollections.observableArrayList(databaseTypes));
 
-        initializeLogWindow();
-        initializeAboutWindow();
-        detailedLogScreenText = new StringBuilder();
+        aboutWindowController = new AboutWindowController();
+        copyDirectoryService = new CopyDirectoryService();
     }
 
     public void start(Stage primaryStage) throws Exception {
-
         initialize(primaryStage);
         Scene scene = new Scene(mainAnchorPane);
         primaryStage.setScene(scene);
@@ -289,49 +303,5 @@ public class MainWindowController{
         primaryStage.getIcons().add(icon);
         primaryStage.setTitle("TipQA SQL View Utility");
         primaryStage.show();
-
-        initializeConnectToDatabaseWindow(primaryStage);
-    }
-
-    public void updateBeforeProcess(String partNumber, String businessUnit, String module) {
-        String text = "Processing Part Number: " + partNumber + " and Business Unit: "+ businessUnit + " for Module: " + module;
-        Platform.runLater(() -> currentAction.setText(text));
-    }
-
-    public void updateAfterProcess(boolean isCompleted, String moduleName, String elapsedTime) {
-        String text = "Process for Module: " + moduleName;
-        text += isCompleted ? "... Completed." : "... Failed";
-        text += "\n  " + elapsedTime;
-    }
-
-    public void updateDetailsLogScreen(String logText) {
-        detailedLogScreenText.append(logText);
-    }
-
-    public void processFinished(){
-        startProcessButton.setDisable(false);
-        fileChooser.setDisable(false);
-        mainMenuBar.setDisable(false);
-        String text = "Process Finished!";
-        Platform.runLater(() -> currentAction.setText(text));
-        //For making sure all the log is written in the detailed log screen.
-        try {
-            Thread.sleep(100);
-            logTask = null;
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-    }
-
-    private void initializeLogWindow() {
-    }
-
-    private void initializeConnectToDatabaseWindow(Stage stage) {
-    }
-
-    private void initializeAboutWindow() {
-    }
-
-    private void aboutMenuClicked() {
     }
 }
