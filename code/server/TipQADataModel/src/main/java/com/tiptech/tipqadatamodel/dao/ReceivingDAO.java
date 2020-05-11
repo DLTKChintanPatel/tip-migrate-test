@@ -2717,6 +2717,9 @@ public class ReceivingDAO extends BaseDAO {
         if(request.isOnlyWithPoLineNumber()) {
             sb.append(" AND ((RI_PRIORITY.PO_NUMBER IS NOT NULL) OR (RI_PRIORITY.LINE_NUMBER IS NOT NULL))\n");
         }
+        if(request.isOnlyWithProject()) {
+            sb.append(" AND RI_PRIORITY.PROJECT IS NOT NULL\n");
+        }
         sb.append("ORDER BY RI_PRIORITY.INSP_PRIORITY DESC,\n"
                 + "         RI_PRIORITY.PO_NUMBER,\n"
                 + "         RI_PRIORITY.LINE_NUMBER");
