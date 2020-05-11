@@ -1,4 +1,4 @@
-// LINT_TAG E54DFA4CB2A7ED16056A1BBD6DD3BECDD720768076C9EEF4A72FC71566100A77
+// LINT_TAG 4E101B171FCEEE9A099448ACBD4F5F4AE6B23C5D09A91ACCD4BD1ED011B9D46A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2395,7 +2395,7 @@ public class InterfaceToTipQaDataService {
                              "prvntWoCloseIncompConfig", "prvntWoCloseDeviceConfig", "prvntWoCloseRoutedQty",
                              "traceByShelfLife", "timeControlledItem", "softwareRequired", "hazmatControlled",
                              "itemType", "softwareType", "setLineReplaceableUnit", "mslLevel", "cotsItem",
-                             "externallyManaged"};
+                             "externallyManaged", "startingSerialNumber", "patternNumber"};
 
                             propertiesToSkip = defaultProperties;
                         }
