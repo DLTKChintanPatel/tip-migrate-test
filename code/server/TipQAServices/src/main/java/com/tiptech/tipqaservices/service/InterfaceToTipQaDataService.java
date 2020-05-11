@@ -1,4 +1,4 @@
-// LINT_TAG DAD4451AFDF47916DDFE9D1FDE89A287CFEEA6781E0908FB75204A57C49556CE
+// LINT_TAG E54DFA4CB2A7ED16056A1BBD6DD3BECDD720768076C9EEF4A72FC71566100A77
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2724,7 +2724,8 @@ public class InterfaceToTipQaDataService {
                         "Work Order Routing gWorkOrder record(2071): " + gWorkOrder.toString(), logs);
                 Boolean workOrderExists = (gWorkOrder.getGWorkOrdersPk() > 0L);
                 if(!workOrderExists){
-                    errorMessage = "Work Order : " + stgWorkOrderRouteHeader.getWorkOrder() + " Not found in TIPQA system";
+                    errorMessage = String.format("Skipping %s because related work order %s is missing in system",
+                            "Route " + stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), stgWorkOrderRouteHeader.getWorkOrder());
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             errorMessage, logs);
                     saveSetAgentProcessedRecordStatus(stgWorkOrderRouteHeader, false, errorMessage);
@@ -5611,7 +5612,8 @@ public class InterfaceToTipQaDataService {
                     ErrorHandler.handleError(ErrorHandler.getStat(isSuccess), errorMessage, stgWoCustomer);
                     stgWoCustomerDAO.saveWoCustomer(stgWoCustomer, false, logId, agentInfo, logs);
                 } else {
-                    errorMessage = "Work Order " + stgWoCustomer.getWorkOrder() + " not in TIPQA system";
+                    errorMessage = String.format("Skipping %s because related work order %s is missing in system",
+                            "Customer " + stgWoCustomer.getCustomerId(),stgWoCustomer.getWorkOrder());
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             errorMessage, logs);
                     saveSetAgentProcessedRecordStatus(stgWoCustomer, false, errorMessage);

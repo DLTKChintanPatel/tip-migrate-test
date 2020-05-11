@@ -1,4 +1,4 @@
-// LINT_TAG 761B9B2FB86380D4F01D716CBA3372BE4619CE9B481CE9580EEE4F00E4925AE0
+// LINT_TAG AA5DEC5961CEE0FD5946177F2234D61AC725C3FC83A9C2F5EFE3AD7A3507E436
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1437,7 +1437,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
                 sql.append(" ( ")
                         .append(" WIP_OPERATION = :wipOperation" + i)
-                        .append(" AND UPPER(WIP_TRANS_TYPE) = :wipreprocessForAutomationTransType" + i)
+                        .append(" AND UPPER(WIP_TRANS_TYPE) = :wipTransType" + i)
                         .append(" AND ORGANIZATION_ID IN :orgFilter" + i)
                         .append(" ) ");
             }
