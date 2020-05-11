@@ -161,15 +161,16 @@ public class PurchasingDetailDAO extends BaseDAO {
             if(suppliers.size() > 0){
                 sql.append(") ");
             }
-        } else{
+        } else {
             if (supList != null && supList.size() > 0) {
                 if (supList.size() > 1) {
                     sql.append("and RI.SUPPLIER IN (:supplier) ");
-                } 
-                else if ((!StringHelper.isNullorEmpty(supList.get(0)))
-                    && (supList.get(0).contains("%") || supList.get(0).contains("_"))) {
+                } else if (!StringHelper.isNullorEmpty(supList.get(0))) {
+                    if ((supList.get(0).contains("%") || supList.get(0).contains("_"))) {
                         sql.append("and RI.SUPPLIER like :supplier ");
-                    
+                    } else {
+                        sql.append("and RI.SUPPLIER = :supplier ");
+                    }
                 }
             } 
             if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
@@ -322,13 +323,12 @@ public class PurchasingDetailDAO extends BaseDAO {
         
         if (isNull(supplierSiteCodeMap) || supplierSiteCodeMap.isEmpty()){
             if (supList != null && supList.size() > 0) {
-                if (supList.size() > 1) {
-                    query.setParameterList("supplier", supList);
-                } else if ((!StringHelper.isNullorEmpty(supList.get(0)))
-                    && (supList.get(0).contains("%") || supList.get(0).contains("_"))) {
-                        query.setParameter("supplier", supList.get(0)); 
-                }
-            } 
+                    if (supList.size() > 1) {
+                        query.setParameterList("supplier", supList);
+                    } else if (!StringHelper.isNullorEmpty(supList.get(0))) {
+                        query.setParameter("supplier", supList.get(0));
+                    }
+            }
 
             if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
                 query.setParameter("siteCode", request.getSiteCode());

@@ -107,6 +107,7 @@ public final class HostConnectionUtils {
         prop.setProperty("hibernate.connection.username", userName);
         prop.setProperty("hibernate.connection.password", password);
         prop.setProperty("hibernate.connection.pool_size", "50");
+        prop.setProperty("hibernate.connection.oracle.jdbc.ReadTimeout", "900000");
 
         SessionFactory sessionFactoryHost = new Configuration()
                 .addPackage("com.tiptech.tipqadatamodel")
