@@ -1,5 +1,10 @@
 <div class="white-bk">
-    <div class="row">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <h4>{{ vm.vari[0].NOTIFICATION_TEMPLATE}}</h4>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
         <div class="col-md-12">
             <button class="btn btn-default" ng-disabled="vm.readOnly" ng-click="vm.createNewTemplate()">
                 {{vm.vari[0].ADD_TEMPLATE}}
