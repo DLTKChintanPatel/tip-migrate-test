@@ -31,7 +31,12 @@ class TcManageIndentureRiController extends TcManageIndentureController {
             "mode": 'row'
         };
         gridConfig.height = 580;
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            e.component.beginUpdate();
+            superOnContentReady(e, true);
+            $log.info('onContentReady', e);
+            e.component.endUpdate();
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );

@@ -1,4 +1,4 @@
-// LINT_TAG DC47990BC6064976E04F06ACE4D5652525B7B1F24543CE8049C2D7A2A1ED8635
+// LINT_TAG 4835BD904A0362C6E757643C2AC5E2B6B91EF634C8980C5D89C566C9A0271838
 'use strict';
 import $log from 'hlog';
 import TraceElementStatusController from '../traceElementStatus.controller';
@@ -11,7 +11,6 @@ import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCe
 import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../../grid/grid.controller';
 
-
 class TraceElementStatusFormViewController extends TraceElementStatusController {
     constructor(traceElementStatusFormViewService, dataService, $state, traceelementstatusdomain, $stateParams, $q, $scope, $location, $timeout) {
         super('traceElementStatusFormView', dataService, traceelementstatusdomain, traceElementStatusFormViewService, $state, $stateParams, $q, $scope, $timeout, $location);
@@ -23,7 +22,7 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
         this.traceElementStatusFormViewService = traceElementStatusFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
         this.historyListGridContainer = this.enums.INTERNAL_CUST_SN_REL_HISTORY_LIST_GRID_CONTAINER;
         this.historyListGenericName = this.enums.INTERNAL_CUST_SN_REL_HISTORY_LIST_GENERIC_NAME;
@@ -45,122 +44,118 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
             }
         });
 
-
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
 
-        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.loadDates();
-         });
+        });
 
-         this.loadDates();
-
+        this.loadDates();
     }
 
-    loadDates(){
-        if(this.domain.selectedListRow){
+    loadDates() {
+        if (this.domain.selectedListRow) {
             this.domain.selectedListRow.opdatetime = this.domain.selectedListRow ? this.frmtDateToDate(this.domain.selectedListRow.opdatetime) : null;
             this.domain.selectedListRow.dateModifiedString = this.domain.selectedListRow ? this.dateToFrmtDateDetailed(this.domain.selectedListRow.dateModified) : "";
             this.domain.selectedListRow.dateUidConfirmedString = this.domain.selectedListRow ? this.dateToFrmtDateDetailed(this.domain.selectedListRow.dateUidConfirmed) : "";
         }
     }
 
-    openPartNumberFindFormModal(){
+    openPartNumberFindFormModal() {
         openPartNumberFindForm(this, true);
     }
 
-    partNumberFindFormGridClickOK(selectedRows){
+    partNumberFindFormGridClickOK(selectedRows) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(selectedRows && selectedRows.length > 0){
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.selectedListRow.partNumber = selectedRows[0].partNumber;
             this.dataModified();
         }
     }
 
-    openWorkOrderFindFormModal(){
-        angular.element("#WorkOrderFind").modal("show")
+    openWorkOrderFindFormModal() {
+        angular.element("#WorkOrderFind").modal("show");
         openWorkOrderFindForm(this, null, null);
     }
 
-    selectWorkOrderFind(selectedListRow){
-        angular.element("#WorkOrderFind").modal("hide")
-        if(selectedListRow){
+    selectWorkOrderFind(selectedListRow) {
+        angular.element("#WorkOrderFind").modal("hide");
+        if (selectedListRow) {
             this.domain.selectedListRow.workOrder = selectedListRow.workOrder;
             this.dataModified();
         }
     }
 
-    openOperationFindFormModal(fld){
+    openOperationFindFormModal(fld) {
         this.fldType = fld;
-        angular.element("#OperationFind").modal("show")
-        let params ={
-            appliesTo:[]
-        }
+        angular.element("#OperationFind").modal("show");
+        let params = {
+            "appliesTo": []
+        };
         openOperationFindForm(this, params, false);
     }
 
-    selectOperationFind(selectedListRows){
-        if(selectedListRows && selectedListRows.length > 0 ){
-            if(this.fldType == "LO"){
+    selectOperationFind(selectedListRows) {
+        if (selectedListRows && selectedListRows.length > 0 ) {
+            if (this.fldType == "LO") {
                 this.domain.selectedListRow.lastOperation = selectedListRows[0].operationCode;
-            }
-            else if(this.fldType == "NO"){
+            } else if (this.fldType == "NO") {
                 this.domain.selectedListRow.nextOperation = selectedListRows[0].operationCode;
             }
             this.dataModified();
         }
     }
 
-    openFactoryFindFormModal(){
-        openFactoryFindForm(this, "SN", false);
+    openFactoryFindFormModal() {
+        openFactoryFindForm(this);
     }
 
-    factoryFindFormGridClickOK(selectedRows){
-        angular.element('#factoryQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
+    factoryFindFormGridClickOK(selectedRows) {
+        angular.element('#factoryQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.selectedListRow.factoryCode = selectedRows[0].factoryCode;
             this.dataModified();
         }
     }
 
-    openLocationFindFormModal(){
+    openLocationFindFormModal() {
         angular.element("#locationQuery").modal("show");
-        openLocationFindForm(this, {"moduleType" : "SN"}, false);
+        openLocationFindForm(this, { "moduleType": "SN" }, false);
     }
 
-    locationFindFormGridClickOK(selectedRows){
-        angular.element('#locationQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
+    locationFindFormGridClickOK(selectedRows) {
+        angular.element('#locationQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.selectedListRow.locateCode = selectedRows[0].locateCode;
             this.dataModified();
         }
     }
 
-    openWorkCenterFindFormModal(){
+    openWorkCenterFindFormModal() {
         openWorkCenterFindForm(this);
     }
 
-    workCenterFindFormGridClickOK(selectedListRow){
+    workCenterFindFormGridClickOK(selectedListRow) {
         angular.element('#workCenterQuery').modal('hide');
-        if(selectedListRow){
+        if (selectedListRow) {
             this.domain.selectedListRow.workCenter = selectedListRow.workCenter;
             this.dataModified();
         }
     }
 
-    openAuditTrail(){
-        if(this.domain.selectedListRow){
-            let params ={
-                snsn: this.domain.selectedListRow.snsn,
-                businessUnit: this.domain.selectedListRow.businessUnit
-            }
+    openAuditTrail() {
+        if (this.domain.selectedListRow) {
+            let params = {
+                "snsn":         this.domain.selectedListRow.snsn,
+                "businessUnit": this.domain.selectedListRow.businessUnit
+            };
             this.traceElementStatusFormViewService.getTraceElementStatusHistory(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message
+                if (data.message) {
+                    this.warningMessage = data.message;
                     angular.element("#traceElementStatusFormViewWarningModal").modal("show");
-                }
-                else{
+                } else {
                     angular.element("#traceElementStatusAuditModal").modal("show");
                     this.traceElementStatusHistoryListGridConfig = this.getHistoryListGridConfig();
                     this.historyList = data.snTransCurrAuditList;
@@ -195,7 +190,7 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.historyListGridContainer, this.historyListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -205,7 +200,6 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
         };
         return gridConfig;
     }
-
 
     cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
@@ -231,8 +225,7 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
                 break;
         }
         return doLogout;
-     }
-  
+    }
 }
 
 export default TraceElementStatusFormViewController;

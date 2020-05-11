@@ -1,4 +1,4 @@
-// LINT_TAG 1DEABE3B366172C3F6AC4D21986C99F545F21931907B97884809C80662EBAE0D
+// LINT_TAG 5CFD8AE23CF40CBB455F44483FDF36EC00355605F16D0519C4AD6C46BD43AF07
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -328,7 +328,8 @@ class TcmTransactionInController extends ComponentController {
                         "businessUnit":              this.userData.businessUnit,
                         "transactionType":           this.currentRecord.transactionType,
                         "storageType":               this.currentRecord.storageType,
-                        "materialExpirSupOverrides": this.materialExpirSupOverrides
+                        "materialExpirSupOverrides": this.materialExpirSupOverrides,
+                        "loginId":                   this.userData.loginId
                     };
                     this.tcmTransactionInService.saveTcmTransactionInRecord(params).then(data => {
                         if (data.message) {
@@ -800,6 +801,7 @@ class TcmTransactionInController extends ComponentController {
                 } else if (this.pnList.length == 0) {
                     this.currentRecord.partNumber = "";
                 }
+                this.pnList.sort();
             }
         });
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 958738EF85205E4124ACE677A77D2F87C891F82ACB01DCFAD7A85B0A3D69DE11
+// LINT_TAG E0566CE4D5F426CDA395FBE7E480CCB793BA91ABBB2C7C40015CBE307B5E75B7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12,7 +12,7 @@ import { hideFirstPane, showFirstPane } from '../splitter/splitter';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/linkedCaCreationPrompt.controller';
 import { openStepOrderFindForm } from './../common/stepOrderFindForm/stepOrderFindForm.controller';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 
 class NonconformanceController extends ComponentController {
     constructor(name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService) {
@@ -546,7 +546,7 @@ class NonconformanceController extends ComponentController {
             return true;
         }
         if (this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.ncStatus === 'WCA' &&
-            !(this.checkCurrentPage('causecorrectiveaction') || this.checkCurrentPage('disposition') || this.checkCurrentPage('approvals') ||
+            !(this.checkCurrentPage('causecorrectiveaction') ||
                 this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
             return true;
         }
@@ -869,42 +869,12 @@ class NonconformanceController extends ComponentController {
     updateWithNcRecord(ncRecord) {
         if (ncRecord) {
             this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
-            let row = {
-                "businessUnit":   ncRecord.businessUnit,
-                "manufacturer":   ncRecord.manufacturer,
-                "ncContract":     ncRecord.ncContract,
-                "ncDateClosed":   ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
-                "ncDateCreated":  ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
-                "ncFactoryCode":  ncRecord.ncFactoryCode,
-                "ncLn":           ncRecord.ncLn,
-                "ncLocation":     ncRecord.ncLocation,
-                "ncLotQty":       ncRecord.ncLotQty,
-                "ncNumber":       ncRecord.ncnumber,
-                "ncPartNumber":   ncRecord.ncPn,
-                "ncPnRev":        ncRecord.ncPnRev,
-                "ncPo":           ncRecord.ncPo,
-                "ncProject":      ncRecord.ncProject,
-                "ncQtyNc":        ncRecord.ncQtyNc,
-                "ncRev":          ncRecord.ncRev,
-                "ncStatus":       ncRecord.ncStatus,
-                "ncSummary":      ncRecord.ncSummary,
-                "ncSupplier":     ncRecord.ncSupplier,
-                "ncType":         ncRecord.ncType,
-                "ncTypeRev":      ncRecord.ncTypeRev,
-                "ncWhoResp":      ncRecord.ncWhoResp,
-                "operationCode":  ncRecord.operationCode,
-                "stepOrder":      ncRecord.stepOrder,
-                "stepOrderSub":   ncRecord.stepOrderSub,
-                "workCenter":     ncRecord.workCenter,
-                "workOrder":      ncRecord.workOrder,
-                "ncsn":           ncRecord.ncsn,
-                "releaseNum":     ncRecord.releaseNum,
-                "siteCode":       ncRecord.siteCode,
-                "ncCommodity":    ncRecord.ncCommodity,
-                "isNcViewOnly":   false,
-                "workCenterDesc": ncRecord.workCenterDesc,
-                "ncInspector":    ncRecord.ncInspector
-            };
+            let row = ncRecord;
+            row.ncDateClosed = ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null;
+            row.ncDateCreated = ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null;
+            row.ncNumber = ncRecord.ncnumber;
+            row.ncPartNumber = ncRecord.ncPn;
+            row.isNcViewOnly = false;
             let ncList = this.domain.getNcList();
             let index = ncList.indexOf(this.domain.getSelectedListRow());
             if (index != -1) {
@@ -919,42 +889,12 @@ class NonconformanceController extends ComponentController {
     addNewNcRecord(ncRecord) {
         if (ncRecord) {
             this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
-            let row = {
-                "businessUnit":   ncRecord.businessUnit,
-                "manufacturer":   ncRecord.manufacturer,
-                "ncContract":     ncRecord.ncContract,
-                "ncDateClosed":   ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
-                "ncDateCreated":  ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
-                "ncFactoryCode":  ncRecord.ncFactoryCode,
-                "ncLn":           ncRecord.ncLn,
-                "ncLocation":     ncRecord.ncLocation,
-                "ncLotQty":       ncRecord.ncLotQty,
-                "ncNumber":       ncRecord.ncnumber,
-                "ncPartNumber":   ncRecord.ncPn,
-                "ncPnRev":        ncRecord.ncPnRev,
-                "ncPo":           ncRecord.ncPo,
-                "ncProject":      ncRecord.ncProject,
-                "ncQtyNc":        ncRecord.ncQtyNc,
-                "ncRev":          ncRecord.ncRev,
-                "ncStatus":       ncRecord.ncStatus,
-                "ncSummary":      ncRecord.ncSummary,
-                "ncSupplier":     ncRecord.ncSupplier,
-                "ncType":         ncRecord.ncType,
-                "ncTypeRev":      ncRecord.ncTypeRev,
-                "ncWhoResp":      ncRecord.ncWhoResp,
-                "operationCode":  ncRecord.operationCode,
-                "stepOrder":      ncRecord.stepOrder,
-                "stepOrderSub":   ncRecord.stepOrderSub,
-                "workCenter":     ncRecord.workCenter,
-                "workOrder":      ncRecord.workOrder,
-                "ncsn":           ncRecord.ncsn,
-                "releaseNum":     ncRecord.releaseNum,
-                "siteCode":       ncRecord.siteCode,
-                "ncCommodity":    ncRecord.ncCommodity,
-                "isNcViewOnly":   false,
-                "workCenterDesc": ncRecord.workCenterDesc,
-                "ncInspector":    ncRecord.ncInspector
-            };
+            let row = ncRecord;
+            row.ncDateClosed = ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null;
+            row.ncDateCreated = ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null;
+            row.ncNumber = ncRecord.ncnumber;
+            row.ncPartNumber = ncRecord.ncPn;
+            row.isNcViewOnly = false;
             let ncList = this.domain.getNcList();
             ncList.push(row);
             this.domain.setNcList(ncList);
@@ -1587,7 +1527,7 @@ class NonconformanceController extends ComponentController {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
 
-            let query = dx.data.query(this.ncSubscriptionGridData);
+            let query =  DevExpress.data.query(this.ncSubscriptionGridData);
             if (filterExpr) {
                 query = query.filter(filterExpr);
             }
@@ -2258,7 +2198,7 @@ class NonconformanceController extends ComponentController {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
 
-            let query = dx.data.query(this.keyDataGridData);
+            let query =  DevExpress.data.query(this.ncSubscriptionGridData);
             if (filterExpr) {
                 query = query.filter(filterExpr);
             }
@@ -3830,11 +3770,34 @@ class NonconformanceController extends ComponentController {
             selectedNcType = this.domain.ncResults.map(item => item.ncType);
         }
 
+        this.filterNcTypeProccessReportListBystatus = this.domain.ncProcessTypeList;
+        for (let i = 0; i < this.domain.allSelectedListRows.length; i++) {
+            if (this.domain.allSelectedListRows[i].ncStatus == 'NEW') {
+                this.checkNcReportStyleAvailableAtStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'SPR') {
+                this.checkNcReportStyleAvailableAtStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'WPD') {
+                this.checkNcReportStyleAvailableAtStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'WCA') {
+                this.checkNcReportStyleAvailableAtStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'WD') {
+                this.checkNcReportStyleAvailableAtStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'WA') {
+                this.checkNcReportStyleAvailableAtStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'WCL') {
+                this.checkNcReportStyleAvailableAtStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'CLS') {
+                this.checkNcReportStyleAvailableAtStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'VD') {
+                this.checkNcReportStyleAvailableAtStatus(this.domain.allSelectedListRows[i].ncStatus);
+            }
+        }
+
         let reportTypeRelList = this.domain.ncTypeToNcProcessReportList
             .filter(item => selectedNcType.includes(item.ncType))
             .map(item => item.ncRptType);
 
-        this.reportTypeList = this.domain.ncProcessTypeList.map(item => item.ncRptType);
+        this.reportTypeList = this.filterNcTypeProccessReportListBystatus.map(item => item.ncRptType);
         if (reportTypeRelList != null && reportTypeRelList.length > 0) {
             this.reportTypeList = this.reportTypeList.filter(item => reportTypeRelList.includes(item));
         }
@@ -3843,6 +3806,40 @@ class NonconformanceController extends ComponentController {
             this.processReport.reportType = this.reportTypeList[0];
         }
         this.ncProcessReportTypeChanged();
+    }
+
+    checkNcReportStyleAvailableAtStatus (ncStatus) {
+        switch (ncStatus) {
+            case "NEW":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportNew === 'T');
+                break;
+            case "SPR":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportSpr === 'T');
+                break;
+            case "WPD":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportWpd === 'T');
+                break;
+            case "WCA":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportWca === 'T');
+                break;
+            case "WD":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportWd === 'T');
+                break;
+            case "WA":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportWa === 'T');
+                break;
+            case "WCL":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportWcl === 'T');
+                break;
+            case "CLS":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportCls === 'T');
+                break;
+            case "VD":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportVd === 'T');
+                break;
+            default:
+                break;
+        }
     }
 
     ncReportOptionChanged() {
@@ -3887,6 +3884,219 @@ class NonconformanceController extends ComponentController {
 
     getUserCanViewPage ( thisScope, normalTab ) {
         return ( !thisScope.objectIsEmpty( normalTab ) && normalTab.accessType != 'N' );
+    }
+
+    openZoomMemoForm(text) {
+        this.refToMemoText = text;
+        angular.element("#zoomMemoForNcLetterModal").modal("show");
+    }
+
+    openNcLetterModal() {
+        this.ncDiscDesc = "";
+        this.ncDispInst = "";
+        this.ncLetterListGridData = {};
+        this.currentSelectedNcLetter = null;
+        this.ncLetterListGridContainer = this.enums.NCLETTER_LIST_CONTAINER;
+        this.ncLetterListGenericName = this.enums.NCLETTER_LIST_GENERIC_NAME;
+        this.ncLetterListGridConfig = this.getNcLetterListGridConfig(this);
+        if (this.domain.ncData) {
+            this.ncLetterListGridData = angular.copy(this.domain.ncData.viewLetterList);
+            this.hideNcLineDFields();
+        }
+        this.initNcLetterAttachmentSettings();
+        angular.element("#selectNcLetterModal").modal("show");
+    }
+
+    hideNcLineDFields() {
+        if (this.domain.getPwadmin().allowViewWdPriorToWcl === "F" && this.domain.ncData.ncStatus !== "WCL" && this.domain.ncData.ncStatus !== "CLS") {
+            this.ncLetterListGridData = this.ncLetterListGridData.map(item => {
+                item.lineNumber = null;
+                item.dispCauseCode = null;
+                item.dispDisposition = null;
+                item.dispLineQty = null;
+                item.costOfQuality = null;
+                return item;
+            });
+        }
+    }
+
+    initNcLetterAttachmentSettings() {
+        this.ncDispInstAttachmentSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "NC",
+            "canInsertAttachment": false,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.userData.businessUnit,
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.ncDiscDescAttachmentSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "NC",
+            "canInsertAttachment": false,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.userData.businessUnit,
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+    }
+
+    getNcLetterListGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getNcLetterListGridColumns(this.vari[0]);
+        gridConfig.showBorders = true;
+        gridConfig.height = 300;
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+            if (self.ncLetterListGridData && self.ncLetterListGridData.length > 0) {
+                e.component.selectRowsByIndexes(0);
+                self.currentSelectedNcLetter = self.ncLetterListGridData[0];
+                self.getAllMemoTextForNcLetter();
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            self.currentSelectedNcLetter = self.ncLetterListGridData[self.ncLetterListGridData.indexOf(e.selectedRowsData[0])];
+        };
+        gridConfig.onRowClick = (e) => {
+            self.currentSelectedNcLetter = e.data;
+            self.getAllMemoTextForNcLetter();
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.ncLetterListGridContainer, self.ncLetterListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.ncLetterListGridContainer, self.ncLetterListGenericName, self.gridConfigList, self.vari[0]);
+        };
+        return gridConfig;
+    }
+
+    getAllMemoTextForNcLetter() {
+        if (this.currentSelectedNcLetter) {
+            this.ncDispInstAttachmentSettings.attachmentGrp = this.currentSelectedNcLetter.dispAttachmentGrp;
+            this.ncDiscDescAttachmentSettings.attachmentGrp = this.currentSelectedNcLetter.discAttachmentGrp;
+            this.ncDiscDesc = this.ncGetMemoText(this.currentSelectedNcLetter.nclineMtsn, "ncDiscDesc");
+            this.ncDispInst = this.ncGetMemoText(this.currentSelectedNcLetter.dispMtsn, "ncDispInst");
+        }
+    }
+
+    ncGetMemoText(id, key) {
+        let params = {
+            "moduleType":   "NC",
+            "rStatus":      "A",
+            "mtsn":         id,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getMemoText(params).then(data => {
+            if (data.data.message) {
+                let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this[key] = data.data.text;
+            }
+        });
+    }
+
+    getNcLetterModalEditorConfig() {
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.readOnly = true;
+        editorConfig.height = 400;
+        return editorConfig;
+    }
+
+    getNcLetterListGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'ncLetter',
+                "caption":   lang.LETTER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lineNumber',
+                "caption":   lang.LINE_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'discLineQty',
+                "caption":   lang.DISC_LINE_QTY,
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'discCauseCode',
+                "caption":   lang.DISC_CAUSE_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'discDisposition',
+                "caption":   lang.DISC_DISPOSITION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'defectCode',
+                "caption":   lang.DISC_DEFECT_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'defectQty',
+                "caption":   lang.DISC_DEFECT_QTY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'defectLocation',
+                "caption":   lang.DISC_DEFECT_LOCATION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'complaintCode',
+                "caption":   lang.DISC_COMPLAINT_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'processCode',
+                "caption":   lang.DISC_PROCESS_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'corrCode',
+                "caption":   lang.CACO_CORR_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'caCode',
+                "caption":   lang.CACO_CA_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dispCauseCode',
+                "caption":   lang.DISP_CAUSE_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dispDisposition',
+                "caption":   lang.DISP_DISPOSITION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dispLineQty',
+                "caption":   lang.DISP_LINE_QTY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'costOfQuality',
+                "caption":   lang.DISP_COST_OF_QUALITY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'physicalQty',
+                "caption":   lang.WCLS_PHYSICAL_QTY,
+            }
+        ];
+        return columns;
     }
 }
 

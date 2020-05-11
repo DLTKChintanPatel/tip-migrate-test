@@ -1,4 +1,4 @@
-// LINT_TAG 5742FCB4E01503358B0C691F1D934AEDEF3A6E923D25B96F0098688DD28DB0BB
+// LINT_TAG 1CCF278B835629E9E5E854793F58BCB7B5F95FB5F4F7CF05395B81CE7804AC6F
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -255,6 +255,25 @@ class optionsController extends configurationInterface {
             this.interfaceAgentOptionsData.EmailTemplateWoRoute = template.description;
             this.valueChanged();
         }
+    }
+    
+    showReceiverOutDeliverWarning() {
+        this.origReceverOutTransactionOption = this.outboundAgentOptionsData.TransactionOption;
+        if (this.currentBuRecord.sendOnlyCompletedReceiver == 'F') {
+            this.warningMessage = this.getVariMessage('SEND_ONLY_COMPLETED_RECEIVER_WARNING').replace('%1%', this.vari[0].SEND_ONLY_COMPLETED_RECEIVER);
+            angular.element("#warningMessYesNo").modal("show");
+        }
+    }
+
+    clickWarningYes() {
+        angular.element('#warningMessYesNo').modal('hide');
+    }
+
+    clickWarningNo() {
+        this.outboundAgentOptionsData.TransactionOption = this.origReceverOutTransactionOption;
+        this.domain.recordEdited = false;
+        angular.element('#warningMessYesNo').modal('hide');
+        this.doFocus();
     }
 }
 

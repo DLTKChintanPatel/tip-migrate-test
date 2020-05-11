@@ -1,4 +1,4 @@
-// LINT_TAG A1F7E7829E75953930660B3D181DBBAD2CB98946CD4768DC30A006C30403917F
+// LINT_TAG E79DC485094E0AEEF46A7509E1B8104C1CA78AE524B2634000A22B0575BD01D7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -64,6 +64,8 @@ class SpecificCriteriaController extends ComponentController {
         this.prevSpecCritGridConfig = this.getPrevSpecCritWizListGridConfig();
         this.prevSpecCritGenericName = this.enums.PREV_SPEC_CRIT_WIZ_LIST_GENERIC_NAME;
         this.isCritCreated = false;
+
+        this.domain.disableCopyHeader = true;
 
         this.showError = false;
 
@@ -289,6 +291,7 @@ class SpecificCriteriaController extends ComponentController {
         if (rowData && rowData.length > 0 && rowData[0] && rowData[0].partNumber) {
             if (this.findFormTarget == 'main') {
                 this.domain.headerData.partNumber = rowData[0].partNumber;
+                this.domain.headerData.partRevision = rowData[0].partRevision;
             } else if (this.findFormTarget == 'copyCriteria') {
                 this.copyWizQuery.partNumber = rowData[0].partNumber;
                 //this.copyWizQuery.partRevision = rowData[0].partRevision;
@@ -298,6 +301,32 @@ class SpecificCriteriaController extends ComponentController {
                     this.newHeaderObj.partRevision = rowData[0].partRevision;
                 }
             }
+        }
+    }
+
+    populateForPartNumber () {
+        let params = {
+            "partNumber":   this.domain.headerData.partNumber,
+            "businessUnit": this.userData.businessUnit,
+        };
+        this.dataService.getItemMaster(params).then(result => result.data).then(data => {
+            if (!data.message && data.itemMaster) {
+                this.domain.headerData.partRevision = data.itemMaster.partRevision;
+            }
+        });
+    }
+
+    populateNewHeaderForPartNumber () {
+        if (this.domain.ipSetup.ignorePartRev != 'T') {
+            let params = {
+                "partNumber":   this.newHeaderObj.partNumber,
+                "businessUnit": this.userData.businessUnit,
+            };
+            this.dataService.getItemMaster(params).then(result => result.data).then(data => {
+                if (!data.message && data.itemMaster) {
+                    this.newHeaderObj.partRevision = data.itemMaster.partRevision;
+                }
+            });
         }
     }
 
@@ -863,6 +892,10 @@ class SpecificCriteriaController extends ComponentController {
             this.warningMessage = this.vari[0].SELECT_ATLEAST_ONE_CRITERIA_TO_PROCEED;
             angular.element("#specCriteriaParentWarningModal").modal("show");
         }
+    }
+
+    clearWizQuery () {
+        this.copyWizQuery = {};
     }
 
     clearNewHeader() {

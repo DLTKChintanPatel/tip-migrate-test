@@ -1,4 +1,4 @@
-// LINT_TAG 6EF0E974FBDCB874A45D935A7C19E8411A2B5FA8E7E61B4523A6B7DBAF7602E7
+// LINT_TAG AFFC4707F769E0C79DFFD2AA4CB82761C05FA8E772E979E18BADFE260BEE6365
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -586,6 +586,12 @@ class TmPersonnelMasterController extends ComponentController {
                         angular.element('#warningMessTmPersonnelMaster').modal('show');
                     } else {
                         this.domain.departmentList = data.data.departmentList;
+                        this.domain.departmentList.sort((a, b) => {
+                            if (a.deptNumber ===  b.deptNumber) {
+                                return a.deptCode > b.deptCode ? 1 : -1;
+                            }
+                            return a.deptNumber > b.deptNumber ? 1 : -1;
+                        });
                     }
                 } );
         }

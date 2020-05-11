@@ -1,7 +1,8 @@
+
 <div class="white-bk">
     <div class="row">
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtMaster.useAsTstStation" ng-disabled="vm.domain.viewOnly || vm.domain.isGtMasterRecReadOnly " ng-change="vm.dataModified()"><label>
+            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtMaster.useAsTstStation" ng-disabled="vm.domain.viewOnly || vm.domain.isGtMasterRecReadOnly " ng-change="vm.dataModified()"><label ng-mouseenter="vm.openHelpInfo('Use_as_Test_Station', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                 {{vm.vari[0].USE_AS_A_TEST_STATION}}</label>
                 
         </div>
@@ -87,14 +88,14 @@
             <div class="modal-body">
                 <div class="row" style="padding-bottom: 10px;">
                     <div class="col-sm-2 text-right">
-                        <label class="wrap-lablel">{{vm.vari[0].TOOL_NUMBER}}</label>
+                        <label class="wrap-lablel" ng-mouseenter="vm.openHelpInfo('Tool_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOOL_NUMBER}}</label>
                     </div>
                     <div class="col-sm-4">
                         <input type="text" class="form-control" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}" ng-model="vm.domain.currentSelectedRecord.toolNum"
                             readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-sm-2 text-right">
-                        <label class="wrap-lablel">{{vm.vari[0].DESCRIPTION}}</label>
+                        <label class="wrap-lablel" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                     </div>
                     <div class="col-sm-4">
                         <input type="text" class="form-control" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-model="vm.domain.currentSelectedRecord.toolNumDesc"

@@ -4,7 +4,7 @@
             <div class="row">
                 <div class="col-md-2 col-sm-2  col-lg-2 col-xs-2">
                         <div class="equal-margin has-feedback form-group">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUESING_EMPLOYEE }}">{{vm.vari[0].REQUESING_EMPLOYEE }}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUESING_EMPLOYEE }}" ng-mouseenter="vm.openHelpInfo('Requesting_Employee_Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUESING_EMPLOYEE }}</label>
                                 <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
                                         ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
                                         <span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
@@ -33,7 +33,7 @@
                 </div></div>
                 <div class="col-md-2 col-sm-2  col-lg-2 col-xs-2">
                         <div class="equal-margin has-feedback form-group">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_SHIFT}}">{{vm.vari[0].WORK_SHIFT }}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_SHIFT}}" ng-mouseenter="vm.openHelpInfo('Work_Shift', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_SHIFT }}</label>
                                 <input type="text" class="form-control  has-feedback" ng-disabled="vm.TransOut" ng-model="vm.domain.queryData.alternateGtLocationContact"
                                         ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
                                       
@@ -61,9 +61,9 @@
                                             <div class="equal-margin has-feedback form-group">
                     
                                                 <form>
-                                                    <label class="radio-inline">
+                                                    <label class="radio-inline" ng-mouseenter="vm.openHelpInfo('Asset_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                                                       <input type="radio" name="optradio" checked>{{vm.vari[0].ASSET_NUMBER}}
-                                                    </label>
+                                                    </label ng-mouseenter="vm.openHelpInfo('Consumable_Item_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                                                     <label class="radio-inline">
                                                       <input type="radio" name="optradio">{{vm.vari[0].CONSUMABLE_ITEM_NUMBER}}
                                                     </label>
@@ -75,7 +75,7 @@
 
                                             
                                             <div class='col-xs-4'>
-                                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
+                                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Asset_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSET_NUMBER}}</label>
                                                     <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
                                                     ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
                                                     <span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
@@ -118,7 +118,7 @@
                                
                                             <div class="col-md-3">
                                                     <div class="equal-margin has-feedback form-group">
-                                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                                                         <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
                                                         ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
                                                         <span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
@@ -130,14 +130,14 @@
 
                                                 <div class="col-md-3">
                                                         <div class="equal-margin has-feedback form-group">
-                                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY}}">{{vm.vari[0].QUANTITY}}</label>
+                                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY}}" ng-mouseenter="vm.openHelpInfo('Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY}}</label>
                                                             <input type="date" maxlength="20" class="form-control" ng-model="vm.domain.queryData.categoryDesc"
                                                                 id="ncStatus">
                                                         </div>
                                                     </div>
                                                     <div class="col-md-3">
                                                             <div class="equal-margin has-feedback form-group">
-                                                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_TRANSFERRED_IN}}">{{vm.vari[0].DATE_TRANSFERRED_IN}}</label>
+                                                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_TRANSFERRED_IN}}" ng-mouseenter="vm.openHelpInfo('Date_Transferred', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_TRANSFERRED_IN}}</label>
                                                                 <input type="date" maxlength="20" class="form-control" ng-model="vm.domain.queryData.categoryDesc"
                                                                     id="ncStatus">
                                                             </div>

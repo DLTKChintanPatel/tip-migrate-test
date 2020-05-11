@@ -1,4 +1,4 @@
-// LINT_TAG 74C6835B9DFEB7CA26F4846588A5AB2A4848EC0582CF4FCB9F3A8973C31614D3
+// LINT_TAG E5BDB1DA50AE7A05B890CA0B798F16130EA7FC526E142574F8F19C01C8E186B1
 /**
  * Base controller class
  */
@@ -105,6 +105,8 @@ class ComponentController {
                 }
             }
         };
+
+        // this.triStateCheckBoxToggled = $scope.checkBoxToggled;
 
         this.messageHandler = (event) => {
             if (event.data === 'iframe_close') {
@@ -564,7 +566,7 @@ class ComponentController {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
         //rjw 5/25/2018 : need to disable lint, it gives error  Parsing error: Unexpected token on "...elementWithoutDataSources but this is necessary
         /* eslint-disable */
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, startSessionEvent, submitDataEvent, ngEnterEvent, currentSessionSn, measure, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, ngDownloadEventName, externalLinkEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, isLockIconVisible, isRequiredIconVisible, isLookupIconVisible, isNullIconVisible, isSummaryElement, isValidationIconVisible, validationType, isLocked, forceRequired, typeCodeSetup, isDrilldown, drilldownClickEventName, inputBindValue, ngClickEvent2Name, isAddButtonEnable, cssClass, minimum, ngEnterEventName, showSearch, ...elementWithoutDataSources } = element;
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, startSessionEvent, submitDataEvent, ngEnterEvent, currentSessionSn, measure, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, ngDownloadEventName, externalLinkEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, isLockIconVisible, isRequiredIconVisible, isLookupIconVisible, isNullIconVisible, isSummaryElement, isValidationIconVisible, validationType, isLocked, forceRequired, typeCodeSetup, isDrilldown, drilldownClickEventName, inputBindValue, ngClickEvent2Name, isAddButtonEnable, cssClass, minimum, ngEnterEventName, showSearch, helpName, ...elementWithoutDataSources } = element;
         /* eslint-enable */
         return elementWithoutDataSources;
     }
@@ -589,6 +591,35 @@ class ComponentController {
         return this.dataService.saveUILayout(params).then(result => result.data);
     }
 
+    // triStateCheckBoxToggled (e) {
+    //     $log.info(e);
+    //     if (e.value == undefined) {
+    //         /**
+    //          * Return - in this case, else we get into a loop
+    //          *  and go out of stack.
+    //          */
+    //         return;
+    //     }
+    //     if (e.previousValue) {
+    //         /** Handles the case when the previous value is true */
+    //         $("#" + e.element.context.id).dxCheckBox({
+    //             "value": false
+    //         });
+    //     } else {
+    //         if (e.previousValue === false) {
+    //             /** Handles the case when the previous value is defined and is false */
+    //             $("#" + e.element.context.id).dxCheckBox({
+    //                 "value": undefined
+    //             });
+    //         } else {
+    //             /** Handles the case when the previous value is undefined */
+    //             $("#" + e.element.context.id).dxCheckBox({
+    //                 "value": true
+    //             });
+    //         }
+    //     }
+    // }
+
     /** assignUILayoutDataSources takes the ui layout data stored from the server and re-attaches data source objects
      * by using the name properties.
      */
@@ -606,11 +637,22 @@ class ComponentController {
                         this[element.attachmentSaveEventName](attachmentGrp);
                     };
                 }
+                // if (element.elementType != 'tristatecheckbox') {
                 if (element.ngChangeEventName) {
                     element.ngChangeEvent = (bindValue, id) => {
                         this[element.ngChangeEventName](bindValue, id);
                     };
                 }
+                // } else {
+                //     if (element.ngChangeEventName) {
+                //         element.ngChangeEvent = (e) => {
+                //             this.triStateCheckBoxToggled(e);
+                //             this[element.ngChangeEventName](element.bindValue, element.id);
+                //         };
+                //     } else {
+                //         element.ngChangeEvent = this.triStateCheckBoxToggled;
+                //     }
+                // }
                 if (element.ngDownloadEventName) {
                     element.ngDownloadEvent = (bindValue, id) => {
                         this[element.ngDownloadEventName](bindValue, id);
@@ -705,6 +747,19 @@ class ComponentController {
                     element.ngFocusEvent = (id) => {
                         this[element.ngfocusEventName](id);
                     };
+                }
+                if (element.helpName) {
+                    /*element.labelMouseEnterEvent = (id) => {
+                        this.openHelpInfo(element.helpName, this);
+                    };
+                    element.labelMouseLeaveEvent = (id) => {
+                        this.cleanHelpTimer(this.timer);
+                    };*/
+                    element.labelMouseEnterEvent = (id) => {};
+                    element.labelMouseLeaveEvent = (id) => {};
+                } else {
+                    element.labelMouseEnterEvent = (id) => {};
+                    element.labelMouseLeaveEvent = (id) => {};
                 }
             });
         }
@@ -1261,6 +1316,34 @@ class ComponentController {
             if (!ignoreMilliSeconds) {
                 frmtDate = frmtDate.concat("." + milliseconds);
             }
+            return frmtDate;
+        } else {
+            return null;
+        }
+    }
+
+    // Convert date object into detailed date string (mm/dd/yyy hh:mm am/pm)
+    dateToFrmtDateDetailedWithoutSecMillisec(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            pad = "00";
+            let initHours = date.getHours();
+            let adjustedHours = initHours == 0 ? 12 : (initHours > 12 ? initHours - 12 : initHours);
+            str = "" + adjustedHours;
+            let hours = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring(0, pad.length - str.length) + str;
+            let amOrPm = initHours >= 12 ? ' PM' : ' AM';
+
+            let frmtDate = (day + '/' + month + '/' + year + " " + hours + ":" + minutes + amOrPm);
             return frmtDate;
         } else {
             return null;
@@ -1958,6 +2041,48 @@ class ComponentController {
                 }
             });
         }
+    }
+
+    getBUIntegratedInterfaceInfoFromDBPromise() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getInterFaceProfile(params);
+    }
+
+    getBUIntegratedInterfaceInfo(mrpType) {
+        let self = this;
+        if (!self.userData.interfaceProfileListForCurrentBU) {
+            let response = self.getBUIntegratedInterfaceInfoFromDBPromise();
+            return response.then(result => {
+                if (result.data) {
+                    this.userData.interfaceProfileListForCurrentBU = angular.copy(result.data.interfaceProfileToBuDTO);
+                    return self.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
+                }
+            });
+        } else {
+            return self.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
+        }
+    }
+
+    setVisibility(gridContainer, dataField, shouldDisplay) {
+        let dataGrid = getGridInstance( gridContainer );
+        dataGrid.columnOption(dataField, 'visible', shouldDisplay);
+    }
+
+    performActionFromBarcode(id, isClickable) {
+        setTimeout(() => {
+            if (isClickable) {
+                angular.element('#' + id).trigger('click');
+            } else {
+                angular.element('#' + id).focus();
+            }
+        }, 50);
+    }
+
+    //https://dev.to/alldanielscott/how-to-compare-numbers-correctly-in-javascript-1l4i
+    compareDecimalEqual(a, b, delta = Number.EPSILON) {
+        return Math.abs(a - b) < delta;
     }
 }
 

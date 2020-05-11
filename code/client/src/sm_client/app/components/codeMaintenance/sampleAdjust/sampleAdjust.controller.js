@@ -1,4 +1,4 @@
-// LINT_TAG 3BDBBF266BC8F0FA329EEB4BDCBC5FBDB9BAA0ADEC396200275524E09108BD0A
+// LINT_TAG 89678D832FB3B8A776B061851504AFB04D15A8A22B4B328E3D2ADC11E2F0CD7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -48,6 +48,7 @@ class SampleAdjustController extends ComponentController {
                     self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.domain.sampleMethod = self.buildMethods(data.samplePlans);
+                    self.domain.sampleMethod.sort((a, b) => (a.name > b.name) ? 1 : -1);
                     self.domain.sampleLevels = data.sampleLevels;
                     self.domain.aqlSample = data.aqlSample;
                 }

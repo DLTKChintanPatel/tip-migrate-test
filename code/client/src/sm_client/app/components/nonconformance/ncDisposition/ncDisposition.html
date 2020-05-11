@@ -28,12 +28,11 @@
             <div class="col-sm-9">
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openNcLetterModal()" >{{vm.vari[0].LINE_LETTER_DETAILS}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromNcUIConfig" ng-disabled = "vm.nctypesetupdomain.screenIsViewOnly" ng-click ="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isNcNonTraceable || !vm.canEditThisStatus || !vm.ncLineItem || !vm.ncLineItem.letterAndLine || vm.isMultiWorkWithZeroSplit">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.showStandardDispo()" ng-disabled="!vm.canEditThisStatus || !vm.ncLineItem || !vm.ncLineItem.letterAndLine">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openTaskPlanning()"  ng-hide="vm.ncLineItem.detailTaskPlanReq == 'F'" ng-disabled="!vm.taskPlanEnable">{{vm.vari[0].TASK_PLANNING}}</button>
-                        <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openClosureComments()" ng-disabled="!vm.isPrefillComment" ng-if="!vm.isStatusViewOnly && vm.ncRecord.ncStatus =='WD' && vm.ncPwAdmin.allowEarlyEditWclComments == 'T' ">{{vm.vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
+                        <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openClosureComments()" ng-disabled="!vm.isPrefillComment" ng-if="((!vm.isStatusViewOnly && vm.ncRecord.ncStatus =='WD') || (vm.domain.userHasEditAccess && vm.ncRecord.ncStatus =='WA') || (vm.domain.userHasEditAccess && vm.isMoveWcaToCls() && vm.ncRecord.ncStatus =='WCA')) && vm.ncPwAdmin.allowEarlyEditWclComments == 'T'">{{vm.vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
                     </div>
                 </div>
             </div>
@@ -502,32 +501,6 @@
     </div> 
 </div>
 
-<!--NC Letter Select Modal model -->
-<div class="modal" id="selectDispositionNcLetterModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
-    style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" style="font-weight: bold">{{vm.vari[0].NC_LETTER_LIST}}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row margin-btn-rows">
-                    <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.selectDispositionNcLetterContainer" gridconfig="vm.selectDispositionNcLetterGridConfig"
-                            results="vm.ncLetterListGridData"></tipgrid>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CLOSE }}" data-dismiss="modal"
-                    ng-click="vm.closeLetterListModal()">
-                    <div class="fixed-length">{{ vm.vari[0].CLOSE }}</div>
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- Lower Level BOM Select -->
 <div class="modal" id="LlBomList" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 80px; margin-bottom: 5px">
@@ -664,6 +637,38 @@
     </div>
 </div>
 
+<!-- Task plan templates model -->
+<div class="modal" id="taskPlanTemplateSelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].PLEASE_SELECT_TASK_PLAN_TEMPLATE}}</h5>
+                <div class="pull-right">
+                    <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.cancelTasksUsingTemplate()">Cancel</button>
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.insertTasksUsingTemplate()">Insert</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.taskPlanTemplateUpperGridContainer" gridconfig="vm.taskPlanTemplateUpperGridConfig" results="vm.taskPlanTemplates"></tipgrid>
+                            </div>
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.taskPlanTemplateLowerGridContainer" gridconfig="vm.taskPlanTemplateLowerGridConfig" results="vm.taskPlanTemplateLower"></tipgrid>
+                            </div>
+                            <div class="col-sm-12">
+                                <div id="commentsTextContainerTemplateSelect" dx-html-editor="vm.getEditorConfigForTemplateSelect()"></div>
+                                <attachmentbar class="dropdown" settings="vm.ncTaskTemplateCodeAttachSettings"></attachmentbar>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 <tippartnumberfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.partNumber"></tippartnumberfindform>
 
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>

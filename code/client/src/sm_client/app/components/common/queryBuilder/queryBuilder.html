@@ -1,3 +1,33 @@
+<script>
+        function openQueryTab(evt, idName, specificTab, tablinksClass) {
+            console.log(evt, idName);
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("querytabcontent");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("querytablinks");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+                tablinks[i].className = tablinks[i].className.replace("active", "");
+                tablinks[i].style.height = "";
+            }
+            document.getElementById(idName).style.display = "block";
+    
+            // if(!evt.currentTarget){
+            $("#" + idName + "Tab").css("height", "40px");
+            $("#" + idName + "Tab").addClass("active");
+            // }
+            // else{
+            evt.target.style.height = "40px";
+            evt.currentTarget.className += " active";
+            // }
+
+
+             
+        }    
+</script>
+    
 <div class="panel-group" id="accordion" ng-if="vm.internalUser">
     <div class="col-sm-12 ">
         <div class="pull-right" style="width: 45%">
@@ -9,19 +39,19 @@
         
         <div class="panel panel-default panel-border" id="panel1">
             <ul class="nav nav-tabs" role="tablist">
-                <li id="QueryFinderTab" role="presentation" class="tablinks active" ng-click="vm.moveToQueryTab($event)">
+                <li id="QueryFinderTab" role="presentation" class="querytablinks active" ng-click="vm.moveToQueryTab($event)">
                     <a id="queryFindTab" ng-attr-title="{{vm.vari[0].FIND}}" class="inner_tab wrap-lablel " aria-controls="">
                         {{vm.vari[0].FIND}}
                     </a>
                 </li>
-                <li id="QueryBuilderTab" role="presentation" class="tablinks" onclick="openTab(event, 'queryBuilder')">
+                <li id="QueryBuilderTab" role="presentation" class="querytablinks" onclick="openQueryTab(event, 'queryBuilder')">
                     <a id="queryBuildTab" ng-attr-title="{{vm.vari[0].QUERY_BUILDER}}" class="inner_tab wrap-lablel " aria-controls="">
                         {{vm.vari[0].QUERY_BUILDER}}
                     </a>
                 </li>
             </ul>
             <!-- Find Panel-->
-            <div id="queryFind" class="tabcontent white-bk" style="display: block;">
+            <div id="queryFind" class="querytabcontent white-bk" style="display: block;">
                 <div class="row">
                     <div class="form-group {{element.width}}" ng-class="{'col-xs-3': element.width == null}" ng-repeat="element in vm.quickFindView">
                         <tipqaui element="element" lang="vm.lang"></tipqaui>
@@ -39,16 +69,6 @@
                             <input id="cb3" type="checkbox" ng-model="vm.qbContext.addCol.limitToLevelOne.val"/>
                             <label for="cb3">{{vm.lang[vm.qbContext.addCol.limitToLevelOne.display]}}</label>
                         </div>
-                        <div style="display:inline-block" ng-if="vm.qbContext.addCol.radio.model">
-                            <label>
-                                <input type="radio" ng-model="vm.qbContext.addCol.radio.model" value={{vm.qbContext.addCol.radio.radio1.val}} ng-checked="vm.qbContext.addCol.radio.radio1.check"/>
-                                {{vm.lang[vm.qbContext.addCol.radio.radio1.display]}}
-                            </label>
-                            <label>
-                                <input type="radio" ng-model="vm.qbContext.addCol.radio.model" value={{vm.qbContext.addCol.radio.radio2.val}} ng-checked="vm.qbContext.addCol.radio.radio2.check"/>
-                                {{vm.lang[vm.qbContext.addCol.radio.radio2.display]}}
-                            </label>
-                        </div>
                     </div>
                     <div class="col-xs-4" ng-if="vm.qbContext.addCol.gtTypeStockroom.display || vm.qbContext.addCol.active.display">
                         <div class="row">
@@ -58,7 +78,7 @@
                                         <label for="gtTypeSelect" class="pull-right">{{vm.lang[vm.qbContext.addCol.gtTypeStockroom.gtTypeLabel]}}</label>
                                     </div>
                                     <div class="col-xs-5">
-                                        <select id="gtTypeSelect" class="form-control" style="width: 80px; display: inline-block !important;" ng-model="vm.qbContext.addCol.gtTypeStockroom.gtType" ng-options="x for x in vm.qbContext.addCol.gtTypeStockroom.gtTypeList"/>
+                                        <select id="gtTypeSelect" class="form-control" style="width: 85px; display: inline-block !important;" ng-model="vm.qbContext.addCol.gtTypeStockroom.gtType" ng-options="x for x in vm.qbContext.addCol.gtTypeStockroom.gtTypeList"/>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -66,7 +86,7 @@
                                         <label for="stockroomSelect" class="pull-right">{{vm.lang[vm.qbContext.addCol.gtTypeStockroom.stockroomLabel]}}</label>
                                     </div>
                                     <div class="col-xs-5">
-                                        <select id="stockroomSelect" class="form-control" style="width: 80px; display: inline-block !important;" ng-model="vm.qbContext.addCol.gtTypeStockroom.stockroom" ng-options="x for x in vm.qbContext.addCol.gtTypeStockroom.stockroomList"/>
+                                        <select id="stockroomSelect" class="form-control" style="width: 85px; display: inline-block !important;" ng-model="vm.qbContext.addCol.gtTypeStockroom.stockroom" ng-options="x for x in vm.qbContext.addCol.gtTypeStockroom.stockroomList"/>
                                     </div>
                                 </div>
                             </div>
@@ -86,7 +106,7 @@
                 </div>
             </div>
             <!-- Query Builder Panel-->
-            <div id="queryBuilder" class="tabcontent white-bk" style="display: block;">
+            <div id="queryBuilder" class="querytabcontent white-bk" style="display: block;">
                 <div>
                     <div class="row">
                         <div class="col-sm-4">
@@ -149,6 +169,24 @@
                                 <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.removeCriteria(row)" ng-attr-title="{{vm.lang.DELETE}}" ng-if="row.type != 'group'"><i class="fa fa-minus"></i></button>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div style="display:inline-block" ng-if="vm.qbContext.addCol.radio.model">
+                        <label>
+                            <input type="radio" ng-model="vm.qbContext.addCol.radio.model" value={{vm.qbContext.addCol.radio.radio1.val}} ng-checked="vm.qbContext.addCol.radio.radio1.check"/>
+                            {{vm.lang[vm.qbContext.addCol.radio.radio1.display]}}
+                        </label>
+                        <label>
+                            <input type="radio" ng-model="vm.qbContext.addCol.radio.model" value={{vm.qbContext.addCol.radio.radio2.val}} ng-checked="vm.qbContext.addCol.radio.radio2.check"/>
+                            {{vm.lang[vm.qbContext.addCol.radio.radio2.display]}}
+                        </label>
+                        <label ng-if="vm.qbContext.addCol.radio.radio3">
+                            <input type="radio" ng-model="vm.qbContext.addCol.radio.model" value={{vm.qbContext.addCol.radio.radio3.val}} ng-checked="vm.qbContext.addCol.radio.radio3.check"/>
+                            {{vm.lang[vm.qbContext.addCol.radio.radio3.display]}}
+                        </label>
                     </div>
                 </div>
             </div>

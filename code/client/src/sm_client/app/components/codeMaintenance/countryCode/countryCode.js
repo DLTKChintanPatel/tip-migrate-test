@@ -7,7 +7,7 @@ import countryCodeComponent from './countryCode.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import countryCodeQuery from './countryCodeQuery/countryCodeQuery';
 import countryCodeList from './countryCodeList/countryCodeList';
 import countryCodeFormView from './countryCodeFormView/countryCodeFormView';

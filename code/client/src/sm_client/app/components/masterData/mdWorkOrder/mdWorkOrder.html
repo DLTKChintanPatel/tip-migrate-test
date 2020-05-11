@@ -59,7 +59,7 @@
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tabquery">
         <li id="woQuery" role="presentation" ui-sref-active="active" style="max-width:7em">
-            <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdworkorder.woquery"
+            <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdworkorder.woquery({module:vm.domain.fromSfeWoPriorty ? 'sfeWoPriority' : null})"
                 aria-controls="tab_disposition" role="tab">
                 {{vm.vari[0].QUERY}}
             </a>
@@ -76,37 +76,43 @@
                 {{vm.vari[0].WORK_ORDER}}
             </a>
         </li>
-        <li id="woNotes" role="presentation" ui-sref-active="active" style="max-width:13em">
+        <li id="woPriority" role="presentation" ui-sref-active="active" style="max-width:7em">
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].PRIORITY}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdworkorder.wopriority"
+               aria-controls="tab_disposition" role="tab">
+                {{vm.vari[0].PRIORITY}}
+            </a>
+        </li>
+        <li id="woNotes" role="presentation" ui-sref-active="active" style="max-width:13em" ng-hide="vm.domain.fromSfeWoPriorty">
             <a id="tab_3" ng-attr-title="{{vm.vari[0].WO_NOTES}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdworkorder.wonotes"
                 aria-controls="tab_disposition" role="tab">
                 {{vm.vari[0].NOTES}}
             </a>
         </li>
-        <li id="woSerialNumbers" role="presentation" ui-sref-active="active" style="max-width:10em">
+        <li id="woSerialNumbers" role="presentation" ui-sref-active="active" style="max-width:10em" ng-hide="vm.domain.fromSfeWoPriorty">
             <a id="tab_4" ng-attr-title="{{vm.vari[0].SERIAL_NUMBERS}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdworkorder.woserialnumbers"
                 aria-controls="tab_disposition" role="tab">
                 {{vm.vari[0].SERIAL_NUMBERS}}
             </a>
         </li>
-        <li id="woPickList" role="presentation" ui-sref-active="active" style="max-width:10em">
+        <li id="woPickList" role="presentation" ui-sref-active="active" style="max-width:10em" ng-hide="vm.domain.fromSfeWoPriorty">
             <a id="tab_5" ng-attr-title="{{vm.vari[0].PICK_LIST}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdworkorder.wopicklist"
                 aria-controls="tab_disposition" role="tab">
                 {{vm.vari[0].PICK_LIST}}
             </a>
         </li>
-        <li id="woBOM" role="presentation" ui-sref-active="active" style="max-width:13em">
+        <li id="woBOM" role="presentation" ui-sref-active="active" style="max-width:13em" ng-hide="vm.domain.fromSfeWoPriorty">
             <a id="tab_6" ng-attr-title="{{vm.vari[0].WO_BOM}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdworkorder.wobom"
                 aria-controls="tab_disposition" role="tab">
                 {{vm.vari[0].BOM}}
             </a>
         </li>
-        <li id="woOpStepRel" role="presentation" ui-sref-active="active" style="max-width:15em">
+        <li id="woOpStepRel" role="presentation" ui-sref-active="active" style="max-width:15em" ng-hide="vm.domain.fromSfeWoPriorty">
             <a id="tab_7" ng-attr-title="{{vm.vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdworkorder.woopsteprel"
                 aria-controls="tab_disposition" role="tab">
                 {{vm.vari[0].OPERATION_STEP_RELATION}}
             </a>
         </li>
-        <li ng-if="vm.allowApprovalTab()" id="mdWoAppr" role="presentation" ui-sref-active="active" style="max-width:15em">
+        <li ng-if="vm.allowApprovalTab()" id="mdWoAppr" role="presentation" ui-sref-active="active" style="max-width:15em" ng-hide="vm.domain.fromSfeWoPriorty">
             <a id="tab_8" ng-attr-title="{{vm.vari[0].WORK_ORDER_APPROVAL}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdworkorder.mdworkorderapprovals"
                aria-controls="tab_disposition" role="tab">
                 {{vm.vari[0].WORK_ORDER_APPROVAL}}

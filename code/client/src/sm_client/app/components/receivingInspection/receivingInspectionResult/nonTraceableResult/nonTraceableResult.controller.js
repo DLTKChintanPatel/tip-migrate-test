@@ -1,9 +1,9 @@
-// LINT_TAG DBF70A1A114310D04FE322EEE89FADE4AE43AD491AFEE761FF68F17D16D98F06
+// LINT_TAG 1C173AB78540C3420737C48856904B7FC915E01EC9E91CC41508870D912E8A97
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
 import GridController, { gridDoubleClick } from '../../../grid/grid.controller';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import {
     getGridInstance,
     getToolBarConfig,
@@ -16,11 +16,12 @@ import { openRIAssociatedSubTierSuppliersListingModal } from './../../receivingI
 import lodash from 'lodash';
 
 class NonTraceableResultController extends RIResultController {
-    constructor(nonTraceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, $compile, notificationService) {
+    constructor(nonTraceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, restService, $location, $timeout, receivingInspectionService, messageDialogBoxService, $compile, notificationService) {
         super("nonTraceableResultRI", nonTraceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, receivingInspectionService, notificationService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.restService = restService;
         this.$compile = $compile;
         this.fromState = $stateParams.fromState;
         this.$stateParams = $stateParams;
@@ -201,7 +202,7 @@ class NonTraceableResultController extends RIResultController {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
 
-            let query = dx.data.query(this.domain.RINonTraceableResultData);
+            let query = DevExpress.data.query(this.domain.RINonTraceableResultData);
             if (filterExpr) {
                 query = query.filter(filterExpr);
             }
@@ -481,6 +482,7 @@ class NonTraceableResultController extends RIResultController {
             "id":                "country",
             "elementType":       "input",
             "displayLabelID":    "COUNTRY_OF_ORIGIN",
+            "maxlength":         3,
             "isVisible":         true,
             "isReadOnly":        this.fieldReadOnly,
             "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
@@ -490,6 +492,7 @@ class NonTraceableResultController extends RIResultController {
             "id":                "countryOfMelt",
             "elementType":       "input",
             "displayLabelID":    "COUNTRY_OF_MELT",
+            "maxlength":         3,
             "isVisible":         true,
             "isReadOnly":        this.fieldReadOnly,
             "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
@@ -735,6 +738,76 @@ class NonTraceableResultController extends RIResultController {
         super.setScreenViewOnly(uiView);
         this.inspectorsRemarksSettings.isViewOnly = true;
         this.faiScopeSettings.isViewOnly = true;
+    }
+
+    printLabel () {
+        if ( this.domain.riSetup.labelPrompt === "T" ) {
+            this.messageDialogBoxService.show(this.vari[0].PRINT_A_LABEL, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.doDownload();
+                }
+            });
+        } else {
+            this.doDownload();
+        }
+    }
+
+    doDownload () {
+        let form = this.constructDownloadForm();
+        form.submit();
+        document.body.removeChild( form );
+    }
+
+    constructDownloadForm () {
+        this.API_BASE_URL = this.restService.getUrl();
+        var url = this.API_BASE_URL + '/ri/downloadCSV';
+        var form = document.createElement( "form" );
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadForm( form );
+
+        document.body.appendChild( form );
+        this.messageDialogBoxService.show(this.vari[0].CSV_CREATED, this.enums.MESSAGE_DIALOG_BOX.OK);
+        return form;
+    }
+
+    addFieldsToDownloadForm ( form ) {
+        let data = JSON.stringify( this.prepParamsForReport() );
+        let hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "data" );
+        hiddenField.setAttribute( "value", data );
+        form.appendChild( hiddenField );
+    }
+
+    prepParamsForReport () {
+        return {
+            "receiverNum":     this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+            "poNumber":        this.domain.modifiedRiIdentRec.riRecord.poNumber,
+            "lineNumber":      this.domain.modifiedRiIdentRec.riRecord.lineNumber,
+            "partNumber":      this.domain.modifiedRiIdentRec.riRecord.partNumber,
+            "partDesc":        this.domain.riIdentRec.partDesc,
+            "partRevision":    this.domain.modifiedRiIdentRec.riRecord.partRevision,
+            "supplier":        this.domain.modifiedRiIdentRec.riRecord.supplier,
+            "shelfLifeExpire": this.domain.modifiedRiIdentRec.riRecord.shelfLifeExpire,
+            "lotQty":          this.domain.modifiedRiIdentRec.riRecord.lotQty,
+            "acceptedQty":     this.domain.modifiedRiIdentRec.riRecord.qtyAccepted,
+            "inspectedBy":     this.domain.modifiedRiIdentRec.riRecord.inspBy,
+            "remarks":         this.domain.modifiedRiIdentRec.riRecord.resultText,
+            "siteCode":        this.domain.modifiedRiIdentRec.riRecord.siteCode,
+            "wdsProject":      this.domain.modifiedRiIdentRec.riRecord.wdsProject,
+            "projectDesc":     this.domain.riIdentRec.projectDesc,
+            "dateCompleted":   this.domain.modifiedRiIdentRec.riRecord.dateCompleted,
+            "uom":             this.domain.modifiedRiIdentRec.riRecord.inventoryUom,
+            "serialList":      this.domain.RITraceableResultData.map( entry => {
+                return {
+                    "serialNumber": entry.serialNum,
+                    "lotCode":      entry.lotCode
+                };
+            } )
+        };
     }
 }
 

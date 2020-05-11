@@ -163,7 +163,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                     e.component.selectRowsByIndexes( 0 );
                     self.critRowData = e.component.getSelectedRowsData( 0 )[0];
                     self.specificcriteriadomain.setSelectedListRow( self.critRowData );
-                    this.specificcriteriadomain.currentCritRecordIndex = this.specificcriteriadomain.currentGridResults.indexOf( self.critRowData );
+                    this.specificcriteriadomain.currentCritRecordIndex = this.specificcriteriadomain.criteriaGridData.indexOf( self.critRowData );
                     self.updateHeaderInfo(self.critRowData);
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();

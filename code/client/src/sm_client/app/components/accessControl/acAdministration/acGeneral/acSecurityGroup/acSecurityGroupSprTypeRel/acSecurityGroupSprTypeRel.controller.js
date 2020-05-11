@@ -1,4 +1,4 @@
-// LINT_TAG 6B87F0C8CC2E3DAA21E3A7C2EE6947A3E7344999A776BEA7349D286CF426B608
+// LINT_TAG CC496305538ECC398C8875B1B334C6E5C34DF411CC20D8368FE790EBAB435D8B
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -428,6 +428,7 @@ class acSecurityGroupSprTypeRelController extends acSecurityGroupController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.sprTypeList = result.data.objectList;
+                    this.sprTypeList.sort((a, b) => (a.typeCode > b.typeCode) ? 1 : -1);
                 }
             } );
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 580BA5791ABA51CCE8198F7597CCB1C3B5F4D856E826F17596259F90D6CB6694
+// LINT_TAG 19A93AFDEFEB7C2C32E449487DBB47590D946DAE933F478E43F9EC3C6D17089A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -17,6 +17,7 @@ class RouteCodeFindFormController {
         this.vari = this.dataService.returnLanguage();
         this.$state = $state;
         currentScope = this;
+        this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
         this.initialize();
     }
 
@@ -226,11 +227,6 @@ class RouteCodeFindFormController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'routeReleased',
-                "caption":   lang.ROUTING_RELEASED,
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT,
             },
@@ -256,6 +252,13 @@ class RouteCodeFindFormController {
             }
 
         ];
+        if (!this.isBUOracleERPIntegrated) {
+            this.columns.push({
+                "alignment": 'center',
+                "dataField": 'routeReleased',
+                "caption":   lang.ROUTING_RELEASED
+            });
+        }
 
         return this.columns;
     }
@@ -407,6 +410,20 @@ class RouteCodeFindFormController {
             return false;
         } else {
             return false;
+        }
+    }
+    getBUIntegratedInterfaceInfo(mrpType) {
+        let self = this;
+        if (!self.userData.interfaceProfileListForCurrentBU) {
+            let response = self.getBUIntegratedInterfaceInfoFromDBPromise();
+            return response.then(result => {
+                if (result.data) {
+                    this.userData.interfaceProfileListForCurrentBU = angular.copy(result.data.interfaceProfileToBuDTO);
+                    return self.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
+                }
+            });
+        } else {
+            return self.userData.interfaceProfileListForCurrentBU.find(x => x.mrpType == mrpType) ? true : false;
         }
     }
 }

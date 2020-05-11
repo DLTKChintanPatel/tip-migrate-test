@@ -496,6 +496,10 @@ input[type="button"].btn-block {
   width: 100%; }
 
 
+.strike {
+  text-decoration: line-through;
+}
+
 // Modals --------------------------------------------------------------------------------------------------
 
 
@@ -770,7 +774,7 @@ input[type="button"].btn-block {
 .page-header.navbar .page-logo {
     float: left;
     display: block;
-    width: 235px !important;
+    width: 260px !important;
     height: 50px;
     padding-left: 20px!important;
     padding-right: 20px!important;
@@ -3790,6 +3794,13 @@ div[dx-chart] {
   cursor: pointer;
 }
 
+.tip-light-gray-background{
+  background-color: $tipweb-bg-clr-gray !important;
+  border-bottom: 1px solid $tipweb-bg-clr-gray !important;
+  border-top: 1px solid $tipweb-bg-clr-gray !important;
+  color: black !important;
+}
+
  .tip-light-blue-background{
   background-color: $tipweb-light-blue-clr !important;
   border-bottom: 1px solid $tipweb-light-blue-clr !important;
@@ -4641,7 +4652,7 @@ div.camera-modal > div.modal-dialog {
 .dx-datagrid-filter-row,
 .dx-datagrid-filter-row .dx-editor-cell .dx-texteditor-input
 {
-    background-color: skyblue;
+    background-color: #FAD6D3;
 }
 
 .dx-datagrid-group-opened {
@@ -4653,6 +4664,11 @@ div.camera-modal > div.modal-dialog {
 	color: #3693F8;
     font-size: 22px;
 } 
+
+.dx-datagrid-rowsview .dx-selection.dx-row:hover > tr > td {
+  background-color: #307abb;
+  color: white;
+}
 
 .filterApplied {
   background-color: lemonchiffon;
@@ -4731,3 +4747,11 @@ a.title, a > span.title {
      }
  }
 
+.no-spin::-webkit-inner-spin-button, .no-spin::-webkit-outer-spin-button {
+  -webkit-appearance: none !important;
+  margin: 0 !important;
+}
+
+.no-spin {
+  -moz-appearance:textfield !important;
+}

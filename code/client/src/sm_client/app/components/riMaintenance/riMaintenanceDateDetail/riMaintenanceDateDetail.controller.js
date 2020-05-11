@@ -1,4 +1,4 @@
-// LINT_TAG 9529233F64B36D95D5A3A224A4A8C1424C5931F0A59EA45CE498C9C647BDACC1
+// LINT_TAG 902ACB5157C82ACF5BF166BC36378B63D7DFB816E5ABF5241BF9EA6F77B18597
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -373,6 +373,19 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
             if (!this.editedDateDetail) {
                 this.setDateDetail(e.data);
                 this.currentDateDetailIndex = e.rowIndex;
+            }
+        };
+
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+            if ( e.dataField == "lotQty" ) {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.lotQty = args.value;
+                    if (e.row.data.lotQty < 0) {
+                        e.row.data.lotQty = 0;
+                    }
+                };
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {

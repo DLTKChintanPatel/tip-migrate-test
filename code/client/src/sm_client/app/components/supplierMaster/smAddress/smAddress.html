@@ -13,7 +13,9 @@
         <div class="row" ng-if="vm.activateBySiteCode">
             <span style="display:inline-block" class="pull-left">
                 <!-- <button class="btn btn-default" ng-disabled="vm.isSmAddressViewOnly || vm.addressEdited" ng-click="vm.createAddress()"><span class="glyphicon glyphicon-plus"></span></button> -->
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createAddress()" ng-hide="vm.isSmAddressViewOnly">{{vm.vari[0].NEW}}</button>
+                <!-- <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createAddress()" ng-hide="vm.isSmAddressViewOnly">{{vm.vari[0].NEW}}</button> -->
+                <button class="btn btn-default" ng-disabled="vm.isSmAddressViewOnly || vm.addressEdited" ng-click="vm.createAddress()"><span class="glyphicon glyphicon-plus"></span></button>
+                <button class="btn btn-default" ng-disabled="vm.isSmAddressViewOnly || vm.addressEdited || vm.smRecord.useForReports == 'T'" ng-click="vm.clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
             </span>
         </div>
 
@@ -32,6 +34,7 @@
                 <div style="clear: both;"></div>
             </div>
         </div>
+    
         
     </div>
 </div>

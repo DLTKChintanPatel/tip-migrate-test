@@ -1,4 +1,4 @@
-// LINT_TAG 8B9A23B7A315412CFA0FD0AE043FC113BE2541983FDACB57F33521DB873CBFAA
+// LINT_TAG B7F912129AF8FCF6B28E61FB19140CF36D3DF135EB8F8B325AD2D3A15C6E382
 'use strict';
 import $log from 'hlog';
 import TraceElementStatusController from '../traceElementStatus.controller';
@@ -144,9 +144,9 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
             "operator":            this.domain.queryObject.operator,
             "ncSeqNumber":         this.domain.queryObject.ncSeqNumber,
             "workCenter":          this.domain.queryObject.workCenter,
-            // engineering: this.domain.queryObject.engineering,
-            // manufacturing: this.domain.queryObject.manufacturing,
-            // phatom: this.domain.queryObject.phatom,
+            "engineering":         this.domain.queryObject.engineering,
+            "manufacturing":       this.domain.queryObject.manufacturing,
+            "phatom":              this.domain.queryObject.phatom,
             "dateCode":            this.domain.queryObject.dateCode,
             "lotCode":             this.domain.queryObject.lotCode,
             "heatCode":            this.domain.queryObject.heatCode,
@@ -223,7 +223,7 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
     }
 
     openFactoryFindFormModal() {
-        openFactoryFindForm(this, "SN", false);
+        openFactoryFindForm(this);
     }
 
     factoryFindFormGridClickOK(selectedRows) {

@@ -40,6 +40,12 @@
                 </div>
                 <div style="clear: both;"></div>
             </div>
+            <div class="tipitem margin-betn-divs" ng-if ="vm.popupView.length > 0" ui-sortable="vm.sortableOptionsPopupView" ng-model="vm.popupView">
+                <div ng-class="{'form-group col-xs-6 col-sm-3 col-md-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.popupView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div> 
             <div ng-if="!vm.isFromCaUIConfig" class="margin-betn-divs row">
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ASSOCIATED_DOCUMENTS}}">{{vm.vari[0].ASSOCIATED_DOCUMENTS}}</legend>

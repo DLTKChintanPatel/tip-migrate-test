@@ -98,7 +98,7 @@
                 <div class="row equal-margin">
                     <div class="col-xs-12">
                         <label ng-attr-title="{{vm.vari[0].APPLIES_TO}}" ng-mouseenter="vm.openHelpInfo('Applies_to_Create_Disposition_or_Both', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO}}</label>
-                        <select class="form-control pull-right" ng-model="vm.domain.ncType.validateOnSubassyAppliesTo" ng-change="vm.domain.setEditedNcType('validateOnSubassyAppliesTo', vm.domain.ncType.validateOnSubassyAppliesTo);" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:160px;" ng-options="x for x in vm.cdbOptions"/>
+                        <select class="form-control pull-right" ng-model="vm.domain.ncType.validateOnSubassyAppliesTo" ng-change="vm.domain.setEditedNcType('validateOnSubassyAppliesTo', vm.domain.ncType.validateOnSubassyAppliesTo);" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:160px;" ng-options="x.id as x.name for x in vm.cdbOptions"/>
                         <label ng-attr-title="{{vm.vari[0].CREATE_DISPOSITION_BOTH}}" ng-mouseenter="vm.openHelpInfo('Applies_to_Create_Disposition_or_Both', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CREATE_DISPOSITION_BOTH}}</label>
                     </div>
                 </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 4FE918A8EF3E816D16F4D17803651DA7C328D8B878B3F3C6933132C1A530F3FF
+// LINT_TAG 1E9C43A7EB5307245D7693C01C892B816B417D99463DC9FDF843F222BDDBDD74
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -475,9 +475,10 @@ class gtTypeDomain {
             "workSupervisorValidate":     "O",
             "isNew":                      true,
             "dfltNumDysCkO":              0,
-            "gtTypeExt":                       {
-                'notiTempltWarnUser':      'Default CA Notification Template',
-                'notiTempltEscalation':    'Default CA Escalation Template',
+            "gtTypeExt":                  {
+                'notiTempltWarnUser':   'Default CA Notification Template',
+                'notiTempltEscalation': 'Default CA Escalation Template',
+                'gtPrgNotifTemplt':     'Default GT Program Notification Template',
             }
         };
         //this.originalGTType = {};

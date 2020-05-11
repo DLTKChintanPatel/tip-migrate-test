@@ -11,8 +11,13 @@
                 <button id="offlineButton" ng-click="vm.clickOfflineIpRecords()" class="btn btn-primary btn-md" name="button" ng-disabled="vm.isOfflineDisabled()" ng-if="vm.vari[0].IP_OFFLINE_ENABLED == 'TRUE'">
                     <i class="fa fa-dashboard"></i>
                 </button>
-                <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].INITIATE}}" ng-disabled="!vm.domain.ipSelectRow || vm.domain.ipSelectRow.inspStatus != 'W' " ng-click="vm.initiateIPModal()">
-                        {{ vm.vari[0].INITIATE }}
+                <button class="btn btn-md btn-primary" type="button" ng-click="vm.showModifyKeyData()" 
+                        ng-disabled="!vm.canEditIP() || vm.domain.flagChange || !vm.domain.inspectDetails.serialList || vm.domain.inspectDetails.serialList.length == 0 || vm.domain.ipPwadmin.allowEditKeyData != 'T' || vm.domain.lockedByOther || vm.domain.inspectDetails.ipRec.serializedFrmHst == 'T'"
+                        ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA}}">
+                    {{vm.vari[0].MODIFY_KEY_DATA}}
+                </button>
+                <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].INITIATE}}" ng-disabled="!vm.canEditIP() || !vm.domain.ipSelectRow || vm.domain.ipSelectRow.inspStatus != 'W' " ng-click="vm.initiateIPModal()">
+                    {{ vm.vari[0].INITIATE }}
                 </button>
                 <button class="btn btn-primary" ng-attr-title="{{vm.domain.recordLockStatusMessage}}" ng-click="" ng-hide="vm.domain.lockedSn == 0 && !vm.domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-click="" ng-hide="vm.domain.lockedSn != 0 || vm.domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
@@ -40,7 +45,7 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.cancelIpChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.canEditIP || !vm.domain.inspectDetails || !vm.domain.inspectDetails.ipPwadmin || !vm.domain.inspectDetails.ipRec || vm.domain.inspectDetails.ipRec.inspStatus == 'W' || vm.domain.inspectDetails.ipPwadmin.allowInspectReverse != 'T' "
+                <button class="btn" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.canEditIP() || !vm.domain.inspectDetails || !vm.domain.inspectDetails.ipPwadmin || !vm.domain.inspectDetails.ipRec || vm.domain.inspectDetails.ipRec.inspStatus == 'W' || vm.domain.inspectDetails.ipPwadmin.allowInspectReverse != 'T' "
                     ng-click="vm.reverseIP()">
                     {{ vm.vari[0].REVERSE }}
                 </button>
@@ -228,7 +233,7 @@
                     <div class="col-sm-5">
                         <div class="pull-right">
                             <button class="btn btn-md btn-sm btn-primary" ng-click="vm.saveTraceable()">{{vm.vari[0].OK}}</button>
-                            <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                            <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click = "vm.cancelTraceable()">{{vm.vari[0].CANCEL}}</button>
                             <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-click="vm.addTraceRow()" ng-if="!vm.isSerialized()">
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
@@ -737,6 +742,43 @@
                         </fieldset>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modify key data -->
+<div class="modal" id="modifyKeyDataModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].MODIFY_KEY_DATA}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row" style="margin-bottom: 15px;">
+                    <div class="pull-right">
+                        <button type="button" class="btn"ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowKeyDataPrev()" ng-click="vm.firstKeyData()"><i
+                                class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button type="button" class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowKeyDataPrev()" ng-click="vm.prevKeyData()"><i
+                                class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button type="button" class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowKeyDataNext()" ng-click="vm.nextKeyData()"><i
+                                class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button type="button" class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowKeyDataNext()" ng-click="vm.lastKeyData()"><i
+                                class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    </div>
+                </div>
+                <div class="row">
+                    <tipgrid 
+                        gridcontainer="vm.keyDataGridContainer" 
+                        gridconfig="vm.keyDataGridConfig" 
+                        results="vm.keyDataList"
+                        gridcanedit="true">
+                    </tipgrid>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-click="vm.modifyKeyDataClickOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

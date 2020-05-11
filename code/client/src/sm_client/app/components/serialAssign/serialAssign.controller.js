@@ -1,4 +1,4 @@
-// LINT_TAG 3752B411B3022EA2EE57DB741CD8378B7CB38FDF5D62FF9F87A145AC0D9D63BA
+// LINT_TAG DA19A7AF8526C3932929FD25F313C6D646E597E07FF11E14844214D628D31D33
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -259,7 +259,8 @@ class SerialAssignController extends ComponentController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'row'
+            "mode": 'row',
+            "allowUpdating": false,
         };
         gridConfig.selection = {
             "mode": "multiple"
@@ -926,7 +927,7 @@ class SerialAssignController extends ComponentController {
         this.canAutoCustAssign = false; //Disable button now. Enable on row selection change instead
         this.canAutoAssign = ( this.canEditThisPage && this.itemMaster.autoGenSerialNumber == "S" && this.workOrderType && this.workOrderType.autoAssignSerialNumbers == "T" && !this.rejectedItemMasterControl && this.getSerialQtyToAssign() > 0);
         this.canManualAssign = ( this.canEditThisPage && ( this.itemMaster.autoGenSerialNumber == "O" || this.snPwadmin.allowManualSnAssign == "T" ) && !this.rejectedItemMasterControl && this.getSerialQtyToAssign() > 0);
-        this.assignGridCanEdit = this.canEditThisPage && !this.rejectedItemMasterControl;
+        this.assignGridCanEdit = false;
         this.reassignGridCanEdit = this.canEditThisPage && !this.rejectedItemMasterControl;
         this.viewOnly = !this.canEditThispage && this.rejectedItemMasterControl;
     }
@@ -2034,7 +2035,7 @@ class SerialAssignController extends ComponentController {
     }
 
     useDefaultOpCode ( confirmUse ) {
-        if ( !confirmUse ) {
+        if ( !confirmUse || !this.defaultOperationCode || this.defaultOperationCode === "") {
             this.tccData.operationCode = this.snSetup.defaultOpcodeConfig;
         } else {
             this.tccData.operationCode = this.defaultOperationCode;

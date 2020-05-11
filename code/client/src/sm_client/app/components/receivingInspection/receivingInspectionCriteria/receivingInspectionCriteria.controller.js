@@ -1,4 +1,4 @@
-// LINT_TAG 7ADB3319973C1950DA9AC01DAE28C8AD26EC78CBD701874F5C1B452E41153F14
+// LINT_TAG 47B5B092E71B2FD2AFF5B8A5A97CF57DBF29E0F081C2C66A5E5A25AFC941D9AE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -504,6 +504,13 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "dataSource":            'vm.results',
             "editing.allowUpdating": 'vm.gridcanedit'
         };
+        gridConfig.sorting = {
+            "mode": 'none'
+        };
+        gridConfig.headerFilter = {
+            "visible":     false,
+            "allowSearch": false
+        };
         gridConfig.height = 300;
 
         // Drop Down
@@ -800,8 +807,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         overrideNoEdit = true;
                     }
                 }
-                if ((e.data.measurementType === 'V' || (e.data.measurementType === 'A' && (this.countRIResultRows(e.data.riResultPk) != 1 || e.data.sampleSize <= 1)))
-                            && !overrideNoEdit) {
+                if (e.data.measurementType === 'V' && !overrideNoEdit) {
                     e.cancel = true;
                 }
             }
@@ -1203,7 +1209,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "risn":                 this.inspectionData.riRecord.risn,
             "businessUnit":         this.inspectionData.riRecord.businessUnit,
             "riCriteriaRecords":    [],
-            "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : []
+            "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
+            "inspOrigin":           this.inspectionData.riRecord.inspOrigin
         };
         let saveChecks = {
             "isNewCriteriaRow":             false,

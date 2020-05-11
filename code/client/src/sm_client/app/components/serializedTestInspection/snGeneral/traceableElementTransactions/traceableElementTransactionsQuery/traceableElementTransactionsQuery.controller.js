@@ -320,7 +320,7 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
     }
 
     openFactoryFindFormModal() {
-        openFactoryFindForm(this, "SN", false);
+        openFactoryFindForm(this);
     }
 
     factoryFindFormGridClickOK(selectedRows) {

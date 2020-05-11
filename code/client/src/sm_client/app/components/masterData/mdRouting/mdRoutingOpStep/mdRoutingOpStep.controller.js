@@ -1,4 +1,4 @@
-// LINT_TAG 35B35422924B73C55D767D3931C0B96D84D1E530635D2CAB190FAC9C7FCD3175
+// LINT_TAG 563577045D8EDD49178300A62719CCB3193CAFECE8A3BC7B47941C8A21E1DC04
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -170,7 +170,7 @@ class mdRoutingOpStepController extends mdRoutingController {
             }
         }
 
-        if (data.opControlInspection != "T" && data.launchExternalType != "N") {
+        if (data.opControlInspection != "T" && data.launchExternalType != "N" && data.launchExternalType != "P") {
             response = false;
             this.warningMessage = this.vari[0].OPERATION_CODE_NOT_INSPECTION;
             angular.element('#generalRoutingOpWarningModal').modal('show');
@@ -414,6 +414,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                             { "key": 'N', "value": 'N' },
                             { "key": 'I', "value": 'I' },
                             { "key": 'S', "value": 'S' },
+                            { "key": 'P', "value": 'P' },
                         ],
                         "valueExpr":   'key',
                         "displayExpr": 'value'

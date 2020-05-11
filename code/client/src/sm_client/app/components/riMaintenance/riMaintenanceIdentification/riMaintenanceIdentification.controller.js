@@ -1,4 +1,4 @@
-// LINT_TAG 93D274F691CF1301B09C24AA3D4B39E24368FCC647065290FCE23F67F686DC0
+// LINT_TAG 6D41C1453CB882D50EC2879703A8CDACAEB206343FF6807079CC60C1B9768C10
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -100,6 +100,10 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 $(`#${$stateParams.focusId}`).focus();
             }, 500);
         }
+
+        this.findFormLoaded = {
+            "infoDrillDown": true
+        };
     }
 
     initializeRiIdentificationFields() {
@@ -1284,7 +1288,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
+                "maxlength":               3,
                 "bindValue":               "countryOfMelt",
                 "ngChangeEventName":       "valueChanged",
                 "isLockIconVisible":       false,
@@ -1960,6 +1964,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                     this.domain.modifiedRiIdentRec.riRecord.siteCode = "";
                 }
                 this.domain.modifiedRiIdentRec.vname = data.data.supplierName;
+                this.domain.modifiedRiIdentRec.riRecord.siteCodeList.sort();
             });
         }
     }

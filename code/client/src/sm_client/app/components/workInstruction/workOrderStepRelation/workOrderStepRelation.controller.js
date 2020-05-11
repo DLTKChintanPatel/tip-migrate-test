@@ -1,4 +1,4 @@
-// LINT_TAG 8EC5AFAEA28D27D59CF480F2E82937C3072AE9BAFEC4999EE9EC327E620BEAA2
+// LINT_TAG EFAC25DE42000D4371E1D0E69566AC04ADF7B496254BCC2C791472254BD9D430
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -8,6 +8,8 @@ import { getGridInstance, gridDoubleClick, getToolBarConfig, initGridStateStorin
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
 import { openDepartmentFindForm } from '../../common/departmentFindForm/departmentFindForm.controller';
+import { openRouteCodeFindForm } from '../../common/routeCodeFindForm/routeCodeFindForm.controller';
+import lodash from 'lodash';
 import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 
 class WOOpStepRelController extends WorkInstructionController {
@@ -86,6 +88,7 @@ class WOOpStepRelController extends WorkInstructionController {
             this.firstPaneVisible = true;
             this.secondPaneVisible = true;
         }
+        this.selectRouteStepsGridContainer = this.enums.SELECT_ROUTE_STEPS_FOR_WO_COPY_GRID_CONTAINER;
     }
 
     getListGridColumns(lang) {
@@ -124,13 +127,29 @@ class WOOpStepRelController extends WorkInstructionController {
                 "caption":      lang.OPERATION_STATUS,
                 "cellTemplate": function (container, options) {
                     if (options.data.operationStatus == "W") {
-                        container.addClass('tip-light-blue-background');
+                        if (options.data.launchExternalType == "P") {
+                            container.addClass('tip-light-gray-background');
+                        } else {
+                            container.addClass('tip-light-blue-background');
+                        }
                     } else if (options.data.operationStatus == "C") {
                         container.addClass('tip-green-background');
                     } else if (options.data.operationStatus == "S") {
                         container.addClass('tip-yellow-background');
                     }
-                    container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
+                    if (options.data.operationStatus  && options.data.operationStatus == "W") {
+                        if (options.data.launchExternalType == "P") {
+                            container[0].innerText = lang.PARENT_OPERATION;
+                        } else {
+                            container[0].innerText = lang.WAITING;
+                        }
+                    } else if (options.data.operationStatus  && options.data.operationStatus == "S") {
+                        container[0].innerText = lang.STARTED;
+                    } else if (options.data.operationStatus  && options.data.operationStatus == "C") {
+                        container[0].innerText = lang.COMPLETED;
+                    } else if (options.data.operationStatus  && options.data.operationStatus == "A") {
+                        container[0].innerText = lang.ALTERNATE;
+                    }
                 },
             },
             {
@@ -422,8 +441,10 @@ class WOOpStepRelController extends WorkInstructionController {
             if (data.operationCode) {
                 var duplicate = 0;
                 for (var i = 0; i < this.opStepListGridData.length; i++) {
-                    if ((this.opStepListGridData[i].stepOrder == data.stepOrder) &&
-                    (this.opStepListGridData[i].stepOrderSub == data.stepOrderSub)) {
+                    if (
+                        (this.opStepListGridData[i].stepOrder == data.stepOrder) &&
+                        (this.opStepListGridData[i].stepOrderSub == data.stepOrderSub) &&
+                        (this.opStepListGridData[i].changeEventNum == data.stepOrderSub.changeEventNum)) {
                         duplicate++;
                     }
                 }
@@ -443,12 +464,10 @@ class WOOpStepRelController extends WorkInstructionController {
             angular.element('#generalRoutingOpWarningModal').modal('show');
         }
 
-        if (data.opControlInspection == "T" && data.launchExternalType != "I") {
-            if (data.opControlInspection == "T" && data.launchExternalType != "S") {
-                response = false;
-                this.warningMessage = this.vari[0].OPERATION_CODE_INSPECTION;
-                angular.element('#generalRoutingOpWarningModal').modal('show');
-            }
+        if (data.opControlInspection == "T" && data.launchExternalType != "I" && data.launchExternalType != "S") {
+            response = false;
+            this.warningMessage = this.vari[0].OPERATION_CODE_INSPECTION;
+            angular.element('#generalRoutingOpWarningModal').modal('show');
         }
 
         if (data.opControlInspection != "T" && data.launchExternalType != "N") {
@@ -1218,6 +1237,281 @@ class WOOpStepRelController extends WorkInstructionController {
         }
         hideSecondPane("workOrderStepSplitter");
         this.secondPaneVisible = false;
+    }
+
+    getRouteCodeDataWithSteps(routeData) {
+        let params = {
+            "businessUnit":      this.userData.businessUnit,
+            "routeCode":         routeData.routeCode,
+            "alternate":         routeData.alternate,
+            "routingSequenceId": routeData.routingSequenceId,
+            "routeRev":          routeData.routeRev,
+            "routeNumber":       routeData.routeNumber,
+            "planNumber":        routeData.planNumber,
+            "planRevision":      routeData.planRevision,
+            "mrpRouteRev":       routeData.mrpRouteRev,
+            "rStatus":           "A"
+        };
+        return this.dataService.getRoutingData(params)
+            .then(data => {
+                $log.info('routingList: ', data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    return data.data;
+                }
+            });
+    }
+
+    initCopySteps() {
+        this.messageDialogBoxService.show("SELECT_COPY_OP_STEP_REL_TO_WO", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                angular.element("#routeCodeQuery").modal('show');
+                openRouteCodeFindForm(this, false, false);
+            }
+        });
+    }
+
+    routeCodeFindFormGridClickOK(routeCode) {
+        if (this.objectIsEmpty(routeCode)) {
+            return;
+        }
+        this.getRouteCodeDataWithSteps(routeCode).then(data => {
+            if (data) {
+                this.initSelectRouteStepModal(data);
+            }
+        });
+    }
+
+    initSelectRouteStepModal(routingData) {
+        this.selectRouteStepsGridData = routingData.operationSteps ? routingData.operationSteps : [];
+        this.selectRouteStepsGridData = this.selectRouteStepsGridData.filter(row => row.fromHost != 'T');
+        this.defaultSelectAll = true;
+        this.selectRouteStepsGridConfig = this.getSelectRoutingStepsGridConfig();
+        angular.element("#selectRouteStepsGridForWo").modal('show');
+    }
+
+    getSelectRoutingStepsGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getHistoryOpStepsColumns(this.vari[0]);
+        gridConfig.selection = {
+            "mode": "multiple"
+        };
+        let superContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superContentReady(e);
+            if (this.defaultSelectAll) {
+                this.defaultSelectAll = false;
+                e.component.selectAll();
+            }
+        };
+        return gridConfig;
+    }
+
+    continueCopyRoute() {
+        let dataGrid = getGridInstance(this.selectRouteStepsGridContainer);
+        let routeSteps = dataGrid.getSelectedRowsData();
+        if (routeSteps.length) {
+            let hasDup = false;
+            let res = null;
+            for (let i = 0; i < routeSteps.length; i++) {
+                let step = routeSteps[i];
+                res = this.opStepListGridData.find( item => {
+                    return item.stepOrder == step.stepOrder && item.stepOrderSub == step.stepOrderSub;
+                });
+                if ( res ) {
+                    hasDup = true;
+                    break;
+                }
+            }
+            if ( hasDup ) {
+                this.messageDialogBoxService.show("STEP_EXIST_WORK_ORDER_COPY_OVER", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.doCopy(routeSteps);
+                    }
+                });
+            } else {
+                this.doCopy(routeSteps);
+            }
+        }
+    }
+
+    doCopy(routeSteps) {
+        let self = this;
+        let params = {
+            "businessUnit":     this.userData.businessUnit,
+            "workOrder":        this.convertDatesForServer(this.domain.workInstructions.selectedWo),
+            "routeStepsToCopy": routeSteps,
+        };
+        this.dataService.copyRouteStepsToWorkOrder(params).then(result => result.data).then(data => {
+            if (data.message) {
+                self.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.current.gridResults[this.domain.current.recordIndex] = data.workOrder;
+                let manufacturingPlanRequired = angular.copy(this.domain.workInstructions.selectedWo.manufacturingPlanRequired);
+                if (data.workOrder) {
+                    let currentWorkOrder = this.domain.workInstructions.workOrderList.find(queryWorkOrder => queryWorkOrder.workOrder == data.workOrder.workOrder);
+                    lodash.merge(currentWorkOrder, data.workOrder);
+                }
+                this.domain.workInstructions.selectedWo = data.workOrder;
+                lodash.merge(this.domain.workInstructions.selectedWo, data.workOrder);
+                this.domain.workInstructions.selectedWo.manufacturingPlanRequired = manufacturingPlanRequired;
+                this.convertDates(this.domain.workInstructions.selectedWo);
+
+                this.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+                this.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+                this.opStepListGridData = data.woOperationStepsList;
+
+                for (var j = 0; j < this.opStepListGridData.length; j++) {
+                    if (this.selectedStep.stepOrder == this.opStepListGridData[j].stepOrder) {
+                        this.selectedStepIndex = j;
+                    }
+                }
+
+                this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
+                this.domain.workInstructions.selectedOperationStep = this.selectedStep;
+                this.newRec = this.selectedStepIndex;
+                this.updatedOpSteps = [];
+
+                if (data.workOrder && data.workOrder.planApprovalStatus) {
+                    this.setWorkOrderApprovalStatus(data.workOrder.planApprovalStatus);
+                }
+            }
+        });
+    }
+
+    getHistoryOpStepsColumns(lang) { // did not move to service as the relation service is not working properly
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'stepOrder',
+            "caption":   lang.STEP_ORDER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'stepOrderDesc',
+            "caption":   lang.STEP_ORDER_DESCRIPTION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'stepOrderSub',
+            "caption":   lang.SUB_STEP_ORDER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'operationCode',
+            "caption":   lang.OPERATION_CODE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'launchExternalType',
+            "caption":   lang.OPERATION_METHOD
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'opControlInspection',
+            "caption":   lang.INSPECTION,
+            "dataType":  'boolean',
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'opControlManufacturing',
+            "caption":   lang.MANUFACTURING,
+            "dataType":  'boolean',
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'opControlOsp',
+            "caption":   lang.OSP,
+            "dataType":  'boolean',
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'deptCode',
+            "caption":   lang.DEPARTMENT_CODE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'workCenter',
+            "caption":   lang.WORK_CENTER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'reworkStep',
+            "caption":   lang.REWORK_STEP,
+            "dataType":  'boolean',
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'reworkType',
+            "caption":   lang.REWORK_TYPE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'operationHours',
+            "caption":   lang.OPERATION_HOURS
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'altOperation',
+            "caption":   lang.ALTERNATE_OPERATION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'priorityOverrideType',
+            "caption":   lang.PRIORITY_OVERRIDE_TYPE
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'opcodeRevision',
+            "caption":      lang.OPERATION_CODE_REVISION,
+            "allowEditing": false,
+            "cssClass":     'readonly'
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'fromHost',
+            "caption":      lang.FROM_HOST,
+            "dataType":     'boolean',
+            "allowEditing": false,
+            "cssClass":     'readonly'
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'hostMrpType',
+            "caption":      lang.HOST_MRP_TYPE,
+            "allowEditing": false,
+            "cssClass":     'readonly'
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'hostOrganization',
+            "caption":      lang.HOST_ORG,
+            "allowEditing": false,
+            "cssClass":     'readonly'
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'hostLastImportDate',
+            "caption":      lang.HOST_IMPORT_DATE,
+            "allowEditing": false,
+            "cssClass":     'readonly'
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'routeNumber',
+            "caption":      lang.ROUTING_NUMBER,
+            "allowEditing": false,
+            "cssClass":     'readonly'
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'routingSequenceId',
+            "caption":   lang.ROUTE_SEQ_ID
+        },
+        ];
+        return columns;
     }
 }
 

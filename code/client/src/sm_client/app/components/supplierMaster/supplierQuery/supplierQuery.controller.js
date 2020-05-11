@@ -1,4 +1,4 @@
-// LINT_TAG E3394F2F3062C49F3299694830032B124812CC5FDE2B310119C15CF4BF1D75BF
+// LINT_TAG 11569AD48E4E4B8C4395036C52D3A4B5D1CBCD0EBBA1DC25298E045B1511D24
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -52,9 +52,11 @@ class SupplierQueryController extends SupplierMasterController {
 
         this.gridCanEdit = true;
         this.activate();
-
         this.addCol = {};
-        this.addCol.showLine = { "val": false, "display": "SHOW_LINE_DET" };
+        this.addCol.active = {
+            "display": 'ACTIVE',
+            "val":     true
+        };
         // query builder component initialization
         this.queryArg = {
             "queryType":    'SM',
@@ -165,7 +167,7 @@ class SupplierQueryController extends SupplierMasterController {
                     this.smRecord = self.smRowData;
                     self.domain.setCurrentSupplier(self.smRowData);
                     self.domain.setSupplierSelected(true);
-                    self.domain.setCurrentSiteCode(self.smRowData.siteCode);
+                    self.domain.setCurrentSiteCode(self.smRowData.siteCode ? self.smRowData.siteCode : (self.userData.businessUnitObj.activateSupplierBySiteCode !== 'T' ? self.userData.businessUnitObj.defaultSiteCode : ""));
                     $log.info("domain.supplierSelected: " + self.domain.supplierSelected);
                     self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
                     self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);

@@ -8,7 +8,7 @@ import assetFamilyComponent from './assetFamily.component';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import assetFamilyQuery from './assetFamilyQuery/assetFamilyQuery';
 import assetFamilyList from './assetFamilyList/assetFamilyList';
 import assetFamilyFormView from './assetFamilyFormView/assetFamilyFormView';

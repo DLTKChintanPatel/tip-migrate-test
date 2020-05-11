@@ -39,18 +39,18 @@
             <div class="grooveBorder" style="margin-top: 10px; padding: 5px;">
                 <div class="row">
                     <div class="col-md-4 has-feedback">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label><span class="required">*</span>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label><span class="required">*</span>
                         <input id="partNumber" type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partNumber" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord" capitalize="true" maxlength="50" ng-blur="vm.loadPartNumberDetails()">
                         <span style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-click="vm.insertPartNumber()" ng-hide="vm.domain.isScreenReadOnly || !vm.domain.newRecord">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-md-4">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partDesc" readonly>
                     </div>
                     <div class="col-md-4">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label><span class="required">*</span>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label><span class="required">*</span>
                         <input id="partRevisionMfg" type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partRevision" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus != 'NEW'" ng-change="vm.recordChanged()" capitalize="true" maxlength="10">
                     </div>
                 </div>
@@ -65,35 +65,35 @@
                     </div>
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNING_APPROVAL_TYPE}}">{{vm.vari[0].PLANNING_APPROVAL_TYPE}}</label><span class="required">*</span>
-                        <select ng-model="vm.domain.currentSelectedRecord.planningApprovalType" class="form-control input-sm" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus != 'NEW'" ng-options="planningApprovalType for planningApprovalType in vm.domain.planningApprovalTypeList" ng-change="vm.recordChanged()"></select>
+                        <select ng-model="vm.domain.currentSelectedRecord.planningApprovalType" class="form-control input-sm" ng-disabled="vm.domain.isScreenReadOnly || (vm.domain.sfeSetup.alwEditApprType == 'F') || vm.domain.currentSelectedRecord.planApprovalStatus != 'NEW'" ng-options="planningApprovalType for planningApprovalType in vm.domain.planningApprovalTypeList" ng-change="vm.recordChanged()"></select>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
-                        <label for="">{{vm.vari[0].PLANNER}}</label>
+                        <label for="" ng-mouseenter="vm.openHelpInfo('Planner', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PLANNER}}</label>
                         <input class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partPlanner" readonly>
                         <span ng-click="" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_GROUP}}">{{vm.vari[0].PART_GROUP}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_GROUP}}" ng-mouseenter="vm.openHelpInfo('Part_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_GROUP}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partGroup" readonly>
                     </div>
                     <div class="col-md-4">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRODUCT_GROUP}}">{{vm.vari[0].PRODUCT_GROUP}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRODUCT_GROUP}}" ng-mouseenter="vm.openHelpInfo('Product_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRODUCT_GROUP}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.prodGroup" readonly>
                     </div>
                     <div class="col-md-4">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].END_USE_PART}}/{{vm.vari[0].MODEL_NUMBER}}">{{vm.vari[0].END_USE_PART}} / {{vm.vari[0].MODEL_NUMBER}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].END_USE_PART}}/{{vm.vari[0].MODEL_NUMBER}}" ng-mouseenter="vm.openHelpInfo('End_Use_Part_Model_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].END_USE_PART}} / {{vm.vari[0].MODEL_NUMBER}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.modelNumber" readonly>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}" ng-mouseenter="vm.openHelpInfo('Commodity_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMODITY_CODE}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.commRefNum" readonly>
                     </div>
                     <div class="col-md-4">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MSDS_NUMBER}}">{{vm.vari[0].MSDS_NUMBER}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MSDS_NUMBER}}" ng-mouseenter="vm.openHelpInfo('MSDS_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MSDS_NUMBER}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.msdsNumber" readonly>
                     </div>
                 </div>
@@ -169,11 +169,11 @@
     <!-- Input Fields -->
     <div class="row">
         <div class="col-md-4 col-lg-4">
-            <label for="">{{vm.vari[0].DATE_REVISED}}</label>
+            <label for="" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
             <input class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.dateModified" readonly>
         </div>
         <div class="col-md-4 col-lg-4 has-feedback">
-            <label for="">{{vm.vari[0].REVISED_BY}}</label>
+            <label for="" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
             <input class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.whoModified" readonly>
             <span ng-click="vm.showInfoDrilldownFrom(vm.domain.currentSelectedRecord.whoModified, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
         </div>

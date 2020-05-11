@@ -1,4 +1,4 @@
-// LINT_TAG 8E00D31F08072565D7F09B280FCB44BD2CEDCF5BCA045CF413B44C936FB1AEBF
+// LINT_TAG FA4B149511297C7B2CD28D4836850562D83F805BAA9245979E0555A8F82227BE
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -72,8 +72,8 @@ class QueryBuildController extends PurchasingDetailController {
         for (let field in this.purchaseData) {
             this.purchaseData[field] = undefined;
         }
-        this.purchaseData.activeStatus = true;
         this.queryBuildService.resetPurchaseDataFilters();
+        this.purchaseData = this.queryBuildService.purchaseData;
     }
 
     getParamBase() {
@@ -93,6 +93,7 @@ class QueryBuildController extends PurchasingDetailController {
             };
             this.dataService.getSupplierName(params).then(data => {
                 this.siteCodeArray = data.data.siteCodeList ? data.data.siteCodeList : [];
+                this.siteCodeArray.sort();
             });
         }
     }

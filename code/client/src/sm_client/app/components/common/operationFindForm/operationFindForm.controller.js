@@ -1,10 +1,11 @@
-// LINT_TAG 9F2ED2517B10BAA83B48E0501B51683C4905CCBB7AE79211D257B2E2806B0FDB
+// LINT_TAG C0A7D74E152498C4ACE58134CC0DCA1F27CA5E06F8A40B648500A993E02D44F7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
 import { openMfgPlanFindForm } from '../../common/mfgPlanFindForm/mfgPlanFindForm.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { initializeFindFormSaveQuery, clearSavedQuery } from '../findFormSaveQuery/findFormSaveQuery.controller';
 
 var parentScope = {};
 var lookupParams = {};
@@ -27,6 +28,7 @@ class OperationFindFormController extends ComponentController {
     }
 
     setup () {
+        initializeFindFormSaveQuery(this, "findForm");
         this.userData = this.dataService.getUser().getUserData();
         if (!this.vari) {
             this.vari = this.dataService.returnLanguage();
@@ -55,6 +57,11 @@ class OperationFindFormController extends ComponentController {
             };
             this.methodTypes.push( item );
             item = {
+                "id":   "P",
+                "name": this.vari[0].PARENT_OPERATION
+            };
+            this.methodTypes.push( item );
+            item = {
                 "id":   null,
                 "name": ""
             };
@@ -68,10 +75,10 @@ class OperationFindFormController extends ComponentController {
 
         if (lookupParams.appliesTo && lookupParams.appliesTo.length > 0) {
             this.fixedAppliesTo = true;
-            this.findForm.appliesToIp = lookupParams.appliesTo.indexOf("APPLIES_TO_IP") != -1;
-            this.findForm.appliesToRouting = lookupParams.appliesTo.indexOf("APPLIES_TO_ROUTING") != -1;
-            this.findForm.appliesToNc = lookupParams.appliesTo.indexOf("APPLIES_TO_NC") != -1;
-            this.findForm.appliesToSpc = lookupParams.appliesTo.indexOf("APPLIES_TO_SPC") != -1;
+            this.findForm.appliesToIp = lookupParams.appliesTo.indexOf("APPLIES_TO_IP") != -1 ? true : undefined;
+            this.findForm.appliesToRouting = lookupParams.appliesTo.indexOf("APPLIES_TO_ROUTING") != -1 ? true : undefined;
+            this.findForm.appliesToNc = lookupParams.appliesTo.indexOf("APPLIES_TO_NC") != -1 ? true : undefined;
+            this.findForm.appliesToSpc = lookupParams.appliesTo.indexOf("APPLIES_TO_SPC") != -1 ? true : undefined;
         } else {
             this.fixedAppliesTo = undefined;
             this.findForm.appliesToIp = undefined;
@@ -337,8 +344,16 @@ class OperationFindFormController extends ComponentController {
 
     clearFields () {
         $log.info( "clearFields" );
-        this.findForm = {};
+        if (lookupParams && lookupParams.appliesTo
+            && lookupParams.appliesTo.indexOf("APPLIES_TO_NC") != -1) {
+            this.findForm = {};
+            this.findForm.appliesToNc = true;
+        } else {
+            this.findForm = {};
+        }
+
         this.operationRowData = {};
+        clearSavedQuery();
     }
 
     openMfgPlanFindForm () {

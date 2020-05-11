@@ -1,4 +1,4 @@
-// LINT_TAG 320E9ACA7654E5100B1040F078680548E301B9B4198A4C329FAFBF8E8F9CF483
+// LINT_TAG 78A4CFC76296304429ECAF2C5D192D898E40FF42F1A3C4876A4F366B082DCCA9
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -554,11 +554,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 this.defectLocationList = data.defectLocationList;
                 this.methodList = data.methodList;
                 this.levelList = data.inspectionLevelList;
-                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
-                this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
-                this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation" );
-                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", false );
-                // this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel" );
+                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
+                this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel", "skillDesc" );
+                this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation", "defectLocDesc" );
+                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", "planName", false );
+                // this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel",  "inspLevelName");
                 if (this.critRecord && this.critRecord.planCode) {
                     this.dependentListPopulateDefault();
                 }
@@ -569,7 +569,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     }
 
     classCodeChanged () {
-        this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
+        // this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
         if ( this.critRecord.planCode == "1916" ) {
             this.dependentListPopulateDefault();
         }
@@ -577,7 +577,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     }
 
     skillLevelChanged () {
-        this.populateDescriptionField( "skillLevelDesc", "skillDesc", "skillLevel", this.skillLevelList );
+        // this.populateDescriptionField( "skillLevelDesc", "skillDesc", "skillLevel", this.skillLevelList );
         this.dataChanged();
     }
 
@@ -590,7 +590,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 return;
             }
         }
-        this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
+        // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
         this.getAqlSampleListByPlanCode();
         this.enableDisableBasedOnPlanCode();
         this.dependentListPopulateDefault();
@@ -609,12 +609,12 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         let sampMethod = this.ipcommoncriteriadomain.ipSetup.sampMthdDflt ? this.ipcommoncriteriadomain.ipSetup.sampMthdDflt : "";
         $log.info( "resetMethod: ", sampMethod );
         this.critRecord.planCode = sampMethod;
-        this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
+        // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
     }
 
     inspectLevelChanged () {
         $log.info( "inspectLevelChanged" );
-        this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
+        // this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
         this.dataChanged();
     }
 
@@ -628,9 +628,9 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         switch ( pcode ) {
             case "1916":
                 let tempArray = this.classCodeList.filter( item => item.classification );
-                this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification" );
+                this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification", "description" );
                 tarr = this.levelList.filter( item => item.planCode == "1916" );
-                this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel" );
+                this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
 
                 if (!tarr.map(item => item.inspectionLevel).includes(this.critRecord.inspectionLevel)) {
                 switch ( level ) {
@@ -642,7 +642,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                         break;
                     case 'Critical':
                         tarr = this.levelList.filter( item => item.inspectionLevel == "1916-VII" );
-                        this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel" );
+                        this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
                         this.critRecord.inspectionLevel = "1916-VII";
                         break;
                     default:
@@ -650,17 +650,17 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 }
                 } else if (level == 'Critical') {
                     tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
-                    this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel");
+                    this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName");
                     this.critRecord.inspectionLevel = "1916-VII";
                 }
 
-                this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
+                // this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
                 break;
             case "Z14":
             default:
-                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
+                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
                 tarr = this.levelList.filter( item => item.planCode == pcode || (!this.isPlanCodeSpecial() && !item.planCode) );
-                this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel" );
+                this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
                 break;
         }
     }
@@ -784,6 +784,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                             this.aqlArrayList.push(item.aql);
                         }
                     }
+                    this.aqlArrayList.sort();
                     deferred.resolve();
                 }
             } );
@@ -791,14 +792,29 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         return deferred.promise;
     }
 
-    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName, includeBlank = true ) {
+    generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName, fieldDesc, includeBlank = true ) {
         if ( objectArrayToBeConverted ) {
-            resultElementArrayList.length = 0;
-            if (includeBlank) {
-                resultElementArrayList.push( "" );
-            }
-            for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
-                resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
+            if (fieldDesc) {
+                resultElementArrayList.length = 0;
+                if (includeBlank) {
+                    resultElementArrayList.push({ "value": '', "label": '' });
+                }
+                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                    resultElementArrayList.push( {
+                        "value": objectArrayToBeConverted[i][fieldName],
+                        "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
+                    } );
+                }
+                resultElementArrayList.sort((a, b) => (a.label > b.label) ? 1 : -1);
+            } else {
+                resultElementArrayList.length = 0;
+                if (includeBlank) {
+                    resultElementArrayList.push( "" );
+                }
+                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                    resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
+                }
+                resultElementArrayList.sort();
             }
         }
     }
@@ -947,15 +963,15 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.handleTolearenceTypeSelection();
         this.updateHeaderInfo( this.critRecord );
         if ( this.critRecord.planCode ) {
-            this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
+            // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
             this.getAqlSampleListByPlanCode();
             this.enableDisableBasedOnPlanCode();
             this.dependentListPopulateDefault();
             this.inspectLevelChanged();
         }
-        if ( this.critRecord.classification ) {
-            this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
-        }
+        // if ( this.critRecord.classification ) {
+        //     this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
+        // }
         this.updateButtons();
         this.dataChanged();
         this.isToleranceTypeCustom = false;
@@ -1707,6 +1723,25 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.htmlEditor.option('height', '1000px');
         } else {
             this.htmlEditor.option('height', '250px');
+        }
+    }
+
+    testConnection() {
+        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
+            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
+            let params = {
+                "deviceId":      this.critRecord.machineDataDeviceId ? this.critRecord.machineDataDeviceId : "",
+                "testName":      this.critRecord.machineDataTestName ? this.critRecord.machineDataTestName : "",
+                "orderNumber":   "",
+                "operationCode": ""
+            };
+            this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.value) {
+                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
         }
     }
 }

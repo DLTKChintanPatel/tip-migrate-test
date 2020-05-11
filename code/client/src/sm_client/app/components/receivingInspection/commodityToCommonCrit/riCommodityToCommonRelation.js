@@ -8,7 +8,7 @@ import riCommodityToCommonRelationComponent from './riCommodityToCommonRelation.
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import riCommodityToCommonRelationDomain from './riCommodityToCommonRelation.domain';
 import riCommodityToCommonRelationService from './riCommodityToCommonRelation.svc';
 import riCommodityQuery from './riCommodityQuery/riCommodityQuery';

@@ -1,4 +1,4 @@
-// LINT_TAG A80BA6D8AFE290FEA5D83A9D87DF56CB19AA3E83CC327BBBFB60B4B070A55265
+// LINT_TAG 3E8473AB6FFDE5F63192703EA6C53BCE6F860BDC8C1B14CACA06F25C9E41B6AA
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -303,7 +303,28 @@ class ncDiscrepancyController extends NonconformanceController {
                 }
             }
         };
-
+        this.sortableOptionsPopupView = {
+            "connectWith": '#NCDiscrepancyParentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "stop": () => {
+                self.updateNcType(self);
+            },
+            "update": () => {
+                if ( this.receiving ) {
+                    this.popupView.map( function ( i ) {
+                        if ( i.validationType == 'D' ) {
+                            i.validationType = 'O';
+                            self.updateNcType( self );
+                        }
+                        return i.id;
+                    } );
+                }
+            }
+        };
         if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig ) {
             this.sortableOptionsNCDrawer = {
                 "disabled": true
@@ -315,6 +336,9 @@ class ncDiscrepancyController extends NonconformanceController {
                 "disabled": true
             };
             this.sortableOptionsStandardView = {
+                "disabled": true
+            };
+            this.sortableOptionsPopupView = {
                 "disabled": true
             };
         }
@@ -404,11 +428,12 @@ class ncDiscrepancyController extends NonconformanceController {
         this.setupAttachBars( this.caAttachmentSettings );
     }
 
-    assignViewDataSources ( generalView, subAssyView,  standardView, NCDrawerView ) {
+    assignViewDataSources ( generalView, subAssyView,  standardView, NCDrawerView, popupView ) {
         this.assignUILayoutDataSources( generalView );
         this.assignUILayoutDataSources( subAssyView );
         this.assignUILayoutDataSources( standardView );
         this.assignUILayoutDataSources( NCDrawerView );
+        this.assignUILayoutDataSources( popupView );
     }
 
     dataModified () {
@@ -446,6 +471,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.NCDrawerView = [
 
         ];
+        this.popupView = [];
         this.generalView = [
             {
                 "id":             "ncLetter",
@@ -781,6 +807,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         } else {
                             this.ncData.ncDefectCodes = data.defectCodeList;
                             this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
+                            this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
                             this.dataModified();
                         }
                     } );
@@ -806,6 +833,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         } else {
                             this.ncData.ncDefectCodes = data.defectCodeList;
                             this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
+                            this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
                         }
                     } );
             }
@@ -853,20 +881,24 @@ class ncDiscrepancyController extends NonconformanceController {
     populateCodes () {
         if ( !super.objectIsEmpty( this.ncLineItem ) ) {
             this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
+            this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
 
             this.ncLineItem.ncProcessCodes = [];
             if ( this.ncData.processCodes ) {
                 this.ncLineItem.ncProcessCodes = this.ncData.processCodes;
+                this.ncLineItem.ncProcessCodes.sort((a, b) => (a.processCode > b.processCode) ? 1 : -1);
             }
 
             this.ncLineItem.ncCauseCodes = [];
             if ( this.ncData.ncCauseCodes ) {
                 this.ncLineItem.ncCauseCodes = this.ncData.ncCauseCodes.filter(row => row.ncTrace === "T");
+                this.ncLineItem.ncCauseCodes.sort((a, b) => (a.causeCode > b.causeCode) ? 1 : -1);
             }
 
             this.ncLineItem.ncPreDispCodes = [];
             if ( this.ncData.ncPreDispCodes ) {
                 this.ncLineItem.ncPreDispCodes = this.ncData.ncPreDispCodes;
+                this.ncLineItem.ncPreDispCodes.sort((a, b) => (a.disCode > b.disCode) ? 1 : -1);
             }
 
             this.ncLineItem.ncDefectLocations = [];
@@ -874,6 +906,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 for ( let i = 0; i < this.ncData.ncDefectLocation.length; i++ ) {
                     this.ncLineItem.ncDefectLocations.push( this.ncData.ncDefectLocation[i].defectLocation );
                 }
+                this.ncLineItem.ncDefectLocations.sort();
             }
         }
     }
@@ -943,6 +976,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     return el.id != element;
                 });
                 this.standardView = this.standardView.filter(function(el) {
+                    return el.id != element;
+                });
+                this.popupView = this.popupView.filter(function(el) {
                     return el.id != element;
                 });
                 this.NCDrawerView.push(elmentToMove);
@@ -1069,13 +1105,13 @@ class ncDiscrepancyController extends NonconformanceController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView ];
         super.activateTypeCodeSetup( combinedArrayOfAllSection );
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView ];
         super.assignTypeCodeChangeEvent( combinedArrayOfAllSection, this.updateNcType );
     }
 
@@ -1388,6 +1424,9 @@ class ncDiscrepancyController extends NonconformanceController {
                 self.isCustomElementValid(element);
             });
             this.standardView.forEach(function (element) {
+                self.isCustomElementValid(element);
+            });
+            this.popupView.forEach(function (element) {
                 self.isCustomElementValid(element);
             });
             if (!this.validData) {
@@ -1770,12 +1809,12 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
                     this.ncTypeListGridData = data.ncTypeList;
-                    for (let i = 0; i < this.ncTypeListGridData.length; i++) {
-                        if (this.ncTypeListGridData[i].typeCode == this.ncRecord.ncType) {
-                            this.ncTypeListGridData.splice(i, 1);
-                            break;
-                        }
-                    }
+                    // for (let i = 0; i < this.ncTypeListGridData.length; i++) {
+                    //     if (this.ncTypeListGridData[i].typeCode == this.ncRecord.ncType) {
+                    //         this.ncTypeListGridData.splice(i, 1);
+                    //         break;
+                    //     }
+                    // }
                     angular.element( '#NcTypeList' ).modal( 'show' );
                 }
             } );
@@ -2300,7 +2339,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
         let promise1 = this.loadMemosForLine( this.scope.currentNumber );
         promise1.then( () => {
-            this.assignViewDataSources( this.generalView, this.subAssyView, this.standardView, this.NCDrawerView );
+            this.assignViewDataSources( this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView );
         } );
     }
 
@@ -2479,7 +2518,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 });
             }
         });
-        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
         this.isQtyReadOnly = true;
     }
@@ -2517,8 +2556,8 @@ class ncDiscrepancyController extends NonconformanceController {
                     let uiLayoutObj = angular.fromJson( result.layoutObject );
                     if ( uiLayoutObj ) {
                         $log.info( "Loading custom layout from server" );
-                        let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.subAssyView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView ] );
-                        let allDefaultElements = super.createAndLoadLookUpMap( [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView ] );
+                        let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.subAssyView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView, uiLayoutObj.popupView ] );
+                        let allDefaultElements = super.createAndLoadLookUpMap( [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView ] );
                         if ( uiLayoutObj.generalView ) {
                             this.generalView = this.mergeUiLayout( uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements );
                         }
@@ -2531,6 +2570,9 @@ class ncDiscrepancyController extends NonconformanceController {
                         if ( uiLayoutObj.NCDrawerView ) {
                             this.NCDrawerView = this.mergeUiLayout( uiLayoutObj.NCDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements );
                         }
+                        if ( uiLayoutObj.popupView ) {
+                            this.popupView = this.mergeUiLayout( uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements );
+                        }
                     }
                 } else {
                     $log.info( "using default UI Layout for screen:" + params.screenName + " type:" + this.ncType.typeCode );
@@ -2538,8 +2580,8 @@ class ncDiscrepancyController extends NonconformanceController {
                         $log.warn( "Error from server on uiLoad: ", result.message );
                     }
                 }
-                this.assignViewDataSources( this.generalView, this.subAssyView, this.standardView, this.NCDrawerView );
-                let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView ];
+                this.assignViewDataSources( this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView );
+                let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.popupView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 this.resetMemoTextFlags();
                 super.setHeaderInfo( this.ncRecord, this.parentScope );
@@ -2669,8 +2711,8 @@ class ncDiscrepancyController extends NonconformanceController {
         let subAssyView = this.getViewWithoutDataSources( this.subAssyView );
         let standardView = this.getViewWithoutDataSources( this.standardView );
         let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
-
-        let uiLayout = { "generalView": generalView, "subAssyView": subAssyView, "standardView": standardView, "NCDrawerView": NCDrawerView };
+        let popupView = this.getViewWithoutDataSources( this.popupView );
+        let uiLayout = { "generalView": generalView, "subAssyView": subAssyView, "standardView": standardView, "NCDrawerView": NCDrawerView, "popupView": popupView };
         let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
 
         let params = {

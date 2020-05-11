@@ -1,4 +1,4 @@
-// LINT_TAG 55D408C9C90E7B87C31CAA20B0589120D8C359F4ED6F80B1E8461ACB98EB624
+// LINT_TAG 547BE3D4E88EDB46909C5A2EE332A76BF63C76AA294C8EA37687629DFC0C847B
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -421,6 +421,7 @@ class AuditIdentificationController extends AuditProcessController {
 
     updateLocationList() {
         this.auditIdentificationData.amRecord.locationCodeList = this.domain.locationCodes;
+        this.auditIdentificationData.amRecord.locationCodeList.sort();
     }
 
     updateFactoryCodeList() {
@@ -429,6 +430,7 @@ class AuditIdentificationController extends AuditProcessController {
 
     updateFracasIdentifierList() {
         this.auditIdentificationData.amRecord.fracasIdentifierList = this.domain.fracasIdentifierList;
+        this.auditIdentificationData.amRecord.locationCodeList.sort();
     }
 
     populateSiteCodes() {
@@ -459,6 +461,9 @@ class AuditIdentificationController extends AuditProcessController {
                 this.auditIdentificationData.amRecord.siteCodeList.push("");
             } else {
                 this.validateSupplierAndGetSiteCodes();
+            }
+            if (this.auditIdentificationData.amRecord.siteCodeList) {
+                this.auditIdentificationData.amRecord.siteCodeList.sort();
             }
         }
     }
@@ -1170,6 +1175,10 @@ class AuditIdentificationController extends AuditProcessController {
         }
     }
 
+    dataModified() {
+        this.dataUpdated();
+    }
+
     dataUpdated() {
         if (!this.domain.isAuditReadOnly) {
             this.dataChanged = true;
@@ -1547,12 +1556,14 @@ class AuditIdentificationController extends AuditProcessController {
                     if (this.auditIdentificationData.amRecord.amsn) {
                         this.auditIdentificationData = data.auditIdentificationData;
                         this.domain.amRecord = this.auditIdentificationData.amRecord;
+                        this.saveCustomElementsData();
                         this.bindDataToScreen(data.auditIdentificationData);
                         this.setHeaderInfo(data.auditIdentificationData.amRecord, this.parentScope);
                         this.setRecord(data.auditIdentificationData.amRecord, this.parentScope);
                     } else {
                         this.auditIdentificationData = data.auditIdentificationData;
                         this.domain.amRecord = this.auditIdentificationData.amRecord;
+                        this.saveCustomElementsData();
                         this.bindDataToScreen(data.auditIdentificationData);
                         this.setHeaderInfo(data.auditIdentificationData.amRecord, this.parentScope);
                         this.setRecord(data.auditIdentificationData.amRecord, this.parentScope);
@@ -1561,7 +1572,6 @@ class AuditIdentificationController extends AuditProcessController {
                         this.domain.setAuditList(auditList);
                         this.domain.currentAuditRecordIndex = (this.domain.getCurrentGridResults().length);
                     }
-                    this.saveCustomElementsData();
                     this.unlockAudit();
                     this.clearRecordChanged();
                 }

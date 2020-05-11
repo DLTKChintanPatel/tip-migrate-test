@@ -3,6 +3,8 @@ echo on
 Echo "TeamCity SQM Build version : " %DATE%
 cd iframe
 call npm install
+call jspm i
+call increase-memory-limit.cmd 
 
 REM Make backups of files that need to change for production build. 
 copy /Y .\src\sm_client\app\app.js .\src\sm_client\app\app.bak.js
@@ -50,7 +52,12 @@ copy /Y .\src\sm_client\home.bak.html .\src\sm_client\home.html
 del .\src\sm_client\home.bak.html
 
 REM Tag app.js artifact with build info. 
-set clientHash=%~2
+
+IF "%~2" == ""  (call :CHash %date%%time%) else (call :CHash %~2)
+goto :EOF
+
+:CHash
+set clientHash=%~1
 copy /Y .\product\app.min.js .\product\temp.js
 echo /* Build Date: %date% %time% scm hash: %clientHash% */ > .\product\app.min.js
 type .\product\temp.js >> .\product\app.min.js
@@ -72,3 +79,4 @@ copy /Y .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.ba
 del .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.bak.appcache 
 copy /Y .\src\sm_client\app\components\ipInspect\offlineIpInspect\offlineIpInspectFallback.bak.html .\src\sm_client\app\components\ipInspect\offlineIpInspect\offlineIpInspectFallback.html
 del .\src\sm_client\app\components\ipInspect\offlineIpInspect\offlineIpInspectFallback.bak.html 
+goto :EOF

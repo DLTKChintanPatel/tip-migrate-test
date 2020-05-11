@@ -1,4 +1,4 @@
-// LINT_TAG FF272B0FC7838DD2D0EFC890FFC15FB139B9970F00D4FCD706F9C48EEC7A2938
+// LINT_TAG 792E0A6F6D4A58FA69C058FCD3A9B7D20A7A5EA12F0DAE6F133CE58E4C82E25C
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -60,6 +60,10 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             } );
         }
 
+        $scope.$on( 'FOCUS_ON_INSTRUCTION_DATA_SEGMENT', function ( event, arg ) {
+            self.setFocusFromBarcode();
+        } );
+
         $scope.$on( 'tip:logout', ( event ) => {
             $log.info( "sfe opNotes tip:logout" );
             this.removeOrAddListeners( false );
@@ -87,7 +91,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         } else {
             this.getSpecificInstructions();
         }
-        this.showSideBar();
+        //this.showSideBar();
     }
 
     getSpecificInstructions () {
@@ -143,6 +147,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.memoText = "";
         //$("#instructionsMemo").html("");
         $("#instructionsMemo").css("height", 200);
+        let maxHeight = window.innerHeight / 1.35;
         // $("#instructionsMemoContainer").dxHtmlEditor({ "height": 735 });
         this.instructionAttachSettings.attachmentGrp = 0;
         this.instructionAttachSettings.attachmentGrpList = 0;
@@ -161,8 +166,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     // $("#instructionsMemo").css("height", 735);
                     this.memoHeight = 735;
                     // $("#instructionsMemoContainer").dxHtmlEditor({ "height": 735 });
-                    $("#panelTest").css("height", 820);
-                    $("#ShopFloorSplitter").css("height", 820);
+                    $("#panelTest").css("height", maxHeight);
+                    $("#ShopFloorSplitter").css("height", maxHeight);
                 }
             } else {
                 let thisInstruction = this.instructionData.instructionData[this.currentIndex];
@@ -179,8 +184,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     this.instructionAttachSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp.concat(this.instructionData.nonViewableAttachments);
                     this.instructionAttachSettings.attachmentGrp = 0;
                     this.instructionAttachSettings.businessUnit = thisInstruction.attachmentGrpBusinessUnit;
-                    $("#panelTest").css("height", 820);
-                    $("#ShopFloorSplitter").css("height", 820);
+                    $("#panelTest").css("height", maxHeight);
+                    $("#ShopFloorSplitter").css("height", maxHeight);
                 }
             }
 
@@ -195,8 +200,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             this.customDataCaptureInstView = this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customElementsData : [];
             //this.buildCustomDataElements();
         } else {
-            $("#panelTest").css("height", 820);
-            $("#ShopFloorSplitter").css("height", 820);
+            $("#panelTest").css("height", maxHeight);
+            $("#ShopFloorSplitter").css("height", maxHeight);
             // $("#instructionsMemo").css("height", 735);
             this.memoHeight = 735;
             // $("#instructionsMemoContainer").dxHtmlEditor({ "height": 735 });
@@ -332,6 +337,14 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     element.ngfocusEventName = 'assetNumberGotFocus';
                     element.maxlength = 32;
                     element.hasValidInput = true;
+                    element.labelOrig = element.label;
+                    if (element.assetInputType == 'assetNumber') {
+                        let label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED;
+                        element.label = label.replace('%1%', element.assetNumber || '');
+                    } else if (element.assetInputType == 'assetFamily') {
+                        let label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
+                        element.label = label.replace('%1%', element.assetFamily || '');
+                    }
                 }
             });
             //this.assignUILayoutDataSources(this.customDataCaptureInstView);
@@ -372,6 +385,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     setInstructionHeader () {
         if ( this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord ) {
             this.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+            this.description = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderDesc;
             this.stepCode = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
             this.subStepCode = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
             this.mfgComplete = this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg;
@@ -951,6 +965,12 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 break;
         }
         return doLogout;
+    }
+
+    setFocusFromBarcode() {
+        if (this.customDataCaptureInstView && this.customDataCaptureInstView.length > 0) {
+            $('#' + this.customDataCaptureInstView[0].elementId + ' input').focus();
+        }
     }
 }
 

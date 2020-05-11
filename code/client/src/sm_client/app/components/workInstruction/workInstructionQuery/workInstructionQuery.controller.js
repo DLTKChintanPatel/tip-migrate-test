@@ -1,4 +1,4 @@
-// LINT_TAG FCA81AD88EFA0BEECA5D91E838D3B6F15E762F2E004C39EE044FF381E7F90145
+// LINT_TAG 29DBDA14DFFE73EB064A0D56CC75185555A37C40DEA91A67C21FFBEED9827FA3
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -49,6 +49,7 @@ class WorkInstructionQueryController extends WorkInstructionController {
         this.domain.workInstructions.disallowApprove = true;
 
         let self = this;
+        this.findFormLoaded = {};
 
         $scope.$on( 'tip:logout', () => {
             $log.info( " tip:logout" );
@@ -262,7 +263,7 @@ class WorkInstructionQueryController extends WorkInstructionController {
         return {
             "loginId":                 this.userData.loginId ? this.userData.loginId : null,
             "businessUnit":            this.userData.businessUnit ? this.userData.businessUnit : null,
-            "rStatus":                 this.domain.dataObject.mdActive ? "A" : "I",
+            // "rStatus":                 this.domain.dataObject.mdActive ? "A" : "I",
             "workOrder":               this.domain.dataObject.mdWorkOrder ? this.domain.dataObject.mdWorkOrder.toUpperCase() : null,
             "workOrderStatus":         this.domain.dataObject.mdWOStatus ? Array(this.domain.dataObject.mdWOStatus) : [],
             "workOrderType":           this.domain.dataObject.mdWOType ? this.domain.dataObject.mdWOType : null,
@@ -311,12 +312,18 @@ class WorkInstructionQueryController extends WorkInstructionController {
 
     queryWorkOrder() {
         this.isFromWo = true;
-        angular.element('#WorkOrderFind').modal('show');
-        openWorkOrderFindForm(this);
+        this.findFormLoaded.workOrder = true;
+        setTimeout(() => {
+            angular.element("#WorkOrderFind").modal("show");
+            openWorkOrderFindForm(this);
+        }, 0);
     }
 
     insertPartNumber() {
-        openPartNumberFindForm(this, true);
+        this.findFormLoaded.partNumber = true;
+        setTimeout(() => {
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
@@ -326,8 +333,11 @@ class WorkInstructionQueryController extends WorkInstructionController {
     }
 
     openContractFindForm() {
-        angular.element('#contractQuery').modal('show');
-        openContractFindForm(this);
+        this.findFormLoaded.contract = true;
+        setTimeout(() => {
+            angular.element('#contractQuery').modal('show');
+            openContractFindForm(this);
+        }, 0);
     }
 
     contractFindFormGridClickOK(selectedRow) {
@@ -339,9 +349,11 @@ class WorkInstructionQueryController extends WorkInstructionController {
         let findFormParams = {};
         // findFormParams.useProgramToProject = 'F'; // Need to discuss for this param //this.ncType.useProgramToProject;
         // findFormParams.programCode = this.domain.dataObject.programCode;
-
-        angular.element('#projectQuery').modal('show');
-        openProjectFindForm(this, findFormParams);
+        this.findFormLoaded.project = true;
+        setTimeout(() => {
+            angular.element('#projectQuery').modal('show');
+            openProjectFindForm(this, findFormParams);
+        }, 0);
     }
 
     projectFindFormGridClickOK(rowData) {
@@ -350,13 +362,19 @@ class WorkInstructionQueryController extends WorkInstructionController {
     }
 
     queryProductGroup() {
-        angular.element('#productGroupQuery').modal('show');
-        openProductGroupFindForm(this);
+        this.findFormLoaded.productGroup = true;
+        setTimeout(() => {
+            angular.element('#productGroupQuery').modal('show');
+            openProductGroupFindForm(this);
+        }, 0);
     }
 
     openProductSubGroupFindForm() {
-        angular.element('#productSubGroupQuery').modal('show');
-        openProductSubGroupFindForm(this);
+        this.findFormLoaded.productSubGroup = true;
+        setTimeout(() => {
+            angular.element('#productSubGroupQuery').modal('show');
+            openProductSubGroupFindForm(this);
+        }, 0);
     }
 
     productSubGroupFindFormGridClickOK(selectedRow) {
@@ -370,8 +388,11 @@ class WorkInstructionQueryController extends WorkInstructionController {
     }
 
     openCustomerFindForm() {
-        angular.element('#customerQuery').modal('show');
-        openCustomerFindForm(this);
+        this.findFormLoaded.customer = true;
+        setTimeout(() => {
+            angular.element('#customerQuery').modal('show');
+            openCustomerFindForm(this);
+        }, 0);
     }
 
     customerFindFormGridClickOK(selectedRow) {
@@ -380,8 +401,11 @@ class WorkInstructionQueryController extends WorkInstructionController {
     }
 
     openRouteCode() {
-        angular.element("#routeCodeQuery").modal("show");
-        openRouteCodeFindForm(this);
+        this.findFormLoaded.routeCode = true;
+        setTimeout(() => {
+            angular.element("#routeCodeQuery").modal("show");
+            openRouteCodeFindForm(this);
+        }, 0);
     }
 
     routeCodeFindFormGridClickOK(routeCodeSelectedRow) {
@@ -397,8 +421,11 @@ class WorkInstructionQueryController extends WorkInstructionController {
     }
 
     openNcNumber() {
-        angular.element('#nonconformanceQuery').modal('show');
-        openNonconformanceFindForm(this);
+        this.findFormLoaded.nonconformance = true;
+        setTimeout(() => {
+            angular.element('#nonconformanceQuery').modal('show');
+            openNonconformanceFindForm(this);
+        }, 0);
     }
 
     nonconformanceFindFormGridClickOK(rowData) {
@@ -410,8 +437,11 @@ class WorkInstructionQueryController extends WorkInstructionController {
         var params = {
             "appliesTo": [ "APPLIES_TO_ROUTING" ],
         };
-        angular.element('#OperationFind').modal('show');
-        openOperationFindForm(this, params);
+        this.findFormLoaded.operation = true;
+        setTimeout(() => {
+            angular.element('#OperationFind').modal('show');
+            openOperationFindForm(this, params);
+        }, 0);
     }
 
     selectOperationFind(rowData) {
@@ -420,8 +450,11 @@ class WorkInstructionQueryController extends WorkInstructionController {
     }
 
     openWorkCenter() {
-        angular.element('#workCenterQuery').modal('show');
-        openWorkCenterFindForm(this);
+        this.findFormLoaded.workCenter = true;
+        setTimeout(() => {
+            angular.element('#workCenterQuery').modal('show');
+            openWorkCenterFindForm(this);
+        }, 0);
     }
 
     workCenterFindFormGridClickOK(rowData) {
@@ -430,8 +463,11 @@ class WorkInstructionQueryController extends WorkInstructionController {
     }
 
     openDepartmentCode() {
-        angular.element('#departmentQuery').modal('show');
-        openDepartmentFindForm(this);
+        this.findFormLoaded.department = true;
+        setTimeout(() => {
+            angular.element('#departmentQuery').modal('show');
+            openDepartmentFindForm(this);
+        }, 0);
     }
 
     departmentFindFormGridClickOK(rowData) {
@@ -440,8 +476,11 @@ class WorkInstructionQueryController extends WorkInstructionController {
     }
 
     openProcessCode() {
-        angular.element('#processCodeQuery').modal('show');
-        openProcessCodeFindForm(this);
+        this.findFormLoaded.processCode = true;
+        setTimeout(() => {
+            angular.element('#processCodeQuery').modal('show');
+            openProcessCodeFindForm(this);
+        }, 0);
     }
 
     processCodeFindFormGridClickOK(rowData) {
@@ -512,8 +551,11 @@ class WorkInstructionQueryController extends WorkInstructionController {
     }
 
     openAssetNumberFindForm() {
-        angular.element( '#assetNumberQuery' ).modal( 'show' );
-        openAssetNumberFindForm( this );
+        this.findFormLoaded.assetNumber = true;
+        setTimeout(() => {
+            angular.element( '#assetNumberQuery' ).modal( 'show' );
+            openAssetNumberFindForm( this );
+        }, 0);
     }
     assetNumberFindFormGridClickOK(data) {
         this.domain.queryData.toolNumber = data[0].toolNum;
@@ -521,8 +563,11 @@ class WorkInstructionQueryController extends WorkInstructionController {
     }
 
     findSkillLevel() {
-        openSkillLevelFindForm(this);
-        angular.element("#skillLevelQuery").modal("show");
+        this.findFormLoaded.skillLevel = true;
+        setTimeout(() => {
+            openSkillLevelFindForm(this);
+            angular.element("#skillLevelQuery").modal("show");
+        }, 0);
     }
 
     skillLevelFindFormGridClickOK(result) {
@@ -531,8 +576,11 @@ class WorkInstructionQueryController extends WorkInstructionController {
     }
 
     openLoginFindForm() {
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this, false);
+        this.findFormLoaded.loginId = true;
+        setTimeout(() => {
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this, false);
+        }, 0);
     }
 
     loginIdFindFormGridClickOK(data) {
@@ -541,8 +589,11 @@ class WorkInstructionQueryController extends WorkInstructionController {
     }
 
     findRepairOrder() {
-        angular.element('#repairOrderQuery').modal('show');
-        openRepairOrderFindForm(this, false);
+        this.findFormLoaded.repairOrder = true;
+        setTimeout(() => {
+            angular.element('#repairOrderQuery').modal('show');
+            openRepairOrderFindForm(this, false);
+        }, 0);
     }
 
     repairOrderFindFormGridClickOK(data) {
@@ -553,8 +604,11 @@ class WorkInstructionQueryController extends WorkInstructionController {
     }
 
     openWorkOrderTypeFindForm() {
-        angular.element('#WorkOrderTypeFind').modal('show');
-        openWorkOrderTypeFindForm(this, false);
+        this.findFormLoaded.workOrderType = true;
+        setTimeout(() => {
+            angular.element('#WorkOrderTypeFind').modal('show');
+            openWorkOrderTypeFindForm(this, false);
+        }, 0);
     }
 
     selectWorkOrderTypeFind(data) {

@@ -1,4 +1,4 @@
-// LINT_TAG 6FEDDB590862EC887F9E8BAEB4160BFCA4FEC71C96E1EC01C876B0CEA71EF81
+// LINT_TAG 2F8A3209A19CA9FF7CDB0769DA7255A3DFDD95BF483D3BF8CDC272E6712013D6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -35,7 +35,7 @@ class DataService {
         this.listDelimiters = ',';
         this.mruMapLoaded = false;
         this.startMs = null;
-        this.lastUserActivityUpdated = new Date().getTime();
+        this.lastUserActivityUpdated = 0;
         this.userActivityCheckInterval = 20 * 60 * 1000;
     }
 
@@ -706,6 +706,10 @@ class DataService {
         return this.doPut('ip/update', params);
     }
 
+    updateIpKeyData(params) {
+        return this.doPut('ip/modifyKeyData', params);
+    }
+
     deleteIpRecord(params) {
         return this.doPut("IPInspection/deleteIpRecord", params);
     }
@@ -988,6 +992,10 @@ class DataService {
         return this.doPut('recordLockStatus', recordLockRequestDto);
     }
 
+    recordLockStatusWithValue(recordLockRequestDto) {
+        return this.doPut('recordLockStatusWithValue', recordLockRequestDto);
+    }
+
     //@RequestMapping(value = "/Nonconformances/Unlock", method = RequestMethod.PUT)
     //public @ResponseBody RecordLockingResponseDTO unlockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
     nonconformanceUnlock(nonconformanceGetRequestDto) {
@@ -1213,8 +1221,14 @@ class DataService {
             }
             if (gridSettingDeepCopy.columns) {
                 for (var i = 0; i < gridSettingDeepCopy.columns.length; i++) {
-                    if (gridSettingDeepCopy.columns[i].filterValue) {
-                        delete gridSettingDeepCopy.columns[i].filterValue;
+                    if (gridSettingDeepCopy.columns[i].filterValues) {
+                        delete gridSettingDeepCopy.columns[i].filterValues;
+                    }
+                    if (gridSettingDeepCopy.columns[i].sortIndex) {
+                        delete gridSettingDeepCopy.columns[i].sortIndex;
+                    }
+                    if (gridSettingDeepCopy.columns[i].sortOrder) {
+                        delete gridSettingDeepCopy.columns[i].sortOrder;
                     }
                 }
             }
@@ -1264,13 +1278,14 @@ class DataService {
     }
     // Splitter Settings Save Process End Here
 
-    getGridLayoutConfigList(user, gridName) {
+    getGridLayoutConfigList(user, gridName, whereFrom) {
         let d = $.Deferred();
         const params = {
             "loginId":      user.getLoginId(),
             "moduleId":     'WEB',
             "screenName":   gridName,
-            "businessUnit": user.getUserData().businessUnit
+            "businessUnit": user.getUserData().businessUnit,
+            "whereFrom":    whereFrom
         };
         let key = JSON.stringify(params);
         if (this.gridLayoutConfigCache[key]) {
@@ -1292,7 +1307,7 @@ class DataService {
         return this.doPut('deleteGridConfig', params, true);
     }
 
-    updateGridLayoutCofig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups) {
+    updateGridLayoutCofig(user, gridName, gUserSettingsPk, configName, gridSetting, isPublic, securityGroups, whereFrom) {
         if (gridSetting.selectedRowKeys) {
             delete gridSetting.selectedRowKeys;
         }
@@ -1305,7 +1320,8 @@ class DataService {
             "configName":      configName,
             "ldata":           settings,
             "isPublic":        isPublic,
-            "securityGroups":  securityGroups
+            "securityGroups":  securityGroups,
+            "whereFrom":       whereFrom
         };
         this.gridLayoutConfigCache = {};
         return this.doPut('updateGridLayout', params, true);
@@ -3405,6 +3421,10 @@ class DataService {
         return this.doPut('sm/reactivateSupplier', params);
     }
 
+    reactivateSmAddress(params) {
+        return this.doPut('/sm/reactivateSiteDetails', params);
+    }
+
     saveSmAddress(params) {
         return this.doPut('/sm/createOrUpdateSiteDetails', params);
     }
@@ -3723,7 +3743,8 @@ class DataService {
     }
 
     getAllCharts(params) {
-        return this.doPut("dashboard/listAllCharts", params);
+        //return this.doPut("dashboard/listAllCharts", params);
+        return this.doPut('dashboard/listAllCharts');
     }
 
     getDashboardPreferencesForUserType(params) {
@@ -4876,6 +4897,10 @@ class DataService {
         return this.doPut('getWorkInstructionList', params);
     }
 
+    getWorkInstructionChangeEvents(params) {
+        return this.doPut('wo/workInstChangeEvents', params);
+    }
+
     deletespecificinstructiondata(params) {
         return this.doPut('deletespecificinstructiondata', params);
     }
@@ -5836,6 +5861,18 @@ class DataService {
         return this.doPut('cm/getSfeWorkOrderPriorityList', params);
     }
 
+    updateSaveSfePriority(params) {
+        return this.doPut("updateSaveSfePriority", params);
+    }
+
+    getSfePriority(params) {
+        return this.doPut("getSfePriority", params);
+    }
+
+    deleteSfePriority(params) {
+        return this.doPut("deleteSfePriority", params);
+    }
+
     saveOrUpdateSfeWorkOrderPriority(params) {
         return this.doPut('cm/saveOrUpdateSfeWorkOrderPriority', params);
     }
@@ -5910,6 +5947,14 @@ class DataService {
 
     getAllLowerLevelPartList(params) {
         return this.doPut('/tc/getSnBOMLower', params);
+    }
+
+    getLowerLevelListByPartNumber(params) {
+        return this.doPut('tc/getLowerLevelListByPartNumber', params);
+    }
+
+    updateTcBomRecordsForItemMasterTcReqChange(params) {
+        return this.doPut('tc/updateTcBomRecordsForItemMasterTcReqChange', params);
     }
 
     listLocationCodes(params) {
@@ -6720,6 +6765,10 @@ class DataService {
         return this.doPut('ri/saveRiResult', params);
     }
 
+    riRecordsinRange(params) {
+        return this.doPut('ri/queryRecordsInRange', params);
+    }
+
     getRiMaster(params) {
         return this.doPut('ri/getRiMaster', params);
     }
@@ -7359,6 +7408,10 @@ class DataService {
         return this.doPut('interface/getAgentLog', params, true);
     }
 
+    getSendCompleteInspectionEnabled(params) {
+        return this.doPut('interface/getSendCompleteInspectionEnabled', params);
+    }
+    
     getMassDocReassignmentQueryList(params) {
         return this.doPut('getMassDocsReassignmentQueryResult', params);
     }
@@ -8084,6 +8137,10 @@ class DataService {
         return this.doPut("gd/cancelPlanApproval", params);
     }
 
+    cancelChangeEvent(params) {
+        return this.doPut("gd/cancelChangeEvent", params);
+    }
+
     sortPlanApprovals(params) {
         return this.doPut("gd/sortPlanApprovals", params);
     }
@@ -8629,12 +8686,56 @@ class DataService {
         return this.uploadFileMultipart('/updateAttachmentWithMultipart', file, additionalAttributes, "attachmentFile");
     }
 
+    copyRouteStepsToWorkOrder(params) {
+        return this.doPut('gd/copyRouteStepsToWorkOrder', params);
+    }
+
+    getModelNumberInfo(params) {
+        return this.doPut('find/getModelNumberInfo', params);
+    }
+
+    massUpdateWorkOrderSfePriority(params) {
+        return this.doPut('wo/massUpdateSaveSfePriority', params);
+    }
+
     validateRecordAssetNumber(params) {
         return this.doPut('sf/validateRecordAssetInput', params);
     }
 
     validateAllRecordAssetElementData(params) {
         return this.doPut('sf/validateAllRecordAssetElementData', params);
+    }
+
+    getLoggedInUsersHist(params) {
+        return this.doPut('getLoggedInUsersHist', params);
+    }
+
+    getItemMasterUiConfig(params) {
+        return this.doPut('securityGroup/getItemMasterUiConfig', params);
+    }
+
+    updateItemMasterUiConfig(params) {
+        return this.doPut('securityGroup/updateItemMasterUiConfig', params);
+    }
+
+    checkEligibilityToShowRevisionChangeWarning(params) {
+        return this.doPut('sf/checkEligibilityToShowRevisionChangeWarning', params);
+    }
+
+    saveRevisionWarningAcknowledgment(params) {
+        return this.doPut('sf/saveRevisionWarningAcknowledgment', params);
+    }
+
+    materialAllocationCureValidate(params) {
+        return this.doPut('sf/validateMaterialCureForWorkOrder', params);
+    }
+
+    lockGtMaster(params) {
+        return this.doPut('gt/lockGtMaster', params);
+    }
+
+    unlockGtMaster(params) {
+        return this.doPut('gt/unlockGtMaster', params);
     }
 
     static factory($q, $http, restService) {

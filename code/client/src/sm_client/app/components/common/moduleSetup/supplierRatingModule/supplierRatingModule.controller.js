@@ -14,6 +14,12 @@ class SupplierRatingModuleController {
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         currentScope = this;
+                        
+        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
+            this.viewOnlyUser = false;
+        } else {
+            this.viewOnlyUser = true;
+        }
     }
 
     processDataFromResponse(data) {

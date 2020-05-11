@@ -1,4 +1,4 @@
-// LINT_TAG 37384F5F76D87A1085D139FBA9CFB5D7EB3395A51A694712199CADF881518AF
+// LINT_TAG ACCBF20443044E783899958E489C323F05E9DB311DC2749CB19047E17221B90A
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import $log from 'hlog';
@@ -31,7 +31,7 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
             self.gRouteCode = self.domain.routingData.gRouteCode;
         });
 
-        $scope.$on( 'ROUTING_SAVE', function ( event, arg ) {
+        $scope.$on( 'ROUTING_SAVE', function ( ) {
             self.validateRecord();
         } );
 

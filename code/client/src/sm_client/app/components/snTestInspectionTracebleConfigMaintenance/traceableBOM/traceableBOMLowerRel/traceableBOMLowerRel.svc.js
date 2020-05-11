@@ -1,4 +1,4 @@
-// LINT_TAG 10F21ECD62EE0A43A4DB21342932CD9A1D0A6468A04B30B17321325CF9FD811E
+// LINT_TAG 904E48C699EF28520D850E13F276037E85C32F573B8D8C6831BA1F2B033D7BF5
 'use strict';
 
 class TraceableBOMLowerRelService {
@@ -256,6 +256,16 @@ class TraceableBOMLowerRelService {
                     var newValue = (value == true ? 'T' : 'F');
                     this.defaultSetCellValue(rowData, newValue);
                 }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'cureStepOrder',
+                "caption":   lang.CURE_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'cureSubStepOrder',
+                "caption":   lang.CURE_SUB_STEP_ORDER
             }
         ];
         return columns;

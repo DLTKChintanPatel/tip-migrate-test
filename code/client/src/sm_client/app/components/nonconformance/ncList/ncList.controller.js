@@ -1,4 +1,4 @@
-// LINT_TAG 9B772F951C3C14D0ADD018A5AEDD59F01C312716760C7C73472577C33DF0174F
+// LINT_TAG 219CC692001A5B38FF2CEED6CBDAF21848FD2F66E6057A05AFA85CC705ADDBDD
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -6,6 +6,8 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import { openCopyMultiNcForm } from '../../common/copyMultiNcForm/copyMultiNcForm.controller';
 import { openMassReassCommForNcCa } from '../../common/massReassCommForNcCa/massReassCommForNcCa.controller';
+import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 
 class NcListController extends NonconformanceController {
     constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, shopfloorexecutiondomain, $window, messageDialogBoxService) {
@@ -34,6 +36,7 @@ class NcListController extends NonconformanceController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.win = $window;
+        this.findFormLoaded = {};
 
         // Need to handle loading of grid differently when we're in sfeNonconformance vs nonconformance.
         //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder.
@@ -122,6 +125,10 @@ class NcListController extends NonconformanceController {
                 "paginate": false,
                 "pageSize": 8
             });
+            setTimeout(() => {
+                //add data segments in the grid columns
+                self.buildAdditionalGridColumns(self);
+            }, 0);
         } else {
             var params;
             if (this.domain.query) {
@@ -135,6 +142,13 @@ class NcListController extends NonconformanceController {
         this.gridcanexport = false;
         this.userData = dataService.getUser().getUserData();
         this.domain.setIsStateFromNcUIConfig(false);
+
+        if (!this.ncTypeKeyList) {
+            this.ncTypeKeyList = [];
+            this.getNcTypeKeyList();
+        }
+        this.hidePhysicalAccountability = true;
+        this.disablePhysicalAccountability = true;
 
         //this.loadNcListGrid();
 
@@ -669,12 +683,19 @@ class NcListController extends NonconformanceController {
         //  All selected rows must match status or nothing is enabled
         this.selectedCheckedStatus = null;
         let elStatus = "";
+        this.hidePhysicalAccountability = false;
         e.selectedRowsData.forEach(element => {
+            // check status
             elStatus = (element.checkedStatus == null) ? "" : element.checkedStatus.toUpperCase();
             if (this.selectedCheckedStatus == null && element.physicalAccountability) {
                 this.selectedCheckedStatus = elStatus;
-            } else if (elStatus != this.selectedCheckedStatus || !element.physicalAccountability) {
+            } else if (elStatus != this.selectedCheckedStatus || !element.physicalAccountability || element.ncStatus == "VD") {
                 this.selectedCheckedStatus = "";
+            }
+            //check type for visibility
+            let type = this.ncTypeKeyList[element.ncType];
+            if (!type || !type.physicalAccountability || type.physicalAccountability != "T") {
+                this.hidePhysicalAccountability = true;
             }
         });
     }
@@ -706,38 +727,46 @@ class NcListController extends NonconformanceController {
      * We do not want every user in the company to see these buttons.
      */
     checkOutDisabled() {
-        return true; //(this.selectedCheckedStatus != 'I' || this.ncPwAdmin.allowPhysicalAccountProcess != 'T');
+        return (this.selectedCheckedStatus != 'I');
     }
 
     checkInDisabled() {
-        return true; //(this.selectedCheckedStatus != 'O' || this.ncPwAdmin.allowPhysicalAccountProcess != 'T');
+        return (this.selectedCheckedStatus != 'O');
     }
 
     unReleaseDisabled() {
-        return true; //(this.selectedCheckedStatus != 'R' || this.ncPwAdmin.allowPhysicalAccountProcess != 'T');
+        return (this.selectedCheckedStatus != 'R');
     }
 
     checkOutSelected() {
         $log.info("checkOutSelected");
-        this.massUpdatePhysAcct("O");
+        this.physAcctStatus = "O";
+        this.physAcctObj = {};
+        angular.element('#physicalAccountablilityConfirmation').modal('show');
     }
 
     checkInSelected() {
         $log.info("checkInSelected");
-        this.massUpdatePhysAcct("I");
+        this.physAcctStatus = "I";
+        this.physAcctObj = {};
+        angular.element('#physicalAccountablilityConfirmation').modal('show');
     }
 
     releaseSelected() {
         $log.info("releaseSelected");
-        this.massUpdatePhysAcct("R");
+        this.physAcctStatus = "R";
+        this.physAcctObj = {};
+        angular.element('#physicalAccountablilityConfirmation').modal('show');
     }
 
     unReleaseSelected() {
         $log.info("unReleaseSelected");
-        this.massUpdatePhysAcct("U");
+        this.physAcctStatus = "U";
+        this.physAcctObj = {};
     }
 
-    massUpdatePhysAcct(status) {
+    massUpdatePhysAcct() {
+        let status = this.physAcctStatus;
         let rows = gridGetSelectedRowsDataAll(this.ncListGridContainer);
 
         if (rows.length > 0) {
@@ -745,6 +774,8 @@ class NcListController extends NonconformanceController {
                 "loginId":       this.userData.loginId,
                 "businessUnit":  this.userData.businessUnit,
                 "checkedStatus": status,
+                "locationCode":  this.physAcctObj.locationCode,
+                "comments":      this.physAcctObj.paComments,
                 "ncsn":          [],
             };
 
@@ -762,6 +793,14 @@ class NcListController extends NonconformanceController {
                     }
                 });
         }
+    }
+
+    clearPhysComments() {
+        this.physAcctObj.paComments = "";
+    }
+
+    clearPhysLocation() {
+        this.physAcctObj.locationCode = "";
     }
 
     navigateToIdentificationTab(rowData) {
@@ -961,6 +1000,117 @@ class NcListController extends NonconformanceController {
     //     this.warningMessage = this.vari[0].MASS_UPDATE_SUCCESSFULLY_COMPLETED_PLEASE_PERFORM_QUERY_AGAIN_TO_SEE_UPDATED_RECORDS;
     //     angular.element("#warningMessNcList").modal("show");
     // }
+
+    getNcTypeKeyList() {
+        this.ncListService.getNcTypeList()
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { "data": data.message });
+                } else {
+                    this.ncTypeKeyList = [];
+                    data.ncTypeList.forEach(code => {
+                        this.ncTypeKeyList[code.typeCode] = code;
+                    });
+                }
+            });
+    }
+
+    openLocationForm() {
+        this.findFormLoaded.location = true;
+        angular.element('#physicalAccountablilityConfirmation').modal('hide');
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            this.locationFormFrom = "iden";
+            let findFormParams = {};
+            findFormParams.moduleType = "NC";
+            angular.element('#locationQuery').modal('show');
+            openLocationFindForm(this, findFormParams);
+        }, 0);
+    }
+
+    locationFindFormGridClickOK(selectedRow) {
+        angular.element('#locationQuery').modal('hide');
+        this.physAcctObj.locationCode = selectedRow[0].locateCode;
+        angular.element('#physicalAccountablilityConfirmation').modal('show');
+    }
+
+    locationFindFormClickCancel() {
+        angular.element('#locationQuery').modal('hide');
+        angular.element('#physicalAccountablilityConfirmation').modal('show');
+    }
+
+    openLoginIdFindForm() {
+        this.findFormLoaded.loginId = true;
+        angular.element('#physicalAccountablilityConfirmation').modal('hide');
+        setTimeout(() => {
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this);
+        }, 0);
+    }
+
+    loginIdFindFormGridClickOK(rows) {
+        angular.element('#loginIdQuery').modal('hide');
+        this.physAcctObj.loginId = rows[0].loginId;
+        this.verifyLogin();
+    }
+
+    loginIdFindFormGridClickCancel() {
+        angular.element('#loginIdQuery').modal('hide');
+        angular.element('#physicalAccountablilityConfirmation').modal('show');
+    }
+
+    verifyLogin() {
+        if (this.physAcctObj.loginId != "" && this.physAcctObj.loginId != undefined && this.physAcctObj.loginId != this.userData.loginId) {
+            angular.element('#physicalAccountablilityConfirmation').modal('hide');
+            angular.element('#changeApprovalModel').modal('show');
+        } else {
+            angular.element('#physicalAccountablilityConfirmation').modal('show');
+        }
+    }
+
+    changeAppr() {
+        if ( !this.physAcctObj.loginId && !this.ApprPassword ) {
+            this.warningMessage = "Please enter a valid login and Password combination before continuing.";
+            angular.element( '#warningMessNcList' ).modal( 'show' );
+        } else {
+            let params = {
+                "loginid":            this.physAcctObj.loginId,
+                "passwd":             this.ApprPassword,
+                "businessUnit":       this.userData.businessUnit,
+                "responsibleForAppr": this.physAcctObj.loginId,
+                "userChanged":        true,
+            };
+            this.validateApprovedGrp = this.ncListService.validateApprovedGrp( params )
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        angular.element( '#changeApprovalModel' ).modal( 'hide' );
+                        this.warningMessage = data.message;
+                        angular.element( '#warningMessNcList' ).modal( 'show' );
+                        this.apprModelClear();
+                    } else {
+                        if ( data.isValid == true ) {
+                            angular.element( '#changeApprovalModel' ).modal( 'hide' );
+                            angular.element('#physicalAccountablilityConfirmation').modal('show');
+                        } else {
+                            this.apprModelClear();
+                            angular.element( '#changeApprovalModel' ).modal( 'show' );
+                        }
+                    }
+                } );
+        }
+    }
+
+    apprModelClear() {
+        this.physAcctObj.loginId = "";
+        this.ApprPassword = "";
+    }
+
+    apprModelCancel() {
+        this.physAcctObj.loginId = "";
+        angular.element('#changeApprovalModel').modal('hide');
+        angular.element('#physicalAccountablilityConfirmation').modal('show');
+    }
 }
 
 export default NcListController;

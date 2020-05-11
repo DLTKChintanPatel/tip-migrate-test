@@ -1,4 +1,4 @@
-// LINT_TAG 84996BFC3DC6E8C680CDB4EBF1C4BB68A232F8EF7F2DE28607732F1D5F256B42
+// LINT_TAG 8517BF3DC68249800E99E5BA866A5CB5A3D4E9E24281CF882ADABCADB4CD7500
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1179,7 +1179,7 @@ class IpInspectIdentController extends IpInspectController {
             }
 
             //
-            if ( self.domain.IPAccess !== 'E' || !self.domain.inspectDetails.ipRec || self.domain.inspectDetails.ipRec.inspStatus !== 'S' || (self.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F') ) {
+            if ( self.domain.IPAccess !== 'E' || !self.domain.inspectDetails.ipRec || self.domain.inspectDetails.ipRec.inspStatus === 'W' || (self.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T') ) {
                 self.setScreenViewOnly();
             }
         }
@@ -1588,8 +1588,8 @@ class IpInspectIdentController extends IpInspectController {
         this.ipIdentService.saveIPInspectDTO( params ).then( data => {
             $log.info( "saveIpIdent: ", data );
             if ( data.message ) {
-                super.setLookupObj( self.lookUpUIElementById );
-                super.setIpDto( self.domain.inspectDetails );
+                this.setLookupObj( self.lookUpUIElementById );
+                this.setIpDto( self.domain.inspectDetails );
                 self.handleValidationErrors( data.message );
             } else {
                 if ( data ) {
@@ -1600,7 +1600,7 @@ class IpInspectIdentController extends IpInspectController {
                     this.saveCustomElementsData().then(() => {
                         self.domain.setFlagChange( false );
                         this.unlockIP( false );
-                        super.ipDataWasSaved();
+                        this.ipDataWasSaved();
                     });
                 }
                 //TODO
@@ -1644,7 +1644,9 @@ class IpInspectIdentController extends IpInspectController {
         gridConfig.scrolling = {
             "mode": 'virtual',
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            superOnContentReady(e, true);
             $log.info( 'onContentReady', e );
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -1714,11 +1716,12 @@ class IpInspectIdentController extends IpInspectController {
 
     canAddOrRemoveTraceability() {
         //nontraceable button should always be avaliable
-        return (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.inspStatus != "W" && ((this.domain.inspectDetails.ipRec.isSerialized == 'T') ? (this.domain.inspectDetails.serialList && this.domain.inspectDetails.serialList.length) : true));
+        return (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && (this.domain.inspectDetails.ipRec.inspStatus != "W") && ((this.domain.inspectDetails.ipRec.isSerialized == 'T') ? (this.domain.inspectDetails.serialList && this.domain.inspectDetails.serialList.length) : true));
     }
 
     canAddOrRemoveSerial() {
-        return (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.inspStatus != "W");
+        let res = this.domain.inspectDetails && this.domain.inspectDetails.ipRec && (this.domain.inspectDetails.ipRec.inspStatus != "W");
+        return (res);
     }
 
     getInspectionIdentSerialConfig () {
@@ -1731,7 +1734,9 @@ class IpInspectIdentController extends IpInspectController {
         gridConfig.scrolling = {
             "mode": 'virtual',
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            superOnContentReady(e, true);
             $log.info( 'onContentReady', e );
         };
         gridConfig.onSelectionChanged = ( e ) => {

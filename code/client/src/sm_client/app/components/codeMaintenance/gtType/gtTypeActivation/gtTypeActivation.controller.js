@@ -1,7 +1,8 @@
-// LINT_TAG D2CB6148DA4E7E7F6FD237FD55D9868924803554976EECA1844D1EEEC7534E65
+// LINT_TAG EDAA84E2A824EF526A74350FA74274944647E0456D734DA641DC4114AEFB729B
 'use strict';
 import $log from 'hlog';
 import GtTypeController from '../gtType.controller';
+import { openNotificationTemplateFindForm } from '../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 
 class GtTypeActivationController extends GtTypeController {
     constructor(gtTypeActivationService, dataService, $state, gttypedomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -84,6 +85,17 @@ class GtTypeActivationController extends GtTypeController {
         }
         if (this.domain.gtType && this.domain.gtType.maintScreen >= 0) {
             this.domain.gtType.maintScreen = this.domain.gtType.maintScreen.toString();
+        }
+    }
+    openNotificationTemplateFindForm(dataField) {
+        this.templateFindFormDataField = dataField;
+        openNotificationTemplateFindForm(this, 'GT');
+    }
+
+    notificationTemplateGridClickOK(template) {
+        if (template) {
+            this.domain.gtType.gtTypeExt[this.templateFindFormDataField] = template.description;
+            this.dataModified();
         }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG DC41AB3C8A1B27AB6BB962E0217AF49EA9F8857E70D4FA2E3CC01418436AB644
+// LINT_TAG 202386E22B7C1488EF37AF1E959334C252FB16C3903F18850C0B4FA2422930F0
 'use strict';
 import $log from 'hlog';
 
@@ -25,6 +25,18 @@ class traceableElementTransactionsFormViewService {
 
     validateSupplier ( params ) {
         return this.dataService.getSupplierName( params ).then( result => result.data );
+    }
+
+    getSavedCustomElementDataForSnAll(request) {
+        return this.dataService.getSavedCustomElementDataForSnAll(request).then(result => result.data);
+    }
+
+    getSavedCustomElementDataForSn(request) {
+        return this.dataService.getSavedCustomElementDataForSn(request).then(result => result.data);
+    }
+
+    getMinStepSn(request) {
+        return this.dataService.getMinStepSn(request).then(result => result.data);
     }
 
     getListGridColumns(lang) {

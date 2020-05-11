@@ -1,4 +1,4 @@
-// LINT_TAG 6AF14E854D71CC3E5313C2B3330C94A5B2597D4E83D72975A5A2959DF7B8B065
+// LINT_TAG AFBED301E46D3E4380E8922126F8A68D1A9A32F26A055650DA2F8440A71CE65F
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -40,6 +40,7 @@ class DefaultController extends RiParametersController {
                 "method": method.planCode
             };
         }));
+        this.sampMthdDfltOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.inspLevelDfltOptions = angular.copy(this.domain.inspectionLevelList
             .filter(level => level.planCode == this.domain.currentSelectedRevision.sampMthdDflt)
             .map(level => {
@@ -48,12 +49,14 @@ class DefaultController extends RiParametersController {
                     "level": level.inspectionLevel
                 };
             }));
+        this.inspLevelDfltOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.asSampMthdDfltOptions = angular.copy(this.domain.methodList.map(method => {
             return {
                 "label":  method.planCode + ' - ' + method.planName,
                 "method": method.planCode
             };
         }));
+        this.asSampMthdDfltOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.riDfltInspLevelOptions = angular.copy(this.domain.inspectionLevelList
             .filter(level => level.planCode == this.domain.currentSelectedRevision.asSampMthdDflt)
             .map(level => {
@@ -62,6 +65,7 @@ class DefaultController extends RiParametersController {
                     "level": level.inspectionLevel
                 };
             }));
+        this.riDfltInspLevelOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.getAqlSampleListByPlanCode();
         this.getAsAqlSampleListByPlanCode();
     }
@@ -109,6 +113,7 @@ class DefaultController extends RiParametersController {
                             this.aqlArrayList.push(item.aql);
                         }
                     }
+                    this.aqlArrayList.sort;
                 }
             } );
         } else {
@@ -133,6 +138,7 @@ class DefaultController extends RiParametersController {
                             this.asAqlArrayList.push(item.aql);
                         }
                     }
+                    this.asAqlArrayList.sort();
                 }
             } );
         } else {

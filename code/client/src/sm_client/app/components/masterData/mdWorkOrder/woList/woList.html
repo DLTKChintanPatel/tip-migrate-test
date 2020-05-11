@@ -1,4 +1,9 @@
 <div id="woListGrid" class="white-bk margin-betn-divs">
+    <div class="row equal-margin" ng-hide="!vm.domain.fromSfeWoPriorty">
+        <div class="col-sm-12 col-md-12 text-center">
+            <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].MASS_UPDATE}}" ng-disabled="vm.isMassUpdateDisabled()" ng-click="vm.openMassUpdateModal()">{{ vm.vari[0].MASS_UPDATE }}</button>
+        </div>
+    </div>
     <div style="margin-top: 5px;">
         <tipgrid gridcontainer="vm.woListGridContainer" 
             gridconfig="vm.woListGridConfig" 
@@ -12,5 +17,45 @@
             lang="vm.vari[0]"
             pagescope="vm">
         </tipgrid>
+    </div>
+</div>
+
+<!-- Mass Update Modal -->
+<div class="modal" id="woPriorityMassUpdateModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].UPDATE_SFE_WORK_ORDER_PRIORITY}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-8">
+                        <label class="wrap-label equal-margin" ng-attr-title="{{vm.vari[0].SFE_WORK_ORDER_PRIORITY}}">{{vm.vari[0].SFE_WORK_ORDER_PRIORITY}}</label>
+                        <select id="sfeWoPriorityId" ng-model="vm.sfeWoPriority" ng-change="vm.updatePrioritySeq()" ng-options="sfeWOPriority for sfeWOPriority in vm.domain.sfeWorkOrderPriorityList"    
+                                class="form-control">
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label ng-mouseenter="vm.openHelpInfo('Clear_Existing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLEAR_EXISTING}}</label>
+                        <div dx-check-box="{value: false}" ng-model="vm.clearExisting" ng-change="vm.clearExistingValues()"></div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-8">
+                        <label>{{vm.vari[0].PRIORITY_SEQUENCE}}</label>
+                        <input type="number" ng-model="vm.prioritySequence" class="form-control" readonly/>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                    <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div>
+                </button>
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK}}"
+                    ng-click="vm.massUpdateClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
+                </button>
+            </div>
+        </div>
     </div>
 </div>

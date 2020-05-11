@@ -1,4 +1,4 @@
-// LINT_TAG 1256478097D6BF32986CEC7CAED735F65AD6584C6CE886C5F8B974BEF7F02D28
+// LINT_TAG 4380FCD08B413F8C0ECB630180A8B90A231C3AB377E4D732C848B8BB0DEFEAB8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -82,6 +82,15 @@ class AcSecurityGroupController extends ComponentController {
                     if ( this.domain.newRecord == true ) {
                         this.domain.originalGridData.push( record );
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                        let params1 = {
+                            "itemMasterUiConfig": this.defaultUiConfig()
+                        };
+                        params1.itemMasterUiConfig.securityGroup = this.domain.currentSelectedRecord.securityGroup;
+                        this.dataService.updateItemMasterUiConfig(params1).then(result => result.data).then(data1 => {
+                            if (data1.message) {
+                                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                            }
+                        });
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex] = record;
                     }
@@ -89,6 +98,75 @@ class AcSecurityGroupController extends ComponentController {
                     this.Scope.$broadcast('RECORD_CHANGED');
                 }
             } );
+    }
+
+    defaultUiConfig() {
+        return {
+            "acItemMasterUiConfigPk":                       0,
+            "uiConfigRev":                                  0,
+            "lockPartNumber":                               "F",
+            "lockPartRevision":                             "F",
+            "lockPartIsOnHold":                             "F",
+            "lockPartBuyer":                                "F",
+            "lockPartPlanner":                              "F",
+            "lockPartDesc":                                 "F",
+            "lockProdGroup":                                "F",
+            "lockProductSubgroup":                          "F",
+            "lockDrawingNumber":                            "F",
+            "lockMslLevel":                                 "F",
+            "lockPartCriticalityCode":                      "F",
+            "lockUnitOfMeasure":                            "F",
+            "lockCommRefNum":                               "F",
+            "lockRecevingOpportunityCount":                 "F",
+            "lockPartStdCost":                              "F",
+            "lockModelNumber":                              "F",
+            "lockClassCode":                                "F",
+            "lockInvCode":                                  "F",
+            "lockPartGroup":                                "F",
+            "lockFactoryCode":                              "F",
+            "lockRouteCodeSn":                              "F",
+            "lockRouteNumber":                              "F",
+            "lockNationalStockNumber":                      "F",
+            "lockManufacturingPlanRequired":                "F",
+            "lockPlanningApprovalType":                     "F",
+            "lockLimitEditUserToChangeInventoryStatusOnly": "F",
+            "lockTimeControlledItem":                       "F",
+            "lockLifeCycleDuration":                        "F",
+            "lockShelfLife":                                "F",
+            "lockShelfLifeWarningDays":                     "F",
+            "lockShelfLifeDaysWip":                         "F",
+            "lockLifeLimitDays":                            "F",
+            "lockRequireManufactureDate":                   "F",
+            "lockWarnDaysPastManufacture":                  "F",
+            "lockTemperatureControlledItem":                "F",
+            "lockRoomLifeMinutes":                          "F",
+            "lockRoomLifeWarningMinutes":                   "F",
+            "lockCoolerLifeMinutes":                        "F",
+            "lockMinimumWarmupMinutes":                     "F",
+            "lockRequalificationLimit":                     "F",
+            "lockSuppressMatAllocToHost":                   "F",
+            "lockCureType":                                 "F",
+            "lockTraceBySerialNumber":                      "F",
+            "lockTraceByHeatCode":                          "F",
+            "lockTraceByLotCode":                           "F",
+            "lockTraceByTraceCode":                         "F",
+            "lockTraceByDateCode":                          "F",
+            "lockTraceByWorkOrder":                         "F",
+            "lockTraceByReceiverNumber":                    "F",
+            "lockTraceByUid":                               "F",
+            "lockTraceByShelfLife":                         "F",
+            "lockTraceByInventoryItemNumber":               "F",
+            "lockItemType":                                 "F",
+            "lockAppliesToFracas":                          "F",
+            "lockConfigurationRequired":                    "F",
+            "lockLineReplaceableUnit":                      "F",
+            "lockHazmatControlled":                         "F",
+            "lockMsdsNumber":                               "F",
+            "lockCotsItem":                                 "F",
+            "lockCustomerReportable":                       "F",
+            "lockSoftwareRequired":                         "F",
+            "lockSoftwareType":                             "F",
+        };
     }
 
     triggerDelete() {

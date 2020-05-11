@@ -1,4 +1,4 @@
-// LINT_TAG 9D1A3DCD257542047BE9E1C7DF6EE49A95459DC726D30FE068B19D36C460F748
+// LINT_TAG A72B8992CCE131B08240E52AD0E2ECE2F4E97A7515B29185BA008D8BEF4BB6C4
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -148,8 +148,12 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 });
             }
         }
+        if (!this.screenViewOnly) {
+            this.screenViewOnly = this.domain.viewOnlyUser;
+        }
         $('#resultRemarks').attr('contenteditable', !this.screenViewOnly);
         this.gtToolCriteriaGridConfig = this.getGridConfig(this.vari[0]);
+        this.gtToolCriteriagridCanEdit = !this.screenViewOnly;
     }
 
     setScreenViewOnly() {
@@ -176,6 +180,10 @@ class GtProcessToolCriteriaController extends GtProcessController {
         };
         gridConfig.sorting = {
             "mode": 'none'
+        };
+        gridConfig.headerFilter = {
+            "visible":     false,
+            "allowSearch": false
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {

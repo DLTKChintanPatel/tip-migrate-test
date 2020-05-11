@@ -1,4 +1,4 @@
-// LINT_TAG D53CBA9B5BF22DB5A4A2C4A27EB2955E2F67DCE4B0C80D0791A74DA58BBA0222
+// LINT_TAG 23D11AF147900F8A55CB0C5B6D9EAAE43EFAA2FE8FB5DC075355494332E5AD2D
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -94,6 +94,9 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 angular.element("#interfaceProfileWarningModal").modal("show");
             } else {
                 this.interfaceProfiles = data.data.interfaceProfileToBuDTO;
+                if (this.domain.currentBuRecord.businessUnit == this.userData.businessUnit) {
+                    this.userData.interfaceProfileListForCurrentBU = angular.copy(this.interfaceProfiles);
+                }
                 if (this.interfaceProfiles) {
                     this.domain.hasOracleInterfaceProfile = this.interfaceProfiles.filter(row => row.mrpType == "ORACLE").length;
                     this.domain.hasDeltekInterfaceProfile = this.interfaceProfiles.filter(row => row.mrpType == "DELTEK").length;
@@ -159,6 +162,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         let params = angular.copy(this.queryData);
         if (params.profileName) {
             params.deleteProfile = false;
+            params.isCreating = this.isProfileEditable;
             //params.dbConnUrl = 'string';
             params.revisedBy = this.userData.loginId;
             params.dateRevised = new Date();
@@ -170,7 +174,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             }
             this.dataService.saveInterFaceProfile(params).then(data => {
                 if (data.data.message) {
-                    this.warningMessage = data.data.message;
+                    this.warningMessage = this.getVariMessage(data.data.message);
                     angular
                         .element("#interfaceProfileWarningModal")
                         .modal("show");
@@ -270,6 +274,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 for (var i = 0; i < this.srCategoryResults.length; i++) {
                     this.srCategoryList.push(this.srCategoryResults[i].srCategory);
                 }
+                this.srCategoryList.sort();
             } else {
                 this.srCategoryList = [];
             }
@@ -454,8 +459,8 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
                 if (data.data) {
                     this.deltekWebServiceMethodObject.soapMethodRequest = data.data.soapMethodRequest;
                     this.deltekWebServiceMethodObject.soapMethodResponse = data.data.soapMethodResponse;
-                } 
-                
+                }
+
                 if (data.data.message === "CONNECTION_SUCCESS_TO_SOAP" ) {
                     this.warningMessage = this.vari[0].CONNECTION_SUCCESS_TO_SOAP;
                     angular.element("#interfaceProfileWarningModal").modal("show");
@@ -476,7 +481,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             "WSTokenUsername":    "",
             "WSTokenPassword":    "",
             "DeltekSystem":       "",
-            "CompanyID":          "", 
+            "CompanyID":          "",
             "method":             "test vendor",
             "soapMethodXml":      "",
             "soapMethodRequest":  "",

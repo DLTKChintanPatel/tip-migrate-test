@@ -1,4 +1,4 @@
-// LINT_TAG EA2A5A4C27B539DF1C28CCA9D59D8DA18D776157250273CBC30E53D38EDBDECC
+// LINT_TAG 13D12A497A363D25B26D18C47ECB1E2C046A32D61E7FE25F9C173C245DFF6E8F
 'use strict';
 
 class MdManufacturingPlanRoutingOpStepService {
@@ -23,9 +23,10 @@ class MdManufacturingPlanRoutingOpStepService {
             "caption":   lang.SUB_STEP_ORDER
         },
         {
-            "alignment": 'center',
-            "dataField": 'operationCode',
-            "caption":   lang.OPERATION_CODE
+            "alignment":    'center',
+            "dataField":    'operationCode',
+            "caption":      lang.OPERATION_CODE,
+            "allowEditing": false
         },
         {
             "alignment": 'center',
@@ -60,6 +61,14 @@ class MdManufacturingPlanRoutingOpStepService {
                 let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
                 return cellvalue;
             },
+            "cssClass": function (data) {
+                if (!data) return '';
+                if (data.launchExternalType == 'P') {
+                    return 'readonly';
+                } else {
+                    return '';
+                }
+            },
         },
         {
             "alignment":          'center',
@@ -71,6 +80,14 @@ class MdManufacturingPlanRoutingOpStepService {
                 let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
                 return cellvalue;
             },
+            "cssClass": function (data) {
+                if (!data) return '';
+                if (data.launchExternalType == 'P') {
+                    return 'readonly';
+                } else {
+                    return '';
+                }
+            },
         },
         {
             "alignment":          'center',
@@ -81,6 +98,14 @@ class MdManufacturingPlanRoutingOpStepService {
                 if (!data) return false;
                 let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
                 return cellvalue;
+            },
+            "cssClass": function (data) {
+                if (!data) return '';
+                if (data.launchExternalType == 'P') {
+                    return 'readonly';
+                } else {
+                    return '';
+                }
             },
         },
         {

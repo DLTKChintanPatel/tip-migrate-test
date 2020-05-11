@@ -24,6 +24,12 @@ class TemperatureControlledInventoryModuleController {
         ];
         currentScope = this;
         this.enums = new Enums();
+                        
+        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
+            this.viewOnlyUser = false;
+        } else {
+            this.viewOnlyUser = true;
+        }
     }
 
     processDataFromResponse(data) {

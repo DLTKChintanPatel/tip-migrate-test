@@ -1,4 +1,4 @@
-// LINT_TAG 39FACD983F63B5F6DD26395BA75745C8822B847DBD1D1B7D637E83E7142F2B7
+// LINT_TAG 7D785F32680DDFF5D62F071452F6B3788EC62F5BC948D5434F3D696A2B5B0FFE
 'use strict';
 import $log from 'hlog';
 
@@ -244,7 +244,7 @@ class sfeListService {
             {
                 "alignment": 'center',
                 "dataField": 'priority',
-                "caption":   lang.PRIORITY
+                "caption":   lang.SFE_PRIORITY
             },
             {
                 "alignment": 'center',
@@ -450,6 +450,22 @@ class sfeListService {
                 "alignment": 'center',
                 "dataField": 'lotCode',
                 "caption":   lang.LOT_CODE
+            },
+
+            {
+                "alignment": 'center',
+                "dataField": 'projectPriorityRating',
+                "caption":   lang.PROJECT_PRIORITY_RATING
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'prioritySequence',
+                "caption":   lang.PRIORITY_SEQ
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hostWorkOrderPriority',
+                "caption":   lang.HOST_WORK_ORDER_PRIORITY
             }
         ];
         return columns;

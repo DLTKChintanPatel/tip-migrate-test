@@ -11,9 +11,16 @@
         </div>
         <div class="row">
             <div class="col-md-3">
-                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.readyForApproval()"
-                    ng-disabled="vm.sfeSetup.alwAssocMfgPlan != 'T' || vm.isViewOnly() || vm.planApprovalStatus != 'NEW'"
-                    ng-attr-title="{{vm.vari[0].READY_FOR_APPROVAL}}">{{vm.vari[0].READY_FOR_APPROVAL}}</button>
+                <div class="row">
+                    <button class="btn btn-md btn-primary ng-binding" ng-click="vm.readyForApproval()"
+                        ng-disabled="vm.sfeSetup.alwAssocMfgPlan != 'T' || vm.isViewOnly() || vm.planApprovalStatus != 'NEW'"
+                        ng-attr-title="{{vm.vari[0].READY_FOR_APPROVAL}}">{{vm.vari[0].READY_FOR_APPROVAL}}</button>
+                </div>
+                <div class="row" ng-if="vm.planItem == 'WORK ORDER'">
+                    <button class="btn btn-md btn-primary ng-binding" ng-click="vm.cancelApproval()"
+                        ng-disabled="vm.sfeSetup.alwAssocMfgPlan != 'T' || vm.isViewOnly() || vm.planApprovalStatus != 'WAITING'"
+                        ng-attr-title="{{vm.vari[0].CANCEL_APPROVAL}}">{{vm.vari[0].CANCEL_APPROVAL}}</button>
+                </div>
             </div>
             <div class="col-md-3">
                 <input type="date" class="form-control" ng-model="vm.dateCompleted" readonly>

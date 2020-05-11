@@ -5,21 +5,21 @@
                 <input type="checkbox" ng-model="vm.enableCustomDataCapture"  ng-change="vm.dataModified()" ng-attr-title="{{vm.vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}" ng-disabled="vm.screenIsViewOnly || vm.domain.currentSelectedOperationRecord.launchExternalType != 'N'" ng-change="vm.dataModified()"/> <label> {{vm.vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}</label>
             </div>
         </div>   
-        <div class="col-md-3 col-sm-3">
+        <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
                 <div class="row">
-                    <div class="col-sm-6">
+                    <div class="col-sm-7">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
                         <input type="text" class="form-control" ng-model="vm.dateModified" readonly name="none" autocomplete="off">    
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-sm-5">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
                         <input type="text" class="form-control" ng-model="vm.whoModified" readonly name="none" autocomplete="off">    
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-3 col-sm-3">
+        <div class="col-md-2 col-sm-2">
             <div class="equal-margin">
                 <div class="row">
                     <div class="col-sm-6">

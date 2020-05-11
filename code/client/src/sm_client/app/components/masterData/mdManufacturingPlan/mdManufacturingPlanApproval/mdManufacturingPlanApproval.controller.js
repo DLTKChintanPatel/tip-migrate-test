@@ -1,4 +1,4 @@
-// LINT_TAG D8396EA2DAE2071AAAB8A7DA9EC891ED2B7E6ECB4D6B838BDF198A2225DE7918
+// LINT_TAG 8B8B5AC88F4F1669F5B7BBEA57077EDD3FC109D6414C183D405A3D560826F3E9
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -309,7 +309,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                             if (data.message === "ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST") {
                                 this.refreshParentData();
                             }
-                        } else if (data.gPlanApprResponse.planApprovalStatus == "APPROVED" && data.workOrderList && data.workOrderList.length > 0) {
+                        } else if (data.gPlanApprResponse && data.gPlanApprResponse.planApprovalStatus == "APPROVED" && data.workOrderList && data.workOrderList.length > 0) {
                             let message = this.getVariMessage("THE_ROUTING_ASSOCIATED_TO_THIS_MANUFACTURING_PLAN_HAS_BEEN_APPLIED_TO_THE_FOLLOWING_RELEASED_WORK_ORDERS_LIST");
                             message = message.replace("%1%", data.workOrderList.join(','));
                             this.showWarningMessage(message).then(res => {
@@ -331,6 +331,8 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 let params = {
+                    "planItem":              this.planItem,
+                    "itemValue":             this.itemValue,
                     "specInstSn":            this.specInstSn,
                     "planNumber":            this.planNumber,
                     "businessUnit":          this.businessUnit,

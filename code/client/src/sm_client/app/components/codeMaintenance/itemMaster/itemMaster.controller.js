@@ -1,8 +1,10 @@
-// LINT_TAG 82BD0895C849A6C40F676FDB2A0A842C9188CFA14DE5615731F08E5764F0811A
+// LINT_TAG EA1389405BA3748D83A1FFCE7414A18BDB273DAAB4278D440AFE1874BC1659D5
 
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import GridController from '../../grid/grid.controller';
+import { getGridInstance } from '../../grid/grid.controller';
 
 // import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 // import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
@@ -35,11 +37,11 @@ class ItemMasterController extends ComponentController {
         this.disableItemControlFields = true;
         this.isDataModified = false;
         this.currentHoldRecord = {};
-        this.domain.accessType = this.userData.menuAccessMap.MDfrmItemMaster953.accessType;
+        this.domain.accessType = this.userData.menuAccessMap.MDfrmItemMaster953 ? this.userData.menuAccessMap.MDfrmItemMaster953.accessType : 'V';
 
         // set default manufacturingPlanRequired
         if (!this.domain.headerData.manufacturingPlanRequired) {
-            this.domain.headerData.manufacturingPlanRequired = 'no';
+            this.domain.headerData.manufacturingPlanRequired = 'F';
         }
 
         // set option values for Planning Approval Type
@@ -53,11 +55,15 @@ class ItemMasterController extends ComponentController {
                     if (data.message === null) {
                         if (data.approvalList.length > 0) {
                             let approvalTypes = data.approvalList.map(obj => obj.planningApprovalType);
-                            this.domain.headerData.planningApprovalTypeList = approvalTypes;
+                            this.domain.headerData.planningApprovalTypeList = approvalTypes.sort();
                         }
                     }
                 });
         }
+        this.updateTcBomGridContainer = this.enums.UPDATE_TC_BOM_GRID_CONTAINER;
+        this.updateTcBomGridGenericName = this.enums.UPDATE_TC_BOM_GRID_GENERIC_NAME;
+        this.getSnSetUp();
+        this.updateTcBomGridConfig = this.getUpdateTcBomGridConfig(this);
     }
 
     updateHeaderInfo(data) {
@@ -65,10 +71,10 @@ class ItemMasterController extends ComponentController {
         this.domain.headerData.partDesc = data ? data.partDesc : "";
 
         if (data && data.manufacturingPlanRequired) {
-            this.domain.headerData.manufacturingPlanRequired = data.manufacturingPlanRequired === 'T' ? 'yes' : 'no';
+            this.domain.headerData.manufacturingPlanRequired = data.manufacturingPlanRequired === 'T' ? 'T' : 'F';
             this.domain.headerData.planningApprovalType = data.planningApprovalType;
         } else {
-            this.domain.headerData.manufacturingPlanRequired = 'no';
+            this.domain.headerData.manufacturingPlanRequired = 'F';
             this.domain.headerData.planningApprovalType = data ? data.planningApprovalType : null;
         }
     }
@@ -142,6 +148,7 @@ class ItemMasterController extends ComponentController {
         this.domain.deleteDisable = false;
         this.domain.recordCreationInProcess = false;
         this.domain.headerDisable = false;
+        this.domain.isTraceByRecordChanged = false;
         this.itemMasterScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
@@ -202,7 +209,7 @@ class ItemMasterController extends ComponentController {
     }
 
     saveRecord () {
-        if (this.domain.headerData.manufacturingPlanRequired == 'yes' && !this.domain.headerData.planningApprovalType) {
+        if (this.domain.headerData.manufacturingPlanRequired == 'T' && !this.domain.headerData.planningApprovalType) {
             this.warningMessage = this.vari[0].PLEASE_SELECT_A_PLANNING_APPROVAL_TYPE_TO_BE_USED_AS_THE_DEFAULT_FOR_THE_MANUFACTURING_PLAN;
             angular.element("#itemMasterParentWarningModal").modal( "show" );
             this.preventWarningMessageClickOk = this.setFocusOnPlanningApprovalType;
@@ -222,7 +229,8 @@ class ItemMasterController extends ComponentController {
     saveDataToDb () {
         $log.info( "saveDataToDb" );
         if (!this.validatePnScreenFields(this.domain.modifiedItemMasterRecord)) {
-            this.domain.modifiedItemMasterRecord.manufacturingPlanRequired = this.domain.headerData.manufacturingPlanRequired === 'yes' ? 'T' : 'F';
+            this.domain.modifiedItemMasterRecord.dateModified = this.dateToFrmtDate(this.domain.modifiedItemMasterRecord.dateModified);
+            this.domain.modifiedItemMasterRecord.manufacturingPlanRequired = this.domain.headerData.manufacturingPlanRequired === 'T' ? 'T' : 'F';
             this.domain.modifiedItemMasterRecord.planningApprovalType = this.domain.headerData.planningApprovalType;
             this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber = this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber == 'T' ? 'T' : 'F';
 
@@ -263,8 +271,15 @@ class ItemMasterController extends ComponentController {
                     }
                 } else {
                     // this.domain.modifiedItemMasterRecord = null;
+                    data.data.gItemMaster.dateModified = data.data.gItemMaster.dateModified ? this.frmtDateToDate(data.data.gItemMaster.dateModified) : null;
                     if ( params.isUpdating ) {
                         this.domain.currentGridResults[this.domain.currentItemMasterRecordIndex] = data.data.gItemMaster;
+                        if (this.traceByRecordChanged() && this.domain.snSetupObj && this.domain.snSetupObj.updateBomFromItemMaster == "T") {
+                            this.domain.isTraceByRecordChanged = false;
+                            this.showUpdTcBomModal();
+                        } else {
+                            this.domain.isTraceByRecordChanged = false;
+                        }
                     } else {
                         this.domain.currentGridResults.push( data.data.gItemMaster );
                         this.domain.currentItemMasterRecordIndex = this.domain.currentGridResults.length - 1;
@@ -284,6 +299,205 @@ class ItemMasterController extends ComponentController {
                 this.itemMasterScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
             } );
         }
+    }
+
+    getSnSetUp() {
+        this.itemMasterService.getSnSetup().then(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                this.domain.snSetupObj = data.snSetup;
+            }
+        });
+    }
+
+    traceByRecordChanged() {
+        return this.domain.isTraceByRecordChanged && (
+            this.domain.modifiedItemMasterRecord.traceBySerialNumber != this.domain.selectedListRow.traceBySerialNumber
+            || this.domain.modifiedItemMasterRecord.traceByLotCode != this.domain.selectedListRow.traceByLotCode
+            || this.domain.modifiedItemMasterRecord.traceByDateCode != this.domain.selectedListRow.traceByDateCode
+            || this.domain.modifiedItemMasterRecord.traceByReceiverNumber != this.domain.selectedListRow.traceByReceiverNumber
+            || this.domain.modifiedItemMasterRecord.traceByHeatCode != this.domain.selectedListRow.traceByHeatCode
+            || this.domain.modifiedItemMasterRecord.traceByTraceCode != this.domain.selectedListRow.traceByTraceCode
+            || this.domain.modifiedItemMasterRecord.traceByUid != this.domain.selectedListRow.traceByUid
+            || this.domain.modifiedItemMasterRecord.traceByWorkOrder != this.domain.selectedListRow.traceByWorkOrder
+            || this.domain.modifiedItemMasterRecord.traceByShelfLife != this.domain.selectedListRow.traceByShelfLife
+        );
+    }
+
+    showWarningMessage(messageKey) {
+        this.warningMessage = this.getVariMessage(messageKey);
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    showUpdTcBomModal() {
+        this.domain.clearUpdateTcBomModalProperties();
+        this.getAssociatedTcBomList();
+    }
+
+    getAssociatedTcBomList() {
+        const params = {
+            "partNumber":   this.domain.selectedListRow.partNumber,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        return this.itemMasterService.getLowerLevelListByPartNumber(params).then(data => {
+            if (data.data.message) {
+                this.showWarningMessage(data.data.message);
+            } else {
+                if (data.data.snLowerLevelList && data.data.snLowerLevelList.length > 0) {
+                    this.domain.updateTcBomLowerList = data.data.snLowerLevelList;
+                } else {
+                    this.domain.updateTcBomLowerList = [];
+                }
+                this.domain.mapSource = new DevExpress.data.DataSource({
+                    "store":    this.domain.updateTcBomLowerList,
+                    "paginate": false
+                });
+                if (this.domain.updateTcBomLowerList.length > 0) {
+                    angular.element('#updTcBomModal').modal('show');
+                }
+            }
+        });
+    }
+
+    updateSelectedTcBomRecords() {
+        if (this.domain.currentSelectedUpdateTcBomRecordList.length > 0) {
+            let upperLevelPkList = [];
+            let lowerLevelPkList = [];
+
+            for (let i = 0; i < this.domain.currentSelectedUpdateTcBomRecordList.length; ++i) {
+                if (!upperLevelPkList.includes(this.domain.currentSelectedUpdateTcBomRecordList[i].snUpperLevelpk)) {
+                    upperLevelPkList.push(this.domain.currentSelectedUpdateTcBomRecordList[i].snUpperLevelpk);
+                }
+                if (!lowerLevelPkList.includes(this.domain.currentSelectedUpdateTcBomRecordList[i].snLowerLevelpk)) {
+                    lowerLevelPkList.push(this.domain.currentSelectedUpdateTcBomRecordList[i].snLowerLevelpk);
+                }
+            }
+
+            var updateSeletedListRow = angular.copy(this.domain.selectedListRow);
+
+            if (updateSeletedListRow.dateModified) {
+                updateSeletedListRow.dateModified = this.dateToFrmtDateDetailedWithoutAmPm(updateSeletedListRow.dateModified);
+            }
+
+            const params = {
+                "itemMaster":       updateSeletedListRow,
+                "upperLevelPkList": upperLevelPkList,
+                "lowerLevelPkList": lowerLevelPkList,
+                "businessUnit":     this.userData.businessUnit
+            };
+
+            return this.itemMasterService.updateTcBomRecordsForItemMasterTcReqChange(params).then(data => {
+                if (data.data.message) {
+                    this.showWarningMessage(data.data.message);
+                } else {
+                    // success
+                }
+            });
+        }
+    }
+
+    getUpdateTcBomGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.itemMasterService.getUpdateTcBomListGridColumns(this.vari[0]);
+        gridConfig.height = 400;
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.selection = {
+            "mode": 'multiple'
+        };
+        let superContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superContentReady(e);
+            let keys = e.component.getSelectedRowKeys();
+            if (self.domain.firstLoad && keys.length > 0) {
+                e.component.deselectRows(keys);
+                keys = [];
+            }
+            self.domain.firstLoad = false;
+            if (self.domain.updateTcBomLowerList && self.domain.updateTcBomLowerList.length > 0) {
+                let filter = e.component.getCombinedFilter();
+                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+
+                if (keys.length == 0 && angular.equals(self.domain.currentSelectedUpdateTcBomRecord, {})) {
+                    e.component.selectRowsByIndexes(0);
+                    self.domain.currentSelectedUpdateTcBomRecord = e.component.getSelectedRowsData(0)[0];
+                    self.domain.currentSelectedUpdateTcBomRecordIndex = self.domain.updateTcBomListGridDataResult.indexOf(self.domain.currentSelectedUpdateTcBomRecord);
+                } else {
+                    this.changeSelectedBomRecord(self.domain.currentSelectedUpdateTcBomRecordIndex);
+                }
+
+                self.domain.mapSource.filter(filter ? filter : null);
+                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.updateTcBomListGridDataResult = self.domain.mapSource.store()._array;
+
+                if (filter || sortOptions) {
+                    self.domain.mapSource.load().done(function (items) {
+                        self.domain.updateTcBomListGridDataResult = items;
+                        self.domain.currentSelectedUpdateTcBomRecordIndex = 0;
+                        self.changeSelectedBomRecord(self.domain.currentSelectedUpdateTcBomRecordIndex);
+                    });
+                }
+            }
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+            this.domain.currentSelectedUpdateTcBomRecordList = e.selectedRowsData;
+            if (this.domain.currentSelectedUpdateTcBomRecordList.length == 1) {
+                self.domain.currentSelectedUpdateTcBomRecord = e.selectedRowsData[0];
+                self.domain.currentSelectedUpdateTcBomRecordIndex = self.domain.updateTcBomListGridDataResult.indexOf(e.selectedRowsData[0]);
+            } else {
+                self.domain.currentSelectedUpdateTcBomRecord = {};
+                self.domain.currentSelectedUpdateTcBomRecordIndex = -1;
+            }
+        };
+
+        gridConfig.onRowClick = (e) => {
+            self.domain.currentSelectedUpdateTcBomRecord = e.data;
+            self.domain.currentSelectedUpdateTcBomRecordIndex = self.domain.updateTcBomListGridDataResult.indexOf(e.data);
+        };
+
+        return gridConfig;
+    }
+
+    allowFirstAndPrev() {
+        return !(this.domain.currentSelectedUpdateTcBomRecordList.length < 2 &&
+            this.domain.updateTcBomListGridDataResult.length > 0 &&
+            this.domain.currentSelectedUpdateTcBomRecordIndex > 0);
+    }
+
+    allowLastAndNext() {
+        return !(this.domain.currentSelectedUpdateTcBomRecordList.length < 2 &&
+            this.domain.updateTcBomListGridDataResult.length > 0 &&
+            this.domain.currentSelectedUpdateTcBomRecordIndex < this.domain.updateTcBomListGridDataResult.length - 1);
+    }
+
+    moveToFirstRecord() {
+        this.domain.currentSelectedUpdateTcBomRecordIndex = 0;
+        this.changeSelectedBomRecord(this.domain.currentSelectedUpdateTcBomRecordIndex);
+    }
+
+    moveToPrevRecord() {
+        this.domain.currentSelectedUpdateTcBomRecordIndex--;
+        this.changeSelectedBomRecord(this.domain.currentSelectedUpdateTcBomRecordIndex);
+    }
+
+    moveToNextRecord() {
+        this.domain.currentSelectedUpdateTcBomRecordIndex++;
+        this.changeSelectedBomRecord(this.domain.currentSelectedUpdateTcBomRecordIndex);
+    }
+
+    moveTolastRecord() {
+        this.domain.currentSelectedUpdateTcBomRecordIndex = this.domain.updateTcBomListGridDataResult.length - 1;
+        this.changeSelectedBomRecord(this.domain.currentSelectedUpdateTcBomRecordIndex);
+    }
+
+    changeSelectedBomRecord(idx) {
+        this.domain.currentSelectedUpdateTcBomRecord = this.domain.updateTcBomListGridDataResult[idx];
+        let dataGrid = getGridInstance(this.updateTcBomGridContainer);
+        dataGrid.selectRows(this.domain.currentSelectedUpdateTcBomRecord, false);
     }
 
     validatePnScreenFields(record) {

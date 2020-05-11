@@ -3,13 +3,13 @@
         <div class="col-md-7 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label >{{ vm.vari[0].LOGIN_ID}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LOGIN_ID}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6 ">
                     <input type="text" ng-model="vm.domain.selectedListRow.loginId" class="form-control" ng-disabled="true" name="none" autocomplete="off">
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <label >{{ vm.vari[0].PERSONNEL_ID}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Personnel_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PERSONNEL_ID}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6 ">
                     <input type="text" ng-model="vm.domain.selectedListRow.personnelId" class="form-control" ng-disabled="true" name="none" autocomplete="off">
@@ -17,13 +17,13 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label >{{ vm.vari[0].SUPERVISOR}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Supervisor', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SUPERVISOR}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6 ">
                     <input type="text" ng-model="vm.domain.selectedListRow.supervisor" class="form-control" ng-disabled="true" name="none" autocomplete="off">
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <label >{{ vm.vari[0].BUSINESS_UNIT}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].BUSINESS_UNIT}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6 ">
                     <input type="text" ng-model="vm.domain.selectedListRow.businessUnit" class="form-control" ng-disabled="true" name="none" autocomplete="off">
@@ -31,7 +31,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label >{{ vm.vari[0].NAME}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Name', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].NAME}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6 ">
                     <input type="text" ng-model="vm.domain.selectedListRow.firstname" class="form-control" ng-disabled="true" name="none" autocomplete="off">

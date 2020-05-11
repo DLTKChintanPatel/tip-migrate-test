@@ -1,4 +1,4 @@
-// LINT_TAG 6372E59767B592206FBA24D04D3FA9A2297764FB2B56A33471660FE9BEE05CD3
+// LINT_TAG 8977DEE2A76109530EC5788FC1CE793BFDAB0B19005AA331484FBA2945E6CDDC
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -528,7 +528,7 @@ class ncClosureController extends NonconformanceController {
         for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
             physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
         }
-        if ( physicalQty != this.ncRecord.ncQtyNc ) {
+        if (!this.compareDecimalEqual(physicalQty, this.ncRecord.ncQtyNc)) {
             this.warningMessage = this.vari[0].PHYSICAL_QTY_EQUALS_NC_QTY;
             angular.element( '#warningMessNcClose' ).modal( 'show' );
             setTimeout(function() {
@@ -1624,86 +1624,6 @@ class ncClosureController extends NonconformanceController {
     displayErrorMessage ( message ) {
         this.warningMessage = message;
         angular.element( '#warningMessNcClose' ).modal( 'show' );
-    }
-
-    openNcLetterModal() {
-        this.selectClosureNcLetterContainer = this.enums.SELECT_CLOSURE_NCLETTER_CONTAINER;
-        this.selectClosureNcLetterGridConfig = this.getSelectNcLetterGridConfig();
-        this.ncLetterListGridData = this.ncData.viewLetterList;
-        angular.element( "#selectClosureNcLetterModal" ).modal( 'show' );
-    }
-
-    getSelectNcLetterGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getSelectClosureNcLetterGridColumns(this.vari[0]);
-        gridConfig.height = 300;
-        gridConfig.scrolling = {
-            "mode": 'infinte'
-        };
-        gridConfig.showBorders = true;
-
-        return gridConfig;
-    }
-
-    getSelectClosureNcLetterGridColumns(lang) {
-        let columns = [
-            {
-                "alignment": 'center',
-                "dataField": 'ncLetter',
-                "caption":   lang.LETTER,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'lineNumber',
-                "caption":   lang.LINE_NUMBER,
-
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'disposition',
-                "caption":   lang.DESPOSITION_CODE,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'disLongDesc',
-                "caption":   lang.DESCRIPTION,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'predispositionQty',
-                "caption":   lang.PREDISPOSION_QUANTITY,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'lineQty',
-                "caption":   lang.DISPOSITION_QUANTITY,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'closureQty',
-                "caption":   lang.CLOSURE_QUANTITY,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'processCode',
-                "caption":   lang.PROCESS_CODE,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'causeCode',
-                "caption":   lang.CAUSE_CODE,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'defectCode',
-                "caption":   lang.DEFECT_CODE,
-            },
-        ];
-        return columns;
-    }
-
-    closeLetterListModal() {
-        angular.element( "#selectClosureNcLetterModal" ).modal( 'hide' );
     }
 
     getEditorConfigForStandardCls() {

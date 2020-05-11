@@ -1,4 +1,4 @@
-// LINT_TAG 48D9B968D76CDE8D52197198484D14869251AB7D8FF2AAC450616DF40660E39
+// LINT_TAG 1E822E4DE865A82877225220BE98B4ABF6FCA60446F5FBD7343097B4279295E4
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -266,6 +266,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.rispecificcriteriadomain.saveDataDisable = this.rispecificcriteriadomain.recordCreationInProcess ? false : true;
         if ( !this.critRecord || this.rispecificcriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
+            this.isToolNumberDisable = true;
             this.rispecificcriteriadomain.deleteDisable = true;
             if (this.rispecificcriteriadomain.accessType != "E") {
                 this.rispecificcriteriadomain.createNewDisable = true;
@@ -616,7 +617,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     handleRequiredToolChanged () {
         if ( this.critRecord.toolNumbersRequired == "T" ) {
             this.critRecord.minimumNumberToolsRequired = 1;
-            this.isToolNumberDisable = false;
+            this.isToolNumberDisable = this.isScreenReadOnly;
             this.toolNumberBtnDisable.add = false;
             this.toolNumberBtnDisable.delete = false;
             this.toolNumberBtnDisable.save = true;
@@ -682,6 +683,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                             this.aqlArrayList.push(item.aql);
                         }
                     }
+                    this.aqlArrayList.sort();
                     deferred.resolve();
                 }
             } );
@@ -702,6 +704,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                         "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
                     } );
                 }
+                resultElementArrayList.sort((a, b) => (a.label > b.label) ? 1 : -1);
             } else {
                 resultElementArrayList.length = 0;
                 if (includeBlank) {
@@ -710,6 +713,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                     resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
                 }
+                resultElementArrayList.sort();
             }
         }
     }
@@ -1253,6 +1257,11 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             });
         };
 
+        gridConfig.bindingOptions = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit',
+        };
+
         gridConfig['editing'] = {
             "mode": 'column',
         };
@@ -1760,6 +1769,25 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.htmlEditor.option('height', '1000px');
         } else {
             this.htmlEditor.option('height', '250px');
+        }
+    }
+
+    testConnection() {
+        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
+            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
+            let params = {
+                "deviceId":      this.critRecord.machineDataDeviceId ? this.critRecord.machineDataDeviceId : "",
+                "testName":      this.critRecord.machineDataTestName ? this.critRecord.machineDataTestName : "",
+                "orderNumber":   "",
+                "operationCode": ""
+            };
+            this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.value) {
+                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
         }
     }
 }

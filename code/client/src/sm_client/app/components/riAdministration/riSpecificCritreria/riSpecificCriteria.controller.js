@@ -1,4 +1,4 @@
-// LINT_TAG D9F96A8816BD8221EC609F52EDF8BB4CBA5664F5172ACD0DE8EA68C241DC2FBC
+// LINT_TAG D16E08100EDE1355B032CCECD729EE2916E1717A26AED5BCD726719A3ED02365
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -228,10 +228,13 @@ class RiSpecificCriteriaController extends ComponentController {
         this.dataService.getSupplierName(params).then(data => {
             if (target == 'main') {
                 this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+                this.siteCodeList.sort();
             } else if (target == 'copyCriteria') {
                 this.copyWizSiteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+                this.copyWizSiteCodeList.sort();
             } else {
                 this.newHeaderSiteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+                this.newHeaderSiteCodeList.sort();
             }
         });
     }
@@ -692,7 +695,8 @@ class RiSpecificCriteriaController extends ComponentController {
         if (!this.domain.headerData || (this.isEmptyOrNull(this.domain.headerData.partNumber) && this.isEmptyOrNull(this.domain.headerData.operationCode)
             && this.isEmptyOrNull(this.domain.headerData.customerNumber) && this.isEmptyOrNull(this.domain.headerData.partRevision) &&
             this.isEmptyOrNull(this.domain.headerData.processCode) && this.isEmptyOrNull(this.domain.headerData.stepOrder) &&
-            this.isEmptyOrNull(this.domain.headerData.stepOrderSub))) {
+            this.isEmptyOrNull(this.domain.headerData.stepOrderSub) && this.isEmptyOrNull(this.domain.headerData.supplier) &&
+            this.isEmptyOrNull(this.domain.headerData.siteCode))) {
             return true;
         }
         return false;
@@ -780,7 +784,8 @@ class RiSpecificCriteriaController extends ComponentController {
             "manufacturer": this.copyWizQuery.manufacturer ? this.copyWizQuery.manufacturer.toUpperCase() : "",
             "poNumber":     this.copyWizQuery.poNumber ? this.copyWizQuery.poNumber.toUpperCase() : "",
             "poLine":       this.copyWizQuery.poLine,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "RStatus":      "A"
         };
         this.dataService.getRiSpecCriteriaList(params).then(data => {
             if (data.data.message) {
@@ -945,7 +950,9 @@ class RiSpecificCriteriaController extends ComponentController {
                 getGridInstance(this.newSpecCritGridContainer).option('columns', this.getListGridColumns(this.vari[0], this.showError));
                 // this.newSpecCritGridConfig = this.getNewSpecCritWizListGridConfig();
                 // angular.element("#copyCriteriaResultTab").tab('show');
-                angular.element("#fndContCopyCriteria").trigger('click');
+                setTimeout(() => {
+                    angular.element("#fndContCopyCriteria").trigger('click');
+                }, 100);
                 this.refreshCopyCritResultGrids();
             }
         });
@@ -983,6 +990,7 @@ class RiSpecificCriteriaController extends ComponentController {
                 angular.element("#specCriteriaParentWarningModal").modal("show");
             } else {
                 this.isCritCreated = true;
+                angular.element("#copyWizardModal").modal("hide");
             }
         });
     }

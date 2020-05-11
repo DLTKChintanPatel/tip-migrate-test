@@ -1,4 +1,4 @@
-// LINT_TAG 1A00F09B355E592FC16B5A8BB1E06F2D46196AF347DEEE00666AE0FD2CD61E5A
+// LINT_TAG C96D85879A38D6F6F53E29A16C0405DE77A89CACAB17B602631F66B4FA6EB47B
 'use strict';
 import $log from 'hlog';
 import LoggedInUsersController from '../loggedInUsers.controller';
@@ -41,7 +41,8 @@ class LoggedInUsersListController extends LoggedInUsersController {
     loadData() {
         let params = {
             "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "showAllBu":    this.domain.showAllBu,
         };
         this.loggedInUsersListService.getLoggedInUsersList(params).then(data => {
             if (data.message) {
@@ -53,6 +54,13 @@ class LoggedInUsersListController extends LoggedInUsersController {
                 } else {
                     this.domain.loggedInUsersListGridData = [];
                 }
+                this.currentAvg = data.currentAvg;
+                this.currentPeak = data.currentPeak;
+                this.weekAvg = data.weekAvg;
+                this.weekPeak = data.weekPeak;
+                this.monthAvg = data.monthAvg;
+                this.monthPeak = data.monthPeak;
+                this.totalUserCount = this.domain.loggedInUsersListGridData.length;
             }
         });
     }

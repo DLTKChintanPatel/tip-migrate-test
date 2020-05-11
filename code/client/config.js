@@ -24,7 +24,7 @@ System.config({
 
   map: {
     "AngularPlus/AngularPlus": "github:AngularPlus/AngularPlus@0.9.3",
-    "DevExpress": "github:DevExpress/bower-devextreme@19.1.5",
+    "DevExpress": "npm:devextreme@19.2.7",
     "angular": "github:angular/bower-angular@1.6.4",
     "angular-animate": "github:angular/bower-angular-animate@1.6.4",
     "angular-mocks": "npm:angular-mocks@1.6.4",
@@ -196,6 +196,9 @@ System.config({
       "systemjs-json": "github:systemjs/plugin-json@0.1.2",
       "util": "github:jspm/nodelibs-util@0.1.0"
     },
+    "npm:ansi-styles@3.2.1": {
+      "color-convert": "npm:color-convert@1.9.3"
+    },
     "npm:asn1.js@4.10.1": {
       "bn.js": "npm:bn.js@4.11.8",
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
@@ -343,6 +346,21 @@ System.config({
       "strip-ansi": "npm:strip-ansi@4.0.0",
       "wrap-ansi": "npm:wrap-ansi@2.1.0"
     },
+    "npm:cliui@5.0.0": {
+      "process": "github:jspm/nodelibs-process@0.1.2",
+      "string-width": "npm:string-width@3.1.0",
+      "strip-ansi": "npm:strip-ansi@5.2.0",
+      "wrap-ansi": "npm:wrap-ansi@5.1.0"
+    },
+    "npm:clone@2.1.2": {
+      "buffer": "github:jspm/nodelibs-buffer@0.1.1"
+    },
+    "npm:color-convert@1.9.3": {
+      "color-name": "npm:color-name@1.1.3"
+    },
+    "npm:color-name@1.1.3": {
+      "assert": "github:jspm/nodelibs-assert@0.1.0"
+    },
     "npm:combined-stream@1.0.7": {
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
       "delayed-stream": "npm:delayed-stream@1.0.0",
@@ -435,6 +453,17 @@ System.config({
     "npm:debug@2.6.9": {
       "ms": "npm:ms@2.0.0"
     },
+    "npm:deep-equal@1.1.1": {
+      "is-arguments": "npm:is-arguments@1.0.4",
+      "is-date-object": "npm:is-date-object@1.0.2",
+      "is-regex": "npm:is-regex@1.0.5",
+      "object-is": "npm:object-is@1.1.2",
+      "object-keys": "npm:object-keys@1.1.1",
+      "regexp.prototype.flags": "npm:regexp.prototype.flags@1.3.0"
+    },
+    "npm:define-properties@1.1.3": {
+      "object-keys": "npm:object-keys@1.1.1"
+    },
     "npm:delayed-stream@1.0.0": {
       "stream": "github:jspm/nodelibs-stream@0.1.0",
       "util": "github:jspm/nodelibs-util@0.1.0"
@@ -443,6 +472,21 @@ System.config({
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
       "inherits": "npm:inherits@2.0.3",
       "minimalistic-assert": "npm:minimalistic-assert@1.0.1"
+    },
+    "npm:devexpress-diagram@0.1.54": {
+      "process": "github:jspm/nodelibs-process@0.1.2"
+    },
+    "npm:devextreme@19.2.7": {
+      "devexpress-diagram": "npm:devexpress-diagram@0.1.54",
+      "devexpress-gantt": "npm:devexpress-gantt@0.0.29",
+      "fs": "github:jspm/nodelibs-fs@0.1.2",
+      "jszip": "npm:jszip@3.4.0",
+      "path": "github:jspm/nodelibs-path@0.1.0",
+      "process": "github:jspm/nodelibs-process@0.1.2",
+      "quill": "npm:quill@1.3.7",
+      "showdown": "npm:showdown@1.9.1",
+      "systemjs-json": "github:systemjs/plugin-json@0.1.2",
+      "turndown": "npm:turndown@6.0.0"
     },
     "npm:diffie-hellman@5.0.3": {
       "bn.js": "npm:bn.js@4.11.8",
@@ -470,6 +514,24 @@ System.config({
     },
     "npm:end-of-stream@1.4.1": {
       "once": "npm:once@1.4.0"
+    },
+    "npm:es-abstract@1.17.5": {
+      "es-to-primitive": "npm:es-to-primitive@1.2.1",
+      "function-bind": "npm:function-bind@1.1.1",
+      "has": "npm:has@1.0.3",
+      "has-symbols": "npm:has-symbols@1.0.1",
+      "is-callable": "npm:is-callable@1.1.5",
+      "is-regex": "npm:is-regex@1.0.5",
+      "object-inspect": "npm:object-inspect@1.7.0",
+      "object-keys": "npm:object-keys@1.1.1",
+      "object.assign": "npm:object.assign@4.1.0",
+      "string.prototype.trimleft": "npm:string.prototype.trimleft@2.1.2",
+      "string.prototype.trimright": "npm:string.prototype.trimright@2.1.2"
+    },
+    "npm:es-to-primitive@1.2.1": {
+      "is-callable": "npm:is-callable@1.1.5",
+      "is-date-object": "npm:is-date-object@1.0.2",
+      "is-symbol": "npm:is-symbol@1.0.3"
     },
     "npm:escodegen@1.11.0": {
       "esprima": "npm:esprima@3.1.3",
@@ -511,6 +573,9 @@ System.config({
       "assert": "github:jspm/nodelibs-assert@0.1.0",
       "process": "github:jspm/nodelibs-process@0.1.2",
       "util": "github:jspm/nodelibs-util@0.1.0"
+    },
+    "npm:fast-diff@1.1.2": {
+      "process": "github:jspm/nodelibs-process@0.1.2"
     },
     "npm:fast-json-stable-stringify@2.0.0": {
       "systemjs-json": "github:systemjs/plugin-json@0.1.2"
@@ -575,6 +640,9 @@ System.config({
       "har-schema": "npm:har-schema@2.0.0",
       "systemjs-json": "github:systemjs/plugin-json@0.1.2"
     },
+    "npm:has@1.0.3": {
+      "function-bind": "npm:function-bind@1.1.1"
+    },
     "npm:hash-base@3.0.4": {
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
       "inherits": "npm:inherits@2.0.1",
@@ -615,6 +683,9 @@ System.config({
       "string_decoder": "github:jspm/nodelibs-string_decoder@0.1.0",
       "systemjs-json": "github:systemjs/plugin-json@0.1.2"
     },
+    "npm:immediate@3.0.6": {
+      "process": "github:jspm/nodelibs-process@0.1.2"
+    },
     "npm:inherits@2.0.1": {
       "util": "github:jspm/nodelibs-util@0.1.0"
     },
@@ -623,6 +694,12 @@ System.config({
     },
     "npm:is-fullwidth-code-point@1.0.0": {
       "number-is-nan": "npm:number-is-nan@1.0.1"
+    },
+    "npm:is-regex@1.0.5": {
+      "has": "npm:has@1.0.3"
+    },
+    "npm:is-symbol@1.0.3": {
+      "has-symbols": "npm:has-symbols@1.0.1"
     },
     "npm:isexe@2.0.0": {
       "fs": "github:jspm/nodelibs-fs@0.1.2",
@@ -696,6 +773,14 @@ System.config({
       "util": "github:jspm/nodelibs-util@0.1.0",
       "verror": "npm:verror@1.10.0"
     },
+    "npm:jszip@3.4.0": {
+      "buffer": "github:jspm/nodelibs-buffer@0.1.1",
+      "lie": "npm:lie@3.3.0",
+      "pako": "npm:pako@1.0.11",
+      "process": "github:jspm/nodelibs-process@0.1.2",
+      "set-immediate-shim": "npm:set-immediate-shim@1.0.1",
+      "stream": "github:jspm/nodelibs-stream@0.1.0"
+    },
     "npm:lcid@2.0.0": {
       "invert-kv": "npm:invert-kv@2.0.0",
       "systemjs-json": "github:systemjs/plugin-json@0.1.2"
@@ -703,6 +788,10 @@ System.config({
     "npm:levn@0.3.0": {
       "prelude-ls": "npm:prelude-ls@1.1.2",
       "type-check": "npm:type-check@0.3.2"
+    },
+    "npm:lie@3.3.0": {
+      "immediate": "npm:immediate@3.0.6",
+      "process": "github:jspm/nodelibs-process@0.1.2"
     },
     "npm:locate-path@3.0.0": {
       "p-locate": "npm:p-locate@3.0.0",
@@ -780,6 +869,19 @@ System.config({
     "npm:oauth-sign@0.9.0": {
       "crypto": "github:jspm/nodelibs-crypto@0.1.0"
     },
+    "npm:object-inspect@1.7.0": {
+      "util": "github:jspm/nodelibs-util@0.1.0"
+    },
+    "npm:object-is@1.1.2": {
+      "define-properties": "npm:define-properties@1.1.3",
+      "es-abstract": "npm:es-abstract@1.17.5"
+    },
+    "npm:object.assign@4.1.0": {
+      "define-properties": "npm:define-properties@1.1.3",
+      "function-bind": "npm:function-bind@1.1.1",
+      "has-symbols": "npm:has-symbols@1.0.1",
+      "object-keys": "npm:object-keys@1.1.1"
+    },
     "npm:omggif@1.0.7": {
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
       "fs": "github:jspm/nodelibs-fs@0.1.2",
@@ -821,6 +923,10 @@ System.config({
       "p-limit": "npm:p-limit@2.2.0"
     },
     "npm:pako@0.2.9": {
+      "buffer": "github:jspm/nodelibs-buffer@0.1.1",
+      "process": "github:jspm/nodelibs-process@0.1.2"
+    },
+    "npm:pako@1.0.11": {
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
       "process": "github:jspm/nodelibs-process@0.1.2"
     },
@@ -918,6 +1024,21 @@ System.config({
       "process": "github:jspm/nodelibs-process@0.1.2",
       "yargs": "npm:yargs@12.0.5"
     },
+    "npm:quill-delta@3.6.3": {
+      "deep-equal": "npm:deep-equal@1.1.1",
+      "extend": "npm:extend@3.0.2",
+      "fast-diff": "npm:fast-diff@1.1.2"
+    },
+    "npm:quill@1.3.7": {
+      "buffer": "github:jspm/nodelibs-buffer@0.1.1",
+      "clone": "npm:clone@2.1.2",
+      "deep-equal": "npm:deep-equal@1.1.1",
+      "eventemitter3": "npm:eventemitter3@2.0.3",
+      "extend": "npm:extend@3.0.2",
+      "parchment": "npm:parchment@1.1.4",
+      "process": "github:jspm/nodelibs-process@0.1.2",
+      "quill-delta": "npm:quill-delta@3.6.3"
+    },
     "npm:randombytes@2.1.0": {
       "buffer": "github:jspm/nodelibs-buffer@0.1.1",
       "crypto": "github:jspm/nodelibs-crypto@0.1.0",
@@ -953,6 +1074,10 @@ System.config({
       "stream": "github:jspm/nodelibs-stream@0.1.0",
       "string_decoder": "npm:string_decoder@1.1.1",
       "util-deprecate": "npm:util-deprecate@1.0.2"
+    },
+    "npm:regexp.prototype.flags@1.3.0": {
+      "define-properties": "npm:define-properties@1.1.3",
+      "es-abstract": "npm:es-abstract@1.17.5"
     },
     "npm:request@2.88.0": {
       "aws-sign2": "npm:aws-sign2@0.7.0",
@@ -994,6 +1119,9 @@ System.config({
     "npm:require-main-filename@1.0.1": {
       "process": "github:jspm/nodelibs-process@0.1.2"
     },
+    "npm:require-main-filename@2.0.0": {
+      "process": "github:jspm/nodelibs-process@0.1.2"
+    },
     "npm:rgbcolor@1.0.1": {
       "process": "github:jspm/nodelibs-process@0.1.2"
     },
@@ -1030,6 +1158,12 @@ System.config({
     },
     "npm:shebang-command@1.2.0": {
       "shebang-regex": "npm:shebang-regex@1.0.0"
+    },
+    "npm:showdown@1.9.1": {
+      "fs": "github:jspm/nodelibs-fs@0.1.2",
+      "process": "github:jspm/nodelibs-process@0.1.2",
+      "systemjs-json": "github:systemjs/plugin-json@0.1.2",
+      "yargs": "npm:yargs@14.2.3"
     },
     "npm:signal-exit@3.0.2": {
       "assert": "github:jspm/nodelibs-assert@0.1.0",
@@ -1080,6 +1214,29 @@ System.config({
       "is-fullwidth-code-point": "npm:is-fullwidth-code-point@2.0.0",
       "strip-ansi": "npm:strip-ansi@4.0.0"
     },
+    "npm:string-width@3.1.0": {
+      "emoji-regex": "npm:emoji-regex@7.0.3",
+      "is-fullwidth-code-point": "npm:is-fullwidth-code-point@2.0.0",
+      "strip-ansi": "npm:strip-ansi@5.2.0"
+    },
+    "npm:string.prototype.trimend@1.0.1": {
+      "define-properties": "npm:define-properties@1.1.3",
+      "es-abstract": "npm:es-abstract@1.17.5"
+    },
+    "npm:string.prototype.trimleft@2.1.2": {
+      "define-properties": "npm:define-properties@1.1.3",
+      "es-abstract": "npm:es-abstract@1.17.5",
+      "string.prototype.trimstart": "npm:string.prototype.trimstart@1.0.1"
+    },
+    "npm:string.prototype.trimright@2.1.2": {
+      "define-properties": "npm:define-properties@1.1.3",
+      "es-abstract": "npm:es-abstract@1.17.5",
+      "string.prototype.trimend": "npm:string.prototype.trimend@1.0.1"
+    },
+    "npm:string.prototype.trimstart@1.0.1": {
+      "define-properties": "npm:define-properties@1.1.3",
+      "es-abstract": "npm:es-abstract@1.17.5"
+    },
     "npm:string_decoder@0.10.31": {
       "buffer": "github:jspm/nodelibs-buffer@0.1.1"
     },
@@ -1092,6 +1249,9 @@ System.config({
     },
     "npm:strip-ansi@4.0.0": {
       "ansi-regex": "npm:ansi-regex@3.0.0"
+    },
+    "npm:strip-ansi@5.2.0": {
+      "ansi-regex": "npm:ansi-regex@4.1.0"
     },
     "npm:timers-browserify@1.4.2": {
       "process": "npm:process@0.11.10"
@@ -1120,6 +1280,9 @@ System.config({
       "safe-buffer": "npm:safe-buffer@5.1.2",
       "tls": "github:jspm/nodelibs-tls@0.1.0",
       "util": "github:jspm/nodelibs-util@0.1.0"
+    },
+    "npm:turndown@6.0.0": {
+      "process": "github:jspm/nodelibs-process@0.1.2"
     },
     "npm:type-check@0.3.2": {
       "prelude-ls": "npm:prelude-ls@1.1.2"
@@ -1194,6 +1357,11 @@ System.config({
       "string-width": "npm:string-width@1.0.2",
       "strip-ansi": "npm:strip-ansi@3.0.1"
     },
+    "npm:wrap-ansi@5.1.0": {
+      "ansi-styles": "npm:ansi-styles@3.2.1",
+      "string-width": "npm:string-width@3.1.0",
+      "strip-ansi": "npm:strip-ansi@5.2.0"
+    },
     "npm:xmldom@0.1.27": {
       "process": "github:jspm/nodelibs-process@0.1.2"
     },
@@ -1203,6 +1371,13 @@ System.config({
       "util": "github:jspm/nodelibs-util@0.1.0"
     },
     "npm:yargs-parser@11.1.1": {
+      "camelcase": "npm:camelcase@5.3.1",
+      "decamelize": "npm:decamelize@1.2.0",
+      "path": "github:jspm/nodelibs-path@0.1.0",
+      "process": "github:jspm/nodelibs-process@0.1.2",
+      "util": "github:jspm/nodelibs-util@0.1.0"
+    },
+    "npm:yargs-parser@15.0.1": {
       "camelcase": "npm:camelcase@5.3.1",
       "decamelize": "npm:decamelize@1.2.0",
       "path": "github:jspm/nodelibs-path@0.1.0",
@@ -1226,6 +1401,23 @@ System.config({
       "which-module": "npm:which-module@2.0.0",
       "y18n": "npm:y18n@4.0.0",
       "yargs-parser": "npm:yargs-parser@11.1.1"
+    },
+    "npm:yargs@14.2.3": {
+      "cliui": "npm:cliui@5.0.0",
+      "decamelize": "npm:decamelize@1.2.0",
+      "find-up": "npm:find-up@3.0.0",
+      "fs": "github:jspm/nodelibs-fs@0.1.2",
+      "get-caller-file": "npm:get-caller-file@2.0.5",
+      "path": "github:jspm/nodelibs-path@0.1.0",
+      "process": "github:jspm/nodelibs-process@0.1.2",
+      "require-directory": "npm:require-directory@2.1.1",
+      "require-main-filename": "npm:require-main-filename@2.0.0",
+      "set-blocking": "npm:set-blocking@2.0.0",
+      "string-width": "npm:string-width@3.1.0",
+      "util": "github:jspm/nodelibs-util@0.1.0",
+      "which-module": "npm:which-module@2.0.0",
+      "y18n": "npm:y18n@4.0.0",
+      "yargs-parser": "npm:yargs-parser@15.0.1"
     }
   }
 });

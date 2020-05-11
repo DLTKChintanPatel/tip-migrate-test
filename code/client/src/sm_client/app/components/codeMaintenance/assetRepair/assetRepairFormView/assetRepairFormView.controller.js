@@ -1,4 +1,4 @@
-// LINT_TAG A11AC04236FD4CDB0AB7930A836ABB0F1918C614095DE6826BE67B531A28ACF4
+// LINT_TAG 2B5BD0066A1164B604F8C9FABE99C3242F8A73286C26859350273A13C7222772
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -256,6 +256,7 @@ class assetRepairFormViewController extends AssetRepairController {
                         this.domain.repairCodeList = data.gtRepairCdList;
                         this.domain.repairCodeListFormatted = {};
                         this.domain.repairCodeList.forEach(elem => this.domain.repairCodeListFormatted[elem.repairCode] = elem.repairCode + " - " + elem.repairDesc);
+                        this.domain.repairCodeListFormatted.sort();
                     }
                 } );
         }

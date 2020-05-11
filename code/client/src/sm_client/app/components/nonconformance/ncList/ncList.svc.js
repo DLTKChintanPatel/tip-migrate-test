@@ -1,4 +1,4 @@
-// LINT_TAG B537C40820F06E6E5BA68A6D953649E566E8D549366717A10CE48BCC86C8B727
+// LINT_TAG 2CB57549C5931D517E4A66FE966BA5CCC31EAC5D8E076C28E9E73246BF695C23
 'use strict';
 import $log from 'hlog';
 
@@ -41,6 +41,10 @@ class ncListService {
             "isNcViewOnly":   data.isNcViewOnly
         };
         return this.dataService.getNcRecord(request).then(result => result.data);
+    }
+
+    validateApprovedGrp(param) {
+        return this.dataService.validateApprovedGrp(param).then(result => result.data);
     }
 
     getListGridColumns(lang, $scope, $compile) {
@@ -445,6 +449,12 @@ class ncListService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'ncDateDis',
+                "dataType":  "date",
+                "caption":   lang.DATE_DISPOSITIONED
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'ncDateAppr',
                 "dataType":  "date",
                 "caption":   lang.DATE_APPROVED
@@ -490,6 +500,12 @@ class ncListService {
                 "dataField": 'binLocationCode',
                 "dataType":  'string',
                 "caption":   lang.BIN_LOCATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lotNumber',
+                "dataType":  'string',
+                "caption":   lang.LOT_CODE
             }
         ];
         return columns;

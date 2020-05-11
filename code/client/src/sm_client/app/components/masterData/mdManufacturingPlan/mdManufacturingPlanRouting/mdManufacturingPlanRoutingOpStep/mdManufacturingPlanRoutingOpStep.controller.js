@@ -1,4 +1,4 @@
-// LINT_TAG 62E3C16A5472079C9E2C6A07C80CFE09850E8DA0DA1E995F37B58DB2C2B9DD40
+// LINT_TAG E9789C7C67E4B0EDD67D1B3D19199E17E785E204BE3D9490017DB2880F8BC72F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -486,6 +486,9 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             if (self.opRecordedEdited == true && (index >= 0 && index != self.selectedStepIndex)) {
                 e.cancel = true;
             }
+            if (e.data.launchExternalType == "P" && (e.column.dataField == "opControlInspection" || e.column.dataField == "opControlManufacturing" || e.column.dataField == "opControlOsp")) {
+                e.cancel = true;
+            }
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
@@ -500,6 +503,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                             { "key": 'N', "value": 'N' },
                             { "key": 'I', "value": 'I' },
                             { "key": 'S', "value": 'S' },
+                            { "key": 'P', "value": 'P' },
                         ],
                         "valueExpr":   'key',
                         "displayExpr": 'value'
@@ -652,6 +656,11 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         }
                         e.setValue(args.value.toUpperCase());
                         self.opRecordedEdited = true;
+                        if (args.value == "P") {
+                            self.selectedStep.opControlInspection = false;
+                            self.selectedStep.opControlManufacturing = true;
+                            self.selectedStep.opControlOsp = false;
+                        }
                     };
                 } else if ( e.dataField == 'deptCode' ) {
                     e.editorElement.addClass( "uppercase" );
@@ -911,7 +920,9 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
 
     fillRowOpCodeDesc (row) {
         for (let j = 0; j < this.operationCodes.length; j++) {
-            if (row.operationCode == this.operationCodes[j].operationCode) {
+            if ((row.operationCode == this.operationCodes[j].operationCode) &&
+                (row.planNumber == this.operationCodes[j].planNumber) &&
+                (row.planRevision == this.operationCodes[j].planRevision)) {
                 row.operationDesc = this.operationCodes[j].operationDesc;
                 row.launchExternalType = this.operationCodes[j].launchExternalType;
                 row.reworkStep = this.operationCodes[j].reworkStep;
@@ -925,8 +936,6 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 // row.hostOrganization = this.operationCodes[j].hostOrganization;
                 // row.hostMrpType = this.operationCodes[j].hostMrpType;
                 row.commonOperation = this.operationCodes[j].commonOperation;
-                row.planNumber = this.operationCodes[j].planNumber;
-                row.planRevision = this.operationCodes[j].planRevision;
             }
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG A21320DEE1BA08E4273DA37505BA607F636C0DFF894B1EF3B1EDFD1559AC9E9
+// LINT_TAG 1C092B42E1C66FC0F17A2F3E72C56A67A87A5B0BE9A8E08A1A45544F51CF77C6
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -154,7 +154,7 @@ class GTMasterGridViewController extends GTMasterController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'category',
+                "dataField": 'freqChangeDate',
                 "caption":   lang.DATE_FREQUENCY_CHANGED
             },
             {
@@ -221,7 +221,7 @@ class GTMasterGridViewController extends GTMasterController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'RStatus',
+                "dataField": 'gtStatusCode',
                 "caption":   lang.TOOL_STATUS
             },
             {
@@ -440,7 +440,7 @@ class GTMasterGridViewController extends GTMasterController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'location',
+                "dataField": 'locationCode',
                 "caption":   lang.LOCATION_CODE
             }
 

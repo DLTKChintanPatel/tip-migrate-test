@@ -1,4 +1,4 @@
-// LINT_TAG 254B78380ED834E50397534CC718FD2C522F29F94D0C3FEA8C167B0C3BD876F2
+// LINT_TAG A76D747A29009F4EBE796095259B62AC1833536133FACE62DB5650F203BE43C4
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -82,6 +82,7 @@ class OperationCodeDetailsController extends OperationCodeController {
             "I": this.vari[0].IN_PROCESS_INSPECTION,
             "S": this.vari[0].SIMPLE_TEST_INSPECTION,
             "N": this.vari[0].NORMAL_MANUFACTURING,
+            "P": this.vari[0].PARENT_OPERATION
         };
         this.reqSfeWitnessList = [ 'N', 'M', 'P' ];
         this.requiredToolsList = [];
@@ -164,6 +165,7 @@ class OperationCodeDetailsController extends OperationCodeController {
     }
 
     createNewOperationCode () {
+        this.domain.isNewOperationCodeMode = false;
         this.originalOperationRecord = this.domain.currentSelectedOperationRecord;
         this.operationRecord = {};
         this.domain.currentSelectedOperationRecord = this.operationRecord;
@@ -238,6 +240,7 @@ class OperationCodeDetailsController extends OperationCodeController {
             "I": this.vari[0].IN_PROCESS_INSPECTION,
             "S": this.vari[0].SIMPLE_TEST_INSPECTION,
             "N": this.vari[0].NORMAL_MANUFACTURING,
+            "P": this.vari[0].PARENT_OPERATION
         };
         this.screenIsViewOnly = false;
         this.isNew = true;
@@ -515,7 +518,12 @@ class OperationCodeDetailsController extends OperationCodeController {
     }
 
     operationMethodChanged () {
-        if ( this.operationRecord.launchExternalType != 'N' ) {
+        if (this.operationRecord.launchExternalType == 'P') {
+            this.operationRecord.opControlFromHost = "F";
+            this.operationRecord.opControlInspection = "F";
+            this.operationRecord.opControlOsp = "F";
+            this.operationRecord.opControlManufacturing = "T";
+        } else if ( this.operationRecord.launchExternalType != 'N' ) {
             this.operationRecord.reqSfeWitness == 'N';
         } else {
             this.operationRecord.opControlManufacturing = "T";
@@ -609,7 +617,7 @@ class OperationCodeDetailsController extends OperationCodeController {
             && this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision == operationRecord.planRevision) {
             if (this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode) {
                 let params = {
-                    "routeCodeTemplateList": [ this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode ],
+                    "routeCodeTemplateList": [ this.mdManufacturingPlanDomain.currentSelectedRecord ],
                     "operationRecord":       operationRecord
                 };
                 this.dataService.updateRouteCodeTemplateList( params ).then( data =>{

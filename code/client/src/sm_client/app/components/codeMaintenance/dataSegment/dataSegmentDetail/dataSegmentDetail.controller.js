@@ -1,4 +1,4 @@
-// LINT_TAG 7A8C00DBAF1C72E9AB2E953D9F6A085E765DF054F440D808875A80E031056AFE
+// LINT_TAG 7D5E924907817188AF82DA79DE6DB2CB103AF16DE6EC16D1DF9D4AE2FAE13973
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -152,6 +152,7 @@ class DataSegmentDetailController extends DataSegmentController {
 
     filterSegmentTypeList() {
         if (this.segmentRecord) {
+            let sortedSegmentTypeList = [];
             if ((this.segmentRecord.appliesToOperation == 'T' || this.segmentRecord.appliesToOperation == true) &&
                 (this.segmentRecord.appliesToAM != 'T' || this.segmentRecord.appliesToAM == false) &&
                 (this.segmentRecord.appliesToDM != 'T' || this.segmentRecord.appliesToDM == false) &&
@@ -162,10 +163,11 @@ class DataSegmentDetailController extends DataSegmentController {
                 (this.segmentRecord.appliesToRI != 'T' || this.segmentRecord.appliesToRI == false) &&
                 (this.segmentRecord.appliesToIP != 'T' || this.segmentRecord.appliesToIP == false) &&
                 (this.segmentRecord.appliesToCH != 'T' || this.segmentRecord.appliesToCH == false)) {
-                return this.segmentTypeList;
+                sortedSegmentTypeList = angular.copy(this.segmentTypeList);
             } else {
-                return this.segmentTypeList.filter(segmentType => segmentType.id != 'spcDataEntry' && segmentType.id != 'customDataCalculation' && segmentType.id != 'timeLapseEvent' && segmentType.id != 'timeControlled');
+                sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id != 'spcDataEntry' && segmentType.id != 'customDataCalculation' && segmentType.id != 'timeLapseEvent' && segmentType.id != 'timeControlled');
             }
+            return sortedSegmentTypeList.sort((a, b) => (a.name > b.name) ? 1 : -1);
         }
     }
 
@@ -1661,6 +1663,25 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.assetInputType = 'assetNumber';
         this.clearAssetInputs(true);
         this.setAssetInputLabel();
+    }
+
+    testConnection() {
+        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
+            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
+            let params = {
+                "deviceId":      this.segmentRecord.machineDataDeviceId ? this.segmentRecord.machineDataDeviceId : "",
+                "testName":      this.segmentRecord.machineDataTestName ? this.segmentRecord.machineDataTestName : "",
+                "orderNumber":   "",
+                "operationCode": ""
+            };
+            this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.value) {
+                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        }
     }
 }
 

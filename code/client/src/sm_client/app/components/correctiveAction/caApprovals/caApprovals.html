@@ -52,7 +52,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES }}" ng-click="vm.yesMarkNotAppli()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}" ng-click="vm.unlockRecord()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
                 </div>
             </div>
         </div>
@@ -86,7 +86,7 @@
                         <!-- Button -->
                         <div class="col-sm-12 controls">
                             <a href="#" class="btn btn-success" ng-click="vm.changeAppr()" ng-attr-title="{{vm.vari[0].OK }}">{{vm.vari[0].OK}}</a>
-                            <a href="#" class="btn btn-primary" ng-click="vm.apprModelClear()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</a>
+                            <a href="#" class="btn btn-primary" ng-click="vm.apprModelClear();vm.unlockRecord();" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</a>
                         </div>
                     </div>
                 </form>
@@ -105,7 +105,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES }}" ng-click="vm.yesMarkAsApproved()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}" ng-click="vm.unlockRecord();"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
                 </div>
             </div>
         </div>
@@ -120,7 +120,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES }}" ng-click="vm.yesMarkAsReject()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}" ng-click="vm.unlockRecord();"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -133,7 +133,7 @@
                     {{vm.warningMessage}}
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.unlockRecord()" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
                 </div>
             </div>
         </div>
@@ -159,7 +159,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" ng-click="vm.clearComments()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div></button>
+                    <button type="button" class="btn btn-default" ng-click="vm.clearComments();vm.unlockRecord();" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div></button>
                     <button type="button" class="btn btn-primary" ng-click="vm.saveComments()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
                 </div>
             </div>

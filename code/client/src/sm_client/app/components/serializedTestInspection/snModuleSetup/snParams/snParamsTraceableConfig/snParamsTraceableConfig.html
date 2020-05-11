@@ -1,6 +1,6 @@
 <div id="tc" class=" white-bk" style="padding:20px">
     <div class="row margin-btn-rows">   
-        <div class="col-md-9 col-sm-12 col-xs-12">
+        <div class="col-md-10 col-sm-12 col-xs-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION_MANAGEMENT}}">{{vm.vari[0].TRACEABLE_CONFIGURATION_MANAGEMENT}}</legend>
                 <div class="row margin-btn-rows">
@@ -77,7 +77,7 @@
         </div>
     </div>
     <div class="row margin-btn-rows">   
-        <div class="col-md-9 col-sm-12 col-xs-12">
+        <div class="col-md-10 col-sm-12 col-xs-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-11 col-sm-6 col-xs-6">
                     <label style="float:right" ng-mouseenter="vm.openHelpInfo('When_Updating_Item_Master_Traceability', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].WHEN_UPDATING_ITEM_MASTER_TRACEABILITY_REQUIREMENTS_PROMPT_USER_TO_UPDATE_MATCHING_TRACEABLE_BOM_LL_RECORDS}}</label>
@@ -116,8 +116,7 @@
                     <label style="float:right" ng-mouseenter="vm.openHelpInfo('Pull_Part_Revision_from', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PULL_UPPER_LEVEL_PART_REVISION_FROM_TRACEABLE_BOM_OR_RECEIVER_WO_NEITHER}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                    <select class="form-control" ng-model="vm.domain.selectedListRow.revFromBomRecv" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                        <option ng-repeat="select in ['T','R','N']" value="{{select}}">{{select}}</option>
+                    <select class="form-control" ng-model="vm.domain.selectedListRow.revFromBomRecv" ng-options="item.id as item.name for item in vm.trnOptions" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                     </select>
                 </div>
             </div>
@@ -126,8 +125,7 @@
                     <label style="float:right" ng-mouseenter="vm.openHelpInfo('Pull_Part_Revision_from', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PULL_LOWER_LEVEL_PART_REVISION_FROM_TRACEABLE_BOM_OR_RECEIVER_WO_NEITHER}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                    <select class="form-control" ng-model="vm.domain.selectedListRow.lowerRevFromBomRecv" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                        <option ng-repeat="select in ['T','R','N']" value="{{select}}">{{select}}</option>
+                    <select class="form-control" ng-model="vm.domain.selectedListRow.lowerRevFromBomRecv" ng-options="item.id as item.name for item in vm.trnOptions" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                     </select>
                 </div>
             </div>
@@ -145,7 +143,7 @@
                     <label style="float:right" ng-mouseenter="vm.openHelpInfo('Substitute_Value_to_be_used_when', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SUBSTITUTE_VALUE_FOR_PART_REVISION_WHEN_PART_REVISION_IS_NOT_USED_OR_IS_NULL }}</label>
                 </div>
                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                    <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.substPartRev" name="none" autocomplete="off"/>
+                    <input type="text" class="form-control" maxlength="3" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.substPartRev" name="none" autocomplete="off"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -165,7 +163,7 @@
                                 <label style="float:right">{{vm.vari[0].ENABLE_EMAIL_NOTIFICATION_FOR_LOWER_LEVEL_CONFIGURATION_DELETION_OR_ADDITION}}</label>
                             </div>
                             <div class="col-md-1 col-sm-1 col-xs-1">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setTraceableConfigurationScreenAccess()" ng-model="vm.domain.selectedListRow.enableLowerTraceConfEmail"/>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setTraceableConfigurationScreenAccess() || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.enableLowerTraceConfEmail"/>
                             </div>
                         </div>
                         <div class="row" >
@@ -173,8 +171,8 @@
                                 <label style="float:right">{{vm.vari[0].EMAIL_TEMPLATE}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.notifyTemplate" ng-disabled="vm.domain.selectedListRow.enableLowerTraceConfEmail == 'F'"/>
-                                <span ng-click="vm.openNotificationTemplateFind()"
+                                <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.notifyTemplate" ng-disabled="vm.domain.selectedListRow.enableLowerTraceConfEmail == 'F' || !vm.domain.setScreenAccess()"/>
+                                <span ng-click="vm.openNotificationTemplateFind()" ng-if="vm.domain.setScreenAccess()"
                                     ng-hide="vm.domain.selectedListRow.enableLowerTraceConfEmail == 'F'"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>

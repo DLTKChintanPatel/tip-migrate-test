@@ -1,4 +1,4 @@
-// LINT_TAG EF8931173587F7F86876F5FD27B0AED98F34F289872C083E2C7440AE5EC67386
+// LINT_TAG 9B1AA5B4BC06916E272898194E31A86EB99C48FD0094CCFC2AE39C38F407A82D
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -77,6 +77,7 @@ class MdManufacturingPlanController extends masterDataController {
                         }
                         return item.planningType;
                     });
+                    this.domain.planningTypeList.sort();
                 }
             }
         });
@@ -94,6 +95,7 @@ class MdManufacturingPlanController extends masterDataController {
             } else {
                 if (data.approvalList) {
                     this.domain.planningApprovalTypeList = data.approvalList.map(item => item.planningApprovalType);
+                    this.domain.planningApprovalTypeList.sort();
                 }
             }
         });
@@ -198,7 +200,9 @@ class MdManufacturingPlanController extends masterDataController {
             "planApprovalStatus":   'NEW',
             "priorPlanOnHold":      'T',
             "priorPlanOnHoldValue": true,
-            "planningType":         this.domain.defaultPlanningType
+            "planningType":         this.domain.defaultPlanningType,
+            "mrpRouteRev":          "NEW"
+
         };
     }
 
@@ -340,6 +344,10 @@ class MdManufacturingPlanController extends masterDataController {
                     if (data.message) {
                         this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        if (data.workOrderList) {
+                            let message = this.getVariMessage('ROUTE_FROM_PRIOR_PLAN_REVISION_APPLIED_WO').replace('%1%', data.workOrderList.join(', '));
+                            this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
                         this.domain.currentSelectedRecordOriginalData = data.manufacturingPlan;
                         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
                         let previousPlanIndex = this.domain.manufacturingPlanListGridData.findIndex(row => row.planNumber == this.domain.currentSelectedRecord.planNumber);

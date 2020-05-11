@@ -113,7 +113,7 @@ class SnParamsCommentsController extends SnParamsController {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 if (this.domain.selectedListRow) {
-                    if (this.domain.dataChanged ) {
+                    if (this.domain.dataChanged&& !super.getGoingToState().includes("snparams")  ) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         angular.element( '#snParamsCommentsWarningModal' ).modal( 'show' );

@@ -1,4 +1,4 @@
-// LINT_TAG B6249869733DBC2667A0538B4B3BAFCF63708111CD02523D3427411B15BC38B7
+// LINT_TAG FE691469B5B001F6DF4FD24D675FD46AF6E4F4B416E03D94B468518F0135F6E4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,6 +11,7 @@ import businessUnitSetupDetails from './businessUnitSetupDetails/businessUnitSet
 import businessUnitIntegration from './businessUnitIntegration/businessUnitIntegration';
 import businessUnitInterface from './businessUnitInterface/businessUnitInterface';
 import businessUnitActivation from './businessUnitActivation/businessUnitActivation';
+import businessUnitCronScheduler from './businessUnitCronScheduler/businessUnitCronScheduler';
 import businessUnitAutomationInterface from './businessUnitInterface/businessUnitAutomationInterface/businessUnitAutomationInterface';
 import businessUnitGeneralInterface from './businessUnitInterface/businessUnitGeneralInterface/businessUnitGeneralInterface';
 import businessUnitOutboundInterface from './businessUnitInterface/businessUnitOutboundInterface/businessUnitOutboundInterface';
@@ -19,7 +20,7 @@ import businessUnitDeltekInterface from './businessUnitInterface/businessUnitDel
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import 'angular-ui-sortable';
 import messageDialogBox from '../../messageDialogBox/MessageDialogBox';
 // import Grid from '../../grid/grid';
@@ -32,6 +33,7 @@ let businessUnitSetup = angular.module('app.accesscontrol.businessunitsetup', [
     businessUnitActivation.name,
     businessUnitIntegration.name,
     businessUnitInterface.name,
+    businessUnitCronScheduler.name,
     businessUnitGeneralInterface.name,
     businessUnitAutomationInterface.name,
     businessUnitOracleInterface.name,

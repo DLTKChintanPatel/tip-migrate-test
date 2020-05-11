@@ -1,0 +1,69 @@
+<div role="tabpanel" class="tab-pane active white-bk" >
+    <div class="row margin-btn-rows">
+        <div class="col-sm-12">
+            <div class="pull-right">
+                <button class="btn" title="New" ng-disabled="vm.isEditable() || vm.recordEdited || !vm.getCurrentSelectedWorkOrder() || vm.isSfePriorityExist()" ng-click="vm.addNewSfeWoPriority()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-disabled="vm.isEditable() || vm.recordEdited || !vm.getCurrentSelectedWorkOrder() || !vm.isSfePriorityExist()" ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" ng-disabled="vm.isEditable() || !vm.getCurrentSelectedWorkOrder() || !vm.recordEdited" ng-click="vm.saveSfePriorityRecord()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-disabled="vm.isEditable() || !vm.getCurrentSelectedWorkOrder() || !vm.recordEdited" ng-click="vm.cancelChange()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-12 col-md-4 col-lg-4">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SFE_WORK_ORDER_PRIORITY}}"> {{vm.vari[0].SFE_WORK_ORDER_PRIORITY}} </label>
+                <select class="form-control input-sm" ng-disabled="vm.isEditable() || !vm.getCurrentSelectedWorkOrder() || (!vm.isSfePriorityExist() && !vm.recordEdited )"  ng-model="vm.sfePriority.priority" ng-change="vm.dataChanged()" ng-disabled="" ng-options="sfeWOPriority for sfeWOPriority in vm.domain.sfeWorkOrderPriorityList"></select>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-4 col-lg-4">
+            <label class="wrap-lablel" >{{vm.vari[0].HOST_WORK_ORDER_PRIORITY}}</label>
+            <input type="number" readonly class="form-control input-sm"  ng-model="vm.workOrderData.hostWorkOrderPriority">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-4 col-lg-4">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIORITY_SEQ}}" >{{vm.vari[0].PRIORITY_SEQ}}</label>
+                <input type="number" readonly class="form-control" ng-value="vm.sfePriority.prioritySequence" >
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-4 col-lg-4">
+            <label class="wrap-lablel" >{{vm.vari[0].PROJECT_PRIORITY_RATING}}</label>
+            <input type="text" readonly class="form-control input-sm"  ng-model="vm.workOrderData.projectPriorityRating">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-4 col-lg-4">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}" ng-mouseenter="vm.openHelpInfo('Date_Added_to_System', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}</label>
+                <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.sfePriority.dateAdded)" readonly >
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-4 col-lg-4">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADDED_BY}}" ng-mouseenter="vm.openHelpInfo('Added_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ADDED_BY}}</label>
+                <input type="text" readonly class="form-control" ng-model="vm.sfePriority.addedBy" capitalize="true">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-4 col-lg-4">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
+                <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.sfePriority.dateModified)" readonly name="none">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-4 col-lg-4">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
+                <input type="text" readonly maxlength="20" class="form-control" ng-model="vm.sfePriority.whoModified" capitalize="true" >
+            </div>
+        </div>
+    </div>
+</div>

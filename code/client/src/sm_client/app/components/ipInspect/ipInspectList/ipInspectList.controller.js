@@ -1,4 +1,4 @@
-// LINT_TAG 9080FA861DF2E091852058DB3CBCAD50D57A9CF61E725C480A840E83FB44E276
+// LINT_TAG B4AFAE55BA2BC4D68A701264169D3C0AF8EA3E09E1F74099CBF298836F73B2AE
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -132,7 +132,7 @@ class IpInspectListController extends IpInspectController {
             self.changeSelectedRow();
         } );
 
-        $scope.$on('SEND_QB_PREP', function (event, arg) {
+        $scope.$on('SEND_QB_PREP', function () {
             $log.info("Broadcast for prep_querybuilder");
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
@@ -189,34 +189,35 @@ class IpInspectListController extends IpInspectController {
         gridConfig.selection = {
             "mode": 'multiple'
         };
-        gridConfig.paginate = false;
 
-        gridConfig.paging = {
-            "enabled":  false,
-            "pageSize": 9
-        };
+        gridConfig.paging.enabled = false;
+
         gridConfig.height = 510;
 
+        gridConfig.renderAsync = true;
+        gridConfig.scrolling.mode = 'virtual';
+        gridConfig.preloadEnabled = true;
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e, true );
-            var dataGrid = getGridInstance( this.gridContainer );
+            let dataGrid = e.component;
 
             let filter = dataGrid.getCombinedFilter();
             $log.info( 'filter', filter );
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
-            var lastSelectedRow = this.domain.ipSelectRow;
-            var keys = dataGrid.getSelectedRowKeys();
+            let lastSelectedRow = this.domain.ipSelectRow;
+            let keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 && lastSelectedRow == null ) {
-                e.component.selectRowsByIndexes( 0 );
-                if ( e.component.getSelectedRowsData( 0 )[0] ) {
-                    e.component.selectRowsByIndexes( 0 );
+                dataGrid.selectRowsByIndexes( 0 );
+                if ( dataGrid.getSelectedRowsData( 0 )[0] ) {
+                    dataGrid.selectRowsByIndexes( 0 );
                     //self.setHeaderInfo(e.component.getSelectedRowsData(0)[0], this.parentScope);
-                    self.domain.ipSelectRow = e.component.getSelectedRowsData( 0 )[0];
+                    self.domain.ipSelectRow = dataGrid.getSelectedRowsData( 0 )[0];
                     self.domain.currentIpRecordIndex = 0;
                 }
             } else if ( lastSelectedRow && keys.length != 0) {
@@ -224,11 +225,11 @@ class IpInspectListController extends IpInspectController {
                 if (keysSelected.length == 0) {
                     this.domain.ipSelectRow = keys[0];
                 } else {
-                    e.component.selectRowsByIndexes( e.component.getRowIndexByKey( lastSelectedRow ) );
+                    dataGrid.selectRowsByIndexes( dataGrid.getRowIndexByKey( lastSelectedRow ) );
                 }
                 //self.setHeaderInfo(lastSelectedRow, this.parentScope);
             } else if ( lastSelectedRow) {
-                e.component.selectRowsByIndexes( e.component.getRowIndexByKey( lastSelectedRow ) );
+                dataGrid.selectRowsByIndexes( dataGrid.getRowIndexByKey( lastSelectedRow ) );
             }
 
             this.domain.ipMapSource.filter( filter ? filter : null );
@@ -241,13 +242,13 @@ class IpInspectListController extends IpInspectController {
                     .done( function ( items ) {
                         $log.info( 'My filtered datasource', items );
                         self.domain.currentIpGridResults = items;
-                        if ( self.firstLoad ) {
-                            self.domain.currentIpRecordIndex = 0;
-                            self.domain.ipSelectRow = self.domain.currentIpGridResults[self.domain.currentIpRecordIndex];
-                            self.changeSelectedRow();
-                            self.firstLoad = false;
-                        }
                     } );
+            }
+            if ( self.firstLoad ) {
+                self.domain.currentIpRecordIndex = 0;
+                self.domain.ipSelectRow = self.domain.currentIpGridResults[self.domain.currentIpRecordIndex];
+                self.changeSelectedRow();
+                self.firstLoad = false;
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -257,16 +258,20 @@ class IpInspectListController extends IpInspectController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if ( e.key ) {
-                let dataGrid = getGridInstance( this.gridContainer );
+                let dataGrid = e.component;
                 var keys = dataGrid.getSelectedRowKeys();
                 var keysSelected =  keys.filter(row => (row.ipsn === e.key.ipsn));
                 if (keysSelected.length == 0) {
-                    this.domain.ipSelectRow = keys[0];
+                    self.domain.ipSelectRow = dataGrid.getSelectedRowsData()[0];
+                    self.domain.currentIpRecordIndex = self.domain.currentIpGridResults.findIndex( item => {
+                        return item.ipsn == self.domain.ipSelectRow.ipsn;
+                    });
                 } else {
-                    self.domain.ipSelectRow = e.key;
+                    self.domain.ipSelectRow = e.data;
+                    self.domain.currentIpRecordIndex = e.dataIndex;
                 }
                 //self.navigateToTab();
-                this.$scope.$parent.vm.userSelectedIpRow(gridDoubleClick(e));
+                self.userSelectedIpRow(gridDoubleClick(e));
             }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.gridContainer, this.ipListGenericName );

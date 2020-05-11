@@ -8,7 +8,7 @@ import gtTypeActivationService from './gtTypeActivation.svc';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 
 let gtTypeActivationModule = angular.module('gttypeactivation', [
 	'ui.router', 'ui.bootstrap'

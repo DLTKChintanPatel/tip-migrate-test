@@ -1,5 +1,5 @@
-// LINT_TAG 5D8EC7756832D4B15131DBC5DD1EA2B915738DF27A7DCD07789D8B21F80C80A0
-import * as dx from 'DevExpress';
+// LINT_TAG 3353386DA731E7489EDDF1EEE5645474B1D670772472AD7F2913E704B9C2B3AC
+import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -111,7 +111,12 @@ class CorrectiveActionController extends ComponentController {
                             for (let i = 0; i < data.elements.length; i++) {
                                 data.elements[i].isCustomElement = true;
                                 this.prepareElementToDisplay(data.elements[i]);
-                                this.adminDrawerView.push(data.elements[i]);
+                                if (data.elements[i].carryForwardData) {
+                                    this.popupView = this.popupView ? this.popupView : [];
+                                    this.popupView.push(data.elements[i]);
+                                } else {
+                                    this.adminDrawerView.push(data.elements[i]);
+                                }
                                 this.customDataDivArray.push(data.elements[i].id);
                             }
                         }
@@ -1172,6 +1177,7 @@ class CorrectiveActionController extends ComponentController {
     /**Call this function for each custom element */
     prepareElementToDisplay( elementToView ) {
         elementToView.id = elementToView.elementId;
+        elementToView.carryForwardData = elementToView.carryForwardData == "T" ? true : false;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         if (this.isFromCaUIConfig) {
             elementToView.isRequiredIconVisible = true;
@@ -1322,7 +1328,7 @@ class CorrectiveActionController extends ComponentController {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
 
-            let query = dx.data.query(this.caSubscriptionGridData);
+            let query = DevExpress.data.query(this.caSubscriptionGridData);
             if (filterExpr) {
                 query = query.filter(filterExpr);
             }
@@ -2186,6 +2192,12 @@ class CorrectiveActionController extends ComponentController {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data = {};
                     data.elementId = key;
+                    data.carryForwardData = this.lookUpUIElementById[key].carryForwardData;
+                    if (!data.carryForwardData || data.carryForwardData == "F") {
+                        data.carryForwardData = false;
+                    } else if (data.carryForwardData == "T") {
+                        data.carryForwardData = true;
+                    }
                     data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
                     switch ( this.lookUpUIElementById[key].elementType ) {
                         case 'input':

@@ -1,4 +1,4 @@
-// LINT_TAG 4C3EC28AE316E4C76A37280FA7BA0AA31F8F2322FF35D38D75834417FDA7A615
+// LINT_TAG 693414ACF9817BAF61030E2A40584B94207CECCCDA65B15E9F3DDC306A47280B
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -68,8 +68,9 @@ class FaiInspectController extends FaiController {
             this.newRecord( this );
         } else {
             this.initAttachmentBars();
-            this.getFaiScope();
-            this.loadUILayout( this );
+            this.changeSelectedRow();
+            // this.getFaiScope();
+            // this.loadUILayout( this );
         }
     }
 
@@ -179,20 +180,21 @@ class FaiInspectController extends FaiController {
                 "elementType":       "searchableinput",
                 "displayLabelID":    "PART_NUMBER",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        true,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "partNumber",
                 "ngClickEventName":  "openPartFind",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "ngBlurEventName":   "partBlurred"
             },
             {
                 "id":                "partRevision",
                 "elementType":       "input",
                 "displayLabelID":    "PART_REVISION",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.turnOffPartRev,
+                "isReadOnly":        this.userViewOnly || this.turnOffPartRev || this.domain.userViewOnly,
                 "isRequired":        !this.turnOffPartRev && this.userCanEdit,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -204,7 +206,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "searchableinput",
                 "displayLabelID":    "WORK_ORDER",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || !this.domain.isNewRecord,
+                "isReadOnly":        this.userViewOnly || this.domain.isNewRecord || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -217,7 +219,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "searchableinput",
                 "displayLabelID":    "OPERATION_CODE",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        this.opCodeRequired,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -228,9 +230,10 @@ class FaiInspectController extends FaiController {
             {
                 "id":                "factoryCode",
                 "elementType":       "searchableinput",
+                // "elementType":       "searchableinput",
                 "displayLabelID":    "FACTORY_CODE",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.domain.isNewRecord,
+                "isReadOnly":        true, //this.userViewOnly || this.domain.isNewRecord || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -240,10 +243,10 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":                "firstDate",
-                "elementType":       "datetime",
+                "elementType":       "date",
                 "displayLabelID":    "DATE_FAI",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -255,7 +258,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "dropdownOper",
                 "displayLabelID":    "PART_TYPE",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        true,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -265,7 +268,7 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":             "reviewDate",
-                "elementType":    "datetime",
+                "elementType":    "date",
                 "displayLabelID": "DATE_REVIEW",
                 "isVisible":      true,
                 "isReadOnly":     true,
@@ -300,7 +303,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "dropdownOper",
                 "displayLabelID":    "FAI_TYPE",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        true,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -314,7 +317,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "input",
                 "displayLabelID":    "PARTIAL_REASON",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -326,7 +329,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "uicheckbox",
                 "displayLabelID":    "REACTIVATE_FAI",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -339,7 +342,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "input",
                 "displayLabelID":    "REACTIVATE_REASON",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -351,7 +354,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "uicheckbox",
                 "displayLabelID":    "FIRST_ARTICLE_INSPECTION_COMPLETE",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly || this.turnOffComplete,
+                "isReadOnly":        this.userViewOnly || this.turnOffComplete || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -363,7 +366,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "mixedcasesearchableinput",
                 "displayLabelID":    "COMPLETED_BY",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.isNewRecord || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -373,10 +376,10 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":                "dateCompleted",
-                "elementType":       "datetime",
+                "elementType":       "date",
                 "displayLabelID":    "DATE_COMPLETED",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.isNewRecord || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -388,7 +391,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "uicheckbox",
                 "displayLabelID":    "HARD_COPY_PRINTOUT_ON_FILE",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -403,7 +406,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "uicheckbox",
                 "displayLabelID":    "DESIGN_CHANGE",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -412,10 +415,10 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":                "configEffectiveDate",
-                "elementType":       "datetime",
+                "elementType":       "date",
                 "displayLabelID":    "CONF_EFFECTIVE_DATE",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -427,7 +430,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "uicheckbox",
                 "displayLabelID":    "PRODUCTION_LAPSE",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -439,7 +442,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "uicheckbox",
                 "displayLabelID":    "NATURAL_MAN_MADE_EVENT",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -451,7 +454,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "uicheckbox",
                 "displayLabelID":    "TOOLING_MATERIALS",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -463,7 +466,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "input",
                 "displayLabelID":    "OTHER",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -479,7 +482,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "uicheckbox",
                 "displayLabelID":    "MANUFACTURING_SOURCES",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -491,7 +494,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "uicheckbox",
                 "displayLabelID":    "MANUFACTURING_PROCESSES",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -503,7 +506,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "uicheckbox",
                 "displayLabelID":    "MANUFACTURING_INSPECTION_METHODS",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -515,7 +518,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "uicheckbox",
                 "displayLabelID":    "MANUFACTURING_LOCATION",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -530,7 +533,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "uicheckbox",
                 "displayLabelID":    "CUSTOMER_APPROVAL_REQUIRED",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -542,7 +545,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "uicheckbox",
                 "displayLabelID":    "CUSTOMER_ENGINEERING_EVALUATION",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -554,7 +557,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "uicheckbox",
                 "displayLabelID":    "CUSTOMER_OVERSIGHT_REQUIRED",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -569,7 +572,7 @@ class FaiInspectController extends FaiController {
                 "elementType":             "attachmentbarWithTextarea",
                 "displayLabelID":          "SCOPE_FAI",
                 "isVisible":               true,
-                "isReadOnly":              this.userViewOnly,
+                "isReadOnly":              this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.currentRecord",
@@ -584,7 +587,7 @@ class FaiInspectController extends FaiController {
                 "elementType":      "button",
                 "displayLabelID":   "STANDARD_REMARKS",
                 "isVisible":        this.userCanEdit,
-                "isDisabled":       this.userViewOnly,
+                "isDisabled":       this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":       false,
                 "drawRedBorder":    false,
                 "ngClickEventName": "openStandardTextFind"
@@ -595,7 +598,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "input",
                 "displayLabelID":    "FAI_SUPPLIER",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -608,7 +611,7 @@ class FaiInspectController extends FaiController {
                 "elementType":       "input",
                 "displayLabelID":    "PO_NUMBER",
                 "isVisible":         true,
-                "isReadOnly":        this.userViewOnly,
+                "isReadOnly":        this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
@@ -734,12 +737,12 @@ class FaiInspectController extends FaiController {
             // save
             if ( self.domain.isNewRecord ) {
                 let params = angular.copy(self.domain.currentRecord);
+                // new record
                 params.firstDate = this.frmtDateDetailedToDate(params.firstDate);
                 params.dateModified = this.frmtDateDetailedToDate(params.dateModified);
                 params.reviewDate = this.frmtDateDetailedToDate(params.reviewDate);
                 params.dateCompleted = this.frmtDateDetailedToDate(params.dateCompleted);
                 params.configEffectiveDate = this.frmtDateDetailedToDate(params.configEffectiveDate);
-                // new record
                 self.service.saveFirstReceipt(params).then( data => {
                     $log.info( "saveRecord: ", data );
                     if ( data.message ) {
@@ -1003,6 +1006,19 @@ class FaiInspectController extends FaiController {
         $log.info( "openStandardRemarks" );
     }
 
+    partBlurred () {
+        if (!this.userViewOnly && !this.turnOffPartRev && !this.domain.userViewOnly) {
+            let params = {
+                "partNumber":   this.domain.currentRecord.partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getItemMaster(params).then(result => result.data).then(data => {
+                if (!data.message && data.itemMaster) {
+                    this.domain.currentRecord.partRevision = data.itemMaster.partRevision;
+                }
+            });
+        }
+    }
     openPartFind () {
         openPartNumberFindForm ( this, true );
     }
@@ -1012,6 +1028,9 @@ class FaiInspectController extends FaiController {
             this.valChanged();
         }
         this.domain.currentRecord.partNumber = selectedRows[0].partNumber;
+        if (!this.userViewOnly && !this.turnOffPartRev && !this.domain.userViewOnly) {
+            this.domain.currentRecord.partRevision = selectedRows[0].partRevision;
+        }
     }
     partNumberFindFormClickCancel () {
         angular.element( '#partNumberQuery' ).modal( 'hide' );

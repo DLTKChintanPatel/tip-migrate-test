@@ -457,6 +457,7 @@ class TraceableBOMController extends ComponentController {
                 if (this.domain.traceableBOMUpperListGridData.length) {
                     this.domain.currentSelectedRecord = this.domain.traceableBOMUpperListGridData[0];
                     this.domain.currentRecordIndex = 0;
+                    this.Scope.$broadcast('DELETE_DATA');
                 }
                 this.domain.clearFlags();
             }
@@ -589,6 +590,7 @@ class TraceableBOMController extends ComponentController {
                 "ulPartNumber": this.domain.currentSelectedRecord.ulPartNumber,
                 "ulPartRev":    this.domain.currentSelectedRecord.ulPartRev,
                 "workOrder":    this.domain.currentSelectedRecord.workOrder,
+                "rStatus":      this.domain.currentSelectedRecord.rstatus,
                 "businessUnit": this.userData.businessUnit
             };
 

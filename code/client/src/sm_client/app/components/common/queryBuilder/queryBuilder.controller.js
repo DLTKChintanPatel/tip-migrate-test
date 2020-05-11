@@ -1,4 +1,4 @@
-// LINT_TAG 18B1E2DCC9C2EC5D87275DCB9DC895692A772A3758CFBC774BDDD36C1E848EC2
+// LINT_TAG 6FFF0341B1CA2AB142CB24457D5F9FCA921D4AB766434F1BCAB3AF889EDD65E2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -464,7 +464,7 @@ class QueryBuilderController extends ComponentController {
                     }
                     // default?
                     if ( item2.qOpGroupName.startsWith("text") ) {
-                        if (item2.displayKey == "WHICH_IS_NOT_BLANK") {
+                        if (item2.displayKey == "TEXT_WHICH_CONTAINS") {
                             this.ogDefaults[item2.qOpGroupName] = item2.id;
                         }
                     } else if ( item2.qOpGroupName.startsWith("date")) {
@@ -2436,7 +2436,7 @@ class QueryBuilderController extends ComponentController {
 
     moveToQueryTab(event) {
         this.buildFindElements();
-        openTab(event, 'queryFind');
+        openQueryTab(event, 'queryFind');
     }
 }
 

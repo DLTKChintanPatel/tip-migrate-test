@@ -1,4 +1,4 @@
-// LINT_TAG A633093B4AF2863931D05159A3105B9BEB8E4ACF3EDD1FBC5671B43B9E816444
+// LINT_TAG 29566F1336EC79EE70BA8659E8FC36CEF7CE14B8043CDB38B0D9DA0ABE5B749E
 'use strict';
 
 class Enums {
@@ -252,6 +252,9 @@ class Enums {
             }, {
                 "key":     "PLR",
                 "display": "PLAN_REVISION"
+            }, {
+                "key":     "LC",
+                "display": "LOT_CODE"
             }
         ];
 
@@ -575,6 +578,8 @@ class Enums {
         this.ITEM_MASTER_CONTROL_LIST_GENERIC_NAME = "itemMasterControlListGenericName";
         this.ITEM_MASTER_CONTROL_AUDIT_LIST_GRID_CONTAINER = "itemMasterControlAuditListGridContainer";
         this.ITEM_MASTER_CONTROL__AUDIT_LIST_GENERIC_NAME = "itemMasterControlAuditListGenericName";
+        this.UPDATE_TC_BOM_GRID_CONTAINER = "updateTcBomGridContainer";
+        this.UPDATE_TC_BOM_GRID_GENERIC_NAME = "updateTcBomGridGenericName";
         /** DM VIEWER GRID CONFIG */
         this.DV_LIST_GRID_CONTAINER = "dvListGridContainer";
         this.DV_LIST_GENERIC_NAME = "dvListGenericName";
@@ -804,6 +809,8 @@ class Enums {
         this.TRACEABLE_BOM_UPPER_HISTORY_GRID_GENERIC_NAME = "traceableBOMUpperHistoryGridGenericName";
         this.TRACEABLE_BOM_LOWER_REL_GRID_CONTAINER = "traceableBOMLowerRelGridContainer";
         this.TRACEABLE_BOM_LOWER_REL_GRID_GENERIC_NAME = "traceableBOMLowerRelGridGenericName";
+        this.TRACEABLE_BOM_LOWER_HISTORY_GRID_CONTAINER = "traceableBOMLowerHistoryGridContainer";
+        this.TRACEABLE_BOM_LOWER_HISTORY_GRID_GENERIC_NAME = "traceableBOMLowerHistoryGridGenericName";
 
         //RI Code Maint RI Clause
         this.RI_CLAUSE_LIST_GRID_CONTAINER = "riClauseGridContainer";
@@ -1173,7 +1180,8 @@ class Enums {
         this.FIND_CRITERIA_CLASS_LIST_GENERIC_NAME = 'findCriteriaClassListGenericName';
 
         this.SELECT_CLOSURE_NCLETTER_CONTAINER = 'selectClosureNcLetterContainer';
-        this.SELECT_DISPOSITION_NCLETTER_CONTAINER = 'selectDispositionNcLetterContainer';
+        this.NCLETTER_LIST_CONTAINER = 'ncLetterListGridContainer';
+        this.NCLETTER_LIST_GENERIC_NAME = 'ncLetterListGenericName';
         this.GRID_AGENT_WIP_OPERATION_CONTAINER = 'gridAgentWipOperationContainer';
         this.GRID_AGENT_OVERWRITE_SETTINGS_CONTAINER = 'gridAgentOverwriteSettingsContainer';
 
@@ -1291,6 +1299,8 @@ class Enums {
         //SFE_BATCH_PARTIAL_COMPLETE
         this.SFE_BATCH_PARTIAL_COMPLETION_GRID_CONTAINER = "sfeBatchPartialCompletionGridContainer";
         this.SFE_BATCH_PARTIAL_COMPLETION_GRID_GENERIC_NAME = "sfeBatchPartialCompletionGridGenericName";
+
+        this.SELECT_ROUTE_STEPS_FOR_WO_COPY_GRID_CONTAINER = "selectRouteStepsForWoCopyGridContainer";
     }
 }
 

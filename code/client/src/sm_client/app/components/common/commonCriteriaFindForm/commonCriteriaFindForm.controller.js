@@ -131,7 +131,7 @@ class CommonCriteriaFindFormController {
         };
         gridConfig.selection = {
             "allowSelectAll":     false,
-            "showCheckBoxesMode": 'none'
+            // "showCheckBoxesMode": 'none',
         };
         gridConfig.height = 320;
         let superOnContentReady = gridConfig.onContentReady;

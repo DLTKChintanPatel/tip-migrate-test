@@ -11,6 +11,14 @@
         <div class="col-md-3">
             <label ng-mouseenter="vm.openHelpInfo('Classification_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].CLASSIFICATION_CODE }}</label><span ng-show="vm.isRequired" class="required">*</span>
             <div class="row no-gutters">
+                <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                    <select  ng-model="vm.critRecord.classification" ng-disabled="vm.isScreenReadOnly" ng-change="vm.classCodeChanged()" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.classCodeElementArrayList"
+                       >
+                        <!-- <option value=""></option> -->
+                    </select>
+                </div>
+            </div>
+            <!-- <div class="row no-gutters">                
                 <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
                     <select  ng-model="vm.critRecord.classification" ng-disabled="vm.isScreenReadOnly" ng-change="vm.classCodeChanged()" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.classCodeElementArrayList"
                        >
@@ -20,11 +28,18 @@
                 <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
                     <input type="text" class="form-control"ng-model="vm.classificationCodeDesc" ng-disabled="true" name="none" autocomplete="off"/>
                 </div>
-            </div>
+            </div> -->
         </div>
         <div class="col-md-3">
             <label ng-mouseenter="vm.openHelpInfo('Skill_Level', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SKILL_LEVEL }}</label><span ng-show="vm.isRequired" class="required">*</span>
             <div class="row no-gutters">
+                <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                    <select   ng-change="vm.skillLevelChanged()" ng-model="vm.critRecord.skillLevel" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.skillLevelElementArrayList"
+                    ng-disabled="vm.isScreenReadOnly"></select>
+                    <!-- <option value=""></option> -->
+                </div>
+            </div>
+            <!-- <div class="row no-gutters">
                 <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
                     <select   ng-change="vm.skillLevelChanged()" ng-model="vm.critRecord.skillLevel" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.skillLevelElementArrayList"
                     ng-disabled="vm.isScreenReadOnly"></select>
@@ -33,7 +48,7 @@
                 <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
                     <input type="text" class="form-control" ng-model="vm.skillLevelDesc" ng-disabled="true" name="none" autocomplete="off"/>
                 </div>
-            </div>
+            </div> -->
         </div>
     </div>
     <div class="row margin-btn-rows">   
@@ -43,9 +58,10 @@
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}" ng-mouseenter="vm.openHelpInfo('Defect_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFECT_LOCATION }}</label>
-            <select class="form-control" ng-model="vm.critRecord.defectLocation" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly">
+            <select class="form-control" ng-model="vm.critRecord.defectLocation" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-options="temp.value as temp.label for temp in vm.defectLocationElementArrayList"></select>
+            <!-- <select class="form-control" ng-model="vm.critRecord.defectLocation" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly">
                 <option ng-repeat="select in vm.defectLocationElementArrayList"  value="{{select}}">{{select}}</option>
-            </select> 
+            </select>  -->
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REFERENCE_LOCATION}}" ng-mouseenter="vm.openHelpInfo('Reference_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REFERENCE_LOCATION }}</label>
@@ -136,6 +152,12 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label ng-mouseenter="vm.openHelpInfo('Sample_Method', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].METHOD }}</label><span ng-show="vm.isRequired" class="required">*</span>
                         <div class="row no-gutters">
+                            <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                                <select   ng-change="vm.methodChanged()" ng-model="vm.critRecord.planCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.methodElementArrayList"
+                                ng-disabled="vm.isScreenReadOnly"></select>
+                            </div>
+                        </div>
+                        <!-- <div class="row no-gutters">
                             <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
                                 <select   ng-change="vm.methodChanged()" ng-model="vm.critRecord.planCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.methodElementArrayList"
                                 ng-disabled="vm.isScreenReadOnly"></select>
@@ -143,7 +165,7 @@
                             <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
                                 <input type="text" class="form-control" ng-model="vm.methodDesc" ng-disabled="true" name="none" autocomplete="off"/>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].QUANTITY_OR_PERCENTAGE}}" ng-mouseenter="vm.openHelpInfo('Quantity_Percent', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY_OR_PERCENTAGE }}</label>
@@ -159,6 +181,12 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label ng-mouseenter="vm.openHelpInfo('Inspection_Level', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].INSPECTION_LEVEL }}</label><span ng-show="vm.isRequired" class="required">*</span>
                         <div class="row no-gutters">
+                            <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                                <select ng-change="vm.inspectLevelChanged()" ng-model="vm.critRecord.inspectionLevel" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.levelElementArrayList"
+                                ng-disabled="vm.isScreenReadOnly || vm.inspectionLevelDisable"></select>
+                            </div>
+                        </div>
+                        <!-- <div class="row no-gutters">
                             <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
                                 <select ng-change="vm.inspectLevelChanged()" ng-model="vm.critRecord.inspectionLevel" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.levelElementArrayList"
                                 ng-disabled="vm.isScreenReadOnly || vm.inspectionLevelDisable"></select>
@@ -166,7 +194,7 @@
                             <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
                                 <input type="text" class="form-control" ng-model="vm.inspectionLevelDesc" ng-disabled="true" name="none" autocomplete="off"/>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                 </div>          
             </div>
@@ -238,6 +266,11 @@
                     <div class="col-sm-6">
                         <button class="btn btn-md btn-primary" ng-disabled="vm.disableCustomFunction()" ng-click="vm.loadCustomElements()">
                             {{vm.vari[0].CUSTOM}}
+                        </button>
+                    </div>
+                    <div class="col-md-3" style="padding-left: 0">
+                        <button type="button" class="btn btn-primary" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-click="vm.testConnection()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">
+                            {{vm.vari[0].TEST_CONNECTION}}
                         </button>
                     </div>
                 </div>

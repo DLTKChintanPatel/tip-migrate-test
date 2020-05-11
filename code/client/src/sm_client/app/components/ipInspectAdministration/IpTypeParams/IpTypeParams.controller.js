@@ -1,4 +1,4 @@
-// LINT_TAG 34470EC44D4A04807C0A137673EA965AFF677B7FE9079B2606AA0A8E1B235804
+// LINT_TAG B5FBC649C5BA86615D580508B9D99465F0D3B62607CCF97248FFE0CEE77F5611
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -19,6 +19,18 @@ class IpTypeParamsController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        this.messageTypeArray = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
+
         let self = this;
 
         $scope.$on( 'LANGUAGE_READY', function () {
@@ -200,7 +212,6 @@ class IpTypeParamsController extends ComponentController {
                     }
                 } else if (params.isCreating) {
                     this.domain.ipTypeParamsGridData.push( data.data.ipTypeRecord );
-                    this.domain.currentGridResults.push(data.data.ipTypeRecord);
                     this.domain.currentIpTypeParamsRecordIndex = this.domain.currentGridResults.length - 1;
                 } else if (params.isDeleting) {
                     // if ( this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0 ) {
@@ -399,6 +410,7 @@ class IpTypeParamsController extends ComponentController {
                     angular.element("#ipTypeParamsParentWarningModal").modal('show');
                 } else {
                     this.domain.criteriaStatusList = data.data.statusCodeList ?  data.data.statusCodeList : [];
+                    this.domain.criteriaStatusList.sort();
                 }
             });
         }

@@ -5,7 +5,7 @@
                 <div class="col-md-12">
                     <div class="row">
                         <div class="col-md-3">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUEST_EMPLOYEEE}}">{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUEST_EMPLOYEEE}}" ng-mouseenter="vm.openHelpInfo('Requesting_Employee_Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
                             <span ng-show="vm.domain.gtSetup.employeeValidateTrans == 'T' || vm.domain.gtSetup.employeeValidate == 'V'" class="required">*</span>
                             <input id="loginId" type="text" min="0" class="form-control"
                                    ng-model="vm.domain.header.loginId"
@@ -37,7 +37,7 @@
                     </div>
                     <div class="row">
                         <div class="col-md-4">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Asset_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSET_NUMBER}}</label>
                             <div class="input-group">
                                 <div class="has-feedback">
                                     <input type="text" class="form-control" capitalize="true" ng-disabled="vm.viewOnly" ng-model="vm.domain.queryData.toolNum" name="none" autocomplete="off">
@@ -60,7 +60,7 @@
                                     {{vm.vari[0].ISSUED_TO}}
                                 </legend>
                                 <div class="col-md-4">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}" ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
                                     <span ng-show="vm.domain.gtSetup.issuedToValidate == 'V'" class="required">*</span>
                                     <input id="locationCodeIssuedToUpdateId" type="text" class="form-control" capitalize="true"
                                            ng-model="vm.domain.queryData.locationCode" ng-disabled="vm.viewOnly"
@@ -70,7 +70,7 @@
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}" ng-mouseenter="vm.openHelpInfo('Factory_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FACTORY_CODE}}</label>
                                     <input type="text" class="form-control" capitalize="true"
                                            ng-model="vm.domain.queryData.factoryCode" ng-disabled="vm.viewOnly" name="none" autocomplete="off"><span
                                     ng-click="vm.openFactoryFindForm()" ng-if="!vm.viewOnly"
@@ -78,7 +78,7 @@
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}" ng-mouseenter="vm.openHelpInfo('Work_Center', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_CENTER}}</label>
                                     <span class="required">*</span>
                                     <input id="workCenterIssuedToUpdateId" type="text" class="form-control" capitalize="true"
                                            ng-model="vm.domain.queryData.workCenter" ng-disabled="vm.viewOnly" name="workCenterIssuedToUpdateId" autocomplete="off"><span
@@ -87,7 +87,7 @@
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
                                     <span ng-show="vm.domain.gtSetup.woValidate == 'V'" class="required">*</span>
                                     <input id="workOrderIssuedToUpdateId" type="text" class="form-control" capitalize="true"
                                            ng-model="vm.domain.queryData.workOrder" ng-disabled="vm.viewOnly" name="workOrderIssuedToUpdateId" autocomplete="off"><span
@@ -96,7 +96,7 @@
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}" ng-mouseenter="vm.openHelpInfo('Program_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROGRAM_CODE}}</label>
                                     <input type="text" class="form-control" capitalize="true"
                                            ng-model="vm.domain.queryData.programCode" ng-disabled="vm.viewOnly" name="none" autocomplete="off"><span
                                     ng-click="vm.openProgramCodeFindForm()" ng-if="!vm.viewOnly"
@@ -109,7 +109,7 @@
                     <div class="row">
                         <div class="col-md-4">
                             <label class="wrap-lablel"
-                                   ng-attr-title="{{vm.vari[0].CUSTODIAN}}">{{vm.vari[0].CUSTODIAN}}</label>
+                                   ng-attr-title="{{vm.vari[0].CUSTODIAN}}" ng-mouseenter="vm.openHelpInfo('Custodian', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CUSTODIAN}}</label>
                             <input type="text" class="form-control" capitalize="true"
                                    ng-model="vm.domain.queryData.custodian" readonly name="none" autocomplete="off">
                         </div>
@@ -117,7 +117,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label class="wrap-lablel"
-                                ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
+                                ng-attr-title="{{vm.vari[0].COMMENTS}}" ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMENTS}}</label>
                                 <div id="commentsTextContainer" dx-html-editor="vm.getEditorConfig()"></div>
                             </div>
                         </div>
@@ -164,7 +164,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-5" align="right">
-                                <label for="password">{{vm.vari[0].PASSWORD}}</label>
+                                <label for="password" ng-mouseenter="vm.openHelpInfo('Password', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PASSWORD}}</label>
                             </div>
                             <div class="col-sm-7">
                                 <input type="password" id="password" ng-model="vm.domain.requestingEmployee.password" />

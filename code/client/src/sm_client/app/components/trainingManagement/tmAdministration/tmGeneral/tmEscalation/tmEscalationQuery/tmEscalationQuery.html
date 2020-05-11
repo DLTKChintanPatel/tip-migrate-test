@@ -12,29 +12,29 @@
             <div class="col-sm-6">
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].SKILL_LEVEL}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Skill_Level', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKILL_LEVEL}}</label>
                         <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.skillLevel" capitalize="true" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 has-feedback">
-                        <label>{{vm.vari[0].LOGIN_ID}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOGIN_ID}}</label>
                         <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.loginid" tolowercase="true" name="none" autocomplete="off"/>
                         <span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}">{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}" ng-mouseenter="vm.openHelpInfo('Date_Next_Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}</label>
                         <div class="row">
                             <div class="col-sm-1">
-                                <label class="wrap-lablel">{{vm.vari[0].DATE_FROM}}</label>
+                                <label class="wrap-lablel" ng-mouseenter="vm.openHelpInfo('Date_Next_Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_FROM}}</label>
                             </div>
                             <div class="col-sm-5">
                                 <input type="date" class="form-control" ng-model="vm.domain.queryData.nextEscDateFrom" ng-change="vm.dateChanged('nextEscDateFrom')">
                             </div>
                             <div class="col-sm-1">
-                                <label class="wrap-lablel">{{vm.vari[0].DATE_TO}}</label>
+                                <label class="wrap-lablel" ng-mouseenter="vm.openHelpInfo('Date_Next_Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_TO}}</label>
                             </div>
                             <div class="col-sm-5" style="padding-left: 0 !important;">
                                 <input type="date" class="form-control" ng-model="vm.domain.queryData.nextEscDateTo" ng-change="vm.dateChanged('nextEscDateTo')">

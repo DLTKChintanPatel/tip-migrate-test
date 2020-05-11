@@ -1,6 +1,7 @@
-// LINT_TAG C709538F1CD2D0074E021AC6360080922BF382953CB1154AA09B26B37EAEE778
+// LINT_TAG 3281876188A5E7B81E32C9B62293A432A2AA815FB7BD82B8AAE2B2C4241B4426
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
 
 function getColumnIndex ( columns, dataIndex ) {
@@ -438,11 +439,20 @@ class GridController {
                 //Change the color of filtered row
                 var filteredIcons = e.element.find('.dx-header-row .dx-header-filter:not(.dx-header-filter-empty)');
                 $.each(filteredIcons, function(ind, item) {
-                    $(item).closest('td').addClass('filterApplied');
+                    //$(item).closest('td').addClass('.filterApplied');
+                    $(item).closest('td').css('background-color', '#d0fdc1');   //Light green
+                    $(item).closest('td').css('color', '#000000');  //tipweb-hex-dark-clr
                 });
                 var notFilteredIcons = e.element.find('.dx-header-row .dx-header-filter.dx-header-filter-empty');
                 $.each(notFilteredIcons, function(ind, item) {
-                    $(item).closest('td').removeClass('filterApplied');
+                    //$(item).closest('td').removeClass('.filterApplied');
+                    if (filteredIcons && filteredIcons.length > 0) {
+                        $(item).closest('td').css('background-color', '#d0fdc1');   //light green
+                        $(item).closest('td').css('color', '#000000');  //tipweb-hex-dark-clr
+                    } else {
+                        $(item).closest('td').css('background-color', '#FFFFFF');   //tipweb-normal-clr
+                        $(item).closest('td').css('color', '#3178B9');
+                    }
                 });
             },
             "onCellClick": (e) => {
@@ -469,6 +479,22 @@ class GridController {
                 var scrollable = e.component.getView('rowsView')._scrollable;
                 var selectedRowElements = e.component.element().find('tr.dx-selection');
                 scrollable.scrollToElement(selectedRowElements);
+            },
+            "onExporting": (e) => {
+                console.info( 'onExporting super' );
+                let gridData = lodash.get(e, 'component._options.dataSource', []);
+
+                for ( let idx = 0; idx < gridData.length; idx++) {
+                    let columnList = Object.keys(gridData[idx]);
+
+                    for (let i = 0; i < columnList.length; i++) {
+                    //Removing null character from string data only
+                        if (typeof gridData[idx][columnList[i]] === "string") {
+                            gridData[idx][columnList[i]] = gridData[idx][columnList[i]].toString().replace('\0', "");
+                        }
+                    }
+                }
+                e.component._options.dataSource = gridData;
             }
         };
         DevExpress.ui.dxTreeView.defaultOptions( {

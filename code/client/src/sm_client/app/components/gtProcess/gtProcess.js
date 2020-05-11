@@ -1,4 +1,4 @@
-// LINT_TAG B124D8CCAEF8009AC5C8D34F261252C9F29CEE543C41FF1BBEB5481F710673E3
+// LINT_TAG 5416B05E5C16DA82C826B5F741FD96DDA50660761A33F1ED84311E437EFC81C2
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
 
@@ -38,6 +38,9 @@ let gtProcessModule = angular.module( 'app.gtprocess', [
             .state( 'app.gtprocess', {
                 "abstract": true,
                 "url":      '/gtprocess',
+                "params":   {
+                    "accessType": null,
+                },
                 "template": '<gtprocess></gtprocess>'
             } );
     } )

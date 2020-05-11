@@ -1,4 +1,4 @@
-// LINT_TAG 818A9945AA1C84E84606D4BD4B3741E0C3137C431D3F10659D17F3AB42B1EF7A
+// LINT_TAG CA8E378CAEE5F33E14B1A99733F8F858EB92BD3722BD740F66CBC8820C333C0B
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -531,6 +531,7 @@ class SmListController extends SupplierMasterController {
         let row = this.getSelectedRow();
         if (row != null) {
             row.pnCertAttachmentGrp = attachmentGrp;
+            this.dataModified();
         }
     }
 
@@ -590,6 +591,7 @@ class SmListController extends SupplierMasterController {
                         this.hostOrganizationList = temp;
                         //hostOrganizationList.push({value: this.buRecord.hostOrganizationAslDefault })
                     }
+                    this.hostOrganizationList.sort((a, b) => (a.name > b.name) ? 1 : -1);
                 }
             });
     }

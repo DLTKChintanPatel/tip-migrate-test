@@ -3,7 +3,7 @@
         <div class="row form-inline">
             <div class="col-sm-12">
                 <div class="col-sm-3">
-                    <label class="pull-right">
+                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo(' Show_Complimentary_Close', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             {{vm.vari[0].SHOW_COMPLIMENTARY_CLOSE}}
                             <input type="checkbox" id="showCompClose" ng-disabled="vm.closingService.isLetterReadOnly" ng-model="vm.closingService.commAdminData.showCompClose" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
                     </label>
@@ -15,7 +15,7 @@
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-3">
-                    <label class="pull-right">
+                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Show_Author', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             {{vm.vari[0].SHOW_AUTHOR}}
                             <input type="checkbox" id="showAuthor" ng-disabled="vm.closingService.isLetterReadOnly" ng-model="vm.closingService.commAdminData.showAuthor" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
                         </label>
@@ -28,7 +28,7 @@
     
             <div class="col-sm-12">
                 <div class="col-sm-3">
-                    <label class="pull-right">
+                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Show_Aut_Title', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             {{vm.vari[0].SHOW_AUTHORS_TITLE}}
                             <input type="checkbox" id="showAuthorTitle" ng-disabled="vm.closingService.isLetterReadOnly" ng-model="vm.closingService.commAdminData.showAuthTitle" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
                     </label>

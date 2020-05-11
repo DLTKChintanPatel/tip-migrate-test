@@ -1,4 +1,4 @@
-// LINT_TAG EC10612ED04C80FB67DD75BB4803975A9384F4C83D2786982AB65B69EA56049E
+// LINT_TAG 444FFDBD675768950F64B32A0BD5EF11D59BB12D62E170DF329DF9DBD1B32EF9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -539,6 +539,7 @@ class SupplierCategoryController extends ComponentController {
         this.poNullDateOntime = this.srCategorySpecificData.supplierCategory.poNullDateOntime;
         //Qualitative
         this.qualitativeQicCode = this.srCategorySpecificData.srQicCodes;
+        this.qualitativeQicCode.sort((a, b) => (a.qicCode > b.qicCode) ? 1 : -1);
 
         this.qicWeightsData = this.srCategorySpecificData.srQicWeights;
         this.qualitativeTotal(this.qicWeightsData);
@@ -1395,7 +1396,7 @@ class SupplierCategoryController extends ComponentController {
             this.UpdateWarningMessage = this.vari[0].SUPPLIER_CATEGORY_MODIFIED_WARNING_MESSAGE;
             angular.element('#SrCatUpdateWarningMess').modal('show');
         } else {
-            openTab(event1, 'list');
+            //openTab(event1, 'lstTab');
         }
     }
 

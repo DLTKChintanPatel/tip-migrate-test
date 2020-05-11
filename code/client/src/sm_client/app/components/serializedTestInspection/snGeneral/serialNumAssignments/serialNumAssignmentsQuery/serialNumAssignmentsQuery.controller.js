@@ -1,4 +1,4 @@
-// LINT_TAG E2A0B0CFB52A64FDF4513E76BBEFE0F81E72C0828DABBABDE469057716D5D2CA
+// LINT_TAG EFA2A4D86FA5298271FF5B965884C0D118F302683C06F5EA02742088E4649555
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignmentsController from '../serialNumAssignments.controller';
@@ -11,6 +11,7 @@ import { openSerialAssignFindForm } from '../../../../common/serialAssignFindFor
 import { openProjectFindForm } from '../../../../common/projectFindForm/projectFindForm.controller';
 import { openContractFindForm } from '../../../../common/contractFindForm/contractFindForm.controller';
 import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
+import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController {
     constructor(serialNumAssignmentsQueryService, dataService, $state, serialnumassignmentsdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -101,6 +102,9 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
             "subStepOrder":          this.domain.queryObject.subStepOrder,
             "dateOfOperationFrom":   this.domain.queryObject.dateOfOperationFrom ? this.dateToFrmtDate(this.domain.queryObject.dateOfOperationFrom) : this.domain.queryObject.dateOfOperationFrom,
             "dateOfOperationTo":     this.domain.queryObject.dateOfOperationTo ? this.dateToFrmtDate(this.domain.queryObject.dateOfOperationTo) : this.domain.queryObject.dateOfOperationTo,
+            "itemTypeE":             this.domain.queryObject.itemTypeE,
+            "itemTypeM":             this.domain.queryObject.itemTypeM,
+            "itemTypeP":             this.domain.queryObject.itemTypeP,
         };
         this.serialNumAssignmentsQueryService.getSerialNumberAssignmentsQueryResult(params).then(data =>{
             if (data.message) {
@@ -153,7 +157,28 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
         angular.element("#WorkOrderFind").modal("hide");
         if (selectedListRow) {
             this.domain.queryObject.workOrder = selectedListRow.workOrder;
+            this.populateWorkOrderFields();
         }
+    }
+
+    populateWorkOrderFields () {
+        let params = {
+            "workOrder":    this.domain.queryObject.workOrder,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getWorkOrder(params).then(data =>{
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element("#warningMessSerialNumAssignmentsQueryModal").modal("show");
+            } else {
+                this.traceBySerialGridData = [];
+                if (data.data.workOrder) {
+                    this.domain.queryObject.partNumber = data.data.workOrder.partNumber;
+                    this.domain.queryObject.contract = data.data.workOrder.contract;
+                    this.domain.queryObject.project = data.data.workOrder.project;
+                }
+            }
+        });
     }
 
     openOperationFindFormModal() {
@@ -203,7 +228,20 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
         angular.element('#projectQuery').modal("hide");
         if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.project = selectedRows[0].project;
+            this.domain.queryObject.contract = selectedRows[0].contract;
         }
+    }
+
+    populateContract () {
+        let params = {
+            "project":      this.domain.queryObject.project,
+            "businessUnit": this.userData.businessUnit,
+        };
+        this.dataService.getProjectList(params).then(data =>{
+            if (!data.data.message && data.data.projectList && data.data.projectList.length > 0) {
+                this.domain.queryObject.contract = data.data.projectList[0].contract;
+            }
+        });
     }
 
     openContractFindFormModal() {
@@ -215,6 +253,7 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
         angular.element('#contractQuery').modal("hide");
         if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.contract = selectedRows[0].contract;
+            this.domain.queryObject.project = selectedRows[0].project;
         }
     }
 
@@ -227,6 +266,18 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
         angular.element('#customerQuery').modal("hide");
         if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.customer = selectedRows[0].customer;
+        }
+    }
+
+    openLoginIdFindFormModal () {
+        angular.element("#loginIdQuery").modal("show");
+        openLoginIdFindForm(this, false);
+    }
+
+    loginIdFindFormGridClickOK (selectedRowData) {
+        angular.element("#loginIdQuery").modal("hide");
+        if (selectedRowData && selectedRowData[0].loginId) {
+            this.domain.queryObject.operator = selectedRowData[0].loginId;
         }
     }
 

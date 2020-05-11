@@ -1,4 +1,4 @@
-// LINT_TAG 31E7D4391E4AABE6FBDBF37BCCFFEEB65EC3D223728FB1C58E039D0874153936
+// LINT_TAG C9C2570008ECEBA51506946D074593A2F9500022E49E7E7A76B7304B8EAA314
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -20,6 +20,10 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
 
         if (!this.domain.workInstructions.specificInstructionsHeader) {
             this.domain.workInstructions.specificInstructionsHeader = null;
+        }
+
+        if (this.displaySpecInstDetail == null) {
+            this.displaySpecInstDetail = false;
         }
 
         this.initializeStateVariables();
@@ -113,6 +117,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         this.domain.workInstructions.specificInstructionsHeaderText = angular.copy(this.domain.workInstructions.specificInstructionsText);
         this.domain.workInstructions.recordEdited = false;
         this.domain.workInstructions.textEdited = false;
+        this.displaySpecInstDetail = false;
         this.$state.go(this.$state.current.name, {}, { "reload": this.$state.current.name });
         //this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
     }
@@ -144,6 +149,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
     }
 
     createSpecificInstruction() {
+        this.displaySpecInstDetail = true;
         if (this.domain.workInstructions.queryType == 'routing' || !this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk) {
             this.createSpecInstruction();
         } else {
@@ -216,6 +222,10 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                 }
             });
         }
+    }
+
+    toggleHeader() {
+        this.displaySpecInstDetail = !this.displaySpecInstDetail;
     }
 
     canEditOrDeleteSpecificInstruction() {

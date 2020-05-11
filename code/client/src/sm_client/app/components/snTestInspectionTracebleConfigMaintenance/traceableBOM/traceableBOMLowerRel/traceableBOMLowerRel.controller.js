@@ -1,4 +1,4 @@
-// LINT_TAG BB07A0169F8FD9B78D2DAE9ECCC5F280C5BDC53DDE25D1A7B612D43551F88E0F
+// LINT_TAG 9D4A8F4F71484E61FF5B52CAE8F8762EB1D2FA871165F9E050A0E058D785CA89
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -239,15 +239,16 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             $log.info('onEditorPreparing', e);
 
             e.editorOptions.onValueChanged = function (args) {
-                if (e.dataField == 'stepOrder') {
-                    if (args.value != null) {
-                        if (e.row.data.stepOrder === null || e.row.data.stepOrderSub === undefined) {
-                            e.row.data.stepOrderSub = 1;
-                        }
-                    } else {
-                        e.row.data.stepOrderSub = null;
-                    }
-                }
+                // 40219 - remove sub step order validation and allow null.
+                // if (e.dataField == 'stepOrder') {
+                //     if (args.value != null) {
+                //         if (e.row.data.stepOrder === null || e.row.data.stepOrderSub === undefined) {
+                //             e.row.data.stepOrderSub = 1;
+                //         }
+                //     } else {
+                //         e.row.data.stepOrderSub = null;
+                //     }
+                // }
                 self.saveDeleteEnabled = false;
                 self.domain.lowerRelDataEdited = true;
                 e.row.data[e.dataField] = args.value;
@@ -410,11 +411,12 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
 
     completeModification() {
         getGridInstance(this.traceableBOMLowerRelGridContainer).saveEditData().then(() => {
-            if (this.validateStepOrderSub()) {
-                this.scope.$emit('SAVE_SN_TRACEABLE_BOM_RECORD');
-                // this.domain.lowerRelDataEdited = false;
-                this.saveCurrentChange();
-            }
+            // 40219 - remove sub step order validation and allow null.
+            // if (this.validateStepOrderSub()) {
+            this.scope.$emit('SAVE_SN_TRACEABLE_BOM_RECORD');
+            // this.domain.lowerRelDataEdited = false;
+            this.saveCurrentChange();
+            // }
         });
     }
 
@@ -425,12 +427,36 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     }
 
     saveCurrentChange() {
-        if (this.currentSelectedLowerRecord) {
-            if (this.validateStepOrderSubSingle(this.currentSelectedLowerRecord)) {
+        if (this.domain.currentSelectedLowerRecord) {
+            // 40219 - remove sub step order validation and allow null.
+            // if (this.validateStepOrderSubSingle(this.currentSelectedLowerRecord)) {
+            // }
+            if (this.validateCureStepOrderAndSubSingle(this.domain.currentSelectedLowerRecord)) {
                 this.saveDeleteEnabled = true;
             }
         } else {
             this.saveDeleteEnabled =  true;
+        }
+    }
+
+    validateCureStepOrderAndSubSingle (lower) {
+        if ( (this.isNullOrEmpty(lower.cureStepOrder) && !this.isNullOrEmpty(lower.cureSubStepOrder)) ||
+            (this.isNullOrEmpty(lower.cureSubStepOrder) && !this.isNullOrEmpty(lower.cureStepOrder)) ) {
+            let message = this.getVariMessage("BOTH_CURE_STEP_AND_CURE_SUB_STEP_NEED_TO_BE_POPULATED");
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                let grid = getGridInstance(this.traceableBOMLowerRelGridContainer);
+                let rowIndex = grid.getRowIndexByKey(lower);
+                if (rowIndex != -1 && this.isNullOrEmpty(lower.cureStepOrder)) {
+                    grid.focus(grid.getCellElement(rowIndex, 'cureStepOrder'));
+                    grid.editCell(rowIndex, "cureStepOrder");
+                } else if (rowIndex != -1 && this.isNullOrEmpty(lower.cureSubStepOrder)) {
+                    grid.focus(grid.getCellElement(rowIndex, 'cureSubStepOrder'));
+                    grid.editCell(rowIndex, "cureSubStepOrder");
+                }
+            });
+            return false;
+        } else {
+            return true;
         }
     }
 

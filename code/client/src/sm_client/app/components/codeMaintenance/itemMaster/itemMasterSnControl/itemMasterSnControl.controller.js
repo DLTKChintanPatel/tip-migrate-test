@@ -1,4 +1,4 @@
-// LINT_TAG BBFF925F0B8158DBF2B26B1CB6CFEE806F8FAF4A9CA1C4F981A1E4F591F0E2E4
+// LINT_TAG C897C5AC9FA53FAC52B9217EF3B4A6382ED26CB9CF36036F39052A092A42F9A4
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -62,20 +62,6 @@ class ItemMasterSnControl extends ItemMasterController {
         this.itemmasterdomain.deleteDisable = false;
         // this.isDataModified = false
         this.loadDataOnScreen();
-        this.getSnSetUp();
-    }
-
-    getSnSetUp() {
-        if (!this.itemmasterdomain.snSetupObj) {
-            this.itemMasterSnControlService.getSnSetup().then(data => {
-                if (data.message) {
-                    this.warningMessage = data.message;
-                    angular.element("#warningMess").modal('show');
-                } else {
-                    this.itemmasterdomain.snSetupObj = data.snSetup;
-                }
-            });
-        }
     }
 
     loadDataOnScreen () {

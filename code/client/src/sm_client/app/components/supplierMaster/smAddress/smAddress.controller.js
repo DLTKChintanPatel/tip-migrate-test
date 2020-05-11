@@ -1,4 +1,4 @@
-// LINT_TAG 236F899C5EFC3B0ADE868938A8DB3E2F9DE4B12668CABAE209457F0B8F06A670
+// LINT_TAG 8055F1B71B89851B0A7FB31AB996905620AE707E5CB5C0729E2B960CDBB249AB
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -583,13 +583,14 @@ class SmAddressController extends SupplierMasterController {
             params.rstatus = 'I'; // We don't actually delete, just mark inactive
             params.srCategory = this.domain.currentSupplier.srCategory;
             params.isReportsUpdating = "F";
+            params.isSmUpdating = "T";
             this.smAddressService.saveSmAddress(params).then(data => {
                 $log.info('deleteAddress received: ', data);
                 if (data.message) {
                     self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newrec = data.smRecord;
-                    if (newrec.isSuccess) {
+                    if (data.isSuccess) {
                         self.addressList.splice(self.addressIdx, 1);
                         if (self.addressList.length <= self.addressIdx) {
                             self.addressIdx--;
@@ -605,7 +606,7 @@ class SmAddressController extends SupplierMasterController {
 
     saveData() {
         $log.info("saveData");
-        if (this.validateRequiredField() && this.validateSiteCode()) {
+        if (this.validateSiteCode() && this.validateRequiredField()) {
             this.smRecord.businessUnit = this.smRecord.businessUnit ? this.smRecord.businessUnit : this.userData.businessUnit;
             let smRecordParams = angular.copy(this.smRecord);
             smRecordParams.srCategory = this.domain.currentSupplier.srCategory;
@@ -618,11 +619,15 @@ class SmAddressController extends SupplierMasterController {
             this.smAddressService.saveSmAddress(smRecordParams).then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (data.message == 'REACTIVATE_SITE_CODE') {
+                        this.askReactivate();
+                    } else {
+                        self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
                 } else {
                     let newrec = data.smRecord;
-                    if ( self.smRecord.isSmCreating === "T" ) {
-                        if ( self.activateBySiteCode ) {
+                    if (self.smRecord.isSmCreating === "T") {
+                        if (self.activateBySiteCode) {
                             self.domain.currentSupplier.siteCode = newrec.siteCode;
                             self.domain.setCurrentSiteCode(newrec.siteCode);
                             self.addressList[0] = newrec;
@@ -636,13 +641,13 @@ class SmAddressController extends SupplierMasterController {
                     self.gotoAddress();
                     self.formatDate();
                     self.eraseRedBorders();
-                    if ( self.activateBySiteCode ) {
+                    if (self.activateBySiteCode) {
                         self.lookUpUIElementById["siteCode"].isReadOnly = true;
                     }
 
                     if (data.smRecord.useForReports == "T") {
-                        self.addressList.forEach( (site) => {
-                            site.useForReports = ( (site.gvendorSitesPk == data.smRecord.gvendorSitesPk) ? 'T' : 'F');
+                        self.addressList.forEach((site) => {
+                            site.useForReports = ((site.gvendorSitesPk == data.smRecord.gvendorSitesPk) ? 'T' : 'F');
                         });
                         self.loadUILayout();
                     }
@@ -657,6 +662,44 @@ class SmAddressController extends SupplierMasterController {
         }
     }
 
+    askReactivate () {
+        this.messageDialogBoxService.show("REACTIVATE_SITE_CODE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                let params = {
+                    "siteCode":     this.smRecord.siteCode,
+                    "vnumber":      this.smRecord.vnumber,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.dataService.reactivateSmAddress(params).then(result => result.data).then(data => {
+                    let newrec = data.smRecord;
+                    if (this.activateBySiteCode) {
+                        this.domain.currentSupplier.siteCode = newrec.siteCode;
+                        this.domain.setCurrentSiteCode(newrec.siteCode);
+                        this.addressList[0] = newrec;
+                    } else {
+                        this.addressList.push(newrec);
+                        this.addressIdx = this.addressList.length - 1;
+                    }
+                    this.gotoAddress();
+                    this.formatDate();
+                    this.eraseRedBorders();
+                    if (this.activateBySiteCode) {
+                        this.lookUpUIElementById["siteCode"].isReadOnly = true;
+                    }
+
+                    if (data.smRecord.useForReports == "T") {
+                        this.addressList.forEach((site) => {
+                            site.useForReports = ((site.gvendorSitesPk == data.smRecord.gvendorSitesPk) ? 'T' : 'F');
+                        });
+                        this.loadUILayout();
+                    }
+                    this.domain.dataEdited = false;
+                    this.addressEdited = false;
+                });
+            }
+        });
+    }
+
     validateSiteCode() {
         $log.info("validateSiteCode");
         let site = this.addressList.find( (item) => {
@@ -666,7 +709,7 @@ class SmAddressController extends SupplierMasterController {
         if (!site || (site && site.gvendorSitesPk == this.smRecord.gvendorSitesPk)) {
             return true;
         } else {
-            this.messageDialogBoxService.show("SITE_CODE_ALREADY_EXISTS", this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show('SITE_CODE_ALREADY_EXISTS', this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
     }

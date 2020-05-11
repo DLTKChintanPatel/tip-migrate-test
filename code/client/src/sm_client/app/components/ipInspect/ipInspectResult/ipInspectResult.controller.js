@@ -1,4 +1,4 @@
-// LINT_TAG BE835D6921787F4409DE0313704E78E456FA109FC2EB081CFE86658FB09F7AA5
+// LINT_TAG 34832ABC5A879ABA56F7084B767A798A3D65D2354AE0FBBC1014AD53D6DDB9C1
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -66,7 +66,7 @@ class IpInspectResultController extends IpInspectController {
         this.selectedCriteria = [];
         this.openNcList = [];
         this.hasSelected = false;
-        this.ipInspectResultgridCanEdit = false;
+        this.ipInspectResultgridCanEdit = (this.canEditIP() && this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T');
         this.ipInspectResultGridConfig = this.getIpInspectResultGridConfig( this.vari[0] );
         this.ipInspectResultGridData = [];
         this.ipInspectResultNonTracegridCanEdit = false;
@@ -103,7 +103,7 @@ class IpInspectResultController extends IpInspectController {
         } );
 
         $scope.$on( 'IP_RECORD_SAVE', function () {
-            self.saveInspectionRecord();
+            self.saveIpRecord();
         } );
 
         $scope.$on( 'IP_RECORD_CANCEL', function () {
@@ -204,6 +204,7 @@ class IpInspectResultController extends IpInspectController {
                 this.bindDataToScreen();
                 this.inspectorRemarksAttachSettings.attachmentGrp = self.inspectionData.ipRec.attachmentGrp;
                 this.getTotalNcQtyForLinkedNC();
+                this.ipInspectResultgridCanEdit = (this.canEditIP() && this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T');
             } );
         }
     }
@@ -211,16 +212,16 @@ class IpInspectResultController extends IpInspectController {
     getIpInspectResultGridConfig ( lang ) {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ipInspectResultService.getDispositionListColumns( lang, this.$scope, this.$compile );
+        gridConfig.columns = this.ipInspectResultService.getDispositionListColumns( lang, this, this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
-            "mode": 'row'
+            "mode":          'cell',
+            'allowUpdating': (self.canEditIP() && self.domain.inspectDetails.ipRec.inspStatus == 'C' && self.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T'),
+            'allowDeleting': false,
+            'allowAdding':   false,
         };
         gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
+            "dataSource": 'vm.results'
         };
         gridConfig.paging.enabled = false;
         gridConfig.scrolling = {
@@ -229,8 +230,8 @@ class IpInspectResultController extends IpInspectController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady( e );
-            var dataGrid = getGridInstance( this.ipInspectResultGridContainer );
+            superOnContentReady( e, true );
+            var dataGrid = e.component;
             var lastSelectedRow = self.ipResultTransRow;
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 && lastSelectedRow == null ) {
@@ -246,15 +247,25 @@ class IpInspectResultController extends IpInspectController {
             }
             self.multipleSelected = e.component.getSelectedRowsData().length;
         };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-            if ( e.key ) {
-                self.ipResultTransRow = e.key;
-                self.updateButtonStatus( self );
+        gridConfig.onRowClick = (e) => {
+            if (gridDoubleClick(e)) {
+                let rowData = e.data;
+                if (rowData && rowData.childNcsn) {
+                    self.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.childNcsn });
+                }
+            } else {
+                if ( e.key ) {
+                    self.ipResultTransRow = e.key;
+                    self.updateButtonStatus( self );
+                }
             }
         };
         gridConfig.onSelectionChanged = ( selectedRows ) => {
             self.canCreateConfig = self.canCreateConfiguration( selectedRows.selectedRowsData );
+        };
+        gridConfig.onRowUpdated = (e) => {
+            $log.info("onRowUpdated", e);
+            self.setHasChanged();
         };
 
         return gridConfig;
@@ -497,13 +508,14 @@ class IpInspectResultController extends IpInspectController {
                 ],
                 this.traceableView2 = [
                     {
-                        "id":             "inspectStartDate",
-                        "elementType":    "date",
-                        "displayLabelID": "DATE_INSP_STARTED",
-                        "isVisible":      true,
-                        "isReadOnly":     true,
-                        "dataSourceName": "domain.inspectDetails.ipRec",
-                        "bindValue":      "dateInsp"
+                        "id":                "inspectStartDate",
+                        "elementType":       "date",
+                        "displayLabelID":    "DATE_INSP_STARTED",
+                        "isVisible":         true,
+                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
+                        "ngChangeEventName": "setHasChanged",
+                        "dataSourceName":    "domain.inspectDetails.ipRec",
+                        "bindValue":         "dateInsp"
                     },
                     {
                         "id":             "inspectCompleteDate",
@@ -516,32 +528,35 @@ class IpInspectResultController extends IpInspectController {
                     },
                     {
                         "id":                      "inspectedBy",
-                        "elementType":             "input",
+                        "elementType":             "lowercaseinput",
                         "displayLabelID":          "INSPECTED_BY",
                         "isVisible":               true,
-                        "isReadOnly":              true,
+                        "isReadOnly":              !this.canEditIP() || this.domain.inspectDetails.ipRec.inspStatus == 'C' || this.domain.inspectDetails.ipPwadmin.allowEditInspectBy != 'T',
                         "dataSourceName":          "domain.inspectDetails.ipRec",
                         "bindValue":               "inspBy",
+                        "ngChangeEventName":       "inspByChanged",
                         "isDrilldown":             true,
                         "drilldownClickEventName": "drilldownInspectedBy"
                     },
                     {
-                        "id":             "countryOrigin",
-                        "elementType":    "input",
-                        "displayLabelID": "COUNTRY_ORIGIN",
-                        "isVisible":      true,
-                        "isReadOnly":     true,
-                        "dataSourceName": "domain.inspectDetails.ipRec",
-                        "bindValue":      "country"
+                        "id":                "countryOrigin",
+                        "elementType":       "input",
+                        "displayLabelID":    "COUNTRY_ORIGIN",
+                        "isVisible":         true,
+                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
+                        "ngChangeEventName": "setHasChanged",
+                        "dataSourceName":    "domain.inspectDetails.ipRec",
+                        "bindValue":         "country"
                     },
                     {
-                        "id":             "additionalChanges",
-                        "elementType":    "input",
-                        "displayLabelID": "ADDITIONAL_CHANGES",
-                        "isVisible":      true,
-                        "isReadOnly":     true,
-                        "dataSourceName": "domain.inspectDetails.ipRec",
-                        "bindValue":      "additionalChanges"
+                        "id":                "additionalChanges",
+                        "elementType":       "input",
+                        "displayLabelID":    "ADDITIONAL_CHANGES",
+                        "isVisible":         true,
+                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
+                        "ngChangeEventName": "setHasChanged",
+                        "dataSourceName":    "domain.inspectDetails.ipRec",
+                        "bindValue":         "additionalChanges"
                     },
                 ]
             ];
@@ -585,7 +600,7 @@ class IpInspectResultController extends IpInspectController {
                         "elementType":     "number",
                         "displayLabelID":  "ACCEPTED_QUANTITY_CHANGED",
                         "isVisible":       true,
-                        "isReadOnly":      !this.canEditIP(),
+                        "isReadOnly":      !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedQty !== 'T'),
                         "dataSourceName":  "quantities",
                         "bindValue":       "qtyAcceptedChanged",
                         "ngBlurEventName": "updateNewAcceptedQuantity",
@@ -616,7 +631,7 @@ class IpInspectResultController extends IpInspectController {
                         "elementType":     "number",
                         "displayLabelID":  "SCRAPPED_QUANTITY_CHANGED",
                         "isVisible":       true,
-                        "isReadOnly":      !this.canEditIP(),
+                        "isReadOnly":      !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedQty !== 'T'),
                         "dataSourceName":  "quantities",
                         "bindValue":       "qtyScrapChanged",
                         "ngBlurEventName": "updateNewScrappedQuantity",
@@ -647,7 +662,7 @@ class IpInspectResultController extends IpInspectController {
                         "elementType":     "number",
                         "displayLabelID":  "NONCONFORMING_QUANTITY_CHANGED",
                         "isVisible":       true,
-                        "isReadOnly":      !this.canEditIP(),
+                        "isReadOnly":      !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedQty !== 'T'),
                         "dataSourceName":  "quantities",
                         "bindValue":       "qtyMrbChanged",
                         "ngBlurEventName": "updateNewNonconformQuantity",
@@ -666,13 +681,14 @@ class IpInspectResultController extends IpInspectController {
                 ],
                 this.nonTraceableView3 = [
                     {
-                        "id":             "inspectStartDate",
-                        "elementType":    "date",
-                        "displayLabelID": "DATE_INSPECTION_STARTED",
-                        "isVisible":      true,
-                        "isReadOnly":     true,
-                        "dataSourceName": "domain.inspectDetails.ipRec",
-                        "bindValue":      "dateInsp"
+                        "id":                "inspectStartDate",
+                        "elementType":       "date",
+                        "displayLabelID":    "DATE_INSPECTION_STARTED",
+                        "isVisible":         true,
+                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
+                        "ngChangeEventName": "setHasChanged",
+                        "dataSourceName":    "domain.inspectDetails.ipRec",
+                        "bindValue":         "dateInsp"
                     },
                     {
                         "id":             "inspectCompleteDate",
@@ -685,32 +701,35 @@ class IpInspectResultController extends IpInspectController {
                     },
                     {
                         "id":                      "inspectedBy",
-                        "elementType":             "input",
+                        "elementType":             "lowercaseinput",
                         "displayLabelID":          "INSPECTED_BY",
                         "isVisible":               true,
-                        "isReadOnly":              true,
+                        "isReadOnly":              !this.canEditIP() || this.domain.inspectDetails.ipRec.inspStatus == 'C' || this.domain.inspectDetails.ipPwadmin.allowEditInspectBy != 'T',
                         "dataSourceName":          "domain.inspectDetails.ipRec",
                         "bindValue":               "inspBy",
+                        "ngChangeEventName":       "inspByChanged",
                         "isDrilldown":             true,
                         "drilldownClickEventName": "drilldownInspectedBy"
                     },
                     {
-                        "id":             "countryOrigin",
-                        "elementType":    "input",
-                        "displayLabelID": "COUNTRY_ORIGIN",
-                        "isVisible":      true,
-                        "isReadOnly":     true,
-                        "dataSourceName": "domain.inspectDetails.ipRec",
-                        "bindValue":      "country"
+                        "id":                "countryOrigin",
+                        "elementType":       "input",
+                        "displayLabelID":    "COUNTRY_ORIGIN",
+                        "isVisible":         true,
+                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
+                        "ngChangeEventName": "setHasChanged",
+                        "dataSourceName":    "domain.inspectDetails.ipRec",
+                        "bindValue":         "country"
                     },
                     {
-                        "id":             "additionalChanges",
-                        "elementType":    "input",
-                        "displayLabelID": "ADDITIONAL_CHANGES",
-                        "isVisible":      true,
-                        "isReadOnly":     true,
-                        "dataSourceName": "domain.inspectDetails.ipRec",
-                        "bindValue":      "additionalChanges"
+                        "id":                "additionalChanges",
+                        "elementType":       "input",
+                        "displayLabelID":    "ADDITIONAL_CHANGES",
+                        "isVisible":         true,
+                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
+                        "ngChangeEventName": "setHasChanged",
+                        "dataSourceName":    "domain.inspectDetails.ipRec",
+                        "bindValue":         "additionalChanges"
                     },
                 ]
             ];
@@ -853,6 +872,11 @@ class IpInspectResultController extends IpInspectController {
         let openQty =  this.inspectionData.ipRec.lotQty - (this.inspectionData.ipRec.qtyMrb + this.inspectionData.ipRec.qtyScrap);
         this.inspectionData.ipRec.qtyAccepted = openQty;
         this.completionsClick();
+    }
+
+    inspByChanged() {
+        this.inspByFlag = true;
+        this.setHasChanged();
     }
 
     completionsClick (ignoreRequiredToolValidation) {
@@ -1384,14 +1408,20 @@ class IpInspectResultController extends IpInspectController {
                 };
                 this.domain.setFlagChange( false );
                 this.unlockIP( false );
-                if (this.domain.locus == "SFE") {
-                    runClockOff(this.userData.loginId, this.domain.externalDomain, this).then(result => {
-                        if ( result.clockedOff ) {
-                            this.getFinalClockState();
-                        }
-                    });
-                    this.$scope.$emit('UPDATE_STEP_NC_STATUS');
+                let woCloseVerificationMsgPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (data && !this.isNullOrEmpty(data.woCloseVerificationMsg)) {
+                    woCloseVerificationMsgPromise = this.messageDialogBoxService.show(data.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
+                woCloseVerificationMsgPromise.then(modalCloseAction => {
+                    if (this.domain.locus == "SFE") {
+                        runClockOff(this.userData.loginId, this.domain.externalDomain, this).then(result => {
+                            if ( result.clockedOff ) {
+                                this.getFinalClockState();
+                            }
+                        });
+                        this.$scope.$emit('UPDATE_STEP_NC_STATUS');
+                    }
+                });
 
                 this.getData();
             }
@@ -1622,6 +1652,17 @@ class IpInspectResultController extends IpInspectController {
         }
     }
 
+    saveIpRecord() {
+        let dataGrid = getGridInstance(this.ipInspectResultGridContainer);
+        if ( dataGrid ) {
+            dataGrid.saveEditData().then( () => {
+                this.saveInspectionRecord();
+            });
+        } else {
+            this.saveInspectionRecord();
+        }
+    }
+
     saveInspectionRecord () {
         let params = {
             "ipsn":                this.inspectionData.ipRec.ipsn,
@@ -1639,6 +1680,10 @@ class IpInspectResultController extends IpInspectController {
             "inspectorRemarks":    this.currentInspectorRemarks,
             "inspectorAttachment": this.inspectionData.ipRec.attachmentGrp
         };
+        if (this.inspByFlag) {
+            params.inspBy = this.inspectionData.ipRec.inspBy;
+            this.inspByFlag = false;
+        }
         if ( this.saveFai ) {
             params.faiComplete = this.faiComplete ? "T" : "F";
             params.faiPartType = this.faiPartType;
@@ -1666,6 +1711,7 @@ class IpInspectResultController extends IpInspectController {
                 };
                 this.domain.setFlagChange( false );
                 this.unlockIP( false );
+                this.serialUpdated = false;
                 this.getData();
             }
         } );
@@ -1680,19 +1726,21 @@ class IpInspectResultController extends IpInspectController {
 
     printLabel () {
         if ( this.domain.inspectDetails.ipTypeObj.labelPrompt === "T" ) {
-            this.modalContinue = () => {
-                this.modalContinue = () => null;
-                this.modalNo = () => null;
-                this.doDownload();
-            };
-            this.modalNo = () => {
-                this.modalContinue = () => null;
-                this.modalNo = () => null;
-            };
-            this.warningMessage = this.vari[0].PRINT_A_LABEL;
-            angular.element( '#warningMessageYesNo' ).modal( 'show' );
+            this.messageDialogBoxService.show("PRINT_A_LABEL", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (this.userData.businessUnitObj.printCsvLblFile == 'T') {
+                        this.doDownload();
+                    } else {
+                        this.messageDialogBoxService.show("NO_LABELS_DEFINED", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                }
+            });
         } else {
-            this.doDownload();
+            if (this.userData.businessUnitObj.printCsvLblFile == 'T') {
+                this.doDownload();
+            } else {
+                this.messageDialogBoxService.show("NO_LABELS_DEFINED", this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
         }
     }
 
@@ -1821,8 +1869,7 @@ class IpInspectResultController extends IpInspectController {
                 }, 250 );
             }
         } else {
-            let warningMessage = this.vari[0].NO_FAILED_CRITERIA;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show("NO_FAILED_CRITERIA", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -2108,7 +2155,7 @@ class IpInspectResultController extends IpInspectController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e);
+            superOnContentReady(e, true);
             var dataGrid = getGridInstance( this.ncTypeListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -2385,9 +2432,9 @@ class IpInspectResultController extends IpInspectController {
         if ( this.traceableRecord ) {
             //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the NC create screen
             if ( this.processMode == "update" ) {
-                super.updateNC( defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
+                this.updateNC( defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
             } else {
-                super.createNewNCFromIP( this.ncNumber, this.inspectionData, nonconformanceListDto, this.selectedNcType );
+                this.createNewNCFromIP( this.ncNumber, this.inspectionData, nonconformanceListDto, this.selectedNcType );
                 // this.navigateToCreate(null, nonconformanceListDto, null, this.inspectionData, this.selectedNcType);
             }
         } else {
@@ -2408,9 +2455,9 @@ class IpInspectResultController extends IpInspectController {
                 nonconformanceListDto.ncQty = 1;
                 nonconformanceListDto.inspectionQty = 1;
                 if ( this.processMode == "update" ) {
-                    super.updateNC( defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
+                    this.updateNC( defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
                 } else {
-                    super.createNewNCFromIP( this.ncNumber, this.inspectionData, nonconformanceListDto, this.selectedNcType );
+                    this.createNewNCFromIP( this.ncNumber, this.inspectionData, nonconformanceListDto, this.selectedNcType );
                 }
             } else {
                 this.quantitySelectPrompt( this.ncNumber, this.inspectionData, nonconformanceListDto, this.selectedNcType );
@@ -2489,7 +2536,7 @@ class IpInspectResultController extends IpInspectController {
             }
             //mwi 6/7/2016 #31965 - call updateNC to update an existing Nc if we are in update mode
             if ( this.processMode == "update" ) {
-                super.updateNC( this.tempNonconformanceListDto.defects, this.tempNonconformanceListDto.traceableElements, this.tempNonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
+                this.updateNC( this.tempNonconformanceListDto.defects, this.tempNonconformanceListDto.traceableElements, this.tempNonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
             } else {
                 this.createNewNCFromIP( this.ncNumber, this.inspectionData, this.tempNonconformanceListDto, this.selectedNcType );
             }
@@ -2526,7 +2573,9 @@ class IpInspectResultController extends IpInspectController {
             "mode": "virtual"
         };
         gridConfig.height = 250;
+        let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            superContentReady(e, true);
             $log.info( 'onContentReady', e );
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -2549,7 +2598,9 @@ class IpInspectResultController extends IpInspectController {
             "mode": "virtual"
         };
         gridConfig.height = 250;
+        let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            superContentReady(e, true);
             $log.info( 'onContentReady', e );
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -3025,17 +3076,15 @@ class IpInspectResultController extends IpInspectController {
     }
 
     canEditIP () {
+        let returnVal = true;
         if (this.domain.lockedByOther) {
-            return false;
+            returnVal = false;
+        } else if ( this.userData.menuAccessMap.IPfrmIpInspect4.accessType != 'E' ) {
+            returnVal = false;
+        } else if ( this.domain.locus === 'SFE' ) {
+            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' ;
         }
-        if ( this.userData.menuAccessMap.IPfrmIpInspect4.accessType !== 'E' ) {
-            return false;
-        }
-        if ( this.domain.locus === 'SFE' ) {
-            return this.domain.sfePwAdmin.shopFloorInspection === 'T' ;
-        } else {
-            return true;
-        }
+        return returnVal;
     }
 
     drilldownRevisedBy ( index ) {
@@ -3185,10 +3234,10 @@ class IpInspectResultController extends IpInspectController {
                 }
             });
         };
-        editorConfig.readOnly = '!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == "C" && this.domain.inspectDetails.ipPwadmin.editClosedInsp == "F")';
+        editorConfig.readOnly = '!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == "C" && vm.domain.inspectDetails.ipPwadmin.editClosedInsp !== "T")';
         editorConfig.bindingOptions = {
             "value":    'vm.currentInspectorRemarks',
-            "readOnly": '!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == "C" && this.domain.inspectDetails.ipPwadmin.editClosedInsp == "F")',
+            "readOnly": '!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == "C" && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == "F")',
             "disabled": 'false'
         };
         return editorConfig;

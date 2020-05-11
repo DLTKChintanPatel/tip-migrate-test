@@ -129,7 +129,7 @@
                 <input type="text" maxlength="50" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.projectDesc">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
-                <label for="priority" ng-mouseenter="vm.openHelpInfo('Priority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRIORITY}}</label>
+                <label for="priority" ng-mouseenter="vm.openHelpInfo('SFE_PRIORITY', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SFE_PRIORITY}}</label>
                 <select ng-model="vm.workOrderData.priority" class="form-control input-sm"
                     ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState"
                     ng-options="sfeWOPriority for sfeWOPriority in vm.domain.sfeWorkOrderPriorityList"></select>
@@ -270,7 +270,7 @@
             </div>
 
             <div class="row">
-                <div class="col-sm-12 col-md-4 col-lg-4">
+                <div class="col-sm-12 col-md-4 col-lg-4" ng-hide="vm.domain.isBUOracleERPIntegrated">
                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true" ng-model="vm.workOrderData.routeReleased"/>
                     <!-- <div dx-check-box="{value: undefined, disabled: vm.viewOnlyState || vm.domain.newRecord, onValueChanged: vm.checkBoxValueChanged }"  ng-model="vm.workOrderData.routeReleased"></div> -->
                     <label style="margin-left:5px;" ng-mouseenter="vm.openHelpInfo('Routing_Released_CB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTING_RELEASED}}</label>

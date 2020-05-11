@@ -1,4 +1,4 @@
-// LINT_TAG 2E9BCED0D2BEDD973B49EAFC53CEC1C45188578D03E7346743597BDB25A17782
+// LINT_TAG A047EA715DE00854C52BA3317D638585E9B94E20204811DDB31BCEE5FDDE3659
 'use strict';
 
 class woListService {
@@ -6,7 +6,7 @@ class woListService {
         this.dataService = dataService;
     }
 
-    getListGridColumns(lang) {
+    getListGridColumns(lang, isBUOracleERPIntegrated) {
         let columns = [
             {
                 "alignment": 'center',
@@ -36,7 +36,7 @@ class woListService {
             {
                 "alignment": 'center',
                 "dataField": 'priority',
-                "caption":   lang.PRIORITY
+                "caption":   lang.SFE_PRIORITY
             },
             {
                 "alignment": 'center',
@@ -148,11 +148,6 @@ class woListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'routeReleased',
-                "caption":   lang.ROUTING_RELEASED
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'templateRouteNumberUsed',
                 "caption":   lang.ROUTE_TEMPLATE_NUM
             },
@@ -235,9 +230,36 @@ class woListService {
                 "alignment": 'center',
                 "dataField": 'lotCode',
                 "caption":   lang.LOT_CODE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'projectPriorityRating',
+                "caption":   lang.PROJECT_PRIORITY_RATING
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'prioritySequence',
+                "caption":   lang.PRIORITY_SEQ
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hostWorkOrderPriority',
+                "caption":   lang.HOST_WORK_ORDER_PRIORITY
             }
         ];
+        if (!isBUOracleERPIntegrated) {
+            columns.push({
+                "alignment": 'center',
+                "dataField": 'routeReleased',
+                "caption":   lang.ROUTING_RELEASED
+            });
+        }
+
         return columns;
+    }
+
+    massUpdateWorkOrderSfePriority(params) {
+        return this.dataService.massUpdateWorkOrderSfePriority(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

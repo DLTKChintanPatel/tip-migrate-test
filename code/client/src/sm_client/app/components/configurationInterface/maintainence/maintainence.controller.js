@@ -1,4 +1,4 @@
-// LINT_TAG E00CC528FDB24863A3973D105FC88CAFE1955330E3F5A74949BB370886CB571F
+// LINT_TAG D21B4FD3D4BFD8C58B9DBB364E60B5830E4FF49567953E488806F028AB503073
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -209,6 +209,9 @@ class maintainenceController extends configurationInterface {
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgWorkOrderRouteHeaderData ? agentGridData.stgWorkOrderRouteHeaderData : [];
                 this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgWorkOrderOperationSteps ? agentGridData.stgWorkOrderOperationSteps : [];
                 this.agentMaintenanceGrid[this.agentGrids[3].grid] = agentGridData.stgOperationData ? agentGridData.stgOperationData : [];
+                this.agentMaintenanceGrid[this.agentGrids[4].grid] = agentGridData.stgWoPickListData ? agentGridData.stgWoPickListData : [];
+                this.agentMaintenanceGrid[this.agentGrids[5].grid] = agentGridData.stgBomUpperData ? agentGridData.stgBomUpperData : [];
+                this.agentMaintenanceGrid[this.agentGrids[6].grid] = agentGridData.stgBomLowerData ? agentGridData.stgBomLowerData : [];
                 break;
             case "ASLOut":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostVendorPartStatusData ? agentGridData.gHostVendorPartStatusData : [];
@@ -657,6 +660,27 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].OPERATION;
+                agent = {
+                    "grid": "workOrderPickList"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].PICK_LIST;
+                agent = {
+                    "grid": "bomUpper"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].BOM_UPPER;
+                agent = {
+                    "grid": "bomLower"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].BOM_LOWER;
                 break;
             case "ASLOut":
                 agent = {
@@ -951,6 +975,9 @@ class maintainenceController extends configurationInterface {
                 saveRequest.stgWorkOrderRouteHeaderData = toBeSavedOrUpdatedRows[1];
                 saveRequest.stgWorkOrderOperationSteps = toBeSavedOrUpdatedRows[2];
                 saveRequest.stgOperationData = toBeSavedOrUpdatedRows[3];
+                saveRequest.stgWoPickListData = toBeSavedOrUpdatedRows[4];
+                saveRequest.stgBomUpperData = toBeSavedOrUpdatedRows[5];
+                saveRequest.stgBomLowerData = toBeSavedOrUpdatedRows[6];
                 break;
             case "ASLOut":
                 saveRequest.gHostVendorPartStatusData = toBeSavedOrUpdatedRows[0];

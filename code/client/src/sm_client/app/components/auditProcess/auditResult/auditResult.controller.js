@@ -1,4 +1,4 @@
-// LINT_TAG C5ACA6BCC80068B6C8CE83BD24567ACBF7778DE1C225CDD7B7F4D5A80A6CC74D
+// LINT_TAG 9ED5B1761A80F274405F0CF7A76D80D780453AFE9675CA6E18C4A1EBF994C74B
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -34,7 +34,7 @@ class AuditResultController extends AuditProcessController {
         } else if (this.params) {
             this.params.isAuditViewOnly = true;
         }
-
+        this.hasRequiredSkill = true;
         this.state = $state;
         this.stateParams = $stateParams;
         this.defaultContacts = [];
@@ -278,6 +278,13 @@ class AuditResultController extends AuditProcessController {
         this.gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
+        };
+        this.gridConfig.sorting = {
+            "mode": 'none'
+        };
+        this.gridConfig.headerFilter = {
+            "visible":     false,
+            "allowSearch": false
         };
         let superCustomizeColumns = this.gridConfig.customizeColumns;
         this.gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
@@ -910,6 +917,7 @@ class AuditResultController extends AuditProcessController {
         //Mark criteria row as updated so it saves.
         //Get editing row and update a value?
         this.uiDataSource.attachmentUpdated = true;
+        this.recChanged();
     }
 
     saveAuditorRemarksAttachments(attachmentGrp) {
@@ -2478,6 +2486,10 @@ class AuditResultController extends AuditProcessController {
         req.businessUnit = this.params.businessUnit;
         req.auditApproved = 'F';
         this.updateApproved(req);
+    }
+
+    dataModified() {
+        this.recChanged();
     }
 
     recChanged() {

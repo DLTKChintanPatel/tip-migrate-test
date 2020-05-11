@@ -1,11 +1,11 @@
-// LINT_TAG D17254092B54CA38A5395694FA011B77EC2303F261A014E35CD9EEC70F3BD944
+// LINT_TAG 3272CB876C3A94E8224815D96B69A0DF910EF919C2D6159647D198F1E78A0BC
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
+import * as dx from 'DevExpress/dist/js/dx.all';
 import Grid from '../../grid/grid';
 import ncTaskPlanService from './ncTaskPlan.svc';
 import ncTaskPlanComponent from './ncTaskPlan.component';
@@ -24,7 +24,8 @@ let ncTaskPlan = angular.module('ncTaskPlan', [
                     "fromState":        null,
                     "lineNumber":       null,
                     "recordIsViewOnly": null,
-                    "currentNumber":    null
+                    "currentNumber":    null,
+                    "currentDisp":      null,
                 },
                 "template": '<nctaskplan></nctaskplan>'
             });

@@ -1,4 +1,4 @@
-// LINT_TAG FF6C3D50CFFB01DAA0E3CB5105D1075B833C0D08BE122459F3F93E11870312B1
+// LINT_TAG 3DF0D9ABD6C85681C541C063A8358E9393614CDB0A23A1A5F0491C96242D8860
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -23,15 +23,17 @@ class GtProcessController extends ComponentController {
         this.$q = $q;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-        this.domain.viewOnlyUser = false;
         $log.info("userData: ", this.userData);
         this.procedureCodeGridContainer = this.enums.PROCEDURE_CODE_LIST_GRID_CONTAINER;
         // if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
         //     this.domain.userData = angular.copy(this.userData);
         // }
-        if ( this.userData.menuAccessMap.GTfrmGTCalibration231 && this.userData.menuAccessMap.GTfrmGTCalibration231.accessType == 'V' ) {
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
+            this.domain.viewOnlyUser = false;
+        } else {
             this.domain.viewOnlyUser = true;
         }
+
         this.getNcPwadmin();
         this.activate();
     }
@@ -98,6 +100,7 @@ class GtProcessController extends ComponentController {
                 } else {
                     this.domain.statusList = data.data.statusList || [];
                     if (this.domain.statusList && this.domain.statusList.length) {
+                        this.domain.statusList.sort((a, b) => (a.gtStatusCode > b.gtStatusCode) ? 1 : -1);
                         this.domain.listOfPreventStatusCode = this.domain.statusList.filter(row =>  row.preventCalib == 'T').map(ele => ele.gtStatusCode);
                     }
                 }
@@ -106,7 +109,7 @@ class GtProcessController extends ComponentController {
     }
 
     canInitiate() {
-        return (this.domain && this.domain.gtSelectRow && this.domain.gtSelectRow.toolNum && this.domain.gtSelectRow.inspStatus == 'W');
+        return (this.domain && this.domain.gtSelectRow && this.domain.gtSelectRow.toolNum && this.domain.gtSelectRow.inspStatus == 'W' && !this.domain.viewOnlyUser);
     }
 
     initiate() {
@@ -427,27 +430,20 @@ class GtProcessController extends ComponentController {
     }
 
     runPreviewCrit(iobj) {
-        let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
-            "gtsn":         this.domain.gtSelectRow.gtsn,
-            "calType":      this.domain.processChoice,
-            "commRefNum":   this.domain.gtSelectRow.commRefNum,
-            "toolNum":      this.domain.gtSelectRow.toolNum
+        this.processReport = {
+            'reportOption':                           'currentToolNumber',
+            'measurements':                           'printWithCriteria',
+            'includeDetailedMeasurement':             false,
+            'includeInspectionCriteria':              true,
+            'includeImageOnHeader':                   true,
+            'printRelatedAttachments':                false,
+            'showSqlQueryOnReport':                   false,
+            'printResGrpBoxBeforeInspectionCriteria': false,
+            'calType':                                this.domain.processChoice,
+            'previewCriteria':                        true,
+            'toolsType':                              iobj ? iobj.processInit.toolsType : null
         };
-
-        if (iobj) {
-            params.toolsType = iobj.processInit.toolsType;
-        }
-        this.dataService.getGtPreviewCrit(params).then(data => {
-            $log.info('get pwadmin: ', data);
-            if (data.data.message) {
-                this.$state.go('error', { "data": data.data.message });
-            } else {
-                this.domain.gtPreviewCriteria = data.data.gtPreviewCriteria;
-                angular.element('#previewCritModal').modal('show');
-            }
-        });
+        this.downloadReport();
     }
 
     IsCritSelected() {

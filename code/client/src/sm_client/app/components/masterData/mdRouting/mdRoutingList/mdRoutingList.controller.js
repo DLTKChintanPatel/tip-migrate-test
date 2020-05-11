@@ -1,4 +1,4 @@
-// LINT_TAG 9FC653647AFBC46596E34B5719C5A059BD8119AAE21A659DD5D22A6E3C5BFC40
+// LINT_TAG 23C2557874D5453FC04A78B5B149329CD004511EC8C4A61796EA6AC65EFD487
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -55,7 +55,7 @@ class mdRoutingListController extends mdRoutingController {
 
     getListGridConfigs (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.getListGridColumns( this.vari[0],  self.isBUOracleERPIntegrated);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -127,7 +127,7 @@ class mdRoutingListController extends mdRoutingController {
         }
     }
 
-    getListGridColumns(lang) {
+    getListGridColumns(lang, isBUOracleERPIntegrated) {
         let columns = [
             {
                 "alignment": 'center',
@@ -143,11 +143,6 @@ class mdRoutingListController extends mdRoutingController {
                 "alignment": 'center',
                 "dataField": 'routeRev',
                 "caption":   lang.ROUTING_REVISION
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'routeReleased',
-                "caption":   lang.ROUTING_RELEASED
             },
             {
                 "alignment": 'center',
@@ -247,6 +242,13 @@ class mdRoutingListController extends mdRoutingController {
                 "caption":   lang.PLAN_REVISION
             }
         ];
+        if (!isBUOracleERPIntegrated) {
+            columns.push({
+                "alignment": 'center',
+                "dataField": 'routeReleased',
+                "caption":   lang.ROUTING_RELEASED
+            });
+        }
         return columns;
     }
 }

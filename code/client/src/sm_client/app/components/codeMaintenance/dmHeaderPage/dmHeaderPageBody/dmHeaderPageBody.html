@@ -178,6 +178,9 @@
                             <div class="col-sm-9">
                                 <div id="pageFooterMemo" dx-html-editor="vm.getEditorConfig()"></div>
                             </div>
+                            <div class="col-md-1">
+                                <label ng-click="vm.openZoomMemo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                            </div>
                         </div>
                     </fieldset>
                 </div>
@@ -185,3 +188,4 @@
         </div>
     </div>
 </div>
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>

@@ -1,4 +1,4 @@
-// LINT_TAG EDB583DCD113A04AE655F7BA23D9D3E9610C8C0EB68B8A7D769903F49392B19B
+// LINT_TAG 92C96CDBE844649A70D866DE93B514BC3CE1496B99C74715461A3F8145FE522F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -7,6 +7,7 @@ var parentScope = {};
 var lookupParams = {};
 var singleSelect = false;
 var embeddedHtml = false;
+var self = {};
 
 class DataSegmentFindFormController {
     constructor($stateParams, $state, $q, $scope, dataService, datasegmentservice, $timeout) {
@@ -19,6 +20,36 @@ class DataSegmentFindFormController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
+        $scope.checkBoxToggled = this.checkBoxToggle;
+    }
+
+    checkBoxToggle (e) {
+        $log.info(e);
+        if (e.value == undefined || !e.event) {
+            /**
+             * Return - in this case, else we get into a loop
+             *  and go out of stack.
+             */
+            return;
+        }
+        if (e.previousValue) {
+            /** Handles the case when the previous value is true */
+            $("#" + e.element.context.id).dxCheckBox({
+                "value": false
+            });
+        } else {
+            if (e.previousValue === false) {
+                /** Handles the case when the previous value is defined and is false */
+                $("#" + e.element.context.id).dxCheckBox({
+                    "value": undefined
+                });
+            } else {
+                /** Handles the case when the previous value is undefined */
+                $("#" + e.element.context.id).dxCheckBox({
+                    "value": true
+                });
+            }
+        }
     }
 
     initialize() {
@@ -26,6 +57,8 @@ class DataSegmentFindFormController {
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.dataCaptureLevel = "";
         this.findForm = {};
+        this.appliesToOperation = true;
+        self = this;
     }
 
     isNullOrEmpty(field) {
@@ -59,7 +92,8 @@ class DataSegmentFindFormController {
             "appliesToIP":            self.appliesToIP == true ? "T" : (self.appliesToIP == false ? 'F' : self.appliesToIP),
             "appliesToCH":            self.appliesToCH == true ? "T" : (self.appliesToCH == false ? 'F' : self.appliesToCH),
             "dataCaptureLevel":       self.dataCaptureLevel,
-            "isFromDataSegmentQuery": true
+            "isFromDataSegmentQuery": true,
+            "machineCapable":         self.isFromSpecificInstruction ? "F" : null
         };
         self.dataService.findCustomElement(params).then(data =>{
             if (data.data.message) {
@@ -265,7 +299,7 @@ class DataSegmentFindFormController {
         this.findForm = {} ;
         this.segmentName = "";
         this.segmentType = "";
-        this.appliesToOperation = undefined;
+        this.appliesToOperation = true;
         this.appliesToAM = undefined;
         this.appliesToDM = undefined;
         this.appliesToGT = undefined;
@@ -280,11 +314,14 @@ class DataSegmentFindFormController {
     }
 }
 
-export function openDataSegmentFindForm( pageScope, selectionModeSingle, params, timedelay, embedded) {
+export function openDataSegmentFindForm( pageScope, selectionModeSingle, params, timedelay, embedded, fromSpecificInstruction, fromOperationCode) {
     angular.element('#dataSegmentQuery').modal('show');
-    timedelay(function() {
-        angular.element('#queryButton').trigger('click');
-    });
+    angular.element('#fdatasegmentQuery').trigger('click');
+    if (self) {
+        self.isFromSpecificInstruction = fromSpecificInstruction;
+        self.isFromOperationCode = fromOperationCode;
+        self.initialize();
+    }
     parentScope = pageScope;
     lookupParams = params;
     if ( selectionModeSingle ) {
@@ -298,6 +335,8 @@ export function openDataSegmentFindForm( pageScope, selectionModeSingle, params,
     }
     if (embedded && embedded == true) {
         embeddedHtml = embedded;
+    } else {
+        embeddedHtml = false;
     }
 }
 

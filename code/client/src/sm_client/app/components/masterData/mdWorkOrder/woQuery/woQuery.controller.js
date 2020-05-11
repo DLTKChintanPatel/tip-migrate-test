@@ -1,4 +1,4 @@
-// LINT_TAG B7458DF9F99FE81D1EFF7B4D5DF77858D7B311F93F4E3A261249DE0DE7C55C96
+// LINT_TAG CB4A1372BF7EA2053CADBA32B79CF5CC0D058FF78C6454ABE250D8F06B30AF23
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -35,6 +35,26 @@ class WOQueryController extends MasterDataController {
         self.partNumberMRUValues = self.dataService.getMRUList('partNumberMRU');
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
+
+        //Bring this access code from mdWorkOrder.controller.js and done some refactor.
+        this.domain.screenIsViewOnly = false;
+        if ( !this.userData.menuAccessMap.MDfrmWorkOrder953 ) {
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
+            this.$state.go( 'error', { "data": this.warningMessage } );
+        } else if ( this.userData.menuAccessMap.MDfrmWorkOrder953.accessType == "V" || !this.userData.menuAccessMap.MDfrmWorkOrder953.accessType ) {
+            this.domain.screenIsViewOnly = true;
+        }
+
+        this.domain.fromSfeWoPriorty = false;
+        this.domain.isReadOnlyFromSfeWoPriority = true;
+        if (this.$stateParams && this.$stateParams.module == "sfeWoPriority") {
+            this.domain.fromSfeWoPriorty = true;
+            this.domain.screenIsViewOnly = true;
+            if (this.userData.menuAccessMap.SFEfrmWorkOrderPriority822.accessType == "E") {
+                this.domain.isReadOnlyFromSfeWoPriority = false;
+            }
+        }
+
         $scope.$on('tip:logout', () => {
             $log.info("woQuery tip:logout");
             self.removeOrAddListeners(false);
@@ -318,6 +338,9 @@ class WOQueryController extends MasterDataController {
             'taskName':                this.dataObject.taskName || null,
             'planningGroup':           this.dataObject.planningGroup || null,
             'lotCode':                 this.dataObject.lotCode ? this.dataObject.lotCode : null,
+            'projectPriorityRating':   this.dataObject.projectPriorityRating || null,
+            'prioritySequence':        this.dataObject.prioritySequence || null,
+            'hostWorkOrderPriority':   this.dataObject.hostWorkOrderPriority || null
         };
     }
 
