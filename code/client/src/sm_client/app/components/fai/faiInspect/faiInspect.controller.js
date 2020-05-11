@@ -1,4 +1,4 @@
-// LINT_TAG 643ECBF298525F2EAE28B0238E71D403FA0490D31EBF5B69BD0EEC4B14FEAD8B
+// LINT_TAG 693414ACF9817BAF61030E2A40584B94207CECCCDA65B15E9F3DDC306A47280B
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -202,18 +202,17 @@ class FaiInspectController extends FaiController {
                 "ngChangeEventName": "valChanged"
             },
             {
-                "id":             "workOrder",
-                "elementType":    "input",
-                // "elementType":       "searchableinput",
-                "displayLabelID": "WORK_ORDER",
-                "isVisible":      true,
-                "isReadOnly":     false, // this.userViewOnly || !this.domain.isNewRecord || this.domain.userViewOnly,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "domain.currentRecord",
-                "bindValue":      "workOrder",
-                // "ngClickEventName":  "openWorkOrderFind",
-                // "ngChangeEventName": "valChanged"
+                "id":                "workOrder",
+                "elementType":       "searchableinput",
+                "displayLabelID":    "WORK_ORDER",
+                "isVisible":         true,
+                "isReadOnly":        this.userViewOnly || this.domain.isNewRecord || this.domain.userViewOnly,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.currentRecord",
+                "bindValue":         "workOrder",
+                "ngClickEventName":  "openWorkOrderFind",
+                "ngChangeEventName": "valChanged"
             },
             {
                 "id":                "operationCode",

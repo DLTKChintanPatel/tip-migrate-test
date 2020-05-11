@@ -1,4 +1,4 @@
-// LINT_TAG 93137E71E40E052D9314FA5B19FD83858A29331BFA77BE2E993D5483F7CA0D99
+// LINT_TAG 5ACCB6C7BE4007407688C41E42DFB88B02ACD1653505E274612B0B428848EC6F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -116,7 +116,9 @@ class SnParamsController extends ComponentController {
                 this.softWarningMessageClickNo = null;
             } else {
                 this.dataChanged();
-                this.$state.go( "app.snparams.snparamsvalidation");
+                if (this.$state.current.name == "app.snparams.snparamshistlist") {
+                    this.$state.go( "app.snparams.snparamsvalidation");
+                }
             }
         } else {
             this.domain.selectedListRow = {
@@ -262,7 +264,9 @@ class SnParamsController extends ComponentController {
                 "businessUnit":                this.userData.businessUnit
             };
             this.dataChanged();
-            this.$state.go( "app.snparams.snparamsvalidation");
+            if (this.$state.current.name == "app.snparams.snparamshistlist") {
+                this.$state.go( "app.snparams.snparamsvalidation");
+            }
         }
     }
 

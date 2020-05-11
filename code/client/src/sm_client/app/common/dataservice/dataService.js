@@ -1,4 +1,4 @@
-// LINT_TAG E7A0EE2E3D9E2CF60BE331128F523FBA25DA795988B3B703C960536D5FD45200
+// LINT_TAG 2F8A3209A19CA9FF7CDB0769DA7255A3DFDD95BF483D3BF8CDC272E6712013D6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7408,6 +7408,10 @@ class DataService {
         return this.doPut('interface/getAgentLog', params, true);
     }
 
+    getSendCompleteInspectionEnabled(params) {
+        return this.doPut('interface/getSendCompleteInspectionEnabled', params);
+    }
+    
     getMassDocReassignmentQueryList(params) {
         return this.doPut('getMassDocsReassignmentQueryResult', params);
     }

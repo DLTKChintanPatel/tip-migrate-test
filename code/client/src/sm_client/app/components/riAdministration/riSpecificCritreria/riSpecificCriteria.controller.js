@@ -692,11 +692,10 @@ class RiSpecificCriteriaController extends ComponentController {
 
     checkIfHeaderValuesEmpty() {
         $log.info("checkIfHeaderValuesEmpty");
-        if (!this.domain.headerData || (this.isEmptyOrNull(this.domain.headerData.partNumber) && this.isEmptyOrNull(this.domain.headerData.operationCode)
-            && this.isEmptyOrNull(this.domain.headerData.customerNumber) && this.isEmptyOrNull(this.domain.headerData.partRevision) &&
-            this.isEmptyOrNull(this.domain.headerData.processCode) && this.isEmptyOrNull(this.domain.headerData.stepOrder) &&
-            this.isEmptyOrNull(this.domain.headerData.stepOrderSub) && this.isEmptyOrNull(this.domain.headerData.supplier) &&
-            this.isEmptyOrNull(this.domain.headerData.siteCode))) {
+        if (!this.domain.headerData || (this.isEmptyOrNull(this.domain.headerData.partNumber) && this.isEmptyOrNull(this.domain.headerData.poNumber)
+            && this.isEmptyOrNull(this.domain.headerData.customerNumber) && this.isEmptyOrNull(this.domain.headerData.partRevision)
+            && this.isEmptyOrNull(this.domain.headerData.supplier) && this.isEmptyOrNull(this.domain.headerData.manufacturer)
+            && this.isEmptyOrNull(this.domain.headerData.siteCode))) {
             return true;
         }
         return false;

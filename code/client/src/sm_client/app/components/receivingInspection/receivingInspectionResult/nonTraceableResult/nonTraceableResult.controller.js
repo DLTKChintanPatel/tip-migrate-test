@@ -1,4 +1,4 @@
-// LINT_TAG 1C173AB78540C3420737C48856904B7FC915E01EC9E91CC41508870D912E8A97
+// LINT_TAG 23004137D1AB08F41160B8B7E062FCFAD4D792499E8AA7F3B62B274D7B537401
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -722,6 +722,13 @@ class NonTraceableResultController extends RIResultController {
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.valueChanged();
+                }
+            });
         };
         editorConfig.readOnly = 'false';
         editorConfig.bindingOptions = {

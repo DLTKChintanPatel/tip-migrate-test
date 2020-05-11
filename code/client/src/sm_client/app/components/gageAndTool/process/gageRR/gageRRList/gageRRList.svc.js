@@ -1,4 +1,4 @@
-// LINT_TAG 26BF24056C047ACCD2FECF6525960321B88F45C478C90C89FCC14FC793D85DA8
+// LINT_TAG 74456581964B6378D46E4387F8E50F9E66AB0564E2A056B6B1846A1AC2FFA710
 'use strict';
 
 class gageRRListService {
@@ -32,7 +32,7 @@ class gageRRListService {
             {
                 "alignment": 'center',
                 "dataField": 'toolNum',
-                "caption":   lang.GAGE_NUMBER
+                "caption":   lang.ASSET_NUMBER
             },
             {
                 "alignment": 'center',
