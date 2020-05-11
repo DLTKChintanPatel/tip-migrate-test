@@ -1,4 +1,4 @@
-// LINT_TAG A342275A72543D201A3DD2C0458E76107728D0EB1569044EB8B7A6276F5D6B4
+// LINT_TAG 42D29B76984A894829CB81C8EE506E90263553C3B8C409E3395EE2DDBFDD1580
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4771,17 +4771,26 @@ public class NonconformanceService {
             List<NcSerialMaster> serialMaster = nonconformanceDAO.getNcSerialMasters(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
             List<String> serials = serialMaster.stream().map(serialR -> serialR.getSn()).collect(Collectors.toList());
             if(!mrbSerialMaster.isEmpty() && serials != null && !serials.isEmpty()) {
-                for(Iterator<String> iterator = serials.iterator(); iterator.hasNext(); ){            
+                for(Iterator<String> iterator = serials.iterator(); iterator.hasNext(); ){
                     String serialNum = iterator.next();
                     if(mrbSerialMasterBySerial.get(serialNum) != null) {
                         iterator.remove();
                     }
                 }
             }
+            List<String> destroyedSerialSnList = new ArrayList<>();
+            for(NcSerialMaster serial: serialMaster) {
+                if(destroyedSerials.contains(serial.getNcTransactSn())) {
+                    destroyedSerialSnList.add(serial.getSn());
+                }
+            }
             if(serials != null && !serials.isEmpty()) {
                 Long serialWithOpenNc = this.getSerialWithOpenNc(serials, ncRecord);
                 Long ncrToDecrement = serials.size() - serialWithOpenNc;
                 qtyNcr = BigDecimal.valueOf(ncrToDecrement * (-1));
+            }
+            if(!destroyedSerialSnList.isEmpty()) {
+                scrapQty = scrapQty.subtract(new BigDecimal(this.getSerialWithOpenNc(destroyedSerialSnList, ncRecord)));
             }
         } else {
             //Lot controlled or nonserial
@@ -4792,7 +4801,9 @@ public class NonconformanceService {
         String operationCode = (!isNullorEmpty(ncRecord.getOperationCode())) ? ncRecord.getOperationCode() : "";
         int stepOrder = (ncRecord.getStepOrder() != null) ? Math.toIntExact(ncRecord.getStepOrder()) : 0;
         int stepOrderSub = (ncRecord.getStepOrderSub() != null) ? Math.toIntExact(ncRecord.getStepOrderSub()) : 0;
-        if (("".equals(modLinkFrom) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SN.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.IP.toString())) && !scrapQty.equals(BigDecimal.ZERO) && !isNullorEmpty(ncRecord.getWorkOrder()) && !("".equals(operationCode)) && stepOrder > 0 && stepOrderSub > 0 ) {
+        if (("".equals(modLinkFrom) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SN.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.IP.toString())) //Splitting code for better visibility
+                && ((!scrapQty.equals(BigDecimal.ZERO)) || (!qtyNcr.equals(BigDecimal.ZERO))) // previously it was just checking scrapQty. But as we also updating qtyNcr, so if any of them not Zero then proceed
+                && !isNullorEmpty(ncRecord.getWorkOrder()) && !("".equals(operationCode)) && stepOrder > 0 && stepOrderSub > 0 ) {
             Date currentDBDate = dateUtils.getCurrentDBDate();
             inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
                 ncRecord.getWorkOrder(),
