@@ -1,4 +1,4 @@
-// LINT_TAG 2FDAD890C7235343C9BF4B3AA3C682DC0F72A78B889406FA072674B402A6A05E
+// LINT_TAG F7FB2B23C79A3BC1A13AF3C2E48E0DA5DCB6F74CF4FE0F98D1082A60B5653A22
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5456,7 +5456,7 @@ public class ReceivingInspectionService {
     @Transactional
     public RIIdentificationRecordDTO skipRiInspect(RiSkipLotRequestDTO req) throws Exception, Throwable {
         RIIdentificationRecordDTO response = new RIIdentificationRecordDTO();
-
+        List<String> warningsAccepted = new ArrayList<>();
         RiRecord riRecord = receivingDAO.getRiRecord(req.getBusinessUnit(), req.getRisn(), null);
         RiRecord oldRiRecord = riRecord.clone();
         Session session = sessionFactory.getCurrentSession();
@@ -5552,6 +5552,30 @@ public class ReceivingInspectionService {
         else{
             List<RiTransactDTO> transactList = new ArrayList<>();
             response.setTransactList(transactList);
+            if(!"N".equals(riSetup.getInvokeTraceControl()) && (req.getUserAcceptedAllWarnings() == null || req.getUserAcceptedAllWarnings() == false)) {
+
+                GItemMaster part = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
+
+                String fkey = validateByPartTrace(req.getTransactList(), part);
+
+                if(fkey.length() > 0) {
+                    ResultAndMessage resultPair = new ResultAndMessage();
+                    resultPair.setIsSuccessful(false);
+                    if("M".equals(riSetup.getInvokeTraceControl())) {
+                        resultPair.setMessage("TRACE_MISSING_WARN");
+                        addThisFailure(fails, resultPair, ValidationType.Lookup, fkey, warningsAccepted);
+                    } else {
+                        resultPair.setMessage("TRACEABLE_REQUIRED");
+                        addThisFailure(fails, resultPair, ValidationType.Validation, fkey, warningsAccepted);
+                    }
+                    String tempMessage = "";
+                    if(fails.size() > 0) {
+                        tempMessage = new ObjectMapper().writeValueAsString(fails);
+                        response.setMessage(tempMessage.trim());
+                        return response;
+                    }
+                }
+            }
         }
 
         // save memo
