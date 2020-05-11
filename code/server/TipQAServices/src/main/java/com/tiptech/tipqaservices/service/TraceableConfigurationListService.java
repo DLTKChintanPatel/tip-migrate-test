@@ -2670,7 +2670,29 @@ public class TraceableConfigurationListService {
                     snLowerLevel.setLlsn(0);
                     snLowerLevel.setLlUlsn(snUpperLevel.getUlsn());
                     snLowerLevel.setUlRev(snUpperLevel.getUlRev());
-                    snLowerLevel.setLlPartRevision(bomLower.getLlPnRev());
+                    if ("R".equals(snSetup.getLowerRevFromBomRecv())) {
+                        GWorkOrders wo = workOrderDAO.getGWorkOrder(workOrder, buList);
+                        if (wo != null) {
+                            snLowerLevel.setLlPartRevision(wo.getPartRevision());
+                        } else if (requestDTO.getUlReceiverNumber() != null) {
+                            RiRecord reciver = receivingDAO.getRiRecord(requestDTO.getBusinessUnit(), 0L, requestDTO.getUlReceiverNumber());
+                            if (reciver != null) {
+                                snLowerLevel.setLlPartRevision(reciver.getPartRevision());
+                            } else {
+                                snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
+                            }
+                        } else {
+                            snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
+                        }
+                    } else if ("T".equals(snSetup.getLowerRevFromBomRecv())) {
+                        if (bomLower.getLlPnRev() != null) {
+                            snLowerLevel.setLlPartRevision(bomLower.getLlPnRev());
+                        } else {
+                            snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
+                        }
+                    } else {
+                        snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
+                    }
                     snLowerLevel.setUidConfirmed("F");
                     snLowerLevel.setAllowRevDifference("F");
                     snLowerLevel.setWhoModified(requestDTO.getLoginId());

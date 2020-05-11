@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
@@ -85,6 +86,9 @@ public class TraceableConfigurationListDAO extends BaseDAO{
     
     @Autowired
     private ReceivingDAO receivingDAO;
+
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
     
     public List<TraceableConfigurationListDTO> getTraceableConfigurationList(String businessUnit, String masterBusinessUnit, String orderNum, String serials, Boolean isSerialized) throws Exception{
         if (businessUnit == null || orderNum == null){
@@ -614,7 +618,22 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                             snLowerLevel.setLlsn(0);
                             snLowerLevel.setLlUlsn(snUpperLevel.getUlsn());
                             snLowerLevel.setUlRev(snUpperLevel.getUlRev());
-                            snLowerLevel.setLlPartRevision(bomLower.getLlPnRev());
+                            if ("R".equals(snSetup.getLowerRevFromBomRecv())) {
+                                GWorkOrders wo = workOrderDAO.getGWorkOrder(workOrder, buList);
+                                if (wo != null) {
+                                    snLowerLevel.setLlPartRevision(wo.getPartRevision());
+                                } else {
+                                    snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
+                                }
+                            } else if ("T".equals(snSetup.getLowerRevFromBomRecv())) {
+                                if (bomLower.getLlPnRev() != null) {
+                                    snLowerLevel.setLlPartRevision(bomLower.getLlPnRev());
+                                } else {
+                                    snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
+                                }
+                            } else {
+                                snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
+                            }
                             snLowerLevel.setUidConfirmed("F");
                             snLowerLevel.setAllowRevDifference("F");
                             snLowerLevel.setWhoModified(requestDTO.getLoginId());
