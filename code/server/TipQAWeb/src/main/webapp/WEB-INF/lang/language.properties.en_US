@@ -9948,3 +9948,4 @@ TEMPORARY_DIS_CODE_USED = Warning! One or more of the disposition codes used are
 INVALID_CRITERIA_CODE = Please provide a valid criteria code
 PRIMARY_ITEM_MASTER_UI = Primary Item Master UI
 FAI_EXPIRED = First Article Inspection record on file for this part (%1%) has expired. Should this inspection load as a First Article Inspection?
+COMPLETION_DATE_CANNOT_PRECEDE_START_DATE = Completion Date cannot precede Start Date
