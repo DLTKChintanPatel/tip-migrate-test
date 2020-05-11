@@ -1,4 +1,4 @@
-// LINT_TAG 7D5E924907817188AF82DA79DE6DB2CB103AF16DE6EC16D1DF9D4AE2FAE13973
+// LINT_TAG 5FA1DF822E1C816BEB87A320660D5CF7E56A94890E6A7951CF4AD17D81A2F880
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -265,7 +265,7 @@ class DataSegmentDetailController extends DataSegmentController {
                     let label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
                     this.previewElement.label = label.replace('%1%', this.segmentRecord.assetFamily || '');
                 } else {
-                    this.previewElement.label = '';
+                    this.previewElement.label = '""';
                 }
             }
             /*

@@ -150,15 +150,15 @@
                 </div>
                 <div class="has-feedback" ng-hide="vm.segmentRecord.assetInputType != 'assetNumber'">
                     <label >{{vm.assetTypePromtLabel}}</label>
-                    <input type="text" maxlength="32" class="form-control input-sm" ng-model="vm.segmentRecord.assetNumber ">
+                    <input type="text" maxlength="32" class="form-control input-sm"  ng-model="vm.segmentRecord.assetNumber" capitalize="true">
                     <span ng-click="vm.openAssetNumberFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                       <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
                 <div class="has-feedback" ng-hide="vm.segmentRecord.assetInputType != 'assetFamily'">
                     <label>{{vm.assetTypePromtLabel}}</label>
-                    <input type="text" maxlength="32" class="form-control input-sm" ng-model="vm.segmentRecord.assetFamily">
-                    <span ng-click="vm.openAssetFamilyFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                    <input type="text" maxlength="32" class="form-control input-sm" ng-model="vm.segmentRecord.assetFamily" capitalize="true" >
+                    <span ng-click="vm.openAssetFamilyFindForm()"  ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                       <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
