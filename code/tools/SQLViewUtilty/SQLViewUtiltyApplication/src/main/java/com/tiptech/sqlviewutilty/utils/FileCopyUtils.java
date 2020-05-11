@@ -1,11 +1,11 @@
-package com.tiptech.sqlviewutilty.services;
+package com.tiptech.sqlviewutilty.utils;
 
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class CopyDirectoryService {
-    public CopyDirectoryService() {
+public class FileCopyUtils {
+    public FileCopyUtils() {
     }
 
     private List<List<File>> copy(File sourceLocation, File targetLocation) throws IOException {

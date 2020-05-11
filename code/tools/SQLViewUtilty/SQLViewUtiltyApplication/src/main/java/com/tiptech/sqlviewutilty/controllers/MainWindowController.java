@@ -1,7 +1,8 @@
 package com.tiptech.sqlviewutilty.controllers;
 
 import com.tiptech.sqlviewutilty.entities.enums.Enums;
-import com.tiptech.sqlviewutilty.services.CopyDirectoryService;
+import com.tiptech.sqlviewutilty.services.FileCopyService;
+import com.tiptech.sqlviewutilty.utils.FileCopyUtils;
 import com.tiptech.sqlviewutilty.utils.StringUtils;
 import javafx.collections.FXCollections;
 import javafx.concurrent.Task;
@@ -45,7 +46,7 @@ public class MainWindowController {
     double scaleValue = 0.8;
     StringBuilder detailedLogScreenText;
     AboutWindowController aboutWindowController;
-    CopyDirectoryService copyDirectoryService;
+    FileCopyUtils fileCopyUtils;
 
     Task<Void> logTask;
 
@@ -264,18 +265,8 @@ public class MainWindowController {
             File sourceDirectory = new File(sourcePath);
             File targetDirectory = new File(targetPath);
 
-            List<List<File>> fileList = copyDirectoryService.copyDirectory(sourceDirectory, targetDirectory);
-
-            for (List<File> files : fileList) {
-                File sourceFile = files.get(0);
-                File targetFile = files.get(1);
-
-                try {
-                    copyDirectoryService.copyFile(sourceFile, targetFile);
-                } catch (Exception e) {
-                    System.out.println("Error while copying file " + sourceFile.getName() + " : " + e.getMessage());
-                }
-            }
+            FileCopyService fileCopyService = new FileCopyService(sourceDirectory, targetDirectory);
+            fileCopyService.startCopy();
         } catch (Exception e) {
             System.out.println("Error while copying directory: " + e.getMessage());
         } finally {
@@ -343,7 +334,7 @@ public class MainWindowController {
         validateInputFields();
 
         aboutWindowController = new AboutWindowController();
-        copyDirectoryService = new CopyDirectoryService();
+        fileCopyUtils = new FileCopyUtils();
     }
 
     public void start(Stage primaryStage) throws Exception {
