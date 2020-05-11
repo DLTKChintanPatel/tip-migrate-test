@@ -1,4 +1,4 @@
-// LINT_TAG BD79FB73720E0DB44EEFA7E271367D66BBC07FC2576F254F4924E2F59A08AED9
+// LINT_TAG 503EA5CBE22E0F3F5A3B1EF25196CD098CC8F85B12BF6FE8635FBCE12CB203C4
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
@@ -484,6 +484,21 @@ public class ReceivingInspectionController {
         try {
             if(req != null) {
                 response = receivingInspectionService.updateSaveRiPriority(req);
+            }
+        } catch (Throwable e) {
+            response = new RiPriorityUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/updateRiRecordsPriority", method = RequestMethod.PUT)
+    public RiPriorityUpdateResponseDTO updateRiRecordsPriority(@RequestBody RiPriorityUpdateRequestDTO req) {
+        RiPriorityUpdateResponseDTO response = null;
+        try {
+            if(req != null) {
+                response = receivingInspectionService.updateRiRecordsPriority(req);
             }
         } catch (Throwable e) {
             response = new RiPriorityUpdateResponseDTO();

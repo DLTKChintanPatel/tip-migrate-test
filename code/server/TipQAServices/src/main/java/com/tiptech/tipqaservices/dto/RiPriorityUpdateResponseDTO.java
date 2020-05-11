@@ -1,4 +1,4 @@
-// LINT_TAG 1B6B2AE80CFD367F855CDD9A2ED4FC1627175E9186FDF11728DD0601BFD590D7
+// LINT_TAG F83FF988779D14EC356AE463ADC1179E848301331F37DD17CE76E2E22C81DF26
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,12 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.dto.RiPriorityWithNamesDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -15,6 +19,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
  */
 public class RiPriorityUpdateResponseDTO extends BaseDTO {
     private RiPriorityWithNamesDTO riPriorityRecord;
+    private List<RiRecord> priorityChangeList = new ArrayList<>();
 
     public RiPriorityWithNamesDTO getRiPriorityRecord() {
         return riPriorityRecord;
@@ -22,6 +27,14 @@ public class RiPriorityUpdateResponseDTO extends BaseDTO {
 
     public void setRiPriorityRecord(RiPriorityWithNamesDTO riPriorityRecord) {
         this.riPriorityRecord = riPriorityRecord;
+    }
+
+    public List<RiRecord> getPriorityChangeList() {
+        return priorityChangeList;
+    }
+
+    public void setPriorityChangeList(List<RiRecord> priorityChangeList) {
+        this.priorityChangeList = priorityChangeList;
     }
 
     @Override
