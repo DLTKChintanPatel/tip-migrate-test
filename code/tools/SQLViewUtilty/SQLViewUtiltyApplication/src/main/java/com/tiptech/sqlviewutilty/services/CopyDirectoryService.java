@@ -1,30 +1,39 @@
 package com.tiptech.sqlviewutilty.services;
 
 import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class CopyDirectoryService {
     public CopyDirectoryService() {
     }
 
-    public void copy(File sourceLocation, File targetLocation) throws IOException {
+    private List<List<File>> copy(File sourceLocation, File targetLocation) throws IOException {
+        List<List<File>> fileList = new ArrayList<>();
         if (sourceLocation.isDirectory()) {
-            copyDirectory(sourceLocation, targetLocation);
+            fileList = copyDirectory(sourceLocation, targetLocation);
         } else {
-            copyFile(sourceLocation, targetLocation);
+            List<File> files = new ArrayList<>();
+            files.add(sourceLocation);
+            files.add(targetLocation);
+            fileList.add(files);
         }
+        return fileList;
     }
 
-    private void copyDirectory(File source, File target) throws IOException {
+    public List<List<File>> copyDirectory(File source, File target) throws IOException {
         if (!target.exists()) {
             target.mkdir();
         }
 
+        List<List<File>> fileList = new ArrayList<>();
         for (String f : source.list()) {
-            copy(new File(source, f), new File(target, f));
+            fileList.addAll(copy(new File(source, f), new File(target, f)));
         }
+        return fileList;
     }
 
-    private void copyFile(File source, File target) throws IOException {
+    public void copyFile(File source, File target) throws IOException {
         try (
                 InputStream in = new FileInputStream(source);
                 OutputStream out = new FileOutputStream(target)

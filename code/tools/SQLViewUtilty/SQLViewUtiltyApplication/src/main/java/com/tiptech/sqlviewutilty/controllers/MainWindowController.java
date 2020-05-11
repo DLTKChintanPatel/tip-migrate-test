@@ -10,11 +10,13 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.text.TextAlignment;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.Stage;
 import com.tiptech.sqlviewutilty.entities.Settings;
 
 import java.io.File;
+import java.util.List;
 
 public class MainWindowController {
 
@@ -72,6 +74,7 @@ public class MainWindowController {
         sourceDirectoryChooser = new Button();
         sourceDirectoryChooser.setAlignment(Pos.CENTER);
         sourceDirectoryChooser.setText("Source Directory");
+        sourceDirectoryChooser.setTextAlignment(TextAlignment.CENTER);
         sourceDirectoryChooser.setPrefSize(150 * scaleValue, 35 * scaleValue);
         sourceDirectoryChooser.setStyle("-fx-background-color: #0288D1;-fx-text-fill: WHITE;-fx-font-weight: bold;");
         sourceDirectoryChooser.setOnAction(event -> openSourceDirectoryChooser(primaryStage));
@@ -88,6 +91,7 @@ public class MainWindowController {
         targetDirectoryChooser = new Button();
         sourceDirectoryChooser.setAlignment(Pos.CENTER);
         targetDirectoryChooser.setText("Target Directory");
+        targetDirectoryChooser.setTextAlignment(TextAlignment.CENTER);
         targetDirectoryChooser.setPrefSize(150 * scaleValue, 35 * scaleValue);
         targetDirectoryChooser.setStyle("-fx-background-color: #0288D1;-fx-text-fill: WHITE;-fx-font-weight: bold;");
         targetDirectoryChooser.setOnAction(event -> openTargetDirectoryChooser(primaryStage));
@@ -142,12 +146,14 @@ public class MainWindowController {
         mrpVersionComboBox = new ComboBox();
         mrpVersionComboBox.setLayoutX(250 * scaleValue);
         mrpVersionComboBox.setLayoutY(230 * scaleValue);
+        mrpVersionComboBox.setOnAction(event -> mrpVersionChanged());
         mrpVersionComboBox.setStyle("-fx-border-color: #D3D3D3; -fx-background-color: WHITE;");
         mrpVersionComboBox.setPrefSize(500 * scaleValue, 35 * scaleValue);
 
         exportSqlButton = new Button();
         exportSqlButton.setPrefSize(100.0 * scaleValue, 40.0 * scaleValue);
         exportSqlButton.setText("Export SQL");
+        exportSqlButton.setTextAlignment(TextAlignment.CENTER);
         exportSqlButton.setOnAction(event -> exportSqlClicked());
         exportSqlButton.setStyle("-fx-background-color: #0288D1;-fx-text-fill: WHITE;-fx-font-weight: bold;");
         AnchorPane.setTopAnchor(exportSqlButton, 280 * scaleValue);
@@ -190,6 +196,7 @@ public class MainWindowController {
         if (selectedDirectory != null) {
             targetDirectoryPathField.setText(selectedDirectory.getAbsolutePath());
         }
+        validateInputFields();
     }
 
     private void openSourceDirectoryChooser(Stage primaryStage) {
@@ -199,6 +206,7 @@ public class MainWindowController {
         if (selectedDirectory != null) {
             sourceDirectoryPathField.setText(selectedDirectory.getAbsolutePath());
         }
+        validateInputFields();
     }
 
     private void databaseTypeChanged() {
@@ -213,6 +221,7 @@ public class MainWindowController {
         }
         interfaceTypeComboBox.valueProperty().set(null);
         mrpVersionComboBox.valueProperty().set(null);
+        validateInputFields();
     }
 
     private void interfaceTypeChanged() {
@@ -234,6 +243,11 @@ public class MainWindowController {
             mrpVersionComboBox.setItems(FXCollections.observableArrayList(mrpVersions));
         }
         mrpVersionComboBox.valueProperty().set(null);
+        validateInputFields();
+    }
+
+    public void mrpVersionChanged() {
+        validateInputFields();
     }
 
     public void exportSqlClicked() {
@@ -244,16 +258,52 @@ public class MainWindowController {
             String interfaceType = getInterfaceType();
             String mrpVersion = getMrpVersion();
 
-            String source = getSourceDirectory() + "\\WEB-INF\\interface_setup\\" + interfaceType + "\\" + mrpVersion + "\\" + databaseType;
-            String destination = getTargetDirectory();
+            String sourcePath = getSourceDirectory() + "\\WEB-INF\\interface_setup\\" + interfaceType + "\\" + mrpVersion + "\\" + databaseType;
+            String targetPath = getTargetDirectory();
 
-            File src = new File(source);
-            File dst = new File(destination);
-            copyDirectoryService.copy(src, dst);
+            File sourceDirectory = new File(sourcePath);
+            File targetDirectory = new File(targetPath);
+
+            List<List<File>> fileList = copyDirectoryService.copyDirectory(sourceDirectory, targetDirectory);
+
+            for (List<File> files : fileList) {
+                File sourceFile = files.get(0);
+                File targetFile = files.get(1);
+
+                try {
+                    copyDirectoryService.copyFile(sourceFile, targetFile);
+                } catch (Exception e) {
+                    System.out.println("Error while copying file " + sourceFile.getName() + " : " + e.getMessage());
+                }
+            }
         } catch (Exception e) {
-            System.out.println("Got Some Exceptions!");
+            System.out.println("Error while copying directory: " + e.getMessage());
         } finally {
             enableDisableInputFields(false);
+        }
+    }
+
+    private void validateInputFields() {
+        String allFields[] = {
+                getDatabaseType(),
+                getInterfaceType(),
+                getMrpVersion(),
+                getSourceDirectory(),
+                getTargetDirectory()
+        };
+
+        boolean allFieldsArePopulated = true;
+        for (String field : allFields) {
+            if (StringUtils.isNullorEmpty(field)) {
+                allFieldsArePopulated = false;
+                break;
+            }
+        }
+
+        if (allFieldsArePopulated) {
+            exportSqlButton.setDisable(false);
+        } else {
+            exportSqlButton.setDisable(true);
         }
     }
 
@@ -290,6 +340,7 @@ public class MainWindowController {
         initUiElements(primaryStage);
         String databaseTypes[] = {Enums.DATABASE_TYPE.ORACLE.getValue(), Enums.DATABASE_TYPE.MSSQL.getValue()};
         databaseTypeComboBox.setItems(FXCollections.observableArrayList(databaseTypes));
+        validateInputFields();
 
         aboutWindowController = new AboutWindowController();
         copyDirectoryService = new CopyDirectoryService();
