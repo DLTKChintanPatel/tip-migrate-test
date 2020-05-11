@@ -1,4 +1,4 @@
-// LINT_TAG D72067AE1C079A6928BE16D33A9EC0DDA3365454638C322D1FDE271981E6E3B7
+// LINT_TAG 2D1819F3233FA632FA74523F2D5D75D1E40F3F2466FFFDB6242C46623A566912
 'use strict';
 import $log from 'hlog';
 import RiPriorityByPoLineNumberController from '../riPriorityByPoLineNumber.controller';
@@ -99,6 +99,30 @@ class RiPriorityByPoLineNumberFormViewController extends RiPriorityByPoLineNumbe
                 this.domain.createMapSource();
                 this.changeRecordTo(this.domain.currentSelectedRecord);
                 this.clearFlags();
+                if (data.priorityChangeList && data.priorityChangeList.length > 0) {
+                    let warningMessage = this.vari[0].OPEN_RECEIPTS_AGAINST_NEW_PRIORITY;
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].PO_NUMBER + " and " + this.vari[0].PO_LINE_NUMBER);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.updateRiRecordsPrioritys();
+                        }
+                    });
+                }
+            }
+        });
+    }
+
+    updateRiRecordsPrioritys() {
+        let params = {
+            "riPriorityRecord": this.copyAndConvertDataForServer(this.record),
+            "loginId":          this.userData.loginId,
+            "businessUnit":     this.userData.businessUnit
+        };
+
+        this.riPriorityByPoLineNumberFormViewService.updateRiRecordsPriority(params).then(data => {
+            if (data.message) {
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
