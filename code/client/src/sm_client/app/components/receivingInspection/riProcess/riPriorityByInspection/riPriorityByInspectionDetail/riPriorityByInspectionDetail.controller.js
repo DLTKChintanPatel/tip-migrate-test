@@ -1,4 +1,4 @@
-// LINT_TAG BBBA91CB6134B2E604A94BC256138DA4A820E249094FF00F2A938A93A249D44B
+// LINT_TAG D9C8E7C14F9F48E7DC32249856A108D698EDA8425388171D65FFEA05D78350DE
 'use strict';
 import $log from 'hlog';
 import RiPriorityByInspectionController from './../riPriorityByInspection.controller';
@@ -12,9 +12,9 @@ class RiPriorityByInspectionDetailController extends RiPriorityByInspectionContr
         this.riPriorityByInspectionDetailService = riPriorityByInspectionDetailService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.riPriorityByInspectionService = riprioritybyinspectionservice;
-        this.domain = riprioritybyinspectiondomain
+        this.domain = riprioritybyinspectiondomain;
         super.activate();
-        this.inspPriorities = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+        this.inspPriorities = [ '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ];
         let self = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self.vari = self.dataService.returnLanguage();
@@ -34,28 +34,30 @@ class RiPriorityByInspectionDetailController extends RiPriorityByInspectionContr
     loadData () {
         this.domain.dataLoading = true;
         this.updateReadOnly();
-        setTimeout(() => {this.domain.dataLoading = false;}, 100);
+        setTimeout(() => {
+            this.domain.dataLoading = false;
+        }, 100);
     }
 
     saveChanges () {
         let params = {
-            risn: this.domain.currentSelectedRecord.risn,
-            businessUnit: this.domain.currentSelectedRecord.businessUnit,
-            inspPriority: this.domain.currentSelectedRecord.inspPriority
+            "risn":         this.domain.currentSelectedRecord.risn,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "inspPriority": this.domain.currentSelectedRecord.inspPriority
         };
         this.riPriorityByInspectionDetailService.updateRiRecordPriority(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warningModal').modal('show');
-            } else if(data.riPriorityByInsp) {
+            } else if (data.riPriorityByInsp) {
                 let newRecord = angular.copy(data.riPriorityByInsp);
-                for(let i = 0; i < this.domain.riPriorityByInspectionGridData.length; i++) {
-                    if(this.domain.riPriorityByInspectionGridData[i].risn == this.domain.currentSelectedRecord.risn) {
+                for (let i = 0; i < this.domain.riPriorityByInspectionGridData.length; i++) {
+                    if (this.domain.riPriorityByInspectionGridData[i].risn == this.domain.currentSelectedRecord.risn) {
                         this.domain.riPriorityByInspectionGridData.splice(i, 1, newRecord);
                     }
                 }
-                for(let i = 0; i < this.domain.originalGridData.length; i++) {
-                    if(this.domain.originalGridData[i].risn == this.domain.originalGridData.risn) {
+                for (let i = 0; i < this.domain.originalGridData.length; i++) {
+                    if (this.domain.originalGridData[i].risn == this.domain.originalGridData.risn) {
                         this.domain.originalGridData.splice(i, 1, newRecord);
                     }
                 }
@@ -97,8 +99,6 @@ class RiPriorityByInspectionDetailController extends RiPriorityByInspectionContr
         }
         return doLogout;
     }
-    
-  
 }
 
 export default RiPriorityByInspectionDetailController;
