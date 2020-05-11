@@ -355,4 +355,8 @@ public class MainWindowController {
         primaryStage.setTitle("TipQA SQL View Utility");
         primaryStage.show();
     }
+
+    public void updateDetailsLogScreen(String logText) {
+        detailedLogScreenText.append(logText);
+    }
 }
