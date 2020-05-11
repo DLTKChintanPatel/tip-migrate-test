@@ -1,4 +1,4 @@
-// LINT_TAG 56ACF28EAF122237D710198D81B630A9F43D7977684A1A780514EA548BD806F
+// LINT_TAG AD89A37F5843449AEF9BFEFC951C08BB278DE1A468FDF1B14EBD56C39A3EC38A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -640,6 +640,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                             snLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
                             snLowerLevel.setQaConfirmed("F");
                             snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));
+                            snLowerLevel.setWorkOrder(null);
                             SnLowerLevelExt snLowerLevelExt = new SnLowerLevelExt();
                             snBomLowerExt = bomLower.getSnBomLowerExt();
                             if(snBomLowerExt != null) {

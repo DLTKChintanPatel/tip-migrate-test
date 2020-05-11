@@ -1,4 +1,4 @@
-// LINT_TAG DBF01DF1434D85B4B0E0F2A01C5533ACE2989D411B3C9D6988AD2DE08DAD6ED7
+// LINT_TAG 18E8A74F1F997E10070C9D306133E64020626E2D8A8CE4FC74F5E04DF88A3636
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -168,6 +168,7 @@ public class Nonconform  extends DomainBase {
      private String unitOfMeasure;   // WR-II-35481-0155
      private String mslLevel;        // WR-II-35481-0154
      private String workCenterDesc;
+     private BigDecimal supplierRespQty;
      
     public Nonconform() {
         super();
@@ -1048,6 +1049,14 @@ public class Nonconform  extends DomainBase {
 
     public void setHostLastImportDate(Date hostLastImportDate) {
         this.hostLastImportDate = hostLastImportDate;
+    }
+
+    public BigDecimal getSupplierRespQty() {
+        return supplierRespQty;
+    }
+
+    public void setSupplierRespQty(BigDecimal supplierRespQty) {
+        this.supplierRespQty = supplierRespQty;
     }
 
     @Override

@@ -1,4 +1,4 @@
-// LINT_TAG 1DC4500D2EFD427487952A76FF1C10A4F64C8BBD085AC747372D133978B64B20
+// LINT_TAG E13765113D150A18DE435F71434BE2B57DA839F826CAD6A1085D661C88E6F573
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class RiPriorityUpdateRequestDTO extends BaseRequestDTO {
     private RiPriority riPriorityRecord;
     private boolean isNew;
+    private String loginId;
 
     public RiPriority getRiPriorityRecord() {
         return riPriorityRecord;
@@ -31,6 +32,14 @@ public class RiPriorityUpdateRequestDTO extends BaseRequestDTO {
 
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
     }
 
     @Override

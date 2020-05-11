@@ -1,4 +1,4 @@
-// LINT_TAG F0239F19AEBAFBC2CDF03CAB256D95C43DE43FAF0222FF633FCF28AE903A8EC8
+// LINT_TAG 89F276FAD60B3B0B9EA9CE16925546883126C030CC3A07DB32DBF3C9D080D9C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,10 +10,13 @@ import com.tiptech.tipqadatamodel.domain.SpSupplierSearch;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.domain.SupplierNCRecord;
 import com.tiptech.tipqadatamodel.domain.SupplierNcLetterAndLineLevel;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -40,6 +43,9 @@ public class NonconformanceRatingDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
+
+    @Autowired
+    private SrSetupDAO srSetupDAO;
     
     public List<SupplierNCRecord> getSupplierNonconformanceRecords(SpSupplierSearch spSupplierSearch, 
             SrSetup srSetup, List<String> childBusinessUnitList, List<String> businessUnitMBUList, Date startDateOfMonth, Date endDateOfMonth){
@@ -356,6 +362,160 @@ public class NonconformanceRatingDAO {
         });
         return response;
         
+    }
+
+    public List<Nonconform> getSupplierNcRecordsForReport(String supplier, String siteCode, List<String> businessUnits, boolean bySiteCode,
+                                                       Date fromDate, Date toDate, String srCategory) {
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("select N.NCNUMBER, N.BUSINESS_UNIT, N.NC_PN, N.NC_QTY_NC, N.NC_DATE_CLS, N.NCSN, NT.SR_CAUSE_CODE_USED_FROM_TAB ");
+        sql.append("from NONCONFORM N, NC_TYPE_HIST NT ");
+        sql.append("where (N.NC_TYPE = NT.TYPE_CODE) ");
+        sql.append("and (N.NC_TYPE_REV = NT.TYPE_REV) ");
+        sql.append("and (N.BUSINESS_UNIT = NT.BUSINESS_UNIT) ");
+        sql.append("and (NT.TYPE_SR_RATE = 'T') ");
+        sql.append("and (N.NC_SUPPLIER = :NC_SUPPLIER) ");
+        if(bySiteCode) {
+            sql.append("AND N.SITE_CODE = :SITE_CODE ");
+        }
+        sql.append("and (N.BUSINESS_UNIT in (:BUSINESS_UNITS)) ");
+
+
+        sql.append("and (((NT.MOVE_CCA_TO_CLS = 'T') and ");
+        sql.append("(((NT.SR_USE_NC_TYPE_STATUS = 'WA') and (N.NC_STATUS in ('WA','WCL','WCA','CLS')) and (N.NC_DATE_DIS >= :fromDate) and (N.NC_DATE_DIS < :toDate)) ");
+        sql.append("or ");
+        sql.append("((NT.SR_USE_NC_TYPE_STATUS = 'WCL') and (N.NC_STATUS in ('WCL','WCA','CLS')) and (N.NC_DATE_APPR >= :fromDate) and (N.NC_DATE_APPR < :toDate)) ");
+        sql.append("or ");
+        sql.append("((NT.SR_USE_NC_TYPE_STATUS = 'CLS') and (N.NC_STATUS in ('CLS')) and (N.NC_DATE_CLS >= :fromDate) and (N.NC_DATE_CLS < :toDate)))) ");
+        sql.append("or ");
+        sql.append("((NT.MOVE_CCA_TO_CLS = 'F') ");
+        sql.append("and (((NT.SR_USE_NC_TYPE_STATUS = 'WA') and (N.NC_STATUS in ('WA','WCL','CLS')) and (N.NC_DATE_DIS >= :fromDate) AND (N.NC_DATE_DIS < :toDate)) ");
+        sql.append("or ");
+        sql.append("((NT.SR_USE_NC_TYPE_STATUS = 'WCL') and (N.NC_STATUS in ('WCL','CLS')) and (N.NC_DATE_APPR >= :fromDate) and (N.NC_DATE_APPR < :toDate)) ");
+        sql.append("or ");
+        sql.append("((NT.SR_USE_NC_TYPE_STATUS = 'CLS') and (N.NC_STATUS in ('CLS')) and (N.NC_DATE_CLS >= :fromDate) and (N.NC_DATE_CLS < :toDate))))) ");
+        sql.append("and ( ");
+        sql.append("((NT.SR_CAUSE_CODE_USED_FROM_TAB = 'C') and ");
+        sql.append("(N.NCSN in (select C.NCSN from NCLINE_C C, G_CAUSE_CODES G ");
+        sql.append("where (C.CA_CODE = G.CAUSE_CODE) ");
+        sql.append("and (G.BUSINESS_UNIT = N.BUSINESS_UNIT or G.BUSINESS_UNIT in (:BUSINESS_UNITS)) ");
+        sql.append("and (C.BUSINESS_UNIT = N.BUSINESS_UNIT) and (G.CHARGE_V = 'T')))) ");
+        sql.append("or ");
+        sql.append("((NT.SR_CAUSE_CODE_USED_FROM_TAB = 'D') ");
+        sql.append("and (N.NCSN in (select D.NCSN from NCLINE_D D, G_CAUSE_CODES G ");
+        sql.append("where (D.CAUSE_CODE = G.CAUSE_CODE) ");
+        sql.append("and (G.BUSINESS_UNIT = N.BUSINESS_UNIT or G.BUSINESS_UNIT in (:BUSINESS_UNITS)) ");
+        sql.append("and (D.BUSINESS_UNIT = N.BUSINESS_UNIT) and (G.CHARGE_V = 'T'))))) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameterList("BUSINESS_UNITS", businessUnits);
+        query.setParameter("fromDate", fromDate);
+        query.setParameter("toDate", toDate);
+        query.setParameter("NC_SUPPLIER", supplier);
+        if(bySiteCode) {
+            query.setParameter("SITE_CODE", siteCode);
+        }
+
+        logger.debug("SQL query is : " + sql.toString());
+
+        List<Object[]> qryResponse = query.list();
+
+        List<Nonconform> resultList = new ArrayList<>();
+
+        if(qryResponse != null && !qryResponse.isEmpty()) {
+            for (Object[] item : qryResponse) {
+                Nonconform entry = new Nonconform();
+                entry.setNcnumber((String) item[0]);
+                entry.setBusinessUnit((String) item[1]);
+                entry.setNcPn((String) item[2]);
+                entry.setNcQtyNc((BigDecimal) item[3]);
+                entry.setNcDateCls((Date) item[4]);
+
+                String srCauseCodeUsedFromTab = (String) item[6];
+                if ("D".equals(srCauseCodeUsedFromTab)) {
+                    long ncsn = ((BigDecimal)item[5]).longValue();
+                    String businessUnit = (String) item[1];
+
+                    entry.setSupplierRespQty(getSupplierRespQty(ncsn, businessUnit, businessUnits, srCategory));
+                }
+                resultList.add(entry);
+            }
+        }
+
+        return resultList;
+    }
+
+    public BigDecimal getSupplierRespQty (long ncsn, String businessUnit, List<String> businessUnits, String srCategory) {
+        BigDecimal supplierRespQty = BigDecimal.valueOf(0L);
+
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("with N as (select NCSN, BUSINESS_UNIT, NC_TYPE, NC_TYPE_REV, NC_QTY_NC ");
+        sql.append("from NONCONFORM ");
+        sql.append("where BUSINESS_UNIT = :BUSINESS_UNIT and NCSN = :NCSN), ");
+        sql.append("NT as (select SR_CAUSE_CODE_USED_FROM_TAB ");
+        sql.append("from NC_TYPE_HIST ");
+        sql.append("join N on NC_TYPE_HIST.BUSINESS_UNIT = N.BUSINESS_UNIT and NC_TYPE_HIST.TYPE_CODE = N.NC_TYPE and NC_TYPE_HIST.TYPE_REV = N.NC_TYPE_REV), ");
+        sql.append("NSD as (select NC_LETTER, LINE_NUMBER, NC_TRANSACT_SN ");
+        sql.append("from NC_SERIAL_DISP ");
+        sql.append("join N on NC_SERIAL_DISP.BUSINESS_UNIT = N.BUSINESS_UNIT and NC_SERIAL_DISP.NCSN = N.NCSN), ");
+        sql.append("NSM as (select NC_TRANSACT_SN ");
+        sql.append("from NC_SERIAL_MASTER ");
+        sql.append("join N on NC_SERIAL_MASTER.BUSINESS_UNIT = N.BUSINESS_UNIT and NC_SERIAL_MASTER.NCSN = N.NCSN ");
+        sql.append("and NC_SERIAL_MASTER_PK not in (select NC_SERIAL_MASTER_PK from NC_SERIAL_MASTER where SN is null or SN = '')), ");
+        sql.append("NLD as (select NCLINE_D.NCSN, NCLINE_D.BUSINESS_UNIT, NC_LETTER, LINE_NUMBER, LINE_QTY, CAUSE_CODE  ");
+        sql.append("from NCLINE_D  ");
+        sql.append("join N on NCLINE_D.BUSINESS_UNIT = N.BUSINESS_UNIT and NCLINE_D.NCSN = N.NCSN and 'D' = (select SR_CAUSE_CODE_USED_FROM_TAB from NT) ");
+        sql.append("union all ");
+        sql.append("select NCLINE_D.NCSN, NCLINE_D.BUSINESS_UNIT, NCLINE_D.NC_LETTER, NCLINE_D.LINE_NUMBER, NCLINE_D.LINE_QTY, NCLINE_C.CA_CODE as CAUSE_CODE  ");
+        sql.append("from NCLINE_C  ");
+        sql.append("join N on NCLINE_C.BUSINESS_UNIT = N.BUSINESS_UNIT and NCLINE_C.NCSN = N.NCSN ");
+        sql.append("join NCLINE_D on NCLINE_C.BUSINESS_UNIT = NCLINE_D.BUSINESS_UNIT and NCLINE_C.NCSN = NCLINE_D.NCSN and NCLINE_C.NC_LETTER = NCLINE_D.NC_LETTER ");
+        sql.append("where 'C' = (select SR_CAUSE_CODE_USED_FROM_TAB from NT)), ");
+        sql.append("GCC as (select CAUSE_CODE from G_CAUSE_CODES ");
+        sql.append("where G_CAUSE_CODES.BUSINESS_UNIT IN (:BUSINESS_UNITS) ");
+        sql.append("and G_CAUSE_CODES.CHARGE_V = 'T'), ");
+        sql.append("SERIAL as (select count(distinct s.NC_TRANSACT_SN) as Serial_NumDefectItems, count(s.NC_TRANSACT_SN) as Serial_NumDefects ");
+        sql.append("from (select NSD.NC_TRANSACT_SN  ");
+        sql.append("from NSD ");
+        sql.append("join NSM on NSM.NC_TRANSACT_SN = NSD.NC_TRANSACT_SN ");
+        sql.append("join NLD on NLD.NC_LETTER = NSD.NC_LETTER and NLD.LINE_NUMBER = NSD.LINE_NUMBER ");
+        sql.append("join GCC on NLD.CAUSE_CODE = GCC.CAUSE_CODE) s), ");
+        sql.append("NONSERIAL as (select (case when sum(NLD.LINE_QTY) > n.NC_QTY_NC then n.NC_QTY_NC else sum(NLD.LINE_QTY) end) as NonSerial_NumDefectItems, ");
+        sql.append("sum(NLD.LINE_QTY) as NonSerial_NumDefects ");
+        sql.append("from NLD ");
+        sql.append("join N on NLD.BUSINESS_UNIT = N.BUSINESS_UNIT and NLD.NCSN = N.NCSN ");
+        sql.append("join GCC on NLD.CAUSE_CODE = GCC.CAUSE_CODE ");
+        sql.append("group by N.NCSN, N.NC_QTY_NC) ");
+        sql.append("select (case when Serial_NumDefectItems = 0 then NonSerial_NumDefectItems else Serial_NumDefectItems end) as NumDefectItems, ");
+        sql.append("(case when Serial_NumDefects = 0 then NonSerial_NumDefects else Serial_NumDefects end) as NumDefects ");
+        sql.append("from SERIAL, NONSERIAL ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("NCSN", ncsn);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameterList("BUSINESS_UNITS", businessUnits);
+
+        logger.debug("SQL query is : " + sql.toString());
+
+        List<Object[]> qryResponse = query.list();
+
+        if(qryResponse != null && !qryResponse.isEmpty()) {
+            SrSetup srSetup = srSetupDAO.getActiveCategory(srCategory, businessUnit);
+            for (Object[] item : qryResponse) {
+                if ("F".equals(srSetup.getAlwNcpcsGtNcqty())) {
+                    supplierRespQty = (BigDecimal) item[0];
+                } else {
+                    supplierRespQty = (BigDecimal) item[1];
+                }
+            }
+        }
+
+        return supplierRespQty;
     }
         
 }

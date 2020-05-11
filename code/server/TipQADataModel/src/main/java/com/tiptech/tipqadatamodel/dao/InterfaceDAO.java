@@ -1,4 +1,4 @@
-// LINT_TAG 7EA3B29674921B09F22C274158C0D69AB56353A0D9D352090AC58A9CFCD63C44
+// LINT_TAG D5B7D5A4338C1B86D5803FC9014C7E0B2EEB48C0E2DBF42D0BDA52940B8A3E6C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.domain.StgGageMaster;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -100,8 +101,11 @@ public class InterfaceDAO {
     private UtilDAO utilDAO;
     
     @Autowired
-    private BusinessUnitHelperDAO businessUnitHelperDAO; 
-            
+    private BusinessUnitHelperDAO businessUnitHelperDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+
     public GInterfaceProfile getInterfaceProfile(String profileName) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GInterfaceProfile.class);
@@ -711,6 +715,16 @@ public class InterfaceDAO {
         return true;
     }
 
+    public Boolean updateBUCompletedTransParam(String businessUnit) {
+        Boolean response = false;
+        GBusinessUnit bu = businessUnitDAO.getGBusinessUnit(businessUnit);
+        if ( "F".equals(bu.getSendOnlyCompletedReceiver()) ) {
+            bu.setSendOnlyCompletedReceiver("T");
+            response = businessUnitDAO.saveOrUpdate(bu);
+        }
+        return response;
+    }
+
     public boolean changeNextStartTimeForActivatedAgent(long optionString, String scheduleType, String scheduleInterval) {
         try {
             GAgentStatus agentStatus = agentStatusDAO.getStatusByOptionPK(optionString);
@@ -1127,4 +1141,32 @@ public class InterfaceDAO {
         return query.executeUpdate();
     }
 
+    public String getSendCompleteInspectionEnabled(String businessUnit) throws IOException, SQLException {
+        String response = "F";
+        StringBuilder sql = new StringBuilder(1024);
+
+        //If Transaction Type (2) "Send Receiving DELIVER Transactions for Subinventory Locations" is selected, the force Business Unit parameter "Only Send Receiving..." to be checked
+
+        sql.append("select * from G_AGENT_STATUS_V");
+        sql.append("  where BUSINESS_UNIT = :businessUnit ");
+        sql.append("  and SERVICE_TYPE = :serviceType ");
+        sql.append("  and INTERFACE_TYPE = :interfaceType ");
+        sql.append("  and AGENT_TYPE = :agentType ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("serviceType", EnumTypes.MRP_TYPE.ORACLE.getValue());
+        query.setParameter("interfaceType", EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue());
+        query.setParameter("agentType", EnumTypes.BACKGROUND_AGENT.RCEIVER_OUT.getValue());
+
+        AgentInfoDTO agentInfo;
+        Object queryResult = query.uniqueResult();
+        if (!Objects.isNull(queryResult)) {
+            agentInfo = new AgentInfoDTO((Object[])queryResult);
+            response = (!Objects.isNull(agentInfo) && (agentInfo.getInterfaceOptions().qaToOracleOptions.transactionOption == 2) ? "T" : "F");
+        }
+
+        return response;
+    }
 }

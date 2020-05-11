@@ -1,4 +1,4 @@
-// LINT_TAG DAD4451AFDF47916DDFE9D1FDE89A287CFEEA6781E0908FB75204A57C49556CE
+// LINT_TAG 4E101B171FCEEE9A099448ACBD4F5F4AE6B23C5D09A91ACCD4BD1ED011B9D46A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2395,7 +2395,7 @@ public class InterfaceToTipQaDataService {
                              "prvntWoCloseIncompConfig", "prvntWoCloseDeviceConfig", "prvntWoCloseRoutedQty",
                              "traceByShelfLife", "timeControlledItem", "softwareRequired", "hazmatControlled",
                              "itemType", "softwareType", "setLineReplaceableUnit", "mslLevel", "cotsItem",
-                             "externallyManaged"};
+                             "externallyManaged", "startingSerialNumber", "patternNumber"};
 
                             propertiesToSkip = defaultProperties;
                         }
@@ -2724,7 +2724,8 @@ public class InterfaceToTipQaDataService {
                         "Work Order Routing gWorkOrder record(2071): " + gWorkOrder.toString(), logs);
                 Boolean workOrderExists = (gWorkOrder.getGWorkOrdersPk() > 0L);
                 if(!workOrderExists){
-                    errorMessage = "Work Order : " + stgWorkOrderRouteHeader.getWorkOrder() + " Not found in TIPQA system";
+                    errorMessage = String.format("Skipping %s because related work order %s is missing in system",
+                            "Route " + stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), stgWorkOrderRouteHeader.getWorkOrder());
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             errorMessage, logs);
                     saveSetAgentProcessedRecordStatus(stgWorkOrderRouteHeader, false, errorMessage);
@@ -5611,7 +5612,8 @@ public class InterfaceToTipQaDataService {
                     ErrorHandler.handleError(ErrorHandler.getStat(isSuccess), errorMessage, stgWoCustomer);
                     stgWoCustomerDAO.saveWoCustomer(stgWoCustomer, false, logId, agentInfo, logs);
                 } else {
-                    errorMessage = "Work Order " + stgWoCustomer.getWorkOrder() + " not in TIPQA system";
+                    errorMessage = String.format("Skipping %s because related work order %s is missing in system",
+                            "Customer " + stgWoCustomer.getCustomerId(),stgWoCustomer.getWorkOrder());
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             errorMessage, logs);
                     saveSetAgentProcessedRecordStatus(stgWoCustomer, false, errorMessage);

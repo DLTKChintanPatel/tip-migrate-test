@@ -1,4 +1,4 @@
-// LINT_TAG F1DA9A5FC9DB636592539DC983EF03B028CCDB6ADF1CD8AB67D612B7E500CC3D
+// LINT_TAG E95C8EEFC378A800AF0A1633C9416C37AA72F18B904D74838257A289AC36749F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1121,14 +1121,24 @@ public class DMDocumentDAO extends BaseDAO {
             session = sessionFactory.getCurrentSession();
         }
         NativeQuery query = session.createNativeQuery( sb.toString() );
-        query.addEntity( DmDocumentHist.class );
         query.setParameter( "BUSINESS_UNIT", businessUnit );
         query.setParameter( "DMSN", dmsn );
-        List<DmDocumentHist> histList = query.list();
-        
+        List<DmDocumentHist> histList = new ArrayList<>();
+        //Execute query and get response:
+        List<Object[]> queryResponseList = query.list();
+        for ( Object[] element : queryResponseList ) {
+            DmDocumentHist record = new DmDocumentHist(element);
+            histList.add( record );
+        }
+
         for(int i = 0; i < histList.size(); i++) {
             if ("T".equals(histList.get(i).getRevSupersedesPreRev()) && i < histList.size() - 1) {
-                histList.get(i + 1).setDocSuperseded("T");
+                DmDocumentHist hist = histList.get(i + 1);
+                hist.setDocSuperseded("T");
+                DmReleased released = getDmReleased(hist.getBusinessUnit(), hist.getDmsn(), hist.getDocRev());
+                if (released != null) {
+                    released.setDocSuperseded("T");
+                }
             }
         }
         
