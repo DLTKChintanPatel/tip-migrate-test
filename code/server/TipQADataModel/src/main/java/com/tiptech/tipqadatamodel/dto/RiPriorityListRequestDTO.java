@@ -11,6 +11,7 @@ public class RiPriorityListRequestDTO  extends BaseRequestDTO {
     private Long riPrioritySn;
     private boolean onlyWithPartNumber;
     private boolean onlyWithPoLineNumber;
+    private boolean onlyWithProject;
 
     public String getPartNumber() {
         return partNumber;
@@ -74,6 +75,14 @@ public class RiPriorityListRequestDTO  extends BaseRequestDTO {
 
     public void setOnlyWithPoLineNumber(boolean onlyWithPoLineNumber) {
         this.onlyWithPoLineNumber = onlyWithPoLineNumber;
+    }
+
+    public boolean isOnlyWithProject() {
+        return onlyWithProject;
+    }
+
+    public void setOnlyWithProject(boolean onlyWithProject) {
+        this.onlyWithProject = onlyWithProject;
     }
 
     @Override
