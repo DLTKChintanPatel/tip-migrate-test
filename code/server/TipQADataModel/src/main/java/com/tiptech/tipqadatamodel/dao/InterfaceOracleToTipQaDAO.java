@@ -1,4 +1,4 @@
-// LINT_TAG C7D65DC04F483A607AC154C0249A66EED83460365C8B63B2F7C0A0B206DC5F30
+// LINT_TAG 761B9B2FB86380D4F01D716CBA3372BE4619CE9B481CE9580EEE4F00E4925AE0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2800,6 +2800,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PROJECT");
             lastRan = hostDateObj.getDateModified();
 
+            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+
             StringBuilder sql = new StringBuilder(1024);
             String mainViewName = "TIPQA_PROJECT_V";
             sql.append("select * from ").append(mainViewName).append(" ");
@@ -2817,6 +2819,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 Session session = null;
                 try {
                     session = sessionFactoryORA.openSession();
+                    Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
@@ -2843,7 +2846,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgProject.setTransType("A");
                         stgProject.setrStatus("A");
                         stgProject.setBusinessUnit(agentInfo.getBusinessUnit());
-                        stgProject.setHostOrganization(queryResult[1].toString());
+                        stgProject.setHostOrganization(orgIdCodeMap.get(queryResult[1].toString()));
                         stgProject.setHostProjectId(((BigDecimal)queryResult[2]).longValue());
                         stgProject.setProject((String)queryResult[3]);
                         stgProject.setProjectDesc((String)queryResult[4]);
