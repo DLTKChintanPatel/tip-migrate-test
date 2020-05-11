@@ -1,4 +1,4 @@
-// LINT_TAG CDD17D7EFA0DE7392E58EB2D5169B5D73538F4A94550A1DE1285A14C23F6C7CC
+// LINT_TAG C904C7FC4CBF0B704569B8AE00618A1A82DE2A1821778BB1F4CB0433E498A46B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2686,13 +2686,36 @@ public class TraceableConfigurationListService {
                     snLowerLevel.setLlsn(0);
                     snLowerLevel.setLlUlsn(snUpperLevel.getUlsn());
                     snLowerLevel.setUlRev(snUpperLevel.getUlRev());
-                    snLowerLevel.setLlPartRevision(bomLower.getLlPnRev());
+                    if ("R".equals(snSetup.getLowerRevFromBomRecv())) {
+                        GWorkOrders wo = workOrderDAO.getGWorkOrder(workOrder, buList);
+                        if (wo != null) {
+                            snLowerLevel.setLlPartRevision(wo.getPartRevision());
+                        } else if (requestDTO.getUlReceiverNumber() != null) {
+                            RiRecord reciver = receivingDAO.getRiRecord(requestDTO.getBusinessUnit(), 0L, requestDTO.getUlReceiverNumber());
+                            if (reciver != null) {
+                                snLowerLevel.setLlPartRevision(reciver.getPartRevision());
+                            } else {
+                                snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
+                            }
+                        } else {
+                            snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
+                        }
+                    } else if ("T".equals(snSetup.getLowerRevFromBomRecv())) {
+                        if (bomLower.getLlPnRev() != null) {
+                            snLowerLevel.setLlPartRevision(bomLower.getLlPnRev());
+                        } else {
+                            snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
+                        }
+                    } else {
+                        snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
+                    }
                     snLowerLevel.setUidConfirmed("F");
                     snLowerLevel.setAllowRevDifference("F");
                     snLowerLevel.setWhoModified(requestDTO.getLoginId());
                     snLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
                     snLowerLevel.setQaConfirmed("F");
                     snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));
+                    snLowerLevel.setWorkOrder(null);
                     itemDAO.saveSnLowerLevel(snLowerLevel);
                 }
             }

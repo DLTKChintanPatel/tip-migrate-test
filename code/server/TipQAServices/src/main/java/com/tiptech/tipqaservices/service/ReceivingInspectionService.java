@@ -4173,6 +4173,18 @@ public class ReceivingInspectionService {
         if(!newerRecords.isEmpty()) {
             response.setRiPriorityRecord(newerRecords.get(0));
         }
+        response.setPriorityChangeList(receivingDAO.getRiRecordPerPriorityChange(newRecord.getPartNumber(), newRecord.getProject(), newRecord.getPoNumber(), newRecord.getLineNumber(), newRecord.getBusinessUnit()));
+        return response;
+    }
+
+    public RiPriorityUpdateResponseDTO updateRiRecordsPriority(RiPriorityUpdateRequestDTO req) throws Exception {
+        RiPriorityUpdateResponseDTO response = new RiPriorityUpdateResponseDTO();
+        List<RiRecord> priorityChangeList = receivingDAO.getRiRecordPerPriorityChange(req.getRiPriorityRecord().getPartNumber(), req.getRiPriorityRecord().getProject(), req.getRiPriorityRecord().getPoNumber(), req.getRiPriorityRecord().getLineNumber(), req.getRiPriorityRecord().getBusinessUnit());
+        for(RiRecord ri : priorityChangeList) {
+            ri.setInspPriority(req.getRiPriorityRecord().getInspPriority());
+            ri.setWhoModified(userInfo.getLoginId());
+            receivingDAO.saveRiRecord(ri);
+        }
         return response;
     }
 
