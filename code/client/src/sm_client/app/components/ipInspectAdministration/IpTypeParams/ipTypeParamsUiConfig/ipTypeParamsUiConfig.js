@@ -1,4 +1,4 @@
-// LINT_TAG 9C59618CCDDD44EF87A47CE7155F9EA0BCF59F80E136994460EA5361F834ED5E
+// LINT_TAG 886526477DE33ADAB0771B70A8F22273060DC6F1070501F78AB9FF7D65FC5BDA
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -8,14 +8,14 @@ import ipTypeParamsUiConfigIdent from './ipTypeParamsUiConfigIdent/ipTypeParamsU
 import template from './ipTypeParamsUiConfig.html!text';
 import controller from '../ipTypeParamsState.controller';
 
-let ipTypeParamsUiConfigComponent = function(){
+let ipTypeParamsUiConfigComponent = function() {
     return {
         template,
         controller,
-        restrict: 'E',
-        controllerAs: 'vm',
-        scope: {},
-        bindToController: true
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
     };
 };
 
@@ -33,5 +33,5 @@ let iptypeparamsuiconfig = angular.module( 'iptypeparamsuiconfig', [
                 "template": '<iptypeparamsuiconfig></iptypeparamsuiconfig>'
             } );
     } )
-    .directive( 'iptypeparamsuiconfig', ipTypeParamsUiConfigComponent )
+    .directive( 'iptypeparamsuiconfig', ipTypeParamsUiConfigComponent );
 export default iptypeparamsuiconfig;
