@@ -1,4 +1,4 @@
-// LINT_TAG D51A19B9C85C8D17D52FB611CEF57F676337D84E7A9831F2725C15F8FCA5B5BB
+// LINT_TAG 7DD7623851C23B038E68A438E95838DFA01BECEBFF3231D9CA1517017C447B81
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -975,7 +975,7 @@ public class CorrectiveActionService extends BaseDAO {
             caTaskPlanDTO.setLastEscLoginid(null);
         }
         //set new escalation date on assigned to value change
-        if (caTaskPlanDTO.getAssignTo() != null && (!caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo()) || caTaskPlanOrig.getNextEscDate() == null)
+        if (caTaskPlanDTO.getAssignTo() != null && (!caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo()) || caTaskPlanOrig.getNextEscDate() == null || !caTaskPlanDTO.getDateActionDue().equals(caTaskPlanOrig.getAssignTo()) || !caTaskPlanDTO.getDateExtended().equals(caTaskPlanOrig.getDateExtended()))
                 && request.getEscNotifyWfl() != null && caTaskPlanDTO.getDateActionDue() != null && !isNullorEmpty(caTaskPlanDTO.getAssignTo())) {
             Date indexDate = caTaskPlanDTO.getDateExtended() != null ? caTaskPlanDTO.getDateExtended() : caTaskPlanDTO.getDateActionDue();
             caTaskPlanDTO.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, request.getEscNotifyWfl(), caTaskPlanDTO.getBusinessUnit()));
