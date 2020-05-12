@@ -1230,7 +1230,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     currentDate = lastRan;
 
-                    List<Object[]> hostWoBomList = query.list();
+                    //List<Object[]> hostWoBomList = query.list();
+                    Object queryList = query.list();
+                    System.out.println("QueryList is "+ queryList);
+                    logger.debug("DEBUG QueryList is "+ queryList);
+                    List<Object[]> hostWoBomList = (List<Object[]>) queryList;
                     for (Object[] queryResult: hostWoBomList) {
                         String workOrder = (String) queryResult[5];
                         String businessUnit = agentInfo.getBusinessUnit();
