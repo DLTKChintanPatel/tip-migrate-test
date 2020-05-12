@@ -18,6 +18,7 @@ import javafx.stage.DirectoryChooser;
 import javafx.stage.Stage;
 import com.tiptech.sqlviewutilty.entities.Settings;
 
+import javax.swing.*;
 import java.io.File;
 
 public class MainWindowController {
@@ -44,6 +45,8 @@ public class MainWindowController {
     Button sourceDirectoryChooser;
     Button targetDirectoryChooser;
     TextArea logTextArea;
+
+    ProgressBar progressBar;
 
     double scaleValue = 0.8;
     StringBuilder detailedLogScreenText;
@@ -168,7 +171,7 @@ public class MainWindowController {
         AnchorPane.setTopAnchor(logAnchorPane, 335 * scaleValue);
         AnchorPane.setRightAnchor(logAnchorPane, 50.0 * scaleValue);
         AnchorPane.setLeftAnchor(logAnchorPane, 50.0 * scaleValue);
-        AnchorPane.setBottomAnchor(logAnchorPane, 50.0 * scaleValue);
+        AnchorPane.setBottomAnchor(logAnchorPane, 65.0 * scaleValue);
 
         logTextArea = new TextArea();
         logTextArea.setPrefSize(470.0*scaleValue, 420.0*scaleValue);
@@ -179,6 +182,12 @@ public class MainWindowController {
         AnchorPane.setBottomAnchor(logTextArea, 5.0*scaleValue);
 
         logAnchorPane.getChildren().addAll(logTextArea);
+
+        progressBar = new ProgressBar(0);
+        AnchorPane.setTopAnchor(progressBar, 745 * scaleValue);
+        AnchorPane.setRightAnchor(progressBar, 50.0 * scaleValue);
+        AnchorPane.setLeftAnchor(progressBar, 50.0 * scaleValue);
+        AnchorPane.setBottomAnchor(progressBar, 20.0 * scaleValue);
 
         mainAnchorPane.getChildren().addAll(
                 mainMenuBar,
@@ -194,7 +203,8 @@ public class MainWindowController {
                 interfaceTypeComboBox,
                 mrpVersionComboBox,
                 exportSqlButton,
-                logAnchorPane
+                logAnchorPane,
+                progressBar
         );
     }
 
@@ -276,8 +286,9 @@ public class MainWindowController {
 
             File sourceDirectory = new File(sourcePath);
             File targetDirectory = new File(targetPath);
+            progressBar.setProgress(0);
 
-            FileCopyService fileCopyService = new FileCopyService(this, sourceDirectory, targetDirectory);
+            FileCopyService fileCopyService = new FileCopyService(this, sourceDirectory, targetDirectory, progressBar);
             fileCopyService.startCopy();
             startLogThread();
         } catch (Exception e) {

@@ -5,6 +5,7 @@ import com.tiptech.sqlviewutilty.utils.FileCopyUtils;
 import com.tiptech.sqlviewutilty.utils.Log;
 import com.tiptech.sqlviewutilty.utils.SwingWorker;
 import javafx.application.Platform;
+import javafx.scene.control.ProgressBar;
 
 import java.io.File;
 import java.io.IOException;
@@ -14,28 +15,37 @@ public class FileCopyService {
     MainWindowController mainWindowController;
     File sourceLocation;
     File targetLocation;
+    ProgressBar progressBar;
+    Integer totalFiles;
+    Integer processedFiles;
+    FileCopyUtils fileCopyUtils;
 
 
     public FileCopyService(MainWindowController mainWindowController,
-                           File sourceLocation, File targetLocation) throws IOException {
+                           File sourceLocation, File targetLocation, ProgressBar progressBar) throws IOException {
         this.sourceLocation = sourceLocation;
         this.targetLocation = targetLocation;
         this.mainWindowController = mainWindowController;
+        this.progressBar = progressBar;
+        this.totalFiles = 0;
+        this.processedFiles = 0;
+        fileCopyUtils = new FileCopyUtils();
     }
 
     public  void startCopy(){
         (new SwingWorker() {
             @Override
             protected Object doInBackground() throws Exception {
-                copyFiles(this);
+                collectFiles(this);
                 String res = "Copy Finished";
                 return res;
             }
 
             @Override
             protected void process(List chunks) {
-                int i = (int) chunks.get(chunks.size() - 1);
-                //Platform.runLater(() -> ringProgressIndicator.setProgress(i + 1));
+                processedFiles += chunks.size();
+                Double progressValue = Double.valueOf(processedFiles) / Double.valueOf(totalFiles);
+                progressBar.setProgress(progressValue);
             }
 
             @Override
@@ -45,26 +55,29 @@ public class FileCopyService {
         }).execute();
     }
 
-    private void copyFiles(SwingWorker swingWorker) {
-        FileCopyUtils fileCopyUtils = new FileCopyUtils();
-        try{
+    private void collectFiles(SwingWorker swingWorker) {
+        try {
             List<List<File>> fileList = fileCopyUtils.copyDirectory(this.sourceLocation, this.targetLocation);
-            Integer i = 0;
-            for (List<File> files : fileList) {
-                File sourceFile = files.get(0);
-                File targetFile = files.get(1);
-
-                try {
-                    fileCopyUtils.copyFile(sourceFile, targetFile);
-                } catch (Exception e) {
-                    Log.appendLog("Error while copying file " + sourceFile.getName() + " : " + e.getMessage());
-                }
-
-                swingWorker.publish(i++);
-            }
-        }catch (Exception e){
-            Log.appendLog("Error while copying file: " + e.getMessage());
+            totalFiles = fileList.size();
+            copyFiles(swingWorker, fileList);
+        } catch (Exception e) {
+            Log.appendLog("Error occurred while collecting files: " + e.getMessage());
         }
+    }
 
+    private void copyFiles(SwingWorker swingWorker, List<List<File>> fileList) {
+        Integer i = 0;
+        for (List<File> files : fileList) {
+            File sourceFile = files.get(0);
+            File targetFile = files.get(1);
+
+            try {
+                fileCopyUtils.copyFile(sourceFile, targetFile);
+            } catch (Exception e) {
+                Log.appendLog("Error while copying file " + sourceFile.getName() + " : " + e.getMessage());
+            }
+
+            swingWorker.publish(i++);
+        }
     }
 }
