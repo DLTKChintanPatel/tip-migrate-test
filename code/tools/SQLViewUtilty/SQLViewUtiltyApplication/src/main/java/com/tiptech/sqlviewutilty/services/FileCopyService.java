@@ -4,7 +4,6 @@ import com.tiptech.sqlviewutilty.controllers.MainWindowController;
 import com.tiptech.sqlviewutilty.utils.FileCopyUtils;
 import com.tiptech.sqlviewutilty.utils.Log;
 import com.tiptech.sqlviewutilty.utils.SwingWorker;
-import javafx.application.Platform;
 import javafx.scene.control.ProgressBar;
 
 import java.io.File;
@@ -20,19 +19,19 @@ public class FileCopyService {
     Integer processedFiles;
     FileCopyUtils fileCopyUtils;
 
-
     public FileCopyService(MainWindowController mainWindowController,
-                           File sourceLocation, File targetLocation, ProgressBar progressBar) throws IOException {
+                           File sourceLocation, File targetLocation,
+                           ProgressBar progressBar) throws IOException {
         this.sourceLocation = sourceLocation;
         this.targetLocation = targetLocation;
         this.mainWindowController = mainWindowController;
         this.progressBar = progressBar;
         this.totalFiles = 0;
         this.processedFiles = 0;
-        fileCopyUtils = new FileCopyUtils();
+        this.fileCopyUtils = new FileCopyUtils();
     }
 
-    public  void startCopy(){
+    public void startCopy() {
         (new SwingWorker() {
             @Override
             protected Object doInBackground() throws Exception {
@@ -57,8 +56,8 @@ public class FileCopyService {
 
     private void collectFiles(SwingWorker swingWorker) {
         try {
-            List<List<File>> fileList = fileCopyUtils.copyDirectory(this.sourceLocation, this.targetLocation);
-            totalFiles = fileList.size();
+            List<List<File>> fileList = this.fileCopyUtils.copyDirectory(this.sourceLocation, this.targetLocation);
+            this.totalFiles = fileList.size();
             copyFiles(swingWorker, fileList);
         } catch (Exception e) {
             Log.appendLog("Error occurred while collecting files: " + e.getMessage());
@@ -72,7 +71,7 @@ public class FileCopyService {
             File targetFile = files.get(1);
 
             try {
-                fileCopyUtils.copyFile(sourceFile, targetFile);
+                this.fileCopyUtils.copyFile(sourceFile, targetFile);
             } catch (Exception e) {
                 Log.appendLog("Error while copying file " + sourceFile.getName() + " : " + e.getMessage());
             }

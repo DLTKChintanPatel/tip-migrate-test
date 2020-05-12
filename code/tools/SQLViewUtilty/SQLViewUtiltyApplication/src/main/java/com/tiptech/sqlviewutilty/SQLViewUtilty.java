@@ -5,7 +5,6 @@ import javafx.application.Application;
 import javafx.stage.Stage;
 
 public class SQLViewUtilty extends Application {
-
     @Override
     public void start(Stage stage) throws Exception {
         (new MainWindowController()).start(stage);
@@ -17,5 +16,4 @@ public class SQLViewUtilty extends Application {
     public static void main(String[] args) {
         launch(args);
     }
-
 }

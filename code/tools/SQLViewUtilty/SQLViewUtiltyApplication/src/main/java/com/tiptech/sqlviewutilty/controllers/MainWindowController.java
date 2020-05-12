@@ -1,5 +1,6 @@
 package com.tiptech.sqlviewutilty.controllers;
 
+import com.tiptech.sqlviewutilty.entities.Settings;
 import com.tiptech.sqlviewutilty.entities.enums.Enums;
 import com.tiptech.sqlviewutilty.services.FileCopyService;
 import com.tiptech.sqlviewutilty.utils.FileCopyUtils;
@@ -11,42 +12,41 @@ import javafx.collections.FXCollections;
 import javafx.concurrent.Task;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.Menu;
+import javafx.scene.control.MenuBar;
+import javafx.scene.control.ProgressBar;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.text.TextAlignment;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.Stage;
-import com.tiptech.sqlviewutilty.entities.Settings;
 
-import javax.swing.*;
 import java.io.File;
 
 public class MainWindowController {
-
     MenuBar mainMenuBar;
     MenuBar aboutMenuBar;
     Menu aboutMenu;
     AnchorPane mainAnchorPane;
     AnchorPane logAnchorPane;
     Label aboutMenuLabel;
-
     TextField sourceDirectoryPathField;
     TextField targetDirectoryPathField;
-
     Label databaseTypeLabel;
     Label interfaceTypeLabel;
     Label mrpVersionLabel;
-
     ComboBox databaseTypeComboBox;
     ComboBox interfaceTypeComboBox;
     ComboBox mrpVersionComboBox;
-
     Button exportSqlButton;
     Button sourceDirectoryChooser;
     Button targetDirectoryChooser;
     TextArea logTextArea;
-
     ProgressBar progressBar;
 
     double scaleValue = 0.8;
@@ -175,12 +175,12 @@ public class MainWindowController {
         AnchorPane.setBottomAnchor(logAnchorPane, 65.0 * scaleValue);
 
         logTextArea = new TextArea();
-        logTextArea.setPrefSize(470.0*scaleValue, 420.0*scaleValue);
+        logTextArea.setPrefSize(470.0 * scaleValue, 420.0 * scaleValue);
         logTextArea.setStyle("-fx-focus-color: transparent;");
-        AnchorPane.setTopAnchor(logTextArea, 5.0*scaleValue);
-        AnchorPane.setRightAnchor(logTextArea, 5.0*scaleValue);
-        AnchorPane.setLeftAnchor(logTextArea, 5.0*scaleValue);
-        AnchorPane.setBottomAnchor(logTextArea, 5.0*scaleValue);
+        AnchorPane.setTopAnchor(logTextArea, 5.0 * scaleValue);
+        AnchorPane.setRightAnchor(logTextArea, 5.0 * scaleValue);
+        AnchorPane.setLeftAnchor(logTextArea, 5.0 * scaleValue);
+        AnchorPane.setBottomAnchor(logTextArea, 5.0 * scaleValue);
 
         logAnchorPane.getChildren().addAll(logTextArea);
 
@@ -244,6 +244,7 @@ public class MainWindowController {
             String interfaceTypes[] = {Enums.INTERFACE_TYPE.DELTEK.getValue()};
             interfaceTypeComboBox.setItems(FXCollections.observableArrayList(interfaceTypes));
         }
+
         interfaceTypeComboBox.valueProperty().set(null);
         mrpVersionComboBox.valueProperty().set(null);
         validateInputFields();
@@ -267,6 +268,7 @@ public class MainWindowController {
             };
             mrpVersionComboBox.setItems(FXCollections.observableArrayList(mrpVersions));
         }
+
         mrpVersionComboBox.valueProperty().set(null);
         validateInputFields();
     }
@@ -358,7 +360,7 @@ public class MainWindowController {
         String databaseTypes[] = {Enums.DATABASE_TYPE.ORACLE.getValue(), Enums.DATABASE_TYPE.MSSQL.getValue()};
         databaseTypeComboBox.setItems(FXCollections.observableArrayList(databaseTypes));
         validateInputFields();
-        
+
         Log.mainWindowController = this;
         detailedLogScreenText = new StringBuilder();
         aboutWindowController = new AboutWindowController();
@@ -397,8 +399,8 @@ public class MainWindowController {
         new Thread(logTask).start();
     }
 
-    public void processFinished(){
-        String text = "Process Finished!";
+    public void processFinished() {
+        String text = "Export SQL Finished!";
         Log.appendLog(text);
         Log.appendLineBreak();
         //For making sure all the log is written in the detailed log screen.

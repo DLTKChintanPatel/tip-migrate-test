@@ -1,7 +1,6 @@
 package com.tiptech.sqlviewutilty.entities.enums;
 
 public final class AboutEnum {
-
     public enum ABOUT_INFO {
         LICENSE_INFO("Copyright© 2020 TIP Technologies, Inc. All rights reserved. Unpublished -- rights reserved under " +
                 "the copyrights laws of the United States. TIPQA, a trademark of TIP Technologies, Inc."),

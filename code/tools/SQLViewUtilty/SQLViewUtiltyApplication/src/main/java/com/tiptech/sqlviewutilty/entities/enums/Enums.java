@@ -1,7 +1,6 @@
 package com.tiptech.sqlviewutilty.entities.enums;
 
 public final class Enums {
-
     public enum DATABASE_TYPE {
         ORACLE("ORACLE"),
         MSSQL("SQL Server");

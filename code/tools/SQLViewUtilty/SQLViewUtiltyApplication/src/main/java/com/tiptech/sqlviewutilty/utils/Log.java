@@ -1,6 +1,5 @@
 package com.tiptech.sqlviewutilty.utils;
 
-
 import com.tiptech.sqlviewutilty.controllers.MainWindowController;
 import com.tiptech.sqlviewutilty.entities.Settings;
 import org.apache.commons.lang3.exception.ExceptionUtils;
@@ -26,23 +25,23 @@ public class Log {
     }
 
     public static void appendLog(String text, Throwable ex) {
-        text = "  "+ text+"\n";
+        text = "  " + text + "\n";
         exc = ex;
         (new Thread() {
             public void run(String text) {
                 mainWindowController.updateDetailsLogScreen(text);
                 String currentDate = dateFormatter.format(new Date());
-                String logFolderPath = Utils.getAppdataDirectory() +"\\Logs";
-                if(Settings.os.toLowerCase().contains("linux")) {
-                    logFolderPath = logFolderPath.replaceAll("\\\\","/");
+                String logFolderPath = Utils.getAppdataDirectory() + "\\Logs";
+                if (Settings.os.toLowerCase().contains("linux")) {
+                    logFolderPath = logFolderPath.replaceAll("\\\\", "/");
                 }
                 File logFolder = new File(logFolderPath);
-                if(!logFolder.exists()) {
+                if (!logFolder.exists()) {
                     logFolder.mkdir();
                 }
-                String logFilePath = logFolderPath+"\\"+ currentDate+".txt";
-                if(Settings.os.toLowerCase().contains("linux")) {
-                    logFilePath = logFilePath.replaceAll("\\\\","/");
+                String logFilePath = logFolderPath + "\\" + currentDate + ".txt";
+                if (Settings.os.toLowerCase().contains("linux")) {
+                    logFilePath = logFilePath.replaceAll("\\\\", "/");
                 }
                 File logFile = new File(logFilePath);
                 try {
@@ -50,10 +49,9 @@ public class Log {
                     if (exc != null) {
                         text += "\n" + ExceptionUtils.getStackTrace(exc);
                     }
-                    if(logFile.exists()) {
+                    if (logFile.exists()) {
                         bufferedWriter.append(text);
-                    }
-                    else {
+                    } else {
                         bufferedWriter.write(text);
                     }
                     bufferedWriter.close();
@@ -62,12 +60,6 @@ public class Log {
                 }
             }
         }).run(text);
-    }
-
-    public static void appendSqlLog(String text) {
-        if (Settings.SHOW_SQL_LOG) {
-            Log.appendLog(text, null);
-        }
     }
 }
 

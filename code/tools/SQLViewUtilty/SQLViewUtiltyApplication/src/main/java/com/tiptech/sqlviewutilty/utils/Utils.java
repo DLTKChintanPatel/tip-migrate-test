@@ -15,19 +15,19 @@ public class Utils {
             String sqlViewUtiltyFolderPath = getAppdataDirectory();
             File sqlViewUtiltyFolder = new File(sqlViewUtiltyFolderPath);
 
-            if(!sqlViewUtiltyFolder.exists()) {
+            if (!sqlViewUtiltyFolder.exists()) {
                 boolean created = sqlViewUtiltyFolder.mkdir();
-                if(!created) {
-                    Log.appendLog("Couldn't Create appdata");
+                if (!created) {
+                    Log.appendLog("Couldn't create appdata");
                 }
             }
 
             String os = Settings.os;
             String directoryFilePath;
-            if(os.toLowerCase().contains("linux")) {
-                directoryFilePath = sqlViewUtiltyFolderPath+"/directory.inf";
+            if (os.toLowerCase().contains("linux")) {
+                directoryFilePath = sqlViewUtiltyFolderPath + "/directory.inf";
             } else {
-                 directoryFilePath = sqlViewUtiltyFolderPath+"\\directory.inf";
+                directoryFilePath = sqlViewUtiltyFolderPath + "\\directory.inf";
             }
 
             BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(new File(directoryFilePath)));
@@ -44,17 +44,17 @@ public class Utils {
             String sqlViewUtiltyFolderPath = getAppdataDirectory();
             File sqlViewUtiltyFolder = new File(sqlViewUtiltyFolderPath);
 
-            if(!sqlViewUtiltyFolder.exists()) {
+            if (!sqlViewUtiltyFolder.exists()) {
                 return "";
             }
 
             String os = Settings.os;
             String directoryFilePath;
 
-            if(os.toLowerCase().contains("linux")) {
-                directoryFilePath = sqlViewUtiltyFolderPath+"/directory.inf";
+            if (os.toLowerCase().contains("linux")) {
+                directoryFilePath = sqlViewUtiltyFolderPath + "/directory.inf";
             } else {
-                directoryFilePath = sqlViewUtiltyFolderPath+"\\directory.inf";
+                directoryFilePath = sqlViewUtiltyFolderPath + "\\directory.inf";
             }
 
             return new String(Files.readAllBytes(Paths.get(directoryFilePath)));
@@ -69,13 +69,13 @@ public class Utils {
         fileChooser.setAcceptAllFileFilterUsed(false);
 
         if (fileChooser.showOpenDialog(null) == JFileChooser.APPROVE_OPTION) {
-            return  fileChooser.getSelectedFile().toString();
+            return fileChooser.getSelectedFile().toString();
         } else {
             return "";
         }
     }
 
-    public static String getAppdataDirectory () {
+    public static String getAppdataDirectory() {
         String os = Settings.os;
         String sqlViewUtiltyFolderPath;
         sqlViewUtiltyFolderPath = System.getProperty("user.dir") + File.separator + "sqlviewutilty";
@@ -83,7 +83,7 @@ public class Utils {
         return sqlViewUtiltyFolderPath;
     }
 
-    public static String convertElapsedTimeToString(long startTime, long endTime){
+    public static String convertElapsedTimeToString(long startTime, long endTime) {
         long duration = (endTime - startTime);
         long hours = duration / 3600000;
         duration = duration % 3600000;

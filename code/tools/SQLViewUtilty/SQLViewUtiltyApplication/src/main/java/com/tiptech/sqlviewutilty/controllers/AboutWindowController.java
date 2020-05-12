@@ -13,7 +13,6 @@ import javafx.stage.Stage;
 
 
 public class AboutWindowController {
-
     TextFlow aboutTextFlow;
     AnchorPane mainAnchorPane;
     ImageView tipDefaultImage;
@@ -25,14 +24,11 @@ public class AboutWindowController {
     }
 
     public void initUiElements() {
-
         this.scaleValue = Settings.SCALE_VALUE;
-
         mainAnchorPane = new AnchorPane();
         mainAnchorPane.setMaxSize(530.0 * scaleValue, 550.0 * scaleValue);
         mainAnchorPane.setMinSize(530.0 * scaleValue, 550.0 * scaleValue);
         mainAnchorPane.setStyle("-fx-background-color: WHITE");
-
 
         Image image = new Image("/images/default.png");
         tipDefaultImage = new ImageView(image);
@@ -55,7 +51,6 @@ public class AboutWindowController {
         aboutTextFlow.setTextAlignment(TextAlignment.JUSTIFY);
 
         mainAnchorPane.getChildren().addAll(tipDefaultImage, aboutTextFlow);
-
     }
 
     public void initialize() {
