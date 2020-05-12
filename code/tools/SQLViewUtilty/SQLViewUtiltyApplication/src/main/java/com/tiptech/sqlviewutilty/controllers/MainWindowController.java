@@ -202,7 +202,7 @@ public class MainWindowController {
         barPercent.setText("0%");
         barPercent.setStyle("-fx-text-inner-color: black; -fx-font-weight: bold;");
         barPercent.setTextAlignment(TextAlignment.CENTER);
-        AnchorPane.setTopAnchor(barPercent, 755 * scaleValue);
+        AnchorPane.setTopAnchor(barPercent, 756 * scaleValue);
         AnchorPane.setRightAnchor(barPercent, 300.0 * scaleValue);
         AnchorPane.setLeftAnchor(barPercent, 385.0 * scaleValue);
         AnchorPane.setBottomAnchor(barPercent, 15.0 * scaleValue);
@@ -278,7 +278,8 @@ public class MainWindowController {
     }
 
     private String makeSourceDirectory(String interfaceType, String mrpVersion, String databaseType){
-        return getSourceDirectory() + File.separator + "WEB-INF" + File.separator+ "interface_setup"+ File.separator + interfaceType + File.separator + mrpVersion + File.separator + databaseType;
+        return getSourceDirectory() + File.separator + "WEB-INF" + File.separator+ "interface_setup"+ File.separator +
+                interfaceType + File.separator + mrpVersion + File.separator + (databaseType.equals("ORACLE") ? "ORACLE" : "SQL Server");
     }
 
     public void exportSqlClicked() {
