@@ -1,4 +1,4 @@
-// LINT_TAG 9CCC37DAAB4D00DC8C4AEB53CE69B0CEB1D16FEA02D1649CF6E592680E02B1DF
+// LINT_TAG 22CC9B0100BECF836DB49D81F7046415A28391AE575AF437EE62DC5C2ECABD6F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9141,6 +9141,7 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element("#sfeMachineModal").modal('show');
         this.focusId = 'deviceId';
         this.doFocus();
+        $("#deviceId").select();
     }
 
     hideMachineModal() {
@@ -9523,6 +9524,7 @@ class ShopFloorExecutionController extends ComponentController {
                             this.currentSelectedBatchIndex = this.currentSelectedBatchIndex ? this.currentSelectedBatchIndex : 0;
                             this.currentSelectedBatch = angular.copy(this.batchList[this.currentSelectedBatchIndex]);
                             this.setCurrentBatchSerialNumbers();
+                            this.updateDataSegmentsAccordingToBatchQuantity();
                             this.recordIsViewOnly = this.recordIsViewOnly || this.currentSelectedBatch.status == 'C';
                         }
                     }
@@ -9820,6 +9822,10 @@ class ShopFloorExecutionController extends ComponentController {
 
     batchRecordChanged() {
         this.isBatchRecordEdited = true;
+        this.updateDataSegmentsAccordingToBatchQuantity();
+    }
+
+    updateDataSegmentsAccordingToBatchQuantity() {
         this.customDataCaptureView.forEach(element => {
             if (element.elementType === 'spcDataEntry' && element.method === '%') {
                 this.setSpcDataEntrySampleQtyForPercentage(element);
