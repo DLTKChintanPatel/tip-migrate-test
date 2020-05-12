@@ -11,7 +11,6 @@ import javafx.scene.text.TextAlignment;
 import javafx.scene.text.TextFlow;
 import javafx.stage.Stage;
 
-
 public class AboutWindowController {
     TextFlow aboutTextFlow;
     AnchorPane mainAnchorPane;

@@ -277,6 +277,10 @@ public class MainWindowController {
         validateInputFields();
     }
 
+    private String makeSourceDirectory(String interfaceType, String mrpVersion, String databaseType){
+        return getSourceDirectory() + File.separator + "WEB-INF" + File.separator+ "interface_setup"+ File.separator + interfaceType + File.separator + mrpVersion + File.separator + databaseType;
+    }
+
     public void exportSqlClicked() {
         enableDisableInputFields(true);
 
@@ -285,7 +289,7 @@ public class MainWindowController {
             String interfaceType = getInterfaceType();
             String mrpVersion = getMrpVersion();
 
-            String sourcePath = getSourceDirectory() + "\\WEB-INF\\interface_setup\\" + interfaceType + "\\" + mrpVersion + "\\" + databaseType;
+            String sourcePath = makeSourceDirectory(interfaceType, mrpVersion, databaseType);
             String targetPath = getTargetDirectory();
 
             File sourceDirectory = new File(sourcePath);
