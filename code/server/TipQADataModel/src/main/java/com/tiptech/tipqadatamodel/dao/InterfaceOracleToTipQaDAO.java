@@ -1195,7 +1195,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     viewColumns.append(" QTY_TYPE ");
                     sql.append(" SELECT " + viewColumns + " from TIPQA_WOBOM_V ");
                     sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
-                    sql = appendLastRun(sql, lastRan);
+                    //sql = appendLastRun(sql, lastRan);
 
                     if (isDeletionViewPresent) {
                         sql.append(" UNION SELECT " + viewColumns + " from TIPQA_WOBOM_DV ");
@@ -1224,7 +1224,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     query.setParameter("orgIds", orgIdCodeMap.keySet());
 
                     if (!isNull(lastRan)) {
-                        query.setParameter("lastRan", lastRan);
+                        //query.setParameter("lastRan", lastRan);
                     } else {
                         lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
                     }
