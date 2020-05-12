@@ -12,11 +12,11 @@ import java.nio.file.Paths;
 public class Utils {
     public static void saveDirectory(String directory) {
         try {
-            String cleanDbFolderPath = getAppdataDirectory();
-            File cleanDbFolder = new File(cleanDbFolderPath);
+            String sqlViewUtiltyFolderPath = getAppdataDirectory();
+            File sqlViewUtiltyFolder = new File(sqlViewUtiltyFolderPath);
 
-            if(!cleanDbFolder.exists()) {
-                boolean created = cleanDbFolder.mkdir();
+            if(!sqlViewUtiltyFolder.exists()) {
+                boolean created = sqlViewUtiltyFolder.mkdir();
                 if(!created) {
                     Log.appendLog("Couldn't Create appdata");
                 }
@@ -25,9 +25,9 @@ public class Utils {
             String os = Settings.os;
             String directoryFilePath;
             if(os.toLowerCase().contains("linux")) {
-                directoryFilePath = cleanDbFolderPath+"/directory.inf";
+                directoryFilePath = sqlViewUtiltyFolderPath+"/directory.inf";
             } else {
-                 directoryFilePath = cleanDbFolderPath+"\\directory.inf";
+                 directoryFilePath = sqlViewUtiltyFolderPath+"\\directory.inf";
             }
 
             BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(new File(directoryFilePath)));
@@ -41,10 +41,10 @@ public class Utils {
 
     public static String getDirectory() {
         try {
-            String cleanDbFolderPath = getAppdataDirectory();
-            File cleanDbFolder = new File(cleanDbFolderPath);
+            String sqlViewUtiltyFolderPath = getAppdataDirectory();
+            File sqlViewUtiltyFolder = new File(sqlViewUtiltyFolderPath);
 
-            if(!cleanDbFolder.exists()) {
+            if(!sqlViewUtiltyFolder.exists()) {
                 return "";
             }
 
@@ -52,9 +52,9 @@ public class Utils {
             String directoryFilePath;
 
             if(os.toLowerCase().contains("linux")) {
-                directoryFilePath = cleanDbFolderPath+"/directory.inf";
+                directoryFilePath = sqlViewUtiltyFolderPath+"/directory.inf";
             } else {
-                directoryFilePath = cleanDbFolderPath+"\\directory.inf";
+                directoryFilePath = sqlViewUtiltyFolderPath+"\\directory.inf";
             }
 
             return new String(Files.readAllBytes(Paths.get(directoryFilePath)));
@@ -77,10 +77,10 @@ public class Utils {
 
     public static String getAppdataDirectory () {
         String os = Settings.os;
-        String cleanDbFolderPath;
-        cleanDbFolderPath = System.getProperty("user.dir") + File.separator + "sqlviewutilty";
+        String sqlViewUtiltyFolderPath;
+        sqlViewUtiltyFolderPath = System.getProperty("user.dir") + File.separator + "sqlviewutilty";
 
-        return cleanDbFolderPath;
+        return sqlViewUtiltyFolderPath;
     }
 
     public static String convertElapsedTimeToString(long startTime, long endTime){

@@ -5,6 +5,7 @@ import com.tiptech.sqlviewutilty.services.FileCopyService;
 import com.tiptech.sqlviewutilty.utils.FileCopyUtils;
 import com.tiptech.sqlviewutilty.utils.Log;
 import com.tiptech.sqlviewutilty.utils.StringUtils;
+import com.tiptech.sqlviewutilty.utils.Utils;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.concurrent.Task;
@@ -228,6 +229,7 @@ public class MainWindowController {
 
         if (selectedDirectory != null) {
             sourceDirectoryPathField.setText(selectedDirectory.getAbsolutePath());
+            Utils.saveDirectory(selectedDirectory.getAbsolutePath());
         }
         validateInputFields();
     }
