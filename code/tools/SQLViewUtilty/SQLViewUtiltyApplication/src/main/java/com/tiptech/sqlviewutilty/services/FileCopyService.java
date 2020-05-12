@@ -20,6 +20,7 @@ public class FileCopyService {
                            File sourceLocation, File targetLocation) throws IOException {
         this.sourceLocation = sourceLocation;
         this.targetLocation = targetLocation;
+        this.mainWindowController = mainWindowController;
     }
 
     public  void startCopy(){

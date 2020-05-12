@@ -345,7 +345,9 @@ public class MainWindowController {
         String databaseTypes[] = {Enums.DATABASE_TYPE.ORACLE.getValue(), Enums.DATABASE_TYPE.MSSQL.getValue()};
         databaseTypeComboBox.setItems(FXCollections.observableArrayList(databaseTypes));
         validateInputFields();
-
+        
+        Log.mainWindowController = this;
+        detailedLogScreenText = new StringBuilder();
         aboutWindowController = new AboutWindowController();
         fileCopyUtils = new FileCopyUtils();
     }
