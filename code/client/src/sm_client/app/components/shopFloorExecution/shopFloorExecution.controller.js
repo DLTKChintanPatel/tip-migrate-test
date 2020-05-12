@@ -1,4 +1,4 @@
-// LINT_TAG 9CCC37DAAB4D00DC8C4AEB53CE69B0CEB1D16FEA02D1649CF6E592680E02B1DF
+// LINT_TAG 634A13484EA9341DAF8DE7B00733DD07CCA551595F18878D4E12C3F4029F73A9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9523,6 +9523,7 @@ class ShopFloorExecutionController extends ComponentController {
                             this.currentSelectedBatchIndex = this.currentSelectedBatchIndex ? this.currentSelectedBatchIndex : 0;
                             this.currentSelectedBatch = angular.copy(this.batchList[this.currentSelectedBatchIndex]);
                             this.setCurrentBatchSerialNumbers();
+                            this.updateDataSegmentsAccordingToBatchQuantity();
                             this.recordIsViewOnly = this.recordIsViewOnly || this.currentSelectedBatch.status == 'C';
                         }
                     }
@@ -9820,6 +9821,10 @@ class ShopFloorExecutionController extends ComponentController {
 
     batchRecordChanged() {
         this.isBatchRecordEdited = true;
+        this.updateDataSegmentsAccordingToBatchQuantity();
+    }
+
+    updateDataSegmentsAccordingToBatchQuantity() {
         this.customDataCaptureView.forEach(element => {
             if (element.elementType === 'spcDataEntry' && element.method === '%') {
                 this.setSpcDataEntrySampleQtyForPercentage(element);
