@@ -1,4 +1,4 @@
-// LINT_TAG F7FB2B23C79A3BC1A13AF3C2E48E0DA5DCB6F74CF4FE0F98D1082A60B5653A22
+// LINT_TAG E87DF527A00D5D4441119201DE757BA5CC9F03C3DCACC94ED8CE797626AC83E4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5058,6 +5058,9 @@ public class ReceivingInspectionService {
                         // should never get here
                         break;
                 }
+            }
+            if (!isNull(fa)) {
+                riMaster.setFirstDate(fa.getFirstDate());
             }
             riMasterDAO.saveRiMaster(session, riMaster, userInfo.getLoginId());
         }
