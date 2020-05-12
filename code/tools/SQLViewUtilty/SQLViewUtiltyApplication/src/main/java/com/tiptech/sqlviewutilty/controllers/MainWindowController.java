@@ -20,12 +20,18 @@ import javafx.scene.control.MenuBar;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.text.Text;
 import javafx.scene.text.TextAlignment;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.Stage;
+import com.tiptech.sqlviewutilty.entities.Settings;
 
+import javax.rmi.CORBA.Util;
+import javax.swing.*;
+import java.awt.*;
 import java.io.File;
 
 public class MainWindowController {
@@ -48,6 +54,7 @@ public class MainWindowController {
     Button targetDirectoryChooser;
     TextArea logTextArea;
     ProgressBar progressBar;
+    Text barPercent;
 
     double scaleValue = 0.8;
     StringBuilder detailedLogScreenText;
@@ -96,14 +103,14 @@ public class MainWindowController {
         AnchorPane.setLeftAnchor(sourceDirectoryPathField, 250.0 * scaleValue);
 
         targetDirectoryChooser = new Button();
-        sourceDirectoryChooser.setAlignment(Pos.CENTER);
+        targetDirectoryChooser.setAlignment(Pos.CENTER);
         targetDirectoryChooser.setText("Target Directory");
         targetDirectoryChooser.setTextAlignment(TextAlignment.CENTER);
         targetDirectoryChooser.setPrefSize(150 * scaleValue, 35 * scaleValue);
         targetDirectoryChooser.setStyle("-fx-background-color: #0288D1;-fx-text-fill: WHITE;-fx-font-weight: bold;");
         targetDirectoryChooser.setOnAction(event -> openTargetDirectoryChooser(primaryStage));
-        AnchorPane.setTopAnchor(targetDirectoryChooser, 110 * scaleValue);
-        AnchorPane.setLeftAnchor(targetDirectoryChooser, 50 * scaleValue);
+        AnchorPane.setTopAnchor(targetDirectoryChooser, 110.0 * scaleValue);
+        AnchorPane.setLeftAnchor(targetDirectoryChooser, 50.0 * scaleValue);
 
         targetDirectoryPathField = new TextField();
         targetDirectoryPathField.setEditable(false);
@@ -158,14 +165,15 @@ public class MainWindowController {
         mrpVersionComboBox.setPrefSize(500 * scaleValue, 35 * scaleValue);
 
         exportSqlButton = new Button();
-        exportSqlButton.setPrefSize(100.0 * scaleValue, 40.0 * scaleValue);
+        exportSqlButton.setAlignment(Pos.CENTER);
         exportSqlButton.setText("Export SQL");
         exportSqlButton.setTextAlignment(TextAlignment.CENTER);
-        exportSqlButton.setOnAction(event -> exportSqlClicked());
+        exportSqlButton.setPrefSize(100.0 * scaleValue, 40.0 * scaleValue);
         exportSqlButton.setStyle("-fx-background-color: #0288D1;-fx-text-fill: WHITE;-fx-font-weight: bold;");
-        AnchorPane.setTopAnchor(exportSqlButton, 280 * scaleValue);
-        AnchorPane.setRightAnchor(exportSqlButton, 290.0 * scaleValue);
+        exportSqlButton.setOnAction(event -> exportSqlClicked());
+        AnchorPane.setTopAnchor(exportSqlButton, 280.0 * scaleValue);
         AnchorPane.setLeftAnchor(exportSqlButton, 290.0 * scaleValue);
+        AnchorPane.setRightAnchor(exportSqlButton, 290.0 * scaleValue);
 
         logAnchorPane = new AnchorPane();
         logAnchorPane.setStyle("-fx-border-color: #D3D3D3;");
@@ -185,10 +193,19 @@ public class MainWindowController {
         logAnchorPane.getChildren().addAll(logTextArea);
 
         progressBar = new ProgressBar(0);
-        AnchorPane.setTopAnchor(progressBar, 745 * scaleValue);
+        AnchorPane.setTopAnchor(progressBar, 750 * scaleValue);
         AnchorPane.setRightAnchor(progressBar, 50.0 * scaleValue);
         AnchorPane.setLeftAnchor(progressBar, 50.0 * scaleValue);
-        AnchorPane.setBottomAnchor(progressBar, 20.0 * scaleValue);
+        AnchorPane.setBottomAnchor(progressBar, 15.0 * scaleValue);
+
+        barPercent = new Text();
+        barPercent.setText("0%");
+        barPercent.setStyle("-fx-text-inner-color: black; -fx-font-weight: bold;");
+        barPercent.setTextAlignment(TextAlignment.CENTER);
+        AnchorPane.setTopAnchor(barPercent, 755 * scaleValue);
+        AnchorPane.setRightAnchor(barPercent, 300.0 * scaleValue);
+        AnchorPane.setLeftAnchor(barPercent, 385.0 * scaleValue);
+        AnchorPane.setBottomAnchor(barPercent, 15.0 * scaleValue);
 
         mainAnchorPane.getChildren().addAll(
                 mainMenuBar,
@@ -205,7 +222,8 @@ public class MainWindowController {
                 mrpVersionComboBox,
                 exportSqlButton,
                 logAnchorPane,
-                progressBar
+                progressBar,
+                barPercent
         );
     }
 
@@ -219,6 +237,7 @@ public class MainWindowController {
 
         if (selectedDirectory != null) {
             targetDirectoryPathField.setText(selectedDirectory.getAbsolutePath());
+            Utils.saveAppdata("targetDirectory", selectedDirectory.getAbsolutePath());
         }
         validateInputFields();
     }
@@ -229,22 +248,16 @@ public class MainWindowController {
 
         if (selectedDirectory != null) {
             sourceDirectoryPathField.setText(selectedDirectory.getAbsolutePath());
-            Utils.saveDirectory(selectedDirectory.getAbsolutePath());
+            Utils.saveAppdata("sourceDirectory", selectedDirectory.getAbsolutePath());
         }
         validateInputFields();
     }
 
     private void databaseTypeChanged() {
         String databaseType = getDatabaseType();
+        Utils.saveAppdata("databaseType", databaseType);
 
-        if (Enums.DATABASE_TYPE.ORACLE.equals(databaseType)) {
-            String interfaceTypes[] = {Enums.INTERFACE_TYPE.DELTEK.getValue(), Enums.INTERFACE_TYPE.ORACLE.getValue()};
-            interfaceTypeComboBox.setItems(FXCollections.observableArrayList(interfaceTypes));
-        } else if (Enums.DATABASE_TYPE.MSSQL.equals(databaseType)) {
-            String interfaceTypes[] = {Enums.INTERFACE_TYPE.DELTEK.getValue()};
-            interfaceTypeComboBox.setItems(FXCollections.observableArrayList(interfaceTypes));
-        }
-
+        populateInterfaceType(databaseType);
         interfaceTypeComboBox.valueProperty().set(null);
         mrpVersionComboBox.valueProperty().set(null);
         validateInputFields();
@@ -252,29 +265,16 @@ public class MainWindowController {
 
     private void interfaceTypeChanged() {
         String interfaceType = getInterfaceType();
-
-        if (Enums.INTERFACE_TYPE.DELTEK.equals(interfaceType)) {
-            String mrpVersions[] = {
-                    Enums.MRP_VERSION.V7p0.getValue(),
-                    Enums.MRP_VERSION.V7p1.getValue(),
-                    Enums.MRP_VERSION.V7p1p1p42.getValue()
-            };
-            mrpVersionComboBox.setItems(FXCollections.observableArrayList(mrpVersions));
-        } else if (Enums.INTERFACE_TYPE.ORACLE.equals(interfaceType)) {
-            String mrpVersions[] = {
-                    Enums.MRP_VERSION.R12.getValue(),
-                    Enums.MRP_VERSION.R12p2p5.getValue(),
-                    Enums.MRP_VERSION.V11p5p10.getValue()
-            };
-            mrpVersionComboBox.setItems(FXCollections.observableArrayList(mrpVersions));
-        }
-
+        Utils.saveAppdata("interfaceType", interfaceType);
+        populateMrpVersion(interfaceType);
         mrpVersionComboBox.valueProperty().set(null);
         validateInputFields();
     }
 
     public void mrpVersionChanged() {
         validateInputFields();
+        String mrpVersion = getMrpVersion();
+        Utils.saveAppdata("mrpVersion", mrpVersion);
     }
 
     private String makeSourceDirectory(String interfaceType, String mrpVersion, String databaseType){
@@ -295,8 +295,9 @@ public class MainWindowController {
             File sourceDirectory = new File(sourcePath);
             File targetDirectory = new File(targetPath);
             progressBar.setProgress(0);
+            barPercent.setText("0%");
 
-            FileCopyService fileCopyService = new FileCopyService(this, sourceDirectory, targetDirectory, progressBar);
+            FileCopyService fileCopyService = new FileCopyService(this, sourceDirectory, targetDirectory, progressBar, barPercent);
             fileCopyService.startCopy();
             startLogThread();
         } catch (Exception e) {
@@ -359,10 +360,62 @@ public class MainWindowController {
         return StringUtils.toStringValue(this.mrpVersionComboBox.getValue());
     }
 
-    public void initialize(Stage primaryStage) {
-        initUiElements(primaryStage);
+    private void populateInterfaceType(String databaseType) {
+        if (Enums.DATABASE_TYPE.ORACLE.equals(databaseType)) {
+            String interfaceTypes[] = {Enums.INTERFACE_TYPE.DELTEK.getValue(), Enums.INTERFACE_TYPE.ORACLE.getValue()};
+            interfaceTypeComboBox.setItems(FXCollections.observableArrayList(interfaceTypes));
+        } else if (Enums.DATABASE_TYPE.MSSQL.equals(databaseType)) {
+            String interfaceTypes[] = {Enums.INTERFACE_TYPE.DELTEK.getValue()};
+            interfaceTypeComboBox.setItems(FXCollections.observableArrayList(interfaceTypes));
+        }
+    }
+
+    private void populateMrpVersion(String interfaceType) {
+        if (Enums.INTERFACE_TYPE.DELTEK.equals(interfaceType)) {
+            String mrpVersions[] = {
+                    Enums.MRP_VERSION.V7p0.getValue(),
+                    Enums.MRP_VERSION.V7p1.getValue(),
+                    Enums.MRP_VERSION.V7p1p1p42.getValue()
+            };
+            mrpVersionComboBox.setItems(FXCollections.observableArrayList(mrpVersions));
+        } else if (Enums.INTERFACE_TYPE.ORACLE.equals(interfaceType)) {
+            String mrpVersions[] = {
+                    Enums.MRP_VERSION.R12.getValue(),
+                    Enums.MRP_VERSION.R12p2p5.getValue(),
+                    Enums.MRP_VERSION.V11p5p10.getValue()
+            };
+            mrpVersionComboBox.setItems(FXCollections.observableArrayList(mrpVersions));
+        }
+    }
+
+    private void populateInputFields() {
+        String sourceDir = Utils.getAppdata("sourceDirectory");
+        sourceDirectoryPathField.setText(sourceDir);
+
+        String targetDir = Utils.getAppdata("targetDirectory");
+        targetDirectoryPathField.setText(targetDir);
+
         String databaseTypes[] = {Enums.DATABASE_TYPE.ORACLE.getValue(), Enums.DATABASE_TYPE.MSSQL.getValue()};
         databaseTypeComboBox.setItems(FXCollections.observableArrayList(databaseTypes));
+        String databaseType = Utils.getAppdata("databaseType");
+        if (!StringUtils.isNullorEmpty(databaseType)) {
+            databaseTypeComboBox.setValue(databaseType);
+            populateInterfaceType(databaseType);
+            String interfaceType = Utils.getAppdata("interfaceType");
+            if (!StringUtils.isNullorEmpty(interfaceType)) {
+                interfaceTypeComboBox.setValue(interfaceType);
+                populateMrpVersion(interfaceType);
+                String mrpVersion = Utils.getAppdata("mrpVersion");
+                if (!StringUtils.isNullorEmpty(mrpVersion)) {
+                    mrpVersionComboBox.setValue(mrpVersion);
+                }
+            }
+        }
+    }
+
+    public void initialize(Stage primaryStage) {
+        initUiElements(primaryStage);
+        populateInputFields();
         validateInputFields();
 
         Log.mainWindowController = this;

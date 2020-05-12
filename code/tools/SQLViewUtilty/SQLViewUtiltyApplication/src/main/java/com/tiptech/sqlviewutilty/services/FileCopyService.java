@@ -5,6 +5,7 @@ import com.tiptech.sqlviewutilty.utils.FileCopyUtils;
 import com.tiptech.sqlviewutilty.utils.Log;
 import com.tiptech.sqlviewutilty.utils.SwingWorker;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.text.Text;
 
 import java.io.File;
 import java.io.IOException;
@@ -15,17 +16,18 @@ public class FileCopyService {
     File sourceLocation;
     File targetLocation;
     ProgressBar progressBar;
+    Text barPercent;
     Integer totalFiles;
     Integer processedFiles;
     FileCopyUtils fileCopyUtils;
 
     public FileCopyService(MainWindowController mainWindowController,
-                           File sourceLocation, File targetLocation,
-                           ProgressBar progressBar) throws IOException {
+                           File sourceLocation, File targetLocation, ProgressBar progressBar, Text barPercent) throws IOException {
         this.sourceLocation = sourceLocation;
         this.targetLocation = targetLocation;
         this.mainWindowController = mainWindowController;
         this.progressBar = progressBar;
+        this.barPercent = barPercent;
         this.totalFiles = 0;
         this.processedFiles = 0;
         this.fileCopyUtils = new FileCopyUtils();
@@ -36,7 +38,7 @@ public class FileCopyService {
             @Override
             protected Object doInBackground() throws Exception {
                 collectFiles(this);
-                String res = "Copy Finished";
+                String res = "Export SQL Finished!";
                 return res;
             }
 
@@ -44,7 +46,9 @@ public class FileCopyService {
             protected void process(List chunks) {
                 processedFiles += chunks.size();
                 Double progressValue = Double.valueOf(processedFiles) / Double.valueOf(totalFiles);
+                Integer percentage = (int) (Math.round(progressValue * 100.0));
                 progressBar.setProgress(progressValue);
+                barPercent.setText(String.valueOf(percentage) + "%");
             }
 
             @Override
@@ -60,7 +64,7 @@ public class FileCopyService {
             this.totalFiles = fileList.size();
             copyFiles(swingWorker, fileList);
         } catch (Exception e) {
-            Log.appendLog("Error occurred while collecting files: " + e.getMessage());
+            Log.appendLog("Failed collecting files: " + e.getMessage());
         }
     }
 
@@ -73,7 +77,7 @@ public class FileCopyService {
             try {
                 this.fileCopyUtils.copyFile(sourceFile, targetFile);
             } catch (Exception e) {
-                Log.appendLog("Error while copying file " + sourceFile.getName() + " : " + e.getMessage());
+                Log.appendLog("Failed copying file: " + sourceFile.getAbsolutePath() + " : " + e.getMessage());
             }
 
             swingWorker.publish(i++);

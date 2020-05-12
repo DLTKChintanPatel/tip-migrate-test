@@ -43,13 +43,12 @@ public class FileCopyUtils {
                 InputStream in = new FileInputStream(source);
                 OutputStream out = new FileOutputStream(target)
         ) {
-            Log.appendLog("Started copying file: " + source.getName());
+            Log.appendLog("Copying: " + source.getAbsolutePath());
             byte[] buf = new byte[1024];
             int length;
             while ((length = in.read(buf)) > 0) {
                 out.write(buf, 0, length);
             }
-            Log.appendLog("Successfully copied file: " + source.getName());
         }
     }
 }
