@@ -18,7 +18,7 @@ public class Utils {
             if(!cleanDbFolder.exists()) {
                 boolean created = cleanDbFolder.mkdir();
                 if(!created) {
-                    System.out.println("Couldn't Create appdata");
+                    Log.appendLog("Couldn't Create appdata");
                 }
             }
 
@@ -35,7 +35,7 @@ public class Utils {
             bufferedWriter.write(directory);
             bufferedWriter.close();
         } catch (Exception e) {
-            System.out.println("File Saving Error : " + e.getMessage());
+            Log.appendLog("File Saving Error : " + e.getMessage());
         }
     }
 
@@ -78,7 +78,7 @@ public class Utils {
     public static String getAppdataDirectory () {
         String os = Settings.os;
         String cleanDbFolderPath;
-        cleanDbFolderPath = System.getProperty("user.dir") + File.separator + "cleandbtool";
+        cleanDbFolderPath = System.getProperty("user.dir") + File.separator + "sqlviewutilty";
 
         return cleanDbFolderPath;
     }

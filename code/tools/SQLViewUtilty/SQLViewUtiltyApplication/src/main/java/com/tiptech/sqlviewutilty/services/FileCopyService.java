@@ -1,6 +1,8 @@
 package com.tiptech.sqlviewutilty.services;
 
+import com.tiptech.sqlviewutilty.controllers.MainWindowController;
 import com.tiptech.sqlviewutilty.utils.FileCopyUtils;
+import com.tiptech.sqlviewutilty.utils.Log;
 import com.tiptech.sqlviewutilty.utils.SwingWorker;
 import javafx.application.Platform;
 
@@ -9,11 +11,13 @@ import java.io.IOException;
 import java.util.List;
 
 public class FileCopyService {
+    MainWindowController mainWindowController;
     File sourceLocation;
     File targetLocation;
 
 
-    public FileCopyService(File sourceLocation, File targetLocation) throws IOException {
+    public FileCopyService(MainWindowController mainWindowController,
+                           File sourceLocation, File targetLocation) throws IOException {
         this.sourceLocation = sourceLocation;
         this.targetLocation = targetLocation;
     }
@@ -35,7 +39,7 @@ public class FileCopyService {
 
             @Override
             protected void done() {
-               // mainWindowController.processFinished();
+                mainWindowController.processFinished();
             }
         }).execute();
     }
@@ -52,13 +56,13 @@ public class FileCopyService {
                 try {
                     fileCopyUtils.copyFile(sourceFile, targetFile);
                 } catch (Exception e) {
-                    System.out.println("Error while copying file " + sourceFile.getName() + " : " + e.getMessage());
+                    Log.appendLog("Error while copying file " + sourceFile.getName() + " : " + e.getMessage());
                 }
 
                 swingWorker.publish(i++);
             }
         }catch (Exception e){
-            System.out.println("Error while copying file: " + e.getMessage());
+            Log.appendLog("Error while copying file: " + e.getMessage());
         }
 
     }

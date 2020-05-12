@@ -3,7 +3,9 @@ package com.tiptech.sqlviewutilty.controllers;
 import com.tiptech.sqlviewutilty.entities.enums.Enums;
 import com.tiptech.sqlviewutilty.services.FileCopyService;
 import com.tiptech.sqlviewutilty.utils.FileCopyUtils;
+import com.tiptech.sqlviewutilty.utils.Log;
 import com.tiptech.sqlviewutilty.utils.StringUtils;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.concurrent.Task;
 import javafx.geometry.Pos;
@@ -17,7 +19,6 @@ import javafx.stage.Stage;
 import com.tiptech.sqlviewutilty.entities.Settings;
 
 import java.io.File;
-import java.util.List;
 
 public class MainWindowController {
 
@@ -25,7 +26,7 @@ public class MainWindowController {
     MenuBar aboutMenuBar;
     Menu aboutMenu;
     AnchorPane mainAnchorPane;
-    AnchorPane logPane;
+    AnchorPane logAnchorPane;
     Label aboutMenuLabel;
 
     TextField sourceDirectoryPathField;
@@ -42,6 +43,7 @@ public class MainWindowController {
     Button exportSqlButton;
     Button sourceDirectoryChooser;
     Button targetDirectoryChooser;
+    TextArea logTextArea;
 
     double scaleValue = 0.8;
     StringBuilder detailedLogScreenText;
@@ -161,12 +163,22 @@ public class MainWindowController {
         AnchorPane.setRightAnchor(exportSqlButton, 290.0 * scaleValue);
         AnchorPane.setLeftAnchor(exportSqlButton, 290.0 * scaleValue);
 
-        logPane = new AnchorPane();
-        logPane.setStyle("-fx-border-color: #D3D3D3;");
-        AnchorPane.setTopAnchor(logPane, 335 * scaleValue);
-        AnchorPane.setRightAnchor(logPane, 50.0 * scaleValue);
-        AnchorPane.setLeftAnchor(logPane, 50.0 * scaleValue);
-        AnchorPane.setBottomAnchor(logPane, 50.0 * scaleValue);
+        logAnchorPane = new AnchorPane();
+        logAnchorPane.setStyle("-fx-border-color: #D3D3D3;");
+        AnchorPane.setTopAnchor(logAnchorPane, 335 * scaleValue);
+        AnchorPane.setRightAnchor(logAnchorPane, 50.0 * scaleValue);
+        AnchorPane.setLeftAnchor(logAnchorPane, 50.0 * scaleValue);
+        AnchorPane.setBottomAnchor(logAnchorPane, 50.0 * scaleValue);
+
+        logTextArea = new TextArea();
+        logTextArea.setPrefSize(470.0*scaleValue, 420.0*scaleValue);
+        logTextArea.setStyle("-fx-focus-color: transparent;");
+        AnchorPane.setTopAnchor(logTextArea, 5.0*scaleValue);
+        AnchorPane.setRightAnchor(logTextArea, 5.0*scaleValue);
+        AnchorPane.setLeftAnchor(logTextArea, 5.0*scaleValue);
+        AnchorPane.setBottomAnchor(logTextArea, 5.0*scaleValue);
+
+        logAnchorPane.getChildren().addAll(logTextArea);
 
         mainAnchorPane.getChildren().addAll(
                 mainMenuBar,
@@ -182,7 +194,7 @@ public class MainWindowController {
                 interfaceTypeComboBox,
                 mrpVersionComboBox,
                 exportSqlButton,
-                logPane
+                logAnchorPane
         );
     }
 
@@ -265,10 +277,11 @@ public class MainWindowController {
             File sourceDirectory = new File(sourcePath);
             File targetDirectory = new File(targetPath);
 
-            FileCopyService fileCopyService = new FileCopyService(sourceDirectory, targetDirectory);
+            FileCopyService fileCopyService = new FileCopyService(this, sourceDirectory, targetDirectory);
             fileCopyService.startCopy();
+            startLogThread();
         } catch (Exception e) {
-            System.out.println("Error while copying directory: " + e.getMessage());
+            Log.appendLog("Error while copying directory: " + e.getMessage());
         } finally {
             enableDisableInputFields(false);
         }
@@ -349,5 +362,36 @@ public class MainWindowController {
 
     public void updateDetailsLogScreen(String logText) {
         detailedLogScreenText.append(logText);
+    }
+
+    private void startLogThread() {
+        logTask = new Task<Void>() {
+            @Override
+            protected Void call() throws Exception {
+                while (true) {
+                    Thread.sleep(100);
+                    if (detailedLogScreenText.length() > 0) {
+                        Platform.runLater(() -> {
+                            logTextArea.appendText(detailedLogScreenText.toString() + "\n");
+                            detailedLogScreenText.setLength(0);
+                        });
+                    }
+                }
+            }
+        };
+        new Thread(logTask).start();
+    }
+
+    public void processFinished(){
+        String text = "Process Finished!";
+        Log.appendLog(text);
+        Log.appendLineBreak();
+        //For making sure all the log is written in the detailed log screen.
+        try {
+            Thread.sleep(100);
+            logTask = null;
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
     }
 }

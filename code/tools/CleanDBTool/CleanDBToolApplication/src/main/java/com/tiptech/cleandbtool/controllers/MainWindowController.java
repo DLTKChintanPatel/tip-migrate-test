@@ -45,6 +45,7 @@ public class MainWindowController{
     Button startProcessButton;
     AnchorPane processPane;
     Label aboutMenuLabel;
+    TextArea logTextArea;
 
     ConnectToDatabaseService connectToDatabaseService;
     ConnectionSettings currentConnectionSettings;
