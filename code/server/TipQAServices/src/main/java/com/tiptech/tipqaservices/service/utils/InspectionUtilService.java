@@ -1,4 +1,4 @@
-// LINT_TAG 17A6121D1E17F44929F5F1971B3F96003465338B0FA02C87EEE331B0905B938E
+// LINT_TAG 5CEBB138D7DE1BF4F83EE3034DE8C03C7DB09143C13CE756BAB379A5C5630D09
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -122,11 +122,13 @@ public class InspectionUtilService {
                 gWorkOrderOperationSteps.setQtyScrap(qtyScrapped);
             }
         }
+
         String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty);
         if (!newStatus.equals(gWorkOrderOperationSteps.getOperationStatus())) {
             gWorkOrderOperationSteps.setOperationStatus(newStatus);
+            GWorkOrders wo = workOrderDAO.getGWorkOrder(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit());
             WorkOrderCompleteResponse workOrderCompleteResponse = shopFloorService.checkValidationForLastOperationStep(gWorkOrderOperationSteps.getWorkOrder(),
-                    gWorkOrderOperationSteps.getRouteRev(),
+                    wo.getRouteRev(),
                     gWorkOrderOperationSteps.getOperationStatus(),
                     gWorkOrderOperationSteps.getBusinessUnit());
             if(workOrderCompleteResponse.isChangeOperationStatusToS()) {
