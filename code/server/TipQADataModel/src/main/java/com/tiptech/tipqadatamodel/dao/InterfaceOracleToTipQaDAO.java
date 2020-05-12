@@ -1220,6 +1220,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
 
                     SQLQuery query = session.createSQLQuery(sql.toString());
+
                     query.setParameter("orgIds", orgIdCodeMap.keySet());
 
                     if (!isNull(lastRan)) {
@@ -1229,6 +1230,70 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
 
                     currentDate = lastRan;
+
+                    System.out.println("WOBOM query is "+ sql.toString() +
+                            " and the OrgIds is ==> "+orgIdCodeMap.keySet().toString() +
+                            "lastRan " + lastRan.toString());
+
+                    logger.debug("DEBUG WOBOM query is "+ sql.toString() +
+                            " and the OrgIds is ==> "+orgIdCodeMap.keySet().toString() +
+                            "lastRan " + lastRan.toString());
+
+                    //temp
+                    StringBuilder sqlquery = new StringBuilder(1024);
+                    if(isDeletionViewPresent || (agentOptions.explodeBOM && agentOptions.explodeBOM == true)) {
+                        sqlquery.append("SELECT * FROM ( ");
+                    }
+                    sqlquery.append(" SELECT " + viewColumns + " from TIPQA_WOBOM_V ");
+                    sqlquery.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
+                    sqlquery = appendLastRun(sqlquery, lastRan);
+
+                    if(isDeletionViewPresent || (agentOptions.explodeBOM && agentOptions.explodeBOM == true)) {
+                        if (isDeletionViewPresent) {
+                            sqlquery.append(" UNION SELECT " + viewColumns + " from TIPQA_WOBOM_DV ");
+                            sqlquery.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
+                            sqlquery = appendLastRun(sqlquery, lastRan);
+                        }
+
+                        if (agentOptions.explodeBOM) {
+                            sqlquery.append(" UNION SELECT " + viewColumns + " from TIPQA_WOBOM_RDES_V ");
+                            sqlquery.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
+                            sqlquery = appendLastRun(sqlquery, lastRan);
+                        }
+                        sqlquery.append(" ) ORDER BY UL_PART_NUMBER, UL_PART_REV, WORK_ORDER, BOM_CONFIG_ID, TYPE_RECORD, TRANS_TYPE ");
+                    }
+                    //Date hostRecordDate = null;
+                    hostRecordDate = null;
+
+                    agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+                    //Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                    orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
+
+                    if(orgIdCodeMap.isEmpty()){
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM filter 'Organization Code' is invalid", logs);
+                        return false;
+                    }
+
+                    SQLQuery querysql = session.createSQLQuery(sqlquery.toString());
+
+                    querysql.setParameter("orgIds", orgIdCodeMap.keySet());
+
+                    if (!isNull(lastRan)) {
+                        querysql.setParameter("lastRan", lastRan);
+                    } else {
+                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                    }
+
+                    currentDate = lastRan;
+
+                    System.out.println("WOBOM query is "+ sqlquery.toString() +
+                            " and the OrgIds is ==> "+orgIdCodeMap.keySet().toString() +
+                            "lastRan " + lastRan.toString());
+
+                    logger.debug("DEBUG WOBOM query is "+ sqlquery.toString() +
+                            " and the OrgIds is ==> "+orgIdCodeMap.keySet().toString() +
+                            "lastRan " + lastRan.toString());
+                    //temp
 
                     //List<Object[]> hostWoBomList = query.list();
                     Object queryList = query.list();
