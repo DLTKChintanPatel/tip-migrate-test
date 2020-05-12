@@ -1,4 +1,4 @@
-// LINT_TAG 56495B38C185F022C014FBD36D90A51BD33A25875861DA649CD94184B2DCDDE1
+// LINT_TAG FFD0B5687EF83D2282F7078845D07473BF4DC9615BDC8376502045D4532D525F
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -827,6 +827,16 @@ class tcDetailService {
                 "caption":      lang.INVENTORY_ITEM_NUMBER
             },
             {
+                "alignment": 'center',
+                "dataField": 'cureStepOrder',
+                "caption":   lang.CURE_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'cureSubStepOrder',
+                "caption":   lang.CURE_SUB_STEP_ORDER
+            },
+            {
                 "type":    'buttons',
                 "buttons": [ 'edit', 'save', 'cancel' ],
                 "name":    'myButtons',
@@ -1614,6 +1624,7 @@ class tcDetailService {
                 "allowEditing": false,
                 "caption":      lang.PART_PLANNER
             }
+
         ];
         return columns;
     }
