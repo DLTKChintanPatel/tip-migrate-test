@@ -1,4 +1,4 @@
-// LINT_TAG C904C7FC4CBF0B704569B8AE00618A1A82DE2A1821778BB1F4CB0433E498A46B
+// LINT_TAG 26F45A91124CADF04AB7FCEC676AC9158C63984CEAA425EF2D9610D5EF8BDB1A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2408,7 +2408,7 @@ public class TraceableConfigurationListService {
                 isSuccessful = false;
             }
         }
-        if("V".equals(snSetup.getWoValidate()) && !isNullorEmpty(req.getUpper().getWorkOrder())) {
+        if("V".equals(snSetup.getWoValidate()) && !isNullorEmpty(req.getUpper().getWorkOrder()) && !"N/A".equals(req.getUpper().getWorkOrder())) {
             GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getUpper().getWorkOrder(), buList);
             if(workOrder == null) {
                 response.setMessage("INVALID_WORK_ORDER");
