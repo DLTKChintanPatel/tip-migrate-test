@@ -1,4 +1,4 @@
-// LINT_TAG C4AED58BE97D8F8ECE9566DA7F8F829EC275039E0B80EBAB1E8C6FEA27CE0886
+// LINT_TAG 6316064CE7A9F4D06A71129A9BA817090DF32E535B4B558332D480CAC928A3AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2620,7 +2620,7 @@ public class ShopFloorService {
     private WoOperationStepCompletionQtyUpdateResponseDTO performCompletionUpdates(WoOperationStepCompletionQtyUpdateRequestDTO request) throws SQLException, Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
         WorkOrderCompleteResponse wocvResponse = checkValidationForLastOperationStep(request.getWorkOrderOperationStep().getWorkOrder(),
-                request.getWorkOrderOperationStep().getRouteRev(),
+                request.getRouteRev(),
                 request.getWorkOrderOperationStep().getOperationStatus(),
                 request.getWorkOrderOperationStep().getBusinessUnit());
         if(wocvResponse.isChangeOperationStatusToS()) {

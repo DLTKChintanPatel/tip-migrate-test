@@ -1,4 +1,4 @@
-// LINT_TAG 14AE4825B677235614CED16882464097F749A2033B4B228E425B17F995DBB26D
+// LINT_TAG 9CB60A5621B5BDD9FCC09B19750A275DC63D7B6A6A7FDD641BA26681EC8CCD7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -161,15 +161,16 @@ public class PurchasingDetailDAO extends BaseDAO {
             if(suppliers.size() > 0){
                 sql.append(") ");
             }
-        } else{
+        } else {
             if (supList != null && supList.size() > 0) {
                 if (supList.size() > 1) {
                     sql.append("and RI.SUPPLIER IN (:supplier) ");
-                } 
-                else if ((!StringHelper.isNullorEmpty(supList.get(0)))
-                    && (supList.get(0).contains("%") || supList.get(0).contains("_"))) {
+                } else if (!StringHelper.isNullorEmpty(supList.get(0))) {
+                    if ((supList.get(0).contains("%") || supList.get(0).contains("_"))) {
                         sql.append("and RI.SUPPLIER like :supplier ");
-                    
+                    } else {
+                        sql.append("and RI.SUPPLIER = :supplier ");
+                    }
                 }
             } 
             if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
@@ -322,13 +323,12 @@ public class PurchasingDetailDAO extends BaseDAO {
         
         if (isNull(supplierSiteCodeMap) || supplierSiteCodeMap.isEmpty()){
             if (supList != null && supList.size() > 0) {
-                if (supList.size() > 1) {
-                    query.setParameterList("supplier", supList);
-                } else if ((!StringHelper.isNullorEmpty(supList.get(0)))
-                    && (supList.get(0).contains("%") || supList.get(0).contains("_"))) {
-                        query.setParameter("supplier", supList.get(0)); 
-                }
-            } 
+                    if (supList.size() > 1) {
+                        query.setParameterList("supplier", supList);
+                    } else if (!StringHelper.isNullorEmpty(supList.get(0))) {
+                        query.setParameter("supplier", supList.get(0));
+                    }
+            }
 
             if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
                 query.setParameter("siteCode", request.getSiteCode());
@@ -461,14 +461,14 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append("GC.CLAUSE_DESC, GC.CLAUSE_MTSN, GC.ATTACHMENT_GRP, RC.RI_PO_LINE_ITEM_CLAUSE_PK, RC.SHIPMENT_NUM, RC.PO_LINE, RC.RELEASE_NUM ");
         sql.append("from RI_PO_LINE_ITEM_CLAUSE RC, G_CLAUSE_CODE GC ");
         sql.append("where RC.CLAUSE_CODE = GC.CLAUSE_CODE and GC.BUSINESS_UNIT IN :businessUnits ");
-        sql.append("and RC.PO_NUMBER = :poNumber and RC.RELEASE_NUM = :releaseNum ");
+        sql.append("and RC.PO_NUMBER = :poNumber and RC.RELEASE_NUM = :releaseNum and RC.PO_LINE = :poLine ");
         sql.append("and RC.BUSINESS_UNIT IN :businessUnits ");
         sql.append("order by RC.CLAUSE_CODE");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("poNumber", poNumber);
-//        query.setParameter("poLine", poLineNumber);
+        query.setParameter("poLine", poLineNumber);
         query.setParameter("releaseNum", releaseNum);
         //query.setParameter("shipmentNum", shipmentNum);
         query.setParameterList("businessUnits", businessUnits);

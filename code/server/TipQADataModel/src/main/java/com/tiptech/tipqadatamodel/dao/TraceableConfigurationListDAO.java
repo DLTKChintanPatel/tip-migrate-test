@@ -1,4 +1,4 @@
-// LINT_TAG 56ACF28EAF122237D710198D81B630A9F43D7977684A1A780514EA548BD806F
+// LINT_TAG AD89A37F5843449AEF9BFEFC951C08BB278DE1A468FDF1B14EBD56C39A3EC38A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
@@ -85,6 +86,9 @@ public class TraceableConfigurationListDAO extends BaseDAO{
     
     @Autowired
     private ReceivingDAO receivingDAO;
+
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
     
     public List<TraceableConfigurationListDTO> getTraceableConfigurationList(String businessUnit, String masterBusinessUnit, String orderNum, String serials, Boolean isSerialized) throws Exception{
         if (businessUnit == null || orderNum == null){
@@ -614,13 +618,29 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                             snLowerLevel.setLlsn(0);
                             snLowerLevel.setLlUlsn(snUpperLevel.getUlsn());
                             snLowerLevel.setUlRev(snUpperLevel.getUlRev());
-                            snLowerLevel.setLlPartRevision(bomLower.getLlPnRev());
+                            if ("R".equals(snSetup.getLowerRevFromBomRecv())) {
+                                GWorkOrders wo = workOrderDAO.getGWorkOrder(workOrder, buList);
+                                if (wo != null) {
+                                    snLowerLevel.setLlPartRevision(wo.getPartRevision());
+                                } else {
+                                    snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
+                                }
+                            } else if ("T".equals(snSetup.getLowerRevFromBomRecv())) {
+                                if (bomLower.getLlPnRev() != null) {
+                                    snLowerLevel.setLlPartRevision(bomLower.getLlPnRev());
+                                } else {
+                                    snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
+                                }
+                            } else {
+                                snLowerLevel.setLlPartRevision(snSetup.getSubstPartRev());
+                            }
                             snLowerLevel.setUidConfirmed("F");
                             snLowerLevel.setAllowRevDifference("F");
                             snLowerLevel.setWhoModified(requestDTO.getLoginId());
                             snLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
                             snLowerLevel.setQaConfirmed("F");
                             snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));
+                            snLowerLevel.setWorkOrder(null);
                             SnLowerLevelExt snLowerLevelExt = new SnLowerLevelExt();
                             snBomLowerExt = bomLower.getSnBomLowerExt();
                             if(snBomLowerExt != null) {

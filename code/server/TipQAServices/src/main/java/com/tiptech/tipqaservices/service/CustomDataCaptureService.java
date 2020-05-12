@@ -1,4 +1,4 @@
-// LINT_TAG 5D92DAC0D8C560819630E420596976301BD66A9AEEA99E08B5BA4601CD492276
+// LINT_TAG 3415BF93006BDF12626390EB407D1FEC9DB60023104E0D5A3E34FD105ACFCFB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -489,34 +489,41 @@ public class CustomDataCaptureService {
         }
         
         String qType;
-        if("T".equals(elem.getAppliesToOperation())) {
+        if("T".equals(elem.getAppliesToOperation()) && "SN".equals(module)) {
             qType = "SFE_WO";
             getTypeField(session, qType, field, opGroup);
             qType = "SFE_TI";
             getTypeField(session, qType, field, opGroup);
         }
         
-        if("T".equals(elem.getAppliesToNC())) {
+        if("T".equals(elem.getAppliesToNC()) && "NC".equals(module)) {
             qType = "NC";
             getTypeField(session, qType, field, opGroup);
         }
         
-         if("T".equals(elem.getAppliesToCA())) {
+         if("T".equals(elem.getAppliesToCA()) && "CA".equals(module)) {
             qType = "CA";
             getTypeField(session, qType, field, opGroup);
         }
          
-        if("T".equals(elem.getAppliesToCH())) {
+        if("T".equals(elem.getAppliesToCH()) && "CH".equals(module)) {
             qType = "CH";
             getTypeField(session, qType, field, opGroup);
         }
-        
-        if("T".equals(elem.getAppliesToIP())) {
-            //TODO IP not implemented yet
+
+        if("T".equals(elem.getAppliesToAM()) && "AM".equals(module)) {
+            qType = "AM";
+            getTypeField(session, qType, field, opGroup);
         }
-        
-        if("T".equals(elem.getAppliesToRI())) {
-            //TODO RI not implemented yet
+
+        if("T".equals(elem.getAppliesToIP()) && "IP".equals(module)) {
+            qType = "IP";
+            getTypeField(session, qType, field, opGroup);
+        }
+
+        if("T".equals(elem.getAppliesToRI()) && "RI".equals(module)) {
+            qType = "RI";
+            getTypeField(session, qType, field, opGroup);
         }
     }
     
@@ -824,7 +831,8 @@ public class CustomDataCaptureService {
                     null,
                     null, 
                     null,
-                    false);
+                    false,
+                    null);
             
             if(!customElements.isEmpty()) {
                 response.setMessage("DUPLICATE_DATA_SEGMENT_ALREADY_EXIST");
@@ -878,7 +886,7 @@ public class CustomDataCaptureService {
                     customElementCreateReq.getBusinessUnit(), customElementCreateReq.getAppliesToOperation(), 
                     customElementCreateReq.getAppliesToNC(), customElementCreateReq.getAppliesToRI(), 
                     customElementCreateReq.getAppliesToIP(), customElementCreateReq.getAppliesToCH(),
-                     customElementCreateReq.getAppliesToCA(), customElementCreateReq.getAppliesToAM(), customElementCreateReq.getAppliesToDM(), customElementCreateReq.getAppliesToGT(), customElementCreateReq.getDataCaptureLevel(), false);
+                     customElementCreateReq.getAppliesToCA(), customElementCreateReq.getAppliesToAM(), customElementCreateReq.getAppliesToDM(), customElementCreateReq.getAppliesToGT(), customElementCreateReq.getDataCaptureLevel(), false, null);
             if(customElements.size() > 0) {
                 customElementCreateReq.setGUiElementsPk(customElements.get(0).getGUiElementsPk());
                 customElementCreateReq.setRevision(customElements.get(0).getRevision());
@@ -2043,7 +2051,7 @@ public class CustomDataCaptureService {
                 request.getLabel(), request.getElementType(), request.getBusinessUnit(), 
                 request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(), 
                 request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(),
-                request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery());
+                request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery(), request.getMachineCapable());
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
         for(GUiElements element : customElements){
             CustomElementDTO customElement = new CustomElementDTO();

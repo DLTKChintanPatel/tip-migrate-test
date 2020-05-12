@@ -461,7 +461,6 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("WHERE CORRECT.BUSINESS_UNIT = :businessUnit ");
             sql.append("AND CORRECT.CA_STATUS <> 'VD' ");
             sql.append("AND CORRECT.CANUMBER = :caNumber ");
-                
             sql.append("ORDER BY CORRECT.CASN \n");
 
             Session session = sessionFactory.getCurrentSession();

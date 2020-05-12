@@ -114,6 +114,8 @@ import com.tiptech.tipqaservices.dto.SiStdLinesResponseDTO;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Iterator;
 import java.util.Objects;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -376,6 +378,9 @@ public class SourceInspectionService {
             siRecord.setDateCreated(now);
             siRecord.setQtyDestroyed(BigDecimal.ZERO);
             siRecord.setOrigLotQty(BigDecimal.ZERO);
+            if("F".equals(siConfig.getSkipCoOfMelt()) && !isNullorEmpty(siConfig.getCountryOfMelt())){
+                siRecord.setCountryOfMelt(siConfig.getCountryOfMelt());
+            }
             if ( siRecord.getIsSerialized() == null ) {
                 siRecord.setIsSerialized("F");
             }

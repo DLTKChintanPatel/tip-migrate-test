@@ -1,4 +1,4 @@
-// LINT_TAG 5787BAAC1C2683DA263CDAEA5FDEB3124CBB2C4F8E7044C61914CF34C2D82AF8
+// LINT_TAG 93ED53AE4E4CE02EB2D37E19AEC3C4C7ADE81DF18F998A3F49E59A6F515A00AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ public class RecordLockStatusDTO extends BaseDTO {
     private Date dateLocked;
     private String lockedByName;
     private boolean isLocked;
+    private String lockValue;
 
     public RecordLockStatusDTO() {
         
@@ -37,6 +38,16 @@ public class RecordLockStatusDTO extends BaseDTO {
         this.dateLocked = dateLocked;
         this.lockedByName = lockedByName;
         this.isLocked = isLocked;
+    }
+
+    public RecordLockStatusDTO(long lockSn, String moduleCode, String lockedBy, Date dateLocked, String lockedByName, boolean isLocked, String lockValue) {
+        this.lockSn = lockSn;
+        this.moduleCode = moduleCode;
+        this.lockedBy = lockedBy;
+        this.dateLocked = dateLocked;
+        this.lockedByName = lockedByName;
+        this.isLocked = isLocked;
+        this.lockValue = lockValue;
     }
 
     public String getLockedBy() {
@@ -86,5 +97,12 @@ public class RecordLockStatusDTO extends BaseDTO {
     public void setIsLocked(boolean isLocked) {
         this.isLocked = isLocked;
     }
-    
+
+    public String getLockValue() {
+        return lockValue;
+    }
+
+    public void setLockValue(String lockValue) {
+        this.lockValue = lockValue;
+    }
 }

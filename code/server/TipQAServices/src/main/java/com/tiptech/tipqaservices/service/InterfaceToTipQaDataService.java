@@ -1,4 +1,4 @@
-// LINT_TAG 86B2F3D0A4D2B54EAF116AB61D6EA62BE362BBE1E8CF3030886D00D492DEDE73
+// LINT_TAG D3C383CF07B98A3184948F4B572FC7D152D0EFE27F69C154A95D2F1E31D87484
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1160,7 +1160,7 @@ public class InterfaceToTipQaDataService {
                     snBomLower.setLlsn(zNextIdSnLowerLevel.getNextId());
                 } else {
                     String[] lowerNullPropertyNames = getNullPropertyNames(stgBomlower);
-                    String[] defaultLowerProperties = {"itemType", "llComponentRelease", "softwareRequired", "softwareType", "timeControlledItem", "attachmentGrp"};
+                    String[] defaultLowerProperties = {"itemType", "llComponentRelease", "softwareRequired", "softwareType", "timeControlledItem", "attachmentGrp", "traceByShelfLife"};
                     String[] propertiesToSkip = Stream.concat(Arrays.stream(lowerNullPropertyNames),
                             Arrays.stream(defaultLowerProperties)).toArray(String[]::new);
                     lowerPropertiesToSkip = Stream.concat(Arrays.stream(lowerPropertiesToSkip),
@@ -2395,7 +2395,7 @@ public class InterfaceToTipQaDataService {
                              "prvntWoCloseIncompConfig", "prvntWoCloseDeviceConfig", "prvntWoCloseRoutedQty",
                              "traceByShelfLife", "timeControlledItem", "softwareRequired", "hazmatControlled",
                              "itemType", "softwareType", "setLineReplaceableUnit", "mslLevel", "cotsItem",
-                             "externallyManaged"};
+                             "externallyManaged", "startingSerialNumber", "patternNumber"};
 
                             propertiesToSkip = defaultProperties;
                         }
@@ -2724,7 +2724,8 @@ public class InterfaceToTipQaDataService {
                         "Work Order Routing gWorkOrder record(2071): " + gWorkOrder.toString(), logs);
                 Boolean workOrderExists = (gWorkOrder.getGWorkOrdersPk() > 0L);
                 if(!workOrderExists){
-                    errorMessage = "Work Order : " + stgWorkOrderRouteHeader.getWorkOrder() + " Not found in TIPQA system";
+                    errorMessage = String.format("Skipping %s because related work order %s is missing in system",
+                            "Route " + stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), stgWorkOrderRouteHeader.getWorkOrder());
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             errorMessage, logs);
                     saveSetAgentProcessedRecordStatus(stgWorkOrderRouteHeader, false, errorMessage);
@@ -2742,17 +2743,17 @@ public class InterfaceToTipQaDataService {
                         "Work Order Routing gItemMaster record(2074): " + gItemMaster.toString(), logs);
                 boolean shouldAssociateERPRoutingAndSteps = shouldRunWoRoutingForMfg(gWorkOrder, gItemMaster, true,
                         agentInfo, logId);
-                if (!shouldAssociateERPRoutingAndSteps) {
-                    stgWorkOrderRouteHeader.setrStatus("C");
-                    stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, false, logId,
-                            agentInfo, logs);
-                    stgWorkOrderOperationStepsDAO.updateRStatusForRouteHeader(
-                            stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(),
-                            stgWorkOrderRouteHeader.getBusinessUnit());
+                if (!shouldAssociateERPRoutingAndSteps || gWorkOrder.getPlanNumber() != 0) {
+                    statusUpdateForRouteHeader(stgWorkOrderRouteHeader, logId, agentInfo, logs);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                             "Work Order Routing record: " + stgWorkOrderRouteHeader.getWorkOrder() + "SUPPRESSING " +
                              "ROUTING",
                             logs);
+                    continue;
+                }
+
+                if(!("REL".equals(gWorkOrder.getWorkOrderStatus()))) {
+                    statusUpdateForRouteHeader(stgWorkOrderRouteHeader, logId, agentInfo, logs);
                     continue;
                 }
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
@@ -2795,6 +2796,15 @@ public class InterfaceToTipQaDataService {
         }
 
         return response;
+    }
+
+    private void statusUpdateForRouteHeader(StgWorkOrderRouteHeader stgWorkOrderRouteHeader, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
+        stgWorkOrderRouteHeader.setrStatus("C");
+        stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, false, logId,
+                agentInfo, logs);
+        stgWorkOrderOperationStepsDAO.updateRStatusForRouteHeader(
+                stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(),
+                stgWorkOrderRouteHeader.getBusinessUnit());
     }
 
     private void makeLogForWoRoutingRelation(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String msg) {
@@ -2909,7 +2919,11 @@ public class InterfaceToTipQaDataService {
                     stgWorkOrderRouteHeader.getWorkOrder(), stgWoOpStep.getStepOrder(),
                     stgWorkOrderRouteHeader.getHostOrganization(), 1L, 0L, businessUnit);
             boolean newOpStepsRecord = !(gWoOpSteps.getGWorkOrderOperStepsPk() > 0L);
-
+            if(!newOpStepsRecord && !"W".equals(gWoOpSteps.getOperationStatus()) && !"A".equals(gWoOpSteps.getOperationStatus())) {
+                stgWoOpStep.setrStatus("C");
+                stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWoOpStep, false, logId, agentInfo, logs);
+                continue;
+            }
             if ("D".equals(stgWoOpStep.getTransType())) {
                 gWoOpSteps.setRStatus("I");
             }
@@ -3099,6 +3113,9 @@ public class InterfaceToTipQaDataService {
         businessUnitList.add(gWorkOrders.getBusinessUnit());
         businessUnitList.add(businessUnitDAO.getGBusinessUnit(gWorkOrders.getBusinessUnit()).getParentBu());
 
+        if(gWorkOrders.getPlanNumber() != 0 || !"REL".equals(gWorkOrders.getWorkOrderStatus())) {
+           return;
+        }
         logger.debug("MFGDEBUG =>gItemMasterExt record is " + gItemMasterExt);
         if (itemMaster != null && gItemMasterExt != null && !isNullorEmpty(
                 gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals(
@@ -5595,7 +5612,8 @@ public class InterfaceToTipQaDataService {
                     ErrorHandler.handleError(ErrorHandler.getStat(isSuccess), errorMessage, stgWoCustomer);
                     stgWoCustomerDAO.saveWoCustomer(stgWoCustomer, false, logId, agentInfo, logs);
                 } else {
-                    errorMessage = "Work Order " + stgWoCustomer.getWorkOrder() + " not in TIPQA system";
+                    errorMessage = String.format("Skipping %s because related work order %s is missing in system",
+                            "Customer " + stgWoCustomer.getCustomerId(),stgWoCustomer.getWorkOrder());
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             errorMessage, logs);
                     saveSetAgentProcessedRecordStatus(stgWoCustomer, false, errorMessage);

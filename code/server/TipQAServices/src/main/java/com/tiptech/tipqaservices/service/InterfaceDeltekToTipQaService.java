@@ -1,4 +1,4 @@
-// LINT_TAG 4C3B4B8643FE1EB7703B5867FA90A3C25CD5055246802A1781F43BD4C5C81320
+// LINT_TAG ECBBCC2D944ADA97970CD87BCEC53AF3C228DA187FC23664044424E955168F38
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1136,7 +1136,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             newSn.setHostOrganization(workOrder.getHostOrganization());
             newSn.setComponent(itemFamily.getPartNumber());
             newSn.setPartRev(workOrder.getPartRevision());
-            newSn.setLotCode(workOrder.getWorkOrder());
+            newSn.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
             newSn.setRStatus("A");
             newSn.setOperation(snSetup.getDefaultOpcodeConfig());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
@@ -1410,13 +1410,14 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return response;
     }
 
-    private void populateIntSnTransTmpFieldsFromWorkOrder (IntSnTransTmp intSnTransTmp, StgWorkOrder workOrder) throws SQLException {
+    private void populateIntSnTransTmpFieldsFromWorkOrder (IntSnTransTmp intSnTransTmp, StgWorkOrder workOrder, GBusinessUnit buObject) throws SQLException {
         intSnTransTmp.setPartNumber(workOrder.getPartNumber());
         intSnTransTmp.setWorkOrder(workOrder.getWorkOrder());
         intSnTransTmp.setHostOrganization(workOrder.getHostOrganization());
         intSnTransTmp.setComponent(workOrder.getPartNumber());
         intSnTransTmp.setPartRev(workOrder.getPartRevision());
         intSnTransTmp.setLotCode(workOrder.getWorkOrder());
+        intSnTransTmp.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
         intSnTransTmp.setRStatus("P");
         intSnTransTmp.setSerialnum(null);
         intSnTransTmp.setOpdatetime(dateUtils.getDateTime());
@@ -1442,7 +1443,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
             if (shouldRunLotCodeAgent) {
                 IntSnTransTmp intSnTransTmp = new IntSnTransTmp();
-                populateIntSnTransTmpFieldsFromWorkOrder(intSnTransTmp, workOrder);
+                populateIntSnTransTmpFieldsFromWorkOrder(intSnTransTmp, workOrder, buObject);
                 intSnTransTmp.setBusinessUnit(agentInfo.getBusinessUnit());
                 if (snSetup.getDefaultOpcodeConfig() != null) {
                     intSnTransTmp.setOperation(snSetup.getDefaultOpcodeConfig());

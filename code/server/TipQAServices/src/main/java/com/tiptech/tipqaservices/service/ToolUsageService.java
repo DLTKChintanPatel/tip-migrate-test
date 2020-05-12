@@ -1,4 +1,4 @@
-// LINT_TAG 6218C4C15BCE83E42A38A8B935B597C9198DF6CAD0BAF8CB0BE8DC016CE04922
+// LINT_TAG 9B630E090BCAC8614E0D4E0E5F9D75139F26240C47825B64936B395FBBE68012
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
@@ -122,7 +122,7 @@ public class ToolUsageService {
         GtPreventMaintenance gtPM = toolDAO.getGtPM(req.getToolNum(), req.getBusinessUnit());
         GtType gtType = null;
         if(!isNull(gtMaster)){           
-            gtType = toolDAO.getGtType(gtMaster.getGtype(), gtMaster.getStockRoom(), businessUnits);
+            gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
         }
         String calculateToolUsage = "";
         if(!isNull(gtType)){

@@ -1,4 +1,4 @@
-// LINT_TAG 8868B7CEAEA1EC83CFA88FE69CA8826051D274A5758F81B43DFA00E98BB437E
+// LINT_TAG BB2336EA6C7391C9FFD44322A6AE52C0CDC89DA7758B60AEA95BAB4059F4E5DD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -224,9 +224,13 @@ public class InspectionDAO extends BaseDAO {
         IpFirstReceipt ipFirstReceipt = (IpFirstReceipt) cr.uniqueResult();
         return ipFirstReceipt;
     }
-    
+
     public IpFirstReceipt getIpFirstReceipt( long ipFirstRecptId, Long revision, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
+        return getIpFirstReceipt(session, ipFirstRecptId, revision, businessUnit);
+    }
+
+    public IpFirstReceipt getIpFirstReceipt( Session session, long ipFirstRecptId, Long revision, String businessUnit ) {
         Criteria cr = session.createCriteria( IpFirstReceipt.class );
         cr.add( Restrictions.eq( "ipFirstRecptId", ipFirstRecptId ) );
         if ( revision != null ) {
@@ -237,7 +241,7 @@ public class InspectionDAO extends BaseDAO {
         IpFirstReceipt ipFirstReceipt = (IpFirstReceipt) cr.uniqueResult();
         return ipFirstReceipt;
     }
-    
+
     public void saveIpFirstReceipt ( IpFirstReceipt ipFirstReceipt ) throws Exception {
         Transaction tx = null;
 
@@ -265,7 +269,19 @@ public class InspectionDAO extends BaseDAO {
             session.close();
         }
     }
-    
+
+    public void saveIpFirstReceipt ( Session session, IpFirstReceipt ipFirstReceipt ) throws Exception {
+        if ( ipFirstReceipt.getIpFirstRecptId() == 0 ) {
+            ZNextId zNextIdIpRecord = getNext( "IP_FIRST_RECEIPT", ipFirstReceipt.getBusinessUnit(), "IP_FIRST_RECPT_ID" );
+            ipFirstReceipt.setIpFirstRecptId( zNextIdIpRecord.getNextId() );
+        }
+
+        IpFirstReceiptAudit ipFirstReceiptAudit = new IpFirstReceiptAudit();
+        PropertyHelper.copyProperties( ipFirstReceipt, ipFirstReceiptAudit, PropertyHelper.getNullPropertyNames( ipFirstReceipt ) );
+        session.saveOrUpdate( ipFirstReceipt );
+        session.save( ipFirstReceiptAudit );
+    }
+
     public boolean deleteIpFirstReceipt( long pk ) {
         StringBuilder sql = new StringBuilder(256);
         sql.append("DELETE FROM IP_FIRST_RECEIPT \n");

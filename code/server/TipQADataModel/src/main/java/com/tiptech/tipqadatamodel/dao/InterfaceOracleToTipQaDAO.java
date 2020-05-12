@@ -1,4 +1,4 @@
-// LINT_TAG 5A64D991959DABFC651F3F8299154E9E99C57202C7D13E776341A88E8E9E503F
+// LINT_TAG 5EFB45D989FB7B2132140D1BF9216A13C8F05BAACA2467171C08AB1FCD0437B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1230,7 +1230,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     currentDate = lastRan;
 
-                    List<Object[]> hostWoBomList = query.list();
+                    //List<Object[]> hostWoBomList = query.list();
+                    Object queryList = query.list();
+                    System.out.println("QueryList is "+ queryList);
+                    logger.debug("DEBUG QueryList is "+ queryList);
+                    List<Object[]> hostWoBomList = (List<Object[]>) queryList;
                     for (Object[] queryResult: hostWoBomList) {
                         String workOrder = (String) queryResult[5];
                         String businessUnit = agentInfo.getBusinessUnit();
@@ -1437,7 +1441,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
                 sql.append(" ( ")
                         .append(" WIP_OPERATION = :wipOperation" + i)
-                        .append(" AND UPPER(WIP_TRANS_TYPE) = :wipreprocessForAutomationTransType" + i)
+                        .append(" AND UPPER(WIP_TRANS_TYPE) = :wipTransType" + i)
                         .append(" AND ORGANIZATION_ID IN :orgFilter" + i)
                         .append(" ) ");
             }
@@ -1701,7 +1705,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setHostOrganization(workOrder.getHostOrganization());
             newSn.setComponent(itemFamily.getPartNumber());
             newSn.setPartRev(workOrder.getPartRevision());
-            newSn.setLotCode(workOrder.getWorkOrder());
+            newSn.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
             newSn.setRStatus("A");
             newSn.setOperation(snSetup.getDefaultOpcodeConfig());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
@@ -1783,7 +1787,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setHostOrganization(workOrder.getHostOrganization());
             newSn.setComponent(itemFamily.getPartNumber());
             newSn.setPartRev(workOrder.getPartRevision());
-            newSn.setLotCode(workOrder.getWorkOrder());
+            newSn.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
             newSn.setRStatus("A");
             newSn.setOperation(snSetup.getDefaultOpcodeConfig());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
@@ -2127,10 +2131,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                 }
             } finally {
-                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                 if (session != null) {
                     session.close();
                 }
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order PickList", logs);
             }
         }
@@ -2800,6 +2804,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PROJECT");
             lastRan = hostDateObj.getDateModified();
 
+            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+
             StringBuilder sql = new StringBuilder(1024);
             String mainViewName = "TIPQA_PROJECT_V";
             sql.append("select * from ").append(mainViewName).append(" ");
@@ -2817,6 +2823,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 Session session = null;
                 try {
                     session = sessionFactoryORA.openSession();
+                    Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
@@ -2843,7 +2850,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgProject.setTransType("A");
                         stgProject.setrStatus("A");
                         stgProject.setBusinessUnit(agentInfo.getBusinessUnit());
-                        stgProject.setHostOrganization(queryResult[1].toString());
+                        stgProject.setHostOrganization(orgIdCodeMap.get(queryResult[1].toString()));
                         stgProject.setHostProjectId(((BigDecimal)queryResult[2]).longValue());
                         stgProject.setProject((String)queryResult[3]);
                         stgProject.setProjectDesc((String)queryResult[4]);
@@ -3466,21 +3473,21 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 if ("PO_HEAD".equals(poLevel) || "PO_HEADERS".equals(poLevel) || "PO_VENDORS".equals(poLevel)) {
                                     if (!isNull(QR[23])) {
                                         headerText.append(QR[23].toString());
-                                        headerText.append("br br");
+                                        headerText.append("<br/><br/>");
                                     }
                                     if (!isNull(QR[22])) {
                                         headerText.append(QR[22].toString());
-                                        headerText.append("br br");
+                                        headerText.append("<br/><br/>");
                                     }
 
                                 } else if ("PO_LINES".equals(poLevel) || "MTL_SYSTEM_ITEMS".equals(poLevel)) {
                                     if (!isNull(QR[23])) {
                                         purchaseText.append(QR[23].toString());
-                                        purchaseText.append("br br");
+                                        purchaseText.append("<br/><br/>");
                                     }
                                     if (!isNull(QR[22])) {
                                         purchaseText.append(QR[22].toString());
-                                        purchaseText.append("br br");
+                                        purchaseText.append("<br/><br/>");
                                     }
                                 }
                             }

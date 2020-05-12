@@ -1,4 +1,4 @@
-// LINT_TAG 55C1484964E671DD75EA5FDF4D3996095FE9DCD92AB2D939FD7772660B5015BF
+// LINT_TAG 4F5C5849B054A9F3778A33F53EBBCF701B2802B68E891ABBB4BE0C2C317D4B3D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1467,7 +1467,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDERS.CHANGE_EVENT_NUM, \n ");
         sb.append("G_WORK_ORDERS.LOT_CODE, \n ");
         sb.append("G_PROJECT.PRIORITY_RATING, \n ");
-        sb.append("SFE_PRIORITY.PRIORITY_SN ,\n ");
+        sb.append("SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE ,\n ");
         sb.append("G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY \n ");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
@@ -1484,6 +1484,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(" 	 AND G_PROJECT_TASK.BUSINESS_UNIT IN ( :businessUnitList )  \n");
         sb.append("LEFT JOIN G_PROJECT ON  G_WORK_ORDERS.PROJECT = G_PROJECT.PROJECT \n");
         sb.append("      AND G_PROJECT.BUSINESS_UNIT IN ( :businessUnitList )  \n");
+        sb.append("LEFT JOIN SFE_WORK_ORDER_PRIORITY ON ( SFE_PRIORITY.PRIORITY =  SFE_WORK_ORDER_PRIORITY.PRIORITY )  \n");
+        sb.append("      AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT IN ( :businessUnitList )  \n");
         if(!isNullorEmpty(req.getSerialNmber())) {
             sb.append("INNER JOIN G_SERIAL_ASSIGN GSN ON (G_WORK_ORDERS.WORK_ORDER = GSN.WORK_ORDER) \n ");
             sb.append("      AND GSN.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -1705,8 +1707,8 @@ public class WorkOrderDAO extends BaseDAO {
             }
         }
 
-        if(req.getPrioritySn() != null) {
-            sb.append(" AND SFE_PRIORITY.PRIORITY_SN = :prioritySn ");
+        if(req.getPrioritySequence() != null) {
+            sb.append(" AND SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE = :prioritySequence ");
         }
 
         if(req.getHostWorkOrderPriority() != null) {
@@ -1873,8 +1875,8 @@ public class WorkOrderDAO extends BaseDAO {
             query.setParameter("projectPriorityRating", req.getProjectPriorityRating());
         }
 
-        if(req.getPrioritySn() != null) {
-            query.setParameter("prioritySn", req.getPrioritySn());
+        if(req.getPrioritySequence() != null) {
+            query.setParameter("prioritySequence", req.getPrioritySequence());
         }
 
         if(req.getHostWorkOrderPriority() != null) {
@@ -1960,7 +1962,7 @@ public class WorkOrderDAO extends BaseDAO {
 			record.setChangeEventNum((element[66] != null) ? ((BigDecimal) element[66]).longValue() : 0L);
 			record.setLotCode((String) element[67]);
 			record.setProjectPriorityRating((String) element[68]);
-			record.setPrioritySn((element[69] != null) ? ((BigDecimal) element[69]).longValue() : null);
+			record.setPrioritySequence((element[69] != null) ? ((BigDecimal) element[69]).longValue() : null);
 			record.setHostWorkOrderPriority((element[70] != null) ? ((BigDecimal) element[70]).longValue() : null);
 			response.add(record);
         }

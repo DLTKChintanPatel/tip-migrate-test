@@ -1,4 +1,4 @@
-// LINT_TAG 6AD69D59F0CDA1CB8DCA36D78B4140C71FECAEFD0E75A1566806C410369DE235
+// LINT_TAG FAE347B7FB38443582EB409FD485AD2AC753AF6F026E78D6C7DD9AC163AB4FDC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -108,7 +108,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private Long changeEventNum;
     private String lotCode;
     private String projectPriorityRating;
-    private Long prioritySn;
+    private Long prioritySequence;
     private Long hostWorkOrderPriority;
     private int allStepCount;
 
@@ -586,12 +586,20 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
         this.projectPriorityRating = projectPriorityRating;
     }
 
-    public Long getPrioritySn() {
-        return prioritySn;
+    public boolean isFromDashboard() {
+        return isFromDashboard;
     }
 
-    public void setPrioritySn(Long prioritySn) {
-        this.prioritySn = prioritySn;
+    public void setFromDashboard(boolean fromDashboard) {
+        isFromDashboard = fromDashboard;
+    }
+
+    public Long getPrioritySequence() {
+        return prioritySequence;
+    }
+
+    public void setPrioritySequence(Long prioritySequence) {
+        this.prioritySequence = prioritySequence;
     }
 
     public Long getHostWorkOrderPriority() {

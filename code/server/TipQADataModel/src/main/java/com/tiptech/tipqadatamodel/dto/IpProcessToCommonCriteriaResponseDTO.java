@@ -1,3 +1,4 @@
+// LINT_TAG A660AD93B2915F827D2ABF995B20BFD43F6A0567A1DFEAE12C68D7C236EDE82E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +27,7 @@ public class IpProcessToCommonCriteriaResponseDTO extends BaseDTO{
     private Date dateRevised;
     private String originatingBusinessUnit;
     private String businessUnit;
+    private Long ipProcessToCritPk;
 
     public String getCriteriaCode() {
         return criteriaCode;
@@ -90,6 +92,12 @@ public class IpProcessToCommonCriteriaResponseDTO extends BaseDTO{
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
-    
+
+    public Long getIpProcessToCritPk() {
+        return ipProcessToCritPk;
+    }
+
+    public void setIpProcessToCritPk(Long ipProcessToCritPk) {
+        this.ipProcessToCritPk = ipProcessToCritPk;
+    }
 }
