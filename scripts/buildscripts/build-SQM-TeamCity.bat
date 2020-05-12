@@ -41,6 +41,13 @@ cd ..
 copy /B CleanDBToolApplication\target\CleanDB-Tool.jar ..\product\CleanDB-Tool.jar
 copy /B CleanDBToolApplication\target\CleanDB-Tool.jar ..\sqm_installer\sm_installation_root\CleanDB-Tool.jar
 
+cd ..
+cd SQLViewUtilty\SQLViewUtiltyApplication
+call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash%
+cd ..
+copy /B SQLViewUtiltyApplication\target\SQLViewUtilty.jar ..\product\SQLViewUtilty.jar
+copy /B SQLViewUtiltyApplication\target\SQLViewUtilty.jar ..\sqm_installer\sm_installation_root\SQLViewUtilty.jar
+
 
 
 cd ..
