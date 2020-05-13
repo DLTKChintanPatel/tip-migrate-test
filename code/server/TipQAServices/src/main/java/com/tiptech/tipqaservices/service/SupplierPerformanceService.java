@@ -1,4 +1,4 @@
-// LINT_TAG 66FBCDE68B583E774A1B041BAB7EB8A1689249CD1F8F131A38917DF106447DE3
+// LINT_TAG 6BFFAF3EB43E328ED892C9E667506F7CBFDA24303561C49C09671A651B0E04ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -172,48 +172,50 @@ public class SupplierPerformanceService {
             
     private List<SpSupplierSearch> getSupplierCollection(SupplierPerformanceRequestDTO request,
             List<String> businessUnitMBUList, Date startDateOfMonth, Date endDateOfMonth) {
-        
-        SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType;
+
+        List<SUPPLIER_PERFORMANCE_BY_CALC_TYPE> requestedCalcTypes = new ArrayList();
         if (request.getRatingByPartNumber()) {
-            calcType = SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER;
+            requestedCalcTypes.add(SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER);
         }
-        else if (request.getRatingByCommodityCode()) {
-            calcType = SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY;
+        if (request.getRatingByCommodityCode()) {
+            requestedCalcTypes.add(SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY);
         }
-        else {  /* default */
-            calcType = SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER;
-        }
-                
-        List<SpSupplierSearch> suppliers = new ArrayList();
-        
-        if (SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER.equals(calcType)) {
-            suppliers.addAll(supplierPerformanceDAO.getSuppliersForRating(request));
+        if (request.getRatingBySupplier()) {
+            requestedCalcTypes.add(SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER);
         }
 
-        suppliers.addAll(supplierPerformanceReceivingDAO.getReceivingSuppliersForRating(
-                request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList));
-        
-        suppliers.addAll(supplierPerformancePoDAO.getPoSuppliersForRating(
-                request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList));
-        
-        suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
-                request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.CA_CREATED));
-        
-        suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
-                request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_RESPONSE));
-        
-        suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
-                request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_ACTION));
-        
-        suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
-                request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_ACTION_IN_TASK));
-        
-        suppliers.addAll(nonconformanceRatingDAO.getSuppliersForNcRating(
-                request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList));
-        
-        suppliers.addAll(supplierPerformanceQualitativeDAO.getSuppliersForQualitativeRating(
-                request, calcType, businessUnitMBUList));
-        
+        List<SpSupplierSearch> suppliers = new ArrayList();
+
+        for(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType : requestedCalcTypes) {
+            if (SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER.equals(calcType)) {
+                suppliers.addAll(supplierPerformanceDAO.getSuppliersForRating(request));
+            }
+
+            suppliers.addAll(supplierPerformanceReceivingDAO.getReceivingSuppliersForRating(
+                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList));
+
+            suppliers.addAll(supplierPerformancePoDAO.getPoSuppliersForRating(
+                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList));
+
+            suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
+                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.CA_CREATED));
+
+            suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
+                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_RESPONSE));
+
+            suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
+                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_ACTION));
+
+            suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
+                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_ACTION_IN_TASK));
+
+            suppliers.addAll(nonconformanceRatingDAO.getSuppliersForNcRating(
+                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList));
+
+            suppliers.addAll(supplierPerformanceQualitativeDAO.getSuppliersForQualitativeRating(
+                    request, calcType, businessUnitMBUList));
+        }
+
         List<SpSupplierSearch> nonNullSuppliers = new ArrayList<>();
         for(SpSupplierSearch distinctSupplier : suppliers){
             if(!StringHelper.isNullorEmpty(distinctSupplier.getSupplier())){
