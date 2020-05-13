@@ -1,4 +1,4 @@
-// LINT_TAG CC3ED20F34508377E126E5465E819D6C157F097E1504AC2C7FDD3BD65734EB36
+// LINT_TAG 759E429CC10F5FF9B2990AC1266C0D1CD456C7652BB34A4AD6A5B2CC7F82FC0B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8459,7 +8459,9 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
         params.orderNumber = this.domain.selectedWorkOrderData.workOrder;
-        params.operationCode = element.label;
+        params.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+        params.stepOrder = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
+        params.stepOrderSub = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
         return params;
     }
 
