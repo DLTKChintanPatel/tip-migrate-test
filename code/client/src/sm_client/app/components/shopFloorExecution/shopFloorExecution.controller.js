@@ -1,4 +1,4 @@
-// LINT_TAG 22CC9B0100BECF836DB49D81F7046415A28391AE575AF437EE62DC5C2ECABD6F
+// LINT_TAG CC3ED20F34508377E126E5465E819D6C157F097E1504AC2C7FDD3BD65734EB36
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9141,7 +9141,9 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element("#sfeMachineModal").modal('show');
         this.focusId = 'deviceId';
         this.doFocus();
-        $("#deviceId").select();
+        setTimeout(function() {
+            $("#deviceId").select();
+        }, 0);
     }
 
     hideMachineModal() {
