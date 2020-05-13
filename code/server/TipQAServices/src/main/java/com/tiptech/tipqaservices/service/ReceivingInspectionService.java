@@ -1,4 +1,4 @@
-// LINT_TAG FF71B2C996E7499B82BAD95B8C38342BD9E7CDED136409B697961B6B017D8FE8
+// LINT_TAG 4A10CEA3B46D69F7A376DB8C27C88296237EC1A87E9BF616BCD7D42D5D66DF2B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3347,10 +3347,6 @@ public class ReceivingInspectionService {
                 response.setMessage("PLEASE_ENTER_A_DATE_MRP_NEEDED_BEFORE_CONTINUING");
                 return response;
             }
-        }
-
-        if("F".equals(riSetup.getSkipCoOfMelt()) && !isNullorEmpty(riSetup.getCountryOfMelt()) && isNullorEmpty(riRecord.getCountryOfMelt())){
-            riRecord.setCountryOfMelt(riSetup.getCountryOfMelt());
         }
 
         String message = "";
