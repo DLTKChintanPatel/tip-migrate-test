@@ -1,4 +1,4 @@
-// LINT_TAG 1E88200ACEA4524494147C981997B19ABED7A431E73D8ADFE2577E4F7E8E6EEF
+// LINT_TAG 57DAA0D8CB5D03AFD115E99E289E1D0C86EA5FBDB69D7990EDE47D75991FBEC0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -163,6 +163,9 @@ class RIResultController extends ReceivingInspectionController {
     loadUILayout() {
         if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && !this.domain.modifiedRiIdentRec.riRecord.country) {
             this.domain.modifiedRiIdentRec.riRecord.country = this.domain.riSetup.country;
+        }
+        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && !this.domain.modifiedRiIdentRec.riRecord.countryOfMelt) {
+            this.domain.modifiedRiIdentRec.riRecord.countryOfMelt = this.domain.riSetup.countryOfMelt;
         }
         this.defaultUiFields();
         let uiView = this.getUILayoutView();
