@@ -1,10 +1,11 @@
-// LINT_TAG CFAF8F531A0C622FD0B4716E70A6F099B2C7BC6A9B319BAC526B6101FC21FA12
+// LINT_TAG 1F00269A6546A3D0A43C35544A6ECFDD85CC0B27DD6C374DEB5F541010444170
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.util;
+
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -101,7 +102,7 @@ public final class HostConnectionUtils {
             dialect = "org.hibernate.dialect.SQLServerDialect";
             driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
         }
-        prop.setProperty("dialect", dialect);
+        prop.setProperty("hibernate.dialect", dialect);
         prop.setProperty("hibernate.connection.driver_class", driverClass);
         prop.setProperty("hibernate.connection.url", connectionUrl);
         prop.setProperty("hibernate.connection.username", userName);
