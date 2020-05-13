@@ -1,4 +1,4 @@
-// LINT_TAG E87DF527A00D5D4441119201DE757BA5CC9F03C3DCACC94ED8CE797626AC83E4
+// LINT_TAG AE280C4B5A51A4D1310193827A2831F23E765100334668987FAAA353B655F869
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4997,6 +4997,16 @@ public class ReceivingInspectionService {
     //            riMaster.setQualLotsCompl(0L);  DDD: Commented per JMW's message "Lots skipped resets for NC as well as a prompted skip. Qual lots only resets via NC"
                 session.save(riMaster);
             } else if(req.isCompleteInspection()){
+                if("T".equals(riSetup.getSkipactive()) &&
+                        "R".equals(riRecord.getInspOrigin()) &&
+                        "T".equals(riMaster.getUseAsSkipLot()) &&
+                        !isNull(riMaster.getQualLotsReq()) &&
+                        riMaster.getQualLotsReq() > 0) {
+                    long qlotComplete = !isNull(riMaster.getQualLotsCompl()) ? riMaster.getQualLotsCompl() : 0L;
+                    if(qlotComplete <  riMaster.getQualLotsReq()) {
+                        riMaster.setQualLotsCompl(qlotComplete + 1);
+                    }
+                }
                 riMaster.setLastInspection(now);
                 session.save(riMaster);
             }
