@@ -1,4 +1,4 @@
-// LINT_TAG DB40988055660DFE3058E3EEC1CEFE2777DB6900D5FFDB228F2FB442884F3998
+// LINT_TAG 87275C6443DDAECFCC26D2A61F9FDD893A55B18390B6B89A59C6D440EC43B0B7
 'use strict';
 
 class DataSegmentService {
@@ -34,7 +34,7 @@ class DataSegmentService {
             { "id": 'timeLapseEvent', "name": lang.TIME_LAPSE_EVENT },
             { "id": 'spcDataEntry', "name": lang.SPC_DATA_ENTRY },
             { "id": 'customDataCalculation', "name": lang.CUSTOM_DATA_CALCULATION },
-            { "id": 'recordAsset', "name": lang.RECORD_ASSET_NUMBER }
+            { "id": 'recordAsset', "name": lang.RECORD_ASSET_NUMBER_FAMILY }
         ];
         return elementTypes;
     }
