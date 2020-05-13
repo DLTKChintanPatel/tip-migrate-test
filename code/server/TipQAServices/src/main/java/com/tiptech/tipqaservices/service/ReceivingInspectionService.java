@@ -1,4 +1,4 @@
-// LINT_TAG AE280C4B5A51A4D1310193827A2831F23E765100334668987FAAA353B655F869
+// LINT_TAG FF71B2C996E7499B82BAD95B8C38342BD9E7CDED136409B697961B6B017D8FE8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5021,11 +5021,16 @@ public class ReceivingInspectionService {
             if(riMaster != null) {
                 riMaster.setUseAsFirstRcpt("T");
                 riMaster.setForceFOnNextR("F");
+                riMaster.setFrstRcptRev(!isNull(riMaster.getFrstRcptRev()) ? riMaster.getFrstRcptRev() + 1 : 1);
+                riMaster.setFrstRcptWhoMod(this.userInfo.getLoginId());
                 riMaster.setFrstRcptDateMod(now);
             } else {
                 String keyRel = riSetup.getFirstRcptKeyRel();
                 riMaster = new RiMaster();
                 riMaster.setRStatus("A");
+                riMaster.setFrstRcptRev(1L);
+                riMaster.setFrstRcptWhoMod(this.userInfo.getLoginId());
+                riMaster.setFrstRcptDateMod(now);
                 riMaster.setUseAsFirstRcpt("T");
                 riMaster.setUseAsSkipLot("F");
                 riMaster.setAllowSkipLotTmpl("F");
