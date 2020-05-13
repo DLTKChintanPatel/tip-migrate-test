@@ -1,4 +1,4 @@
-// LINT_TAG 12358DE4E6AFE6602FD8D1DA74F6DDEE2B00B8BDD7685130910D1AC984111F7D
+// LINT_TAG 1E474521C6F5F55CD7A9F75B53505CF0DC0834FAA3C230DD5D09F270A6A4D1E6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1928,14 +1928,13 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 dfltSubInvAcceptLoc = (String) locationControlRecord[1];
             } else if(locationControlCode > 1) {
                 dfltSubInvAcceptLoc = (String) locationControlRecord[3];
-
-            }
-            locatorId = locationControlRecord[2] == null ? null : ((BigDecimal) locationControlRecord[2]).longValue();
-            if(locatorId == null || locatorId == 0) {
-                String logTrace = "LocatorId ID is Null or 0";
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        logTrace, logs);
-                throw new Exception(logTrace);
+                locatorId = locationControlRecord[2] == null ? null : ((BigDecimal) locationControlRecord[2]).longValue();
+                if(locatorId == null || locatorId == 0) {
+                    String logTrace = "LocatorId ID is Null or 0";
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            logTrace, logs);
+                    throw new Exception(logTrace);
+                }
             }
             if(isNullorEmpty(dfltSubInvAcceptLoc)) {
                 String option;
@@ -2083,11 +2082,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
     private void populateTaskProjectLocator(Session session, Object[] locationControlRecord, GHostTrans gHostTrans, Date now, String pLocDelimiter, String subInvLoc,
                                             Object[] baseSubInv, Long orgId, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
-        BigDecimal locatorId = null;
+//        BigDecimal locatorId = null;
         List<Object[]> specificSubInv = getSpecificSubInvList(session, locationControlRecord, gHostTrans, now, orgId, subInvLoc);
-        if(!specificSubInv.isEmpty()) {
-            locatorId = (BigDecimal) specificSubInv.get(0)[0];
-        } else {
+//        if(!specificSubInv.isEmpty()) {
+//            locatorId = (BigDecimal) specificSubInv.get(0)[0];
+        if(specificSubInv.isEmpty()) {
             boolean useProjecTask = getProjectReferenceEnabled(session, orgId);
             StringBuilder concatSegments = new StringBuilder(1024);
             List<String> segmentDataSet = getSegmentDataSet(session);

@@ -1226,7 +1226,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = DateUtils.getDateFromISOString("1970-01-01 01:00:00");
                     }
 
                     currentDate = lastRan;
