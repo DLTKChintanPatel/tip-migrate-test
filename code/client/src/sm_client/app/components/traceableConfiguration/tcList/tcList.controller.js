@@ -1,4 +1,4 @@
-// LINT_TAG B3B2427603084AD2AB08D0028494905618C09261CBD9412E6125C3295549E031
+// LINT_TAG F368BB67E42C663ECD05D6FDD366AAB87580B9E85B7EE79C75C4B26E7D963812
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -150,8 +150,8 @@ class TcListController extends TraceableConfigurationController {
             "mode": 'single'
         };
         gridConfig['paging'] = {
-            "enabled":  false,
-            "pageSize": 7
+            "enabled": false,
+            // "pageSize": 7
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
