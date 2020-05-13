@@ -9951,3 +9951,4 @@ FAI_EXPIRED = First Article Inspection record on file for this part (%1%) has ex
 COMPLETION_DATE_CANNOT_PRECEDE_START_DATE = Date Calibration Completed cannot precede Date Started
 OPEN_RECEIPTS_AGAINST_NEW_PRIORITY = There are open Receipts against this %1%. Do you wish to update them with the new Priority?
 EMAIL_PAGE_CONTENT = Email Page Content
+SELECT_COMPLETED_SOURCE_INSPECTION = Select Completed Source Inspection
