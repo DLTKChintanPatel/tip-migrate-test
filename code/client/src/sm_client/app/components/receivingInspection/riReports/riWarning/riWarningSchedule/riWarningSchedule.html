@@ -74,6 +74,14 @@
                     </select>
                 </div>
             </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PAGE_CONTENT}}">{{vm.vari[0].EMAIL_PAGE_CONTENT}}</label>
+                </div>
+                <div class="col-md-10">
+                    <input ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.PageContent" ng-change="vm.valueChanged()"/>
+                </div>
+            </div>
         </div>
         <div class="col-sm-5 col-md-5">
             <div class="row margin-btn-rows">

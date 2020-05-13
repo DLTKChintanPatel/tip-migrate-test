@@ -1,4 +1,4 @@
-// LINT_TAG D3B475F1F8983361CD1448F6423D8E53B6C3792B0C62E13CCF22BA2CAEB459F1
+// LINT_TAG 165FE26EDF2BB9B1F0FA61B51502F3CBD2DCF89158DBA35A83F8AF6AD31B8D5A
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -569,7 +569,7 @@ class ItemMasterQueryController extends ItemMasterController {
             }
         };
         this.sortableOptionsTemperatureControlView = {
-            "connectWith": '#ItemMasterPartNumberParentId .tipitem',
+            "connectWith": '#ItemMasterQueryParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {

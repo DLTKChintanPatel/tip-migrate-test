@@ -1,4 +1,4 @@
-// LINT_TAG 12B190902E55B46E6C802333767C64D5D3AFEC3036FD6950542E3514C2DDF355
+// LINT_TAG E91B09C7DB365FFA27C4F698A6F16D10CC3D04EDD661144447580C942247F8C8
 'use strict';
 import $log from 'hlog';
 
@@ -284,106 +284,6 @@ class ipInspectResultService {
                 "dataField": 'defectCode'
             }
         ];
-    }
-
-    getIpHistoryGridColumns ( lang, $scope, $compile ) {
-        let columns = [
-            {
-                "alignment": 'center',
-                "dataField": 'typeCode',
-                "caption":   lang.INSPECTION_TYPE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dateInsp',
-                "caption":   lang.DATE_INSPECTION_STARTED,
-                "dataType":  'date'
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'qtyAccepted',
-                "caption":   lang.QUANTITY_ACCEPTED
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'qtyScrap',
-                "caption":   lang.QUANTITY_SCRAPPED
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'qtyMrb',
-                "caption":   lang.QUANTITY_NCR
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'workCenter',
-                "caption":   lang.WORK_CENTER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'partRevision',
-                "caption":   lang.PART_REVISION
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dateCompleted',
-                "dataType":  'date',
-                "caption":   lang.DATE_INSPECTION_COMPLETED
-            },
-        ];
-        return columns;
-    }
-
-    getNcHistoryGridColumns ( lang, $scope, $compile ) {
-        let columns = [
-            {
-                "alignment": 'center',
-                "dataField": 'ncSupplier',
-                "caption":   lang.SUPPLIER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'ncnumber',
-                "caption":   lang.NC_NUMBER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'ncQtyNc',
-                "caption":   lang.QUANTITY_NONCONFORMING
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'ncSummary',
-                "caption":   lang.NC_SUMMARY
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'ncDateCreat',
-                "dataType":  'date',
-                "caption":   lang.DATE_CREATED
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'ncPo',
-                "caption":   lang.PO_NUMBER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'ncStatus',
-                "caption":   lang.NC_STATUS
-            },
-        ];
-        return columns;
     }
 
     getBomPartRevListColumns ( lang, $scope, $compile ) {
