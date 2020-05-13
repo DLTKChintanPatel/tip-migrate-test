@@ -38,7 +38,7 @@
                 <div class="row">    
                     <div class="col-sm-12">
                         <label ng-mouseenter="vm.openHelpInfo('Only_Send_Receiving', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.sendOnlyCompletedReceiver" ng-true-value="'T'" ng-false-value="'F'" > 
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.sendCompleteInspectionEnabled == 'T'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.sendOnlyCompletedReceiver" ng-true-value="'T'" ng-false-value="'F'" > 
                             {{vm.vari[0].SEND_ONLY_COMPLETED_RECEIVER}}
                         </label>                                   
                     </div>

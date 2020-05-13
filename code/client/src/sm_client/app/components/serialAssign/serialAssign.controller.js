@@ -259,7 +259,8 @@ class SerialAssignController extends ComponentController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'row'
+            "mode": 'row',
+            "allowUpdating": false,
         };
         gridConfig.selection = {
             "mode": "multiple"
@@ -926,7 +927,7 @@ class SerialAssignController extends ComponentController {
         this.canAutoCustAssign = false; //Disable button now. Enable on row selection change instead
         this.canAutoAssign = ( this.canEditThisPage && this.itemMaster.autoGenSerialNumber == "S" && this.workOrderType && this.workOrderType.autoAssignSerialNumbers == "T" && !this.rejectedItemMasterControl && this.getSerialQtyToAssign() > 0);
         this.canManualAssign = ( this.canEditThisPage && ( this.itemMaster.autoGenSerialNumber == "O" || this.snPwadmin.allowManualSnAssign == "T" ) && !this.rejectedItemMasterControl && this.getSerialQtyToAssign() > 0);
-        this.assignGridCanEdit = this.canEditThisPage && !this.rejectedItemMasterControl;
+        this.assignGridCanEdit = false;
         this.reassignGridCanEdit = this.canEditThisPage && !this.rejectedItemMasterControl;
         this.viewOnly = !this.canEditThispage && this.rejectedItemMasterControl;
     }

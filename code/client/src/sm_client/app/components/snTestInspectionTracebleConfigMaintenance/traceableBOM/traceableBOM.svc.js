@@ -1,4 +1,4 @@
-// LINT_TAG C3827B573F681278728A8D2F3E37B1A888CC0DDD4A6BA43ADB42135E8CD67783
+// LINT_TAG ABAD1E6DD1215D7A50AEFC9F5640353B3E980B9606F13D9A9538A359D09E5173
 'use strict';
 
 class TraceableBOMService {
@@ -199,7 +199,9 @@ class TraceableBOMService {
             {
                 "alignment": 'center',
                 "dataField": 'llComponentReleaseDate',
-                "caption":   lang.COMPONENT_RELEASE_DATE
+                "caption":   lang.COMPONENT_RELEASE_DATE,
+                "dataType":  'datetime',
+                "format":    "MM/dd/yyyy hh:mm:ss a"
             },
             {
                 "alignment": 'center',
@@ -214,12 +216,16 @@ class TraceableBOMService {
             {
                 "alignment": 'center',
                 "dataField": 'llEffectStartDate',
-                "caption":   lang.COMPONENT_EFFECTIVE_START_DATE
+                "caption":   lang.COMPONENT_EFFECTIVE_START_DATE,
+                "dataType":  'datetime',
+                "format":    "MM/dd/yyyy hh:mm:ss a"
             },
             {
                 "alignment": 'center',
                 "dataField": 'llEffectEndDate',
-                "caption":   lang.COMPONENT_EFFECTIVE_END_DATE
+                "caption":   lang.COMPONENT_EFFECTIVE_END_DATE,
+                "dataType":  'datetime',
+                "format":    "MM/dd/yyyy hh:mm:ss a"
             },
             {
                 "alignment": 'center',

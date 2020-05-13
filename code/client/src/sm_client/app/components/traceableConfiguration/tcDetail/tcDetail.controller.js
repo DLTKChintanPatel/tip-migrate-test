@@ -1,4 +1,4 @@
-// LINT_TAG 3A0D3AE76DCFB1947F7850B907ADC0E1BD3850AC01B079AB68B096263097858F
+// LINT_TAG AD8D7568CBEFBEF8EB1DE98F42C53065391914E59EB4120C55658BBC0FCFE0CF
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2991,6 +2991,7 @@ class TcDetailController extends TraceableConfigurationController {
                 } else {
                     this.newTcRecord.traceBomPartRev = null;
                 }
+                this.getWorkOrderSerialNumber();
             } else {
                 this.modifyTcRecord.workOrder = selectedRow.workOrder;
             }
@@ -3009,11 +3010,13 @@ class TcDetailController extends TraceableConfigurationController {
                     if (!forModifyKeyData) {
                         this.newTcRecord.ulPartNumber = data.workOrder.partNumber;
                         this.newTcRecord.quantity = data.workOrder.orderQty;
+                        this.newTcRecord.ulPartRevision = data.workOrder.partRevision;
                         if (this.domain.snSetup.revFromBomRecv == "R") {
                             this.newTcRecord.traceBomPartRev = data.workOrder.partRevision;
                         } else {
                             this.newTcRecord.traceBomPartRev = null;
                         }
+                        this.getWorkOrderSerialNumber();
                     } else {
                         this.modifyTcRecord.ulPartNumber = data.workOrder.partNumber;
                     }
@@ -3023,7 +3026,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     getWorkOrderSerialNumber() {
-        if (this.newTcRecord && this.newTcRecord.workOrder && this.newTcRecord.quantity == 1) {
+        if (this.newTcRecord && this.newTcRecord.workOrder && this.newTcRecord.quantity > 0) {
             let params = {
                 "workOrder":    this.newTcRecord.workOrder,
                 "businessUnit": this.newTcRecord.businessUnit

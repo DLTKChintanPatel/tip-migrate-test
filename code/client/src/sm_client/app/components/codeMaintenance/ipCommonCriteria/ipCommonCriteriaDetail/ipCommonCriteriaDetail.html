@@ -478,16 +478,15 @@
                 <label class="section-font-size-header" ng-mouseenter="vm.openHelpInfo('Flow_Results_from_Modules', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FLOW_RESULTS_TO_SPC}}</label>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('SPC_Criteria_SN', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPC_CRITERIA_SN }}</label>
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].SPC_CRITERIA_SN}}" ng-mouseenter="vm.openHelpInfo('SPC_Criteria_SN', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPC_CRITERIA_SN }}</label>
                         <input type="number" ng-model="vm.critRecord.spcCritSn" class="form-control" ng-disabled="true" ng-class="{'required-field': vm.drawRedBorder}" ng-change="vm.dataChanged()" />            
                         <span 
-                            ng-click="vm.showInfoDrilldownFrom(vm.critRecord.spcCritSn, vm.vari[0].SPC_CRITERIA, vm.enums.INFO_DRILLDOWN_TYPE.SPCCRITERIA)" 
-                            ng-show="vm.critRecord.spcCritSn != null && vm.critRecord.spcCritSn > 0" 
-                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
-                            class="form-control-feedback"
-                            >
-                            <i class="glyphicon glyphicon-info-sign" />
-                        </span>
+                                ng-click="vm.showInfoDrilldownFrom(vm.critRecord.spcCritSn, vm.vari[0].SPC_CRITERIA, vm.enums.INFO_DRILLDOWN_TYPE.SPCCRITERIA)" 
+                                ng-show="((vm.critRecord.spcCritSn != null) && (vm.critRecord.spcCritSn > 0))" 
+                                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: calc(100% - 35px)" 
+                                class="form-control-feedback">
+                            <i class="glyphicon glyphicon-info-sign"></i>
+                        </span> 
                     </div>
                     <div class="col-sm-6" >
                         <button class="btn btn-md btn-primary" ng-click="vm.toggleSpcCriteria()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T' || vm.critRecord.spcCritSn != null ">{{ vm.vari[0].CREATE_SPC_CRITERIA }}</button>              

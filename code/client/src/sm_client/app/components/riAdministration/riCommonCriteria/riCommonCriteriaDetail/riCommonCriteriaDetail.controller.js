@@ -1,4 +1,4 @@
-// LINT_TAG F160B172ED9D87D791C589E1084D0F008BEE4CDDF95226FF61CF19735B63AE5
+// LINT_TAG BCB0760D6F1279CBC35051F93839F61A15118E63A09F992878621FB529228BBC
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -644,6 +644,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     instAttachmentSaveEvent ( attachmentGrp ) {
         this.domain.selectedListRow.attachmentGrp = attachmentGrp;
         this.domain.selectedListRow.isInstAttachmentRevised = "T";
+        this.dataChanged();
     }
 
     // updateDomainCritObjectOnTabChange () {

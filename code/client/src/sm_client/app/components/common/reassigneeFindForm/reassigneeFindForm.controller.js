@@ -1,4 +1,4 @@
-// LINT_TAG AAF269ED45491151534471355F56F252FC5C5020D1C0E0376A7953585EDCB0BE
+// LINT_TAG A73A5A0BB84E9A951690607C98CD4A72F915717E0D8945BA5A3CC65B9D7E0DDA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -584,6 +584,9 @@ class ReassigneeFindFormController {
 
     assigneeGridClickOK() {
         var dataGrid = getGridInstance(this.assigneeListGridContainer);
+        if (!dataGrid) {
+            return;
+        }
         let rows = dataGrid.getSelectedRowsData();
         let assigneeRowData = rows[0];
         let multiResults = [];

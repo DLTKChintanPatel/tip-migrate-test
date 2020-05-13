@@ -1,4 +1,4 @@
-// LINT_TAG 50D4F2D1E65F301D6AB917CCEB1B746025EA2568969354E8A57CE5B1579EC91C
+// LINT_TAG D16E08100EDE1355B032CCECD729EE2916E1717A26AED5BCD726719A3ED02365
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -692,11 +692,10 @@ class RiSpecificCriteriaController extends ComponentController {
 
     checkIfHeaderValuesEmpty() {
         $log.info("checkIfHeaderValuesEmpty");
-        if (!this.domain.headerData || (this.isEmptyOrNull(this.domain.headerData.partNumber) && this.isEmptyOrNull(this.domain.headerData.operationCode)
-            && this.isEmptyOrNull(this.domain.headerData.customerNumber) && this.isEmptyOrNull(this.domain.headerData.partRevision) &&
-            this.isEmptyOrNull(this.domain.headerData.processCode) && this.isEmptyOrNull(this.domain.headerData.stepOrder) &&
-            this.isEmptyOrNull(this.domain.headerData.stepOrderSub) && this.isEmptyOrNull(this.domain.headerData.supplier) &&
-            this.isEmptyOrNull(this.domain.headerData.siteCode))) {
+        if (!this.domain.headerData || (this.isEmptyOrNull(this.domain.headerData.partNumber) && this.isEmptyOrNull(this.domain.headerData.poNumber)
+            && this.isEmptyOrNull(this.domain.headerData.customerNumber) && this.isEmptyOrNull(this.domain.headerData.partRevision)
+            && this.isEmptyOrNull(this.domain.headerData.supplier) && this.isEmptyOrNull(this.domain.headerData.manufacturer)
+            && this.isEmptyOrNull(this.domain.headerData.siteCode))) {
             return true;
         }
         return false;
@@ -784,7 +783,8 @@ class RiSpecificCriteriaController extends ComponentController {
             "manufacturer": this.copyWizQuery.manufacturer ? this.copyWizQuery.manufacturer.toUpperCase() : "",
             "poNumber":     this.copyWizQuery.poNumber ? this.copyWizQuery.poNumber.toUpperCase() : "",
             "poLine":       this.copyWizQuery.poLine,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "RStatus":      "A"
         };
         this.dataService.getRiSpecCriteriaList(params).then(data => {
             if (data.data.message) {

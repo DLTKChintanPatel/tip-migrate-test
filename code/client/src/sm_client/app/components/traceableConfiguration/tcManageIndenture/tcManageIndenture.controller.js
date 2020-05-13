@@ -120,6 +120,14 @@ class TcManageIndentureController extends TraceableConfigurationController {
         gridConfig['bindingOptions'] =  {
             "dataSource": 'vm.results',
         };
+        gridConfig['columnChooser'] = {
+            "visible":        true,
+            "enabled":        true,
+            "height":         550,
+            "width":          400,
+            "mode":           'select',
+            "emptyPanelText": 'A place to hide the columns'
+        };
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['keyExpr'] = "keyId";
@@ -137,6 +145,12 @@ class TcManageIndentureController extends TraceableConfigurationController {
                     state.go('app.nonconformance.ncidentification', params);
                 }
             }
+        };
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {
+            superOnContentReady(e);
+            $log.info('onContentReady', e);
+            e.component.selectRowsByIndexes(0);
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info( 'onRowClick', e );

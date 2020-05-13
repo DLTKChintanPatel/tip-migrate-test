@@ -1,4 +1,4 @@
-// LINT_TAG 79444A7AB695D763EF07B18652421A5475D03209648A9676BC8FA6A36C4CD844
+// LINT_TAG 70775FFB3EED34D0E7D68E552A1B92A60EB88A9E79198FB93990CB321E641D08
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
@@ -10,6 +10,7 @@ class businessUnitOutboundInterfaceController extends BusinessUnitSetupControlle
         this.$scope = $scope;
         this.domain = businessUnitSetupDomain;
         this.businessUnitOutboundInterfaceService = businessUnitOutboundInterfaceService;
+        this.sendCompleteInspectionEnabled = 'F';
         this.loadData();
 
         let self = this;
@@ -29,6 +30,26 @@ class businessUnitOutboundInterfaceController extends BusinessUnitSetupControlle
         } else {
             this.screenIsViewOnly = true;
         }
+        this.getSendCompleteInspectionEnabled();
+    }
+
+    getSendCompleteInspectionEnabled() {
+        let params = {};
+        this.sendCompleteInspectionEnabled = 'F';
+        params.businessUnit = this.domain.currentBuRecord.businessUnit;
+        this.dataService.getSendCompleteInspectionEnabled(params).then(data => {
+            if (data.data.message) {
+                if (data.data.messageType == "ERROR") {
+                    this.showWarningMessage(data.data.message);
+                } else {
+                    this.sendCompleteInspectionEnabled = data.data.message;
+                }
+            }
+        });
+    }
+
+    showWarningMessage(message) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     setScreenAcess() {

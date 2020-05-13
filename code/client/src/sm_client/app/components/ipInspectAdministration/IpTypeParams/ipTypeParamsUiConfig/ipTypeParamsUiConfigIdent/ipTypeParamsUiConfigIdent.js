@@ -1,4 +1,4 @@
-// LINT_TAG B79E8D2A8B97752C609B67F0D5D1ED989B486B0A705A3DCCF19AD1A395A82838
+// LINT_TAG 336111D84318EFCD01CC888A947F3CDE4115BD736161F30B6EC6DB2098C8CC72
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -8,14 +8,14 @@ import ipInspectIdentService from '../../../../ipInspect/ipInspectIdent/ipInspec
 import controller from '../../../../ipInspect/ipInspectIdent/ipInspectIdent.controller';
 import template from '../../../../ipInspect/ipInspectIdent/ipInspectIdent.html!text';
 
-let ipInspectUiConfigIdentificationComponent = function(){
+let ipInspectUiConfigIdentificationComponent = function() {
     return {
         template,
         controller,
-        restrict: 'E',
-        controllerAs: 'vm',
-        scope: {},
-        bindToController: true
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
     };
 };
 

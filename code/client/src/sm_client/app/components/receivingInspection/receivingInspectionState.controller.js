@@ -1,4 +1,4 @@
-// LINT_TAG 9F4E528343A8528C231802E07D0C06AB32C97F8D02782AE62869331F8F42F2D3
+// LINT_TAG 346F58B1BFBDEAE6A0F1E94FCDB151D8F85C1170E9E7B5153C864BD4F905FB5F
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -406,16 +406,16 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                         if (qlotComplete >= qlotReq && lotsSkipped < skipLots) {
                             // show skip lot screen
                             this.openSkipLotModal();
-                        } else if (qlotComplete < qlotReq) {
-                            // increment qualLotsCompl then initiate
-                            qlotComplete++;
-                            this.domain.skipMaster.qualLotsCompl = qlotComplete;
-                            let params = {
-                                "riMaster": this.domain.skipMaster
-                            };
-                            this.receivingInspectionService.saveRiMaster(params);
-                            // this.openRiNcHistoryModal();
-                            this.doInitiation();
+                        // } else if (qlotComplete < qlotReq) {
+                        //     // increment qualLotsCompl then initiate
+                        //     qlotComplete++;
+                        //     this.domain.skipMaster.qualLotsCompl = qlotComplete;
+                        //     let params = {
+                        //         "riMaster": this.domain.skipMaster
+                        //     };
+                        //     this.receivingInspectionService.saveRiMaster(params);
+                        //     // this.openRiNcHistoryModal();
+                        //     this.doInitiation();
                         } else {
                             // this.openRiNcHistoryModal();
                             this.doInitiation();

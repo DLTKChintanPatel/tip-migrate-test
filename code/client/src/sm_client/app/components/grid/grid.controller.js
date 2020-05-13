@@ -1,4 +1,4 @@
-// LINT_TAG 2258DA10AE67E3E3D0BE71235A6BE02DC143032EA14660566BBD24B5801B281E
+// LINT_TAG DD5A4A795F4B3496C15239C39CCFCEDAF8CFBD223F8CF09026587F71946B4D14
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -439,11 +439,20 @@ class GridController {
                 //Change the color of filtered row
                 var filteredIcons = e.element.find('.dx-header-row .dx-header-filter:not(.dx-header-filter-empty)');
                 $.each(filteredIcons, function(ind, item) {
-                    $(item).closest('td').addClass('filterApplied');
+                    //$(item).closest('td').addClass('.filterApplied');
+                    $(item).closest('td').css('background-color', '#FAD6D3');   //Change to same color as filter-row
+                    $(item).closest('td').css('color', '#000000');  //tipweb-hex-dark-clr
                 });
                 var notFilteredIcons = e.element.find('.dx-header-row .dx-header-filter.dx-header-filter-empty');
                 $.each(notFilteredIcons, function(ind, item) {
-                    $(item).closest('td').removeClass('filterApplied');
+                    //$(item).closest('td').removeClass('.filterApplied');
+                    if (filteredIcons && filteredIcons.length > 0) {
+                        $(item).closest('td').css('background-color', '#FAD6D3');   //Change to same color as filter-row
+                        $(item).closest('td').css('color', '#000000');  //tipweb-hex-dark-clr
+                    } else {
+                        $(item).closest('td').css('background-color', '#FFFFFF');   //tipweb-normal-clr
+                        $(item).closest('td').css('color', '#3178B9');
+                    }
                 });
             },
             "onCellClick": (e) => {

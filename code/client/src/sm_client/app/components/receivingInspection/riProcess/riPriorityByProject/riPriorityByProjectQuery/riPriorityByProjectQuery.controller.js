@@ -22,9 +22,10 @@ class RiPriorityByProjectQueryController extends RiPriorityByProjectController {
     query() {
         $log.info( 'query' );
         let params = {
-            "project":      this.domain.query.project,
-            "inspPriority": this.domain.query.inspPriority,
-            "businessUnit": this.userData.businessUnit
+            "project":         this.domain.query.project,
+            "inspPriority":    this.domain.query.inspPriority,
+            "businessUnit":    this.userData.businessUnit,
+            "onlyWithProject": true
         };
         this.updateMRUs();
         this.riPriorityByProjectQueryService.getRiPriorityList( params )

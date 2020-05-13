@@ -1,4 +1,4 @@
-// LINT_TAG B383553AAA2550F215CC25DEDE38459F49DB6D263CC6A3DFD4F3EE7A1B8E7331
+// LINT_TAG E0566CE4D5F426CDA395FBE7E480CCB793BA91ABBB2C7C40015CBE307B5E75B7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1527,7 +1527,7 @@ class NonconformanceController extends ComponentController {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
 
-            let query=  DevExpress.data.query(this.ncSubscriptionGridData); 
+            let query =  DevExpress.data.query(this.ncSubscriptionGridData);
             if (filterExpr) {
                 query = query.filter(filterExpr);
             }
@@ -2198,7 +2198,7 @@ class NonconformanceController extends ComponentController {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
 
-            let query=  DevExpress.data.query(this.ncSubscriptionGridData); 
+            let query =  DevExpress.data.query(this.ncSubscriptionGridData);
             if (filterExpr) {
                 query = query.filter(filterExpr);
             }
@@ -3770,11 +3770,34 @@ class NonconformanceController extends ComponentController {
             selectedNcType = this.domain.ncResults.map(item => item.ncType);
         }
 
+        this.filterNcTypeProccessReportListBystatus = this.domain.ncProcessTypeList;
+        for (let i = 0; i < this.domain.allSelectedListRows.length; i++) {
+            if (this.domain.allSelectedListRows[i].ncStatus == 'NEW') {
+                this.checkNcReportStyleAvailableAtStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'SPR') {
+                this.checkNcReportStyleAvailableAtStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'WPD') {
+                this.checkNcReportStyleAvailableAtStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'WCA') {
+                this.checkNcReportStyleAvailableAtStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'WD') {
+                this.checkNcReportStyleAvailableAtStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'WA') {
+                this.checkNcReportStyleAvailableAtStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'WCL') {
+                this.checkNcReportStyleAvailableAtStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'CLS') {
+                this.checkNcReportStyleAvailableAtStatus(this.domain.allSelectedListRows[i].ncStatus);
+            } else if (this.domain.allSelectedListRows[i].ncStatus == 'VD') {
+                this.checkNcReportStyleAvailableAtStatus(this.domain.allSelectedListRows[i].ncStatus);
+            }
+        }
+
         let reportTypeRelList = this.domain.ncTypeToNcProcessReportList
             .filter(item => selectedNcType.includes(item.ncType))
             .map(item => item.ncRptType);
 
-        this.reportTypeList = this.domain.ncProcessTypeList.map(item => item.ncRptType);
+        this.reportTypeList = this.filterNcTypeProccessReportListBystatus.map(item => item.ncRptType);
         if (reportTypeRelList != null && reportTypeRelList.length > 0) {
             this.reportTypeList = this.reportTypeList.filter(item => reportTypeRelList.includes(item));
         }
@@ -3783,6 +3806,40 @@ class NonconformanceController extends ComponentController {
             this.processReport.reportType = this.reportTypeList[0];
         }
         this.ncProcessReportTypeChanged();
+    }
+
+    checkNcReportStyleAvailableAtStatus (ncStatus) {
+        switch (ncStatus) {
+            case "NEW":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportNew === 'T');
+                break;
+            case "SPR":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportSpr === 'T');
+                break;
+            case "WPD":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportWpd === 'T');
+                break;
+            case "WCA":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportWca === 'T');
+                break;
+            case "WD":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportWd === 'T');
+                break;
+            case "WA":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportWa === 'T');
+                break;
+            case "WCL":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportWcl === 'T');
+                break;
+            case "CLS":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportCls === 'T');
+                break;
+            case "VD":
+                this.filterNcTypeProccessReportListBystatus = this.filterNcTypeProccessReportListBystatus.filter(item => item.allowReportVd === 'T');
+                break;
+            default:
+                break;
+        }
     }
 
     ncReportOptionChanged() {

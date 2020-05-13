@@ -1,4 +1,4 @@
-// LINT_TAG E7A0EE2E3D9E2CF60BE331128F523FBA25DA795988B3B703C960536D5FD45200
+// LINT_TAG 548FD94C7E1F4761A2B01240629E387813DA215E979B7D78C44213487B4DC1E7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6629,6 +6629,10 @@ class DataService {
         return this.doPut("ri/updateSaveRiPriority", params);
     }
 
+    updateRiRecordsPriority(params) {
+        return this.doPut("ri/updateRiRecordsPriority", params);
+    }
+
     deleteRiPriority(params) {
         return this.doPut("ri/deleteRiPriority", params);
     }
@@ -7406,6 +7410,10 @@ class DataService {
 
     getAgentLog(params) {
         return this.doPut('interface/getAgentLog', params, true);
+    }
+
+    getSendCompleteInspectionEnabled(params) {
+        return this.doPut('interface/getSendCompleteInspectionEnabled', params);
     }
 
     getMassDocReassignmentQueryList(params) {

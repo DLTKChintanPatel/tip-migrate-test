@@ -1,4 +1,4 @@
-// LINT_TAG 56495B38C185F022C014FBD36D90A51BD33A25875861DA649CD94184B2DCDDE1
+// LINT_TAG FFD0B5687EF83D2282F7078845D07473BF4DC9615BDC8376502045D4532D525F
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -170,13 +170,13 @@ class tcDetailService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'llDesignRevision',
+                "dataField":    'llPartRevision',
                 "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowEditDesignRev == 'T',
                 "caption":      lang.LOWER_LEVEL_DESIGN_REVISION
             },
             {
                 "alignment":    'center',
-                "dataField":    'llPartRevision',
+                "dataField":    'llDesignRevision',
                 "allowEditing": userCanEdit,
                 "caption":      lang.LOWER_LEVEL_BUILD_REVISION
             },
@@ -825,6 +825,16 @@ class tcDetailService {
                 "dataField":    'inventoryItemNumber',
                 "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowEditDesignRev == 'T',
                 "caption":      lang.INVENTORY_ITEM_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'cureStepOrder',
+                "caption":   lang.CURE_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'cureSubStepOrder',
+                "caption":   lang.CURE_SUB_STEP_ORDER
             },
             {
                 "type":    'buttons',
@@ -1614,6 +1624,7 @@ class tcDetailService {
                 "allowEditing": false,
                 "caption":      lang.PART_PLANNER
             }
+
         ];
         return columns;
     }

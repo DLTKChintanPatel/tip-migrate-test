@@ -1,4 +1,4 @@
-// LINT_TAG 34832ABC5A879ABA56F7084B767A798A3D65D2354AE0FBBC1014AD53D6DDB9C1
+// LINT_TAG 5301705B09BA5FBEB677FA3F9EA38F894DEDE80386521EFAFEE5E662ED4F9EF0
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2546,73 +2546,8 @@ class IpInspectResultController extends IpInspectController {
         }
     }
 
-    openIpNcHistory () {
-        this.ipHistoryListGridConfig = this.getIpHistoryListGridConfig();
-        this.ncHistoryListGridConfig = this.getNcHistoryListGridConfig();
-        let params = {
-            "partNumber":   this.domain.inspectDetails.ipRec.partNumber,
-            "ncStatus":     "",
-            "businessUnit": this.userData.businessUnit
-        };
-        this.ipInspectResultService.getIpNcHistory( params ).then( data => {
-            if ( data.message ) {
-                //
-            } else {
-                this.ipHistoryListGridData = data.ipRecords;
-                this.ncHistoryListGridData = data.nonconform;
-                angular.element( '#ipNcHistoryModal' ).modal( 'show' );
-            }
-        } );
-    }
-
-    getIpHistoryListGridConfig () {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ipInspectResultService.getIpHistoryGridColumns( this.vari[0], this.$scope, this.$compile );
-        gridConfig.columnAutoWidth = true;
-        gridConfig.scrolling = {
-            "mode": "virtual"
-        };
-        gridConfig.height = 250;
-        let superContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            superContentReady(e, true);
-            $log.info( 'onContentReady', e );
-        };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-        };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-        };
-        gridConfig.onRowUpdating = ( e ) => {
-            $log.info( 'onRowUpdating', e );
-        };
-        return gridConfig;
-    }
-
-    getNcHistoryListGridConfig () {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ipInspectResultService.getNcHistoryGridColumns( this.vari[0], this.$scope, this.$compile );
-        gridConfig.columnAutoWidth = true;
-        gridConfig.scrolling = {
-            "mode": "virtual"
-        };
-        gridConfig.height = 250;
-        let superContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            superContentReady(e, true);
-            $log.info( 'onContentReady', e );
-        };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-        };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-        };
-        gridConfig.onRowUpdating = ( e ) => {
-            $log.info( 'onRowUpdating', e );
-        };
-        return gridConfig;
+    openIpNcHist () {
+        this.scope.$emit("OPEN_IP_NC_HIST");
     }
 
     canCreateConfiguration ( selectedRows ) {

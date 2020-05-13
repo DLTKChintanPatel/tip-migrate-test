@@ -1,4 +1,4 @@
-// LINT_TAG A1F90086862F7004C5BC65A2887C9F998F90C289EEA283BCAD52CD061A473431
+// LINT_TAG 8F597857561C3C21F6C4677134080CA96F1EFCC98FA6A6BD879ADC018A66480D
 'use strict';
 
 class RiPriorityByPoLineNumberFormViewService {
@@ -8,6 +8,10 @@ class RiPriorityByPoLineNumberFormViewService {
 
     saveOrUpdateRiPriority(params) {
         return this.dataService.saveOrUpdateRiPriority(params).then(result => result.data);
+    }
+
+    updateRiRecordsPriority(params) {
+        return this.dataService.updateRiRecordsPriority(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

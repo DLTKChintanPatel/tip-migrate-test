@@ -1,4 +1,4 @@
-// LINT_TAG A5B264BCE1C70C67C7B05CF400594B76DD593079360F4F9120287A3CDA65614B
+// LINT_TAG 693414ACF9817BAF61030E2A40584B94207CECCCDA65B15E9F3DDC306A47280B
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -68,8 +68,9 @@ class FaiInspectController extends FaiController {
             this.newRecord( this );
         } else {
             this.initAttachmentBars();
-            this.getFaiScope();
-            this.loadUILayout( this );
+            this.changeSelectedRow();
+            // this.getFaiScope();
+            // this.loadUILayout( this );
         }
     }
 
@@ -201,18 +202,17 @@ class FaiInspectController extends FaiController {
                 "ngChangeEventName": "valChanged"
             },
             {
-                "id":             "workOrder",
-                "elementType":    "input",
-                // "elementType":       "searchableinput",
-                "displayLabelID": "WORK_ORDER",
-                "isVisible":      true,
-                "isReadOnly":     false, // this.userViewOnly || !this.domain.isNewRecord || this.domain.userViewOnly,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "domain.currentRecord",
-                "bindValue":      "workOrder",
-                // "ngClickEventName":  "openWorkOrderFind",
-                // "ngChangeEventName": "valChanged"
+                "id":                "workOrder",
+                "elementType":       "searchableinput",
+                "displayLabelID":    "WORK_ORDER",
+                "isVisible":         true,
+                "isReadOnly":        this.userViewOnly || this.domain.isNewRecord || this.domain.userViewOnly,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.currentRecord",
+                "bindValue":         "workOrder",
+                "ngClickEventName":  "openWorkOrderFind",
+                "ngChangeEventName": "valChanged"
             },
             {
                 "id":                "operationCode",

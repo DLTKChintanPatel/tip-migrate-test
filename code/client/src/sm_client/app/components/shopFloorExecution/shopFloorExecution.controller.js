@@ -1,4 +1,4 @@
-// LINT_TAG 9CCC37DAAB4D00DC8C4AEB53CE69B0CEB1D16FEA02D1649CF6E592680E02B1DF
+// LINT_TAG 759E429CC10F5FF9B2990AC1266C0D1CD456C7652BB34A4AD6A5B2CC7F82FC0B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8459,7 +8459,9 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
         params.orderNumber = this.domain.selectedWorkOrderData.workOrder;
-        params.operationCode = element.label;
+        params.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+        params.stepOrder = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
+        params.stepOrderSub = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
         return params;
     }
 
@@ -9141,6 +9143,9 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element("#sfeMachineModal").modal('show');
         this.focusId = 'deviceId';
         this.doFocus();
+        setTimeout(function() {
+            $("#deviceId").select();
+        }, 0);
     }
 
     hideMachineModal() {
@@ -9523,6 +9528,7 @@ class ShopFloorExecutionController extends ComponentController {
                             this.currentSelectedBatchIndex = this.currentSelectedBatchIndex ? this.currentSelectedBatchIndex : 0;
                             this.currentSelectedBatch = angular.copy(this.batchList[this.currentSelectedBatchIndex]);
                             this.setCurrentBatchSerialNumbers();
+                            this.updateDataSegmentsAccordingToBatchQuantity();
                             this.recordIsViewOnly = this.recordIsViewOnly || this.currentSelectedBatch.status == 'C';
                         }
                     }
@@ -9820,6 +9826,10 @@ class ShopFloorExecutionController extends ComponentController {
 
     batchRecordChanged() {
         this.isBatchRecordEdited = true;
+        this.updateDataSegmentsAccordingToBatchQuantity();
+    }
+
+    updateDataSegmentsAccordingToBatchQuantity() {
         this.customDataCaptureView.forEach(element => {
             if (element.elementType === 'spcDataEntry' && element.method === '%') {
                 this.setSpcDataEntrySampleQtyForPercentage(element);

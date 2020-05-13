@@ -1,4 +1,4 @@
-// LINT_TAG 9DFE6BE34EA6F72A7DBB9399463112A67B927564A865CE27A35A1AC1CAEDE20A
+// LINT_TAG 23004137D1AB08F41160B8B7E062FCFAD4D792499E8AA7F3B62B274D7B537401
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -482,6 +482,7 @@ class NonTraceableResultController extends RIResultController {
             "id":                "country",
             "elementType":       "input",
             "displayLabelID":    "COUNTRY_OF_ORIGIN",
+            "maxlength":         3,
             "isVisible":         true,
             "isReadOnly":        this.fieldReadOnly,
             "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
@@ -491,6 +492,7 @@ class NonTraceableResultController extends RIResultController {
             "id":                "countryOfMelt",
             "elementType":       "input",
             "displayLabelID":    "COUNTRY_OF_MELT",
+            "maxlength":         3,
             "isVisible":         true,
             "isReadOnly":        this.fieldReadOnly,
             "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
@@ -720,6 +722,13 @@ class NonTraceableResultController extends RIResultController {
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.valueChanged();
+                }
+            });
         };
         editorConfig.readOnly = 'false';
         editorConfig.bindingOptions = {

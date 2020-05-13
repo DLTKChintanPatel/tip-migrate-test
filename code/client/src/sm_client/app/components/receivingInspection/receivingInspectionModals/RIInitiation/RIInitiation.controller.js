@@ -1,4 +1,4 @@
-// LINT_TAG 9C9AB12207FFE9ECD1881E2F2E5F491130C0FE4C94894997751D32D8F728A0F7
+// LINT_TAG D590F6B38FB68AFBE4580702E233A361BB4601F474211134751693F30AC5A4C0
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -172,9 +172,10 @@ class RIInitiationController extends ReceivingInspectionController {
         let regPromise = null;
         let refDate = null;
         if (months) {
-            let milliMonth = (1000 * 60 * 60 * 24 * 30.42);
+            let milliMonth = 2628028800; //(1000 * 60 * 60 * 24 * 30.417)
             let now = new Date().getTime();
             refDate = new Date(now - (milliMonth * this.domain.riSetup.newFaiMonthsNoReceipts));
+            $log.info("refDate: ", refDate);
 
             params.dateCompleted = this.dateToFrmtDate(refDate);
             regPromise = this.dataService.riRecordsinRange(params).then( result => {
@@ -219,16 +220,21 @@ class RIInitiationController extends ReceivingInspectionController {
                 this.inspectionParams.iitype = this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L';
             } else if (this.domain.riSetup.activateFirstArticle == 'T') {
                 // We are using first article inspections
-                this.checkInspectType().then( data => {
-                    this.inspectionParams.faiIncomplete = data.completeFai ? false : true;
-                    if (data.doReactivate || !data.completeFai) {
-                        this.inspectionParams.iitype = 'F';
-                    } else if (data.completeFai && data.refDate && data.completeFai.dateCompleted < data.refDate && !data.hasReg) {
-                        this.inspectionParams.iitype = 'F';
+                this.checkInspectType().then( chkData => {
+                    let dateCompleted = null;
+                    if (chkData.completeFai && chkData.completeFai.dateCompleted) {
+                        dateCompleted = new Date(chkData.completeFai.dateCompleted);
                     }
-                    if (data.doReactivate) {
+                    this.inspectionParams.faiIncomplete = chkData.completeFai ? false : true;
+                    if (chkData.completeFai && chkData.refDate && dateCompleted && dateCompleted < chkData.refDate && !chkData.hasReg) {
+                        this.inspectionParams.iitype = 'F';
+                        this.initialFaiMessage('FAI_EXPIRED');
+                    } else if (!chkData.completeFai) {
+                        this.inspectionParams.iitype = 'F';
+                        this.initialFaiMessage('FAI_NOT_ON_FILE');
+                    } else if (chkData.doReactivate) {
                         let line1 = this.getVariMessage('REACTIVATED_FAI_1');
-                        let line2 = this.getVariMessage('REACTIVATED_FAI_2').replace('%1%', data.reactivateReason);
+                        let line2 = this.getVariMessage('REACTIVATED_FAI_2').replace('%1%', chkData.reactivateReason);
                         let line3 = this.getVariMessage('REACTIVATED_FAI_3');
                         this.messageDialogBoxService.show(`${line1}\n\n${line2}\n\n${line3}`, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then(choice => {
                             if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -241,8 +247,6 @@ class RIInitiationController extends ReceivingInspectionController {
                             }
                             this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
                         });
-                    } else if (this.inspectionParams.iitype == 'F') {
-                        this.initialFaiMessage();
                     }
                     this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
                 });
@@ -456,29 +460,33 @@ class RIInitiationController extends ReceivingInspectionController {
         }
     }
 
-    initialFaiMessage () {
+    initialFaiMessage (key) {
         if (this.domain.riSetup.notifyFai == 'T') {
-            let msg = this.vari[0].FAI_NOT_ON_FILE.replace( "%1%", this.domain.modifiedRiIdentRec.riRecord.partNumber );
+            let msg = this.vari[0][key];
+            msg = msg.replace( "%1%", this.domain.modifiedRiIdentRec.riRecord.partNumber );
             this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                 if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.inspectionParams.iitype = 'F';
                     this.oldIitype = 'F';
-                    this.modalHeader = this.vari[0][this.headerList['F']];
                     if (this.domain.riSetup.forceFiIfFirstArticle == 'T') {
-                        if (this.criticalView) {
-                            this.criticalView.forEach(obj => {
-                                if (obj.bindValue == 'iitype') obj.isReadOnly = true;
-                            });
-                        }
-                        this.assignUILayoutDataSources(this.criticalView);
+                        this.setIITypeRO();
                     }
                 } else {
                     this.inspectionParams.iitype = this.oldIiType;
-                    this.modalHeader = this.vari[0][this.headerList[this.oldIiType]];
                     $('#iitypeInitiation').focus();
                 }
+                this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
             });
         }
+    }
+
+    setIITypeRO() {
+        if (this.criticalView) {
+            this.criticalView.forEach(obj => {
+                if (obj.bindValue == 'iitype') obj.isReadOnly = true;
+            });
+        }
+        this.assignUILayoutDataSources(this.criticalView);
     }
 
     inspectionTypeChanged() {
