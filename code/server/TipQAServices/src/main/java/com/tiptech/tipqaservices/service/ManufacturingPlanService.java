@@ -1,4 +1,4 @@
-// LINT_TAG 9A80CEB373579BCA2619C467A6EDE2FAA910520E5845BAB13E12E499BEB9024E
+// LINT_TAG 20CA770E833467E0DC803E034908AD6B8670E02E74B4C08C1AB0455FA7B59D9D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2086,6 +2086,7 @@ public class ManufacturingPlanService {
                          if (!isNull(changeRecord)) {
                             session.update(changeRecord);
                          }
+                         manufacturingPlanDAO.updateRouteOperationStep(gOperationResponse, session);
                          break;
                      case "INSTRUCTIONS":
                          SnSpecInstructions snSpecInstructionsResponse = manufacturingPlanDAO.UpdateGInstruction(request.specInstSn,
@@ -2213,7 +2214,7 @@ public class ManufacturingPlanService {
                 responsePlanAppr.setBusinessUnit(request.businessUnit);
                 responsePlanAppr.setSpecInstSn(request.specInstSn);
             }
-            
+
              response.setgPlanApprResponse(responsePlanAppr);
             for(GPlanApprTypeApprGrp object: objectList){
                 GPlanAppr obj = new GPlanAppr();
