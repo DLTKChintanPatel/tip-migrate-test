@@ -1,4 +1,4 @@
-// LINT_TAG 5EFB45D989FB7B2132140D1BF9216A13C8F05BAACA2467171C08AB1FCD0437B5
+// LINT_TAG E6E89241B8232FE9C8456E606803154EEE9AB1F90B356CFC26AE3BF3C0C34DF1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -783,14 +783,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             Date hostRecordDate = null;
             Date currentDate = null;
 
-            StringBuilder projectSql = new StringBuilder(1024);
             String contractViewName = "TIPQA_CONTRACT_V";
-            projectSql.append("select PROJECT from TIPQA_CONTRACT_V ");
-            projectSql.append("where PROJECT_ID = :projectId ");
-            if (!agentOptions.organizationID.isEmpty()) {
-                projectSql.append("and ORGANIZATION_ID in (:orgIds) ");
-            }
-            projectSql.append(" ORDER BY PROJECT DESC");
 
 //            StringBuilder contractSql = new StringBuilder(1024);
 //            contractSql.append("select CONTRACT from G_PROJECT ");
@@ -813,7 +806,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
 
                     SQLQuery query = session.createSQLQuery(sql.toString());
-                    SQLQuery projectQuery = session.createSQLQuery(projectSql.toString());
 //                    SQLQuery contractQuery = session.createSQLQuery(contractSql.toString());
 
                     if (!isNull(subAgentWorkOrder)) {
@@ -841,11 +833,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     for (Object[] queryResult : hostWorkOrders) {
                         hostRecordDate = (Date) queryResult[0];
                         Long projectId = (queryResult[9] != null) ? ((BigDecimal) queryResult[9]).longValue() : null;
-
+                        Long taskId = (queryResult[10] != null) ? ((BigDecimal) queryResult[10]).longValue() : null;
+                        SQLQuery projectQuery = getProjectQuery(agentOptions, session, taskId, contractViewName);
                         if (projectId != null) {
                             projectQuery.setParameter("projectId", projectId);
                             projectQuery.setParameter("orgIds", orgIds);
-
+                            if(!isNull(taskId)){
+                                projectQuery.setParameter("taskId", taskId);
+                            }
                             List<String> projectQueryResult = projectQuery.list();
                             if (projectQueryResult.size() == 0) {
                                 project = null;
@@ -878,8 +873,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWorkOrder.setOrderQty((BigDecimal) queryResult[5]);
                         stgWorkOrder.setJobDate((Date) queryResult[6]);
                         stgWorkOrder.setSchCompleteDate((Date) queryResult[7]);
-                        stgWorkOrder.setProjectId((queryResult[9] != null) ? ((BigDecimal) queryResult[9]).longValue() : null);
-                        stgWorkOrder.setTaskId((queryResult[10] != null) ? ((BigDecimal) queryResult[10]).longValue() : null);
+                        stgWorkOrder.setProjectId(projectId);
+                        stgWorkOrder.setTaskId(taskId);
                         stgWorkOrder.setPartNumber(queryResult[11] != null ? String.valueOf(queryResult[11]) : "");
                         stgWorkOrder.setPlanner(queryResult[12] != null ? String.valueOf(queryResult[12]) : "");
                         stgWorkOrder.setPartRevision(queryResult[13] != null ? String.valueOf(queryResult[13]) : "");
@@ -1220,15 +1215,80 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
 
                     SQLQuery query = session.createSQLQuery(sql.toString());
+
                     query.setParameter("orgIds", orgIdCodeMap.keySet());
 
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
+                        lastRan = DateUtils.getDateFromISOString("1970-01-01 01:00:00");
+                    }
+
+                    currentDate = lastRan;
+
+                    System.out.println("WOBOM query is "+ sql.toString() +
+                            " and the OrgIds is ==> "+orgIdCodeMap.keySet().toString() +
+                            "lastRan " + lastRan.toString());
+
+                    logger.debug("DEBUG WOBOM query is "+ sql.toString() +
+                            " and the OrgIds is ==> "+orgIdCodeMap.keySet().toString() +
+                            "lastRan " + lastRan.toString());
+
+                    //temp
+                    StringBuilder sqlquery = new StringBuilder(1024);
+                    if(isDeletionViewPresent || (agentOptions.explodeBOM && agentOptions.explodeBOM == true)) {
+                        sqlquery.append("SELECT * FROM ( ");
+                    }
+                    sqlquery.append(" SELECT " + viewColumns + " from TIPQA_WOBOM_V ");
+                    sqlquery.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
+                    sqlquery = appendLastRun(sqlquery, lastRan);
+
+                    if(isDeletionViewPresent || (agentOptions.explodeBOM && agentOptions.explodeBOM == true)) {
+                        if (isDeletionViewPresent) {
+                            sqlquery.append(" UNION SELECT " + viewColumns + " from TIPQA_WOBOM_DV ");
+                            sqlquery.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
+                            sqlquery = appendLastRun(sqlquery, lastRan);
+                        }
+
+                        if (agentOptions.explodeBOM) {
+                            sqlquery.append(" UNION SELECT " + viewColumns + " from TIPQA_WOBOM_RDES_V ");
+                            sqlquery.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
+                            sqlquery = appendLastRun(sqlquery, lastRan);
+                        }
+                        sqlquery.append(" ) ORDER BY UL_PART_NUMBER, UL_PART_REV, WORK_ORDER, BOM_CONFIG_ID, TYPE_RECORD, TRANS_TYPE ");
+                    }
+                    //Date hostRecordDate = null;
+                    hostRecordDate = null;
+
+                    agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+                    //Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                    orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
+
+                    if(orgIdCodeMap.isEmpty()){
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM filter 'Organization Code' is invalid", logs);
+                        return false;
+                    }
+
+                    SQLQuery querysql = session.createSQLQuery(sqlquery.toString());
+
+                    querysql.setParameter("orgIds", orgIdCodeMap.keySet());
+
+                    if (!isNull(lastRan)) {
+                        querysql.setParameter("lastRan", lastRan);
+                    } else {
                         lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
                     }
 
                     currentDate = lastRan;
+
+                    System.out.println("WOBOM query is "+ sqlquery.toString() +
+                            " and the OrgIds is ==> "+orgIdCodeMap.keySet().toString() +
+                            "lastRan " + lastRan.toString());
+
+                    logger.debug("DEBUG WOBOM query is "+ sqlquery.toString() +
+                            " and the OrgIds is ==> "+orgIdCodeMap.keySet().toString() +
+                            "lastRan " + lastRan.toString());
+                    //temp
 
                     //List<Object[]> hostWoBomList = query.list();
                     Object queryList = query.list();
@@ -5151,4 +5211,19 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return  response;
     }
 
+    private SQLQuery getProjectQuery(OracleToQAOptions agentOptions, Session session, Long taskId, String viewName){
+        StringBuilder projectSql = new StringBuilder(1024);
+        projectSql.append(String.format("select PROJECT from %s ", viewName));
+        projectSql.append("where PROJECT_ID = :projectId ");
+        if (!agentOptions.organizationID.isEmpty()) {
+            projectSql.append("and ORGANIZATION_ID in (:orgIds) ");
+        }
+        if (!isNull(taskId)) {
+            projectSql.append("and TASK_ID = :taskId ");
+        }
+        projectSql.append(" ORDER BY PROJECT DESC");
+
+        SQLQuery projectQuery = session.createSQLQuery(projectSql.toString());
+        return projectQuery;
+    }
 }

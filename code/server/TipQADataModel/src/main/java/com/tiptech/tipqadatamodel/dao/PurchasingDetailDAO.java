@@ -1,4 +1,4 @@
-// LINT_TAG 9CB60A5621B5BDD9FCC09B19750A275DC63D7B6A6A7FDD641BA26681EC8CCD7
+// LINT_TAG FF4E01E3CB4AD6B3443F3560DA452EB166761366FB2D9693E45C73990E075D57
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -960,41 +960,58 @@ public class PurchasingDetailDAO extends BaseDAO {
             if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
                 sql.append(" AND ((RIC.PART_NUMBER = :partNumber) ");
                 sql.append(" OR (RIC.PART_NUMBER IS NULL)) \n");
+            } else {
+                sql.append(" AND (RIC.PART_NUMBER IS NULL) \n");
             }
 
             if (("F".equals(ignorePartRev)) && !StringHelper.isNullorEmpty(request.getPartRev())) {
                 sql.append(" AND ((RIC.PART_REVISION = :partRevision) ");
                 sql.append(" OR (RIC.PART_REVISION = 'N/A') ");
                 sql.append(" OR (RIC.PART_REVISION IS NULL)) \n");
+            } else {
+                sql.append(" AND ((RIC.PART_REVISION = 'N/A') ");
+                sql.append(" OR (RIC.PART_REVISION IS NULL)) \n");
             }
             
             if (!StringHelper.isNullorEmpty(request.getSupplier())) {
                 sql.append(" AND ((RIC.SUPPLIER = :supplier) ");
                 sql.append(" OR (RIC.SUPPLIER IS NULL)) \n");
+            } else {
+                sql.append(" AND (RIC.SUPPLIER IS NULL) \n");
             }
 
             if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
                 sql.append(" AND ((RIC.SITE_CODE = :siteCode) ");
                 sql.append(" OR (RIC.SITE_CODE IS NULL)) \n");
+            } else {
+                sql.append(" AND (RIC.SITE_CODE IS NULL) \n");
             }
             
             if (!StringHelper.isNullorEmpty(request.getPoNumber())) {
                 sql.append(" AND ((RIC.PO_NUMBER = :poNumber) ");
                 sql.append(" OR (RIC.PO_NUMBER IS NULL)) \n");
+            } else {
+                sql.append(" AND (RIC.PO_NUMBER IS NULL) \n");
             }
             
             Long poLineObj = request.getPoLine();
             if ( poLineObj != null && poLineObj >= 0L) {
                 sql.append(" AND ((RIC.PO_LINE = :poLine) ");
                 sql.append(" OR (RIC.PO_LINE IS NULL) ) \n");
+            } else {
+                sql.append(" AND (RIC.PO_LINE IS NULL) \n");
             }
             
             if (StringUtils.isNotEmpty(request.getManufacturer())) {
                 sql.append(" AND (RIC.MANUFACTURER = :mfg OR RIC.MANUFACTURER IS NULL) \n");
+            } else {
+                sql.append(" AND (RIC.MANUFACTURER IS NULL) \n");
             }
             
             if (StringUtils.isNotEmpty(request.getCustomer())) {
                 sql.append(" AND (RIC.CUSTOMER_NUMBER = :customer OR RIC.CUSTOMER_NUMBER IS NULL) \n");
+            } else {
+                sql.append(" AND (RIC.CUSTOMER_NUMBER IS NULL) \n");
             }
             
             if (StringUtils.isNotEmpty(customer)) {

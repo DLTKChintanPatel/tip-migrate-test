@@ -1,4 +1,4 @@
-// LINT_TAG BDCFB6674D07C9D1D9BBFFABA45AE34897E5423333696829D7809C9ACB19F7BE
+// LINT_TAG 49EBA96F4F1FFD0F7C0DB7FF4D65708783CD9E576EC163A6136F4A977E15F8B3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -90,24 +90,24 @@ public class SupplierPerformanceReceivingDAO {
         switch (calcType) {
             //vendor is by default, no need to used here...
             case PART_NUMBER:
-                if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
+                if (!StringHelper.isNullorEmpty(request.getPartNumber()) && (!request.getPartNumber().equals("<ALL>"))) {
                     sqlCommon.append(" AND (RI.PART_NUMBER = :PART_NUMBER) ");
                 }
                 else {
                     sqlCommon.append(" AND (RI.PART_NUMBER IS NOT NULL) ");
                 }
-                if (!StringHelper.isNullorEmpty(request.getSrCategoryPartNumber()) && (request.getSrCategoryPartNumber().equals("<ALL>"))) {
+                if (!StringHelper.isNullorEmpty(request.getSrCategoryPartNumber()) && (!request.getSrCategoryPartNumber().equals("<ALL>"))) {
                     sqlCommon.append(" AND (V.SR_CATEGORY = :SR_CATEGORY_PN) ");
                 }
                 break;
             case COMMODITY:
-                if (!StringHelper.isNullorEmpty(request.getCommodityCode())) {
+                if (!StringHelper.isNullorEmpty(request.getCommodityCode()) && (!request.getCommodityCode().equals("<ALL>"))) {
                     sqlCommon.append(" AND (RI.COMM_REF_NUM = :COMM_REF_NUM) ");
                 }
                 else {
                     sqlCommon.append(" AND (RI.COMM_REF_NUM IS NOT NULL) ");
                 }
-                if (!StringHelper.isNullorEmpty(request.getSrCategoryCommodity()) && (request.getSrCategoryCommodity().equals("<ALL>"))) {
+                if (!StringHelper.isNullorEmpty(request.getSrCategoryCommodity()) && (!request.getSrCategoryCommodity().equals("<ALL>"))) {
                     sqlCommon.append(" AND (V.SR_CATEGORY = :SR_CATEGORY_CC) ");
                 }
                 break;
@@ -158,18 +158,18 @@ public class SupplierPerformanceReceivingDAO {
 
         switch (calcType) {
             case PART_NUMBER:
-                if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
+                if (!StringHelper.isNullorEmpty(request.getPartNumber()) && (!request.getPartNumber().equals("<ALL>"))) {
                     query.setParameter("PART_NUMBER", request.getPartNumber());
                 }
-                if (!StringHelper.isNullorEmpty(request.getSrCategoryPartNumber()) && (request.getSrCategoryPartNumber().equals("<ALL>"))) {
+                if (!StringHelper.isNullorEmpty(request.getSrCategoryPartNumber()) && (!request.getSrCategoryPartNumber().equals("<ALL>"))) {
                     query.setParameter("SR_CATEGORY_PN", request.getSrCategoryPartNumber());
                 }
                 break;
             case COMMODITY:
-                if (!StringHelper.isNullorEmpty(request.getCommodityCode())) {
+                if (!StringHelper.isNullorEmpty(request.getCommodityCode()) && (!request.getCommodityCode().equals("<ALL>"))) {
                     query.setParameter("COMM_REF_NUM", request.getCommodityCode());
                 }
-                if (!StringHelper.isNullorEmpty(request.getSrCategoryCommodity()) && (request.getSrCategoryCommodity().equals("<ALL>"))) {
+                if (!StringHelper.isNullorEmpty(request.getSrCategoryCommodity()) && (!request.getSrCategoryCommodity().equals("<ALL>"))) {
                     query.setParameter("SR_CATEGORY_CC", request.getSrCategoryCommodity());
                 }
                 break;

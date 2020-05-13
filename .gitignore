@@ -26,3 +26,6 @@ CleanDBTool/CleanDBToolApplication/.idea/
 CleanDBTool/cleandbtool/directory.inf
 CleanDBTool/CleanDBToolApplication/cleandbtool/
 CleanDBTool/cleandbtool/
+SQLViewUtilty/SQLViewUtiltyApplication/target/
+SQLViewUtilty/SQLViewUtiltyApplication/.idea/
+SQLViewUtilty/SQLViewUtiltyApplication/sqlviewutilty/

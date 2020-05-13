@@ -1,4 +1,4 @@
-// LINT_TAG 9C88BCB398C16CB37D6C2E1638CF043A66FA4921AE48C55FA72C8771A153919C
+// LINT_TAG CD69527ABDCF51D4138066A398F57497B5DAF0408BFF446D6B6E35DE52CBD5E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -518,10 +518,14 @@ public class PopupMigrationService {
                                 if(caType != null) {
                                     caTypePk = caType.getCaTypePk();
                                     GUiCustomRecords record = popupMigrationDao.getGUiCustomRecord(prevRevision, caTypePk, caTypeHist.getTypeRev(), session, "CA");
+//                                    GUiCustomRecords record = customElementDao.getLatestCustomRecord(session, caTypePk, caTypeHist.getTypeRev(), "CA");
                                     if(record == null) {
                                         //Create G_UI_CUSTOM_RECORDS record
-                                        record = new GUiCustomRecords(prevRevision, "system", dateNow, "A", module, caTypePk, caTypeHist.getTypeRev(), "T");
+                                        record = new GUiCustomRecords(1, "system", dateNow, "A", module, caTypePk, caTypeHist.getTypeRev(), "T");
                                         customElementDao.createOrUpdateCustomRecord(session, record);
+                                        session.detach(record);
+                                    } else {
+                                        session.detach(record);
                                     }
                                     prevRevision++;
                                     //Insert G_UI_RECORDS_TO_ELEMENTS
@@ -533,6 +537,7 @@ public class PopupMigrationService {
                                         if(caTypeHist.getTypeDisPopup() != null && caTypeHist.getTypeDisPopup() == popupId) {
                                             GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caDiscrepancy");
                                             customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                            session.detach(operationToCustomRecordRelation);
                                         }
                                         if(caTypeHist.getTypeCaPopup() != null && caTypeHist.getTypeCaPopup() == popupId) {
                                             GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caCauseCorrectiveAction");

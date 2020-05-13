@@ -1,0 +1,23 @@
+All the steps are following to use SQLViewUtilty tool
+
+(1) Source Directory: Directory from where the files will be copied. Use directory chooser to select TipQAWeb where the application expects WEB-INF > interface_setup in TipQAWeb as the source.
+
+(2) Target Directory: Directory where all the files and subfolders of Source directory will be copied based on selection criteria fields(ERP Database Type, Interface Type, MRP Version).
+
+(3) ERP Database Type: It's a drop-down selection box consisting of two options, ORACLE and MSSQL.
+
+(4) Interface Type: It's a drop-down selection box consisting of following options based on ERP Database Type:
+     ERP Database Type(ORACLE): DELTEK, ORACLE
+     ERP Database Type(MSSQL): DELTEK
+
+(5) MRP Version: It's a drop-down selection box consisting of following options based on Interface Type:
+    Interface Type (DELTEK): V7.0, V7.1, V7.1.1.42
+    Interface Type (ORACLE): R12, R12.2.5, V11.5.10
+
+(6) Export SQL: It's a button. When the button is pressed, the SQL export functionality is started. It copies the files and subfolders from the Source Directory to Target Directory.
+
+(7) Log: It will show the logs of Export SQL operation. Log contains the status of every files when it is being copied.
+
+(6) Progress Bar: The progress bar shows the percentage of copying file progress.
+
+Please see the screenshot of SQLViewUtilty Tool SQLViewUtilty.png file.

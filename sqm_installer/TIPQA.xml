@@ -261,6 +261,9 @@
 						<distributionFile>
                             <origin>sm_installation_root/CleanDB-Tool.jar</origin>
                         </distributionFile>
+						<distributionFile>
+                            <origin>sm_installation_root/SQLViewUtilty.jar</origin>
+                        </distributionFile>
                     </distributionFileList>
                 </folder>
                 <folder>
@@ -304,7 +307,26 @@
 						</setWindowsACL>
 					</actionList>
 					<actionList>
-						<changePermissions permissions="0777" files="${installdir}/dbupdater/*"/>
+						<changePermissions permissions="0777" files="${installdir}/cleandbtool/*"/>
+					</actionList>
+                </folder>
+				<folder>
+                    <destination>${installdir}/sqlviewutilty/</destination>
+                    <name>sqlviewutilty</name>
+                    <platforms>all</platforms>
+					<actionList>
+						<clearWindowsACL>
+							<files>${installdir}/sqlviewutilty/*</files>
+						</clearWindowsACL>
+						<setWindowsACL>
+							<action>allow</action>
+							<files>${installdir}/*;${installdir}/sqlviewutilty/*</files>
+							<permissions>file_read_data file_write_data file_execute</permissions>
+							<users>S-1-1-0</users>
+						</setWindowsACL>
+					</actionList>
+					<actionList>
+						<changePermissions permissions="0777" files="${installdir}/sqlviewutilty/*"/>
 					</actionList>
                 </folder>
 				<folder>
