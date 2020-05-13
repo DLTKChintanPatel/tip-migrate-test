@@ -1,4 +1,4 @@
-// LINT_TAG 44E55659E762489D855FED5E3F2F02E9719D8F6F1CC12ABE2B01B7A83EFA1145
+// LINT_TAG 4CE0879153476D5F2370311A14AF7087987EE1A971321D4AD5E863B2EDBAC007
 package com.tiptech.tipqadatamodel.dao;
 
 import java.io.ByteArrayOutputStream;
@@ -18,12 +18,13 @@ import javax.mail.internet.InternetAddress;
 import javax.mail.internet.MimeBodyPart;
 import javax.mail.internet.MimeMessage;
 import javax.mail.internet.MimeMultipart;
-
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JRExporterParameter;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.export.JRPdfExporter;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 public class InterfaceReportsMailDAO {
 
@@ -49,7 +50,7 @@ public class InterfaceReportsMailDAO {
         return session;
     }
 
-    public static boolean sendMail(JasperPrint attachment, List<String> emailRecipients, Date currentDate, TEmailOptions emailOptions) throws MessagingException, JRException {
+    public static boolean sendMail(JasperPrint attachment, List<String> emailRecipients, Date currentDate, TEmailOptions emailOptions, String bodyText, String businessUnit) throws MessagingException, JRException {
         byte[] bytearray = exportReportToByteArray(attachment);
         // Create a multipar message
         Multipart multipart = new MimeMultipart();
@@ -58,6 +59,9 @@ public class InterfaceReportsMailDAO {
         BufferedDataSource bds = new BufferedDataSource(bytearray, "RI Warning Report.pdf");
         msgBodyPart.setDataHandler(new DataHandler(bds));
         msgBodyPart.setFileName(bds.getName());
+        if(bodyText != null) {
+            msgBodyPart.setText(bodyText);
+        }
         multipart.addBodyPart(msgBodyPart);
         
         Session session = createEmailSession(emailOptions.smtpServer,
@@ -72,7 +76,9 @@ public class InterfaceReportsMailDAO {
                 MimeMessage msg = new MimeMessage(session);
                 msg.addHeader("format", "flowed");
                 //        msg.addHeader("Content-Transfer-Encoding", "8bit");
-                msg.setFrom(new InternetAddress(emailOptions.smtpUserName));
+                if(!isNullorEmpty(emailOptions.smtpUserName)) {
+                    msg.setFrom(new InternetAddress(emailOptions.smtpUserName));
+                }
                 msg.setSubject("Supplier Parts Without Planning", "UTF-8");
 
                 // Set the complete message parts
