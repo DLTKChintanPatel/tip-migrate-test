@@ -1,4 +1,4 @@
-// LINT_TAG 610344E4D943D9DDF91B8A88BDA920BB9ACA51545DCA06FDAB87CDFBF4636990
+// LINT_TAG A9F87F4733F501A0160593C1F40FA17A937C818F72262715C805D69DA5AA769C
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -346,6 +346,7 @@ class gtAssetHistoryController extends CodeMaintenanceController {
         if (rows.length > 0) {
             if (!this.screenIsViewOnly) {
                 this.record.toolNum = rows[0].toolNum;
+                this.record.description = rows[0].toolNumDesc;
             }
         }
         angular.element( '#assetNumberQuery' ).modal( 'hide' );
@@ -361,6 +362,19 @@ class gtAssetHistoryController extends CodeMaintenanceController {
         if (!this.isSupplierTransactionEnabled && !this.isTransferTransactionEnabled && !this.screenIsViewOnly) {
             this.record.factoryCode = selectedRow[0].factoryCode;
         }
+    }
+
+    getAssetNumber() {
+        let params = {
+            "toolNum":      this.record.toolNum,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.gtAssetHistoryService.getAssetNumber(params).then(data => {
+            if (data) {
+                this.record.toolNum = data.toolNum;
+                this.record.description = data.toolNumDesc;
+            }
+        });
     }
 }
 

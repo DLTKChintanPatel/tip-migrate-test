@@ -42,7 +42,7 @@
                     <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcLabelPrint === 'T'" ng-disabled="!vm.allowPrintLabel || vm.inspectionViewOnly"><div class="fixed-length" style="width: 125px; font-size:12px">{{vm.vari[0].PRINT_LABEL}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].IP_NC_HISTORY}}" ng-click="vm.openIpNcHistory()"><div class="fixed-length" style="width: 135px;" style="font-size:12px">{{vm.vari[0].IP_NC_HISTORY}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].IP_NC_HISTORY}}" ng-click="vm.openIpNcHist()"><div class="fixed-length" style="width: 135px;" style="font-size:12px">{{vm.vari[0].IP_NC_HISTORY}}</div></button>
                 </div>
             </div>
             <div class="col-md-4">
@@ -135,7 +135,7 @@
                     <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcLabelPrint === 'T'" ng-disabled="!vm.canEditIP() || !vm.allowPrintLabel || vm.inspectionViewOnly"><div class="fixed-length">{{vm.vari[0].PRINT_LABEL}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px;">
-                    <button type="button" class="btn btn-primary " ng-click="vm.openIpNcHistory()" ng-attr-title="{{vm.vari[0].IP_NC_HISTORY}}"><div class="fixed-length">{{vm.vari[0].IP_NC_HISTORY}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-click="vm.openIpNcHistory(vm)" ng-attr-title="{{vm.vari[0].IP_NC_HISTORY}}"><div class="fixed-length">{{vm.vari[0].IP_NC_HISTORY}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px;">
                     <button type="button" class="btn btn-primary " ng-click="vm.showAuditTrail('IP', vm.domain.inspectDetails.ipRec.ipsn)" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'"><div class="fixed-length">{{vm.vari[0].AUDIT_TRAIL}}</div></button>
@@ -362,40 +362,6 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warnClick()">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- IP/NC History -->
-<div class="modal" id="ipNcHistoryModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].IP_NC_HISTORY}}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <tipgrid
-                             gridcontainer="vm.ipHistoryListGridContainer" 
-                             gridconfig="vm.ipHistoryListGridConfig" 
-                             results="vm.ipHistoryListGridData">
-                        </tipgrid>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <tipgrid
-                            gridcontainer="vm.ncHistoryListGridContainer" 
-                            gridconfig="vm.ncHistoryListGridConfig" 
-                            results="vm.ncHistoryListGridData">
-                       </tipgrid>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-disable="false">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

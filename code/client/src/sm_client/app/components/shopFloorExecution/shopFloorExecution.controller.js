@@ -1,4 +1,4 @@
-// LINT_TAG 22CC9B0100BECF836DB49D81F7046415A28391AE575AF437EE62DC5C2ECABD6F
+// LINT_TAG 759E429CC10F5FF9B2990AC1266C0D1CD456C7652BB34A4AD6A5B2CC7F82FC0B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8459,7 +8459,9 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
         params.orderNumber = this.domain.selectedWorkOrderData.workOrder;
-        params.operationCode = element.label;
+        params.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+        params.stepOrder = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
+        params.stepOrderSub = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
         return params;
     }
 
@@ -9141,7 +9143,9 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element("#sfeMachineModal").modal('show');
         this.focusId = 'deviceId';
         this.doFocus();
-        $("#deviceId").select();
+        setTimeout(function() {
+            $("#deviceId").select();
+        }, 0);
     }
 
     hideMachineModal() {

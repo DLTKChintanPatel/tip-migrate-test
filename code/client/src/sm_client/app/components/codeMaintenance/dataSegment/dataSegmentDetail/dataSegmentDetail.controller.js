@@ -1,4 +1,4 @@
-// LINT_TAG 7D5E924907817188AF82DA79DE6DB2CB103AF16DE6EC16D1DF9D4AE2FAE13973
+// LINT_TAG 32774D9C36BE4801AEB288735B37D040F37E8589B7A9D7A447D6F4091F337668
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -165,7 +165,7 @@ class DataSegmentDetailController extends DataSegmentController {
                 (this.segmentRecord.appliesToCH != 'T' || this.segmentRecord.appliesToCH == false)) {
                 sortedSegmentTypeList = angular.copy(this.segmentTypeList);
             } else {
-                sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id != 'spcDataEntry' && segmentType.id != 'customDataCalculation' && segmentType.id != 'timeLapseEvent' && segmentType.id != 'timeControlled');
+                sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id != 'spcDataEntry' && segmentType.id != 'customDataCalculation' && segmentType.id != 'timeLapseEvent' && segmentType.id != 'timeControlled' && segmentType.id != "recordAsset");
             }
             return sortedSegmentTypeList.sort((a, b) => (a.name > b.name) ? 1 : -1);
         }
@@ -265,7 +265,7 @@ class DataSegmentDetailController extends DataSegmentController {
                     let label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
                     this.previewElement.label = label.replace('%1%', this.segmentRecord.assetFamily || '');
                 } else {
-                    this.previewElement.label = '';
+                    this.previewElement.label = '""';
                 }
             }
             /*
@@ -1610,7 +1610,7 @@ class DataSegmentDetailController extends DataSegmentController {
         } else if (this.segmentRecord.assetInputType == 'assetFamily') {
             this.assetTypeLabel = this.vari[0].ASSET_FAMILY_TO_CAPTURE;
         } else {
-            this.assetTypeLabel = '';
+            this.assetTypeLabel = '""';
         }
     }
 
