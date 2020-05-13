@@ -1,4 +1,4 @@
-// LINT_TAG 5FA1DF822E1C816BEB87A320660D5CF7E56A94890E6A7951CF4AD17D81A2F880
+// LINT_TAG 32774D9C36BE4801AEB288735B37D040F37E8589B7A9D7A447D6F4091F337668
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -165,7 +165,7 @@ class DataSegmentDetailController extends DataSegmentController {
                 (this.segmentRecord.appliesToCH != 'T' || this.segmentRecord.appliesToCH == false)) {
                 sortedSegmentTypeList = angular.copy(this.segmentTypeList);
             } else {
-                sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id != 'spcDataEntry' && segmentType.id != 'customDataCalculation' && segmentType.id != 'timeLapseEvent' && segmentType.id != 'timeControlled');
+                sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id != 'spcDataEntry' && segmentType.id != 'customDataCalculation' && segmentType.id != 'timeLapseEvent' && segmentType.id != 'timeControlled' && segmentType.id != "recordAsset");
             }
             return sortedSegmentTypeList.sort((a, b) => (a.name > b.name) ? 1 : -1);
         }
@@ -1610,7 +1610,7 @@ class DataSegmentDetailController extends DataSegmentController {
         } else if (this.segmentRecord.assetInputType == 'assetFamily') {
             this.assetTypeLabel = this.vari[0].ASSET_FAMILY_TO_CAPTURE;
         } else {
-            this.assetTypeLabel = '';
+            this.assetTypeLabel = '""';
         }
     }
 
