@@ -1,4 +1,4 @@
-// LINT_TAG 3415BF93006BDF12626390EB407D1FEC9DB60023104E0D5A3E34FD105ACFCFB
+// LINT_TAG 332D2D66FF1D9FB729E41E546FEC1260754277DD3EA38F93A616A687E46208B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -134,6 +134,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.antlr.stringtemplate.StringTemplate;
@@ -1641,7 +1642,7 @@ public class CustomDataCaptureService {
     public void performOperationCompletionTransaction(List<SnCustomData> snCustomDataList, Long snTransHistSn, String loginId, Date now, String serialnum, String batchNumber) throws IOException, SQLException {
         if(snCustomDataList != null) {
             for(SnCustomData elementData : snCustomDataList){
-                if(StringHelper.isNullorEmpty(elementData.getSerialNum()) && elementData.getBatchNumber().equals(batchNumber)) {
+                if(StringHelper.isNullorEmpty(elementData.getSerialNum()) && Objects.equals(batchNumber, elementData.getBatchNumber())) {
                     SnCustomData snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), 
                             elementData.getSnsn(), elementData.getSerialNum(), elementData.getBusinessUnit(), elementData.getScreenName(), 
                             elementData.getBatchNumber());
