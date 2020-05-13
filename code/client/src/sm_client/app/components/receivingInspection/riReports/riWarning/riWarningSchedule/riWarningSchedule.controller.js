@@ -1,4 +1,4 @@
-// LINT_TAG 44BC232A07195F7B3946C94042A1180C82E24FF9175544A6EE3B0348B8FD9C2E
+// LINT_TAG 39F010A60336089178A0F5550B35470A99394E0B7D5CA35CEB197853C3A6F37B
 'use strict';
 import $log from 'hlog';
 import RiWarningController from '../riWarning.controller';
@@ -152,6 +152,7 @@ class RiWarningScheduleController extends RiWarningController {
                 this.enableDisableBtn = this.getVariMessage(this.queryData.agentStatus == 'Stopped' ? "ACTIVE_AGENT" : "DEACTIVATE_AGENT");
                 this.tRIWarningOptions = angular.copy(data.data.agentInfoList[0].agentOptions['TRIWarningOptions.Data']);
                 this.OriginalTRIWarningOptions = angular.copy(data.data.agentInfoList[0].agentOptions['TRIWarningOptions.Data']);
+                this.PageContent = angular.copy(this.tRIWarningOptions.PageContent);
                 this.setScheduleTime();
             } else {
                 this.tRIWarningOptions = {};
@@ -161,6 +162,7 @@ class RiWarningScheduleController extends RiWarningController {
 
     saveScheduleData() {
         let agentOptionsJson = {};
+        this.tRIWarningOptions.PageContent = angular.copy(this.PageContent);
         agentOptionsJson["TRIWarningOptions.Data"] = angular.copy(this.tRIWarningOptions);
         agentOptionsJson["TRIWarningOptions.Data"].ScheduleInterval = this.convertScheduleTimeToString();
         let agentOptionsString = JSON.stringify(agentOptionsJson);
@@ -181,6 +183,7 @@ class RiWarningScheduleController extends RiWarningController {
                     this.queryData = angular.copy(data.agentInfo);
                     this.OriginalTRIWarningOptions = angular.copy(data.agentInfo.agentOptions['TRIWarningOptions.Data']);
                     this.tRIWarningOptions = angular.copy(this.OriginalTRIWarningOptions);
+                    this.PageContent = angular.copy(this.tRIWarningOptions.PageContent);
                     this.setScheduleTime();
                 }
             });
@@ -189,6 +192,7 @@ class RiWarningScheduleController extends RiWarningController {
     cancelSaving() {
         this.recordEdited = false;
         this.tRIWarningOptions = angular.copy(this.OriginalTRIWarningOptions);
+        this.PageContent = angular.copy(this.tRIWarningOptions.PageContent);
         this.setScheduleTime();
     }
 
