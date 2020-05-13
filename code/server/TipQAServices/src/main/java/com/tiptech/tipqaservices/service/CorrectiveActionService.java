@@ -1,4 +1,4 @@
-// LINT_TAG 7DD7623851C23B038E68A438E95838DFA01BECEBFF3231D9CA1517017C447B81
+// LINT_TAG 94858E75DA2D1745F1CDC295D489025E4E4199860282A30E9109F511F57817DF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -975,8 +975,8 @@ public class CorrectiveActionService extends BaseDAO {
             caTaskPlanDTO.setLastEscLoginid(null);
         }
         //set new escalation date on assigned to value change
-        if (caTaskPlanDTO.getAssignTo() != null && (!caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo()) || caTaskPlanOrig.getNextEscDate() == null || !caTaskPlanDTO.getDateActionDue().equals(caTaskPlanOrig.getAssignTo()) || !caTaskPlanDTO.getDateExtended().equals(caTaskPlanOrig.getDateExtended()))
-                && request.getEscNotifyWfl() != null && caTaskPlanDTO.getDateActionDue() != null && !isNullorEmpty(caTaskPlanDTO.getAssignTo())) {
+        if (caTaskPlanDTO.getAssignTo() != null && (caTaskPlanDTO.getDateActionDue() != null || caTaskPlanDTO.getDateExtended() != null) && (!caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo()) || caTaskPlanOrig.getNextEscDate() == null || ((caTaskPlanDTO.getDateActionDue() != null && !caTaskPlanDTO.getDateActionDue().equals(caTaskPlanOrig.getDateActionDue())) || (caTaskPlanDTO.getDateActionDue() == null && caTaskPlanOrig.getDateActionDue() != null)) || ((caTaskPlanDTO.getDateExtended() != null && !caTaskPlanDTO.getDateExtended().equals(caTaskPlanOrig.getDateExtended())) || (caTaskPlanDTO.getDateExtended() == null && caTaskPlanOrig.getDateExtended() != null)))
+                && request.getEscNotifyWfl() != null && !isNullorEmpty(caTaskPlanDTO.getAssignTo())) {
             Date indexDate = caTaskPlanDTO.getDateExtended() != null ? caTaskPlanDTO.getDateExtended() : caTaskPlanDTO.getDateActionDue();
             caTaskPlanDTO.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, request.getEscNotifyWfl(), caTaskPlanDTO.getBusinessUnit()));
         }
@@ -1175,6 +1175,23 @@ public class CorrectiveActionService extends BaseDAO {
                         return response;
                     }
                 }
+
+                if("WCA".equals(caRecord.getCaStatus()) && ((caRecord.getCaDateReq() != null && !caRecord.getCaDateReq().equals(originalCaRecord.getCaDateReq())) || (caRecord.getCaDateReq() == null && originalCaRecord.getCaDateReq() != null) || (caRecord.getCaExtension() != null && caRecord.getCaExtension().equals(originalCaRecord.getCaExtension())))) {
+                    Date date = null;
+                    if (caRecord.getCaExtension() != null) {
+                        date = caRecord.getCaExtension();
+                    } else if (caRecord.getCaDateReq() != null) {
+                        date = caRecord.getCaDateReq();
+                    }
+                    Integer escNotifyWCA = caType.getEscNotifyWca();
+                    if (escNotifyWCA != null && date != null) {
+                        caRecord.setNextEscDate(nextDateInRange.calculateNextDate(date, escNotifyWCA, caRecord.getBusinessUnit()));
+                    } else {
+                        caRecord.setLastEscLoginid("");
+                        caRecord.setNextEscDate(null);
+                    }
+                }
+
 
                 //changed caType
                 if(originalCaRecord != null && originalCaRecord.getCaType() != null && !originalCaRecord.getCaType().equals(caRecord.getCaType())) {
