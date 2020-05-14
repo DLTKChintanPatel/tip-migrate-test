@@ -1,4 +1,4 @@
-// LINT_TAG FB6CA68E78CA7C730FD1174673255583023318C172A56F79E18F917360F49DFA
+// LINT_TAG 44EFD6A4891327E3B72FFC6E51ACF709C47A36662A759DE499F5E10E59A5215E
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -242,9 +242,17 @@ class GtProcessCaliResultsController extends GtResultController {
         return this.domain.viewOnlyUser || !this.domain.gtSelectRow || !this.domain.gtSelectRow.gtsn || this.domain.gtSelectRow.inspStatus == "W" || this.domain.lockedByOther;
     }
 
+    isReadOnlyOrNoEditClsAccess() {
+        return this.screenIsReadOnly() || !this.hasEditClsAccess();
+    }
+
+    hasEditClsAccess() {
+        return self.domain.gtSelectRow.inspStatus != 'C' || (self.domain.gtSelectRow.inspStatus == 'C' && self.userData.gtData.gtPwadmin.editClosedCal == 'T');
+    }
+
     getAttachmentSettings() {
         this.inspectorsRemarksSettings = {
-            "isViewOnly":          this.screenIsReadOnly(),
+            "isViewOnly":          this.isReadOnlyOrNoEditClsAccess(),
             "moduleType":          "GT",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -355,7 +363,7 @@ class GtProcessCaliResultsController extends GtResultController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.viewOnlyUser) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.viewOnlyUser && self.hasEditClsAccess()) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openAssetNumberFindFormModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -372,7 +380,7 @@ class GtProcessCaliResultsController extends GtResultController {
                                     self.toolGridDataModified();
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.viewOnlyUser) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.viewOnlyUser && self.hasEditClsAccess()) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openAssetNumberFindFormModal(${options.rowIndex})">`;
@@ -390,7 +398,7 @@ class GtProcessCaliResultsController extends GtResultController {
             });
         };
         gridConfig.onCellClick = (e) => {
-            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.viewOnlyUser) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.viewOnlyUser || !self.hasEditClsAccess() ) {
                 e.component.columnOption("toolNum", "allowEditing", false);
             } else {
                 e.component.columnOption("toolNum", "allowEditing", true);
@@ -1576,10 +1584,10 @@ class GtProcessCaliResultsController extends GtResultController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.screenIsReadOnly()';
+        editorConfig.readOnly = 'vm.isReadOnlyOrNoEditClsAccess()';
         editorConfig.bindingOptions = {
             "value":    'vm.currentCalibRec.remarkText',
-            "readOnly": 'vm.screenIsReadOnly()',
+            "readOnly": 'vm.isReadOnlyOrNoEditClsAccess()',
             "disabled": 'false'
         };
         return editorConfig;
