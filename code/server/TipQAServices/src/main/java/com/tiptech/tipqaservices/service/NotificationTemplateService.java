@@ -1,4 +1,4 @@
-// LINT_TAG E8730FDD4156916787691B697BDFC5EF11FCD180907DB192EED1923032A21CBD
+// LINT_TAG 44A3F70C410EAB61CA22237AA77CBF0446E7EF8C77E29AB202666E270FAED98A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -406,7 +406,9 @@ public class NotificationTemplateService {
             emailResponse.setSupervisorNotFound(true);
             emailResponse.setSentSuccess(true);
         }
-        acIds = businessUnitDAO.getAcIds(toId);
+        if(toId != null && !TipUtils.isApprovalGroup(toId)) {
+            acIds = businessUnitDAO.getAcIds(toId);
+        }
         if (response) {
             emailResponse.setLastSuccessfulSentId(acIds);
             emailResponse.setSentSuccess(response);
@@ -1602,7 +1604,9 @@ public class NotificationTemplateService {
         if (!StringHelper.isNullorEmpty(toId) && !userLogin.equals(toId)) {
             response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "",
                     ncTaskPlanAssignTo);
-            acIds = businessUnitDAO.getAcIds(toId);
+            if(toId != null && !TipUtils.isApprovalGroup(toId)) {
+                acIds = businessUnitDAO.getAcIds(toId);
+            }
         } else {
             emailResponse.setSupervisorNotFound(true);
             emailResponse.setSentSuccess(true);
@@ -1638,7 +1642,9 @@ public class NotificationTemplateService {
                     // will stop
             emailResponse.setSentSuccess(true); // mocking
         }
-        acIds = businessUnitDAO.getAcIds(toId);
+        if(toId != null && !TipUtils.isApprovalGroup(toId)) {
+            acIds = businessUnitDAO.getAcIds(toId);
+        }
         if (response) {
             emailResponse.setSentSuccess(response);
             emailResponse.setLastSuccessfulSentId(acIds);
@@ -1664,7 +1670,9 @@ public class NotificationTemplateService {
             toId = chRecord.getChWhoResp();
         }
         if (!StringHelper.isNullorEmpty(toId)) {
-            acIds = businessUnitDAO.getAcIds(toId);
+            if(!TipUtils.isApprovalGroup(toId)) {
+                acIds = businessUnitDAO.getAcIds(toId);
+            }
             response = writeEmailRecordForCh(chRecord, templateDescription, comments, escalation, toId, acIds);
         } else {
             emailResponse.setSupervisorNotFound(true);
@@ -1852,7 +1860,9 @@ public class NotificationTemplateService {
         if (!userLogin.equals(toId)) {
 
             if (!StringHelper.isNullorEmpty(toId)) {
-                acIds = businessUnitDAO.getAcIds(toId);
+                if(!TipUtils.isApprovalGroup(toId)) {
+                    acIds = businessUnitDAO.getAcIds(toId);
+                }
                 response = writeEmailRecordForDm(dmRecord, templateDescription, comments, escalation, toId, "");
             } else {
                 emailResponse.setSupervisorNotFound(true);

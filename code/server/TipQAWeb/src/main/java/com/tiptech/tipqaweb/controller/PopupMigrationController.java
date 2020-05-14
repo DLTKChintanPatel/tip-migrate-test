@@ -55,11 +55,12 @@ public class PopupMigrationController {
     }
 
     //CA popup ID 34 => CA Discrepancy Popup(1)
-    @RequestMapping(value = "/migration/caPopup34", method = RequestMethod.PUT)
+    //CA Popup ID 35 => CA Generic Popup(2)
+    @RequestMapping(value = "/migration/caPopup", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO migrateCaPopup34(@RequestBody PopupMigrationRequestDTO requestDTO) throws Exception {
         BaseDTO responseDTO = null;
         try {
-            responseDTO = popupMigrationService.migrateCaPopup34(requestDTO);
+            responseDTO = popupMigrationService.migrateCaPopup(requestDTO);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             responseDTO = new BaseDTO();
@@ -67,19 +68,4 @@ public class PopupMigrationController {
         }
         return responseDTO;
     }
-
-    //CA Popup ID 35 => CA Generic Popup(2)
-    @RequestMapping(value = "/migration/caPopup35", method = RequestMethod.PUT)
-    public @ResponseBody BaseDTO migrateCaPopup35(@RequestBody PopupMigrationRequestDTO requestDTO) throws Exception {
-        BaseDTO responseDTO = null;
-        try {
-            responseDTO = popupMigrationService.migrateCaPopup35(requestDTO);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            responseDTO = new BaseDTO();
-            responseDTO.setMessage(e.getMessage());
-        }
-        return responseDTO;
-    }
-
 }

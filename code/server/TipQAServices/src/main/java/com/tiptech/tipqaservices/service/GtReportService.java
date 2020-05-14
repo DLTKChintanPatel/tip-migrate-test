@@ -1,4 +1,4 @@
-// LINT_TAG 65FA1B5945367DE88C4C72B55A8A456507735CCBEC38E8609D60765F012A8075
+// LINT_TAG 376C1A86C82E7B73A5F938B90607D84443FDBF93F1B1B0BFBBAD484DEE7D5AAC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -65,7 +65,9 @@ import com.tiptech.tipqadatamodel.dto.GtProcessReportToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByEmployeeDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByTransferDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtStdUsedCalReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtStdUsedReportResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtStdUsedRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTestStationReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCurrentlyInUseReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
@@ -92,6 +94,7 @@ import com.tiptech.tipqaservices.dto.GtRRAnalysisReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRReportTableChartDTO;
 import com.tiptech.tipqaservices.dto.GtRRReportTableDTO;
 import com.tiptech.tipqaservices.dto.GtRRReportXYChartDTO;
+import com.tiptech.tipqaservices.dto.GtStdUsedResponeListDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -377,26 +380,32 @@ public class GtReportService {
     public ReportResponseDTO fillCertificationLetter(String compiledReportFilePath, GtCertificationLetterDTO req) throws JRException, IOException { 
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<String> simpleBuList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        CertificationLetterDTO gtsnRecord = gtReportsDAO.certificationLetter(req, businessUnitList);      
+        CertificationLetterDTO gtsnRecord = gtReportsDAO.certificationLetter(req, businessUnitList);
         Map parameters = new HashMap();
         parameters.put("reportHeader", "Certificate Of Calibration");
-        parameters.put("serialNumber", gtsnRecord.getManufacturerSn());
+        parameters.put("gtsn", gtsnRecord.getGtsn());
+        parameters.put("gType", gtsnRecord.getgType());
         parameters.put("toolNum", gtsnRecord.getToolNum());
         parameters.put("toolDesc", gtsnRecord.getToolNumDesc());
-        parameters.put("modelNumber", gtsnRecord.getModelNum());
         parameters.put("manufacturer", gtsnRecord.getManufacturer());
-        //Currently do not know where this should be populated from spoke with jmw and he was also unclear
-        //parameters.put("drawingNumber", gtsnRecord.get());
-        parameters.put("poNumber", gtsnRecord.getPoNumber());
-        parameters.put("performedBy", gtsnRecord.getLoginId());
-        parameters.put("calibrationDate", gtsnRecord.getCompleteDate());
-        parameters.put("calibrationResult", gtsnRecord.getCalPassFail());
-        parameters.put("certNumber", gtsnRecord.getCertificateNum());
-        parameters.put("gType", gtsnRecord.getgType());
         parameters.put("unitOfMeasure", gtsnRecord.getUnitOfMeasure());
-        parameters.put("procedureUsed", gtsnRecord.getCommRefNum());
+        parameters.put("commonRefNum", gtsnRecord.getCommRefNum());
+        parameters.put("poNumber", gtsnRecord.getPoNumber());
+        parameters.put("drawingNumber", gtsnRecord.getDrawingNumber());
+        parameters.put("endLogin", gtsnRecord.getLoginId());
+        parameters.put("completeDate", gtsnRecord.getCompleteDate());
+        parameters.put("calPassFail", gtsnRecord.getCalPassFail());
+        parameters.put("manufacturerSn", gtsnRecord.getManufacturerSn());
+        parameters.put("modelNumber", gtsnRecord.getModelNum());
+        //Currently do not know where this should be populated from spoke with jmw and he was also unclear
         parameters.put("temperature", gtsnRecord.getTempature());
         parameters.put("humidity", gtsnRecord.getHumidity());
+        parameters.put("frequency", getReportFrequeny(gtsnRecord.getFrequency(), gtsnRecord.getFrequencyType()));
+        parameters.put("nextCalDate", gtsnRecord.getNextCalDate());
+        parameters.put("certNumber", gtsnRecord.getCertificateNum());
+        parameters.put("procedureUsed", gtsnRecord.getCommRefNum());
+        parameters.put("calibrationResult", gtsnRecord.getCalPassFail());
+        parameters.put("serialNumber", gtsnRecord.getManufacturerSn());
         parameters.put("calibratedWithAdjustments", gtsnRecord.getCalAdjReq());
         byte dearr[] = userInfo.getReportHeaderImage();
         if(dearr != null && req.isShowImage()){
@@ -472,6 +481,10 @@ public class GtReportService {
             //List<GtCalResult> resultList = gtProcessDAO.getGtCalResultList(req.getBusinessUnit(), req.getGtsn());
             JRBeanCollectionDataSource relationDataSource = new JRBeanCollectionDataSource(resultList);
             parameters.put("relationData", relationDataSource);
+
+            List<GtStdUsedCalReportResponseDTO> standToolDataReportList = getStdToolCalReport(gtsnRecord.getToolNum(), req.getBusinessUnit(), gtsnRecord.getGtsn());
+            JRBeanCollectionDataSource standToolDataSource = new JRBeanCollectionDataSource(standToolDataReportList);
+            parameters.put("standToolData", standToolDataSource);
         }
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
@@ -563,7 +576,7 @@ public class GtReportService {
         List<GtLabelDTO> labelContents = new ArrayList<>();
         GtCalRecord gtCalRecord = gtCalRecordDAO.getGtCalRecord(request.getBusinessUnit(), request.getGtsn());
         GtMaster gtMaster =  gtMasterDAO.getGtMaster(request.getBusinessUnit(), gtCalRecord.getToolNum());
-        GtLabelDTO gtLabelDTO = new GtLabelDTO(gtMaster.getToolNum(), gtMaster.getPartNumber(), gtCalRecord.getCompleteDate(), gtCalRecord.getNextCalDate(), gtMaster.getPassFail(), gtMaster.getCertificateNum(), gtMaster.getToolNumDesc());
+        GtLabelDTO gtLabelDTO = new GtLabelDTO(gtMaster.getToolNum(), gtMaster.getPartNumber(), gtCalRecord.getCompleteDate(), gtCalRecord.getNextCalDate(), gtCalRecord.getCalPassFail(), gtCalRecord.getCertificateNum(), gtMaster.getToolNumDesc());
         labelContents.add(gtLabelDTO);
         JRBeanCollectionDataSource gtLabelDataSource = new JRBeanCollectionDataSource(labelContents);
 
@@ -1543,5 +1556,23 @@ public class GtReportService {
             gtProcessReportToolCriteriaList = prepareCriteriaDtoForReport(critList, businessUnits, null);
         }
         return gtProcessReportToolCriteriaList;
+    }
+
+    private List<GtStdUsedCalReportResponseDTO> getStdToolCalReport (String toolNum, String businessUnit, Long gtsn){
+        List<GtStdUsedCalReportResponseDTO> standToolDataReportList = new ArrayList<>();
+
+        List<GtStdUsedReportResponseDTO> standToolDataList = gageAndToolService.getGtStdToolsUsedList(toolNum, businessUnit);
+        for(GtStdUsedReportResponseDTO standToolData : standToolDataList) {
+            GtStdUsedCalReportResponseDTO gtStdUsedCalReportResponse = new GtStdUsedCalReportResponseDTO();
+            copyProperties(standToolData, gtStdUsedCalReportResponse);
+            gtStdUsedCalReportResponse.setGtsn(gtsn);
+            standToolDataReportList.add(gtStdUsedCalReportResponse);
+        }
+
+        return standToolDataReportList;
+    }
+
+    private String getReportFrequeny(Long frequency, String frequencyType){
+        return (frequency != null) ? (frequency.toString()+ " " + frequencyType) : frequencyType;
     }
 }

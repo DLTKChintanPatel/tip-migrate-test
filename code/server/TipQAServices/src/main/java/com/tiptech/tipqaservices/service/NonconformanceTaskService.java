@@ -487,6 +487,7 @@ public class NonconformanceTaskService {
                 temp.setNcTaskPlanTemplateUpper(ncTaskPlanTemplateUpper);
                 temp.setNcTaskPlanTemplateLower(taskPlanLowerList);
                 response.add(temp);
+                responseObj.setTypeTemplateRel(false);
             }           
         }
         responseObj.setTaskPlanTemplates(response);

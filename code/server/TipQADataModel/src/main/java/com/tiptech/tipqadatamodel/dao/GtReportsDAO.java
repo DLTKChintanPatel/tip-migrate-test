@@ -40,6 +40,7 @@ import com.tiptech.tipqadatamodel.dto.GtPmHistoryReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByEmployeeDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByTransferDTO;
+import com.tiptech.tipqadatamodel.dto.GtStdUsedCalReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCurrentlyInUseReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
@@ -1287,7 +1288,9 @@ public class GtReportsDAO {
         sql.append(" GT_CAL_RECORD.CAL_ADJ_REQ, GT_MASTER.MODEL_NUM, GT_MASTER.MANUFACTURER_SN, \n");
         sql.append(" GT_MASTER.TOOL_NUM_DESC, GT_MASTER.INV_REF_DOC, GT_MASTER.PO_NUMBER, \n");
         sql.append(" GT_MASTER.CATEGORY, GT_MASTER.UNIT_OF_MEASURE, GT_CAL_RECORD.COMM_REF_NUM, \n");
-        sql.append(" GT_MASTER.MANUFACTURER, GT_TYPE.CERT_REPORT_MTSN, GT_MASTER.GTYPE, GT_CAL_RECORD.CERTIFICATE_NUM  FROM  GT_CAL_RECORD LEFT JOIN \n");
+        sql.append(" GT_MASTER.MANUFACTURER, GT_TYPE.CERT_REPORT_MTSN, GT_MASTER.GTYPE, GT_CAL_RECORD.CERTIFICATE_NUM, \n");
+        sql.append(" GT_MASTER.FREQUENCY, GT_CAL_RECORD.NEXT_CAL_DATE, GT_MASTER.FREQUENCY_TYPE \n");
+        sql.append(" FROM  GT_CAL_RECORD LEFT JOIN \n");
         sql.append(" GT_MASTER ON  (GT_CAL_RECORD.TOOL_NUM=GT_MASTER.TOOL_NUM)  AND   \n");
         sql.append(" (GT_CAL_RECORD.BUSINESS_UNIT=GT_MASTER.BUSINESS_UNIT)  LEFT JOIN GT_TYPE ON   \n");
         sql.append(" (GT_MASTER.GTYPE=GT_TYPE.GTYPE)  AND  (GT_MASTER.BUSINESS_UNIT=GT_TYPE.BUSINESS_UNIT)   \n");
