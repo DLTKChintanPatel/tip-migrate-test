@@ -1,4 +1,4 @@
-// LINT_TAG 6BE462026F1FB7793DCB52CB23E4EC34C185D3DADE2A4A4E331F40B1049D7FC9
+// LINT_TAG E36497941344C325D1EE417BBC8BDCBE05397568AAAE9BE2BE5FCABB8F755564
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,15 @@ public class GUiRecordsToElements extends DomainBase {
         this.isRequired = StringHelper.isNullorEmpty(isRequired) ? "F" : isRequired;
         this.screenName = screenName;
         this.gUiElementsRevision = gUiElementsRevision;
+    }
+
+    public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired, String screenName, Long gUiElementsRevision, Clob elementSpecData) {
+        this.GUiCustomRecordsPk = GUiCustomRecordsPk;
+        this.GUiElementsPk = GUiElementsPk;
+        this.isRequired = StringHelper.isNullorEmpty(isRequired) ? "F" : isRequired;
+        this.screenName = screenName;
+        this.gUiElementsRevision = gUiElementsRevision;
+        this.elementSpecData = elementSpecData;
     }
 
     public long getGUiCustomRecordsPk() {

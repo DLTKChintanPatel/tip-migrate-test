@@ -1,4 +1,4 @@
-// LINT_TAG 321F8C36520FE014D4C3623ED4A29A37847AB7C080AD95EAF1EE3A64719CCADD
+// LINT_TAG 3A41F6C869674F738C7D8E3D3DA27B71085203E30C75910131197374D7FCD14B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -622,7 +622,11 @@ public class CustomDataCaptureService {
                 //Copy the elements of other screen in relation table with updated GUiRecordsToElements revision
                 for(CustomElementDTO element : elementInOtherScreen) {
                     Long maxRev = Arrays.stream(modulesToSaveRevision).anyMatch(request.getModuleName()::equals) ? customElementDao.getUiElementByElementId(element.getElementId()).getRevision() : null;
-                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), element.getElementId(), element.getIsRequired(), element.getScreenName(),maxRev);
+                    Clob clobObject = null;
+                    if (element.getElementSpecData() != null) {
+                        clobObject = new javax.sql.rowset.serial.SerialClob(element.getElementSpecData().toCharArray());
+                    }
+                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), element.getElementId(), element.getIsRequired(), element.getScreenName(),maxRev, clobObject);
                     LOGGER.debug("The operation to custom record relation copied is : "+ operationToCustomRecordRelation);
                     customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                 }
@@ -768,7 +772,7 @@ public class CustomDataCaptureService {
                 customElement.setIsRequired(recordToElementRel.getIsRequired()); 
                 customElement.setScreenName(recordToElementRel.getScreenName());
                 if(recordToElementRel.getElementSpecData() != null) {
-                    Clob clobObject = element.getAttributes();
+                    Clob clobObject = recordToElementRel.getElementSpecData();
                     String clobString = clobObject.getSubString(1, (int) clobObject.length());
                     customElement.setElementSpecData(clobString);
                 }
@@ -800,12 +804,16 @@ public class CustomDataCaptureService {
                     GUiRecordsToElements elementProp = new GUiRecordsToElements();
                     elementProp.setIsRequired(elementDto.getIsRequired());
                     elementProp.setScreenName(elementDto.getScreenName());
+                    if (elementDto.getElementSpecData() != null) {
+                        Clob clobObject = new javax.sql.rowset.serial.SerialClob(elementDto.getElementSpecData().toCharArray());
+                        elementProp.setElementSpecData(clobObject);
+                    }
                     elementsMap.put(elementDto.getElementId(), elementProp);
                 }
                 GUiRecordsToElements operationToCustomRecordRelation = null;
                 for(long elmentPk: allElementsPk) {
                     long maxRev = customElementDao.getUiElementByElementId(elmentPk).getRevision();
-                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecord.getGUiCustomRecordsPk(), elmentPk, elementsMap.get(elmentPk).getIsRequired(), elementsMap.get(elmentPk).getScreenName(), maxRev);
+                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecord.getGUiCustomRecordsPk(), elmentPk, elementsMap.get(elmentPk).getIsRequired(), elementsMap.get(elmentPk).getScreenName(), maxRev,elementsMap.get(elmentPk).getElementSpecData());
                     customElementDao.updateRecordsToElementsRelation(operationToCustomRecordRelation);
                 }
             }
