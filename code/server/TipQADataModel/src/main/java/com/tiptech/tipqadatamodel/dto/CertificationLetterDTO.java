@@ -1,4 +1,4 @@
-// LINT_TAG B477BD63772246E6F0BD85230492E13110C69BF3B9660E86C4F599BFF2EF9AA8
+// LINT_TAG 6E6E723715E90BF67296B7E8C7B6817EA79E1C63B90EF80E7286A29BF2A919E8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,10 @@ public class CertificationLetterDTO {
     private Long certReportMtsn;
     private String gType;
     private String certificateNum;
+    private Long frequency;
+    private Date nextCalDate;
+    private String frequencyType;
+    private String  drawingNumber;
 
     public CertificationLetterDTO() {
     }
@@ -60,6 +64,9 @@ public class CertificationLetterDTO {
         this.certReportMtsn = (item[18] != null) ? ((Number)item[18]).longValue() : null;
         this.gType = (String) item[19];
         this.certificateNum = (String) item[20];
+        this.frequency = (item[21] != null) ? ((Number)item[21]).longValue() : null;
+        this.nextCalDate = (Date) item[22];
+        this.frequencyType = (String) item[23];;
     }
 
     public CertificationLetterDTO(Long gtsn, String toolNum, String loginId, Long calMtsn, Date completeDate, Long tempature, Long humidity, String calPassFail, String calAdjReq, String modelNum, String manufacturerSn, String toolNumDesc, String invRefDoc, String poNumber, String category, String unitOfMeasure, String commRefNum, String manufacturer, Long certReportMtsn) {
@@ -250,5 +257,37 @@ public class CertificationLetterDTO {
 
     public void setCertificateNum(String certificateNum) {
         this.certificateNum = certificateNum;
+    }
+
+    public Long getFrequency() {
+        return frequency;
+    }
+
+    public void setFrequency(Long frequency) {
+        this.frequency = frequency;
+    }
+
+    public Date getNextCalDate() {
+        return nextCalDate;
+    }
+
+    public void setNextCalDate(Date nextCalDate) {
+        this.nextCalDate = nextCalDate;
+    }
+
+    public String getDrawingNumber() {
+        return drawingNumber;
+    }
+
+    public void setDrawingNumber(String drawingNumber) {
+        this.drawingNumber = drawingNumber;
+    }
+
+    public String getFrequencyType() {
+        return frequencyType;
+    }
+
+    public void setFrequencyType(String frequencyType) {
+        this.frequencyType = frequencyType;
     }
 }
