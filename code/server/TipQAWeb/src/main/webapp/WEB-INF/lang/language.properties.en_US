@@ -9955,3 +9955,6 @@ SELECT_COMPLETED_SOURCE_INSPECTION = Select Completed Source Inspection
 TOTAL_QUANTITY_RECEIVED = Total Quantity Received
 RECEIVER_QUANTITY_GREATER_THAN_SI_QUANTITY = The Receiver's Quantity is greater than the Source Inspection Quantity. Do you wish to continue?
 AUTOFILL_RI_CRITERIA_WITH_SI_CRITERIA = Do you want to auto-fill the Receiving Inspection Criteria with the matching Source Inspection Criteria?
+MORE_THAN_ONE_PARENT = More than one parent for child!
+PARENT_OWN_CHILD = Do you wish this parent to own this child and provide revision control?
+DOCUMENT_NOT_FOUND = The document was not found.
