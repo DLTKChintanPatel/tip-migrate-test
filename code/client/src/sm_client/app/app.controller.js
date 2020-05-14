@@ -1,4 +1,4 @@
-// LINT_TAG FFB06A768FEC1237F4553A05153299E703525F2C430B1EFB89E1C497575E5190
+// LINT_TAG 500FF7825598DDADA21A03080D6222081EA76DC71A6FCC352E7DEC946B8226D7
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1011,6 +1011,29 @@ class AppController extends ComponentController {
         });
         */
         //Get TipQaVersion
+    }
+
+    openHelpInfo(helpId, self_) {
+        //    Syntax:
+        //    FMCOpenHelp( id, skinName, searchQuery, firstPick )
+        //
+        //    id          - Identifier that was created in Flare. This can be either the identifier name or value. The topic and skin
+        //                  that is associated with the id will be used. If no skin is associated with the id, skinName will be used.
+        //                  Alternatively, id may contain a topic path. In this case, the specified topic will be loaded with the skin
+        //                  that is specified in skinName. Specify null to use the help system's default starting topic.
+        //    skinName    - This is a string indicating the name of the skin to use when opening the help system. Specify null to use
+        //                  the default skin or to use the skin that is associated with id. If a skin is associated with id AND a skin
+        //                  is specified in skinName, skinName will take precedence.
+        //    searchQuery - This is a string indicating the search query used when opening the help system. If a search query is specified,
+        //                  the help system will start with the search pane open and the search query executed. Specify null to open
+        //                  the help system without a search query.
+        //    firstPick   - This is a boolean indicating whether to automatically open the topic from the first search result that is
+        //                  returned by the search query (see searchQuery parameter). Use null if no search query was specified.
+        //
+        let timer = setTimeout(function () {
+            FMCOpenHelp( helpId, null, null, null );
+        }, 5000);
+        self_.timer = timer;
     }
 
     updateBU(BU) {
