@@ -1,4 +1,4 @@
-// LINT_TAG 332D2D66FF1D9FB729E41E546FEC1260754277DD3EA38F93A616A687E46208B7
+// LINT_TAG 321F8C36520FE014D4C3623ED4A29A37847AB7C080AD95EAF1EE3A64719CCADD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -610,7 +610,7 @@ public class CustomDataCaptureService {
                 for(long elmentId : request.getElementIds().keySet()) {
                     Long maxRev = Arrays.stream(modulesToSaveRevision).anyMatch(request.getModuleName()::equals) ? customElementDao.getUiElementByElementId(elmentId).getRevision() : null;
                     operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), elmentId, request.getElementIds().get(elmentId), request.getScreenName(), maxRev);
-                    customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                    customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation, request.getElementSpecData().get(elmentId));
                     
                     LOGGER.debug("The operation to custom record relation is : "+ operationToCustomRecordRelation);
                     
@@ -766,7 +766,12 @@ public class CustomDataCaptureService {
                     customElement.setAttributes(clobString);
                 }
                 customElement.setIsRequired(recordToElementRel.getIsRequired()); 
-                customElement.setScreenName(recordToElementRel.getScreenName()); 
+                customElement.setScreenName(recordToElementRel.getScreenName());
+                if(recordToElementRel.getElementSpecData() != null) {
+                    Clob clobObject = element.getAttributes();
+                    String clobString = clobObject.getSubString(1, (int) clobObject.length());
+                    customElement.setElementSpecData(clobString);
+                }
                 customElementsDto.add(customElement);
             }
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 6643DFCB2FF35937C2ADC8EE7685AB0F02376029C0A29822B699AFDCD2BC3A5
+// LINT_TAG 6BE462026F1FB7793DCB52CB23E4EC34C185D3DADE2A4A4E331F40B1049D7FC9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,12 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
+import java.sql.Clob;
+
 
 public class GUiRecordsToElements extends DomainBase {
     
@@ -17,6 +23,11 @@ public class GUiRecordsToElements extends DomainBase {
     private String isRequired;
     private String screenName;
     private Long gUiElementsRevision;
+
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name="ELEMENT_SPEC_DATA", columnDefinition="CLOB", nullable=true)
+    private Clob elementSpecData;
     
     public GUiRecordsToElements() {
     }
@@ -74,6 +85,14 @@ public class GUiRecordsToElements extends DomainBase {
 
     public void setgUiElementsRevision(Long gUiElementsRevision) {
         this.gUiElementsRevision = gUiElementsRevision;
+    }
+
+    public Clob getElementSpecData() {
+        return elementSpecData;
+    }
+
+    public void setElementSpecData(Clob elementSpecData) {
+        this.elementSpecData = elementSpecData;
     }
 
     @Override
