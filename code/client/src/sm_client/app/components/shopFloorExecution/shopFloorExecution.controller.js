@@ -1,4 +1,4 @@
-// LINT_TAG B1FA6F5F9F10A1C685A3C18BFAFB8C705012889BFD0103CD56F92EC4F26848D6
+// LINT_TAG 352B8FF6DAA2C5E60E39A57290B73430DB249C02C035E08DC9EF5D7713AD1C75
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4490,12 +4490,14 @@ class ShopFloorExecutionController extends ComponentController {
                                 this.customDataCaptureView[i].maxlength = 32;
                                 this.customDataCaptureView[i].hasValidInput = true;
                                 this.customDataCaptureView[i].labelOrig = this.customDataCaptureView[i].label;
-                                if (this.customDataCaptureView[i].assetInputType == 'assetNumber') {
-                                    let label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED;
-                                    this.customDataCaptureView[i].label = label.replace('%1%', this.customDataCaptureView[i].assetNumber || '');
-                                } else if (this.customDataCaptureView[i].assetInputType == 'assetFamily') {
-                                    let label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
-                                    this.customDataCaptureView[i].label = label.replace('%1%', this.customDataCaptureView[i].assetFamily || '');
+                                let elementSpecData = this.customDataCaptureView[i].elementSpecData ? JSON.parse(this.customDataCaptureView[i].elementSpecData) : {};
+                                let label = "";
+                                if (this.customDataCaptureView[i].assetInputType === "assetNumber" ) {
+                                    this.customDataCaptureView[i].assetNumber = this.customDataCaptureView[i].assetNumber || elementSpecData.assetNumber || '';
+                                    label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', this.customDataCaptureView[i].assetNumber || '');
+                                } else if (this.customDataCaptureView[i].assetInputType === 'assetFamily') {
+                                    this.customDataCaptureView[i].assetFamily = this.customDataCaptureView[i].assetFamily || elementSpecData.assetFamily || '';
+                                    label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', this.customDataCaptureView[i].assetFamily || '');
                                 }
                             }
                             if (this.customDataCaptureView[i].elementType === 'timeLapseEvent') {
