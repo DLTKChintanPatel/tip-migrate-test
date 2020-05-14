@@ -1,4 +1,4 @@
-// LINT_TAG 81C0F4CE15CB73DF36DAB848FF1D3C0DDDE2380857287AD67B139815F8482BEE
+// LINT_TAG F1E5FA3DC6DE99C0CC3835EFB66692C1D73D781392A7498E62FB43D60B8E6962
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -73,8 +73,8 @@ public class SubscriptionDAO extends BaseDAO {
                    " ns.BUSINESS_UNIT,"+
                    " ns.NC_SUBSCRIPTION_RELATION_PK"+
                    " FROM NC_SUBSCRIPTION_RELATION NS LEFT JOIN AC_IDS AC ON NS.LOGINID = AC.LOGINID"+
-                   "      LEFT JOIN AC_IDS_BUM AB ON AB.LOGINID = AC.LOGINID LEFT JOIN G_DEPARTMENTS D ON AB.DEPT_NUM = D.DEPT_NUMBER"+
-                   " WHERE (AB.BUSINESS_UNIT in (:businessUnits))"+
+                   "      LEFT JOIN AC_IDS_BUM AB ON AB.LOGINID = AC.LOGINID AND AB.BUSINESS_UNIT = NS.BUSINESS_UNIT LEFT JOIN G_DEPARTMENTS D ON AB.DEPT_NUM = D.DEPT_NUMBER"+
+                   " WHERE (NS.BUSINESS_UNIT in (:businessUnits))"+
                    " AND AC.R_STATUS = 'A'"+
                    " AND AB.ALLOW_BU_ACCESS = 'T'");
         if(!StringHelper.isNullorEmpty(req.getLoginId())){
@@ -147,8 +147,8 @@ public class SubscriptionDAO extends BaseDAO {
                    " ca.BUSINESS_UNIT,"+
                    " ca.CA_SUBSCRIPTION_RELATION_PK"+
                    " FROM CA_SUBSCRIPTION_RELATION CA LEFT JOIN AC_IDS AC ON CA.LOGINID = AC.LOGINID"+
-                   "      LEFT JOIN AC_IDS_BUM AB ON AB.LOGINID = AC.LOGINID LEFT JOIN G_DEPARTMENTS D ON AB.DEPT_NUM = D.DEPT_NUMBER"+
-                   " WHERE (AB.BUSINESS_UNIT in (:businessUnits))"+
+                   "      LEFT JOIN AC_IDS_BUM AB ON AB.LOGINID = AC.LOGINID AND AB.BUSINESS_UNIT = CA.BUSINESS_UNIT LEFT JOIN G_DEPARTMENTS D ON AB.DEPT_NUM = D.DEPT_NUMBER"+
+                   " WHERE (CA.BUSINESS_UNIT in (:businessUnits))"+
                    " AND AC.R_STATUS = 'A'"+
                    " AND AB.ALLOW_BU_ACCESS = 'T'");
         if(!StringHelper.isNullorEmpty(req.getLoginId())){
@@ -222,8 +222,8 @@ public class SubscriptionDAO extends BaseDAO {
                    " ns.BUSINESS_UNIT,"+
                    " ns.CH_SUBSCRIPTION_RELATION_PK"+
                    " FROM CH_SUBSCRIPTION_RELATION NS LEFT JOIN AC_IDS AC ON NS.LOGINID = AC.LOGINID"+
-                   "      LEFT JOIN AC_IDS_BUM AB ON AB.LOGINID = AC.LOGINID LEFT JOIN G_DEPARTMENTS D ON AB.DEPT_NUM = D.DEPT_NUMBER"+
-                   " WHERE (AB.BUSINESS_UNIT = :businessUnit)"+
+                   "      LEFT JOIN AC_IDS_BUM AB ON AB.LOGINID = AC.LOGINID AND AB.BUSINESS_UNIT = NS.BUSINESS_UNIT LEFT JOIN G_DEPARTMENTS D ON AB.DEPT_NUM = D.DEPT_NUMBER"+
+                   " WHERE (NS.BUSINESS_UNIT = :businessUnit)"+
                    " AND AC.R_STATUS = 'A'"+
                    " AND AB.ALLOW_BU_ACCESS = 'T'");
         if(!StringHelper.isNullorEmpty(req.getLoginId())){
