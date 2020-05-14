@@ -1,4 +1,4 @@
-// LINT_TAG FF0A329771D0987E7B2AA3AF79EACBBF75A545C738EC0DB580B7DD1680027F77
+// LINT_TAG 232293840B635E29EE16485778FF4D2752DB62C0980B4DC579B94D3A7F1EE85E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,8 @@ public class CustomElementDTO extends BaseDTO{
     private String machineDataRetrievalMethod;
     private String machineDataDeviceId;
     private String machineDataTestName;
+
+    private String elementSpecData;
     
     public long getElementId() {
         return elementId;
@@ -279,7 +281,15 @@ public class CustomElementDTO extends BaseDTO{
     public void setMachineDataTestName(String machineDataTestName) {
         this.machineDataTestName = machineDataTestName;
     }
-    
+
+    public String getElementSpecData() {
+        return elementSpecData;
+    }
+
+    public void setElementSpecData(String elementSpecData) {
+        this.elementSpecData = elementSpecData;
+    }
+
     @Override
     public String toString() {
         return "CustomElementDTO{" + "elementId=" + elementId + ", GUiElementsPk=" + GUiElementsPk + ", label=" + label + ", elementType=" + elementType + ", attributes=" + attributes + ", mruCapable=" + mruCapable + ", isRequired=" + isRequired + ", screenName=" + screenName + ", groupName=" + groupName + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", revision=" + revision + ", businessUnit=" + businessUnit + ", appliesToOperation=" + appliesToOperation + ", appliesToAM=" + appliesToAM + ", appliesToCA=" + appliesToCA + ", appliesToCH=" + appliesToCH + ", appliesToDM=" + appliesToDM + ", appliesToGT=" + appliesToGT + ", appliesToIP=" + appliesToIP + ", appliesToNC=" + appliesToNC + ", appliesToRI=" + appliesToRI + ", appliesToSN=" + appliesToSN + '}';
