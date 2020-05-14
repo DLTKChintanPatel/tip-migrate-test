@@ -1,4 +1,4 @@
-// LINT_TAG E95C8EEFC378A800AF0A1633C9416C37AA72F18B904D74838257A289AC36749F
+// LINT_TAG B82F0E1BB12A211398797816A41CD8EDCC1FAD1512C587DF19F3F73805CB340
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1333,7 +1333,7 @@ public class DMDocumentDAO extends BaseDAO {
         return true;
     }
 
-    public DmDocument saveOrUpdateDmDocument(DmDocument dmDocument) throws Throwable {
+    public DmDocument saveOrUpdateDmDocument(DmDocument dmDocument) throws Exception {
         Transaction tx = null;
         try (Session session = sessionFactory.openSession()) {
             if(dmDocument.getDmsn() == 0){
@@ -1355,9 +1355,13 @@ public class DMDocumentDAO extends BaseDAO {
         }
         return dmDocument;
     }
-    
+
     public DmDocument getDmDocument(String businessUnit, long dmsn ) {
         Session session = sessionFactory.getCurrentSession();
+        return getDmDocument(session, businessUnit, dmsn);
+    }
+    
+    public DmDocument getDmDocument(Session session, String businessUnit, long dmsn ) {
         Criteria ca = session.createCriteria(DmDocument.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));
         ca.add(Restrictions.eq("dmsn", dmsn));
@@ -1408,17 +1412,83 @@ public class DMDocumentDAO extends BaseDAO {
         return true;
     }
 
-    public DmChildDocs getDmChildDocument(long dmsn, long chilDmsn) {
+    public boolean saveOrUpdateDmChildDocument(Session session, DmChildDocs childDoc) throws Exception {
+        session.saveOrUpdate(childDoc);
+        DmChildDocsHist childDocHist = new DmChildDocsHist();
+        org.apache.commons.beanutils.BeanUtils.copyProperties(childDocHist, childDoc);
+        session.save(childDocHist);
+        return true;
+    }
+
+    public DmChildDocs getDmChildDocument(long dmsn, long childDmsn, String busUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getDmChildDocument(session, dmsn, childDmsn, busUnit);
+    }
+
+    public DmChildDocs getDmChildDocument(Session session, long dmsn, long childDmsn, String busUnit) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmChildDocs> criteria = builder.createQuery(DmChildDocs.class);
+        Root<DmChildDocs> root = criteria.from(DmChildDocs.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("dmsn"), dmsn));
+        predicates.add(builder.equal(root.get("childDmsn"), childDmsn));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<DmChildDocs> rlist = session.createQuery(criteria).getResultList();
+
+        DmChildDocs rec = null;
+        if(!rlist.isEmpty()) {
+            rec = rlist.get(0);
+        }
+
+        return rec;
+    }
+
+    public DmChildDocs getDmChildDocument(long dmsn, long childDmsn) {
+        Session session = sessionFactory.getCurrentSession();
+        return getDmChildDocument(session, dmsn, childDmsn);
+    }
+
+    public DmChildDocs getDmChildDocument(Session session, long dmsn, long childDmsn) {
         Criteria ca = session.createCriteria(DmChildDocs.class);
         if(dmsn>0){
             ca.add(Restrictions.eq("dmsn", dmsn));
         }
-        if (chilDmsn>0) {
-            ca.add(Restrictions.eq("childDmsn", chilDmsn));
+        if (childDmsn>0) {
+            ca.add(Restrictions.eq("childDmsn", childDmsn));
         }
         DmChildDocs dmChildDocs = (DmChildDocs) ca.uniqueResult();
         return dmChildDocs;
+    }
+
+    public DmChildDocs getDmOwningParentDocument(long childDmsn, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<DmChildDocs> criteria = builder.createQuery(DmChildDocs.class);
+        Root<DmChildDocs> root = criteria.from(DmChildDocs.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("childDmsn"), childDmsn));
+        predicates.add(builder.equal(root.get("ownedByParent"), "T"));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<DmChildDocs> dmChildDocumentList = session.createQuery(criteria).list();
+
+        DmChildDocs childDoc = null;
+        if (!dmChildDocumentList.isEmpty()) {
+            if ( dmChildDocumentList.size() > 1 ) {
+                // Error Condition, document has more than one owning parent
+                throw new IllegalStateException("MORE_THAN_ONE_PARENT");
+            }
+            childDoc = dmChildDocumentList.get(0);
+        }
+
+        return childDoc;
     }
     
     public DmChildDocs getDmParentDocument(long chilDmsn, List<String> businessUnits) {
@@ -1465,33 +1535,48 @@ public class DMDocumentDAO extends BaseDAO {
         query.executeUpdate();
         return true;
     }
-    
-    
-     public List<DmChildDocsResponseDTO> getDmChildDocsList(long dmsn, String BusinessUnit) {
+
+    public List<DmChildDocsResponseDTO> getDmChildDocsList(long dmsn, String BusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getDmChildDocsList(session, dmsn, BusinessUnit);
+    }
+
+    public List<DmChildDocsResponseDTO> getDmChildDocsList(Session session, long dmsn, String BusinessUnit) {
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT chd.DM_CHILD_DOCS_PK,Chd.DMSN, CHD.CHILD_DMSN, CHD.OWNED_BY_PARENT, CHD.BUSINESS_UNIT,chd.Child_use_group,\n"
-                + "chd.DATE_MODIFIED, chd.WHO_MODIFIED, doc.doc_title AS PARENTTITLE, doc.doc_rev, doc.dm_status, \n"
-                + "d2.doc_rev as child_doc_rev, D2.doc_title AS CHILDTITLE ,D2.dm_status AS CHILDdmstatus, d2.Filename, d2.dmrsn,CHD.REASON_MODIFIED\n"
-                + "FROM DM_CHILD_DOCS chd, dm_document doc, dm_document d2\n"
-                + "WHERE chd.Dmsn = doc.Dmsn \n"
-                + "and chd.Business_unit = doc.Business_unit\n"
-                + "and chd.DMSN = :DMSN\n"
-                + "and d2.Dmsn = chd.child_Dmsn \n"
-                + "and d2.Business_unit = chd.Business_unit\n"
-                + "and (chd.BUSINESS_UNIT=:BU)\n"
-                + "and chd.child_use_group = \n"
-                + "  (select max(child_use_group) \n"
-                + "  from DM_CHILD_DOCS x \n"
-                + "  where x.dmsn = doc.dmsn\n"
-                + "  and x.business_unit = doc.business_unit)\n"
-                + "ORDER BY chd.DMSN");
+        sql.append("SELECT chd.DM_CHILD_DOCS_PK, \n");
+        sql.append("Chd.DMSN, \n");
+        sql.append("CHD.CHILD_DMSN, \n");
+        sql.append("CHD.OWNED_BY_PARENT, \n");
+        sql.append("CHD.BUSINESS_UNIT, \n");
+        sql.append("chd.Child_use_group, \n");
+        sql.append("chd.DATE_MODIFIED, \n");
+        sql.append("chd.WHO_MODIFIED, \n");
+        sql.append("doc.doc_title AS PARENTTITLE, \n");
+        sql.append("doc.doc_rev, \n");
+        sql.append("doc.dm_status, \n");
+        sql.append("d2.doc_rev as child_doc_rev, \n");
+        sql.append("D2.doc_title AS CHILDTITLE, \n");
+        sql.append("D2.dm_status AS CHILDdmstatus, \n");
+        sql.append("d2.Filename, \n");
+        sql.append("d2.dmrsn, \n");
+        sql.append("CHD.REASON_MODIFIED \n");
+        sql.append("FROM DM_CHILD_DOCS chd \n");
+        sql.append("inner join dm_document doc on doc.dmsn = chd.dmsn and doc.business_unit = chd.business_unit \n");
+        sql.append("inner join dm_document d2 on d2.dmsn = chd.child_dmsn and d2.business_unit = chd.business_unit \n");
+        sql.append("WHERE chd.DMSN = :dmsn \n");
+        sql.append("and chd.BUSINESS_UNIT= :bu \n");
+        sql.append("and chd.child_use_group = \n");
+        sql.append("  (select max(child_use_group) \n");
+        sql.append("  from DM_CHILD_DOCS x \n");
+        sql.append("  where x.dmsn = doc.dmsn \n");
+        sql.append("  and x.business_unit = doc.business_unit) \n");
+        sql.append("ORDER BY chd.DMSN \n");
 
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         List<DmChildDocsResponseDTO> result = new ArrayList<>();
-        query.setParameter("DMSN", dmsn);
-        query.setParameter("BU", BusinessUnit);
+        query.setParameter("dmsn", dmsn);
+        query.setParameter("bu", BusinessUnit);
         List<Object[]> resultList = query.list();
         for (Object[] element : resultList) {
             DmChildDocsResponseDTO record = new DmChildDocsResponseDTO(element);

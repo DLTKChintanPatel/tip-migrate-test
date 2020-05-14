@@ -1,4 +1,4 @@
-// LINT_TAG 4E0D4147ECF9D09E722C0654F325849D63FEEDE45D48B7976A6CFD85EC7AE71D
+// LINT_TAG 65BD147F3EA45BB88460B306A8537EC76F6E2F5D82C994FECE8899FACEC35EB6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,77 +10,77 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
 /**
- *
  * @author CSD5597
  */
 public class DmChildDocsResponseDTO {
-private BigDecimal dmChildDocsPk;
-    private BigDecimal dmsn;
-    private BigDecimal childDmsn;
+    private long dmChildDocsPk;
+    private long dmsn;
+    private long childDmsn;
     private String ownedByParent;
     private String businessUnit;
-    private BigDecimal childUseGroup;
+    private long childUseGroup;
     private String childDocRev;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
     private String parentTitile;
     private String docRev;
-    private String dmStaus;
+    private String dmStatus;
     private String childDocRev1;
     private String childTitile;
-    private String childDmStaus;
+    private String childDmStatus;
     private String fileName;
-    private BigDecimal dmrsn;
+    private long dmrsn;
     private String reasonModified;
 
     public DmChildDocsResponseDTO(Object[] element) {
-        this.dmChildDocsPk = (BigDecimal) element[0];
-        this.dmsn = (BigDecimal) element[1];
-        this.childDmsn = (BigDecimal) element[2];
+        this.dmChildDocsPk = ((BigDecimal) element[0]).longValue();
+        this.dmsn = ((BigDecimal) element[1]).longValue();
+        this.childDmsn = ((BigDecimal) element[2]).longValue();
         this.ownedByParent = (String) element[3];
         this.businessUnit = (String) element[4];
-        this.childUseGroup = (BigDecimal) element[5];
+        this.childUseGroup = ((BigDecimal) element[5]).longValue();
         this.dateModified = (element[6] != null) ? (Date) element[6] : null;
         this.whoModified = (String) element[7];
         this.parentTitile = (String) element[8];
         this.docRev = (String) element[9];
-        this.dmStaus = (String) element[10];
+        this.dmStatus = (String) element[10];
         this.childDocRev = (String) element[11];
         this.childTitile = (String) element[12];
-        this.childDmStaus = (String) element[13];
+        this.childDmStatus = (String) element[13];
         this.fileName = (String) element[14];
-        this.dmrsn = (BigDecimal) element[15];
+        this.dmrsn = ((BigDecimal) element[15]).longValue();
         this.reasonModified = (String) element[16];
 
     }
 
-    public BigDecimal getDmChildDocsPk() {
+    public long getDmChildDocsPk() {
         return dmChildDocsPk;
     }
 
-    public void setDmChildDocsPk(BigDecimal dmChildDocsPk) {
+    public void setDmChildDocsPk(long dmChildDocsPk) {
         this.dmChildDocsPk = dmChildDocsPk;
     }
 
-    public BigDecimal getDmsn() {
+    public long getDmsn() {
         return dmsn;
     }
 
-    public void setDmsn(BigDecimal dmsn) {
+    public void setDmsn(long dmsn) {
         this.dmsn = dmsn;
     }
 
-    public BigDecimal getChildDmsn() {
+    public long getChildDmsn() {
         return childDmsn;
     }
 
-    public void setChildDmsn(BigDecimal childDmsn) {
+    public void setChildDmsn(long childDmsn) {
         this.childDmsn = childDmsn;
     }
 
@@ -100,11 +100,11 @@ private BigDecimal dmChildDocsPk;
         this.businessUnit = businessUnit;
     }
 
-    public BigDecimal getChildUseGroup() {
+    public long getChildUseGroup() {
         return childUseGroup;
     }
 
-    public void setChildUseGroup(BigDecimal childUseGroup) {
+    public void setChildUseGroup(long childUseGroup) {
         this.childUseGroup = childUseGroup;
     }
 
@@ -148,12 +148,12 @@ private BigDecimal dmChildDocsPk;
         this.docRev = docRev;
     }
 
-    public String getDmStaus() {
-        return dmStaus;
+    public String getDmStatus() {
+        return dmStatus;
     }
 
-    public void setDmStaus(String dmStaus) {
-        this.dmStaus = dmStaus;
+    public void setDmStatus(String dmStatus) {
+        this.dmStatus = dmStatus;
     }
 
     public String getChildDocRev1() {
@@ -172,12 +172,12 @@ private BigDecimal dmChildDocsPk;
         this.childTitile = childTitile;
     }
 
-    public String getChildDmStaus() {
-        return childDmStaus;
+    public String getChildDmStatus() {
+        return childDmStatus;
     }
 
-    public void setChildDmStaus(String childDmStaus) {
-        this.childDmStaus = childDmStaus;
+    public void setChildDmStatus(String childDmStatus) {
+        this.childDmStatus = childDmStatus;
     }
 
     public String getFileName() {
@@ -188,11 +188,11 @@ private BigDecimal dmChildDocsPk;
         this.fileName = fileName;
     }
 
-    public BigDecimal getDmrsn() {
+    public long getDmrsn() {
         return dmrsn;
     }
 
-    public void setDmrsn(BigDecimal dmrsn) {
+    public void setDmrsn(long dmrsn) {
         this.dmrsn = dmrsn;
     }
 
