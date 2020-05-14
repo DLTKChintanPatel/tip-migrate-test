@@ -1368,7 +1368,7 @@ public class ItemDAO extends BaseDAO {
           sb.append("AND rsm.beginning_sn = :sn  \n");  
         }
         if(buObject != null && StringUtils.isNotEmpty( buObject.getReceiverAsLotCode() ) && buObject.getReceiverAsLotCode().equals("T") && StringUtils.isNotEmpty( lotCode )) {
-          sb.append("AND r.receiver_num like :lotCode");
+          sb.append("AND r.receiver_num like :lotCode ");
         } else if( StringUtils.isNotEmpty( lotCode ) ) {
           sb.append("AND rsm.lot_code = :lotCode  \n");  
         } 
