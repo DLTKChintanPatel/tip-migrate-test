@@ -1,4 +1,4 @@
-// LINT_TAG 792E0A6F6D4A58FA69C058FCD3A9B7D20A7A5EA12F0DAE6F133CE58E4C82E25C
+// LINT_TAG CFAB0876D011BF1B2108D64BB72F2EA3435B977F6F78910014BC5B6F8AA48F53
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -338,13 +338,18 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     element.maxlength = 32;
                     element.hasValidInput = true;
                     element.labelOrig = element.label;
-                    if (element.assetInputType == 'assetNumber') {
-                        let label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED;
-                        element.label = label.replace('%1%', element.assetNumber || '');
-                    } else if (element.assetInputType == 'assetFamily') {
-                        let label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
-                        element.label = label.replace('%1%', element.assetFamily || '');
+                    let elementSpecData = element.elementSpecData ? JSON.parse(element.elementSpecData) : {};
+                    let label = "";
+                    if (element.assetInputType === "assetNumber" ) {
+                        element.assetNumber = element.assetNumber || elementSpecData.assetNumber || '';
+                        label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', element.assetNumber || '');
+                    } else if (element.assetInputType === 'assetFamily') {
+                        element.assetFamily = element.assetFamily || elementSpecData.assetFamily || '';
+                        label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', element.assetFamily || '');
+                    } else {
+                        label = '""';
                     }
+                    element.label = label;
                 }
             });
             //this.assignUILayoutDataSources(this.customDataCaptureInstView);
