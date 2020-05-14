@@ -1,4 +1,4 @@
-// LINT_TAG 7F2EDC76B38723E261F57B31D45F7F15D485A15784D229736A40955B56026B02
+// LINT_TAG 187910AD76CA087D5AE0DFED10393A4DDF7BD95D52941BC26B18D80DB8B09312
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -115,7 +115,6 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.Iterator;
 import java.util.Objects;
 
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -378,9 +377,6 @@ public class SourceInspectionService {
             siRecord.setDateCreated(now);
             siRecord.setQtyDestroyed(BigDecimal.ZERO);
             siRecord.setOrigLotQty(BigDecimal.ZERO);
-            if("F".equals(siConfig.getSkipCoOfMelt()) && !isNullorEmpty(siConfig.getCountryOfMelt())){
-                siRecord.setCountryOfMelt(siConfig.getCountryOfMelt());
-            }
             if ( siRecord.getIsSerialized() == null ) {
                 siRecord.setIsSerialized("F");
             }

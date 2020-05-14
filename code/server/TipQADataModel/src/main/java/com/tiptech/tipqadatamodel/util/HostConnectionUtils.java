@@ -1,4 +1,4 @@
-// LINT_TAG 1F00269A6546A3D0A43C35544A6ECFDD85CC0B27DD6C374DEB5F541010444170
+// LINT_TAG 9EDE6F50A31601B22106B5008496B329B421C1E3941BE74C91FBED717BFF9E56
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.HibernateException;
@@ -108,12 +109,14 @@ public final class HostConnectionUtils {
         prop.setProperty("hibernate.connection.username", userName);
         prop.setProperty("hibernate.connection.password", password);
         prop.setProperty("hibernate.connection.provider_class", "org.hibernate.service.jdbc.connections.internal.C3P0ConnectionProvider");
+        prop.setProperty("hibernate.connection.driver_class", driverClass);
+        prop.setProperty("hibernate.c3p0.jdbcUrl", connectionUrl);
         prop.setProperty("hibernate.c3p0.min_size", "15");
         prop.setProperty("hibernate.c3p0.max_size", "50");
         prop.setProperty("hibernate.c3p0.timeout", "300");
         prop.setProperty("hibernate.c3p0.max_statements", "50");
         prop.setProperty("hibernate.c3p0.idle_test_period", "3000");
-        prop.setProperty("hibernate.connection.oracle.jdbc.ReadTimeout", "900000");
+        //prop.setProperty("hibernate.connection.oracle.jdbc.ReadTimeout", "900000");
 
         SessionFactory sessionFactoryHost = new Configuration()
                 .addPackage("com.tiptech.tipqadatamodel")
