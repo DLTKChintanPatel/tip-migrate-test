@@ -1,4 +1,4 @@
-// LINT_TAG FFB06A768FEC1237F4553A05153299E703525F2C430B1EFB89E1C497575E5190
+// LINT_TAG 2CB9CC70A2DAF5772D6E87F2A31CF5C8F16D21E42324E237AAA45C8684F728D7
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -978,7 +978,12 @@ class AppController extends ComponentController {
         this.goHome = () => { //Called from session timeout logout modal dialog.
             $log.info('Redirect to home.html.');
             this.cleanup(); //Remove listeners.
-            if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
+            let link = window.location.href;
+            if (link.ncludes("/sfe/")) {
+                window.location.replace("./../sfe/home.html");
+            } else if (link.ncludes("/views/")) {
+                window.location.replace("home.html");
+            } else if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
                 window.location.replace("./../sfe/home.html");
             } else {
                 window.location.replace("home.html");
