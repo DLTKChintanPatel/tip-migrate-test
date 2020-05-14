@@ -1,4 +1,4 @@
-// LINT_TAG 759E429CC10F5FF9B2990AC1266C0D1CD456C7652BB34A4AD6A5B2CC7F82FC0B
+// LINT_TAG B1FA6F5F9F10A1C685A3C18BFAFB8C705012889BFD0103CD56F92EC4F26848D6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1934,6 +1934,7 @@ class ShopFloorExecutionController extends ComponentController {
                         angular.element("#warningModalParent").modal("show");
                     } else {
                         angular.element("#viewClockedTime").modal("show");
+                        this.setFocusToBarcodeInput("barCodeInputViewTimeModal");
                         if (data.data.sfeClockList) {
                             this.viewTimeGridData = data.data.sfeClockList;
                         } else {
@@ -1947,6 +1948,7 @@ class ShopFloorExecutionController extends ComponentController {
                 });
         } else {
             angular.element("#viewClockedTime").modal("show");
+            this.setFocusToBarcodeInput("barCodeInputViewTimeModal");
             this.viewTimeGridData = [];
         }
     }
@@ -10311,6 +10313,9 @@ class ShopFloorExecutionController extends ComponentController {
                 case 'select':
                     this.performActionFromBarcode("qeInput", false);
                     break;
+                case 'view time':
+                    this.performActionFromBarcode("viewTimeButton", true);
+                    break;
                 default:
                     break;
             }
@@ -10344,6 +10349,11 @@ class ShopFloorExecutionController extends ComponentController {
                     this.validateAndCompleteAddWitness();
                 } else if (barCodeString.toLowerCase() === 'cancel') {
                     this.cancelAddWitness();
+                }
+                break;
+            case 'viewClockedTime':
+                if (barCodeString.toLowerCase() === 'ok') {
+                    this.viewTimeModalClickOk();
                 }
                 break;
             default:
@@ -10407,6 +10417,11 @@ class ShopFloorExecutionController extends ComponentController {
             }
         }
         return true;
+    }
+
+    viewTimeModalClickOk() {
+        angular.element("#viewClockedTime").modal("hide");
+        this.setFocusToBarcodeInput("barCodeInput");
     }
 }
 
