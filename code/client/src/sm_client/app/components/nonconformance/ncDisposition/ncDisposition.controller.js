@@ -1,4 +1,4 @@
-// LINT_TAG 1D0DE523CE834BC61803CF99FDB7317A6086F310A57275787154E39AED41DA41
+// LINT_TAG 3480A1A53F2DE265773A43A4A824443F2418EAF8F8235926B9A174C2B4A4F424
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1576,7 +1576,9 @@ class ncDispositionController extends NonconformanceController {
                                 this.resetMemoTextFlags();
                                 super.ncDataWasSaved();
                                 self.dataLoading = true;
-                                this.ncLineItem = this.getNCLine(this.scope.currentNumber);
+                                if (this.scope.currentNumber && this.scope.currentNumber != -1) {
+                                    this.ncLineItem = this.getNCLine(this.scope.currentNumber);
+                                }
                                 this.domain.setNcData(this.ncData);
                                 this.updateWithNcRecord(this.ncData.ncRecord);
                                 if (currentLineD && currentLineD.disposition && (!currentLineD.nclineDPk || currentLineD.nclineDPk == 0)) {
@@ -1626,7 +1628,7 @@ class ncDispositionController extends NonconformanceController {
                 if ( data.message ) {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
-                    if (data.taskPlanTemplates && data.taskPlanTemplates.length > 0 && data.typeTemplateRel) {
+                    if (data.taskPlanTemplates && data.taskPlanTemplates.length > 0 && data.typeTemplateRel && this.ncLineItem.disposition && this.ncLineItem.disposition != null && this.ncLineItem.detailTaskPlanReq == 'T' && data.typeTemplateRel == true) {
                         this.taskPlanTemplates = data.taskPlanTemplates;
                         angular.element( '#taskPlanTemplateSelect' ).modal( 'show' );
                     } else {
