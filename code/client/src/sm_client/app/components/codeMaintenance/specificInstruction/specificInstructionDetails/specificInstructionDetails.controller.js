@@ -1,4 +1,4 @@
-// LINT_TAG C9BB00DAD87165AA299A0F22F2646CD6B1DC33FDAE47332A9152227B01532870
+// LINT_TAG 455A463D04C7715E27BC6A94154F2EE0787B7A6FF888530CF55BE5E22CF727A6
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -1004,6 +1004,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', elementToView.assetNumber || elementAttributes.assetNumber || '');
             } else if (elementAttributes.assetInputType === 'assetFamily') {
                 label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', elementToView.assetFamily || elementAttributes.assetNumber || '');
+            } else {
+                label = '""';
             }
             elementToView.label = label;
         }

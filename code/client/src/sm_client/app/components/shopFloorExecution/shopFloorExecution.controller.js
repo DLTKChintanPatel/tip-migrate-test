@@ -1,4 +1,4 @@
-// LINT_TAG 352B8FF6DAA2C5E60E39A57290B73430DB249C02C035E08DC9EF5D7713AD1C75
+// LINT_TAG B57DF31E8CACB2B5EC5FCA7A3E99D0C807F5E25945B95849FC96B08CD2308670
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4498,7 +4498,10 @@ class ShopFloorExecutionController extends ComponentController {
                                 } else if (this.customDataCaptureView[i].assetInputType === 'assetFamily') {
                                     this.customDataCaptureView[i].assetFamily = this.customDataCaptureView[i].assetFamily || elementSpecData.assetFamily || '';
                                     label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', this.customDataCaptureView[i].assetFamily || '');
+                                } else {
+                                    label = '""';
                                 }
+                                this.customDataCaptureView[i].label = label;
                             }
                             if (this.customDataCaptureView[i].elementType === 'timeLapseEvent') {
                                 this.getMinStepSn().then(minStepSn => {

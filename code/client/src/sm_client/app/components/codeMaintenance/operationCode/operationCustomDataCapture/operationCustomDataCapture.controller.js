@@ -1,4 +1,4 @@
-// LINT_TAG 90FC2CBA98F98CF228FE3B4A1538B2E0EA53D7736BBA8336728E889C5D97E414
+// LINT_TAG A502513155D61F1BF399D0DC85A31E061831C1A4B213834BFFDC0250A4AC051B
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -418,6 +418,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             } else if (elementToView.assetInputType === 'assetFamily') {
                 elementToView.assetFamily = elementToView.assetFamily || elementSpecData.assetFamily || '';
                 label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', elementToView.assetFamily || '');
+            } else {
+                label = '""';
             }
             elementToView.label = label;
         }

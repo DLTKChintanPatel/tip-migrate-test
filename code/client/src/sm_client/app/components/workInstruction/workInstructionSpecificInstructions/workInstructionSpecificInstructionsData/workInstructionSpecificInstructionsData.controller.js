@@ -1,4 +1,4 @@
-// LINT_TAG EBE78407CDD320EEC579164D8C7502686C599EDC0182F3C0564C97F0FF00F9E2
+// LINT_TAG B6495001B0B305AE385A88628F8428F909E83D3102E5BBF66CB8E6D0D18D3350
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -368,6 +368,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', elementToView.assetNumber || elementAttributes.assetNumber || '');
             } else if (elementAttributes.assetInputType === 'assetFamily') {
                 label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', elementToView.assetFamily || elementAttributes.assetNumber || '');
+            } else {
+                label = '""';
             }
             elementToView.label = label;
         }

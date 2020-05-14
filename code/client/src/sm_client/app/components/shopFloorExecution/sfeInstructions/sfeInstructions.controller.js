@@ -1,4 +1,4 @@
-// LINT_TAG 59F46DA69371692283EB43A63A987A01359649108F0AE1A4546B70C12D44ABCE
+// LINT_TAG CFAB0876D011BF1B2108D64BB72F2EA3435B977F6F78910014BC5B6F8AA48F53
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -346,6 +346,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     } else if (element.assetInputType === 'assetFamily') {
                         element.assetFamily = element.assetFamily || elementSpecData.assetFamily || '';
                         label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', element.assetFamily || '');
+                    } else {
+                        label = '""';
                     }
                     element.label = label;
                 }
