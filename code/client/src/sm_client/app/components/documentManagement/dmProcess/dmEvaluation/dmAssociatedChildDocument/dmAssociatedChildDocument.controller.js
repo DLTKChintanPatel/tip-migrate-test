@@ -1,4 +1,4 @@
-// LINT_TAG BB4A0E134846CB3C8BFA81CDF405B05356323BC651065551F59D955B08D03FAE
+// LINT_TAG B53FE7A115DF467601B751F1A16742761EC96B54E38863C8C594DC77B7D17E77
 'use strict';
 
 import $log from 'hlog';
@@ -103,6 +103,8 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
         this.gridConfig = this.getGridConfig();
         if (this.domain.dmData.childDocs && this.domain.dmData.childDocs.length > 0) {
             this.gridData = this.domain.dmData.childDocs;
+        } else {
+            this.gridData = [];
         }
     }
 
@@ -277,6 +279,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
     dmNumberFindFormGridClickOK(data) {
         this.gridData[this.selectedRelationIndex].childDmsn = data.dmsn;
         this.gridData[this.selectedRelationIndex].childDocRev = data.docRev;
+        this.gridData[this.selectedRelationIndex].childTitile = data.docTitle;
         angular.element( '#dmNumberQuery' ).modal( 'hide' );
     }
 
@@ -337,7 +340,17 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
         }
     }
 
-    addRelation() {
+    clickAddRelation() {
+        this.messageDialogBoxService.show("PARENT_OWN_CHILD", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.addRelation("T");
+            } else {
+                this.addRelation("F");
+            }
+        });
+    }
+
+    addRelation(ownedByParent) {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
@@ -350,8 +363,8 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             "whoModified":    this.userData.loginId,
             "reasonModified": null,
             "childUseGroup":  23,
-            "ownedByParent":  'T',
-            "dmStaus":        this.domain.dmData.dmRecord.dmStatus,
+            "ownedByParent":  ownedByParent,
+            "dmStatus":       this.domain.dmData.dmRecord.dmStatus,
             "businessUnit":   this.userData.businessUnit
         };
         this.gridData.push(newRelation);
@@ -384,32 +397,29 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
         let subObject = [];
         let selectedRecord = {};
         selectedRecord = angular.copy(this.selectedRelation);
-        delete selectedRecord.dmStaus;
+        delete selectedRecord.dmStatus;
         subObject.push(selectedRecord);
         let params = {
             "dmsn":            this.domain.dmData.dmRecord.dmsn,
+            "businessUnit":    this.domain.dmData.dmRecord.businessUnit,
             "dmChildDocsList": subObject
         };
 
         if (selectedRecord.childDmsn) {
-            this.dataService.saveOrUpdateDmChildDocument(params).then(data => {
+            this.dataService.saveOrUpdateDmChildDocument(params).then( results => {
+                $log.info("saveOrUpdateDmChildDocument: ", results);
+                let data = results.data;
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    // let index = this.gridData.indexOf(this.selectedRelation);
-                    // if(index != -1) {
-                    //     this.gridData[index] = data.caTypeApprGroupRelRecord;
-                    // }
                     this.isCreatingNewRelation = false;
                     this.domain.relationDataEdited = false;
+                    this.domain.dmData.childDocs = data.childDocs;
                     this.loadGridData();
-                    this.domain.dmData.childDocs = angular.copy(this.gridData);
                 }
             });
         } else {
-            let warningMessage = this.vari[0].ENTER_VALID_GROUP_ID;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show("ENTER_VALID_GROUP_ID", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -481,7 +491,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             },
             {
                 "alignment":    'center',
-                "dataField":    'childDmStaus',
+                "dataField":    'childDmStatus',
                 "dataType":     'string',
                 "caption":      lang.CHILD_DM_STATUS,
                 "allowEditing": false,
@@ -505,7 +515,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             },
             {
                 "alignment":    'center',
-                "dataField":    'dmStaus',
+                "dataField":    'dmStatus',
                 "dataType":     'string',
                 "caption":      lang.PARENT_DM_STATUS,
                 "allowEditing": false,
@@ -539,7 +549,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             },
             {
                 "alignment":    'center',
-                "dataField":    'whoModified',
+                "dataField":    'ownedByParent',
                 "dataType":     'string',
                 "caption":      lang.OWNED_BY_PARENT,
                 "allowEditing": false,

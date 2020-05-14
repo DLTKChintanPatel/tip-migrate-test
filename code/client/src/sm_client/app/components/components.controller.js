@@ -1,4 +1,4 @@
-// LINT_TAG FA40BB1D9EA4CBD1265F5FCEAA1F2D6DC6948156F97C36B87F14208018B61430
+// LINT_TAG 201B0D604D1D15F06ED58A83131E26CEDD3363CC0E7882502490DC9908034FFE
 /**
  * Base controller class
  */
@@ -1956,10 +1956,10 @@ class ComponentController {
         //    firstPick   - This is a boolean indicating whether to automatically open the topic from the first search result that is
         //                  returned by the search query (see searchQuery parameter). Use null if no search query was specified.
         //
-        let timer = setTimeout(function () {
+        /*let timer = setTimeout(function () {
             FMCOpenHelp( helpId, null, null, null );
         }, 5000);
-        self_.timer = timer;
+        self_.timer = timer;*/
     }
 
     cleanHelpTimer(timer) {

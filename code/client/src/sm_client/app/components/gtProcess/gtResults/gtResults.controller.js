@@ -1,4 +1,4 @@
-// LINT_TAG C5079F365E66493BF4A100C28CAA7E4F8616CCB39FE0E72D2D6B11E5BE519336
+// LINT_TAG FBD94B52DE6EA83F4482AF0514286963927169972F5356D9338405314B6814C6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -314,7 +314,7 @@ class GtResultsController extends GtProcessController {
 
     screenIsReadOnly() {
         let isReadOnly = false;
-        if (!this.domain.gtSelectRow || !this.domain.gtSelectRow.gtsn || this.domain.gtSelectRow.inspStatus == "W" || this.domain.gtSelectRow.inspStatus == "C" || this.domain.lockedByOther) {
+        if (!this.domain.gtSelectRow || !this.domain.gtSelectRow.gtsn || this.domain.gtSelectRow.inspStatus == "W" || this.domain.lockedByOther) {
             isReadOnly = true;
         }
         return isReadOnly;

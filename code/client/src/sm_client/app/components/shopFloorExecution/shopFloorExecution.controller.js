@@ -1,4 +1,4 @@
-// LINT_TAG 759E429CC10F5FF9B2990AC1266C0D1CD456C7652BB34A4AD6A5B2CC7F82FC0B
+// LINT_TAG B57DF31E8CACB2B5EC5FCA7A3E99D0C807F5E25945B95849FC96B08CD2308670
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1934,6 +1934,7 @@ class ShopFloorExecutionController extends ComponentController {
                         angular.element("#warningModalParent").modal("show");
                     } else {
                         angular.element("#viewClockedTime").modal("show");
+                        this.setFocusToBarcodeInput("barCodeInputViewTimeModal");
                         if (data.data.sfeClockList) {
                             this.viewTimeGridData = data.data.sfeClockList;
                         } else {
@@ -1947,6 +1948,7 @@ class ShopFloorExecutionController extends ComponentController {
                 });
         } else {
             angular.element("#viewClockedTime").modal("show");
+            this.setFocusToBarcodeInput("barCodeInputViewTimeModal");
             this.viewTimeGridData = [];
         }
     }
@@ -4488,13 +4490,18 @@ class ShopFloorExecutionController extends ComponentController {
                                 this.customDataCaptureView[i].maxlength = 32;
                                 this.customDataCaptureView[i].hasValidInput = true;
                                 this.customDataCaptureView[i].labelOrig = this.customDataCaptureView[i].label;
-                                if (this.customDataCaptureView[i].assetInputType == 'assetNumber') {
-                                    let label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED;
-                                    this.customDataCaptureView[i].label = label.replace('%1%', this.customDataCaptureView[i].assetNumber || '');
-                                } else if (this.customDataCaptureView[i].assetInputType == 'assetFamily') {
-                                    let label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
-                                    this.customDataCaptureView[i].label = label.replace('%1%', this.customDataCaptureView[i].assetFamily || '');
+                                let elementSpecData = this.customDataCaptureView[i].elementSpecData ? JSON.parse(this.customDataCaptureView[i].elementSpecData) : {};
+                                let label = "";
+                                if (this.customDataCaptureView[i].assetInputType === "assetNumber" ) {
+                                    this.customDataCaptureView[i].assetNumber = this.customDataCaptureView[i].assetNumber || elementSpecData.assetNumber || '';
+                                    label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', this.customDataCaptureView[i].assetNumber || '');
+                                } else if (this.customDataCaptureView[i].assetInputType === 'assetFamily') {
+                                    this.customDataCaptureView[i].assetFamily = this.customDataCaptureView[i].assetFamily || elementSpecData.assetFamily || '';
+                                    label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', this.customDataCaptureView[i].assetFamily || '');
+                                } else {
+                                    label = '""';
                                 }
+                                this.customDataCaptureView[i].label = label;
                             }
                             if (this.customDataCaptureView[i].elementType === 'timeLapseEvent') {
                                 this.getMinStepSn().then(minStepSn => {
@@ -10311,6 +10318,9 @@ class ShopFloorExecutionController extends ComponentController {
                 case 'select':
                     this.performActionFromBarcode("qeInput", false);
                     break;
+                case 'view time':
+                    this.performActionFromBarcode("viewTimeButton", true);
+                    break;
                 default:
                     break;
             }
@@ -10344,6 +10354,11 @@ class ShopFloorExecutionController extends ComponentController {
                     this.validateAndCompleteAddWitness();
                 } else if (barCodeString.toLowerCase() === 'cancel') {
                     this.cancelAddWitness();
+                }
+                break;
+            case 'viewClockedTime':
+                if (barCodeString.toLowerCase() === 'ok') {
+                    this.viewTimeModalClickOk();
                 }
                 break;
             default:
@@ -10407,6 +10422,11 @@ class ShopFloorExecutionController extends ComponentController {
             }
         }
         return true;
+    }
+
+    viewTimeModalClickOk() {
+        angular.element("#viewClockedTime").modal("hide");
+        this.setFocusToBarcodeInput("barCodeInput");
     }
 }
 

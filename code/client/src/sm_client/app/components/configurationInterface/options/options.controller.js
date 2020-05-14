@@ -1,4 +1,4 @@
-// LINT_TAG 1CCF278B835629E9E5E854793F58BCB7B5F95FB5F4F7CF05395B81CE7804AC6F
+// LINT_TAG C930E64C5AE053A345AC8D68141774504D8317890C812302E90535569A3CC1DC
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -19,6 +19,7 @@ class optionsController extends configurationInterface {
         this.outboundAgentOptionsData = {};
         this.messageDialogBoxService = messageDialogBoxService;
         this.gridAgentWipOperationContainer = this.enums.GRID_AGENT_WIP_OPERATION_CONTAINER;
+        this.updateSendComplete = false;
         //this.getActiveRecords();
         if ($stateParams) {
             this.queryData = $stateParams.agentData;
@@ -199,7 +200,9 @@ class optionsController extends configurationInterface {
                             agent.interfaceOptionsString = this.queryData.interfaceOptionsString;
                         }
                     });
-
+                    if (this.updateSendComplete) {
+                        this.currentBuRecord.sendOnlyCompletedReceiver = 'T';
+                    }
                     this.formatPropertiesForUI();
                 }
             });
@@ -258,6 +261,7 @@ class optionsController extends configurationInterface {
     }
     
     showReceiverOutDeliverWarning() {
+        this.updateSendComplete = false;
         this.origReceverOutTransactionOption = this.outboundAgentOptionsData.TransactionOption;
         if (this.currentBuRecord.sendOnlyCompletedReceiver == 'F') {
             this.warningMessage = this.getVariMessage('SEND_ONLY_COMPLETED_RECEIVER_WARNING').replace('%1%', this.vari[0].SEND_ONLY_COMPLETED_RECEIVER);
@@ -266,10 +270,12 @@ class optionsController extends configurationInterface {
     }
 
     clickWarningYes() {
+        this.updateSendComplete = true;
         angular.element('#warningMessYesNo').modal('hide');
     }
 
     clickWarningNo() {
+        this.updateSendComplete = false;
         this.outboundAgentOptionsData.TransactionOption = this.origReceverOutTransactionOption;
         this.domain.recordEdited = false;
         angular.element('#warningMessYesNo').modal('hide');
