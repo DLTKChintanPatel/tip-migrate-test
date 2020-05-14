@@ -1,4 +1,4 @@
-// LINT_TAG 435D6311A0C7A57B04611F2C0EB368F225F57C850A6303CFD2E8005B7431F7
+// LINT_TAG BCBE79AB884BCF5CA954159CFD2CA8864ED895901CBD951168668D5CCBD0B366
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1310,14 +1310,13 @@ public class DMDocumentService {
         DmChildListResponseDTO response = new DmChildListResponseDTO();
 
         Transaction tx = null;
-        if (req.getDmChildDocsList() != null || !req.getDmChildDocsList().isEmpty()) {
+        if (req.getDmChildDocsList() != null && !req.getDmChildDocsList().isEmpty()) {
             try (Session session = sessionFactory.openSession()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
 
                 String[] exclude = {"dmChildDocsPk", "childDocRev"};
                 for (DmChildDocs dmChildDoc : req.getDmChildDocsList()) {
-                    boolean isNew = false;
                     DmChildDocs dbChild = dmDocumentDAO.getDmChildDocument(session, req.getDmsn(), dmChildDoc.getChildDmsn(), req.getBusinessUnit());
                     if (dbChild != null && dmChildDoc.getDmChildDocsPk() == 0) {
                         //duplicate
@@ -1325,7 +1324,6 @@ public class DMDocumentService {
                         return response;
                     } else if (dbChild == null) {
                         // new
-                        isNew = true;
                         dbChild = new DmChildDocs();
                         DmDocument doc = dmDocumentDAO.getDmDocument(session, dmChildDoc.getBusinessUnit(), dmChildDoc.getChildDmsn());
                         if (doc == null) {
@@ -1693,7 +1691,7 @@ public class DMDocumentService {
         switch (req.getDmStatus()){
             case "WE":  
                 //validate WE process
-                String validateWe = dmWeValidation(req, dmDocument, businessUnits, dmType);
+                String validateWe = dmWeValidation(req, dmDocument, dmType);
                 if(!isNullorEmpty(validateWe)){
                     response.setMessage(validateWe);
                     return response;
@@ -1966,7 +1964,7 @@ public class DMDocumentService {
 
     }
      
-    private String dmWeValidation(DmDocumentRequestDTO req, DmDocument dmDocument, List<String> businessUnits, DmType dmType) {
+    private String dmWeValidation(DmDocumentRequestDTO req, DmDocument dmDocument, DmType dmType) {
         String response = null;
         
         //check if secondary document is required
@@ -1988,7 +1986,7 @@ public class DMDocumentService {
         }
         
         return response;
-     }
+    }
 
         //check for one or more child documents that require processing
     public String genValidation(DmDocumentRequestDTO req, DmDocument dmDocument){
@@ -2720,21 +2718,19 @@ public class DMDocumentService {
                 dmDocument.getBusinessUnit());
         
         //updateRelation children
-        if(req.isUpdateChildren()){
-            List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(), dmDocument.getBusinessUnit());
+        if (req.isUpdateChildren()) {
+            List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(),
+                    dmDocument.getBusinessUnit());
             for (DmChildDocsResponseDTO child : childDocs) {
-                if ("T".equals(child.getOwnedByParent())) {
-                    if (Objects.equals(curDocLevel, child.getChildDmStatus())) {
-                        DmDocumentReverseRequestDTO childRequest = new DmDocumentReverseRequestDTO(
-                                child.getBusinessUnit(), child.getChildDmsn(), req.getToState(),
-                                req.getComments());
-                childRequest.setUpdateChildren(true);
-                        childRequest.setDependancyVal(false);
-                        childRequest.setParentVal(false);
-                        childRequest.setReqLevel(req.getReqLevel() + 1);
-                documentReverse(childRequest);
-            }
-        }
+                if ("T".equals(child.getOwnedByParent()) && Objects.equals(curDocLevel, child.getChildDmStatus())) {
+                    DmDocumentReverseRequestDTO childRequest = new DmDocumentReverseRequestDTO(
+                            child.getBusinessUnit(), child.getChildDmsn(), req.getToState(), req.getComments());
+                    childRequest.setUpdateChildren(true);
+                    childRequest.setDependancyVal(false);
+                    childRequest.setParentVal(false);
+                    childRequest.setReqLevel(req.getReqLevel() + 1);
+                    documentReverse(childRequest);
+                }
             }
         }
         
@@ -2779,14 +2775,10 @@ public class DMDocumentService {
             if(("T").equals(dmDocument.getParentDocument())){
                 List<DmChildDocsResponseDTO> childList = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(),
                         dmDocument.getBusinessUnit());
-                List<DmChildDocs> dmChildDocumentList = dmDocumentDAO.getDmChildDocumentList(dmDocument.getDmsn(),
-                        businessUnits);
                 for (DmChildDocsResponseDTO child : childList) {
-                    if ("T".equals(child.getOwnedByParent())) {
-                        if (Objects.equals(dmDocument.getDmStatus(), child.getChildDmStatus())) {
-                    valid = "DM_REVERSE_CHILD_DOCUMENTS";
-                            break;
-                }
+                    if ("T".equals(child.getOwnedByParent()) && Objects.equals(dmDocument.getDmStatus(), child.getChildDmStatus())) {
+                        valid = "DM_REVERSE_CHILD_DOCUMENTS";
+                        break;
                     }
                 }
             }
