@@ -1,4 +1,4 @@
-// LINT_TAG 1E9DA05AFFD260E5DF84AA1952BBFF64309F5F7C9EC26CD59ECF846D731A6317
+// LINT_TAG EBE78407CDD320EEC579164D8C7502686C599EDC0182F3C0564C97F0FF00F9E2
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -333,42 +333,55 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         }
     }
 
-    saveAssetDataSegment(newElementToAdd) {
-        let params = {
-            ...newElementToAdd,
-            "loginId": this.userData.loginId,
-        };
-        if (this.segmentRecord.assetInputType === "assetNumber") {
-            params.assetNumber = this.segmentRecord.assetNumber;
-        } else if (this.segmentRecord.assetInputType === "assetFamily") {
-            params.assetFamily = this.segmentRecord.assetFamily;
-        }
-        this.dataService.createOrUpdateCustomElement(params).then(data => {
-            let message = data.data.message;
-            if (message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element( '#generalWorkInstructionDataWarningModal' ).modal( 'show' );
-            } else {
-                angular.element('#workInstructionAssetTypeDataSegmentModal').modal('hide');
-                this.prepareElementToDisplay(newElementToAdd);
-                this.$timeout(()=> {
-                    this.createHtml(newElementToAdd);
-                    this.dataSegmentFindFormClickCancel();
-                }, 100);
-            }
-        });
-    }
+    // saveAssetDataSegment(newElementToAdd) {
+    //     let params = {
+    //         ...newElementToAdd,
+    //         "loginId": this.userData.loginId,
+    //     };
+    //     if (this.segmentRecord.assetInputType === "assetNumber") {
+    //         params.assetNumber = this.segmentRecord.assetNumber;
+    //     } else if (this.segmentRecord.assetInputType === "assetFamily") {
+    //         params.assetFamily = this.segmentRecord.assetFamily;
+    //     }
+    //     this.dataService.createOrUpdateCustomElement(params).then(data => {
+    //         let message = data.data.message;
+    //         if (message) {
+    //             this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+    //             angular.element( '#generalWorkInstructionDataWarningModal' ).modal( 'show' );
+    //         } else {
+    //             angular.element('#workInstructionAssetTypeDataSegmentModal').modal('hide');
+    //             this.prepareElementToDisplay(newElementToAdd);
+    //             this.$timeout(()=> {
+    //                 this.createHtml(newElementToAdd);
+    //                 this.dataSegmentFindFormClickCancel();
+    //             }, 100);
+    //         }
+    //     });
+    // }
 
     setAssetRecordTypeElementLabel(elementToView) {
-        if (elementToView.elementType === 'recordAsset') {
+        this.setAssetRecordSpecData(elementToView);
+        if (elementToView.elementType == 'recordAsset') {
             let label = "";
             let elementAttributes = JSON.parse(elementToView.attributes);
             if (elementAttributes.assetInputType === "assetNumber") {
-                label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', elementAttributes.assetNumber || '');
+                label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', elementToView.assetNumber || elementAttributes.assetNumber || '');
             } else if (elementAttributes.assetInputType === 'assetFamily') {
-                label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', elementAttributes.assetFamily || '');
+                label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', elementToView.assetFamily || elementAttributes.assetNumber || '');
             }
             elementToView.label = label;
+        }
+    }
+
+    setAssetRecordSpecData(elementToView) {
+        if (elementToView.elementType === 'recordAsset') {
+            let elementAttributes = JSON.parse(elementToView.attributes);
+            let elementSpecData = elementToView.elementSpecData ? JSON.parse(elementToView.elementSpecData) : {};
+            if (elementAttributes.assetInputType === "assetNumber") {
+                elementToView.assetNumber = elementAttributes.assetNumber || elementSpecData.assetNumber || '';
+            } else if (elementAttributes.assetInputType === 'assetFamily') {
+                elementToView.assetFamily = elementAttributes.assetFamily || elementSpecData.assetFamily || '';
+            }
         }
     }
 
@@ -377,16 +390,16 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         $('#summernote').summernote('pasteHTML', htmlCode);
         let newElementToAdd = angular.copy(this.assetSegmentRecordToAdd);
         newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
-        if (this.segmentRecord.assetNumber || this.segmentRecord.assetFamily) {
-            this.saveAssetDataSegment(newElementToAdd);
-        } else {
-            angular.element('#workInstructionAssetTypeDataSegmentModal').modal('hide');
-            this.prepareElementToDisplay(newElementToAdd);
-            this.$timeout(()=> {
-                this.createHtml(newElementToAdd);
-                this.dataSegmentFindFormClickCancel();
-            }, 100);
-        }
+        // if (this.segmentRecord.assetNumber || this.segmentRecord.assetFamily) {
+        //     this.saveAssetDataSegment(newElementToAdd);
+        // } else {
+        angular.element('#workInstructionAssetTypeDataSegmentModal').modal('hide');
+        this.prepareElementToDisplay(newElementToAdd);
+        this.$timeout(()=> {
+            this.createHtml(newElementToAdd);
+            this.dataSegmentFindFormClickCancel();
+        }, 100);
+        // }
     }
 
     addDataSegment() {
@@ -490,7 +503,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             "moduleRev":         this.domain.workInstructions.specificInstructionsHeader.specInstRev,
             "moduleName":        "SN",
             "loginId":           this.userData.loginId,
-            "elementIds":        elementIds,
+            "elementIds":        elementIds.requiredMap,
+            "elementSpecData":   elementIds.elementSpecDataMap,
             "screenName":        "specificInstructions",
             "businessUnit":      this.userData.businessUnit
         };
@@ -510,13 +524,26 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         var elements = document.getElementsByClassName("customElement");
         let elementIds = [];
         let elementList = {};
+        let elementSpecData = {};
         for (var i = 0; i < elements.length; i++) {
             if (elementIds.indexOf(Number(elements[i].id)) === -1 && elements[i].id != 0) {
                 elementIds.push(Number(elements[i].id));
                 elementList[Number(elements[i].id)] = "F";
+                var element = this.customDataCaptureView.find(x => x.elementId  == elements[i].id);
+                if (element.elementType == 'recordAsset') {
+                    let attr = {};
+                    if (element.assetInputType === "assetNumber") {
+                        attr.assetNumber = element.assetNumber;
+                    } else if (element.assetInputType === 'assetFamily') {
+                        attr.assetFamily = element.assetFamily;
+                    }
+                    if (!this.objectIsEmpty(attr)) {
+                        elementSpecData[Number(elements[i].id)] = JSON.stringify(attr);
+                    }
+                }
             }
         }
-        return elementList;
+        return { "requiredMap": elementList, "elementSpecDataMap": elementSpecData };
     }
 
     savespecificAttachments(group) {
