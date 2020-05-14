@@ -978,7 +978,12 @@ class AppController extends ComponentController {
         this.goHome = () => { //Called from session timeout logout modal dialog.
             $log.info('Redirect to home.html.');
             this.cleanup(); //Remove listeners.
-            if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
+            let link = window.location.href;
+            if (link.ncludes("/sfe/")) {
+                window.location.replace("./../sfe/home.html");
+            } else if (link.ncludes("/views/")) {
+                window.location.replace("home.html");
+            } else if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
                 window.location.replace("./../sfe/home.html");
             } else {
                 window.location.replace("home.html");

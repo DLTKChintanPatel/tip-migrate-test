@@ -203,7 +203,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             }
         }
 
-        if (data.opControlInspection != "T" && data.launchExternalType != "N") {
+        if (data.opControlInspection != "T" && data.launchExternalType != "N" && data.launchExternalType != "P") {
             response = false;
             this.warningMessage = this.vari[0].OPERATION_CODE_NOT_INSPECTION;
             angular.element('#generalRoutingOpWarningModal').modal('show');
