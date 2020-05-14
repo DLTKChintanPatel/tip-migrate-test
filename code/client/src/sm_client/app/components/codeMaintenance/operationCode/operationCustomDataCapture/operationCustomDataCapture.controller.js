@@ -1,4 +1,4 @@
-// LINT_TAG 8FF7BA841745F6271593ECF5F875C301864CC938C624E42BDE88770BB08F8D78
+// LINT_TAG 90FC2CBA98F98CF228FE3B4A1538B2E0EA53D7736BBA8336728E889C5D97E414
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -113,10 +113,10 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 elementIds[this.customDataCaptureView[i].elementId] = this.customDataCaptureView[i].isRequired ? "T" : "F";
                 if (this.customDataCaptureView[i].elementType == 'recordAsset') {
                     let attr = {};
-                    if (customDataCaptureView[i].assetInputType === "assetNumber") {
-                        attr.assetNumber = customDataCaptureView[i].assetNumber;
-                    } else if (customDataCaptureView[i].assetInputType === 'assetFamily') {
-                        attr.assetFamily = customDataCaptureView[i].assetFamily;
+                    if (this.customDataCaptureView[i].assetInputType === "assetNumber") {
+                        attr.assetNumber = this.customDataCaptureView[i].assetNumber;
+                    } else if (this.customDataCaptureView[i].assetInputType === 'assetFamily') {
+                        attr.assetFamily = this.customDataCaptureView[i].assetFamily;
                     }
                     if (!this.objectIsEmpty(attr)) {
                         elementSpecData[this.customDataCaptureView[i].elementId] = JSON.stringify(attr);
