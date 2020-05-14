@@ -1,4 +1,4 @@
-// LINT_TAG 65FA1B5945367DE88C4C72B55A8A456507735CCBEC38E8609D60765F012A8075
+// LINT_TAG 376C1A86C82E7B73A5F938B90607D84443FDBF93F1B1B0BFBBAD484DEE7D5AAC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -563,7 +563,7 @@ public class GtReportService {
         List<GtLabelDTO> labelContents = new ArrayList<>();
         GtCalRecord gtCalRecord = gtCalRecordDAO.getGtCalRecord(request.getBusinessUnit(), request.getGtsn());
         GtMaster gtMaster =  gtMasterDAO.getGtMaster(request.getBusinessUnit(), gtCalRecord.getToolNum());
-        GtLabelDTO gtLabelDTO = new GtLabelDTO(gtMaster.getToolNum(), gtMaster.getPartNumber(), gtCalRecord.getCompleteDate(), gtCalRecord.getNextCalDate(), gtMaster.getPassFail(), gtMaster.getCertificateNum(), gtMaster.getToolNumDesc());
+        GtLabelDTO gtLabelDTO = new GtLabelDTO(gtMaster.getToolNum(), gtMaster.getPartNumber(), gtCalRecord.getCompleteDate(), gtCalRecord.getNextCalDate(), gtCalRecord.getCalPassFail(), gtCalRecord.getCertificateNum(), gtMaster.getToolNumDesc());
         labelContents.add(gtLabelDTO);
         JRBeanCollectionDataSource gtLabelDataSource = new JRBeanCollectionDataSource(labelContents);
 
