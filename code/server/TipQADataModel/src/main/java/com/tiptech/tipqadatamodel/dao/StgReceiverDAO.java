@@ -1,4 +1,4 @@
-// LINT_TAG C6407C9870B57289EB022357B7E3B957057810584B2452C65AC6C24B3E4BB619
+// LINT_TAG 63E70FF0FB9D32F837A791A283E4C57708F8EA99FCE38997DEE171D0D863588F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -81,13 +81,13 @@ public class StgReceiverDAO {
 
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved Receiver: " + stgReceiver.getReceiverNum() ,logs);
+                        "Saved Stg Receiver: " + stgReceiver.getReceiverNum() ,logs);
             }
             response = true;
         } catch (Exception e) {
             stgReceiver.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved Receiver: " + stgReceiver.getReceiverNum() + "; Exception: " + e.getMessage(),logs);
+                    "Saved Stg Receiver: " + stgReceiver.getReceiverNum() + "; Exception: " + e.getMessage(),logs);
             logger.error(e);
             if (tx != null) {
                 tx.rollback();
@@ -117,7 +117,7 @@ public class StgReceiverDAO {
         cr.add(Restrictions.eq("hostOrganization", hostOrganization));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("moduleCode",moduleType));
-        return (List<GHostTrans>) cr.uniqueResult();
+        return (List<GHostTrans>) cr.list();
     }
 
     public List<GHostTransDisp> getGHostTransDispList(String hostOrderNumber, String businessUnit) {

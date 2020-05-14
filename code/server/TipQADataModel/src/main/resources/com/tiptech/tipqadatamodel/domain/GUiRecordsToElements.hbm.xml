@@ -29,6 +29,11 @@
         <property name="gUiElementsRevision" type="java.lang.Long">
             <column name="G_UI_ELEMENTS_REVISION" precision="10" scale="0"/>
         </property>
+        <property name="elementSpecData" type="clob">
+            <column name="ELEMENT_SPEC_DATA" >
+                <comment>Store record specific element data</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

@@ -1,4 +1,4 @@
-// LINT_TAG 8757EFDF5B262247B6D89338EF35070AE064DE68BF425D03657ADB99711CA91B
+// LINT_TAG 4B85327E69DAE0065D9FA75D3E3B25AE0CED6EAA3AD200B804947323CB588729
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6181,13 +6181,13 @@ public class InterfaceToTipQaDataService {
                 riRecord.setPartCriticalityCode(itemMasterList.get(0).getPartCriticalityCode());
             }
             if (!isNull(stgReceiver.getCommRefNum())) {
-                GCommCode gCommCode = gCommCodeDAO.getCommodityCode(stgReceiver.getCommRefNum(), businessUnits);
-                if (isNull(gCommCode)) {
-                    gCommCode = new GCommCode();
-                    gCommCode.setCommRefNum(stgReceiver.getCommRefNum());
-                    gCommCode.setBusinessUnit(businessUnit);
-                    gCommCode.setRStatus("A");
-                    gCommCode.setCommRefNum(stgReceiver.getCommRefNum());
+                GCommCode gCommCode = stgCommCodeDAO.getCommodityCode(businessUnit, stgReceiver.getCommRefNum());
+                if (gCommCode.getGCommCodePk() == 0) {
+                    gCommCode.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                    gCommCode.setDateRevised(dateUtils.getCurrentDBDate());
+                    gCommCode.setHostMrpType(agentInfo.getMrpType());
+                    gCommCode.setHostOrganization(stgReceiver.getHostOrganization());
+                    gCommCode.setHostLastImportDate(stgReceiver.getHostLastImportDate());
                     gCommCodeDAO.updateSaveCommodityCode(gCommCode, true);
                 }
             }

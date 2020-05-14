@@ -329,7 +329,7 @@ public class IPInspectionControllerTest {
     /**
      * Test of ipInspectionCleanup method, of class IPInspectionController.
      */
-    //@Ignore
+    @Ignore
     @Test
     public void testIpInspectionCleanup_EmptyRequest() {
         try {

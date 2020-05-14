@@ -1,4 +1,4 @@
-// LINT_TAG E87DF527A00D5D4441119201DE757BA5CC9F03C3DCACC94ED8CE797626AC83E4
+// LINT_TAG 4A10CEA3B46D69F7A376DB8C27C88296237EC1A87E9BF616BCD7D42D5D66DF2B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3349,10 +3349,6 @@ public class ReceivingInspectionService {
             }
         }
 
-        if("F".equals(riSetup.getSkipCoOfMelt()) && !isNullorEmpty(riSetup.getCountryOfMelt()) && isNullorEmpty(riRecord.getCountryOfMelt())){
-            riRecord.setCountryOfMelt(riSetup.getCountryOfMelt());
-        }
-
         String message = "";
         Map<String, String[]> fails = validateRiRecord(session, riRecord, riSetup, dto.getUserAcceptedWarnings(), false);
         if(fails.size() > 0) {
@@ -4997,6 +4993,16 @@ public class ReceivingInspectionService {
     //            riMaster.setQualLotsCompl(0L);  DDD: Commented per JMW's message "Lots skipped resets for NC as well as a prompted skip. Qual lots only resets via NC"
                 session.save(riMaster);
             } else if(req.isCompleteInspection()){
+                if("T".equals(riSetup.getSkipactive()) &&
+                        "R".equals(riRecord.getInspOrigin()) &&
+                        "T".equals(riMaster.getUseAsSkipLot()) &&
+                        !isNull(riMaster.getQualLotsReq()) &&
+                        riMaster.getQualLotsReq() > 0) {
+                    long qlotComplete = !isNull(riMaster.getQualLotsCompl()) ? riMaster.getQualLotsCompl() : 0L;
+                    if(qlotComplete <  riMaster.getQualLotsReq()) {
+                        riMaster.setQualLotsCompl(qlotComplete + 1);
+                    }
+                }
                 riMaster.setLastInspection(now);
                 session.save(riMaster);
             }
@@ -5011,11 +5017,16 @@ public class ReceivingInspectionService {
             if(riMaster != null) {
                 riMaster.setUseAsFirstRcpt("T");
                 riMaster.setForceFOnNextR("F");
+                riMaster.setFrstRcptRev(!isNull(riMaster.getFrstRcptRev()) ? riMaster.getFrstRcptRev() + 1 : 1);
+                riMaster.setFrstRcptWhoMod(this.userInfo.getLoginId());
                 riMaster.setFrstRcptDateMod(now);
             } else {
                 String keyRel = riSetup.getFirstRcptKeyRel();
                 riMaster = new RiMaster();
                 riMaster.setRStatus("A");
+                riMaster.setFrstRcptRev(1L);
+                riMaster.setFrstRcptWhoMod(this.userInfo.getLoginId());
+                riMaster.setFrstRcptDateMod(now);
                 riMaster.setUseAsFirstRcpt("T");
                 riMaster.setUseAsSkipLot("F");
                 riMaster.setAllowSkipLotTmpl("F");

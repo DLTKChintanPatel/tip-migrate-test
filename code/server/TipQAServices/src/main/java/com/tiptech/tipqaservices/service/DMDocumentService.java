@@ -1992,11 +1992,11 @@ public class DMDocumentService {
         }
         
         //get list from category 
-        List<DmTypeToCatRel> typeToCat = dmDocumentDAO.getDmDocumentCatList(typeCode, businessUnits);
+        //List<DmTypeToCatRel> typeToCat = dmDocumentDAO.getDmDocumentCatList(typeCode, businessUnits);
         List<String> catTypes = new ArrayList<>();
-        for(DmTypeToCatRel typeTemp : typeToCat){
+        /*for(DmTypeToCatRel typeTemp : typeToCat){
             catTypes.add(typeTemp.getDmCategory());
-        }
+        }*/
         if (!isNullorEmpty(dmDocument.getDmCategory())) {
             catTypes.add(dmDocument.getDmCategory());
         }
