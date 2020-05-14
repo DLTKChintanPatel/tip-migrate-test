@@ -11,8 +11,14 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  object_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(object_exists, -955);
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-  filename := 'o200514d';
+  filename := 'o200514a';
   res := update_begin_step(filename, '10.0.0.12');
   if res = 1 then
     Begin
@@ -25,14 +31,19 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'alter table G_UI_RECORDS_TO_ELEMENTS add ELEMENT_SPEC_DATA clob';
-	
-	  -- ----------------------------------------------------------------------
+
+		BEGIN
+	      Execute Immediate 'alter table G_UI_RECORDS_TO_ELEMENTS add ELEMENT_SPEC_DATA clob';
+	    EXCEPTION
+	      WHEN column_exists THEN
+	        NULL;
+	    END;
+	    
+		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
-	  commit;
+      commit;
 	  
     end;
   End If;	 
