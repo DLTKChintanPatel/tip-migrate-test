@@ -3,7 +3,7 @@
         <div class="row margin-btn-rows">
             <div class="col-sm-12 col-md-12">
                 <div class="pull-right">
-                    <div dx-check-box="{ value: true, bindingOptions: { disabled: 'vm.isFromUIConfig' } }" ng-model="vm.itemmasterdomain.queryObj.activeDeactive"><label>{{vm.vari[0].ACTIVATE}}</label></div>
+                    <div dx-check-box="{ value: true, bindingOptions: { disabled: 'vm.isFromUIConfig' } }" ng-model="vm.itemmasterdomain.queryObj.activeDeactive"><label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ACTIVATE}}</label></div>
                     <button class="btn btn-md  btn-default" ng-disabled="vm.isFromUIConfig" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
                     <button class="btn btn-md  btn-primary" ng-disabled="vm.isFromUIConfig" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
                 </div>

@@ -893,15 +893,21 @@ class TcDetailController extends TraceableConfigurationController {
 
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            if ( e.selectedRowsData.length > 0 ) {
-                let row = this.getSelectedRow();
-                if ( row ) {
-                    this.loadLowerLevelCommentAttachments( row );
-                    this.enableConfirmRow = this.domain.snPwadmin.allowLowerQaConfirm === 'T';
-                    this.showConfirmRow = this.allowShowConfirmRow && row.qaConfirmed !== 'T';
-                    this.showUnconfirmRow = this.allowShowConfirmRow && row.qaConfirmed === 'T';
+            if (this.hasEditData()) {
+                event.preventDefault();
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
+                angular.element('#warningMess').modal('show');
+            } else {
+                if (e.selectedRowsData.length > 0) {
+                    let row = this.getSelectedRow();
+                    if (row) {
+                        this.loadLowerLevelCommentAttachments(row);
+                        this.enableConfirmRow = this.domain.snPwadmin.allowLowerQaConfirm === 'T';
+                        this.showConfirmRow = this.allowShowConfirmRow && row.qaConfirmed !== 'T';
+                        this.showUnconfirmRow = this.allowShowConfirmRow && row.qaConfirmed === 'T';
+                    }
+                    this.currentLowerRecord = row;
                 }
-                this.currentLowerRecord = row;
             }
         };
         gridConfig.onEditorPreparing = ( e ) => {
