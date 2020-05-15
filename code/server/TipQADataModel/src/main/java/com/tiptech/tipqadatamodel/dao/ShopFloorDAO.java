@@ -1843,87 +1843,89 @@ public class ShopFloorDAO extends BaseDAO {
     private void updateGHostTrans(UpdateWorkOrderOperationStepsRequestDTO operationStepsReq, List<String> serialNums, String loginId, String personnelId) throws SQLException, Exception {
         GWorkOrders workOrder = workOrderDao.getGWorkOrder(operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit());
         GWorkOrderOperationSteps steps = workOrderOperationStepsDao.getWOOperationStepsRecord(operationStepsReq.getWorkOrder(), operationStepsReq.getRouteRev(), operationStepsReq.getOperationCode(), operationStepsReq.getStepOrder(), operationStepsReq.getStepOrderSub(), operationStepsReq.getBusinessUnit());
-        GHostTrans gHostTrans = new GHostTrans();
-        gHostTrans.setModuleCode("SFE");
-        gHostTrans.setWarehouse(workOrder.getWarehouse());
-        gHostTrans.setQaOrderNumber(operationStepsReq.getWorkOrder());
-        gHostTrans.setTranstat("R");
-        gHostTrans.setDateCompleted(dateUtils.getCurrentDBDate());
-        gHostTrans.setInspBy(loginId);
-        gHostTrans.setPersonnelId(personnelId);
-        gHostTrans.setBusinessUnit(operationStepsReq.getBusinessUnit());
-        
-        if(workOrder != null && !isNullorEmpty(workOrder.getPartNumber())) {
-            List<String> businessUnitList = new ArrayList<>();
-            businessUnitList.add(operationStepsReq.getBusinessUnit());
-            GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(operationStepsReq.getBusinessUnit());
-            if(!isNullorEmpty(gBusinessUnit.getParentBu())) {
-                businessUnitList.add(gBusinessUnit.getParentBu());
-            }
-            GItemMaster itemMaster = itemDAO.getItemMaster(workOrder.getPartNumber(), businessUnitList);
-            if(itemMaster != null && !isNullorEmpty(itemMaster.getUnitOfMeasure())) {
-                gHostTrans.setInventoryUom(itemMaster.getUnitOfMeasure());
-            }
-        }
+        if("T".equals(steps.getFromHost())) {
+            GHostTrans gHostTrans = new GHostTrans();
+            gHostTrans.setModuleCode("SFE");
+            gHostTrans.setWarehouse(workOrder.getWarehouse());
+            gHostTrans.setQaOrderNumber(operationStepsReq.getWorkOrder());
+            gHostTrans.setTranstat("R");
+            gHostTrans.setDateCompleted(dateUtils.getCurrentDBDate());
+            gHostTrans.setInspBy(loginId);
+            gHostTrans.setPersonnelId(personnelId);
+            gHostTrans.setBusinessUnit(operationStepsReq.getBusinessUnit());
 
-        String hostOrg = "";
-        String opControlInspection = "F";
-        String opControlManufacturing = "F";
-        String opControlOsp = "F";
-
-        if(!isNull(steps)) {
-            if(!isNullorEmpty(workOrder.getHostOrganization())) {
-                hostOrg = workOrder.getHostOrganization();
-            }
-            //If operation work order doesn't have host organization then get it from step
-            if(isNullorEmpty(hostOrg) && !isNullorEmpty(steps.getHostOrganization())) {
-                hostOrg = steps.getHostOrganization();
+            if (workOrder != null && !isNullorEmpty(workOrder.getPartNumber())) {
+                List<String> businessUnitList = new ArrayList<>();
+                businessUnitList.add(operationStepsReq.getBusinessUnit());
+                GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(operationStepsReq.getBusinessUnit());
+                if (!isNullorEmpty(gBusinessUnit.getParentBu())) {
+                    businessUnitList.add(gBusinessUnit.getParentBu());
+                }
+                GItemMaster itemMaster = itemDAO.getItemMaster(workOrder.getPartNumber(), businessUnitList);
+                if (itemMaster != null && !isNullorEmpty(itemMaster.getUnitOfMeasure())) {
+                    gHostTrans.setInventoryUom(itemMaster.getUnitOfMeasure());
+                }
             }
 
-            if(!isNullorEmpty(steps.getOpControlInspection())) {
-                opControlInspection = steps.getOpControlInspection();
-            }
+            String hostOrg = "";
+            String opControlInspection = "F";
+            String opControlManufacturing = "F";
+            String opControlOsp = "F";
 
-            if(!isNullorEmpty(steps.getOpControlManufacturing())) {
-                opControlManufacturing = steps.getOpControlManufacturing();
-            }
+            if (!isNull(steps)) {
+                if (!isNullorEmpty(workOrder.getHostOrganization())) {
+                    hostOrg = workOrder.getHostOrganization();
+                }
+                //If operation work order doesn't have host organization then get it from step
+                if (isNullorEmpty(hostOrg) && !isNullorEmpty(steps.getHostOrganization())) {
+                    hostOrg = steps.getHostOrganization();
+                }
 
-            if(!isNullorEmpty(steps.getOpControlOsp())) {
-                opControlOsp = steps.getOpControlOsp();
-            }
-        }
-        gHostTrans.setHostOrganization(hostOrg);
-        gHostTrans.setOpControlInspection(opControlInspection);
-        gHostTrans.setOpControlManufacturing(opControlManufacturing);
-        gHostTrans.setOpControlOsp(opControlOsp);
-        gHostTrans.setOperationCode(steps.getOperationCode());
-        gHostTrans.setOperationStatus("C");
-        gHostTrans.setStepOrder(steps.getStepOrder());
-        gHostTrans.setStepOrderSub(steps.getStepOrderSub());
-        gHostTrans.setHoldStatus("F");
-        gHostTrans.setQtyAccepted(new BigDecimal(operationStepsReq.getDateCodeQuantity()));
-        gHostTrans.setQtyRejected(BigDecimal.ZERO);
-        gHostTrans.setQtyScrap(BigDecimal.ZERO);
-        gHostTrans.setQtyDestroyed(BigDecimal.ZERO);
-        gHostTrans.setQtyMrb(BigDecimal.ZERO);
+                if (!isNullorEmpty(steps.getOpControlInspection())) {
+                    opControlInspection = steps.getOpControlInspection();
+                }
 
-        long gHostTransPk = inspectionDao.saveGHostTrans(gHostTrans);
-        if(gHostTransPk != 0) {
-            List<GSerialAssign> woSerials = gSerialAssignDao.getGSerialAssignRecords(operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit(), serialNums);
-            for (GSerialAssign serialDTO : woSerials) {
-                if ("T".equals(serialDTO.getFromHost()))  {
-                    GHostTransDisp gHostTransDisp = new GHostTransDisp();
-                    logger.log(Level.DEBUG, "set gHostTransDisp data");
-                    gHostTransDisp.setTranstat("R");
-                    gHostTransDisp.setModuleCode("SFE");
-                    gHostTransDisp.setQuantity(new BigDecimal(1L));
-                    gHostTransDisp.setBusinessUnit(operationStepsReq.getBusinessUnit());
-                    gHostTransDisp.setQaOrderNumber(operationStepsReq.getWorkOrder());
-                    gHostTransDisp.setSerialNum(serialDTO.getSerialnum());
-                    gHostTransDisp.setdateModified(dateUtils.getCurrentSQLDate());
-                    gHostTransDisp.setgHostTransPk(gHostTransPk);
-                    logger.log(Level.DEBUG, "save gHostTransDisp data");
-                    inspectionDao.saveGHostTransDisp(gHostTransDisp);
+                if (!isNullorEmpty(steps.getOpControlManufacturing())) {
+                    opControlManufacturing = steps.getOpControlManufacturing();
+                }
+
+                if (!isNullorEmpty(steps.getOpControlOsp())) {
+                    opControlOsp = steps.getOpControlOsp();
+                }
+            }
+            gHostTrans.setHostOrganization(hostOrg);
+            gHostTrans.setOpControlInspection(opControlInspection);
+            gHostTrans.setOpControlManufacturing(opControlManufacturing);
+            gHostTrans.setOpControlOsp(opControlOsp);
+            gHostTrans.setOperationCode(steps.getOperationCode());
+            gHostTrans.setOperationStatus("C");
+            gHostTrans.setStepOrder(steps.getStepOrder());
+            gHostTrans.setStepOrderSub(steps.getStepOrderSub());
+            gHostTrans.setHoldStatus("F");
+            gHostTrans.setQtyAccepted(new BigDecimal(operationStepsReq.getDateCodeQuantity()));
+            gHostTrans.setQtyRejected(BigDecimal.ZERO);
+            gHostTrans.setQtyScrap(BigDecimal.ZERO);
+            gHostTrans.setQtyDestroyed(BigDecimal.ZERO);
+            gHostTrans.setQtyMrb(BigDecimal.ZERO);
+
+            long gHostTransPk = inspectionDao.saveGHostTrans(gHostTrans);
+            if (gHostTransPk != 0) {
+                List<GSerialAssign> woSerials = gSerialAssignDao.getGSerialAssignRecords(operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit(), serialNums);
+                for (GSerialAssign serialDTO : woSerials) {
+                    if ("T".equals(serialDTO.getFromHost())) {
+                        GHostTransDisp gHostTransDisp = new GHostTransDisp();
+                        logger.log(Level.DEBUG, "set gHostTransDisp data");
+                        gHostTransDisp.setTranstat("R");
+                        gHostTransDisp.setModuleCode("SFE");
+                        gHostTransDisp.setQuantity(new BigDecimal(1L));
+                        gHostTransDisp.setBusinessUnit(operationStepsReq.getBusinessUnit());
+                        gHostTransDisp.setQaOrderNumber(operationStepsReq.getWorkOrder());
+                        gHostTransDisp.setSerialNum(serialDTO.getSerialnum());
+                        gHostTransDisp.setdateModified(dateUtils.getCurrentSQLDate());
+                        gHostTransDisp.setgHostTransPk(gHostTransPk);
+                        logger.log(Level.DEBUG, "save gHostTransDisp data");
+                        inspectionDao.saveGHostTransDisp(gHostTransDisp);
+                    }
                 }
             }
         }

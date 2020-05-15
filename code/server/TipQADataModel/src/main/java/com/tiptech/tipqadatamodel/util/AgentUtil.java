@@ -1,4 +1,4 @@
-// LINT_TAG 4F9EAAABEEE145B89A40B60EE935FE55E105D0B048A717FCEFED0EC4BF46BB50
+// LINT_TAG BAA79A21286B0ADA0E7870B2480B25C4B128F9542D05C38DD976B1BD6686C3C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,7 +23,7 @@ import static java.util.Objects.isNull;
  */
 public class AgentUtil {
 
-    private static String DEFAULT_LAST_RUN = "1970-01-01 00:00:00";
+    private static String DEFAULT_LAST_RUN = "1970-01-01 01:00:00";
     private static SimpleDateFormat simpleDateFormatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
 
     /**

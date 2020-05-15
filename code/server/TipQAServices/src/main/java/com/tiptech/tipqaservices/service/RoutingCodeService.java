@@ -1,4 +1,4 @@
-// LINT_TAG E3E2653D385014DF5A09517D6DCE545BC392433D0A19E432E9AF23948FA12B5E
+// LINT_TAG 2D20FF267C4F8836E2BC0AA9F8089639C3CFC9539156F3BC123EA0FDE56323B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -115,6 +115,19 @@ public class RoutingCodeService {
                    GWorkCenter wc = workCenterDAO.getWorkCenter(opstep.getWorkCenter(), businessUnitList);
                    if(!isNull(wc)){
                        opstep.setWorkCenterDesc(wc.getWcDesc());
+                   }
+               }
+               if(!StringHelper.isNullorEmpty(opstep.getOperationCode())){
+                   GOperation op = operationDAO.getOperationByRev(opstep.getOperationCode(), businessUnitList, opstep.getPlanNumber(), opstep.getPlanRevision(), opstep.getOpcodeRevision());
+                   if(isNull(op) || op.getGOperationPk() == 0) {
+                       op = operationDAO.getOperationByRev(opstep.getOperationCode(), businessUnitList, 0L, 0L, opstep.getOpcodeRevision());
+                       if(isNull(op) || op.getCommonOperation() == null || "F".equals(op.getCommonOperation())) {
+                           op = null;
+                       }
+                   }
+                   if(!isNull(op)){
+                       opstep.setOperationDesc(op.getOperationDesc());
+                       opstep.setCommonOperation(op.getCommonOperation());
                    }
                }
            }

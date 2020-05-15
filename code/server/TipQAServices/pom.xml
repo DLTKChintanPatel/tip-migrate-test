@@ -110,6 +110,11 @@
             <artifactId>spring-ws-core</artifactId>
             <version>3.0.8.RELEASE</version>
         </dependency>
+        <dependency>
+            <groupId>net.sf.jasperreports</groupId>
+            <artifactId>jasperreports-html-component</artifactId>
+            <version>6.5.0</version>
+        </dependency>
     </dependencies>
     <build>
         <plugins>

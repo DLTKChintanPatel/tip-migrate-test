@@ -1,0 +1,9 @@
+#C:/TipGit/webserver/TipQABase/TipQAWeb/src/main/webapp/WEB-INF/lang/language.properties.en_US.bad
+#Tue May 12 20:44:53 CDT 2020
+Export_Report=Export Report
+ChCcaAudit=Cause Corrective Action
+IpResultAudit=IP Result Audit
+IpFirstReceiptAudit=IP First Receipt Audit
+e=Export License
+IpRecordAudit=IP Record Audit
+RiTransactHist=RI Transact

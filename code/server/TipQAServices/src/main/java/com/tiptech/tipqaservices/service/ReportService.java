@@ -1,4 +1,4 @@
-// LINT_TAG 403F61B1F606122AD28CAB1C0A836D65D491FCB484AC9BE635434AA47A6E62A2
+// LINT_TAG DDBA07C6F3368EE07B744EED786AA5A7754E6C7B44F488F905CF67C09FE2A0CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -381,5 +381,16 @@ public class ReportService {
             singleObjectDataSource = new JRBeanCollectionDataSource(objectList);
         }
         return singleObjectDataSource;
+    }
+
+    public String removeSpecialCharacters(String fileName) {
+        if (StringHelper.isNullorEmpty(fileName)) {
+            return null;
+        }
+        String []specialCharecters = {"/", "\\", ":", "*", "?", "<", ">", "|"};
+        for (String specialCharecter : specialCharecters) {
+            fileName = fileName.replace(specialCharecter, "-");
+        }
+        return fileName;
     }
 }

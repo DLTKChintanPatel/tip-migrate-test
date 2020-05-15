@@ -1,4 +1,4 @@
-// LINT_TAG 471E059570FC28FC118C4DA6AA6751B3219C98D6AD96BCECB033513E5A2C4DEE
+// LINT_TAG 79D6B35E0B8B9848A293AF5A881733B4B745166B4C58F334D55E24859EFABFE6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,21 +11,28 @@ package com.tiptech.tipqadatamodel.dto;
  * @author jmc
  */
 public class DmDocumentRequestDTO {
-     private String supplierNumber;
-     private String siteCode;
-     private String businessUnit;
-     private Long dmsn;
-     private String dmStatus; // This is used for dm processToNextStatus
-     
-     private boolean byPassSecondary = false;
-     private boolean byPassParent = false;
-     private String byPassUpdateChild;
+    private String supplierNumber;
+    private String siteCode;
+    private String businessUnit;
+    private Long dmsn;
+    private String dmStatus; // This is used for dm processToNextStatus
+
+    private boolean byPassSecondary = false;
+    private boolean byPassParent = false;
+    private boolean childCheckConfirmed = false;
+    private String byPassUpdateChild;
     private String useSystemCalculatedDate;
+    private int reqLevel;
+
+    public DmDocumentRequestDTO() {
+        reqLevel = 0;
+    }
 
     public DmDocumentRequestDTO(String businessUnit, Long dmsn, String dmStatus) {
         this.businessUnit = businessUnit;
         this.dmsn = dmsn;
         this.dmStatus = dmStatus;
+        this.reqLevel = 0;
     }
 
     public String getByPassUpdateChild() {
@@ -58,9 +65,6 @@ public class DmDocumentRequestDTO {
 
     public void setDmsn(long dmsn) {
         this.dmsn = dmsn;
-    }
-
-    public DmDocumentRequestDTO() {
     }
 
     public String getSupplierNumber() {
@@ -116,5 +120,20 @@ public class DmDocumentRequestDTO {
         
         return result;
     }
-     
+
+    public int getReqLevel() {
+        return reqLevel;
+    }
+
+    public void setReqLevel(int reqLevel) {
+        this.reqLevel = reqLevel;
+    }
+
+    public boolean isChildCheckConfirmed() {
+        return childCheckConfirmed;
+    }
+
+    public void setChildCheckConfirmed(boolean childCheckConfirmed) {
+        this.childCheckConfirmed = childCheckConfirmed;
+    }
 }

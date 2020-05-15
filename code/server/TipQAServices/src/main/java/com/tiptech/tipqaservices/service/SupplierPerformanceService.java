@@ -189,6 +189,8 @@ public class SupplierPerformanceService {
         for(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType : requestedCalcTypes) {
             if (SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER.equals(calcType)) {
                 suppliers.addAll(supplierPerformanceDAO.getSuppliersForRating(request));
+                suppliers.addAll(supplierPerformanceQualitativeDAO.getSuppliersForQualitativeRating(
+                        request, calcType, businessUnitMBUList));
             }
 
             suppliers.addAll(supplierPerformanceReceivingDAO.getReceivingSuppliersForRating(
@@ -211,17 +213,12 @@ public class SupplierPerformanceService {
 
             suppliers.addAll(nonconformanceRatingDAO.getSuppliersForNcRating(
                     request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList));
-
-            suppliers.addAll(supplierPerformanceQualitativeDAO.getSuppliersForQualitativeRating(
-                    request, calcType, businessUnitMBUList));
         }
 
         List<SpSupplierSearch> nonNullSuppliers = new ArrayList<>();
         for(SpSupplierSearch distinctSupplier : suppliers){
             if(!StringHelper.isNullorEmpty(distinctSupplier.getSupplier())){
                 nonNullSuppliers.add(distinctSupplier);
-                distinctSupplier.setPartNumber(request.getPartNumber());
-                distinctSupplier.setCommodity(request.getCommodityCode());
             }
         }
         List<SpSupplierSearch> distinctSuppliers = nonNullSuppliers.stream().filter(distinctByKey(s -> s.toString())).collect(Collectors.toList());

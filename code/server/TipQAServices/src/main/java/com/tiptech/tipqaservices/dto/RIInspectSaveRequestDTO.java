@@ -1,10 +1,11 @@
-// LINT_TAG 18EF1EC00047D91FAFE8BEAEF311889B8497D83B306193D8FA606057E93A4F41
+// LINT_TAG 6F0A52170F14AFB47CEF39A6780EC16D31B18818E242DA1E260FEEB2A0F1A518
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.RICriteriaRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
-import java.util.List;
 import org.apache.commons.lang3.StringUtils;
+
+import java.util.List;
 
 /**
  *
@@ -16,6 +17,7 @@ public class RIInspectSaveRequestDTO extends RequestDTO {
     private Long risn;
     private List<RICriteriaRecordDTO> riCriteriaRecords;
     private List<String> userAcceptedWarnings;
+    private boolean disableValidation;
     private String inspOrigin;
 
     public RIInspectSaveRequestDTO() {
@@ -51,6 +53,14 @@ public class RIInspectSaveRequestDTO extends RequestDTO {
 
     public void setUserAcceptedWarnings(List<String> userAcceptedWarnings) {
         this.userAcceptedWarnings = userAcceptedWarnings;
+    }
+
+    public boolean isDisableValidation() {
+        return disableValidation;
+    }
+
+    public void setDisableValidation(boolean disableValidation) {
+        this.disableValidation = disableValidation;
     }
 
     public String getInspOrigin() {
