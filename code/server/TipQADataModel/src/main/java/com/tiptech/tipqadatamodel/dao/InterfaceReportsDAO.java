@@ -150,6 +150,13 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
             Map<String, Object> parameters = new HashMap<String, Object>();
             parameters.put("ItemDataSource", itemsJRBean);
             parameters.put("PartDataSource", partJRBean);
+            if(riWarningReportList.size() > 0) {
+                parameters.put("Header1", "Parts Currently on PO");
+            }
+            if(riPartWarningReportList.size() > 0) {
+                String curDate = dateUtils.getCurrentDBDate().toString();
+                parameters.put("Header2", "Parts with no PO as of: " + curDate);
+            }
 
             /* Using compiled version(.jasper) of Jasper report to generate PDF */
             String webAppContextPath = context.getRealPath("");
@@ -205,6 +212,7 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
         emailMsg.setMessageText("");
         emailMsg.setComments("");
         emailMsg.setEnteredDate(today);
+        emailMsg.setSentDate(today);
         emailMsg.setSentDate(null);
         emailMsg.setrStatus("A");
         emailMsg.setBusinessUnit(businessUnit);
@@ -220,6 +228,7 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
         emailMsg.setrStatus("D");
         if(!isNullorEmpty(contentText)){
             emailMsg.setContent(contentText);
+            emailMsg.setMessageText(contentText);
         }
         emailMsg.setSubject(subject);
         return emailMsg;

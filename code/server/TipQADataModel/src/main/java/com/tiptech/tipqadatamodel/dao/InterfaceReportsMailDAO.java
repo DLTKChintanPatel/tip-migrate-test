@@ -59,11 +59,13 @@ public class InterfaceReportsMailDAO {
         BufferedDataSource bds = new BufferedDataSource(bytearray, "RI Warning Report.pdf");
         msgBodyPart.setDataHandler(new DataHandler(bds));
         msgBodyPart.setFileName(bds.getName());
-        if(bodyText != null) {
-            msgBodyPart.setText(bodyText);
-        }
         multipart.addBodyPart(msgBodyPart);
-        
+
+        MimeBodyPart msgBodyText = new MimeBodyPart();
+        if(bodyText != null) {
+            msgBodyText.setText(bodyText);
+        }
+        multipart.addBodyPart(msgBodyText);
         Session session = createEmailSession(emailOptions.smtpServer,
                 emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(),
                 emailOptions.smtpUserName,
