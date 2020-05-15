@@ -1,4 +1,4 @@
-// LINT_TAG 5301705B09BA5FBEB677FA3F9EA38F894DEDE80386521EFAFEE5E662ED4F9EF0
+// LINT_TAG B02CA9F703C74DCB7289423024E5AD7E4B4846F06653B81C2A372F3A629D25C5
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1067,20 +1067,24 @@ class IpInspectResultController extends IpInspectController {
                             this.warningMessage = this.vari[0].ONE_OR_MORE_OPEN_NC_EXIST_IN_INSPECTION;
                             angular.element( '#warningMess' ).modal( 'show' );
                         } else {
-                            if ( ncsnList.length > 0 && this.inspectionData.ipTypeObj.checkForOpenNc == 'M' ) {
-                                this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE.replace( "%1%", ncsnList );
-                                this.modalContinue = () => {
-                                    this.modalContinue = () => null;
-                                    this.modalNo = () => null;
-                                    this.continueWithOpenNc();
-                                };
-                                angular.element( '#warningMessageYesNo' ).modal( 'show' );
-                            }
-                            if ( ncsnList.length > 0 && this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
-                                this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION.replace( "%1%", ncsnList );
-                                angular.element( '#ipWarningMessageResult' ).modal( 'show' );
-                            } else {
-                                this.inspectionCompletion();
+                            if (ncsnList.length > 0) {
+                                if (this.inspectionData.ipTypeObj.prvntCmpltOnNcr === 'T') {
+                                    let warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE.replace( "%1%", ncsnList );
+                                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                } else if (this.inspectionData.ipTypeObj.checkForOpenNc == 'M' )  {
+                                    this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE.replace( "%1%", ncsnList );
+                                    this.modalContinue = () => {
+                                        this.modalContinue = () => null;
+                                        this.modalNo = () => null;
+                                        this.continueWithOpenNc();
+                                    };
+                                    angular.element( '#warningMessageYesNo' ).modal( 'show' );
+                                } else if (this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
+                                    this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION.replace( "%1%", ncsnList );
+                                    angular.element( '#ipWarningMessageResult' ).modal( 'show' );
+                                } else {
+                                    this.inspectionCompletion();
+                                }
                             }
                         }
                     } else {
