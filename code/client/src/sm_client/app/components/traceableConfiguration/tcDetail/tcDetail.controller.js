@@ -1,4 +1,4 @@
-// LINT_TAG AD8D7568CBEFBEF8EB1DE98F42C53065391914E59EB4120C55658BBC0FCFE0CF
+// LINT_TAG 5736DAA70F4E95A0072B8F6AC8574509280201E245C760F1E6F365BFC0874F31
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -3026,8 +3026,12 @@ class TcDetailController extends TraceableConfigurationController {
                     } else {
                         this.modifyTcRecord.ulPartNumber = data.workOrder.partNumber;
                     }
+                } else {
+                    this.newTcRecord.ulSerialNumber = null;
                 }
             });
+        } else {
+            this.newTcRecord.ulSerialNumber = null;
         }
     }
 
@@ -3042,7 +3046,7 @@ class TcDetailController extends TraceableConfigurationController {
                     this.warningMessage = data.message;
                     angular.element("#warningMessageTcDetail").modal("show");
                 } else {
-                    this.newTcRecord.ulSerialNumber = data.serialAssignList && data.serialAssignList.length > 0 ? data.serialAssignList[0].serialnum : null;
+                    this.newTcRecord.ulSerialNumber = data.serialAssignList && data.serialAssignList.length == 1 ? data.serialAssignList[0].serialnum : null;
                 }
             });
         }
