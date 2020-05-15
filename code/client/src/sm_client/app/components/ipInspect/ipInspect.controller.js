@@ -1,4 +1,4 @@
-// LINT_TAG 4120A8F058CE2269BC035081AC5271C6194EFB8E855FC3D59E5872535804E8CD
+// LINT_TAG 8842B77A73DDEF1191B0AB2A7DA2C1EF1692A075FE4E5E29DFDAB50F373A5C15
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1043,7 +1043,7 @@ class IpInspectController extends ComponentController {
         this.workOrderLotInteg = false;
         //check part hold sfe only atm
         if (this.domain.locus == "SFE") {
-            if (this.domain.externalDomain.selectedWorkOrderData.partIsOnHold == 'T') {
+            if (this.newRec && this.domain.externalDomain.selectedWorkOrderData.partIsOnHold == 'T') {
                 checkItemMasterControl(this, this.newRec.partNumber, null, true );
             } else {
                 this.checkForWorkOrderLotCodeIntegration();
