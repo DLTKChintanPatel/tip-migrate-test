@@ -2059,6 +2059,8 @@ class IpInspectController extends ComponentController {
             if ( ( self.unassigned && self.unassigned.length > 0 ) ||
                  ( self.assigned && self.assigned.length > 0 ) ) {
                 self.newRec.lotQty = null;
+                self.assigned.sort();
+                self.unassigned.sort();
                 let minLeft = 0;
                 let minRight = 1;
                 let lrparams = {
