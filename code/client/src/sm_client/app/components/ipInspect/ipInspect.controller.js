@@ -1,4 +1,4 @@
-// LINT_TAG 8CCA6CAB013BC71555279B094012032B5DE74670E8E518240DB030DCFFCE24BD
+// LINT_TAG C0A7503656320D7A5A76EEB90B99D178C53DA366D62ABD9C342C73DB402EFDBF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1003,6 +1003,8 @@ class IpInspectController extends ComponentController {
             partNumber = this.domain.woInfo.partNumber;
         }  else if (this.domain.ipSelectRow && this.domain.ipSelectRow.partNumber) {
             partNumber = this.domain.ipSelectRow.partNumber;
+        } else if (self.newRec) {
+            partNumber = self.newRec.partNumber;
         }
         let promises = [];
         this.ipInspectGridData = [];
