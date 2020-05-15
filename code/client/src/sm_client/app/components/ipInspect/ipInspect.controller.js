@@ -1,4 +1,4 @@
-// LINT_TAG 7552EB6D51D3E62EA9512CC15F66E211A6D65B5C5C025970012EDE0581AE32E3
+// LINT_TAG 4120A8F058CE2269BC035081AC5271C6194EFB8E855FC3D59E5872535804E8CD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -943,24 +943,25 @@ class IpInspectController extends ComponentController {
 
     // See if history modal should be displayed
     checkHistoryModal (record) {
-        let ipType = this.getIPType(record.typeCode);
-        if (ipType) {
-            if (ipType.dispIpNcBthHst === "I") {
-                this.displayIPInspectList = true;
-                this.displayNCList = false;
-            } else if (ipType.dispIpNcBthHst === "C") {
-                this.displayIPInspectList = false;
-                this.displayNCList = true;
-            } else if (ipType.dispIpNcBthHst == "B") {
-                this.displayIPInspectList = true;
-                this.displayNCList = true;
-            } else {
-                this.displayIPInspectList = false;
-                this.displayNCList = false;
+        this.displayIPInspectList = false;
+        this.displayNCList = false;
+        if (record && record.typeCode) {
+            let ipType = this.getIPType(record.typeCode);
+            if (ipType) {
+                if (ipType.dispIpNcBthHst === "I") {
+                    this.displayIPInspectList = true;
+                    this.displayNCList = false;
+                } else if (ipType.dispIpNcBthHst === "C") {
+                    this.displayIPInspectList = false;
+                    this.displayNCList = true;
+                } else if (ipType.dispIpNcBthHst == "B") {
+                    this.displayIPInspectList = true;
+                    this.displayNCList = true;
+                } else {
+                    this.displayIPInspectList = false;
+                    this.displayNCList = false;
+                }
             }
-        } else {
-            this.displayIPInspectList = false;
-            this.displayNCList = false;
         }
     }
 
