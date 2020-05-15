@@ -1,4 +1,4 @@
-// LINT_TAG C7F92A671B8421C24EF44E949FC7D3A7C92692986E706BE69D33D33A5BE02DDA
+// LINT_TAG 2C141A3B99140384093737CA888EB6778122CF765AA043A9BEF2F45D1324CE36
 'use strict';
 import $log from 'hlog';
 
@@ -114,7 +114,7 @@ class PurchasingDetailService {
     }
 
     getDefaultPurchaseData(userData) {
-        let params = this.getParamBase();
+        let params = this.mapToQueryFields();
         params.supplierSiteCodeMap = userData.supplierSiteCodeMap;
         params.manageSupplierBySiteCode = userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
         this.poLineList = [];

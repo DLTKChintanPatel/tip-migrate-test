@@ -1,4 +1,4 @@
-// LINT_TAG E31FD48CDF24CC957A6B671E82C9C283675B4EF8606F5750C614DA2F3A51A834
+// LINT_TAG F90583DFA4ADD3A5EAE8B2D6F550EE0BD00B95EEC8C0BF92254C0D74406E3ECD
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -268,7 +268,7 @@ class GtProcessPmResultsController extends GtResultController {
 
     getAttachmentSettings() {
         this.inspectorsRemarksSettings = {
-            "isViewOnly":          this.screenIsReadOnly(),
+            "isViewOnly":          this.isReadOnlyOrNoEditClsAccess(),
             "moduleType":          "GT",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -370,7 +370,7 @@ class GtProcessPmResultsController extends GtResultController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && self.hasEditClsAccess()) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openAssetNumberFindFormModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -387,7 +387,7 @@ class GtProcessPmResultsController extends GtResultController {
                                     self.toolGridDataModified();
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnitb && self.hasEditClsAccess()) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openAssetNumberFindFormModal(${options.rowIndex})">`;
@@ -405,7 +405,7 @@ class GtProcessPmResultsController extends GtResultController {
             });
         };
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || !self.hasEditClsAccess()) {
                 e.component.columnOption("toolNum", "allowEditing", false);
             } else {
                 e.component.columnOption("toolNum", "allowEditing", true);
@@ -1407,10 +1407,10 @@ class GtProcessPmResultsController extends GtResultController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.screenIsReadOnly()';
+        editorConfig.readOnly = 'vm.isReadOnlyOrNoEditClsAccess()';
         editorConfig.bindingOptions = {
             "value":    'vm.currentPrevMaintRec.remarkText',
-            "readOnly": 'vm.screenIsReadOnly()',
+            "readOnly": 'vm.isReadOnlyOrNoEditClsAccess()',
             "disabled": 'false'
         };
         return editorConfig;
@@ -1444,6 +1444,14 @@ class GtProcessPmResultsController extends GtResultController {
     setValueFromAssigneeFindForm(newWhoResp) {
         this.currentPrevMaintRec.endLogin = newWhoResp;
         this.screenDataModified();
+    }
+
+    isReadOnlyOrNoEditClsAccess() {
+        return this.screenIsReadOnly() || !this.hasEditClsAccess();
+    }
+
+    hasEditClsAccess() {
+        return self.domain.gtSelectRow.inspStatus != 'C' || (self.domain.gtSelectRow.inspStatus == 'C' && self.userData.gtData.gtPwadmin.allowEditClosedPm == 'T');
     }
 }
 

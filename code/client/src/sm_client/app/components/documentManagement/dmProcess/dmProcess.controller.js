@@ -1,4 +1,4 @@
-// LINT_TAG 5118569A918EAEC458556AE93CBF0BADFD545E9EEF656381F362C7BF5EEF7C0F
+// LINT_TAG 24F1178F52E29DD113229604B5CFC2BD65D77DBB6597506BEF43291A40DD4AC1
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -850,7 +850,8 @@ class dmProcessController extends ComponentController {
             "byPassSecondary":         this.dmProcessValid.byPassSecondary,
             "byPassParent":            this.dmProcessValid.byPassParent,
             "byPassUpdateChild":       this.dmProcessValid.byPassUpdateChild,
-            "useSystemCalculatedDate": this.dmProcessValid.useSystemCalculatedDate
+            "useSystemCalculatedDate": this.dmProcessValid.useSystemCalculatedDate,
+            "childCheckConfirmed":     this.dmProcessValid.childCheckConfirmed
         };
         this.dataService.documentProcessToNextStatus(params).then(data => {
             if (data.data.message) {
@@ -863,8 +864,7 @@ class dmProcessController extends ComponentController {
                     this.yesAction = () => {
                         angular.element('#warningMessYesNoDm').modal('hide');
                         this.dmProcessValid.byPassSecondary = true;
-                        this.processDm()
-                        ;
+                        this.processDm();
                     };
                     //cancel process
                     this.noAction = () => {
@@ -877,7 +877,7 @@ class dmProcessController extends ComponentController {
                     //bypass secondary warning and reprocess
                     this.yesAction = () => {
                         angular.element('#warningMessYesNoDm').modal('hide');
-                        this.dmProcessValid.byPassParent = true;
+                        this.dmProcessValid.childCheckConfirmed = true;
                         this.processDm();
                     };
                     //cancel process
@@ -948,6 +948,7 @@ class dmProcessController extends ComponentController {
                 //set new dmRecord
                 this.domain.dmData.dmRecord = angular.copy(data.data.dmDocument);
                 if (this.domain.dmData.dmRecord) {
+                    this.domain.dmData.childDocs = data.data.childDocs;
                     //reset domain copy
                     this.domain.makeDmCopy();
 
@@ -1296,7 +1297,7 @@ class dmProcessController extends ComponentController {
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.reverseDm(false, false);
+                        this.reverseDm(false, false, false);
                     }
                 });
         }
@@ -1308,11 +1309,11 @@ class dmProcessController extends ComponentController {
                 this.errorMessageShow = true;
                 angular.element("#reverseCommentsModal").modal("show");
             } else {
-                this.reverseDm(false, false);
+                this.reverseDm(false, false, false);
                 angular.element("#reverseCommentsModal").modal("hide");
             }
         } else {
-            this.reverseDm(false, false);
+            this.reverseDm(false, false, false);
             angular.element("#reverseCommentsModal").modal("hide");
         }
     }
@@ -1323,7 +1324,7 @@ class dmProcessController extends ComponentController {
         angular.element("#reverseCommentsModal").modal("show");
     }
 
-    reverseDm(dependancyVal, updateChildren) {
+    reverseDm(dependancyVal, updateChildren, parentVal) {
         let reverseComments = this.documentReverseCommentModel;
 
         let params = {
@@ -1332,6 +1333,7 @@ class dmProcessController extends ComponentController {
             "comments":       reverseComments,
             "dependancyVal":  dependancyVal,
             "updateChildren": updateChildren,
+            "parentVal":      parentVal
         };
         if (this.pwAdmin.alwRvrsRvsOther == "T" && this.domain.dmData.dmType.alwRvrsFromObs === "T" && this.domain.dmData.dmRecord.dmStatus === "OBS") {
             params.toState = "WE";
@@ -1347,42 +1349,28 @@ class dmProcessController extends ComponentController {
         this.dataService.documentReverse(params).then(data => {
             if (data.data.message) {
                 if (data.data.message == "DM_REVERSE_CHILD_DOCUMENTS") {
-                    this.warningMessage = this.vari[0].DM_REVERSE_CHILD_DOCUMENTS;
-                    //bypass secondary warning and reprocess
-                    this.yesAction = () => {
-                        angular.element('#warningMessYesNoDm').modal('hide');
-                        this.reverseDm(true, true);
-                    };
-                    //cancel process
-                    this.noAction = () => {
-                        angular.element('#warningMessYesNoDm').modal('hide');
-                        this.reverseDm(true, false)
-                        ;
-                    };
-                    angular.element("#warningMessYesNoDm").modal("show");
+                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.reverseDm(true, true, false);
+                        } else {
+                            // NO
+                            this.reverseDm(true, false, false);
+                        }
+                    });
                 } else if (data.data.message == "DM_REVERSE_PARENT_DOCUMENTS") {
-                    this.warningMessage = this.vari[0].DM_REVERSE_PARENT_DOCUMENTS;
-                    //bypass secondary warning and reprocess
-                    this.yesAction = () => {
-                        angular.element('#warningMessYesNoDm').modal('hide');
-                        this.reverseDm(true, false)
-                        ;
-                    };
-                    //cancel process
-                    this.noAction = () => {
-                        angular.element('#warningMessYesNoDm').modal('hide');
-                    };
-                    angular.element("#warningMessYesNoDm").modal("show");
-                } else if (data.data.message == "MUST_UPDATE_DM_TO_FOLLOWING_STATE") {
-                    this.warningMessage = this.vari[0].MUST_UPDATE_DM_TO_FOLLOWING_STATE;
-                    angular.element("#warningMessDm").modal("show");
+                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.reverseDm(true, updateChildren, true);
+                        }
+                    });
                 } else {
-                    this.warningMessage = data.data.message;
-                    angular.element("#warningMessDm").modal("show");
+                    // this accomodates all other error messages, including MUST_UPDATE_DM_TO_FOLLOWING_STATE
+                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 //set new dmRecord
                 this.domain.dmData.dmRecord = angular.copy(data.data.dmDocument);
+                this.domain.dmData.childDocs = data.data.childDocs;
 
                 //reset domain copy
                 this.domain.makeDmCopy();
