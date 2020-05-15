@@ -1,4 +1,5 @@
-// LINT_TAG 29566F1336EC79EE70BA8659E8FC36CEF7CE14B8043CDB38B0D9DA0ABE5B749E
+
+// LINT_TAG FA491C07879CD03EF85B5ECE656B43266C21A7C4D6369D36F123C0156F139ED5
 'use strict';
 
 class Enums {
@@ -1301,6 +1302,10 @@ class Enums {
         this.SFE_BATCH_PARTIAL_COMPLETION_GRID_GENERIC_NAME = "sfeBatchPartialCompletionGridGenericName";
 
         this.SELECT_ROUTE_STEPS_FOR_WO_COPY_GRID_CONTAINER = "selectRouteStepsForWoCopyGridContainer";
+
+        //Receiving Inspection Select Completed Source Inspection
+        this.RI_SELECT_SI_LIST_GRID_CONTAINER = "riSelectSIListGridContainer";
+        this.RI_SELECT_SI_LIST_GENERIC_NAME = "riSelectSIListGenericName";
     }
 }
 

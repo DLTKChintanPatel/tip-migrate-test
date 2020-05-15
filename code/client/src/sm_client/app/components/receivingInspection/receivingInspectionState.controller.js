@@ -1,4 +1,4 @@
-// LINT_TAG 346F58B1BFBDEAE6A0F1E94FCDB151D8F85C1170E9E7B5153C864BD4F905FB5F
+// LINT_TAG 855330BB1AC5964EBB044E268248AEB0A4CF6FABD31E2C45042F5037A34535E1
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -21,6 +21,7 @@ import GridController from '../grid/grid.controller';
 import { getGridInstance } from '../grid/grid.controller';
 
 import { openRIInventoryMasterModal } from './receivingInspectionModals/RIInventoryMaster/RIInventoryMaster.controller';
+import { openRiSelectSIModal } from './receivingInspectionModals/riSelectSI/riSelectSI.controller';
 import moment from 'moment';
 import _ from 'lodash';
 
@@ -394,42 +395,74 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     RIInitiationClickOK() {
         this.riAssocaitedSubTierSuppliersCLickOk().then(() => {
             if (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R") {
-                this.integrateInventory().then(() => {
-                    // angular.element('#riinitiationmodal').modal('hide');
-                    if (this.domain.riSetup.skipactive == "T" && this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R"
-                        && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T"
-                        && this.domain.skipMaster.qualLotsReq && this.domain.skipMaster.qualLotsReq > 0) {
-                        let qlotReq = this.domain.skipMaster.qualLotsReq;
-                        let qlotComplete = (this.domain.skipMaster.qualLotsCompl ? this.domain.skipMaster.qualLotsCompl : 0);
-                        let lotsSkipped = (this.domain.skipMaster.lotsSkipped ? this.domain.skipMaster.lotsSkipped : 0);
-                        let skipLots = (this.domain.skipMaster.skipFrequency ? this.domain.skipMaster.skipFrequency : 0);
-                        if (qlotComplete >= qlotReq && lotsSkipped < skipLots) {
-                            // show skip lot screen
-                            this.openSkipLotModal();
-                        // } else if (qlotComplete < qlotReq) {
-                        //     // increment qualLotsCompl then initiate
-                        //     qlotComplete++;
-                        //     this.domain.skipMaster.qualLotsCompl = qlotComplete;
-                        //     let params = {
-                        //         "riMaster": this.domain.skipMaster
-                        //     };
-                        //     this.receivingInspectionService.saveRiMaster(params);
-                        //     // this.openRiNcHistoryModal();
-                        //     this.doInitiation();
+                this.selectSI().then(() => {
+                    this.integrateInventory().then(() => {
+                        // angular.element('#riinitiationmodal').modal('hide');
+                        if (this.domain.riSetup.skipactive == "T" && this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R"
+                            && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T"
+                            && this.domain.skipMaster.qualLotsReq && this.domain.skipMaster.qualLotsReq > 0) {
+                            let qlotReq = this.domain.skipMaster.qualLotsReq;
+                            let qlotComplete = (this.domain.skipMaster.qualLotsCompl ? this.domain.skipMaster.qualLotsCompl : 0);
+                            let lotsSkipped = (this.domain.skipMaster.lotsSkipped ? this.domain.skipMaster.lotsSkipped : 0);
+                            let skipLots = (this.domain.skipMaster.skipFrequency ? this.domain.skipMaster.skipFrequency : 0);
+                            if (qlotComplete >= qlotReq && lotsSkipped < skipLots) {
+                                // show skip lot screen
+                                this.openSkipLotModal();
+                            // } else if (qlotComplete < qlotReq) {
+                            //     // increment qualLotsCompl then initiate
+                            //     qlotComplete++;
+                            //     this.domain.skipMaster.qualLotsCompl = qlotComplete;
+                            //     let params = {
+                            //         "riMaster": this.domain.skipMaster
+                            //     };
+                            //     this.receivingInspectionService.saveRiMaster(params);
+                            //     // this.openRiNcHistoryModal();
+                            //     this.doInitiation();
+                            } else {
+                                // this.openRiNcHistoryModal();
+                                this.doInitiation();
+                            }
                         } else {
+                            // need to inspect, initiate
                             // this.openRiNcHistoryModal();
                             this.doInitiation();
                         }
-                    } else {
-                        // need to inspect, initiate
-                        // this.openRiNcHistoryModal();
-                        this.doInitiation();
-                    }
+                    });
                 });
             } else {
                 this.doInitiation();
             }
         });
+    }
+
+    selectSI () {
+        this.selectSIDefer = this.$q.defer();
+        openRiSelectSIModal();
+        return this.selectSIDefer.promise;
+    }
+
+    riSelectSIClickOk (siRecord) {
+        this.selectedSIRecord = siRecord;
+        if (siRecord) {
+            if (this.domain.riSetup.autofillRcvrCrit == 'M') {
+                this.messageDialogBoxService.show(this.getVariMessage('AUTOFILL_RI_CRITERIA_WITH_SI_CRITERIA'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    this.autoFillWithSelectedSI = choice == this.enums.MESSAGE_DIALOG_BOX.YES;
+                    this.selectSIDefer.resolve([]);
+                });
+            } else {
+                this.autoFillWithSelectedSI = true;
+                this.selectSIDefer.resolve([]);
+            }
+        } else {
+            this.autoFillWithSelectedSI = false;
+            this.selectSIDefer.resolve([]);
+        }
+    }
+
+    riSelectSIClickCancel () {
+        this.selectedSIRecord = null;
+        this.autoFillWithSelectedSI = false;
+        this.selectSIDefer.resolve([]);
     }
 
     doInitiation() {
@@ -465,15 +498,105 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 angular.element('#riinitiationmodal').modal('hide');
                 this.openRiNcHistoryModal();
                 this.domain.initiationCriteria = true;
-                // this.domain.actualCriteriaGridData = data.riCriteriaRecords;
-                // this.domain.RICriteriaListData = angular.copy(data.riCriteriaRecords);
-                if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria") {
-                    this.segmentScope.$broadcast('RELOAD_CRITERIA_TAB');
+                let promise;
+                if (this.autoFillWithSelectedSI && this.selectedSIRecord) {
+                    promise = this.populateRiCriteriaFromSI(data.riCriteriaRecords);
                 } else {
-                    this.$state.go('app.receivinginspection.receivinginspectioncriteria');
+                    promise = this.$q.resolve([]);
                 }
+                if (this.selectedSIRecord) {
+                    promise = promise.then(() => this.updateSiRecord());
+                }
+                promise.then(() => {
+                    // this.domain.actualCriteriaGridData = data.riCriteriaRecords;
+                    // this.domain.RICriteriaListData = angular.copy(data.riCriteriaRecords);
+                    if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria") {
+                        this.segmentScope.$broadcast('RELOAD_CRITERIA_TAB');
+                    } else {
+                        this.$state.go('app.receivinginspection.receivinginspectioncriteria');
+                    }
+                });
             }
         });
+    }
+
+    populateRiCriteriaFromSI(criteria) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "risn":         this.selectedSIRecord.risn
+        };
+        return this.dataService.getRiCriteriaList(params).then(result => result.data).then(data => {
+            let siCriteria = new Map();
+            for (let row of data.riCriteriaRecords) {
+                siCriteria.set({ "critCode": row.critCode, "critRev": row.critRev }, { "passQty": row.passQty, "failQty": row.failQty });
+            }
+            for (let row of criteria) {
+                let key = { "critCode": row.critCode, "critRev": row.critRev };
+                if (siCriteria.has(key)) {
+                    let qtys = siCriteria.get(key);
+                    row.passQty = qtys.passQty;
+                    row.failQty = qtys.failQty;
+                    row.operationStatus = "SOURCE";
+                }
+            }
+            return this.saveRiCriteria(criteria);
+        });
+    }
+
+    updateSiRecord() {
+        let params = {
+            "businessUnit":   this.selectedSIRecord.businessUnit,
+            "risn":           this.selectedSIRecord.risn,
+            "totalQtyChange": this.domain.modifiedRiIdentRec.riRecord.lotQty
+        };
+        return this.dataService.updateSiRecordTotalQty(params).then(result => result.data).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    saveRiCriteria(rowData) {
+        let deferred = this.$q.defer();
+        if (!rowData || rowData.length == 0) {
+            deferred.resolve([]);
+            return deferred;
+        }
+        let saveInspectionRowRequestDTO = {
+            "risn":                 this.domain.modifiedRiIdentRec.riRecord.risn,
+            "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+            "riCriteriaRecords":    [],
+            "userAcceptedWarnings": [],
+            "disableValidation":    true,
+            "inspOrigin":           this.domain.modifiedRiIdentRec.riRecord.inspOrigin
+        };
+        let saveChecks = {
+            "isNewCriteriaRow":             false,
+            "isNewMeasurement":             false,
+            "isTextRevised":                false,
+            "isBlankInstRevised":           false,
+            "isSuppressedCriteriaClearing": false
+        };
+        for (let i = 0; i < rowData.length; i++) {
+            if (rowData[i]) {
+                rowData[i].isNewCriteriaRow = false;
+                rowData[i].isNewMeasurement = false;
+                rowData[i].isTextRevised = false;
+                rowData[i].isBlankInstRevised = false;
+                rowData[i].isSuppressedCriteriaClearing = false;
+            }
+        }
+        for (let i = 0; i < rowData.length; i++) {
+            if (rowData[i]) {
+                saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
+                saveInspectionRowRequestDTO.riCriteriaRecords.push(angular.merge({}, saveChecks, rowData[i]));
+            }
+        }
+
+        this.dataService.riSaveRiCriteriaList(saveInspectionRowRequestDTO).then(result => result.data).then(data => {
+            deferred.resolve(true);
+        });
+        return deferred.promise;
     }
 
     doSkipLot(params, useCashedParam = true) {

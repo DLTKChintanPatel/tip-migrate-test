@@ -1,4 +1,4 @@
-// LINT_TAG 548FD94C7E1F4761A2B01240629E387813DA215E979B7D78C44213487B4DC1E7
+// LINT_TAG F29A2D3E3E8823A4ABB7846C08FC8DB0A8CC3E6E981431601E231B8A865157EA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8740,6 +8740,14 @@ class DataService {
 
     unlockGtMaster(params) {
         return this.doPut('gt/unlockGtMaster', params);
+    }
+
+    getSiRecordsByPOWithRemainingQty(params) {
+        return this.doPut('ri/getSiRecordsByPOWithRemainingQty', params);
+    }
+
+    updateSiRecordTotalQty(params) {
+        return this.doPut('ri/updateSiRecordTotalQty', params);
     }
 
     static factory($q, $http, restService) {
