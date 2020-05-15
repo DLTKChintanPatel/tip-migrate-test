@@ -109,6 +109,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
                         <label ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
+                        <span class="required" ng-if="vm.domain.gtSetup.woValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
                         <input type="text" class="form-control" capitalize="true"  ng-model="vm.domain.outByEmployeeInfo.workOrder" ng-change="" name="none" autocomplete="off">
