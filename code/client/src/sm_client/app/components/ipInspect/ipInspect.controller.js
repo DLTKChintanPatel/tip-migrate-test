@@ -1,4 +1,4 @@
-// LINT_TAG 4120A8F058CE2269BC035081AC5271C6194EFB8E855FC3D59E5872535804E8CD
+// LINT_TAG FD393D580D5428EE21B05A1AE11C4D947D28D80DD93277EA00D4077A3C415D8D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1043,7 +1043,7 @@ class IpInspectController extends ComponentController {
         this.workOrderLotInteg = false;
         //check part hold sfe only atm
         if (this.domain.locus == "SFE") {
-            if (this.domain.externalDomain.selectedWorkOrderData.partIsOnHold == 'T') {
+            if (this.newRec && this.domain.externalDomain.selectedWorkOrderData.partIsOnHold == 'T') {
                 checkItemMasterControl(this, this.newRec.partNumber, null, true );
             } else {
                 this.checkForWorkOrderLotCodeIntegration();
@@ -1698,18 +1698,22 @@ class IpInspectController extends ComponentController {
                     }
                 } );
             }
+            if (this.domain.woInfo) {
+                this.dataService.getIPInspectListForPartNumber( this.domain.woInfo.partNumber ).then( data => {
+                    this.ipInspectGridData = data.data.records;
+                }, data => {
+                    this.ipInspectGridData = [];
+                } );
 
-            this.dataService.getIPInspectListForPartNumber( this.domain.woInfo.partNumber ).then( data => {
-                this.ipInspectGridData = data.data.records;
-            }, data => {
+                this.dataService.getNCListForPartNumber( this.domain.woInfo.partNumber ).then( data => {
+                    this.ncGridData = data.data.nonconformanceList;
+                }, data => {
+                    this.ncGridData = [];
+                } );
+            } else {
                 this.ipInspectGridData = [];
-            } );
-
-            this.dataService.getNCListForPartNumber( this.domain.woInfo.partNumber ).then( data => {
-                this.ncGridData = data.data.nonconformanceList;
-            }, data => {
                 this.ncGridData = [];
-            } );
+            }
 
             this.banner = "";
 
