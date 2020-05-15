@@ -1,4 +1,4 @@
-// LINT_TAG 7BF4C2316B04E03A56FB14BDED2E79C254091EFD66132610C1AD3633DC469C31
+// LINT_TAG 12FFE3B79B393F99796D57250D17B93FFBDBB55DD80B7F15A8BDBF6EACB2A94
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -3825,5 +3825,14 @@ public class ItemDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "snBomUpperPk", bomUpperPkList));
         List<SnBomUpper> snBomUpperList = queryList(SnBomUpper.class, conditions);
         return snBomUpperList;
+    }
+
+    @Transactional
+    public SnBomUpper getSnBomUpperByIdentifier(long bomUpperPk) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(SnBomUpper.class);
+        ca.add(Restrictions.eq("snBomUpperPk", bomUpperPk));
+        SnBomUpper response = (SnBomUpper) ca.uniqueResult();
+        return response;
     }
 }

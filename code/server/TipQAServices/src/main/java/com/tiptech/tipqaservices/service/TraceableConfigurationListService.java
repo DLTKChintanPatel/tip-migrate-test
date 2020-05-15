@@ -1,4 +1,4 @@
-// LINT_TAG 71606D9B724FDC769F5291B77A3C9C68308D37E66D6BF5AF6B074B923D551CE6
+// LINT_TAG C36F51F74D238A067ED76BA3E60D966C6027D59C72CB69BCC4CB288442B361C8
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2305,7 +2305,7 @@ public class TraceableConfigurationListService {
             }
 
         } else if(req.isrStatusToggle()) {
-            SnBomUpper upper = itemDAO.getsnBomUpperLevel(req.getUpper().getUlPartNumber(), req.getUpper().getWorkOrder(), req.getUpper().getUlPartRev(), buList);
+            SnBomUpper upper = getSnBomUpperLevel(req, buList);
             if(upper != null) {
                 req.getUpper().setRStatus("I");
             } else {
@@ -3641,5 +3641,16 @@ public class TraceableConfigurationListService {
             }
         }
         return true;
+    }
+
+    private SnBomUpper getSnBomUpperLevel(TcBOMUpdateRequestDTO req, List<String> businessUnits){
+        SnBomUpper snBomUpper = new SnBomUpper();
+        if(req.getUpper().getSnBomUpperPk() > 0){
+            snBomUpper = itemDAO.getSnBomUpperByIdentifier(req.getUpper().getSnBomUpperPk());
+        }else {
+            snBomUpper = itemDAO.getsnBomUpperLevel(req.getUpper().getUlPartNumber(), req.getUpper().getWorkOrder(), req.getUpper().getUlPartRev(), businessUnits);
+        }
+
+        return snBomUpper;
     }
 }
