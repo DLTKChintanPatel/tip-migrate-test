@@ -1451,10 +1451,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         Session session = null;
         try {
             session = sessionFactoryORA.openSession();
-             boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
-                if (!mainViewPresent) {
+            boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
+            if (!mainViewPresent) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "SerialNumberForWorkOrderWipOperation Error: " + mainViewName + " not found");
+                        "SerialNumberForWorkOrderWipOperation Error: " + mainViewName + " not found");
                 return false;
             }
             NativeQuery query = session.createNativeQuery(sql.toString());
@@ -1463,18 +1463,21 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
 
             query.setParameter("lastUpdateDate", lastRan);
-            for (int i = 0; i < transTypeList.size(); i++) {
-                SNAssignTransTypeList transType = transTypeList.get(i);
-                String[] orgCodes;
-                if (StringHelper.isNullorEmpty(transType.invOrg)) {
-                    transType.invOrg = "";
+            if (transTypeList != null && !transTypeList.isEmpty()) {
+                for (int i = 0; i < transTypeList.size(); i++) {
+                    SNAssignTransTypeList transType = transTypeList.get(i);
+                    String[] orgCodes;
+                    if (StringHelper.isNullorEmpty(transType.invOrg)) {
+                        transType.invOrg = "";
+                    }
+                    orgCodes = transType.invOrg.split(";");
+                    List<String> orgFilter = getOrganizationIds(sessionFactoryORA, orgCodes);
+                    query.setParameter("wipOperation" + i, transType.wipOperation);
+                    query.setParameter("wipTransType" + i, transType.wipTransType);
+                    query.setParameterList("orgFilter" + i, orgFilter);
                 }
-                orgCodes = transType.invOrg.split(";");
-                List<String> orgFilter = getOrganizationIds(sessionFactoryORA, orgCodes);
-                query.setParameter("wipOperation" + i, transType.wipOperation);
-                query.setParameter("wipTransType" + i, transType.wipTransType);
-                query.setParameterList("orgFilter" + i, orgFilter);
             }
+
             List<Object[]> viewSnList = query.list();
             for (Object[] element : viewSnList) {
 
