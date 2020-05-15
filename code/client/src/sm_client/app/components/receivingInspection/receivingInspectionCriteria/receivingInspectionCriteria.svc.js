@@ -1,4 +1,4 @@
-// LINT_TAG 5397DDCD6DA4A6B4EF6AEA9AB05D84A7DF49D37ADC76CBC71F3DE72AD55260A8
+// LINT_TAG 6DEBAFDD20A8875FB1777424647986554EFFC5FEB6A37A23035B8E8661912887
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -271,7 +271,7 @@ class ReceivingInspectionCriteriaService {
             "dataField":    'operationStatus',
             "caption":      lang.CRITERIA_STATUS,
             "cellTemplate": function (container, options) {
-                if (options.data && ((options.data.sampleSize > 1 && options.data.measurementType == 'A' && self.countRIResultRows(options.data.riResultPk, domain.RICriteriaListData) == 1 && (options.data.passQty > 0 || options.data.failQty > 0)) || options.data.attribute || (options.data.measure !== null && options.data.measure !== undefined))) {
+                if (options.data && ((options.data.sampleSize > 1 && options.data.measurementType == 'A' && self.countRIResultRows(options.data.riResultPk, domain.RICriteriaListData) == 1 && (options.data.passQty > 0 || options.data.failQty > 0)) || options.data.operationStatus == 'SOURCE' || options.data.attribute || (options.data.measure !== null && options.data.measure !== undefined))) {
                     container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
                 } else {
                     container[0].innerText = '';

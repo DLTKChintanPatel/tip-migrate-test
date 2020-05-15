@@ -1,4 +1,4 @@
-// LINT_TAG 855330BB1AC5964EBB044E268248AEB0A4CF6FABD31E2C45042F5037A34535E1
+// LINT_TAG E54BC27E8442D14336179D2EF6E6126E4A1B6085C8D5CF7ECC02C23DFDC1352D
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -437,7 +437,13 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     selectSI () {
         this.selectSIDefer = this.$q.defer();
-        openRiSelectSIModal();
+        if (this.domain.riSetup.activateSrcInsp == 'T') {
+            openRiSelectSIModal();
+        } else {
+            this.selectedSIRecord = null;
+            this.autoFillWithSelectedSI = false;
+            this.selectSIDefer.resolve([]);
+        }
         return this.selectSIDefer.promise;
     }
 
@@ -449,8 +455,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     this.autoFillWithSelectedSI = choice == this.enums.MESSAGE_DIALOG_BOX.YES;
                     this.selectSIDefer.resolve([]);
                 });
-            } else {
+            } else if (this.domain.riSetup.autofillRcvrCrit == 'A') {
                 this.autoFillWithSelectedSI = true;
+                this.selectSIDefer.resolve([]);
+            } else {
+                this.autoFillWithSelectedSI = false;
                 this.selectSIDefer.resolve([]);
             }
         } else {
@@ -500,7 +509,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 this.domain.initiationCriteria = true;
                 let promise;
                 if (this.autoFillWithSelectedSI && this.selectedSIRecord) {
-                    promise = this.populateRiCriteriaFromSI(data.riCriteriaRecords);
+                    promise = this.populateRiCriteriaFromSI();
                 } else {
                     promise = this.$q.resolve([]);
                 }
@@ -520,26 +529,34 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         });
     }
 
-    populateRiCriteriaFromSI(criteria) {
+    populateRiCriteriaFromSI() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
-            "risn":         this.selectedSIRecord.risn
+            "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+            "risn":         this.domain.modifiedRiIdentRec.riRecord.risn,
         };
         return this.dataService.getRiCriteriaList(params).then(result => result.data).then(data => {
-            let siCriteria = new Map();
-            for (let row of data.riCriteriaRecords) {
-                siCriteria.set({ "critCode": row.critCode, "critRev": row.critRev }, { "passQty": row.passQty, "failQty": row.failQty });
-            }
-            for (let row of criteria) {
-                let key = { "critCode": row.critCode, "critRev": row.critRev };
-                if (siCriteria.has(key)) {
-                    let qtys = siCriteria.get(key);
-                    row.passQty = qtys.passQty;
-                    row.failQty = qtys.failQty;
-                    row.operationStatus = "SOURCE";
+            let params1 = {
+                "businessUnit": this.userData.businessUnit,
+                "risn":         this.selectedSIRecord.risn
+            };
+            // We are reloading this as there appears to be issues with the output of getRiCriteriaList() on initiation.
+            return this.dataService.getRiCriteriaList(params1).then(result => result.data).then(data1 => {
+                let criteria = data.riCriteriaRecords;
+                let siCriteria = new Map();
+                for (let row of data1.riCriteriaRecords) {
+                    siCriteria.set(`${row.critCode}:${row.critRev}`, { "passQty": row.passQty, "failQty": row.failQty });
                 }
-            }
-            return this.saveRiCriteria(criteria);
+                for (let row of criteria) {
+                    let key = `${row.critCode}:${row.critRev}`;
+                    if (siCriteria.has(key)) {
+                        let qtys = siCriteria.get(key);
+                        row.passQty = qtys.passQty;
+                        row.failQty = qtys.failQty;
+                        row.operationStatus = "SOURCE";
+                    }
+                }
+                return this.saveRiCriteria(criteria);
+            });
         });
     }
 
