@@ -1,4 +1,4 @@
-// LINT_TAG 78A4CFC76296304429ECAF2C5D192D898E40FF42F1A3C4876A4F366B082DCCA9
+// LINT_TAG D53AE09773F26BE9500A6D69AC77B504294099778D6320299F8B6E44F4DD54C8
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -1738,9 +1738,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
                 if (data.message) {
                     this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.value) {
+                } else {
                     this.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
+            }, response => {
+                this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
         }
     }
