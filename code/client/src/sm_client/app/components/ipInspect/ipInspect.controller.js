@@ -1,4 +1,4 @@
-// LINT_TAG FD393D580D5428EE21B05A1AE11C4D947D28D80DD93277EA00D4077A3C415D8D
+// LINT_TAG 8CCA6CAB013BC71555279B094012032B5DE74670E8E518240DB030DCFFCE24BD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -997,33 +997,41 @@ class IpInspectController extends ComponentController {
         this.checkHistoryModal(this.domain.ipSelectRow);
         self.ipInspectGridConfig = self.getIpGridConfig( self.getIPInspectGridColumns( self.vari[0] ) );
         self.ncGridConfig = self.getNcGridConfig( self.getNCGridColumns( self.vari[0] ) );
-        let partNumber = this.domain.woInfo ? this.domain.woInfo.partNumber : this.domain.ipSelectRow.partNumber;
+
+        let partNumber = null;
+        if (this.domain.woInfo && this.domain.woInfo.partNumber) {
+            partNumber = this.domain.woInfo.partNumber;
+        }  else if (this.domain.ipSelectRow && this.domain.ipSelectRow.partNumber) {
+            partNumber = this.domain.ipSelectRow.partNumber;
+        }
         let promises = [];
         this.ipInspectGridData = [];
         this.ncGridData = [];
 
-        if ( this.displayIPInspectList ) {
-            let prom = this.dataService.getIPInspectListForPartNumber(partNumber).then(data => {
-                self.ipInspectGridData = data.data.records;
-                $log.info("ipInspectGridData", self.ipInspectGridData);
-            });
-            promises.push(prom);
-        }
-        if ( this.displayNCList ) {
-            let prom = this.dataService.getNCListForPartNumber( partNumber ).then( data1 => {
-                self.ncGridData = data1.data.nonconformanceList;
-                $log.info("ncGridData", self.ncGridData);
-            });
-            promises.push(prom);
-        }
-        Promise.all(promises).then( () => {
-            if ( self.displayIPInspectList || self.displayNCList ) {
-                angular.element( "#historyModal" ).modal( "show" );
-                //self.refreshHistoryGrids(self);
-            } else {
-                self.navigateToTab();
+        if (partNumber) {
+            if ( this.displayIPInspectList ) {
+                let prom = this.dataService.getIPInspectListForPartNumber(partNumber).then(data => {
+                    self.ipInspectGridData = data.data.records;
+                    $log.info("ipInspectGridData", self.ipInspectGridData);
+                });
+                promises.push(prom);
             }
-        });
+            if ( this.displayNCList ) {
+                let prom = this.dataService.getNCListForPartNumber( partNumber ).then( data1 => {
+                    self.ncGridData = data1.data.nonconformanceList;
+                    $log.info("ncGridData", self.ncGridData);
+                });
+                promises.push(prom);
+            }
+            Promise.all(promises).then( () => {
+                if ( self.displayIPInspectList || self.displayNCList ) {
+                    angular.element( "#historyModal" ).modal( "show" );
+                //self.refreshHistoryGrids(self);
+                } else {
+                    self.navigateToTab();
+                }
+            });
+        }
     }
 
     // Handle user selected row.
