@@ -1,4 +1,4 @@
-// LINT_TAG 2F5EC96BEB00C62DB20E691BB9B1D1C123C45600C45C31D5BD53C628532C18DC
+// LINT_TAG 32EAF20DD119E8CA5BE8FD2E8B9549DC6E98E830D8EF3E23D91295F17FE9F815
 /**
  * Base controller class
  */
@@ -395,9 +395,9 @@ class ComponentController {
     springlogout() {
         this.dataService.springLogout().then(() => {
             let link = window.location.href;
-            if (link.ncludes("/sfe/")) {
+            if (link.includes("/sfe/")) {
                 window.location.replace("./../sfe/login.html");
-            } else if (link.ncludes("/views/")) {
+            } else if (link.includes("/views/")) {
                 window.location.replace("login.html");
             } else if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
                 window.location.replace("./../sfe/login.html");
