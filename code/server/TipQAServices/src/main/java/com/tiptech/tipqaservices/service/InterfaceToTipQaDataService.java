@@ -1,4 +1,4 @@
-// LINT_TAG 4B85327E69DAE0065D9FA75D3E3B25AE0CED6EAA3AD200B804947323CB588729
+// LINT_TAG 14B131B2C44CD58AAE9C6DB920CEC54E3979BB7CE91F5DA34D54544859C1803F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5309,7 +5309,7 @@ public class InterfaceToTipQaDataService {
                                 continue;
                             }
 
-                            GOperation gOperation = stgOperationDAO.getGOperationWithMBU(op.getOperationCode(),
+                            GOperation gOperation = stgOperationDAO.getGOperationWithMBU(stgRouting.getOperationCode(),
                                     businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()));
 
                             if (gOperation != null && gOperation.getGOperationPk() > 0L) {
