@@ -1,4 +1,4 @@
-// LINT_TAG E687796F04F63DACE669DFA408C0AD34506222B9406D087FDCFD1D58A9F14B46
+// LINT_TAG 577BFC4E61CB98A32157A65EA6963FCB8F3E7E3E3F4EDB04EC13F29A01F46A0C
 'use strict';
 import ReceivingInspectionController from '../../receivingInspection.controller';
 import GridController, { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
@@ -81,14 +81,14 @@ class riSelectSIController extends ReceivingInspectionController {
         };
         gridConfig.onSelectionChanged = (e) => {
             self.selectedReceiverNum = e.selectedRowsData[0] ? e.selectedRowsData[0].receiverNum : null;
-        }
+        };
         gridConfig.onRowClick = (e) => {
             if (e.isSelected) {
                 if (gridDoubleClick(e)) {
                     self.clickOK();
                 }
             }
-        }
+        };
         return gridConfig;
     }
 
@@ -97,7 +97,7 @@ class riSelectSIController extends ReceivingInspectionController {
         let row = dataGrid.getSelectedRowsData()[0];
         angular.element('#riselectsimodal').modal('hide');
         if (row) {
-            if (row.lotQty >= this.domain.currentSelectedRI.lotQty) {
+            if (row.srcRmainQtyAcpt >= this.domain.currentSelectedRI.lotQty) {
                 this.parentscope[this.okfunction](row);
             } else {
                 this.messageDialogBoxService.show(this.getVariMessage('RECEIVER_QUANTITY_GREATER_THAN_SI_QUANTITY'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
@@ -106,7 +106,7 @@ class riSelectSIController extends ReceivingInspectionController {
                     } else {
                         this.parentscope[this.cancelfunction]();
                     }
-                })
+                });
             }
         } else {
             this.parentscope[this.cancelfunction]();
