@@ -46,13 +46,15 @@ class PurchasingDetailController extends SupplierManagementController {
         this.pdService.shipLast = false;
         this.pdService.canDelete = false;
         this.pdService.canSave = false;
-        this.hasOracleInterface = false;
         if (this.hasOracleInterface == null || this.hasOracleInterface == undefined) {
             for (var i = 0; i < this.userData.interfaceProfileListForCurrentBU.length; i++) {
                 if (this.userData.interfaceProfileListForCurrentBU[i].interfaceDbType == 'Oracle') {
                     this.hasOracleInterface = true;
                 }
             }
+        }
+        if (this.hasOracleInterface == null || this.hasOracleInterface == undefined) {
+            this.hasOracleInterface = false;
         }
 
         if (!this.userData.menuAccessMap.RIfrmRiPoLineItem2) {

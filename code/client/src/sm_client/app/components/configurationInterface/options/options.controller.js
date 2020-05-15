@@ -1,4 +1,4 @@
-// LINT_TAG B0AEBBD263AEC1D194149F57196867F318E1B18ECB6AC38F4D6E86EBBAEF27CA
+// LINT_TAG D35934FC00E6B527CE36615F81D46E7931B972A1C6C9C158F0CF4525CD469C97
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -214,6 +214,7 @@ class optionsController extends configurationInterface {
                         }
                     });
                     if (this.updateSendComplete) {
+                        //this.domain.currentBuRecord.sendOnlyCompletedReceiver = 'T';
                         this.currentBuRecord.sendOnlyCompletedReceiver = 'T';
                     }
                     this.formatPropertiesForUI();

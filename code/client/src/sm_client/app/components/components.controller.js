@@ -1,4 +1,4 @@
-// LINT_TAG 201B0D604D1D15F06ED58A83131E26CEDD3363CC0E7882502490DC9908034FFE
+// LINT_TAG 2F5EC96BEB00C62DB20E691BB9B1D1C123C45600C45C31D5BD53C628532C18DC
 /**
  * Base controller class
  */
@@ -393,8 +393,13 @@ class ComponentController {
     }
 
     springlogout() {
-        this.dataService.springLogout().then(result2 => {
-            if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
+        this.dataService.springLogout().then(() => {
+            let link = window.location.href;
+            if (link.ncludes("/sfe/")) {
+                window.location.replace("./../sfe/login.html");
+            } else if (link.ncludes("/views/")) {
+                window.location.replace("login.html");
+            } else if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
                 window.location.replace("./../sfe/login.html");
             } else {
                 window.location.replace("login.html");
