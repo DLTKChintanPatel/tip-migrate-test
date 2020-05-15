@@ -1,4 +1,4 @@
-// LINT_TAG FD0AB9CB0F353978704B26EFA41AD5303C7FDBC37B6604C1F8B62824FB59FB8A
+// LINT_TAG 8E6C26FF5C87963660E3140CF55D89878EE3BCB89BC61ABEADD0A18E8F7EAB68
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -374,7 +374,7 @@ class IpDefaultCriteriaController extends ComponentController {
 
     methodChanged() {
         if (this.critRecord.planCode == "1916") {
-            if (!this.critRecord.classification || !this.getFieldValue("classCriticalityCode", this.critRecord.classification, "classification", this.classCodeList)) {
+            if (!this.critRecord.classification) {
                 this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
                 this.okExecute = "methodReset";
                 angular.element("#ipCommonCriteriaDetailWarningModal").modal("show");

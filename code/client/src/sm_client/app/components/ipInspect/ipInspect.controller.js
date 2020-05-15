@@ -1,4 +1,4 @@
-// LINT_TAG 7552EB6D51D3E62EA9512CC15F66E211A6D65B5C5C025970012EDE0581AE32E3
+// LINT_TAG A7C9CB186B7FA61F96EBF0D261C8D0674816F4F58328C9EFEA363F54BAC30CAA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -943,24 +943,25 @@ class IpInspectController extends ComponentController {
 
     // See if history modal should be displayed
     checkHistoryModal (record) {
-        let ipType = this.getIPType(record.typeCode);
-        if (ipType) {
-            if (ipType.dispIpNcBthHst === "I") {
-                this.displayIPInspectList = true;
-                this.displayNCList = false;
-            } else if (ipType.dispIpNcBthHst === "C") {
-                this.displayIPInspectList = false;
-                this.displayNCList = true;
-            } else if (ipType.dispIpNcBthHst == "B") {
-                this.displayIPInspectList = true;
-                this.displayNCList = true;
-            } else {
-                this.displayIPInspectList = false;
-                this.displayNCList = false;
+        this.displayIPInspectList = false;
+        this.displayNCList = false;
+        if (record && record.typeCode) {
+            let ipType = this.getIPType(record.typeCode);
+            if (ipType) {
+                if (ipType.dispIpNcBthHst === "I") {
+                    this.displayIPInspectList = true;
+                    this.displayNCList = false;
+                } else if (ipType.dispIpNcBthHst === "C") {
+                    this.displayIPInspectList = false;
+                    this.displayNCList = true;
+                } else if (ipType.dispIpNcBthHst == "B") {
+                    this.displayIPInspectList = true;
+                    this.displayNCList = true;
+                } else {
+                    this.displayIPInspectList = false;
+                    this.displayNCList = false;
+                }
             }
-        } else {
-            this.displayIPInspectList = false;
-            this.displayNCList = false;
         }
     }
 
@@ -968,8 +969,10 @@ class IpInspectController extends ComponentController {
         if (this.$state.current.name.includes("ipinspectlist")) {
             this.domain.setIsStateFromIpUIConfig( false );
             let ipType = null;
-            if ( this.domain.ipSelectRow.typeCode ) {
+            if ( this.domain.ipSelectRow && this.domain.ipSelectRow.typeCode ) {
                 ipType = this.getIPType( this.domain.ipSelectRow.typeCode );
+            } else if ( this.domain.ipSelectRow && this.domain.ipSelectRow.typeCode ) {
+                ipType = this.getIPType( this.newRec.typeCode );
             }
             // navigate to either app.shopfloorexecution.sfeipinspect.sfeipinspectident or app.ipinspect.ipinspectident
             let base = this.domain.locus === 'SFE' ? 'app.shopfloorexecution.sfeipinspect.sfe' : 'app.ipinspect.';
@@ -996,33 +999,43 @@ class IpInspectController extends ComponentController {
         this.checkHistoryModal(this.domain.ipSelectRow);
         self.ipInspectGridConfig = self.getIpGridConfig( self.getIPInspectGridColumns( self.vari[0] ) );
         self.ncGridConfig = self.getNcGridConfig( self.getNCGridColumns( self.vari[0] ) );
-        let partNumber = this.domain.woInfo ? this.domain.woInfo.partNumber : this.domain.ipSelectRow.partNumber;
+
+        let partNumber = null;
+        if (this.domain.woInfo && this.domain.woInfo.partNumber) {
+            partNumber = this.domain.woInfo.partNumber;
+        }  else if (this.domain.ipSelectRow && this.domain.ipSelectRow.partNumber) {
+            partNumber = this.domain.ipSelectRow.partNumber;
+        } else if (self.newRec) {
+            partNumber = self.newRec.partNumber;
+        }
         let promises = [];
         this.ipInspectGridData = [];
         this.ncGridData = [];
 
-        if ( this.displayIPInspectList ) {
-            let prom = this.dataService.getIPInspectListForPartNumber(partNumber).then(data => {
-                self.ipInspectGridData = data.data.records;
-                $log.info("ipInspectGridData", self.ipInspectGridData);
-            });
-            promises.push(prom);
-        }
-        if ( this.displayNCList ) {
-            let prom = this.dataService.getNCListForPartNumber( partNumber ).then( data1 => {
-                self.ncGridData = data1.data.nonconformanceList;
-                $log.info("ncGridData", self.ncGridData);
-            });
-            promises.push(prom);
-        }
-        Promise.all(promises).then( () => {
-            if ( self.displayIPInspectList || self.displayNCList ) {
-                angular.element( "#historyModal" ).modal( "show" );
-                //self.refreshHistoryGrids(self);
-            } else {
-                self.navigateToTab();
+        if (partNumber) {
+            if ( this.displayIPInspectList ) {
+                let prom = this.dataService.getIPInspectListForPartNumber(partNumber).then(data => {
+                    self.ipInspectGridData = data.data.records;
+                    $log.info("ipInspectGridData", self.ipInspectGridData);
+                });
+                promises.push(prom);
             }
-        });
+            if ( this.displayNCList ) {
+                let prom = this.dataService.getNCListForPartNumber( partNumber ).then( data1 => {
+                    self.ncGridData = data1.data.nonconformanceList;
+                    $log.info("ncGridData", self.ncGridData);
+                });
+                promises.push(prom);
+            }
+            Promise.all(promises).then( () => {
+                if ( self.displayIPInspectList || self.displayNCList ) {
+                    angular.element( "#historyModal" ).modal( "show" );
+                //self.refreshHistoryGrids(self);
+                } else {
+                    self.navigateToTab();
+                }
+            });
+        }
     }
 
     // Handle user selected row.
@@ -1042,7 +1055,7 @@ class IpInspectController extends ComponentController {
         this.workOrderLotInteg = false;
         //check part hold sfe only atm
         if (this.domain.locus == "SFE") {
-            if (this.domain.externalDomain.selectedWorkOrderData.partIsOnHold == 'T') {
+            if (this.newRec && this.domain.externalDomain.selectedWorkOrderData.partIsOnHold == 'T') {
                 checkItemMasterControl(this, this.newRec.partNumber, null, true );
             } else {
                 this.checkForWorkOrderLotCodeIntegration();
@@ -1697,18 +1710,22 @@ class IpInspectController extends ComponentController {
                     }
                 } );
             }
+            if (this.domain.woInfo) {
+                this.dataService.getIPInspectListForPartNumber( this.domain.woInfo.partNumber ).then( data => {
+                    this.ipInspectGridData = data.data.records;
+                }, data => {
+                    this.ipInspectGridData = [];
+                } );
 
-            this.dataService.getIPInspectListForPartNumber( this.domain.woInfo.partNumber ).then( data => {
-                this.ipInspectGridData = data.data.records;
-            }, data => {
+                this.dataService.getNCListForPartNumber( this.domain.woInfo.partNumber ).then( data => {
+                    this.ncGridData = data.data.nonconformanceList;
+                }, data => {
+                    this.ncGridData = [];
+                } );
+            } else {
                 this.ipInspectGridData = [];
-            } );
-
-            this.dataService.getNCListForPartNumber( this.domain.woInfo.partNumber ).then( data => {
-                this.ncGridData = data.data.nonconformanceList;
-            }, data => {
                 this.ncGridData = [];
-            } );
+            }
 
             this.banner = "";
 

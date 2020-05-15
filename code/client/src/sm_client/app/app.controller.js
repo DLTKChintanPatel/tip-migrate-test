@@ -1,4 +1,4 @@
-// LINT_TAG 500FF7825598DDADA21A03080D6222081EA76DC71A6FCC352E7DEC946B8226D7
+// LINT_TAG 6980E759AB07FA286AEDEB44644A27E8E7A9B991529D08E2F779C723EA4BADD0
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -979,9 +979,9 @@ class AppController extends ComponentController {
             $log.info('Redirect to home.html.');
             this.cleanup(); //Remove listeners.
             let link = window.location.href;
-            if (link.ncludes("/sfe/")) {
+            if (link.includes("/sfe/")) {
                 window.location.replace("./../sfe/home.html");
-            } else if (link.ncludes("/views/")) {
+            } else if (link.includes("/views/")) {
                 window.location.replace("home.html");
             } else if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
                 window.location.replace("./../sfe/home.html");
