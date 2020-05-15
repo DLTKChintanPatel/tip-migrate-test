@@ -1,4 +1,4 @@
-// LINT_TAG 4B85327E69DAE0065D9FA75D3E3B25AE0CED6EAA3AD200B804947323CB588729
+// LINT_TAG 71FB4AA4156679F1B34C6F2A721F48D444570D1811BA503C92EC4447798341A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2212,13 +2212,13 @@ public class InterfaceToTipQaDataService {
                         projectTask.setDateModified(dateUtils.getDateTime());
                         projectTask.setProjectId(stgProject.getHostProjectId());
                         String[] ignoreProperties = getNullPropertyNames(stgProject);
-                        String[] ignorePropertiesCopy = new String[ignoreProperties.length + 1];
+                        List<String> ignorePropertiesCopy = new ArrayList<>();
                         for (int i = 0; i < ignoreProperties.length; i++) {
-                            ignorePropertiesCopy[i] = ignoreProperties[i];
+                            ignorePropertiesCopy.add(ignoreProperties[i]);
                         }
-                        ignorePropertiesCopy[ignoreProperties.length] = "rStatus";
-                        ignorePropertiesCopy[ignoreProperties.length] = "projectId";
-                        copyProperties(stgProject, projectTask, ignorePropertiesCopy);
+                        ignorePropertiesCopy.add("rStatus");
+                        ignorePropertiesCopy.add("projectId");
+                        copyProperties(stgProject, projectTask, ignorePropertiesCopy.toArray(new String[0]));
 
                         try {
                             saveResult = stgProjectDAO.saveOrUpdateProject(projectTask);
@@ -5309,7 +5309,7 @@ public class InterfaceToTipQaDataService {
                                 continue;
                             }
 
-                            GOperation gOperation = stgOperationDAO.getGOperationWithMBU(op.getOperationCode(),
+                            GOperation gOperation = stgOperationDAO.getGOperationWithMBU(stgRouting.getOperationCode(),
                                     businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit()));
 
                             if (gOperation != null && gOperation.getGOperationPk() > 0L) {

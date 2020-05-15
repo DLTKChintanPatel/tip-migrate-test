@@ -215,7 +215,7 @@
 							</staticText>
 						</jr:columnHeader>
 						<jr:detailCell height="30" rowSpan="1">
-							<textField>
+							<textField isBlankWhenNull="true">
 								<reportElement x="0" y="0" width="77" height="30" uuid="f1de366a-b36f-4200-9b1e-7a0009be5373"/>
 								<box>
 									<pen lineWidth="1.0" lineStyle="Solid"/>
@@ -246,7 +246,7 @@
 							</staticText>
 						</jr:columnHeader>
 						<jr:detailCell height="30" rowSpan="1">
-							<textField>
+							<textField isBlankWhenNull="true">
 								<reportElement x="0" y="0" width="87" height="30" uuid="341e7faf-9680-4941-a9a4-ac78b8f4aae0"/>
 								<box>
 									<pen lineWidth="1.0"/>
@@ -278,7 +278,7 @@
 						</jr:columnHeader>
 						<jr:columnFooter height="30" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
-							<textField>
+							<textField isBlankWhenNull="true">
 								<reportElement x="0" y="0" width="89" height="30" uuid="b292de71-b98d-403a-bc55-bf5dd499124a"/>
 								<box>
 									<pen lineWidth="1.0"/>
@@ -310,7 +310,7 @@
 						</jr:columnHeader>
 						<jr:columnFooter height="30" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
-							<textField>
+							<textField isBlankWhenNull="true">
 								<reportElement x="0" y="0" width="76" height="30" uuid="a3b3ae71-6012-46c7-a3df-eac026bc7a14"/>
 								<box>
 									<pen lineWidth="1.0"/>
@@ -342,7 +342,7 @@
 						</jr:columnHeader>
 						<jr:columnFooter height="30" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
-							<textField>
+							<textField isBlankWhenNull="true">
 								<reportElement x="1" y="0" width="81" height="30" uuid="e0f540da-c3a0-4c19-bf2a-d452c441605f"/>
 								<box>
 									<pen lineWidth="1.0"/>
@@ -374,7 +374,7 @@
 						</jr:columnHeader>
 						<jr:columnFooter height="30" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
-							<textField hyperlinkType="Reference">
+							<textField isBlankWhenNull="true" hyperlinkType="Reference">
 								<reportElement x="0" y="0" width="87" height="30" uuid="2e893ad6-fd04-439b-b150-1e156c28b412"/>
 								<box>
 									<pen lineWidth="1.0"/>

@@ -1,4 +1,4 @@
-// LINT_TAG 503EA5CBE22E0F3F5A3B1EF25196CD098CC8F85B12BF6FE8635FBCE12CB203C4
+// LINT_TAG 1A30FE0A8AE2ABE448A9A3D67CDE42C0C60050B91C28B6F8E885528CE7BEC99F
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
@@ -88,10 +88,13 @@ import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveRiNumCustomDataCalcHistRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveRiSubtierSuppliersRequestDTO;
+import com.tiptech.tipqaservices.dto.SelectSiRecordRequestDTO;
+import com.tiptech.tipqaservices.dto.SelectSiRecordResponseDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateSiRecordTotalQtyRequestDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import com.tiptech.tipqaservices.service.RiToolUsageService;
 import org.apache.logging.log4j.LogManager;
@@ -427,6 +430,21 @@ public class ReceivingInspectionController {
             }
         } catch (Throwable e) {
             response = new RiRecordPriorityUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/updateSiRecordTotalQty", method = RequestMethod.PUT)
+    public BaseDTO updateSiRecordTotalQty(@RequestBody UpdateSiRecordTotalQtyRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if(req != null) {
+                response = receivingInspectionService.updateSiRecordTotalQty(req);
+            }
+        } catch (Throwable e) {
+            response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
@@ -891,6 +909,24 @@ public class ReceivingInspectionController {
             }
         } catch (Throwable e) {
             response = new RIIdentificationRecordDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/getSiRecordsByPOWithRemainingQty", method = RequestMethod.PUT)
+    public SelectSiRecordResponseDTO getSiRecordsByPOWithRemainingQty(@RequestBody SelectSiRecordRequestDTO req) {
+        SelectSiRecordResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = receivingInspectionService.getSiRecordsByPOWithRemainingQty(req);
+            } else if(req == null) {
+                response = new SelectSiRecordResponseDTO();
+                response.setMessage("REQUEST_PARAMS_MISSING");
+            }
+        } catch (Throwable e) {
+            response = new SelectSiRecordResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

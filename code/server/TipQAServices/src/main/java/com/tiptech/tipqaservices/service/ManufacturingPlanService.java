@@ -1,4 +1,4 @@
-// LINT_TAG 20CA770E833467E0DC803E034908AD6B8670E02E74B4C08C1AB0455FA7B59D9D
+// LINT_TAG 697E216BED7DE9CAC9C6553AC6863F5630A7D9EACA90DA79353E3B4E3FA9F16C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2761,11 +2761,14 @@ public class ManufacturingPlanService {
     private void updateSnInstructionsDataSegments(SnSpecInstructions inst, SnSpecInstructions origInst) throws Throwable{
         EnableCustomDataCaptureRequestDTO dataCapture = new EnableCustomDataCaptureRequestDTO(inst.getSnSpecInstructionsPk(), inst.getSpecInstRev(), "SN", "specificInstructions", true, inst.getWhoModified(), inst.getBusinessUnit());
         Map<Long, String> elementIds = new HashMap<Long, String>();
+        Map<Long, String> elementSpcData = new HashMap<>();
         CustomElementGetResponseDTO allElements = customDataCaptureService.getElementsByCustomRecord(new CustomElementGetRequestDTO(origInst.getSnSpecInstructionsPk(), origInst.getSpecInstRev(), origInst.getBusinessUnit(), "SN", "specificInstructions"));
         for(CustomElementDTO element : allElements.getElements()){
             elementIds.put(element.getElementId(), element.getIsRequired());
+            elementSpcData.put(element.getElementId(),element.getElementSpecData());
         }
         dataCapture.setElementIds(elementIds);
+        dataCapture.setElementSpecData(elementSpcData);
         customDataCaptureService.updateRecordsToElementsRelation(dataCapture);
     }
     

@@ -1,4 +1,4 @@
-// LINT_TAG 85FC635E1A342D503F4D9CC9AAF8DE936CEB6C469615DB72E5987C40575E6F32
+// LINT_TAG EAF70C90963A97B2EB62407A8EE1CD49C3C180A3BDB2175BB0C8F4D56DC0B8B5
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -53,9 +53,11 @@ public class GRouteOperationSteps  extends DomainBase {
      private Long planRevision;
      private String mrpRouteRev;
      private String alternate;
-     
+
+     // non-db field
      private String workCenterDesc;
      private String operationDesc;
+     private String commonOperation;
 
     public String getWorkCenterDesc() {
         return workCenterDesc;
@@ -325,6 +327,14 @@ public class GRouteOperationSteps  extends DomainBase {
 
     public void setOperationDesc(String operationDesc) {
         this.operationDesc = operationDesc;
+    }
+
+    public String getCommonOperation() {
+        return commonOperation;
+    }
+
+    public void setCommonOperation(String commonOperation) {
+        this.commonOperation = commonOperation;
     }
 
     @Override
