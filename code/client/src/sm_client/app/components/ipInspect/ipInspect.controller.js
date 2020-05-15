@@ -1,4 +1,4 @@
-// LINT_TAG C0A7503656320D7A5A76EEB90B99D178C53DA366D62ABD9C342C73DB402EFDBF
+// LINT_TAG A7C9CB186B7FA61F96EBF0D261C8D0674816F4F58328C9EFEA363F54BAC30CAA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -969,8 +969,10 @@ class IpInspectController extends ComponentController {
         if (this.$state.current.name.includes("ipinspectlist")) {
             this.domain.setIsStateFromIpUIConfig( false );
             let ipType = null;
-            if ( this.domain.ipSelectRow.typeCode ) {
+            if ( this.domain.ipSelectRow && this.domain.ipSelectRow.typeCode ) {
                 ipType = this.getIPType( this.domain.ipSelectRow.typeCode );
+            } else if ( this.domain.ipSelectRow && this.domain.ipSelectRow.typeCode ) {
+                ipType = this.getIPType( this.newRec.typeCode );
             }
             // navigate to either app.shopfloorexecution.sfeipinspect.sfeipinspectident or app.ipinspect.ipinspectident
             let base = this.domain.locus === 'SFE' ? 'app.shopfloorexecution.sfeipinspect.sfe' : 'app.ipinspect.';
