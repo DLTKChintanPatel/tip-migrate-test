@@ -209,9 +209,7 @@ public class DeviceApprovalDAO {
                 }).forEach((responseDTO) -> {
                     responseList.add(responseDTO);
                 });
-            }
-
-            if (!nullOrEmpty(snUpperLevel.getUlDateCode())) {
+            } else if (!nullOrEmpty(snUpperLevel.getUlDateCode())) {
                 resultList = getNcByDateCode(snUpperLevel, baseSql);
                 resultList.stream().map((nonconform) -> {
                     DeviceApprovalNonconformDTO responseDTO = new DeviceApprovalNonconformDTO(nonconform);
@@ -220,9 +218,7 @@ public class DeviceApprovalDAO {
                 }).forEach((responseDTO) -> {
                     responseList.add(responseDTO);
                 });
-            }
-            
-            if (!nullOrEmpty(snUpperLevel.getUlHeatCode())) {
+            } else if (!nullOrEmpty(snUpperLevel.getUlHeatCode())) {
                 resultList = getNcByHeatCode(snUpperLevel, baseSql);
                 resultList.stream().map((nonconform) -> {
                     DeviceApprovalNonconformDTO responseDTO = new DeviceApprovalNonconformDTO(nonconform);
@@ -231,9 +227,7 @@ public class DeviceApprovalDAO {
                 }).forEach((responseDTO) -> {
                     responseList.add(responseDTO);
                 });
-            }
-            
-            if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
+            } else if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
                 resultList = getNcByTraceCode(snUpperLevel, baseSql);
                 resultList.stream().map((nonconform) -> {
                     DeviceApprovalNonconformDTO responseDTO = new DeviceApprovalNonconformDTO(nonconform);
