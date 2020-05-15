@@ -1,4 +1,4 @@
-// LINT_TAG 5736DAA70F4E95A0072B8F6AC8574509280201E245C760F1E6F365BFC0874F31
+// LINT_TAG 497FFC9C5C65B147C95F1C20CCC09619340974C61D68B3C90AFF1DCEA839FA99
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1592,6 +1592,7 @@ class TcDetailController extends TraceableConfigurationController {
                     // sfeTcDetailFrom.$pristine = true;
                     this.snUpperLevel = data.data.snUpperLevel;
                     this.upperLevelComments = data.data.upperLevelComments;
+                    this.configurationComplete = data.data.snUpperLevel.isConfigComplete === 'T';
                     //$("#saveSFETcDetailFrom").attr('disabled', 'disabled');
                     this.isTcDetailFromChange = false;
                     this.updateRows().then(() => {
