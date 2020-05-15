@@ -1,4 +1,4 @@
-// LINT_TAG A920D8102A75E8345CA0F1DDE3822ADE543686B27DB69B077FB0800808FBA8EB
+// LINT_TAG 9C24A9E685FFBDCC52A6DD8D065120EED64DDB40594ACC43C97BC1C46B74ED28
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -394,6 +394,39 @@ public class ReceivingDAO extends BaseDAO {
         }
 
         return receiverQueryResponseDTO;
+    }
+
+
+    public List<RiRecord> getSiRecordsByPOWithRemainingQty(Session session, String businessUnit, String poNumber, Long releaseNum, Long lineNumber) {
+        if(isNullorEmpty(poNumber) && isNull(releaseNum) && isNull(lineNumber)) {
+            return new ArrayList<>();
+        }
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiRecord> criteria = builder.createQuery(RiRecord.class);
+        Root<RiRecord> root = criteria.from(RiRecord.class);
+
+        final List<Predicate> predicates = new ArrayList<>(8);
+        predicates.add(builder.equal(root.get("inspOrigin"), "S"));
+        predicates.add(builder.equal(root.get("inspStatus"), "C"));
+        predicates.add(builder.greaterThan(root.get("srcRmainQtyAcpt"), 0));
+        predicates.add(builder.or(
+                builder.notEqual(root.get("srcFullyReceived"), "T"),
+                builder.isNull(root.get("srcFullyReceived"))));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        if(!isNullorEmpty(poNumber)) {
+            predicates.add(builder.equal(root.get("poNumber"), poNumber));
+        }
+        if(!isNull(releaseNum)) {
+            predicates.add(builder.equal(root.get("releaseNum"), releaseNum));
+        }
+        if(!isNull(lineNumber)) {
+            predicates.add(builder.equal(root.get("lineNumber"), lineNumber));
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
     }
 
     @Transactional

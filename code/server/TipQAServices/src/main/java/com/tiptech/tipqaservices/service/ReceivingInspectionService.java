@@ -1,4 +1,4 @@
-// LINT_TAG 4A10CEA3B46D69F7A376DB8C27C88296237EC1A87E9BF616BCD7D42D5D66DF2B
+// LINT_TAG FD1D6797DE0C653B9563272D2E7667EB9B13E2A36492F2933AEB3EFFF5A3021E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -218,10 +218,13 @@ import com.tiptech.tipqaservices.dto.RiTransactUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiTransactUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveRiNumCustomDataCalcHistRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveRiSubtierSuppliersRequestDTO;
+import com.tiptech.tipqaservices.dto.SelectSiRecordRequestDTO;
+import com.tiptech.tipqaservices.dto.SelectSiRecordResponseDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateSiRecordTotalQtyRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.commons.beanutils.BeanUtils;
@@ -2775,7 +2778,7 @@ public class ReceivingInspectionService {
 
                 processed.add(first.getCritCode() + ":" + first.getCritSn());
 
-                if(!"X".equals(first.getCritType())) {
+                if(!"X".equals(first.getCritType()) && !req.isDisableValidation()) {
                     message = validateCriteriaList(validationData, buList, riSetup, riRecord, req.getUserAcceptedWarnings());
 
                     if(StringUtils.isNotEmpty(message)) {
@@ -4069,6 +4072,26 @@ public class ReceivingInspectionService {
         return response;
     }
 
+    @Transactional
+    public BaseDTO updateSiRecordTotalQty(UpdateSiRecordTotalQtyRequestDTO req) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        BaseDTO response = new BaseDTO();
+        RiRecord record = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
+        if (!isNull(record)) {
+            BigDecimal totalQtyRcvd = record.getSrcTotalQtyRcvd().add(req.getTotalQtyChange());
+            if (totalQtyRcvd.compareTo(record.getLotQty()) > 0) {
+                totalQtyRcvd = record.getLotQty();
+            }
+            record.setSrcTotalQtyRcvd(totalQtyRcvd);
+            record.setSrcRmainQtyAcpt(record.getLotQty().subtract(totalQtyRcvd));
+            receivingDAO.saveRiRecord(session, record);
+        } else {
+            response.setMessage("RI_RECORD_NOT_FOUND");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     public RiMaintainLocByInspListResponseDTO getRiMaintainLocByInspList(RiMaintainLocByInspListRequestDTO request) {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<RiMaintainLocByInspDTO> records = receivingDAO.getRiMaintainLocByInspList(request, businessUnitList);
@@ -5077,6 +5100,14 @@ public class ReceivingInspectionService {
         }
         saveGHostTrans(req.getRiRecord(), req.getTransactList(), oldRiTransactList, existRecord);
 
+        return response;
+    }
+
+    @Transactional
+    public SelectSiRecordResponseDTO getSiRecordsByPOWithRemainingQty(SelectSiRecordRequestDTO req) {
+        Session session = sessionFactory.getCurrentSession();
+        SelectSiRecordResponseDTO response = new SelectSiRecordResponseDTO();
+        response.setSiRecordList(receivingDAO.getSiRecordsByPOWithRemainingQty(session, req.getBusinessUnit(), req.getPoNumber(), req.getReleaseNum(), req.getLineNumber()));
         return response;
     }
 
