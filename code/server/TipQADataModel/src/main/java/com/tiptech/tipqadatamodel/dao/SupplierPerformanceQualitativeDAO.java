@@ -83,7 +83,7 @@ public class SupplierPerformanceQualitativeDAO {
         return result;        
     }
     
-    public List<SpSupplierSearch> getSuppliersForQualitativeRating(SupplierPerformanceRequestDTO request,   
+    public List<SpSupplierSearch> getSuppliersForQualitativeRating(SupplierPerformanceRequestDTO request,
             SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, List<String> businessUnitMBUList){
         StringBuilder sql = new StringBuilder(2048);
         StringBuilder sqlCommon = new StringBuilder(2048);
@@ -105,21 +105,7 @@ public class SupplierPerformanceQualitativeDAO {
         sqlCommon.append(" AND (V.R_STATUS = 'A') ");
         sqlCommon.append(" AND (V.V_STATUS <> 'D') ");     //Only (A)pproved and (U)napproved suppliers; no (D)isapproved
         sqlCommon.append(" AND (SQR.BUSINESS_UNIT = :businessUnit) ");
-        switch (calcType) {
-            case PART_NUMBER:
-                if (!StringHelper.isNullorEmpty(request.getSrCategoryPartNumber()) && (!request.getSrCategoryPartNumber().equals("<ALL>"))) {
-                    sqlCommon.append(" AND (V.SR_CATEGORY = :SR_CATEGORY_PN) ");
-                }
-                break;
-            case COMMODITY:
-                if (!StringHelper.isNullorEmpty(request.getSrCategoryCommodity()) && (!request.getSrCategoryCommodity().equals("<ALL>"))) {
-                    sqlCommon.append(" AND (V.SR_CATEGORY = :SR_CATEGORY_CC) ");
-                }
-                break;
-            default:
-                break;
-        }
-               
+
         sql.append(sqlCommon); 
         
         sql.append(" AND (V.BUSINESS_UNIT IN (:BU_LIST)) ");

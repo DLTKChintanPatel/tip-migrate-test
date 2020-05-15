@@ -610,7 +610,7 @@ public class CustomDataCaptureService {
                 for(long elmentId : request.getElementIds().keySet()) {
                     Long maxRev = Arrays.stream(modulesToSaveRevision).anyMatch(request.getModuleName()::equals) ? customElementDao.getUiElementByElementId(elmentId).getRevision() : null;
                     operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), elmentId, request.getElementIds().get(elmentId), request.getScreenName(), maxRev);
-                    customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation, request.getElementSpecData().get(elmentId));
+                    customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation, request.getElementSpecData() != null ? request.getElementSpecData().get(elmentId) : null);
                     
                     LOGGER.debug("The operation to custom record relation is : "+ operationToCustomRecordRelation);
                     
