@@ -1,4 +1,4 @@
-// LINT_TAG 38A4D83E4684DBD83B5BBDD40AEA902CF416D60AEF1E349F6C3397ACBB645DF8
+// LINT_TAG 4120A8F058CE2269BC035081AC5271C6194EFB8E855FC3D59E5872535804E8CD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -107,6 +107,13 @@ class IpInspectController extends ComponentController {
 
         $scope.$on( 'OPEN_IP_NC_HIST', function () {
             self.userSelectedIpRow();
+        } );
+
+        $scope.$on( 'TRACEABILITY_CLICK', () => {
+            let isSerializedData = this.isSerialized();
+            this.traceabilityTitle = isSerializedData ? this.vari[0].SERIALIZED_TRACEABLE_TITLE : this.vari[0].NONSERIAL_TRACEABLE_TITLE;
+            this.ipTraceGridConfig = this.getTraceGridConfig( this.vari[0], isSerializedData );
+            this.ipTraceGridData = this.domain.ipDto && this.domain.ipDto.serialList ? angular.copy( this.domain.ipDto.serialList ) : [];
         } );
     }
 
@@ -936,24 +943,25 @@ class IpInspectController extends ComponentController {
 
     // See if history modal should be displayed
     checkHistoryModal (record) {
-        let ipType = this.getIPType(record.typeCode);
-        if (ipType) {
-            if (ipType.dispIpNcBthHst === "I") {
-                this.displayIPInspectList = true;
-                this.displayNCList = false;
-            } else if (ipType.dispIpNcBthHst === "C") {
-                this.displayIPInspectList = false;
-                this.displayNCList = true;
-            } else if (ipType.dispIpNcBthHst == "B") {
-                this.displayIPInspectList = true;
-                this.displayNCList = true;
-            } else {
-                this.displayIPInspectList = false;
-                this.displayNCList = false;
+        this.displayIPInspectList = false;
+        this.displayNCList = false;
+        if (record && record.typeCode) {
+            let ipType = this.getIPType(record.typeCode);
+            if (ipType) {
+                if (ipType.dispIpNcBthHst === "I") {
+                    this.displayIPInspectList = true;
+                    this.displayNCList = false;
+                } else if (ipType.dispIpNcBthHst === "C") {
+                    this.displayIPInspectList = false;
+                    this.displayNCList = true;
+                } else if (ipType.dispIpNcBthHst == "B") {
+                    this.displayIPInspectList = true;
+                    this.displayNCList = true;
+                } else {
+                    this.displayIPInspectList = false;
+                    this.displayNCList = false;
+                }
             }
-        } else {
-            this.displayIPInspectList = false;
-            this.displayNCList = false;
         }
     }
 
@@ -2052,6 +2060,8 @@ class IpInspectController extends ComponentController {
             if ( ( self.unassigned && self.unassigned.length > 0 ) ||
                  ( self.assigned && self.assigned.length > 0 ) ) {
                 self.newRec.lotQty = null;
+                self.assigned.sort();
+                self.unassigned.sort();
                 let minLeft = 0;
                 let minRight = 1;
                 let lrparams = {
@@ -2202,33 +2212,7 @@ class IpInspectController extends ComponentController {
 
     // user pushed traceability button on create screen
     traceability () {
-        // call pop-up based on
-        if ( this.isSerialized() ) {
-            // serialized screen
-            $log.info( "traceability serialized screen" );
-            this.traceabilityTitle = this.vari[0].SERIALIZED_TRACEABLE_TITLE;
-            this.ipTraceGridConfig = this.getTraceGridConfig( this.vari[0], true );
-            this.ipTraceGridData = [];
-            this.ipTraceGridData = angular.copy( this.domain.ipDto.serialList );
-        } else {
-            // non-serialized screen
-            this.traceabilityTitle = this.vari[0].NONSERIAL_TRACEABLE_TITLE;
-            $log.info( "traceability non-serialized screen" );
-            this.ipTraceGridConfig = this.getTraceGridConfig( this.vari[0], false );
-            this.ipTraceGridData = [];
-            this.ipTraceGridData = angular.copy( this.domain.ipDto.serialList );
-            // if ( this.domain.locus == 'SFE' ) {
-            //     if ( this.ipTraceGridData.length == 0 ) {
-            //         this.ipTraceGridData.push( { "quantity": this.domain.woInfo.orderQty } );
-            //     }
-            // } else {
-            //     //TODO what to do for standalone IP
-            //     if ( this.ipTraceGridData.length == 0 ) {
-            //         this.ipTraceGridData.push( { "quantity": this.newRec.lotQty } );
-            //     }
-            // }
-            $log.info( "traceability: ", this.ipTraceGridData );
-        }
+        this.scope.$emit("TRACEABILITY_CLICK");
         angular.element( '#ipTraceabilityModal' ).modal( 'show' );
     }
 

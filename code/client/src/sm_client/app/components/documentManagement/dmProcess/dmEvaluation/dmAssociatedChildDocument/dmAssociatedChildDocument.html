@@ -6,7 +6,7 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.relationDataEdited == true || vm.relationIsScreenReadOnly || vm.domain.documentBean.parentDocument === 'F' || vm.domain.documentBean.dmDocumentPk < 0" ng-click="vm.addRelation()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.relationDataEdited == true || vm.relationIsScreenReadOnly || vm.domain.documentBean.parentDocument === 'F' || vm.domain.documentBean.dmDocumentPk < 0" ng-click="vm.clickAddRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.relationDataEdited == true  || vm.relationIsScreenReadOnly || vm.disableDeleteButton ||  vm.domain.documentBean.parentDocument === 'F' || vm.domain.documentBean.dmDocumentPk < 0"

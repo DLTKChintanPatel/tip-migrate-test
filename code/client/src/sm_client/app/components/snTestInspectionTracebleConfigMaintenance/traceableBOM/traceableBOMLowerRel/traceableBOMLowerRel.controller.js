@@ -1,4 +1,4 @@
-// LINT_TAG 9D4A8F4F71484E61FF5B52CAE8F8762EB1D2FA871165F9E050A0E058D785CA89
+// LINT_TAG 6CD7BF82AE785B35E9544F1423214AC1D03F2B4DE562321A6B2AD9170D384288
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -208,6 +208,23 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    if (col.dataField === 'llPartNumber') {
+                                        let params = {
+                                            "partNumber":   e.value,
+                                            "businessUnit": self.userData.businessUnit
+                                        };
+                                        self.traceableBOMLowerRelService.getPartData(params).then(data => {
+                                            if (data.message) {
+                                                self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
+                                                angular.element('#warningMessageTcDetail').modal('show');
+                                                console.log(data.message);
+                                            } else {
+                                                if (data.itemMaster) {
+                                                    self.populatePartNumberFields(data.itemMaster);
+                                                }
+                                            }
+                                        });
+                                    }
                                 }
                             });
                         let template = "";
@@ -274,30 +291,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         angular.element('#partNumberQuery').modal('hide');
         if (row) {
             if (this.partFindDataField === 'llPartNumber') {
-                const partFieldMap = {
-                    "llPartNumber":               row.partNumber,
-                    "llPnRev":                    row.partRevision,
-                    "partDesc":                   row.partDesc,
-                    "externallyManged":           row.externallyManged,
-                    "partCriticalityCode":        row.partCriticalityCode,
-                    "traceBySerialNumber":        row.traceBySerialNumber,
-                    "traceByDateCode":            row.traceByDateCode,
-                    "traceByHeatCode":            row.traceByHeatCode,
-                    "traceByLotCode":             row.traceByLotCode,
-                    "traceByReceiverNumber":      row.traceByReceiverNumber,
-                    "traceByShelfLife":           row.traceByShelfLife,
-                    "traceByTraceCode":           row.traceByTraceCode,
-                    "traceByUid":                 row.traceByUid,
-                    "traceByWorkOrder":           row.traceByWorkOrder,
-                    "timeControlledItem":         row.timeControlledItem,
-                    "lifeCycleDuration":          row.lifeCycleDuration,
-                    "softwareRequired":           row.softwareRequired,
-                    "softwareType":               row.softwareType,
-                    "itemType":                   row.itemType,
-                    "partPlanner":                row.partPlanner,
-                    "traceByInventoryItemNumber": row.traceByInventoryItemNumber
-                };
-                Object.assign(this.domain.currentSelectedLowerRecord, partFieldMap);
+                this.populatePartNumberFields(row);
             } else if (this.partFindDataField === 'phantomNextAssembly') {
                 this.domain.currentSelectedLowerRecord.phantomNextAssembly = row.partNumber;
             }
@@ -566,6 +560,33 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    populatePartNumberFields (row) {
+        const partFieldMap = {
+            "llPartNumber":               row.partNumber,
+            "llPnRev":                    row.partRevision,
+            "partDesc":                   row.partDesc,
+            "externallyManged":           row.externallyManged,
+            "partCriticalityCode":        row.partCriticalityCode,
+            "traceBySerialNumber":        row.traceBySerialNumber,
+            "traceByDateCode":            row.traceByDateCode,
+            "traceByHeatCode":            row.traceByHeatCode,
+            "traceByLotCode":             row.traceByLotCode,
+            "traceByReceiverNumber":      row.traceByReceiverNumber,
+            "traceByShelfLife":           row.traceByShelfLife,
+            "traceByTraceCode":           row.traceByTraceCode,
+            "traceByUid":                 row.traceByUid,
+            "traceByWorkOrder":           row.traceByWorkOrder,
+            "timeControlledItem":         row.timeControlledItem,
+            "lifeCycleDuration":          row.lifeCycleDuration,
+            "softwareRequired":           row.softwareRequired,
+            "softwareType":               row.softwareType,
+            "itemType":                   row.itemType,
+            "partPlanner":                row.partPlanner,
+            "traceByInventoryItemNumber": row.traceByInventoryItemNumber
+        };
+        Object.assign(this.domain.currentSelectedLowerRecord, partFieldMap);
     }
 }
 

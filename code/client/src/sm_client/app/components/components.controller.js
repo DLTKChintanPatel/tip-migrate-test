@@ -1961,10 +1961,10 @@ class ComponentController {
         //    firstPick   - This is a boolean indicating whether to automatically open the topic from the first search result that is
         //                  returned by the search query (see searchQuery parameter). Use null if no search query was specified.
         //
-        let timer = setTimeout(function () {
+        /*let timer = setTimeout(function () {
             FMCOpenHelp( helpId, null, null, null );
         }, 5000);
-        self_.timer = timer;
+        self_.timer = timer;*/
     }
 
     cleanHelpTimer(timer) {

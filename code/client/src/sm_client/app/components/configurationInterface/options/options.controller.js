@@ -1,9 +1,9 @@
-// LINT_TAG C930E64C5AE053A345AC8D68141774504D8317890C812302E90535569A3CC1DC
+// LINT_TAG B0AEBBD263AEC1D194149F57196867F318E1B18ECB6AC38F4D6E86EBBAEF27CA
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
 import lodash from 'lodash';
-import GridController from '../../grid/grid.controller';
+import GridController, { getGridInstance } from '../../grid/grid.controller';
 import { openNotificationTemplateFindForm } from '../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 
 class optionsController extends configurationInterface {
@@ -51,6 +51,7 @@ class optionsController extends configurationInterface {
             }
             if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions[this.inboundOptionsDataKey])) {
                 this.interfaceAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.inboundOptionsDataKey]);
+                this.interfaceAgentOptionsData.SNAssignTransTypeList = this.interfaceAgentOptionsData.SNAssignTransTypeList || [];
             }
             if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions[this.outboundOptionsDataKey])) {
                 this.outboundAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.outboundOptionsDataKey]);
@@ -107,9 +108,15 @@ class optionsController extends configurationInterface {
     }
 
     getGridAgentWipOperationConfig() {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.optionsService.getGridAgentWipOperationColumns(this.vari[0], this);
         gridConfig.height = 200;
+
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+
         gridConfig.editing = {
             "mode":          'row',
             "allowUpdating": !this.screenIsViewOnly,
@@ -118,13 +125,16 @@ class optionsController extends configurationInterface {
         };
         gridConfig.onRowInserted = (e) => {
             e.data.RSTATUS = 'A';
-            this.domain.recordEdited = true;
+            //@TODO need to find a better solution after release
+            self.interfaceAgentOptionsData.SNAssignTransTypeList = e.component.getDataSource().items();
+            self.domain.recordEdited = true;
         };
-        gridConfig.onRowRemoved = () => {
-            this.domain.recordEdited = true;
+        gridConfig.onRowRemoved = (e) => {
+            self.interfaceAgentOptionsData.SNAssignTransTypeList = e.component.getDataSource().items();
+            self.domain.recordEdited = true;
         };
-        gridConfig.onRowUpdated = () => {
-            this.domain.recordEdited = true;
+        gridConfig.onRowUpdated = (e) => {
+            self.domain.recordEdited = true;
         };
         return gridConfig;
     }
@@ -186,6 +196,9 @@ class optionsController extends configurationInterface {
 
                     if (index != -1) {
                         this.domain.originalGridData[index] = data.agentInfo;
+                    }
+                    if (!this.objectIsEmpty(this.queryData.interfaceOptions[this.inboundOptionsDataKey]) && !this.objectIsEmpty(data.agentInfo.interfaceOptions.oracleToQAOptionsData)) {
+                        this.queryData.interfaceOptions[this.inboundOptionsDataKey].SNAssignTransTypeList = data.agentInfo.interfaceOptions.oracleToQAOptionsData.SNAssignTransTypeList;
                     }
 
                     if (!this.objectIsEmpty(this.queryData.interfaceOptions.oracleToQAOptionsData) && !this.objectIsEmpty(data.agentInfo.interfaceOptions.oracleToQAOptionsData)) {
@@ -259,7 +272,7 @@ class optionsController extends configurationInterface {
             this.valueChanged();
         }
     }
-    
+
     showReceiverOutDeliverWarning() {
         this.updateSendComplete = false;
         this.origReceverOutTransactionOption = this.outboundAgentOptionsData.TransactionOption;

@@ -1,4 +1,4 @@
-// LINT_TAG 37EC483D59B5EF85BB7A1F35743307E860D1ED0A2FBC4AADA538BFCB4AFE30FB
+// LINT_TAG FD0AB9CB0F353978704B26EFA41AD5303C7FDBC37B6604C1F8B62824FB59FB8A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -647,6 +647,12 @@ class IpDefaultCriteriaController extends ComponentController {
             } else {
                 this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
             }
+            angular.element("#ipCommonCriteriaDetailWarningModal").modal("show");
+            isValid = false;
+        } else if (this.critRecord.planCode == '1916'
+             && this.getFieldValue("classCriticalityCode", this.critRecord.classification, "classification", this.classCodeList) != 'Critical'
+             && this.levelElementArrayList.length > 0 && this.critRecord.inspectionLevel == this.levelElementArrayList[this.levelElementArrayList.length - 1].value) {
+            this.warningMessage = this.getVariMessage('CLASSCODE_REQUIRED_1916');
             angular.element("#ipCommonCriteriaDetailWarningModal").modal("show");
             isValid = false;
         }

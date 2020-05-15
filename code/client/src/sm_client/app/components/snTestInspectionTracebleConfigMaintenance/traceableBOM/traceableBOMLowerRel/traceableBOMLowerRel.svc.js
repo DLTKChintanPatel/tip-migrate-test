@@ -1,4 +1,4 @@
-// LINT_TAG 904E48C699EF28520D850E13F276037E85C32F573B8D8C6831BA1F2B033D7BF5
+// LINT_TAG 489EEFE27AD4463D38FD1E82C174EC9E1A749349224A2759FEA8E14F5ACCC939
 'use strict';
 
 class TraceableBOMLowerRelService {
@@ -269,6 +269,10 @@ class TraceableBOMLowerRelService {
             }
         ];
         return columns;
+    }
+
+    getPartData ( params ) {
+        return this.dataService.getItemMaster( params ).then ( data => data.data );
     }
 
     static factory(dataService) {

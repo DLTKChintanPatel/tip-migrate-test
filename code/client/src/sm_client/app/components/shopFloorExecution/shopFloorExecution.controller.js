@@ -1,4 +1,4 @@
-// LINT_TAG B57DF31E8CACB2B5EC5FCA7A3E99D0C807F5E25945B95849FC96B08CD2308670
+// LINT_TAG 9B1FBABE52F03F6D129BC430066626F05BBD34AA8393AF392A8BB1A2B8F0FC66
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1242,9 +1242,10 @@ class ShopFloorExecutionController extends ComponentController {
                             dataGrid = getGridInstance(this.domain.opGridController);
                             dataGrid.refresh();
                         } else {
-                            let message = this.vari[0].WORK_INST_HAS_BEEN_CHANGED + "\n\n";
-                            message = message.replace('%wo%', selectedWorkOrderData.workOrder);
                             if (self.domain.operationListModifiedNotApproved && self.domain.operationListModifiedNotApproved.length > 0) {
+                                let message = this.vari[0].WORK_INST_HAS_BEEN_CHANGED + "\n\n";
+                                message = message.replace('%wo%', selectedWorkOrderData.workOrder);
+
                                 self.domain.operationListModifiedNotApproved.forEach(row => {
                                     let rowMessage = this.vari[0].WO_INSTRUCTION_HAS_CHANGED_NOTIFICATION_MESSAGE_SUB;
                                     rowMessage = rowMessage.replace('%step%', row.operationStep);
@@ -1255,7 +1256,6 @@ class ShopFloorExecutionController extends ComponentController {
                                     rowMessage = rowMessage.replace('%lname%', row.lastName);
                                     message += rowMessage + "\n\n";
                                 });
-
                                 this.domain.messageDialogBoxService.show(message.slice(0, -2), this.enums.MESSAGE_DIALOG_BOX.OK);
                             }
                         }
@@ -1271,9 +1271,10 @@ class ShopFloorExecutionController extends ComponentController {
                                 dataGrid = getGridInstance(this.domain.opGridController);
                                 dataGrid.refresh();
                             } else {
-                                let message = this.vari[0].WORK_INST_IS_BEING_CHANGED + "\n\n";
-                                message = message.replace('%wo%', selectedWorkOrderData.workOrder);
                                 if (data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) {
+                                    let message = this.vari[0].WORK_INST_IS_BEING_CHANGED + "\n\n";
+                                    message = message.replace('%wo%', selectedWorkOrderData.workOrder);
+
                                     data.data.operationListModifiedNotApproved.forEach(row => {
                                         let rowMessage = this.vari[0].WO_INSTRUCTION_BEING_CHANGED_NOTIFICATION_MESSAGE_SUB;
                                         rowMessage = rowMessage.replace('%step%', row.operationStep);
@@ -1284,8 +1285,8 @@ class ShopFloorExecutionController extends ComponentController {
                                         rowMessage = rowMessage.replace('%lname%', row.lastName);
                                         message += rowMessage + "\n\n";
                                     });
+                                    this.domain.messageDialogBoxService.show(message.slice(0, -2), this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
-                                this.domain.messageDialogBoxService.show(message.slice(0, -2), this.enums.MESSAGE_DIALOG_BOX.OK);
                             }
                         }
                     }

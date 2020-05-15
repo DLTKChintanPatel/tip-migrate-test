@@ -1,4 +1,4 @@
-// LINT_TAG 1E822E4DE865A82877225220BE98B4ABF6FCA60446F5FBD7343097B4279295E4
+// LINT_TAG 8EDFD9D4A7FFC381495203A355116612A24E3A5416A08B4CADAF28EF182FC5AE
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -1784,9 +1784,11 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
                 if (data.message) {
                     this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.value) {
+                } else {
                     this.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
+            }, response => {
+                this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
         }
     }
