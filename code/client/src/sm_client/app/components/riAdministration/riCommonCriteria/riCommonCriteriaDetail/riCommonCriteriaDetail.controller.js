@@ -1,4 +1,4 @@
-// LINT_TAG BCB0760D6F1279CBC35051F93839F61A15118E63A09F992878621FB529228BBC
+// LINT_TAG 862339FD9810F7D1774811525863E75D3700F15A820CBC61E6CBD944FD89B64F
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -1632,9 +1632,11 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
                 if (data.message) {
                     this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.value) {
+                } else {
                     this.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
+            }, response => {
+                this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
         }
     }

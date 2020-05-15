@@ -20,7 +20,7 @@
                 <select ng-model="vm.launchExternalType" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.element.isReadOnly" ng-change="vm.operationMethodSet()"></select>
             </div>
             <div >
-                <div id="reworkStepChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.reworkStep"></div><label>{{vm.vari[0].REWORK_STEP}}</label>
+                <div id="reworkStepChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.reworkStep"></div><label ng-mouseenter="vm.openHelpInfo('Rework', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REWORK_STEP}}</label>
             </div>
             <div>
                 <div id="useForFaiChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.useForFaiProcessing" ></div><label ng-mouseenter="vm.openHelpInfo('Use_for_FAI_Processing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_FOR_FAI_PROCESSING}}</label>

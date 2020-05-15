@@ -194,7 +194,7 @@
     <div class="modal-dialog;tab-pane" role="document" style="margin-top: 40px;margin-left: 20%; margin-right: 20%; margin-bottom: 10px">
         <div class="modal-content">
             <div class="modal-header">
-                <div class="row" style="font-size: 20px;">
+                <div class="row" style="font-size: 20px; margin-left: 20%; margin-bottom: 10px">
                     <span>{{vm.traceabilityTitle}}</span>
                 </div>
                 <div class="row">
@@ -245,18 +245,17 @@
                 </div>
             </div>
             <div class="modal-body">
-                    <div class="container-fluid white-bk" >
-                        <div class="row">
-                            <div class="col-xs-12">
-                                <tipgrid
-                                    gridcontainer= "vm.ipTraceGridContainer" 
-                                    gridconfig=    "vm.ipTraceGridConfig" 
-                                    results=       "vm.ipTraceGridData" 
-                                    gridcanedit=   "vm.ipTraceGridCanEdit"
-                                    lang=          "vm.vari[0]"
-                                    pagescope=     "vm">
-                                </tipgrid>
-                            </div>
+                <div class="container-fluid white-bk" >
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <tipgrid
+                                gridcontainer= "vm.ipTraceGridContainer" 
+                                gridconfig=    "vm.ipTraceGridConfig" 
+                                results=       "vm.ipTraceGridData" 
+                                gridcanedit=   "vm.ipTraceGridCanEdit"
+                                lang=          "vm.vari[0]"
+                                pagescope=     "vm">
+                            </tipgrid>
                         </div>
                     </div>
                 </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 32774D9C36BE4801AEB288735B37D040F37E8589B7A9D7A447D6F4091F337668
+// LINT_TAG 9C526DEAD6934E2616B5021025F346F94D91BFE1780AED81DAB5A761BF6FE60F
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -1677,9 +1677,11 @@ class DataSegmentDetailController extends DataSegmentController {
             this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
                 if (data.message) {
                     this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.value) {
+                } else {
                     this.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
+            }, response => {
+                this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
         }
     }
