@@ -1,4 +1,4 @@
-// LINT_TAG 497FFC9C5C65B147C95F1C20CCC09619340974C61D68B3C90AFF1DCEA839FA99
+// LINT_TAG 7912BE07C9CD102E2311DF45B5C4A3206B1B925AABECFE9A9FEDEFE6BD9AB086
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -3501,6 +3501,7 @@ class TcDetailController extends TraceableConfigurationController {
         $log.info("setNewRowValues");
         let data = this.tcDetailService.getTcNewDataRowObjDefaults(this.domain.tcSelectedRow.ulsn, this.domain.tcSelectedRow.businessUnit, this.domain.tcSelectedRow.ulQuantity, this.userData.loginId);
         data.id = this.nextId++;
+        data.allowRevDifference = (this.snSetupObj && this.snSetupObj.defaultAllowRevDiffValue == 'T') ? 'T' : 'F';
         return data;
     }
 
