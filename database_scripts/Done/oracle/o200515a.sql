@@ -26,8 +26,8 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'UPDATE G_PROJECT_TASK SET R_STATUS = ''A'' WHERE R_STATUS IN (''C'', ''E'')';
+	  
+	  UPDATE G_PROJECT_TASK SET R_STATUS = 'A' WHERE R_STATUS IN ('C', 'E');
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
