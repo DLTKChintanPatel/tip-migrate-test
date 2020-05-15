@@ -68,7 +68,7 @@
         <column name="LAST_CAL_DATE" length="8"/>
     </property>
     <property name="lastCalBy" type="string">
-        <column name="LAST_CAL_BY" length="8"/>
+        <column name="LAST_CAL_BY" length="30"/>
     </property>
     <property name="calDueDate" type="timestamp">
         <column name="CAL_DUE_DATE" length="8"/>

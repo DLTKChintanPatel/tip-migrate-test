@@ -107,10 +107,21 @@ public class AgentScheduleExecutor implements Runnable {
         if (Objects.isNull(agents) || agents.isEmpty()) {
             return;
         }
-        
         AgentScheduleDTO scheduleInfo = null;
         for (AgentInfoDTO agent : agents) {    
             try {
+
+                //----------TODO temporary change for BAE and will be removed soon after BAE retires thick client completely
+                boolean isLegacyCron = false;
+                String agentOptionString = agent.getAgentOptionsString();
+                if("CRONS".equals(agent.getInterfaceType()) && agentOptionString != null && agentOptionString.contains("TSRMnthRsltOptions") && !agentOptionString.contains("NoOfDaysToPurgeLog")) {
+                    isLegacyCron = true;
+                }
+
+                if(isLegacyCron) {
+                    continue;
+                }
+                //------------------
                 String scheduleType = AgentUtil.getScheduleType (agent);
                 String scheduleInterval = AgentUtil.getScheduleInterval (agent);
                 AgentProcessRequestDTO c = new AgentProcessRequestDTO(
