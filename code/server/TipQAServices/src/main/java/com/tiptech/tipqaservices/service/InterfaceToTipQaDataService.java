@@ -1,4 +1,4 @@
-// LINT_TAG 14B131B2C44CD58AAE9C6DB920CEC54E3979BB7CE91F5DA34D54544859C1803F
+// LINT_TAG 71FB4AA4156679F1B34C6F2A721F48D444570D1811BA503C92EC4447798341A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2212,13 +2212,13 @@ public class InterfaceToTipQaDataService {
                         projectTask.setDateModified(dateUtils.getDateTime());
                         projectTask.setProjectId(stgProject.getHostProjectId());
                         String[] ignoreProperties = getNullPropertyNames(stgProject);
-                        String[] ignorePropertiesCopy = new String[ignoreProperties.length + 1];
+                        List<String> ignorePropertiesCopy = new ArrayList<>();
                         for (int i = 0; i < ignoreProperties.length; i++) {
-                            ignorePropertiesCopy[i] = ignoreProperties[i];
+                            ignorePropertiesCopy.add(ignoreProperties[i]);
                         }
-                        ignorePropertiesCopy[ignoreProperties.length] = "rStatus";
-                        ignorePropertiesCopy[ignoreProperties.length] = "projectId";
-                        copyProperties(stgProject, projectTask, ignorePropertiesCopy);
+                        ignorePropertiesCopy.add("rStatus");
+                        ignorePropertiesCopy.add("projectId");
+                        copyProperties(stgProject, projectTask, ignorePropertiesCopy.toArray(new String[0]));
 
                         try {
                             saveResult = stgProjectDAO.saveOrUpdateProject(projectTask);
