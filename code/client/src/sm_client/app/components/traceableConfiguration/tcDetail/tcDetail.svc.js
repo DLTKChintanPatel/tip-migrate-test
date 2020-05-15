@@ -1,4 +1,4 @@
-// LINT_TAG FFD0B5687EF83D2282F7078845D07473BF4DC9615BDC8376502045D4532D525F
+// LINT_TAG 9226547DC0298A6D37944F88DAB8EA17E3FC7DCE9177A1B9E0488BA89C924CE9
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -783,13 +783,6 @@ class tcDetailService {
                 "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeNontraceFields == 'T',
                 "visible":      !massDataEntryActivation,
                 "caption":      lang.ECP_NUMBER
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'stepOrder',
-                "allowEditing": userCanEdit,
-                "visible":      true,
-                "caption":      lang.STEP_ORDER
             },
 
             //TODO add datafield
