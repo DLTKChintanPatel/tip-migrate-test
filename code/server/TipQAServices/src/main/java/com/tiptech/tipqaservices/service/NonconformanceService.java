@@ -1,4 +1,4 @@
-// LINT_TAG 42D29B76984A894829CB81C8EE506E90263553C3B8C409E3395EE2DDBFDD1580
+// LINT_TAG F6D03E4521078811F0F16B304DE9B5FDCD4186D464844A2339C61FA524C216C1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6373,7 +6373,10 @@ public class NonconformanceService {
             Nonconform record = nonconformanceDAO.getNonconformance(ncsn, req.getBusinessUnit());
             checkedStatus = req.getCheckedStatus().toUpperCase();
             record.setCheckedStatus(checkedStatus);
-            MemoResponseDTO prevMemo = memoService.getMemoText(new MemoRequestDTO("NC", "A", record.getPhysAccountMtsn(), req.getBusinessUnit()), req.getBusinessUnit());
+            MemoResponseDTO prevMemo = new MemoResponseDTO();
+            if(record.getPhysAccountMtsn() != null) {
+                prevMemo = memoService.getMemoText(new MemoRequestDTO("NC", "A", record.getPhysAccountMtsn(), req.getBusinessUnit()), req.getBusinessUnit());
+            }
             String updatedMemo = "";
             if(!isNullorEmpty(req.getComments())) {
                 updatedMemo = req.getComments();
