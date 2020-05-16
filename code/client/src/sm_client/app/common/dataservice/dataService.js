@@ -1,4 +1,4 @@
-// LINT_TAG F29A2D3E3E8823A4ABB7846C08FC8DB0A8CC3E6E981431601E231B8A865157EA
+// LINT_TAG 52FAA21E00B937F399F0883D7E038E7EA71EA8674635CB691F582516E8408A64
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7781,6 +7781,10 @@ class DataService {
 
     updateSaveRiSkipLotTmpl(params) {
         return this.doPut("ri/updateSaveRiSkipLotTmpl", params);
+    }
+
+    getToolForLabelPrinting(params) {
+        return this.doPut('gt/getToolForLabelPrinting', params);
     }
 
     getOpenWorkOrdersForWorkInstructionMassUpdate(params) {
