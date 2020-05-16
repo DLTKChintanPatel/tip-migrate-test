@@ -391,13 +391,13 @@ public class GtReportService {
         parameters.put("unitOfMeasure", gtsnRecord.getUnitOfMeasure());
         parameters.put("commonRefNum", gtsnRecord.getCommRefNum());
         parameters.put("poNumber", gtsnRecord.getPoNumber());
-        parameters.put("drawingNumber", gtsnRecord.getDrawingNumber());
+        //drawingNum will populated from column INV_REF_DOC of table GT_MASTER
+        parameters.put("drawingNum", gtsnRecord.getInvRefDoc());
         parameters.put("endLogin", gtsnRecord.getLoginId());
         parameters.put("completeDate", gtsnRecord.getCompleteDate());
         parameters.put("calPassFail", gtsnRecord.getCalPassFail());
         parameters.put("manufacturerSn", gtsnRecord.getManufacturerSn());
         parameters.put("modelNumber", gtsnRecord.getModelNum());
-        //Currently do not know where this should be populated from spoke with jmw and he was also unclear
         parameters.put("temperature", gtsnRecord.getTempature());
         parameters.put("humidity", gtsnRecord.getHumidity());
         parameters.put("frequency", getReportFrequeny(gtsnRecord.getFrequency(), gtsnRecord.getFrequencyType()));
