@@ -1,4 +1,4 @@
-// LINT_TAG 71FB4AA4156679F1B34C6F2A721F48D444570D1811BA503C92EC4447798341A8
+// LINT_TAG E98F02B3D37AE32928DC1AFC237230E5D9DE7586C563FA0B43B3AE4F3043FC0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4209,11 +4209,9 @@ public class InterfaceToTipQaDataService {
                             response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                         }
 
-                        if (!isNull(snSetup) && !isNullorEmpty(transTmp.getOperation()) && !isNullorEmpty(
-                                snSetup.getDfltLabelOpCode()) && transTmp.getOperation().equals(
-                                snSetup.getDfltLabelOpCode())) {
+                        if (!isNull(snSetup)) {
                             List<GWorkOrderOperationSteps> woOpSteps = workOrderDAO.getGWorkOrderOperationSteps(
-                                    transTmp.getWorkOrder(), transTmp.getOperation(), null, null, businessUnit,
+                                    transTmp.getWorkOrder(), snSetup.getDfltLabelOpCode(), null, null, businessUnit,
                                     buList.size() > 1 ? buList.get(1) : "");
                             for (GWorkOrderOperationSteps woOpStep : woOpSteps) {
                                 woOpStep.setOperationStatus("C");
@@ -6632,7 +6630,7 @@ public class InterfaceToTipQaDataService {
                     //Should be T or B - Update TM Personnel
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Updating TM Personnel record: " + stgPersonnel.getPersonnelId(), logs);
-                    //TM Personnel UPDATE Begins				
+                    //TM Personnel UPDATE Begins
                     TmPersonnel tmPersonnel = stgPersonnelDAO.getTmPersonnel(stgPersonnel.getLoginid(),
                             stgPersonnel.getPersonnelId());
                     boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
