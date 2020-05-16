@@ -9958,3 +9958,5 @@ AUTOFILL_RI_CRITERIA_WITH_SI_CRITERIA = Do you want to auto-fill the Receiving I
 MORE_THAN_ONE_PARENT = More than one parent for child!
 PARENT_OWN_CHILD = Do you wish this parent to own this child and provide revision control?
 DOCUMENT_NOT_FOUND = The document was not found.
+PREPEND = Prepend
+INSERT_OPTIONS = Insert Options
