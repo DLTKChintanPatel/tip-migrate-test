@@ -1,4 +1,4 @@
-// LINT_TAG 8EDFD9D4A7FFC381495203A355116612A24E3A5416A08B4CADAF28EF182FC5AE
+// LINT_TAG FC7444EA0840DC42D135DE8865AC4F94595DA338EE075ECD0629F8ABF9A66D12
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -292,13 +292,13 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.quantityTypeDisable = true;
             this.frequencyDisable = true;
             this.frequencyTypeDisable = true;
-            if ( !this.dataLoading ) {
-                this.critRecord.dateExpires = null;
-                this.critRecord.quantity = null;
-                this.critRecord.quantityType = "";
-                this.critRecord.frequency = null;
-                this.critRecord.frequencyType = "";
-            }
+
+            this.critRecord.frequency = null;
+            this.critRecord.frequencyType = "";
+            this.critRecord.quantity = null;
+            this.critRecord.quantityType = "";
+            this.critRecord.dateExpires = null;
+            this.dateExpires = null;
         } else if ( this.critRecord.periodType == "S" ) {
             this.dateExpiresDisable = true;
             this.quantityDisable = true;
@@ -306,12 +306,13 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.frequencyDisable = false;
             this.frequencyTypeDisable = false;
             if ( !this.dataLoading ) {
-                this.critRecord.dateExpires = null;
-                this.critRecord.quantity = 0;
-                this.critRecord.quantityType = "";
                 this.critRecord.frequency = null;
                 this.critRecord.frequencyType = "";
             }
+            this.critRecord.quantity = null;
+            this.critRecord.quantityType = "";
+            this.critRecord.dateExpires = null;
+            this.dateExpires = null;
         } else if ( this.critRecord.periodType == "Q" ) {
             this.dateExpiresDisable = true;
             this.quantityDisable = false;
@@ -319,12 +320,13 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.frequencyDisable = true;
             this.frequencyTypeDisable = true;
             if ( !this.dataLoading ) {
-                this.critRecord.dateExpires = null;
                 this.critRecord.quantity = 0;
                 this.critRecord.quantityType = "";
-                this.critRecord.frequency = null;
-                this.critRecord.frequencyType = "";
             }
+            this.critRecord.dateExpires = null;
+            this.dateExpires = null;
+            this.critRecord.frequency = null;
+            this.critRecord.frequencyType = "";
         } else if ( this.critRecord.periodType == "E" ) {
             this.dateExpiresDisable = false;
             this.quantityDisable = false;
@@ -333,11 +335,12 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.frequencyTypeDisable = true;
             if ( !this.dataLoading ) {
                 this.critRecord.dateExpires = null;
+                this.dateExpires = null;
                 this.critRecord.quantity = 0;
                 this.critRecord.quantityType = "";
-                this.critRecord.frequency = null;
-                this.critRecord.frequencyType = "";
             }
+            this.critRecord.frequency = null;
+            this.critRecord.frequencyType = "";
         }
         this.dataChanged();
     }
@@ -795,6 +798,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.rispecificcriteriadomain.createNewDisable = true;
             this.rispecificcriteriadomain.deleteDisable = true;
         }
+        this.critRecord.dateExpires = this.dateExpires;
     }
 
     setDfltMachineDataTestName() {

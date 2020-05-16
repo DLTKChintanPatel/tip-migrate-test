@@ -1,7 +1,7 @@
-// LINT_TAG 311342F8C26D2DC0AA0569A577021CEB086F4525A46860495E3161E7A4BAFDA4
+// LINT_TAG B3BAB5CE12123902E94CD188D9E8D867D067E38BA84B1704883AF81E4BADFD2E
 'use strict';
 import $log from 'hlog';
-import RiParametersController from '../riParameters.controller'
+import RiParametersController from '../riParameters.controller';
 import GridController from '../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -14,7 +14,7 @@ import {
 
 class RevisionHistoryController extends RiParametersController {
     constructor(revisionHistoryService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService, messageDialogBoxService) {
-        super("revisionHistory", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("revisionHistory", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -34,7 +34,7 @@ class RevisionHistoryController extends RiParametersController {
         $scope.$on('RI_SETUP_LOADED', function (event, arg) {
             self.changeSelectedRow();
         });
-        
+
         self.domain.loadRevisionHistoryGrid();
         this.revisionHistoryGridConfig = this.getListGridConfig(this);
     }
@@ -46,7 +46,7 @@ class RevisionHistoryController extends RiParametersController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.revisionHistoryGridContainer);
         let currentRow = this.domain.revisionHistoryData.findIndex(revision => revision.risetupSn == this.domain.currentSelectedRevision.risetupSn);
-        if(currentRow > -1) {
+        if (currentRow > -1) {
             dataGrid.selectRows(this.domain.revisionHistoryData[currentRow], false);
         }
     }
@@ -57,14 +57,14 @@ class RevisionHistoryController extends RiParametersController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -83,7 +83,7 @@ class RevisionHistoryController extends RiParametersController {
                     e.component.selectRowsByIndexes(0);
                     self.receivingInspectionRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.receivingInspectionRowData) {
-                        this.domain.currentSelectedRevision = self.receivingInspectionRowData
+                        this.domain.currentSelectedRevision = self.receivingInspectionRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -122,6 +122,11 @@ class RevisionHistoryController extends RiParametersController {
                 this.domain.currentRevisionHistoryIndex = this.domain.revisionHistoryData.indexOf(e.data);
                 this.changeSelectedRow();
             }
+        };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
         };
         return gridConfig;
     }

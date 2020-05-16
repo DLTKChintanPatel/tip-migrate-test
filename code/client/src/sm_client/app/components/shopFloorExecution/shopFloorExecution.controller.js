@@ -1,4 +1,4 @@
-// LINT_TAG 9B1FBABE52F03F6D129BC430066626F05BBD34AA8393AF392A8BB1A2B8F0FC66
+// LINT_TAG FE8D7F87344309B6273CC0FC880856BCE16D053C4F6F6A83399B292BDC648872
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6593,6 +6593,64 @@ class ShopFloorExecutionController extends ComponentController {
         this.traceabilityEdited = false;
         this.recordTraceabilityIsApplyClicked = false;
         this.scope.$digest();
+    }
+
+    clickYesTracability () {
+        let selectedRowData = this.getSelectedRow();
+
+        if ( this.warningMessageYesNo.includes( this.vari[0].HEAT_CODE ) ) {
+            selectedRowData.validateHeatCode = false;
+        }
+        if ( this.warningMessageYesNo.includes( this.vari[0].DATE_CODE ) ) {
+            selectedRowData.validateDateCode = false;
+        }
+        if ( this.warningMessageYesNo.includes( this.vari[0].TRACE_CODE ) ) {
+            selectedRowData.validateTraceCode = false;
+        }
+        if ( this.warningMessageYesNo.includes( this.vari[0].LOT_CODE ) ) {
+            selectedRowData.validateLotCode = false;
+        }
+        if ( this.warningMessageYesNo.includes( this.vari[0].WORK_ORDER ) ) {
+            selectedRowData.validateWorkOrder = false;
+        }
+        if ( this.warningMessageYesNo.includes( this.vari[0].SERIAL_NUMBER ) ) {
+            selectedRowData.validateSerialNumber = false;
+        }
+        if ( this.warningMessageYesNo.includes( this.vari[0].PART_NUMBER ) ) {
+            selectedRowData.validatePartNumber = false;
+        }
+        if ( this.warningMessageYesNo.includes( this.vari[0].RECEIVER_NUMBER ) ) {
+            selectedRowData.validateReceiverNumber = false;
+        }
+    }
+
+    clickNoTracability () {
+        let selectedRowData = this.getSelectedRow();
+
+        if ( this.warningMessageYesNo.includes( this.vari[0].HEAT_CODE ) ) {
+            selectedRowData.heatCode = "";
+        }
+        if ( this.warningMessageYesNo.includes( this.vari[0].DATE_CODE ) ) {
+            selectedRowData.dateCode = "";
+        }
+        if ( this.warningMessageYesNo.includes( this.vari[0].TRACE_CODE ) ) {
+            selectedRowData.traceCode = "";
+        }
+        if ( this.warningMessageYesNo.includes( this.vari[0].LOT_CODE ) ) {
+            selectedRowData.lotCode = "";
+        }
+        if ( this.warningMessageYesNo.includes( this.vari[0].WORK_ORDER ) ) {
+            selectedRowData.workOrder = "";
+        }
+        if ( this.warningMessageYesNo.includes( this.vari[0].SERIAL_NUMBER ) ) {
+            selectedRowData.llSerialNumber = "";
+        }
+        if ( this.warningMessageYesNo.includes( this.vari[0].PART_NUMBER ) ) {
+            selectedRowData.llPartNumber = "";
+        }
+        if ( this.warningMessageYesNo.includes( this.vari[0].RECEIVER_NUMBER ) ) {
+            selectedRowData.receiverNumber = "";
+        }
     }
 
     clickApplyChanges() {
