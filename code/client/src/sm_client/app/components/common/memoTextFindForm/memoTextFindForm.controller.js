@@ -1,4 +1,4 @@
-// LINT_TAG 1051E93F825F9A91026C3429A6DB7E41E159F00D6955BA051D039367E13663C0
+// LINT_TAG 54D932706C1385A08A767AB4AF173BF5FBC28DA1E5E2ECB8858882956FBA0AFA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -8,6 +8,7 @@ import { getDefaultHtmlEditorConfig } from '../../components.controller';
 
 var parentScope = {};
 var moduleType;
+var self = {};
 var memoFindFormAttachSettings = {
     "isViewOnly":          true,
     "moduleType":          "G",
@@ -34,6 +35,8 @@ class MemoTextFindFormController {
         this.vari = this.dataService.returnLanguage();
         this.memoFindFormAttachSettings = memoFindFormAttachSettings;
         this.initialize();
+        this.textAction = 'P';
+        this.addCheckBoxForTextAction = false;
 
         var self = this;
 
@@ -49,6 +52,7 @@ class MemoTextFindFormController {
         this.memoTextListGridConfig = this.getMemoTextListGridConfig();
         this.memoTextListGridData = [];
         this.findForm = {};
+        self = this;
     }
 
     isNullOrEmpty(field) {
@@ -167,7 +171,7 @@ class MemoTextFindFormController {
     }
 
     memoTextGridClickOK() {
-        parentScope.memoTextFindFormGridClickOK(this.memoTextTextArea, this.memoFindFormAttachSettings.attachmentGrp, this.memoFindFormAttachSettings);
+        parentScope.memoTextFindFormGridClickOK(this.memoTextTextArea, this.memoFindFormAttachSettings.attachmentGrp, this.memoFindFormAttachSettings, this.textAction);
     }
 
     memoTextGridClickCancel() {
@@ -199,7 +203,11 @@ class MemoTextFindFormController {
     }
 }
 
-export function openMemoTextFindForm(pageScope, type) {
+export function openMemoTextFindForm(pageScope, type, addCheckBoxForText) {
+    if (addCheckBoxForText) {
+        self.addCheckBoxForTextAction = addCheckBoxForText;
+        self.textAction = 'P';
+    }
     angular.element('#mtffquery').trigger('click');
     parentScope = pageScope;
     moduleType = type;
