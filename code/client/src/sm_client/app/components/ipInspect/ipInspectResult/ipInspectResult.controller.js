@@ -1,4 +1,4 @@
-// LINT_TAG B02CA9F703C74DCB7289423024E5AD7E4B4846F06653B81C2A372F3A629D25C5
+// LINT_TAG B45698C06AFB915362FE946769BA225962977B00F85685B5CD49A890444DBB41
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -3057,14 +3057,16 @@ class IpInspectResultController extends IpInspectController {
 
     addStandardRemarks () {
         angular.element( '#memoTextQuery' ).modal( 'show' );
-        openMemoTextFindForm( this, "appliesToIpCriteria" );
+        openMemoTextFindForm( this, "appliesToIpCriteria", true);
     }
 
-    memoTextFindFormGridClickOK ( data ) {
+    memoTextFindFormGridClickOK ( data, attachmentGrp, memoFindFormAttachSettings, textAction) {
         angular.element( "#memoTextQuery" ).modal( "hide" );
 
-        if ( this.currentInspectorRemarks ) {
+        if (textAction == 'P' && this.currentInspectorRemarks ) {
             this.currentInspectorRemarks = data + "\n" + this.currentInspectorRemarks;
+        } else if (textAction == 'A' && this.currentInspectorRemarks ) {
+            this.currentInspectorRemarks = this.currentInspectorRemarks + "\n" + data;
         } else {
             this.currentInspectorRemarks = data;
         }

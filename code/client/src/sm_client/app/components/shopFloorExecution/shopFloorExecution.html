@@ -2371,3 +2371,31 @@
         </div>
     </div>
 </div>
+
+<!-- Yes No warning model Tracibility -->
+<div class="modal2" id="warningMessageYesNoModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessageYesNo}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.clickNoTracability()" ng-attr-title="{{vm.vari[0].NO}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.clickYesTracability()" ng-attr-title="{{vm.vari[0].YES}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal2" id="warningMessageTcDetail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

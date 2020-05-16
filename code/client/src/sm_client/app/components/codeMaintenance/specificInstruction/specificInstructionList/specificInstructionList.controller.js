@@ -1,4 +1,4 @@
-// LINT_TAG D0C0BFE643CB1E1D9F6199F1D110AE6DC7D5AD7912E4919E70BB3868F981A839
+// LINT_TAG 3D653E8F6ADE10F7274189A8058A06B046765A11A16BD15F366B5D7BE8B9AD5D
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -159,7 +159,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
         // gridConfig.paging = {
         //     "enabled": false
@@ -266,6 +266,12 @@ class SpecificInstructionListController extends SpecificInstructionController {
                     : (this.domain.currentRecordIndex != null ? this.domain.currentRecordIndex : -1);
                 // this.changeSelectedRow();
             }
+        };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.specificInstructionListGridContainer, self.specificInstructionListGenericName);

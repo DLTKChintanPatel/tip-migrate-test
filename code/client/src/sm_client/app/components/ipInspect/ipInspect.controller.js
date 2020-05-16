@@ -1,4 +1,4 @@
-// LINT_TAG A7C9CB186B7FA61F96EBF0D261C8D0674816F4F58328C9EFEA363F54BAC30CAA
+// LINT_TAG D82D2D803B83D87E0594BF4716BC85A08BE2FA3AC14E431A5270106BD2B812AE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -971,7 +971,7 @@ class IpInspectController extends ComponentController {
             let ipType = null;
             if ( this.domain.ipSelectRow && this.domain.ipSelectRow.typeCode ) {
                 ipType = this.getIPType( this.domain.ipSelectRow.typeCode );
-            } else if ( this.domain.ipSelectRow && this.domain.ipSelectRow.typeCode ) {
+            } else if ( this.newRec && this.newRec.typeCode ) {
                 ipType = this.getIPType( this.newRec.typeCode );
             }
             // navigate to either app.shopfloorexecution.sfeipinspect.sfeipinspectident or app.ipinspect.ipinspectident
