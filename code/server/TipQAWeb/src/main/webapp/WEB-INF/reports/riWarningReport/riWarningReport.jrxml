@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2020-05-13T09:22:32 -->
+<!-- 2020-05-15T14:37:23 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="template_Table" pageWidth="792" pageHeight="612" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="1a0aa80b-dc07-4dca-bdbc-aa78eeb0d12b">
 	<property name="ireport.zoom" value="0.6830134553650706"/>
 	<property name="ireport.x" value="0"/>
@@ -47,6 +47,8 @@
 	</subDataset>
 	<parameter name="ItemDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="PartDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="Header1" class="java.lang.String"/>
+	<parameter name="Header2" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -65,10 +67,11 @@
 		</band>
 	</title>
 	<detail>
-		<band height="533" splitType="Stretch">
+		<band height="571" splitType="Stretch">
 			<componentElement>
-				<reportElement x="0" y="0" width="752" height="256" uuid="7786bb05-503a-4b6a-991a-a7bcf3abad07">
-					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+				<reportElement positionType="Float" x="0" y="141" width="752" height="59" isRemoveLineWhenBlank="true" uuid="7786bb05-503a-4b6a-991a-a7bcf3abad07">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
+					<printWhenExpression><![CDATA[$P{Header1} != null]]></printWhenExpression>
 				</reportElement>
 				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
 					<datasetRun subDataset="ItemDataset" uuid="d3e1e03a-2c83-4436-9e50-79518bc3d337">
@@ -331,8 +334,9 @@
 				</jr:table>
 			</componentElement>
 			<componentElement>
-				<reportElement x="0" y="270" width="752" height="256" uuid="dafc1946-4f71-4c06-a585-5434be498efe">
-					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="40" width="752" height="60" isRemoveLineWhenBlank="true" uuid="dafc1946-4f71-4c06-a585-5434be498efe">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
+					<property name="net.sf.jasperreports.export.headertoolbar.table.name" value=""/>
 				</reportElement>
 				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
 					<datasetRun subDataset="ItemDataset" uuid="cec0cadf-a415-48aa-9ce3-155ae3fcf158">
@@ -594,6 +598,16 @@
 					</jr:column>
 				</jr:table>
 			</componentElement>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="0" y="10" width="380" height="30" uuid="3ddf9695-7422-4b0b-a221-7e7bf8703ab8"/>
+				<textElement verticalAlignment="Bottom"/>
+				<textFieldExpression><![CDATA[$P{Header2}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="0" y="110" width="380" height="30" uuid="258cf871-eb6d-4861-9c79-c36b434bedd2"/>
+				<textElement textAlignment="Left" verticalAlignment="Bottom"/>
+				<textFieldExpression><![CDATA[$P{Header1}]]></textFieldExpression>
+			</textField>
 		</band>
 	</detail>
 </jasperReport>

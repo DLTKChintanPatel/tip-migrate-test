@@ -1,4 +1,4 @@
-// LINT_TAG EEA04CBDD7B1A204EF34B8F69D73173CAD1986DFF616F932DD74C1F96C3E6592
+// LINT_TAG 7579F41D81D9627E4D43D358659846721AD6A69E02FBBFE9D163D198C34ECFD4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -143,6 +143,8 @@ import com.tiptech.tipqaservices.dto.GageRRDetailsRequestDTO;
 import com.tiptech.tipqaservices.dto.GageRRDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAssetStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGtToolUseResponseDTO;
+import com.tiptech.tipqaservices.dto.GetToolsForLabelRequestDTO;
+import com.tiptech.tipqaservices.dto.GetToolsForLabelResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInByEmployeeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInByEmployeeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromCustomerListRequestDTO;
@@ -4544,6 +4546,13 @@ public class GageAndToolService {
         
         response.setToolFamilyList(slist);
         
+        return response;
+    }
+
+    public GetToolsForLabelResponseDTO getToolForLabelPrinting(GetToolsForLabelRequestDTO req){
+        GetToolsForLabelResponseDTO response = new GetToolsForLabelResponseDTO();
+        List<GtMaster> gtMasterList = gtMasterDAO.getGtMasterByToolNumList(req.getToolNums(), req.getBusinessUnit());
+        response.setToolList(gtMasterList);
         return response;
     }
     

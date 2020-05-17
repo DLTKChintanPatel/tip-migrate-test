@@ -1,4 +1,4 @@
-// LINT_TAG FD1D6797DE0C653B9563272D2E7667EB9B13E2A36492F2933AEB3EFFF5A3021E
+// LINT_TAG B97E06655F479399AA02FB1C5040CCB66FBDE07072A89B349507F843BEB81362
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4985,12 +4985,16 @@ public class ReceivingInspectionService {
             // save faTransacts
             List<RiFirstArticleTransact> fatlist = req.getFaTransList();
             if(fatlist != null) {
-                for(RiFirstArticleTransact t : fatlist) {
-                    t.setRiFirstArticleId(fa.getRiFirstArticleId());
-                    t.setBusinessUnit(fa.getBusinessUnit());
+                //Checking if duplicate fa transact exist in db before inserting (Temporary solution for 40538)
+                List<RiFirstArticleTransact> savedTransacts = riFirstArticleDAO.getRiFirstArticleTransacts(session, fa.getRiFirstArticleId(), fa.getBusinessUnit());
+                savedTransacts = savedTransacts.stream().filter(trans -> trans.getRevision() == fatlist.get(0).getRevision()).collect(Collectors.toList());
+                if (savedTransacts.size() == 0) {
+                    //Inserting only the first record to avoid duplicate insertion (Temporary solution for 40538)
+                    fatlist.get(0).setRiFirstArticleId(fa.getRiFirstArticleId());
+                    fatlist.get(0).setBusinessUnit(fa.getBusinessUnit());
+                    riFirstArticleDAO.saveRiFirstArticleTransacts(session, fatlist.subList(0, 1));
+                    response.setFaTransactList(fatlist);
                 }
-                riFirstArticleDAO.saveRiFirstArticleTransacts(session, fatlist);
-                response.setFaTransactList(fatlist);
             }
         }
         // skip lot check/process

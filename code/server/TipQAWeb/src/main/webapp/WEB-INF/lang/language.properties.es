@@ -9191,7 +9191,6 @@ FIRST_NAME=Nombre de pila
 VIEW_OVERRIDE=Ver Anulación
 REPORTED_BY_ADDRESS=Por reportado Dirección
 CA_TYPES_ACT_AS_NC_FILTER=CA Tipos añaden a continuación funcionarán como un filtro, y sólo aquellos tipos añadido estará disponible para crearse a partir de un documento de Carolina del Norte de este tipo.
-TC_REQUIRED_ASSOCIATED_FIELD=El Método trazabilidad siendo utilizado (% 1%) requiere el campo asociado a poblarse. ¿Desea continuar?
 WARN_COMPLETE_PRIOR_OPERATION=Uno o más pasos de la operación anterior (% 1%) no se han completado para esta orden de trabajo. Este código de operación no permite sin trabajo secuencia hasta que todas las operaciones anteriores se han completado.
 PART_EXTENDED_COST=Parte Costo extendido
 PART_NUMBER_ONLY=Sólo Número de pieza
