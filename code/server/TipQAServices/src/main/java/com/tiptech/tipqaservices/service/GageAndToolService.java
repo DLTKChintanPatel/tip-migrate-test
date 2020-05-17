@@ -2711,51 +2711,62 @@ public class GageAndToolService {
                 if(gtCalRecordFromReq.getCompleteDate() == null){
                     gtCalRecordFromReq.setCompleteDate(today);
                 }
-                gtCalRecordFromReq.setEndLoginid(userInfo.getLoginId());
-                
+                if(StringHelper.isNullorEmpty(gtCalRecordFromReq.getEndLoginid())) {
+                    gtCalRecordFromReq.setEndLoginid(userInfo.getLoginId());
+                }
+
                 gtMaster.setCertificateNum(gtCalRecordFromReq.getCertificateNum());
                 gtMaster.setEscCalibLoginid("");
                 gtMaster.setPassFail(gtCalRecordFromReq.getCalPassFail());
                 
                 if(request.getRecordType().equals(EnumTypes.GT_RECORD_TYPE.CALIBRATION.toString())){
+                    Date baseDate = null;
+                    if("T".equals(gtType.getCalDueConfig())){
+                        baseDate = today;
+                    }
+                    else if("C".equals(gtType.getCalDueConfig())){
+                        baseDate = gtCalRecordFromReq.getCalDueDate();
+                    }
+                    else if("D".equals(gtType.getCalDueConfig())){
+                        baseDate = gtCalRecordFromReq.getCompleteDate();
+                    }
                     // DDD 4/8/2019: After to talking to NJP only update excalation and next calibration due date when completing
                     if("P".equals(gtCalRecordFromReq.getCalPassFail()) && !isNullorEmpty(gtType.getCalDueConfig())  && !isNullorEmpty(gtMaster.getFrequencyType()) && !"Uses".equalsIgnoreCase(gtMaster.getFrequencyType()) && !isNull(gtMaster.getFrequency()) && gtMaster.getFrequency() > 0){
-                        Date baseDate = null;
-                        if("T".equals(gtType.getCalDueConfig())){
-                            baseDate = today;
-                        }
-                        else if("C".equals(gtType.getCalDueConfig())){
-                            baseDate = gtCalRecordFromReq.getCalDueDate();
-                        }
-                        else if("D".equals(gtType.getCalDueConfig())){
-                            baseDate = gtCalRecordFromReq.getCompleteDate();
-                        }
+
                         Date newNextCalDue = null;
                         if(baseDate != null && gtMaster.getFrequencyType() != null){
-                            if("Days".equalsIgnoreCase(gtMaster.getFrequencyType())){
-                                newNextCalDue = dateUtils.addDay(baseDate, Math.toIntExact(gtMaster.getFrequency()));
-                            }
-                            else if("Weeks".equalsIgnoreCase(gtMaster.getFrequencyType())){
-                                newNextCalDue = dateUtils.addOrSubtractWeeks(baseDate, Math.toIntExact(gtMaster.getFrequency()));
-                            }
-                            else if("Months".equalsIgnoreCase(gtMaster.getFrequencyType())){
-                                newNextCalDue = dateUtils.addOrSubtractMonths(baseDate, Math.toIntExact(gtMaster.getFrequency()));
-                                if(gtType.getCalcCalibFreqEndOfMonth().equals("T")){
-                                    Date lastDayOfMonth = dateUtils.getLastDateOfMonth(newNextCalDue);
-                                    newNextCalDue = lastDayOfMonth;
+                            if(gtCalRecordFromReq.getNextCalDate() == null) {
+                                if("Days".equalsIgnoreCase(gtMaster.getFrequencyType())){
+                                    newNextCalDue = dateUtils.addDay(baseDate, Math.toIntExact(gtMaster.getFrequency()));
                                 }
+                                else if("Weeks".equalsIgnoreCase(gtMaster.getFrequencyType())){
+                                    newNextCalDue = dateUtils.addOrSubtractWeeks(baseDate, Math.toIntExact(gtMaster.getFrequency()));
+                                }
+                                else if("Months".equalsIgnoreCase(gtMaster.getFrequencyType())){
+                                    newNextCalDue = dateUtils.addOrSubtractMonths(baseDate, Math.toIntExact(gtMaster.getFrequency()));
+                                    if(gtType.getCalcCalibFreqEndOfMonth().equals("T")){
+                                        Date lastDayOfMonth = dateUtils.getLastDateOfMonth(newNextCalDue);
+                                        newNextCalDue = lastDayOfMonth;
+                                    }
+                                }
+                                gtCalRecordFromReq.setNextCalDate(newNextCalDue);
                             }
-                            gtCalRecordFromReq.setNextCalDate(newNextCalDue);
-                            gtMaster.setLastCalDate(baseDate);
                             gtMaster.setCalDueDate(gtCalRecordFromReq.getNextCalDate());
-                            List<String> outTransactions = Arrays.asList(new String[]{"OE", "OC", "OS"});   //send Calibration notification for those tools which are in out state
-                            if(!isNull(gtType.getEscNotifyCalib()) && outTransactions.contains(gtMaster.getGtStatusCode())){
-                                gtMaster.setEscCalibDate(nextDateInRange.calculateNextDate(gtMaster.getCalDueDate(), gtType.getEscNotifyCalib(), gtCalRecordFromReq.getBusinessUnit()));
-                            } if(isNull(gtType.getEscNotifyCalib()) && "T".equals(gtType.getSendWarnDirectToEscid()) && !isNull(gtType.getEscOverdueCalib()) && outTransactions.contains(gtMaster.getGtStatusCode())){
-                                gtMaster.setEscCalibDate(nextDateInRange.calculateNextDate(gtMaster.getCalDueDate(), gtType.getEscNotifyCalib(), gtCalRecordFromReq.getBusinessUnit()));
-                            } else {
-                                gtMaster.setEscCalibDate(null);
-                            }
+                        }
+                    } else {
+                        if(gtCalRecordFromReq.getNextCalDate() != null) {
+                            gtMaster.setCalDueDate(gtCalRecordFromReq.getNextCalDate());
+                        }
+                    }
+                    if(gtCalRecordFromReq.getNextCalDate() != null) {
+                        gtMaster.setLastCalDate(baseDate);
+                        List<String> outTransactions = Arrays.asList(new String[]{"OE", "OC", "OS"});   //send Calibration notification for those tools which are in out state
+                        if(!isNull(gtType.getEscNotifyCalib()) && outTransactions.contains(gtMaster.getGtStatusCode())){
+                            gtMaster.setEscCalibDate(nextDateInRange.calculateNextDate(gtMaster.getCalDueDate(), gtType.getEscNotifyCalib(), gtCalRecordFromReq.getBusinessUnit()));
+                        } else if(isNull(gtType.getEscNotifyCalib()) && "T".equals(gtType.getSendWarnDirectToEscid()) && !isNull(gtType.getEscOverdueCalib()) && outTransactions.contains(gtMaster.getGtStatusCode())){
+                            gtMaster.setEscCalibDate(nextDateInRange.calculateNextDate(gtMaster.getCalDueDate(), gtType.getEscNotifyCalib(), gtCalRecordFromReq.getBusinessUnit()));
+                        } else {
+                            gtMaster.setEscCalibDate(null);
                         }
                     }
     //                else if(!isNullorEmpty(gtMaster.getFrequencyType()) && "Uses".equals(gtMaster.getFrequencyType())){
@@ -2926,7 +2937,7 @@ public class GageAndToolService {
         String errorString = "";
         if(!isNullorEmpty(supplier)){
             GVendor aRecord = supplierDAO.getSupplier(supplier, businessUnit, userService.getParentBusinessUnit(businessUnit));
-            if("F".equals(aRecord.getToolMfgOnly()) && "T".equals(gtType.getToolMfgOnly())){
+            if("T".equals(gtType.getToolMfgOnly()) && (aRecord == null || "F".equals(aRecord.getToolMfgOnly()))){
                 errorString = "ENTER_VALID_SUPPLIER_THAT_IS_LIMITED_TO_TOOL_MFG";
             }
         }
