@@ -1298,7 +1298,11 @@ class RiSpecificCriteriaController extends ComponentController {
             {
                 "alignment": 'center',
                 "dataField": 'gdtPrimary',
-                "caption":   lang.GDT
+                "caption":   lang.GDT,
+                "cellTemplate": function (cellElement, cellInfo) {
+                    cellElement.append("<div>" + cellInfo.text + "</div>")
+                        .css("font-family", "verisurfgdt");
+                },
             },
             {
                 "alignment": 'center',
