@@ -1,4 +1,4 @@
-// LINT_TAG 2BD05E3FCA9EEF8E8D014DD43754FECA10A12BE2C51495B6B5AF1222B4AC2406
+// LINT_TAG C22F029132B983341388D23790E18A95A120BD668F06E27FE321227AE4E36AA8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -811,6 +811,9 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 hiddenField = document.createElement("input");
                 hiddenField.setAttribute("type", "hidden");
                 hiddenField.setAttribute("name", "dmsn");
+                if (!aFile.dmsn) {
+                    aFile.dmsn = 0;
+                }
                 hiddenField.setAttribute("value", aFile.dmsn);
                 form.appendChild(hiddenField);
 
