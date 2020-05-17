@@ -401,6 +401,8 @@ class RiSpecificCriteriaController extends ComponentController {
         this.domain.headerData.critStatus = critRecord ? critRecord.critStatus : "";
         this.domain.headerData.partRevision = critRecord ? critRecord.partRevision : "";
         this.domain.headerData.supplier = critRecord ? critRecord.supplier : "";
+        this.domain.headerData.manufacturer = critRecord ? critRecord.manufacturer : "";
+        this.domain.headerData.poNumber = critRecord ? critRecord.poNumber : "";
     }
 
     mergeHeaderInfoToDataToBeSaved(objToBeMerged, objToBeMergedWith) {
