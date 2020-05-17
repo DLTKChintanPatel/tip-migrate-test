@@ -1,4 +1,4 @@
-// LINT_TAG BB5FDA170E0AE370E80CDF36172C95167375894EADA0DC0C81274CD8B099E030
+// LINT_TAG 8E9E5A28FD97EC0EC6120583753591237FB313DEE55A5B6D7D731A62C36A2B40
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,7 +18,15 @@ import com.tiptech.tipqadatamodel.domain.SnSetupExt;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
 import java.math.BigDecimal;
 import java.nio.charset.Charset;
 import java.sql.Blob;
@@ -30,16 +38,9 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Date;
 import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
-import oracle.jdbc.OracleTypes;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
-import org.hibernate.Session;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.query.NativeQuery;
-import org.springframework.beans.BeanUtils;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
 
 /**
  *
@@ -2300,7 +2301,7 @@ public class BusinessUnitHelperDAO {
             cs.setString("AGENT_OPTIONS", agentOptions);
             cs.setString("REVISED_BY", "system");
             cs.setTimestamp("DATE_REVISED", creationDate);
-            cs.registerOutParameter("AGENT_OPTIONS_PK", OracleTypes.NUMBER);
+            cs.registerOutParameter("AGENT_OPTIONS_PK", 2); // OracleTypes.NUMBER
             cs.execute();
             agentOptionsPk = cs.getLong("AGENT_OPTIONS_PK");
         } else {

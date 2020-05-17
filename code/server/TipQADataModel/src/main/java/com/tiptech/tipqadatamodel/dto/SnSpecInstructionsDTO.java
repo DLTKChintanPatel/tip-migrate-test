@@ -1,4 +1,4 @@
-// LINT_TAG 61ABFAF9BE44F9C51E2D9573DFCE5A5108106BA429F2CAE415A4739E2C40137D
+// LINT_TAG 85DAE5C88D57B4AF7DEC9B5C2AD8D2A9B2C78C475254972E5CAAC0BEAF81488E
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 
+import java.awt.Image;
 import java.util.Date;
 
 public class SnSpecInstructionsDTO {
@@ -18,7 +19,7 @@ public class SnSpecInstructionsDTO {
     @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
     private Date dateModified;
     private String whoModified;
-    private String instText;
+    private Image instImage;
 
     public SnSpecInstructionsDTO() {
     }
@@ -71,11 +72,11 @@ public class SnSpecInstructionsDTO {
         this.whoModified = whoModified;
     }
 
-    public String getInstText() {
-        return instText;
+    public Image getInstImage() {
+        return instImage;
     }
 
-    public void setInstText(String instText) {
-        this.instText = instText;
+    public void setInstImage(Image instImage) {
+        this.instImage = instImage;
     }
 }
