@@ -1,4 +1,4 @@
-// LINT_TAG 53C409F01AC2C16A612215EBDC27BD4C067F209B31EB7DE9F34E151B0CED15E0
+// LINT_TAG 44950BA8CE93B206900A5224DDAD1D2D2E21F590A83053C4E67B528877761D57
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6422,8 +6422,12 @@ public class InterfaceToTipQaDataService {
                 if (!isNull(receiver.getDateRec()) && !isNull(receiver.getPartNumber())) {
                     GItemMaster gItemMaster = itemDAO.getGItemMaster(receiver.getPartNumber(), businessUnit);
                     if (!isNull(gItemMaster) && "T".equals(
-                            gItemMaster.getTraceByShelfLife()) && (gItemMaster.getShelfLife() > 0)) {
-                        riTransact.setShelfLifeExpire(receiver.getDateRec());
+                            gItemMaster.getTraceByShelfLife()) && gItemMaster.getShelfLife() != null &&
+                            (gItemMaster.getShelfLife() > 0)) {
+                        riTransact.setShelfLifeExpire(
+                                DateUtils.addOrSubtractBusinessDays(
+                                        receiver.getDateRec(),
+                                        Math.toIntExact(gItemMaster.getShelfLife())));
                     }
                 }
                 riTransact.setBusinessUnit(businessUnit);
