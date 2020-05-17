@@ -1,4 +1,4 @@
-// LINT_TAG 355B96A36C7569ED1471B13213D445505772374A7D470744D88459AC045EF975
+// LINT_TAG 10584EE17D0E18B2D7BF4CD37D901D311537252428E6C4F459CBAF6AE1FE87CB
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class GtMasterViewTransactionController extends GTMasterController {
-    constructor(gtMasterViewTransactionService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
-        super(gtMasterViewTransactionService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile);
+    constructor(gtMasterViewTransactionService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService) {
+        super(gtMasterViewTransactionService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

@@ -1,4 +1,4 @@
-// LINT_TAG 5A9DF0E0731EE90E91E636A4757A3BEA82B97F3BE7651FE3EF4A14B307C30B3F
+// LINT_TAG D1131050E4A90755858B58D48A8C246B1E6F5287E86C415CEC6B12D535150732
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -9,8 +9,8 @@ import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierF
 import { openProcedureCodeFindForm } from '../../../common/procedureCodeFindForm/procedureCodeFindForm.controller';
 
 class GTMasterPreventiveMaintenanceController extends GTMasterController {
-    constructor(gtMasterPreventiveMaintenanceService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, notificationService) {
-        super(gtMasterPreventiveMaintenanceService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, notificationService);
+    constructor(gtMasterPreventiveMaintenanceService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService) {
+        super(gtMasterPreventiveMaintenanceService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

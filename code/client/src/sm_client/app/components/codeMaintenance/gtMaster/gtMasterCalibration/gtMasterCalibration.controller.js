@@ -8,8 +8,8 @@ import { openSupplierFindForm } from './../../../common/supplierFindForm/supplie
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class GTMasterCalibrationController extends GTMasterController {
-    constructor(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, notificationService) {
-        super(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $compile, gttypedomain, notificationService);
+    constructor(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService) {
+        super(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $compile, gttypedomain, messageDialogBoxService, notificationService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -327,7 +327,7 @@ class GTMasterCalibrationController extends GTMasterController {
             let combinedArrayOfAllSection = [ this.criticalView, this.GTDrawerView ];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.setAccess();
-            if (this.domain.gtMaster && this.domain.gtMaster.toolNum > 0) {
+            if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
                 if (!this.getIsStatusViewOnly()) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.domain.gtMaster.toolNum).then(data => {

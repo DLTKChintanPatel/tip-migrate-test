@@ -1,4 +1,4 @@
-// LINT_TAG 9FDB8239E509F23319507AF98687078A79ABC806E04D53EACCE7AA3CADD3CB53
+// LINT_TAG 3C3F81EBA2AA315E6D8D7034C589B862FA2E954F2AD60CC0D58521507EEF87C
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -13,8 +13,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class GTMasterToolStatusController extends GTMasterController {
-    constructor(gtMasterToolStatusService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, notificationService) {
-        super(gtMasterToolStatusService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, notificationService);
+    constructor(gtMasterToolStatusService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService) {
+        super(gtMasterToolStatusService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService);
         this.stateName = $state.current.name;
         this.fromState = $stateParams.fromState;
         this.gtMasterToolStatusService = gtMasterToolStatusService;
