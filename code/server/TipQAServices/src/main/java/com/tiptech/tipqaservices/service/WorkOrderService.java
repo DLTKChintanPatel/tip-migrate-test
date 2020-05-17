@@ -283,11 +283,11 @@ public class WorkOrderService {
         GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
         request.setRouteRev(gWorkOrder.getRouteRev().longValue());
         List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(request, userInfo.getBusinessUnit(), businessUnitList);
-        if(resultList != null && resultList.size() > 0){
-            resultList = resultList.stream()
-                    .filter(item -> "APPROVED".equals(item.getPlanApprovalStatus()))
-                    .collect(Collectors.toList());            
-        }
+//        if(resultList != null && resultList.size() > 0){
+//            resultList = resultList.stream()
+//                    .filter(item -> "APPROVED".equals(item.getPlanApprovalStatus()))
+//                    .collect(Collectors.toList());
+//        }
         // for each response
         Map<String, NcTypeExtDTO> tmap = new HashMap<>();
 
