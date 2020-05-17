@@ -1,4 +1,4 @@
-// LINT_TAG DE4258527FFBECD2DD72CF533764CFCA4C16A5E6FAA4389DF15531D810FCEB47
+// LINT_TAG 2AE36BC76F277EC24B0D4ACCF96C14244DB4E928F93421A5FC7AFE4A887B2FC7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -302,6 +302,60 @@ public class WorkOrderDAO extends BaseDAO {
         Object[] queryResponse = (Object[]) query.uniqueResult();
         if (queryResponse != null) {
             response = new GWorkOrderOperationSteps(queryResponse);
+        }
+
+        return response;
+    }
+
+    public List<GWorkOrderOperationSteps> getOrderedGWorkOrderOperationSteps(String workOrder, String operationCode, Long stepOrder, Long stepOrderSub, String businessUnit, String masterBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        //Build the query string:
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("Select * \n");
+        sql.append("from G_WORK_ORDER_OPERATION_STEPS \n");
+        sql.append("where STEP_SN IN ( \n");
+        sql.append("  Select Max(STEP_SN) \n");
+        sql.append("  from G_WORK_ORDER_OPERATION_STEPS \n");
+        sql.append("  where business_unit in (:businessUnit, :masterBusinessUnit) \n");
+        if(!isNullorEmpty(workOrder)) {
+            sql.append("  and (WORK_ORDER = :workOrder) \n");
+        }
+        if(!isNullorEmpty(operationCode)) {
+            sql.append("  and (OPERATION_CODE = :operation) \n");
+        }
+        if(!isNull(stepOrder)) {
+            sql.append("  and (STEP_ORDER = :stepOrder) \n");
+        }
+        if(!isNull(stepOrderSub)) {
+            sql.append("  and (STEP_ORDER_SUB = :stepOrderSub) \n");
+        }
+        sql.append("  group by STEP_ORDER, STEP_ORDER_SUB \n");
+        sql.append("  ) \n");
+        sql.append("and business_unit in (:businessUnit, :masterBusinessUnit) \n");
+        sql.append("order by STEP_ORDER, STEP_ORDER_SUB \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        if(!isNullorEmpty(workOrder)) {
+            query.setParameter("workOrder", workOrder);
+        }
+        if(!isNullorEmpty(operationCode)) {
+            query.setParameter("operation", operationCode);
+        }
+        if(!isNull(stepOrder)) {
+            query.setParameter("stepOrder", stepOrder);
+        }
+        if(!isNull(stepOrderSub)) {
+            query.setParameter("stepOrderSub", stepOrderSub);
+        }
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("masterBusinessUnit", masterBusinessUnit);
+
+        List<Object[]> queryResponse = (List<Object[]>)query.list();
+        List<GWorkOrderOperationSteps> response = new ArrayList<>();
+        if (!isNull(queryResponse) && !queryResponse.isEmpty()) {
+            for(Object[] item : queryResponse) {
+                response.add(new GWorkOrderOperationSteps(item));
+            }
         }
 
         return response;
