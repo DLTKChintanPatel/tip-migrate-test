@@ -1,4 +1,4 @@
-// LINT_TAG 99425A854733ECC762CE3FF76FE81354CA4E87AB832DD55350338669E7905C41
+// LINT_TAG 3AF3343FDFC700CF528D76CFCB14A91CE56ED8E35473EAEA67DEF3E30CACA489
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,6 +52,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
 import com.tiptech.tipqadatamodel.dto.GWorkOrderOperationStepsDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
@@ -95,7 +96,6 @@ import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
@@ -134,12 +134,20 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import javax.servlet.ServletContext;
+import javax.swing.JEditorPane;
+import java.awt.Graphics;
+import java.awt.GraphicsConfiguration;
+import java.awt.GraphicsDevice;
+import java.awt.GraphicsEnvironment;
+import java.awt.Image;
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.net.URI;
 import java.net.URL;
+import java.nio.channels.FileChannel;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -1129,27 +1137,56 @@ public class WorkOrderService {
         return reportList;
     }
 
-   private String replaceSrc(String baseName, String input, List<File> temp_files) {
+    private static void wait(int ms){
+        try
+        {
+            Thread.sleep(ms);
+        }
+        catch(InterruptedException ex)
+        {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    private String replaceSrc(String baseName, String input, List<File> temp_files) {
         Pattern pat = Pattern.compile("src=\"data:image/([^;]+);base64,([^\"]+)\"");
         Matcher m = pat.matcher(input);
         StringBuffer sb = new StringBuffer();
         try {
+            Base64.Decoder decoder = Base64.getDecoder();
             while (m.find()) {
-                File newFile = File.createTempFile(baseName, "." + m.group(1));
                 String b64 = m.group(2);
+                String newSrc = "src=\"\"";
                 if (b64 != null && b64.length() > 0) {
-                    byte[] decoded = Base64.getDecoder().decode(b64);
+                    File newFile = File.createTempFile(baseName, "." + m.group(1));
+                    byte[] decoded = decoder.decode(b64);
                     FileOutputStream out = new FileOutputStream(newFile);
+                    FileChannel c = out.getChannel();
+                    logger.debug("start write: " + System.currentTimeMillis());
                     out.write(decoded);
                     out.flush();
+                    c.force(true);
+                    out.getFD().sync();
                     out.close();
-                }
-                URI uri = newFile.toURI();
-                URL url = uri.toURL();
-                String newSrc = "src=\"" + url.toExternalForm() + "\"";
-                m.appendReplacement(sb, newSrc);
-                temp_files.add(newFile);
+                    logger.debug( "close: " + System.currentTimeMillis());
+                    URI uri = newFile.toURI();
+                    URL url = uri.toURL();
+                    newSrc = "src=\"" + url.toExternalForm() + "\"";
+                    temp_files.add(newFile);
 
+                    Object obj = null;
+                    while (obj == null) {
+                        try {
+                            obj = url.getContent();
+                            logger.debug("obj: " + obj.getClass());
+                        } catch (Exception e) {
+                            logger.debug(e.getMessage());
+                        }
+                        wait(300);
+                    }
+                    logger.debug("newFile: " + newFile.getName() + ", " + newFile.length() + ", " + System.currentTimeMillis());
+                }
+                m.appendReplacement(sb, newSrc);
             }
             m.appendTail(sb);
         } catch (Exception e) {
@@ -1174,6 +1211,28 @@ public class WorkOrderService {
         m.appendTail(sb);
         logger.debug(sb.toString());
         return sb.toString();
+    }
+
+    private Image htmlToPng(String html, int width, int height) throws IOException {
+        logger.debug("htmlToPng: " + System.currentTimeMillis());
+        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+        GraphicsDevice gd = ge.getDefaultScreenDevice();
+        GraphicsConfiguration gc = gd.getDefaultConfiguration();
+
+        BufferedImage image = gc.createCompatibleImage(width, height);
+
+        Graphics graphics = image.createGraphics();
+
+        JEditorPane jep = new JEditorPane("text/html", html);
+        jep.setSize(width, height);
+        jep.print(graphics);
+
+        image.flush();
+
+//        ByteArrayOutputStream os = new ByteArrayOutputStream();
+//        ImageIO.write(image, "png", os);
+//        byte[] result = os.toByteArray();
+        return image;
     }
 
     public List<JasperPrint> getWorkInstructionReport(WorkOrderQueryRequestDTO req, String compiledReportFilePath) throws IOException, JRException {
@@ -1248,9 +1307,11 @@ public class WorkOrderService {
                     if ( memo != null ) {
                         String memoText = memo.getMemoHtml();
                         if ( StringUtils.isNotEmpty(memoText) ) {
+                            //memoText = "<html><body>" + memoText + "</body></html>";
                             String baseName = "SN" + Long.toString(mtsn);
-                            memoText = replaceBase64withFile(baseName, memoText, cleanupList);
-                            iDto.setInstText("<html>" + memoText + "</html>");
+                            memoText = "<html><body>" + replaceBase64withFile(baseName, memoText, cleanupList) + "</body></html>";
+                            Image image = htmlToPng(memoText, 900, 600);
+                            iDto.setInstImage(image);
                         }
                     }
                 }

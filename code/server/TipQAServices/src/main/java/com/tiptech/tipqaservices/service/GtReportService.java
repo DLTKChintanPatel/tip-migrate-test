@@ -1,4 +1,4 @@
-// LINT_TAG 376C1A86C82E7B73A5F938B90607D84443FDBF93F1B1B0BFBBAD484DEE7D5AAC
+// LINT_TAG AC206204ABC3DE010DA759C83A23872FB97621F0C2A7581ACD62DC45E0C85F51
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,7 @@ import com.tiptech.tipqadatamodel.dto.GtCalibrationHistorySubReportDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationHistorySubSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
+import com.tiptech.tipqadatamodel.dto.GtCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.GtInactiveToolsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtInactiveToolsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtLabelDTO;
@@ -59,6 +60,8 @@ import com.tiptech.tipqadatamodel.dto.GtPmHistoryNotGroupByDateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmHistoryReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtPreviewCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtPreviewCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessItemDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessReportToolCriteriaDTO;
@@ -67,7 +70,6 @@ import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByTransferDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStdUsedCalReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtStdUsedReportResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GtStdUsedRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTestStationReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCurrentlyInUseReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
@@ -80,9 +82,6 @@ import com.tiptech.tipqadatamodel.dto.StandardToolUsedObj;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqadatamodel.dto.ToolCurrentlyInUseSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
-import com.tiptech.tipqadatamodel.dto.GtPreviewCritResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GtPreviewCritRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
@@ -94,7 +93,6 @@ import com.tiptech.tipqaservices.dto.GtRRAnalysisReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRReportTableChartDTO;
 import com.tiptech.tipqaservices.dto.GtRRReportTableDTO;
 import com.tiptech.tipqaservices.dto.GtRRReportXYChartDTO;
-import com.tiptech.tipqaservices.dto.GtStdUsedResponeListDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
