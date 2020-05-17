@@ -1,4 +1,4 @@
-// LINT_TAG 659701A45254BD991AC3768FF65DD17B4B3A44D7AB541B9DA6A1D1E8A4F0D781
+// LINT_TAG 75DD77D0BDF4AE13B424B1B1EC1C07919D6C80ED869B2B1BBC01D3512FD44ECA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.math.BigDecimal;
+import java.util.Objects;
 
 /**
  *
@@ -111,7 +112,32 @@ public class CriteriaDetailsResponseDTO extends BaseDTO {
     public String toString() {
         return "CriteriaDetailsResponseDTO{" + "amResult=" + amResult + ", critDesc=" + critDesc + ", instMtsn=" + instMtsn + ", attachmentGrp=" + attachmentGrp + ", minScore=" + minScore + ", maxScore=" + maxScore + ", weight=" + weight + ", passFailRequired=" + passFailRequired + ", processCode=" + processCode + ", rowOrder=" + rowOrder + '}';
     }
-    
-    
-    
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        CriteriaDetailsResponseDTO that = (CriteriaDetailsResponseDTO) o;
+        return instMtsn == that.instMtsn &&
+                attachmentGrp == that.attachmentGrp &&
+                //rowOrder == that.rowOrder &&
+                Objects.equals(amResult, that.amResult) &&
+                Objects.equals(critDesc, that.critDesc) &&
+                Objects.equals(minScore, that.minScore) &&
+                Objects.equals(maxScore, that.maxScore) &&
+                Objects.equals(weight, that.weight) &&
+                Objects.equals(passFailRequired, that.passFailRequired)
+                //&&
+                //Objects.equals(processCode, that.processCode)
+                ;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(amResult, critDesc, instMtsn, attachmentGrp, minScore, maxScore, weight, passFailRequired);
+    }
 }
