@@ -1,4 +1,4 @@
-// LINT_TAG 3433126A97526018306B1375155F537B52FD5CC5C87AB03F63AF1925255442B8
+// LINT_TAG F668132ECF57A5522CCB1404060D2978EF32977D52D6460AABE6B3451DD82EBF
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -2332,7 +2332,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isReadOnly":              false,
             "dataSourceName":          "itemMasterRecord",
             "bindValue":               "softwareType",
-            "radioGroupOptions":       this.itemTypeArray,
+            "radioGroupOptions":       this.softwareTypeArray,
             "ngChangeEventName":       "dataChanged",
             "helpName":                "Software_Type",
             "isLockIconVisible":       true,
