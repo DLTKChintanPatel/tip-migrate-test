@@ -1,4 +1,4 @@
-// LINT_TAG 7B300C60D6BED089B99B83F5ECE633364E9D81FDDD184FF2DC46896AC48B0181
+// LINT_TAG A92FA32E39AF36799C30E03C13FB7D996424914010DD474351B2FBEF4303186B
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -36,7 +36,12 @@ class IpTypeParamsCriteriaController extends IpTypeParamsController {
             self.vari = self.dataService.returnLanguage();
         } );
 
-        this.displayOrderArray = [ "", "1", "2", "3", "4", "5" ];
+        this.specGrpOrdOptions = [ 1, 2, 3, 4, 5 ];
+        this.pgrpGrpOrdOptions = [ 1, 2, 3, 4, 5 ];
+        this.commGrpOrdOptions = [ 1, 2, 3, 4, 5 ];
+        this.processGrpOrdOptions = [ 1, 2, 3, 4, 5 ];
+        this.operationGrpOrdOptions = [ 1, 2, 3, 4, 5 ];
+
         // $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
         //     self.changeSelectedRow();
         //  });

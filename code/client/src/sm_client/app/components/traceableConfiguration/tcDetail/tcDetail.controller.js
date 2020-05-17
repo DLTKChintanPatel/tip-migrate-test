@@ -1,4 +1,4 @@
-// LINT_TAG 7912BE07C9CD102E2311DF45B5C4A3206B1B925AABECFE9A9FEDEFE6BD9AB086
+// LINT_TAG B056DC49729AF87EC041A870CA2B57630D285BC130458528CB8162807CE3819
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -112,7 +112,8 @@ class TcDetailController extends TraceableConfigurationController {
             this.domain.snPwadmin = this.stateParams.snPwadmin ? this.stateParams.snPwadmin : null;
         }
         this.allowShowConfirmRow = ( this.domain.snSetup && this.domain.snSetup.enableLowerQaConfirm === 'T' );
-        this.enableConfirmRow = ( this.domain.snPwadmin && this.domain.snPwadmin.allowLowerQaConfirm === 'T' );
+        this.savedEnableConfirmRow = ( this.domain.snPwadmin && this.allowShowConfirmRow && this.domain.snPwadmin.allowLowerQaConfirm === 'T' );
+        this.enableConfirmRow = this.savedEnableConfirmRow;
         this.showConfirmRow = this.allowShowConfirmRow;
         this.showUnconfirmRow = false;
         this.skipLowerLevelValidation = false;
@@ -902,7 +903,7 @@ class TcDetailController extends TraceableConfigurationController {
                     let row = this.getSelectedRow();
                     if (row) {
                         this.loadLowerLevelCommentAttachments(row);
-                        this.enableConfirmRow = this.domain.snPwadmin.allowLowerQaConfirm === 'T';
+                        this.enableConfirmRow = this.savedEnableConfirmRow;
                         this.showConfirmRow = this.allowShowConfirmRow && row.qaConfirmed !== 'T';
                         this.showUnconfirmRow = this.allowShowConfirmRow && row.qaConfirmed === 'T';
                     }
@@ -1455,7 +1456,7 @@ class TcDetailController extends TraceableConfigurationController {
                 self.tcModifiedLowerLevelList.push( self.tcDetailService.convertRow( row, false, false, false ) );
             }
             if ( self.tcLowerLevelList.length > 0 ) {
-                self.enableConfirmRow = self.domain.snPwadmin.allowLowerQaConfirm === 'T';
+                self.enableConfirmRow = self.savedEnableConfirmRow;
             } else {
                 self.enableConfirmRow = false;
                 self.showConfirmRow = self.allowShowConfirmRow;
@@ -2243,7 +2244,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     completeValadations () {
         var self = this;
-        return new Promise( ( resolve, reject ) => {
+        return self.$q( ( resolve, reject ) => {
             self.ulValInvokeTrace( self ).then( a => {
                 self.ulValQaCOnfirmation( self ).then( b => {
                     self.ulValRevDiffernce( self ).then( c => {
@@ -2270,7 +2271,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     ulValInvokeTrace ( self ) {
         //Invoke Traceability Control in Configuration Management
-        return new Promise( ( resolve, reject ) => {
+        return self.$q( ( resolve, reject ) => {
             if ( self.domain.snSetup.invokeTraceControl == "M" || self.domain.snSetup.invokeTraceControl == "P" ) {
                 var traceByList = [];
                 self.tcLowerLevelList.forEach( function ( element ) {
@@ -2314,7 +2315,10 @@ class TcDetailController extends TraceableConfigurationController {
 
                 if ( traceByList.length > 0 ) {
                     self.warningMessage = self.vari[0].TC_REQUIRED_ASSOCIATED_FIELD;
-                    self.warningMessage = self.warningMessage.replace( "%1%", traceByList );
+                    self.warningMessage += '\n\n';
+                    for (let item of traceByList) {
+                        self.warningMessage += '    - ' + item + '\n';
+                    }
 
                     if ( self.domain.snSetup.invokeTraceControl == "M" ) {
                         self.modalYesEvent = self.llInvokeTraceContinue;
@@ -2327,7 +2331,7 @@ class TcDetailController extends TraceableConfigurationController {
                         } );
                     } else {
                         angular.element( '#warningMessageTcDetail' ).modal( 'show' );
-                        reject( self.warningMessage );
+                        // reject( self.warningMessage );
                     }
                 } else {
                     resolve( true );
@@ -2340,7 +2344,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     ulValQaCOnfirmation ( self ) {
         //Enable Lower Level QA Confirmation
-        return new Promise( function ( resolve, reject ) {
+        return self.$q( function ( resolve, reject ) {
             var lowerQaConfList = [];
             if ( self.domain.snSetup.enableLowerQaConfirm == "T" ) {
                 self.tcLowerLevelList.forEach( function ( element ) {
@@ -2351,7 +2355,7 @@ class TcDetailController extends TraceableConfigurationController {
                 if ( lowerQaConfList.length > 0 ) {
                     self.warningMessage = self.vari[0].QA_NOT_CONFIRMED;
                     angular.element( '#warningMessageTcDetail' ).modal( 'show' );
-                    reject( self.warningMessage );
+                    // reject( self.warningMessage );
                 } else {
                     resolve( true );
                 }
@@ -2363,7 +2367,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     ulValRevDiffernce ( self ) {
         //Allow Revision Difference
-        return new Promise( function ( resolve, reject ) {
+        return self.$q( function ( resolve, reject ) {
             if ( self.domain.snSetup.activateRevDiffCheck == "T" ) {
                 let elementList = [];
                 self.tcLowerLevelList.forEach( function ( element ) {
@@ -2377,7 +2381,7 @@ class TcDetailController extends TraceableConfigurationController {
                     self.warningMessage = self.vari[0].DESIGN_AND_BUILD_REV_MISMATCH;
                     self.warningMessage = self.warningMessage.replace( "%1%", elementList );
                     angular.element( '#warningMessageTcDetail' ).modal( 'show' );
-                    reject( self.warningMessage );
+                    // reject( self.warningMessage );
                 } else {
                     resolve( true );
                 }
@@ -2389,7 +2393,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     ulValLlConfigsComp ( self ) {
         //All lower level configurations are complete
-        return new Promise( function ( resolve, reject ) {
+        return self.$q( function ( resolve, reject ) {
             if ( self.domain.snSetup.validateLowerLevelComplete == "M" || self.domain.snSetup.validateLowerLevelComplete == "P" ) {
                 let params = {
                     "ulsn":         self.snUpperLevel.ulsn,
@@ -2414,7 +2418,7 @@ class TcDetailController extends TraceableConfigurationController {
                             self.warningMessage = self.vari[0].TC_LL_TC_NOT_COMPLETED;
                             self.warningMessage = self.warningMessage.replace( "%1%", data.records );
                             angular.element( '#warningMessageTcDetail' ).modal( 'show' );
-                            reject( self.warningMessage );
+                            // reject( self.warningMessage );
                         }
                     }
                 } );
@@ -2426,7 +2430,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     ulValSoftwareReq ( self ) {
         //softwareReqired
-        return new Promise( function ( resolve, reject ) {
+        return self.$q( function ( resolve, reject ) {
             var softwareList = [];
             self.tcLowerLevelList.forEach( function ( element ) {
                 if ( element.softwareRequired == "T" && element.softwareCscName == null && element.softwareVersion == null ) {
@@ -2434,6 +2438,7 @@ class TcDetailController extends TraceableConfigurationController {
                 }
             } );
             if ( softwareList.length > 0 ) {
+                self.warningMessage = self.vari[0].TC_SOFTWARE_NAME_AND_VERSION_REQUIRED;
                 self.modalYesEvent = self.llSoftwareReqContinue;
                 self.modalNoEvent = self.llSoftwareReqCancel;
                 angular.element( '#continueMessageTcDetail' ).modal( 'show' );
