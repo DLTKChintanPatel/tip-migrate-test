@@ -1,4 +1,4 @@
-// LINT_TAG AD89A37F5843449AEF9BFEFC951C08BB278DE1A468FDF1B14EBD56C39A3EC38A
+// LINT_TAG 20B577FD34B2BF597BDE864E71171EEDC6B5E96B463CB904173DBE9EE79001EB
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -618,6 +618,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                             snLowerLevel.setLlsn(0);
                             snLowerLevel.setLlUlsn(snUpperLevel.getUlsn());
                             snLowerLevel.setUlRev(snUpperLevel.getUlRev());
+                            snLowerLevel.setLlDesignRevision(bomLower.getLlPnRev());
                             if ("R".equals(snSetup.getLowerRevFromBomRecv())) {
                                 GWorkOrders wo = workOrderDAO.getGWorkOrder(workOrder, buList);
                                 if (wo != null) {

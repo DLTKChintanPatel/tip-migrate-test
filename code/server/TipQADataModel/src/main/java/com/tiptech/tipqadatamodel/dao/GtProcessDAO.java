@@ -97,7 +97,6 @@ public class GtProcessDAO extends BaseDAO {
         sql.append("GT_CAL_RECORD.HUMIDITY, \n");
         sql.append("GT_CAL_RECORD.COMM_REF_NUM AS CAL_COMM_REF_NUM, \n");
         sql.append("G_VENDOR.V_NAME, \n");
-        String pmTableName = "";
         if(("P".equals(inspType) && ("W".equals(inspStatus) || "S".equals(inspStatus))) || "C".equals(inspType)) {	//Load from GT_PREVENT_MAINTENANCE if status is W or S else GT_PREVENT_MAINTENANCE_HIST
             sql.append("GT_PREVENT_MAINTENANCE.PM_TYPE, \n");
             sql.append("GT_PREVENT_MAINTENANCE.LAST_PM_DATE, \n");
@@ -110,7 +109,6 @@ public class GtProcessDAO extends BaseDAO {
             sql.append("GT_PREVENT_MAINTENANCE.MAINTAINED_INT_OR_EXT, \n");
             sql.append("GT_PREVENT_MAINTENANCE.COMM_REF_NUM AS CR_COMM_REF_NUM, \n");
             sql.append("GT_PREVENT_MAINTENANCE.GT_PM_SN");
-            pmTableName = "GT_PREVENT_MAINTENANCE";
         } else {
             sql.append("GT_PREVENT_MAINTENANCE_HIST.PM_TYPE, \n");
             sql.append("GT_PREVENT_MAINTENANCE_HIST.LAST_PM_DATE, \n");
@@ -123,7 +121,6 @@ public class GtProcessDAO extends BaseDAO {
             sql.append("GT_PREVENT_MAINTENANCE_HIST.MAINTAINED_INT_OR_EXT, \n");
             sql.append("GT_PREVENT_MAINTENANCE_HIST.COMM_REF_NUM AS CR_COMM_REF_NUM, \n");
             sql.append("GT_PREVENT_MAINTENANCE_HIST.GT_PM_SN");
-            pmTableName = "GT_PREVENT_MAINTENANCE_HIST";
         }
         
         // handle selection additions here
@@ -141,8 +138,8 @@ public class GtProcessDAO extends BaseDAO {
         if( "W".equals(inspStatus) ) {
             sql.append( "AND (GT_CAL_RECORD.GTSN = 0) \n"); //Our intention is to not join with this table if status is W
         }
-        sql.append( String.format("LEFT JOIN %s ON (GT_MASTER.TOOL_NUM = %s.TOOL_NUM) ", pmTableName, pmTableName));
-        sql.append( String.format("AND (GT_MASTER.BUSINESS_UNIT = %s.BUSINESS_UNIT) \n", pmTableName));
+        sql.append( "LEFT JOIN GT_PREVENT_MAINTENANCE ON (GT_MASTER.TOOL_NUM = GT_PREVENT_MAINTENANCE.TOOL_NUM) ");
+        sql.append( "AND (GT_MASTER.BUSINESS_UNIT = GT_PREVENT_MAINTENANCE.BUSINESS_UNIT) \n");
         if("C".equals(inspType)) {  
             sql.append( "AND (1 = 2) \n"); //Don't worry about join if it's calibration
         }
