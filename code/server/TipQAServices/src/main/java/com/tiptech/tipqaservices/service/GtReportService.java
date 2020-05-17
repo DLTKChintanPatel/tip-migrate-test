@@ -1014,7 +1014,16 @@ public class GtReportService {
                 }
             }
         }
-        
+
+        for(GtProcessReportToolCriteriaDTO criteriaRecord : gtToolCriteriaList) {
+            if(!isNullorEmpty(criteriaRecord.getInstructionText())) {
+                criteriaRecord.setInstructionText(StringHelper.filterMemoTextForPdf(criteriaRecord.getInstructionText()));
+            }
+            if(!isNullorEmpty(criteriaRecord.getResultText())) {
+                criteriaRecord.setResultText(StringHelper.filterMemoTextForPdf(criteriaRecord.getResultText()));
+            }
+        }
+
         JRBeanCollectionDataSource gtToolCriteriaListResultData = new JRBeanCollectionDataSource(gtToolCriteriaList);
         JRBeanCollectionDataSource measurementListData = new JRBeanCollectionDataSource(measurementList);
         Map parameters = new HashMap();
