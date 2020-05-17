@@ -1,4 +1,4 @@
-// LINT_TAG 94858E75DA2D1745F1CDC295D489025E4E4199860282A30E9109F511F57817DF
+// LINT_TAG 343D9BBCF4FDB462D0A96C125BE9097236B63480E5A353C830DAFEAF2C3C65A6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -981,9 +981,8 @@ public class CorrectiveActionService extends BaseDAO {
             caTaskPlanDTO.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, request.getEscNotifyWfl(), caTaskPlanDTO.getBusinessUnit()));
         }
         //Send email on assignedTo field change
-        if(((!isNullorEmpty(caTaskPlanDTO.getAssignTo()) && caTaskPlanOrig.getAssignTo() !=null) && !caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo())) || (!isNullorEmpty(caTaskPlanDTO.getAssignTo()) && isNullorEmpty(caTaskPlanOrig.getAssignTo()))){
+        if((("WFL".equals(caRecord.getCaStatus()) || "WCL".equals(caRecord.getCaStatus())) && (((!isNullorEmpty(caTaskPlanDTO.getAssignTo()) && caTaskPlanOrig.getAssignTo() !=null) && !caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo())) || (!isNullorEmpty(caTaskPlanDTO.getAssignTo()) && isNullorEmpty(caTaskPlanOrig.getAssignTo())))){
             notificationTemplateService.writeEmailRecordForCa(caRecord, "", "", false, caTaskPlanDTO.getAssignTo(), "");
-            
         }
         //Clear escalation fields on clear of assigned to field
         if (isNullorEmpty(caTaskPlanDTO.getAssignTo()) && !isNullorEmpty(caTaskPlanOrig.getAssignTo())) {
@@ -2032,7 +2031,7 @@ public class CorrectiveActionService extends BaseDAO {
                     assignedTo = correctObj.getCaWhoResp();
                 }
                 reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, assignedTo, true, ccLoginId, true);
-
+                notifyTaskAssignee(correctObj);
                 break;
             case "WCL":
                 //server check to make sure processing from right state
@@ -2439,6 +2438,15 @@ public class CorrectiveActionService extends BaseDAO {
             }
         }
         return response;
+    }
+
+    private void notifyTaskAssignee(Correct carecord) throws Exception {
+        List<CaTaskPlan> caTaskPlans = caTaskPlanDAO.getCaTaskPlans(carecord.getBusinessUnit(), carecord.getCasn(), null);
+        for (CaTaskPlan caTaskPlan : caTaskPlans) {
+            if (!isNullorEmpty(caTaskPlan.getAssignTo())) {
+                notificationTemplateService.writeEmailRecordForCa(carecord, "", "", false, caTaskPlan.getAssignTo(), "");
+            }
+        }
     }
 
     private boolean isTaskPlansCompleted(Correct carecord) throws Exception {
