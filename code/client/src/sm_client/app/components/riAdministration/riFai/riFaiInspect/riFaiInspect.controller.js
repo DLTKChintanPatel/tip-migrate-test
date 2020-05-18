@@ -74,6 +74,7 @@ class RiFaiInspectController extends RiFaiController {
             this.newRecord( this );
         } else {
             this.initAttachmentBars();
+            this.faiScopeAttachSettings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
             this.getFaiScope();
         }
     }
