@@ -1,4 +1,4 @@
-// LINT_TAG 3A41F6C869674F738C7D8E3D3DA27B71085203E30C75910131197374D7FCD14B
+// LINT_TAG F59C85D5F0BB39D13059603B4C9728748EBBF1CC2A6DED7777BF1D6B95871DE7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2109,7 +2109,7 @@ public class CustomDataCaptureService {
         return response;
     }
 
-    private String validateInputsForCustomElements(CustomElementCreateRequestDTO request) {
+    public String validateInputsForCustomElements(CustomElementCreateRequestDTO request) {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         if ("recordAsset".equals(request.getElementType())) {
             if (!Strings.isBlank(request.getAssetFamily())) {
