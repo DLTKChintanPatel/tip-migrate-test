@@ -1,4 +1,4 @@
-// LINT_TAG 383DF0FBB7161F723F8FD59941772789AD978182E00953AB07ADDF30976E0769
+// LINT_TAG F93491215A26BCC4BA08F756722D2E6C53E9F22E4995EAD882DE1E86EC3A7112
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -226,6 +226,25 @@ class PoLineController extends PurchasingDetailController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             self.selectClauseRow();
+        };
+
+        gridConfig['onKeyDown'] = (e) => {
+            var selKey = e.component.getSelectedRowKeys();
+            if (selKey.length) {
+                var currentKey = selKey[0];
+                var index = e.component.getRowIndexByKey(currentKey);
+                if (e.jQueryEvent.keyCode == 38) {
+                    index--;
+                    if (index >= 0) {
+                        e.component.selectRowsByIndexes([ index ]);
+                        e.jQueryEvent.stopPropagation();
+                    }
+                } else if (e.jQueryEvent.keyCode == 40) {
+                    index++;
+                    e.component.selectRowsByIndexes([ index ]);
+                    e.jQueryEvent.stopPropagation();
+                }
+            }
         };
 
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.purchasePOLineGenericName);
