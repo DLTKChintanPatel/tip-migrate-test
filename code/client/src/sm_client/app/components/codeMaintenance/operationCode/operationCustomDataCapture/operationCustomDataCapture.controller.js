@@ -1,4 +1,4 @@
-// LINT_TAG D99AF324CC72C1E7CE1A1178B862E461E94B39E3D084174B677FEBE6DEABCEAE
+// LINT_TAG AE693E7034A058A20CCE05E80D59C841B8F9DDE58A155C8F77619E606202FC9B
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -576,6 +576,12 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     assetPromptClickOk() {
         let newElementToAdd = angular.copy(this.assetSegmentRecordToAdd);
         newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
+        newElementToAdd.elementSpecInputType = this.segmentRecord.assetInputType;
+        if (this.segmentRecord.assetInputType == "assetNumber") {
+            newElementToAdd.elementSpecInputValue = this.segmentRecord.assetNumber;
+        } else if (this.segmentRecord.assetInputType == "assetFamily") {
+            newElementToAdd.elementSpecInputValue = this.segmentRecord.assetFamily;
+        }
         if (this.isDuplicateDataSegment(newElementToAdd)) {
             this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_OPERATION;
             angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
@@ -1366,18 +1372,13 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     }
 
     isDuplicateDataSegment(selectedElement) {
-        let selectedElmAttr = JSON.parse(selectedElement.attributes);
         return this.customDataCaptureView.find(x => {
             if (x.elementId === selectedElement.elementId) {
                 if (x.elementType === 'recordAsset') {
                     let attr = JSON.parse(x.attributes);
-                    if (attr.assetInputType === "assetNumber") {
-                        return attr.assetNumber && attr.assetNumber == selectedElmAttr.assetNumber ? true : false;
-                    } else if (attr.assetInputType === "assetFamily") {
-                        return attr.assetFamily && attr.assetFamily == selectedElmAttr.assetFamily ? true : false;
-                    } else {
-                        return true;
-                    }
+                    return x.elementSpecInputValue
+                    && selectedElement.elementSpecInputValue
+                    && x.elementSpecInputValue == selectedElement.elementSpecInputValue ? true : false;
                 } else {
                     return true;
                 }
