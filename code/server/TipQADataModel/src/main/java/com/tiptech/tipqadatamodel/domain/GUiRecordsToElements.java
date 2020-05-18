@@ -1,4 +1,4 @@
-// LINT_TAG 3BB2D5446B9F71AB6E3064795BE2700CCAA34EAEEA6429781ADD45B89F3C8AD8
+// LINT_TAG AB2D9087FD4FE6771AE006F74056B3F5A863305D0E0BE382C1882C0CE83A39BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -107,7 +107,8 @@ public class GUiRecordsToElements extends DomainBase {
 
     @Override
     public String toString() {
-        return "GUiRecordsToElements{" + "GUiCustomRecordsPk=" + GUiCustomRecordsPk + ", GUiElementsPk=" + GUiElementsPk + ", isRequired=" + isRequired + ", screenName=" + screenName + '}';
+        return "GUiRecordsToElements{" + "GUiCustomRecordsPk=" + GUiCustomRecordsPk + ", GUiElementsPk=" + GUiElementsPk + ", isRequired=" + isRequired + ", screenName=" + screenName +
+                 ", ElementSpecInputType =" + elementSpecInputType + ", ElementSpecInputValue =" + elementSpecInputValue + '}';
     }
     
 
