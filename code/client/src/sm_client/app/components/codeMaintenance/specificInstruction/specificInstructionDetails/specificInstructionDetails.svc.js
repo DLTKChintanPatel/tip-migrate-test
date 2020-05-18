@@ -1,4 +1,4 @@
-// LINT_TAG 62FEDA4E604DE9A2E915B510289D38BFFE4B7294D88E1A3BF68F3A3ECF87D79D
+// LINT_TAG 5039B0B3C05A88961B1E5B77E1748DDA95E6C49A7C5516CCB3C9A6721935A8A3
 'use strict';
 import $log from 'hlog';
 
@@ -106,6 +106,10 @@ class SpecificInstructionDetailsService {
 
     getSnSetup () {
         return this.dataService.getSnSetup().then( result => result.data );
+    }
+
+    validateAssetNumberOrFamily(params) {
+        return this.dataService.validateAssetNumberOrFamily(params).then(result => result.data);
     }
 
     static factory(dataService) {
