@@ -213,7 +213,7 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
         emailMsg.setComments("");
         emailMsg.setEnteredDate(today);
         emailMsg.setSentDate(today);
-        emailMsg.setSentDate(null);
+        emailMsg.setSentDate(today);
         emailMsg.setrStatus("A");
         emailMsg.setBusinessUnit(businessUnit);
         emailMsg.setMessageText2(null);
