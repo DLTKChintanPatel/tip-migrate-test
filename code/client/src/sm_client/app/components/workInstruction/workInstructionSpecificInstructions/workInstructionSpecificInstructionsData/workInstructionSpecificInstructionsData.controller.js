@@ -1,4 +1,4 @@
-// LINT_TAG FCCDFDDEE933ACE9112BA78AD88AF47999230ADF81772F2986D973B55484DF26
+// LINT_TAG 137A29BA80FD5EE1459B632F062868AF3F092067C458A3EB73A6FF7E3E82ABAC
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -259,7 +259,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                             element.embeddedHtml = true;
                             element.isVisible = true;
                             element.isReadOnly = true;
-                            element.id = element.elementId
+                            element.id = element.elementId;
                         });
                         data.elements.forEach(item => this.setAssetRecordTypeElementLabel(item));
                         this.customDataCaptureView = data.elements;
@@ -281,7 +281,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         for (var n = 0; n < fillElements.length; n++) {
             let elemId = this.getElementIdFromID(fillElements[n].id);
             if (elemId != 0) {
-                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{id:${fillElements[n].id}} : true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
+                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:'{id:${fillElements[n].id}}' : true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
                 let element = document.getElementById(fillElements[n].id);
                 element = angular.element(element);
                 element.append(html);
@@ -367,16 +367,35 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
     }
 
     assetPromptClickOk() {
-        let htmlCode = '<span style="display:none">%&@&%</span>';
-        $('#summernote').summernote('pasteHTML', htmlCode);
-        let newElementToAdd = angular.copy(this.assetSegmentRecordToAdd);
-        newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
-        angular.element('#workInstructionAssetTypeDataSegmentModal').modal('hide');
-        this.prepareElementToDisplay(newElementToAdd);
-        this.$timeout(()=> {
-            this.createHtml(newElementToAdd);
-            this.dataSegmentFindFormClickCancel();
-        }, 100);
+        let params = {
+            "businessUnit":   this.userData.businessUnit,
+            "elementType":    "recordAsset",
+            "assetInputType": this.segmentRecord.assetInputType
+        };
+
+        if (this.segmentRecord.assetInputType === 'assetNumber') {
+            params.assetNumber = this.segmentRecord.assetNumber;
+        } else if (this.segmentRecord.assetInputType === 'assetFamily') {
+            params.assetNumber = this.segmentRecord.assetFamily;
+        }
+        this.dataService.validateAssetNumberOrFamily(params).then(result => result.data).then(data => {
+            angular.element('#workInstructionAssetTypeDataSegmentModal').modal('hide');
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] || data.message;
+                angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
+                return;
+            }
+            let htmlCode = '<span style="display:none">%&@&%</span>';
+            $('#summernote').summernote('pasteHTML', htmlCode);
+            let newElementToAdd = angular.copy(this.assetSegmentRecordToAdd);
+            newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
+
+            this.prepareElementToDisplay(newElementToAdd);
+            this.$timeout(()=> {
+                this.createHtml(newElementToAdd);
+                this.dataSegmentFindFormClickCancel();
+            }, 100);
+        });
     }
 
     addDataSegment() {
@@ -465,7 +484,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             }
             this.domain.workInstructions.specificInstructionsHeaderText = this.domain.workInstructions.specificInstructionsHeaderText.replace( '<span style="display:none">%&amp;@&amp;%</span>', '&nbsp<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp' );
             setTimeout(() => {
-                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{id:${elementToView.id}} : true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
+                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${elementToView.id}}' : true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
                 let element = document.getElementById(elementToView.id);
                 element = angular.element(element);
                 element.append(html);

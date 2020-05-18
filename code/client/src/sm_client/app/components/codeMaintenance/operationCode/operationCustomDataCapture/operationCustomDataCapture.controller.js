@@ -1,4 +1,4 @@
-// LINT_TAG AE693E7034A058A20CCE05E80D59C841B8F9DDE58A155C8F77619E606202FC9B
+// LINT_TAG F676895CB12FD22A09867DA509EF6F0C58BC84F0232390D4A32FBFCB3B4B17F9
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -574,6 +574,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     }
 
     assetPromptClickOk() {
+        angular.element('#opCodeAssetTypeDataSegmentModal').modal('hide');
         let newElementToAdd = angular.copy(this.assetSegmentRecordToAdd);
         newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
         newElementToAdd.elementSpecInputType = this.segmentRecord.assetInputType;
@@ -587,12 +588,28 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
             return;
         }
-        angular.element('#opCodeAssetTypeDataSegmentModal').modal('hide');
-        this.prepareElementToDisplay( newElementToAdd );
-        this.customDataCaptureView.push( newElementToAdd );
-        this.loadUILayout();
-        this.loadPieceLevelDataCaptureGrid();
-        this.dataModified();
+        let params = {
+            "businessUnit":   this.userData.businessUnit,
+            "elementType":    "recordAsset",
+            "assetInputType": this.segmentRecord.assetInputType
+        };
+        if (this.segmentRecord.assetInputType === 'assetNumber') {
+            params.assetNumber = this.segmentRecord.assetNumber;
+        } else if (this.segmentRecord.assetInputType === 'assetFamily') {
+            params.assetNumber = this.segmentRecord.assetFamily;
+        }
+        this.dataService.validateAssetNumberOrFamily(params).then(result => result.data).then(data => {
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] || data.message;
+                angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
+                return;
+            }
+            this.prepareElementToDisplay( newElementToAdd );
+            this.customDataCaptureView.push( newElementToAdd );
+            this.loadUILayout();
+            this.loadPieceLevelDataCaptureGrid();
+            this.dataModified();
+        });
     }
 
     dataSegmentFindFormGridClickOK (selectedRows) {

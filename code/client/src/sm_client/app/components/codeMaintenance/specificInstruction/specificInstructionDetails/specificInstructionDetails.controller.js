@@ -1,4 +1,4 @@
-// LINT_TAG 85BC3132E035586308FCC87B11B798F32A2CC4CF573CD996375D515ABE744C84
+// LINT_TAG 40CD49ED8577BAFF859F7F604E3FE102207FFCBD4706AC8F984E99C667521E5C
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -964,16 +964,34 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     assetPromptClickOk() {
-        let htmlCode = '<span style="display:none">%&@&%</span>';
-        $('#summernote').summernote('pasteHTML', htmlCode);
-        let newElementToAdd = angular.copy(this.assetSegmentRecordToAdd);
-        newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
-        angular.element('#assetTypeDataSegmentModal').modal('hide');
-        this.prepareElementToDisplay(newElementToAdd);
-        this.timeout(()=> {
-            this.createHtml(newElementToAdd);
-            this.dataSegmentFindFormClickCancel();
-        }, 100);
+        let params = {
+            "businessUnit":   this.userData.businessUnit,
+            "elementType":    "recordAsset",
+            "assetInputType": this.segmentRecord.assetInputType
+        };
+
+        if (this.segmentRecord.assetInputType === 'assetNumber') {
+            params.assetNumber = this.segmentRecord.assetNumber;
+        } else if (this.segmentRecord.assetInputType === 'assetFamily') {
+            params.assetNumber = this.segmentRecord.assetFamily;
+        }
+        this.specificInstructionDetailsService.validateAssetNumberOrFamily(params).then(data => {
+            angular.element('#assetTypeDataSegmentModal').modal('hide');
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] || data.message;
+                angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
+                return;
+            }
+            let htmlCode = '<span style="display:none">%&@&%</span>';
+            $('#summernote').summernote('pasteHTML', htmlCode);
+            let newElementToAdd = angular.copy(this.assetSegmentRecordToAdd);
+            newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
+            this.prepareElementToDisplay(newElementToAdd);
+            this.timeout(()=> {
+                this.createHtml(newElementToAdd);
+                this.dataSegmentFindFormClickCancel();
+            }, 100);
+        });
     }
 
     setAssetRecordTypeElementLabel(elementToView) {
