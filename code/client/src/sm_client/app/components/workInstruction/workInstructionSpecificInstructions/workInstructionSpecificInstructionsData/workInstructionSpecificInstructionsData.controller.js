@@ -1,4 +1,4 @@
-// LINT_TAG 6D14945A9E6A6082DA15C32E64647C079F5B803F3D79E53C11C13241FEC9F85E
+// LINT_TAG FCCDFDDEE933ACE9112BA78AD88AF47999230ADF81772F2986D973B55484DF26
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -259,6 +259,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                             element.embeddedHtml = true;
                             element.isVisible = true;
                             element.isReadOnly = true;
+                            element.id = element.elementId
                         });
                         data.elements.forEach(item => this.setAssetRecordTypeElementLabel(item));
                         this.customDataCaptureView = data.elements;
@@ -280,7 +281,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         for (var n = 0; n < fillElements.length; n++) {
             let elemId = this.getElementIdFromID(fillElements[n].id);
             if (elemId != 0) {
-                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elemId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
+                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{id:${fillElements[n].id}} : true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
                 let element = document.getElementById(fillElements[n].id);
                 element = angular.element(element);
                 element.append(html);
@@ -334,32 +335,6 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         }
     }
 
-    // saveAssetDataSegment(newElementToAdd) {
-    //     let params = {
-    //         ...newElementToAdd,
-    //         "loginId": this.userData.loginId,
-    //     };
-    //     if (this.segmentRecord.assetInputType === "assetNumber") {
-    //         params.assetNumber = this.segmentRecord.assetNumber;
-    //     } else if (this.segmentRecord.assetInputType === "assetFamily") {
-    //         params.assetFamily = this.segmentRecord.assetFamily;
-    //     }
-    //     this.dataService.createOrUpdateCustomElement(params).then(data => {
-    //         let message = data.data.message;
-    //         if (message) {
-    //             this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-    //             angular.element( '#generalWorkInstructionDataWarningModal' ).modal( 'show' );
-    //         } else {
-    //             angular.element('#workInstructionAssetTypeDataSegmentModal').modal('hide');
-    //             this.prepareElementToDisplay(newElementToAdd);
-    //             this.$timeout(()=> {
-    //                 this.createHtml(newElementToAdd);
-    //                 this.dataSegmentFindFormClickCancel();
-    //             }, 100);
-    //         }
-    //     });
-    // }
-
     setAssetRecordTypeElementLabel(elementToView) {
         this.setAssetRecordSpecData(elementToView);
         if (elementToView.elementType == 'recordAsset') {
@@ -378,12 +353,16 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
 
     setAssetRecordSpecData(elementToView) {
         if (elementToView.elementType === 'recordAsset') {
+            let spec = '';
             let elementAttributes = JSON.parse(elementToView.attributes);
             if (elementAttributes.assetInputType === "assetNumber") {
                 elementToView.assetNumber = elementAttributes.assetNumber || elementToView.elementSpecInputValue || '';
+                spec = '-an-' + elementToView.assetNumber;
             } else if (elementAttributes.assetInputType === 'assetFamily') {
                 elementToView.assetFamily = elementAttributes.assetFamily || elementToView.elementSpecInputValue || '';
+                spec = '-af-' + elementToView.assetFamily;
             }
+            elementToView.id = elementToView.id + spec;
         }
     }
 
@@ -392,16 +371,12 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         $('#summernote').summernote('pasteHTML', htmlCode);
         let newElementToAdd = angular.copy(this.assetSegmentRecordToAdd);
         newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
-        // if (this.segmentRecord.assetNumber || this.segmentRecord.assetFamily) {
-        //     this.saveAssetDataSegment(newElementToAdd);
-        // } else {
         angular.element('#workInstructionAssetTypeDataSegmentModal').modal('hide');
         this.prepareElementToDisplay(newElementToAdd);
         this.$timeout(()=> {
             this.createHtml(newElementToAdd);
             this.dataSegmentFindFormClickCancel();
         }, 100);
-        // }
     }
 
     addDataSegment() {
@@ -490,7 +465,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             }
             this.domain.workInstructions.specificInstructionsHeaderText = this.domain.workInstructions.specificInstructionsHeaderText.replace( '<span style="display:none">%&amp;@&amp;%</span>', '&nbsp<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp' );
             setTimeout(() => {
-                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
+                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{id:${elementToView.id}} : true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
                 let element = document.getElementById(elementToView.id);
                 element = angular.element(element);
                 element.append(html);

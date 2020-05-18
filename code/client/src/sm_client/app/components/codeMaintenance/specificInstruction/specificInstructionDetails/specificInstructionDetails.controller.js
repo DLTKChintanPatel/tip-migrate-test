@@ -1,4 +1,4 @@
-// LINT_TAG B017D0D900CC63EC5398B03F4D26527755F7552A59E73DFC3A35F48EF07B6087
+// LINT_TAG 14BA1459EDD6783F4B22C9DE295A17DD913BD5BFAF36DB6EFBA099ED87F44B20
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -802,6 +802,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                             element.embeddedHtml = true;
                             element.isVisible = true;
                             element.isReadOnly = true;
+                            element.id = element.elementId;
                         });
                         data.elements.forEach(item => {
                             this.setAssetRecordSpecData(item);
@@ -823,7 +824,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         for (var n = 0; n < fillElements.length; n++) {
             let elemId = this.getElementIdFromID(fillElements[n].id);
             if (elemId != 0) {
-                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elemId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
+                //let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElements[n].id}'} : true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
+                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElements[n].id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
                 let element = document.getElementById(fillElements[n].id);
                 element = angular.element(element);
                 element.append(html);
@@ -989,13 +991,16 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     setAssetRecordSpecData(elementToView) {
         if (elementToView.elementType === 'recordAsset') {
+            let spec = '';
             let elementAttributes = JSON.parse(elementToView.attributes);
-            // let elementSpecData = elementToView.elementSpecData ? JSON.parse(elementToView.elementSpecData) : {};
             if (elementAttributes.assetInputType === "assetNumber") {
                 elementToView.assetNumber = elementAttributes.assetNumber || elementToView.elementSpecInputValue || '';
+                spec = '-an-' + elementToView.assetNumber;
             } else if (elementAttributes.assetInputType === 'assetFamily') {
                 elementToView.assetFamily = elementAttributes.assetFamily || elementToView.elementSpecInputValue || '';
+                spec = '-af-' + elementToView.assetFamily;
             }
+            elementToView.id = elementToView.id + spec;
         }
     }
 
@@ -1077,7 +1082,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             }
             this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( '<span style="display:none">%&amp;@&amp;%</span>', '&nbsp<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp' );
             this.timeout(() => {
-                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
+                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${elementToView.id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
                 let element = document.getElementById(elementToView.id);
                 element = angular.element(element);
                 element.append(html);
