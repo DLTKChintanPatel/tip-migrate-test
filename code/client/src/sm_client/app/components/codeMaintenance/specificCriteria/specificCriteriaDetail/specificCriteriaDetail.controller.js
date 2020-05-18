@@ -1,4 +1,4 @@
-// LINT_TAG DD38148639E97DCB966E7FA030776D93FD8A8037E41621C5684F005A40FA365D
+// LINT_TAG EC44CEC1EDF50B49E406959E4929A26304F84792B8C4B108F87B6E32DD348181
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -1373,15 +1373,17 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     updateRecordsToElementsRelation(selectedElement) {
-        let elementIds = {};
-        elementIds[selectedElement.elementId] = "T";
+        let elementSpecData = [ {
+            "elementId":  selectedElement.elementId,
+            "isRequired": "T"
+        } ];
         let params = {
             "enableDataCapture": true,
             "moduleFk":          this.critRecord.ipCriteriaPk,
             "moduleRev":         this.critRecord.critRev,
             "moduleName":        "IPS",
             "loginId":           this.userData.loginId,
-            "elementIds":        elementIds,
+            "elementSpecData":   elementSpecData,
             "screenName":        this.name,
             "businessUnit":      this.userData.businessUnit
         };

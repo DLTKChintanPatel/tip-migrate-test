@@ -1,4 +1,4 @@
-// LINT_TAG 972B97F0CD07662B60B4B6583E9D14B9FFF98D3721E4369FB3F4578249E4ECC7
+// LINT_TAG 695FD96F99EDB1D6EA3E0E589C9EED8939D8BF09285CA3830B98FA3FDFD39360
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -128,10 +128,13 @@ class CorrectiveActionController extends ComponentController {
 
     /**Save screen to custom elements relation in database */
     updateRecordsToElementsRelation ( ) {
-        let elementIds = {};
-        for ( let element in this.lookUpUIElementById) {
+        let elementSpecData = [];
+        for (let element in this.lookUpUIElementById) {
             if ( this.lookUpUIElementById[element].isCustomElement ) {
-                elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                let spec = {};
+                spec.elementId = this.lookUpUIElementById[element].elementId;
+                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                elementSpecData.push(spec);
             }
         }
         if ( this.hasCustomElement && this.isCustomElementUpdated ) {
@@ -141,7 +144,7 @@ class CorrectiveActionController extends ComponentController {
                 "moduleRev":         this.caType.typeRev,
                 "moduleName":        "CA",
                 "loginId":           this.userData.loginId,
-                "elementIds":        elementIds,
+                "elementSpecData":   elementSpecData,
                 "screenName":        this.name,
                 "businessUnit":      this.userData.businessUnit
             };

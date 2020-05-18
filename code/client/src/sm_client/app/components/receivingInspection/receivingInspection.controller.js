@@ -1,4 +1,4 @@
-// LINT_TAG 62449D4FDA9310BD0FDE9098A43ED1926AE15D9B269F72BB614EB22F8EA5567A
+// LINT_TAG B4DCFA2288CF792F2B6E89FCFF8555D2AF888C6CC62C6E1A94FF1B7C47849D14
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -410,10 +410,13 @@ class ReceivingInspectionController extends ComponentController {
     // }
 
     updateRecordsToElementsRelation() {
-        let elementIds = {};
+        let elementSpecData = [];
         for (let element in this.domain.lookUpUIElementById) {
             if (this.domain.lookUpUIElementById[element].isCustomElement) {
-                elementIds[this.domain.lookUpUIElementById[element].elementId] = this.domain.lookUpUIElementById[element].isRequired ? "T" : "F";
+                let spec = {};
+                spec.elementId = this.domain.lookUpUIElementById[element].elementId;
+                spec.isRequired = this.domain.lookUpUIElementById[element].isRequired ? "T" : "F";
+                elementSpecData.push(spec);
             }
         }
         if (this.hasCustomElement && this.isCustomElementUpdated) {
@@ -423,7 +426,7 @@ class ReceivingInspectionController extends ComponentController {
                 "moduleRev":         this.domain.riSetup.risetupSn,
                 "moduleName":        "RI",
                 "loginId":           this.userData.loginId,
-                "elementIds":        elementIds,
+                "elementSpecData":   elementSpecData,
                 "screenName":        this.name,
                 "businessUnit":      this.userData.businessUnit
             };
