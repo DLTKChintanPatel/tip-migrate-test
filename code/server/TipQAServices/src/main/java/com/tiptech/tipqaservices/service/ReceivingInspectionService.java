@@ -4976,7 +4976,7 @@ public class ReceivingInspectionService {
                 fa.setWhoModified(userInfo.getLoginId());
             }
             if(req.isFaiScopeMemoChanged()) {
-                long mtsn = memosDAO.updateMemo(session, "RI", req.getFaiScopeMemoText(), req.getBusinessUnit(), fa.getFaiScopeMtsn());
+                long mtsn = memosDAO.updateMemo(session, "RI", req.getFaiScopeMemoText(), req.getBusinessUnit(), 0L);
                 fa.setFaiScopeMtsn(mtsn);
             }
             fa = riFirstArticleDAO.saveRiFirstArticle(session, fa);
