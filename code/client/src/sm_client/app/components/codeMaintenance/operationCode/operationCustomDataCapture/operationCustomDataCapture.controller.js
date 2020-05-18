@@ -1,4 +1,4 @@
-// LINT_TAG FB547E97D38F1CD2F268802B4BE771AD3F88D099E7E3586A33F0E5D3BB6B2D29
+// LINT_TAG D99AF324CC72C1E7CE1A1178B862E461E94B39E3D084174B677FEBE6DEABCEAE
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -106,22 +106,21 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         isValidated = this.checkValidity(this.customDataCaptureView);
 
         if ( isValidated ) {
-            let elementIds = {};
-            let elementSpecData = {};
+            let elementSpecData = [];
             let operationTimeLapseDataList = [];
             for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
-                elementIds[this.customDataCaptureView[i].elementId] = this.customDataCaptureView[i].isRequired ? "T" : "F";
+                let elementSpec = {};
+                elementSpec.elementId = this.customDataCaptureView[i].elementId;
+                elementSpec.isRequired = this.customDataCaptureView[i].isRequired ? "T" : "F";
                 if (this.customDataCaptureView[i].elementType == 'recordAsset') {
-                    let attr = {};
+                    elementSpec.elementSpecInputType = this.customDataCaptureView[i].assetInputType;
                     if (this.customDataCaptureView[i].assetInputType === "assetNumber") {
-                        attr.assetNumber = this.customDataCaptureView[i].assetNumber;
+                        elementSpec.elementSpecInputValue = this.customDataCaptureView[i].assetNumber;
                     } else if (this.customDataCaptureView[i].assetInputType === 'assetFamily') {
-                        attr.assetFamily = this.customDataCaptureView[i].assetFamily;
-                    }
-                    if (!this.objectIsEmpty(attr)) {
-                        elementSpecData[this.customDataCaptureView[i].elementId] = JSON.stringify(attr);
+                        elementSpec.elementSpecInputValue = this.customDataCaptureView[i].assetFamily;
                     }
                 }
+                elementSpecData.push(elementSpec);
             }
             if ( this.isDataModified ) {
                 let params = {
@@ -130,7 +129,6 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     "moduleRev":         this.operationRecord.revision,
                     "moduleName":        "SN",
                     "loginId":           this.userData.loginId,
-                    "elementIds":        elementIds,
                     "elementSpecData":   elementSpecData,
                     "screenName":        "shopData",
                     "businessUnit":      this.userData.businessUnit
