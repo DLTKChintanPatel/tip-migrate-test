@@ -1,13 +1,20 @@
-// LINT_TAG 803C0210F00B973E74A2266A90BDCD7BDC389DCDD38C7DD2D897247E8389B74E
+// LINT_TAG 67D7E4F804C64A91DEA8B07D29C9686097DB829D3CE72E1C811ABC280E0DECA9
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
 
-public class GtStdUsedCalReportResponseDTO {
+public class GtCalStdUsedReport {
     private Long gtsn;
     private Date calDueDate;
     private Date lastCalDate;
     private String stdToolNum;
+
+    public GtCalStdUsedReport(Object[] element) {
+        this.gtsn = element[0] != null ? ((Number)element[0]).longValue() : 0;
+        this.stdToolNum = (String) element[1];
+        this.calDueDate = (Date) element[2];
+        this.lastCalDate = (Date) element[3];
+    }
 
     public Long getGtsn() {
         return gtsn;

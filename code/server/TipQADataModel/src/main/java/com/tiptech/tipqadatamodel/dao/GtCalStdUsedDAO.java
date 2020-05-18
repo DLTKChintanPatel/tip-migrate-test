@@ -1,4 +1,4 @@
-// LINT_TAG 7826FB7B3EAAA5C9503C97D8E7C7A9A43006334D96960FE9EF0B512A76332722
+// LINT_TAG 14A120DD99825A2C3671B948EAA87F19F1F03E021DA07CF164615A199AF758FB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtCalStdUsed;
 import com.tiptech.tipqadatamodel.domain.GtCalStdUsedHist;
+import com.tiptech.tipqadatamodel.dto.GtCalStdUsedReport;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedHistoryObj;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedObj;
@@ -164,5 +165,28 @@ public class GtCalStdUsedDAO extends BaseDAO{
             session.close();
             throw e;
         }
+    }
+
+    public List<GtCalStdUsedReport> getGtStdToolUsedForReport(String businessUnit, long gtsn){
+        StringBuilder sql = new StringBuilder(256);
+        sql.append("  SELECT CAL.GTSN, CAL.TOOL_NUM,  MAST.CAL_DUE_DATE, MAST.LAST_CAL_DATE \n" +
+                "     FROM GT_CAL_STD_USED CAL LEFT JOIN GT_MASTER MAST ON(MAST.TOOL_NUM = CAL.TOOL_NUM \n" +
+                "     AND MAST.BUSINESS_UNIT = CAL.BUSINESS_UNIT) \n" +
+                "     WHERE (CAL.GTSN = :gtsn) AND (CAL.BUSINESS_UNIT = :businessUnit) ORDER BY CAL.TOOL_NUM");
+
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("gtsn", gtsn);
+
+        List<GtCalStdUsedReport> standardToolUsedList = new ArrayList<>();
+        List<Object[]> queryResponse = query.list();
+        for(Object[] element : queryResponse){
+            GtCalStdUsedReport record = new GtCalStdUsedReport(element);
+            standardToolUsedList.add(record);
+        }
+
+        return standardToolUsedList;
     }
 }
