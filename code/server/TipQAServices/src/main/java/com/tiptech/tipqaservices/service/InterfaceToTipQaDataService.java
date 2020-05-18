@@ -1,4 +1,4 @@
-// LINT_TAG 9CD708CA1248EB76D0910A1261D3CBD415F7941A37A0F27AEF792E383898B37F
+// LINT_TAG 80750CC5266B164F42118CBFB2394F37419289A459AA8A6C83B81D520793432C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -180,7 +180,6 @@ import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
-import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
@@ -1066,7 +1065,6 @@ public class InterfaceToTipQaDataService {
                                  boolean shouldExplodeBom, StgBomUpper stgBomUpper, SnBomUpper snBomUpper, BigDecimal previousUlRev) throws SQLException {
         Boolean lowerBomResponse = false;
         SnBomLower snBomLower = null;
-        SnBomLowerExt snBomLowerExt = null;
 
         Map<String, SnBomLower> snBomLowerObjectMap = new HashMap<>();
         Map<String, Integer> snBomLowerCountMap = new HashMap<>();
@@ -1112,7 +1110,6 @@ public class InterfaceToTipQaDataService {
             snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                     stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
                     refDegNA ? "N/A" : stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlPartRev());
-            snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ? snBomLower.getSnBomLowerExt() : new SnBomLowerExt();
 
             if("D".equals(stgBomlower.getTransType()) && isWOSubAgent) {
                 List<SnBomLower> snBomLowersToDelete = itemDAO.getSnBomLowersWithSameLLPart(
@@ -1153,7 +1150,6 @@ public class InterfaceToTipQaDataService {
             if (shouldProcessSnLower) {
 
                 snBomLower = stgBomDAO.setLowerBomValueFromItemMaster(snBomLower, itemMasterForBom);
-                snBomLowerExt = stgBomDAO.setBomLowerExtFromItemMasterExt(snBomLowerExt, stgBomlower.getBusinessUnit(), stgBomlower.getLlPartNumber());
                 snBomLower.setLlUlsn(snBomUpper.getUlsn());
                 snBomLower.setUlRev(snBomUpper.getUlRev());
                 snBomLower.setWorkOrder(snBomUpper.getWorkOrder());
@@ -1191,9 +1187,7 @@ public class InterfaceToTipQaDataService {
                 }
 
                 try {
-                    snBomLower.setSnBomLowerExt(snBomLowerExt);
-                    snBomLowerExt.setSnBomLower(snBomLower);
-                    lowerBomResponse = stgBomDAO.saveOrUpdate(snBomLower) && stgBomDAO.saveOrUpdate(snBomLowerExt);
+                    lowerBomResponse = stgBomDAO.saveOrUpdate(snBomLower);
                 } catch (Exception ex) {
                     lowerBomResponse = false;
                     errorMessage = ex.getMessage();
