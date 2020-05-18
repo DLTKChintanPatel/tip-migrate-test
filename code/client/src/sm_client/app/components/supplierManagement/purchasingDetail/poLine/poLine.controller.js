@@ -1,4 +1,4 @@
-// LINT_TAG B48DF9FB4C4B3EFAB717FA589B99EDFB639E4721F750136849C38BFB48C65177
+// LINT_TAG 3A3593A14951B256C8B15FBCB69DFB0ACB3149806A6C35C7B683CEA21F2C794E
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -33,10 +33,7 @@ class PoLineController extends PurchasingDetailController {
 
         this.gridContainer = 'gridContainer';
         this.purchasePOLineGenericName = this.enums.SUPPLIER_PURCHASE_CLAUSE_GENERIC_NAME;
-        this.poLineService.getPurchaseLineClauseList().then(data => {
-            $log.info('this.poLineService.clauseList :' + this.poLineService.clauseList.length);
-            this.gridConfig = this.listGridConfig();
-        });
+        this.gridConfig = this.listGridConfig();
         this.gridcanedit = false;
 
         let self = this;
