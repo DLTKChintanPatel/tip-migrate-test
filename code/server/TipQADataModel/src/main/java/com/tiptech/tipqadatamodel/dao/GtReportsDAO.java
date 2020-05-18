@@ -1,4 +1,4 @@
-// LINT_TAG 61B402D36B8F371FD2175FE06D64B0E1187B78782913A09D5D1E0FFB9B511999
+// LINT_TAG 17EB96A0F51368ED83EF25F360E2B4CA78C2E1B6A27DE969B6DA432476A4C00B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,7 +40,6 @@ import com.tiptech.tipqadatamodel.dto.GtPmHistoryReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByEmployeeDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByTransferDTO;
-import com.tiptech.tipqadatamodel.dto.GtStdUsedCalReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCurrentlyInUseReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;

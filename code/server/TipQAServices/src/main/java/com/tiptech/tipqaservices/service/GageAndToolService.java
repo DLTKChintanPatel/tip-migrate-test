@@ -1,4 +1,4 @@
-// LINT_TAG 7579F41D81D9627E4D43D358659846721AD6A69E02FBBFE9D163D198C34ECFD4
+// LINT_TAG 7BF4D30273E89D56EFA76507A78A234F3A209FC01B6EE0031F3BEA761F783B62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2711,7 +2711,7 @@ public class GageAndToolService {
                 if(gtCalRecordFromReq.getCompleteDate() == null){
                     gtCalRecordFromReq.setCompleteDate(today);
                 }
-                if(StringHelper.isNullorEmpty(gtCalRecordFromReq.getEndLoginid())) {
+                if(isNullorEmpty(gtCalRecordFromReq.getEndLoginid())) {
                     gtCalRecordFromReq.setEndLoginid(userInfo.getLoginId());
                 }
 

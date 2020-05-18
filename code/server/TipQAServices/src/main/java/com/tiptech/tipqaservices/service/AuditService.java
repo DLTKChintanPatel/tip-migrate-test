@@ -1,4 +1,4 @@
-// LINT_TAG DB8803129728EBE945DF3063E3C064EE9D710E8C4DBC572F8C7757B89FF65754
+// LINT_TAG 7A42627B24EFA2E194AB8D94E2AA4CCACF55E8653ED077D407F3884818D2C26B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1249,8 +1249,11 @@ public class AuditService {
             }
 
         }
+        //Eliminate duplicates in the list.
+        HashSet<CriteriaDetailsResponseDTO> criteriaSet = new HashSet<>(criteriaList);
+
         //ToDo: Order List<AmResult> by Crit_Group_Order, Crit_Code_Order, crit_code, crit_sn.
-        criteriaList = sortCriteria(criteriaList);
+        criteriaList = sortCriteria(new ArrayList<>(criteriaSet));
         
         List<PassFailCodesDTO> pfCodes = this.getPassFailCodes(businessUnits);
         List<GOperationStatus> gOperationStatus = auditDAO.getGOperationStatus(businessUnits);
@@ -2908,7 +2911,7 @@ public class AuditService {
                 response.setAmRecord(amRecord);
             }
             else{
-                List<CriteriaDetailsResponseDTO> criteriaList = generateResponseForPreview(amResultCriteriaList, request.getAmsn(), businessUnits);
+                List<CriteriaDetailsResponseDTO> criteriaList = generateResponseForPreview(amResultCriteriaList, businessUnits);
                 response.setCriteriaDetailsResponseListDTO(criteriaList);
             }
         }
@@ -2916,7 +2919,7 @@ public class AuditService {
         return response;
     }
     
-    private List<CriteriaDetailsResponseDTO> generateResponseForPreview(List<AmResult> amResultCriteriaList, long amsn, List<String> businessUnits){
+    private List<CriteriaDetailsResponseDTO> generateResponseForPreview(List<AmResult> amResultCriteriaList, List<String> businessUnits){
         List<CriteriaDetailsResponseDTO> criteriaList = new ArrayList<>();
         for(AmResult amResult : amResultCriteriaList){
             CriteriaDetailsResponseDTO criteriaDetail = new CriteriaDetailsResponseDTO();

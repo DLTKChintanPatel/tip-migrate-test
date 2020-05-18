@@ -57,7 +57,7 @@
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Tool Number:"]]></textFieldExpression>
+					<textFieldExpression><![CDATA["Asset Number:"]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement x="22" y="53" width="100" height="15" uuid="d5bd2874-5c0f-4a96-86fb-b52aa37cc8f0">
@@ -66,7 +66,7 @@
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Tool Num Desc:"]]></textFieldExpression>
+					<textFieldExpression><![CDATA["Asset Num Desc:"]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement x="322" y="69" width="100" height="15" uuid="5b438b37-cf15-48b0-bdd4-98877485402c">
