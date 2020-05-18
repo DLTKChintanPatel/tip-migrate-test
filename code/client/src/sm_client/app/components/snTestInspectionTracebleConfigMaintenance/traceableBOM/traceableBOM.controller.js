@@ -1,4 +1,4 @@
-// LINT_TAG DBE40EFBFB56DD1FF891871BD3D455ACD81B8C37DA658F44506F489085ED8802
+// LINT_TAG EC4029178C3FF40FE3C22573E2D9EDD7631DC7E1CDEF0DE1C791C4D0DFABF34B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -378,6 +378,12 @@ class TraceableBOMController extends ComponentController {
 
     saveUpperLevelRecord() {
         if (this.domain.currentSelectedRecord.ulPartNumber) {
+            if (this.domain.traceableBOMLowerRelGridData) {
+                this.domain.traceableBOMLowerRelGridData.forEach(bmlower => {
+                    bmlower.traceByInventoryItemNumber = bmlower.traceByInventoryItemNumber == true ? 'T' : 'F';
+                });
+            }
+
             let params = {
                 "upper":            this.domain.currentSelectedRecord,
                 "isNew":            this.domain.newRecord,
