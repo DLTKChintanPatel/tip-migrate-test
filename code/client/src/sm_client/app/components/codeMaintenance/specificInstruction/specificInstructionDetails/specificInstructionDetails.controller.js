@@ -1,4 +1,4 @@
-// LINT_TAG 14BA1459EDD6783F4B22C9DE295A17DD913BD5BFAF36DB6EFBA099ED87F44B20
+// LINT_TAG 85BC3132E035586308FCC87B11B798F32A2CC4CF573CD996375D515ABE744C84
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -710,21 +710,23 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             let elementId = Number(this.getElementIdFromID(elements[i].id));
             if (elementIds.indexOf(elementId) === -1 && elementId != 0) {
                 elementIds.push(elementId);
-                let elementSpecData = {};
-                elementSpecData.elementId = elementId;
-                elementSpecData.isRequired = 'F';
-                // elementList[elementId] = "F";
-                var element = this.customDataCaptureView.find(x => x.elementId  == elementId);
-                if (element.elementType == 'recordAsset') {
-                    if (element.assetInputType === "assetNumber") {
-                        elementSpecData.elementSpecInputType = 'assetNumber';
-                        elementSpecData.elementSpecInputValue = element.assetNumber;
-                    } else if (element.assetInputType === 'assetFamily') {
-                        elementSpecData.elementSpecInputType = 'assetFamily';
-                        elementSpecData.elementSpecInputValue = element.assetFamily;
+                var elts = this.customDataCaptureView.filter(x => x.elementId  == elementId);
+                elts.forEach(element => {
+                    let elementSpecData = {};
+                    elementSpecData.elementId = elementId;
+                    elementSpecData.isRequired = 'F';
+                    // elementList[elementId] = "F";
+                    if (element.elementType == 'recordAsset') {
+                        if (element.assetInputType === "assetNumber") {
+                            elementSpecData.elementSpecInputType = 'assetNumber';
+                            elementSpecData.elementSpecInputValue = element.assetNumber;
+                        } else if (element.assetInputType === 'assetFamily') {
+                            elementSpecData.elementSpecInputType = 'assetFamily';
+                            elementSpecData.elementSpecInputValue = element.assetFamily;
+                        }
+                        elementList.push(elementSpecData);
                     }
-                    elementList.push(elementSpecData);
-                }
+                });
             }
         }
         return elementList;
