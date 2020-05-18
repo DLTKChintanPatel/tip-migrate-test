@@ -1,4 +1,4 @@
-// LINT_TAG 47B5B092E71B2FD2AFF5B8A5A97CF57DBF29E0F081C2C66A5E5A25AFC941D9AE
+// LINT_TAG 33BE2F025AE6EE70C0C8064A95E6090D962845FC19762F95B9C5927C6785F707
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -488,6 +488,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.receivingInspectionCriteriaService.getListGridColumns(this.vari[0], this.domain.riSetup, this.domain.currentSelectedRI, this.domain);
         gridConfig.columnAutoWidth = true;
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
         gridConfig.grouping = {
             "autoExpandAll": false
         };
