@@ -1,4 +1,4 @@
-// LINT_TAG CBBB343E4C8F5D1641DF69C232C728E3663A4F2A705CD1C6B719AD4034EC3F7C
+// LINT_TAG 9864E80A6C96C3957E298A0BD65A546DD9936B931BCD2BC92152A9F85DDC88F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -239,6 +239,7 @@ public class AgentUtil {
                     default:
                         break;
                 }
+                break;
             default :
                 InterfaceAgentOptions agentOptions;
                 agentOptions = agent.getAgentOptions().interfaceAgentOptions;
