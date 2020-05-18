@@ -1,4 +1,4 @@
-// LINT_TAG FF4E01E3CB4AD6B3443F3560DA452EB166761366FB2D9693E45C73990E075D57
+// LINT_TAG E5563AC422E27E12C9567471D591EE1C5A1D32EEE181C03285A4B21A3265E8B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -461,7 +461,8 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append("GC.CLAUSE_DESC, GC.CLAUSE_MTSN, GC.ATTACHMENT_GRP, RC.RI_PO_LINE_ITEM_CLAUSE_PK, RC.SHIPMENT_NUM, RC.PO_LINE, RC.RELEASE_NUM ");
         sql.append("from RI_PO_LINE_ITEM_CLAUSE RC, G_CLAUSE_CODE GC ");
         sql.append("where RC.CLAUSE_CODE = GC.CLAUSE_CODE and GC.BUSINESS_UNIT IN :businessUnits ");
-        sql.append("and RC.PO_NUMBER = :poNumber and RC.RELEASE_NUM = :releaseNum and RC.PO_LINE = :poLine ");
+        sql.append("and RC.PO_NUMBER = :poNumber and RC.RELEASE_NUM = :releaseNum ");
+        sql.append("and (RC.PO_LINE = :poLine or RC.PO_LINE = 0) ");
         sql.append("and RC.BUSINESS_UNIT IN :businessUnits ");
         sql.append("order by RC.CLAUSE_CODE");
 
