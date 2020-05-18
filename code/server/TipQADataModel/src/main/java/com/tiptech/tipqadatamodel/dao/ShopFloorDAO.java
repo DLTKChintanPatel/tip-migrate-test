@@ -1902,7 +1902,9 @@ public class ShopFloorDAO extends BaseDAO {
             gHostTrans.setStepOrder(steps.getStepOrder());
             gHostTrans.setStepOrderSub(steps.getStepOrderSub());
             gHostTrans.setHoldStatus("F");
-            gHostTrans.setQtyAccepted(new BigDecimal(operationStepsReq.getDateCodeQuantity()));
+            gHostTrans.setQtyAccepted(
+                    (operationStepsReq != null && operationStepsReq.getDateCodeQuantity() != null) ?
+                            new BigDecimal(((Number)operationStepsReq.getDateCodeQuantity()).toString()) : BigDecimal.ZERO);
             gHostTrans.setQtyRejected(BigDecimal.ZERO);
             gHostTrans.setQtyScrap(BigDecimal.ZERO);
             gHostTrans.setQtyDestroyed(BigDecimal.ZERO);
