@@ -228,7 +228,7 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
         emailMsg.setrStatus("D");
         if(!isNullorEmpty(contentText)){
             emailMsg.setContent(contentText);
-            emailMsg.setMessageText(contentText);
+            //emailMsg.setMessageText(contentText);
         }
         emailMsg.setSubject(subject);
         return emailMsg;
