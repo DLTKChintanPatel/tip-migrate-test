@@ -1,4 +1,4 @@
-// LINT_TAG 80750CC5266B164F42118CBFB2394F37419289A459AA8A6C83B81D520793432C
+// LINT_TAG D67052BC8510CC929FDDFEB066D53D525EFC6E96F493CE3C72D1BA3DAD0B7DF3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4235,7 +4235,7 @@ public class InterfaceToTipQaDataService {
                         mrbUploadReq.setOperationCode(woOpStep.getOperationCode());
                         mrbUploadReq.setStepOrder(woOpStep.getStepOrder());
                         mrbUploadReq.setStepOrderSub(woOpStep.getStepOrderSub());
-                        mrbUploadReq.setDateCodeQuantity(0L);
+                        mrbUploadReq.setQtyAccepted(lotQty);
 
                         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
 
