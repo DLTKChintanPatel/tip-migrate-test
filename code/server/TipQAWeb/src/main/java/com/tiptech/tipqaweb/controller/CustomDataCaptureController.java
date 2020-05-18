@@ -1,4 +1,4 @@
-// LINT_TAG 69606B19837D8B9C0EFBCEA8A3069BE17E225E674A9021DD99CCC6756B3B2D83
+// LINT_TAG AD2C59BF4733D2B257BF3C218BF7BA7D5BCC2D66DF63BE17D610A346C10DEC49
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqaservices.dto.ChCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.ChCustomDataSaveRequestDTO;
@@ -572,6 +573,19 @@ public class CustomDataCaptureController {
             logger.error(e.getMessage(), e);
         }
         return response;
+    }
 
+    @RequestMapping(value = "sn/dataCapture/validateAssetNumberOrFamily", method = RequestMethod.PUT)
+    public BaseDTO validateAssetNumberOrFamily(@RequestBody CustomElementCreateRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if(request != null && request.validate()) {
+                response.setMessage(customDataCaptureService.validateInputsForCustomElements(request));
+            }
+        } catch(Throwable e){
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
     }
 }
