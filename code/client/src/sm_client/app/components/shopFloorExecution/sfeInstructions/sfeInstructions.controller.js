@@ -1,4 +1,4 @@
-// LINT_TAG AC40FD69D7EEB5EB316D446E9F2068C6AAED5079EA797C0338EA6414A29E8926
+// LINT_TAG ACDD190070DF0B8F1A032EFB3FF94039D0E94D6ACC8FDC69E58658A093A928B4
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -338,13 +338,12 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     element.maxlength = 32;
                     element.hasValidInput = true;
                     element.labelOrig = element.label;
-                    let elementSpecData = element.elementSpecData ? JSON.parse(element.elementSpecData) : {};
                     let label = "";
                     if (element.assetInputType === "assetNumber" ) {
-                        element.assetNumber = element.assetNumber || elementSpecData.assetNumber || '';
+                        element.assetNumber = element.assetNumber || element.elementSpecInputValue || '';
                         label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', element.assetNumber || '');
                     } else if (element.assetInputType === 'assetFamily') {
-                        element.assetFamily = element.assetFamily || elementSpecData.assetFamily || '';
+                        element.assetFamily = element.assetFamily || element.elementSpecInputValue || '';
                         label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', element.assetFamily || '');
                     } else {
                         label = '""';

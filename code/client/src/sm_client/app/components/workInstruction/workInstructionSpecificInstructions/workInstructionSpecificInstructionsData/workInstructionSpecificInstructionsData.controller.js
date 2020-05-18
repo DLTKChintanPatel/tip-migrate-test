@@ -1,4 +1,4 @@
-// LINT_TAG B6495001B0B305AE385A88628F8428F909E83D3102E5BBF66CB8E6D0D18D3350
+// LINT_TAG 137A29BA80FD5EE1459B632F062868AF3F092067C458A3EB73A6FF7E3E82ABAC
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -259,6 +259,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                             element.embeddedHtml = true;
                             element.isVisible = true;
                             element.isReadOnly = true;
+                            element.id = element.elementId;
                         });
                         data.elements.forEach(item => this.setAssetRecordTypeElementLabel(item));
                         this.customDataCaptureView = data.elements;
@@ -278,8 +279,9 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         }
         var fillElements = document.getElementsByClassName("customElement");
         for (var n = 0; n < fillElements.length; n++) {
-            if (fillElements[n].id != 0) {
-                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
+            let elemId = this.getElementIdFromID(fillElements[n].id);
+            if (elemId != 0) {
+                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:'{id:${fillElements[n].id}}' : true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
                 let element = document.getElementById(fillElements[n].id);
                 element = angular.element(element);
                 element.append(html);
@@ -333,32 +335,6 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         }
     }
 
-    // saveAssetDataSegment(newElementToAdd) {
-    //     let params = {
-    //         ...newElementToAdd,
-    //         "loginId": this.userData.loginId,
-    //     };
-    //     if (this.segmentRecord.assetInputType === "assetNumber") {
-    //         params.assetNumber = this.segmentRecord.assetNumber;
-    //     } else if (this.segmentRecord.assetInputType === "assetFamily") {
-    //         params.assetFamily = this.segmentRecord.assetFamily;
-    //     }
-    //     this.dataService.createOrUpdateCustomElement(params).then(data => {
-    //         let message = data.data.message;
-    //         if (message) {
-    //             this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-    //             angular.element( '#generalWorkInstructionDataWarningModal' ).modal( 'show' );
-    //         } else {
-    //             angular.element('#workInstructionAssetTypeDataSegmentModal').modal('hide');
-    //             this.prepareElementToDisplay(newElementToAdd);
-    //             this.$timeout(()=> {
-    //                 this.createHtml(newElementToAdd);
-    //                 this.dataSegmentFindFormClickCancel();
-    //             }, 100);
-    //         }
-    //     });
-    // }
-
     setAssetRecordTypeElementLabel(elementToView) {
         this.setAssetRecordSpecData(elementToView);
         if (elementToView.elementType == 'recordAsset') {
@@ -377,31 +353,49 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
 
     setAssetRecordSpecData(elementToView) {
         if (elementToView.elementType === 'recordAsset') {
+            let spec = '';
             let elementAttributes = JSON.parse(elementToView.attributes);
-            let elementSpecData = elementToView.elementSpecData ? JSON.parse(elementToView.elementSpecData) : {};
             if (elementAttributes.assetInputType === "assetNumber") {
-                elementToView.assetNumber = elementAttributes.assetNumber || elementSpecData.assetNumber || '';
+                elementToView.assetNumber = elementAttributes.assetNumber || elementToView.elementSpecInputValue || '';
+                spec = '-an-' + elementToView.assetNumber;
             } else if (elementAttributes.assetInputType === 'assetFamily') {
-                elementToView.assetFamily = elementAttributes.assetFamily || elementSpecData.assetFamily || '';
+                elementToView.assetFamily = elementAttributes.assetFamily || elementToView.elementSpecInputValue || '';
+                spec = '-af-' + elementToView.assetFamily;
             }
+            elementToView.id = elementToView.id + spec;
         }
     }
 
     assetPromptClickOk() {
-        let htmlCode = '<span style="display:none">%&@&%</span>';
-        $('#summernote').summernote('pasteHTML', htmlCode);
-        let newElementToAdd = angular.copy(this.assetSegmentRecordToAdd);
-        newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
-        // if (this.segmentRecord.assetNumber || this.segmentRecord.assetFamily) {
-        //     this.saveAssetDataSegment(newElementToAdd);
-        // } else {
-        angular.element('#workInstructionAssetTypeDataSegmentModal').modal('hide');
-        this.prepareElementToDisplay(newElementToAdd);
-        this.$timeout(()=> {
-            this.createHtml(newElementToAdd);
-            this.dataSegmentFindFormClickCancel();
-        }, 100);
-        // }
+        let params = {
+            "businessUnit":   this.userData.businessUnit,
+            "elementType":    "recordAsset",
+            "assetInputType": this.segmentRecord.assetInputType
+        };
+
+        if (this.segmentRecord.assetInputType === 'assetNumber') {
+            params.assetNumber = this.segmentRecord.assetNumber;
+        } else if (this.segmentRecord.assetInputType === 'assetFamily') {
+            params.assetNumber = this.segmentRecord.assetFamily;
+        }
+        this.dataService.validateAssetNumberOrFamily(params).then(result => result.data).then(data => {
+            angular.element('#workInstructionAssetTypeDataSegmentModal').modal('hide');
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] || data.message;
+                angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
+                return;
+            }
+            let htmlCode = '<span style="display:none">%&@&%</span>';
+            $('#summernote').summernote('pasteHTML', htmlCode);
+            let newElementToAdd = angular.copy(this.assetSegmentRecordToAdd);
+            newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
+
+            this.prepareElementToDisplay(newElementToAdd);
+            this.$timeout(()=> {
+                this.createHtml(newElementToAdd);
+                this.dataSegmentFindFormClickCancel();
+            }, 100);
+        });
     }
 
     addDataSegment() {
@@ -458,6 +452,13 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             }
         }
         if (elementToView.elementType === 'recordAsset') {
+            let spec = '';
+            if (elementToView.assetInputType === "assetNumber") {
+                spec = '-an-' + elementToView.assetNumber;
+            } else if (elementToView.assetInputType === 'assetFamily') {
+                spec = '-af-' + elementToView.assetFamily;
+            }
+            elementToView.id = elementToView.id + spec;
             this.setAssetRecordTypeElementLabel(elementToView);
         }
     }
@@ -467,24 +468,24 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         let allowAdd = true;
         var fillElements = document.getElementsByClassName("customElement");
         for (var n = 0; n < fillElements.length; n++) {
-            if (fillElements[n].id != 0 && (fillElements[n].id == elementToView.elementId) ) {
+            if (this.getElementIdFromID(fillElements[n].id) != 0 && (fillElements[n].id == elementToView.id) ) {
                 allowAdd = false;
             }
         }
         if (allowAdd) {
             let existsInCapture = false;
             this.customDataCaptureView.forEach(element => {
-                if (element.elementId == elementToView.elementId) {
+                if (element.id == elementToView.id) {
                     existsInCapture = true;
                 }
             });
             if (!existsInCapture) {
                 this.customDataCaptureView.push(elementToView);
             }
-            this.domain.workInstructions.specificInstructionsHeaderText = this.domain.workInstructions.specificInstructionsHeaderText.replace( '<span style="display:none">%&amp;@&amp;%</span>', '&nbsp<span id="' + elementToView.elementId + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp' );
+            this.domain.workInstructions.specificInstructionsHeaderText = this.domain.workInstructions.specificInstructionsHeaderText.replace( '<span style="display:none">%&amp;@&amp;%</span>', '&nbsp<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp' );
             setTimeout(() => {
-                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
-                let element = document.getElementById(elementToView.elementId);
+                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${elementToView.id}}' : true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
+                let element = document.getElementById(elementToView.id);
                 element = angular.element(element);
                 element.append(html);
                 html = self.$compile(html)(self.$scope);
@@ -498,15 +499,14 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
     }
 
     saveUpdateElementsRelation() {
-        let elementIds = this.updateRecordsToElementsRelation();
+        let elementSpecs = this.updateRecordsToElementsRelation();
         let params = {
             "enableDataCapture": true,
             "moduleFk":          this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk,
             "moduleRev":         this.domain.workInstructions.specificInstructionsHeader.specInstRev,
             "moduleName":        "SN",
             "loginId":           this.userData.loginId,
-            "elementIds":        elementIds.requiredMap,
-            "elementSpecData":   elementIds.elementSpecDataMap,
+            "elementSpecData":   elementSpecs,
             "screenName":        "specificInstructions",
             "businessUnit":      this.userData.businessUnit
         };
@@ -525,27 +525,33 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
     updateRecordsToElementsRelation() {
         var elements = document.getElementsByClassName("customElement");
         let elementIds = [];
-        let elementList = {};
-        let elementSpecData = {};
+        let elementList = [];
         for (var i = 0; i < elements.length; i++) {
-            if (elementIds.indexOf(Number(elements[i].id)) === -1 && elements[i].id != 0) {
-                elementIds.push(Number(elements[i].id));
-                elementList[Number(elements[i].id)] = "F";
-                var element = this.customDataCaptureView.find(x => x.elementId  == elements[i].id);
+            let elementId = Number(this.getElementIdFromID(elements[i].id));
+            if (elementIds.indexOf(elementId) === -1 && elementId != 0) {
+                elementIds.push(elementId);
+                let elementSpecData = {};
+                elementSpecData.elementId = elementId;
+                elementSpecData.isRequired = 'F';
+                // elementList[elementId] = "F";
+                var element = this.customDataCaptureView.find(x => x.elementId  == elementId);
                 if (element.elementType == 'recordAsset') {
-                    let attr = {};
                     if (element.assetInputType === "assetNumber") {
-                        attr.assetNumber = element.assetNumber;
+                        elementSpecData.elementSpecInputType = 'assetNumber';
+                        elementSpecData.elementSpecInputValue = element.assetNumber;
                     } else if (element.assetInputType === 'assetFamily') {
-                        attr.assetFamily = element.assetFamily;
+                        elementSpecData.elementSpecInputType = 'assetFamily';
+                        elementSpecData.elementSpecInputValue = element.assetFamily;
                     }
-                    if (!this.objectIsEmpty(attr)) {
-                        elementSpecData[Number(elements[i].id)] = JSON.stringify(attr);
-                    }
+                    elementList.push(elementSpecData);
                 }
             }
         }
-        return { "requiredMap": elementList, "elementSpecDataMap": elementSpecData };
+        return elementList;
+    }
+
+    getElementIdFromID(id) {
+        return id && isNaN(id) ? id.split('-', 1)[0] : id;
     }
 
     savespecificAttachments(group) {
