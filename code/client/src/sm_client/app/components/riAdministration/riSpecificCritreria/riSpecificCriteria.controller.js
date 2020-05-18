@@ -401,6 +401,8 @@ class RiSpecificCriteriaController extends ComponentController {
         this.domain.headerData.critStatus = critRecord ? critRecord.critStatus : "";
         this.domain.headerData.partRevision = critRecord ? critRecord.partRevision : "";
         this.domain.headerData.supplier = critRecord ? critRecord.supplier : "";
+        this.domain.headerData.manufacturer = critRecord ? critRecord.manufacturer : "";
+        this.domain.headerData.poNumber = critRecord ? critRecord.poNumber : "";
     }
 
     mergeHeaderInfoToDataToBeSaved(objToBeMerged, objToBeMergedWith) {
@@ -1296,7 +1298,11 @@ class RiSpecificCriteriaController extends ComponentController {
             {
                 "alignment": 'center',
                 "dataField": 'gdtPrimary',
-                "caption":   lang.GDT
+                "caption":   lang.GDT,
+                "cellTemplate": function (cellElement, cellInfo) {
+                    cellElement.append("<div>" + cellInfo.text + "</div>")
+                        .css("font-family", "verisurfgdt");
+                },
             },
             {
                 "alignment": 'center',

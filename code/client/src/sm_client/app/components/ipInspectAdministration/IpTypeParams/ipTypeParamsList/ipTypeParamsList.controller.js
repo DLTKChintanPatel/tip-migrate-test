@@ -1,4 +1,4 @@
-// LINT_TAG 9710AC08669D6EC709DBCEE6F735A5B05738C1D291CE8CEA69931C6B8ADF1F6B
+// LINT_TAG A3D7E6BCAE8F89EDDC7E6F76FCA66D3F1F5AB95263D6A7DDC79814F14025144C
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -110,7 +110,7 @@ class IpTypeParamsListController extends IpTypeParamsController {
 
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ipTypeParamsListService.getIpTypeListGridColumns( this.vari[0] );
+        gridConfig.columns = self.ipTypeParamsListService.getIpTypeListGridColumns( self.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -135,8 +135,8 @@ class IpTypeParamsListController extends IpTypeParamsController {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
 
-            if ( this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0) {
-                if (this.firstLoad) {
+            if ( self.domain.ipTypeParamsGridData && self.domain.ipTypeParamsGridData.length > 0) {
+                if (self.firstLoad) {
                     self.domain.setCurrentGridResults( self.mapSource.store()._array );
 
                     let lastSelectedRow = self.domain.getSelectedListRow();
@@ -144,14 +144,14 @@ class IpTypeParamsListController extends IpTypeParamsController {
                         e.component.selectRowsByIndexes( 0 );
                         self.ipGlobalRowData = e.component.getSelectedRowsData( 0 )[0];
                         self.domain.setSelectedListRow( self.ipGlobalRowData );
-                        this.domain.currentIpTypeParamsRecordIndex = this.domain.currentGridResults.indexOf( self.ipGlobalRowData );
+                        self.domain.currentIpTypeParamsRecordIndex = self.domain.currentGridResults.indexOf( self.ipGlobalRowData );
                         // self.updateHeaderInfo(self.ipGlobalRowData);
                     } else if ( lastSelectedRow ) {
-                        this.changeSelectedRow();
+                        self.changeSelectedRow();
                     }
                 }
 
-                this.firstLoad = false;
+                self.firstLoad = false;
 
                 var dataGrid = getGridInstance( self.ipTypeParamsListGridContainer );
                 let filter = dataGrid.getCombinedFilter();
@@ -161,7 +161,7 @@ class IpTypeParamsListController extends IpTypeParamsController {
                 self.mapSource.filter( filter ? filter : null );
                 self.mapSource.sort( sortOptions ? sortOptions : null );
 
-                let self_ = this;
+                let self_ = self;
                 if ( filter || sortOptions ) {
                     self_.mapSource.load()
                         .done( function ( items ) {
@@ -192,14 +192,14 @@ class IpTypeParamsListController extends IpTypeParamsController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if (!this.domain.dataChanged) {
+            if (!self.domain.dataChanged) {
                 if (gridDoubleClick(e)) {
-                    this.navigateToActivationPage();
+                    self.navigateToActivationPage();
                 } else {
-                    this.domain.currentIpTypeParamsRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                    this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentIpTypeParamsRecordIndex];
-                    this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                    this.changeSelectedRow();
+                    self.domain.currentIpTypeParamsRecordIndex = self.domain.currentGridResults.indexOf( e.data );
+                    self.domain.selectedListRow = self.domain.currentGridResults[self.domain.currentIpTypeParamsRecordIndex];
+                    self.domain.originalRecord = angular.copy(self.domain.selectedListRow);
+                    self.changeSelectedRow();
                 }
             } else {
                 self.messageDialogBoxService.show("SAVE_DATA_WARNING", self.enums.MESSAGE_DIALOG_BOX.OK);

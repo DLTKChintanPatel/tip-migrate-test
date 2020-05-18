@@ -71,7 +71,7 @@
                         <label style="float:right" ng-mouseenter="vm.openHelpInfo('Require_entering_serial_numbers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REQUIRE_ENTERING_SERIAL_NUMBERS_WHEN_RECORDING_MEASURMENTS_ON_SERIALIZED_INSPECTIONS}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.requireSerialMeasurement"/>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.requireSerialMeasurements"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -140,16 +140,16 @@
                         <label ng-mouseenter="vm.openHelpInfo('Display_Order_Specific_Criteria', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DISPLAY_ORDER_OF_SPECIFIC_CRITERIA}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <select class="form-control" ng-model="vm.domain.selectedListRow.specGrpOrd" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                            <option ng-repeat="select in vm.displayOrderArray" value="{{select}}">{{select}}</option>
+                        <select class="form-control" ng-model="vm.domain.selectedListRow.specGrpOrd" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()"
+						 ng-options="type for type in vm.specGrpOrdOptions">
                         </select> 
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
                         <label ng-mouseenter="vm.openHelpInfo('Display_Order_Part_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DISPLAY_ORDER_OF_PART_GROUP_CRITERIA}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <select class="form-control" ng-model="vm.domain.selectedListRow.pgrpGrpOrd" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                            <option ng-repeat="select in vm.displayOrderArray" value="{{select}}">{{select}}</option>
+                        <select class="form-control" ng-model="vm.domain.selectedListRow.pgrpGrpOrd" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()"
+                         ng-options="type for type in vm.pgrpGrpOrdOptions"></select>
                         </select> 
                     </div>
                 </div>
@@ -158,16 +158,16 @@
                         <label ng-mouseenter="vm.openHelpInfo('Display_Order_Commodity_Criteria', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DISPLAY_ORDER_OF_COMMODITY_CRITERIA}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <select class="form-control" ng-model="vm.domain.selectedListRow.commGrpOrd" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                            <option ng-repeat="select in vm.displayOrderArray" value="{{select}}">{{select}}</option>
+                        <select class="form-control" ng-model="vm.domain.selectedListRow.commGrpOrd" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()"
+                         ng-options="type for type in vm.commGrpOrdOptions">
                         </select> 
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
                         <label ng-mouseenter="vm.openHelpInfo('Display_Order_Process_Codes', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DISPLAY_ORDER_OF_PROCESS_CODE_CRITERIA}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <select class="form-control" ng-model="vm.domain.selectedListRow.processGrpOrd" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                            <option ng-repeat="select in vm.displayOrderArray" value="{{select}}">{{select}}</option>
+                        <select class="form-control" ng-model="vm.domain.selectedListRow.processGrpOrd" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()"
+                         ng-options="type for type in vm.processGrpOrdOptions">
                         </select> 
                     </div>
                 </div>
@@ -176,8 +176,8 @@
                         <label ng-mouseenter="vm.openHelpInfo('Display_Order_Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DISPLAY_ORDER_OF_OPERATION_CODE_CRITERIA}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <select class="form-control" ng-model="vm.domain.selectedListRow.operationGrpOrd" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                            <option ng-repeat="select in vm.displayOrderArray" value="{{select}}">{{select}}</option>
+                        <select class="form-control" ng-model="vm.domain.selectedListRow.operationGrpOrd" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()"
+                         ng-options="type for type in vm.operationGrpOrdOptions">
                         </select> 
                     </div>
                     

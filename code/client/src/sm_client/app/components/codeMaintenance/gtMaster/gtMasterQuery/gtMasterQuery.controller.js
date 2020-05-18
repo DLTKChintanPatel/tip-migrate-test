@@ -1,11 +1,11 @@
-// LINT_TAG 62FBE435116ACA7E05C9227125498B561353EFFACAE1A655B9DBFA66186AEA9E
+// LINT_TAG 8A1C5B8CF0A31C281617C1249B67EDB98E35043C55541EAA3DD7E7AD5B249DA5
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
 
 class GTMasterQueryController extends GTMasterController {
-    constructor(gtMasterQueryService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
-        super(gtMasterQueryService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile);
+    constructor(gtMasterQueryService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService) {
+        super(gtMasterQueryService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
