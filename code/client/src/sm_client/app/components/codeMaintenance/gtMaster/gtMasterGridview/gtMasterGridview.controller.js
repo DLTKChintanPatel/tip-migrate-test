@@ -1,4 +1,4 @@
-// LINT_TAG FC36FD016805817C1124726BFA6964934DD4BF1810A9A4D467E9CB4607448B4A
+// LINT_TAG B2F64BCF7D9BCA1535EF01473E38A0D3DF36CB1B5A41D15F1EEDD4BF53EF5C2B
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -10,8 +10,8 @@ import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partN
 import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
 
 class GTMasterGridViewController extends GTMasterController {
-    constructor(gtMasterGridViewService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
-        super(gtMasterGridViewService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile);
+    constructor(gtMasterGridViewService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService) {
+        super(gtMasterGridViewService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

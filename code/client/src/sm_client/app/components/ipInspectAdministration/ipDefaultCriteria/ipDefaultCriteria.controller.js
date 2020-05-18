@@ -1,4 +1,4 @@
-// LINT_TAG 8E6C26FF5C87963660E3140CF55D89878EE3BCB89BC61ABEADD0A18E8F7EAB68
+// LINT_TAG 88FC7E679A76EDD3E5B3374BEBC48321D9B000DD1B36163F8C5D8CAEBAF6F02F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -469,7 +469,7 @@ class IpDefaultCriteriaController extends ComponentController {
         let tarr;
         switch (pcode) {
             case "1916": {
-                let tempArray = this.classCodeList.filter(item => item.classCriticalityCode);
+                let tempArray = angular.copy(this.classCodeList);
                 this.generateElementArrayFromObjects(tempArray, this.classCodeElementArrayList, "classification", "description");
 
                 tarr = this.levelList.filter(item => item.planCode == "1916");

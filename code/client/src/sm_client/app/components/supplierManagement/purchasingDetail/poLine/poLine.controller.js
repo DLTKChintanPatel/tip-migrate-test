@@ -1,4 +1,4 @@
-// LINT_TAG F93491215A26BCC4BA08F756722D2E6C53E9F22E4995EAD882DE1E86EC3A7112
+// LINT_TAG B48DF9FB4C4B3EFAB717FA589B99EDFB639E4721F750136849C38BFB48C65177
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -82,7 +82,7 @@ class PoLineController extends PurchasingDetailController {
                 "bindValue":               "poLineNotes",
                 "attachmentSettingsName":  "poLineNoteAttachSettings",
                 "attachmentSaveEventName": "savePOLineNoteAttachments",
-                "ngChangeEventName":       "needUpdate",
+                "ngChangeEventName":       "needUpdateForPurchaseOrderLineNotes",
                 "zoomMemoEventName":       "openZoomMemoForm"
             }
         ];
@@ -130,6 +130,18 @@ class PoLineController extends PurchasingDetailController {
         this.poLineService.activeCancel = false;
     }
 
+    needUpdateForPurchaseOrderLineNotes () {
+        let convert = this.poLineService.origPoLineNotes;
+        let newConvert = convert;
+        do {
+            convert = newConvert;
+            newConvert = convert.replace('<br/>', '<br>');
+        } while (newConvert != convert);
+        if (this.poLineService.currentPOLine.poLineNotes != newConvert) {
+            this.needUpdate('purchaseOrderLineNotes');
+        }
+    }
+
     initAttachmentBars() {
         this.poLineNoteAttachSettings = {
             "isViewOnly":          !this.poLineService.canEditAndIsActivePO,
@@ -162,7 +174,7 @@ class PoLineController extends PurchasingDetailController {
     savePOLineNoteAttachments(attachmentGrp) {
         this.poLineService.currentPOLine.attachmentGrp = attachmentGrp;
         this.poLineService.currentPOLine.isAttachmentRevised = 'T';
-        this.needUpdate();
+        this.needUpdate('savePOLineNoteAttachments');
     }
 
     listGridConfig() {

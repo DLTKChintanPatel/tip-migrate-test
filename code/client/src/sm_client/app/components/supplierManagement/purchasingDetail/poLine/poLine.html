@@ -8,7 +8,7 @@
                 </div>
                 <div class="col-sm-7">
                     <label>
-                        <input type="checkbox" ng-hide="vm.poLineService.currentPoActiveStatus" ng-disabled="!vm.poLineService.userCanEdit" id="activeStatusValue" ng-change="vm.needUpdate()" ng-model="vm.poLineService.activeStatusToggle">
+                        <input type="checkbox" ng-hide="vm.poLineService.currentPoActiveStatus" ng-disabled="!vm.poLineService.userCanEdit" id="activeStatusValue" ng-change="vm.needUpdate('activeStatusToggle')" ng-model="vm.poLineService.activeStatusToggle">
                     </label>
                 </div>
                 <div class="col-sm-5" style="min-width:178px">
@@ -128,7 +128,7 @@
                 </div>
                 <div class="col-sm-7">
                     <div ng-show="vm.poLineService.userCanEdit">
-                        <select ng-disabled="!vm.poLineService.currentPoActiveStatus" class="form-control input-sm" id="routeCode" ng-change="vm.needUpdate()" ng-model="vm.poLineService.newRouteCode" ng-options="x for x in vm.poLineService.routeCodeList"></select>
+                        <select ng-disabled="!vm.poLineService.currentPoActiveStatus" class="form-control input-sm" id="routeCode" ng-change="vm.needUpdate('newRouteCode')" ng-model="vm.poLineService.newRouteCode" ng-options="x for x in vm.poLineService.routeCodeList"></select>
                     </div>
                     <div ng-show="!vm.poLineService.userCanEdit">
                         <input type="text" ng-disabled="!vm.poLineService.currentPoActiveStatus" readonly class="form-control input-sm" id="routeCodeUserCannotEdit" ng-model="vm.poLineService.newRouteCode" name="none" autocomplete="off">
@@ -138,7 +138,7 @@
                     <label for="planningStatus" style="float:right" ng-mouseenter="vm.openHelpInfo('Planning_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PLANNING_STATUS}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" ng-disabled ="!vm.poLineService.userCanEdit || !vm.poLineService.currentPoActiveStatus" class="form-control input-sm" ng-change="vm.needUpdate()" id="planningStatus" ng-model="vm.poLineService.newPlanningStatus" name="planningStatus" autocomplete="off">
+                    <input type="text" ng-disabled ="!vm.poLineService.userCanEdit || !vm.poLineService.currentPoActiveStatus" class="form-control input-sm" ng-change="vm.needUpdate('newPlanningStatus')" id="planningStatus" ng-model="vm.poLineService.newPlanningStatus" name="planningStatus" autocomplete="off">
                 </div>
                 <div class="col-sm-5">
                     <label for="inspectionRequired" style="float:right" ng-mouseenter="vm.openHelpInfo('Inspection_Required', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSPECTION_REQUIRED}}</label>
@@ -148,7 +148,7 @@
                         <input type="checkbox" 
                             id="inspectionRequired" 
                             ng-disabled="!vm.poLineService.userCanEdit || !vm.poLineService.currentPoActiveStatus || vm.poLineService.riSetupData.poInspRequiredValidate=='P' || vm.poLineService.riSetupData.lockInspectionRequired=='T' " 
-                            ng-change="vm.needUpdate()" 
+                            ng-change="vm.needUpdate('newInspRequired')" 
                             ng-click="vm.inspReqClick()" 
                             ng-model="vm.poLineService.newInspRequired"
                         >
