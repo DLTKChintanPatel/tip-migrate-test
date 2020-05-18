@@ -1,4 +1,4 @@
-// LINT_TAG B14E18FB6E7C6CCD1E1FC814913A37BD6D83F8A05201A2F8D3A26245F03B432D
+// LINT_TAG 95EC4FB5B0515F1C1ACEF8A4544F66801922312B1908D5946E6BCEFD33B4DBD8
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -80,8 +80,6 @@ class PurchasingDetailController extends SupplierManagementController {
                     this.moveToFirstShipment();
                 }
             }
-
-            this.pdService.getRouteCodeList({ "businessUnit": this.userData.businessUnit });
 
             this.pdService.canDelete = this.pdService.userCanEdit;
         }
