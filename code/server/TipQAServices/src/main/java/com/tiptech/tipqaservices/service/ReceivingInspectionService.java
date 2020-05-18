@@ -1,4 +1,4 @@
-// LINT_TAG B97E06655F479399AA02FB1C5040CCB66FBDE07072A89B349507F843BEB81362
+// LINT_TAG EE4CDB54DAC8371E9989319F9A3B20719817B2BA38ED192B0C354CA1D3421F6C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4984,7 +4984,7 @@ public class ReceivingInspectionService {
 
             // save faTransacts
             List<RiFirstArticleTransact> fatlist = req.getFaTransList();
-            if(fatlist != null) {
+            if(fatlist != null && !fatlist.isEmpty()) {
                 //Checking if duplicate fa transact exist in db before inserting (Temporary solution for 40538)
                 List<RiFirstArticleTransact> savedTransacts = riFirstArticleDAO.getRiFirstArticleTransacts(session, fa.getRiFirstArticleId(), fa.getBusinessUnit());
                 savedTransacts = savedTransacts.stream().filter(trans -> trans.getRevision() == fatlist.get(0).getRevision()).collect(Collectors.toList());
