@@ -1,4 +1,4 @@
-// LINT_TAG B6495001B0B305AE385A88628F8428F909E83D3102E5BBF66CB8E6D0D18D3350
+// LINT_TAG 137A29BA80FD5EE1459B632F062868AF3F092067C458A3EB73A6FF7E3E82ABAC
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -388,20 +388,35 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
     }
 
     assetPromptClickOk() {
-        let htmlCode = '<span style="display:none">%&@&%</span>';
-        $('#summernote').summernote('pasteHTML', htmlCode);
-        let newElementToAdd = angular.copy(this.assetSegmentRecordToAdd);
-        newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
-        // if (this.segmentRecord.assetNumber || this.segmentRecord.assetFamily) {
-        //     this.saveAssetDataSegment(newElementToAdd);
-        // } else {
-        angular.element('#workInstructionAssetTypeDataSegmentModal').modal('hide');
-        this.prepareElementToDisplay(newElementToAdd);
-        this.$timeout(()=> {
-            this.createHtml(newElementToAdd);
-            this.dataSegmentFindFormClickCancel();
-        }, 100);
-        // }
+        let params = {
+            "businessUnit":   this.userData.businessUnit,
+            "elementType":    "recordAsset",
+            "assetInputType": this.segmentRecord.assetInputType
+        };
+
+        if (this.segmentRecord.assetInputType === 'assetNumber') {
+            params.assetNumber = this.segmentRecord.assetNumber;
+        } else if (this.segmentRecord.assetInputType === 'assetFamily') {
+            params.assetNumber = this.segmentRecord.assetFamily;
+        }
+        this.dataService.validateAssetNumberOrFamily(params).then(result => result.data).then(data => {
+            angular.element('#workInstructionAssetTypeDataSegmentModal').modal('hide');
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] || data.message;
+                angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
+                return;
+            }
+            let htmlCode = '<span style="display:none">%&@&%</span>';
+            $('#summernote').summernote('pasteHTML', htmlCode);
+            let newElementToAdd = angular.copy(this.assetSegmentRecordToAdd);
+            newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
+
+            this.prepareElementToDisplay(newElementToAdd);
+            this.$timeout(()=> {
+                this.createHtml(newElementToAdd);
+                this.dataSegmentFindFormClickCancel();
+            }, 100);
+        });
     }
 
     addDataSegment() {

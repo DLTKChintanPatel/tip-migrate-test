@@ -1,4 +1,4 @@
-// LINT_TAG A502513155D61F1BF399D0DC85A31E061831C1A4B213834BFFDC0250A4AC051B
+// LINT_TAG F676895CB12FD22A09867DA509EF6F0C58BC84F0232390D4A32FBFCB3B4B17F9
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -599,18 +599,42 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     // }
 
     assetPromptClickOk() {
+        angular.element('#opCodeAssetTypeDataSegmentModal').modal('hide');
         let newElementToAdd = angular.copy(this.assetSegmentRecordToAdd);
         newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
-        // if (this.segmentRecord.assetNumber || this.segmentRecord.assetFamily) {
-        //     this.saveAssetDataSegment(newElementToAdd);
-        // } else {
-        angular.element('#opCodeAssetTypeDataSegmentModal').modal('hide');
-        this.prepareElementToDisplay( newElementToAdd );
-        this.customDataCaptureView.push( newElementToAdd );
-        this.loadUILayout();
-        this.loadPieceLevelDataCaptureGrid();
-        this.dataModified();
-        // }
+        newElementToAdd.elementSpecInputType = this.segmentRecord.assetInputType;
+        if (this.segmentRecord.assetInputType == "assetNumber") {
+            newElementToAdd.elementSpecInputValue = this.segmentRecord.assetNumber;
+        } else if (this.segmentRecord.assetInputType == "assetFamily") {
+            newElementToAdd.elementSpecInputValue = this.segmentRecord.assetFamily;
+        }
+        if (this.isDuplicateDataSegment(newElementToAdd)) {
+            this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_OPERATION;
+            angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
+            return;
+        }
+        let params = {
+            "businessUnit":   this.userData.businessUnit,
+            "elementType":    "recordAsset",
+            "assetInputType": this.segmentRecord.assetInputType
+        };
+        if (this.segmentRecord.assetInputType === 'assetNumber') {
+            params.assetNumber = this.segmentRecord.assetNumber;
+        } else if (this.segmentRecord.assetInputType === 'assetFamily') {
+            params.assetNumber = this.segmentRecord.assetFamily;
+        }
+        this.dataService.validateAssetNumberOrFamily(params).then(result => result.data).then(data => {
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] || data.message;
+                angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
+                return;
+            }
+            this.prepareElementToDisplay( newElementToAdd );
+            this.customDataCaptureView.push( newElementToAdd );
+            this.loadUILayout();
+            this.loadPieceLevelDataCaptureGrid();
+            this.dataModified();
+        });
     }
 
     dataSegmentFindFormGridClickOK (selectedRows) {
