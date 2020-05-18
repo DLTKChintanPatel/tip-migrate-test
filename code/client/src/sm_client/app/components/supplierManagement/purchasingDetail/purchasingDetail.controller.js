@@ -1,4 +1,4 @@
-// LINT_TAG 29D700593E28F25FD49EB8D7927A1A11DFD407A41E369C7DF43863C9001E0C18
+// LINT_TAG B14E18FB6E7C6CCD1E1FC814913A37BD6D83F8A05201A2F8D3A26245F03B432D
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -276,7 +276,8 @@ class PurchasingDetailController extends SupplierManagementController {
         self.pdService.canSave = false;
     }
 
-    needUpdate() {
+    needUpdate(source) {
+        $log.info('needUpdate: ' + source);
         if ( this.pdService.userCanEdit ) {
             this.pdService.canSave = true;
         } else {
