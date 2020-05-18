@@ -1,4 +1,4 @@
-// LINT_TAG 5EFAE1F4BA507FDFB45513AC5C605323CC6137F31B802E406CCBD9227D0383AA
+// LINT_TAG 2E9558333EE921CCAB01211DA6ECE4728B2DA570D5C788E49F8AAC1CC63882E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,6 +57,8 @@ public class GRouteCodeDAO extends BaseDAO{
         cr.setProjection(Projections.projectionList().add(Projections.property("routeCode"), "routeCode"));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("planNumber", 0L));
+        cr.add(Restrictions.eq("planRevision", 0L));
         cr.addOrder(Order.asc("routeCode"));
         List<Object> RouteCodeList = cr.list();   
         return RouteCodeList;

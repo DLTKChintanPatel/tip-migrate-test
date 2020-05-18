@@ -1,4 +1,4 @@
-// LINT_TAG C36F51F74D238A067ED76BA3E60D966C6027D59C72CB69BCC4CB288442B361C8
+// LINT_TAG 364F9C0083E19F0C4D3300571A7FAC82FE0DB02ADADAA0EEC9F64D1ECBA407D3
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2491,7 +2491,12 @@ public class TraceableConfigurationListService {
                 bomLowerList.get(i).setTraceByHeatCode(item.getTraceByHeatCode());
                 bomLowerList.get(i).setItemType(item.getItemType());
                 if(itemExt!= null) {
-                    bomLowerList.get(i).getSnBomLowerExt().setTraceByInventoryItemNumber(itemExt.getTraceByInventoryItemNumber());
+                    String traceByInvItemNum = itemExt.getTraceByInventoryItemNumber();
+                    if ("true".equals(traceByInvItemNum) || "T".equals(traceByInvItemNum)) {
+                        bomLowerList.get(i).getSnBomLowerExt().setTraceByInventoryItemNumber("T");
+                    } else {
+                        bomLowerList.get(i).getSnBomLowerExt().setTraceByInventoryItemNumber("F");
+                    }
                 }
             }
         }

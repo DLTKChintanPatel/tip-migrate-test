@@ -1,4 +1,4 @@
-// LINT_TAG 5F271F266D42F3A79A70E3E82C30DBF8CC0422A00511AB0C93ED5392D7B18E6A
+// LINT_TAG BB2713586CD222C5DC9B4C60CA338350C803FB30ABE4398FA5A41F1B863E9A47
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -393,6 +393,7 @@ public class StgBomDAO {
         snBomLower.setTraceByTraceCode(itemMasterForBom.getTraceByTraceCode());
         snBomLower.setTraceByWorkOrder(itemMasterForBom.getTraceByWorkOrder());
         snBomLower.setTraceByUid(itemMasterForBom.getTraceByUid());
+        snBomLower.setTraceByShelfLife(itemMasterForBom.getTraceByShelfLife());
 
         return snBomLower;
     }
