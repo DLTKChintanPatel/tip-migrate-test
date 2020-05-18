@@ -1,9 +1,19 @@
-// LINT_TAG 67FFDBEE8F2BF1A19EB609F37FAE167587F83EA51624C0B6FEC503A6D3FF16A7
+// LINT_TAG FE3468F7F92DF19BF6939789B7D04D7ED429DFCC901E61E2BC36ACA101B64A44
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
 import com.opencsv.CSVWriter;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import org.apache.commons.codec.binary.Base32;
+import org.apache.commons.collections.map.MultiKeyMap;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.SessionFactory;
+import org.hibernate.internal.SessionImpl;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -26,17 +36,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import oracle.jdbc.OracleTypes;
-import org.apache.commons.codec.binary.Base32;
-import org.apache.commons.collections.map.MultiKeyMap;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.hibernate.SessionFactory;
-
-import org.hibernate.internal.SessionImpl;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "TablesNameDAO")
 @Transactional
@@ -273,7 +272,7 @@ public class TablesNameDAO {
             CallableStatement oraclePstmt = null;
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && (parentFieldName != null)){
                 oraclePstmt = connection.prepareCall(query);
-                oraclePstmt.registerOutParameter(columnCount + 1, OracleTypes.NUMBER);
+                oraclePstmt.registerOutParameter(columnCount + 1, 2); // OracleTypes.NUMBER
 
             }
 //            logger.debug("Query created Successfully");

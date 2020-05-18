@@ -1,4 +1,4 @@
-// LINT_TAG A7B2F8C9327C065C95288CCA43944171675BD343A149C58BBE464001050C6B4E
+// LINT_TAG 372232A6E67B8B40D25848303A8839574BE54C9632FB81A91455E7E44934E335
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,6 +53,8 @@ import com.tiptech.tipqaservices.dto.GageRRDetailsRequestDTO;
 import com.tiptech.tipqaservices.dto.GageRRDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAssetStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGtToolUseResponseDTO;
+import com.tiptech.tipqaservices.dto.GetToolsForLabelRequestDTO;
+import com.tiptech.tipqaservices.dto.GetToolsForLabelResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInByEmployeeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInByEmployeeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromCustomerListRequestDTO;
@@ -1383,6 +1385,19 @@ public class GageAndToolController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             //return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/gt/getToolForLabelPrinting", method = RequestMethod.PUT)
+    public @ResponseBody GetToolsForLabelResponseDTO getToolForLabelPrinting(@RequestBody GetToolsForLabelRequestDTO request) {
+        GetToolsForLabelResponseDTO response = new GetToolsForLabelResponseDTO();
+        try {
+            response = gageAndToolService.getToolForLabelPrinting(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

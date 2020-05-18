@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncCreatePredispSubreport4" pageWidth="555" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="changeEventSubreport" pageWidth="555" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -12,12 +12,12 @@
 	<field name="specInstRev" class="java.lang.Long"/>
 	<field name="whoModified" class="java.lang.String"/>
 	<field name="dateModified" class="java.util.Date"/>
-	<field name="instText" class="java.lang.String"/>
+	<field name="instImage" class="java.awt.Image"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="30" splitType="Immediate">
+		<band height="378" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
 				<reportElement x="0" y="0" width="60" height="12" uuid="7f4a1723-650d-477e-bf52-9fc2adcfa285"/>
@@ -61,11 +61,12 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{dateModified}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight">
-				<reportElement stretchType="ContainerHeight" x="10" y="12" width="545" height="18" uuid="0a66d9a6-5d36-41f6-a3dd-91b6fd61c47c"/>
-				<textElement markup="html"/>
-				<textFieldExpression><![CDATA[$F{instText}]]></textFieldExpression>
-			</textField>
+			<image hAlign="Center" vAlign="Middle">
+				<reportElement x="0" y="12" width="555" height="370" isRemoveLineWhenBlank="true" uuid="e1f14669-d988-4fd7-9d00-9daf99f2d250">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<imageExpression><![CDATA[$F{instImage}]]></imageExpression>
+			</image>
 		</band>
 	</detail>
 </jasperReport>

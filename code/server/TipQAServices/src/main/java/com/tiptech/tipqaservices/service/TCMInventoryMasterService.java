@@ -1,4 +1,4 @@
-// LINT_TAG ECDFEAD40EDA34084C22F9E4C302BC85DBA5640DCE9E8DEF141F78F087E58ECD
+// LINT_TAG 42C9932468B40CC191FCE3CFB5D1FCD32B97627A6FE1B87366A8F872CD5AE50D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -533,7 +533,8 @@ public class TCMInventoryMasterService {
             throw new Exception("LOW_LEVEL_PART_NUM_DOES_NOT_EXIST");
         }
 
-        if (!StringHelper.isNullorEmpty(workOrder.getProject()) && !validateProject(workOrder, inventory, businessUnitList)) {
+        GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(workOrder.getPartNumber(), businessUnitList);
+        if (!"T".equals(itemMasterExt.getSuppressMatAllocToHost()) && !StringHelper.isNullorEmpty(workOrder.getProject()) && !validateProject(workOrder, inventory, businessUnitList)) {
             throw new Exception("MATERIAL_PROJECT_VALIDATION_FAILED");
         }
 

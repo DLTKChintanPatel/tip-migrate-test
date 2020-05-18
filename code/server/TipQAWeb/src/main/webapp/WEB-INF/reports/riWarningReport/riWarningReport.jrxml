@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2020-05-15T14:37:23 -->
+<!-- 2020-05-18T07:22:31 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="template_Table" pageWidth="792" pageHeight="612" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="1a0aa80b-dc07-4dca-bdbc-aa78eeb0d12b">
 	<property name="ireport.zoom" value="0.6830134553650706"/>
 	<property name="ireport.x" value="0"/>
@@ -67,10 +67,10 @@
 		</band>
 	</title>
 	<detail>
-		<band height="571" splitType="Stretch">
+		<band height="204" splitType="Stretch">
 			<componentElement>
 				<reportElement positionType="Float" x="0" y="141" width="752" height="59" isRemoveLineWhenBlank="true" uuid="7786bb05-503a-4b6a-991a-a7bcf3abad07">
-					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.grid.JSSGridBagLayout"/>
 					<printWhenExpression><![CDATA[$P{Header1} != null]]></printWhenExpression>
 				</reportElement>
 				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
@@ -334,8 +334,8 @@
 				</jr:table>
 			</componentElement>
 			<componentElement>
-				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="40" width="752" height="60" isRemoveLineWhenBlank="true" uuid="dafc1946-4f71-4c06-a585-5434be498efe">
-					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
+				<reportElement positionType="Float" x="0" y="40" width="752" height="60" isRemoveLineWhenBlank="true" uuid="dafc1946-4f71-4c06-a585-5434be498efe">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.grid.JSSGridBagLayout"/>
 					<property name="net.sf.jasperreports.export.headertoolbar.table.name" value=""/>
 				</reportElement>
 				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">

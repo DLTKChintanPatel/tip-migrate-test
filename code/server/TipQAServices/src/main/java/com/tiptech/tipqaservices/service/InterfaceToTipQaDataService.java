@@ -1,4 +1,4 @@
-// LINT_TAG 71FB4AA4156679F1B34C6F2A721F48D444570D1811BA503C92EC4447798341A8
+// LINT_TAG 80750CC5266B164F42118CBFB2394F37419289A459AA8A6C83B81D520793432C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,7 +53,9 @@ import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.RiPoLineShipmentDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
+import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
+import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
 import com.tiptech.tipqadatamodel.dao.SrCommodityStatusDAO;
 import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
@@ -107,7 +109,6 @@ import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
-import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
@@ -255,10 +256,11 @@ import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
-import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -338,6 +340,8 @@ public class InterfaceToTipQaDataService {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
+    @Autowired
+    private ShopFloorDAO shopFloorDAO;
 
     @Autowired
     private GCommCodeDAO gCommCodeDAO;
@@ -4208,17 +4212,38 @@ public class InterfaceToTipQaDataService {
                         } else {
                             response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                         }
+                    }
+                }
+            }
+            if (!isNull(snSetup) && !isNull(stgWorkOrder)) {
+                List<GWorkOrderOperationSteps> woOpSteps = workOrderDAO.getOrderedGWorkOrderOperationSteps(
+                        stgWorkOrder.getWorkOrder(), null, null, null, businessUnit,
+                        buList.size() > 1 ? buList.get(1) : "");
+                if (!woOpSteps.isEmpty()) {
+                    GWorkOrderOperationSteps woOpStep = woOpSteps.get(0);
+                    if(!isNull(woOpStep.getOperationCode()) && woOpStep.getOperationCode().equals(snSetup.getDfltLabelOpCode())) {
+                        woOpStep.setOperationStatus("C");
+                        woOpStep.setQtyMfg(lotQty);
+                        woOpStep.setWhoModifiedStep("system");
+                        woOpStep.setDateModifiedStep(dateUtils.getCurrentDBDate());
+                        workOrderDAO.saveGWorkOrderOperationSteps(woOpStep, false);
+                        UpdateWorkOrderOperationStepsRequestDTO mrbUploadReq = new UpdateWorkOrderOperationStepsRequestDTO();
+                        mrbUploadReq.setBusinessUnit(businessUnit);
+                        mrbUploadReq.setWorkOrder(stgWorkOrder.getWorkOrder());
+                        mrbUploadReq.setBusinessUnit(businessUnit);
+                        mrbUploadReq.setRouteRev(woOpStep.getRouteRev());
+                        mrbUploadReq.setOperationCode(woOpStep.getOperationCode());
+                        mrbUploadReq.setStepOrder(woOpStep.getStepOrder());
+                        mrbUploadReq.setStepOrderSub(woOpStep.getStepOrderSub());
+                        mrbUploadReq.setDateCodeQuantity(0L);
 
-                        if (!isNull(snSetup) && !isNullorEmpty(transTmp.getOperation()) && !isNullorEmpty(
-                                snSetup.getDfltLabelOpCode()) && transTmp.getOperation().equals(
-                                snSetup.getDfltLabelOpCode())) {
-                            List<GWorkOrderOperationSteps> woOpSteps = workOrderDAO.getGWorkOrderOperationSteps(
-                                    transTmp.getWorkOrder(), transTmp.getOperation(), null, null, businessUnit,
-                                    buList.size() > 1 ? buList.get(1) : "");
-                            for (GWorkOrderOperationSteps woOpStep : woOpSteps) {
-                                woOpStep.setOperationStatus("C");
-                                woOpStep.setQtyMfg(lotQty);
-                                workOrderDAO.saveGWorkOrderOperationSteps(woOpStep, false);
+                        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
+
+                        if (!isNull(gBusinessUnit)) {
+                            String masterBusinessUnit = gBusinessUnit.getParentBu();
+                            boolean outboundActivated = (gBusinessUnit.getActivateOutboundMfg().equals("T") && !isNullorEmpty(stgWorkOrder.getWorkOrder()));
+                            if (outboundActivated) {
+                                shopFloorDAO.mrbUpload(mrbUploadReq, masterBusinessUnit, new ArrayList<>(), "system", null);
                             }
                         }
                     }
@@ -6397,8 +6422,12 @@ public class InterfaceToTipQaDataService {
                 if (!isNull(receiver.getDateRec()) && !isNull(receiver.getPartNumber())) {
                     GItemMaster gItemMaster = itemDAO.getGItemMaster(receiver.getPartNumber(), businessUnit);
                     if (!isNull(gItemMaster) && "T".equals(
-                            gItemMaster.getTraceByShelfLife()) && (gItemMaster.getShelfLife() > 0)) {
-                        riTransact.setShelfLifeExpire(receiver.getDateRec());
+                            gItemMaster.getTraceByShelfLife()) && gItemMaster.getShelfLife() != null &&
+                            (gItemMaster.getShelfLife() > 0)) {
+                        riTransact.setShelfLifeExpire(
+                                DateUtils.addOrSubtractBusinessDays(
+                                        receiver.getDateRec(),
+                                        Math.toIntExact(gItemMaster.getShelfLife())));
                     }
                 }
                 riTransact.setBusinessUnit(businessUnit);
@@ -6632,7 +6661,7 @@ public class InterfaceToTipQaDataService {
                     //Should be T or B - Update TM Personnel
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Updating TM Personnel record: " + stgPersonnel.getPersonnelId(), logs);
-                    //TM Personnel UPDATE Begins				
+                    //TM Personnel UPDATE Begins
                     TmPersonnel tmPersonnel = stgPersonnelDAO.getTmPersonnel(stgPersonnel.getLoginid(),
                             stgPersonnel.getPersonnelId());
                     boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);

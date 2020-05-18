@@ -1561,27 +1561,27 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     "GROUP_ID, " +
                     "TRANSACTION_TYPE, " +
                     "INSPECTION_STATUS_CODE,"+
-                    " LAST_UPDATE_DATE, " +
+                    " LAST_UPDATE_DATE, " + //5
                     "LAST_UPDATED_BY, " +
                     "CREATION_DATE, " +
                     "CREATED_BY, " +
                     "LAST_UPDATE_LOGIN, " +
-                    "TRANSACTION_DATE, "+
+                    "TRANSACTION_DATE, "+  //10
                     "PROCESSING_STATUS_CODE, " +
                     "PROCESSING_MODE_CODE, " +
                     "TRANSACTION_STATUS_CODE, " +
                     "INTERFACE_SOURCE_CODE, "+
-                    "AUTO_TRANSACT_CODE, " +
+                    "AUTO_TRANSACT_CODE, " +  //15
                     "TO_ORGANIZATION_ID ," +
                     "RECEIPT_SOURCE_CODE," +
                     "SOURCE_DOCUMENT_CODE, " +
                     "PO_HEADER_ID, "+
-                    "PO_LINE_ID, " +
+                    "PO_LINE_ID, " +  //20
                     "PO_LINE_LOCATION_ID, " +
                     "REQUISITION_LINE_ID, "+
                     "REQ_DISTRIBUTION_ID ,"+
                     "DESTINATION_TYPE_CODE, " +
-                    "VALIDATION_FLAG, " +
+                    "VALIDATION_FLAG, " +  //25
                     "QUANTITY," +
                     " LOCATOR_ID, "+
                     "LOCATOR,"+
@@ -1596,12 +1596,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         groupId + ", " +
                         " 'DELIVER', " +
                         "'DELIVER', " +
-                        " SYSDATE, " +
+                        " SYSDATE, " +  //5
                         "-1, " +
                         "SYSDATE, " +
                         "-1, " +
                         "-1, " +
-                        "SYSDATE, " +
+                        "SYSDATE, " +  //10
                         "'PENDING', " +
                         "'BATCH', " +
                         "'PENDING', " +
@@ -1611,18 +1611,18 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 addSqlValue(sql, inspectOrigin ? "INTERNAL ORDER" : "VENDOR", true);
                 addSqlValue(sql, inspectOrigin ? "REQ" : "PO", true);
                 addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[0] ,true);
-                addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[1] ,true);
+                addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[1] ,true);  //20
                 addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[2] ,true);
                 addSqlValue(sql, inspectOrigin && receiverData != null ?  receiverData[0] : null ,true);
                 addSqlValue(sql, inspectOrigin && receiverData != null ? receiverData[1] : null,true);
                 sql.append(" 'INVENTORY', 'Y', ");
-                addSqlValue(sql, qtyValues.get(iter), true);
+                addSqlValue(sql, qtyValues.get(iter), true); //26
                 addSqlValue(sql, locatorFields[0], true);
                 addSqlValue(sql, locatorFields[1], true);
                 addSqlValue(sql, locatorFields[2], true);
                 addSqlValue(sql, riPoDistributions.getProjectId(), true);
                 addSqlValue(sql, riPoDistributions.getTaskId(), true);
-                addSqlValue(sql, riPoDistributions.getPoDistributionId(), false);
+                addSqlValue(sql, riPoDistributions.getPoDistributionId() == 0? null : riPoDistributions.getPoDistributionId(), false);
                 sql.append(" )");
 
                 SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
@@ -1873,6 +1873,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Object [] locationControlRecord = null;
         Object[] baseSubInv = null;
 
+        //getting subinventoryList
         //object[0] = SECONDARY_INVENTORY_NAME
         //object[1] = ORGANIZATION_ID
         List<Object[]> subInventoryList = getSubInventoryList(session, orgId);
@@ -1886,6 +1887,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         }
         String subInventoryLocBin = getSubInventoryLoc(gHostTrans, iteratorNo);
 
+        // Validating Locations and Bin Locations
         if(     isNullorEmpty(gHostTrans.getLocationAccept()) ||
                 isNullorEmpty(gHostTrans.getLocationReject()) ||
                 isNullorEmpty(gHostTrans.getLocationScrap()) ||
@@ -1900,7 +1902,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         boolean locationEnteredInWarehouse = "ACCEPT".equalsIgnoreCase(acceptRejectType) && !isNullorEmpty(gHostTrans.getLocationAccept());
         String dfltSubInvAcceptLoc = null;
 
-        if("ACCEPT".equalsIgnoreCase(acceptRejectType) && locationEnteredInWarehouse) {
+        if("ACCEPT".equalsIgnoreCase(acceptRejectType) && !locationEnteredInWarehouse) {
             List<Object[]> locationControlList = getLocationControlCode(session, gHostTrans, now, orgId);
             if(locationControlList.isEmpty()) {
                 String logTrace = "The Default Subinventory and/or Locator could not be found in Oracle ERP for Part Number "+ gHostTrans.getPartNumber() +
@@ -1945,6 +1947,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 }
                 String logTrace = "Cannot send DELIVER Transaction because of incomplete " + option  +"." +"\n"+
                         "Location Code is empty for Transaction Type "+acceptRejectType +" for a Non-Project/Task Controlled Receiver PO.";
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        logTrace, logs);
+                throw new Exception(logTrace);
+            }
+
+            if(locationControlCode > 1 && !isNullorEmpty(subInvLoc)) {
+                String logTrace = "In Oracle, Part Number "+ gHostTrans.getPartNumber() +" has Locator Control setup in the Item Master. " +
+                        " Either remove Locator Control for the material or remove the Accept Location in Warehouse Setup in TIPQA.";
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         logTrace, logs);
                 throw new Exception(logTrace);
@@ -2262,15 +2272,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             List<RiPoDistributions> riPoDistributionsList = riPoDistributionsDAO.getRiPoDistributionListByReceiverAndHostOrderNum(
                     record.getQaOrderNumber(), record.getHostOrderNumber(),record.getBusinessUnit());
             qtyValues = getDeliverQuantity(riPoDistributionsList, record);
-            tipQaReceiverValues = getTipQaReceiverValues(agentInfo, record, orgId, sessionFactoryORA, logId, logs);
-            BigDecimal poHeaderId = null;
-            BigDecimal poLineId = null;
-            BigDecimal poLocationId = null;
-            if (tipQaReceiverValues.size() > 0) {
-                poHeaderId = tipQaReceiverValues.get(0);
-                poLineId = tipQaReceiverValues.size() > 1 ? tipQaReceiverValues.get(1) : null;
-                poLocationId = tipQaReceiverValues.size() > 2 ? tipQaReceiverValues.get(2) : null;
-            }
+            Object[] receiverData = getReceiverRecordFromView(session, record.getInspOrigin(), record.getHostOrderNumber());
+            boolean inspectOrigin = "I".equals(record.getInspOrigin());
             Boolean enableOkay = true;
             try {
                 Long groupId = getNextGroupIDForRcvInterface(agentInfo, session, logId, logs);
@@ -2307,9 +2310,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     sql.append(" SYSDATE, -1, SYSDATE, -1, -1, SYSDATE, 'PENDING', 'BATCH', 'PENDING', 'RCV', 'RECEIVE', 'VENDOR', ");
                     addSqlValue(sql, orgId, true);
                     addSqlValue(sql, "PO", true);
-                    addSqlValue(sql, poHeaderId, true);
-                    addSqlValue(sql, poLineId, true);
-                    addSqlValue(sql, poLocationId, true);
+                    addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[0] ,true);
+                    addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[1] ,true);
+                    addSqlValue(sql, inspectOrigin || receiverData == null ? null : receiverData[2] ,true);
                     sql.append(" 'RECEIVING', 'Y', ");
                     addSqlValue(sql, groupId, true);
                     addSqlValue(sql, quantity, false);
@@ -2330,7 +2333,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     if (deliveryDisable) {
                         insertIntoGHostTransDeliver(agentInfo, record, interfaceTransId, orgId, status, logId, logs);
                     } else {
-                        Long interfaceTransIdForLotCode =  insertIntoRcvTransInterfaceForDeliveryEnable(agentInfo, iter, record, qtyValues, acceptReject[iter],
+                        Long interfaceTransIdForLotCode = insertIntoRcvTransInterfaceForDeliveryEnable(agentInfo, iter, record, qtyValues, acceptReject[iter],
                                 orgId, interfaceTransId, sessionFactoryORA, logId, logs, now);
                         enableOkay &= (notNull(interfaceTransIdForLotCode));
                         if (lotCodeProcess) {
