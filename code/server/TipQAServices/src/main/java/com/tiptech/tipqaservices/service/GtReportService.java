@@ -1,4 +1,4 @@
-// LINT_TAG AC206204ABC3DE010DA759C83A23872FB97621F0C2A7581ACD62DC45E0C85F51
+// LINT_TAG E19E2BA8032B5BC5B5BAE24FCD73D3434BFC63A4B864C38038414051F8A184BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,7 +68,7 @@ import com.tiptech.tipqadatamodel.dto.GtProcessReportToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByEmployeeDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByTransferDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtStdUsedCalReportResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalStdUsedReport;
 import com.tiptech.tipqadatamodel.dto.GtStdUsedReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtTestStationReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCurrentlyInUseReportRequestDTO;
@@ -480,7 +480,7 @@ public class GtReportService {
             JRBeanCollectionDataSource relationDataSource = new JRBeanCollectionDataSource(resultList);
             parameters.put("relationData", relationDataSource);
 
-            List<GtStdUsedCalReportResponseDTO> standToolDataReportList = getStdToolCalReport(gtsnRecord.getToolNum(), req.getBusinessUnit(), gtsnRecord.getGtsn());
+            List<GtCalStdUsedReport> standToolDataReportList = gtCalStdUsedDAO.getGtStdToolUsedForReport(req.getBusinessUnit(), gtsnRecord.getGtsn());
             JRBeanCollectionDataSource standToolDataSource = new JRBeanCollectionDataSource(standToolDataReportList);
             parameters.put("standToolData", standToolDataSource);
         }
@@ -1563,20 +1563,6 @@ public class GtReportService {
             gtProcessReportToolCriteriaList = prepareCriteriaDtoForReport(critList, businessUnits, null);
         }
         return gtProcessReportToolCriteriaList;
-    }
-
-    private List<GtStdUsedCalReportResponseDTO> getStdToolCalReport (String toolNum, String businessUnit, Long gtsn){
-        List<GtStdUsedCalReportResponseDTO> standToolDataReportList = new ArrayList<>();
-
-        List<GtStdUsedReportResponseDTO> standToolDataList = gageAndToolService.getGtStdToolsUsedList(toolNum, businessUnit);
-        for(GtStdUsedReportResponseDTO standToolData : standToolDataList) {
-            GtStdUsedCalReportResponseDTO gtStdUsedCalReportResponse = new GtStdUsedCalReportResponseDTO();
-            copyProperties(standToolData, gtStdUsedCalReportResponse);
-            gtStdUsedCalReportResponse.setGtsn(gtsn);
-            standToolDataReportList.add(gtStdUsedCalReportResponse);
-        }
-
-        return standToolDataReportList;
     }
 
     private String getReportFrequeny(Long frequency, String frequencyType){
