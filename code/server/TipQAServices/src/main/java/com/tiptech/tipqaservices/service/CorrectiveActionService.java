@@ -981,7 +981,7 @@ public class CorrectiveActionService extends BaseDAO {
             caTaskPlanDTO.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, request.getEscNotifyWfl(), caTaskPlanDTO.getBusinessUnit()));
         }
         //Send email on assignedTo field change
-        if((("WFL".equals(caRecord.getCaStatus()) || "WCL".equals(caRecord.getCaStatus())) && (((!isNullorEmpty(caTaskPlanDTO.getAssignTo()) && caTaskPlanOrig.getAssignTo() !=null) && !caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo())) || (!isNullorEmpty(caTaskPlanDTO.getAssignTo()) && isNullorEmpty(caTaskPlanOrig.getAssignTo())))){
+        if(("WFL".equals(caRecord.getCaStatus()) || "WCL".equals(caRecord.getCaStatus())) && (((!isNullorEmpty(caTaskPlanDTO.getAssignTo()) && caTaskPlanOrig.getAssignTo() !=null) && !caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo())) || (!isNullorEmpty(caTaskPlanDTO.getAssignTo()) && isNullorEmpty(caTaskPlanOrig.getAssignTo())))){
             notificationTemplateService.writeEmailRecordForCa(caRecord, "", "", false, caTaskPlanDTO.getAssignTo(), "");
         }
         //Clear escalation fields on clear of assigned to field
