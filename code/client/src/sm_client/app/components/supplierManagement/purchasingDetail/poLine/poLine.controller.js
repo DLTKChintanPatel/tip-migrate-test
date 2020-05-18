@@ -1,4 +1,4 @@
-// LINT_TAG 383DF0FBB7161F723F8FD59941772789AD978182E00953AB07ADDF30976E0769
+// LINT_TAG 3A3593A14951B256C8B15FBCB69DFB0ACB3149806A6C35C7B683CEA21F2C794E
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -33,10 +33,7 @@ class PoLineController extends PurchasingDetailController {
 
         this.gridContainer = 'gridContainer';
         this.purchasePOLineGenericName = this.enums.SUPPLIER_PURCHASE_CLAUSE_GENERIC_NAME;
-        this.poLineService.getPurchaseLineClauseList().then(data => {
-            $log.info('this.poLineService.clauseList :' + this.poLineService.clauseList.length);
-            this.gridConfig = this.listGridConfig();
-        });
+        this.gridConfig = this.listGridConfig();
         this.gridcanedit = false;
 
         let self = this;
@@ -82,7 +79,7 @@ class PoLineController extends PurchasingDetailController {
                 "bindValue":               "poLineNotes",
                 "attachmentSettingsName":  "poLineNoteAttachSettings",
                 "attachmentSaveEventName": "savePOLineNoteAttachments",
-                "ngChangeEventName":       "needUpdate",
+                "ngChangeEventName":       "needUpdateForPurchaseOrderLineNotes",
                 "zoomMemoEventName":       "openZoomMemoForm"
             }
         ];
@@ -130,6 +127,18 @@ class PoLineController extends PurchasingDetailController {
         this.poLineService.activeCancel = false;
     }
 
+    needUpdateForPurchaseOrderLineNotes () {
+        let convert = this.poLineService.origPoLineNotes;
+        let newConvert = convert;
+        do {
+            convert = newConvert;
+            newConvert = convert.replace('<br/>', '<br>');
+        } while (newConvert != convert);
+        if (this.poLineService.currentPOLine.poLineNotes != newConvert) {
+            this.needUpdate('purchaseOrderLineNotes');
+        }
+    }
+
     initAttachmentBars() {
         this.poLineNoteAttachSettings = {
             "isViewOnly":          !this.poLineService.canEditAndIsActivePO,
@@ -162,7 +171,7 @@ class PoLineController extends PurchasingDetailController {
     savePOLineNoteAttachments(attachmentGrp) {
         this.poLineService.currentPOLine.attachmentGrp = attachmentGrp;
         this.poLineService.currentPOLine.isAttachmentRevised = 'T';
-        this.needUpdate();
+        this.needUpdate('savePOLineNoteAttachments');
     }
 
     listGridConfig() {
@@ -226,6 +235,25 @@ class PoLineController extends PurchasingDetailController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             self.selectClauseRow();
+        };
+
+        gridConfig['onKeyDown'] = (e) => {
+            var selKey = e.component.getSelectedRowKeys();
+            if (selKey.length) {
+                var currentKey = selKey[0];
+                var index = e.component.getRowIndexByKey(currentKey);
+                if (e.jQueryEvent.keyCode == 38) {
+                    index--;
+                    if (index >= 0) {
+                        e.component.selectRowsByIndexes([ index ]);
+                        e.jQueryEvent.stopPropagation();
+                    }
+                } else if (e.jQueryEvent.keyCode == 40) {
+                    index++;
+                    e.component.selectRowsByIndexes([ index ]);
+                    e.jQueryEvent.stopPropagation();
+                }
+            }
         };
 
         gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.purchasePOLineGenericName);

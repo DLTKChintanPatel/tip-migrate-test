@@ -1,4 +1,4 @@
-// LINT_TAG E54BC27E8442D14336179D2EF6E6126E4A1B6085C8D5CF7ECC02C23DFDC1352D
+// LINT_TAG 760C7A770C3FF2EAEE1404C2B5F7969FDCEA9D9434238FEFC9D8202B2B2E4A23
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -42,6 +42,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         this.resolveInventoryPromise;
         this.invalidInventoryListGridContainer = this.enums.INVALID_INVENTORY_LIST_GRID_CONTAINER;
         this.riSubTierAssociationsToSave = [];
+        this.riSelectSIModalHasClosed = false;
         this.activate();
     }
 
@@ -222,6 +223,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             });
         } else {
             this.domain.riAssociatedSubTierSuppliersGridData = [];
+            this.riSelectSIModalHasClosed = false;
             this.findFormLoaded.riinitiationmodal = true;
             this.timeout(() => {
                 openRIInitiationModal(this);
@@ -437,17 +439,22 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     selectSI () {
         this.selectSIDefer = this.$q.defer();
-        if (this.domain.riSetup.activateSrcInsp == 'T') {
-            openRiSelectSIModal();
+        if (!this.riSelectSIModalHasClosed) {
+            if (this.domain.riSetup.activateSrcInsp == 'T') {
+                openRiSelectSIModal();
+            } else {
+                this.selectedSIRecord = null;
+                this.autoFillWithSelectedSI = false;
+                this.selectSIDefer.resolve([]);
+            }
         } else {
-            this.selectedSIRecord = null;
-            this.autoFillWithSelectedSI = false;
             this.selectSIDefer.resolve([]);
         }
         return this.selectSIDefer.promise;
     }
 
     riSelectSIClickOk (siRecord) {
+        this.riSelectSIModalHasClosed = true;
         this.selectedSIRecord = siRecord;
         if (siRecord) {
             if (this.domain.riSetup.autofillRcvrCrit == 'M') {
@@ -469,6 +476,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     riSelectSIClickCancel () {
+        this.riSelectSIModalHasClosed = true;
         this.selectedSIRecord = null;
         this.autoFillWithSelectedSI = false;
         this.selectSIDefer.resolve([]);

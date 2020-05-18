@@ -1,4 +1,4 @@
-// LINT_TAG 52FAA21E00B937F399F0883D7E038E7EA71EA8674635CB691F582516E8408A64
+// LINT_TAG C5855CD11A0FB4F7995774E7C2B925BAEA6CD5AF533E6015048A48EC5F85FA06
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8752,6 +8752,10 @@ class DataService {
 
     updateSiRecordTotalQty(params) {
         return this.doPut('ri/updateSiRecordTotalQty', params);
+    }
+
+    validateAssetNumberOrFamily(params) {
+        return this.doPut('sn/dataCapture/validateAssetNumberOrFamily', params);
     }
 
     static factory($q, $http, restService) {

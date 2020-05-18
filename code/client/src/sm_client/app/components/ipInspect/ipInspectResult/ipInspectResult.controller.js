@@ -1,4 +1,4 @@
-// LINT_TAG B45698C06AFB915362FE946769BA225962977B00F85685B5CD49A890444DBB41
+// LINT_TAG AD0F7D050EF3029FE12102B6598CAA4CFF7C9A5A835B8DF256B1F3E7E942FEF1
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -994,15 +994,11 @@ class IpInspectResultController extends IpInspectController {
             this.warningMessage = this.vari[0].REQ_ONE_ATTACHMENT + "\n\n" + this.warningMessage;
         }
 
-        //Check NRC QTY  this is checked by this.checkOpenNc() method
-        // if ( this.inspectionData.ipTypeObj.preventCompleteWoNc == "T" && this.inspectionData.ipRec.qtyMrb > 0) {
-        //     for ( var i = 0;i < this.ipInspectResultGridData.length;i++ ) {
-        //         if(this.ipInspectResultGridData[i].mrpStatus == "N"){
-        //             ok = false;
-        //             this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_OPEN_NC_QTY + "\n\n" + this.warningMessage;
-        //         }
-        //     }
-        // }
+        // Check NRC QTY  this is checked by this.checkOpenNc() method
+        if ( this.inspectionData.ipTypeObj.prvntCmpltOnNcr == "T" && this.inspectionData.ipRec.qtyMrb > 0) {
+            ok = false;
+            this.warningMessage = this.vari[0].THE_IN_PROCESS_INSPECTION_CANNOT_BE_COMPLETED + " " + this.vari[0].QUANTITY_NONCONFORMING_IS_GREATER_THAN_ZERO + "\n\n" + this.warningMessage;
+        }
 
         //Check for missing criteria status
         if ( this.inspectionData.ipTypeObj.statusRequired == "T" ) {
@@ -1068,10 +1064,7 @@ class IpInspectResultController extends IpInspectController {
                             angular.element( '#warningMess' ).modal( 'show' );
                         } else {
                             if (ncsnList.length > 0) {
-                                if (this.inspectionData.ipTypeObj.prvntCmpltOnNcr === 'T') {
-                                    let warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE.replace( "%1%", ncsnList );
-                                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                } else if (this.inspectionData.ipTypeObj.checkForOpenNc == 'M' )  {
+                                if (this.inspectionData.ipTypeObj.checkForOpenNc == 'M' )  {
                                     this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE.replace( "%1%", ncsnList );
                                     this.modalContinue = () => {
                                         this.modalContinue = () => null;
