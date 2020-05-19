@@ -1,4 +1,4 @@
-// LINT_TAG 889DA8EBE27E1D45BDADFC4EAF24617010A6ED6BE263ADCBF3FE2FE0631DB20A
+// LINT_TAG D82D2D803B83D87E0594BF4716BC85A08BE2FA3AC14E431A5270106BD2B812AE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3437,13 +3437,10 @@ class IpInspectController extends ComponentController {
     }
 
     updateRecordsToElementsRelation() {
-        let elementSpecData = [];
+        let elementIds = {};
         for (let element in this.lookUpUIElementById) {
             if (this.lookUpUIElementById[element].isCustomElement) {
-                let spec = {};
-                spec.elementId = this.lookUpUIElementById[element].elementId;
-                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
-                elementSpecData.push(spec);
+                elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
             }
         }
         if (this.hasCustomElement && this.isCustomElementUpdated) {
@@ -3453,7 +3450,7 @@ class IpInspectController extends ComponentController {
                 "moduleRev":         this.iptypeparamsdomain.selectedListRow.typeRev,
                 "moduleName":        "IP",
                 "loginId":           this.userData.loginId,
-                "elementSpecData":   elementSpecData,
+                "elementIds":        elementIds,
                 "screenName":        this.name,
                 "businessUnit":      this.userData.businessUnit
             };
