@@ -20,16 +20,6 @@
               <comment>Screen name in which field is added.</comment>
             </column>
           </key-property>
-          <key-property name="elementSpecInputType" type="string">
-            <column length="20" name="ELEMENT_SPEC_INPUT_TYPE" not-null="true">
-                <comment>Record specific Element input Type specification data i.e. "assetNumber"</comment>
-            </column>
-          </key-property>
-          <key-property name="elementSpecInputValue" type="string">
-            <column length="20" name="ELEMENT_SPEC_INPUT_VALUE" not-null="true">
-                <comment>Record specific Element input value specification data.</comment>
-            </column>
-         </key-property>
         </composite-id>
         <property name="isRequired" type="string">
           <column length="1" name="IS_REQUIRED" not-null="true">
@@ -39,11 +29,16 @@
         <property name="gUiElementsRevision" type="java.lang.Long">
             <column name="G_UI_ELEMENTS_REVISION" precision="10" scale="0"/>
         </property>
+        <property name="elementSpecData" type="clob">
+            <column name="ELEMENT_SPEC_DATA" >
+                <comment>Store record specific element data</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "G_UI_RECORDS_TO_ELEMENTS001" ON "G_UI_RECORDS_TO_ELEMENTS" ("G_UI_CUSTOM_RECORDS_PK", "G_UI_ELEMENTS_PK", "SCREEN_NAME", "ELEMENT_SPEC_INPUT_TYPE", "ELEMENT_SPEC_INPUT_VALUE") 
+      CREATE UNIQUE INDEX "G_UI_RECORDS_TO_ELEMENTS001" ON "G_UI_RECORDS_TO_ELEMENTS" ("G_UI_CUSTOM_RECORDS_PK", "G_UI_ELEMENTS_PK", "SCREEN_NAME") 
     </create>
     <drop></drop>
   </database-object>
