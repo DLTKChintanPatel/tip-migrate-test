@@ -1,4 +1,4 @@
-// LINT_TAG 6005111C4C45B32A3E73A328E10F6538181EBFB47C5C381C7D311171A18E05E
+// LINT_TAG 5BF19E9D290D19B40C104F0D0613385C45F73D608D77F951D93DAFAC175073E
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
@@ -38,8 +38,8 @@ class businessUnitOutboundInterfaceController extends BusinessUnitSetupControlle
         this.sendCompleteInspectionEnabled = 'F';
         params.businessUnit = this.domain.currentBuRecord.businessUnit;
         this.dataService.getSendCompleteInspectionEnabled(params).then(data => {
-            if (data.data.message) {
-                if (data.data.messageType == "ERROR") {
+            if (data.data) {
+                if (data.data.message && data.data.messageType == "ERROR") {
                     this.showWarningMessage(data.data.message);
                 } else {
                     this.sendCompleteInspectionEnabled = 'F';
