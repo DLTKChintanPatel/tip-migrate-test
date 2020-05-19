@@ -1,4 +1,4 @@
-// LINT_TAG 69888A62A6FB2B98BED7FCF0988B3790F29FC19B19218D31DAC0BD2ECA6BF475
+// LINT_TAG 1308BCB17841817077EEF8EDF0630D7FCE67A9B7556767ED1AB2DCB569F6471E
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -850,8 +850,9 @@ class CaTaskPlanController extends CorrectiveActionController {
                 // this.saveData();
                 if ( ( !super.getGoingToState().includes( "app.correctiveaction" ) || super.getGoingToState().includes( "app.correctiveaction.calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
                     super.unlockCa( this.caRecord.casn );
-                    this.domain.setCaReturnState(null);
                 }
+                this.domain.setCaReturnState(null);
+                this.domain.clearPreviousStateData();
                 doLogout = false;
                 break;
             case "tip:download":

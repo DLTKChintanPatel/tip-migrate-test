@@ -1,4 +1,4 @@
-// LINT_TAG 3353386DA731E7489EDDF1EEE5645474B1D670772472AD7F2913E704B9C2B3AC
+// LINT_TAG 6D40AEE4BF83420B7E72F175E6028D8532E95201ABB029A2EB0425B7806D75A0
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -1242,7 +1242,6 @@ class CorrectiveActionController extends ComponentController {
     returnToParent() {
         let destination = this.domain.getCaReturnState();
         if (destination) {
-            this.domain.setCaReturnState(null);
             this.dataService.setCaReturning(true);
             this.$state.go(destination);
         }
@@ -2370,7 +2369,8 @@ class CorrectiveActionController extends ComponentController {
                 $log.info( "goingtostate=", super.getGoingToState() );
                 // this.saveData();
                 if ( ( !super.getGoingToState().includes( "app.correctiveaction" ) ) ) {
-                    this.domain.clearPreviousStateData();
+                    //needs to be inside child methods otherwise if you are in edit mode you lose your link to parent if save was not done first
+                    //this.domain.clearPreviousStateData();
                 }
                 doLogout = false;
                 break;
