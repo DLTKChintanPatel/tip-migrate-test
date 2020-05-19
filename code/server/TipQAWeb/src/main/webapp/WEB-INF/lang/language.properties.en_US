@@ -9960,3 +9960,4 @@ DOCUMENT_NOT_FOUND = The document was not found.
 PREPEND = Prepend
 INSERT_OPTIONS = Insert Options
 TC_REQUIRED_ASSOCIATED_FIELD=The Traceability Method being used requires the associated field to be populated. Do you wish to continue?
+DM_VIWER_ONLY = Access limited to Document Viewer Only

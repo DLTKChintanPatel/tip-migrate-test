@@ -1,4 +1,4 @@
-// LINT_TAG BCBE79AB884BCF5CA954159CFD2CA8864ED895901CBD951168668D5CCBD0B366
+// LINT_TAG 5EF870D5EF0DF59FDA65DAD162B2E972706E39BD1F2F2A702D76640AF25CBA09
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -315,6 +316,9 @@ public class DMDocumentService {
 
     @Autowired
     private ValidationService validationService;
+
+    @Autowired
+    private AccessControlDAO accessControlDAO;
         
 //    @Autowired
 //    private GDepartmentToAprovalsDAO gDepartmentToAprovalsDAO;
@@ -328,9 +332,14 @@ public class DMDocumentService {
         List<String> dmTypes = allowDenyMap.get( "DMTypesView" );
         DmPwadmin dmPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), req.getBusinessUnit(),
                 DmPwadmin.class);
+        AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), req.getBusinessUnit());
         List<DmDocumentResultDTO> responseList = null;
+        boolean limitedTypes = false;
+        if(acIdsBum != null && !isNullorEmpty(acIdsBum.getDmViewerOnly()) && "T".equals(acIdsBum.getDmViewerOnly())) {
+            limitedTypes = true;
+        }
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits( req.getBusinessUnit() );
-        responseList = dmDocumentDAO.getDmDocumentQueryList( req, businessUnitList, dmTypes, dmPwAdmin );
+        responseList = dmDocumentDAO.getDmDocumentQueryList( req, businessUnitList, dmTypes, dmPwAdmin, limitedTypes );
 
         return responseList;
     }

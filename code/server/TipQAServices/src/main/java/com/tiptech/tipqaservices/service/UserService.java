@@ -1,4 +1,4 @@
-// LINT_TAG B13D0BEDA3DDA6CCC03247ED33E42870F82A8D03563AB59CA0C05D630535F8E2
+// LINT_TAG 25393E14FA21BE8C3340F9B6525043093BD1894D1F935354EEBEF9DA307D00E0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -241,7 +241,8 @@ public class UserService {
             businessUnitName = acIds.getDfltBusinessUnit();
         }
         defaultBU = acIds.getDfltBusinessUnit();
-        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, businessUnitName);
+        //AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, businessUnitName);
+        AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(loginId, businessUnitName);
         if(isNull(acIdsBum)) {
             userLoginResponseDTO.setLoginId(loginId);
             userLoginResponseDTO.setMessage("User does not have access to business unit, " + businessUnitName + ".");
@@ -457,6 +458,7 @@ public class UserService {
         }
         userLoginResponseDTO.setLoginId(loginId);
         userLoginResponseDTO.setIsWebAdmin(this.isWebAdmin(acIdsBum));
+        userLoginResponseDTO.setDmViewerOnly(this.isDmViewerOnly(acIdsBum));
         userLoginResponseDTO.setCanEnableLanguages(this.canEnableLanguages(loginId));
         // Need to be able to check for site code enabled
         userLoginResponseDTO.setActivateSupplierBySiteCode(gBusinessUnit.getActivateSupplierBySiteCode().equals("T"));
@@ -1046,6 +1048,14 @@ public class UserService {
             isWebAdmin = true;
         }
         return isWebAdmin;
+    }
+
+    private boolean isDmViewerOnly(AcIdsBum acIdsBum) {
+        boolean isViewOnly = false;
+        if(acIdsBum.getDmViewerOnly().equals("T")) {
+            isViewOnly = true;
+        }
+        return isViewOnly;
     }
 
     //ToDo: Who can enable Languages?  

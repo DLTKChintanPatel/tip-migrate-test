@@ -1,4 +1,4 @@
-// LINT_TAG 5C9DE11A61CD3D00CFBECECAA838D0BCB60AD6A41AF37947D042EE1DDFDA3B33
+// LINT_TAG F1FE4B4B492FF1909D7F5FD32B48D5B0FA6F9DCA61608747A5C72ABEFE78E044
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GMotd;
@@ -27,6 +27,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private boolean activateSupplierBySiteCode;
     private String loginId;
     private boolean isWebAdmin;
+    private boolean isDmViewerOnly;
     private Boolean canEnableLanguages;
     private Boolean isSupplier;
     private String lastName;
@@ -423,6 +424,14 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     public void setPrimarySecurityGroup(String primarySecurityGroup) {
         this.primarySecurityGroup = primarySecurityGroup;
+    }
+
+    public boolean isDmViewerOnly() {
+        return isDmViewerOnly;
+    }
+
+    public void setDmViewerOnly(boolean dmViewerOnly) {
+        isDmViewerOnly = dmViewerOnly;
     }
 
     @Override
