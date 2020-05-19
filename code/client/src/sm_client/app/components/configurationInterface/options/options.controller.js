@@ -1,4 +1,4 @@
-// LINT_TAG D35934FC00E6B527CE36615F81D46E7931B972A1C6C9C158F0CF4525CD469C97
+// LINT_TAG 9903AFEB7B7099B8F0307CFA87FE2270BE8E542DFBEEC0152718BD9944E9BA6F
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -213,9 +213,11 @@ class optionsController extends configurationInterface {
                             agent.interfaceOptionsString = this.queryData.interfaceOptionsString;
                         }
                     });
+
                     if (this.updateSendComplete) {
                         //this.domain.currentBuRecord.sendOnlyCompletedReceiver = 'T';
                         this.currentBuRecord.sendOnlyCompletedReceiver = 'T';
+                        this.mutateCurrentBuRecord.sendOnlyCompletedReceiver = 'T';
                     }
                     this.formatPropertiesForUI();
                 }
@@ -293,7 +295,6 @@ class optionsController extends configurationInterface {
         this.outboundAgentOptionsData.TransactionOption = this.origReceverOutTransactionOption;
         this.domain.recordEdited = false;
         angular.element('#warningMessYesNo').modal('hide');
-        this.doFocus();
     }
 }
 

@@ -223,6 +223,14 @@
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.webAdministratorValue"></div>
                         </div>
                     </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-3 col-md-3 text-right">
+                            <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].DM_VIWER_ONLY}}" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DM_VIWER_ONLY}}</label>
+                        </div>
+                        <div class="col-sm-1 col-md-1" style="padding-left: 0;">
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly'}}" ng-model="vm.domain.currentBusinessUnitDetail.dmViewerOnlyValue" ng-change="vm.currentBusinessUnitDataChanged()"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

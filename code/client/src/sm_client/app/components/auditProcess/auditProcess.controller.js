@@ -1,4 +1,4 @@
-// LINT_TAG 6C3365049966B4ADCF969B2C9EC18B2B83ABC3AE3AD74EE572AE7883626E7D7F
+// LINT_TAG D4D4D189C9906AE745E1EF3684DBD56FC556797B4F81C1878AC772CEE57B4F97
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -149,8 +149,8 @@ class AuditProcessController extends ComponentController {
 
     canSaveOrCancelAudits() {
         let res = false;
-        if (!this.domain.recordChanged) {
-            return false;
+        if (!this.domain.recordChanged) {
+            return false;
         }
         if (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T") {
             if (this.domain.getAuditIdentificationParams() && !this.domain.isAuditReadOnly) {
@@ -1103,13 +1103,10 @@ class AuditProcessController extends ComponentController {
 
     /**Save screen to custom elements relation in database */
     updateRecordsToElementsRelation() {
-        let elementSpecData = [];
+        let elementIds = {};
         for (let element in this.lookUpUIElementById) {
             if (this.lookUpUIElementById[element].isCustomElement) {
-                let spec = {};
-                spec.elementId = this.lookUpUIElementById[element].elementId;
-                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
-                elementSpecData.push(spec);
+                elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
             }
         }
         if (this.hasCustomElement && this.isCustomElementUpdated) {
@@ -1120,7 +1117,7 @@ class AuditProcessController extends ComponentController {
                 "moduleRev":         auditType.typeRev,
                 "moduleName":        "AM",
                 "loginId":           this.userData.loginId,
-                "elementSpecData":   elementSpecData,
+                "elementIds":        elementIds,
                 "screenName":        this.name,
                 "businessUnit":      this.userData.businessUnit
             };

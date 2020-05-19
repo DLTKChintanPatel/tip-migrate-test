@@ -1,12 +1,10 @@
-// LINT_TAG 6D6965B3E01A3240AEC0C3511F8645B665C18CD0B0253CD4DB394491ED3188B4
+// LINT_TAG 3DDF85389B783CAAA29357A5C6AE4A60F99F0F843A45BE110E8AFFF6FDBBC3E9
 'use strict';
 import ComponentController from './../../components.controller';
 
 class KeywordController extends ComponentController {
-    constructor(name, dataService, $state, $q, $scope,
-        keywordDomain, keywordService,
-        $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+    constructor(name, dataService, $state, $stateParams, $q, $scope, keywordDomain, keywordService, $timeout, messageDialogBoxService) {
+        super(name, dataService, $state, $stateParams, $q, $scope);
 
         this.domain = keywordDomain;
         this.scope = $scope;
@@ -20,6 +18,12 @@ class KeywordController extends ComponentController {
 
         if (!this.vari) {
             this.initLanguage($timeout);
+        }
+
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
+            this.domain.viewOnly = false;
+        } else {
+            this.domain.viewOnly = true;
         }
 
         let self = this;

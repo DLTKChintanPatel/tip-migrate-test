@@ -1,13 +1,11 @@
-// LINT_TAG EE7F618CDC8200745E25C05B2F4FCC71C2D6479DE461F20F2CF581CD8FBAF57E
+// LINT_TAG D5F7F0A46AAF203898A24841673B14B411018595EFCCF0BFA5F6EF31070F7688
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class DMCategoryController extends ComponentController {
-    constructor(name, dataService, $state, $q, $scope,
-        dmcategorydomain, dmcategoryservice,
-        $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+    constructor(name, dataService, $state, $stateParams, $q, $scope, dmcategorydomain, dmcategoryservice, $timeout, messageDialogBoxService) {
+        super(name, dataService, $state, $stateParams, $q, $scope);
 
         this.domain = dmcategorydomain;
         this.scope = $scope;
@@ -21,6 +19,12 @@ class DMCategoryController extends ComponentController {
 
         if (!this.vari) {
             this.initLanguage($timeout);
+        }
+
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
+            this.domain.viewOnly = false;
+        } else {
+            this.domain.viewOnly = true;
         }
 
         let self = this;

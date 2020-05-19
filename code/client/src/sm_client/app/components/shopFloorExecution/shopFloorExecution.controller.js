@@ -1,4 +1,4 @@
-// LINT_TAG 1F8A0529AD33736E537DB9F743FE607F69C50FC1A2797AEEAE2D33DECBECD3D2
+// LINT_TAG F562C74A30001D297E2A8EF6EE4B61A0E13D09FB5307E5B3BB34DF9E49FA3A74
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4491,12 +4491,13 @@ class ShopFloorExecutionController extends ComponentController {
                                 this.customDataCaptureView[i].maxlength = 32;
                                 this.customDataCaptureView[i].hasValidInput = true;
                                 this.customDataCaptureView[i].labelOrig = this.customDataCaptureView[i].label;
+                                let elementSpecData = this.customDataCaptureView[i].elementSpecData ? JSON.parse(this.customDataCaptureView[i].elementSpecData) : {};
                                 let label = "";
                                 if (this.customDataCaptureView[i].assetInputType === "assetNumber" ) {
-                                    this.customDataCaptureView[i].assetNumber = this.customDataCaptureView[i].assetNumber || this.customDataCaptureView[i].elementSpecInputValue || '';
+                                    this.customDataCaptureView[i].assetNumber = this.customDataCaptureView[i].assetNumber || elementSpecData.assetNumber || '';
                                     label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', this.customDataCaptureView[i].assetNumber || '');
                                 } else if (this.customDataCaptureView[i].assetInputType === 'assetFamily') {
-                                    this.customDataCaptureView[i].assetFamily = this.customDataCaptureView[i].assetFamily || this.customDataCaptureView[i].elementSpecInputValue || '';
+                                    this.customDataCaptureView[i].assetFamily = this.customDataCaptureView[i].assetFamily || elementSpecData.assetFamily || '';
                                     label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', this.customDataCaptureView[i].assetFamily || '');
                                 } else {
                                     label = '""';
@@ -8509,14 +8510,14 @@ class ShopFloorExecutionController extends ComponentController {
         let params = {};
         if (element.elementType === 'input' || element.elementType === 'number' || element.elementType === 'spcDataEntry') {
             params.machineDataRetrievalMethod = this.machineDataRetrievalMethod || "";
-            params.deviceId = this.machineDataDeviceId || "";
-            params.testName = this.machineDataTestName || "";
+            params.deviceId = this.deviceId || "";
+            params.testName = this.testName || "";
         } else {
             let dataGrid = getGridInstance(this.customDataCalcGridContainer + element.id);
             let selectedRow = dataGrid.getSelectedRowsData()[0];
             params.machineDataRetrievalMethod = '';
-            params.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (this.machineDataDeviceId ? this.machineDataDeviceId : "");
-            params.testName = selectedRow.testName ? selectedRow.testName : (this.machineDataTestName ? this.machineDataTestName : "");
+            params.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (this.deviceId ? this.deviceId : "");
+            params.testName = selectedRow.testName ? selectedRow.testName : (this.testName ? this.testName : "");
 
             if (this.machineRetrievalMethods[selectedRow.retrievalMethod]) {
                 params.machineDataRetrievalMethod = this.machineRetrievalMethods[selectedRow.retrievalMethod];
