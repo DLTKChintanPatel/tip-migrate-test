@@ -1,4 +1,4 @@
-// LINT_TAG DCC6822CDBD3DCBB789D7822F53D1446AB6C735ECCAFE6672C152884D843A62C
+// LINT_TAG 96DD1592A67434B15454B1DE7F5AF8BF391215F952A296F60B87F0C8E0A4C316
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -499,17 +499,14 @@ public class InterfaceCronsService extends InterfaceERPService {
                           
                           EmailResponseDTO emailResponseAssigned = null;
                           EmailResponseDTO emailResponseAudited = null;
+
+                          String assigneeNotified = record.getAssigneeNotified();
+                          String auditedNotified = record.getAuditedNotified();
                           
                           Long assigneeDelay = amType.getAssigneeDelay()!= null ? amType.getAssigneeDelay() : 0;                          
                           Date compareDateAssignedTo = dateUtils.addDay(currentDate, assigneeDelay.intValue());
 
-                          Date nextEscDate = null;
-                          Long escOverdue = amType.getEscOverdue();
-                          if ( escOverdue != null && escOverdue != 0 ) {
-                              nextEscDate = dateUtils.addDay(currentDate, escOverdue.intValue());
-                          }
-                          
-                          if (record.getScheduledDate() != null && (record.getScheduledDate().before(compareDateAssignedTo) || record.getScheduledDate().equals(compareDateAssignedTo))) {                              
+                          if (!"T".equals(assigneeNotified) && record.getScheduledDate() != null && (record.getScheduledDate().before(compareDateAssignedTo) || record.getScheduledDate().equals(compareDateAssignedTo))) {
                               String templateDescription = amTypeExt.getNotiTempltAssigned();
                               
                               try {
@@ -519,6 +516,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                             logs);
                                 emailResponseAssigned = notificationTemplateService.writeEmailRecordForAm(record, templateDescription, null, false, false);
                                 if(emailResponseAssigned != null && emailResponseAssigned.isSentSuccess()){
+                                    assigneeNotified = "T";
                                     agentLog.addAgentLogDetails(agentInfo, logId,
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                             "Email was sent  successfully.",
@@ -544,7 +542,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                           Long auditedDelay = amType.getAuditedDelay()!= null ? amType.getAuditedDelay() : 0;                          
                           Date compareDateAuditedTo = dateUtils.addDay(currentDate, auditedDelay.intValue());
                           
-                          if (record.getScheduledDate() != null && (record.getScheduledDate().before(compareDateAuditedTo) || record.getScheduledDate().equals(compareDateAuditedTo))) {                              
+                          if (!"T".equals(auditedNotified) && record.getScheduledDate() != null && (record.getScheduledDate().before(compareDateAuditedTo) || record.getScheduledDate().equals(compareDateAuditedTo))) {
                               String templateDescription = amTypeExt.getNotiTempltAudited();
                               
                               try {
@@ -555,6 +553,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                 emailResponseAudited = notificationTemplateService.writeEmailRecordForAm(record, templateDescription, null, false, false);
                                 
                                 if(emailResponseAssigned != null && emailResponseAssigned.isSentSuccess()){
+                                    auditedNotified = "T";
                                     agentLog.addAgentLogDetails(agentInfo, logId,
                                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                             "Email was sent successfully.",
@@ -579,13 +578,15 @@ public class InterfaceCronsService extends InterfaceERPService {
                           try {
                               if ((emailResponseAssigned != null && emailResponseAssigned.isSentSuccess())
                                       || (emailResponseAudited != null && emailResponseAudited.isSentSuccess())) {
-                                  record.setNextEscDate(nextEscDate);
-                                  if (emailResponseAssigned != null && emailResponseAssigned.getLastSuccessfulSentId() != null && emailResponseAssigned.getLastSuccessfulSentId().getLoginid() != null && !emailResponseAssigned.getLastSuccessfulSentId().getLoginid().isEmpty()) {
-                                      record.setLastEscLoginid(emailResponseAssigned.getLastSuccessfulSentId().getLoginid());
-                                  } else if (emailResponseAudited != null && emailResponseAudited.getLastSuccessfulSentId() != null && emailResponseAudited.getLastSuccessfulSentId().getLoginid() != null && !emailResponseAudited.getLastSuccessfulSentId().getLoginid().isEmpty()) {
-                                      record.setLastEscLoginid(emailResponseAudited.getLastSuccessfulSentId().getLoginid());
-                                  }
+//                                  record.setNextEscDate(nextEscDate);
+//                                  if (emailResponseAssigned != null && emailResponseAssigned.getLastSuccessfulSentId() != null && emailResponseAssigned.getLastSuccessfulSentId().getLoginid() != null && !emailResponseAssigned.getLastSuccessfulSentId().getLoginid().isEmpty()) {
+//                                      record.setLastEscLoginid(emailResponseAssigned.getLastSuccessfulSentId().getLoginid());
+//                                  } else if (emailResponseAudited != null && emailResponseAudited.getLastSuccessfulSentId() != null && emailResponseAudited.getLastSuccessfulSentId().getLoginid() != null && !emailResponseAudited.getLastSuccessfulSentId().getLoginid().isEmpty()) {
+//                                      record.setLastEscLoginid(emailResponseAudited.getLastSuccessfulSentId().getLoginid());
+//                                  }
                                   record.setRevision(record.getRevision() + 1);
+                                  record.setAssigneeNotified(assigneeNotified);
+                                  record.setAuditedNotified(auditedNotified);
                                   auditDAO.updateAmRecord(record, false);
                               }
                           } catch (Exception ex) {

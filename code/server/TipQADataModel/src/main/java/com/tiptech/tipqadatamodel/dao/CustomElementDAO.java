@@ -1,4 +1,4 @@
-// LINT_TAG E23E86EE29F532E1C1894DBAAE36024A3F81804F806FC5677BB83C24673A8F24
+// LINT_TAG C8A7375AD0C46190286024C9C6976FE62DA0CCF1AB20D8B332CDAA895B7D6525
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1034,6 +1034,15 @@ public class CustomElementDAO extends BaseDAO {
     
     public boolean updateRecordsToElementsRelation(Session session, GUiRecordsToElements operationToCustomRecord) {
         session.save(operationToCustomRecord);
+        return true;
+    }
+
+    public boolean updateRecordsToElementsRelation(Session session, GUiRecordsToElements operationToCustomRecord, String elementSpecData) {
+        if(elementSpecData != null) {
+            Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(elementSpecData);
+            operationToCustomRecord.setElementSpecData(clob);
+        }
+        session.saveOrUpdate(operationToCustomRecord);
         return true;
     }
     

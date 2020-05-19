@@ -1,4 +1,4 @@
-// LINT_TAG 12FFE3B79B393F99796D57250D17B93FFBDBB55DD80B7F15A8BDBF6EACB2A94
+// LINT_TAG 84A4BC5DAB1E1BC31E3ECEB870515FF1D083D22BA345E579EDF5E776D51F45E4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotHist;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
+import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
@@ -3834,5 +3835,99 @@ public class ItemDAO extends BaseDAO {
         ca.add(Restrictions.eq("snBomUpperPk", bomUpperPk));
         SnBomUpper response = (SnBomUpper) ca.uniqueResult();
         return response;
+    }
+
+    @Transactional
+    public SnBomLower getSnBomLower(long llUlsn, BigDecimal ulRev, String llPartNumber, BigDecimal llOrder, String businessUnit, String llRefDesignator, Long hostItemId, String llPnRev, String ulWorkOrder){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnBomLower> criteria = builder.createQuery(SnBomLower.class);
+        Root<SnBomLower> root = criteria.from(SnBomLower.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("llUlsn"), llUlsn));
+        if(!isNull(ulRev)){
+            predicates.add(builder.equal(root.get("ulRev"), ulRev));
+        }
+        predicates.add(builder.equal(root.get("llPartNumber"), llPartNumber));
+        predicates.add(builder.equal(root.get("llOrder"), llOrder));
+        if(!isNullorEmpty(llPnRev)){
+            predicates.add(builder.equal(root.get("llPnRev"), llPnRev));
+        }
+        predicates.add(builder.equal(root.get("workOrder"), ulWorkOrder));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+
+
+        if (llRefDesignator == null) {
+            predicates.add(builder.isNull(root.get("llRefDesignator")));
+        } else {
+            predicates.add(builder.equal(root.get("llRefDesignator"), llRefDesignator));
+        }
+
+        if (hostItemId != null) {
+            predicates.add(builder.equal(root.get("hostItemid"), hostItemId));
+        }
+        criteria.select(root).where(predicates.toArray(new Predicate[predicates.size()]));
+
+        List<SnBomLower> responseList = session.createQuery(criteria).getResultList();
+        SnBomLower response = new SnBomLower();
+        if (!isNull(responseList) && responseList.size() > 0) {
+            response = responseList.get(0);//Expecting only one result
+        }
+
+        return response;
+    }
+
+    @Transactional
+    public SnBomLowerExt getSnBomLowerExt(long snBomLowerPk){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnBomLowerExt> criteria = builder.createQuery(SnBomLowerExt.class);
+        Root<SnBomLowerExt> root = criteria.from(SnBomLowerExt.class);
+        criteria.select(root).where(
+                builder.equal(root.get("snBomLowerPk"), snBomLowerPk));
+
+        SnBomLowerExt response = session.createQuery(criteria).uniqueResult();
+        if(isNull(response)){
+            response = new SnBomLowerExt();
+            response.setTraceByInventoryItemNumber("F");
+        }
+        return response;
+    }
+
+    @Transactional
+    public SnBomUpper getsnBomUpper(String ulPartNumber,  String ulPartRev, String workOrder,
+                                    String businessUnit, String alternate, String hostOrganization) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(SnBomUpper.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ulPartNumber", ulPartNumber));
+        cr.add(Restrictions.eq("ulPartRev", ulPartRev));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        if(!isNullorEmpty(alternate)){
+            cr.add(Restrictions.eq("alternate", alternate));
+        }else{
+            cr.add(Restrictions.isNull("alternate"));
+        }
+        if(!isNullorEmpty(hostOrganization)){
+            cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+        }
+
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.desc("ulsn"));
+
+        List<SnBomUpper> snBomUpperList = (List<SnBomUpper>) cr.list();
+        SnBomUpper snBomUpper = null;
+        if (isNull(snBomUpperList) || snBomUpperList.isEmpty()) {
+            snBomUpper = new SnBomUpper();
+            snBomUpper.setBusinessUnit(businessUnit);
+            //defaults for new record
+            snBomUpper.setRStatus("A");
+        } else {
+            snBomUpper = snBomUpperList.get(0);
+        }
+        return snBomUpper;
     }
 }

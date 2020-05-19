@@ -1,4 +1,4 @@
-// LINT_TAG C1B03703230622470CD4B376F4A3F312DF7E0423E1C87A3F6544F4836D55D3ED
+// LINT_TAG D8B7A904037FEEFCD42C5DC3D095490B406CEAB0E39E161120657FD25BEE1B17
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1265,11 +1265,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
 
                         StgBomLower stgBomLower = stgBomDAO.getStgWoBomLower(queryResult, agentInfo);
-                        
-                        if(stgBomLower.getStepOrder() == null || stgBomLower.getStepOrder() == 1){
-                            stgBomLower.setStepOrder(10L);
-                        }
-                        
+
                         stgBomLower.setBomUpperId(lastStgUpperProcessed.getBomUpperId());
                         stgBomLower.setTransType(transType);
 

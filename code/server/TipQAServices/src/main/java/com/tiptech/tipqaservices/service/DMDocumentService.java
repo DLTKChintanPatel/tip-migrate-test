@@ -1,4 +1,4 @@
-// LINT_TAG 5EF870D5EF0DF59FDA65DAD162B2E972706E39BD1F2F2A702D76640AF25CBA09
+// LINT_TAG 1DB981DB0769015E98D4F21F4E73CF8AD5F925082D0BD1FE2EB611CB938E5945
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1877,10 +1877,18 @@ public class DMDocumentService {
                 response.setDmDocument(dmDocument);
                 List<DmNotifications> dmNotoficationsList = dmDocumentDAO.getDmNotificationsList(dmDocument.getDocRev(),
                         dmDocument.getBusinessUnit(), dmDocument.getDmsn());
+                Set<String> notifiedLogins = new HashSet<>();
                 for(DmNotifications dmNotification: dmNotoficationsList){
                     notificationTemplateService.writeEmailRecordForDm(dmDocument,
                             dmType.getDmTypeExt().getNotiTempltReassigned(), "", false,
                             dmNotification.getApprovalGroup(), "");
+                    notifiedLogins.add(dmNotification.getApprovalGroup());
+                }
+                //Notify the owner if not notified already
+                if(!isNullorEmpty(dmDocument.getOwner()) && !notifiedLogins.contains(dmDocument.getOwner())) {
+                    notificationTemplateService.writeEmailRecordForDm(dmDocument,
+                            dmType.getDmTypeExt().getNotiTempltReassigned(), "", false,
+                            dmDocument.getOwner(), "");
                 }
 
                 break;

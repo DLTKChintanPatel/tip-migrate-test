@@ -1,4 +1,4 @@
-// LINT_TAG AE3A75D4FF979E4B5E97333AA0BB27F84B06BFA717C7B7372C0DBCBDCA235690
+// LINT_TAG EBD7482A787FF27636BF59964813FE7F95355390A5F3E1ED9EC3FE6C66667362
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
@@ -619,32 +619,17 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         if(hostTrans.getQtyAccepted() == null) {
             hostTrans.setQtyAccepted(BigDecimal.ZERO);
         }
-        if(hostTrans.getQtyMrb() == null) {
+        if(hostTrans.getQtyRejected() == null) {
             hostTrans.setQtyRejected(BigDecimal.ZERO);
         }
-        if(hostTrans.getQtyScrap() == null) {
+        if(hostTrans.getQtyMrb() == null) {
             hostTrans.setQtyMrb(BigDecimal.ZERO);
         }
-        if(hostTrans.getQtyDestroyed() == null) {
+        if(hostTrans.getQtyScrap() == null) {
             hostTrans.setQtyScrap(BigDecimal.ZERO);
         }
-        if(hostTrans.getHostQtyAccepted() == null) {
+        if(hostTrans.getQtyDestroyed() == null) {
             hostTrans.setQtyDestroyed(BigDecimal.ZERO);
-        }
-        if(hostTrans.getHostQtyRejected() == null) {
-            hostTrans.setHostQtyAccepted(BigDecimal.ZERO);
-        }
-        if(hostTrans.getHostQtyMrb() == null) {
-            hostTrans.setHostQtyRejected(BigDecimal.ZERO);
-        }
-        if(hostTrans.getHostQtyScrap() == null) {
-            hostTrans.setHostQtyMrb(BigDecimal.ZERO);
-        }
-        if(hostTrans.getHostQtyDestroyed() == null) {
-            hostTrans.setHostQtyScrap(BigDecimal.ZERO);
-        }
-        if(hostTrans.getHostQtyDestroyed() == null) {
-            hostTrans.setHostQtyDestroyed(BigDecimal.ZERO);
         }
     }
 
@@ -660,11 +645,32 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         targetHostTrans.setQtyScrap(targetHostTrans.getQtyScrap().add(sourceHostTrans.getQtyScrap()));
         targetHostTrans.setQtyDestroyed(targetHostTrans.getQtyDestroyed().add(sourceHostTrans.getQtyDestroyed()));
 
-        targetHostTrans.setHostQtyAccepted(targetHostTrans.getHostQtyAccepted().add(sourceHostTrans.getHostQtyAccepted()));
-        targetHostTrans.setHostQtyRejected(targetHostTrans.getHostQtyRejected().add(sourceHostTrans.getHostQtyRejected()));
-        targetHostTrans.setHostQtyMrb(targetHostTrans.getHostQtyMrb().add(sourceHostTrans.getHostQtyMrb()));
-        targetHostTrans.setHostQtyScrap(targetHostTrans.getHostQtyScrap().add(sourceHostTrans.getHostQtyScrap()));
-        targetHostTrans.setHostQtyDestroyed(targetHostTrans.getHostQtyDestroyed().add(sourceHostTrans.getHostQtyDestroyed()));
+        // This addition can be moved to a generic function
+        if(targetHostTrans.getHostQtyAccepted() == null || sourceHostTrans.getHostQtyAccepted() == null) {
+            targetHostTrans.setHostQtyAccepted(targetHostTrans.getHostQtyAccepted() == null ? sourceHostTrans.getHostQtyAccepted() : targetHostTrans.getHostQtyAccepted());
+        } else {
+            targetHostTrans.setHostQtyAccepted(targetHostTrans.getHostQtyAccepted().add(sourceHostTrans.getHostQtyAccepted()));
+        }
+        if(targetHostTrans.getHostQtyRejected() == null || sourceHostTrans.getHostQtyRejected() == null) {
+            targetHostTrans.setHostQtyRejected(targetHostTrans.getHostQtyRejected() == null ? sourceHostTrans.getHostQtyRejected() : targetHostTrans.getHostQtyRejected());
+        } else {
+            targetHostTrans.setHostQtyRejected(targetHostTrans.getHostQtyRejected().add(sourceHostTrans.getHostQtyRejected()));
+        }
+        if(targetHostTrans.getHostQtyMrb() == null || sourceHostTrans.getHostQtyMrb() == null) {
+            targetHostTrans.setHostQtyMrb(targetHostTrans.getHostQtyMrb() == null ? sourceHostTrans.getHostQtyMrb() : targetHostTrans.getHostQtyMrb());
+        } else {
+            targetHostTrans.setHostQtyMrb(targetHostTrans.getHostQtyMrb().add(sourceHostTrans.getHostQtyMrb()));
+        }
+        if(targetHostTrans.getHostQtyScrap() == null || sourceHostTrans.getHostQtyScrap() == null) {
+            targetHostTrans.setHostQtyScrap(targetHostTrans.getHostQtyScrap() == null ? sourceHostTrans.getHostQtyScrap() : targetHostTrans.getHostQtyScrap());
+        } else {
+            targetHostTrans.setHostQtyScrap(targetHostTrans.getHostQtyScrap().add(sourceHostTrans.getHostQtyScrap()));
+        }
+        if(targetHostTrans.getHostQtyDestroyed() == null || sourceHostTrans.getHostQtyDestroyed() == null) {
+            targetHostTrans.setHostQtyDestroyed(targetHostTrans.getHostQtyDestroyed() == null ? sourceHostTrans.getHostQtyDestroyed() : targetHostTrans.getHostQtyDestroyed());
+        } else {
+            targetHostTrans.setHostQtyDestroyed(targetHostTrans.getHostQtyDestroyed().add(sourceHostTrans.getHostQtyDestroyed()));
+        }
     }
 
     private String getDateStringForDeltekOutbound(Date date) {

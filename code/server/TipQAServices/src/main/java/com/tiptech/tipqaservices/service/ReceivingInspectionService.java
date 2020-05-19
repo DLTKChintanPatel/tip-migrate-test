@@ -1,4 +1,4 @@
-// LINT_TAG B97E06655F479399AA02FB1C5040CCB66FBDE07072A89B349507F843BEB81362
+// LINT_TAG 7F8C8C2B41091F9A26BAB546CC3B16584235AFA0B6EF89A3CAE0B439E843214F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4976,7 +4976,7 @@ public class ReceivingInspectionService {
                 fa.setWhoModified(userInfo.getLoginId());
             }
             if(req.isFaiScopeMemoChanged()) {
-                long mtsn = memosDAO.updateMemo(session, "RI", req.getFaiScopeMemoText(), req.getBusinessUnit(), fa.getFaiScopeMtsn());
+                long mtsn = memosDAO.updateMemo(session, "RI", req.getFaiScopeMemoText(), req.getBusinessUnit(), 0L);
                 fa.setFaiScopeMtsn(mtsn);
             }
             fa = riFirstArticleDAO.saveRiFirstArticle(session, fa);
@@ -4984,7 +4984,7 @@ public class ReceivingInspectionService {
 
             // save faTransacts
             List<RiFirstArticleTransact> fatlist = req.getFaTransList();
-            if(fatlist != null) {
+            if(fatlist != null && !fatlist.isEmpty()) {
                 //Checking if duplicate fa transact exist in db before inserting (Temporary solution for 40538)
                 List<RiFirstArticleTransact> savedTransacts = riFirstArticleDAO.getRiFirstArticleTransacts(session, fa.getRiFirstArticleId(), fa.getBusinessUnit());
                 savedTransacts = savedTransacts.stream().filter(trans -> trans.getRevision() == fatlist.get(0).getRevision()).collect(Collectors.toList());
@@ -6304,11 +6304,17 @@ public class ReceivingInspectionService {
                 if (!isNullorEmpty(warehouse.getCostpointPrepend())) {
                     costpointQcInspectId = warehouse.getCostpointPrepend();
                 }
-                if ("T".equals(warehouse.getCostpointLeftpadRisn())) {
-                    String risnString = "" + riRecord.getRisn();
-                    costpointQcInspectId += "00000000000000".substring(0, 14 - (costpointQcInspectId.length() + risnString.length())) + risnString;
+                String risnString = String.valueOf(riRecord.getRisn());
+                if(risnString.length() + costpointQcInspectId.length() > 10) {
+                    // 40292: Truncate the RISN to remove any leading zeros and to a maximum character size of 10 minus the length of the Costpoint_PrePend
+                    int availableLength = 10 - costpointQcInspectId.length();
+                    costpointQcInspectId += risnString.substring(risnString.length() - availableLength);
                 } else {
-                    costpointQcInspectId += riRecord.getRisn();
+                    if ("T".equals(warehouse.getCostpointLeftpadRisn())) {
+                        costpointQcInspectId += "00000000000000".substring(0, 10 - (costpointQcInspectId.length() + risnString.length())) + risnString;
+                    } else {
+                        costpointQcInspectId += riRecord.getRisn();
+                    }
                 }
                 gHostTrans.setCostpointQcInspectId(costpointQcInspectId);
                 gHostTrans.setLocationAccept(warehouse.getLocationAccept());

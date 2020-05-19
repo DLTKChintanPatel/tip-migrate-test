@@ -1,4 +1,4 @@
-// LINT_TAG DBF1ACD495E5ED8DD6A745BD161D5ABAF8D3442F4F09F2A645174DB0EF927747
+// LINT_TAG AD2A3258FE49C30251498A719923127880DB6793914478C9BF666552AF754BB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,8 +13,77 @@ import com.tiptech.tipqadatamodel.dao.GBusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.StgGtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.StgNonconformDAO;
-import com.tiptech.tipqadatamodel.domain.*;
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.domain.AgentOptions;
+import com.tiptech.tipqadatamodel.domain.GAgentStatus;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
+import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
+import com.tiptech.tipqadatamodel.domain.GHostTrans;
+import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
+import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
+import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
+import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
+import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.InterfaceOptions;
+import com.tiptech.tipqadatamodel.domain.StgAsl;
+import com.tiptech.tipqadatamodel.domain.StgAslStatus;
+import com.tiptech.tipqadatamodel.domain.StgBomLower;
+import com.tiptech.tipqadatamodel.domain.StgBomUpper;
+import com.tiptech.tipqadatamodel.domain.StgCommCode;
+import com.tiptech.tipqadatamodel.domain.StgCustomer;
+import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
+import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
+import com.tiptech.tipqadatamodel.domain.StgDepartment;
+import com.tiptech.tipqadatamodel.domain.StgGageMaster;
+import com.tiptech.tipqadatamodel.domain.StgGtCalRecord;
+import com.tiptech.tipqadatamodel.domain.StgGtCalResult;
+import com.tiptech.tipqadatamodel.domain.StgGtCalStdUsed;
+import com.tiptech.tipqadatamodel.domain.StgGtTstStation;
+import com.tiptech.tipqadatamodel.domain.StgItemMaster;
+import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
+import com.tiptech.tipqadatamodel.domain.StgNcDetail;
+import com.tiptech.tipqadatamodel.domain.StgNcHeader;
+import com.tiptech.tipqadatamodel.domain.StgNcSerial;
+import com.tiptech.tipqadatamodel.domain.StgOperation;
+import com.tiptech.tipqadatamodel.domain.StgPersonnel;
+import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
+import com.tiptech.tipqadatamodel.domain.StgPersonnelBumJob;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
+import com.tiptech.tipqadatamodel.domain.StgProject;
+import com.tiptech.tipqadatamodel.domain.StgReceiver;
+import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
+import com.tiptech.tipqadatamodel.domain.StgReceiverStock;
+import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
+import com.tiptech.tipqadatamodel.domain.StgRouting;
+import com.tiptech.tipqadatamodel.domain.StgSerialNum;
+import com.tiptech.tipqadatamodel.domain.StgSnConfig;
+import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
+import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
+import com.tiptech.tipqadatamodel.domain.StgVendor;
+import com.tiptech.tipqadatamodel.domain.StgVendorSites;
+import com.tiptech.tipqadatamodel.domain.StgWoPickList;
+import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
+import com.tiptech.tipqadatamodel.domain.TEmailOptions;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AgentTEmailOptions;
+import com.tiptech.tipqadatamodel.dto.AgentTRIRoutingsOptions;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DbConnectionRequestDTO;
+import com.tiptech.tipqadatamodel.dto.EmailMsgResponseDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
+import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RefreshSendAndCompleteResponseAndBUDTO;
+import com.tiptech.tipqadatamodel.dto.SoapConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AgnetMaintenanceGridDynamicColumnDTO;
@@ -99,6 +168,9 @@ public class InterfaceService {
 
     @Autowired
     private InterfaceTipQaToDeltekService interfaceTipQaToDeltekService;
+
+    @Autowired
+    private UserService userService;
 
 
     public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
@@ -290,7 +362,7 @@ public class InterfaceService {
     public UpdateAgentStatusViewResponseDTO saveAgentsInfo(UpdateAgentStatusViewRequestDTO request) throws SQLException, IOException, Exception {
         AgentInfoDTO agentStatus = interfaceDAO.getAgentsInfoByStatusPk(request.getAgentStatusPk());
         if(request.isUpdateVendorOptions() == true) {
-            GBusinessUnit bu = businessUnitDAO.getHostOrganizations(request.getCurrentBusinessUnit());
+            GBusinessUnit bu = businessUnitDAO.getBusinessUnitObjectFromBUString(request.getCurrentBusinessUnit());
 
             if(request.getOraPurchaseSupplierOnly() == null) {
                 request.setOraPurchaseSupplierOnly("F");
@@ -315,7 +387,7 @@ public class InterfaceService {
             businessUnitService.saveOrUpdateBusinessUnit(saveBuRequestDto);
             
             UpdateAgentStatusViewResponseDTO response = new UpdateAgentStatusViewResponseDTO();
-            response.setCurrentBusinsessUnit(businessUnitDAO.getHostOrganizations(request.getCurrentBusinessUnit()));
+            response.setCurrentBusinsessUnit(businessUnitDAO.getBusinessUnitObjectFromBUString(request.getCurrentBusinessUnit()));
             return response;
         }
         if(agentStatus == null) {
@@ -2468,7 +2540,10 @@ public class InterfaceService {
         return soapResponse;
     }
 
-    public String getSendCompleteInspectionEnabled(BaseRequestDTO request) throws IOException, SQLException {
-        return interfaceDAO.getSendCompleteInspectionEnabled(request.getBusinessUnit());
+    public RefreshSendAndCompleteResponseAndBUDTO refreshSendCompleteInspectionEnabledAndBU(BaseRequestDTO request) throws Exception {
+        RefreshSendAndCompleteResponseAndBUDTO responseObj = new RefreshSendAndCompleteResponseAndBUDTO();
+        responseObj.setSendCompleteInspectionEnabled(interfaceDAO.getSendCompleteInspectionEnabled(request.getBusinessUnit()));
+        responseObj.setBusinessUnitObj(userService.getBUObj(request.getBusinessUnit()));
+        return responseObj;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG EECFBBD4443FA768011B2050FC023F21E795A8D2601F2C50ECD2CE1C8F644D68
+// LINT_TAG C8B13BD76ED23F8AC6D4D9E3BA5F84A1D13E7544F294BFF6A47E5515BB0750C4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,7 +56,6 @@ import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
 import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListResponseDTO;
@@ -435,12 +434,9 @@ public class ReceivingInspectionCodeMaintenanceService {
                 customDataCaptureRequestDTO.setModuleRev(riCriteria.getCritRev());
                 customDataCaptureRequestDTO.setModuleName("RIC");
                 customDataCaptureRequestDTO.setLoginId(userInfo.getLoginId());
-                List<ElementSpecificDataDTO> elementSpecData = new ArrayList<>();
-                ElementSpecificDataDTO elementSpec = new ElementSpecificDataDTO();
-                elementSpec.setElementId(customElementSaveResponse.getElement().getElementId());
-                elementSpec.setIsRequired("T");
-                elementSpecData.add(elementSpec);
-                customDataCaptureRequestDTO.setElementSpecData(elementSpecData);
+                Map<Long, String> elementIds = new HashMap<>();
+                elementIds.put(customElementSaveResponse.getElement().getElementId(), "T");
+                customDataCaptureRequestDTO.setElementIds(elementIds);
                 customDataCaptureRequestDTO.setScreenName("riCommonCriteriaDetail");
                 customDataCaptureRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
                 customDataCaptureService.updateRecordsToElementsRelation(customDataCaptureRequestDTO);
@@ -676,12 +672,9 @@ public class ReceivingInspectionCodeMaintenanceService {
                 customDataCaptureRequestDTO.setModuleRev(riCriteria.getCritRev());
                 customDataCaptureRequestDTO.setModuleName("RIS");
                 customDataCaptureRequestDTO.setLoginId(userInfo.getLoginId());
-                List<ElementSpecificDataDTO> elementSpecData = new ArrayList<>();
-                ElementSpecificDataDTO elementSpec = new ElementSpecificDataDTO();
-                elementSpec.setElementId(customElementSaveResponse.getElement().getElementId());
-                elementSpec.setIsRequired("T");
-                elementSpecData.add(elementSpec);
-                customDataCaptureRequestDTO.setElementSpecData(elementSpecData);
+                Map<Long, String> elementIds = new HashMap<>();
+                elementIds.put(customElementSaveResponse.getElement().getElementId(), "T");
+                customDataCaptureRequestDTO.setElementIds(elementIds);
                 customDataCaptureRequestDTO.setScreenName("riSpecificCriteriaDetail");
                 customDataCaptureRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
                 customDataCaptureService.updateRecordsToElementsRelation(customDataCaptureRequestDTO);

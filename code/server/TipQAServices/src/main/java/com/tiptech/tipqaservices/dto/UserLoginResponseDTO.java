@@ -1,10 +1,11 @@
-// LINT_TAG F1FE4B4B492FF1909D7F5FD32B48D5B0FA6F9DCA61608747A5C72ABEFE78E044
+// LINT_TAG 1F2BF6B33F1777DA4367A61FB2D897406247A1DDE1C6D8170D2231989ECE55FE
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GMotd;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryDTO;

@@ -1,4 +1,4 @@
-// LINT_TAG 80750CC5266B164F42118CBFB2394F37419289A459AA8A6C83B81D520793432C
+// LINT_TAG 6C748460D9A35BAC12C9F5AEAADE2529C2151CA5E9A8DD48001FCEBB44F11321
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -180,6 +180,7 @@ import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
+import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
@@ -1064,12 +1065,23 @@ public class InterfaceToTipQaDataService {
     private String processBomLower(String businessUnit, AgentInfoDTO agentInfo, long logId, boolean isWOSubAgent, List<AgentLogDTO> logs, String agentLogExceptionPrefix,
                                  boolean shouldExplodeBom, StgBomUpper stgBomUpper, SnBomUpper snBomUpper, BigDecimal previousUlRev) throws SQLException {
         Boolean lowerBomResponse = false;
+        Boolean lowerBomExtResponse = false;
         SnBomLower snBomLower = null;
+        SnBomUpper templateBomUpper = null;
 
         Map<String, SnBomLower> snBomLowerObjectMap = new HashMap<>();
         Map<String, Integer> snBomLowerCountMap = new HashMap<>();
         Map<String, Boolean> processedLowerBomRecordMap = new HashMap<>();
         String errorMessage = null;
+
+        SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
+        String templateWorkOrder = snSetup.getSubstWorkOrder() != null ? snSetup.getSubstWorkOrder() : "N/A";
+        Boolean shouldProcessLowerExt = !templateWorkOrder.equals(snBomUpper.getWorkOrder());
+
+        if(isWOSubAgent && shouldProcessLowerExt){
+            templateBomUpper = itemDAO.getsnBomUpper(snBomUpper.getUlPartNumber(), snBomUpper.getUlPartRev(), templateWorkOrder,
+                    businessUnit, snBomUpper.getAlternate(), snBomUpper.getHostOrganization());
+        }
 
         List<StgBomLower> stgBomLowers = stgBomDAO.getBomLowers(businessUnit, stgBomUpper.getBomUpperId());
         for (StgBomLower stgBomlower : stgBomLowers) {
@@ -1164,7 +1176,7 @@ public class InterfaceToTipQaDataService {
                     snBomLower.setLlsn(zNextIdSnLowerLevel.getNextId());
                 } else {
                     String[] lowerNullPropertyNames = getNullPropertyNames(stgBomlower);
-                    String[] defaultLowerProperties = {"itemType", "llComponentRelease", "softwareRequired", "softwareType", "timeControlledItem", "attachmentGrp", "traceByShelfLife"};
+                    String[] defaultLowerProperties = {"itemType", "llComponentRelease", "softwareRequired", "softwareType", "timeControlledItem", "attachmentGrp"};
                     String[] propertiesToSkip = Stream.concat(Arrays.stream(lowerNullPropertyNames),
                             Arrays.stream(defaultLowerProperties)).toArray(String[]::new);
                     lowerPropertiesToSkip = Stream.concat(Arrays.stream(lowerPropertiesToSkip),
@@ -1188,6 +1200,19 @@ public class InterfaceToTipQaDataService {
 
                 try {
                     lowerBomResponse = stgBomDAO.saveOrUpdate(snBomLower);
+                    if(isWOSubAgent && shouldProcessLowerExt) {
+                        if (templateBomUpper.getSnBomUpperPk() > 0) {
+                            //Saving Cure Related fields from N/A Bom Template
+                            lowerBomExtResponse = processBomLowerExt(templateBomUpper, snBomLower);
+                        }else{
+                            String missingPartNumber = String.format("Temaplate Work Order is missing  for Work Order bom Part Number: %s Part Revision %s"
+                                    ,snBomUpper.getUlPartNumber(), snBomUpper.getUlPartRev());
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
+                            lowerBomExtResponse = false;
+                        }
+                        lowerBomResponse = lowerBomResponse && lowerBomExtResponse;
+                    }
+
                 } catch (Exception ex) {
                     lowerBomResponse = false;
                     errorMessage = ex.getMessage();
@@ -4235,7 +4260,7 @@ public class InterfaceToTipQaDataService {
                         mrbUploadReq.setOperationCode(woOpStep.getOperationCode());
                         mrbUploadReq.setStepOrder(woOpStep.getStepOrder());
                         mrbUploadReq.setStepOrderSub(woOpStep.getStepOrderSub());
-                        mrbUploadReq.setDateCodeQuantity(0L);
+                        mrbUploadReq.setQtyAccepted(lotQty);
 
                         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
 
@@ -8715,5 +8740,29 @@ stgSpecificCriteria.getSiteCode() : null,
 
     private String getDefaultFileName(String moduleName, String identifier, String businessUnit) {
         return moduleName + "_" + businessUnit + "_" + identifier + "_FileAttachment";
+    }
+
+    private Boolean processBomLowerExt(SnBomUpper templateBomUpper, SnBomLower snBomLower){
+        Boolean success;
+        SnBomLower templateLower = itemDAO.getSnBomLower(templateBomUpper.getUlsn(), templateBomUpper.getUlRev(),
+                snBomLower.getLlPartNumber(), snBomLower.getLlOrder(), templateBomUpper.getBusinessUnit(),
+                snBomLower.getLlRefDesignator(), snBomLower.getHostItemid(), snBomLower.getLlPnRev(), templateBomUpper.getWorkOrder());
+
+        SnBomLowerExt templateLowerExt = !isNull(templateLower.getSnBomLowerExt()) ?
+                templateLower.getSnBomLowerExt() : itemDAO.getSnBomLowerExt(templateLower.getSnBomLowerPk());
+
+        SnBomLowerExt snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ?
+                snBomLower.getSnBomLowerExt() : itemDAO.getSnBomLowerExt(snBomLower.getSnBomLowerPk());
+
+        if(templateLowerExt.getSnBomLowerPk() > 0){
+            snBomLowerExt.setCureStepOrder(isNull(snBomLowerExt.getCureStepOrder()) ?
+                    templateLowerExt.getCureStepOrder() : snBomLowerExt.getCureStepOrder());
+            snBomLowerExt.setCureSubStepOrder(isNull(snBomLowerExt.getCureSubStepOrder()) ?
+                    templateLowerExt.getCureSubStepOrder() : snBomLowerExt.getCureSubStepOrder());
+        }
+        snBomLower.setSnBomLowerExt(snBomLowerExt);
+        snBomLowerExt.setSnBomLower(snBomLower);
+        success = stgBomDAO.saveOrUpdate(snBomLowerExt);
+        return success;
     }
 }
