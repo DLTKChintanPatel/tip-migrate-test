@@ -18,7 +18,7 @@ DECLARE
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-  filename := 'o200519a';
+  filename := 'o200519b';
   res := update_begin_step(filename, '10.0.0.12');
   if res = 1 then
     Begin
@@ -51,7 +51,6 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
       commit;
-	  
     end;
   End If;	 
 END;
