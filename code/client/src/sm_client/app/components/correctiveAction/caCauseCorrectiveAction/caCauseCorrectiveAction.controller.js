@@ -1,4 +1,4 @@
-// LINT_TAG B02548375E1BFFACABFF13958445243FF01C6434D177241ECFAB6C47B940BF17
+// LINT_TAG 261D740486315D33271A2D532758CB7359CE01F7FDD853DDD4D48A16EEB574CC
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -538,7 +538,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             },
             {
                 "id":                      "costOfQuality",
-                "elementType":             "input",
+                "elementType":             "number",
                 "displayLabelID":          "COST_OF_QUALITY",
                 "isVisible":               true,
                 "isReadOnly":              false,
