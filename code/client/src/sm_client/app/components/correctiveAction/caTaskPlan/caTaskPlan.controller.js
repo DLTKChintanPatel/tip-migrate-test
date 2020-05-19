@@ -1,4 +1,4 @@
-// LINT_TAG CB8B18E6344A9C95AC0A2765CFF6CF92A0D347652C4180231C43BC8181F02860
+// LINT_TAG 69888A62A6FB2B98BED7FCF0988B3790F29FC19B19218D31DAC0BD2ECA6BF475
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -761,7 +761,8 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     openCorrectiveActionCodeGrid () {
         this.caCodesGridConfig = this.getCaCodesGridConfig();
-        this.caCodesGridData = this.caData.caCode;
+        this.caCodesGridData = angular.copy(this.caData.caCode);
+        this.caCodesGridData = this.caCodesGridData.filter(e => e.correctCode != "");
         angular.element( '#CategoryCodeSelect' ).modal( 'show' );
     }
 
