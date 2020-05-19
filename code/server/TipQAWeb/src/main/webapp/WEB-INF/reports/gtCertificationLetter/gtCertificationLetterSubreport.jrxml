@@ -8,7 +8,7 @@
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
-	<field name="critCodeOrder" class="java.lang.Long"/>
+	<field name="critCode" class="java.lang.Long"/>
 	<field name="critDesc" class="java.lang.String"/>
 	<field name="specMin" class="java.math.BigDecimal"/>
 	<field name="specMax" class="java.math.BigDecimal"/>
@@ -30,7 +30,7 @@
 				<textElement textAlignment="Center">
 					<font isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Crit Code Order"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Criteria Code"]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="133" y="0" width="129" height="15" uuid="b880b6e8-5f97-4f4f-a1ad-6b7227d8a008">
@@ -43,7 +43,7 @@
 				<textElement textAlignment="Center">
 					<font isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Crit Desc"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Criteria Desc"]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="403" y="0" width="80" height="15" uuid="ad4ae414-c834-4a67-8493-4701795fbeda">
@@ -112,7 +112,7 @@
 				<textElement textAlignment="Center">
 					<font isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{critCodeOrder}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{critCode}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="133" y="0" width="129" height="15" uuid="09ec6c76-50d9-4ede-bf92-82d6708525d8">
