@@ -1,4 +1,4 @@
-// LINT_TAG 2C1E7BE965828671C61CA2F372B00D7E04EBFA81FAFE1C93F89D2FD3AE1DACEC
+// LINT_TAG 690A12A93AB197D5800AB5BF8B5E94FA00DB8D92AFE122B85D4248E4E082E7F4
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dao.RiSerialsDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.RiSerial;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
@@ -15,13 +16,18 @@ import com.tiptech.tipqaservices.dto.SerialNumberRangeResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateSerialNumbersRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateSerialNumbersResponseDTO;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.tuple.ImmutableTriple;
+import org.apache.commons.lang3.tuple.Triple;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -61,6 +67,9 @@ public class SerialNumberRangeService {
     
     @Autowired
     private UserInfo userInfo;
+
+    @Autowired
+    private DateUtils dateUtils;
 
     private boolean isSuccessful;
     private String errMessage;
@@ -470,6 +479,11 @@ public class SerialNumberRangeService {
             //   - compare # returned to ensure we found the correct quantity
 //            System.out.println(" Search: " + snPattern);
 
+            Triple<String, String, String> snPatternAndSns = insertDates(snPattern, startingSn, endingSn, dateUtils.getCurrentDBDate());
+            snPattern = snPatternAndSns.getLeft();
+            startingSn = snPatternAndSns.getMiddle();
+            endingSn = snPatternAndSns.getRight();
+
             // need to deal with the ? pattern, which means a range of numbers.. ie. ? = 1 to 999 etc
             // if found we can exclude other items. using variable length numbers makes the rest of the pattern options useless
             s = snPattern.indexOf( "?" );
@@ -487,6 +501,7 @@ public class SerialNumberRangeService {
             prefix = startingSn.substring( 0, s );
             suffix = startingSn.substring( e, startingSn.length() );
             midstr = startingSn.substring( s, e );
+
             serials = getSerialNumbers( midstr, endingSn, quantity, prefix, suffix, intRange );
 
             String lastSn = serials.get( serials.size() - 1 );
@@ -502,13 +517,90 @@ public class SerialNumberRangeService {
         return serials;
     }
 
+    public Triple<String, String, String> insertDates(String snPattern, String startingSn, String endingSn, Date now) {
+        StringBuilder sbSnPattern = new StringBuilder();
+        StringBuilder sbStartingSn = new StringBuilder();
+        StringBuilder sbEndingSn = !isNull(endingSn) ? new StringBuilder() : null;
+        int index;
+        while((index = snPattern.indexOf("\\")) != -1) {
+            if (index > startingSn.length() || (!isNull(endingSn) && index > endingSn.length())) {
+                break;
+            }
+            sbSnPattern.append(snPattern.substring(0, index));
+            sbStartingSn.append(startingSn.substring(0, index));
+            snPattern = snPattern.substring(index);
+            startingSn = startingSn.substring(index);
+            if(!isNull(endingSn)) {
+                sbEndingSn.append(endingSn.substring(0, index));
+                endingSn = endingSn.substring(index);
+            }
+            boolean found = false;
+            if(snPattern.length() >= 5 && "\\YYYY".equals(snPattern.substring(0, 5))) {
+                DateFormat df = new SimpleDateFormat("yyyy");
+                String year = df.format(now);
+                sbSnPattern.append(year);
+                sbStartingSn.append(year);
+                snPattern = snPattern.substring(5);
+                startingSn = startingSn.substring(4);
+                if(!isNull(endingSn)) {
+                    sbEndingSn.append(year);
+                    endingSn = endingSn.substring(4);
+                }
+                found = true;
+            }
+            if(!found && snPattern.length() >= 3) {
+                if("\\YY".equals(snPattern.substring(0, 3))) {
+                    DateFormat df = new SimpleDateFormat("yy");
+                    String year = df.format(now);
+                    sbSnPattern.append(year);
+                    sbStartingSn.append(year);
+                    snPattern = snPattern.substring(3);
+                    startingSn = startingSn.substring(2);
+                    if(!isNull(endingSn)) {
+                        sbEndingSn.append(year);
+                        endingSn = endingSn.substring(2);
+                    }
+                    found = true;
+                } else if("\\MM".equals(snPattern.substring(0, 3))) {
+                    DateFormat df = new SimpleDateFormat("MM");
+                    String month = df.format(now);
+                    sbSnPattern.append(month);
+                    sbStartingSn.append(month);
+                    snPattern = snPattern.substring(3);
+                    startingSn = startingSn.substring(2);
+                    if(!isNull(endingSn)) {
+                        sbEndingSn.append(month);
+                        endingSn = endingSn.substring(2);
+                    }
+                    found = true;
+                }
+            }
+            if(!found) {
+                sbSnPattern.append("\\");
+                sbStartingSn.append("\\");
+                snPattern = snPattern.substring(1);
+                startingSn = startingSn.substring(1);
+                if(!isNull(endingSn)) {
+                    sbEndingSn.append("\\");
+                    endingSn = endingSn.substring(1);
+                }
+            }
+        }
+        sbSnPattern.append(snPattern);
+        sbStartingSn.append(startingSn);
+        if(!isNull(endingSn)) {
+            sbEndingSn.append(endingSn);
+        }
+        return new ImmutableTriple<String, String, String>(sbSnPattern.toString(), sbStartingSn.toString(), !isNull(sbEndingSn) ? sbEndingSn.toString() : null);
+    }
+
     public boolean serialPatternMatch ( String snPattern, String serialNumber ) {
         boolean serialPassed = true;
         int pos = 0;
         char[] pattern = snPattern.toUpperCase().toCharArray();
         char[] serial = serialNumber.toUpperCase().toCharArray();
-        
-        if(serialNumber.length() != snPattern.length() && !snPattern.contains("?")){ // DDD: might need refactoring. Do not have time to do that 9/21/18
+
+        if(serialNumber.length() != snPattern.length() && !snPattern.contains("?") && !snPattern.contains("\\")) { // DDD: might need refactoring. Do not have time to do that 9/21/18
             serialPassed = false;
         }
         else{
@@ -545,6 +637,78 @@ public class SerialNumberRangeService {
                             }
                         }
                         break;
+                    case '\\':
+                        if (i + 2 < pattern.length) {
+                            if (pos + 1 >= serial.length) {
+                                serialPassed = false;
+                                break OUTER;
+                            }
+                            if (pattern[i + 1] == 'M' && pattern[i + 2] == 'M') {
+                                if(serial[pos] == '0') {
+                                    if(serial[pos + 1] == '0' || !Character.isDigit(serial[pos + 1])) {
+                                        serialPassed = false;
+                                        break OUTER;
+                                    } else {
+                                        pos++;
+                                        i += 2;
+                                    }
+                                } else if(serial[pos] == '1') {
+                                    if(serial[pos + 1] != '0' && serial[pos + 1] != '1' && serial[pos + 1] != '2') {
+                                        serialPassed = false;
+                                        break OUTER;
+                                    } else {
+                                        pos++;
+                                        i += 2;
+                                    }
+                                } else {
+                                    serialPassed = false;
+                                    break OUTER;
+                                }
+                            } else if (pattern[i + 1] == 'Y' && pattern[i + 2] == 'Y') {
+                                if(i + 4 < pattern.length) {
+                                    if(pos + 3 >= serial.length) {
+                                        serialPassed = false;
+                                        break OUTER;
+                                    }
+                                    if (pattern[i + 3] == 'Y' && pattern[i + 4] == 'Y') {
+                                        if (Character.isDigit(serial[pos]) && serial[pos] != '0' &&
+                                                Character.isDigit(serial[pos + 1]) &&
+                                                Character.isDigit(serial[pos + 2]) &&
+                                                Character.isDigit(serial[pos + 3])) {
+                                            pos += 3;
+                                            i += 4;
+                                        }
+                                    } else {
+                                        if(Character.isDigit(serial[pos]) && Character.isDigit(serial[pos + 1])) {
+                                            pos++;
+                                            i += 2;
+                                        } else {
+                                            serialPassed = false;
+                                            break OUTER;
+                                        }
+                                    }
+                                } else {
+                                    if(Character.isDigit(serial[pos]) && Character.isDigit(serial[pos + 1])) {
+                                        pos++;
+                                        i += 2;
+                                    } else {
+                                        serialPassed = false;
+                                        break OUTER;
+                                    }
+                                }
+                            } else {
+                                if ( pattern[i] != serial[pos] ) {
+                                    serialPassed = false;
+                                    break OUTER;
+                                }
+                            }
+                        } else {
+                            if ( pattern[i] != serial[pos] ) {
+                                serialPassed = false;
+                                break OUTER;
+                            }
+                        }
+                        break;
                     default: // liternal match expected
                         if ( pattern[i] != serial[pos] ) {
                             serialPassed = false;
@@ -556,7 +720,7 @@ public class SerialNumberRangeService {
             }
         }
 
-        
+
 
         return serialPassed;
     }
@@ -613,12 +777,12 @@ public class SerialNumberRangeService {
             return String.valueOf( cars );
         }
     }
-    
+
     private void validateDuplicateSerial ( Session session, List<String> serials, SerialNumberRangeRequestDTO requestDTO ) {
 
         boolean serialExists;
         Set<String> newSerials = new HashSet<>( serials );
-        
+
         List<String> buList = businessUnitService.getRelatedBusinessUnits(session, requestDTO.getBusinessUnit());
 
         switch ( requestDTO.getModuleType() ) {
@@ -651,12 +815,12 @@ public class SerialNumberRangeService {
                 break;
         }
     }
-        
+
     private void validateDuplicateSerial ( Session session, List<String> serials, ValidateSerialNumbersRequestDTO req ) {
 
         boolean serialExists;
         Set<String> newSerials = new HashSet<>( serials );
-        
+
         List<String> buList = businessUnitService.getRelatedBusinessUnits(session, req.getBusinessUnit());
 
         switch ( req.getModuleType() ) {
