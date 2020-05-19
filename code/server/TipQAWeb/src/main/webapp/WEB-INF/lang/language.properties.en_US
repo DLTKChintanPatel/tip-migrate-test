@@ -9960,3 +9960,5 @@ DOCUMENT_NOT_FOUND = The document was not found.
 PREPEND = Prepend
 INSERT_OPTIONS = Insert Options
 TC_REQUIRED_ASSOCIATED_FIELD=The Traceability Method being used requires the associated field to be populated. Do you wish to continue?
+QUANTITY_NONCONFORMING_IS_GREATER_THAN_ZERO = Quantity Nonconforming is greater than zero
+THE_IN_PROCESS_INSPECTION_CANNOT_BE_COMPLETED = The in process inspection cannot be completed:
