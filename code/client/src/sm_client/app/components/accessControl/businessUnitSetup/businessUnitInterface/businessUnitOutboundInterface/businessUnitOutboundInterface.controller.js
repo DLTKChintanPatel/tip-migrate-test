@@ -1,4 +1,4 @@
-// LINT_TAG 70775FFB3EED34D0E7D68E552A1B92A60EB88A9E79198FB93990CB321E641D08
+// LINT_TAG 6005111C4C45B32A3E73A328E10F6538181EBFB47C5C381C7D311171A18E05E
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
@@ -42,7 +42,11 @@ class businessUnitOutboundInterfaceController extends BusinessUnitSetupControlle
                 if (data.data.messageType == "ERROR") {
                     this.showWarningMessage(data.data.message);
                 } else {
-                    this.sendCompleteInspectionEnabled = data.data.message;
+                    this.sendCompleteInspectionEnabled = 'F';
+                    if (data.data.sendCompleteInspectionEnabled) {
+                        this.sendCompleteInspectionEnabled = data.data.sendCompleteInspectionEnabled;
+                    }
+                    this.domain.currentBuRecord = data.data.businessUnitObj;
                 }
             }
         });
