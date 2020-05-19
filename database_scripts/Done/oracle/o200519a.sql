@@ -31,6 +31,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
+
+		BEGIN
+		Execute Immediate 'DROP INDEX G_UI_RECORDS_TO_ELEMENTS001';
+		EXCEPTION
+          WHEN object_not_exists THEN
+            NULL;
+        END;
                
 		BEGIN
           Execute Immediate 'ALTER TABLE G_UI_RECORDS_TO_ELEMENTS DROP COLUMN ELEMENT_SPEC_INPUT_TYPE';
@@ -53,9 +60,6 @@ BEGIN
 	        NULL;
 	    END;
 		
-		Execute Immediate		
-		'DROP INDEX G_UI_RECORDS_TO_ELEMENTS001';
-	  
 	  BEGIN
 	    Execute Immediate 'CREATE UNIQUE INDEX G_UI_RECORDS_TO_ELEMENTS001 ON G_UI_RECORDS_TO_ELEMENTS (G_UI_CUSTOM_RECORDS_PK, G_UI_ELEMENTS_PK, SCREEN_NAME)';
 	  EXCEPTION
