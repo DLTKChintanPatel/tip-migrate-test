@@ -4832,7 +4832,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.partFamily = rec.partFamily;
         this.ncRecord.mslLevel = rec.mslLevel;
         this.ncRecord.unitOfMeasure = rec.unitOfMeasure;
-        this.ncRecord.productGroup = rec.partGroup;
+        this.ncRecord.productGroup = rec.prodGroup;
         this.ncRecord.productSubgroup = rec.productSubgroup;
         this.ncRecord.ncEndItemSn = rec.endingSerialNumber;
         this.loadedPn = this.ncRecord.ncPn;
