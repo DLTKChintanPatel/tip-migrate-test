@@ -1,4 +1,4 @@
-// LINT_TAG FE8D7F87344309B6273CC0FC880856BCE16D053C4F6F6A83399B292BDC648872
+// LINT_TAG F562C74A30001D297E2A8EF6EE4B61A0E13D09FB5307E5B3BB34DF9E49FA3A74
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8510,14 +8510,14 @@ class ShopFloorExecutionController extends ComponentController {
         let params = {};
         if (element.elementType === 'input' || element.elementType === 'number' || element.elementType === 'spcDataEntry') {
             params.machineDataRetrievalMethod = this.machineDataRetrievalMethod || "";
-            params.deviceId = this.machineDataDeviceId || "";
-            params.testName = this.machineDataTestName || "";
+            params.deviceId = this.deviceId || "";
+            params.testName = this.testName || "";
         } else {
             let dataGrid = getGridInstance(this.customDataCalcGridContainer + element.id);
             let selectedRow = dataGrid.getSelectedRowsData()[0];
             params.machineDataRetrievalMethod = '';
-            params.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (this.machineDataDeviceId ? this.machineDataDeviceId : "");
-            params.testName = selectedRow.testName ? selectedRow.testName : (this.machineDataTestName ? this.machineDataTestName : "");
+            params.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (this.deviceId ? this.deviceId : "");
+            params.testName = selectedRow.testName ? selectedRow.testName : (this.testName ? this.testName : "");
 
             if (this.machineRetrievalMethods[selectedRow.retrievalMethod]) {
                 params.machineDataRetrievalMethod = this.machineRetrievalMethods[selectedRow.retrievalMethod];
