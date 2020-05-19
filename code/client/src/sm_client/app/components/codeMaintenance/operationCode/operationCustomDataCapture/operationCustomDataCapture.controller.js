@@ -1,4 +1,4 @@
-// LINT_TAG F676895CB12FD22A09867DA509EF6F0C58BC84F0232390D4A32FBFCB3B4B17F9
+// LINT_TAG AE5AC5131986DFEE8147CDDBC74187074AEC33B955B97DE78A47FF6A8CA6B558
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -589,6 +589,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             return;
         }
         let params = {
+            "label":          newElementToAdd.label,
             "businessUnit":   this.userData.businessUnit,
             "elementType":    "recordAsset",
             "assetInputType": this.segmentRecord.assetInputType
@@ -601,7 +602,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.dataService.validateAssetNumberOrFamily(params).then(result => result.data).then(data => {
             if (data.message) {
                 this.warningMessage = this.vari[0][data.message] || data.message;
-                angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
+                angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
                 return;
             }
             this.prepareElementToDisplay( newElementToAdd );

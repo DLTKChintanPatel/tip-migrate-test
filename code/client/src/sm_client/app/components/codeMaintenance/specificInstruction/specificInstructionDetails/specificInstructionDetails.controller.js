@@ -1,4 +1,4 @@
-// LINT_TAG 40CD49ED8577BAFF859F7F604E3FE102207FFCBD4706AC8F984E99C667521E5C
+// LINT_TAG F97CC9FBDCDBEE718A83E6ABEF5EBB17ECD97E89FA1175F4CC3E96E5948F65CF
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -965,6 +965,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     assetPromptClickOk() {
         let params = {
+            "label":          this.assetSegmentRecordToAdd.label,
             "businessUnit":   this.userData.businessUnit,
             "elementType":    "recordAsset",
             "assetInputType": this.segmentRecord.assetInputType
