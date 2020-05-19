@@ -1,4 +1,4 @@
-// LINT_TAG 86C67D3310AB13FC547640C2E148F7BD83297A450CA038894AAA204444199B56
+// LINT_TAG F05137A885CDFD23FCC378B79CE2A98C9998B9AD679D69568B1B17865B6D3D97
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -816,6 +816,7 @@ class GTMasterController extends CodeMaintenanceController {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        this.discardAllCopy();
                         this.$state.go("app.gtmaster.gtmastergridview", { "refreshData": true }, { "reload": "app.gtmaster.gtmastergridview" } );
                     }
                 });
