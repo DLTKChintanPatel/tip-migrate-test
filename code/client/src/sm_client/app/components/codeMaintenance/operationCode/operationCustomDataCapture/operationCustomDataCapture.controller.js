@@ -1,4 +1,4 @@
-// LINT_TAG F676895CB12FD22A09867DA509EF6F0C58BC84F0232390D4A32FBFCB3B4B17F9
+// LINT_TAG A502513155D61F1BF399D0DC85A31E061831C1A4B213834BFFDC0250A4AC051B
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -106,21 +106,22 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         isValidated = this.checkValidity(this.customDataCaptureView);
 
         if ( isValidated ) {
-            let elementSpecData = [];
+            let elementIds = {};
+            let elementSpecData = {};
             let operationTimeLapseDataList = [];
             for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
-                let elementSpec = {};
-                elementSpec.elementId = this.customDataCaptureView[i].elementId;
-                elementSpec.isRequired = this.customDataCaptureView[i].isRequired ? "T" : "F";
+                elementIds[this.customDataCaptureView[i].elementId] = this.customDataCaptureView[i].isRequired ? "T" : "F";
                 if (this.customDataCaptureView[i].elementType == 'recordAsset') {
-                    elementSpec.elementSpecInputType = this.customDataCaptureView[i].assetInputType;
+                    let attr = {};
                     if (this.customDataCaptureView[i].assetInputType === "assetNumber") {
-                        elementSpec.elementSpecInputValue = this.customDataCaptureView[i].assetNumber;
+                        attr.assetNumber = this.customDataCaptureView[i].assetNumber;
                     } else if (this.customDataCaptureView[i].assetInputType === 'assetFamily') {
-                        elementSpec.elementSpecInputValue = this.customDataCaptureView[i].assetFamily;
+                        attr.assetFamily = this.customDataCaptureView[i].assetFamily;
+                    }
+                    if (!this.objectIsEmpty(attr)) {
+                        elementSpecData[this.customDataCaptureView[i].elementId] = JSON.stringify(attr);
                     }
                 }
-                elementSpecData.push(elementSpec);
             }
             if ( this.isDataModified ) {
                 let params = {
@@ -129,6 +130,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     "moduleRev":         this.operationRecord.revision,
                     "moduleName":        "SN",
                     "loginId":           this.userData.loginId,
+                    "elementIds":        elementIds,
                     "elementSpecData":   elementSpecData,
                     "screenName":        "shopData",
                     "businessUnit":      this.userData.businessUnit
@@ -408,20 +410,17 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         }
 
         if (elementToView.elementType === 'recordAsset') {
-            let spec = '';
+            let elementSpecData = elementToView.elementSpecData ? JSON.parse(elementToView.elementSpecData) : {};
             let label = "";
             if (elementToView.assetInputType === "assetNumber" ) {
-                spec = '-an-' + elementToView.assetNumber;
-                elementToView.assetNumber = elementToView.assetNumber || elementToView.elementSpecInputValue || '';
+                elementToView.assetNumber = elementToView.assetNumber || elementSpecData.assetNumber || '';
                 label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', elementToView.assetNumber || '');
             } else if (elementToView.assetInputType === 'assetFamily') {
-                spec = '-af-' + elementToView.assetFamily;
-                elementToView.assetFamily = elementToView.assetFamily || elementToView.elementSpecInputValue || '';
+                elementToView.assetFamily = elementToView.assetFamily || elementSpecData.assetFamily || '';
                 label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', elementToView.assetFamily || '');
             } else {
                 label = '""';
             }
-            elementToView.id = elementToView.id + spec;
             elementToView.label = label;
         }
     }
@@ -573,50 +572,52 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         }
     }
 
+    // saveAssetDataSegment(newElementToAdd) {
+    //     let params = {
+    //         ...newElementToAdd,
+    //         "loginId": this.userData.loginId,
+    //     };
+    //     if (this.segmentRecord.assetInputType === "assetNumber") {
+    //         params.assetNumber = this.segmentRecord.assetNumber;
+    //     } else if (this.segmentRecord.assetInputType === "assetFamily") {
+    //         params.assetFamily = this.segmentRecord.assetFamily;
+    //     }
+    //     this.dataService.createOrUpdateCustomElement(params).then(data => {
+    //         let message = data.data.message;
+    //         if (message) {
+    //             this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+    //             angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
+    //         } else {
+    //             angular.element('#opCodeAssetTypeDataSegmentModal').modal('hide');
+    //             this.prepareElementToDisplay( newElementToAdd );
+    //             this.customDataCaptureView.push( newElementToAdd );
+    //             this.loadUILayout();
+    //             this.loadPieceLevelDataCaptureGrid();
+    //             this.dataModified();
+    //         }
+    //     });
+    // }
+
     assetPromptClickOk() {
-        angular.element('#opCodeAssetTypeDataSegmentModal').modal('hide');
         let newElementToAdd = angular.copy(this.assetSegmentRecordToAdd);
         newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
-        newElementToAdd.elementSpecInputType = this.segmentRecord.assetInputType;
-        if (this.segmentRecord.assetInputType == "assetNumber") {
-            newElementToAdd.elementSpecInputValue = this.segmentRecord.assetNumber;
-        } else if (this.segmentRecord.assetInputType == "assetFamily") {
-            newElementToAdd.elementSpecInputValue = this.segmentRecord.assetFamily;
-        }
-        if (this.isDuplicateDataSegment(newElementToAdd)) {
-            this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_OPERATION;
-            angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
-            return;
-        }
-        let params = {
-            "businessUnit":   this.userData.businessUnit,
-            "elementType":    "recordAsset",
-            "assetInputType": this.segmentRecord.assetInputType
-        };
-        if (this.segmentRecord.assetInputType === 'assetNumber') {
-            params.assetNumber = this.segmentRecord.assetNumber;
-        } else if (this.segmentRecord.assetInputType === 'assetFamily') {
-            params.assetNumber = this.segmentRecord.assetFamily;
-        }
-        this.dataService.validateAssetNumberOrFamily(params).then(result => result.data).then(data => {
-            if (data.message) {
-                this.warningMessage = this.vari[0][data.message] || data.message;
-                angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
-                return;
-            }
-            this.prepareElementToDisplay( newElementToAdd );
-            this.customDataCaptureView.push( newElementToAdd );
-            this.loadUILayout();
-            this.loadPieceLevelDataCaptureGrid();
-            this.dataModified();
-        });
+        // if (this.segmentRecord.assetNumber || this.segmentRecord.assetFamily) {
+        //     this.saveAssetDataSegment(newElementToAdd);
+        // } else {
+        angular.element('#opCodeAssetTypeDataSegmentModal').modal('hide');
+        this.prepareElementToDisplay( newElementToAdd );
+        this.customDataCaptureView.push( newElementToAdd );
+        this.loadUILayout();
+        this.loadPieceLevelDataCaptureGrid();
+        this.dataModified();
+        // }
     }
 
     dataSegmentFindFormGridClickOK (selectedRows) {
         let selectedElements = selectedRows.length > 0 ? selectedRows : null;
         if ( selectedElements ) {
             for (let i = 0; i < selectedElements.length; i++) {
-                let duplicateElement = this.isDuplicateDataSegment(selectedElements[i]);
+                let duplicateElement = this.customDataCaptureView.find(x => x.elementId === selectedElements[i].elementId);
                 let isTimeDurationElementAlreadyExist = this.customDataCaptureView.find(x => x.elementType === 'timeControlled');
                 if ( duplicateElement ) {
                     this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_OPERATION;
@@ -1386,23 +1387,6 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         if (elementToView.elementType === 'recordAsset') {
             let elementAttributes = JSON.parse(elementToView.attributes);
         }
-    }
-
-    isDuplicateDataSegment(selectedElement) {
-        return this.customDataCaptureView.find(x => {
-            if (x.elementId === selectedElement.elementId) {
-                if (x.elementType === 'recordAsset') {
-                    let attr = JSON.parse(x.attributes);
-                    return x.elementSpecInputValue
-                    && selectedElement.elementSpecInputValue
-                    && x.elementSpecInputValue == selectedElement.elementSpecInputValue ? true : false;
-                } else {
-                    return true;
-                }
-            } else {
-                return false;
-            }
-        });
     }
 }
 

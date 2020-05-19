@@ -1,4 +1,4 @@
-// LINT_TAG 1F8A0529AD33736E537DB9F743FE607F69C50FC1A2797AEEAE2D33DECBECD3D2
+// LINT_TAG FE8D7F87344309B6273CC0FC880856BCE16D053C4F6F6A83399B292BDC648872
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4491,12 +4491,13 @@ class ShopFloorExecutionController extends ComponentController {
                                 this.customDataCaptureView[i].maxlength = 32;
                                 this.customDataCaptureView[i].hasValidInput = true;
                                 this.customDataCaptureView[i].labelOrig = this.customDataCaptureView[i].label;
+                                let elementSpecData = this.customDataCaptureView[i].elementSpecData ? JSON.parse(this.customDataCaptureView[i].elementSpecData) : {};
                                 let label = "";
                                 if (this.customDataCaptureView[i].assetInputType === "assetNumber" ) {
-                                    this.customDataCaptureView[i].assetNumber = this.customDataCaptureView[i].assetNumber || this.customDataCaptureView[i].elementSpecInputValue || '';
+                                    this.customDataCaptureView[i].assetNumber = this.customDataCaptureView[i].assetNumber || elementSpecData.assetNumber || '';
                                     label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', this.customDataCaptureView[i].assetNumber || '');
                                 } else if (this.customDataCaptureView[i].assetInputType === 'assetFamily') {
-                                    this.customDataCaptureView[i].assetFamily = this.customDataCaptureView[i].assetFamily || this.customDataCaptureView[i].elementSpecInputValue || '';
+                                    this.customDataCaptureView[i].assetFamily = this.customDataCaptureView[i].assetFamily || elementSpecData.assetFamily || '';
                                     label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', this.customDataCaptureView[i].assetFamily || '');
                                 } else {
                                     label = '""';

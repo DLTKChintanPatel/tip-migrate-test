@@ -1,4 +1,4 @@
-// LINT_TAG BDC1C49F5CF8208BCF31CEF6326A2109D1DD7117E08D6C4C0F0E1BD53FD47601
+// LINT_TAG B2E941C5E4F69B6FDDD05555B0B77CD360AAAB99943DD080B3AE606B7B2D875F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2289,13 +2289,10 @@ class ComplaintHandlingController extends ComponentController {
 
     /**Save screen to custom elements relation in database */
     updateRecordsToElementsRelation() {
-        let elementSpecData = [];
+        let elementIds = {};
         for (let element in this.lookUpUIElementById) {
             if (this.lookUpUIElementById[element].isCustomElement) {
-                let spec = {};
-                spec.elementId = this.lookUpUIElementById[element].elementId;
-                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
-                elementSpecData.push(spec);
+                elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
             }
         }
         if (this.hasCustomElement && this.isCustomElementUpdated) {
@@ -2305,7 +2302,7 @@ class ComplaintHandlingController extends ComponentController {
                 "moduleRev":         this.chType.typeRev,
                 "moduleName":        "CH",
                 "loginId":           this.userData.loginId,
-                "elementSpecData":   elementSpecData,
+                "elementIds":        elementIds,
                 "screenName":        this.name,
                 "businessUnit":      this.userData.businessUnit
             };
