@@ -370,7 +370,7 @@
                         <input type="number" class="form-control" min="0" step="1" ng-model="vm.failedCriteriaQtyInsp">
                     </div>
                     <div class="equal-margins">
-                        <label>{{vm.vari[0].NCR}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Quantity_NCR', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCR}}</label>
                         <input type="number" class="form-control" min="0" step="1" ng-model="vm.failedCriteriaQtyMrb">
                     </div>
                 </div>
