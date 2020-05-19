@@ -1,4 +1,4 @@
-// LINT_TAG 577BFC4E61CB98A32157A65EA6963FCB8F3E7E3E3F4EDB04EC13F29A01F46A0C
+// LINT_TAG 728D6BCB0B9C19FA8AA39402F20C2898D3994230D36B7EE519A996429CF38D8B
 'use strict';
 import ReceivingInspectionController from '../../receivingInspection.controller';
 import GridController, { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
@@ -39,8 +39,8 @@ class riSelectSIController extends ReceivingInspectionController {
 
         this.dataService.getSiRecordsByPOWithRemainingQty(params)
             .then(data => {
-                if (data.data.message || (data.data.inventoryList && data.data.inventoryList.length === 0)) {
-                    self.parentscope.riSelectSIClickOk();
+                if (data.data.message || !data.data.siRecordList || data.data.siRecordList.length === 0) {
+                    self.parentscope.riSelectSIClickCancel();
                 } else {
                     angular.element('#riselectsimodal').modal('show');
                     self.riSelectSIListGridData = data.data.siRecordList;
