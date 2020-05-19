@@ -1,4 +1,4 @@
-// LINT_TAG CF392654E72C10CD65A0AF7DE3DDFDD0DF0B7E67740F221451614B187039889F
+// LINT_TAG D89150A9038F4FFE62D787E7B8BC6D87783681CD1038D568D3F8500976B64928
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -233,7 +233,10 @@ class TransferController extends ComponentController {
                 }
             }
         }
-
+        if (this.userData.dmViewerOnly) {
+            this.$state.go('app.documentviewer.documentviewerquery');
+            return;
+        }
         if ( (this.vari[0].DEMO_ENVIRONMENT == 'TRUE' || this.userData.moduleId != this.enums.MODULE_NAME.SFE) && this.userData.showDashboard ) {
             this.$state.go('app.dashboard');
             return;
