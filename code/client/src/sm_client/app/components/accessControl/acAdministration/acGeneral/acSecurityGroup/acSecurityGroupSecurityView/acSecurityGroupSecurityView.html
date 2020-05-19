@@ -52,14 +52,14 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAcAuditTrail"/>
-                            <label ng-mouseenter="vm.openHelpInfo('ITAR_Restrictions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RESTRICT_ACCESS_AUDIT_TRAIL}}</label>
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowAcAuditTrail"/>
+                            <label ng-mouseenter="vm.openHelpInfo('ITAR_Restrictions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_ACCESS_AUDIT_TRAIL}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAcLabelPrint"/>
-                            <label ng-mouseenter="vm.openHelpInfo('ITAR_Restrictions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RESTRICT_ACCESS_LABEL_PRINT}}</label>
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowAcLabelPrint"/>
+                            <label ng-mouseenter="vm.openHelpInfo('ITAR_Restrictions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_ACCESS_LABEL_PRINT}}</label>
                         </div>
                     </div>
                 </fieldset>
