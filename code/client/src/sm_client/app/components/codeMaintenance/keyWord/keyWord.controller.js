@@ -1,12 +1,10 @@
-// LINT_TAG EF80EDBEF38EDF96F331B6EA23E2DB1874725E825D11042906A0F087E47F87BA
+// LINT_TAG 3DDF85389B783CAAA29357A5C6AE4A60F99F0F843A45BE110E8AFFF6FDBBC3E9
 'use strict';
 import ComponentController from './../../components.controller';
 
 class KeywordController extends ComponentController {
-    constructor(name, dataService, $state, $q, $scope,
-        keywordDomain, keywordService,
-        $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+    constructor(name, dataService, $state, $stateParams, $q, $scope, keywordDomain, keywordService, $timeout, messageDialogBoxService) {
+        super(name, dataService, $state, $stateParams, $q, $scope);
 
         this.domain = keywordDomain;
         this.scope = $scope;
