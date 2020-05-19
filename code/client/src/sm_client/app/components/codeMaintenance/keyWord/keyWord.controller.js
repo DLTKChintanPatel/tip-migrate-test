@@ -1,4 +1,4 @@
-// LINT_TAG 6D6965B3E01A3240AEC0C3511F8645B665C18CD0B0253CD4DB394491ED3188B4
+// LINT_TAG EF80EDBEF38EDF96F331B6EA23E2DB1874725E825D11042906A0F087E47F87BA
 'use strict';
 import ComponentController from './../../components.controller';
 
@@ -20,6 +20,12 @@ class KeywordController extends ComponentController {
 
         if (!this.vari) {
             this.initLanguage($timeout);
+        }
+
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
+            this.domain.viewOnly = false;
+        } else {
+            this.domain.viewOnly = true;
         }
 
         let self = this;

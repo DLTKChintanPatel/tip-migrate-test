@@ -1,4 +1,4 @@
-// LINT_TAG CB8B18E6344A9C95AC0A2765CFF6CF92A0D347652C4180231C43BC8181F02860
+// LINT_TAG 1308BCB17841817077EEF8EDF0630D7FCE67A9B7556767ED1AB2DCB569F6471E
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -761,7 +761,8 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     openCorrectiveActionCodeGrid () {
         this.caCodesGridConfig = this.getCaCodesGridConfig();
-        this.caCodesGridData = this.caData.caCode;
+        this.caCodesGridData = angular.copy(this.caData.caCode);
+        this.caCodesGridData = this.caCodesGridData.filter(e => e.correctCode != "");
         angular.element( '#CategoryCodeSelect' ).modal( 'show' );
     }
 
@@ -849,8 +850,9 @@ class CaTaskPlanController extends CorrectiveActionController {
                 // this.saveData();
                 if ( ( !super.getGoingToState().includes( "app.correctiveaction" ) || super.getGoingToState().includes( "app.correctiveaction.calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
                     super.unlockCa( this.caRecord.casn );
-                    this.domain.setCaReturnState(null);
                 }
+                this.domain.setCaReturnState(null);
+                this.domain.clearPreviousStateData();
                 doLogout = false;
                 break;
             case "tip:download":
