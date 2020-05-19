@@ -1,4 +1,4 @@
-// LINT_TAG EE7F618CDC8200745E25C05B2F4FCC71C2D6479DE461F20F2CF581CD8FBAF57E
+// LINT_TAG D74AF883DC9D204CA768FA71A73328451972C2269526B515E10BD1C04E90926F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -21,6 +21,12 @@ class DMCategoryController extends ComponentController {
 
         if (!this.vari) {
             this.initLanguage($timeout);
+        }
+
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
+            this.domain.viewOnly = false;
+        } else {
+            this.domain.viewOnly = true;
         }
 
         let self = this;

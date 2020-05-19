@@ -1,4 +1,4 @@
-// LINT_TAG 9231AD1078A1E4773B3D3AD426A35076491CD31498A89F4CE945F702FD5F45D4
+// LINT_TAG B0B16679818F88A459FDBE07B10B5EA86C819709C5AE11E28F684AE97CB620E2
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -26,12 +26,15 @@ let keyword = angular.module('app.keyword', [
 
         $stateProvider
             .state('app.keyword', {
-                abstract: true,
-                url: '/keyword',
-                template: '<keyword></keyword>'
+                "abstract": true,
+                "url":      '/keyword',
+                "params":   {
+                    "accessType": null,
+                },
+                "template": '<keyword></keyword>'
             });
     })
-.directive('keyword', keywordComponent)
-.factory('keywordDomain', keywordDomain.factory)
-.factory('keywordService', keywordService.factory)
+    .directive('keyword', keywordComponent)
+    .factory('keywordDomain', keywordDomain.factory)
+    .factory('keywordService', keywordService.factory);
 export default keyword;
