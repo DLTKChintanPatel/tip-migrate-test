@@ -1,4 +1,4 @@
-// LINT_TAG F23CFA665BD368B7F2737A712022263CB19914E72BFF6ECA48568F4A2CDCD8BB
+// LINT_TAG B4053952D5F8008146E63CE2B2D27C3872B300A70B347E3907DF2C995CA99E68
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RefreshSendAndCompleteResponseAndBUDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SAPAgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SoapConnectionRequestDTO;
@@ -643,15 +644,15 @@ public class InterfaceController {
     }
 
     @RequestMapping(value = "/interface/getSendCompleteInspectionEnabled", method = RequestMethod.PUT)
-    public @ResponseBody BaseDTO getSendCompleteInspectionEnabled(@RequestBody BaseRequestDTO request) {
-        BaseDTO response = new BaseDTO();
-        response.setMessage("F");
-        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+    public @ResponseBody RefreshSendAndCompleteResponseAndBUDTO getSendCompleteInspectionEnabled(@RequestBody BaseRequestDTO request) {
+        RefreshSendAndCompleteResponseAndBUDTO response = null;
         try {
-            response.setMessage(interfaceService.getSendCompleteInspectionEnabled(request));
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+            if(request != null && request.validate()) {
+                response = interfaceService.refreshSendCompleteInspectionEnabledAndBU(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(),e);
+            response = new RefreshSendAndCompleteResponseAndBUDTO();
             response.setMessage(e.getMessage());
         }
         return response;

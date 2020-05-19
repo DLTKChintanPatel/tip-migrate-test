@@ -1,4 +1,4 @@
-// LINT_TAG B13D0BEDA3DDA6CCC03247ED33E42870F82A8D03563AB59CA0C05D630535F8E2
+// LINT_TAG FD7F55FFFF328DA2949F4554348F100AA255856E8806FD41E8B7D846B47516EF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -42,7 +42,7 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqadatamodel.util.UserPref;
-import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
+import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
 import com.tiptech.tipqaservices.dto.GtMenuItemAccessRequestDTO;
@@ -1030,13 +1030,16 @@ public class UserService {
         return response;
     }
 
-    public BusinessUnitDTO getBUObj(getBUObjectRequestDTO buObjectRequest) throws SQLException {
-        String businessUnit = buObjectRequest.getBusinessUnit();
+    public BusinessUnitDTO getBUObj(String businessUnit) throws SQLException {
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
         BusinessUnitDTO response = new BusinessUnitDTO();
         PropertyHelper.copyProperties(gBusinessUnit, response);
         response.setReportHeaderImageFromBlob(gBusinessUnit.getReportHeaderImage());
         return response;
+    }
+
+    public BusinessUnitDTO getBUObj(getBUObjectRequestDTO buObjectRequest) throws SQLException {
+        return getBUObj(buObjectRequest.getBusinessUnit());
     }
 
     //ToDo: Who is considered as an admin
