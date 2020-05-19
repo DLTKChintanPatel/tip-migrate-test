@@ -1,4 +1,4 @@
-// LINT_TAG F676895CB12FD22A09867DA509EF6F0C58BC84F0232390D4A32FBFCB3B4B17F9
+// LINT_TAG F0AA5ED2A25F0552D8D8214CDAA44CBA074D9613102AA9619EE4270D62FFC921
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -602,18 +602,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         angular.element('#opCodeAssetTypeDataSegmentModal').modal('hide');
         let newElementToAdd = angular.copy(this.assetSegmentRecordToAdd);
         newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
-        newElementToAdd.elementSpecInputType = this.segmentRecord.assetInputType;
-        if (this.segmentRecord.assetInputType == "assetNumber") {
-            newElementToAdd.elementSpecInputValue = this.segmentRecord.assetNumber;
-        } else if (this.segmentRecord.assetInputType == "assetFamily") {
-            newElementToAdd.elementSpecInputValue = this.segmentRecord.assetFamily;
-        }
-        if (this.isDuplicateDataSegment(newElementToAdd)) {
-            this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_OPERATION;
-            angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
-            return;
-        }
         let params = {
+            "label":          newElementToAdd.label,
             "businessUnit":   this.userData.businessUnit,
             "elementType":    "recordAsset",
             "assetInputType": this.segmentRecord.assetInputType
@@ -625,8 +615,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         }
         this.dataService.validateAssetNumberOrFamily(params).then(result => result.data).then(data => {
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] || data.message;
-                angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
+                let warningMessage = this.vari[0][data.message] || data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
             this.prepareElementToDisplay( newElementToAdd );

@@ -1,4 +1,4 @@
-// LINT_TAG 137A29BA80FD5EE1459B632F062868AF3F092067C458A3EB73A6FF7E3E82ABAC
+// LINT_TAG 2BBFB161261619ED0846937AE1D86047DA3B7428EB09BFD72BD43DEE517350C7
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -389,21 +389,21 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
 
     assetPromptClickOk() {
         let params = {
+            "label":          this.assetSegmentRecordToAdd.label,
             "businessUnit":   this.userData.businessUnit,
             "elementType":    "recordAsset",
             "assetInputType": this.segmentRecord.assetInputType
         };
-
+        angular.element('#workInstructionAssetTypeDataSegmentModal').modal('hide');
         if (this.segmentRecord.assetInputType === 'assetNumber') {
             params.assetNumber = this.segmentRecord.assetNumber;
         } else if (this.segmentRecord.assetInputType === 'assetFamily') {
             params.assetNumber = this.segmentRecord.assetFamily;
         }
         this.dataService.validateAssetNumberOrFamily(params).then(result => result.data).then(data => {
-            angular.element('#workInstructionAssetTypeDataSegmentModal').modal('hide');
             if (data.message) {
                 this.warningMessage = this.vari[0][data.message] || data.message;
-                angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
+                angular.element( '#generalWorkInstructionDataWarningModal' ).modal( 'show' );
                 return;
             }
             let htmlCode = '<span style="display:none">%&@&%</span>';
