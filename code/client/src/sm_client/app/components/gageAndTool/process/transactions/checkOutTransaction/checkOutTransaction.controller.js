@@ -949,7 +949,10 @@ class CheckOutTransactionController extends ComponentController {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 acceptedWarnings.push(field);
                 this.showNextWarningMessage(index + 1, failList,  acceptedWarnings);
+            } else {
+                this.doFocus(failList[0]);
             }
+
             // this.deSelectRowsByKeys(mapFieldToTools[field]);
         });
     }
