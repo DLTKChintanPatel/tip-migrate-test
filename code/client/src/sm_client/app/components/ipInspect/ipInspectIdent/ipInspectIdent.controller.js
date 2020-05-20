@@ -1,4 +1,4 @@
-// LINT_TAG 8646B2FDAFF8245AB61DCE7A572F8BAD195F200AD0689A15A71792457C7DDD7
+// LINT_TAG C00A2E9F10F628A71433B940191CDE66C39C5DCC299189477BABD7A67E90030D
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -483,6 +483,7 @@ class IpInspectIdentController extends IpInspectController {
                 "bindValue":         "productGroup",
                 "ngClickEventName":  "openProdGroupFind",
                 "ngChangeEventName": "valChanged",
+                "maxlength":         16
             },
             {
                 "id":                "productSubgroup",

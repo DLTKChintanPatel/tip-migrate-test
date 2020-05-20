@@ -1,4 +1,4 @@
-// LINT_TAG A3083A1638C71A98D1D134FB3BF4F25D2CE743944828BE59DA72B377001F7044
+// LINT_TAG 4B7E0B44CA1EB493BC4F4E8328D5C92B1656AB195D31CDCB75A9D47A492043D0
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -2561,7 +2561,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               10
+                "maxlength":               16
             },
             {
                 "id":                      23,
