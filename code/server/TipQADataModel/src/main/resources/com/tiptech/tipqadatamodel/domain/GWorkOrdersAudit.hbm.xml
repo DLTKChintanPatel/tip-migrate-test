@@ -118,7 +118,7 @@
             </column>
         </property>
         <property name="productGroup" type="string">
-            <column length="10" name="PRODUCT_GROUP"/>
+            <column length="16" name="PRODUCT_GROUP"/>
         </property>
         <property name="productSubgroup" type="string">
             <column length="10" name="PRODUCT_SUBGROUP"/>

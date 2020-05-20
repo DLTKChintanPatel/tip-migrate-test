@@ -44,7 +44,7 @@
             <column name="BOM_CONFIG_ID" length="20"/>
         </property>
         <property name="productGroup" type="string">
-            <column name="PRODUCT_GROUP" length="10"/>
+            <column name="PRODUCT_GROUP" length="16"/>
         </property>
         <property name="productSubgroup" type="string">
             <column name="PRODUCT_SUBGROUP" length="10"/>
