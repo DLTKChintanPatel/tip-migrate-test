@@ -1,4 +1,4 @@
-// LINT_TAG 364F9C0083E19F0C4D3300571A7FAC82FE0DB02ADADAA0EEC9F64D1ECBA407D3
+// LINT_TAG 79342ECEF00624B1ADC1846B55293517142B3C2A5DFA5272E6BEAEB375E7B549
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2251,7 +2251,7 @@ public class TraceableConfigurationListService {
                     return response;
                 }
 
-                TcBOMRequestDTO currentBomReq = buildTcBOMRequestDTO(req.getUpper());
+                TcBOMRequestDTO currentBomReq = buildTcBOMRequestDTO(req.getOrignalRecord());
                 currentBomReq.setUlsn(req.getCopyUlsn());
                 currentBomReq.setBusinessUnit(req.getBusinessUnit());
                 TcBOMResponseDTO currentBom = getTraceableBOM(currentBomReq);
