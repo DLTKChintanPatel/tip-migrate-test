@@ -1,4 +1,4 @@
-// LINT_TAG 47E4D8C71A3BD6B6671446A49F01A08001975987509F4D26D5B884D6512E4BB2
+// LINT_TAG 261E2E2B32CED65E1EBAA5DB5DE1439F99CA745E81585D9856F0F2BDDAC47F
 'use strict';
 import $log from 'hlog';
 
@@ -31,6 +31,10 @@ class dmTaskPlanService {
 
     saveGTaskPlans(request, hideLoadPanel) {
         return this.dataService.saveGTaskPlans(request, hideLoadPanel).then(result => result.data);
+    }
+
+    completeOrReopenTasks(request) {
+        return this.dataService.completeOrReopenTasks(request).then(result => result.data);
     }
 
     getGTaskPlanGridData(request) {
@@ -202,7 +206,7 @@ class dmTaskPlanService {
             {
                 "alignment":    'center',
                 "dataField":    'dateVerified',
-                "caption":      lang.DATE_VERIFIED,
+                "caption":      lang.DATE_COMPLETED,
                 "dataType":     "date",
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -210,7 +214,7 @@ class dmTaskPlanService {
             {
                 "alignment":    'center',
                 "dataField":    'verifiedBy',
-                "caption":      lang.VERIFIED_BY,
+                "caption":      lang.COMPLETED_BY,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
