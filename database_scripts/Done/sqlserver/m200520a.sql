@@ -26,7 +26,7 @@ Begin
 	-- ----------------------------------------------------------------------
 	Alter table G_WORK_ORDERS alter column PRODUCT_GROUP nvarchar(16);
 	Alter table G_WORK_ORDERS_AUDIT alter column PRODUCT_GROUP nvarchar(16);
-	Alter table INT_WORK_ORDER alter column PRODUCT_GROUP nvarchar(16);
+	-- Alter table INT_WORK_ORDER alter column PRODUCT_GROUP nvarchar(16);
 	Alter table STG_WORK_ORDER alter column PRODUCT_GROUP nvarchar(16);
 	
 	Alter table DM_DOCUMENT alter column PRODUCT_GROUP nvarchar(16);

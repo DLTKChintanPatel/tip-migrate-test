@@ -47,12 +47,12 @@ BEGIN
         END;
 		
 		
-		BEGIN
-          Execute Immediate 'ALTER TABLE INT_WORK_ORDER MODIFY PRODUCT_GROUP VARCHAR2(16 CHAR)';
-        EXCEPTION
-          WHEN column_not_exists THEN
-            NULL;
-        END;
+--		BEGIN
+--          Execute Immediate 'ALTER TABLE INT_WORK_ORDER MODIFY PRODUCT_GROUP VARCHAR2(16 CHAR)';
+--        EXCEPTION
+--          WHEN column_not_exists THEN
+--            NULL;
+--        END;
 		
 		
 		BEGIN
