@@ -89,12 +89,13 @@
                 <span class="required">*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.disableFldBasedOnCondition() || vm.record.workOrder || vm.record.receiverNumber || vm.partNumberOnly" id="poNumberInput"
-                       ng-change="vm.dataChanged(); vm.enableDisableWoRecFld();vm.clearPoNumberFields(); " class="form-control required-field" type="text"
+                <input ng-disabled="vm.disablePoNumberFields() || vm.partNumberOnly" id="poNumberInput"
+                       ng-change="vm.dataChanged(); vm.enableDisableWoRecFld();vm.clearPoNumberFields(); " class="form-control" type="text"
                        ng-model="vm.record.poNumber" maxlength="50"
                        ng-blur="vm.getDataByPoNumber()"
-                       style="width:80%" name="poNumberInput" autocomplete="off"><span
-                ng-hide="vm.disableFldBasedOnCondition() || vm.record.workOrder || vm.record.receiverNumber"
+                       style="width:80%" name="poNumberInput" autocomplete="off"
+                       ng-class="{'required-field': !vm.disablePoNumberFields()}"><span
+                ng-hide="vm.disablePoNumberFields()"
                 ng-click="vm.openPoNumberFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -108,10 +109,11 @@
                 <span class="required">*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.disableFldBasedOnCondition() || vm.record.workOrder || vm.record.receiverNumber" class="form-control required-field"
+                <input ng-disabled="vm.disablePoNumberFields()" class="form-control"
                         ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poReleaseNum"
                         ng-blur="vm.getDataByPoNumber()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
-                        style="width:80%">
+                        style="width:80%"
+                        ng-class="{'required-field': !vm.disablePoNumberFields()}">
             </div>
         </div>
         <div class="col-xs-4">
@@ -120,10 +122,11 @@
                 <span class="required">*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.disableFldBasedOnCondition() || vm.record.workOrder || vm.record.receiverNumber"
-                        class="form-control required-field" ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poLine"
+                <input ng-disabled="vm.disablePoNumberFields()"
+                        class="form-control" ng-change="vm.dataChanged()" type="number" ng-model="vm.record.poLine"
                         ng-blur="vm.getDataByPoNumber()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
-                        style="width:80%">
+                        style="width:80%"
+                        ng-class="{'required-field': !vm.disablePoNumberFields()}">
             </div>
         </div>
         <div class="col-xs-4">
