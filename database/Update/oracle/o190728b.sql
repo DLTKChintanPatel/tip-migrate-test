@@ -9,13 +9,9 @@
  New Fields: Add new menu item for Notification Templates
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_rocord_exists number := 0;
 BEGIN
   filename := 'o190728b';
   res := update_begin_step(filename, '7.10.10');
@@ -30,11 +26,9 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-    Select count(*) into v_rocord_exists from AC_MENU where MENU_ID = 1028;
-    if (v_rocord_exists = 0) then 
-  	  Execute Immediate
-  	  'INSERT INTO AC_MENU (MENU_ID,MODULE_TYPE,MODULE_SEQ,MENU_COLUMN,MENU_ROW,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC,MENU_SUB_LVL,SHOW_MODAL,SUBTYPE,MASTER_BU,PORTAL_SYSTEM) VALUES (1028,''NC'',85,3,50,372,''F'',''frmNotificationTemplate'',''NOTIFICATION_TEMPLATE'',1,''F'',''ALL'',''F'',''F'')';
-  	end if;
+	  Execute Immediate
+	  'INSERT INTO AC_MENU (MENU_ID,MODULE_TYPE,MODULE_SEQ,MENU_COLUMN,MENU_ROW,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC,MENU_SUB_LVL,SHOW_MODAL,SUBTYPE,MASTER_BU,PORTAL_SYSTEM) VALUES (1028,''NC'',85,3,50,372,''F'',''frmNotificationTemplate'',''NOTIFICATION_TEMPLATE'',1,''F'',''ALL'',''F'',''F'')';
+	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
@@ -45,4 +39,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

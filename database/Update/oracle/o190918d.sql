@@ -8,13 +8,9 @@
        desc: Add Contract, Priority Rating, and Project to TCM_INVENTORY
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_column_exists number := 0;
 BEGIN
   filename := 'o190918d';
   res := update_begin_step(filename, '10.0.0.06');
@@ -29,59 +25,23 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'CONTRACT'
-		  and upper(table_name) = 'TCM_INVENTORY';
+	  Execute Immediate
+	  'ALTER TABLE TCM_INVENTORY ADD CONTRACT VARCHAR2(130 CHAR)';
 	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'ALTER TABLE TCM_INVENTORY ADD CONTRACT VARCHAR2(130 CHAR)';
-	  end if;
-
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'PRIORITY_RATING'
-		  and upper(table_name) = 'TCM_INVENTORY';
+	  Execute Immediate
+	  'ALTER TABLE TCM_INVENTORY ADD PRIORITY_RATING VARCHAR2(30 CHAR)';
 	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'ALTER TABLE TCM_INVENTORY ADD PRIORITY_RATING VARCHAR2(30 CHAR)';
-	  end if;
-
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'PROJECT'
-		  and upper(table_name) = 'TCM_INVENTORY';
+	  Execute Immediate
+	  'ALTER TABLE TCM_INVENTORY ADD PROJECT VARCHAR2(50 CHAR)';
 	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'ALTER TABLE TCM_INVENTORY ADD PROJECT VARCHAR2(50 CHAR)';
-	  end if;
-
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'CONTRACT'
-		  and upper(table_name) = 'TCM_INVENTORY_HIST';
+	  Execute Immediate
+	  'ALTER TABLE TCM_INVENTORY_HIST ADD CONTRACT VARCHAR2(130 CHAR)';
 	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'ALTER TABLE TCM_INVENTORY_HIST ADD CONTRACT VARCHAR2(130 CHAR)';
-	  end if;
-
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'PRIORITY_RATING'
-		  and upper(table_name) = 'TCM_INVENTORY_HIST';
+	  Execute Immediate
+	  'ALTER TABLE TCM_INVENTORY_HIST ADD PRIORITY_RATING VARCHAR2(30 CHAR)';
 	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'ALTER TABLE TCM_INVENTORY_HIST ADD PRIORITY_RATING VARCHAR2(30 CHAR)';
-	  end if;
-
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'PROJECT'
-		  and upper(table_name) = 'TCM_INVENTORY_HIST';
-	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'ALTER TABLE TCM_INVENTORY_HIST ADD PROJECT VARCHAR2(50 CHAR)';
-	  end if;
+	  Execute Immediate
+	  'ALTER TABLE TCM_INVENTORY_HIST ADD PROJECT VARCHAR2(50 CHAR)';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -93,4 +53,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

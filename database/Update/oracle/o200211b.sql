@@ -9,9 +9,6 @@
      new fields : APPLIES_TO_PM_DAYS in table(GT_COMM_CRIT, GT_COMM_CRIT_HIST, GT_CAL_CRITERIA and GT_CAL_CRITERIAHST)
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -70,4 +67,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

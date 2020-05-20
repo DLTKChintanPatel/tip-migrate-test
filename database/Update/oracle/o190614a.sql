@@ -9,13 +9,9 @@
  New Fields: 
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_column_exists number := 0;
 BEGIN
   filename := 'o190614a';
   res := update_begin_step(filename, '7.10.9');
@@ -30,24 +26,11 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'SPLIT_FROM_NC'
-		  and upper(table_name) = 'NONCONFORM';
+	  Execute Immediate
+	  'ALTER TABLE NONCONFORM ADD SPLIT_FROM_NC VARCHAR2(10 CHAR)';
 	  
-	  if (v_column_exists = 0) then
-		  Execute Immediate 'ALTER TABLE NONCONFORM ADD SPLIT_FROM_NC VARCHAR2(10 CHAR)';  
-	  end if;
-	  
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'SPLIT_FROM_NC'
-		  and upper(table_name) = 'NONCONFORM_HIST';
-	  
-	  if (v_column_exists = 0) then
-		  Execute Immediate 'ALTER TABLE NONCONFORM_HIST ADD SPLIT_FROM_NC VARCHAR2(10 CHAR)';
-	  end if;
-
+	  Execute Immediate
+	  'ALTER TABLE NONCONFORM_HIST ADD SPLIT_FROM_NC VARCHAR2(10 CHAR)';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -59,4 +42,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

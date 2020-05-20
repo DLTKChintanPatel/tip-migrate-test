@@ -9,13 +9,9 @@
  New Fields: N/A
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_rocord_exists number := 0;
 BEGIN
   filename := 'o190813a';
   res := update_begin_step(filename, '7.10.10');
@@ -30,10 +26,8 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Select count(*) into v_rocord_exists from Q_TYPE_QUICKFIELD where (Q_FIELD_ID = 81 AND Q_TYPE = 'CA');
-	  if (v_rocord_exists = 0) then
-		Execute Immediate 'insert into Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME) values (''CA'', 81, 2, null, null, null)';
-	  end if;
+	  Execute Immediate
+	  'insert into Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME) values (''CA'', 81, 2, null, null, null)';
 	  
 	  Execute Immediate
 	  'UPDATE Q_TYPE_QUICKFIELD SET Q_ORDER = Q_ORDER + 1 where Q_TYPE = ''CA'' and Q_FIELD_ID not in (53, 81)';
@@ -48,4 +42,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

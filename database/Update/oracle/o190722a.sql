@@ -8,13 +8,9 @@
        desc: Add Export Classification fields to AC_EXPORT_LICENSE and AUDIT
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_column_exists number := 0;
 BEGIN
   filename := 'o190722a';
   res := update_begin_step(filename, '7.10.10');
@@ -29,42 +25,17 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
+	  Execute Immediate
+	  'alter table AC_EXPORT_LICENSE add EXPORT_CLASSIFICATION_US varchar2(50 char)';
 	  
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'EXPORT_CLASSIFICATION_US'
-		  and upper(table_name) = 'AC_EXPORT_LICENSE';
+	  Execute Immediate
+	  'alter table AC_EXPORT_LICENSE add EXPORT_CLASSIFICATION_UK varchar2(50 char)';
 	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'alter table AC_EXPORT_LICENSE add EXPORT_CLASSIFICATION_US varchar2(50 char)';
-	  end if;
+      Execute Immediate
+	  'alter table AC_EXPORT_LICENSE_AUDIT add EXPORT_CLASSIFICATION_US varchar2(50 char)';
 	  
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'EXPORT_CLASSIFICATION_UK'
-		  and upper(table_name) = 'AC_EXPORT_LICENSE';
-	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'alter table AC_EXPORT_LICENSE add EXPORT_CLASSIFICATION_UK varchar2(50 char)';
-	  end if;
-	  
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'EXPORT_CLASSIFICATION_US'
-		  and upper(table_name) = 'AC_EXPORT_LICENSE_AUDIT';
-	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'alter table AC_EXPORT_LICENSE_AUDIT add EXPORT_CLASSIFICATION_US varchar2(50 char)';
-	  end if;
-	  
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'EXPORT_CLASSIFICATION_UK'
-		  and upper(table_name) = 'AC_EXPORT_LICENSE_AUDIT';
-	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'alter table AC_EXPORT_LICENSE_AUDIT add EXPORT_CLASSIFICATION_UK varchar2(50 char)';
-	  end if;
+	  Execute Immediate
+	  'alter table AC_EXPORT_LICENSE_AUDIT add EXPORT_CLASSIFICATION_UK varchar2(50 char)';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -76,4 +47,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

@@ -8,14 +8,9 @@
        desc: Add new Export Classification table
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  already_exists exception;
-  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190718d';
   res := update_begin_step(filename, '7.10.10');
@@ -30,21 +25,17 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	   Begin
-		Execute Immediate
-		    'Create Table AC_EXPORT_CLASSIFICATION (
-			EXPORT_CLASSIFICATION VARCHAR2(50 char) NOT NULL,
-			EXPORT_CLASSIFICATION_DESC VARCHAR2(255 char),
-			R_STATUS VARCHAR2(1 char) NOT NULL,
-			BUSINESS_UNIT VARCHAR2(3 char) NOT NULL
-			)'; 
+	  Execute Immediate 
+	  'Create Table AC_EXPORT_CLASSIFICATION (
+	    EXPORT_CLASSIFICATION VARCHAR2(50 char) NOT NULL,
+		EXPORT_CLASSIFICATION_DESC VARCHAR2(255 char),
+		R_STATUS VARCHAR2(1 char) NOT NULL,
+		BUSINESS_UNIT VARCHAR2(3 char) NOT NULL
+	  )'; 
 
-			Execute Immediate
-			'ALTER TABLE AC_EXPORT_CLASSIFICATION ADD CONSTRAINT AC_EXPORT_CLASSIFICATION_PK PRIMARY KEY (EXPORT_CLASSIFICATION, BUSINESS_UNIT)';
-		exception
-		  WHEN already_exists THEN
-			NULL; -- suppresses ORA-00955 exception
-		end;
+	  Execute Immediate
+	  'ALTER TABLE AC_EXPORT_CLASSIFICATION ADD CONSTRAINT AC_EXPORT_CLASSIFICATION_PK PRIMARY KEY (EXPORT_CLASSIFICATION, BUSINESS_UNIT)';
+	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
@@ -55,4 +46,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

@@ -9,14 +9,9 @@
  New Fields: 
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  already_exists exception;
-  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190905d';
   res := update_begin_step(filename, '7.10.11');
@@ -31,9 +26,8 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	   Begin
-		Execute Immediate
-		'CREATE TABLE STG_PERSONNEL_BUM (
+	  Execute Immediate 
+	  'CREATE TABLE STG_PERSONNEL_BUM (
 	    PERSONNEL_BUM_ID NUMBER(10,0) NOT NULL,
 	    BUSINESS_UNIT VARCHAR2(3 char) NOT NULL,
 	    R_STATUS VARCHAR2(1 char) DEFAULT (''A'') NOT NULL,
@@ -72,19 +66,15 @@ BEGIN
 	    PERSONNEL_ID VARCHAR2(20 char)
 	  )'; 
 
-	   Execute Immediate
-	   'ALTER TABLE STG_PERSONNEL_BUM ADD CONSTRAINT STG_PERSONNEL_BUM_PK PRIMARY KEY (PERSONNEL_BUM_ID)';
+	  Execute Immediate
+	  'ALTER TABLE STG_PERSONNEL_BUM ADD CONSTRAINT STG_PERSONNEL_BUM_PK PRIMARY KEY (PERSONNEL_BUM_ID)';
 	  
-	   Execute Immediate 
-	   'CREATE SEQUENCE STG_PERSONNEL_BUM_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20'; 
+	  Execute Immediate 
+	  'CREATE SEQUENCE STG_PERSONNEL_BUM_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20'; 
 
-	   Execute Immediate 
-	   'CREATE OR REPLACE TRIGGER STG_PERSONNEL_BUM_SEQ_TR BEFORE INSERT ON STG_PERSONNEL_BUM FOR EACH ROW WHEN ((NEW.PERSONNEL_BUM_ID IS NULL) OR (NEW.PERSONNEL_BUM_ID = 0)) BEGIN :NEW.PERSONNEL_BUM_ID := STG_PERSONNEL_BUM_SEQ.NEXTVAL; END;';
+	  Execute Immediate 
+	  'CREATE OR REPLACE TRIGGER STG_PERSONNEL_BUM_SEQ_TR BEFORE INSERT ON STG_PERSONNEL_BUM FOR EACH ROW WHEN ((NEW.PERSONNEL_BUM_ID IS NULL) OR (NEW.PERSONNEL_BUM_ID = 0)) BEGIN :NEW.PERSONNEL_BUM_ID := STG_PERSONNEL_BUM_SEQ.NEXTVAL; END;';
 	  
-		exception
-		  WHEN already_exists THEN
-			NULL; -- suppresses ORA-00955 exception
-		end;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
@@ -95,4 +85,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

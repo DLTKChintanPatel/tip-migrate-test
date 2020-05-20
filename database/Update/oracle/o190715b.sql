@@ -9,13 +9,9 @@
  New Fields: Contract
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_column_exists number := 0;
 BEGIN
   filename := 'o190715b';
   res := update_begin_step(filename, '7.10.10');
@@ -30,14 +26,8 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'CONTRACT'
-		  and upper(table_name) = 'STG_WORK_ORDER';
-	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'alter table STG_WORK_ORDER add CONTRACT varchar2(130 char)';
-	  end if;
+	  Execute Immediate
+	  'alter table STG_WORK_ORDER add CONTRACT varchar2(130 char)';
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -49,4 +39,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;
