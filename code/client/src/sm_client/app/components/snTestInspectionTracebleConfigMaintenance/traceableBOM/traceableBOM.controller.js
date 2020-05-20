@@ -1,4 +1,4 @@
-// LINT_TAG EC4029178C3FF40FE3C22573E2D9EDD7631DC7E1CDEF0DE1C791C4D0DFABF34B
+// LINT_TAG C85AD03A4016ECC03D2A81786FC1025043B9A3C654C9E039F4BD1809BA86CFDA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -201,6 +201,7 @@ class TraceableBOMController extends ComponentController {
 
     openCopyBOMModal() {
         const newUpperLevelRecord = angular.copy(this.domain.currentSelectedRecord);
+        this.domain.recordCopiedFrom = angular.copy(newUpperLevelRecord);
         this.domain.copyUlsn = this.domain.currentSelectedRecord.ulsn;
         this.domain.traceableBOMUpperListGridData.push(newUpperLevelRecord);
         this.domain.currentSelectedRecord = newUpperLevelRecord;
@@ -392,7 +393,8 @@ class TraceableBOMController extends ComponentController {
                 "ulMemoText":       this.domain.memoText,
                 "ulMemoTextEdited": this.domain.memoTextEdited,
                 "businessUnit":     this.userData.businessUnit,
-                "copyUlsn":         this.domain.copyUlsn || null
+                "copyUlsn":         this.domain.copyUlsn || null,
+                "orignalRecord":    this.domain.recordCopiedFrom || null
             };
 
             if (this.domain.itemConfigRequired) {
