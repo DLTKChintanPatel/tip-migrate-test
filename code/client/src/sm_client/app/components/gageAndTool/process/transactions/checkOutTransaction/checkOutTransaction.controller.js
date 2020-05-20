@@ -915,11 +915,19 @@ class CheckOutTransactionController extends ComponentController {
         if (preventList.length) {
             let message = this.getVariMessage('ENTER_VALID_VARIABLE');
             message = message.replace('%1%', preventList.map(field => this.fieldLabels[field]).join(', '));
-            this.showWarningMessage(message);
+            // this.showWarningMessage(message);
+            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.doFocus(preventList[0]);
             // this.deSelectRowsByKeys(preventToolList);
         } else if (mapFieldToTools.length) {
             let failList = mapFieldToTools;
             this.showNextWarningMessage(0, failList);
+        }
+    }
+
+    doFocus (id) {
+        if ( id ) { //set focus for validation.
+            $( '#' + id).focus();
         }
     }
 
