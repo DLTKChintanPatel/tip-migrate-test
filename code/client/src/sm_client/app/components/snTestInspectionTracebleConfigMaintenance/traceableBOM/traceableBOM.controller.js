@@ -1,4 +1,4 @@
-// LINT_TAG C85AD03A4016ECC03D2A81786FC1025043B9A3C654C9E039F4BD1809BA86CFDA
+// LINT_TAG C0921FA21AAA759029FBE2F8DA127827BA7B28D46D276160A7CEF2D5B3D3FDFB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -420,11 +420,11 @@ class TraceableBOMController extends ComponentController {
                         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
+                    this.domain.currentSelectedRecord = data.upperLevel;
+                    this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
                     this.domain.currentRecordIndex = this.domain.traceableBOMUpperListGridData.findIndex(item => {
                         return item.ulsn == this.domain.currentSelectedRecord.ulsn && item.ulRev == this.domain.currentSelectedRecord.ulRev && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
                     });
-                    this.domain.currentSelectedRecord = data.upperLevel;
-                    this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
                     if (this.domain.currentRecordIndex != -1) {
                         this.domain.traceableBOMUpperListGridData.splice(this.domain.currentRecordIndex, 1, this.domain.currentSelectedRecord);
                     }
