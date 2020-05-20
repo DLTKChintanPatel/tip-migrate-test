@@ -274,6 +274,7 @@ public class MainMenu extends JFrame {
                     String currentVersion = splittedLine[1];
                     if(currentVersion != null) {
                         currentVersion = currentVersion.replaceAll("-TIPWEB", "");
+                        currentVersion = currentVersion.replaceAll("DevA", "");
                     }
                     return currentVersion;
                 }
