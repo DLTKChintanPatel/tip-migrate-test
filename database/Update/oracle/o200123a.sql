@@ -8,13 +8,9 @@
        desc: Add new columns in GT_TYPE and GT_STATUS tables.
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-
 BEGIN
   filename := 'o200123a';
   res := update_begin_step(filename, '10.0.0.10');

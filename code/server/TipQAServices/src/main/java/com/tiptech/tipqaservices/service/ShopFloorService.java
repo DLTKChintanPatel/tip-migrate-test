@@ -1,4 +1,4 @@
-// LINT_TAG F30674B472C5CEBE2C3D97AC0D72D9970200914AC2ABF65F0F83C23C4BE3DDDD
+// LINT_TAG 7BE81FF0F07CC9D18014D62A93A202691BA3D63FE3DC89C09655D0E8205C1EE7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1632,6 +1632,15 @@ public class ShopFloorService {
                 lastDto = serialList.get(serialList.size() - 1);
                 gItemMaster.setLastSerialNumberUsed(lastDto.getSerialNum());
                 itemDAO.updateItemMaster(gItemMaster);
+                if ("F".equals(gItemMaster.getSerialNumberUniqueness()) && !gItemMaster.getPartNumber().equals(gItemMaster.getPartFamily())) {
+                    GItemMaster gItemMasterFamily = itemDAO.getItemMaster(gItemMaster.getPartFamily(), buList, session);
+                    if (!isNull(gItemMasterFamily)) {
+                        GItemMaster gItemMasterFamilyCopy = new GItemMaster();
+                        BeanUtils.copyProperties(gItemMasterFamily, gItemMasterFamilyCopy);
+                        gItemMasterFamilyCopy.setLastSerialNumberUsed(lastDto.getSerialNum());
+                        itemDAO.updateItemMaster(gItemMasterFamilyCopy);
+                    }
+                }
             }
             
             if(lastDto != null && StringUtils.isNotEmpty(lastDto.getCustSerialNumber()) && wo != null && StringUtils.isNotEmpty(wo.getCustomerId())) {

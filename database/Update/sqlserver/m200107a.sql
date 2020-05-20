@@ -25,9 +25,11 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-	INSERT INTO Q_FIELD VALUES(884, 'SUPPRESS_MAT_ALLOC_TO_HOST', 'IM_VIEW_ALLOC_INFO_GROUP', 'trueFalse', 'IM_MATERIAL_ALLOCATION.SUPPRESS_MAT_ALLOC_TO_HOST','F');
+	if Not exists (select * from Q_FIELD where ID = 884)
+	 INSERT INTO Q_FIELD VALUES(884, 'SUPPRESS_MAT_ALLOC_TO_HOST', 'IM_VIEW_ALLOC_INFO_GROUP', 'trueFalse', 'IM_MATERIAL_ALLOCATION.SUPPRESS_MAT_ALLOC_TO_HOST','F');
 	
-	INSERT INTO Q_TYPE_FIELDS(Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME) VALUES('IM_VIEW_ALLOC', 884, 29, 'IM_VIEW_ALLOC_INFO_GROUP', 'trueFalse');
+	if Not exists (select * from Q_TYPE_FIELDS where Q_TYPE = 'IM_VIEW_ALLOC' AND Q_FIELD_ID = 884)
+	 INSERT INTO Q_TYPE_FIELDS(Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME) VALUES('IM_VIEW_ALLOC', 884, 29, 'IM_VIEW_ALLOC_INFO_GROUP', 'trueFalse');
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SN_SETUP_EXT ADD INVENTORY_ITEM_NUMBER_VALIDATE nvarchar(1) DEFAULT('O') NOT NULL;
+  IF COL_LENGTH('SN_SETUP_EXT','INVENTORY_ITEM_NUMBER_VALIDATE') IS NULL
+    ALTER TABLE SN_SETUP_EXT ADD INVENTORY_ITEM_NUMBER_VALIDATE nvarchar(1) DEFAULT('O') NOT NULL;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

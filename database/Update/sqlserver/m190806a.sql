@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_DEPARTMENT (
+  if Not exists (select * from sysobjects where name = 'STG_DEPARTMENT')
+    CREATE TABLE STG_DEPARTMENT (
 	  DEPARTMENT_ID numeric(10,0) IDENTITY(1,1) NOT NULL,
 	  BUSINESS_UNIT nvarchar(3) NOT NULL,
 	  DEPT_CODE nvarchar(20) NOT NULL,
@@ -41,10 +42,13 @@ Begin
 	  HOST_ORGANIZATION nvarchar(10)
 	);
 
-	ALTER TABLE STG_DEPARTMENT ADD CONSTRAINT STG_DEPARTMENT_PK PRIMARY KEY (DEPARTMENT_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_DEPARTMENT')
+    ALTER TABLE STG_DEPARTMENT ADD CONSTRAINT STG_DEPARTMENT_PK PRIMARY KEY (DEPARTMENT_ID);
 	
-	CREATE UNIQUE INDEX STG_DEPARTMENT001 ON STG_DEPARTMENT (DEPARTMENT_ID, BUSINESS_UNIT);
-	CREATE INDEX STG_DEPARTMENT002 ON STG_DEPARTMENT (BUSINESS_UNIT);
+  if Not exists (select * from sysindexes where name = 'STG_DEPARTMENT001')
+    CREATE UNIQUE INDEX STG_DEPARTMENT001 ON STG_DEPARTMENT (DEPARTMENT_ID, BUSINESS_UNIT);
+  if Not exists (select * from sysindexes where name = 'STG_DEPARTMENT002')
+    CREATE INDEX STG_DEPARTMENT002 ON STG_DEPARTMENT (BUSINESS_UNIT);
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

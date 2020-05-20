@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_ASL_STATUS ADD BUSINESS_UNIT NVARCHAR(3);
+  IF COL_LENGTH('STG_ASL_STATUS','BUSINESS_UNIT') IS NULL
+    ALTER TABLE STG_ASL_STATUS ADD BUSINESS_UNIT NVARCHAR(3);
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

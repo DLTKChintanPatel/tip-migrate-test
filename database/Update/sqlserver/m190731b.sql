@@ -25,9 +25,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS ALTER COLUMN OPERATION_CODE nvarchar(15) NULL;
-	
-	ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS ALTER COLUMN STEP_ORDER numeric(10,0) NULL;
+    IF COL_LENGTH('STG_WORK_ORDER_OPERATION_STEPS','OPERATION_CODE') IS NOT NULL
+      ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS ALTER COLUMN OPERATION_CODE nvarchar(15) NULL;
+    
+    IF COL_LENGTH('STG_WORK_ORDER_OPERATION_STEPS','STEP_ORDER') IS NOT NULL
+      ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS ALTER COLUMN STEP_ORDER numeric(10,0) NULL;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

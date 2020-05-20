@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE G_PLANNING_APPROVAL_TYPE(
+  if Not exists (select * from sysobjects where name = 'G_PLANNING_APPROVAL_TYPE')
+    CREATE TABLE G_PLANNING_APPROVAL_TYPE(
 	  G_PLANNING_APPROVAL_TYPE_PK numeric(10, 0) IDENTITY(1,1) NOT NULL,
 	  PLANNING_APPROVAL_TYPE nvarchar(50) NOT NULL,
 	  PLANNING_APPROVAL_DESC nvarchar(240),
@@ -49,8 +50,10 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Alter Table G_PLANNING_APPROVAL_TYPE Add Constraint G_PLANNING_APPROVAL_TYPE_PK Primary Key (G_PLANNING_APPROVAL_TYPE_PK);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'G_PLANNING_APPROVAL_TYPE')
+    Alter Table G_PLANNING_APPROVAL_TYPE Add Constraint G_PLANNING_APPROVAL_TYPE_PK Primary Key (G_PLANNING_APPROVAL_TYPE_PK);
 
+  if Not exists (select * from sysindexes where name = 'G_PLANNING_APPROVAL_TYPE001')
     CREATE UNIQUE INDEX G_PLANNING_APPROVAL_TYPE001 ON G_PLANNING_APPROVAL_TYPE (PLANNING_APPROVAL_TYPE,BUSINESS_UNIT);
 
 	-- ----------------------------------------------------------------------

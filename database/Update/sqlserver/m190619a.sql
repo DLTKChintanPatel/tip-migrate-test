@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_PROJECT (
+  if Not exists (select * from sysobjects where name = 'STG_PROJECT')
+    CREATE TABLE STG_PROJECT (
 	  PROJECT_ID numeric(10,0) IDENTITY(1,1) NOT NULL,
 	  PROJECT nvarchar(50) NOT NULL,
 	  PROJECT_DESC nvarchar(60),
@@ -62,7 +63,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	alter table STG_PROJECT add constraint STG_PROJECT_PK primary key (PROJECT_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_PROJECT')
+    alter table STG_PROJECT add constraint STG_PROJECT_PK primary key (PROJECT_ID);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

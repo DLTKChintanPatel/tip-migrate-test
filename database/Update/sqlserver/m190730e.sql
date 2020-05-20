@@ -26,7 +26,8 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 		
-	CREATE TABLE G_LOGGED_IN_USERS (
+  if Not exists (select * from sysobjects where name = 'G_LOGGED_IN_USERS')
+    CREATE TABLE G_LOGGED_IN_USERS (
 	  G_LOGGED_IN_USERS_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
 	  LOGINID nvarchar(8) NOT NULL,
 	  BUSINESS_UNIT nvarchar(3) NOT NULL,
@@ -35,7 +36,8 @@ Begin
 	  LAST_ACTIVE datetime
 	);
 
-	ALTER TABLE G_LOGGED_IN_USERS ADD CONSTRAINT G_LOGGED_IN_USERS_PK PRIMARY KEY (G_LOGGED_IN_USERS_PK);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'G_LOGGED_IN_USERS')
+    ALTER TABLE G_LOGGED_IN_USERS ADD CONSTRAINT G_LOGGED_IN_USERS_PK PRIMARY KEY (G_LOGGED_IN_USERS_PK);
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

@@ -9,13 +9,9 @@
  New Fields: 
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_column_exists number := 0;
 BEGIN
   filename := 'o190801b';
   res := update_begin_step(filename, '7.10.10');
@@ -30,15 +26,9 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'R_STATUS'
-		  and upper(table_name) = 'G_LOGGED_IN_USERS';
-	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'ALTER TABLE G_LOGGED_IN_USERS ADD R_STATUS varchar2(1 char) DEFAULT ''A'' NOT NULL';
-	  end if;
-	  
+	  Execute Immediate
+	  'ALTER TABLE G_LOGGED_IN_USERS ADD R_STATUS varchar2(1 char) DEFAULT ''A'' NOT NULL';
+	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
@@ -49,4 +39,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

@@ -8,9 +8,6 @@
        desc: Add QTY_RETURNED to support Oracle interface Returns functionality
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -48,4 +45,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

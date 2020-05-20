@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_PROJECT DROP COLUMN CONTRACT_TYPE;
+  IF COL_LENGTH('STG_PROJECT','CONTRACT_TYPE') IS NOT NULL
+    ALTER TABLE STG_PROJECT DROP COLUMN CONTRACT_TYPE;
 
     -- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

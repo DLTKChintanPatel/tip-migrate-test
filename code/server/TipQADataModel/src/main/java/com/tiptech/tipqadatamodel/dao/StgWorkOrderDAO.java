@@ -1,4 +1,4 @@
-// LINT_TAG 80D7300D4B8145D070990C270CE103C7452125C00C92DEE245D606FCC88D17C1
+// LINT_TAG 153CD99C075B6ADA8918E3D6B25CE82C7CC7498DE02F81070FE2FE577E97D855
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -368,7 +368,7 @@ public class StgWorkOrderDAO extends BaseDAO{
         stgWorkOrder.setTransType(stgWorkOrder.validate("TRANS_TYPE", stgWorkOrder.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrder.setrStatus(stgWorkOrder.validate("R_STATUS", stgWorkOrder.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrder.setBomConfigId(stgWorkOrder.validate("BOM_CONFIG_ID", stgWorkOrder.getBomConfigId(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrder.setProductGroup(stgWorkOrder.validate("PRODUCT_GROUP", stgWorkOrder.getProductGroup(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrder.setProductGroup(stgWorkOrder.validate("PRODUCT_GROUP", stgWorkOrder.getProductGroup(), 16, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrder.setProductSubgroup(stgWorkOrder.validate("PRODUCT_SUBGROUP", stgWorkOrder.getProductSubgroup(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrder.setFracasIdentifier(stgWorkOrder.validate("FRACAS_IDENTIFIER", stgWorkOrder.getFracasIdentifier(), 15, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrder.setWorkSupervisor(stgWorkOrder.validate("WORK_SUPERVISOR", stgWorkOrder.getWorkSupervisor(), 8, false, logId, agentInfo, agentLog, currentTime, logs));

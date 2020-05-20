@@ -25,9 +25,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	INSERT INTO CONDITIONAL_OPERATION (ID, OP_GROUP_NAME, DISPLAY_KEY, VALUE_TYPE, VALUE_ALLOWED) VALUES('DAYREMAIN', 'tcmDate', 'DAYS_REMAINING', 'number', 'T');
+	if Not exists (select * from CONDITIONAL_OPERATION where ID = 'DAYREMAIN' AND OP_GROUP_NAME = 'tcmDate')
+	 INSERT INTO CONDITIONAL_OPERATION (ID, OP_GROUP_NAME, DISPLAY_KEY, VALUE_TYPE, VALUE_ALLOWED) VALUES('DAYREMAIN', 'tcmDate', 'DAYS_REMAINING', 'number', 'T');
 
-	INSERT INTO CONDITIONAL_OP_GROUP (NAME) VALUES ('tcmDate');
+	if Not exists (select * from CONDITIONAL_OP_GROUP where NAME = 'tcmDate')
+	 INSERT INTO CONDITIONAL_OP_GROUP (NAME) VALUES ('tcmDate');
 
 	UPDATE CONDITIONAL_FIELD SET OP_GROUP_NAME = 'tcmDate' WHERE ID = 'shelfLifeExpirationDate' AND MODULE_TYPE = 'SN';
 

@@ -9,13 +9,9 @@
  New Fields: 
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_record_exists number := 0;
 BEGIN
   filename := 'o191205a';
   res := update_begin_step(filename, '10.0.0.08');
@@ -34,11 +30,9 @@ BEGIN
 		Execute Immediate
         'UPDATE AC_MENU_WEB SET MODULE_SEQ = 4 WHERE MENU_ID = 955';
 		
-    Select count(*) into v_record_exists from AC_MENU_WEB where MENU_ID = 1067;
-    if (v_record_exists = 0) then
-  		Execute Immediate
-  		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC ) VALUES (1067, ''MD'', 3, 953, ''F'', ''frmAdjustLevel'', ''ADJUSTMENT_LEVELS'')';
-    end if;
+		Execute Immediate
+		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC ) VALUES (1067, ''MD'', 3, 953, ''F'', ''frmAdjustLevel'', ''ADJUSTMENT_LEVELS'')';
+
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
@@ -49,4 +43,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

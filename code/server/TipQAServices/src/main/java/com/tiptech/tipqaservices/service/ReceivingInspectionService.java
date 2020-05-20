@@ -1,4 +1,4 @@
-// LINT_TAG 7F8C8C2B41091F9A26BAB546CC3B16584235AFA0B6EF89A3CAE0B439E843214F
+// LINT_TAG 801BE0DFD208EC0A96C1E50F8D173EFFD568F7FF08795E1D5CA617F88B7418A8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6009,21 +6009,104 @@ public class ReceivingInspectionService {
                 }
             }
 
-            //Insert each disposition into seperate row of G_HOST_TRANS
-            if(riRecordQtyAccepted.compareTo(BigDecimal.ZERO) != 0) {
-                saveGHostTables(riRecordQtyAccepted, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);
-            }
-            if(riRecordQtyRejected.compareTo(BigDecimal.ZERO) != 0) {
-                saveGHostTables(BigDecimal.ZERO, riRecordQtyRejected, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);
-            }
-            if(riRecordQtyMrb.compareTo(BigDecimal.ZERO) != 0) {
-                saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, riRecordQtyMrb, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);
-            }
-            if(riRecordQtyScrap.compareTo(BigDecimal.ZERO) != 0) {
-                saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecordQtyScrap, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);
-            }
-            if(riRecordQtyDestroyed.compareTo(BigDecimal.ZERO) != 0) {
-                saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecordQtyDestroyed, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);
+            //INSERTING IN GHOST_TRANS FOR NON_TRACEABLE RECORD
+            if(!"T".equals(riRecord.getIsSerialized()) && !"T".equals(riRecord.getIsLotControlled())) {
+                //getting hostOrder number form SR receiver
+                List<SrReceiver> srReceiverList = srReceiverDAO.getSrReceiverListOrderByLotQty(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
+
+                //Insert each disposition into seperate row of G_HOST_TRANS
+                if (riRecordQtyAccepted.compareTo(BigDecimal.ZERO) != 0) {
+                    while (riRecordQtyAccepted.compareTo(BigDecimal.ZERO) > 0 && !srReceiverList.isEmpty()) {
+                        BigDecimal lotQty = srReceiverList.get(0).getLotQty();
+                        String hostOrderNumber = srReceiverList.get(0).getHostOrderNumber();
+                        BigDecimal qtyToInsert = riRecordQtyAccepted.min(lotQty);
+                        saveGHostTables(qtyToInsert, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
+                        riRecordQtyAccepted = riRecordQtyAccepted.subtract(qtyToInsert);
+                        lotQty = lotQty.subtract(qtyToInsert);
+                        if (lotQty.compareTo(BigDecimal.ZERO) == 0) {
+                            srReceiverList.remove(0);
+                        } else {
+                            srReceiverList.get(0).setLotQty(lotQty);
+                        }
+                    }
+                }
+                if (riRecordQtyRejected.compareTo(BigDecimal.ZERO) != 0) {
+                    while (riRecordQtyRejected.compareTo(BigDecimal.ZERO) > 0 && !srReceiverList.isEmpty()) {
+                        BigDecimal lotQty = srReceiverList.get(0).getLotQty();
+                        String hostOrderNumber = srReceiverList.get(0).getHostOrderNumber();
+                        BigDecimal qtyToInsert = riRecordQtyRejected.min(lotQty);
+                        saveGHostTables(BigDecimal.ZERO, qtyToInsert, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
+                        riRecordQtyRejected = riRecordQtyRejected.subtract(qtyToInsert);
+                        lotQty = lotQty.subtract(qtyToInsert);
+                        if (lotQty.compareTo(BigDecimal.ZERO) == 0) {
+                            srReceiverList.remove(0);
+                        } else {
+                            srReceiverList.get(0).setLotQty(lotQty);
+                        }
+                    }
+                }
+                if (riRecordQtyMrb.compareTo(BigDecimal.ZERO) != 0) {
+                    while (riRecordQtyMrb.compareTo(BigDecimal.ZERO) > 0 && !srReceiverList.isEmpty()) {
+                        BigDecimal lotQty = srReceiverList.get(0).getLotQty();
+                        String hostOrderNumber = srReceiverList.get(0).getHostOrderNumber();
+                        BigDecimal qtyToInsert = riRecordQtyMrb.min(lotQty);
+                        saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, qtyToInsert, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
+                        riRecordQtyMrb = riRecordQtyMrb.subtract(qtyToInsert);
+                        lotQty = lotQty.subtract(qtyToInsert);
+                        if (lotQty.compareTo(BigDecimal.ZERO) == 0) {
+                            srReceiverList.remove(0);
+                        } else {
+                            srReceiverList.get(0).setLotQty(lotQty);
+                        }
+                    }
+                }
+                if (riRecordQtyScrap.compareTo(BigDecimal.ZERO) != 0) {
+                    while (riRecordQtyScrap.compareTo(BigDecimal.ZERO) > 0 && !srReceiverList.isEmpty()) {
+                        BigDecimal lotQty = srReceiverList.get(0).getLotQty();
+                        String hostOrderNumber = srReceiverList.get(0).getHostOrderNumber();
+                        BigDecimal qtyToInsert = riRecordQtyScrap.min(lotQty);
+                        saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, qtyToInsert, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
+                        riRecordQtyScrap = riRecordQtyScrap.subtract(qtyToInsert);
+                        lotQty = lotQty.subtract(qtyToInsert);
+                        if (lotQty.compareTo(BigDecimal.ZERO) == 0) {
+                            srReceiverList.remove(0);
+                        } else {
+                            srReceiverList.get(0).setLotQty(lotQty);
+                        }
+                    }
+                }
+                if (riRecordQtyDestroyed.compareTo(BigDecimal.ZERO) != 0) {
+                    while (riRecordQtyDestroyed.compareTo(BigDecimal.ZERO) > 0 && !srReceiverList.isEmpty()) {
+                        BigDecimal lotQty = srReceiverList.get(0).getLotQty();
+                        String hostOrderNumber = srReceiverList.get(0).getHostOrderNumber();
+                        BigDecimal qtyToInsert = riRecordQtyDestroyed.min(lotQty);
+                        saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, qtyToInsert, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
+                        riRecordQtyDestroyed = riRecordQtyDestroyed.subtract(qtyToInsert);
+                        lotQty = lotQty.subtract(qtyToInsert);
+                        if (lotQty.compareTo(BigDecimal.ZERO) == 0) {
+                            srReceiverList.remove(0);
+                        } else {
+                            srReceiverList.get(0).setLotQty(lotQty);
+                        }
+                    }
+                }
+            } else {
+                //Insert each disposition into seperate row of G_HOST_TRANS
+                if(riRecordQtyAccepted.compareTo(BigDecimal.ZERO) != 0) {
+                    saveGHostTables(riRecordQtyAccepted, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);
+                }
+                if(riRecordQtyRejected.compareTo(BigDecimal.ZERO) != 0) {
+                    saveGHostTables(BigDecimal.ZERO, riRecordQtyRejected, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);
+                }
+                if(riRecordQtyMrb.compareTo(BigDecimal.ZERO) != 0) {
+                    saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, riRecordQtyMrb, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);
+                }
+                if(riRecordQtyScrap.compareTo(BigDecimal.ZERO) != 0) {
+                    saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecordQtyScrap, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);
+                }
+                if(riRecordQtyDestroyed.compareTo(BigDecimal.ZERO) != 0) {
+                    saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecordQtyDestroyed, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);
+                }
             }
         } else {
             //Handle LOT, SERIAL, etc... 

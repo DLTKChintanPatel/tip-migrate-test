@@ -9,9 +9,6 @@
  New Fields: HOST_LAST_MODIFIED_DATE, HOST_LAST_IMPORT_DATE
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;

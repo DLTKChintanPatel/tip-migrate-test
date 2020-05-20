@@ -119,7 +119,7 @@
             <column length="1" name="ALLOW_CONFIG_CREATE" not-null="true"/>
         </property>
         <property name="allowAutoCustSnAssign" type="string">
-            <column length="1" name="ALLOW_AUTO_CUST_SN_ASSIGN" >
+            <column length="1" name="ALLOW_AUTO_CUST_SN_ASSIGN"  default="'F'">
                 <comment>Allow auto assign of Customer Serial Numbers</comment>
             </column>
         </property>
