@@ -96,12 +96,12 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
             poLine.setPoNumber((String) item[5]);
             poLine.setPoLine(((Number) item[6]).longValue());
             
-            if (hasSpecificCriteriaForRiWarning(poLine, businessUnit) == true 
-             || hasCommonCriteriaByClauseForRiWarning((String) item[5], businessUnit) == true
-             || hasCommonCriteriaByPartGroupForRiWarning((String) item[8], businessUnit) == true
-             || hasCommonCriteriaByCommodityCodeForRiWarning((String) item[7], businessUnit) == true) {
-                continue;
-            }
+//            if (hasSpecificCriteriaForRiWarning(poLine, businessUnit) == true
+//             || hasCommonCriteriaByClauseForRiWarning((String) item[5], businessUnit) == true
+//             || hasCommonCriteriaByPartGroupForRiWarning((String) item[8], businessUnit) == true
+//             || hasCommonCriteriaByCommodityCodeForRiWarning((String) item[7], businessUnit) == true) {
+//                continue;
+//            }
             
             RiWarningReportDTO riWarningReport = new RiWarningReportDTO();
             riWarningReport.setBusinessUnit((String) item[0]);
