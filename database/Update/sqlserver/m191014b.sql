@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE G_WORK_ORDERS_AUDIT(
+  if Not exists (select * from sysobjects where name = 'G_WORK_ORDERS_AUDIT')
+    CREATE TABLE G_WORK_ORDERS_AUDIT(
 		WORK_ORDER nvarchar(50) NOT NULL,
 		PART_NUMBER nvarchar(50),
 		SUBJOB_NUM nvarchar(10),
@@ -103,7 +104,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE UNIQUE INDEX G_WORK_ORDERS_AUDIT001 ON G_WORK_ORDERS_AUDIT (WORK_ORDER, BUSINESS_UNIT, ROUTE_REV);
+  if Not exists (select * from sysindexes where name = 'G_WORK_ORDERS_AUDIT001')
+    CREATE UNIQUE INDEX G_WORK_ORDERS_AUDIT001 ON G_WORK_ORDERS_AUDIT (WORK_ORDER, BUSINESS_UNIT, ROUTE_REV);
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

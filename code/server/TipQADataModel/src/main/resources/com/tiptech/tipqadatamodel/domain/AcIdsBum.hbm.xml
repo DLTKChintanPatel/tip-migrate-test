@@ -182,7 +182,7 @@
       <column length="1" name="SFE_TRACE" not-null="true"/>
     </property>
     <property name="webAdministrator" type="string">
-      <column length="1" name="WEB_ADMINISTRATOR" not-null="true"/>
+      <column length="1" name="WEB_ADMINISTRATOR" not-null="true" default="'F'"/>
     </property>
   </class>
 

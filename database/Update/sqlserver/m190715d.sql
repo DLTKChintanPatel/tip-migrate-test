@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_WORK_ORDER_ROUTE_HEADER (
+  if Not exists (select * from sysobjects where name = 'STG_WORK_ORDER_ROUTE_HEADER')
+    CREATE TABLE STG_WORK_ORDER_ROUTE_HEADER (
 	  WORK_ORDER_ROUTE_HEADER_ID numeric(10,0) identity(1,1) NOT NULL,
 	  WORK_ORDER nvarchar(50) NOT NULL,
 	  BUSINESS_UNIT nvarchar(3) NOT NULL,
@@ -44,10 +45,12 @@ Begin
 	  WORK_ORDER_STATUS nvarchar(3) DEFAULT 'REL' NOT NULL
 	);
 	
-	ALTER TABLE STG_WORK_ORDER_ROUTE_HEADER ADD CONSTRAINT STG_WORK_ORDER_ROUTE_HEADER_PK PRIMARY KEY (WORK_ORDER_ROUTE_HEADER_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_WORK_ORDER_ROUTE_HEADER')
+    ALTER TABLE STG_WORK_ORDER_ROUTE_HEADER ADD CONSTRAINT STG_WORK_ORDER_ROUTE_HEADER_PK PRIMARY KEY (WORK_ORDER_ROUTE_HEADER_ID);
 	
 	
-	CREATE TABLE STG_WORK_ORDER_OPERATION_STEPS (
+  if Not exists (select * from sysobjects where name = 'STG_WORK_ORDER_OPERATION_STEPS')
+    CREATE TABLE STG_WORK_ORDER_OPERATION_STEPS (
 	  WORK_ORDER_OPERATION_STEPS_ID numeric(10,0) identity(1,1) NOT NULL,
 	  WORK_ORDER_ROUTE_HEADER_ID numeric(10,0) NOT NULL,
 	  STEP_ORDER numeric(10,0) NOT NULL,
@@ -77,7 +80,8 @@ Begin
 	  STEP_ORDER_SUB numeric(10,0)
 	);
 
-	ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS ADD CONSTRAINT STG_WO_OPERATION_STEPS_PK PRIMARY KEY (WORK_ORDER_OPERATION_STEPS_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_WORK_ORDER_OPERATION_STEPS')
+    ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS ADD CONSTRAINT STG_WO_OPERATION_STEPS_PK PRIMARY KEY (WORK_ORDER_OPERATION_STEPS_ID);
 	
 
 	-- ----------------------------------------------------------------------

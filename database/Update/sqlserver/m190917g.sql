@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_BUSINESS_UNIT ADD MATERIAL_TRANSACTION nvarchar(1) DEFAULT 'F';
+  IF COL_LENGTH('G_BUSINESS_UNIT','MATERIAL_TRANSACTION') IS NULL
+    ALTER TABLE G_BUSINESS_UNIT ADD MATERIAL_TRANSACTION nvarchar(1) DEFAULT 'F';
 
     -- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

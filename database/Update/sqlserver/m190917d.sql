@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE G_LOT_TRANSACTIONS(
+  if Not exists (select * from sysobjects where name = 'G_LOT_TRANSACTIONS')
+    CREATE TABLE G_LOT_TRANSACTIONS(
 	  G_LOT_TRANSACTIONS_PK NUMERIC(10,0) IDENTITY(1,1) NOT NULL,
 	  HOST_ORGANIZATION NVARCHAR(20),
 	  BUSINESS_UNIT NVARCHAR(3) NOT NULL,
@@ -72,7 +73,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_LOT_TRANSACTIONS ADD CONSTRAINT G_LOT_TRANSACTIONS_PK PRIMARY KEY (G_LOT_TRANSACTIONS_PK);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'G_LOT_TRANSACTIONS')
+    ALTER TABLE G_LOT_TRANSACTIONS ADD CONSTRAINT G_LOT_TRANSACTIONS_PK PRIMARY KEY (G_LOT_TRANSACTIONS_PK);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

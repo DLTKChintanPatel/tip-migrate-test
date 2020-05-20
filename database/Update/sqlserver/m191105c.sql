@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION, BUSINESS_UNIT, MODULE_TYPE, SUBJECT, FROM_EMAIL, CONTENT) SELECT 'Default AM Notification Template', BUSINESS_UNIT, 'AM', 'TIPQA Alert', 'SMTP_USERNAME', 'Audit &lt;Sequence Number&gt; was assigned to &lt;Assigned To&gt; for completion on &lt;Audit Due Date&gt;. Status of audit is &lt;Audit Status&gt;.' FROM G_BUSINESS_UNIT WHERE R_STATUS = 'A';
+	if Not exists (select * from G_NOTIFICATION_TEMPLATE where DESCRIPTION = 'Default AM Notification Template' AND MODULE_TYPE = 'AM')
+	 INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION, BUSINESS_UNIT, MODULE_TYPE, SUBJECT, FROM_EMAIL, CONTENT) SELECT 'Default AM Notification Template', BUSINESS_UNIT, 'AM', 'TIPQA Alert', 'SMTP_USERNAME', 'Audit &lt;Sequence Number&gt; was assigned to &lt;Assigned To&gt; for completion on &lt;Audit Due Date&gt;. Status of audit is &lt;Audit Status&gt;.' FROM G_BUSINESS_UNIT WHERE R_STATUS = 'A';
 	
 	execute update_end_step @p_update_filename = @filename;
 end

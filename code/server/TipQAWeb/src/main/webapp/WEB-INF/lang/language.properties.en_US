@@ -9966,3 +9966,4 @@ ASSET_HAS_BEEN_ADDED_IN_QUEUE_TO_BE_COPIED=The asset number %1% has been queued 
 CONFIRM_DISCARD_ASSET_RECORDS_TO_BE_COPIED=Are you sure you want to discard all assets listed to be copied?
 COPY_STATUS=Copy Status
 DM_VIWER_ONLY = Access limited to Document Viewer Only
+COMPLETE_REOPEN_TASKS = Complete/Reopen Tasks

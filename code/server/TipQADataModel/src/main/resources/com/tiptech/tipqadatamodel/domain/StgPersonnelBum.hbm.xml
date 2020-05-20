@@ -173,7 +173,7 @@
             <column name="ERROR_MSG"/>
         </property>
         <property name="sfeTrace" type="string">
-            <column length="1" name="SFE_TRACE" not-null="true"/>
+            <column length="1" name="SFE_TRACE" not-null="true" default="'F'"/>
         </property>
     </class>
 

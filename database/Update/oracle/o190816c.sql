@@ -8,9 +8,6 @@
        desc: this script fixes a problem with a default value in the java code for the GT_MASTER.USE_AS_FREQ_ADJ field (was defaulting a T/F field to 'A'
 */ 
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -41,4 +38,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

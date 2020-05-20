@@ -26,7 +26,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE AM_PWADMIN ADD ALW_CREATE_SCHED_AUDIT NVARCHAR(1) DEFAULT 'F' NOT NULL;
+  IF COL_LENGTH('AM_PWADMIN','ALW_CREATE_SCHED_AUDIT') IS NULL
+    ALTER TABLE AM_PWADMIN ADD ALW_CREATE_SCHED_AUDIT NVARCHAR(1) DEFAULT 'F' NOT NULL;
 	
 end
 go

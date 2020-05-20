@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_LOT_TRANSACTIONS (
+  if Not exists (select * from sysobjects where name = 'STG_LOT_TRANSACTIONS')
+    CREATE TABLE STG_LOT_TRANSACTIONS (
 	  STG_LOT_TRANSACTIONS_ID NUMERIC(10,0) IDENTITY(1,1) NOT NULL,
 	  HOST_LAST_IMPORT_DATE DATETIME,
 	  HOST_LAST_MODIFIED_DATE DATETIME DEFAULT GETDATE(),
@@ -76,7 +77,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_LOT_TRANSACTIONS ADD CONSTRAINT STG_LOT_TRANSACTIONS_PK PRIMARY KEY(STG_LOT_TRANSACTIONS_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_LOT_TRANSACTIONS')
+    ALTER TABLE STG_LOT_TRANSACTIONS ADD CONSTRAINT STG_LOT_TRANSACTIONS_PK PRIMARY KEY(STG_LOT_TRANSACTIONS_ID);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

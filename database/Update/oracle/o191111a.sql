@@ -9,13 +9,9 @@
  New Fields: INVENTORY_ITEM_NUMBER
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_column_exists number := 0;
 BEGIN
   filename := 'o191111a';
   res := update_begin_step(filename, '10.0.0.07');
@@ -30,13 +26,8 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'INVENTORY_ITEM_NUMBER'
-		  and upper(table_name) = 'RI_TRANSACT';
-	  if (v_column_exists = 0) then
-		  Execute Immediate 'ALTER TABLE RI_TRANSACT ADD INVENTORY_ITEM_NUMBER VARCHAR2(60 CHAR)';
-	  end if;
+	  Execute Immediate
+	  'ALTER TABLE RI_TRANSACT ADD INVENTORY_ITEM_NUMBER VARCHAR2(60 CHAR)';
 	  
 	  Execute Immediate
 	  'UPDATE RI_TRANSACT SET INVENTORY_ITEM_NUMBER = (SELECT INVENTORY_ITEM_NUMBER FROM RI_TRANSACT_EXT WHERE RI_TRANSACT.RI_TRANSACT_PK = RI_TRANSACT_EXT.RI_TRANSACT_PK)';
@@ -54,4 +45,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

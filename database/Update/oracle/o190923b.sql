@@ -8,9 +8,6 @@
        desc: Add Operation outbound agent of Oracle ERP for all existing business unit
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -19,11 +16,6 @@ DECLARE
   AgentOptionPk NUMBER(10,0);
   AgentServersPk NUMBER(10,0);
   InterfaceOptionsPk NUMBER(10,0);
-  
-  v_table_count number := 0;
-  v_agent_data_count number := 0;
-  v_table_not_exists EXCEPTION;
-  pragma exception_init(v_table_not_exists, -00942);
    
   CURSOR business_unit_cursor is 
     SELECT DISTINCT BUSINESS_UNIT FROM G_BUSINESS_UNIT;
@@ -48,36 +40,23 @@ BEGIN
 		DECLARE agent_exists number := 0;
 		BEGIN
 		   SELECT COUNT(*) INTO agent_exists FROM G_AGENTS WHERE BUSINESS_UNIT = BusinessUnit AND SERVICE_TYPE = 'ORACLE' AND AGENT_TYPE = 'Operation';      	
-	      
-		  IF (agent_exists = 0) THEN
-		    INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) VALUES (BusinessUnit, 'ORACLE', 'QATOORACLE', 'Operation');
-		  END IF;
+	    IF (agent_exists = 0) THEN
+		 
+		  INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) VALUES (BusinessUnit, 'ORACLE', 'QATOORACLE', 'Operation');
 				
 		  INSERT INTO G_AGENT_OPTIONS (AGENT_OPTIONS, REVISED_BY, DATE_REVISED) VALUES('{"TInterfaceAgentOptions.Data":{"OverwriteSettings":[],"ScheduleInterval":"","ScheduleType":"","LogFileSize":1,"AdminLoginId":"","ErrorLoggingName":""}}', 'system', sysdate);
-		  
-		  BEGIN
-			  SELECT count(*) into v_table_count FROM G_AGENT_STATUS_V WHERE SERVICE_TYPE = 'ORACLE' AND BUSINESS_UNIT = BusinessUnit AND INTERFACE_TYPE = 'QATOORACLE' AND AGENT_TYPE = 'ASLOut';
 				
-			  if (v_table_count > 0) then 	
-			      SELECT AGENT_PK INTO AgentPk FROM G_AGENTS WHERE BUSINESS_UNIT = BusinessUnit AND SERVICE_TYPE = 'ORACLE' AND AGENT_TYPE = 'Operation'; 
+		  SELECT AGENT_PK INTO AgentPk FROM G_AGENTS WHERE BUSINESS_UNIT = BusinessUnit AND SERVICE_TYPE = 'ORACLE' AND AGENT_TYPE = 'Operation'; 
 		
-		          SELECT  MAX(AGENT_OPTIONS_PK) INTO AgentOptionPk FROM G_AGENT_OPTIONS ;
-				  
-				  SELECT AGENT_SERVERS_PK INTO AgentServersPk FROM G_AGENT_STATUS_V WHERE SERVICE_TYPE = 'ORACLE' AND BUSINESS_UNIT = BusinessUnit AND INTERFACE_TYPE = 'QATOORACLE' AND AGENT_TYPE = 'ASLOut';
-			  
-			      SELECT INTERFACE_OPTIONS_PK INTO InterfaceOptionsPk FROM G_AGENT_STATUS_V WHERE SERVICE_TYPE = 'ORACLE' AND BUSINESS_UNIT = BusinessUnit AND INTERFACE_TYPE = 'QATOORACLE' AND AGENT_TYPE = 'ASLOut';
-					
-				  SELECT count(*) into v_agent_data_count FROM G_AGENT_STATUS WHERE AGENT_PK = AgentPk ;
-				  
-				  if (v_agent_data_count = 0) then 
-					INSERT INTO G_AGENT_STATUS (AGENT_SERVERS_PK, AGENT_PK, AGENT_STATUS, INTERFACE_OPTIONS_PK, AGENT_OPTIONS_PK) VALUES (AgentServersPk, AgentPk, 'Stopped', InterfaceOptionsPk, AgentOptionPk);
-				  end if;
-			  end if;
-		  exception
-			  WHEN v_table_not_exists THEN
-			  NULL;
-		  END;
+		  SELECT  MAX(AGENT_OPTIONS_PK) INTO AgentOptionPk FROM G_AGENT_OPTIONS ;
 		
+		  SELECT AGENT_SERVERS_PK INTO AgentServersPk FROM G_AGENT_STATUS_V WHERE SERVICE_TYPE = 'ORACLE' AND BUSINESS_UNIT = BusinessUnit AND INTERFACE_TYPE = 'QATOORACLE' AND AGENT_TYPE = 'ASLOut';
+		  
+		  SELECT INTERFACE_OPTIONS_PK INTO InterfaceOptionsPk FROM G_AGENT_STATUS_V WHERE SERVICE_TYPE = 'ORACLE' AND BUSINESS_UNIT = BusinessUnit AND INTERFACE_TYPE = 'QATOORACLE' AND AGENT_TYPE = 'ASLOut';
+			
+		  INSERT INTO G_AGENT_STATUS (AGENT_SERVERS_PK, AGENT_PK, AGENT_STATUS, INTERFACE_OPTIONS_PK, AGENT_OPTIONS_PK) VALUES (AgentServersPk, AgentPk, 'Stopped', InterfaceOptionsPk, AgentOptionPk);
+
+		 END IF;
 		END;
 	   END LOOP; 
 	   CLOSE business_unit_cursor; 
@@ -92,4 +71,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE RI_RECORD_EXT (
+  if Not exists (select * from sysobjects where name = 'RI_RECORD_EXT')
+    CREATE TABLE RI_RECORD_EXT (
 	  RI_RECORD_PK numeric(10,0) NOT NULL,
 	  CERT_NUM nvarchar(30),
 	  BUSINESS_UNIT nvarchar(3) NOT NULL
@@ -45,7 +46,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE UNIQUE INDEX RI_RECORD_EXT0001 ON RI_RECORD_EXT (RI_RECORD_PK,BUSINESS_UNIT);
+  if Not exists (select * from sysindexes where name = 'RI_RECORD_EXT0001')
+    CREATE UNIQUE INDEX RI_RECORD_EXT0001 ON RI_RECORD_EXT (RI_RECORD_PK,BUSINESS_UNIT);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

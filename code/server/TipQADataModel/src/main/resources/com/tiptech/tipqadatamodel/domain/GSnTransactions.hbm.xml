@@ -78,7 +78,7 @@
             <column name="PLANNING_GROUP" length="30"/>
         </property>
         <property name="rStatus" type="string">
-            <column name="R_STATUS" length="1" not-null="true"/>
+            <column name="R_STATUS" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="hostLastImportDate" type="timestamp">
             <column name="HOST_LAST_IMPORT_DATE" length="8"/>

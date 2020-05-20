@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Alter Table TCM_SETUP Add AUTO_GEN_LABEL nvarchar(1) NOT NULL DEFAULT 'F';
+  IF COL_LENGTH('TCM_SETUP','AUTO_GEN_LABEL') IS NULL
+    Alter Table TCM_SETUP Add AUTO_GEN_LABEL nvarchar(1) NOT NULL DEFAULT 'F';
 		
 	execute update_end_step @p_update_filename = @filename;
 	

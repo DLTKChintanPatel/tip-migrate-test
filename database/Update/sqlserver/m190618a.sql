@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE Q_CHOICE ALTER COLUMN Q_ORDER NUMERIC(3,0) NOT NULL;
+  IF COL_LENGTH('Q_CHOICE','Q_ORDER') IS NOT NULL
+    ALTER TABLE Q_CHOICE ALTER COLUMN Q_ORDER NUMERIC(3,0) NOT NULL;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

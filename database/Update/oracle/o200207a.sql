@@ -8,10 +8,6 @@
        desc: Added to new fields in G_CONTRACT for showing Date Revised in Project to Plan Approval List
  New Fields: REVISED_BY , DATE_REVISED	
 */
-
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;

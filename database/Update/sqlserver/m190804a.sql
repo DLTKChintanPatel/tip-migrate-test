@@ -25,9 +25,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_NOTIFICATION_TEMPLATE ADD CONTENT NVARCHAR(MAX);
+  IF COL_LENGTH('G_NOTIFICATION_TEMPLATE','CONTENT') IS NULL
+    ALTER TABLE G_NOTIFICATION_TEMPLATE ADD CONTENT NVARCHAR(MAX);
 	
-	ALTER TABLE G_NOTIFICATION_TEMPLATE DROP COLUMN CONTENT_MTSN;
+  IF COL_LENGTH('G_NOTIFICATION_TEMPLATE','CONTENT_MTSN') IS NOT NULL
+    ALTER TABLE G_NOTIFICATION_TEMPLATE DROP COLUMN CONTENT_MTSN;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

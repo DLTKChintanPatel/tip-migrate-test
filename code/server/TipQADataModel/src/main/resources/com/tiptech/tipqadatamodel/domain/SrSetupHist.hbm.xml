@@ -642,16 +642,16 @@
       <column length="25" name="REC_PURCHASE_TYPE"/>
     </property>
     <property name="includeLateTasks" type="string">
-      <column length="1" name="CA_INCLUDE_LATE_TASKS" not-null="true"/>
+      <column length="1" name="CA_INCLUDE_LATE_TASKS" not-null="true" default="'F'"/>
     </property>
     <property name="useRecDateScheduled" type="string">
-      <column length="1" name="RI_DATE_SCHEDULED" not-null="true"/>
+      <column length="1" name="RI_DATE_SCHEDULED" not-null="true" default="'F'"/>
     </property>
     <property name="useRecDatePromised" type="string">
-      <column length="1" name="RI_DATE_PROMISED" not-null="true"/>
+      <column length="1" name="RI_DATE_PROMISED" not-null="true" default="'F'"/>
     </property>
     <property name="useRecDateMRP" type="string">
-      <column length="1" name="RI_DATE_MRP" not-null="true"/>
+      <column length="1" name="RI_DATE_MRP" not-null="true" default="'F'"/>
     </property>
     <property name="ncWeightLots" type="java.lang.Long">
       <column name="NC_WEIGHT_LOTS" precision="10" scale="0"/>
@@ -699,16 +699,16 @@
       <column name="PO_LATE_SHIP_DAYS" precision="10" scale="0"/>
     </property>
     <property name="usePoDateScheduled" type="string">
-      <column length="1" name="PO_DATE_SCHEDULED" not-null="true"/>
+      <column length="1" name="PO_DATE_SCHEDULED" not-null="true" default="'F'"/>
     </property>
     <property name="usePoDatePromised" type="string">
-      <column length="1" name="PO_DATE_PROMISED" not-null="true"/>
+      <column length="1" name="PO_DATE_PROMISED" not-null="true" default="'F'"/>
     </property>
     <property name="usePoDateMRP" type="string">
-      <column length="1" name="PO_DATE_MRP" not-null="true"/>
+      <column length="1" name="PO_DATE_MRP" not-null="true" default="'F'"/>
     </property>
     <property name="poNullDateOntime" type="string">
-      <column length="1" name="PO_NULL_DATE_ONTIME" not-null="true"/>
+      <column length="1" name="PO_NULL_DATE_ONTIME" not-null="true" default="'F'"/>
     </property>
     <property name="poDelivPieces" type="java.lang.Long">
       <column name="PO_DELIVERY_PIECES" precision="10" scale="0"/>

@@ -9,9 +9,6 @@
  New Fields: HOST_MRP_TYPE
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;

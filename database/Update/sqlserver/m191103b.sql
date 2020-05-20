@@ -25,8 +25,10 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_OPERATION ADD WHO_MODIFIED nvarchar(8);
-	ALTER TABLE STG_OPERATION ADD DATE_MODIFIED DATETIME;
+  IF COL_LENGTH('STG_OPERATION','WHO_MODIFIED') IS NULL
+    ALTER TABLE STG_OPERATION ADD WHO_MODIFIED nvarchar(8);
+  IF COL_LENGTH('STG_OPERATION','DATE_MODIFIED') IS NULL
+    ALTER TABLE STG_OPERATION ADD DATE_MODIFIED DATETIME;
 	execute update_end_step @p_update_filename = @filename;
 end
 go

@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_BOM_UPPER (
+  if Not exists (select * from sysobjects where name = 'STG_BOM_UPPER')
+    CREATE TABLE STG_BOM_UPPER (
 	  BOM_UPPER_ID NUMERIC(10,0) IDENTITY(1,1) NOT NULL,
 	  UL_PART_NUMBER NVARCHAR(50) NOT NULL,
 	  UL_PART_REV NVARCHAR(6),
@@ -45,7 +46,8 @@ Begin
 	  HOST_ORGANIZATION NVARCHAR(10)
 	);
 	
-	CREATE TABLE STG_BOM_LOWER (
+  if Not exists (select * from sysobjects where name = 'STG_BOM_LOWER')
+    CREATE TABLE STG_BOM_LOWER (
 	  BOM_LOWER_ID NUMERIC(10,0) IDENTITY(1,1) NOT NULL,
 	  BOM_UPPER_ID NUMERIC(10,0) NOT NULL,
 	  LL_ORDER NUMERIC(13,6) NOT NULL,
@@ -100,9 +102,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_BOM_UPPER add constraint STG_BOM_UPPER_PK primary key (BOM_UPPER_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_BOM_UPPER')
+    ALTER TABLE STG_BOM_UPPER add constraint STG_BOM_UPPER_PK primary key (BOM_UPPER_ID);
 	
-	ALTER TABLE STG_BOM_LOWER add constraint STG_BOM_LOWER_PK primary key (BOM_LOWER_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_BOM_LOWER')
+    ALTER TABLE STG_BOM_LOWER add constraint STG_BOM_LOWER_PK primary key (BOM_LOWER_ID);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

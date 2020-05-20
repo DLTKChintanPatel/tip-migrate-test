@@ -27,13 +27,15 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-	CREATE TABLE G_AUTO_LEVEL_EXT (
+  if Not exists (select * from sysobjects where name = 'G_AUTO_LEVEL_EXT')
+    CREATE TABLE G_AUTO_LEVEL_EXT (
 	  G_AUTO_LEVEL_PK  NUMERIC(10) NOT NULL,
 	  REVISED_BY NVARCHAR(8)  NOT NULL,
 	  DATE_REVISED  DATETIME  NOT NULL
 	);
 
-	CREATE UNIQUE INDEX G_AUTO_LEVEL_EXT001 ON G_AUTO_LEVEL_EXT (G_AUTO_LEVEL_PK);
+  if Not exists (select * from sysindexes where name = 'G_AUTO_LEVEL_EXT001')
+    CREATE UNIQUE INDEX G_AUTO_LEVEL_EXT001 ON G_AUTO_LEVEL_EXT (G_AUTO_LEVEL_PK);
 	
 	execute update_end_step @p_update_filename = @filename;
 end

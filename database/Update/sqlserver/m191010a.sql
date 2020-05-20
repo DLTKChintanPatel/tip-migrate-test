@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_BOM_LOWER ADD STEP_ORDER NUMERIC(10, 0);
+  IF COL_LENGTH('STG_BOM_LOWER','STEP_ORDER') IS NULL
+    ALTER TABLE STG_BOM_LOWER ADD STEP_ORDER NUMERIC(10, 0);
 	
 	execute update_end_step @p_update_filename = @filename;
 end

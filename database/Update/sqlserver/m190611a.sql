@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_CUSTOMER(
+  if Not exists (select * from sysobjects where name = 'STG_CUSTOMER')
+    CREATE TABLE STG_CUSTOMER(
 	  CUSTOMER_ID numeric(10,0) IDENTITY(1,1) NOT NULL,
 	  BUSINESS_UNIT nvarchar(3) NOT NULL,
 	  CUSTOMER_NUMBER nvarchar(30) NOT NULL,
@@ -41,7 +42,8 @@ Begin
 	  HOST_ORGANIZATION nvarchar(10)
 	);
 	
-	CREATE TABLE STG_CUSTOMER_SITES (
+  if Not exists (select * from sysobjects where name = 'STG_CUSTOMER_SITES')
+    CREATE TABLE STG_CUSTOMER_SITES (
 	  CUSTOMER_SITES_ID numeric(10,0) IDENTITY(1,1) NOT NULL,
 	  BUSINESS_UNIT nvarchar(3) NOT NULL,
 	  CUSTOMER_NUMBER nvarchar(30) NOT NULL,
@@ -71,7 +73,8 @@ Begin
 	  ERROR_MSG nvarchar(max)
 	);
 	
-	CREATE TABLE STG_CUSTOMER_SITE_CONTACTS (
+  if Not exists (select * from sysobjects where name = 'STG_CUSTOMER_SITE_CONTACTS')
+    CREATE TABLE STG_CUSTOMER_SITE_CONTACTS (
 	  CUSTOMER_SITE_CONTACTS_ID numeric(10,0) IDENTITY(1,1) NOT NULL,
 	  BUSINESS_UNIT nvarchar(3) NOT NULL,
 	  CUSTOMER_NUMBER nvarchar(30) NOT NULL,
@@ -102,11 +105,14 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_CUSTOMER ADD CONSTRAINT STG_CUSTOMER_PK PRIMARY KEY (CUSTOMER_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_CUSTOMER')
+    ALTER TABLE STG_CUSTOMER ADD CONSTRAINT STG_CUSTOMER_PK PRIMARY KEY (CUSTOMER_ID);
 	
-	ALTER TABLE STG_CUSTOMER_SITES ADD CONSTRAINT STG_CUSTOMER_SITES_PK PRIMARY KEY (CUSTOMER_SITES_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_CUSTOMER_SITES')
+    ALTER TABLE STG_CUSTOMER_SITES ADD CONSTRAINT STG_CUSTOMER_SITES_PK PRIMARY KEY (CUSTOMER_SITES_ID);
 	
-	ALTER TABLE STG_CUSTOMER_SITE_CONTACTS ADD CONSTRAINT STG_CUSTOMER_SITE_CONTACTS_PK PRIMARY KEY (CUSTOMER_SITE_CONTACTS_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_CUSTOMER_SITE_CONTACTS')
+    ALTER TABLE STG_CUSTOMER_SITE_CONTACTS ADD CONSTRAINT STG_CUSTOMER_SITE_CONTACTS_PK PRIMARY KEY (CUSTOMER_SITE_CONTACTS_ID);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
