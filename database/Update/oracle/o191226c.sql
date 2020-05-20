@@ -7,13 +7,9 @@
        desc: N/A
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_column_exists number := 0;
 BEGIN
   filename := 'o191226c';
   res := update_begin_step(filename, '10.0.0.09');
@@ -29,14 +25,8 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-		
-    Select count(*) into v_column_exists
-      from user_tab_cols
-      where upper(column_name) = 'SUPPRESS_MAT_ALLOC_TO_HOST'
-        and upper(table_name) = 'G_ITEM_MASTER_EXT';
-    if (v_column_exists = 0) then
-      Execute Immediate 'ALTER TABLE G_ITEM_MASTER_EXT ADD SUPPRESS_MAT_ALLOC_TO_HOST VARCHAR2(1 CHAR) DEFAULT ''F''';
-    end if;
+		Execute Immediate
+		'ALTER TABLE G_ITEM_MASTER_EXT ADD SUPPRESS_MAT_ALLOC_TO_HOST VARCHAR2(1 CHAR) DEFAULT ''F''';
 		
 		Execute Immediate
 		'UPDATE G_ITEM_MASTER_EXT SET SUPPRESS_MAT_ALLOC_TO_HOST = ''F'' WHERE SUPPRESS_MAT_ALLOC_TO_HOST IS NULL';
@@ -52,5 +42,5 @@ BEGIN
   End If;	 
 END;
 /
-Exit;
+
 

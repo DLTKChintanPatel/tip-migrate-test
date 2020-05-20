@@ -9,14 +9,9 @@
  New Fields: 	
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  already_exists EXCEPTION;
-  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190514a';
   res := update_begin_step(filename, '7.10.9');
@@ -31,32 +26,27 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  BEGIN
-	   Execute Immediate 
-		  'CREATE TABLE MSG_JOB (
-		    JID VARCHAR2(50 char) NOT NULL,
-		    NID VARCHAR2(50 char) NOT NULL,
-		    TOPIC VARCHAR2(50 char) NOT NULL,
-		    MSG VARCHAR2(1000 char) NOT NULL,
-		    CREATED DATE NOT NULL
-		  )'; 
+	  Execute Immediate 
+	  'CREATE TABLE MSG_JOB (
+	    JID VARCHAR2(50 char) NOT NULL,
+	    NID VARCHAR2(50 char) NOT NULL,
+	    TOPIC VARCHAR2(50 char) NOT NULL,
+	    MSG VARCHAR2(1000 char) NOT NULL,
+	    CREATED DATE NOT NULL
+	  )'; 
 
-		  Execute Immediate
-		  'Alter Table MSG_JOB Add Constraint MSG_JOB_PK Primary Key (JID)';
-		  
-		  Execute Immediate 
-		  'CREATE TABLE SERVICE_REG (
-		    ID VARCHAR2(50 char) NOT NULL,
-		    CREATED DATE NOT NULL,
-		    UPDATED DATE NOT NULL
-		  )'; 
+	  Execute Immediate
+	  'Alter Table MSG_JOB Add Constraint MSG_JOB_PK Primary Key (JID)';
+	  
+	  Execute Immediate 
+	  'CREATE TABLE SERVICE_REG (
+	    ID VARCHAR2(50 char) NOT NULL,
+	    CREATED DATE NOT NULL,
+	    UPDATED DATE NOT NULL
+	  )'; 
 
-		  Execute Immediate
-		  'Alter Table SERVICE_REG Add Constraint SERVICE_REG_PK Primary Key (ID)';
-		  exception
-		  	WHEN already_exists THEN
-					NULL;
-		END;
+	  Execute Immediate
+	  'Alter Table SERVICE_REG Add Constraint SERVICE_REG_PK Primary Key (ID)';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -68,4 +58,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

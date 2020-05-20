@@ -8,12 +8,6 @@
        desc: Add popup records if they don't exist
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;

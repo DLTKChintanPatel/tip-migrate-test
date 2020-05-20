@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE DM_TYPE_EXT_HIST (
+  if Not exists (select * from sysobjects where name = 'DM_TYPE_EXT_HIST')
+    CREATE TABLE DM_TYPE_EXT_HIST (
 	  DM_TYPE_HIST_PK NUMERIC(10,0) NOT NULL,
 	  DM_TYPE_PK NUMERIC(10,0) NOT NULL,
 	  TYPE_REV NUMERIC(10,0) NOT NULL,
@@ -37,7 +38,8 @@ Begin
 	  NOTI_TEMPLT_ESCALATION NVARCHAR(100)
 	);
 
-	ALTER TABLE DM_TYPE_EXT_HIST ADD CONSTRAINT  DM_TYPE_EXT_HIST_PK PRIMARY KEY (DM_TYPE_HIST_PK);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'DM_TYPE_EXT_HIST')
+    ALTER TABLE DM_TYPE_EXT_HIST ADD CONSTRAINT  DM_TYPE_EXT_HIST_PK PRIMARY KEY (DM_TYPE_HIST_PK);
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

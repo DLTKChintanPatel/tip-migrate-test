@@ -9,13 +9,9 @@
  New Fields: SN_TRANS_HIST_SNSN	, SERIAL_NUM
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_column_exists number := 0;
 BEGIN
   filename := 'o191210a';
   res := update_begin_step(filename, '10.0.0.08');
@@ -31,28 +27,15 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-		
-    Select count(*) into v_column_exists
-    	from user_tab_cols
-    	where upper(column_name) = 'SN_TRANS_HIST_SNSN'
-    		and upper(table_name) = 'SN_CUST_DATA_CALC_HIST';
-    if (v_column_exists = 0) then
-    	Execute Immediate 'ALTER TABLE SN_CUST_DATA_CALC_HIST ADD SN_TRANS_HIST_SNSN number(10, 0)';
-    end if;
-    
-    Select count(*) into v_column_exists
-    	from user_tab_cols
-    	where upper(column_name) = 'SERIAL_NUM'
-    		and upper(table_name) = 'SN_CUST_DATA_CALC_HIST';
-    if (v_column_exists = 0) then
-    	Execute Immediate 'ALTER TABLE SN_CUST_DATA_CALC_HIST ADD SERIAL_NUM varchar2(40 char)';
-    end if;
-    
+		Execute Immediate
+		'ALTER TABLE SN_CUST_DATA_CALC_HIST ADD SN_TRANS_HIST_SNSN number(10, 0)';
+		Execute Immediate
+		'ALTER TABLE SN_CUST_DATA_CALC_HIST ADD SERIAL_NUM varchar2(40 char)';
 
 		Execute Immediate
 		'UPDATE SN_CUST_DATA_CALC_HIST SET SN_TRANS_HIST_SNSN = 0';
 		Execute Immediate
-		'ALTER TABLE SN_CUST_DATA_CALC_HIST modify (SN_TRANS_HIST_SNSN)';
+		'ALTER TABLE SN_CUST_DATA_CALC_HIST modify (SN_TRANS_HIST_SNSN not null)';
 		
 		
 		
@@ -66,4 +49,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

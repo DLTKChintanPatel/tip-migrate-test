@@ -8,9 +8,6 @@
        desc: Drop the index (applicable only for oracle database)
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -48,4 +45,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

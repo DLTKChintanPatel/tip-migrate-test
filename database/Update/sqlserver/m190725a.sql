@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_PROJECT_TASK ALTER COLUMN TASK_NAME nvarchar(60) NULL;
+    IF COL_LENGTH('G_PROJECT_TASK','TASK_NAME') IS NOT NULL
+      ALTER TABLE G_PROJECT_TASK ALTER COLUMN TASK_NAME nvarchar(60) NULL;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

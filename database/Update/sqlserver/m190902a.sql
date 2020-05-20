@@ -25,7 +25,9 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE TCM_ALLOC_STAT ADD HOST_TRANSACTION_TYPE_ID nvarchar(40);
+  IF COL_LENGTH('TCM_ALLOC_STAT','HOST_TRANSACTION_TYPE_ID') IS NULL
+    ALTER TABLE TCM_ALLOC_STAT ADD HOST_TRANSACTION_TYPE_ID nvarchar(40);
+  IF COL_LENGTH('TCM_ALLOC_STAT','TRANSACTION_TYPE') IS NULL
     ALTER TABLE TCM_ALLOC_STAT ADD TRANSACTION_TYPE nvarchar(1);
 
     IF COL_LENGTH('G_ITEM_MASTER_EXT','TCM_OVER_CONSUMPTION_VLD') IS NULL ALTER TABLE G_ITEM_MASTER_EXT ADD TCM_OVER_CONSUMPTION_VLD nvarchar(1);	

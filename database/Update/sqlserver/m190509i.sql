@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE G_MANUFACTURING_PLAN(
+  if Not exists (select * from sysobjects where name = 'G_MANUFACTURING_PLAN')
+    CREATE TABLE G_MANUFACTURING_PLAN(
 	  G_MANUFACTURING_PLAN_PK numeric(10, 0) IDENTITY(1,1) NOT NULL,
 	  PLAN_NUMBER numeric(10, 0) NOT NULL,
 	  PLAN_REVISION numeric(10, 0) NOT NULL,
@@ -48,7 +49,8 @@ Begin
 	  DATE_MODIFIED datetime
 	);
 	
-	CREATE TABLE G_MANUFACTURING_PLAN_AUDIT(
+  if Not exists (select * from sysobjects where name = 'G_MANUFACTURING_PLAN_AUDIT')
+    CREATE TABLE G_MANUFACTURING_PLAN_AUDIT(
 	  G_MANUFACTURING_PLAN_AUDIT_PK numeric(10, 0) IDENTITY(1,1) NOT NULL,
 	  G_MANUFACTURING_PLAN_PK numeric(10, 0)NOT NULL,
 	  PLAN_NUMBER numeric(10, 0) NOT NULL,
@@ -86,12 +88,16 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Alter Table G_MANUFACTURING_PLAN Add Constraint G_MANUFACTURING_PLAN_PK Primary Key (G_MANUFACTURING_PLAN_PK);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'G_MANUFACTURING_PLAN')
+    Alter Table G_MANUFACTURING_PLAN Add Constraint G_MANUFACTURING_PLAN_PK Primary Key (G_MANUFACTURING_PLAN_PK);
   
+  if Not exists (select * from sysindexes where name = 'G_MANUFACTURING_PLAN001')
     CREATE UNIQUE INDEX G_MANUFACTURING_PLAN001 ON G_MANUFACTURING_PLAN (PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT);
 
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'G_MANUFACTURING_PLAN_AUDIT')
     Alter Table G_MANUFACTURING_PLAN_AUDIT Add Constraint G_MANUFACTURING_PLAN_AUDIT_PK Primary Key (G_MANUFACTURING_PLAN_AUDIT_PK);
   
+  if Not exists (select * from sysindexes where name = 'G_MANUFACTURING_PLAN_AUDIT001')
     CREATE UNIQUE INDEX G_MANUFACTURING_PLAN_AUDIT001 ON G_MANUFACTURING_PLAN_AUDIT (PLAN_NUMBER, PLAN_REVISION, AUDIT_REVISION, BUSINESS_UNIT);
 
 	-- ----------------------------------------------------------------------

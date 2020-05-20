@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_SERIAL_NUM ADD TRACE_CODE NVARCHAR(60);
+  IF COL_LENGTH('STG_SERIAL_NUM','TRACE_CODE') IS NULL
+    ALTER TABLE STG_SERIAL_NUM ADD TRACE_CODE NVARCHAR(60);
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

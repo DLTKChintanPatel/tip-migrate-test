@@ -8,9 +8,6 @@
        desc: Add Inventory inbound agent of Oracle ERP for all existing business unit
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -19,7 +16,6 @@ DECLARE
   AgentOptionPk NUMBER(10,0);
   AgentServersPk NUMBER(10,0);
   InterfaceOptionsPk NUMBER(10,0);
-  v_table_exists number := 0;
    
   CURSOR business_unit_cursor is 
     SELECT DISTINCT BUSINESS_UNIT FROM G_BUSINESS_UNIT;
@@ -53,14 +49,12 @@ BEGIN
 		  SELECT AGENT_PK INTO AgentPk FROM G_AGENTS WHERE BUSINESS_UNIT = BusinessUnit AND SERVICE_TYPE = 'ORACLE' AND AGENT_TYPE = 'Inventory'; 
 		
 		  SELECT  MAX(AGENT_OPTIONS_PK) INTO AgentOptionPk FROM G_AGENT_OPTIONS ;
+		
+		  SELECT AGENT_SERVERS_PK INTO AgentServersPk FROM G_AGENT_STATUS_V WHERE SERVICE_TYPE = 'ORACLE' AND BUSINESS_UNIT = BusinessUnit AND INTERFACE_TYPE = 'ORACLETOQA' AND AGENT_TYPE = 'ASL';
 		  
-		  if (v_table_exists > 0) then 	
-			  EXECUTE IMMEDIATE  'AGENT_SERVERS_PK INTO AgentServersPk FROM G_AGENT_STATUS_V WHERE SERVICE_TYPE = ''ORACLE'' AND BUSINESS_UNIT = BusinessUnit AND INTERFACE_TYPE = ''ORACLETOQA'' AND AGENT_TYPE = ''ASL''';
-			  
-			  EXECUTE IMMEDIATE  'SELECT INTERFACE_OPTIONS_PK INTO InterfaceOptionsPk FROM G_AGENT_STATUS_V WHERE SERVICE_TYPE = ''ORACLE'' AND BUSINESS_UNIT = BusinessUnit AND INTERFACE_TYPE = ''ORACLETOQA'' AND AGENT_TYPE = ''ASL''';
-				
-			  EXECUTE IMMEDIATE  'INSERT INTO G_AGENT_STATUS (AGENT_SERVERS_PK, AGENT_PK, AGENT_STATUS, INTERFACE_OPTIONS_PK, AGENT_OPTIONS_PK) VALUES (AgentServersPk, AgentPk, ''Stopped'', InterfaceOptionsPk, AgentOptionPk)';
-		  end if;
+		  SELECT INTERFACE_OPTIONS_PK INTO InterfaceOptionsPk FROM G_AGENT_STATUS_V WHERE SERVICE_TYPE = 'ORACLE' AND BUSINESS_UNIT = BusinessUnit AND INTERFACE_TYPE = 'ORACLETOQA' AND AGENT_TYPE = 'ASL';
+			
+		  INSERT INTO G_AGENT_STATUS (AGENT_SERVERS_PK, AGENT_PK, AGENT_STATUS, INTERFACE_OPTIONS_PK, AGENT_OPTIONS_PK) VALUES (AgentServersPk, AgentPk, 'Stopped', InterfaceOptionsPk, AgentOptionPk);
 
 		 END IF;
 		END;
@@ -77,4 +71,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

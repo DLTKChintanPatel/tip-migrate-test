@@ -7,9 +7,6 @@
        desc: Populate MRP_ROUTE_REV and ALTERNATE of G_ROUTE_OPERATION_STEPS AND SN_SPEC_INSTRUCTIONS from matching G_ROUTE_CODE
 */		   
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;

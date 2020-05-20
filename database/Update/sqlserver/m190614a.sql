@@ -25,8 +25,10 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE NONCONFORM ADD SPLIT_FROM_NC NVARCHAR(10);
+  IF COL_LENGTH('NONCONFORM','SPLIT_FROM_NC') IS NULL
+    ALTER TABLE NONCONFORM ADD SPLIT_FROM_NC NVARCHAR(10);
 
+  IF COL_LENGTH('NONCONFORM_HIST','SPLIT_FROM_NC') IS NULL
     ALTER TABLE NONCONFORM_HIST ADD SPLIT_FROM_NC NVARCHAR(10);
 	
 	-- ----------------------------------------------------------------------

@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_WO_PICK_LIST (
+  if Not exists (select * from sysobjects where name = 'STG_WO_PICK_LIST')
+    CREATE TABLE STG_WO_PICK_LIST (
 	  WO_PICK_LIST_ID numeric(10,0) IDENTITY(1,1) NOT NULL,
 	  WORK_ORDER nvarchar(50) NOT NULL,
 	  PICKLIST_SEQ_NO numeric(14,4) NOT NULL,
@@ -55,7 +56,8 @@ Begin
 	  HOST_MRP_TYPE nvarchar(20) default 'TIPQA' not null,
 	  HOST_ORGANIZATION nvarchar(10)
 	);
-	ALTER TABLE STG_WO_PICK_LIST ADD CONSTRAINT STG_WO_PICK_LIST_PK PRIMARY KEY (WO_PICK_LIST_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_WO_PICK_LIST')
+    ALTER TABLE STG_WO_PICK_LIST ADD CONSTRAINT STG_WO_PICK_LIST_PK PRIMARY KEY (WO_PICK_LIST_ID);
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

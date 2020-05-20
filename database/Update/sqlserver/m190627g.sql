@@ -25,9 +25,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE RI_SETUP ADD ACTIVATE_SUB_TIER_SUPPLIER nvarchar(1);
+  IF COL_LENGTH('RI_SETUP','ACTIVATE_SUB_TIER_SUPPLIER') IS NULL
+    ALTER TABLE RI_SETUP ADD ACTIVATE_SUB_TIER_SUPPLIER nvarchar(1);
 	
-	ALTER TABLE SR_PART_NUMBER_STATUS ADD USES_SUB_TIER_SUPPLIERS nvarchar(1);
+  IF COL_LENGTH('SR_PART_NUMBER_STATUS','USES_SUB_TIER_SUPPLIERS') IS NULL
+    ALTER TABLE SR_PART_NUMBER_STATUS ADD USES_SUB_TIER_SUPPLIERS nvarchar(1);
 end
 go
 

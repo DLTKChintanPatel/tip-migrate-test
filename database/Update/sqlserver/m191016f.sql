@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	DROP INDEX G_ROUTE_OPERATION_STEPS001 ON G_ROUTE_OPERATION_STEPS;
+	if exists (select * from sysindexes where name = 'G_ROUTE_OPERATION_STEPS001')
+		DROP INDEX G_ROUTE_OPERATION_STEPS001 ON G_ROUTE_OPERATION_STEPS;
 	
 end
 go
@@ -40,7 +41,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE UNIQUE INDEX G_ROUTE_OPERATION_STEPS001 
+  if Not exists (select * from sysindexes where name = 'G_ROUTE_OPERATION_STEPS001')
+    CREATE UNIQUE INDEX G_ROUTE_OPERATION_STEPS001
 	ON G_ROUTE_OPERATION_STEPS (ROUTE_CODE,ROUTE_REV,ROUTE_NUMBER,STEP_ORDER,STEP_ORDER_SUB,ROUTING_SEQUENCE_ID,HOST_ITEMID,BUSINESS_UNIT,PLAN_NUMBER,PLAN_REVISION);
 
 

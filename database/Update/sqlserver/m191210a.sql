@@ -25,8 +25,10 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SN_CUST_DATA_CALC_HIST ADD SN_TRANS_HIST_SNSN numeric(10, 0);
-	ALTER TABLE SN_CUST_DATA_CALC_HIST ADD SERIAL_NUM NVARCHAR(40);
+  IF COL_LENGTH('SN_CUST_DATA_CALC_HIST','SN_TRANS_HIST_SNSN') IS NULL
+    ALTER TABLE SN_CUST_DATA_CALC_HIST ADD SN_TRANS_HIST_SNSN numeric(10, 0);
+  IF COL_LENGTH('SN_CUST_DATA_CALC_HIST','SERIAL_NUM') IS NULL
+    ALTER TABLE SN_CUST_DATA_CALC_HIST ADD SERIAL_NUM NVARCHAR(40);
 	
 end
 go
@@ -44,7 +46,9 @@ Begin
 	-- ----------------------------------------------------------------------
 	
 	UPDATE SN_CUST_DATA_CALC_HIST SET SN_TRANS_HIST_SNSN = 0;
-	ALTER TABLE SN_CUST_DATA_CALC_HIST ALTER COLUMN SN_TRANS_HIST_SNSN numeric(10, 0) not null;
+
+  IF COL_LENGTH('SN_CUST_DATA_CALC_HIST','SN_TRANS_HIST_SNSN') IS NOT NULL
+    ALTER TABLE SN_CUST_DATA_CALC_HIST ALTER COLUMN SN_TRANS_HIST_SNSN numeric(10, 0) not null;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

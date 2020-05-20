@@ -26,7 +26,9 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	ALTER TABLE G_CONTRACT ADD REVISED_BY nvarchar(8) null;
+	IF COL_LENGTH('G_CONTRACT','REVISED_BY') IS NULL
+	 ALTER TABLE G_CONTRACT ADD REVISED_BY nvarchar(8) null;
+	IF COL_LENGTH('G_CONTRACT','DATE_REVISED') IS NULL
 	ALTER TABLE G_CONTRACT ADD DATE_REVISED datetime null;
 	
 	-- ----------------------------------------------------------------------

@@ -25,9 +25,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	DROP TABLE MATERIAL_EXPIR_SUP_OVERRIDE;
+	if exists (select * from sysobjects where name = 'MATERIAL_EXPIR_SUP_OVERRIDE')
+		DROP TABLE MATERIAL_EXPIR_SUP_OVERRIDE;
 
-	CREATE TABLE MATERIAL_EXPIR_SUP_OVERRIDE(
+  if Not exists (select * from sysobjects where name = 'MATERIAL_EXPIR_SUP_OVERRIDE')
+    CREATE TABLE MATERIAL_EXPIR_SUP_OVERRIDE(
 	  MATERIAL_EXPIR_SUP_OVERRIDE_PK numeric(10, 0) IDENTITY(1,1) NOT NULL,
 	  MOD_LINK_FROM nvarchar(20) NOT NULL,
 	  MOD_LINK_PK numeric(10,0) NOT NULL,
@@ -54,7 +56,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Alter Table MATERIAL_EXPIR_SUP_OVERRIDE Add Constraint MATERIAL_EXPIR_SUP_OVERRIDE_PK Primary Key (MATERIAL_EXPIR_SUP_OVERRIDE_PK);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'MATERIAL_EXPIR_SUP_OVERRIDE')
+    Alter Table MATERIAL_EXPIR_SUP_OVERRIDE Add Constraint MATERIAL_EXPIR_SUP_OVERRIDE_PK Primary Key (MATERIAL_EXPIR_SUP_OVERRIDE_PK);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

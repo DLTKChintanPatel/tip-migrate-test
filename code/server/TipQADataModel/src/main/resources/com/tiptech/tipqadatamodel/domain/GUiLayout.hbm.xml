@@ -8,7 +8,7 @@
             <column name="SCREEN_NAME" length="80" not-null="true"/>
         </key-property>
         <key-property name="typeCode" type="string">
-            <column name="TYPE_CODE" length="30" not-null="true"/>
+            <column name="TYPE_CODE" length="30" not-null="true" default="'DEFAULT'"/>
         </key-property>
         <key-property name="businessUnit" type="string">
             <column name="BUSINESS_UNIT" length="3" not-null="true"/>

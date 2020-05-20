@@ -25,9 +25,13 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SN_SETUP_EXT ADD SHELF_LIFE_EXPIRE_VALIDATE nvarchar(1) DEFAULT ('O') NOT NULL;
+  IF COL_LENGTH('SN_SETUP_EXT','SHELF_LIFE_EXPIRE_VALIDATE') IS NULL
+    ALTER TABLE SN_SETUP_EXT ADD SHELF_LIFE_EXPIRE_VALIDATE nvarchar(1) DEFAULT ('O') NOT NULL;
+  IF COL_LENGTH('SN_SETUP_EXT','SHELF_LIFE_WIP_EXPIRE_VALIDATE') IS NULL
     ALTER TABLE SN_SETUP_EXT ADD SHELF_LIFE_WIP_EXPIRE_VALIDATE nvarchar(1) DEFAULT ('O') NOT NULL;
+  IF COL_LENGTH('SN_LOWER_LEVEL_EXT','SHELF_LIFE_EXPIRATION') IS NULL
     ALTER TABLE SN_LOWER_LEVEL_EXT ADD SHELF_LIFE_EXPIRATION datetime;
+  IF COL_LENGTH('SN_LOWER_LEVEL_EXT','SHELF_LIFE_WIP_EXPIRATION') IS NULL
     ALTER TABLE SN_LOWER_LEVEL_EXT ADD SHELF_LIFE_WIP_EXPIRATION datetime;
 	
 	-- ----------------------------------------------------------------------

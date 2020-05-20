@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	alter table IP_PWADMIN add ALLOW_INSP_DELETE nvarchar(1) default 'F';
+  IF COL_LENGTH('IP_PWADMIN','ALLOW_INSP_DELETE') IS NULL
+    alter table IP_PWADMIN add ALLOW_INSP_DELETE nvarchar(1) default 'F';
 	
 	-------------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

@@ -9,9 +9,6 @@
  Add  LIMIT_HOLD_OPERATIONS field in NC_PWADMIN table defaulting to False.
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -63,4 +60,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

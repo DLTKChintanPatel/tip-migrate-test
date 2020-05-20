@@ -42,7 +42,7 @@
             <column name="MANUFACTURING_PLAN_REQUIRED" length="1"/>
         </property>
         <property name="traceByInventoryItemNumber" type="string">
-            <column name="TRACE_BY_INVENTORY_ITEM_NUMBER" length="1"/>
+            <column name="TRACE_BY_INVENTORY_ITEM_NUMBER" length="1" default="'F'"/>
         </property>
         <property name="coolerLifeMinutes" type="java.lang.Long">
             <column name="COOLER_LIFE_MINUTES" precision="10" scale="0"/>
@@ -57,10 +57,10 @@
             <column name="SEND_BUYER_MAT_OVER_CONS_NOTIF" length="1"/>
         </property>
         <property name="requireManufactureDate" type="string">
-            <column name="REQUIRE_MANUFACTURE_DATE" length="1"/>
+            <column name="REQUIRE_MANUFACTURE_DATE" length="1" default="'F'"/>
         </property>
         <property name="warnDaysPastManufacture" type="java.lang.Long">
-            <column name="WARN_DAYS_PAST_MANUFACTURE" precision="10" scale="0"/>
+            <column name="WARN_DAYS_PAST_MANUFACTURE" precision="10" scale="0" default="0"/>
         </property>
         <property name="suppressMatAllocToHost" type="string">
             <column name="SUPPRESS_MAT_ALLOC_TO_HOST" length="1" default="'F'"/>

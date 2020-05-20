@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SN_LOWER_LEVEL ADD ISSUED_QUANTITY NUMERIC(10,0);
+  IF COL_LENGTH('SN_LOWER_LEVEL','ISSUED_QUANTITY') IS NULL
+    ALTER TABLE SN_LOWER_LEVEL ADD ISSUED_QUANTITY NUMERIC(10,0);
 
     -- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

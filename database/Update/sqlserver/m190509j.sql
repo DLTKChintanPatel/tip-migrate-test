@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE G_MANUFACTURING_CHANGE_RECORD(
+  if Not exists (select * from sysobjects where name = 'G_MANUFACTURING_CHANGE_RECORD')
+    CREATE TABLE G_MANUFACTURING_CHANGE_RECORD(
 	  MANUFACTURING_CHANGE_RECORD_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
 	  PLAN_NUMBER numeric(10, 0) NOT NULL,
 	  PLAN_REVISION numeric(10, 0) NOT NULL,
@@ -51,8 +52,10 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Alter Table G_MANUFACTURING_CHANGE_RECORD Add Constraint MANUFACTURING_CHANGE_RECORD_PK Primary Key (MANUFACTURING_CHANGE_RECORD_PK);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'G_MANUFACTURING_CHANGE_RECORD')
+    Alter Table G_MANUFACTURING_CHANGE_RECORD Add Constraint MANUFACTURING_CHANGE_RECORD_PK Primary Key (MANUFACTURING_CHANGE_RECORD_PK);
 
+  if Not exists (select * from sysindexes where name = 'G_MANUFACTURING_CHANGE_REC')
     CREATE UNIQUE INDEX G_MANUFACTURING_CHANGE_REC ON G_MANUFACTURING_CHANGE_RECORD (PLAN_NUMBER, PLAN_REVISION, CHANGE_EVENT, BUSINESS_UNIT);
 
 	-- ----------------------------------------------------------------------

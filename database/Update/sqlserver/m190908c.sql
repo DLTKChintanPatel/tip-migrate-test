@@ -27,6 +27,7 @@ Begin
 	-- ----------------------------------------------------------------------
 	IF COL_LENGTH('G_ITEM_MASTER_EXT','SEND_BUYER_MAT_OVER_CONS_NOTIF') IS NULL ALTER TABLE G_ITEM_MASTER_EXT ADD SEND_BUYER_MAT_OVER_CONS_NOTIF NVARCHAR(1);
     
+  IF COL_LENGTH('TCM_SETUP','MATL_OVER_CONS_NOTIF_TEMPLATE') IS NULL
     ALTER TABLE TCM_SETUP ADD MATL_OVER_CONS_NOTIF_TEMPLATE NVARCHAR(100);
 
     -- ----------------------------------------------------------------------

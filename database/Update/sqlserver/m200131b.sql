@@ -24,7 +24,8 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	CREATE TABLE STG_RECEIVER_DATES (
+	if Not exists (select * from sysobjects where name = 'STG_RECEIVER_DATES')
+	 CREATE TABLE STG_RECEIVER_DATES (
 		STG_RECEIVER_DATES_ID NUMERIC(10,0) IDENTITY(1,1) NOT NULL,
 		RECEIVER_NUM NVARCHAR(50) NOT NULL,
 		BUSINESS_UNIT NVARCHAR(3) NOT NULL,
@@ -38,7 +39,8 @@ Begin
 		SHIPMENT_NUM NUMERIC(10,0) NOT NULL
 	);
 	
-	ALTER TABLE STG_RECEIVER_DATES ADD CONSTRAINT STG_RECEIVER_DATES_PK PRIMARY KEY(STG_RECEIVER_DATES_ID);
+	if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_RECEIVER_DATES')
+	 ALTER TABLE STG_RECEIVER_DATES ADD CONSTRAINT STG_RECEIVER_DATES_PK PRIMARY KEY(STG_RECEIVER_DATES_ID);
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

@@ -25,9 +25,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_WORK_ORDER_OPERATION_STEPS ADD PLAN_NUMBER numeric(10,0) DEFAULT 0 NOT NULL;
+  IF COL_LENGTH('G_WORK_ORDER_OPERATION_STEPS','PLAN_NUMBER') IS NULL
+    ALTER TABLE G_WORK_ORDER_OPERATION_STEPS ADD PLAN_NUMBER numeric(10,0) DEFAULT 0 NOT NULL;
 	
-	ALTER TABLE G_WORK_ORDER_OPERATION_STEPS ADD PLAN_REVISION numeric(10,0) DEFAULT 0 NOT NULL;
+  IF COL_LENGTH('G_WORK_ORDER_OPERATION_STEPS','PLAN_REVISION') IS NULL
+    ALTER TABLE G_WORK_ORDER_OPERATION_STEPS ADD PLAN_REVISION numeric(10,0) DEFAULT 0 NOT NULL;
 	
 	execute update_end_step @p_update_filename = @filename;
 end
