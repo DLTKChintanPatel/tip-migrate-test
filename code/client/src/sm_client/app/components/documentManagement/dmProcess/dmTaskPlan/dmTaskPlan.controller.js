@@ -1007,7 +1007,7 @@ class DmTaskPlanController extends dmProcessController {
     }
 
     completeOrReopenTasks () {
-        if (!this.domain.dmData || !this.domain.dmData.dmRecord ||  this.dmTaskPlanGridContainer) {
+        if (!this.domain.dmData || !this.domain.dmData.dmRecord ||  !this.dmTaskPlanGridContainer) {
             return false;
         }
         let dataGrid = getGridInstance( this.dmTaskPlanGridContainer );
