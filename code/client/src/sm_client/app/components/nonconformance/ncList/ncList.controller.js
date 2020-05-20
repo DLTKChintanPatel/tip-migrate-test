@@ -1,4 +1,4 @@
-// LINT_TAG 219CC692001A5B38FF2CEED6CBDAF21848FD2F66E6057A05AFA85CC705ADDBDD
+// LINT_TAG 5CE69C2A76430DEAEEA22E0A9BD7DF3F45DC0EE95B5DE53434D611EFEA062C84
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -511,6 +511,19 @@ class NcListController extends NonconformanceController {
             e.toolbarOptions.items.push(mr);
             //Add pivot grid button
             activatePivotGrid(e, self.vari[0], self.findFormLoaded);
+        };
+        gridConfig.customizeExportData = (columns, rows) => {
+            // this is a deprecated method, but continuing with this as system does not have ExcelJS package
+            rows.forEach((row) => {
+                if (row.rowType == 'data') {
+                    let rowValues = row.values;
+                    columns.forEach((column, i) => {
+                        if (column.format && column.format.formatter) {
+                            rowValues[i] = column.format.formatter(rowValues[i]);
+                        }
+                    });
+                }
+            });
         };
         return gridConfig;
     }
