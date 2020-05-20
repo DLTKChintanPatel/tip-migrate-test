@@ -1,4 +1,4 @@
-// LINT_TAG 86C67D3310AB13FC547640C2E148F7BD83297A450CA038894AAA204444199B56
+// LINT_TAG C7E4D625571633F9ACF0DE927EE8D33DA326768783B7FF1E0CDED98CB9F074AA
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -793,12 +793,26 @@ class GTMasterController extends CodeMaintenanceController {
             let newGtMasterRecord = angular.copy(this.domain.currentSelectedRecord);
             newGtMasterRecord.toolNum = this.domain.copyWizardNewRecordAssetNumber.toUpperCase();
             newGtMasterRecord.isNew = true;
-            this.domain.copyWizardNewRecordAssetNumber = "";
             this.domain.copyWizardNewRecordList.push(newGtMasterRecord);
+            let warningMessage = this.vari[0].ASSET_HAS_BEEN_ADDED_IN_QUEUE_TO_BE_COPIED;
+            warningMessage = warningMessage.replace("%1%", this.domain.copyWizardNewRecordAssetNumber.toUpperCase());
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.domain.copyWizardNewRecordAssetNumber = "";
         }
     }
 
     discardAllCopy() {
+        let warningMessage = this.vari[0].CONFIRM_DISCARD_ASSET_RECORDS_TO_BE_COPIED;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.clearAllCopy();
+                    angular.element('#copyWizardFormView').modal('hide');
+                }
+            });
+    }
+
+    clearAllCopy() {
         this.domain.copyWizardNewRecordList = [];
         this.domain.copyWizardNewRecordAssetNumber = "";
     }
@@ -816,7 +830,18 @@ class GTMasterController extends CodeMaintenanceController {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.$state.go("app.gtmaster.gtmastergridview", { "refreshData": true }, { "reload": "app.gtmaster.gtmastergridview" } );
+                        if (data.responseMessages && data.responseMessages.length > 0) {
+                            let message = this.vari[0].COPY_STATUS + "\n";
+                            data.responseMessages.forEach(response => {
+                                message += "\n" + this.vari[0].TOOL_NUMBER;
+                                message += ": " + response.toolNum;
+                                message += "  Status: ";
+                                message += response.message ? this.vari[0].FAIL : this.vari[0].PASS;
+                            });
+                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.clearAllCopy();
+                            this.$state.go("app.gtmaster.gtmastergridview", { "refreshData": true }, { "reload": "app.gtmaster.gtmastergridview" } );
+                        }
                     }
                 });
             }

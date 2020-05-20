@@ -30,8 +30,8 @@
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
                 <button class="btn" title="Delete" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.recordEdited || !vm.domain.isUpperListState" ng-click="vm.openDeleteConfirmModal()" ng-show="vm.domain.query.active"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly || !vm.domain.isUpperListState" ng-click="vm.saveUpperLevelRecord()" ng-show="vm.domain.query.active"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly || !vm.domain.isUpperListState" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.cancelChanges()" ng-show="vm.domain.query.active"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" title="Save" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-click="vm.saveUpperLevelRecord()" ng-show="vm.domain.query.active"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.cancelChanges()" ng-show="vm.domain.query.active"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" 
                     ng-show="!vm.domain.query.active"
                     ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isUpperListState"
@@ -94,10 +94,10 @@
                     <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.partDesc" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-sm-2">
-                    <button class="btn btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'" title="{{vm.vari[0].AUDIT_TRAIL}}" 
+                    <button class="btn btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" title="{{vm.vari[0].AUDIT_TRAIL}}" 
                         ng-click="vm.openAuditTrailModal()"
                         ng-disabled="!vm.domain.currentSelectedRecord.ulsn || vm.domain.recordEdited"
-                        ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'"
+                        ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"
                     >
                         {{vm.vari[0].AUDIT_TRAIL}}
                     </button>

@@ -12,7 +12,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERVAL_TYPE}}" ng-mouseenter="vm.openHelpInfo('Interval_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INTERVAL_TYPE}}</label>
-                <input type="text" maxlength="5" class="form-control" ng-model="vm.domain.queryData.intervalType"
+                <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.intervalType"
                     capitalize="true" id="intervalType" name="intervalType" autocomplete="off">
             </div>
         </div>
@@ -21,7 +21,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.intervalDesc" id="intervalDesc" name="intervalDesc" autocomplete="off">
+                <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.intervalDesc" id="intervalDesc" name="intervalDesc" autocomplete="off">
             </div>
         </div>
     </div>

@@ -77,8 +77,8 @@ class acSecurityGroupSecurityViewController extends acSecurityGroupController {
             "allowDenySprType":            "D",
             "RStatus":                     "A",
             "performSkillOverride":        "F",
-            "restrictAcAuditTrail":        "F",
-            "restrictAcLabelPrint":        "F",
+            "allowAcAuditTrail":           "T",
+            "allowAcLabelPrint":           "T",
             "businessUnit":                this.userData.businessUnit
         };
     }
