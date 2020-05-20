@@ -1,4 +1,4 @@
-// LINT_TAG C897C5AC9FA53FAC52B9217EF3B4A6382ED26CB9CF36036F39052A092A42F9A4
+// LINT_TAG 2ADD2F54C2EA3422EF8EE16121C630ABB76FBF33364ECC867DEF1E9C58239A3A
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -223,11 +223,15 @@ class ItemMasterSnControl extends ItemMasterController {
                     if (this.itemMasterRecord.serialNumberUniqueness == "F" && this.itemMasterRecord.partFamily) {
                         this.itemMasterRecord.startingSerialNumber = "";
                         this.itemMasterRecord.lastSerialNumberUsed = "";
-                        this.itemMasterRecord.endingSerialNumber = "";
+                        // this.itemMasterRecord.endingSerialNumber = "";
                     }
                 }
             });
         }
+    }
+
+    disableForPartFamily() {
+        return (this.itemMasterRecord.partFamily && this.itemMasterRecord.serialNumberUniqueness == 'F');
     }
 
     cleanup ( eventType, event ) {
