@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	alter table G_UI_ELEMENTS add CARRY_FORWARD_DATA nvarchar(1);
+  IF COL_LENGTH('G_UI_ELEMENTS','CARRY_FORWARD_DATA') IS NULL
+    alter table G_UI_ELEMENTS add CARRY_FORWARD_DATA nvarchar(1);
 	
 
 end
@@ -44,7 +45,9 @@ Begin
 
 	
 	update G_UI_ELEMENTS set CARRY_FORWARD_DATA = 'F';
-	alter table G_UI_ELEMENTS alter column CARRY_FORWARD_DATA nvarchar(1) not null;
+    
+    IF COL_LENGTH('G_UI_ELEMENTS','CARRY_FORWARD_DATA') IS NOT NULL
+      alter table G_UI_ELEMENTS alter column CARRY_FORWARD_DATA nvarchar(1) not null;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

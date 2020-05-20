@@ -25,7 +25,9 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SPC_WECO_RESULT ADD RANGE_9_SUCC_IN_ZONE_C nvarchar(1);
+  IF COL_LENGTH('SPC_WECO_RESULT','RANGE_9_SUCC_IN_ZONE_C') IS NULL
+    ALTER TABLE SPC_WECO_RESULT ADD RANGE_9_SUCC_IN_ZONE_C nvarchar(1);
+  IF COL_LENGTH('SPC_WECO_RESULT','XBAR_9_SUCC_IN_ZONE_C') IS NULL
     ALTER TABLE SPC_WECO_RESULT ADD XBAR_9_SUCC_IN_ZONE_C nvarchar(1);
 	
 	-- ----------------------------------------------------------------------

@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE CH_TYPE_EXT (
+  if Not exists (select * from sysobjects where name = 'CH_TYPE_EXT')
+    CREATE TABLE CH_TYPE_EXT (
 	  CH_TYPE_PK numeric(10,0) NOT NULL,
 	  BUSINESS_UNIT nvarchar(3) NOT NULL,
 	  TYPE_CODE nvarchar(2) NOT NULL,
@@ -36,7 +37,8 @@ Begin
 	  NOTI_TEMPLT_REASSIGNED nvarchar(100) DEFAULT 'Default CH Notification Template'
 	);
 
-	ALTER TABLE CH_TYPE_EXT ADD CONSTRAINT CH_TYPE_EXT_PK PRIMARY KEY (CH_TYPE_PK);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'CH_TYPE_EXT')
+    ALTER TABLE CH_TYPE_EXT ADD CONSTRAINT CH_TYPE_EXT_PK PRIMARY KEY (CH_TYPE_PK);
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

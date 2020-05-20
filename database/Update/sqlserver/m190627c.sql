@@ -11,7 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = 'm190508c'
+select @filename = 'm190627c'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
 if @res = 1
@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE G_AQL_SAMPLE_EXT (
+  if Not exists (select * from sysobjects where name = 'G_AQL_SAMPLE_EXT')
+    CREATE TABLE G_AQL_SAMPLE_EXT (
 	  G_AQL_SAMPLE_PK numeric(10,0) NOT NULL,
 	  REVISED_BY nvarchar(8) NOT NULL,
 	  DATE_REVISED datetime NOT NULL,

@@ -98,16 +98,16 @@
       <column name="LIFE_CYCLE_DURATION" precision="10" scale="0"/>
     </property>
     <property name="timeControlledItem" type="string">
-      <column name="TIME_CONTROLLED_ITEM" length="1" not-null="true"/>
+      <column name="TIME_CONTROLLED_ITEM" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="softwareRequired" type="string">
-      <column name="SOFTWARE_REQUIRED" length="1" not-null="true"/>
+      <column name="SOFTWARE_REQUIRED" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="itemType" type="string">
       <column name="ITEM_TYPE" length="1" not-null="true" default = "'F'"/>
     </property>
     <property name="softwareType" type="string">
-      <column name="SOFTWARE_TYPE" length="1" not-null="true"/>
+      <column name="SOFTWARE_TYPE" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="phantomNextAssembly" type="string">
       <column name="PHANTOM_NEXT_ASSEMBLY" length="50"/>

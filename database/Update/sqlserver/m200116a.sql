@@ -24,8 +24,10 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE GT_PWADMIN ADD ALW_RVRS_RVS_CAL NVARCHAR(1); 
-	ALTER TABLE GT_PWADMIN ADD ALW_RVRS_RVS_PM NVARCHAR(1); 
+  IF COL_LENGTH('GT_PWADMIN','ALW_RVRS_RVS_CAL') IS NULL
+    ALTER TABLE GT_PWADMIN ADD ALW_RVRS_RVS_CAL NVARCHAR(1);
+  IF COL_LENGTH('GT_PWADMIN','ALW_RVRS_RVS_PM') IS NULL
+    ALTER TABLE GT_PWADMIN ADD ALW_RVRS_RVS_PM NVARCHAR(1);
 end
 go
 

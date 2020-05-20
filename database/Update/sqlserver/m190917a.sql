@@ -25,7 +25,9 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_WORK_ORDER ADD COMPLETION_SUBINVENTORY NVARCHAR(10);
+  IF COL_LENGTH('STG_WORK_ORDER','COMPLETION_SUBINVENTORY') IS NULL
+    ALTER TABLE STG_WORK_ORDER ADD COMPLETION_SUBINVENTORY NVARCHAR(10);
+  IF COL_LENGTH('G_WORK_ORDERS','COMPLETION_SUBINVENTORY') IS NULL
     ALTER TABLE G_WORK_ORDERS ADD COMPLETION_SUBINVENTORY NVARCHAR(10);
 
     -- ----------------------------------------------------------------------

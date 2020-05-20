@@ -185,7 +185,7 @@
       <column name="AC_IDS_BUM_PK" precision="10" scale="0"/>
     </property>
     <property name="webAdministrator" type="string">
-      <column length="1" name="WEB_ADMINISTRATOR" not-null="true"/>
+      <column length="1" name="WEB_ADMINISTRATOR" not-null="true" default="'F'"/>
     </property>
   </class>
 

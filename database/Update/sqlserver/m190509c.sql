@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE MD_PWADMIN(
+  if Not exists (select * from sysobjects where name = 'MD_PWADMIN')
+    CREATE TABLE MD_PWADMIN(
 	  SECURITY_GROUP nvarchar(10) NOT NULL,
 	  BUSINESS_UNIT nvarchar(3) NOT NULL,
 	  ALW_EDIT_MFG_PLAN nvarchar(1) NOT NULL,
@@ -52,8 +53,10 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Alter Table MD_PWADMIN Add Constraint MD_PWADMIN_PK Primary Key (MD_PWADMIN_PK); 
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'MD_PWADMIN')
+    Alter Table MD_PWADMIN Add Constraint MD_PWADMIN_PK Primary Key (MD_PWADMIN_PK);
   
+  if Not exists (select * from sysindexes where name = 'MD_PWADMIN001')
     CREATE UNIQUE INDEX MD_PWADMIN001 ON MD_PWADMIN (SECURITY_GROUP, BUSINESS_UNIT);
 
 	-- ----------------------------------------------------------------------

@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE SN_CUST_DATA_CALC_HIST (
+  if Not exists (select * from sysobjects where name = 'SN_CUST_DATA_CALC_HIST')
+    CREATE TABLE SN_CUST_DATA_CALC_HIST (
 	  SN_CUST_DATA_CALC_HIST_PK numeric(10,0) NOT NULL IDENTITY(1,1),
 	  WHO_MODIFIED nvarchar(8) NOT NULL,
 	  DATE_MODIFIED datetime NOT NULL,
@@ -53,7 +54,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Alter Table SN_CUST_DATA_CALC_HIST Add Constraint SN_CUST_DATA_CALC_HIST_PK Primary Key (SN_CUST_DATA_CALC_HIST_PK);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'SN_CUST_DATA_CALC_HIST')
+    Alter Table SN_CUST_DATA_CALC_HIST Add Constraint SN_CUST_DATA_CALC_HIST_PK Primary Key (SN_CUST_DATA_CALC_HIST_PK);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

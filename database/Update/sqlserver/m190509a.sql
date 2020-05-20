@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE GD_PROGRAM_TO_LOGIN(
+  if Not exists (select * from sysobjects where name = 'GD_PROGRAM_TO_LOGIN')
+    CREATE TABLE GD_PROGRAM_TO_LOGIN(
 	  GD_PROGRAM_TO_LOGIN_PK numeric(10, 0) IDENTITY(1,1) NOT NULL,
 	  PROGRAM_CODE nvarchar(20) NOT NULL,
 	  LOGINID nvarchar(8) NOT NULL,
@@ -49,8 +50,10 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Alter Table GD_PROGRAM_TO_LOGIN Add Constraint GD_PROGRAM_TO_LOGIN_PK Primary Key (GD_PROGRAM_TO_LOGIN_PK); 
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'GD_PROGRAM_TO_LOGIN')
+    Alter Table GD_PROGRAM_TO_LOGIN Add Constraint GD_PROGRAM_TO_LOGIN_PK Primary Key (GD_PROGRAM_TO_LOGIN_PK);
 
+  if Not exists (select * from sysindexes where name = 'GD_PROGRAM_TO_LOGIN001')
     CREATE UNIQUE INDEX GD_PROGRAM_TO_LOGIN001 ON GD_PROGRAM_TO_LOGIN (PROGRAM_CODE, LOGINID, BUSINESS_UNIT);
 
 	-- ----------------------------------------------------------------------

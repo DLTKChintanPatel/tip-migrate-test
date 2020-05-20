@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_PERSONNEL_BUM (
+  if Not exists (select * from sysobjects where name = 'STG_PERSONNEL_BUM')
+    CREATE TABLE STG_PERSONNEL_BUM (
       PERSONNEL_BUM_ID NUMERIC(10,0) IDENTITY(1,1) NOT NULL,
       BUSINESS_UNIT NVARCHAR(3) NOT NULL,
       R_STATUS NVARCHAR(1) DEFAULT ('A') NOT NULL,
@@ -64,6 +65,7 @@ Begin
       PERSONNEL_ID NVARCHAR(20)
     );
 
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_PERSONNEL_BUM')
     ALTER TABLE STG_PERSONNEL_BUM ADD CONSTRAINT STG_PERSONNEL_BUM_PK PRIMARY KEY (PERSONNEL_BUM_ID);
 
     -- ----------------------------------------------------------------------

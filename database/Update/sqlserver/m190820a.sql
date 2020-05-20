@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	DROP INDEX STG_WORK_CENTER001 on STG_WORK_CENTER;
+	if exists (select * from sysindexes where name = 'STG_WORK_CENTER001')
+    DROP INDEX STG_WORK_CENTER001 on STG_WORK_CENTER;
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
