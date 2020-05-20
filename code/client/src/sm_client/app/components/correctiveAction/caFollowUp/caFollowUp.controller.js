@@ -1,4 +1,4 @@
-// LINT_TAG 6A94D68604522F8D7E3EFE881875D518DACA25F0646ABDD81E335B47D20441A3
+// LINT_TAG C44144FCED96A2B8EF7461168442B75A64AD73299641DFF707ACED89C1B43DCC
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -840,10 +840,10 @@ class CaFollowUpController extends CorrectiveActionController {
                     .then( data => {
                         let message = data.message;
                         if ( message ) {
-                            if ( message.indexOf( "exception" ) >= 0 ) {
-                                this.warningMessage = message;
-                            } else {
+                            if (this.vari[0][message]) {
                                 this.warningMessage = this.vari[0][message];
+                            } else {
+                                this.warningMessage = message;
                             }
                             angular.element( '#warningMessCaFlw' ).modal( 'show' );
                         } else {
