@@ -39,7 +39,8 @@ Begin
 			WHERE RI_PGRP_TO_CRIT_EXT.RI_PGRP_TO_CRIT_PK = MAXQUERY.CRITPK 
 			AND RI_PGRP_TO_CRIT_EXT.DATE_REVISED = MAXQUERY.MAXDATEREVISED
 		);
-		ALTER TABLE RI_PGRP_TO_CRIT_EXT ADD CONSTRAINT RI_PGRP_TO_CRIT_EXT_PK PRIMARY KEY (RI_PGRP_TO_CRIT_PK);
+		if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'RI_PGRP_TO_CRIT_EXT')
+		  ALTER TABLE RI_PGRP_TO_CRIT_EXT ADD CONSTRAINT RI_PGRP_TO_CRIT_EXT_PK PRIMARY KEY (RI_PGRP_TO_CRIT_PK);
 	end;
 	
 	-- ----------------------------------------------------------------------

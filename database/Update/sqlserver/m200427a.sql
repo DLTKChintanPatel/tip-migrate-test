@@ -55,7 +55,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE UNIQUE INDEX SN_SPEC_INST_REVIEW_HIST001 ON SN_SPEC_INST_REVIEW_HIST (STEP_ORDER,STEP_ORDER_SUB,ACKNOWLEDGED_BY,BUSINESS_UNIT,WORK_ORDER,OPERATION_CODE);
+	if Not exists (select * from sys.indexes where name='SN_SPEC_INST_REVIEW_HIST001' AND object_id = OBJECT_ID('SN_SPEC_INST_REVIEW_HIST'))
+	  CREATE UNIQUE INDEX SN_SPEC_INST_REVIEW_HIST001 ON SN_SPEC_INST_REVIEW_HIST (STEP_ORDER,STEP_ORDER_SUB,ACKNOWLEDGED_BY,BUSINESS_UNIT,WORK_ORDER,OPERATION_CODE);
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

@@ -18,7 +18,7 @@ DECLARE
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-  filename := 'o200520c';
+  filename := 'o200520a';
   res := update_begin_step(filename, '10.0.0.12');
   if res = 1 then
     Begin
@@ -32,7 +32,7 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
         BEGIN
-          Execute Immediate 'ALTER TABLE G_WORK_ORDER MODIFY PRODUCT_GROUP VARCHAR2(16 CHAR)';
+          Execute Immediate 'ALTER TABLE G_WORK_ORDERS MODIFY PRODUCT_GROUP VARCHAR2(16 CHAR)';
         EXCEPTION
           WHEN column_not_exists THEN
             NULL;

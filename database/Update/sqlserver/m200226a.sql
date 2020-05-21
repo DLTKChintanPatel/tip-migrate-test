@@ -25,7 +25,8 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-	CREATE TABLE STG_RECEIVER_STOCK (
+	if Not exists (select * from sysobjects where name = 'STG_RECEIVER_STOCK')
+	  CREATE TABLE STG_RECEIVER_STOCK (
 		STG_RECEIVER_STOCK_ID numeric(10,0) IDENTITY(1,1) NOT NULL,
 		BUSINESS_UNIT nvarchar(3) NOT NULL,
 		RECEIVER_NUM nvarchar(50) NOT NULL,
@@ -38,9 +39,10 @@ Begin
 		HOST_LAST_IMPORT_DATE datetime default (getdate()) not null,
 		HOST_MRP_TYPE nvarchar(20) default ('TIPQA') not null,
 		HOST_ORGANIZATION nvarchar(10)
-	)
+	  );
 
-	ALTER TABLE STG_RECEIVER_STOCK ADD CONSTRAINT STG_RECEIVER_STOCK_PK PRIMARY KEY (STG_RECEIVER_STOCK_ID);
+	if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_RECEIVER_STOCK')
+	  ALTER TABLE STG_RECEIVER_STOCK ADD CONSTRAINT STG_RECEIVER_STOCK_PK PRIMARY KEY (STG_RECEIVER_STOCK_ID);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

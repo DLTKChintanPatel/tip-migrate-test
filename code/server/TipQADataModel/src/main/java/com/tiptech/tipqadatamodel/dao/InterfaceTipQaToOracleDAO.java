@@ -1,4 +1,4 @@
-// LINT_TAG 9A01759659C66A28DB5A922F3068C3D55A929CE2EC83E659F3AAF68D5A2FF0D2
+// LINT_TAG E20C48964297E6DA9912C7068B80CA8ABC2465A03100B90364195D330C12F56B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1772,7 +1772,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
     private String getSubSQLForLocationControlCode(String fieldName, String alais) {
         String sql = "( select fieldName " +
-                " from APPS.MTL_ITEM_LOC_DEFAULTS DF, INV.MTL_ITEM_LOCATIONS IL " +
+                " from APPS.MTL_ITEM_LOC_DEFAULTS DF, APPS.MTL_ITEM_LOCATIONS IL " +
                 " where DF.ORGANIZATION_ID = IL.ORGANIZATION_ID " +
                 " and DF.INVENTORY_ITEM_ID = IM.INVENTORY_ITEM_ID " +
                 " and DF.LOCATOR_ID = IL.INVENTORY_LOCATION_ID " +
