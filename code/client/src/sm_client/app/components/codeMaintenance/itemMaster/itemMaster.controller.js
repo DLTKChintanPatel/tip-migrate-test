@@ -253,6 +253,14 @@ class ItemMasterController extends ComponentController {
                         this.messageDialogBoxService.show(this.vari[0][data.data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                             this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
                         });
+                    }  else if ( data.data.message.includes("ENTER_START_SN") ) {
+                        this.messageDialogBoxService.show(this.vari[0][data.data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
+                        });
+                    } else if ( data.data.message.includes("ENTER_SN_FORMAT") ) {
+                        this.messageDialogBoxService.show(this.vari[0][data.data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
+                        });
                     } else if (data.data.message.includes("A_DUPLICATE_PART_NUMBER_RECORD_ALREADY_EXISTS")) {
                         let key = data.data.message.substr(0, 45);
                         let variable = data.data.message.substr(-1);
