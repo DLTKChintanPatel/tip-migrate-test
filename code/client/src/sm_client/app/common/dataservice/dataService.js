@@ -1,4 +1,4 @@
-// LINT_TAG C5855CD11A0FB4F7995774E7C2B925BAEA6CD5AF533E6015048A48EC5F85FA06
+// LINT_TAG 76B4EF1DE271CF6217E26E6414DDDCE08F3D3B7C0FBE2C60BB72039754EB0EAB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3584,6 +3584,10 @@ class DataService {
 
     saveGTaskPlans(params) {
         return this.doPut('g/saveGTaskPlans', params);
+    }
+
+    completeOrReopenTasks(params) {
+        return this.doPut('g/completeOrReopenTasks', params);
     }
 
     getZNextId(params) {

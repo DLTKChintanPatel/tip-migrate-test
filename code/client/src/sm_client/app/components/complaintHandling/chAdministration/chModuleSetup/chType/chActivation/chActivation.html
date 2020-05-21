@@ -238,7 +238,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12 col-sm-12">
-                                <label ng-attr-title="{{vm.vari[0].SEND_EMAILS_WITH_CH_REASSIGNMENTS}}">
+                                <label ng-attr-title="{{vm.vari[0].SEND_EMAILS_WITH_CH_REASSIGNMENTS}}" ng-mouseenter="vm.openHelpInfo('Send_Email_with_CA_reassignments', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                                     <input type="checkbox" ng-model="vm.domain.currentSelectedRecord.chTypeExt.useEmailForCh"
                                            ng-true-value="'T'" ng-false-value="'F'"
                                            ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"/>
