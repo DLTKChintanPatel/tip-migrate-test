@@ -1,4 +1,4 @@
-// LINT_TAG 8AAFEE44961A8AA4D7DE29C34390D38F26F433CD7834292C0D41D223B124688E
+// LINT_TAG DE1EB8D71ADF0B53A1195330069117E302DAA3FB4CC2F5346EA696B6294B109B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6078,7 +6078,7 @@ public class ReceivingInspectionService {
                         }
                     }
                 }
-                if (riRecordQtyDestroyed.compareTo(BigDecimal.ZERO) != 0) {
+                /*if (riRecordQtyDestroyed.compareTo(BigDecimal.ZERO) != 0) {
                     while (riRecordQtyDestroyed.compareTo(BigDecimal.ZERO) > 0 && !srReceiverList.isEmpty()) {
                         BigDecimal lotQty = srReceiverList.get(0).getLotQty();
                         String hostOrderNumber = srReceiverList.get(0).getHostOrderNumber();
@@ -6092,10 +6092,13 @@ public class ReceivingInspectionService {
                             srReceiverList.get(0).setLotQty(lotQty);
                         }
                     }
-                }
+                }*/
             } else {
                 //Insert each disposition into seperate row of G_HOST_TRANS
-                if(riRecordQtyAccepted.compareTo(BigDecimal.ZERO) != 0) {
+                //TODO - Is this a dead code ?
+                if ((riRecordQtyAccepted.compareTo(BigDecimal.ZERO) != 0) || (riRecordQtyDestroyed.compareTo(BigDecimal.ZERO) != 0)) {
+                    riRecordQtyAccepted = riRecordQtyAccepted.add(riRecordQtyDestroyed);
+                    riRecordQtyDestroyed = BigDecimal.ZERO;
                     saveGHostTables(riRecordQtyAccepted, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);
                 }
                 if(riRecordQtyRejected.compareTo(BigDecimal.ZERO) != 0) {
