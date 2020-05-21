@@ -6713,39 +6713,42 @@ public class ReceivingInspectionService {
     }
 
     public String getRiTransactPaymentDisp(RiTransact riTransact, String businessUnit) {
-        List<String> buList = new ArrayList<String>();
-        buList.add(businessUnit);
-        List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(riTransact.getRiNcsn(), businessUnit);
-        List<NclineD> nclinesD = new ArrayList<>();
-        for(NclineCls nclineCls : nclinesCls) {
-            if(nclineCls.getPhysicalQty().compareTo(BigDecimal.ZERO) > 0) {
-                NcSerialCls ncSerialCls = nonconformanceDAO.getNcSerialCls(riTransact.getRiNcsn(), nclineCls.getNcLetter(), businessUnit, nclineCls.getLineNumber());
-                NcSerialMaster ncSerialMaster = nonconformanceDAO.getNcSerialMaster(ncSerialCls.getNcTransactSn(), businessUnit);
-                if(((isNull(riTransact.getLotCode()) && isNull(ncSerialMaster.getLotCode())) ||
-                        (!isNull(riTransact.getLotCode()) && riTransact.getLotCode().equals(ncSerialMaster.getLotCode()))) &&
-                        ((isNull(riTransact.getDateCode()) && isNull(ncSerialMaster.getDateCode()))) ||
-                        (!isNull(riTransact.getDateCode()) && riTransact.getDateCode().equals(ncSerialMaster.getDateCode())) &&
-                        ((isNull(riTransact.getHeatCode()) && isNull(ncSerialMaster.getHeatCode()))) ||
-                        (!isNull(riTransact.getHeatCode()) && riTransact.getHeatCode().equals(ncSerialMaster.getHeatCode())) &&
+
+        if (riTransact != null && riTransact.getRiNcsn() != null) {
+            List<String> buList = new ArrayList<String>();
+            buList.add(businessUnit);
+            List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(riTransact.getRiNcsn(), businessUnit);
+            List<NclineD> nclinesD = new ArrayList<>();
+            for (NclineCls nclineCls : nclinesCls) {
+                if (nclineCls.getPhysicalQty().compareTo(BigDecimal.ZERO) > 0) {
+                    NcSerialCls ncSerialCls = nonconformanceDAO.getNcSerialCls(riTransact.getRiNcsn(), nclineCls.getNcLetter(), businessUnit, nclineCls.getLineNumber());
+                    NcSerialMaster ncSerialMaster = nonconformanceDAO.getNcSerialMaster(ncSerialCls.getNcTransactSn(), businessUnit);
+                    if (((isNull(riTransact.getLotCode()) && isNull(ncSerialMaster.getLotCode())) ||
+                            (!isNull(riTransact.getLotCode()) && riTransact.getLotCode().equals(ncSerialMaster.getLotCode()))) &&
+                            ((isNull(riTransact.getDateCode()) && isNull(ncSerialMaster.getDateCode()))) ||
+                            (!isNull(riTransact.getDateCode()) && riTransact.getDateCode().equals(ncSerialMaster.getDateCode())) &&
+                                    ((isNull(riTransact.getHeatCode()) && isNull(ncSerialMaster.getHeatCode()))) ||
+                            (!isNull(riTransact.getHeatCode()) && riTransact.getHeatCode().equals(ncSerialMaster.getHeatCode())) &&
 //                        ((isNull(riTransact.getTraceCode()) && isNull(ncSerialMaster.getTraceCode()))) ||
 //                        (!isNull(riTransact.getTraceCode()) && riTransact.getTraceCode().equals(ncSerialMaster.getTraceCode())) &&
-                        ((isNull(riTransact.getBeginningSn()) && isNull(ncSerialMaster.getSn()))) ||
-                        (!isNull(riTransact.getBeginningSn()) && riTransact.getTraceCode().equals(ncSerialMaster.getSn()))) {
+                                    ((isNull(riTransact.getBeginningSn()) && isNull(ncSerialMaster.getSn()))) ||
+                            (!isNull(riTransact.getBeginningSn()) && riTransact.getTraceCode().equals(ncSerialMaster.getSn()))) {
 //                if(!isNull(riTransact.getBeginningSn()) && riTransact.getTraceCode().equals(ncSerialMaster.getSn())) {
-                   nclinesD.add(nonconformanceDAO.getNclineD(riTransact.getRiNcsn(), businessUnit, nclineCls.getNcLetter(), nclineCls.getLineNumber()));
+                        nclinesD.add(nonconformanceDAO.getNclineD(riTransact.getRiNcsn(), businessUnit, nclineCls.getNcLetter(), nclineCls.getLineNumber()));
+                    }
                 }
             }
-        }
-        for(NclineD nclineD : nclinesD) {
-            if("DIT".equals(nclineD.getDisposition())) {
-                return businessUnitDao.getGBusinessUnit(businessUnit).getCostpointDitPaymentDisp();
+            for (NclineD nclineD : nclinesD) {
+                if ("DIT".equals(nclineD.getDisposition())) {
+                    return businessUnitDao.getGBusinessUnit(businessUnit).getCostpointDitPaymentDisp();
+                }
             }
-        }
-        for(NclineD nclineD : nclinesD) {
-            if(!isNullorEmpty(nclineD.getCauseCode())) {
-                GCauseCodes causeCode = gCauseCodesDAO.getCauseCode(nclineD.getCauseCode(), buList);
-                if(!isNull(causeCode)) {
-                    return causeCode.getCostpointDisposition();
+            for (NclineD nclineD : nclinesD) {
+                if (!isNullorEmpty(nclineD.getCauseCode())) {
+                    GCauseCodes causeCode = gCauseCodesDAO.getCauseCode(nclineD.getCauseCode(), buList);
+                    if (!isNull(causeCode)) {
+                        return causeCode.getCostpointDisposition();
+                    }
                 }
             }
         }
