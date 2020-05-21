@@ -296,7 +296,7 @@
                 </div>
                 <div class="row form-horizontal">
                     <div class="col-sm-12 form-group">
-                        <label class="control-label col-sm-5 text-right">Inspected Quantity</label>
+                        <label class="control-label col-sm-5 text-right" ng-mouseenter="vm.openHelpInfo('Inspection_Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">Inspected Quantity</label>
                         <div class="col-sm-2">
                             <input type="number" min="0" class="form-control input-sm" style="" ng-model="vm.inspectionQty" readonly></input>
                         </div>
@@ -304,7 +304,7 @@
                 </div>       
                 <div class="row form-horizontal">
                     <div class="col-sm-12 form-group">
-                        <label class="control-label col-sm-5 text-right">Nonconforming Quantity</label>
+                        <label class="control-label col-sm-5 text-right" ng-mouseenter="vm.openHelpInfo('Quantity_Nonconforming', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">Nonconforming Quantity</label>
                         <div class="col-sm-2">
                             <input type="number" min="0" class="form-control input-sm" style="" ng-model="vm.ncQty"></input>
                         </div>
