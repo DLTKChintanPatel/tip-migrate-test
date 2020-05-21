@@ -148,6 +148,9 @@ class ItemMasterSnControl extends ItemMasterController {
         if (rowData && rowData[0].partNumber) {
             this.itemMasterRecord.partFamily = rowData[0].partNumber;
             this.itemMasterRecord.patternNumber = rowData[0].snPatternNumber;
+            this.itemMasterRecord.startingSerialNumber = rowData[0].startingSerialNumber;
+            this.itemMasterRecord.endingSerialNumber = rowData[0].endingSerialNumber;   
+            this.itemMasterRecord.lastSerialNumberUsed = rowData[0].lastSerialNumberUsed;
             this.dataChanged();
         }
     }
@@ -220,7 +223,7 @@ class ItemMasterSnControl extends ItemMasterController {
                         }, 300 );
                     };
                 } else {
-                    if (this.itemMasterRecord.serialNumberUniqueness == "F" && this.itemMasterRecord.partFamily) {
+                    if (this.itemMasterRecord.serialNumberUniqueness == "F" && this.itemMasterRecord.partFamily && (this.itemMasterRecord.partNumber != this.itemMasterRecord.partFamily)) {
                         this.itemMasterRecord.startingSerialNumber = "";
                         this.itemMasterRecord.lastSerialNumberUsed = "";
                         // this.itemMasterRecord.endingSerialNumber = "";
@@ -231,7 +234,7 @@ class ItemMasterSnControl extends ItemMasterController {
     }
 
     disableForPartFamily() {
-        return (this.itemMasterRecord.partFamily && this.itemMasterRecord.serialNumberUniqueness == 'F');
+        return (this.itemMasterRecord.partFamily && this.itemMasterRecord.serialNumberUniqueness == 'F' && (this.itemMasterRecord.partNumber != this.itemMasterRecord.partFamily));
     }
 
     cleanup ( eventType, event ) {
