@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_SPECIFIC_CRITERIA (
+	if Not exists (select * from sysobjects where name = 'STG_SPECIFIC_CRITERIA')
+	  CREATE TABLE STG_SPECIFIC_CRITERIA (
 		STG_SPECIFIC_CRITERIA_ID numeric(10,0) NOT NULL IDENTITY(1,1),
 		BUSINESS_UNIT nvarchar(3) NOT NULL,
 		CRIT_CODE nvarchar(20) NOT NULL,
@@ -93,10 +94,10 @@ Begin
 		HOST_LAST_IMPORT_DATE datetime default getdate() not null,
 		HOST_MRP_TYPE nvarchar(20) default 'TIPQA' not null,
 		HOST_ORGANIZATION nvarchar(10)
-	)
+	  );
 
-	ALTER TABLE STG_SPECIFIC_CRITERIA ADD CONSTRAINT STG_SPECIFIC_CRITERIA_PK PRIMARY KEY (STG_SPECIFIC_CRITERIA_ID);
-
+    if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_SPECIFIC_CRITERIA') 
+	  ALTER TABLE STG_SPECIFIC_CRITERIA ADD CONSTRAINT STG_SPECIFIC_CRITERIA_PK PRIMARY KEY (STG_SPECIFIC_CRITERIA_ID);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

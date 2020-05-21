@@ -34,8 +34,11 @@ Begin
 	begin
 		UPDATE STG_WORK_ORDER SET WORK_ORDER_STATUS = 'REL' WHERE WORK_ORDER_STATUS IS NULL;
 		ALTER TABLE STG_WORK_ORDER ALTER COLUMN WORK_ORDER_STATUS NVARCHAR(3) NOT NULL;
-		ALTER TABLE STG_WORK_ORDER ADD DEFAULT 'REL' FOR WORK_ORDER_STATUS;
 	end;
+	
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'STG_WORK_ORDER'
+      AND column_name = 'WORK_ORDER_STATUS' AND column_default is NULL)
+	    ALTER TABLE STG_WORK_ORDER ADD DEFAULT 'REL' FOR WORK_ORDER_STATUS;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

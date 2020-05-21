@@ -4762,15 +4762,14 @@ public class NonconformanceService {
         } else {
             scrapQty = scrapQty.add(BigDecimal.valueOf( destroyedSerials.size() ));
         }
-        
-        List<NcSerialMaster> mrbSerialMaster = nonconformanceDAO.getSerialByTransactSn(ncRecord.getNcsn(), ncRecord.getBusinessUnit(), mrbTransactSn);
-        Map<String, NcSerialMaster> mrbSerialMasterBySerial = mrbSerialMaster.stream().collect(Collectors.toMap(NcSerialMaster::getSn, Function.identity()));
 
         if("T".equals(ncRecord.getNcSerials())) {
+            List<NcSerialMaster> mrbSerialMaster = nonconformanceDAO.getSerialByTransactSn(ncRecord.getNcsn(), ncRecord.getBusinessUnit(), mrbTransactSn);
             //Serial
             List<NcSerialMaster> serialMaster = nonconformanceDAO.getNcSerialMasters(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
             List<String> serials = serialMaster.stream().map(serialR -> serialR.getSn()).collect(Collectors.toList());
             if(!mrbSerialMaster.isEmpty() && serials != null && !serials.isEmpty()) {
+                Map<String, NcSerialMaster> mrbSerialMasterBySerial = mrbSerialMaster.stream().collect(Collectors.toMap(NcSerialMaster::getSn, Function.identity()));
                 for(Iterator<String> iterator = serials.iterator(); iterator.hasNext(); ){
                     String serialNum = iterator.next();
                     if(mrbSerialMasterBySerial.get(serialNum) != null) {

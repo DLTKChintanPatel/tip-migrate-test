@@ -27,7 +27,7 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	set @ex = dbo.columnExists('STG_GT_CAL_RECORD', 'STG_GT_CAL_RECORD_PK');
-    if @ex < 1
+    if @ex = 1
     begin
         EXEC sp_rename 'STG_GT_CAL_RECORD.STG_GT_CAL_RECORD_PK', 'STG_GT_CAL_RECORD_ID', 'COLUMN';
     end;
