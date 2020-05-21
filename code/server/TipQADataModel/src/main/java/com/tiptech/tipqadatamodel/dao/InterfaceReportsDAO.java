@@ -82,19 +82,19 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
 
         GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
         
-        List<Object[]> poDetailList = getPoDetailsForRiWarning(businessUnit);
+        List<Object[]> poDetailList = getPoForRiWarning(businessUnit);
         
         List<RiWarningReportDTO> riWarningReportList = new ArrayList<RiWarningReportDTO>();
         for (Object[] item : poDetailList) {
-            RiPoLineItem poLine = new RiPoLineItem();
-            
-            poLine.setBusinessUnit((String) item[0]);
-            poLine.setPartNumber((String) item[1]);
-            poLine.setPartRevision((String) item[2]);
-            poLine.setSupplier((String) item[3]);
-            poLine.setSiteCode((String) item[4]);
-            poLine.setPoNumber((String) item[5]);
-            poLine.setPoLine(((Number) item[6]).longValue());
+//            RiPoLineItem poLine = new RiPoLineItem();
+//
+//            poLine.setBusinessUnit((String) item[0]);
+//            poLine.setPartNumber((String) item[1]);
+//            poLine.setPartRevision((String) item[2]);
+//            poLine.setSupplier((String) item[3]);
+//            poLine.setSiteCode((String) item[4]);
+//            poLine.setPoNumber((String) item[5]);
+//            poLine.setPoLine(((Number) item[6]).longValue());
             
 //            if (hasSpecificCriteriaForRiWarning(poLine, businessUnit) == true
 //             || hasCommonCriteriaByClauseForRiWarning((String) item[5], businessUnit) == true
@@ -104,14 +104,23 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
 //            }
             
             RiWarningReportDTO riWarningReport = new RiWarningReportDTO();
-            riWarningReport.setBusinessUnit((String) item[0]);
-            riWarningReport.setPartNumber((String) item[1]);
-            riWarningReport.setPartRevision((String) item[2]);
-            riWarningReport.setCommRefNum((String) item[7]);
-            riWarningReport.setPartGroup((String) item[8]);
-            riWarningReport.setPartDesc((String) item[9]);
-            riWarningReport.setModelNumber((String) item[10]);
-            riWarningReport.setDateModified((Date) item[11]);
+            riWarningReport.setPartNumber((String) item[0]);
+            riWarningReport.setPartGroup((String) item[1]);
+            riWarningReport.setPartDesc((String) item[2]);
+            riWarningReport.setModelNumber((String) item[3]);
+            riWarningReport.setDateModified((Date) item[4]);
+            riWarningReport.setCommRefNum((String) item[5]);
+            riWarningReport.setBusinessUnit((String) item[6]);
+            riWarningReport.setPartRevision((String) item[7]);
+
+//            riWarningReport.setBusinessUnit((String) item[0]);
+//            riWarningReport.setPartNumber((String) item[1]);
+//            riWarningReport.setPartRevision((String) item[2]);
+//            riWarningReport.setCommRefNum((String) item[7]);
+//            riWarningReport.setPartGroup((String) item[8]);
+//            riWarningReport.setPartDesc((String) item[9]);
+//            riWarningReport.setModelNumber((String) item[10]);
+//            riWarningReport.setDateModified((Date) item[11]);
             
             riWarningReportList.add(riWarningReport);
         }
@@ -381,6 +390,25 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
         sql.append(" from G_ITEM_MASTER im ");
         sql.append(" where 1=1 ");
         sql.append(" and (select COUNT(PO_NUMBER) FROM RI_PO_LINE_ITEM ri where ri.PART_NUMBER = im.PART_NUMBER and ri.BUSINESS_UNIT = im.BUSINESS_UNIT) = 0 ");
+        sql.append(" and im.ri_planning_required = 'T' and im.INSP_REQUIRED = 'T' ");
+        sql.append(" and im.business_Unit in (:BU, :MB) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("BU", businessUnit.getBusinessUnit());
+        query.setParameter("MB", businessUnit.getParentBu());
+
+        List<Object[]> poDetailList = query.list();
+        return poDetailList;
+    }
+
+    private List<Object[]> getPoForRiWarning(GBusinessUnit businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT im.part_number, im.part_group, im.part_desc, im.model_number, im.date_modified, im.COMM_REF_NUM, im.business_unit, im.part_revision ");
+        sql.append(" from G_ITEM_MASTER im ");
+        sql.append(" where 1=1 ");
+        sql.append(" and (select COUNT(PO_NUMBER) FROM RI_PO_LINE_ITEM ri where ri.PART_NUMBER = im.PART_NUMBER and ri.BUSINESS_UNIT = im.BUSINESS_UNIT and ri.po_line_status = 'O') > 0 ");
         sql.append(" and im.ri_planning_required = 'T' and im.INSP_REQUIRED = 'T' ");
         sql.append(" and im.business_Unit in (:BU, :MB) ");
 
