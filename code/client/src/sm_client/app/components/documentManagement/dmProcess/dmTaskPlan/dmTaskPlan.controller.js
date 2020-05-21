@@ -1,4 +1,4 @@
-// LINT_TAG BB23E9707CD9579E617FCF02364FE25CC8C3E9590016DAC71A737C9D403CBC44
+// LINT_TAG 66C8DD46DCEE2E0B4F8B055069F6D2180E12762E521F0284C49789FBEBE7722
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -1015,36 +1015,38 @@ class DmTaskPlanController extends dmProcessController {
             let selectedRows = dataGrid.getSelectedRowsData( 0 );
             let selectedRowsCopy = angular.copy(selectedRows);
 
-            let request = {
-                "businessUnit": this.userData.businessUnit,
-                "sn":           this.domain.dmData.dmRecord.dmsn,
-                "moduleType":   'DM',
-                "loginId":      this.userData.loginId,
-                "gTaskPlans":   selectedRowsCopy
-            };
+            if (selectedRowsCopy.length > 0) {
+                let request = {
+                    "businessUnit": this.userData.businessUnit,
+                    "sn":           this.domain.dmData.dmRecord.dmsn,
+                    "moduleType":   'DM',
+                    "loginId":      this.userData.loginId,
+                    "gTaskPlans":   selectedRowsCopy
+                };
 
-            return this.dmTaskPlanService.completeOrReopenTasks( request )
-                .then( data => {
-                    let message = data.message;
-                    if ( message ) {
-                        if ( message.indexOf( "exception" ) >= 0 ) {
-                            this.warningMessage = message;
+                return this.dmTaskPlanService.completeOrReopenTasks( request )
+                    .then( data => {
+                        let message = data.message;
+                        if ( message ) {
+                            if ( message.indexOf( "exception" ) >= 0 ) {
+                                this.warningMessage = message;
+                            } else {
+                                this.warningMessage = this.vari[0][message];
+                            }
+                            angular.element( '#warningMessDmTask' ).modal( 'show' );
                         } else {
-                            this.warningMessage = this.vari[0][message];
+                            if ( this.domain.dmData.dmRecord.dmStatus == 'REL' ) {
+                                this.recordIsViewOnly = true;
+                                this.addDeleteDisable = true;
+                                this.reSeqDisable = true;
+                            }
+                            this.dmTaskPlanGridData = this.decideRowEditOrNot( data.gtaskPlans );
+                            this.resetRevisionFlag();
+                            this.updateViews();
+                            this.fillMemoText();
                         }
-                        angular.element( '#warningMessDmTask' ).modal( 'show' );
-                    } else {
-                        if ( this.domain.dmData.dmRecord.dmStatus == 'REL' ) {
-                            this.recordIsViewOnly = true;
-                            this.addDeleteDisable = true;
-                            this.reSeqDisable = true;
-                        }
-                        this.dmTaskPlanGridData = this.decideRowEditOrNot( data.gtaskPlans );
-                        this.resetRevisionFlag();
-                        this.updateViews();
-                        this.fillMemoText();
-                    }
-                } );
+                    } );
+            }
         }
     }
 
