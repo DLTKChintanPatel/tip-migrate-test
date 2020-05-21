@@ -24,13 +24,17 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
+	IF COL_LENGTH('SPC_MACHINES','DATE_REVISED') IS NULL
+	  ALTER TABLE SPC_MACHINES ADD DATE_REVISED datetime;
 	
-	ALTER TABLE SPC_MACHINES ADD DATE_REVISED datetime;
-	ALTER TABLE SPC_MACHINES ADD REVISED_BY NVARCHAR(8);
+	IF COL_LENGTH('SPC_MACHINES','REVISED_BY') IS NULL
+	  ALTER TABLE SPC_MACHINES ADD REVISED_BY NVARCHAR(8);
 
-	ALTER TABLE G_FINDING_CODES ADD DATE_REVISED datetime;
-	ALTER TABLE G_FINDING_CODES ADD REVISED_BY NVARCHAR(8);
-
+	IF COL_LENGTH('G_FINDING_CODES','DATE_REVISED') IS NULL
+	  ALTER TABLE G_FINDING_CODES ADD DATE_REVISED datetime;
+	
+	IF COL_LENGTH('G_FINDING_CODES','REVISED_BY') IS NULL
+	  ALTER TABLE G_FINDING_CODES ADD REVISED_BY NVARCHAR(8);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
