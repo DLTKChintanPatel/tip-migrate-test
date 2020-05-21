@@ -25,48 +25,111 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-3 col-sm-6">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIMARY_CONTACT}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Contact', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRIMARY_CONTACT}}</label>
-                <div class="input-group add-on">
-                    <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.primaryLocationContact" name="none" autocomplete="off">
-                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openLoginIdForm('primary')">
-                        <i class="fa fa-ellipsis-v"></i>
-                    </span>
+        <div class="col-md-3">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIMARY_CONTACT}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Contact', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRIMARY_CONTACT}}</label>
+                        <div class="input-group add-on">
+                            <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.primaryLocationContact" name="none" autocomplete="off">
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openLoginIdForm('primary')">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECONDARY_CONTRACT}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Contact', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SECONDARY_CONTACT}}</label>
+                        <div class="input-group add-on">
+                            <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.secondaryLocationContact" name="none" autocomplete="off">
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openLoginIdForm('secondary')">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE_CONTRACT}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Contact', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALTERNATE_CONTACT}}</label>
+                        <div class="input-group add-on">
+                            <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.alternateLocationContact" name="none" autocomplete="off">
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openLoginIdForm('alternate')">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="equal-margin form-group-checkbox pl128 active-box">
+                    <div id="appliesToDmViewer" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.useLocToBinLocRel"></div>&nbsp;<label
+                    ng-attr-title="{{vm.vari[0].USE_LOCATION_TO_BIN_LOCATION}}">{{vm.vari[0].USE_LOCATION_TO_BIN_LOCATION}}</label>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-md-3 col-sm-6">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECONDARY_CONTRACT}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Contact', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SECONDARY_CONTACT}}</label>
-                <div class="input-group add-on">
-                    <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.secondaryLocationContact" name="none" autocomplete="off">
-                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openLoginIdForm('secondary')">
-                        <i class="fa fa-ellipsis-v"></i>
-                    </span>
+        <div class="col-md-3">
+            <div class="row">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border"> 
+                        <legend class="scheduler-border">{{ vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN }}</legend>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div id="appliesToAm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToAm"></div>&nbsp;<label
+                                        ng-attr-title="{{vm.vari[0].AM_MODULE}}">{{vm.vari[0].AM_MODULE}}</label>
+                                </div>
+                                <div class="row">
+                                    <div id="appliesToCa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCa"></div>&nbsp;<label
+                                        ng-attr-title="{{vm.vari[0].CA_MODULE}}">{{vm.vari[0].CA_MODULE}}</label>
+                                </div>
+                                <div class="row">
+                                    <div id="appliesToCh" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCh"></div>&nbsp;<label
+                                        ng-attr-title="{{vm.vari[0].CH_MODULE}}">{{vm.vari[0].CH_MODULE}}</label>
+                                </div>
+                                <div class="row">
+                                    <div id="appliesToDm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToDm"></div>&nbsp;<label
+                                        ng-attr-title="{{vm.vari[0].DM_MODULE}}">{{vm.vari[0].DM_MODULE}}</label>
+                                </div>
+                                <div class="row">
+                                    <div id="appliesToGt" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToGt"></div>&nbsp;<label
+                                        ng-attr-title="{{vm.vari[0].GT_MODULE}}">{{vm.vari[0].GT_MODULE}}</label>
+                                </div>
+                                <div class="row">
+                                    <div id="appliesToTcm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToTcm"></div>&nbsp;<label
+                                        ng-attr-title="{{vm.vari[0].TCM_MODULE}}">{{vm.vari[0].TCM_MODULE}}</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div id="appliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToIp"></div>&nbsp;<label
+                                        ng-attr-title="{{vm.vari[0].IP_MODULE}}">{{vm.vari[0].IP_MODULE}}</label>
+                                </div>
+                                <div class="row">
+                                    <div id="appliesToNc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNc"></div>&nbsp;<label
+                                        ng-attr-title="{{vm.vari[0].NC_MODULE}}">{{vm.vari[0].NC_MODULE}}</label>
+                                </div>
+                                <div class="row">
+                                    <div id="appliesToRi" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToRi"></div>&nbsp;<label
+                                        ng-attr-title="{{vm.vari[0].RI_MODULE}}">{{vm.vari[0].RI_MODULE}}</label>
+                                </div>
+                                <div class="row">
+                                    <div id="appliesToSn" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSn"></div>&nbsp;<label
+                                        ng-attr-title="{{vm.vari[0].SN_MODULE}}">{{vm.vari[0].SN_MODULE}}</label>
+                                </div>
+                                <div class="row">
+                                    <div id="appliesToTm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToTm"></div>&nbsp;<label
+                                        ng-attr-title="{{vm.vari[0].TM_MODULE}}">{{vm.vari[0].TM_MODULE}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
                 </div>
             </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-3 col-sm-6">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE_CONTRACT}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Contact', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALTERNATE_CONTACT}}</label>
-                <div class="input-group add-on">
-                    <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.alternateLocationContact" name="none" autocomplete="off">
-                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openLoginIdForm('alternate')">
-                        <i class="fa fa-ellipsis-v"></i>
-                    </span>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="equal-margin form-group-checkbox pl128 active-box">
-            <div id="appliesToDmViewer" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToIm"></div>&nbsp;<label
-            ng-attr-title="{{vm.vari[0].APPLIES_TO_IM}}" ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_IM}}</label>
         </div>
     </div>
 </div>
