@@ -2036,6 +2036,9 @@ public class ReceivingInspectionService {
                             periodDate = currentDate.plusYears(riCriteria.getFrequency());
                         }
                     } else if ("Q".equals(riCriteria.getPeriodType())) {
+                        if(riCriteria.getQuantityCount() == null) {
+                            riCriteria.setQuantityCount(new BigDecimal(0L));
+                        }
                         if ("P".equals(riCriteria.getQuantityType())) {
                             quantityCount = riCriteria.getQuantityCount().add(riRecord.getLotQty());
                             int qtyCompare = quantityCount.compareTo( riCriteria.getQuantity() );
@@ -2050,6 +2053,9 @@ public class ReceivingInspectionService {
                             }
                         }
                     } else if ("E".equals(riCriteria.getPeriodType())) {
+                        if(riCriteria.getQuantity() == null) {
+                            riCriteria.setQuantity(new BigDecimal(0L));
+                        }
                         int qtyCompare = riCriteria.getQuantity().compareTo(new BigDecimal(0L));
                         if (qtyCompare > 0) {
                             if ("P".equals(riCriteria.getQuantityType())) {
