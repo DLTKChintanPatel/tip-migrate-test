@@ -598,6 +598,7 @@ class IpInspectResultController extends IpInspectController {
                     {
                         "id":              "AcceptedQuantityChanged",
                         "elementType":     "number",
+                        "className":       "no-spin",
                         "displayLabelID":  "ACCEPTED_QUANTITY_CHANGED",
                         "isVisible":       true,
                         "isReadOnly":      !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedQty !== 'T'),
@@ -629,6 +630,7 @@ class IpInspectResultController extends IpInspectController {
                     {
                         "id":              "ScrappedQuantityChanged",
                         "elementType":     "number",
+                        "className":       "no-spin",
                         "displayLabelID":  "SCRAPPED_QUANTITY_CHANGED",
                         "isVisible":       true,
                         "isReadOnly":      !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedQty !== 'T'),
@@ -660,6 +662,7 @@ class IpInspectResultController extends IpInspectController {
                     {
                         "id":              "NonconformingQuantityChanged",
                         "elementType":     "number",
+                        "className":       "no-spin",
                         "displayLabelID":  "NONCONFORMING_QUANTITY_CHANGED",
                         "isVisible":       true,
                         "isReadOnly":      !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedQty !== 'T'),
