@@ -387,15 +387,15 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
             <validVersionList>
                 <validVersion>
                     <bitness>64</bitness>
-                    <maxVersion>10.0</maxVersion>
+                    <maxVersion>14.0</maxVersion>
                     <minVersion>1.8.0_192</minVersion>
                     <requireJDK>0</requireJDK>
                     <vendor>openjdk</vendor>
                 </validVersion>
                 <validVersion>
                     <bitness>64</bitness>
-                    <maxVersion>1.8</maxVersion>
-                    <minVersion>1.8.0_181</minVersion>
+                    <maxVersion>14.0</maxVersion>
+                    <minVersion>1.8.0_251</minVersion>
                     <requireJDK>0</requireJDK>
                     <vendor>sun</vendor>
                 </validVersion>
