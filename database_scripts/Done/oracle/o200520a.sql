@@ -32,7 +32,7 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
         BEGIN
-          Execute Immediate 'ALTER TABLE G_WORK_ORDER MODIFY PRODUCT_GROUP VARCHAR2(16 CHAR)';
+          Execute Immediate 'ALTER TABLE G_WORK_ORDERS MODIFY PRODUCT_GROUP VARCHAR2(16 CHAR)';
         EXCEPTION
           WHEN column_not_exists THEN
             NULL;
