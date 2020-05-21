@@ -1205,9 +1205,9 @@ public class InterfaceToTipQaDataService {
                             //Saving Cure Related fields from N/A Bom Template
                             lowerBomExtResponse = processBomLowerExt(templateBomUpper, snBomLower);
                         }else{
-                            String missingPartNumber = String.format("Temaplate Work Order is missing  for Work Order bom Part Number: %s Part Revision %s"
+                            String missingPartNumber = String.format("Template Work Order is not available for BOM --> Part Number: %s Part Revision %s"
                                     ,snBomUpper.getUlPartNumber(), snBomUpper.getUlPartRev());
-                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, missingPartNumber, logs);
                             lowerBomExtResponse = false;
                         }
                         lowerBomResponse = lowerBomResponse && lowerBomExtResponse;

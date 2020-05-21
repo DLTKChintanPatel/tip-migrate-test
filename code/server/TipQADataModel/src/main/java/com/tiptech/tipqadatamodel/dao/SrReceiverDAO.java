@@ -184,6 +184,9 @@ public class SrReceiverDAO extends BaseDAO {
         criteria.orderBy(builder.asc(root.get("lotQty")));
         List<SrReceiver> srReceivers = (List<SrReceiver>)session.createQuery(criteria).getResultList();
         if(!isNull(srReceivers)) {
+            for(SrReceiver srReceiver : srReceivers) {
+                session.detach(srReceiver);
+            }
             return srReceivers;
         } else {
             return new ArrayList<>();
