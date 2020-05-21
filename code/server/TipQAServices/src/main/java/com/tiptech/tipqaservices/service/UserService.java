@@ -1055,7 +1055,7 @@ public class UserService {
 
     private boolean isDmViewerOnly(AcIdsBum acIdsBum) {
         boolean isViewOnly = false;
-        if(acIdsBum != null && !StringHelper.isNullorEmpty(acIdsBum.getDmViewerOnly()) && "T".equals(acIdsBum.getDmViewerOnly())) {
+        if(acIdsBum != null && ((acIdsBum.getDmViewerOnly()) != null) && "T".equals(acIdsBum.getDmViewerOnly())) {
             isViewOnly = true;
         }
         return isViewOnly;
