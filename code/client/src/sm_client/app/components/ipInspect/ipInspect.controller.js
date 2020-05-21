@@ -2788,6 +2788,7 @@ class IpInspectController extends ComponentController {
         angular.element( '#projectQuery' ).modal( 'hide' );
         if (rowData && rowData.length > 0) {
             this.newRec.project = rowData[0].project;
+            this.newRec.contract = rowData[0].contract;
         }
     }
 
@@ -2867,6 +2868,7 @@ class IpInspectController extends ComponentController {
         angular.element( '#contractQuery' ).modal( 'hide' );
         if (rowData && rowData.length > 0) {
             this.newRec.contract = rowData[0].contract;
+            this.newRec.project = rowData[0].project;
         }
     }
 
