@@ -147,7 +147,7 @@ class ItemMasterSnControl extends ItemMasterController {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
         if (rowData && rowData[0].partNumber) {
             this.itemMasterRecord.partFamily = rowData[0].partNumber;
-            this.itemMasterRecord.patternNumber = rowData[0].snPatternNumber;
+            this.itemMasterRecord.patternNumber = rowData[0].patternNumber;
             this.itemMasterRecord.startingSerialNumber = rowData[0].startingSerialNumber;
             this.itemMasterRecord.endingSerialNumber = rowData[0].endingSerialNumber;   
             this.itemMasterRecord.lastSerialNumberUsed = rowData[0].lastSerialNumberUsed;
