@@ -550,7 +550,7 @@ class NcListController extends NonconformanceController {
         return config;
     }
 
-    loadNcListGrid(params, qsource) {
+    loadNcListGrid(params, qsource, selectedRow) {
         if (qsource == 'QF') {
             this.domain.qfQuery = angular.copy(params);
         }
@@ -776,6 +776,7 @@ class NcListController extends NonconformanceController {
         $log.info("unReleaseSelected");
         this.physAcctStatus = "U";
         this.physAcctObj = {};
+        angular.element('#physicalAccountablilityConfirmation').modal('show');
     }
 
     massUpdatePhysAcct() {
@@ -803,6 +804,7 @@ class NcListController extends NonconformanceController {
                         angular.element('#warningMessNcList').modal('show');
                     } else {
                         this.refreshData();
+                        this.emptyHeaderInfo(this.parentScope);
                     }
                 });
         }

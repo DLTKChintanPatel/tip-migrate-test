@@ -768,7 +768,6 @@ class NcIdentificationController extends NonconformanceController {
             }
             ncRecordParams.ncsn = this.ncRecord.ncsn ? this.ncRecord.ncsn : 0;
             if (this.domain.isNcCreating || this.domain.isNcUpdating) {
-
                 if (this.ncRecord && this.ncRecord.ncLotControlled == "T" && this.domain &&  this.domain.ncData && this.domain.ncData.ncStatus != "NEW") {
                     ncRecordParams.isLotControlled = true;
                 } else {
@@ -4278,12 +4277,12 @@ class NcIdentificationController extends NonconformanceController {
             });
         }
 
-        this.currentPhysAccountability.dateCheckedOut = (this.ncRecord.dateCheckedOut) ? this.dateToFrmtDateDetailed(this.ncRecord.dateCheckedOut) : null;
+        this.currentPhysAccountability.dateCheckedOut = this.ncRecord.dateCheckedOut;
         this.currentPhysAccountability.checkedOutBy = this.ncRecord.checkedOutBy;
 
-        this.currentPhysAccountability.dateCheckedIn = (this.ncRecord.dateCheckedIn) ? this.dateToFrmtDateDetailed(this.ncRecord.dateCheckedIn) : null;
+        this.currentPhysAccountability.dateCheckedIn = this.ncRecord.dateCheckedIn;
         this.currentPhysAccountability.checkedInBy = this.ncRecord.checkedInBy;
-        this.currentPhysAccountability.dateReleased = (this.ncRecord.dateReleased) ? this.dateToFrmtDateDetailed(this.ncRecord.dateReleased) : null;
+        this.currentPhysAccountability.dateReleased = this.ncRecord.dateReleased;
         this.currentPhysAccountability.releasedBy = this.ncRecord.releasedBy;
         this.currentPhysAccountability.ncLocation = this.ncRecord.ncLocation;
         this.currentPhysAccountability.checkedStatus = this.ncRecord.checkedStatus ? ((this.ncRecord.checkedStatus == "o") ? "O" : this.ncRecord.checkedStatus) : "O";
@@ -4351,11 +4350,11 @@ class NcIdentificationController extends NonconformanceController {
         }
         this.originalPaComments = null;
 
-        this.ncRecord.dateCheckedOut = this.currentPhysAccountability.dateCheckedOut ? this.frmtDateDetailedToDate(this.currentPhysAccountability.dateCheckedOut) : null;
+        this.ncRecord.dateCheckedOut = this.currentPhysAccountability.dateCheckedOut;
         this.ncRecord.checkedOutBy = this.currentPhysAccountability.checkedOutBy;
-        this.ncRecord.dateCheckedIn = this.currentPhysAccountability.dateCheckedIn ? this.frmtDateDetailedToDate(this.currentPhysAccountability.dateCheckedIn) : null;
+        this.ncRecord.dateCheckedIn = this.currentPhysAccountability.dateCheckedIn;
         this.ncRecord.checkedInBy = this.currentPhysAccountability.checkedInBy;
-        this.ncRecord.dateReleased = this.currentPhysAccountability.dateReleased ? this.frmtDateDetailedToDate(this.currentPhysAccountability.dateReleased) : null;
+        this.ncRecord.dateReleased = this.currentPhysAccountability.dateReleased;
         this.ncRecord.ncLocation = this.currentPhysAccountability.ncLocation;
         this.ncRecord.checkedStatus = this.currentPhysAccountability.checkedStatus;
         this.currentPhysAccountability = {};
