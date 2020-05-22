@@ -2587,10 +2587,12 @@ public class NonconformanceService {
                     Integer.toString(stepOrderSub),
                     ncRecord.getBusinessUnit(), "");
 
-            BigDecimal operationStepsNcrQty = gWorkOrderOperationSteps.getQtyNcr() != null ? gWorkOrderOperationSteps.getQtyNcr() : BigDecimal.ZERO;
-            BigDecimal orderQty = gWorkOrders.getOrderQty() != null ? gWorkOrders.getOrderQty() : BigDecimal.ZERO;
-            if(operationStepsNcrQty.add(qtyNcr).compareTo(orderQty) > 0) {
-                qtyNcr = (orderQty).subtract(operationStepsNcrQty);
+            if(gWorkOrderOperationSteps != null) {
+                BigDecimal operationStepsNcrQty = gWorkOrderOperationSteps.getQtyNcr() != null ? gWorkOrderOperationSteps.getQtyNcr() : BigDecimal.ZERO;
+                BigDecimal orderQty = gWorkOrders.getOrderQty() != null ? gWorkOrders.getOrderQty() : BigDecimal.ZERO;
+                if (operationStepsNcrQty.add(qtyNcr).compareTo(orderQty) > 0) {
+                    qtyNcr = (orderQty).subtract(operationStepsNcrQty);
+                }
             }
         }
         return qtyNcr;
@@ -2604,10 +2606,12 @@ public class NonconformanceService {
                     Integer.toString(stepOrderSub),
                     ncRecord.getBusinessUnit(), "");
 
-            BigDecimal operationStepsScrapQty = gWorkOrderOperationSteps.getQtyScrap() != null ? gWorkOrderOperationSteps.getQtyScrap() : BigDecimal.ZERO;
-            BigDecimal orderQty = gWorkOrders.getOrderQty() != null ? gWorkOrders.getOrderQty() : BigDecimal.ZERO;
-            if(operationStepsScrapQty.add(scrapQty).compareTo(orderQty) > 0) {
-                scrapQty = (orderQty).subtract(operationStepsScrapQty);
+            if(gWorkOrderOperationSteps != null) {
+                BigDecimal operationStepsScrapQty = gWorkOrderOperationSteps.getQtyScrap() != null ? gWorkOrderOperationSteps.getQtyScrap() : BigDecimal.ZERO;
+                BigDecimal orderQty = gWorkOrders.getOrderQty() != null ? gWorkOrders.getOrderQty() : BigDecimal.ZERO;
+                if (operationStepsScrapQty.add(scrapQty).compareTo(orderQty) > 0) {
+                    scrapQty = (orderQty).subtract(operationStepsScrapQty);
+                }
             }
         }
         return scrapQty;
@@ -3363,19 +3367,21 @@ public class NonconformanceService {
     private void saveNcSerialMaster(List<TraceableElementDTO> elements, long ncsn, String businessUnit) throws IllegalAccessException, InvocationTargetException{
         if(elements != null) {
             List<NcSerialMaster> ncSerialMasters = nonconformanceDAO.getNcSerialMasters(ncsn, businessUnit);
-            for (NcSerialMaster ncSerialMaster : ncSerialMasters) {
-                boolean serialIsExits = false;
-                for (int i = 0; i < elements.size(); i++) {
-                    if (elements.get(i).getTransactSn() == ncSerialMaster.getNcTransactSn()) {
-                        serialIsExits = true;
-                        break;
+            if(ncSerialMasters != null) {
+                for (NcSerialMaster ncSerialMaster : ncSerialMasters) {
+                    boolean serialIsExits = false;
+                    for (int i = 0; i < elements.size(); i++) {
+                        if (elements.get(i).getTransactSn() == ncSerialMaster.getNcTransactSn()) {
+                            serialIsExits = true;
+                            break;
+                        }
+                    }
+                    //If serial is not exits then delete from Master table before Update
+                    if (!serialIsExits) {
+                        nonconformanceDAO.deleteNcSerialMaster(ncSerialMaster);
                     }
                 }
-                //If serial is not exits then delete from Master table before Update
-                if (!serialIsExits) {
-                    nonconformanceDAO.deleteNcSerialMaster(ncSerialMaster);
-                }
-            }          
+            }
             for (TraceableElementDTO element: elements) {
                 if(!isNull(element.getSerialNumber()) || !isNull(element.getDateCode()) || !isNull(element.getHeatCode()) || !isNull(element.getLotCode())){
                     boolean isNew = false;
@@ -6397,6 +6403,8 @@ public class NonconformanceService {
                     record.setCheckedInBy(req.getLoginId());
                     record.setDateCheckedIn(checkedDate);
                     record.setNcLocation(req.getLocationCode());
+                    record.setCheckedOutBy(null);
+                    record.setDateCheckedOut(null);
                     break;
                 case "R":
                     record.setCheckedInBy(null);
