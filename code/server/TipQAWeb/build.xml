@@ -91,6 +91,7 @@
                   <include name="com.tiptech.tipqaservices.service.tipcpintfxsservice."/>
                   <include name="com.tiptech.tipqaservices.deltek.tipcpintfxsservice."/>
                   <include name="com.tiptech.tipqaweb.security."/>
+                  <include name="com.tiptech.tipqaweb.config."/>
                   <include name="com.tiptech.tipqaweb.aspect."/>
                 </patternset>
               </class>
