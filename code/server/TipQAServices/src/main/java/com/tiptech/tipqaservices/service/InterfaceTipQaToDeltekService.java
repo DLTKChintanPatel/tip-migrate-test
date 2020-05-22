@@ -59,7 +59,7 @@ import static java.util.Objects.isNull;
 @Service(value = "InterfaceTipQaToDeltekService")
 @Scope("singleton")
 public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
-    final static Logger logger = LogManager.getLogger(InterfaceTipQaToOracleService.class);
+    final static Logger logger = LogManager.getLogger(InterfaceTipQaToDeltekService.class);
     
     @Autowired
     InterfaceDAO interfaceDAO;
@@ -1073,7 +1073,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 : EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.INSERT);
         commonRecord.setSubKey(subKey);
         commonRecord.setTrnQty(objectToString(acceptedQty.add(mrbQty).add(rejectQty)));
-        commonRecord.setLotId(acceptedRecord.getLotCode());
+        commonRecord.setLotId(acceptedRecord != null ? acceptedRecord.getLotCode() : null);
         if(acceptedQty.compareTo(BigDecimal.ZERO) > 0) {
             commonRecord.setMmmsrltInvttrnlnsrltCommonAccptQty(objectToString(acceptedQty));
         }
@@ -1086,10 +1086,10 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             commonRecord.setRejectionQty(objectToString(rejectedRecord.getQuantity()));
             commonRecord.setRejectionReason(objectToString(hostTrans.getReasonCdReject()));
         }
-        if(!StringHelper.isNullorEmpty(acceptedRecord.getSerialNum())) {
+        if(acceptedRecord != null && !StringHelper.isNullorEmpty(acceptedRecord.getSerialNum())) {
             commonRecord.setSerialId(acceptedRecord.getSerialNum());
         }
-        if(acceptedRecord.getShelfLifeExpire() != null) {
+        if(acceptedRecord != null && acceptedRecord.getShelfLifeExpire() != null) {
             commonRecord.setShelfLifeExpDt(getDateStringForDeltekOutbound(acceptedRecord.getShelfLifeExpire()));
         }
         commonRecord.setGhtStatus(ghtStatus);

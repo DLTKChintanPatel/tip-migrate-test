@@ -9967,3 +9967,4 @@ CONFIRM_DISCARD_ASSET_RECORDS_TO_BE_COPIED=Are you sure you want to discard all 
 COPY_STATUS=Copy Status
 DM_VIWER_ONLY = Access limited to Document Viewer Only
 COMPLETE_REOPEN_TASKS = Complete/Reopen Tasks
+ENTER_START_SN=Please enter a Starting Serial Number before continuing

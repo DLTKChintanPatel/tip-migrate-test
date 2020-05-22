@@ -1964,7 +1964,7 @@ public class ShopFloorService {
         }
 
         SerialNumberRangeResponseDTO response = serialNumberRangeService.getSerialNumberRange(session, rangeDTO);
-        if (response.getSerialNumbers().size() > 0) {
+        if ((response.getSerialNumbers() !=null) && response.getSerialNumbers().size() > 0) {
             if (removeStarting ) {
                 response.getSerialNumbers().remove(0);
             }
