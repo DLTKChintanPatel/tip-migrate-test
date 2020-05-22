@@ -224,9 +224,14 @@ class ItemMasterSnControl extends ItemMasterController {
                     };
                 } else {
                     if (this.itemMasterRecord.serialNumberUniqueness == "F" && this.itemMasterRecord.partFamily && (this.itemMasterRecord.partNumber != this.itemMasterRecord.partFamily)) {
-                        this.itemMasterRecord.startingSerialNumber = "";
-                        this.itemMasterRecord.lastSerialNumberUsed = "";
+                        // this.itemMasterRecord.startingSerialNumber = "";
+                        // this.itemMasterRecord.lastSerialNumberUsed = "";
                         // this.itemMasterRecord.endingSerialNumber = "";
+                        // 41191 - Populate fields form part number
+                        this.itemMasterRecord.patternNumber = data.data.gItemMaster.patternNumber;
+                        this.itemMasterRecord.startingSerialNumber = data.data.gItemMaster.startingSerialNumber;
+                        this.itemMasterRecord.endingSerialNumber = data.data.gItemMaster.endingSerialNumber;
+                        this.itemMasterRecord.lastSerialNumberUsed = data.data.gItemMaster.lastSerialNumberUsed;
                     }
                 }
             });
