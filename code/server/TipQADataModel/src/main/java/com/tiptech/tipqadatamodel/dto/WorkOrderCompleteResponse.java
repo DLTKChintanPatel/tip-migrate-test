@@ -1,4 +1,4 @@
-// LINT_TAG B16281CC8390261DB00DD45943DAF56F4B6D2DA091D13CF63BBABB8DA5A778EC
+// LINT_TAG B61AD8936A3C519176A1C463A4DA2B68B6A3B06BAE4DE0C1971DCB6F99EFC44D
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.ArrayList;
@@ -9,6 +9,7 @@ public class WorkOrderCompleteResponse {
     private String canClose;
     private List<String> results;
     private boolean changeOperationStatusToS;
+    private boolean isWorkOrderComplete;
 
     public WorkOrderCompleteResponse() {
         setCanClose("Y");
@@ -37,5 +38,13 @@ public class WorkOrderCompleteResponse {
 
     public void setChangeOperationStatusToS(boolean changeOperationStatusToS) {
         this.changeOperationStatusToS = changeOperationStatusToS;
+    }
+
+    public boolean isWorkOrderComplete() {
+        return isWorkOrderComplete;
+    }
+
+    public void setWorkOrderComplete(boolean workOrderComplete) {
+        isWorkOrderComplete = workOrderComplete;
     }
 }
