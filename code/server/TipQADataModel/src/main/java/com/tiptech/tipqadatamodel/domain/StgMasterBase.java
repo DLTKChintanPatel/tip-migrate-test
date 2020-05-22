@@ -68,7 +68,7 @@ public class StgMasterBase extends StgBase {
     }
     
     public Date getValidDate(Date givenDate) {
-        Date baseDate = DateUtils.getDateFromISOString("1970-01-01 01:00:00");
+        Date baseDate = dateUtils.getDateForMissingGHostTableDate();
         if (givenDate != null && baseDate.after(givenDate)) {
             givenDate = null;
         }
