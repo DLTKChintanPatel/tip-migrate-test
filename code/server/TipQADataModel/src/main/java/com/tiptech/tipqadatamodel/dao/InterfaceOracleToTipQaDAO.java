@@ -3507,10 +3507,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgPoLineItem.setPoLine(poLine == null ? null : poLine.longValue());
                         stgPoLineItem.setShipmentNum(shipmentNum == null ? null : shipmentNum.longValue());
                         stgPoLineItem.setShipmentQty(isNull(shiptmentQty) ? null : shiptmentQty.longValue());
-                        stgPoLineItem.setScheduleDate(stgPoLineItem.getValidDate((Date) queryResult[8]));
-
-                        stgPoLineItem.setDateMrpNeeded(stgPoLineItem.getValidDate((Date) queryResult[9]));
-                        stgPoLineItem.setDateOrgPromised(stgPoLineItem.getValidDate((Date) queryResult[10]));
+                        stgPoLineItem.setScheduleDate((Date) queryResult[8]);
+                        stgPoLineItem.setDateMrpNeeded((Date) queryResult[9]);
+                        stgPoLineItem.setDateOrgPromised((Date) queryResult[10]);
                         stgPoLineItem.setPartNumber((String) queryResult[11]);
                         stgPoLineItem.setPartRevision((String) queryResult[12]);
                         stgPoLineItem.setSupplier((String) queryResult[14]);
