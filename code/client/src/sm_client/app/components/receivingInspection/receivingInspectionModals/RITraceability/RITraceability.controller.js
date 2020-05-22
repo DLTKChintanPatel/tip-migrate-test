@@ -144,7 +144,7 @@ class RITraceabilityController extends ReceivingInspectionController {
         this.lotCode =  '';
         this.heatCode =  '';
         this.traceCode = '';
-        this.shelfLifeExpire = ((this.domain.modifiedRiIdentRec) ? this.domain.modifiedRiIdentRec.calculatedShelfLifeExpiration : null);
+        this.shelfLifeExpire = ((this.domain.modifiedRiIdentRec) ? this.domain.modifiedRiIdentRec.calculatedShelfLifeExpirationDate : null);
         this.manufacturer = '';
     }
 
@@ -358,7 +358,7 @@ class RITraceabilityController extends ReceivingInspectionController {
 
         if (!this.shelfLifeExpire) {
             this.shelfLifeExpire =
-            ((this.domain.modifiedRiIdentRec) ? this.domain.modifiedRiIdentRec.calculatedShelfLifeExpiration : null);
+            ((this.domain.modifiedRiIdentRec) ? this.domain.modifiedRiIdentRec.calculatedShelfLifeExpirationDate : null);
         }
 
         let newTrace = {
