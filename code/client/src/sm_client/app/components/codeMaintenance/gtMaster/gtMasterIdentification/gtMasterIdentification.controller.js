@@ -1,7 +1,8 @@
-// LINT_TAG C8F862843139010EBB120B425B172354C7300E92FA2AE4780171A76E43D6BA40
+// LINT_TAG F89E519490EA0DD5D51ED764306B9A01EAECA2F3A4CF41CD7E6985155FB1F7E
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
+import moment from 'moment';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import { openContractFindForm } from '../../../common/contractFindForm/contractFindForm.controller';
@@ -14,8 +15,8 @@ import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldo
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class GTMasterIdentificationController extends GTMasterController {
-    constructor(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, notificationService) {
-        super(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, notificationService);
+    constructor(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService) {
+        super(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -614,7 +615,7 @@ class GTMasterIdentificationController extends GTMasterController {
             let combinedArrayOfAllSection = [ self.criticalView, self.poDetailView, self.contractView, self.inventoryView, self.GTDrawerView, self.commentsView, self.revisionHistoryView ];
             self.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             self.setAccess();
-            if (this.domain.gtMaster && this.domain.gtMaster.toolNum > 0) {
+            if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
                 if (!this.getIsStatusViewOnly()) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.domain.gtMaster.toolNum).then(data => {
@@ -2337,7 +2338,7 @@ class GTMasterIdentificationController extends GTMasterController {
 
     dateOfInventoryFieldClicked() {
         if (this.domain.gtMaster.invDate == null || this.domain.gtMaster.invDate == undefined) {
-            this.domain.gtMaster.invDate = new Date(this.dateToFrmtDateDetailedWithoutSecMillisec(new Date()));
+            this.domain.gtMaster.invDate = moment().milliseconds(0).seconds(0).toDate();
             this.dataModified();
         }
     }

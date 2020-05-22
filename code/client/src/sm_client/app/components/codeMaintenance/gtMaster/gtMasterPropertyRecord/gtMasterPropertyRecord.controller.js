@@ -1,4 +1,4 @@
-// LINT_TAG 15CD909A5A3F09AE86805152C5661E039665FF43C7E2E38704180A722E8730D9
+// LINT_TAG 83161ABF248E9D42FC92D7DA3FDE6CF8CD1E40AB0936ED45B831DDEF767C4E40
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -10,8 +10,8 @@ import { openContractFindForm } from './../../../common/contractFindForm/contrac
 import { openDepartmentFindForm } from './../../../common/departmentFindForm/departmentFindForm.controller';
 
 class GTMasterPropertyRecordController extends GTMasterController {
-    constructor(gtMasterPropertyRecordService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, notificationService) {
-        super(gtMasterPropertyRecordService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, notificationService);
+    constructor(gtMasterPropertyRecordService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService) {
+        super(gtMasterPropertyRecordService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -355,7 +355,7 @@ class GTMasterPropertyRecordController extends GTMasterController {
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.setAccess();
 
-            if (this.domain.gtMaster && this.domain.gtMaster.toolNum > 0) {
+            if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
                 if (!this.getIsStatusViewOnly()) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.domain.gtMaster.toolNum).then(data => {

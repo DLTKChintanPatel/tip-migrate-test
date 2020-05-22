@@ -1,3 +1,4 @@
+// LINT_TAG 4EC544F5CD221D064E103B69ACDA1FDF4F38DD23242DEB08775C11EB5A000814
 'use strict';
 import $log from 'hlog';
 import User from './user';
@@ -5,9 +6,8 @@ import User from './user';
 const REST = new WeakMap();
 
 class UserService {
-
-    constructor(dataService,  $localStorage){
-        REST.set(this,dataService);
+    constructor(dataService,  $localStorage) {
+        REST.set(this, dataService);
 
         this.loginId = '';  //GE Alias or login from Postmessage
         this.postMessageData = {};
@@ -16,25 +16,23 @@ class UserService {
         this.$localStorage = $localStorage;
         this.language;
         this.mruTempData;
-    
     }
 
-
     //TODO: Wrap this entier thing in a promise so we can reject it to force the router to re-resolve
-    validateUser(initialData){
+    validateUser(initialData) {
         this.postMessageData = angular.fromJson(initialData);
-        $log.info("PostMessageData from $localStorage is: ",this.postMessageData);
-        if(!this.postMessageData){
-            throw("NoPostMessageData");
+        $log.info("PostMessageData from $localStorage is: ", this.postMessageData);
+        if (!this.postMessageData) {
+            throw ("NoPostMessageData");
         }
         // if (angular.isUndefined(this.postMessageData.serials) || (angular.isArray(this.postMessageData.serials) && this.postMessageData.serials.length === 0)) {  //Check for non-serialized.
-        //     if (angular.isUndefined(this.postMessageData.lotQty) ||  (angular.isDefined(this.postMessageData.lotQty) && (this.postMessageData.lotQty === 0 || this.postMessageData.lotQty === null))){  //Check if the Lot Qty is set > 0. 
+        //     if (angular.isUndefined(this.postMessageData.lotQty) ||  (angular.isDefined(this.postMessageData.lotQty) && (this.postMessageData.lotQty === 0 || this.postMessageData.lotQty === null))){  //Check if the Lot Qty is set > 0.
         //         throw "The Lot Quantity value was not found or is equal to zero.  A non-serialized Work Order requires the Lot Quantity (lotQty) value to be greater than zero.";
-        //     }                    
-        // }                
-        
+        //     }
+        // }
+
         this.loginId = this.postMessageData.loginID;  //GE Alias.
-        this.businessUnit = this.postMessageData.businessUnit; 
+        this.businessUnit = this.postMessageData.businessUnit;
 
         // return REST.get(this).login(this.loginId, this.businessUnit).then(result => {
         //     return this.processResult(result);
@@ -55,10 +53,10 @@ class UserService {
         // }
     }
 
-    processResult(result){
+    processResult(result) {
         this.userData = result;
         $log.info('Login got ', angular.fromJson(this.userData));
-       // $log.info('Login got ', JSON.stringify(this.userData));
+        // $log.info('Login got ', JSON.stringify(this.userData));
 
         //mob: Quit on License Error
         //License mismatch against Version, CompanyId, or Overdue expiration passed 30 days:
@@ -78,27 +76,24 @@ class UserService {
             angular.element('#licenseVerificationMessage').find('#body').html(this.userData.message);
             setTimeout(function () {
                 angular.element('#licenseVerificationMessage').modal('hide');
-            }, (this.userData.overageDelayInSeconds > 0 ? this.userData.overageDelayInSeconds*1000 : 3000));
+            }, (this.userData.overageDelayInSeconds > 0 ? this.userData.overageDelayInSeconds * 1000 : 3000));
         }
 
         if (!this.userData.isAuthenticated) {
             throw this.userData.message;
         }
 
-        if(!this.postMessageData.subStepOrder) {
+        if (!this.postMessageData.subStepOrder) {
             this.postMessageData.subStepOrder = 1;  //For Nonconformance, Proficy is not sending the subStepOrder
         }
 
         this.user = new User(angular.merge({}, this.postMessageData, this.userData), this.$localStorage);
-        
-        
 
         // REST.get(this).updateLanguagePreferanceToDB();
 
-       
         //Get User's preference data.  Future: Grid layouts, any splitter settings, hints, etc.
-        //MRU for work orders, etc. 
-        //Rest.get(this).getMRU(loginid).then(.. {...  rest.get(this).setMRU(result.data)})        
+        //MRU for work orders, etc.
+        //Rest.get(this).getMRU(loginid).then(.. {...  rest.get(this).setMRU(result.data)})
 
         // REST.get(this).getMRUfromDb("admin").then(mruData => {
         //     this.mruTempData = mruData.data.ldata;
@@ -106,7 +101,7 @@ class UserService {
         //     console.log(JSON.parse(this.mruTempData));
         //     // let a = JSON.parse(this.mruTempData);
         //     // REST.get(this).setMRUToDataService(a);
-            
+
         //     // console.log("MRU GOT........",a.workorder);
         // });
 
@@ -115,7 +110,7 @@ class UserService {
         //     //REST.get(this).setMRU(this.mruTempData);
         //     console.log("MRU SETTTT........",asd);
         // });
-        
+
         //flush storage
         this.$localStorage.$reset();
 
@@ -128,10 +123,9 @@ class UserService {
         return this.user;
     }
 
-
     static factory(dataService, $localStorage) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new UserService(dataService,$localStorage);
+        return new UserService(dataService, $localStorage);
     }
 }
 

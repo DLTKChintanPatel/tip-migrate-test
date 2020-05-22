@@ -1,4 +1,4 @@
-// LINT_TAG 8599EE825AC2A017092D220E9C38A3FCE69D6060F9BB6BBEAA1C4FC789135A11
+// LINT_TAG 738354DC7B34A501D82D2DA8369D6B60BEA2053326025B05DBC55D7D29A83ED
 'use strict';
 
 class gtAssetHistoryService {
@@ -8,6 +8,10 @@ class gtAssetHistoryService {
 
     AmTypeToCommCritAuditList(request) {
         return this.dataService.AmTypeToCommCritAuditList(request).then(result => result.data);
+    }
+
+    getAssetNumber(request) {
+        return this.dataService.getGTMasterRecord(request).then(result => result.data);
     }
 
     static factory (dataService) {

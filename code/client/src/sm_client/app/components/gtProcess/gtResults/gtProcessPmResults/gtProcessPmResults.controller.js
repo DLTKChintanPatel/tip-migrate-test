@@ -1,4 +1,4 @@
-// LINT_TAG D51342C3B6CDF3A7B104DE02F3162C89D4FEDC28BEFF47260237E1606C9E6D4
+// LINT_TAG F90583DFA4ADD3A5EAE8B2D6F550EE0BD00B95EEC8C0BF92254C0D74406E3ECD
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -122,14 +122,16 @@ class GtProcessPmResultsController extends GtResultController {
         }
     }
 
-    covertDateFieldsForDB() {
-        if (this.currentPrevMaintRec) {
-            // this.currentPrevMaintRec.dateModifiedString = this.dateToFrmtDateDetailed(this.currentPrevMaintRec.dateModified);
-            this.currentPrevMaintRec.completeDate = this.dateToFrmtDate(this.currentPrevMaintRec.completeDate);
-            this.currentPrevMaintRec.calDueDate = this.dateToFrmtDate(this.currentPrevMaintRec.calDueDate);
-            this.currentPrevMaintRec.nextCalDate = this.dateToFrmtDate(this.currentPrevMaintRec.nextCalDate);
-            this.currentPrevMaintRec.startDate = this.dateToFrmtDate(this.currentPrevMaintRec.startDate);
+    covertDateFieldsForDB(rec) {
+        rec = angular.copy(rec);
+        if (rec) {
+            // rec.dateModifiedString = this.dateToFrmtDateDetailed(rec.dateModified);
+            rec.completeDate = this.dateToFrmtDate(rec.completeDate);
+            rec.calDueDate = this.dateToFrmtDate(rec.calDueDate);
+            rec.nextCalDate = this.dateToFrmtDate(rec.nextCalDate);
+            rec.startDate = this.dateToFrmtDate(rec.startDate);
         }
+        return rec;
     }
 
     loadData() {
@@ -266,7 +268,7 @@ class GtProcessPmResultsController extends GtResultController {
 
     getAttachmentSettings() {
         this.inspectorsRemarksSettings = {
-            "isViewOnly":          this.screenIsReadOnly(),
+            "isViewOnly":          this.isReadOnlyOrNoEditClsAccess(),
             "moduleType":          "GT",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -368,7 +370,7 @@ class GtProcessPmResultsController extends GtResultController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && self.hasEditClsAccess()) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openAssetNumberFindFormModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -385,7 +387,7 @@ class GtProcessPmResultsController extends GtResultController {
                                     self.toolGridDataModified();
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnitb && self.hasEditClsAccess()) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openAssetNumberFindFormModal(${options.rowIndex})">`;
@@ -403,7 +405,7 @@ class GtProcessPmResultsController extends GtResultController {
             });
         };
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || !self.hasEditClsAccess()) {
                 e.component.columnOption("toolNum", "allowEditing", false);
             } else {
                 e.component.columnOption("toolNum", "allowEditing", true);
@@ -770,6 +772,12 @@ class GtProcessPmResultsController extends GtResultController {
             angular.element("#gtPrevMaintResultsWarningModal").modal("show");
             return false;
         }
+        if (this.currentPrevMaintRec.startDate && this.currentPrevMaintRec.completeDate &&
+            (this.currentPrevMaintRec.startDate > this.currentPrevMaintRec.completeDate)) {
+            this.warningMessage = this.vari[0].COMPLETION_DATE_CANNOT_PRECEDE_START_DATE;
+            angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+            return false;
+        }
         return true;
     }
 
@@ -797,6 +805,12 @@ class GtProcessPmResultsController extends GtResultController {
             angular.element("#gtPrevMaintResultsWarningModal").modal("show");
             return;
         }
+        if (this.currentPrevMaintRec.startDate && this.currentPrevMaintRec.completeDate &&
+            (this.currentPrevMaintRec.startDate > this.currentPrevMaintRec.completeDate)) {
+            this.warningMessage = this.vari[0].COMPLETION_DATE_CANNOT_PRECEDE_START_DATE;
+            angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+            return false;
+        }
         // Criteria validation  gtType.statusRequired == 'T'
 
         this.saveOrCompleteCalibration(true);
@@ -804,12 +818,12 @@ class GtProcessPmResultsController extends GtResultController {
 
     saveOrCompleteCalibration(isComplete) {
         if (this.domain.gtSelectRow.gtsn && this.currentPrevMaintRec.gtsn) {
-            this.covertDateFieldsForDB();
+            // this.covertDateFieldsForDB();
             this.currentPrevMaintRec.remarkText = this.removeHeadAndBodyTagsFromHTML(this.currentPrevMaintRec.remarkText);
             let params = {
                 "isCompleting":   isComplete ? true : false,
                 "isUpdating":     !isComplete,
-                "gtCalRecordDTO": this.currentPrevMaintRec,
+                "gtCalRecordDTO": this.covertDateFieldsForDB(this.currentPrevMaintRec),
 
                 "userAcceptedAllWarnings":  this.userAcceptedAllWarnings,
                 "gtType":                   this.userData.gtData.gtype,
@@ -1393,10 +1407,10 @@ class GtProcessPmResultsController extends GtResultController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.screenIsReadOnly()';
+        editorConfig.readOnly = 'vm.isReadOnlyOrNoEditClsAccess()';
         editorConfig.bindingOptions = {
             "value":    'vm.currentPrevMaintRec.remarkText',
-            "readOnly": 'vm.screenIsReadOnly()',
+            "readOnly": 'vm.isReadOnlyOrNoEditClsAccess()',
             "disabled": 'false'
         };
         return editorConfig;
@@ -1430,6 +1444,14 @@ class GtProcessPmResultsController extends GtResultController {
     setValueFromAssigneeFindForm(newWhoResp) {
         this.currentPrevMaintRec.endLogin = newWhoResp;
         this.screenDataModified();
+    }
+
+    isReadOnlyOrNoEditClsAccess() {
+        return this.screenIsReadOnly() || !this.hasEditClsAccess();
+    }
+
+    hasEditClsAccess() {
+        return self.domain.gtSelectRow.inspStatus != 'C' || (self.domain.gtSelectRow.inspStatus == 'C' && self.userData.gtData.gtPwadmin.allowEditClosedPm == 'T');
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG E6360605C8D41D7B4BDF663E7F7C8CA60A160E26CF986993F9E242E46DC54EE8
+// LINT_TAG 9ED5B1761A80F274405F0CF7A76D80D780453AFE9675CA6E18C4A1EBF994C74B
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -917,6 +917,7 @@ class AuditResultController extends AuditProcessController {
         //Mark criteria row as updated so it saves.
         //Get editing row and update a value?
         this.uiDataSource.attachmentUpdated = true;
+        this.recChanged();
     }
 
     saveAuditorRemarksAttachments(attachmentGrp) {

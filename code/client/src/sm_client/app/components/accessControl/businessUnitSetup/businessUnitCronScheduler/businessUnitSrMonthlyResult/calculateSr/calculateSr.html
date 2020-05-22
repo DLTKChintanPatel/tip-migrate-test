@@ -130,9 +130,10 @@
                                     {{vm.vari[0].SPECIFIC_MONTH}}
                                 </label>
                             </div>
+                            <!-- Todo: Remove true condition from ng-disbaled attribute of Month Range after Month Range feature is implemented -->
                             <div class="col-sm-12">
                                 <label class="radio-inline">
-                                    <input type="radio" name="calculationFor" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.TSrMonthlyResultOptions.MonthBtns" id="trbRange" value="trbRange">
+                                    <input type="radio" name="calculationFor" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || true" ng-model="vm.TSrMonthlyResultOptions.MonthBtns" id="trbRange" value="trbRange">
                                     {{vm.vari[0].MONTH_RANGE}}
                                 </label>
                             </div>

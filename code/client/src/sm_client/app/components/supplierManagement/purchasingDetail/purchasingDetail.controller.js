@@ -1,4 +1,4 @@
-// LINT_TAG B37CC447B595817F46C06C20DED5E825AF49273F2EDA258B041BB479D1C366D1
+// LINT_TAG 95EC4FB5B0515F1C1ACEF8A4544F66801922312B1908D5946E6BCEFD33B4DBD8
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -46,6 +46,16 @@ class PurchasingDetailController extends SupplierManagementController {
         this.pdService.shipLast = false;
         this.pdService.canDelete = false;
         this.pdService.canSave = false;
+        if (this.hasOracleInterface == null || this.hasOracleInterface == undefined) {
+            for (var i = 0; i < this.userData.interfaceProfileListForCurrentBU.length; i++) {
+                if (this.userData.interfaceProfileListForCurrentBU[i].interfaceDbType == 'Oracle') {
+                    this.hasOracleInterface = true;
+                }
+            }
+        }
+        if (this.hasOracleInterface == null || this.hasOracleInterface == undefined) {
+            this.hasOracleInterface = false;
+        }
 
         if (!this.userData.menuAccessMap.RIfrmRiPoLineItem2) {
             this.pdService.userCanEdit = false;
@@ -70,8 +80,6 @@ class PurchasingDetailController extends SupplierManagementController {
                     this.moveToFirstShipment();
                 }
             }
-
-            this.pdService.getRouteCodeList({ "businessUnit": this.userData.businessUnit });
 
             this.pdService.canDelete = this.pdService.userCanEdit;
         }
@@ -266,7 +274,8 @@ class PurchasingDetailController extends SupplierManagementController {
         self.pdService.canSave = false;
     }
 
-    needUpdate() {
+    needUpdate(source) {
+        $log.info('needUpdate: ' + source);
         if ( this.pdService.userCanEdit ) {
             this.pdService.canSave = true;
         } else {

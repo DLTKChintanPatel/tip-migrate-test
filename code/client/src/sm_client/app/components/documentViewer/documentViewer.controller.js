@@ -1,3 +1,4 @@
+// LINT_TAG 6C16339823D91DDD4C7A87AD54466905BED53F8C27777F5D1958BAEFA2C8934F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -21,9 +22,12 @@ class DocumentViewerController extends ComponentController {
             this.initLanguage( $timeout );
         }
 
+        if (this.userData.dmViewerOnly) {
+            angular.element("#stickySidebar").hide();
+            angular.element('#pageContent').addClass("no-margin");
+        }
     }
 
-    
     getPwadmin () {
         let params = {
             "loginId":      this.userData.loginId,
@@ -40,8 +44,6 @@ class DocumentViewerController extends ComponentController {
                 }
             } );
     }
-
-
 }
 
 export default DocumentViewerController;

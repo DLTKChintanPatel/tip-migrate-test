@@ -1,4 +1,4 @@
-// LINT_TAG DBE40EFBFB56DD1FF891871BD3D455ACD81B8C37DA658F44506F489085ED8802
+// LINT_TAG C0921FA21AAA759029FBE2F8DA127827BA7B28D46D276160A7CEF2D5B3D3FDFB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -201,6 +201,7 @@ class TraceableBOMController extends ComponentController {
 
     openCopyBOMModal() {
         const newUpperLevelRecord = angular.copy(this.domain.currentSelectedRecord);
+        this.domain.recordCopiedFrom = angular.copy(newUpperLevelRecord);
         this.domain.copyUlsn = this.domain.currentSelectedRecord.ulsn;
         this.domain.traceableBOMUpperListGridData.push(newUpperLevelRecord);
         this.domain.currentSelectedRecord = newUpperLevelRecord;
@@ -378,6 +379,12 @@ class TraceableBOMController extends ComponentController {
 
     saveUpperLevelRecord() {
         if (this.domain.currentSelectedRecord.ulPartNumber) {
+            if (this.domain.traceableBOMLowerRelGridData) {
+                this.domain.traceableBOMLowerRelGridData.forEach(bmlower => {
+                    bmlower.traceByInventoryItemNumber = bmlower.traceByInventoryItemNumber == true ? 'T' : 'F';
+                });
+            }
+
             let params = {
                 "upper":            this.domain.currentSelectedRecord,
                 "isNew":            this.domain.newRecord,
@@ -386,7 +393,8 @@ class TraceableBOMController extends ComponentController {
                 "ulMemoText":       this.domain.memoText,
                 "ulMemoTextEdited": this.domain.memoTextEdited,
                 "businessUnit":     this.userData.businessUnit,
-                "copyUlsn":         this.domain.copyUlsn || null
+                "copyUlsn":         this.domain.copyUlsn || null,
+                "orignalRecord":    this.domain.recordCopiedFrom || null
             };
 
             if (this.domain.itemConfigRequired) {
@@ -412,11 +420,11 @@ class TraceableBOMController extends ComponentController {
                         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
+                    this.domain.currentSelectedRecord = data.upperLevel;
+                    this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
                     this.domain.currentRecordIndex = this.domain.traceableBOMUpperListGridData.findIndex(item => {
                         return item.ulsn == this.domain.currentSelectedRecord.ulsn && item.ulRev == this.domain.currentSelectedRecord.ulRev && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
                     });
-                    this.domain.currentSelectedRecord = data.upperLevel;
-                    this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
                     if (this.domain.currentRecordIndex != -1) {
                         this.domain.traceableBOMUpperListGridData.splice(this.domain.currentRecordIndex, 1, this.domain.currentSelectedRecord);
                     }

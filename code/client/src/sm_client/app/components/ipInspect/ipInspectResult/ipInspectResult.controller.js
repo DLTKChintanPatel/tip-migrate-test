@@ -1,4 +1,4 @@
-// LINT_TAG 26CD739F9F8CCEA88809752BA3BABC897070326A6ADAD5AB1C51F1CBCC3A64FB
+// LINT_TAG AD0F7D050EF3029FE12102B6598CAA4CFF7C9A5A835B8DF256B1F3E7E942FEF1
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -601,6 +601,7 @@ class IpInspectResultController extends IpInspectController {
                     {
                         "id":              "AcceptedQuantityChanged",
                         "elementType":     "number",
+                        "className":       "no-spin",
                         "displayLabelID":  "ACCEPTED_QUANTITY_CHANGED",
                         "isVisible":       true,
                         "isReadOnly":      !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedQty !== 'T'),
@@ -632,6 +633,7 @@ class IpInspectResultController extends IpInspectController {
                     {
                         "id":              "ScrappedQuantityChanged",
                         "elementType":     "number",
+                        "className":       "no-spin",
                         "displayLabelID":  "SCRAPPED_QUANTITY_CHANGED",
                         "isVisible":       true,
                         "isReadOnly":      !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedQty !== 'T'),
@@ -663,6 +665,7 @@ class IpInspectResultController extends IpInspectController {
                     {
                         "id":              "NonconformingQuantityChanged",
                         "elementType":     "number",
+                        "className":       "no-spin",
                         "displayLabelID":  "NONCONFORMING_QUANTITY_CHANGED",
                         "isVisible":       true,
                         "isReadOnly":      !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedQty !== 'T'),
@@ -997,15 +1000,11 @@ class IpInspectResultController extends IpInspectController {
             this.warningMessage = this.vari[0].REQ_ONE_ATTACHMENT + "\n\n" + this.warningMessage;
         }
 
-        //Check NRC QTY  this is checked by this.checkOpenNc() method
-        // if ( this.inspectionData.ipTypeObj.preventCompleteWoNc == "T" && this.inspectionData.ipRec.qtyMrb > 0) {
-        //     for ( var i = 0;i < this.ipInspectResultGridData.length;i++ ) {
-        //         if(this.ipInspectResultGridData[i].mrpStatus == "N"){
-        //             ok = false;
-        //             this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_OPEN_NC_QTY + "\n\n" + this.warningMessage;
-        //         }
-        //     }
-        // }
+        // Check NRC QTY  this is checked by this.checkOpenNc() method
+        if ( this.inspectionData.ipTypeObj.prvntCmpltOnNcr == "T" && this.inspectionData.ipRec.qtyMrb > 0) {
+            ok = false;
+            this.warningMessage = this.vari[0].THE_IN_PROCESS_INSPECTION_CANNOT_BE_COMPLETED + " " + this.vari[0].QUANTITY_NONCONFORMING_IS_GREATER_THAN_ZERO + "\n\n" + this.warningMessage;
+        }
 
         //Check for missing criteria status
         if ( this.inspectionData.ipTypeObj.statusRequired == "T" ) {
@@ -1070,20 +1069,21 @@ class IpInspectResultController extends IpInspectController {
                             this.warningMessage = this.vari[0].ONE_OR_MORE_OPEN_NC_EXIST_IN_INSPECTION;
                             angular.element( '#warningMess' ).modal( 'show' );
                         } else {
-                            if ( ncsnList.length > 0 && this.inspectionData.ipTypeObj.checkForOpenNc == 'M' ) {
-                                this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE.replace( "%1%", ncsnList );
-                                this.modalContinue = () => {
-                                    this.modalContinue = () => null;
-                                    this.modalNo = () => null;
-                                    this.continueWithOpenNc();
-                                };
-                                angular.element( '#warningMessageYesNo' ).modal( 'show' );
-                            }
-                            if ( ncsnList.length > 0 && this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
-                                this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION.replace( "%1%", ncsnList );
-                                angular.element( '#ipWarningMessageResult' ).modal( 'show' );
-                            } else {
-                                this.inspectionCompletion();
+                            if (ncsnList.length > 0) {
+                                if (this.inspectionData.ipTypeObj.checkForOpenNc == 'M' )  {
+                                    this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE.replace( "%1%", ncsnList );
+                                    this.modalContinue = () => {
+                                        this.modalContinue = () => null;
+                                        this.modalNo = () => null;
+                                        this.continueWithOpenNc();
+                                    };
+                                    angular.element( '#warningMessageYesNo' ).modal( 'show' );
+                                } else if (this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
+                                    this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION.replace( "%1%", ncsnList );
+                                    angular.element( '#ipWarningMessageResult' ).modal( 'show' );
+                                } else {
+                                    this.inspectionCompletion();
+                                }
                             }
                         }
                     } else {
@@ -2548,73 +2548,8 @@ class IpInspectResultController extends IpInspectController {
         }
     }
 
-    openIpNcHistory () {
-        this.ipHistoryListGridConfig = this.getIpHistoryListGridConfig();
-        this.ncHistoryListGridConfig = this.getNcHistoryListGridConfig();
-        let params = {
-            "partNumber":   this.domain.inspectDetails.ipRec.partNumber,
-            "ncStatus":     "",
-            "businessUnit": this.userData.businessUnit
-        };
-        this.ipInspectResultService.getIpNcHistory( params ).then( data => {
-            if ( data.message ) {
-                //
-            } else {
-                this.ipHistoryListGridData = data.ipRecords;
-                this.ncHistoryListGridData = data.nonconform;
-                angular.element( '#ipNcHistoryModal' ).modal( 'show' );
-            }
-        } );
-    }
-
-    getIpHistoryListGridConfig () {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ipInspectResultService.getIpHistoryGridColumns( this.vari[0], this.$scope, this.$compile );
-        gridConfig.columnAutoWidth = true;
-        gridConfig.scrolling = {
-            "mode": "virtual"
-        };
-        gridConfig.height = 250;
-        let superContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            superContentReady(e, true);
-            $log.info( 'onContentReady', e );
-        };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-        };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-        };
-        gridConfig.onRowUpdating = ( e ) => {
-            $log.info( 'onRowUpdating', e );
-        };
-        return gridConfig;
-    }
-
-    getNcHistoryListGridConfig () {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ipInspectResultService.getNcHistoryGridColumns( this.vari[0], this.$scope, this.$compile );
-        gridConfig.columnAutoWidth = true;
-        gridConfig.scrolling = {
-            "mode": "virtual"
-        };
-        gridConfig.height = 250;
-        let superContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            superContentReady(e, true);
-            $log.info( 'onContentReady', e );
-        };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-        };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-        };
-        gridConfig.onRowUpdating = ( e ) => {
-            $log.info( 'onRowUpdating', e );
-        };
-        return gridConfig;
+    openIpNcHist () {
+        this.scope.$emit("OPEN_IP_NC_HIST");
     }
 
     canCreateConfiguration ( selectedRows ) {
@@ -3120,14 +3055,16 @@ class IpInspectResultController extends IpInspectController {
 
     addStandardRemarks () {
         angular.element( '#memoTextQuery' ).modal( 'show' );
-        openMemoTextFindForm( this, "appliesToIpCriteria" );
+        openMemoTextFindForm( this, "appliesToIpCriteria", true);
     }
 
-    memoTextFindFormGridClickOK ( data ) {
+    memoTextFindFormGridClickOK ( data, attachmentGrp, memoFindFormAttachSettings, textAction) {
         angular.element( "#memoTextQuery" ).modal( "hide" );
 
-        if ( this.currentInspectorRemarks ) {
+        if (textAction == 'P' && this.currentInspectorRemarks ) {
             this.currentInspectorRemarks = data + "\n" + this.currentInspectorRemarks;
+        } else if (textAction == 'A' && this.currentInspectorRemarks ) {
+            this.currentInspectorRemarks = this.currentInspectorRemarks + "\n" + data;
         } else {
             this.currentInspectorRemarks = data;
         }

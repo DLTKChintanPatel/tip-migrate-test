@@ -64,7 +64,7 @@
                 </div>
             </div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView" ng-if="vm.isFromNcUIConfig || (vm.standardView && vm.standardView.length > 0)">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView" ng-if="vm.isFromNcUIConfig || (!vm.isNcNonTraceable || (vm.standardView && vm.standardView.length > 0))">
             <div class="form-group col-xs-12 col-sm-6 col-md-6" ng-hide="vm.isNcNonTraceable">
                 <!-- <button class="btn" title="Save" ng-disabled="vm.saveCancelQtyDisable" ng-click="vm.saveQtyEditClick()" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-disabled="vm.saveCancelQtyDisable" ng-click="vm.cancelQtyEditChanges()" ><i class="glyphicon glyphicon-remove noMargin"></i></button>         -->
@@ -96,7 +96,7 @@
         <div class="row">
             <div class="col-xs-9 h4">
                 <label for="">{{vm.vari[0].NONCONFORMANCE_DISPOSITION_MANAGER}}</label>
-                <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#auditTrail" ng-click="vm.auditTrailButtonClick()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">Audit
+                <button class="btn btn-default btn-sm" type="submit" data-toggle="modal" data-target="#auditTrail" ng-click="vm.auditTrailButtonClick()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">Audit
                     Trail</button>
             </div>
         </div>
@@ -637,6 +637,38 @@
     </div>
 </div>
 
+<!-- Task plan templates model -->
+<div class="modal" id="taskPlanTemplateSelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].PLEASE_SELECT_TASK_PLAN_TEMPLATE}}</h5>
+                <div class="pull-right">
+                    <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.cancelTasksUsingTemplate()">Cancel</button>
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.insertTasksUsingTemplate()">Insert</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.taskPlanTemplateUpperGridContainer" gridconfig="vm.taskPlanTemplateUpperGridConfig" results="vm.taskPlanTemplates"></tipgrid>
+                            </div>
+                            <div class="col-sm-12">
+                                <tipgrid gridcontainer="vm.taskPlanTemplateLowerGridContainer" gridconfig="vm.taskPlanTemplateLowerGridConfig" results="vm.taskPlanTemplateLower"></tipgrid>
+                            </div>
+                            <div class="col-sm-12">
+                                <div id="commentsTextContainerTemplateSelect" dx-html-editor="vm.getEditorConfigForTemplateSelect()"></div>
+                                <attachmentbar class="dropdown" settings="vm.ncTaskTemplateCodeAttachSettings"></attachmentbar>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 <tippartnumberfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.partNumber"></tippartnumberfindform>
 
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>

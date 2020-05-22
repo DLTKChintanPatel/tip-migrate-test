@@ -43,6 +43,21 @@
                             <button type="button" class="btn btn-primary"  ng-click="vm.memoTextGridClickOK()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>                            
                         </div>
                     </div>
+                                                         
+                    <div class="row margin-btn-rows" ng-if="vm.addCheckBoxForTextAction">
+                        <fieldset class = "scheduler-border"> 
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INSERT_OPTIONS}}">{{vm.vari[0].INSERT_OPTIONS}}</legend>
+                            <div class="col-md-4 col-sm-4">
+                            <span><input type="radio" value="P" ng-model="vm.textAction" >{{vm.vari[0].PREPEND}}</span></label>
+                            </div>
+                            <div class="col-md-4 col-sm-4">
+                                <span><input type="radio" value="A"  ng-model="vm.textAction" >{{vm.vari[0].APPEND}}</span></label>
+                            </div>
+                            <div class="col-md-4 col-sm-4">
+                                <span><input type="radio" value="R"  ng-model="vm.textAction" >{{vm.vari[0].REPLACE}}</span></label>
+                            </div>
+                        </fieldset>
+                    </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
                             <tipgrid gridcontainer="vm.memoTextListGridContainer" gridconfig="vm.memoTextListGridConfig" results="vm.memoTextListGridData"></tipgrid>

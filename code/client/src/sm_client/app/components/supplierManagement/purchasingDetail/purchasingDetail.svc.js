@@ -1,4 +1,4 @@
-// LINT_TAG 654839312F5DD09FD813BF18C1CC0252243ECB7519F2DB7A1E525E1DDCBECCC7
+// LINT_TAG 2C141A3B99140384093737CA888EB6778122CF765AA043A9BEF2F45D1324CE36
 'use strict';
 import $log from 'hlog';
 
@@ -114,7 +114,7 @@ class PurchasingDetailService {
     }
 
     getDefaultPurchaseData(userData) {
-        let params = this.getParamBase();
+        let params = this.mapToQueryFields();
         params.supplierSiteCodeMap = userData.supplierSiteCodeMap;
         params.manageSupplierBySiteCode = userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
         this.poLineList = [];
@@ -734,7 +734,7 @@ class PurchasingDetailService {
         //mtsn
         let params = this.getParamBase();
         params.rStatus = 'A';
-        params.moduleType = "G";
+        params.moduleType = "RI";
         params.mtsn = mtsn;
         $log.info('getClauseIDNotes', params);
 

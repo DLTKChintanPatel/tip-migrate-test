@@ -299,7 +299,8 @@ class RiWarningRecipientController extends RiWarningController {
                 "ScheduleType":     this.tRIWarningOptions.ScheduleType,
                 "LogFileSize":      this.tRIWarningOptions.LogFileSize,
                 "AdminLoginId":     this.tRIWarningOptions.AdminLoginId,
-                "ErrorLoggingName": this.tRIWarningOptions.ErrorLoggingName
+                "ErrorLoggingName": this.tRIWarningOptions.ErrorLoggingName,
+                "PageContent":      this.tRIWarningOptions.PageContent
             }
         };
         let agentOptionsString = JSON.stringify(agentOptionsJson);

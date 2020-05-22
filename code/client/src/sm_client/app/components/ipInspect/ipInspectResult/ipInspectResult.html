@@ -36,13 +36,13 @@
                     <button type="button" ng-click="vm.addStandardRemarks()" ng-disabled="!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" class="btn btn-primary " ng-attr-title="{{vm.vari[0].STANDARD_REMARKS}}"><div class="fixed-length" style="width: 125px; font-size:12px" >{{vm.vari[0].STANDARD_REMARKS}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('IP', vm.domain.inspectDetails.ipRec.ipsn)" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'"><div class="fixed-length" style="width: 135px; font-size:12px">{{vm.vari[0].AUDIT_TRAIL}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('IP', vm.domain.inspectDetails.ipRec.ipsn)" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><div class="fixed-length" style="width: 135px; font-size:12px">{{vm.vari[0].AUDIT_TRAIL}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcLabelPrint === 'T'" ng-disabled="!vm.allowPrintLabel || vm.inspectionViewOnly"><div class="fixed-length" style="width: 125px; font-size:12px">{{vm.vari[0].PRINT_LABEL}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'" ng-disabled="!vm.allowPrintLabel || vm.inspectionViewOnly"><div class="fixed-length" style="width: 125px; font-size:12px">{{vm.vari[0].PRINT_LABEL}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].IP_NC_HISTORY}}" ng-click="vm.openIpNcHistory()"><div class="fixed-length" style="width: 135px;" style="font-size:12px">{{vm.vari[0].IP_NC_HISTORY}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].IP_NC_HISTORY}}" ng-click="vm.openIpNcHist()"><div class="fixed-length" style="width: 135px;" style="font-size:12px">{{vm.vari[0].IP_NC_HISTORY}}</div></button>
                 </div>
             </div>
             <div class="col-md-4">
@@ -132,13 +132,13 @@
                     <button type="button" class="btn btn-primary " ng-click="vm.completionsClick()" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"ng-disabled="!vm.canEditIP() || (vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion) || vm.domain.inspectDetails.ipRec.inspStatus == 'C'"><div class="fixed-length">{{vm.vari[0].INSP_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 125px;">
-                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcLabelPrint === 'T'" ng-disabled="!vm.canEditIP() || !vm.allowPrintLabel || vm.inspectionViewOnly"><div class="fixed-length">{{vm.vari[0].PRINT_LABEL}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'" ng-disabled="!vm.canEditIP() || !vm.allowPrintLabel || vm.inspectionViewOnly"><div class="fixed-length">{{vm.vari[0].PRINT_LABEL}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px;">
-                    <button type="button" class="btn btn-primary " ng-click="vm.openIpNcHistory()" ng-attr-title="{{vm.vari[0].IP_NC_HISTORY}}"><div class="fixed-length">{{vm.vari[0].IP_NC_HISTORY}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-click="vm.openIpNcHistory(vm)" ng-attr-title="{{vm.vari[0].IP_NC_HISTORY}}"><div class="fixed-length">{{vm.vari[0].IP_NC_HISTORY}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px;">
-                    <button type="button" class="btn btn-primary " ng-click="vm.showAuditTrail('IP', vm.domain.inspectDetails.ipRec.ipsn)" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'"><div class="fixed-length">{{vm.vari[0].AUDIT_TRAIL}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-click="vm.showAuditTrail('IP', vm.domain.inspectDetails.ipRec.ipsn)" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><div class="fixed-length">{{vm.vari[0].AUDIT_TRAIL}}</div></button>
                 </div>
                 <div class="col-xs-12">
                         <div class="col-xs-12" style="padding-top:10px">
@@ -296,7 +296,7 @@
                 </div>
                 <div class="row form-horizontal">
                     <div class="col-sm-12 form-group">
-                        <label class="control-label col-sm-5 text-right">Inspected Quantity</label>
+                        <label class="control-label col-sm-5 text-right" ng-mouseenter="vm.openHelpInfo('Inspection_Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">Inspected Quantity</label>
                         <div class="col-sm-2">
                             <input type="number" min="0" class="form-control input-sm" style="" ng-model="vm.inspectionQty" readonly></input>
                         </div>
@@ -304,7 +304,7 @@
                 </div>       
                 <div class="row form-horizontal">
                     <div class="col-sm-12 form-group">
-                        <label class="control-label col-sm-5 text-right">Nonconforming Quantity</label>
+                        <label class="control-label col-sm-5 text-right" ng-mouseenter="vm.openHelpInfo('Quantity_Nonconforming', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">Nonconforming Quantity</label>
                         <div class="col-sm-2">
                             <input type="number" min="0" class="form-control input-sm" style="" ng-model="vm.ncQty"></input>
                         </div>
@@ -362,40 +362,6 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warnClick()">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- IP/NC History -->
-<div class="modal" id="ipNcHistoryModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].IP_NC_HISTORY}}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <tipgrid
-                             gridcontainer="vm.ipHistoryListGridContainer" 
-                             gridconfig="vm.ipHistoryListGridConfig" 
-                             results="vm.ipHistoryListGridData">
-                        </tipgrid>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <tipgrid
-                            gridcontainer="vm.ncHistoryListGridContainer" 
-                            gridconfig="vm.ncHistoryListGridConfig" 
-                            results="vm.ncHistoryListGridData">
-                       </tipgrid>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-disable="false">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

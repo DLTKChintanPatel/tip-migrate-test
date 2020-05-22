@@ -1,4 +1,4 @@
-// LINT_TAG FC73A89FA13998B724011A3AE68017963FE98D8B0EB8BFC47F26183F8870D3F0
+// LINT_TAG D13BBD71729420576855DEDD876C575B5CEAF01CEF395278C742657D7CE3F003
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -144,7 +144,7 @@ class RITraceabilityController extends ReceivingInspectionController {
         this.lotCode =  '';
         this.heatCode =  '';
         this.traceCode = '';
-        this.shelfLifeExpire = null;
+        this.shelfLifeExpire = ((this.domain.modifiedRiIdentRec) ? this.domain.modifiedRiIdentRec.calculatedShelfLifeExpirationDate : null);
         this.manufacturer = '';
     }
 
@@ -355,9 +355,16 @@ class RITraceabilityController extends ReceivingInspectionController {
 
     addTraceRow() {
         let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
+
+        if (!this.shelfLifeExpire) {
+            this.shelfLifeExpire =
+            ((this.domain.modifiedRiIdentRec) ? this.domain.modifiedRiIdentRec.calculatedShelfLifeExpirationDate : null);
+        }
+
         let newTrace = {
-            "tempKey": this.RiTraceCount++,
-            "isNew":   true
+            "tempKey":         this.RiTraceCount++,
+            "shelfLifeExpire": this.shelfLifeExpire,
+            "isNew":           true
         };
         this.riTraceGridData.push(newTrace);
         this.currentSelectedTrace = newTrace;

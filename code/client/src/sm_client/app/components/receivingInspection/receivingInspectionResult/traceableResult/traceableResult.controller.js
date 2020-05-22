@@ -1,4 +1,4 @@
-// LINT_TAG E1A87A54DE2BD56F502C5DFC416D11C0AD1EFAA20A7CAB63641B39C353976F89
+// LINT_TAG 5470F021D6ED60AB41EB1B165958F590D21BAB6C023A4A9ECD14D0A094D9A65F
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -388,6 +388,7 @@ class TraceableResultController extends RIResultController {
             "id":                "country",
             "elementType":       "input",
             "displayLabelID":    "COUNTRY_OF_ORIGIN",
+            "maxlength":         3,
             "isVisible":         true,
             "isReadOnly":        this.fieldReadOnly,
             "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
@@ -397,6 +398,7 @@ class TraceableResultController extends RIResultController {
             "id":                "countryOfMelt",
             "elementType":       "input",
             "displayLabelID":    "COUNTRY_OF_MELT",
+            "maxlength":         3,
             "isVisible":         true,
             "isReadOnly":        this.fieldReadOnly,
             "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
@@ -1355,20 +1357,6 @@ class TraceableResultController extends RIResultController {
                 };
             } )
         };
-    }
-
-    getSelectedMrbSerials () {
-        let serials = [];
-        let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
-        if (dataGrid) {
-            let selectedSerials = dataGrid.getSelectedRowsData();
-            for (let serial of selectedSerials) {
-                if (serial.action == 'N' && !serial.riNcsn) {
-                    serials.push(serial);
-                }
-            }
-        }
-        return serials;
     }
 }
 

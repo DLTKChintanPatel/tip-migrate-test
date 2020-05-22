@@ -1,4 +1,4 @@
-// LINT_TAG 6ADAA598FF687365EF295B1DAD7E11CCFCB0CF74C5F491B8DA8D3933F3465E39
+// LINT_TAG EA1389405BA3748D83A1FFCE7414A18BDB273DAAB4278D440AFE1874BC1659D5
 
 'use strict';
 import $log from 'hlog';
@@ -253,6 +253,14 @@ class ItemMasterController extends ComponentController {
                         this.messageDialogBoxService.show(this.vari[0][data.data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                             this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
                         });
+                    }  else if ( data.data.message.includes("ENTER_START_SN") ) {
+                        this.messageDialogBoxService.show(this.vari[0][data.data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
+                        });
+                    } else if ( data.data.message.includes("ENTER_SN_FORMAT") ) {
+                        this.messageDialogBoxService.show(this.vari[0][data.data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
+                        });
                     } else if (data.data.message.includes("A_DUPLICATE_PART_NUMBER_RECORD_ALREADY_EXISTS")) {
                         let key = data.data.message.substr(0, 45);
                         let variable = data.data.message.substr(-1);
@@ -333,7 +341,6 @@ class ItemMasterController extends ComponentController {
     showUpdTcBomModal() {
         this.domain.clearUpdateTcBomModalProperties();
         this.getAssociatedTcBomList();
-        angular.element('#updTcBomModal').modal('show');
     }
 
     getAssociatedTcBomList() {
@@ -355,6 +362,9 @@ class ItemMasterController extends ComponentController {
                     "store":    this.domain.updateTcBomLowerList,
                     "paginate": false
                 });
+                if (this.domain.updateTcBomLowerList.length > 0) {
+                    angular.element('#updTcBomModal').modal('show');
+                }
             }
         });
     }

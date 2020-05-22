@@ -1,4 +1,4 @@
-// LINT_TAG FA4B149511297C7B2CD28D4836850562D83F805BAA9245979E0555A8F82227BE
+// LINT_TAG 5D8BCA405AB494CD252E2E98904FED3EA2643C1F9E02AA9A937981D898E45FC1
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -42,6 +42,19 @@ class QueryBuildController extends PurchasingDetailController {
         //     }
         // }
         this.supplierChanged();
+
+        if (!this.$state.previousState.name.includes("app.suppliermanagement.purchasingdetail")) {
+            this.pdService.routeCodeList = [];
+            this.pdService.clauseList = [];
+        }
+
+        if (this.pdService.routeCodeList == null || this.pdService.routeCodeList.length < 1) {
+            this.pdService.getRouteCodeList({ "businessUnit": this.userData.businessUnit });
+        }
+
+        if (this.pdService.clauseList == null || this.pdService.clauseList.length < 1) {
+            this.pdService.getPurchaseLineClauseList();
+        }
     }
 
     setLanguageAfterInit() {

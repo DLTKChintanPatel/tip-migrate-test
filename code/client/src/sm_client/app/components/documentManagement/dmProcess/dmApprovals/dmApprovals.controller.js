@@ -1,4 +1,4 @@
-// LINT_TAG A97703B261B511AB1B5BC81C72CCF6A2D629A006FF2907BB4BAACF8863DF32F2
+// LINT_TAG E907E8CD78FB59FB875C76EAA170392F6D60C890DB2B1943438BC2E8050D7934
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -296,7 +296,7 @@ class DmApprovalsController extends dmProcessController {
         if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus != 'WA') {
             disable = true;
         }
-        if (this.selectedRowData) {
+        if (this.selectedRowData && this.domain.dmData.dmRecord) {
             if (this.selectedRowData.approvalStatus || this.selectedRowData.docRev != this.domain.dmData.dmRecord.docRev) {
                 disable = true;
             }
@@ -315,7 +315,7 @@ class DmApprovalsController extends dmProcessController {
         if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus != 'WA') {
             disable = true;
         }
-        if (this.selectedRowData) {
+        if (this.selectedRowData && this.domain.dmData.dmRecord) {
             if ( this.selectedRowData.approvalStatus || this.selectedRowData.docRev != this.domain.dmData.dmRecord.docRev) {
                 disable = true;
             }
@@ -334,7 +334,7 @@ class DmApprovalsController extends dmProcessController {
         if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus != 'WA') {
             disable = true;
         }
-        if (this.selectedRowData) {
+        if (this.selectedRowData && this.domain.dmData.dmRecord) {
             if (this.selectedRowData.approvalStatus || this.selectedRowData.docRev != this.domain.dmData.dmRecord.docRev) {
                 disable = true;
             }

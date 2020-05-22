@@ -171,8 +171,10 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
                 "dataField":          'content',
                 "caption":            lang.MESSAGE_TEXT,
                 "calculateCellValue": (rowData) => {
-                    if (rowData) {
+                    if (rowData && (rowData.messageText != null && rowData.messageText != undefined && rowData.messageText != "")) {
                         return $('<i>').html(rowData.messageText ? rowData.messageText : '').text();
+                    } else if (rowData) {
+                        return rowData.content;
                     }
                     return "";
                 },

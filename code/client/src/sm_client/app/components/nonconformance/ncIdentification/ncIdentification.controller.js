@@ -768,8 +768,19 @@ class NcIdentificationController extends NonconformanceController {
             }
             ncRecordParams.ncsn = this.ncRecord.ncsn ? this.ncRecord.ncsn : 0;
             if (this.domain.isNcCreating || this.domain.isNcUpdating) {
-                ncRecordParams.isSerialized = false;
-                ncRecordParams.isLotControlled = false;
+
+                if (this.ncRecord && this.ncRecord.ncLotControlled == "T" && this.domain &&  this.domain.ncData && this.domain.ncData.ncStatus != "NEW") {
+                    ncRecordParams.isLotControlled = true;
+                } else {
+                    ncRecordParams.isLotControlled = false;
+                }
+
+                if (this.ncRecord && this.ncRecord.ncSerials == "T" && this.domain &&  this.domain.ncData && this.domain.ncData.ncStatus != "NEW") {
+                    ncRecordParams.isSerialized = true;
+                } else {
+                    ncRecordParams.isSerialized = false;
+                }
+
                 if (this.isTraceBySerial == true && this.isTraceByLotDateHeat == true) {
                     if (this.traceBySerialGridData && this.traceBySerialGridData.length > 0) {
                         ncRecordParams.isSerialized = true;
@@ -4821,7 +4832,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.partFamily = rec.partFamily;
         this.ncRecord.mslLevel = rec.mslLevel;
         this.ncRecord.unitOfMeasure = rec.unitOfMeasure;
-        this.ncRecord.productGroup = rec.partGroup;
+        this.ncRecord.productGroup = rec.prodGroup;
         this.ncRecord.productSubgroup = rec.productSubgroup;
         this.ncRecord.ncEndItemSn = rec.endingSerialNumber;
         this.loadedPn = this.ncRecord.ncPn;

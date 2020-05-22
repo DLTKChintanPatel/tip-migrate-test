@@ -1,4 +1,4 @@
-// LINT_TAG 8517BF3DC68249800E99E5BA866A5CB5A3D4E9E24281CF882ADABCADB4CD7500
+// LINT_TAG C00A2E9F10F628A71433B940191CDE66C39C5DCC299189477BABD7A67E90030D
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -37,8 +37,10 @@ class IpInspectIdentController extends IpInspectController {
 
         this.iptypeparamsdomain = iptypeparamsdomain;
         this.isFromIpUiConfig = false;
+        this.domain.setIsStateFromIpUIConfig( false );
         if (this.$state.previousState.name.includes("app.iptypeparams")) {
             this.isFromIpUiConfig = true;
+            this.domain.setIsStateFromIpUIConfig( true );
         }
         this.activate();
 
@@ -167,6 +169,8 @@ class IpInspectIdentController extends IpInspectController {
                 self.loadUILayout( self );
             } );
         } else {
+            this.domain.inspectDetails = {};
+            this.domain.inspectDetails.ipRec = {};
             this.loadUILayout( this );
         }
     }
@@ -479,6 +483,7 @@ class IpInspectIdentController extends IpInspectController {
                 "bindValue":         "productGroup",
                 "ngClickEventName":  "openProdGroupFind",
                 "ngChangeEventName": "valChanged",
+                "maxlength":         16
             },
             {
                 "id":                "productSubgroup",

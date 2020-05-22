@@ -1,4 +1,4 @@
-// LINT_TAG 5397DDCD6DA4A6B4EF6AEA9AB05D84A7DF49D37ADC76CBC71F3DE72AD55260A8
+// LINT_TAG 44A488928228C25A43483A5EF8657C7FB4975C6256EDAC7CDE8D455DAE556D37
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -144,6 +144,7 @@ class ReceivingInspectionCriteriaService {
         let self = this;
         let columns = [ {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'critCode',
             "caption":      lang.CRITERIA_CODE,
             "allowEditing": false,
@@ -151,6 +152,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'critDesc',
             "caption":      lang.DESCRIPTION,
             "allowEditing": false,
@@ -158,6 +160,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'sampleSize',
             "caption":      lang.SAMPLE_SIZE,
             "allowEditing": false,
@@ -165,6 +168,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'specMin',
             "caption":      lang.MIN_FOR_CRITERIA_COLUMN,
             "allowEditing": false,
@@ -179,6 +183,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'measure',
             "caption":      lang.VARIABLE_ACTUAL,
             "cellTemplate": function ( container, options ) {
@@ -202,6 +207,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'specMax',
             "caption":      lang.MAX_FOR_CRITERIA_COLUMN,
             "allowEditing": false,
@@ -216,6 +222,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'passQty',
             "caption":      lang.PASS_QUANTITY,
             "cellTemplate": function ( container, options ) {
@@ -223,10 +230,14 @@ class ReceivingInspectionCriteriaService {
                 // if ( options.data.passQty > 0 ) {
                 //     container.css( 'background-color', '#01FF33' );
                 // }
+            },
+            "editorOptions": {
+                "step": 0
             }
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'failQty',
             "caption":      lang.FAIL_QUANTITY,
             "cellTemplate": function ( container, options ) {
@@ -234,10 +245,14 @@ class ReceivingInspectionCriteriaService {
                 // if ( options.data.failQty > 0 ) {
                 //     container.css( 'background-color', 'red' );
                 // }
+            },
+            "editorOptions": {
+                "step": 0
             }
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'attribute',
             "caption":      lang.ATTRIBUTE,
             "cellTemplate": function ( container, options ) {
@@ -255,6 +270,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'defectCode',
             "caption":      lang.DEFECT_CODE,
             "visible":      (riSetup.allowDefectCode == 'T') ? true : false,
@@ -268,10 +284,11 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'operationStatus',
             "caption":      lang.CRITERIA_STATUS,
             "cellTemplate": function (container, options) {
-                if (options.data && ((options.data.sampleSize > 1 && options.data.measurementType == 'A' && self.countRIResultRows(options.data.riResultPk, domain.RICriteriaListData) == 1 && (options.data.passQty > 0 || options.data.failQty > 0)) || options.data.attribute || (options.data.measure !== null && options.data.measure !== undefined))) {
+                if (options.data && ((options.data.sampleSize > 1 && options.data.measurementType == 'A' && self.countRIResultRows(options.data.riResultPk, domain.RICriteriaListData) == 1 && (options.data.passQty > 0 || options.data.failQty > 0)) || options.data.operationStatus == 'SOURCE' || options.data.attribute || (options.data.measure !== null && options.data.measure !== undefined))) {
                     container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
                 } else {
                     container[0].innerText = '';
@@ -280,12 +297,14 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment": 'center',
+            "minWidth":  '100',
             "dataField": 'serialNum',
             "visible":   riRecord.isSerialized == 'T' ? true : false,
             "caption":   lang.SERIAL_NUMBER
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'currentLevel',
             "caption":      lang.CURRENT_LEVEL,
             "allowEditing": false,
@@ -293,6 +312,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'inspectionLevel',
             "caption":      lang.INSPECTION_LEVEL,
             "allowEditing": false,
@@ -300,6 +320,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'planCode',
             "caption":      lang.METHOD,
             "allowEditing": false,
@@ -307,6 +328,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":          'center',
+            "minWidth":           '100',
             "dataField":          'faiComplete',
             "caption":            lang.FAI_COMPLETE,
             "visible":            (riSetup.activateFirstArticle == 'T') ? true : false,
@@ -317,6 +339,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'aql',
             "caption":      lang.AQL,
             "allowEditing": false,
@@ -324,6 +347,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'rejectQty',
             "caption":      lang.C,
             "allowEditing": false,
@@ -331,6 +355,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'defectLocation',
             "caption":      lang.DEFECT_LOCATION,
             "allowEditing": false,
@@ -338,6 +363,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'classification',
             "caption":      lang.CLASSIFICATION_CODE,
             "allowEditing": false,
@@ -345,6 +371,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'childNcsn',
             "caption":      lang.NC_NUMBER,
             "allowEditing": false,
@@ -352,6 +379,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'ncStatus',
             "caption":      lang.NC_STATUS,
             "allowEditing": false,
@@ -359,6 +387,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'measurementReq',
             "caption":      lang.MEASUREMENT_REQUIRED,
             "allowEditing": false,
@@ -366,6 +395,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'skillLevel',
             "caption":      lang.SKILL_LEVEL,
             "allowEditing": false,
@@ -373,6 +403,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'componentPartNumber',
             "caption":      lang.COMPONENT_PART_NUMBER,
             "allowEditing": false,
@@ -380,6 +411,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'componentPartDesc',
             "caption":      lang.COMPONENT_PART_NUMBER_DESCRIPTION,
             "allowEditing": false,
@@ -387,11 +419,13 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment": 'center',
+            "minWidth":  '100',
             "dataField": 'referenceLocation',
             "caption":   lang.REFERENCE_LOCATION
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'loginId',
             "caption":      lang.REVISED_BY,
             "allowEditing": false,
@@ -399,6 +433,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'revisionDate',
             "caption":      lang.DATE_REVISED,
             "dataType":     'date',
@@ -407,6 +442,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'critRev',
             "caption":      lang.REVISION,
             "allowEditing": false,
@@ -414,6 +450,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'critType',
             "caption":      lang.CRITERIA_TYPE,
             "allowEditing": false,
@@ -421,6 +458,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'originatingBusinessUnit',
             "caption":      lang.ORIGINATING_BUSINESS_UNIT,
             "allowEditing": false,
@@ -428,11 +466,13 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment": 'center',
+            "minWidth":  '100',
             "dataField": 'piece',
             "caption":   lang.PIECE,
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'target',
             "caption":      lang.TARGET,
             "allowEditing": false,
@@ -447,6 +487,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'units2',
             "caption":      lang.UOM,
             "allowEditing": false,
@@ -454,6 +495,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'minDecimalPrecision',
             "caption":      lang.MINIMUM_DECIMAL_PRECISION,
             "allowEditing": false,
@@ -461,6 +503,7 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
+            "minWidth":     '100',
             "dataField":    'measurementType',
             "caption":      lang.AV_TYPE,
             "allowEditing": false,
@@ -468,11 +511,13 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment": 'center',
+            "minWidth":  '100',
             "dataField": 'actionCode',
             "caption":   lang.ACTION
         },
         {
             "alignment": 'center',
+            "minWidth":  '100',
             "dataField": 'findingCode',
             "caption":   lang.FINDING
         },

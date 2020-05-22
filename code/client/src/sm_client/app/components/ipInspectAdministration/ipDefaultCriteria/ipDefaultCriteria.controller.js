@@ -1,4 +1,4 @@
-// LINT_TAG 2B37AB06A793F3F8F0FCDA9A2B51E850A587D47A41F9BB48235595E07CD3512C
+// LINT_TAG 88FC7E679A76EDD3E5B3374BEBC48321D9B000DD1B36163F8C5D8CAEBAF6F02F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -374,7 +374,7 @@ class IpDefaultCriteriaController extends ComponentController {
 
     methodChanged() {
         if (this.critRecord.planCode == "1916") {
-            if (!this.critRecord.classification || !this.getFieldValue("classCriticalityCode", this.critRecord.classification, "classification", this.classCodeList)) {
+            if (!this.critRecord.classification) {
                 this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
                 this.okExecute = "methodReset";
                 angular.element("#ipCommonCriteriaDetailWarningModal").modal("show");
@@ -385,6 +385,7 @@ class IpDefaultCriteriaController extends ComponentController {
         this.getAqlSampleListByPlanCode();
         this.enableDisableBasedOnPlanCode();
         this.dependentListPopulateDefault();
+        this.dataChanged();
     }
 
     populateDescriptionField(descToBeSet, descProperty, codePropertyNeedToBeMatched, listOfObjects) {
@@ -468,7 +469,7 @@ class IpDefaultCriteriaController extends ComponentController {
         let tarr;
         switch (pcode) {
             case "1916": {
-                let tempArray = this.classCodeList.filter(item => item.classCriticalityCode);
+                let tempArray = angular.copy(this.classCodeList);
                 this.generateElementArrayFromObjects(tempArray, this.classCodeElementArrayList, "classification", "description");
 
                 tarr = this.levelList.filter(item => item.planCode == "1916");
@@ -646,6 +647,12 @@ class IpDefaultCriteriaController extends ComponentController {
             } else {
                 this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
             }
+            angular.element("#ipCommonCriteriaDetailWarningModal").modal("show");
+            isValid = false;
+        } else if (this.critRecord.planCode == '1916'
+             && this.getFieldValue("classCriticalityCode", this.critRecord.classification, "classification", this.classCodeList) != 'Critical'
+             && this.levelElementArrayList.length > 0 && this.critRecord.inspectionLevel == this.levelElementArrayList[this.levelElementArrayList.length - 1].value) {
+            this.warningMessage = this.getVariMessage('CLASSCODE_REQUIRED_1916');
             angular.element("#ipCommonCriteriaDetailWarningModal").modal("show");
             isValid = false;
         }

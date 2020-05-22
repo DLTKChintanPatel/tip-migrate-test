@@ -1,4 +1,4 @@
-// LINT_TAG 350E88362BE0C33E90653B99C658F4FF6C08B6E1E910CE215318902CEC98A336
+// LINT_TAG 239A4ABE301785F907407C3243480782A81B6BF6DF03DCB5D3B7B17D1D2C85E5
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -482,6 +482,7 @@ class NonTraceableResultController extends RIResultController {
             "id":                "country",
             "elementType":       "input",
             "displayLabelID":    "COUNTRY_OF_ORIGIN",
+            "maxlength":         3,
             "isVisible":         true,
             "isReadOnly":        this.fieldReadOnly,
             "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
@@ -491,6 +492,7 @@ class NonTraceableResultController extends RIResultController {
             "id":                "countryOfMelt",
             "elementType":       "input",
             "displayLabelID":    "COUNTRY_OF_MELT",
+            "maxlength":         3,
             "isVisible":         true,
             "isReadOnly":        this.fieldReadOnly,
             "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
@@ -532,10 +534,6 @@ class NonTraceableResultController extends RIResultController {
     }
 
     getMrbSerials () {
-        return [];
-    }
-
-    getSelectedMrbSerials () {
         return [];
     }
 

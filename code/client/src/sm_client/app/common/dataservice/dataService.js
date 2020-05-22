@@ -1,4 +1,4 @@
-// LINT_TAG E7A0EE2E3D9E2CF60BE331128F523FBA25DA795988B3B703C960536D5FD45200
+// LINT_TAG 76B4EF1DE271CF6217E26E6414DDDCE08F3D3B7C0FBE2C60BB72039754EB0EAB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3586,6 +3586,10 @@ class DataService {
         return this.doPut('g/saveGTaskPlans', params);
     }
 
+    completeOrReopenTasks(params) {
+        return this.doPut('g/completeOrReopenTasks', params);
+    }
+
     getZNextId(params) {
         return this.doPut('/sm/getZNextId', params);
     }
@@ -6629,6 +6633,10 @@ class DataService {
         return this.doPut("ri/updateSaveRiPriority", params);
     }
 
+    updateRiRecordsPriority(params) {
+        return this.doPut("ri/updateRiRecordsPriority", params);
+    }
+
     deleteRiPriority(params) {
         return this.doPut("ri/deleteRiPriority", params);
     }
@@ -7408,6 +7416,10 @@ class DataService {
         return this.doPut('interface/getAgentLog', params, true);
     }
 
+    getSendCompleteInspectionEnabled(params) {
+        return this.doPut('interface/getSendCompleteInspectionEnabled', params);
+    }
+
     getMassDocReassignmentQueryList(params) {
         return this.doPut('getMassDocsReassignmentQueryResult', params);
     }
@@ -7773,6 +7785,10 @@ class DataService {
 
     updateSaveRiSkipLotTmpl(params) {
         return this.doPut("ri/updateSaveRiSkipLotTmpl", params);
+    }
+
+    getToolForLabelPrinting(params) {
+        return this.doPut('gt/getToolForLabelPrinting', params);
     }
 
     getOpenWorkOrdersForWorkInstructionMassUpdate(params) {
@@ -8732,6 +8748,18 @@ class DataService {
 
     unlockGtMaster(params) {
         return this.doPut('gt/unlockGtMaster', params);
+    }
+
+    getSiRecordsByPOWithRemainingQty(params) {
+        return this.doPut('ri/getSiRecordsByPOWithRemainingQty', params);
+    }
+
+    updateSiRecordTotalQty(params) {
+        return this.doPut('ri/updateSiRecordTotalQty', params);
+    }
+
+    validateAssetNumberOrFamily(params) {
+        return this.doPut('sn/dataCapture/validateAssetNumberOrFamily', params);
     }
 
     static factory($q, $http, restService) {

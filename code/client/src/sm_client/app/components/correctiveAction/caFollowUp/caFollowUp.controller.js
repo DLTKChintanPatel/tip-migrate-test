@@ -1,4 +1,4 @@
-// LINT_TAG 86480032CAE06DC35A63AB37FD3DA9E9C2FE2B88792A14BE63151CDA32A71163
+// LINT_TAG C44144FCED96A2B8EF7461168442B75A64AD73299641DFF707ACED89C1B43DCC
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -840,10 +840,10 @@ class CaFollowUpController extends CorrectiveActionController {
                     .then( data => {
                         let message = data.message;
                         if ( message ) {
-                            if ( message.indexOf( "exception" ) >= 0 ) {
-                                this.warningMessage = message;
-                            } else {
+                            if (this.vari[0][message]) {
                                 this.warningMessage = this.vari[0][message];
+                            } else {
+                                this.warningMessage = message;
                             }
                             angular.element( '#warningMessCaFlw' ).modal( 'show' );
                         } else {
@@ -1580,10 +1580,11 @@ class CaFollowUpController extends CorrectiveActionController {
                 // this.saveData();
                 if ( ( !super.getGoingToState().includes( "app.correctiveaction" ) || super.getGoingToState().includes( "app.correctiveaction.calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
                     super.unlockCa( this.caRecord.casn );
-                    this.domain.setCaReturnState(null);
                 } else {
                     this.updateMemosTextForLetter();
                 }
+                this.domain.setCaReturnState(null);
+                this.domain.clearPreviousStateData();
                 this.domain.lockedByOther = false;
                 if (this.caRecord) {
                     this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);

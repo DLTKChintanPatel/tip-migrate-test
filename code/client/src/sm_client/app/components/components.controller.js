@@ -1,4 +1,4 @@
-// LINT_TAG E5BDB1DA50AE7A05B890CA0B798F16130EA7FC526E142574F8F19C01C8E186B1
+// LINT_TAG 32EAF20DD119E8CA5BE8FD2E8B9549DC6E98E830D8EF3E23D91295F17FE9F815
 /**
  * Base controller class
  */
@@ -393,8 +393,13 @@ class ComponentController {
     }
 
     springlogout() {
-        this.dataService.springLogout().then(result2 => {
-            if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
+        this.dataService.springLogout().then(() => {
+            let link = window.location.href;
+            if (link.includes("/sfe/")) {
+                window.location.replace("./../sfe/login.html");
+            } else if (link.includes("/views/")) {
+                window.location.replace("login.html");
+            } else if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
                 window.location.replace("./../sfe/login.html");
             } else {
                 window.location.replace("login.html");
@@ -1322,34 +1327,6 @@ class ComponentController {
         }
     }
 
-    // Convert date object into detailed date string (mm/dd/yyy hh:mm am/pm)
-    dateToFrmtDateDetailedWithoutSecMillisec(dateObj) {
-        if (dateObj) {
-            let date = new Date(dateObj);
-            let str = "" + (date.getMonth() + 1);
-            let pad = "00";
-            let month = pad.substring(0, pad.length - str.length) + str;
-            str = "" + date.getDate();
-            let day = pad.substring(0, pad.length - str.length) + str;
-            pad = "0000";
-            str = "" + date.getFullYear();
-            let year = pad.substring(0, pad.length - str.length) + str;
-            pad = "00";
-            let initHours = date.getHours();
-            let adjustedHours = initHours == 0 ? 12 : (initHours > 12 ? initHours - 12 : initHours);
-            str = "" + adjustedHours;
-            let hours = pad.substring(0, pad.length - str.length) + str;
-            str = "" + date.getMinutes();
-            let minutes = pad.substring(0, pad.length - str.length) + str;
-            let amOrPm = initHours >= 12 ? ' PM' : ' AM';
-
-            let frmtDate = (day + '/' + month + '/' + year + " " + hours + ":" + minutes + amOrPm);
-            return frmtDate;
-        } else {
-            return null;
-        }
-    }
-
     isNullOrEmpty(field) {
         return (field == null || field == '' || field == 0);
     }
@@ -1984,10 +1961,10 @@ class ComponentController {
         //    firstPick   - This is a boolean indicating whether to automatically open the topic from the first search result that is
         //                  returned by the search query (see searchQuery parameter). Use null if no search query was specified.
         //
-        let timer = setTimeout(function () {
+        /*let timer = setTimeout(function () {
             FMCOpenHelp( helpId, null, null, null );
         }, 5000);
-        self_.timer = timer;
+        self_.timer = timer;*/
     }
 
     cleanHelpTimer(timer) {

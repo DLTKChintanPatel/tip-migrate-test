@@ -1,4 +1,4 @@
-// LINT_TAG D8DF8F6E9FF71512021E3B78D984C45BD4EF93EE8D92082ACD0A66A1E5FBACFF
+// LINT_TAG D16E08100EDE1355B032CCECD729EE2916E1717A26AED5BCD726719A3ED02365
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -401,6 +401,8 @@ class RiSpecificCriteriaController extends ComponentController {
         this.domain.headerData.critStatus = critRecord ? critRecord.critStatus : "";
         this.domain.headerData.partRevision = critRecord ? critRecord.partRevision : "";
         this.domain.headerData.supplier = critRecord ? critRecord.supplier : "";
+        this.domain.headerData.manufacturer = critRecord ? critRecord.manufacturer : "";
+        this.domain.headerData.poNumber = critRecord ? critRecord.poNumber : "";
     }
 
     mergeHeaderInfoToDataToBeSaved(objToBeMerged, objToBeMergedWith) {
@@ -692,11 +694,10 @@ class RiSpecificCriteriaController extends ComponentController {
 
     checkIfHeaderValuesEmpty() {
         $log.info("checkIfHeaderValuesEmpty");
-        if (!this.domain.headerData || (this.isEmptyOrNull(this.domain.headerData.partNumber) && this.isEmptyOrNull(this.domain.headerData.operationCode)
-            && this.isEmptyOrNull(this.domain.headerData.customerNumber) && this.isEmptyOrNull(this.domain.headerData.partRevision) &&
-            this.isEmptyOrNull(this.domain.headerData.processCode) && this.isEmptyOrNull(this.domain.headerData.stepOrder) &&
-            this.isEmptyOrNull(this.domain.headerData.stepOrderSub) && this.isEmptyOrNull(this.domain.headerData.supplier) &&
-            this.isEmptyOrNull(this.domain.headerData.siteCode))) {
+        if (!this.domain.headerData || (this.isEmptyOrNull(this.domain.headerData.partNumber) && this.isEmptyOrNull(this.domain.headerData.poNumber)
+            && this.isEmptyOrNull(this.domain.headerData.customerNumber) && this.isEmptyOrNull(this.domain.headerData.partRevision)
+            && this.isEmptyOrNull(this.domain.headerData.supplier) && this.isEmptyOrNull(this.domain.headerData.manufacturer)
+            && this.isEmptyOrNull(this.domain.headerData.siteCode))) {
             return true;
         }
         return false;
@@ -784,7 +785,8 @@ class RiSpecificCriteriaController extends ComponentController {
             "manufacturer": this.copyWizQuery.manufacturer ? this.copyWizQuery.manufacturer.toUpperCase() : "",
             "poNumber":     this.copyWizQuery.poNumber ? this.copyWizQuery.poNumber.toUpperCase() : "",
             "poLine":       this.copyWizQuery.poLine,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "RStatus":      "A"
         };
         this.dataService.getRiSpecCriteriaList(params).then(data => {
             if (data.data.message) {
@@ -989,6 +991,7 @@ class RiSpecificCriteriaController extends ComponentController {
                 angular.element("#specCriteriaParentWarningModal").modal("show");
             } else {
                 this.isCritCreated = true;
+                angular.element("#copyWizardModal").modal("hide");
             }
         });
     }
@@ -1295,7 +1298,11 @@ class RiSpecificCriteriaController extends ComponentController {
             {
                 "alignment": 'center',
                 "dataField": 'gdtPrimary',
-                "caption":   lang.GDT
+                "caption":   lang.GDT,
+                "cellTemplate": function (cellElement, cellInfo) {
+                    cellElement.append("<div>" + cellInfo.text + "</div>")
+                        .css("font-family", "verisurfgdt");
+                },
             },
             {
                 "alignment": 'center',

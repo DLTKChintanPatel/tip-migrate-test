@@ -1,4 +1,4 @@
-// LINT_TAG F160B172ED9D87D791C589E1084D0F008BEE4CDDF95226FF61CF19735B63AE5
+// LINT_TAG 862339FD9810F7D1774811525863E75D3700F15A820CBC61E6CBD944FD89B64F
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -644,6 +644,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     instAttachmentSaveEvent ( attachmentGrp ) {
         this.domain.selectedListRow.attachmentGrp = attachmentGrp;
         this.domain.selectedListRow.isInstAttachmentRevised = "T";
+        this.dataChanged();
     }
 
     // updateDomainCritObjectOnTabChange () {
@@ -1631,9 +1632,11 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
                 if (data.message) {
                     this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.value) {
+                } else {
                     this.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
+            }, response => {
+                this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG B4AFAE55BA2BC4D68A701264169D3C0AF8EA3E09E1F74099CBF298836F73B2AE
+// LINT_TAG DF61FFA5E2C91D02D240429D21FDAB0C5B23D56333DD45A0377EBF2CE2275966
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -271,7 +271,9 @@ class IpInspectListController extends IpInspectController {
                     self.domain.currentIpRecordIndex = e.dataIndex;
                 }
                 //self.navigateToTab();
-                self.userSelectedIpRow(gridDoubleClick(e));
+                if (gridDoubleClick(e)) {
+                    this.scope.$emit("OPEN_IP_NC_HIST");
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.gridContainer, this.ipListGenericName );

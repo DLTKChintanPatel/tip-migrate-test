@@ -1,4 +1,4 @@
-// LINT_TAG 2058D04D8CFD3C0790FCCDE5C6FF8EF40BA342BBF43E618B92794A6CC9DA181A
+// LINT_TAG F8F7AEA906835EC02175D5B9C439E389E369D0D425541A848513A1963B99C36C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -129,6 +129,9 @@ class RIResultController extends ReceivingInspectionController {
             } else {
                 data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
                 this.domain.riIdentRec = data;
+                if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
+                    this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                }
                 this.domain.modifiedRiIdentRec = angular.copy(data);
                 this.loadUILayout();
                 this.loadGridData();
@@ -163,6 +166,9 @@ class RIResultController extends ReceivingInspectionController {
     loadUILayout() {
         if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && !this.domain.modifiedRiIdentRec.riRecord.country) {
             this.domain.modifiedRiIdentRec.riRecord.country = this.domain.riSetup.country;
+        }
+        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && !this.domain.modifiedRiIdentRec.riRecord.countryOfMelt) {
+            this.domain.modifiedRiIdentRec.riRecord.countryOfMelt = this.domain.riSetup.countryOfMelt;
         }
         this.defaultUiFields();
         let uiView = this.getUILayoutView();
@@ -358,7 +364,7 @@ class RIResultController extends ReceivingInspectionController {
                         // TODO:
                         this.openFaiCompletion();
                     } else {
-                        if (ignoreRequiredToolValidation || this.validateRequiredTools()) {
+                        if (ignoreRequiredToolValidation || this.domain.riSetup.toolNumbersEntered == "N" || this.validateRequiredTools()) {
                             this.submitSpcData().then(() => {
                                 this.isInspectionComplete = true;
                                 this.saveRiResult();
@@ -685,8 +691,9 @@ class RIResultController extends ReceivingInspectionController {
         }
 
         //this.riFirstArticle.faiType = this.riFirstArticle.faiType ? this.riFirstArticle.faiType : 'P';
-        angular.element('#faiCompletionModal').modal('show');
         this.updateSiteCode();
+        angular.element('#faiCompletionModal').modal('show');
+        $('#scopeMemoTextContainer').dxHtmlEditor('instance').repaint();
     }
 
     updateSiteCode () {
@@ -1597,6 +1604,9 @@ class RIResultController extends ReceivingInspectionController {
             } else {
                 this.formatDate(data.data.riRecord);
                 this.domain.riIdentRec = data.data;
+                if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
+                    this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                }
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                 this.domain.currentSelectedRI = this.domain.riIdentRec.riRecord;
             }

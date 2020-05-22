@@ -55,7 +55,7 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].PREVENT_CLOSURE_OF_AN_NC_IF_CAUSE_CODE_IS_USED}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PREVENT_CLOSURE_OF_AN_NC_IF_CAUSE_CODE_IS_USED}}</label>
                                         <select class="form-control" ng-model="vm.record.preventClosureIfUsed" ng-change="vm.domain.recordIsEdited()" ng-options="x for x in ['N','M','P']" style="width:auto; display:inline"></select>
                                     </div>
                                 </div>

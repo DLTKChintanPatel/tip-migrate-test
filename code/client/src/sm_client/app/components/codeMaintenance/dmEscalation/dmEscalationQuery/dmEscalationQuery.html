@@ -12,7 +12,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="row equal-margin">
                     <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_CODE}}">{{vm.vari[0].DM_ESCALATION_QUERY_TYPE_CODE}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_CODE}}" ng-mouseenter="vm.openHelpInfo('DM_Type_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DM_ESCALATION_QUERY_TYPE_CODE}}</label>
                         <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.dmTypeCode" capitalize="true"
                              name="none" autocomplete="off"><span ng-click="vm.openDmTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                             class="form-control-feedback">

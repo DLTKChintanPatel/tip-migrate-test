@@ -1,4 +1,4 @@
-// LINT_TAG 3EB888B6AE9C42ECEC83202B5043665244B4373688C599E0A0F1F69A24B8C6BB
+// LINT_TAG 6980E759AB07FA286AEDEB44644A27E8E7A9B991529D08E2F779C723EA4BADD0
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -978,7 +978,12 @@ class AppController extends ComponentController {
         this.goHome = () => { //Called from session timeout logout modal dialog.
             $log.info('Redirect to home.html.');
             this.cleanup(); //Remove listeners.
-            if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
+            let link = window.location.href;
+            if (link.includes("/sfe/")) {
+                window.location.replace("./../sfe/home.html");
+            } else if (link.includes("/views/")) {
+                window.location.replace("home.html");
+            } else if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
                 window.location.replace("./../sfe/home.html");
             } else {
                 window.location.replace("home.html");
@@ -1011,6 +1016,29 @@ class AppController extends ComponentController {
         });
         */
         //Get TipQaVersion
+    }
+
+    openHelpInfo(helpId, self_) {
+        //    Syntax:
+        //    FMCOpenHelp( id, skinName, searchQuery, firstPick )
+        //
+        //    id          - Identifier that was created in Flare. This can be either the identifier name or value. The topic and skin
+        //                  that is associated with the id will be used. If no skin is associated with the id, skinName will be used.
+        //                  Alternatively, id may contain a topic path. In this case, the specified topic will be loaded with the skin
+        //                  that is specified in skinName. Specify null to use the help system's default starting topic.
+        //    skinName    - This is a string indicating the name of the skin to use when opening the help system. Specify null to use
+        //                  the default skin or to use the skin that is associated with id. If a skin is associated with id AND a skin
+        //                  is specified in skinName, skinName will take precedence.
+        //    searchQuery - This is a string indicating the search query used when opening the help system. If a search query is specified,
+        //                  the help system will start with the search pane open and the search query executed. Specify null to open
+        //                  the help system without a search query.
+        //    firstPick   - This is a boolean indicating whether to automatically open the topic from the first search result that is
+        //                  returned by the search query (see searchQuery parameter). Use null if no search query was specified.
+        //
+        let timer = setTimeout(function () {
+            FMCOpenHelp( helpId, null, null, null );
+        }, 5000);
+        self_.timer = timer;
     }
 
     updateBU(BU) {
@@ -1087,7 +1115,7 @@ class AppController extends ComponentController {
 
     loadUserOnSwitching(newModuleId) {
         let self = this;
-        let buObj = { 
+        let buObj = {
             "businessUnit": this.userData.businessUnit,
             "moduleId":     newModuleId
         };
@@ -2329,13 +2357,6 @@ class AppController extends ComponentController {
                                 "url":        "app.rifai.rifaiquery",
                                 "parentName": "app.rifai",
                                 "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiFirstArticle70 ? this.userData.menuAccessMap.RIfrmRiFirstArticle70.accessType : "N"
-                            },
-                            {
-                                "isVisible":  this.userCanViewPage('MDfrmInspLevelToLotQty953'),
-                                "name":       lang.INSPECTION_LEVEL_TO_LOT_QUANTITY_RELATION,
-                                "url":        "app.riinspectionleveltolotqty.inspectionlevellist",
-                                "parentName": "app.riinspectionleveltolotqty",
-                                "accessType": this.userData && this.userData.menuAccessMap.MDfrmInspLevelToLotQty953 ? this.userData.menuAccessMap.MDfrmInspLevelToLotQty953.accessType : "N"
                             },
                             {
                                 "isVisible":  this.userCanViewPage('RIfrmRiPgrpToCrit70'),

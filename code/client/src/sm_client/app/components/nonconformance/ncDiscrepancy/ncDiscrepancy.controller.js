@@ -1,4 +1,4 @@
-// LINT_TAG 3E8473AB6FFDE5F63192703EA6C53BCE6F860BDC8C1B14CACA06F25C9E41B6AA
+// LINT_TAG EA25AD2851C32D7F27EDA10A6180A5C27B79B41F03A7B399AD24A428BE160A69
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -788,6 +788,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.ncLineItem.canumber = row.canumber;
             this.caChanged.add( this.scope.currentNumber );
             this.dataModified();
+            this.disableCaGenerate();
         }
     }
 
@@ -2257,6 +2258,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.loadCustomElementsData(this.ncLineItem.ncLetter);
         this.checkModifyNcline();
         this.updateViews();
+        this.disableCaGenerate();
     }
 
     checkModifyNcline() {
@@ -2271,6 +2273,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.ncDiscrepancyService.checkModifyNcline(params).then(data => {
                 this.hasDependency = !data.modifiable;
                 this.enableDisableFields();
+                this.disableCaGenerate();
             });
         } else {
             setTimeout(() => this.checkModifyNcline(), 0);
@@ -2639,6 +2642,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     }
                 }
                 this.enableDisableFields();
+                this.disableCaGenerate();
 
                 //Auto add letter if not letter exist and user has permission to create a letter
                 if ( this.objectIsEmpty( this.ncLineItem ) ) {
@@ -3992,6 +3996,14 @@ class ncDiscrepancyController extends NonconformanceController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    disableCaGenerate() {
+        if (this.ncLineItem && !this.isNullOrEmpty(this.ncLineItem.canumber)) {
+            this.domain.hasCanumber = true;
+        } else {
+            this.domain.hasCanumber = false;
+        }
     }
 }
 

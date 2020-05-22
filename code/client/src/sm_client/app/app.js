@@ -107,7 +107,13 @@ let appModule = angular.module( 'app', [
             "link":     function(scope, elm, attr, ngModel) {
                 function updateViewValue() {
                     if (this.contentEditable && this.contentEditable != 'false') {
-                        ngModel.$setViewValue(this.innerHTML);
+                        if (ngModel.$viewValue != null) {
+                            ngModel.$setViewValue(this.innerHTML);
+                        } else {
+                            if (this.innerHTML != "") {
+                                ngModel.$setViewValue(this.innerHTML);
+                            }
+                        }
                     }
                 }
                 //Or bind it to any other events

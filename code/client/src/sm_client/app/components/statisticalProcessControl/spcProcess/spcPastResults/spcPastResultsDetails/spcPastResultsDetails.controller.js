@@ -1,4 +1,4 @@
-// LINT_TAG 95861B29F84CD11D433FC093596313E9C07B1748FAA6B8D8FE59CB027D1F8C2
+// LINT_TAG E8ABDCF1746294FE13A7730D071D1D362FFDB95FD34664880E5CC801EBA183A3
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsDetailsNonStandaloneController from '../spcPastResults.controller';
@@ -259,8 +259,8 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
                     this.setup = data.spcSetupList[0];
                     resolve(true);
                 } else {
-                    this.messageDialogBoxService.show(this.vari[0].NO_SPC_SETUP_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    resolve(false);
+                    //this.messageDialogBoxService.show(this.vari[0].NO_SPC_SETUP_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    // resolve(false);
                 }
             }).catch(err => reject(err));
         });

@@ -1,4 +1,4 @@
-// LINT_TAG 60CBC0BDD64CC20D7DF092AE24245FAF2A5860EAA05F312F315E3BB244FB1A85
+// LINT_TAG 672F40AAF76DE1C15B78E9436A32B7EA9E6E458930F66648073C01DEB87F8FD7
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -737,6 +737,12 @@ class CheckOutTransactionController extends ComponentController {
                         this.handleFailedToolValidation(data.failedToolListForPreventValid);
                         this.removeCheckedOutTools(data.failedToolListForPreventValid);
                     } else {
+                        if (this.domain.screenName == "OutByEmployee") {
+                            let tools = this.domain.selectedRows.map(function(item) {
+                                return item.toolNum;
+                            });
+                            this.domain.toolListForLabelPrinting.push(...tools);
+                        }
                         this.removeTransactionFromCheckOut();
                         this.resetScreenData();
                     }
@@ -763,6 +769,14 @@ class CheckOutTransactionController extends ComponentController {
 
     removeCheckedOutTools(failToolObjList) {
         let toolsFailedList = failToolObjList.map(row => row.toolNum);
+        if (this.domain.screenName == "OutByEmployee") {
+            let checkedOutTools = this.domain.originalTreeListData
+                .filter(row => !toolsFailedList.includes(row.toolNum))
+                .map(function(row) {
+                    return row.toolNum;
+                });
+            this.domain.toolListForLabelPrinting.push(...checkedOutTools);
+        }
         this.domain.originalTreeListData = this.domain.originalTreeListData.filter(row => toolsFailedList.includes(row.toolNum));
         this.domain.selectedRows = angular.copy(this.domain.originalTreeListData);
         this.currentSelectedKey = this.domain.selectedRows ? this.domain.selectedRows[0].toolNum : "";
@@ -901,11 +915,19 @@ class CheckOutTransactionController extends ComponentController {
         if (preventList.length) {
             let message = this.getVariMessage('ENTER_VALID_VARIABLE');
             message = message.replace('%1%', preventList.map(field => this.fieldLabels[field]).join(', '));
-            this.showWarningMessage(message);
+            // this.showWarningMessage(message);
+            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.doFocus(preventList[0]);
             // this.deSelectRowsByKeys(preventToolList);
         } else if (mapFieldToTools.length) {
             let failList = mapFieldToTools;
             this.showNextWarningMessage(0, failList);
+        }
+    }
+
+    doFocus (id) {
+        if ( id ) { //set focus for validation.
+            $( '#' + id).focus();
         }
     }
 
@@ -927,7 +949,10 @@ class CheckOutTransactionController extends ComponentController {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 acceptedWarnings.push(field);
                 this.showNextWarningMessage(index + 1, failList,  acceptedWarnings);
+            } else {
+                this.doFocus(failList[0]);
             }
+
             // this.deSelectRowsByKeys(mapFieldToTools[field]);
         });
     }

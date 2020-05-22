@@ -1,8 +1,8 @@
-// LINT_TAG 29D72CA6DFB9DFD04006C40E74B2465544BCAA41B900820C839C2F6E4979D29
+// LINT_TAG 82BD633BAE318E53CC13854A7070C71A0C6B93469B9649D493F7A60B68C40E3D
 'use strict';
 import $log from 'hlog';
 
-class InventoryStausDomain {
+class InventoryStatusDomain {
     constructor () {
         this.clear();
     }
@@ -89,8 +89,8 @@ class InventoryStausDomain {
         };
     }
     static factory () {
-        return new InventoryStausDomain();
+        return new InventoryStatusDomain();
     }
 }
 
-export default InventoryStausDomain;
+export default InventoryStatusDomain;

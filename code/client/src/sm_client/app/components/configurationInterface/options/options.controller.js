@@ -1,9 +1,9 @@
-// LINT_TAG C6D46B268908D7E2296046562573CBEE53BE91AD2DB5B1DB1BE4CE7AF9C3DFBC
+// LINT_TAG 9903AFEB7B7099B8F0307CFA87FE2270BE8E542DFBEEC0152718BD9944E9BA6F
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
 import lodash from 'lodash';
-import GridController from '../../grid/grid.controller';
+import GridController, { getGridInstance } from '../../grid/grid.controller';
 import { openNotificationTemplateFindForm } from '../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 
 class optionsController extends configurationInterface {
@@ -19,6 +19,7 @@ class optionsController extends configurationInterface {
         this.outboundAgentOptionsData = {};
         this.messageDialogBoxService = messageDialogBoxService;
         this.gridAgentWipOperationContainer = this.enums.GRID_AGENT_WIP_OPERATION_CONTAINER;
+        this.updateSendComplete = false;
         //this.getActiveRecords();
         if ($stateParams) {
             this.queryData = $stateParams.agentData;
@@ -50,6 +51,7 @@ class optionsController extends configurationInterface {
             }
             if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions[this.inboundOptionsDataKey])) {
                 this.interfaceAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.inboundOptionsDataKey]);
+                this.interfaceAgentOptionsData.SNAssignTransTypeList = this.interfaceAgentOptionsData.SNAssignTransTypeList || [];
             }
             if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions[this.outboundOptionsDataKey])) {
                 this.outboundAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.outboundOptionsDataKey]);
@@ -106,9 +108,15 @@ class optionsController extends configurationInterface {
     }
 
     getGridAgentWipOperationConfig() {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.optionsService.getGridAgentWipOperationColumns(this.vari[0], this);
         gridConfig.height = 200;
+
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+
         gridConfig.editing = {
             "mode":          'row',
             "allowUpdating": !this.screenIsViewOnly,
@@ -117,13 +125,16 @@ class optionsController extends configurationInterface {
         };
         gridConfig.onRowInserted = (e) => {
             e.data.RSTATUS = 'A';
-            this.domain.recordEdited = true;
+            //@TODO need to find a better solution after release
+            self.interfaceAgentOptionsData.SNAssignTransTypeList = e.component.getDataSource().items();
+            self.domain.recordEdited = true;
         };
-        gridConfig.onRowRemoved = () => {
-            this.domain.recordEdited = true;
+        gridConfig.onRowRemoved = (e) => {
+            self.interfaceAgentOptionsData.SNAssignTransTypeList = e.component.getDataSource().items();
+            self.domain.recordEdited = true;
         };
-        gridConfig.onRowUpdated = () => {
-            this.domain.recordEdited = true;
+        gridConfig.onRowUpdated = (e) => {
+            self.domain.recordEdited = true;
         };
         return gridConfig;
     }
@@ -186,6 +197,9 @@ class optionsController extends configurationInterface {
                     if (index != -1) {
                         this.domain.originalGridData[index] = data.agentInfo;
                     }
+                    if (!this.objectIsEmpty(this.queryData.interfaceOptions[this.inboundOptionsDataKey]) && !this.objectIsEmpty(data.agentInfo.interfaceOptions.oracleToQAOptionsData)) {
+                        this.queryData.interfaceOptions[this.inboundOptionsDataKey].SNAssignTransTypeList = data.agentInfo.interfaceOptions.oracleToQAOptionsData.SNAssignTransTypeList;
+                    }
 
                     if (!this.objectIsEmpty(this.queryData.interfaceOptions.oracleToQAOptionsData) && !this.objectIsEmpty(data.agentInfo.interfaceOptions.oracleToQAOptionsData)) {
                         this.queryData.interfaceOptions.oracleToQAOptionsData.SNAssignTransTypeList = data.agentInfo.interfaceOptions.oracleToQAOptionsData.SNAssignTransTypeList;
@@ -200,6 +214,11 @@ class optionsController extends configurationInterface {
                         }
                     });
 
+                    if (this.updateSendComplete) {
+                        //this.domain.currentBuRecord.sendOnlyCompletedReceiver = 'T';
+                        this.currentBuRecord.sendOnlyCompletedReceiver = 'T';
+                        this.mutateCurrentBuRecord.sendOnlyCompletedReceiver = 'T';
+                    }
                     this.formatPropertiesForUI();
                 }
             });
@@ -256,23 +275,26 @@ class optionsController extends configurationInterface {
             this.valueChanged();
         }
     }
-    
+
     showReceiverOutDeliverWarning() {
-        if (!this.outboundAgentOptionsData.SendOnlyCompletedReceiver) {
-            //this.warningMessage = this.vari[0].SEND_ONLY_COMPLETED_RECEIVER_WARNING;
+        this.updateSendComplete = false;
+        this.origReceverOutTransactionOption = this.outboundAgentOptionsData.TransactionOption;
+        if (this.currentBuRecord.sendOnlyCompletedReceiver == 'F') {
             this.warningMessage = this.getVariMessage('SEND_ONLY_COMPLETED_RECEIVER_WARNING').replace('%1%', this.vari[0].SEND_ONLY_COMPLETED_RECEIVER);
             angular.element("#warningMessYesNo").modal("show");
         }
     }
 
     clickWarningYes() {
-        this.outboundAgentOptionsData.SendOnlyCompletedReceiver = true;
+        this.updateSendComplete = true;
         angular.element('#warningMessYesNo').modal('hide');
     }
 
     clickWarningNo() {
+        this.updateSendComplete = false;
+        this.outboundAgentOptionsData.TransactionOption = this.origReceverOutTransactionOption;
+        this.domain.recordEdited = false;
         angular.element('#warningMessYesNo').modal('hide');
-        this.doFocus();
     }
 }
 

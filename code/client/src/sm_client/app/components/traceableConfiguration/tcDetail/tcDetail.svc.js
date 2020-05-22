@@ -1,4 +1,4 @@
-// LINT_TAG 56495B38C185F022C014FBD36D90A51BD33A25875861DA649CD94184B2DCDDE1
+// LINT_TAG 9226547DC0298A6D37944F88DAB8EA17E3FC7DCE9177A1B9E0488BA89C924CE9
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -784,13 +784,6 @@ class tcDetailService {
                 "visible":      !massDataEntryActivation,
                 "caption":      lang.ECP_NUMBER
             },
-            {
-                "alignment":    'center',
-                "dataField":    'stepOrder',
-                "allowEditing": userCanEdit,
-                "visible":      true,
-                "caption":      lang.STEP_ORDER
-            },
 
             //TODO add datafield
             {
@@ -825,6 +818,16 @@ class tcDetailService {
                 "dataField":    'inventoryItemNumber',
                 "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowEditDesignRev == 'T',
                 "caption":      lang.INVENTORY_ITEM_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'cureStepOrder',
+                "caption":   lang.CURE_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'cureSubStepOrder',
+                "caption":   lang.CURE_SUB_STEP_ORDER
             },
             {
                 "type":    'buttons',
@@ -1614,6 +1617,7 @@ class tcDetailService {
                 "allowEditing": false,
                 "caption":      lang.PART_PLANNER
             }
+
         ];
         return columns;
     }

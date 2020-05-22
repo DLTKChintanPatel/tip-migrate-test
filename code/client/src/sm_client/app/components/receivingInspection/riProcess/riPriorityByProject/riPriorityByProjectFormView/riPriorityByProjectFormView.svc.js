@@ -1,4 +1,4 @@
-// LINT_TAG A3DDFE8828FEC18D6FEEAB6456E42B31BB4323E34BE07CF67771BDD3D45DAE02
+// LINT_TAG C512252B9B69F46E96FF9A60F52C2D40765037C5002228CC7E43DAAC5C4F0623
 'use strict';
 
 class RiPriorityByProjectFormViewService {
@@ -8,6 +8,10 @@ class RiPriorityByProjectFormViewService {
 
     saveOrUpdateRiPriority(params) {
         return this.dataService.saveOrUpdateRiPriority(params).then(result => result.data);
+    }
+
+    updateRiRecordsPriority(params) {
+        return this.dataService.updateRiRecordsPriority(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

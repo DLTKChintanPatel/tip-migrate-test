@@ -28,7 +28,8 @@
                 </div>
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel"
-                        ng-attr-title="{{vm.vari[0].SCHEDULE_INTERVAL}}" ng-mouseenter="vm.openHelpInfo('Schedule_Interval', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SCHEDULE_INTERVAL}}</label>
+                        ng-attr-title="{{vm.vari[0].SCHEDULE_INTERVAL}}" ng-mouseenter="vm.openHelpInfo('Schedule_Interval', vm)"
+                        ng-if="vm.tRIWarningOptions.ScheduleType" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SCHEDULE_INTERVAL}}</label>
                 </div>
                 <div ng-if="vm.tRIWarningOptions.ScheduleType == 'Weekly'">
                     <div class="col-md-2" style="padding-left: 0;">
@@ -72,6 +73,24 @@
                     <select ng-disabled="vm.screenIsViewOnly" class="form-control" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.tRIWarningOptions.ErrorLoggingName">
                             <option ng-repeat="select in vm.loggingLevel" value="{{select}}">{{select}}</option>
                     </select>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVER}}">{{vm.vari[0].AGENT_SERVER}}</label>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.agentServer" ng-change="vm.valueChanged()">
+                        <option ng-repeat="select in vm.interfaceServer" value="{{select}}">{{select}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PAGE_CONTENT}}">{{vm.vari[0].EMAIL_PAGE_CONTENT}}</label>
+                </div>
+                <div class="col-md-10">
+                    <input ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.PageContent" ng-change="vm.valueChanged()"/>
                 </div>
             </div>
         </div>

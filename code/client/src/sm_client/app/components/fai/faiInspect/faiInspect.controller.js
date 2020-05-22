@@ -1,4 +1,4 @@
-// LINT_TAG 1C8127696249EF3A4776D5640D58E9B9326316FC53B86A8FCD66B007490C059B
+// LINT_TAG 693414ACF9817BAF61030E2A40584B94207CECCCDA65B15E9F3DDC306A47280B
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -68,8 +68,9 @@ class FaiInspectController extends FaiController {
             this.newRecord( this );
         } else {
             this.initAttachmentBars();
-            this.getFaiScope();
-            this.loadUILayout( this );
+            this.changeSelectedRow();
+            // this.getFaiScope();
+            // this.loadUILayout( this );
         }
     }
 
@@ -201,18 +202,17 @@ class FaiInspectController extends FaiController {
                 "ngChangeEventName": "valChanged"
             },
             {
-                "id":             "workOrder",
-                "elementType":    "input",
-                // "elementType":       "searchableinput",
-                "displayLabelID": "WORK_ORDER",
-                "isVisible":      true,
-                "isReadOnly":     false, // this.userViewOnly || !this.domain.isNewRecord || this.domain.userViewOnly,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "domain.currentRecord",
-                "bindValue":      "workOrder",
-                // "ngClickEventName":  "openWorkOrderFind",
-                // "ngChangeEventName": "valChanged"
+                "id":                "workOrder",
+                "elementType":       "searchableinput",
+                "displayLabelID":    "WORK_ORDER",
+                "isVisible":         true,
+                "isReadOnly":        this.userViewOnly || this.domain.isNewRecord || this.domain.userViewOnly,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.currentRecord",
+                "bindValue":         "workOrder",
+                "ngClickEventName":  "openWorkOrderFind",
+                "ngChangeEventName": "valChanged"
             },
             {
                 "id":                "operationCode",
@@ -738,6 +738,11 @@ class FaiInspectController extends FaiController {
             if ( self.domain.isNewRecord ) {
                 let params = angular.copy(self.domain.currentRecord);
                 // new record
+                params.firstDate = this.frmtDateDetailedToDate(params.firstDate);
+                params.dateModified = this.frmtDateDetailedToDate(params.dateModified);
+                params.reviewDate = this.frmtDateDetailedToDate(params.reviewDate);
+                params.dateCompleted = this.frmtDateDetailedToDate(params.dateCompleted);
+                params.configEffectiveDate = this.frmtDateDetailedToDate(params.configEffectiveDate);
                 self.service.saveFirstReceipt(params).then( data => {
                     $log.info( "saveRecord: ", data );
                     if ( data.message ) {
@@ -758,6 +763,11 @@ class FaiInspectController extends FaiController {
                     self.domain.currentRecord.isFaiScopeTextRevised = 'T';
                 }
                 let params = angular.copy(self.domain.currentRecord);
+                params.firstDate = this.frmtDateDetailedToDate(params.firstDate);
+                params.dateModified = this.frmtDateDetailedToDate(params.dateModified);
+                params.reviewDate = this.frmtDateDetailedToDate(params.reviewDate);
+                params.dateCompleted = this.frmtDateDetailedToDate(params.dateCompleted);
+                params.configEffectiveDate = this.frmtDateDetailedToDate(params.configEffectiveDate);
                 this.service.saveFirstReceipt(params).then( data => {
                     $log.info( "saveRecord: ", data );
                     if ( data.message ) {

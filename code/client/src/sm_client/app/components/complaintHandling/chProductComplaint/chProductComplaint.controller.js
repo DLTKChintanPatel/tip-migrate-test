@@ -1,4 +1,4 @@
-// LINT_TAG 2FFCC6895E6CD8B36B59975B6E665D52424F9E7CFE8C84A4C8E084B0D1E3E64A
+// LINT_TAG 6D13C1E9EA462D67D87EBCB5C51DFFA9A8BB327837EB40CE6975C3472C28EFC5
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -1110,7 +1110,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "maxlength":               16
             },
             {
                 "id":                      "productSubGroup",
