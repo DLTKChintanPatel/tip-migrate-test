@@ -416,6 +416,8 @@ class NcListController extends NonconformanceController {
 
                 if (Object.keys(self.domain.getNcData()).length == 0) {
                     self.loadSelectedListRow(self.domain.selectedListRow);
+                    self.ncRowData = self.domain.selectedListRow;
+                    self.domain.setSelectedListRow(this.ncRowData);
                 }
 
                 if (self.ncListGridData && self.ncListGridData.length == 1 && self.autoSelectFirst) {
@@ -803,8 +805,10 @@ class NcListController extends NonconformanceController {
                         this.warningMessage = data.data.message;
                         angular.element('#warningMessNcList').modal('show');
                     } else {
-                        this.refreshData();
+                        //this.refreshData();
                         this.emptyHeaderInfo(this.parentScope);
+                        //grid keeps setting records in header but not actual domain just reloading page instead of requerying to rid the problem
+                        this.$state.go("app.nonconformance.nclist", {}, { "reload": 'app.nonconformance.nclist' });
                     }
                 });
         }
@@ -854,7 +858,9 @@ class NcListController extends NonconformanceController {
         let ncData = this.domain.getNcData();
         let ncRec = ncData ? ncData.ncRecord : {};
         this.clearSelectedLetterAndLine();
-        super.setHeaderInfo(ncRec, this.parentScope);
+        if (ncRec != undefined) {
+            super.setHeaderInfo(ncRec, this.parentScope);
+        }
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
