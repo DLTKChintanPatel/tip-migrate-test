@@ -1,4 +1,4 @@
-// LINT_TAG 760C7A770C3FF2EAEE1404C2B5F7969FDCEA9D9434238FEFC9D8202B2B2E4A23
+// LINT_TAG 35B1973455A7040BEC94CEEB161D142C4DD30D9A8B26B981FD88C95FE92E705F
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -201,6 +201,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     riRecord.dateInsp = riRecord.dateInsp ? new Date(riRecord.dateInsp) : null;
                     riRecord.dateCreated = riRecord.dateCreated ? new Date(riRecord.dateCreated) : null;
                     this.domain.riIdentRec = data;
+                    if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
+                        this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                    }
                     this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                 }
             });

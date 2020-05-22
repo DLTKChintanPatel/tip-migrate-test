@@ -110,7 +110,7 @@
             </div>
             <div class="col-sm-6" id='LINE_DETAILS_COL2' style="min-width:495px">
                 <div class="col-sm-12">
-                    <label for="poHeaderNotes">&nbsp;&nbsp;&nbsp;&nbsp;{{vm.vari[0].PURCHASE_ORDER_HEADER_NOTES}}</label>
+                    <label for="poHeaderNotes" ng-mouseenter="vm.openHelpInfo('Notes', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">&nbsp;&nbsp;&nbsp;&nbsp;{{vm.vari[0].PURCHASE_ORDER_HEADER_NOTES}}</label>
                 </div>
                 <div class="col-sm-12">
                         <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" ng-repeat="element in vm.purchaseOrderLineNotes">
@@ -155,7 +155,7 @@
                     </label>
                 </div>
                 <div class="col-sm-5">
-                    <label for="transactionStatus" style="float:right">{{vm.vari[0].TRANSACTION_STATUS}}</label>
+                    <label for="transactionStatus" style="float:right" ng-mouseenter="vm.openHelpInfo('Baan_Transaction_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRANSACTION_STATUS}}</label>
                 </div>
                 <div class="col-sm-7">
                     <input type="text" readonly class="form-control input-sm" id="transactionStatus" ng-model="vm.poLineService.currentPOLine.transactionStatus" name="none" autocomplete="off">
@@ -173,7 +173,7 @@
                     <input type="text" readonly class="form-control input-sm" id="contractHeader" ng-model="vm.poLineService.currentPOLine.contractHeader" name="none" autocomplete="off">
                 </div>
                 <div class="col-sm-5">
-                    <label for="contractLineItem" style="float:right">{{vm.vari[0].CONTRACT_LINE_ITEM}}</label>
+                    <label for="contractLineItem" style="float:right" ng-mouseenter="vm.openHelpInfo('Contract_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONTRACT_LINE_ITEM}}</label>
                 </div>
                 <div class="col-sm-7">
                     <input type="text" readonly class="form-control input-sm" id="contractLineItem" ng-model="vm.poLineService.currentPOLine.contractLineItem" name="none" autocomplete="off">

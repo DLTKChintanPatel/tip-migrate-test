@@ -1,4 +1,4 @@
-// LINT_TAG 444A05204570E9D4FB6108A49A0E3B75D59630C1697D6DBBBE4ABCC0FDEC7356
+// LINT_TAG 6716648A0A41967CAEBA5F09859D2209A297FB87E21C6AFF6F3DE902BF395935
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -787,7 +787,7 @@ class CaIdentificationController extends CorrectiveActionController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
         },
         {
             "id":                      "productSubgroup",

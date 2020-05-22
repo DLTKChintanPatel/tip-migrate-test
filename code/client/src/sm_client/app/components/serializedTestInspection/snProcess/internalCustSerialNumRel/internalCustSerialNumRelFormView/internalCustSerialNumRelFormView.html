@@ -84,7 +84,7 @@
             </div> -->
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ASSET_IDENTIFIER}}">{{vm.vari[0].ASSET_IDENTIFIER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ASSET_IDENTIFIER}}" ng-mouseenter="vm.openHelpInfo('Identifier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSET_IDENTIFIER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
                     <input type="text" maxlength="10" class="form-control"  ng-model="vm.domain.selectedListRow.assetId" ng-change="vm.dataModified()" ng-disabled="vm.isInternalCustSerialNumRelViewOnly()" name="none" autocomplete="off">

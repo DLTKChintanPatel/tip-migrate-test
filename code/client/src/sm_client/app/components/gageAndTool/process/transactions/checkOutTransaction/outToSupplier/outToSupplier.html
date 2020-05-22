@@ -52,7 +52,7 @@
                         <span class="required">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.outToSupplierInfo.supplier" ng-blur="vm.updateSiteCode()">
+                        <input type="text" id="supplier" class="form-control" capitalize="true" ng-model="vm.domain.outToSupplierInfo.supplier" ng-blur="vm.updateSiteCode()">
                         <span ng-click="vm.showInfoDrilldownFrom(vm.domain.outToSupplierInfo.supplier, vm.vari[0].SUPPLIER, vm.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, vm.domain.outToSupplierInfo.siteCode)" ng-disabled="!vm.domain.outToSupplierInfo.supplier" style="pointer-events: auto;cursor:pointer;left: calc(100% - 70px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
                         <span ng-click="vm.openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -65,7 +65,7 @@
                         <span class="required" ng-show="vm.userData.businessUnitObj.activateSupplierBySiteCode == 'T'">*</span>
                     </div>
                     <div class="col-sm-6">
-                        <select ng-options="item for item in vm.siteCodeList" class="form-control" ng-model="vm.domain.outToSupplierInfo.siteCode"></select>
+                        <select id="siteCode" ng-options="item for item in vm.siteCodeList" class="form-control" ng-model="vm.domain.outToSupplierInfo.siteCode"></select>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -74,7 +74,7 @@
                         <span class="required" ng-show="vm.domain.gtSetup.poValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="text" class="form-control" capitalize="true"  ng-model="vm.domain.outToSupplierInfo.poNumber" ng-change="">
+                        <input type="text" id="poNumber" class="form-control" capitalize="true"  ng-model="vm.domain.outToSupplierInfo.poNumber" ng-change="">
                         <span ng-click="vm.openPoNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -85,7 +85,7 @@
                         <label ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-8 ">
-                        <input type="number" class="form-control"  ng-model="vm.domain.outToSupplierInfo.poLineNumber" ng-change="" ng-disabled="">
+                        <input type="number" id="poLineNumber" class="form-control"  ng-model="vm.domain.outToSupplierInfo.poLineNumber" ng-change="" ng-disabled="">
                     </div>
                 </div>
             </div>
@@ -95,7 +95,7 @@
                         <label ng-mouseenter="vm.openHelpInfo('Shipper_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHIPPER_NUMBER}}</label>
                     </div>
                     <div class="col-sm-8 ">
-                        <input type="text" class="form-control" capitalize="true"  ng-model="vm.domain.outToSupplierInfo.shipperNumber" ng-change="">
+                        <input type="text" id="shipperNumber" class="form-control" capitalize="true"  ng-model="vm.domain.outToSupplierInfo.shipperNumber" ng-change="">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
