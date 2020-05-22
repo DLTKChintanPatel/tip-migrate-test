@@ -318,13 +318,13 @@
     </initializationActionList>
     <preInstallationActionList>
         <autodetectJava>
-            <explanation>Oracle Java Runtime Environment (JRE) 14 update 1(or higher) or OpenJDK 14, update 1(or higher) is required to be installed.</explanation>
+            <explanation>Oracle Java Runtime Environment (JRE) 8 update 251(or higher) or OpenJDK 8 update 192(or higher) is required to be installed.</explanation>
             <promptUser>0</promptUser>
             <selectionOrder>newest</selectionOrder>
             <onErrorActionList>
                 <showWarning>
                     <text>Java is required to run TIPWEB.  An existing installation of Java cannot be found on this system.
-The application supports Oracle Java Runtime Environment (JRE) 14 update 1(or higher) or OpenJDK 14, update 1(or higher). Please install the supported version.
+The application supports Oracle Java Runtime Environment (JRE) 1.8 update 251(or higher) or OpenJDK 1.8 update 192(or higher). Please install the supported version.
 If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </showWarning>
                 <exit>
@@ -1764,6 +1764,10 @@ The installer found Java at = ${javaw_executable}</text>
                 </compareValues>
             </ruleList>
         </actionGroup>
+        <setWindowsACL>
+            <action>allow</action>
+            <files>${installdir}/*</files>
+        </setWindowsACL>
     </postInstallationActionList>
     <preUninstallationActionList>
         <stopWindowsService>
