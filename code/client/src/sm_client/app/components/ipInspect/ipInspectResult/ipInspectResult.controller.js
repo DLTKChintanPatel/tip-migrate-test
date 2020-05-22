@@ -1,4 +1,4 @@
-// LINT_TAG AD0F7D050EF3029FE12102B6598CAA4CFF7C9A5A835B8DF256B1F3E7E942FEF1
+// LINT_TAG 69F0E71760B7C6C754CC9645AEF0A6716C7033FA132AF681D311D82A810DB1EF
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2321,12 +2321,18 @@ class IpInspectResultController extends IpInspectController {
         //      this.entryStateParams.saveInspectionRowRequestDTO.isCompleting = true;
         //     this.dataService.saveInspection(this.entryStateParams.saveInspectionRowRequestDTO, true);  //Don't wait for this to finish.
         // }
-        let serials = this.getSelectedMrbSerials();
+        let mrbSerials = this.getSelectedMrbSerials();
 
         if (!isSerialNumValidated && mrbSerials.length > 0) {
-            this.validateSerialNumForNC(serials, uniqueCriteriaList, instructionsList);
+            this.validateSerialNumForNC(mrbSerials, uniqueCriteriaList, instructionsList);
             return;
         }
+
+        let serials = [];
+
+        mrbSerials.forEach(row => {
+            serials.push(row.serialNum);
+        });
 
         //Make a list of unique serial numbers for the TraceableElements.
         var traceableElements = [];
@@ -3216,7 +3222,7 @@ class IpInspectResultController extends IpInspectController {
         mrbSerials.forEach(serial => {
             let index = this.selectedCriteria.findIndex(row => row.serialNumber === serial.serialNum);
             if (index < 0) {
-                failedSerials.push(serial.beginningSn);
+                failedSerials.push(serial.serialNum);
             }
         });
         if (failedSerials.length > 0) {
@@ -3226,11 +3232,11 @@ class IpInspectResultController extends IpInspectController {
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.createNc(uniqueCriteriaList, instructionsList, true);
+                        this.createNC(uniqueCriteriaList, instructionsList, true);
                     }
                 });
         } else {
-            this.createNc(uniqueCriteriaList, instructionsList, true);
+            this.createNC(uniqueCriteriaList, instructionsList, true);
         }
     }
 }

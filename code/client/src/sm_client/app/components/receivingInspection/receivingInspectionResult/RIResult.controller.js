@@ -1,4 +1,4 @@
-// LINT_TAG F8F7AEA906835EC02175D5B9C439E389E369D0D425541A848513A1963B99C36C
+// LINT_TAG 3C62999D45340E8AEEA985CA998EF0A2F5977ADC23EB23FFC3510C98719B0EBE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1520,7 +1520,7 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     createLinkedNcCallback(ncRecord, selectedRecords) {
-        for (let assigned of this.getMrbSerials()) {
+        for (let assigned of this.getSelectedMrbSerials()) {
             if (!assigned.riNcsn) {
                 assigned.riNcsn = ncRecord.ncsn;
             }
