@@ -144,7 +144,7 @@ class RITraceabilityController extends ReceivingInspectionController {
         this.lotCode =  '';
         this.heatCode =  '';
         this.traceCode = '';
-        this.shelfLifeExpire = this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.calculatedShelfLifeExpiration ? this.domain.modifiedRiIdentRec.calculatedShelfLifeExpiration : null;
+        this.shelfLifeExpire = ((this.domain.modifiedRiIdentRec) ? this.domain.modifiedRiIdentRec.calculatedShelfLifeExpiration : null);
         this.manufacturer = '';
     }
 
@@ -355,6 +355,12 @@ class RITraceabilityController extends ReceivingInspectionController {
 
     addTraceRow() {
         let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
+
+        if (!this.shelfLifeExpire) {
+            this.shelfLifeExpire =
+            ((this.domain.modifiedRiIdentRec) ? this.domain.modifiedRiIdentRec.calculatedShelfLifeExpiration : null);
+        }
+
         let newTrace = {
             "tempKey":         this.RiTraceCount++,
             "shelfLifeExpire": this.shelfLifeExpire,
