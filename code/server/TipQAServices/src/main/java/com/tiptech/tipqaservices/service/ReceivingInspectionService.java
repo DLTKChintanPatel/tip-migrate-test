@@ -466,6 +466,11 @@ public class ReceivingInspectionService {
         if(StringUtils.isEmpty(rt.getAction())) {
             rt.setAction("O");
         }
+
+        if (rt.getShelfLifeExpire() == null && !isNull(riRecord.getDateRec()) && !isNull(riRecord.getPartNumber())) {
+            GItemMaster gItemMaster = itemDAO.getGItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
+            rt.setShelfLifeExpire(calculateShelfLifeExpirationDate(riRecord.getDateRec(), gItemMaster));
+        }
     }
 
     private void copyClause(Session session, long risn, String businessUnit, String clauseCode, Long srcMtsn, String srcBusinessUnit, Long srcAttachmentGrp) throws Exception {
@@ -1158,6 +1163,10 @@ public class ReceivingInspectionService {
         response.setTransactList(tlist);
         response.setModelNumber(aux.getModelNumber());
         response.setProjectDesc(aux.getProjectDesc());
+        if (!isNull(riRecord.getDateRec()) && !isNull(riRecord.getPartNumber())) {
+            GItemMaster gItemMaster = itemDAO.getGItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
+            response.setCalculatedShelfLifeExpirationDate(calculateShelfLifeExpirationDate(riRecord.getDateRec(), gItemMaster));
+        }
         return response;
     }
 
@@ -2450,6 +2459,19 @@ public class ReceivingInspectionService {
         response.setRiCriteriaRecords(recList);
 
         return response;
+    }
+
+    private Date calculateShelfLifeExpirationDate(Date dateRec, GItemMaster itemMaster) {
+        Date shelfLifeExpirationDate = null;
+        if (!isNull(itemMaster) && !isNull(itemMaster) && "T".equals(
+                itemMaster.getTraceByShelfLife()) && itemMaster.getShelfLife() != null &&
+                (itemMaster.getShelfLife() > 0)) {
+            shelfLifeExpirationDate = DateUtils.addDay(
+                            dateRec,
+                            Math.toIntExact(itemMaster.getShelfLife()));
+
+        }
+        return shelfLifeExpirationDate;
     }
 
     private void filterSpecificCriteria(List<InspectionPlanDTO> riCriteriaList, BigDecimal lotQty) throws Exception {
@@ -5703,9 +5725,15 @@ public class ReceivingInspectionService {
         } else {
             newRecord.setDateTransact(utilDAO.getDBCurrentDate());
             newRecord.setBusinessUnit(request.getRiTransactRecord().getBusinessUnit());
+            RiRecord receiver = receivingDAO.getRiRecord(newRecord.getBusinessUnit(), -1L, newRecord.getReceiverNum());
+            if (newRecord.getShelfLifeExpire() == null &&
+                    !isNull(receiver.getDateRec()) && !isNull(receiver.getPartNumber())) {
+                GItemMaster gItemMaster = itemDAO.getGItemMaster(receiver.getPartNumber(), newRecord.getBusinessUnit());
+                newRecord.setShelfLifeExpire(calculateShelfLifeExpirationDate( receiver.getDateRec(),gItemMaster));
+            }
         }
         String[] excluded = {"riTransactPk", "riTransactSn", "businessUnit", "dateTransact", "manufacturerDesc"};
-        copyProperties(request.getRiTransactRecord(), newRecord, excluded);;
+        copyProperties(request.getRiTransactRecord(), newRecord, excluded);
         receivingDAO.updateSaveRiTransact(newRecord, request.isIsNew());
         RiTransactDTO newerRecord = receivingDAO.getRiTransact(newRecord.getRiTransactSn(), businessUnits);
         response.setRiTransactRecord(newerRecord);

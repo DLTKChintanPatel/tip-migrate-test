@@ -1,8 +1,14 @@
 // LINT_TAG FAFEEA3415A499C4758ECA4871B7A3D70A00E1FF3C3809317F59624C4AFEC3CF
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
+import java.util.Date;
 import java.util.List;
 
 public class RIIdentificationRecordDTO extends BaseDTO {
@@ -22,6 +28,10 @@ public class RIIdentificationRecordDTO extends BaseDTO {
     private String traceBySerialNumber;
     private String modelNumber;
     private String projectDesc;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
+    private Date calculatedShelfLifeExpirationDate;
+
 
     private List<String> userAcceptedWarnings;
 
@@ -140,9 +150,12 @@ public class RIIdentificationRecordDTO extends BaseDTO {
         this.traceBySerialNumber = traceBySerialNumber;
     }
 
-    @Override
-    public String toString() {
-        return "RIIdentificationRecordDTO{" + "riRecord=" + riRecord + ", partIsOnHold=" + partIsOnHold + ", partDesc=" + partDesc + ", partCriticalityDesc=" + partCriticalityDesc + ", vname=" + vname + ", contractHeader=" + contractHeader + ", contractLineItem=" + contractLineItem + ", priorityRating=" + priorityRating + ", deliveryDateDetail=" + deliveryDateDetail + ", transactList=" + transactList + ", auditCommentsText=" + auditCommentsText + ", userAcceptedWarnings=" + userAcceptedWarnings + '}';
+    public Date getCalculatedShelfLifeExpirationDate() {
+        return calculatedShelfLifeExpirationDate;
+    }
+
+    public void setCalculatedShelfLifeExpirationDate(Date calculatedShelfLifeExpirationDate) {
+        this.calculatedShelfLifeExpirationDate = calculatedShelfLifeExpirationDate;
     }
 
     public String getModelNumber() {
@@ -159,5 +172,28 @@ public class RIIdentificationRecordDTO extends BaseDTO {
 
     public void setProjectDesc(String projectDesc) {
         this.projectDesc = projectDesc;
+    }
+
+    @Override
+    public String toString() {
+        return "RIIdentificationRecordDTO{" +
+                "riRecord=" + riRecord +
+                ", partIsOnHold='" + partIsOnHold + '\'' +
+                ", partDesc='" + partDesc + '\'' +
+                ", partCriticalityDesc='" + partCriticalityDesc + '\'' +
+                ", vname='" + vname + '\'' +
+                ", contractHeader='" + contractHeader + '\'' +
+                ", contractLineItem=" + contractLineItem +
+                ", priorityRating='" + priorityRating + '\'' +
+                ", deliveryDateDetail=" + deliveryDateDetail +
+                ", transactList=" + transactList +
+                ", linkedNcRecords=" + linkedNcRecords +
+                ", auditCommentsText='" + auditCommentsText + '\'' +
+                ", traceBySerialNumber='" + traceBySerialNumber + '\'' +
+                ", modelNumber='" + modelNumber + '\'' +
+                ", projectDesc='" + projectDesc + '\'' +
+                ", calculatedShelfLifeExpirationDate=" + calculatedShelfLifeExpirationDate +
+                ", userAcceptedWarnings=" + userAcceptedWarnings +
+                '}';
     }
 }

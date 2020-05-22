@@ -334,7 +334,7 @@ public class DateUtils {
     };
     
     //Add a number of Days to a Date.
-    public Date addDay(Date date, int days) {
+    public static Date addDay(Date date, int days) {
         Calendar cal = Calendar.getInstance();
         cal.setTime(date);
         cal.add(Calendar.DAY_OF_YEAR, days);

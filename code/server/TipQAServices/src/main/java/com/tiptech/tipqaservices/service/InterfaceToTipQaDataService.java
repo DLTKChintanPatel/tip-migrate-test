@@ -6450,7 +6450,7 @@ public class InterfaceToTipQaDataService {
                             gItemMaster.getTraceByShelfLife()) && gItemMaster.getShelfLife() != null &&
                             (gItemMaster.getShelfLife() > 0)) {
                         riTransact.setShelfLifeExpire(
-                                DateUtils.addOrSubtractBusinessDays(
+                                DateUtils.addDay(
                                         receiver.getDateRec(),
                                         Math.toIntExact(gItemMaster.getShelfLife())));
                     }

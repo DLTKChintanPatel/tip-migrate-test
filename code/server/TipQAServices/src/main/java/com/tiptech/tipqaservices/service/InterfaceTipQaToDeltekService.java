@@ -59,7 +59,7 @@ import static java.util.Objects.isNull;
 @Service(value = "InterfaceTipQaToDeltekService")
 @Scope("singleton")
 public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
-    final static Logger logger = LogManager.getLogger(InterfaceTipQaToOracleService.class);
+    final static Logger logger = LogManager.getLogger(InterfaceTipQaToDeltekService.class);
     
     @Autowired
     InterfaceDAO interfaceDAO;
