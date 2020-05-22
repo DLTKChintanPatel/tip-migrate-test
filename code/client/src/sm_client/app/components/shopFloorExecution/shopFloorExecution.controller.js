@@ -1,4 +1,4 @@
-// LINT_TAG F562C74A30001D297E2A8EF6EE4B61A0E13D09FB5307E5B3BB34DF9E49FA3A74
+// LINT_TAG DCDDC513E3F57250831DA8008B0161A70A1FA686BCD09F064745C2776068C8DC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6936,9 +6936,27 @@ class ShopFloorExecutionController extends ComponentController {
                         }
                         this.warningMessage = finalMessage;
                         angular.element('#sfeWarningMess').modal('show');
-                    } else if (this.woCanClose == "Y") {
-                        this.warningMessage = this.vari[0].WORK_ORDER_CAN_BE_CLOSED;
-                        angular.element('#sfeWarningMess').modal('show');
+                    } else if (!data.data.workOrderComplete) {
+                        this.domain.messageDialogBoxService.show(this.getVariMessage('OPERATIONS_ARE_STILL_INCOMPLETE_CANNOT_UPDATE_WORK_ORDER_STATUS'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else if (data.data.workOrderComplete && this.woCanClose == "Y") {
+                        this.domain.messageDialogBoxService.show(this.getVariMessage('ALL_OPERATIONS_ARE_NOW_COMPLETE_DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                let params1 = {
+                                    "workOrderOperationStep": this.domain.currentOperationInfo.woOperationStepRecord,
+                                    "currentWoOperationStep": this.domain.currentOperationInfo.woOperationStepRecord,
+                                    "nextWoOperationStep":    this.getNextWoOperationRecord(),
+                                    "serializedWorkOrder":    (this.workOrderSerialNumbers && this.workOrderSerialNumbers.length > 0) ? true : false,
+                                    "serialNumbers":          this.workOrderSerialNumbers ? this.workOrderSerialNumbers : [],
+                                    "customElementsData":     this.customElementsDataFromDb,
+                                    "routeRev":               this.domain.selectedWorkOrderData.routeRev,
+                                    "planNumber":             this.domain.selectedWorkOrderData.planNumber,
+                                    "planRevision":           this.domain.selectedWorkOrderData.planRevision,
+                                    "batchNumber":            null,
+                                    "allocationToCure":       this.failedMatAllocs
+                                };
+                                this.workOrderCompleteFunction(params1);
+                            }
+                        });
                     }
                 }
             });
