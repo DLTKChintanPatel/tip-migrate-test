@@ -356,8 +356,9 @@ class RITraceabilityController extends ReceivingInspectionController {
     addTraceRow() {
         let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
         let newTrace = {
-            "tempKey": this.RiTraceCount++,
-            "isNew":   true
+            "tempKey":         this.RiTraceCount++,
+            "shelfLifeExpire": this.shelfLifeExpire,
+            "isNew":           true
         };
         this.riTraceGridData.push(newTrace);
         this.currentSelectedTrace = newTrace;
