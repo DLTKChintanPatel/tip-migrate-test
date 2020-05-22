@@ -1,4 +1,4 @@
-// LINT_TAG 33BE2F025AE6EE70C0C8064A95E6090D962845FC19762F95B9C5927C6785F707
+// LINT_TAG 99D7F4EAF9C2A3AED8A8C7C03227B774AF4E47DA0283C3108B0802A16AD3C5FE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -371,7 +371,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     } else {
                         data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
                         this.domain.riIdentRec = data;
-                        this.domain.modifiedRiIdentRec = angular.copy(data);
+                        if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
+                            this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                        }
+                        this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                         this.setEditingStatus();
                         resolve(data);
                     }

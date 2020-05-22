@@ -1,4 +1,4 @@
-// LINT_TAG F59E13A62AB2790D8E53F57A10DB4A7DF41E6292C92981B4373C10A05DE482F6
+// LINT_TAG F8F7AEA906835EC02175D5B9C439E389E369D0D425541A848513A1963B99C36C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -129,6 +129,9 @@ class RIResultController extends ReceivingInspectionController {
             } else {
                 data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
                 this.domain.riIdentRec = data;
+                if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
+                    this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                }
                 this.domain.modifiedRiIdentRec = angular.copy(data);
                 this.loadUILayout();
                 this.loadGridData();
@@ -1595,6 +1598,9 @@ class RIResultController extends ReceivingInspectionController {
             } else {
                 this.formatDate(data.data.riRecord);
                 this.domain.riIdentRec = data.data;
+                if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
+                    this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                }
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                 this.domain.currentSelectedRI = this.domain.riIdentRec.riRecord;
             }
