@@ -6397,6 +6397,8 @@ public class NonconformanceService {
                     record.setCheckedInBy(req.getLoginId());
                     record.setDateCheckedIn(checkedDate);
                     record.setNcLocation(req.getLocationCode());
+                    record.setCheckedOutBy(null);
+                    record.setDateCheckedOut(null);
                     break;
                 case "R":
                     record.setCheckedInBy(null);
