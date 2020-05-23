@@ -255,6 +255,9 @@
                         <distributionFile>
                             <origin>sm_installation_root/TIPEncryptor.class</origin>
                         </distributionFile>
+						<distributionFile>
+                            <origin>sm_installation_root/SQLViewUtilty.jar</origin>
+                        </distributionFile>
                     </distributionFileList>
                 </folder>
                 <folder>
