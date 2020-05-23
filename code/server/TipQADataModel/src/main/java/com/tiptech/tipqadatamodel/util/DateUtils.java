@@ -566,7 +566,7 @@ public class DateUtils {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         Date date;
         date = null;
-        try {               
+        try {
             if ( ! StringHelper.isNullorEmpty(iso) ) {
                 date = sdf.parse(iso);
             }
@@ -574,6 +574,14 @@ public class DateUtils {
             date = null;
         }
         return date;
+    }
+
+    public Date getDateForMissingGHostTableDate() {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(getCurrentDBDate());
+        cal.add(Calendar.MONTH,-1);
+        Date result = cal.getTime();
+        return result;
     }
 
 }

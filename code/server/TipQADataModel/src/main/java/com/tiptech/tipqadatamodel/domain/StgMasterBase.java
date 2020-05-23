@@ -60,19 +60,9 @@ public class StgMasterBase extends StgBase {
         this.hostOrganization = hostOrganization;
     }
 
-
-
     public void generateDefaultValues(AgentInfoDTO agentInfo) {
         super.generateDefaultValues(agentInfo);
         this.setHostMrpType(agentInfo.getMrpType());
-    }
-    
-    public Date getValidDate(Date givenDate) {
-        Date baseDate = DateUtils.getDateFromISOString("1970-01-01 01:00:00");
-        if (givenDate != null && baseDate.after(givenDate)) {
-            givenDate = null;
-        }
-        return givenDate;
     }
     
 }
