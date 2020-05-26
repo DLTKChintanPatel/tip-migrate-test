@@ -1,4 +1,4 @@
-// LINT_TAG 2BBFB161261619ED0846937AE1D86047DA3B7428EB09BFD72BD43DEE517350C7
+// LINT_TAG 3274BBE0987C6A6DB1B41D72EFF91989BEC297371EBF421AF48DD60104A63B90
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -151,6 +151,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 "onChange": function(contents, $editable) {
                     if (self.canEditOrDeleteSpecificInstruction() && self.domain.workInstructions.recordEdited == false) {
                         self.updateSpecificInstructionText();
+                        $('#summernote').summernote('insertText', '');
                     }
                 }
             },
@@ -259,6 +260,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                             element.embeddedHtml = true;
                             element.isVisible = true;
                             element.isReadOnly = true;
+                            element.updateElement = true;
+                            element.isRequired = element.isRequired == 'T' ? true : false;
                         });
                         data.elements.forEach(item => this.setAssetRecordTypeElementLabel(item));
                         this.customDataCaptureView = data.elements;
@@ -279,7 +282,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         var fillElements = document.getElementsByClassName("customElement");
         for (var n = 0; n < fillElements.length; n++) {
             if (fillElements[n].id != 0) {
-                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
+                let html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span></span>`);
                 let element = document.getElementById(fillElements[n].id);
                 element = angular.element(element);
                 element.append(html);
@@ -460,6 +463,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         elementToView.isDataModified = false;
         elementToView.embeddedHtml = true;
         elementToView.isReadOnly = true;
+        elementToView.updateElement = true;
         // if (elementToView.elementType === 'timeControlled') {
         //     elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         // } else if (elementToView.elementType === 'timeLapseEvent') {
@@ -498,7 +502,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             }
             this.domain.workInstructions.specificInstructionsHeaderText = this.domain.workInstructions.specificInstructionsHeaderText.replace( '<span style="display:none">%&amp;@&amp;%</span>', '&nbsp<span id="' + elementToView.elementId + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp' );
             setTimeout(() => {
-                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
+                let html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span></span>`);
                 let element = document.getElementById(elementToView.elementId);
                 element = angular.element(element);
                 element.append(html);
@@ -545,8 +549,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         for (var i = 0; i < elements.length; i++) {
             if (elementIds.indexOf(Number(elements[i].id)) === -1 && elements[i].id != 0) {
                 elementIds.push(Number(elements[i].id));
-                elementList[Number(elements[i].id)] = "F";
                 var element = this.customDataCaptureView.find(x => x.elementId  == elements[i].id);
+                elementList[Number(elements[i].id)] = element.isRequired ? "T" : "F";
                 if (element.elementType == 'recordAsset') {
                     let attr = {};
                     if (element.assetInputType === "assetNumber") {
