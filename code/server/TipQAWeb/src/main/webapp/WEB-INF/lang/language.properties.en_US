@@ -9970,3 +9970,4 @@ COMPLETE_REOPEN_TASKS = Complete/Reopen Tasks
 APPLIES_TO_TCM = Applies to TCM
 ENTER_START_SN=Please enter a Starting Serial Number before continuing
 OPERATIONS_ARE_STILL_INCOMPLETE_CANNOT_UPDATE_WORK_ORDER_STATUS = Operations are still incomplete. Work Order Status cannot be completed.
+DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE=Do you want to update the Work Order Status to Complete?
