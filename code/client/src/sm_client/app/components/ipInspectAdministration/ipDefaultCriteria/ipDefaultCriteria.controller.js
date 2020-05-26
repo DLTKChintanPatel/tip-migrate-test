@@ -1,4 +1,4 @@
-// LINT_TAG 88FC7E679A76EDD3E5B3374BEBC48321D9B000DD1B36163F8C5D8CAEBAF6F02F
+// LINT_TAG F68F360BCA1F865FC4A5A1FBB7494F51FB532FEFDCE204E169EF43979274CA30
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -11,6 +11,7 @@ class IpDefaultCriteriaController extends ComponentController {
         this.Scope = $scope.vm;
         this.critCodeScope = $scope;
         this.$state = $state;
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.defaultCriteriaService = ipdefaultcriteriaservice;
@@ -627,6 +628,16 @@ class IpDefaultCriteriaController extends ComponentController {
         this.dataChanged();
     }
 
+    warnClickOK () {
+        switch (this.warningMessage) {
+            case this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE'):
+                this.timeout(() => $('numberRowsPerPiece').focus(), 10);
+                break;
+            default:
+                break;
+        }
+    }
+
     validateCriteriaBeforeSaving() {
         let isValid = true;
         if (this.critRecord.planCode == '1916' && !this.critRecord.classification) {
@@ -653,6 +664,10 @@ class IpDefaultCriteriaController extends ComponentController {
              && this.getFieldValue("classCriticalityCode", this.critRecord.classification, "classification", this.classCodeList) != 'Critical'
              && this.levelElementArrayList.length > 0 && this.critRecord.inspectionLevel == this.levelElementArrayList[this.levelElementArrayList.length - 1].value) {
             this.warningMessage = this.getVariMessage('CLASSCODE_REQUIRED_1916');
+            angular.element("#ipCommonCriteriaDetailWarningModal").modal("show");
+            isValid = false;
+        } else if (this.critRecord.preloadQtyType == 'S' && (!this.critRecord.numberRowsPerPiece || this.critRecord.numberRowsPerPiece < 1)) {
+            this.warningMessage = this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE');
             angular.element("#ipCommonCriteriaDetailWarningModal").modal("show");
             isValid = false;
         }

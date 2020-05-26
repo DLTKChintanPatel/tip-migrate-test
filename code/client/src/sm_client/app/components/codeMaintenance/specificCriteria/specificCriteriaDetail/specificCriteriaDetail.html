@@ -300,7 +300,7 @@
                         </label> 
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.preloadQtyType != 'S'" ng-model="vm.critRecord.numberRowsPerPiece" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"/>
+                        <input type="number" id="numberRowsPerPiece" max="9999999999" min="1" step="1" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.preloadQtyType != 'S'" ng-model="vm.critRecord.numberRowsPerPiece" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"/>
                     </div>
                 </div>          
             </div>
