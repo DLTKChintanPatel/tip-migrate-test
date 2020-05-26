@@ -1,4 +1,4 @@
-// LINT_TAG 7BE81FF0F07CC9D18014D62A93A202691BA3D63FE3DC89C09655D0E8205C1EE7
+// LINT_TAG AC51AF975FE16F96CE058B2C6234805D6702FA7281759E228DEF260DA65547E5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2755,7 +2755,7 @@ public class ShopFloorService {
                 break;
             }
         }
-        if(allOperationsComplete){
+        if(allOperationsComplete || request.isForceClose()){
             GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(request.getWorkOrderOperationStep().getBusinessUnit());
             if(businessUnitObj.getActivateOutboundMfg().equals("T")){
                 createOutBoudRecordsForShopFloorWO(request);

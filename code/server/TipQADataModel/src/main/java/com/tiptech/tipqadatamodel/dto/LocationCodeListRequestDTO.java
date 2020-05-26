@@ -1,4 +1,4 @@
-// LINT_TAG C1EF49EF0008A19253107651B7631FFD9C9E590F3476E2B40E6C39E8F6D6DCCA
+// LINT_TAG 465052A954E4624B505FEE54823B42469ABD4467352BE9D6B702D5B99AAA0388
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,18 @@ public class LocationCodeListRequestDTO extends BaseRequestDTO{
     private String primaryLocationContact;
     private String secondaryLocationContact;
     private String alternateLocationContact;
-    private String appliesToIm;
+    private String useLocToBinLocRel;
+    private String appliesToAm;
+    private String appliesToCa;
+    private String appliesToCh;
+    private String appliesToDm;
+    private String appliesToGt;
+    private String appliesToTcm;
+    private String appliesToIp;
+    private String appliesToNc;
+    private String appliesToRi;
+    private String appliesToSn;
+    private String appliesToTm;
 
     public String getLocateCode() {
         return locateCode;
@@ -67,17 +78,123 @@ public class LocationCodeListRequestDTO extends BaseRequestDTO{
         this.alternateLocationContact = alternateLocationContact;
     }
 
-    public String getAppliesToIm() {
-        return appliesToIm;
+    public String getUseLocToBinLocRel() {
+        return useLocToBinLocRel;
     }
 
-    public void setAppliesToIm(String appliesToIm) {
-        this.appliesToIm = appliesToIm;
+    public void setUseLocToBinLocRel(String useLocToBinLocRel) {
+        this.useLocToBinLocRel = useLocToBinLocRel;
     }
 
+    public String getAppliesToAm() {
+        return appliesToAm;
+    }
+
+    public void setAppliesToAm(String appliesToAm) {
+        this.appliesToAm = appliesToAm;
+    }
+
+    public String getAppliesToCa() {
+        return appliesToCa;
+    }
+
+    public void setAppliesToCa(String appliesToCa) {
+        this.appliesToCa = appliesToCa;
+    }
+
+    public String getAppliesToCh() {
+        return appliesToCh;
+    }
+
+    public void setAppliesToCh(String appliesToCh) {
+        this.appliesToCh = appliesToCh;
+    }
+
+    public String getAppliesToDm() {
+        return appliesToDm;
+    }
+
+    public void setAppliesToDm(String appliesToDm) {
+        this.appliesToDm = appliesToDm;
+    }
+
+    public String getAppliesToGt() {
+        return appliesToGt;
+    }
+
+    public void setAppliesToGt(String appliesToGt) {
+        this.appliesToGt = appliesToGt;
+    }
+
+    public String getAppliesToTcm() {
+        return appliesToTcm;
+    }
+
+    public void setAppliesToTcm(String appliesToTcm) {
+        this.appliesToTcm = appliesToTcm;
+    }
+
+    public String getAppliesToIp() {
+        return appliesToIp;
+    }
+
+    public void setAppliesToIp(String appliesToIp) {
+        this.appliesToIp = appliesToIp;
+    }
+
+    public String getAppliesToNc() {
+        return appliesToNc;
+    }
+
+    public void setAppliesToNc(String appliesToNc) {
+        this.appliesToNc = appliesToNc;
+    }
+
+    public String getAppliesToRi() {
+        return appliesToRi;
+    }
+
+    public void setAppliesToRi(String appliesToRi) {
+        this.appliesToRi = appliesToRi;
+    }
+
+    public String getAppliesToSn() {
+        return appliesToSn;
+    }
+
+    public void setAppliesToSn(String appliesToSn) {
+        this.appliesToSn = appliesToSn;
+    }
+
+    public String getAppliesToTm() {
+        return appliesToTm;
+    }
+
+    public void setAppliesToTm(String appliesToTm) {
+        this.appliesToTm = appliesToTm;
+    }
+    
     @Override
     public String toString() {
-        return "LocationCodeListRequestDTO{" + "locateCode=" + locateCode + ", rStatus=" + rStatus + ", locateCodeDesc=" + locateCodeDesc + ", primaryLocationContact=" + primaryLocationContact + ", secondaryLocationContact=" + secondaryLocationContact + ", alternateLocationContact=" + alternateLocationContact + '}';
+        return "LocationCodeListRequestDTO{" +
+                "locateCode='" + locateCode + '\'' +
+                ", rStatus='" + rStatus + '\'' +
+                ", locateCodeDesc='" + locateCodeDesc + '\'' +
+                ", primaryLocationContact='" + primaryLocationContact + '\'' +
+                ", secondaryLocationContact='" + secondaryLocationContact + '\'' +
+                ", alternateLocationContact='" + alternateLocationContact + '\'' +
+                ", useLocToBinLocRel='" + useLocToBinLocRel + '\'' +
+                ", appliesToAm='" + appliesToAm + '\'' +
+                ", appliesToCa='" + appliesToCa + '\'' +
+                ", appliesToCh='" + appliesToCh + '\'' +
+                ", appliesToDm='" + appliesToDm + '\'' +
+                ", appliesToGt='" + appliesToGt + '\'' +
+                ", appliesToTcm='" + appliesToTcm + '\'' +
+                ", appliesToIp='" + appliesToIp + '\'' +
+                ", appliesToNc='" + appliesToNc + '\'' +
+                ", appliesToRi='" + appliesToRi + '\'' +
+                ", appliesToSn='" + appliesToSn + '\'' +
+                ", appliesToTm='" + appliesToTm + '\'' +
+                '}';
     }
-
 }
