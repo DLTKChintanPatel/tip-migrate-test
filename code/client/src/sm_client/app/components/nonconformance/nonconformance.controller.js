@@ -1,4 +1,4 @@
-// LINT_TAG E0566CE4D5F426CDA395FBE7E480CCB793BA91ABBB2C7C40015CBE307B5E75B7
+// LINT_TAG A2AC9EE72F1FD38B08D76DEA019E1068DC5F5D68125A1CFE979DA9DF85700FA8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2893,7 +2893,8 @@ class NonconformanceController extends ComponentController {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data = {};
                     data.elementId = key;
-                    data.carryForwardData = this.lookUpUIElementById[key].carryForwardData;
+                    data.carryForwardData =  ((this.lookUpUIElementById &&
+                        this.lookUpUIElementById[key]) ? this.lookUpUIElementById[key].carryForwardData : null);
 
                     if (!data.carryForwardData || data.carryForwardData == "F") {
                         data.carryForwardData = false;

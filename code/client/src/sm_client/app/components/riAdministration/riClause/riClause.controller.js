@@ -1,4 +1,4 @@
-// LINT_TAG C45D8F75D5C4215EEAB0F2D7EA6E582C7CCB43F3D13EDF8ADF42F381FAEE07BA
+// LINT_TAG 8745397CD266DF0E73485A452EC3709F295CCD3DF0A08BF5E79062DFBB3755D0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -47,6 +47,22 @@ class RiClauseController extends ComponentController {
         } else {
             this.domain.isScreenReadOnly = true;
         }
+    }
+
+    hasNext() {
+        let res = false;
+        if (this.domain.originalGridDataResults && this.domain.originalGridDataResults.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridDataResults.length - 1 ) {
+            res = true;
+        }
+        return res;
+    }
+
+    hasPrevious() {
+        let res = false;
+        if (this.domain.currentRecordIndex > 0) {
+            res = true;
+        }
+        return res;
     }
 
     prevRecord() {
