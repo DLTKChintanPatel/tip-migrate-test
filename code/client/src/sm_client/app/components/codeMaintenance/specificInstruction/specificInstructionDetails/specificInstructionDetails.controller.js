@@ -1,4 +1,4 @@
-// LINT_TAG DFC38048C4FDD76AD018402949D35230331E0C9B6CE6220BADE42899ED0FEB24
+// LINT_TAG 916D1DB79A86C1BCC9011A75F179972DD5F958CB3282CD0B865237362DE1C635
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -139,6 +139,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 "onChange": function(contents, $editable) {
                     if (self.domain.isDataModified == false) {
                         self.updateSpecificInstructionText();
+                        $('#summernote').summernote('insertText', '');
                     }
                 }
             },
@@ -710,8 +711,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         for (var i = 0; i < elements.length; i++) {
             if (elementIds.indexOf(Number(elements[i].id)) === -1 && elements[i].id != 0) {
                 elementIds.push(Number(elements[i].id));
-                elementList[Number(elements[i].id)] = "F";
                 var element = this.customDataCaptureView.find(x => x.elementId  == elements[i].id);
+                elementList[Number(elements[i].id)] = element.isRequired ? "T" : "F";
                 if (element.elementType == 'recordAsset') {
                     let attr = {};
                     if (element.assetInputType === "assetNumber") {
@@ -797,6 +798,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                             element.embeddedHtml = true;
                             element.isVisible = true;
                             element.isReadOnly = true;
+                            element.updateElement = true;
+                            element.isRequired = element.isRequired == 'T' ? true : false;
                         });
                         data.elements.forEach(item => {
                             this.setAssetRecordSpecData(item);
@@ -817,7 +820,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         var fillElements = document.getElementsByClassName("customElement");
         for (var n = 0; n < fillElements.length; n++) {
             if (fillElements[n].id != 0) {
-                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
+                let html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span></span>`);
                 let element = document.getElementById(fillElements[n].id);
                 element = angular.element(element);
                 element.append(html);
@@ -1068,6 +1071,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         elementToView.canDelete = false;
         elementToView.isDataModified = false;
         elementToView.embeddedHtml = true;
+        elementToView.updateElement = true;
         elementToView.isReadOnly = true;
         // if (elementToView.elementType === 'timeControlled') {
         //     elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
@@ -1108,7 +1112,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             }
             this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( '<span style="display:none">%&amp;@&amp;%</span>', '&nbsp<span id="' + elementToView.elementId + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp' );
             this.timeout(() => {
-                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
+                let html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span></span>`);
                 let element = document.getElementById(elementToView.elementId);
                 element = angular.element(element);
                 element.append(html);

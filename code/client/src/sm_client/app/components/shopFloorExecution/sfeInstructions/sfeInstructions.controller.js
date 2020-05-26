@@ -1,4 +1,4 @@
-// LINT_TAG AC40FD69D7EEB5EB316D446E9F2068C6AAED5079EA797C0338EA6414A29E8926
+// LINT_TAG F73F72561CD45609AFD8812C642432F567578678220EF5C734647B57388A848C
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -214,7 +214,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             this.customDataCaptureInstView.forEach(element => {
                 element.embeddedHtml = true;
                 element.id = element.elementId;
-                element.isRequired = element.isRequired === "T" ? true : false;
+                element.isRequired = (element.isRequired === "T" || element.isRequired == true) ? true : false;
                 element.mruCapable = element.mruCapable === "T" ? true : false;
                 if (this.domain.sfeViewOnly || this.recordIsViewOnly) {
                     element.isReadOnly = true;
@@ -555,7 +555,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     "moduleFk":           this.domain.currentOperationInfo.operation.goperationPk,
                     "moduleRev":          this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
                     "screenName":         "specificInstructions",
-                    "customDataEdited":   true
+                    "customDataEdited":   true,
+                    "batchRecordDTO":     batchRecordsDTO
                 };
                 this.instructionService.saveCustomElementDataForSn(params).then(data => {
                     let message = data.message;
