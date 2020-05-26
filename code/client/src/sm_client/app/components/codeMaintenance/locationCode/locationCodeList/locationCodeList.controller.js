@@ -1,4 +1,4 @@
-// LINT_TAG 12911263E1C3E01722AEC1D2C24F6B901DE3624848B1189E4127646E8955B428
+// LINT_TAG D3CE6B8706A50E737BD631082669262FEE2D11EB944BDC6E5C70A53E55176299
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
@@ -152,7 +152,7 @@ class LocationCodeListController extends LocationCodeController {
             {
                 "alignment": 'center',
                 "dataField": 'appliesToIm',
-                "caption":   lang.APPLIES_TO_IM
+                "caption":   lang.APPLIES_TO_TCM
             },
             {
                 "alignment": 'center',
