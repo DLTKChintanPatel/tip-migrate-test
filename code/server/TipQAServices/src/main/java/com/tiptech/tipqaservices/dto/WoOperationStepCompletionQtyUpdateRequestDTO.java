@@ -1,4 +1,4 @@
-// LINT_TAG 6C1723D7EC915ABD26317ED3ACA74DC121435F404319A8B2C4F352371532AD73
+// LINT_TAG C98155B8ADA13D3A1AD2D99786F6467FBCE6C7ADE93BB1EB371C93731B2763B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,7 @@ public class WoOperationStepCompletionQtyUpdateRequestDTO {
     private long planRevision;
     private String batchNumber;
     private List<ImMaterialAllocation> allocationToCure;
+    private boolean forceClose;
     
     public WoOperationStepCompletionQtyUpdateRequestDTO() {
     }
@@ -119,5 +120,13 @@ public class WoOperationStepCompletionQtyUpdateRequestDTO {
 
     public void setAllocationToCure(List<ImMaterialAllocation> allocationToCure) {
         this.allocationToCure = allocationToCure;
+    }
+
+    public boolean isForceClose() {
+        return forceClose;
+    }
+
+    public void setForceClose(boolean forceClose) {
+        this.forceClose = forceClose;
     }
 }

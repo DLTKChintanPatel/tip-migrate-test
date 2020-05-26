@@ -1,14 +1,15 @@
-// LINT_TAG 5CE72E969BBFD0B5672CB82CD340EA585F69BD8666DA5C05600BD0140D3471DD
+// LINT_TAG 65EC7FC2E4AC6102D767A2030EA00A7D039E51D1C02A00D8456FF14CECECDF50
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dao;
+
 import com.tiptech.tipqadatamodel.domain.GLocToBinLocRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
+import com.tiptech.tipqadatamodel.dto.LocationCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -18,6 +19,8 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 /**
  *
@@ -31,48 +34,81 @@ public class GLocationCodeDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<GLocationCodes> getLocationList(String locateCode, String locateCodeDesc, String primaryLocationContact, String secondaryLocationContact, String alternateLocationContact, String RStatus, List<String> businessUnits, String appliesToIm){
+    public List<GLocationCodes> getLocationList(LocationCodeListRequestDTO req, List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GLocationCodes.class);
-        if(!StringHelper.isNullorEmpty(locateCode)){
-            if(locateCode.contains("%") || locateCode.contains("_")){
-                cr.add(Restrictions.like("locateCode", locateCode));
+        if(!StringHelper.isNullorEmpty(req.getLocateCode())){
+            if(req.getLocateCode().contains("%") || req.getLocateCode().contains("_")){
+                cr.add(Restrictions.like("locateCode", req.getLocateCode()));
             }else{
-                cr.add(Restrictions.eq("locateCode", locateCode));
+                cr.add(Restrictions.eq("locateCode", req.getLocateCode()));
             }
         }
-        if(!StringHelper.isNullorEmpty(locateCodeDesc)){
-            if(locateCodeDesc.contains("%") || locateCodeDesc.contains("_")){
-                cr.add(Restrictions.like("locateCodeDesc", locateCodeDesc));
+        if(!StringHelper.isNullorEmpty(req.getLocateCodeDesc())){
+            if(req.getLocateCodeDesc().contains("%") || req.getLocateCodeDesc().contains("_")){
+                cr.add(Restrictions.like("locateCodeDesc", req.getLocateCodeDesc()));
             }else{
-                cr.add(Restrictions.eq("locateCodeDesc", locateCodeDesc));
+                cr.add(Restrictions.eq("locateCodeDesc", req.getLocateCodeDesc()));
             }
         }
-        if(!StringHelper.isNullorEmpty(primaryLocationContact)){
-            if(primaryLocationContact.contains("%") || primaryLocationContact.contains("_")){
-                cr.add(Restrictions.like("primaryLocationContact", primaryLocationContact));
+        if(!StringHelper.isNullorEmpty(req.getPrimaryLocationContact())){
+            if(req.getPrimaryLocationContact().contains("%") || req.getPrimaryLocationContact().contains("_")){
+                cr.add(Restrictions.like("primaryLocationContact", req.getPrimaryLocationContact()));
             }else{
-                cr.add(Restrictions.eq("primaryLocationContact", primaryLocationContact));
+                cr.add(Restrictions.eq("primaryLocationContact", req.getPrimaryLocationContact()));
             }
         }
-        if(!StringHelper.isNullorEmpty(secondaryLocationContact)){
-            if(secondaryLocationContact.contains("%") || secondaryLocationContact.contains("_")){
-                cr.add(Restrictions.like("secondaryLocationContact", secondaryLocationContact));
+        if(!StringHelper.isNullorEmpty(req.getSecondaryLocationContact())){
+            if(req.getSecondaryLocationContact().contains("%") || req.getSecondaryLocationContact().contains("_")){
+                cr.add(Restrictions.like("secondaryLocationContact", req.getSecondaryLocationContact()));
             }else{
-                cr.add(Restrictions.eq("secondaryLocationContact", secondaryLocationContact));
+                cr.add(Restrictions.eq("secondaryLocationContact", req.getSecondaryLocationContact()));
             }
         }
-        if(!StringHelper.isNullorEmpty(alternateLocationContact)){
-            if(alternateLocationContact.contains("%") || alternateLocationContact.contains("_")){
-                cr.add(Restrictions.like("alternateLocationContact", alternateLocationContact));
+        if(!StringHelper.isNullorEmpty(req.getAlternateLocationContact())){
+            if(req.getAlternateLocationContact().contains("%") || req.getAlternateLocationContact().contains("_")){
+                cr.add(Restrictions.like("alternateLocationContact", req.getAlternateLocationContact()));
             }else{
-                cr.add(Restrictions.eq("alternateLocationContact", alternateLocationContact));
+                cr.add(Restrictions.eq("alternateLocationContact", req.getAlternateLocationContact()));
             }
         }
-        if(!StringHelper.isNullorEmpty(appliesToIm)) {
-            cr.add(Restrictions.eq("appliesToIm", appliesToIm));
+        if(!StringHelper.isNullorEmpty( req.getAppliesToAm())) {
+            cr.add(Restrictions.eq("appliesToAm",  req.getAppliesToAm()));
         }
-        cr.add(Restrictions.eq("RStatus", RStatus));
+        if(!StringHelper.isNullorEmpty( req.getAppliesToCa())) {
+            cr.add(Restrictions.eq("appliesToCa",  req.getAppliesToCa()));
+        }
+        if(!StringHelper.isNullorEmpty( req.getAppliesToCh())) {
+            cr.add(Restrictions.eq("appliesToCh",  req.getAppliesToCh()));
+        }
+        if(!StringHelper.isNullorEmpty( req.getAppliesToDm())) {
+            cr.add(Restrictions.eq("appliesToDm",  req.getAppliesToDm()));
+        }
+        if(!StringHelper.isNullorEmpty( req.getAppliesToGt())) {
+            cr.add(Restrictions.eq("appliesToGt",  req.getAppliesToGt()));
+        }
+        if(!StringHelper.isNullorEmpty( req.getAppliesToTcm())) {
+            cr.add(Restrictions.eq("appliesToIm",  req.getAppliesToTcm()));
+        }
+        if(!StringHelper.isNullorEmpty( req.getAppliesToIp())) {
+            cr.add(Restrictions.eq("appliesToIp",  req.getAppliesToIp()));
+        }
+        if(!StringHelper.isNullorEmpty( req.getAppliesToNc())) {
+            cr.add(Restrictions.eq("appliesToNc",  req.getAppliesToNc()));
+        }
+        if(!StringHelper.isNullorEmpty( req.getAppliesToRi())) {
+            cr.add(Restrictions.eq("appliesToRi",  req.getAppliesToRi()));
+        }
+        if(!StringHelper.isNullorEmpty( req.getAppliesToSn())) {
+            cr.add(Restrictions.eq("appliesToSn",  req.getAppliesToSn()));
+        }
+        if(!StringHelper.isNullorEmpty( req.getAppliesToTm())) {
+            cr.add(Restrictions.eq("appliesToTm",  req.getAppliesToTm()));
+        }
+        if(!StringHelper.isNullorEmpty( req.getUseLocToBinLocRel())) {
+            cr.add(Restrictions.eq("useLocToBinLocRel",  req.getUseLocToBinLocRel()));
+        }
+        cr.add(Restrictions.eq("RStatus", req.getrStatus()));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         List<GLocationCodes> response = cr.list();
         return response;

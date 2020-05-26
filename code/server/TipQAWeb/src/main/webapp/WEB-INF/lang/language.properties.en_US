@@ -9967,4 +9967,6 @@ CONFIRM_DISCARD_ASSET_RECORDS_TO_BE_COPIED=Are you sure you want to discard all 
 COPY_STATUS=Copy Status
 DM_VIWER_ONLY = Access limited to Document Viewer Only
 COMPLETE_REOPEN_TASKS = Complete/Reopen Tasks
+APPLIES_TO_TCM = Applies to TCM
 ENTER_START_SN=Please enter a Starting Serial Number before continuing
+DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE=Do you want to update the Work Order Status to Complete?
