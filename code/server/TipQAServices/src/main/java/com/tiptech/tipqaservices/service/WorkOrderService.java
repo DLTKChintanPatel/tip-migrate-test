@@ -1,4 +1,4 @@
-// LINT_TAG 13DD796D6E0F6A4C6D35A8C44559BD00711D4F1D1119DF620621C9369B104CE
+// LINT_TAG 5842F023B153BDFEB05E76E6F68906A9A8D54624E6DA86D53F3CCC6524052189
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1415,14 +1415,6 @@ public class WorkOrderService {
         orderQty = gWorkOrders.getOrderQty();
 
         List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList = workOrderDAO.getGWorkOrderOperationSteps(req.getOrderNum(), req.getBusinessUnit(), routeRev);
-
-        response.setWorkOrderComplete(true);
-
-        for(GWorkOrderOperationSteps step : gWorkOrderOperationStepsList) {
-            if(!"C".equals(step.getOperationStatus())) {
-                response.setWorkOrderComplete(false);
-            }
-        }
 
         gBusinessUnit = (GBusinessUnit)businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         if(isNull(gBusinessUnit)) {
