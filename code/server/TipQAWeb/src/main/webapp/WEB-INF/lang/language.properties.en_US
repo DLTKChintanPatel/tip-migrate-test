@@ -9970,3 +9970,4 @@ COMPLETE_REOPEN_TASKS = Complete/Reopen Tasks
 APPLIES_TO_TCM = Applies to TCM
 ENTER_START_SN=Please enter a Starting Serial Number before continuing
 DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE=Do you want to update the Work Order Status to Complete?
+PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE = Please specify the number of rows per piece
