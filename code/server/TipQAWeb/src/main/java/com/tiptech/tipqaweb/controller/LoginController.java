@@ -373,7 +373,7 @@ public class LoginController {
     }
     
     @RequestMapping(value = "/sqm/callback", method = RequestMethod.POST)
-    public String sqmCallback(@RequestParam("username") String username, @RequestParam("businessUnit") String businessUnit, @RequestParam("moduleId") String moduleId, HttpServletRequest request){
+    public String sqmCallback(@RequestParam(name = "username", required = false) String username, @RequestParam(name = "businessUnit", required = false) String businessUnit, @RequestParam(name = "moduleId", required = false) String moduleId, HttpServletRequest request){
          try {
           
             UserLoginRequestDTO login = new UserLoginRequestDTO();

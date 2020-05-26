@@ -575,7 +575,7 @@ public class DMDocumentController {
     }
 
     @RequestMapping(value = "/dm/uploadDmDocument", method = RequestMethod.POST, consumes = {"multipart/form-data"})
-    public DmCreateAttachmentWithoutContentDTO uploadDmDocument(@RequestParam("file") MultipartFile file, @RequestParam("documentStoredAs") String documentStoredAs) {
+    public DmCreateAttachmentWithoutContentDTO uploadDmDocument(@RequestParam(name = "file", required = false) MultipartFile file, @RequestParam(name = "documentStoredAs", required = false) String documentStoredAs) {
         DmCreateAttachmentWithoutContentDTO response = null;
         try {
             response = dmDocumentService.uploadDmCreateAttachment(file, documentStoredAs);

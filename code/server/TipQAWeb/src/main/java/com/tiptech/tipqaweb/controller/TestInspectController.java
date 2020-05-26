@@ -534,7 +534,7 @@ public class TestInspectController {
     }
     
     @RequestMapping(value = "/cm/inspectionMachineFunction", method = RequestMethod.GET)
-    public InspectMachineFunctionResponseDTO inspectMachineFunction(@RequestParam("deviceId") String deviceId, @RequestParam("testName") String testName, @RequestParam("orderNumber") String orderNumber,  @RequestParam("operationCode") String operationCode) {
+    public InspectMachineFunctionResponseDTO inspectMachineFunction(@RequestParam(name = "deviceId", required = false) String deviceId, @RequestParam("testName") String testName, @RequestParam("orderNumber") String orderNumber,  @RequestParam("operationCode") String operationCode) {
         InspectMachineFunctionResponseDTO response = new InspectMachineFunctionResponseDTO();
         Random rand = new Random();
         long value = rand.nextInt(50);
