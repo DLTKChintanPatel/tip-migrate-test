@@ -1,4 +1,4 @@
-// LINT_TAG 3AB311D7E32DBEC788036D90281E66A7DEF1E1C27FD82E46E4EA7A0C1230841C
+// LINT_TAG CA232DD19C75A1EE4BE6434BBC36C9E211C701E69F8D886D659BD98CD82D4E17
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
@@ -26,6 +26,10 @@ class LocationCodeQueryController extends LocationCodeController {
         this.domain.queryData = [];
     }
 
+    convertToTF(flag) {
+        return flag === true ? 'T' : (flag === false ? 'F' : null);
+    }
+
     queryData() {
         $log.info( 'queryData' );
         let params = {
@@ -36,13 +40,19 @@ class LocationCodeQueryController extends LocationCodeController {
             "alternateLocationContact": this.domain.queryData.alternateLocationContact,
             "rStatus":                  this.domain.active == true ? "A" : "I",
             "businessUnit":             this.userData.businessUnit,
+            "useLocToBinLocRel":        this.convertToTF(this.domain.queryData.useLocToBinLocRel),
+            "appliesToAm":              this.convertToTF(this.domain.queryData.appliesToAm),
+            "appliesToCa":              this.convertToTF(this.domain.queryData.appliesToCa),
+            "appliesToCh":              this.convertToTF(this.domain.queryData.appliesToCh),
+            "appliesToDm":              this.convertToTF(this.domain.queryData.appliesToDm),
+            "appliesToGt":              this.convertToTF(this.domain.queryData.appliesToGt),
+            "appliesToTcm":             this.convertToTF(this.domain.queryData.appliesToTcm),
+            "appliesToIp":              this.convertToTF(this.domain.queryData.appliesToIp),
+            "appliesToNc":              this.convertToTF(this.domain.queryData.appliesToNc),
+            "appliesToRi":              this.convertToTF(this.domain.queryData.appliesToRi),
+            "appliesToSn":              this.convertToTF(this.domain.queryData.appliesToSn),
+            "appliesToTm":              this.convertToTF(this.domain.queryData.appliesToTm),
         };
-
-        if (this.domain.queryData.appliesToIm === true) {
-            params.appliesToIm = 'T';
-        } else if (this.domain.queryData.appliesToIm === false) {
-            params.appliesToIm = 'F';
-        }
 
         this.listLocationCodes(params)
             .then( data => {

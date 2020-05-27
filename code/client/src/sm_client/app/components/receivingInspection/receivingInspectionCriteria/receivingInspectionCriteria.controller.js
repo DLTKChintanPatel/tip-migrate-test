@@ -1,4 +1,4 @@
-// LINT_TAG BF09B8D3FEAED2CBC80B832C4838DD23DE7A9E42473072584101588928CB1E2F
+// LINT_TAG 99D7F4EAF9C2A3AED8A8C7C03227B774AF4E47DA0283C3108B0802A16AD3C5FE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -206,6 +206,19 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         return columns;
     }
 
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.faiTextArea',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
     checkSkillValidation(params) {
         if (!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) {
             this.validatingSkillLevel = true;
@@ -358,7 +371,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     } else {
                         data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
                         this.domain.riIdentRec = data;
-                        this.domain.modifiedRiIdentRec = angular.copy(data);
+                        if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
+                            this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                        }
+                        this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                         this.setEditingStatus();
                         resolve(data);
                     }
@@ -488,6 +504,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.receivingInspectionCriteriaService.getListGridColumns(this.vari[0], this.domain.riSetup, this.domain.currentSelectedRI, this.domain);
         gridConfig.columnAutoWidth = true;
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
         gridConfig.grouping = {
             "autoExpandAll": false
         };
@@ -1209,7 +1228,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "risn":                 this.inspectionData.riRecord.risn,
             "businessUnit":         this.inspectionData.riRecord.businessUnit,
             "riCriteriaRecords":    [],
-            "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : []
+            "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
+            "inspOrigin":           this.inspectionData.riRecord.inspOrigin
         };
         let saveChecks = {
             "isNewCriteriaRow":             false,

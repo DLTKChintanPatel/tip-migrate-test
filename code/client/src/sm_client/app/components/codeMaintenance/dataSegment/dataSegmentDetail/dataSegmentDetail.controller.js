@@ -1,4 +1,4 @@
-// LINT_TAG E17179B843C94ABF46E1D74FE936AAE7CF801A40F2E8BAFB611F9AD4E0CAE94B
+// LINT_TAG 9C526DEAD6934E2616B5021025F346F94D91BFE1780AED81DAB5A761BF6FE60F
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -165,7 +165,7 @@ class DataSegmentDetailController extends DataSegmentController {
                 (this.segmentRecord.appliesToCH != 'T' || this.segmentRecord.appliesToCH == false)) {
                 sortedSegmentTypeList = angular.copy(this.segmentTypeList);
             } else {
-                sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id != 'spcDataEntry' && segmentType.id != 'customDataCalculation' && segmentType.id != 'timeLapseEvent' && segmentType.id != 'timeControlled');
+                sortedSegmentTypeList = this.segmentTypeList.filter(segmentType => segmentType.id != 'spcDataEntry' && segmentType.id != 'customDataCalculation' && segmentType.id != 'timeLapseEvent' && segmentType.id != 'timeControlled' && segmentType.id != "recordAsset");
             }
             return sortedSegmentTypeList.sort((a, b) => (a.name > b.name) ? 1 : -1);
         }
@@ -265,7 +265,7 @@ class DataSegmentDetailController extends DataSegmentController {
                     let label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
                     this.previewElement.label = label.replace('%1%', this.segmentRecord.assetFamily || '');
                 } else {
-                    this.previewElement.label = '';
+                    this.previewElement.label = '""';
                 }
             }
             /*
@@ -1610,7 +1610,7 @@ class DataSegmentDetailController extends DataSegmentController {
         } else if (this.segmentRecord.assetInputType == 'assetFamily') {
             this.assetTypeLabel = this.vari[0].ASSET_FAMILY_TO_CAPTURE;
         } else {
-            this.assetTypeLabel = '';
+            this.assetTypeLabel = '""';
         }
     }
 
@@ -1663,6 +1663,27 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.assetInputType = 'assetNumber';
         this.clearAssetInputs(true);
         this.setAssetInputLabel();
+    }
+
+    testConnection() {
+        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
+            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
+            let params = {
+                "deviceId":      this.segmentRecord.machineDataDeviceId ? this.segmentRecord.machineDataDeviceId : "",
+                "testName":      this.segmentRecord.machineDataTestName ? this.segmentRecord.machineDataTestName : "",
+                "orderNumber":   "",
+                "operationCode": ""
+            };
+            this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }, response => {
+                this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            });
+        }
     }
 }
 

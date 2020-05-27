@@ -1,5 +1,10 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <h4>{{ vm.vari[0].TRANSACTION_OUT}}</h4>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
         <div class="col-md-2">
             <label ng-attr-title="{{vm.vari[0].REQUESTING_EMPLOYEE}}">{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
             <span ng-show="vm.domain.gtSetup.employeeValidateTrans == 'T' || vm.domain.gtSetup.employeeValidate == 'V'" class="required">*</span>
@@ -108,7 +113,7 @@
                 <i class="glyphicon glyphicon-ok noMargin"></i> {{vm.domain.screenName == 'OutToTransfer' ? vm.vari[0].TRANSFER_OUT : vm.vari[0].CHECK_OUT}}</button>
             <button type="button" class="btn btn-md btn-primary" ng-click="vm.cancelCheckOutTransaction()" ng-disabled="!vm.allowCancelCheckOut()">
                 <i class="glyphicon glyphicon-remove noMargin"></i> {{vm.domain.screenName == 'OutToTransfer' ? vm.vari[0].CANCEL_TRANSACTION : vm.vari[0].CANCEL_CHECK_OUT}}</button>
-            <button type="button" class="btn btn-md btn-primary" ng-click="vm.printLabel()" ng-disabled="vm.domain.employeeCheckedOutList.length < 1 && vm.domain.originalTreeListData.length < 1" ng-if="vm.domain.screenName == 'OutByEmployee'">
+            <button type="button" class="btn btn-md btn-primary" ng-click="vm.printLabel()" ng-disabled="vm.domain.toolListForLabelPrinting.length < 1" ng-if="vm.domain.screenName == 'OutByEmployee'">
                    {{vm.vari[0].PRINT_LABELS}}</button>
         </div>
         <div class="col-md-3" ng-if="vm.domain.screenName == 'OutToCustomer'">

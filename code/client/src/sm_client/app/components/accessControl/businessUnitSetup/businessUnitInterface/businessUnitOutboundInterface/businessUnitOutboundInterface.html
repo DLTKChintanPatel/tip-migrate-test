@@ -38,7 +38,7 @@
                 <div class="row">    
                     <div class="col-sm-12">
                         <label ng-mouseenter="vm.openHelpInfo('Only_Send_Receiving', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.sendOnlyCompletedReceiver" ng-true-value="'T'" ng-false-value="'F'" > 
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.sendCompleteInspectionEnabled == 'T'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.sendOnlyCompletedReceiver" ng-true-value="'T'" ng-false-value="'F'" > 
                             {{vm.vari[0].SEND_ONLY_COMPLETED_RECEIVER}}
                         </label>                                   
                     </div>
@@ -78,7 +78,7 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INTERFACE_REASON_CODE}}">{{vm.vari[0].OUTBOUND_IP_TRANSACTION_TYPE}}</legend>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-12">
-                                    <label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Transaction_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateOutboundIpInspect == 'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.ipCreateOutboundOnInsert" ng-true-value="'T'" ng-false-value="'F'" >
                                         {{vm.vari[0].IP_CREATE_OUTBOUND_ON_INSERT}}
                                     </label>
@@ -86,7 +86,7 @@
                             </div>
                             <div class="row">    
                                 <div class="col-sm-12">
-                                    <label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Transaction_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateOutboundIpInspect == 'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.ipCreateOutboundOnUpdate" ng-true-value="'T'" ng-false-value="'F'" >
                                         {{vm.vari[0].IP_CREATE_OUTBOUND_ON_UPDATE}}
                                     </label>
@@ -94,7 +94,7 @@
                             </div>
                             <div class="row">    
                                 <div class="col-sm-12">
-                                    <label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Transaction_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateOutboundIpInspect == 'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.ipCreateOutboundOnComplete" ng-true-value="'T'" ng-false-value="'F'" >
                                         {{vm.vari[0].IP_CREATE_OUTBOUND_ON_COMPLETE}}
                                     </label>
@@ -134,19 +134,19 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-12">
                                     <input type="radio" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateOutboundNc == 'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.ncTransType" value="N"/>
-                                    <label>{{vm.vari[0].NC_CREATE_OUTBOUND_ON_CREATE}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Transaction_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_CREATE_OUTBOUND_ON_CREATE}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <input type="radio" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateOutboundNc == 'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.ncTransType" value="C"/>
-                                    <label>{{vm.vari[0].NC_CREATE_OUTBOUND_ON_COMPLETE}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Transaction_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_CREATE_OUTBOUND_ON_COMPLETE}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <input type="radio" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateOutboundNc == 'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.ncTransType" value="B"/>
-                                    <label>{{vm.vari[0].NC_CREATE_OUTBOUND_ON_BOTH}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Transaction_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_CREATE_OUTBOUND_ON_BOTH}}</label>
                                 </div>
                             </div>
                         </fieldset>                                                

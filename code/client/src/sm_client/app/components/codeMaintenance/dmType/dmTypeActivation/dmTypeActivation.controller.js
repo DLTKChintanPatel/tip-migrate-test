@@ -15,7 +15,22 @@ class DmTypeActivationController extends DmTypeController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.manageScreenAccess();
         this.loadHeaderList();
-        this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
+        this.frequencyTypeList = [ {
+            "id":   '',
+            "name": ''
+        }, {
+            "id":   'D',
+            "name": 'Day'
+        }, {
+            "id":   'W',
+            "name": 'Week'
+        }, {
+            "id":   'M',
+            "name": 'Month'
+        }, {
+            "id":   'Y',
+            "name": 'Year'
+        } ];
         this.domain.validNotificationTemplate = true;
         this.allowTypeList = [ {
             "id":   '',

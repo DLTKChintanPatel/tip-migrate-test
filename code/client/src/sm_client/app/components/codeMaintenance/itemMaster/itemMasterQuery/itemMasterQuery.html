@@ -3,7 +3,7 @@
         <div class="row margin-btn-rows">
             <div class="col-sm-12 col-md-12">
                 <div class="pull-right">
-                    <div dx-check-box="{ value: true, bindingOptions: { disabled: 'vm.isFromUIConfig' } }" ng-model="vm.itemmasterdomain.queryObj.activeDeactive"><label>{{vm.vari[0].ACTIVATE}}</label></div>
+                    <div dx-check-box="{ value: true, text: vm.vari[0].ACTIVE, bindingOptions: { disabled: 'vm.isFromUIConfig' } }" ng-model="vm.itemmasterdomain.queryObj.activeDeactive"></div>
                     <button class="btn btn-md  btn-default" ng-disabled="vm.isFromUIConfig" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
                     <button class="btn btn-md  btn-primary" ng-disabled="vm.isFromUIConfig" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
                 </div>
@@ -23,7 +23,7 @@
                     <div style="clear: both;"></div>
                 </div>
             </div>
-            <div class="col-md-4" ng-if="vm.isFromUIConfig || (vm.revisionView && vm.revisionView.length > 0) || (vm.durationView && vm.durationView.length > 0) || (vm.traceView && vm.traceView.length > 0) || (vm.extraView && vm.extraView.length > 0) || (vm.exportView && vm.exportView.length > 0)" >
+            <div class="col-md-4" ng-if="vm.isFromUIConfig || (vm.revisionView && vm.revisionView.length > 0) || (vm.durationView && vm.durationView.length > 0) || (vm.temperatureControlView && vm.temperatureControlView.length > 0) || (vm.traceView && vm.traceView.length > 0) || (vm.extraView && vm.extraView.length > 0) || (vm.exportView && vm.exportView.length > 0)" >
                 <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRevisionView" ng-model="vm.revisionView" ng-if="vm.isFromUIConfig || (vm.revisionView && vm.revisionView.length > 0)">
                     <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
                         ng-if="element.isVisible" ng-repeat="element in vm.revisionView">
@@ -34,6 +34,13 @@
                 <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsDurationView" ng-model="vm.durationView" ng-if="vm.isFromUIConfig || (vm.durationView && vm.durationView.length > 0)">
                     <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
                         ng-if="element.isVisible" ng-repeat="element in vm.durationView">
+                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsTemperatureControlView" ng-model="vm.temperatureControlView" ng-if="vm.isFromUIConfig || (vm.temperatureControlView && vm.temperatureControlView.length > 0)">
+                    <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
+                        ng-if="element.isVisible" ng-repeat="element in vm.temperatureControlView">
                         <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                     </div>
                     <div style="clear: both;"></div>

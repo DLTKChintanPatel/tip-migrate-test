@@ -1,4 +1,4 @@
-// LINT_TAG EC65D711C6FED104D9E5788E52ABE16AD2F33227C6B354A1F10DC219EABD42F0
+// LINT_TAG 3DF0D9ABD6C85681C541C063A8358E9393614CDB0A23A1A5F0491C96242D8860
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -23,15 +23,17 @@ class GtProcessController extends ComponentController {
         this.$q = $q;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-        this.domain.viewOnlyUser = false;
         $log.info("userData: ", this.userData);
         this.procedureCodeGridContainer = this.enums.PROCEDURE_CODE_LIST_GRID_CONTAINER;
         // if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
         //     this.domain.userData = angular.copy(this.userData);
         // }
-        if ( this.userData.menuAccessMap.GTfrmGTCalibration231 && this.userData.menuAccessMap.GTfrmGTCalibration231.accessType == 'V' ) {
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
+            this.domain.viewOnlyUser = false;
+        } else {
             this.domain.viewOnlyUser = true;
         }
+
         this.getNcPwadmin();
         this.activate();
     }
@@ -107,7 +109,7 @@ class GtProcessController extends ComponentController {
     }
 
     canInitiate() {
-        return (this.domain && this.domain.gtSelectRow && this.domain.gtSelectRow.toolNum && this.domain.gtSelectRow.inspStatus == 'W');
+        return (this.domain && this.domain.gtSelectRow && this.domain.gtSelectRow.toolNum && this.domain.gtSelectRow.inspStatus == 'W' && !this.domain.viewOnlyUser);
     }
 
     initiate() {

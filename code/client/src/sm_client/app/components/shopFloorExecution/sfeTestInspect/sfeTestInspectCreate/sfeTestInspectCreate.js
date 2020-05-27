@@ -1,4 +1,4 @@
-// LINT_TAG E6472F947DF8379FA984231DE3B89D9EFB9A4BED035ADED2EC1ADF7BAC532FA8
+// LINT_TAG E25BA5F74B03181EE7BA6CD9F3884F3AF111260B9737E5C28D4A4A6A09899255
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -12,24 +12,26 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress/dist/js/dx.all';
 
 import attachmentBarModule from '../../../attachmentBar/attachmentBar';
+import messageDialogBox from "../../../messageDialogBox/messageDialogBox";
 
 let sfeTestInspectCreateModule = angular.module('sfetestinspectcreate', [
-	'attachmentBar', 
+    'attachmentBar',
     'ui.router',
     'infodrilldownform',
-    'sfeclock'
+    'sfeclock',
+    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate', {
-                url: '/sfetestinspectcreate',
-                params: { ncsn: null },
-                template: '<sfetestinspectcreate></sfetestinspectcreate>'
-                })
+                "url":      '/sfetestinspectcreate',
+                "params":   { "ncsn": null },
+                "template": '<sfetestinspectcreate></sfetestinspectcreate>'
+            });
     })
     .directive('sfetestinspectcreate', sfeTestInspectCreateComponent)
-    .factory('sfeTestInspectCreateService',sfeTestInspectCreateService.factory);
+    .factory('sfeTestInspectCreateService', sfeTestInspectCreateService.factory);
 
 export default sfeTestInspectCreateModule;

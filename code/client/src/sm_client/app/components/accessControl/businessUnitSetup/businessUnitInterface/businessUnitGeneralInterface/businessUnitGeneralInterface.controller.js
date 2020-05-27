@@ -1,4 +1,4 @@
-// LINT_TAG 23D11AF147900F8A55CB0C5B6D9EAAE43EFAA2FE8FB5DC075355494332E5AD2D
+// LINT_TAG 559D62DBFAEACD9FE58A38295324E2E5ECD0A98CFABC15AA76F2F7294FED1F57
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -70,15 +70,17 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     getModuleSetupData() {
         let params = {
-            "securityGroup": this.userData.securityGroups[0],
-            "businessUnit":  this.userData.businessUnit,
-            "moduleType":    "AC"
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
 
         let self = this;
-        this.dataService.getModuleSetupData(params).then(result => {
-            if (result.data) {
-                self.acPwadmin = result.data.acPwadmin;
+        this.dataService.getAcPwAdmin(params).then(result => {
+            if (result.data.message) {
+                this.warningMessage = result.data.message;
+                angular.element("#interfaceProfileWarningModal").modal("show");
+            } else {
+                self.acPwadmin = result.data.acPwadmin ? result.data.acPwadmin : null;
             }
         });
     }

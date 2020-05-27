@@ -1,4 +1,4 @@
-// LINT_TAG 94EA320B7C77AF80647FB456AEEBBC1A20695DC781B7550E01AB1962B8C7BC56
+// LINT_TAG 6980E759AB07FA286AEDEB44644A27E8E7A9B991529D08E2F779C723EA4BADD0
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -177,6 +177,9 @@ class AppController extends ComponentController {
 
         $(document).keydown(function (e) {
             let isEscape = false;
+            if (e.isComposing || e.keyCode === 229) {
+                return;
+            }
             if ("Key" in e) {
                 isEscape = (e.key === "Escape" || e.key === "Esc");
             } else {
@@ -202,6 +205,15 @@ class AppController extends ComponentController {
                             return false;
                         }
                         break;
+                    case 81:    //Q key
+                        if (e.altKey) {
+                            if ( $(e.target.helpName)) {
+                                let helpName = $(e.target.helpName);
+                                self.openHelpInfo(element.helpName, self);
+                            }
+                            event.stopPropagation();
+                            event.preventDefault();
+                        }
                 }
             }
         });
@@ -241,11 +253,11 @@ class AppController extends ComponentController {
                 // console.log("self.vari.length ==> " + self.vari.length);
                 // console.log("self.vari.toString ==> " + self.vari[0].toString());
                 //  console.log("self.vari[0].ENVIRONMENT ==> " + self.vari[0].ENVIRONMENT);
-                if (!showSfe) {
-                    setTimeout(function () {
-                        $("#sfeMenu").remove();
-                    }, 1000);
-                }
+                // if (!showSfe) {
+                //     setTimeout(function () {
+                //         $("#sfeMenu").remove();
+                //     }, 1000);
+                // }
                 let hideNC = ((showSfe) || !this.userData.licenseInfo.nc);
                 if (hideNC) {
                     setTimeout(function () {
@@ -966,7 +978,12 @@ class AppController extends ComponentController {
         this.goHome = () => { //Called from session timeout logout modal dialog.
             $log.info('Redirect to home.html.');
             this.cleanup(); //Remove listeners.
-            if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
+            let link = window.location.href;
+            if (link.includes("/sfe/")) {
+                window.location.replace("./../sfe/home.html");
+            } else if (link.includes("/views/")) {
+                window.location.replace("home.html");
+            } else if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
                 window.location.replace("./../sfe/home.html");
             } else {
                 window.location.replace("home.html");
@@ -999,6 +1016,29 @@ class AppController extends ComponentController {
         });
         */
         //Get TipQaVersion
+    }
+
+    openHelpInfo(helpId, self_) {
+        //    Syntax:
+        //    FMCOpenHelp( id, skinName, searchQuery, firstPick )
+        //
+        //    id          - Identifier that was created in Flare. This can be either the identifier name or value. The topic and skin
+        //                  that is associated with the id will be used. If no skin is associated with the id, skinName will be used.
+        //                  Alternatively, id may contain a topic path. In this case, the specified topic will be loaded with the skin
+        //                  that is specified in skinName. Specify null to use the help system's default starting topic.
+        //    skinName    - This is a string indicating the name of the skin to use when opening the help system. Specify null to use
+        //                  the default skin or to use the skin that is associated with id. If a skin is associated with id AND a skin
+        //                  is specified in skinName, skinName will take precedence.
+        //    searchQuery - This is a string indicating the search query used when opening the help system. If a search query is specified,
+        //                  the help system will start with the search pane open and the search query executed. Specify null to open
+        //                  the help system without a search query.
+        //    firstPick   - This is a boolean indicating whether to automatically open the topic from the first search result that is
+        //                  returned by the search query (see searchQuery parameter). Use null if no search query was specified.
+        //
+        let timer = setTimeout(function () {
+            FMCOpenHelp( helpId, null, null, null );
+        }, 5000);
+        self_.timer = timer;
     }
 
     updateBU(BU) {
@@ -1048,6 +1088,57 @@ class AppController extends ComponentController {
     updateDocumentTitleDefault() {
         document.title = "TIPQA";
         this.$state.go("app.dashboard");
+    }
+
+    switchApplication(moduleId, confirm) {
+        if (this.userData.moduleId == moduleId && !confirm) {
+            return;
+        }
+        if (!confirm) {
+            this.warningMessage = this.vari[0].DO_YOU_WISH_TO_CHANGE_WORKFLOW;
+            angular.element("#warningMessageWorkflowSwitch").modal("show");
+        } else {
+            if (this.userData.moduleId == 'SFE') {
+                console.log("Switching to TIPQA");
+                this.loadUserOnSwitching("TIPQA");
+            } else {
+                console.log("Switching to TIPSFE");
+                if (!this.userData.licenseInfo.sfe) {
+                    this.warningMessage = this.vari[0].SHOP_FLOOR_EXECUTION_NOT_CURRENTLY_LICENSED;
+                    angular.element("#warningMessageAMIAccess").modal("show");
+                } else {
+                    this.loadUserOnSwitching("SFE");
+                }
+            }
+        }
+    }
+
+    loadUserOnSwitching(newModuleId) {
+        let self = this;
+        let buObj = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleId":     newModuleId
+        };
+        this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).then(result => {
+            // console.log("NEW User Data", result.data);
+            if (result.data.message) {
+                // angular.element("#selectBU").modal("hide");
+                // angular.element("#buChangeFailed").modal("hide");
+            } else {
+                this.dataService.getUser().setUserData(result.data);
+                this.openedModules = [];
+                this.userData = this.dataService.getUser().getUserData();
+                this.openItemsArray = [];
+                self.disableGT = true;
+                self.loadGtAllAccessItem = true;
+                // self.getUserFavorites();
+                self.getStockRoomLocation(true);
+                this.$state.go("app.transfer", {}, { "reload": 'app.transfer' });
+            }
+        });
+        $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
+        // $('#dashboard').addClass('active');
+        $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('active');
     }
 
     constructDownloadForm(path) {
@@ -2266,13 +2357,6 @@ class AppController extends ComponentController {
                                 "url":        "app.rifai.rifaiquery",
                                 "parentName": "app.rifai",
                                 "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiFirstArticle70 ? this.userData.menuAccessMap.RIfrmRiFirstArticle70.accessType : "N"
-                            },
-                            {
-                                "isVisible":  this.userCanViewPage('MDfrmInspLevelToLotQty953'),
-                                "name":       lang.INSPECTION_LEVEL_TO_LOT_QUANTITY_RELATION,
-                                "url":        "app.riinspectionleveltolotqty.inspectionlevellist",
-                                "parentName": "app.riinspectionleveltolotqty",
-                                "accessType": this.userData && this.userData.menuAccessMap.MDfrmInspLevelToLotQty953 ? this.userData.menuAccessMap.MDfrmInspLevelToLotQty953.accessType : "N"
                             },
                             {
                                 "isVisible":  this.userCanViewPage('RIfrmRiPgrpToCrit70'),

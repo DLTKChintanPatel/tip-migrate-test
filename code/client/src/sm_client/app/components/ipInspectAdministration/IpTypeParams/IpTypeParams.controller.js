@@ -1,4 +1,4 @@
-// LINT_TAG 1D29580CBBC229CC558DB950E99759C10C567A790213FE761B8FD38EE5563BD8
+// LINT_TAG D8CC3E599692DB89129AF2C619F89F186E2D9DF02C2D16DD2665C0F5010AC751
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -19,6 +19,18 @@ class IpTypeParamsController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+
+        this.messageTypeArray = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
+
         let self = this;
 
         $scope.$on( 'LANGUAGE_READY', function () {
@@ -200,7 +212,6 @@ class IpTypeParamsController extends ComponentController {
                     }
                 } else if (params.isCreating) {
                     this.domain.ipTypeParamsGridData.push( data.data.ipTypeRecord );
-                    this.domain.currentGridResults.push(data.data.ipTypeRecord);
                     this.domain.currentIpTypeParamsRecordIndex = this.domain.currentGridResults.length - 1;
                 } else if (params.isDeleting) {
                     // if ( this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0 ) {
@@ -235,6 +246,9 @@ class IpTypeParamsController extends ComponentController {
                 // this.parentRecordChanged();
                 if (params.isUpdating || params.isCreating) {
                     this.ipTypeParamsScope.$broadcast( 'SAVE_CONFIGURATION' );
+                    if (this.$state.current.name.includes('iptypeparamsuiconfig')) {
+                        this.$state.go('app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification', {}, { 'reload': 'app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification' } );
+                    }
                 }
             }
         } );

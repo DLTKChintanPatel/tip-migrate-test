@@ -1,4 +1,4 @@
-// LINT_TAG 15692D138C0373EE3EDCB8F85E7497D66575F11DB07C56B6FE1164488C779804
+// LINT_TAG 3F6E402FDE1BB765A224D0430D5AB86C9F929A6917EE6DBDE1BADC135249E57
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -380,6 +380,9 @@ class RiMaintenanceController extends ComponentController {
             }
         }
         this.domain.riIdentRec = data;
+        if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
+            this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+        }
         this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
         this.loadRiComment();
         this.scope.$broadcast('RI_MAINTENANCE_RECORD_CHANGED');

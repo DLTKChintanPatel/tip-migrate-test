@@ -27,6 +27,7 @@ class TraceableBOMUpperListController extends TraceableBOMController {
         this.traceableBOMUpperListGridContainer = this.enums.TRACEABLE_BOM_UPPER_LIST_GRID_CONTAINER;
         this.traceableBOMUpperListGenericName = this.enums.TRACEABLE_BOM_UPPER_LIST_GRID_GENERIC_NAME;
         this.userData = this.dataService.getUser().getUserData();
+        this.firstLoad = true;
 
         this.domain.mapSource = new DevExpress.data.DataSource({
             "store":    this.domain.traceableBOMUpperListGridData.slice(),
@@ -51,11 +52,20 @@ class TraceableBOMUpperListController extends TraceableBOMController {
 
         $scope.$on('TRACEABLE_BOM_RECORD_CHANGED', this.changeSelectedRow.bind(this));
 
+        $scope.$on( 'DELETE_DATA', function ( ) {
+            self.updateGridRow();
+        } );
+
         this.loadData();
     }
 
     loadData() {
         this.traceableBOMUpperListGridConfig = this.getTraceableBOMUpperListGridConfig(this);
+    }
+
+    updateGridRow() {
+        let dataGrid = getGridInstance( this.traceableBOMUpperListGridContainer );
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
 
     getTraceableBOMUpperListGridConfig(self) {
@@ -65,6 +75,10 @@ class TraceableBOMUpperListController extends TraceableBOMController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
             "enabled": true
+        };
+        gridConfig['paging'] = {
+            "enabled":  false,
+            "pageSize": 10
         };
         gridConfig.scrolling = {
             "mode": 'infinite'
@@ -79,7 +93,8 @@ class TraceableBOMUpperListController extends TraceableBOMController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.traceableBOMUpperListGridContainer);
 
-            if (this.domain.traceableBOMUpperListGridData.length > 0) {
+            if (this.domain.traceableBOMUpperListGridData.length > 0 && this.firstLoad) {
+                this.firstLoad = false;
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -142,6 +157,18 @@ class TraceableBOMUpperListController extends TraceableBOMController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.traceableBOMUpperListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex );
+    }
+
+    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
+    scrollToSelectedListRow(dataGrid, rowIndex) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
+            }
+        }
     }
 }
 

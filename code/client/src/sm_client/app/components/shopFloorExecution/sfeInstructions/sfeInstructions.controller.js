@@ -1,4 +1,4 @@
-// LINT_TAG 792E0A6F6D4A58FA69C058FCD3A9B7D20A7A5EA12F0DAE6F133CE58E4C82E25C
+// LINT_TAG AD88BBE6D13745993067538F0631CCA0EB2B92952519BE24B7905A57AEFE5A67
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -91,7 +91,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         } else {
             this.getSpecificInstructions();
         }
-        //this.showSideBar();
+        this.showSideBar();
     }
 
     getSpecificInstructions () {
@@ -214,7 +214,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             this.customDataCaptureInstView.forEach(element => {
                 element.embeddedHtml = true;
                 element.id = element.elementId;
-                element.isRequired = element.isRequired === "T" ? true : false;
+                element.isRequired = (element.isRequired === "T" || element.isRequired == true) ? true : false;
                 element.mruCapable = element.mruCapable === "T" ? true : false;
                 if (this.domain.sfeViewOnly || this.recordIsViewOnly) {
                     element.isReadOnly = true;
@@ -338,13 +338,18 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     element.maxlength = 32;
                     element.hasValidInput = true;
                     element.labelOrig = element.label;
-                    if (element.assetInputType == 'assetNumber') {
-                        let label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED;
-                        element.label = label.replace('%1%', element.assetNumber || '');
-                    } else if (element.assetInputType == 'assetFamily') {
-                        let label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
-                        element.label = label.replace('%1%', element.assetFamily || '');
+                    let elementSpecData = element.elementSpecData ? JSON.parse(element.elementSpecData) : {};
+                    let label = "";
+                    if (element.assetInputType === "assetNumber" ) {
+                        element.assetNumber = element.assetNumber || elementSpecData.assetNumber || '';
+                        label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', element.assetNumber || '');
+                    } else if (element.assetInputType === 'assetFamily') {
+                        element.assetFamily = element.assetFamily || elementSpecData.assetFamily || '';
+                        label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', element.assetFamily || '');
+                    } else {
+                        label = '""';
                     }
+                    element.label = label;
                 }
             });
             //this.assignUILayoutDataSources(this.customDataCaptureInstView);
@@ -550,7 +555,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     "moduleFk":           this.domain.currentOperationInfo.operation.goperationPk,
                     "moduleRev":          this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
                     "screenName":         "specificInstructions",
-                    "customDataEdited":   true
+                    "customDataEdited":   true,
+                    "batchRecordDTO":     batchRecordsDTO
                 };
                 this.instructionService.saveCustomElementDataForSn(params).then(data => {
                     let message = data.message;

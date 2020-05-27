@@ -1,4 +1,4 @@
-// LINT_TAG 51D86182395C20EE477BD78C84EC995EB55A2119DBF7985383D46E67A88668D8
+// LINT_TAG 6D2A419D234C34BEEC9CB8A6CACCDB0417B1F40A514AAC58357F23512A332EC7
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,8 +14,8 @@ import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 
 let cloneData = angular.module( 'app.clonedata', [
     'ui.router',
-    'ui.bootstrap',  
-    exportData.name, 
+    'ui.bootstrap',
+    exportData.name,
     importData.name,
     messageDialogBox.name
 ] )
@@ -26,8 +26,8 @@ let cloneData = angular.module( 'app.clonedata', [
             .state( 'app.accesscontrol.clonedata', {
                 "abstract": true,
                 "url":      '/clonedata',
-                params: {
-                    accessType: null,
+                "params":   {
+                    "accessType": null,
                 },
                 "template": '<clonedata></clonedata>'
             } );

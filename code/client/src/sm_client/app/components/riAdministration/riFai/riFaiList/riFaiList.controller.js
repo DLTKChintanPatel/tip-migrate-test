@@ -1,4 +1,4 @@
-// LINT_TAG 14BD9370856F3CC60D920A918ED43C2B928F2608F40C70DC655E81758004C28B
+// LINT_TAG 4077F44F485BC1DAAD384986632CD12B7F453E16B1AC22E587B7A29956DEBD9B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -60,10 +60,14 @@ class RiFaiListController extends RiFaiController {
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,
         };
-        gridConfig.paginate = false;
-        gridConfig.scrolling = {
-            "mode": 'virtual'
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
         };
+        // gridConfig.paginate = false;
+        // gridConfig.scrolling = {
+        //     "mode": 'virtual'
+        // };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
@@ -146,6 +150,18 @@ class RiFaiListController extends RiFaiController {
         $log.info( "changeSelectedRow: ", this.domain.selectedRow );
         let dataGrid = getGridInstance( this.gridContainer );
         dataGrid.selectRows( this.domain.selectedRow, false );
+        this.scrollToSelectedListRow(dataGrid, this.domain.riFaiListData.indexOf(this.domain.selectedRow));
+    }
+
+    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
+    scrollToSelectedListRow(dataGrid, rowIndex) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
+            }
+        }
     }
 }
 

@@ -71,7 +71,7 @@
         <div class="page-header-inner ng-scope">
             <!-- BEGIN LOGO -->
             <div class="page-logo">
-                <a href="#" class="sidebar-toggler">
+                <a href="#" ng-if="!vm.userData.dmViewerOnly" class="sidebar-toggler">
                     <span class="glyphicon glyphicon-menu-hamburger" title="{{vm.vari[0].MAIN_MENU}}" />
                 </a>
 
@@ -81,7 +81,7 @@
                 <a href="#" data-toggle="modal" ng-click="vm.showBusinessUnitInfo()">
                     <span class="glyphicon glyphicon-info-sign" title="{{vm.vari[0].BUSINESS_UNIT_INFO}}" style="color: white;" />
                 </a>
-                <a ng-click="vm.updateDocumentTitleDefault()" ng-if="vm.vari[0].DEMO_ENVIRONMENT == 'TRUE' || vm.userData.moduleId != vm.enums.MODULE_NAME.SFE" >
+                <a ng-click="vm.updateDocumentTitleDefault()" ng-if="(vm.vari[0].DEMO_ENVIRONMENT == 'TRUE' || vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && !vm.userData.dmViewerOnly" >
                     <span class="glyphicon glyphicon-dashboard" title="{{vm.vari[0].DASHBOARD}}" />
                 </a>
             </div>
@@ -100,15 +100,25 @@
     </form-->
             <!-- END HEADER SEARCH BOX -->
             <!-- BEGIN RESPONSIVE MENU TOGGLER -->
-            <a ng-click="vm.updateDocumentTitleDefault()" >
-                <img src="images/logo_mine.png" alt="logo" class="logo-default" />
-                <span class="logo-title">
-                    <b>TIPQA</b>&#174; | {{vm.companyName}}</span>
-            </a>
-            <a href="javascript:;" class="menu-toggler responsive-toggler" data-toggle="collapse" data-target=".navbar-collapse">
-                <span></span>
-            </a>
-
+            <span ng-if="!vm.userData.dmViewerOnly">
+                <span class="logo-title"><b>{{vm.vari[0].WORKFLOW_SELECT}}</b></span>
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                <a ng-click="vm.switchApplication('TIPQA')" >
+                    <img ng-if="vm.userData.moduleId == 'TIPQA'" src="images/logo_mine.png" alt="logo" class="logo-default" />
+                    <span class="logo-title" title="{{vm.vari[0].QUALITY_MANAGEMENT_SOLUTION}}">
+                        <b>TIPQA</b>&#174;</span>
+                </a>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <a ng-click="vm.switchApplication('SFE')" >
+                    <img ng-if="vm.userData.moduleId == 'SFE'" src="images/logo_mine.png" alt="logo" class="logo-default" />
+                    <span class="logo-title" title="{{vm.vari[0].SHOP_FLOOR_EXECUTION}}">
+                        <b>TIPSFE</b>&#174;</span>
+                </a>
+                <span ng-if="vm.companyName"><b>| {{vm.companyName}}</b></span>
+                <a href="javascript:;" class="menu-toggler responsive-toggler" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span></span>
+                </a>
+            </span>
             <!-- END RESPONSIVE MENU TOGGLER -->
             <!-- BEGIN TOP NAVIGATION MENU -->
             <div class="top-menu" id="topNavMenu">
@@ -439,7 +449,7 @@
                       </div>
 
 
-                    <li class="nav-item side_Menu " id="sfeMenu">
+                    <li class="nav-item side_Menu " id="sfeMenu" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE && vm.userData.licenseInfo.sfe">
                         <a ng-click="vm.megaMenu('SFE', 'images/icons/shop_floor_execution.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/shop_floor_execution.png" title="Shop Floor Execution">
@@ -549,6 +559,21 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Permission warning model -->
+<div class="modal2" id="warningMessageWorkflowSwitch" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.switchApplication('', true)"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
             </div>
         </div>
     </div>

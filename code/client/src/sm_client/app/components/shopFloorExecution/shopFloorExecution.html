@@ -255,8 +255,8 @@
         <button id="completeAllButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.completionDisabled || vm.domain.customElementsUpdated" ng-click="vm.completions(true)" ng-hide="!vm.completionsVisible || vm.domain.sfeViewOnly"> {{ vm.vari[0].COMPLETE_ALL }}</button>
         <button id="completeParialButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.completionDisabled || vm.domain.customElementsUpdated" ng-click="vm.completions(false)" ng-hide="!vm.completionsVisible || vm.domain.sfeViewOnly"> {{ vm.vari[0].COMPLETE_PARTIAL }}</button>
         <button id="shopDataButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
-        <button id="assetUsageButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.domain.currentOperationInfo.operation.launchExternalType !== 'N'" ng-click="vm.assetUsage()"> {{vm.getVariMessage('ASSET_USAGE')}}</button>
-        <button id="traceabilityButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons" ng-click="vm.recordTraceability()"> {{vm.getVariMessage('TRACEABILITY')}}</button>
+        <button id="assetUsageButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.shopDataDisabled || vm.domain.currentOperationInfo.operation.launchExternalType !== 'N'" ng-click="vm.assetUsage()"> {{vm.getVariMessage('ASSET_USAGE')}}</button>
+        <button id="traceabilityButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.shopDataDisabled" ng-click="vm.recordTraceability()"> {{vm.getVariMessage('TRACEABILITY')}}</button>
         <button id="serialNumberButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
         <!-- for witness, remove operationStatus== 'S' if not needed-->
         <button id="witnessButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.isWitnessDisabled || !vm.domain.selectedWorkOrderData || !vm.domain.selectedWorkOrderData.workOrder || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
@@ -264,7 +264,7 @@
             <button id="multiTimeClockOnButton" class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.domain.disableWOButtons" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || vm.userData.businessUnitObj.allowMultiTime != 'T'"  ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performMultiClock()"> <span class="glyphicon glyphicon-time"></button>
             <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'|| vm.userData.businessUnitObj.allowMultiTime == 'T' || !vm.domain.sfeClockState || vm.domain.sfeClockState.transactType == 'O'" ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
             <button id="clockOnButton" class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.domain.disableWOButtons" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'|| vm.userData.businessUnitObj.allowMultiTime == 'T' || (vm.domain.sfeClockState && vm.domain.sfeClockState.transactType != 'O')"  ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
-            <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
+            <button id="viewTimeButton" class="btn btn-md btn-sm btn-primary" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
             <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].LEGEND}}" ng-click="vm.openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
             <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].FULLSCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
             <input id="barCodeInput" type="text" size="1" ng-keydown="vm.barCodeInputChanged($event)" ng-model="vm.barCodeInput" autofocus />
@@ -421,7 +421,7 @@
             <div class="modal-header">
                 <h5 class="modal-title">{{vm.vari[0].WORK_ORDER_ASSIGNED_TRACEABILITY}}</h5>
                 <div class="pull-right">
-                    <input type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'serialNumbersModal')" ng-model="vm.barCodeInput" autofocus />
+                    <input id="barCodeInputSerialModal" type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'serialNumbersModal')" ng-model="vm.barCodeInput" autofocus />
                 </div> 
             </div>
             <div class="modal-body">
@@ -449,6 +449,9 @@
             <div class="modal-header text-center">
                 <h5 class="modal-title " ng-attr-title="{{vm.vari[0].VIEW_CLOCKED_TIME}}">
                     <div class="fixed-length" style="width: 270px;"><label>{{vm.vari[0].VIEW_CLOCKED_TIME}}</label></div>
+                    <div class="pull-right">
+                        <input id="barCodeInputViewTimeModal" type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'viewClockedTime')" ng-model="vm.barCodeInput" autofocus />
+                    </div> 
                 </h5>
             </div>
             <div class="modal-body">
@@ -486,7 +489,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary fixed-footer-button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary fixed-footer-button" ng-click="vm.viewTimeModalClickOk()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -499,7 +502,7 @@
             <div class="modal-header">
                 <h5 class="modal-title">{{vm.vari[0].SHOP_DATA_COLLECTION}}</h5>
                 <div class="pull-right">
-                    <input type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'shopDataModal')" ng-model="vm.barCodeInput" autofocus />
+                    <input id="barCodeInputShopDataModal" type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'shopDataModal')" ng-model="vm.barCodeInput" autofocus />
                 </div> 
             </div>
             <div class="modal-body">
@@ -1097,7 +1100,7 @@
             <div class="modal-header">
                 <h5 class="modal-title">{{vm.vari[0].OPERATION_WITNESS}}</h5>
                 <div class="pull-right">
-                    <input type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'witnessModal')" ng-model="vm.barCodeInput" autofocus />
+                    <input id="barCodeInputWitnessModal" type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'witnessModal')" ng-model="vm.barCodeInput" autofocus />
                 </div> 
             </div>
             <div class="modal-body">
@@ -1873,7 +1876,7 @@
                             <div class="row">
                                 <div class="form-group" style="margin-top:5px;">
                                     <label ng-hide="vm.hideAvailableQuantity">{{vm.vari[0].TOTAL_QTY_AVAILABLE}}</label>
-                                    <input type="number" class="form-control no-spin" ng-hide="vm.hideAvailableQuantity" ng-model="vm.currentLowerRecord.availableQuantity" readonly />
+                                    <input type="number" class="form-control no-spin" step="any" ng-hide="vm.hideAvailableQuantity" ng-model="vm.currentLowerRecord.availableQuantity" readonly />
                                 </div>
                             </div>
                         </form>
@@ -1883,13 +1886,13 @@
                             <div class="row">
                                 <div class="form-group">
                                     <label>{{vm.vari[0].TOTAL_WO_QTY_REQUIRED}}</label>
-                                    <input type="number" class="form-control no-spin" ng-model="vm.totalQtyRequired" readonly />
+                                    <input type="number" class="form-control no-spin" step="any" ng-model="vm.totalQtyRequired" readonly />
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="form-group" style="margin-top:5px;">
                                     <label>{{vm.vari[0].WORKING_QUANTITY}}</label>
-                                    <input id="workingQty" type="number" min="0" class="form-control" ng-disabled="vm.isSerialized" ng-blur="vm.validateWorkingQty()" ng-model="vm.workingQty" />
+                                    <input id="workingQty" type="number" min="0" step="any" class="form-control no-spin" ng-disabled="vm.isSerialized" ng-blur="vm.validateWorkingQty()" ng-model="vm.workingQty" />
                                 </div>
                             </div>
                         </form>
@@ -1899,7 +1902,7 @@
                             <div class="row">
                                 <div class="form-group">
                                     <label>{{vm.vari[0].QTY_PER_ASSEMBLY}}</label>
-                                    <input type="number" class="form-control no-spin" ng-model="vm.llQuantity" readonly />
+                                    <input type="number" class="form-control no-spin" step="any" ng-model="vm.llQuantity" readonly />
                                 </div>
                             </div>
                             <div class="row">
@@ -2192,7 +2195,7 @@
                 </div>
                 <div>
                     <label class="wrap-lablel">{{ vm.vari[0].DEVICE_ID }}</label>
-                    <input type="text" ng-model="vm.deviceId" ng-disabled="" class="form-control"/>
+                    <input id ="deviceId" type="text" ng-model="vm.deviceId" ng-disabled="" class="form-control"/>
                 </div>
             </div>
             <div class="modal-footer">
@@ -2221,7 +2224,7 @@
             <div class="modal-header">
                 <h5 class="modal-title">{{vm.vari[0].TOOL_USAGE_ENTRY}}</h5>
                 <div class="pull-right">
-                    <input type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'assetUsageModal')" ng-model="vm.barCodeInput" autofocus />
+                    <input id="barCodeInputAssetUsageModal" type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'assetUsageModal')" ng-model="vm.barCodeInput" autofocus />
                 </div> 
             </div>
             <div class="modal-body">
@@ -2270,7 +2273,7 @@
             <div class="modal-header">
                 <h5 class="modal-title">{{vm.vari[0].RECORD_TRACEABILITY}}</h5>
                 <div class="pull-right">
-                    <input type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'recordTraceabilityModal')" ng-model="vm.barCodeInput" autofocus />
+                    <input id="barCodeInputTraceabilityModal" type="text" size="1" ng-keydown="vm.barCodeInputChanged($event, 'recordTraceabilityModal')" ng-model="vm.barCodeInput" autofocus />
                 </div> 
             </div>
             <div class="modal-body">
@@ -2364,6 +2367,34 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-primary pull-right" ng-click="vm.okRecordTraceability()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes No warning model Tracibility -->
+<div class="modal2" id="warningMessageYesNoModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessageYesNo}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.clickNoTracability()" ng-attr-title="{{vm.vari[0].NO}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.clickYesTracability()" ng-attr-title="{{vm.vari[0].YES}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal2" id="warningMessageTcDetail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG A49752D3B1B03F275DA2204AA3EF5E78E2846E190D35107490D9B2B9DAED2027
+// LINT_TAG 912E3FF76C1CB4C621B5B3D767B5D813E817389D6986BCFD9A3026F1F2DF508C
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -449,7 +449,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                     };
                     params.pgToCritList.push(opToCrit);
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_RELATION_WARN;
+                    this.warningMessage = this.vari[0].A_DUPLICATE_COMMON_CRITERIA_RELATION_ALREADY_EXISTS_IN_THE_DATABASE;
                     angular.element("#pgrpToCommonRelWarningModal").modal("show");
                     return;
                 }

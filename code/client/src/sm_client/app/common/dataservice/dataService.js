@@ -1,4 +1,4 @@
-// LINT_TAG F1A3F5D90D4785968AE544385D64B9D6A7A5186933C938F1E8CE9449C6CF506
+// LINT_TAG 76B4EF1DE271CF6217E26E6414DDDCE08F3D3B7C0FBE2C60BB72039754EB0EAB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -706,6 +706,10 @@ class DataService {
         return this.doPut('ip/update', params);
     }
 
+    updateIpKeyData(params) {
+        return this.doPut('ip/modifyKeyData', params);
+    }
+
     deleteIpRecord(params) {
         return this.doPut("IPInspection/deleteIpRecord", params);
     }
@@ -988,6 +992,10 @@ class DataService {
         return this.doPut('recordLockStatus', recordLockRequestDto);
     }
 
+    recordLockStatusWithValue(recordLockRequestDto) {
+        return this.doPut('recordLockStatusWithValue', recordLockRequestDto);
+    }
+
     //@RequestMapping(value = "/Nonconformances/Unlock", method = RequestMethod.PUT)
     //public @ResponseBody RecordLockingResponseDTO unlockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
     nonconformanceUnlock(nonconformanceGetRequestDto) {
@@ -1213,8 +1221,14 @@ class DataService {
             }
             if (gridSettingDeepCopy.columns) {
                 for (var i = 0; i < gridSettingDeepCopy.columns.length; i++) {
-                    if (gridSettingDeepCopy.columns[i].filterValue) {
-                        delete gridSettingDeepCopy.columns[i].filterValue;
+                    if (gridSettingDeepCopy.columns[i].filterValues) {
+                        delete gridSettingDeepCopy.columns[i].filterValues;
+                    }
+                    if (gridSettingDeepCopy.columns[i].sortIndex) {
+                        delete gridSettingDeepCopy.columns[i].sortIndex;
+                    }
+                    if (gridSettingDeepCopy.columns[i].sortOrder) {
+                        delete gridSettingDeepCopy.columns[i].sortOrder;
                     }
                 }
             }
@@ -1264,13 +1278,14 @@ class DataService {
     }
     // Splitter Settings Save Process End Here
 
-    getGridLayoutConfigList(user, gridName) {
+    getGridLayoutConfigList(user, gridName, whereFrom) {
         let d = $.Deferred();
         const params = {
             "loginId":      user.getLoginId(),
             "moduleId":     'WEB',
             "screenName":   gridName,
-            "businessUnit": user.getUserData().businessUnit
+            "businessUnit": user.getUserData().businessUnit,
+            "whereFrom":    whereFrom
         };
         let key = JSON.stringify(params);
         if (this.gridLayoutConfigCache[key]) {
@@ -3569,6 +3584,10 @@ class DataService {
 
     saveGTaskPlans(params) {
         return this.doPut('g/saveGTaskPlans', params);
+    }
+
+    completeOrReopenTasks(params) {
+        return this.doPut('g/completeOrReopenTasks', params);
     }
 
     getZNextId(params) {
@@ -6614,6 +6633,10 @@ class DataService {
         return this.doPut("ri/updateSaveRiPriority", params);
     }
 
+    updateRiRecordsPriority(params) {
+        return this.doPut("ri/updateRiRecordsPriority", params);
+    }
+
     deleteRiPriority(params) {
         return this.doPut("ri/deleteRiPriority", params);
     }
@@ -7393,6 +7416,10 @@ class DataService {
         return this.doPut('interface/getAgentLog', params, true);
     }
 
+    getSendCompleteInspectionEnabled(params) {
+        return this.doPut('interface/getSendCompleteInspectionEnabled', params);
+    }
+
     getMassDocReassignmentQueryList(params) {
         return this.doPut('getMassDocsReassignmentQueryResult', params);
     }
@@ -7758,6 +7785,10 @@ class DataService {
 
     updateSaveRiSkipLotTmpl(params) {
         return this.doPut("ri/updateSaveRiSkipLotTmpl", params);
+    }
+
+    getToolForLabelPrinting(params) {
+        return this.doPut('gt/getToolForLabelPrinting', params);
     }
 
     getOpenWorkOrdersForWorkInstructionMassUpdate(params) {
@@ -8709,6 +8740,26 @@ class DataService {
 
     materialAllocationCureValidate(params) {
         return this.doPut('sf/validateMaterialCureForWorkOrder', params);
+    }
+
+    lockGtMaster(params) {
+        return this.doPut('gt/lockGtMaster', params);
+    }
+
+    unlockGtMaster(params) {
+        return this.doPut('gt/unlockGtMaster', params);
+    }
+
+    getSiRecordsByPOWithRemainingQty(params) {
+        return this.doPut('ri/getSiRecordsByPOWithRemainingQty', params);
+    }
+
+    updateSiRecordTotalQty(params) {
+        return this.doPut('ri/updateSiRecordTotalQty', params);
+    }
+
+    validateAssetNumberOrFamily(params) {
+        return this.doPut('sn/dataCapture/validateAssetNumberOrFamily', params);
     }
 
     static factory($q, $http, restService) {

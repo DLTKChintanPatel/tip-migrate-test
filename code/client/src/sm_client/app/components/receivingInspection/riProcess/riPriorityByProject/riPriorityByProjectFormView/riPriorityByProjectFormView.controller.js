@@ -1,4 +1,4 @@
-// LINT_TAG 2F247C5E01A6016B665EFCEDA6F2420A9106178BD7B57446A0F1E05DE82D7AF1
+// LINT_TAG 919BC2A1F12397FAD83CD297F4E27BCFE5EB49161F1B57B98AA19E3372312DF1
 'use strict';
 import $log from 'hlog';
 import RiPriorityByProjectController from '../riPriorityByProject.controller';
@@ -94,6 +94,30 @@ class RiPriorityByProjectFormViewController extends RiPriorityByProjectControlle
                 this.domain.createMapSource();
                 this.changeRecordTo(this.domain.currentSelectedRecord);
                 this.clearFlags();
+                if (data.priorityChangeList && data.priorityChangeList.length > 0) {
+                    let warningMessage = this.vari[0].OPEN_RECEIPTS_AGAINST_NEW_PRIORITY;
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].PROJECT);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.updateRiRecordsPrioritys();
+                        }
+                    });
+                }
+            }
+        });
+    }
+
+    updateRiRecordsPrioritys() {
+        let params = {
+            "riPriorityRecord": this.copyAndConvertDataForServer(this.record),
+            "loginId":          this.userData.loginId,
+            "businessUnit":     this.userData.businessUnit
+        };
+
+        this.riPriorityByProjectFormViewService.updateRiRecordsPriority(params).then(data => {
+            if (data.message) {
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }

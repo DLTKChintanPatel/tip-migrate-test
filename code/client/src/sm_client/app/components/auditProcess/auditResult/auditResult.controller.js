@@ -1,4 +1,4 @@
-// LINT_TAG 2B7BE98A5EC3C9334BA2B9DEEAB5601621EFEFA4D173FF7A07B473874D27CE7E
+// LINT_TAG 9ED5B1761A80F274405F0CF7A76D80D780453AFE9675CA6E18C4A1EBF994C74B
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -34,7 +34,7 @@ class AuditResultController extends AuditProcessController {
         } else if (this.params) {
             this.params.isAuditViewOnly = true;
         }
-
+        this.hasRequiredSkill = true;
         this.state = $state;
         this.stateParams = $stateParams;
         this.defaultContacts = [];
@@ -917,6 +917,7 @@ class AuditResultController extends AuditProcessController {
         //Mark criteria row as updated so it saves.
         //Get editing row and update a value?
         this.uiDataSource.attachmentUpdated = true;
+        this.recChanged();
     }
 
     saveAuditorRemarksAttachments(attachmentGrp) {
@@ -2485,6 +2486,10 @@ class AuditResultController extends AuditProcessController {
         req.businessUnit = this.params.businessUnit;
         req.auditApproved = 'F';
         this.updateApproved(req);
+    }
+
+    dataModified() {
+        this.recChanged();
     }
 
     recChanged() {

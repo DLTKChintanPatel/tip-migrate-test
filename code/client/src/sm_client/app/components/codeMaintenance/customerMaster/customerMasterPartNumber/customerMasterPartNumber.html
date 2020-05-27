@@ -77,9 +77,9 @@
                                 <div class="col-xs-12 col-sm-12 col-md-6"> 
                                     <fieldset class="scheduler-border">
                                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].AUTOGEN_CUST_SN}}">{{vm.vari[0].AUTOGEN_CUST_SN}}</legend>
-                                        <label class="radio-label"><input type="radio" ng-model="vm.dispData.autoGenSerialNumber" ng-disabled="vm.dispData.ro" value='O' ng-change="vm.autoGenChanged()">{{vm.vari[0].OFF}}</label>
-                                        <label class="radio-label"><input type="radio" ng-model="vm.dispData.autoGenSerialNumber" ng-disabled="vm.dispData.ro" value='S' ng-change="vm.autoGenChanged()">{{vm.vari[0].FROM_SCREEN}}</label>
-                                        <label class="radio-label"><input type="radio" ng-model="vm.dispData.autoGenSerialNumber" ng-disabled="vm.dispData.ro" value='I' ng-change="vm.autoGenChanged()">{{vm.vari[0].FROM_INTERFACE}}</label>
+                                        <label class="radio-label"><input type="radio" ng-model="vm.dispData.autoGenSerialNumber" ng-disabled="vm.dispData.ro" value='O' ng-change="vm.autoGenChanged()" ng-mouseenter="vm.openHelpInfo('Auto_Generate_Serial_Numbers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OFF}}</label>
+                                        <label class="radio-label"><input type="radio" ng-model="vm.dispData.autoGenSerialNumber" ng-disabled="vm.dispData.ro" value='S' ng-change="vm.autoGenChanged()" ng-mouseenter="vm.openHelpInfo('Auto_Generate_Serial_Numbers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FROM_SCREEN}}</label>
+                                        <label class="radio-label"><input type="radio" ng-model="vm.dispData.autoGenSerialNumber" ng-disabled="vm.dispData.ro" value='I' ng-change="vm.autoGenChanged()" ng-mouseenter="vm.openHelpInfo('Auto_Generate_Serial_Numbers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FROM_INTERFACE}}</label>
                                         <label class="radio-label"><input type="radio" ng-model="vm.dispData.autoGenSerialNumber" ng-disabled="vm.dispData.ro" value='R' ng-change="vm.autoGenChanged()">{{vm.vari[0].REMOTE_CALL}}</label>
                                    </fieldset>
                                 </div>
@@ -136,9 +136,9 @@
                                 <div class="col-xs-12 col-sm-12 col-md-6"> 
                                     <fieldset class="scheduler-border">
                                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].AUTOGEN_CUST_SN}}">{{vm.vari[0].AUTO_GENERATE_SERIAL_NUMBERS}}</legend>
-                                        <label class="radio-label" ng-mouseenter="vm.openHelpInfo('Auto_Generate_Serial_Numbers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-model="vm.dispData.pAutoGenSerialNumber" ng-disabled="true" value='O'>{{vm.vari[0].OFF}}</label>
-                                        <label class="radio-label" ng-mouseenter="vm.openHelpInfo('Auto_Generate_Serial_Numbers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-model="vm.dispData.pAutoGenSerialNumber" ng-disabled="true" value='S'>{{vm.vari[0].FROM_SCREEN}}</label>
-                                        <label class="radio-label" ng-mouseenter="vm.openHelpInfo('Auto_Generate_Serial_Numbers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-model="vm.dispData.pAutoGenSerialNumber" ng-disabled="true" value='I'>{{vm.vari[0].FROM_INTERFACE}}</label>
+                                        <label class="radio-label" ng-mouseenter="vm.openHelpInfo('Auto_Generate_Serial_Numbers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-model="vm.dispData.pAutoGenSerialNumber" ng-disabled="true" value='O' ng-mouseenter="vm.openHelpInfo('Auto_Generate_Serial_Numbers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OFF}}</label>
+                                        <label class="radio-label" ng-mouseenter="vm.openHelpInfo('Auto_Generate_Serial_Numbers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-model="vm.dispData.pAutoGenSerialNumber" ng-disabled="true" value='S' ng-mouseenter="vm.openHelpInfo('Auto_Generate_Serial_Numbers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FROM_SCREEN}}</label>
+                                        <label class="radio-label" ng-mouseenter="vm.openHelpInfo('Auto_Generate_Serial_Numbers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-model="vm.dispData.pAutoGenSerialNumber" ng-disabled="true" value='I' ng-mouseenter="vm.openHelpInfo('Auto_Generate_Serial_Numbers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FROM_INTERFACE}}</label>
                                     </fieldset>
                                 </div>
                                 <div class="col-sm-12 col-md-6"> 

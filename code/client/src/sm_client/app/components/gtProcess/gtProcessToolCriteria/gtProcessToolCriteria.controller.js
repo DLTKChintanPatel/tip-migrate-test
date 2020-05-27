@@ -1,4 +1,4 @@
-// LINT_TAG A9D6EA8DEE956918631505D7D77D89BBD9A8AE22FAB306690C74972C2A0732AB
+// LINT_TAG 7C52E2B33D2CE74ABC8178A453C56C1F6EA56338619D93D477DBA5F303922E8D
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -148,8 +148,12 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 });
             }
         }
+        if (!this.screenViewOnly) {
+            this.screenViewOnly = this.domain.viewOnlyUser;
+        }
         $('#resultRemarks').attr('contenteditable', !this.screenViewOnly);
         this.gtToolCriteriaGridConfig = this.getGridConfig(this.vari[0]);
+        this.gtToolCriteriagridCanEdit = !this.screenViewOnly;
     }
 
     setScreenViewOnly() {
@@ -341,10 +345,11 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 } else if (e.dataField == "measure") {
                     e.editorOptions.onKeyDown = (args) => {
                         if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
-                            e.setValue(args.event.target.value);
+                            let measureValue = args.event.target.value;
+                            e.setValue(measureValue);
                             e.component.saveEditData().done(() => {
                                 let index = e.component.getRowIndexByKey(e.row.key);
-                                self.onMeasurementChange(e.row.key, args.event.target.value);
+                                self.onMeasurementChange(e.row.key, measureValue);
                                 if (args.event.keyCode == 38) {
                                     e.component.cancelEditData();
                                     index--;

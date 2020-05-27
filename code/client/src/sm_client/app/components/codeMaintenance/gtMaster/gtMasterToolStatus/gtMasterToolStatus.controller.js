@@ -1,4 +1,4 @@
-// LINT_TAG 8CCF739E6131779BF87853BF5756D28A0F8B72094BF45211FE3FD5C4107F3085
+// LINT_TAG 3C3F81EBA2AA315E6D8D7034C589B862FA2E954F2AD60CC0D58521507EEF87C
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -13,8 +13,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class GTMasterToolStatusController extends GTMasterController {
-    constructor(gtMasterToolStatusService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain) {
-        super(gtMasterToolStatusService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain);
+    constructor(gtMasterToolStatusService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService) {
+        super(gtMasterToolStatusService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService);
         this.stateName = $state.current.name;
         this.fromState = $stateParams.fromState;
         this.gtMasterToolStatusService = gtMasterToolStatusService;
@@ -254,7 +254,8 @@ class GTMasterToolStatusController extends GTMasterController {
         this.isStatusViewOnly = disabled;
         if (this.isStatusViewOnly) {
             if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
-                // super.unlockCh(this.domain.gtMaster.toolNum); //TODO
+                super.unlockGtMaster(this.domain.gtMaster.toolNum);
+                this.notificationService.unsubscribe("GT" + this.domain.gtMaster.toolNum + this.userData.businessUnit, this);
             }
         }
     }
@@ -398,10 +399,27 @@ class GTMasterToolStatusController extends GTMasterController {
             let combinedArrayOfAllSection = [ this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView ];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.setAccess();
+            if (!this.getIsStatusViewOnly()) {
+                //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                this.checkRecordLockStatus(this.domain.gtMaster.toolNum).then(data => {
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#warningMessGTMasterIdentification').modal('show');
+                    } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
+                        this.warningMessage = this.generateRecordLockInfoMessage(data);
+                        angular.element('#warningMessGTMasterIdentification').modal('show');
+                        this.setScreenViewOnly(false);
+                    } else {
+                        if (this.notificationService) {
+                            this.notificationService.subscribe("GT" + this.domain.gtMaster.toolNum + this.userData.businessUnit, this);
+                        }
+                    }
+                });
+            }
             this.enableDisableFields();
-            if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
-                if (!this.getIsStatusViewOnly()) {
-                    // super.lockCh(this.domain.gtMaster.toolNum); //TODO
+            if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+                if (this.notificationService) {
+                    this.notificationService.subscribe("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this);
                 }
             }
             $('#toolLimitationComments').attr('contenteditable', !this.lookUpUIElementById["toolLimitationComments"].isReadOnly);
@@ -477,6 +495,7 @@ class GTMasterToolStatusController extends GTMasterController {
         let gtPwadmin = this.userData.gtData.gtPwadmin || {};
         let gtType =  this.isFromGtMasterUIConfig ? this.gttypedomain.gtType : this.gtType;
         this.setElementState("gtStatusCode", "F", gtType.statusValidate, "F");
+        this.setElementState("locationCode", "F", gtType.issuedToValidate, "F");
         this.setElementState("dueDate", gtPwadmin.allowEditDueDate == 'T' ? 'F' : 'T', "O", "F");
         //according to Jim and req on issue 37808 recalcCaldue should always be read only
         //this.setElementState("recalcCalDue", gtPwadmin.allowMaintainRecalcStatus == 'T' ? 'F' : 'T', "O", "F");
@@ -517,8 +536,9 @@ class GTMasterToolStatusController extends GTMasterController {
     }
 
     dataModified() {
-        if (this.domain.gtMaster.toolNum && !this.dataLoading) {
+        if (this.domain.gtMaster && this.domain.gtMaster.toolNum && !this.getIsStatusViewOnly()) {
             this.domain.recordIsEdited();
+            super.lockGtMaster(this.domain.gtMaster.toolNum);
         }
     }
 
@@ -858,37 +878,26 @@ class GTMasterToolStatusController extends GTMasterController {
         this.doFocus();
     }
 
-    changeState() {
-        this.continueWithoutSaving = true;
-        angular.element('#warnOnUnSavedData').modal('hide');
-        if (this.goingToStateWithoutSaving) {
-            this.$state.go(this.goingToStateWithoutSaving, {});
-        }
-    }
-
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         if (this.domain.gtMaster) {
             switch (eventType) {
                 case "stateChange":
-                    // if (event) {
-                    //Need to show warning when user wants to navigate to different screen without creating a CH
-                    //     if (!this.isFromGtMasterUIConfig && !this.domain.gtMaster.toolNum && !this.continueWithoutSaving) {
-                    //         this.goingToStateWithoutSaving = super.getGoingToState();
-                    //         event.preventDefault();
-                    //         doLogout = false;
-                    //         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                    //         angular.element('#warnOnUnSavedData').modal('show');
-                    //         break;
-                    //     }
-                    // }
-                    // super.cleanup();
-                    // $log.info("goingtostate=", super.getGoingToState());
+                    if (event) {
+                        if (this.domain.recordEdited && this.domain.gtMaster.toolNum) {
+                            this.goingToStateWithoutSaving = super.getGoingToState();
+                            event.preventDefault();
+                            doLogout = false;
+                            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                            angular.element('#warningMessGTMasterIdentification').modal('show');
+                            break;
+                        }
+                    }
+                    super.cleanup();
+                    $log.info("goingtostate=", super.getGoingToState());
                     // this.saveData();
-                    // if ((!super.getGoingToState().includes("app.complainthandling") || super.getGoingToState().includes("app.complainthandling.chlist")) && this.domain.gtMaster && this.domain.gtMaster.toolNum) {
-                    // super.unlockCh(this.domain.gtMaster.toolNum); //TODO
-                    // }
+                    this.checkNotGoingToLockedState();
                     doLogout = false;
                     break;
                 case "tip:download":
@@ -900,7 +909,8 @@ class GTMasterToolStatusController extends GTMasterController {
                     super.cleanup();
                     if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
                         this.saveGtMasterDataToDb(true);
-                        // super.unlockCh(this.domain.gtMaster.toolNum);//TODO
+                        super.unlockGtMaster(this.domain.gtMaster.toolNum);
+                        this.notificationService.unsubscribe("GT" + this.domain.gtMaster.toolNum + this.userData.businessUnit, this);
                     }
                     doLogout = false;
                     break;

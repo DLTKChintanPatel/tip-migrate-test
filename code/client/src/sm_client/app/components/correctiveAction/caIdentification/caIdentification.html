@@ -67,7 +67,14 @@
                                 results="vm.caLinkedDocumentGridData"
                                 gridcanedit="!vm.isStatusViewOnly && vm.caRecord && 
                                             vm.caPwadmin && vm.caPwadmin.allowEditCaAssocDocs === 'T' &&
-                                            (vm.caRecord.caStatus == 'NEW' || (vm.canEditWithoutReverse && vm.caType.editAssocDocsWoReverse))">
+                                            (vm.caRecord.caStatus == 'NEW' || (vm.canEditWithoutReverse && vm.caType.editAssocDocsWoReverse))"
+                                stategenericname= "vm.caLinkedDocumentGridGenericName"
+                                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.caLinkedDocumentGridContainer]" 
+                                securitygroups= "vm.securityGroups"
+                                savestate= "vm.saveGridConfigOkClick"
+                                deletestate= "vm.onGridConfigDeleteClick"
+                                lang= "vm.vari[0]"
+                                pagescope= "vm">
                             </tipgrid>
                         </div>
                     </div>

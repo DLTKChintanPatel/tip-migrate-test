@@ -1,4 +1,4 @@
-// LINT_TAG FCA25AD7F6E761676828BB6CA74EABCD26672B86A4B43243CD98566BE04C8C56
+// LINT_TAG F668132ECF57A5522CCB1404060D2978EF32977D52D6460AABE6B3451DD82EBF
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -181,15 +181,17 @@ class ItemMasterPartNumber extends ItemMasterController {
         let durationView = this.getViewWithoutDataSources(this.durationView);
         let traceView = this.getViewWithoutDataSources(this.traceView);
         let extraView = this.getViewWithoutDataSources(this.extraView);
+        let temperatureControlView = this.getViewWithoutDataSources(this.temperatureControlView);
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
         let uiLayout = {
-            "generalView":     generalView,
-            "revisionView":    revisionView,
-            "durationView":    durationView,
-            "traceView":       traceView,
-            "extraView":       extraView,
-            "adminDrawerView": adminDrawerView,
+            "generalView":            generalView,
+            "revisionView":           revisionView,
+            "durationView":           durationView,
+            "traceView":              traceView,
+            "extraView":              extraView,
+            "temperatureControlView": temperatureControlView,
+            "adminDrawerView":        adminDrawerView,
         };
         let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
@@ -627,6 +629,29 @@ class ItemMasterPartNumber extends ItemMasterController {
                 }
             }
         };
+        this.sortableOptionsTemperatureControlView = {
+            "connectWith": '#ItemMasterPartNumberParentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "stop": () => {
+                self.updateUiConfig(self);
+            },
+            "update": () => {
+                if (this.receiving) {
+                    // this.extraView.map(function (i) {
+                    //     if (i.validationType == 'D') {
+                    //         i.validationType = 'O';
+                    //         self.updateUiConfig(self);
+                    //     }
+                    //     return i.id;
+                    // });
+                    this.receiving = false;
+                }
+            }
+        };
 
         if (!this.userData.isWebAdmin || !this.isFromUIConfig) {
             this.sortableOptionsAdminDrawer = {
@@ -647,6 +672,9 @@ class ItemMasterPartNumber extends ItemMasterController {
             this.sortableOptionsExtraView = {
                 "disabled": true
             };
+            this.sortableOptionsTemperatureControlView = {
+                "disabled": true
+            };
         }
     }
 
@@ -655,7 +683,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         // this.formatDate();
         // this.populateCodes(this.lookUpUIElementById);
         this.itemMasterRecordOrig = angular.copy(this.itemMasterRecord);
-        this.assignViewDataSources(this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.adminDrawerView);
+        this.assignViewDataSources(this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.adminDrawerView);
     }
 
     /**Set screen in view only mode */
@@ -669,7 +697,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         //         });
         //     }
         // });
-        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.adminDrawerView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
         // if (this.ncData.message) {
         //     this.warningMessage = this.ncData.message;
@@ -734,6 +762,10 @@ class ItemMasterPartNumber extends ItemMasterController {
                 this.isElementValid(element);
             });
 
+            this.temperatureControlView.forEach(element => {
+                this.isElementValid(element);
+            });
+
             if (!this.validData) {
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     resolve(false);
@@ -748,6 +780,7 @@ class ItemMasterPartNumber extends ItemMasterController {
     loadUILayout() {
         //let self = this;
         this.defaultUiFields();
+        // this.assignUILayoutDataSources(this.temperatureControlView); // NO - BAD - WRONG
         let securityGroup;
         if (this.isFromUIConfig) {
             securityGroup = this.itemmasteruiconfigdomain.securityGroup;
@@ -769,8 +802,8 @@ class ItemMasterPartNumber extends ItemMasterController {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.revisionView, uiLayoutObj.durationView, uiLayoutObj.traceView, uiLayoutObj.extraView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.adminDrawerView ]);
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.revisionView, uiLayoutObj.durationView, uiLayoutObj.traceView, uiLayoutObj.extraView, uiLayoutObj.temperatureControlView, uiLayoutObj.adminDrawerView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.adminDrawerView ]);
                         if (uiLayoutObj.generalView) {
                             this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
                         }
@@ -786,13 +819,16 @@ class ItemMasterPartNumber extends ItemMasterController {
                         if (uiLayoutObj.extraView) {
                             this.extraView = this.mergeUiLayout(uiLayoutObj.extraView, this.extraView, allSavedElements, allDefaultElements);
                         }
+                        if (uiLayoutObj.temperatureControlView) {
+                            this.temperatureControlView = this.mergeUiLayout(uiLayoutObj.temperatureControlView, this.temperatureControlView, allSavedElements, allDefaultElements);
+                        }
                         if (uiLayoutObj.adminDrawerView) {
                             this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                         }
                     }
                 }
-                this.assignViewDataSources(this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.adminDrawerView);
-                let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.adminDrawerView ];
+                this.assignViewDataSources(this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.adminDrawerView);
+                let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.adminDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.manageScreenAccess();
                 this.enableDisableFields();
@@ -852,6 +888,9 @@ class ItemMasterPartNumber extends ItemMasterController {
                 this.extraView = this.extraView.filter(function (el) {
                     return el.id != element;
                 });
+                this.temperatureControlView = this.temperatureControlView.filter(function (el) {
+                    return el.id != element;
+                });
                 this.adminDrawerView.push(elmentToMove);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }
@@ -901,6 +940,9 @@ class ItemMasterPartNumber extends ItemMasterController {
                     return el.id != element;
                 });
                 this.extraView = this.extraView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.temperatureControlView = this.temperatureControlView.filter(function (el) {
                     return el.id != element;
                 });
                 this.adminDrawerView.push(elmentToMove);
@@ -1047,22 +1089,23 @@ class ItemMasterPartNumber extends ItemMasterController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.adminDrawerView ];
         super.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the uiConfig in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.adminDrawerView ];
         super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateUiConfig);
     }
 
-    assignViewDataSources(generalView, revisionView, durationView, traceView, extraView, adminDrawerView) {
+    assignViewDataSources(generalView, revisionView, durationView, traceView, extraView, temperatureControlView, adminDrawerView) {
         this.assignUILayoutDataSources(generalView);
         this.assignUILayoutDataSources(revisionView);
         this.assignUILayoutDataSources(durationView);
         this.assignUILayoutDataSources(traceView);
         this.assignUILayoutDataSources(extraView);
+        this.assignUILayoutDataSources(temperatureControlView);
         this.assignUILayoutDataSources(adminDrawerView);
     }
 
@@ -1550,7 +1593,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.durationView = [ {
             "id":                      "durationOnlyLabel",
             "elementType":             "label",
-            "displayLabelID":          "DURATION_ONLY",
+            "displayLabelID":          "SHELF_LIFE_SETUP",
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              true,
@@ -1686,165 +1729,197 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isNullIconVisible":       false,
             "isValidationIconVisible": false
         },
-        {
-            "id":                      "requireManufactureDate",
-            "elementType":             "checkbox",
-            "displayLabelID":          "REQUIRE_MANUFACTURE_DATE",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSourceName":          "itemMasterRecord",
-            "bindValue":               "requireManufactureDate",
-            "ngChangeEventName":       "dataChanged",
-            "isLockIconVisible":       true,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id":                      "warnDaysPastManufacture",
-            "elementType":             "number",
-            "displayLabelID":          "DAYS_PAST_MANUFACTURE_TO_WARN",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSourceName":          "itemMasterRecord",
-            "bindValue":               "warnDaysPastManufacture",
-            "ngChangeEventName":       "dataChanged",
-            "numMinValue":             0,
-            "numMaxValue":             999999999,
-            "isLockIconVisible":       true,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id":                      "temperatureControlledItem",
-            "elementType":             "number",
-            "displayLabelID":          "TEMPERATURE_CONTROLLED_ITEM",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSourceName":          "itemMasterRecord",
-            "bindValue":               "temperatureControlledItem",
-            "ngChangeEventName":       "dataChanged",
-            "numMinValue":             0,
-            "numMaxValue":             999999999,
-            "isLockIconVisible":       true,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id":                      "roomLifeMinutes",
-            "elementType":             "number",
-            "displayLabelID":          "ROOM_LIFE_MINUTES",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSourceName":          "itemMasterRecord",
-            "bindValue":               "roomLifeMinutes",
-            "ngChangeEventName":       "dataChanged",
-            "numMinValue":             -9999999999,
-            "numMaxValue":             9999999999,
-            "isLockIconVisible":       true,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id":                      "roomLifeWarningMinutes",
-            "elementType":             "number",
-            "displayLabelID":          "ROOM_LIFE_WARNING_MINUTES",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSourceName":          "itemMasterRecord",
-            "bindValue":               "roomLifeWarningMinutes",
-            "ngChangeEventName":       "dataChanged",
-            "numMinValue":             0,
-            "numMaxValue":             999999999,
-            "isLockIconVisible":       true,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id":                      "coolerLifeMinutes",
-            "elementType":             "number",
-            "displayLabelID":          "COOLER_LIFE_MINUTES",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSourceName":          "itemMasterRecord",
-            "bindValue":               "coolerLifeMinutes",
-            "ngChangeEventName":       "dataChanged",
-            "numMinValue":             0,
-            "numMaxValue":             999999999,
-            "isLockIconVisible":       true,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id":                      "minimumWarmupMinutes",
-            "elementType":             "number",
-            "displayLabelID":          "MINIMUM_WARMUP_MINUTES",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSourceName":          "itemMasterRecord",
-            "bindValue":               "minimumWarmupMinutes",
-            "ngChangeEventName":       "dataChanged",
-            "numMinValue":             0,
-            "numMaxValue":             999999999,
-            "isLockIconVisible":       true,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id":                      "requalificationLimit",
-            "elementType":             "number",
-            "displayLabelID":          "REQUALIFICATION_LIMIT",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSourceName":          "itemMasterRecord",
-            "bindValue":               "requalificationLimit",
-            "ngChangeEventName":       "dataChanged",
-            "numMinValue":             0,
-            "numMaxValue":             999999999,
-            "isLockIconVisible":       true,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
-        },
-        {
-            "id":                      "cureType",
-            "elementType":             "radiogroup",
-            "displayLabelID":          "CURE_TYPE",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSourceName":          "itemMasterRecord",
-            "bindValue":               "cureType",
-            "ngChangeEventName":       "dataChanged",
-            "radioGroupOptions":       this.cureTypeArray,
-            "isLockIconVisible":       true,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
-            "isValidationIconVisible": false
-        },
+
+        ];
+        this.temperatureControlView = [
+            {
+                "id":                      "temperatureControlLabel",
+                "elementType":             "label",
+                "displayLabelID":          "TEMPERATURE_CONTROL_SETUP",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              true,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "requireManufactureDate",
+                "elementType":             "checkbox",
+                "displayLabelID":          "REQUIRE_MANUFACTURE_DATE",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemMasterRecord",
+                "bindValue":               "requireManufactureDate",
+                "ngChangeEventName":       "dataChanged",
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "warnDaysPastManufacture",
+                "elementType":             "number",
+                "displayLabelID":          "DAYS_PAST_MANUFACTURE_TO_WARN",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemMasterRecord",
+                "bindValue":               "warnDaysPastManufacture",
+                "ngChangeEventName":       "dataChanged",
+                "numMinValue":             0,
+                "numMaxValue":             999999999,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "temperatureControlledItem",
+                "elementType":             "checkbox",
+                "displayLabelID":          "TEMPERATURE_CONTROLLED_ITEM",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemMasterRecord",
+                "bindValue":               "temperatureControlledItem",
+                "ngChangeEventName":       "dataChanged",
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "roomLifeMinutes",
+                "elementType":             "number",
+                "displayLabelID":          "ROOM_LIFE_MINUTES",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemMasterRecord",
+                "bindValue":               "roomLifeMinutes",
+                "ngChangeEventName":       "dataChanged",
+                "numMinValue":             -9999999999,
+                "numMaxValue":             9999999999,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "roomLifeWarningMinutes",
+                "elementType":             "number",
+                "displayLabelID":          "ROOM_LIFE_WARNING_MINUTES",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemMasterRecord",
+                "bindValue":               "roomLifeWarningMinutes",
+                "ngChangeEventName":       "dataChanged",
+                "numMinValue":             0,
+                "numMaxValue":             999999999,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "coolerLifeMinutes",
+                "elementType":             "number",
+                "displayLabelID":          "COOLER_LIFE_MINUTES",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemMasterRecord",
+                "bindValue":               "coolerLifeMinutes",
+                "ngChangeEventName":       "dataChanged",
+                "numMinValue":             0,
+                "numMaxValue":             999999999,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "coolerLifeWarningMinutes",
+                "elementType":             "number",
+                "displayLabelID":          "COOLER_LIFE_WARNING_MINUTES",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemMasterRecord",
+                "bindValue":               "coolerLifeWarningMinutes",
+                "ngChangeEventName":       "dataChanged",
+                "numMinValue":             0,
+                "numMaxValue":             999999999,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "minimumWarmupMinutes",
+                "elementType":             "number",
+                "displayLabelID":          "MINIMUM_WARMUP_MINUTES",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemMasterRecord",
+                "bindValue":               "minimumWarmupMinutes",
+                "ngChangeEventName":       "dataChanged",
+                "numMinValue":             0,
+                "numMaxValue":             999999999,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "requalificationLimit",
+                "elementType":             "number",
+                "displayLabelID":          "REQUALIFICATION_LIMIT",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemMasterRecord",
+                "bindValue":               "requalificationLimit",
+                "ngChangeEventName":       "dataChanged",
+                "numMinValue":             0,
+                "numMaxValue":             999999999,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "cureType",
+                "elementType":             "radiogroup",
+                "displayLabelID":          "CURE_TYPE",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "itemMasterRecord",
+                "bindValue":               "cureType",
+                "ngChangeEventName":       "dataChanged",
+                "radioGroupOptions":       this.cureTypeArray,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
         ];
         this.revisionView = [ {
             "id":                      "revisionLabel",
@@ -2257,7 +2332,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             "isReadOnly":              false,
             "dataSourceName":          "itemMasterRecord",
             "bindValue":               "softwareType",
-            "radioGroupOptions":       this.itemTypeArray,
+            "radioGroupOptions":       this.softwareTypeArray,
             "ngChangeEventName":       "dataChanged",
             "helpName":                "Software_Type",
             "isLockIconVisible":       true,

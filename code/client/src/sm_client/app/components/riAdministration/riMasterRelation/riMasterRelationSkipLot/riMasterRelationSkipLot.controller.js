@@ -1,4 +1,4 @@
-// LINT_TAG 6D23408BA2A34889DAF0973EC4CFD3F8BC33BE4B97A474A6F77DB1C524BE2348
+// LINT_TAG 6A89D7592E6FB8AD0A5E8BCEF614CFF207056D4A8B52BA47D24AF75F91409572
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -113,21 +113,34 @@ class RiMasterRelationSkipLotController extends RiMasterRelationController {
         return gridConfig;
     }
 
-    dataChanged () {
+    verifyNumber(field) {
         if (!this.isRiMasterViewOnly() ) {
-            this.domain.dataChanged = true;
-            // this.domain.recordModified = true;
-            this.domain.saveDataDisable = false;
-            this.domain.createNewDisable = true;
-            this.domain.deleteDisable = true;
-            this.domain.selectedListRow.isSkipLotModified = true;
+            if (this.domain.selectedListRow && (!this.domain.selectedListRow[field] || this.domain.selectedListRow[field] < 0)) {
+                this.domain.selectedListRow[field] = 0;
+            }
+            this.actuallyDataChanged();
         }
     }
 
+    dataChanged () {
+        if (!this.isRiMasterViewOnly() ) {
+            this.actuallyDataChanged();
+        }
+    }
+
+    actuallyDataChanged () {
+        this.domain.dataChanged = true;
+        // this.domain.recordModified = true;
+        this.domain.saveDataDisable = false;
+        this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
+        this.domain.selectedListRow.isSkipLotModified = true;
+    }
+
     loadData() {
-        this.skipDateMod = this.domain.selectedListRow ? this.dateToFrmtDateDetailed(this.domain.selectedListRow.skipDateMod): null;
+        this.skipDateMod = this.domain.selectedListRow ? this.dateToFrmtDateDetailed(this.domain.selectedListRow.skipDateMod) : null;
         this.lastInspection = this.domain.selectedListRow ? this.dateToFrmtDateDetailed(this.domain.selectedListRow.lastInspection) : null;
-        this.lastSkipDate = this.domain.selectedListRow ? this.dateToFrmtDateDetailed(this.domain.selectedListRow.lastSkipDate): null;
+        this.lastSkipDate = this.domain.selectedListRow ? this.dateToFrmtDateDetailed(this.domain.selectedListRow.lastSkipDate) : null;
     }
 
     cleanup ( eventType, event ) {

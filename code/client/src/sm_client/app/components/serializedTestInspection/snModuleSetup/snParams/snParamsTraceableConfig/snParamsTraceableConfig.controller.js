@@ -27,6 +27,16 @@ class SnParamsTraceableConfigController extends SnParamsController {
             "id":   'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
+        this.trnOptions = [ {
+            "id":   'T',
+            "name": "Traceable BOM"
+        }, {
+            "id":   'R',
+            "name": "Reciever/ Work Order"
+        }, {
+            "id":   'N',
+            "name": "Neither"
+        } ];
         var self = this;
 
         $scope.$on( 'tip:logout', () => {

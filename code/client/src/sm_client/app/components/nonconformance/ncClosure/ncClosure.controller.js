@@ -1,4 +1,4 @@
-// LINT_TAG B27BEFF5D96DB1CCF476E55136C8E1F2DC31E033365978E1DA9CA8DDB583C454
+// LINT_TAG 8977DEE2A76109530EC5788FC1CE793BFDAB0B19005AA331484FBA2945E6CDDC
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -528,7 +528,7 @@ class ncClosureController extends NonconformanceController {
         for ( let i = 0; i < this.ncData.nclinesCls.length; i++ ) {
             physicalQty = physicalQty + this.ncData.nclinesCls[i].physicalQty;
         }
-        if ( physicalQty != this.ncRecord.ncQtyNc ) {
+        if (!this.compareDecimalEqual(physicalQty, this.ncRecord.ncQtyNc)) {
             this.warningMessage = this.vari[0].PHYSICAL_QTY_EQUALS_NC_QTY;
             angular.element( '#warningMessNcClose' ).modal( 'show' );
             setTimeout(function() {

@@ -1,10 +1,10 @@
-// LINT_TAG 8F98BD1D84F2D1DB121443A67F70FD485A3A61527693A8245583C47B75160FCA
+// LINT_TAG BF94EDC711880C1208E12B91FC2F070D13E532CDC98BEA958B33F2A86367D9A4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
-var mouduleType = "";
+var moduleType = "";
 var multiSelect = false;
 
 //Possible module Types (NC, NC_Cause, CA, CH, SPR)
@@ -46,7 +46,7 @@ class CauseCodeFindFormController {
         let params = {
             "causeCode":     this.findForm.causeCode,
             "causeLongDesc": this.findForm.description,
-            "moduleType":    mouduleType,
+            "moduleType":    moduleType,
             "businessUnit":  this.userData.businessUnit
         };
 
