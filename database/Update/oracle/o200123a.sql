@@ -11,6 +11,7 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
 BEGIN
   filename := 'o200123a';
   res := update_begin_step(filename, '10.0.0.10');
@@ -25,13 +26,35 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'MANAGE_CALIB_BY_STATUS'
+		  and upper(table_name) = 'GT_TYPE';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE GT_TYPE ADD MANAGE_CALIB_BY_STATUS VARCHAR2(1 CHAR) DEFAULT ''N''';
+	  end if;
+	  
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'MANAGE_CALIB_BY_STATUS'
+		  and upper(table_name) = 'GT_TYPE_HIST';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE GT_TYPE_HIST ADD MANAGE_CALIB_BY_STATUS VARCHAR2(1 CHAR) DEFAULT ''N''';
+	  end if;
+	  
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'PREVENT_CALIB'
+		  and upper(table_name) = 'GT_STATUS';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE GT_STATUS ADD PREVENT_CALIB VARCHAR2(1 CHAR) DEFAULT ''F''';
 
-		Execute Immediate
-		'ALTER TABLE GT_TYPE ADD MANAGE_CALIB_BY_STATUS VARCHAR2(1 CHAR) DEFAULT ''N''';
-		Execute Immediate
-		'ALTER TABLE GT_TYPE_HIST ADD MANAGE_CALIB_BY_STATUS VARCHAR2(1 CHAR) DEFAULT ''N''';
-		Execute Immediate
-		'ALTER TABLE GT_STATUS ADD PREVENT_CALIB VARCHAR2(1 CHAR) DEFAULT ''F''';
+	  end if;
+	  
+	  
 		Execute Immediate
 		'UPDATE GT_TYPE SET MANAGE_CALIB_BY_STATUS = ''N'' WHERE MANAGE_CALIB_BY_STATUS IS NULL';
 		Execute Immediate

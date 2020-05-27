@@ -10,6 +10,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o200131b';
   res := update_begin_step(filename, '10.0.0.10');
@@ -53,7 +55,9 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
       commit;
-	  
+	EXCEPTION
+	  WHEN already_exists THEN
+	    NULL; 
     end;
   End If;	 
 END;
