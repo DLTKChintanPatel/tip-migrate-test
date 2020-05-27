@@ -1,4 +1,4 @@
-// LINT_TAG 89893230849B0A8C891F46B3F78826497706A15AD604B177815E260944F1D0C
+// LINT_TAG F37CF2FF3110239B659DEE073C50AE7A69E6A0E8870C5B015227B9A3BC1F2AAB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -10,6 +10,7 @@ class RiCommonCriteriaController extends ComponentController {
         this.Scope = $scope.vm;
         this.critCodeScope = $scope;
         this.$state = $state;
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
@@ -156,6 +157,10 @@ class RiCommonCriteriaController extends ComponentController {
             } else {
                 this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
             }
+            angular.element("#riCommCriteriaParentWarningModal").modal("show");
+            isValid = false;
+        } else if (this.domain.selectedListRow.preloadQtyType == 'S' && (!this.domain.selectedListRow.numberRowsPerPiece || this.domain.selectedListRow.numberRowsPerPiece < 1)) {
+            this.warningMessage = this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE');
             angular.element("#riCommCriteriaParentWarningModal").modal("show");
             isValid = false;
         }
@@ -305,13 +310,16 @@ class RiCommonCriteriaController extends ComponentController {
     preventWarningMessageClickOk() {
         switch (this.warningMessage) {
             case this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING:
-                setTimeout("$( '#critCode' ).focus()", 10);
+                this.timeout(() => $( '#critCode' ).focus(), 10);
                 break;
             case this.vari[0].ENTER_CLASSIFICATION_CODE:
-                setTimeout("$( '#classification' ).focus()", 10);
+                this.timeout(() => $( '#classification' ).focus(), 10);
                 break;
             case this.vari[0].ENTER_INSPECTION_LEVEL:
-                setTimeout("$( '#inspectionLevel' ).focus()", 10);
+                this.timeout(() => $( '#inspectionLevel' ).focus(), 10);
+                break;
+            case this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE'):
+                this.timeout(() => $( '#numberRowsPerPiece' ).focus(), 10);
                 break;
             default:
                 break;
@@ -528,9 +536,9 @@ class RiCommonCriteriaController extends ComponentController {
                 "caption":   lang.NUMBER_OF_ROWS_PER_PIECE
             },
             {
-                "alignment": 'center',
-                "dataField": 'gdtPrimary',
-                "caption": lang.GDT,
+                "alignment":    'center',
+                "dataField":    'gdtPrimary',
+                "caption":      lang.GDT,
                 "cellTemplate": function (cellElement, cellInfo) {
                     cellElement.append("<div>" + cellInfo.text + "</div>")
                         .css("font-family", "verisurfgdt");
