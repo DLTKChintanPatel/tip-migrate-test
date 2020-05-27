@@ -1,7 +1,7 @@
-// LINT_TAG BDC6EBDBD4DE3478A4970660E5BB13210287821FDEE4F2475DA440BC7F9A9920
+// LINT_TAG 7395F689C6364B5A3751433D42F78C87ADB562FA5B4B2D7E547E9DA5107266A3
 'use strict';
 import $log from 'hlog';
-import RiClauseController from '../riClause.controller'
+import RiClauseController from '../riClause.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class RiClauseListController extends RiClauseController {
     constructor(riClauseListService, dataService, $state, riClauseDomain, $stateParams, $q, $scope, $location, $timeout, riClauseService, messageDialogBoxService) {
-        super("riClauseList", riClauseService, dataService, $state, riClauseDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("riClauseList", riClauseService, dataService, $state, riClauseDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.riClauseListService = riClauseListService;
@@ -20,14 +20,20 @@ class RiClauseListController extends RiClauseController {
 
         this.riClauseGridContainer = this.enums.RI_CLAUSE_LIST_GRID_CONTAINER;
         this.riClauseListGridGenericName = this.enums.RI_CLAUSE_LIST_GRID_GENERIC_NAME;
+        this.domain.firstLoad = true;
         let self = this;
         this.riClauseListData = [];
 
-        $scope.$on('RI_CLAUSE_RECORD_CHANGED', function (event, arg) {
+        $scope.$on('RI_CLAUSE_RECORD_CHANGED', function () {
             self.changeSelectedRow();
         });
         this.domain.createMapSource();
         this.loadData();
+
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData,
+            "paginate": false
+        });
     }
 
     loadData() {
@@ -36,7 +42,9 @@ class RiClauseListController extends RiClauseController {
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.riClauseGridContainer);
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        let key = [ this.domain.currentSelectedRecord.clauseCode, this.domain.currentSelectedRecord.businessUnit ];
+        dataGrid.selectRows([ key ], false);
+        dataGrid.option("focusedRowIndex", this.domain.currentRecordIndex);
     }
 
     getListGridConfig(self) {
@@ -45,20 +53,22 @@ class RiClauseListController extends RiClauseController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'virtual'
         };
+        gridConfig.keyExpr = [ 'clauseCode', 'businessUnit' ];
+        gridConfig.focusedRowEnabled = true;
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid = getGridInstance(self.riClauseGridContainer);
+            let dataGrid = e.component;
 
             if (this.domain.originalGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
@@ -68,10 +78,11 @@ class RiClauseListController extends RiClauseController {
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
-                    e.component.selectRowsByIndexes(0);
+                    dataGrid.selectRowsByIndexes(0);
                     self.riClauseRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.riClauseRowData) {
-                        this.domain.currentSelectedRecord = self.riClauseRowData
+                        this.domain.currentSelectedRecord = self.riClauseRowData;
+                        dataGrid.option("focusedRowIndex", this.domain.currentRecordIndex);
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -87,11 +98,10 @@ class RiClauseListController extends RiClauseController {
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
                             self.domain.originalGridDataResults = items;
-                            if (!self.domain.firstLoad) {
+                            if (self.domain.firstLoad) {
                                 self.domain.currentRecordIndex = 0;
                                 self.setRecord(self.domain.originalGridDataResults[self.domain.currentRecordIndex]);
                                 self.changeSelectedRow();
-                            } else {
                                 self.domain.firstLoad = false;
                             }
                         });
@@ -105,14 +115,18 @@ class RiClauseListController extends RiClauseController {
             getToolBarConfig(e, self, self.riClauseGridContainer, self.riClauseListGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
+            $log.info("onRowClick: ", e);
             if (gridDoubleClick(e)) {
                 this.$state.go('app.riclause.riclauseformview');
             } else {
-                this.domain.currentSelectedRecord = e.data
+                this.domain.currentSelectedRecord = e.data;
                 this.setAccess();
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
                 this.changeSelectedRow();
             }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info("onSelectionChanged", e);
         };
 
         return gridConfig;

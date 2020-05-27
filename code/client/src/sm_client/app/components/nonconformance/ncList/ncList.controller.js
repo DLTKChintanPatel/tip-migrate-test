@@ -415,6 +415,8 @@ class NcListController extends NonconformanceController {
                 }
 
                 if (Object.keys(self.domain.getNcData()).length == 0) {
+                    self.ncRowData = self.domain.selectedListRow;
+                    self.domain.setSelectedListRow(this.ncRowData);
                     self.loadSelectedListRow(self.domain.selectedListRow);
                 }
 
@@ -550,7 +552,7 @@ class NcListController extends NonconformanceController {
         return config;
     }
 
-    loadNcListGrid(params, qsource) {
+    loadNcListGrid(params, qsource, selectedRow) {
         if (qsource == 'QF') {
             this.domain.qfQuery = angular.copy(params);
         }
@@ -776,6 +778,7 @@ class NcListController extends NonconformanceController {
         $log.info("unReleaseSelected");
         this.physAcctStatus = "U";
         this.physAcctObj = {};
+        angular.element('#physicalAccountablilityConfirmation').modal('show');
     }
 
     massUpdatePhysAcct() {
@@ -802,6 +805,9 @@ class NcListController extends NonconformanceController {
                         this.warningMessage = data.data.message;
                         angular.element('#warningMessNcList').modal('show');
                     } else {
+                        this.emptyHeaderInfo(this.parentScope);
+                        //clear past selected
+                        this.domain.selectedListRow = null;
                         this.refreshData();
                     }
                 });
@@ -852,7 +858,9 @@ class NcListController extends NonconformanceController {
         let ncData = this.domain.getNcData();
         let ncRec = ncData ? ncData.ncRecord : {};
         this.clearSelectedLetterAndLine();
-        super.setHeaderInfo(ncRec, this.parentScope);
+        if (ncRec != undefined) {
+            super.setHeaderInfo(ncRec, this.parentScope);
+        }
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page

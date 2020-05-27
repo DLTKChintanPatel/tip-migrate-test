@@ -25,7 +25,7 @@
                 <input type="text" size="4" class="form-control input-sm" id="allowableDaysLate" readonly ng-model="vm.domain.settings.poLateShipDays" name="allowableDaysLate" name="allowableDaysLate" autocomplete="off">
             </div>
             <div class="col-md-4 col-sm-12">
-                <label for="">{{vm.vari[0].PURCHASING_ACTIVITY}}</label>
+                <label for="" ng-mouseenter="vm.openHelpInfo('Activity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PURCHASING_ACTIVITY}}</label>
                 <input type="text" size="4" class="form-control input-sm" id="activityItem" readonly ng-model="vm.domain.poDelivery.activeAbbr" name="activityItem" name="activityItem" autocomplete="off">
             </div>
             <div class="col-sm-12">&nbsp;</div>
