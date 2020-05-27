@@ -256,7 +256,7 @@ public class AttachmentController {
     }
 
     @RequestMapping(value = "/downloadDMDocumentGET", method = RequestMethod.PUT)
-    public ResponseEntity<byte[]> downloadDMDocumentGET(@RequestParam(name = "dmsn", required = false) long dmsn, @RequestParam(name = "docRev", required = false) String docRev, @RequestParam(name = "fileName", required = false) String fileName, @RequestParam(name = "businessUnit", required = false) String businessUnit, @RequestParam(name = "useDmDocument", required = false) boolean useDmDocument) {
+    public ResponseEntity<byte[]> downloadDMDocumentGET(@RequestParam(name = "dmsn", required = false) long dmsn, @RequestParam(name = "docRev", required = false) String docRev, @RequestParam(name = "fileName", required = false) String fileName, @RequestParam(name = "businessUnit", required = false) String businessUnit) {
         ResponseEntity<byte[]> response = null;
         try {
             if (fileName != null && businessUnit != null && docRev != null && Long.valueOf(dmsn) != null) {
