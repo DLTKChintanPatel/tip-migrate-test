@@ -24,7 +24,7 @@
                             capitalize="true" id="transactionStatus" name="transactionStatus" autocomplete="off">
                     </div>
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STATUS_CODE_FROM_GTMASTER}}">{{vm.vari[0].STATUS_CODE_FROM_GTMASTER}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STATUS_CODE_FROM_GTMASTER}}" ng-mouseenter="vm.openHelpInfo('Tool_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STATUS_CODE_FROM_GTMASTER}}</label>
                         <input type="text" maxlength="" class="form-control" ng-model="vm.record.gtStatusCode" ng-change="vm.domain.recordIsEdited()"
                             capitalize="true" id="gtStatusCode" name="gtStatusCode" autocomplete="off">
                     </div>
@@ -148,13 +148,13 @@
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CHECK_OUT_STOCK_ROOM_LOCATION}}">{{vm.vari[0].CHECK_OUT_STOCK_ROOM_LOCATION}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CHECK_OUT_STOCK_ROOM_LOCATION}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CHECK_OUT_STOCK_ROOM_LOCATION}}</label>
                         <input type="text" class="form-control" ng-model="vm.record.outLocation" capitalize="true" id="outLocation" ng-change="vm.domain.recordIsEdited()" name="outLocation" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CHECK_IN_STOCK_ROOM_LOCATION}}">{{vm.vari[0].CHECK_IN_STOCK_ROOM_LOCATION}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CHECK_IN_STOCK_ROOM_LOCATION}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CHECK_IN_STOCK_ROOM_LOCATION}}</label>
                         <input type="text" class="form-control" ng-model="vm.record.inLocation" capitalize="true" id="inLocation" ng-change="vm.domain.recordIsEdited()" name="inLocation" autocomplete="off">
                     </div>
                 </div>

@@ -210,7 +210,7 @@ rjw: Hide this for now, DPMO needs to be redesigned per Jim
             <div class="col-sm-4">
             </div>
             <div class="col-sm-8">
-                <div class="col-sm-3"><label for="qual1Month" style="float:right">{{vm.vari[0].QUALITY_12_MONTH}}</label></div>
+                <div class="col-sm-3"><label for="qual1Month" style="float:right" ng-mouseenter="vm.openHelpInfo('Month_Quality', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUALITY_12_MONTH}}</label></div>
                 <div class="col-sm-1">
                     <input type="text" size="7" class="form-control input-sm" id="qual1Month" readonly ng-model="vm.domain.month12Matrix.summary.qualitySummary" name="qual1Month" name="qual1Month" autocomplete="off">
                 </div>
@@ -218,7 +218,7 @@ rjw: Hide this for now, DPMO needs to be redesigned per Jim
                 <div class="col-sm-1">
                     <input type="text" size="7" class="form-control input-sm" id="del2Month" readonly ng-model="vm.domain.month12Matrix.summary.deliverySummary" name="del2Month" name="del2Month" autocomplete="off">
                 </div>
-                <div class="col-sm-2"><label for="over1Month" style="float:right">{{vm.vari[0].OVERALL_12_MONTH}}</label></div>
+                <div class="col-sm-2"><label for="over1Month" style="float:right" ng-mouseenter="vm.openHelpInfo('Month_Overall', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OVERALL_12_MONTH}}</label></div>
                 <div class="col-sm-1">
                     <input type="text" size="7" class="form-control input-sm" id="over1Month" readonly ng-model="vm.domain.month12Matrix.summary.overallSummary" name="over1Month" name="over1Month" autocomplete="off">
                 </div>

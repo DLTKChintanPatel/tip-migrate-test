@@ -3,7 +3,7 @@
         <div class="row form-inline">
             <div class="col-sm-12">
                 <div class="col-sm-3">
-                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo(' Show_Complimentary_Close', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Show_Complimentary_Close', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             {{vm.vari[0].SHOW_COMPLIMENTARY_CLOSE}}
                             <input type="checkbox" id="showCompClose" ng-disabled="vm.closingService.isLetterReadOnly" ng-model="vm.closingService.commAdminData.showCompClose" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
                     </label>
@@ -39,7 +39,7 @@
                 </div>
             </div>
             <div class="col-sm-12">
-                <label>
+                <label ng-mouseenter="vm.openHelpInfo('Show_Closing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                     <input type="checkbox" id="showClosing" ng-disabled="vm.closingService.isLetterReadOnly" ng-model="vm.closingService.commAdminData.showCloseMtsn" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
                         {{vm.vari[0].SHOW_CLOSING}}
                     </label>
@@ -49,7 +49,7 @@
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-3">
-                    <label for="footerLines">{{vm.vari[0].BLANK_LINES_IN_FOOTER}}</label>
+                    <label for="footerLines" ng-mouseenter="vm.openHelpInfo('In_Footer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BLANK_LINES_IN_FOOTER}}</label>
                 </div>
                 <div class="col-sm-2">
                     <input type="number" class="form-control input-sm" id="footerLines" ng-disabled="vm.closingService.isLetterReadOnly" ng-model="vm.closingService.commAdminData.dfltLinesFooter" ng-change="vm.updateField()">
