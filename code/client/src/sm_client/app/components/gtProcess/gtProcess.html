@@ -334,19 +334,19 @@
                             <legend class="scheduler-border">{{vm.vari[0].REPORT_OPTION}}</legend>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <label><input type="radio" ng-model="vm.processReport.reportOption" value="currentToolNumber" />
+                                    <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-model="vm.processReport.reportOption" value="currentToolNumber" />
                                         {{vm.vari[0].CURRENT_ASSET_NUMBER}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <label><input type="radio" ng-model="vm.processReport.reportOption" value="listOfAllToolNumbers" />
+                                    <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-model="vm.processReport.reportOption" value="listOfAllToolNumbers" />
                                         {{vm.vari[0].LIST_OF_SELECTED_ASSET_NUMBERS}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <label><input type="radio" ng-model="vm.processReport.reportOption" value="selectedToolNumbers" />
+                                    <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-model="vm.processReport.reportOption" value="selectedToolNumbers" />
                                         {{vm.vari[0].SELECTED_ASSET_NUMBERS}}</label>
                                 </div>
                             </div>
