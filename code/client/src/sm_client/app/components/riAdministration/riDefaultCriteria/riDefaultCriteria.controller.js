@@ -1,4 +1,4 @@
-// LINT_TAG C5F1D1D4F799D9F41F3574519135E721DEA7F46FD2932F6FD25BA99D54E245BF
+// LINT_TAG A96CF4B49E8330839CED24E1BA6EB43BA539BD67582C02BE6D5AF2FE94A5C23C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -12,6 +12,7 @@ class RiDefaultCriteriaController extends ComponentController {
         this.Scope = $scope.vm;
         this.critCodeScope = $scope;
         this.$state = $state;
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.defaultCriteriaService = ridefaultcriteriaservice;
@@ -662,6 +663,10 @@ class RiDefaultCriteriaController extends ComponentController {
             }
             angular.element("#riCommonCriteriaDetailWarningModal").modal("show");
             isValid = false;
+        } else if (this.critRecord.preloadQtyType == 'S' && (!this.critRecord.numberRowsPerPiece || this.critRecord.numberRowsPerPiece < 1)) {
+            this.warningMessage = this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE');
+            angular.element("#riCommonCriteriaDetailWarningModal").modal("show");
+            isValid = false;
         }
         return isValid;
     }
@@ -762,6 +767,9 @@ class RiDefaultCriteriaController extends ComponentController {
                 this.resetMethod();
                 break;
             default:
+                if (this.warningMessage == this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE')) {
+                    this.timeout(() => $('#numberRowsPerPiece').focus(), 10);
+                }
                 break;
         }
         this.okExecute = null;

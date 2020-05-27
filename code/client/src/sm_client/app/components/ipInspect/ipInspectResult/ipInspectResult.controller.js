@@ -1,4 +1,4 @@
-// LINT_TAG AD0F7D050EF3029FE12102B6598CAA4CFF7C9A5A835B8DF256B1F3E7E942FEF1
+// LINT_TAG 69F0E71760B7C6C754CC9645AEF0A6716C7033FA132AF681D311D82A810DB1EF
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -219,6 +219,9 @@ class IpInspectResultController extends IpInspectController {
             'allowUpdating': (self.canEditIP() && self.domain.inspectDetails.ipRec.inspStatus == 'C' && self.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T'),
             'allowDeleting': false,
             'allowAdding':   false,
+        };
+        gridConfig.selection = {
+            "mode": "multiple"
         };
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
@@ -2309,7 +2312,7 @@ class IpInspectResultController extends IpInspectController {
         }
     }
 
-    createNC ( uniqueCriteriaList, instructionsList ) {
+    createNC ( uniqueCriteriaList, instructionsList, isSerialNumValidated ) {
         //JPC 4/7/16 ID#31949 If all criteria are used then complete the IP.  Nonserialized is handled in ncQtySelect.
         //mwi 6/6/2106 #31965 - added check for allCriteriaProcessed - we only want to run this code if we have populated all the criteria in the inspection
         // if (this.traceableRecord && this.allCriteriaUsed && this.allCriteriaProcessed) {
@@ -2318,13 +2321,18 @@ class IpInspectResultController extends IpInspectController {
         //      this.entryStateParams.saveInspectionRowRequestDTO.isCompleting = true;
         //     this.dataService.saveInspection(this.entryStateParams.saveInspectionRowRequestDTO, true);  //Don't wait for this to finish.
         // }
+        let mrbSerials = this.getSelectedMrbSerials();
+
+        if (!isSerialNumValidated && mrbSerials.length > 0) {
+            this.validateSerialNumForNC(mrbSerials, uniqueCriteriaList, instructionsList);
+            return;
+        }
+
         let serials = [];
-        this.selectedCriteria.forEach( row =>{
-            if ( row.serialNumber ) {
-                serials.push( row.serialNumber );
-            }
-        } );
-        serials = lodash.uniq( serials );
+
+        mrbSerials.forEach(row => {
+            serials.push(row.serialNum);
+        });
 
         //Make a list of unique serial numbers for the TraceableElements.
         var traceableElements = [];
@@ -3189,6 +3197,47 @@ class IpInspectResultController extends IpInspectController {
 
     setScreenViewOnly() {
         super.setScreenViewOnly( this.combinedArrayofAllSection );
+    }
+
+    isCreateNcDisabled() {
+        return this.isCreateNcDisable || !this.traceableRecord || this.getSelectedMrbSerials().length == 0;
+    }
+
+    getSelectedMrbSerials () {
+        let serials = [];
+        let dataGrid = getGridInstance(this.ipInspectResultGridContainer);
+        if (dataGrid) {
+            let selectedSerials = dataGrid.getSelectedRowsData();
+            for (let serial of selectedSerials) {
+                if (serial.mrpStatus == 'N' && !serial.childNcsn) {
+                    serials.push(serial);
+                }
+            }
+        }
+        return serials;
+    }
+
+    validateSerialNumForNC(mrbSerials, uniqueCriteriaList, instructionsList) {
+        let failedSerials = [];
+        mrbSerials.forEach(serial => {
+            let index = this.selectedCriteria.findIndex(row => row.serialNumber === serial.serialNum);
+            if (index < 0) {
+                failedSerials.push(serial.serialNum);
+            }
+        });
+        if (failedSerials.length > 0) {
+            let warningMessage = this.getVariMessage('ONE_OR_MORE_SERIAL_NUMBERS_NOT_ASSOCIATED_TO_FAILED_CRITERIA_CODE');
+            warningMessage += "\n";
+            failedSerials.forEach(serial => warningMessage += "\n" + serial);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.createNC(uniqueCriteriaList, instructionsList, true);
+                    }
+                });
+        } else {
+            this.createNC(uniqueCriteriaList, instructionsList, true);
+        }
     }
 }
 
