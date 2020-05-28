@@ -1,4 +1,4 @@
-// LINT_TAG 21B2F35BA236EBF8907CCF247D946F295C8E99788409AA9592CB9D7FBC2AED
+// LINT_TAG 4A9C4F6776C86909FCFF52039CB09CAA518D792B908DACAE330F3B0749E82C46
 'use strict';
 import $log from 'hlog';
 
@@ -9,6 +9,10 @@ class sfeInstructionsService {
 
     getSFEInstructionData(request) {
         return this.dataService.getSFEInstructionData(request).then(result => result.data);
+    }
+
+    getSfeBatchRecords(params) {
+        return this.dataService.getSfeBatchRecords(params).then(result => result.data);
     }
 
     validateUserSkillLevelForOperation(request) {
