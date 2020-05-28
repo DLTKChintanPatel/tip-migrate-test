@@ -11,14 +11,7 @@
       </generator>
     </id>
     <property name="serviceType" type="string">
-      <column length="12" name="SERVICE_TYPE">
-        <comment>Path and Filename of the linked attachment file.</comment>
-      </column>
-    </property>
-    <property name="serviceType" type="string">
-      <column length="12" name="SERVICE_TYPE">
-        <comment>Path and Filename of the linked attachment file.</comment>
-      </column>
+      <column length="12" name="SERVICE_TYPE"/>
     </property>
     <property name="lastActiveTime" type="timestamp">
       <column length="7" name="LAST_ACTIVE_TIME"/>
