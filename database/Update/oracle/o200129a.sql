@@ -10,6 +10,7 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
 BEGIN
   filename := 'o200129a';
   res := update_begin_step(filename, '10.0.0.10');
@@ -24,11 +25,25 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
-		Execute Immediate		
-		'alter table G_ROUTE_OPERATION_STEPS add MRP_ROUTE_REV varchar2(6 char)';
-		Execute Immediate		
-		'alter table G_ROUTE_OPERATION_STEPS add ALTERNATE varchar2(10 char)';
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'MRP_ROUTE_REV'
+		  and upper(table_name) = 'G_ROUTE_OPERATION_STEPS';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'alter table G_ROUTE_OPERATION_STEPS add MRP_ROUTE_REV varchar2(6 char)';
+	  end if;
+	  
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'ALTERNATE'
+		  and upper(table_name) = 'G_ROUTE_OPERATION_STEPS';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'alter table G_ROUTE_OPERATION_STEPS add ALTERNATE varchar2(10 char)';
+	  end if;
+	  
+	  
 		Execute Immediate		
 		'drop index G_ROUTE_OPERATION_STEPS001';
 		Execute Immediate
@@ -45,3 +60,5 @@ BEGIN
   End If;	 
 END;
 /
+
+Exit;

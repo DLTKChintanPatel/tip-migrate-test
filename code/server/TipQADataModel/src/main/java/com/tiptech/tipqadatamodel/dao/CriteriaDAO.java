@@ -1,4 +1,4 @@
-// LINT_TAG D9A368AB264A7D4E8F49455B2006516184200215501CEC0A11EE772D8693AEE2
+// LINT_TAG 9675003F83311DE2AAEE770FE3A4B0E7F917E167F2162061533EC07C522FAC3E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -2008,6 +2008,20 @@ public class CriteriaDAO extends BaseDAO{
             IpProcessToCrit processCrit = new IpProcessToCrit();
             copyProperties(request, processCrit);
             processCrit.setCritCode(request.getCriteriaCode());
+
+            IpProcessToCrit previousProcessToCrit = getIpProcessToCrit(request.getProcessCode(),
+                    request.getCriteriaCode(), request.getBusinessUnit(), session);
+            if(previousProcessToCrit != null){
+                Criteria processToCritExtQuery = session.createCriteria(IpProcessToCritExt.class);
+                processToCritExtQuery.add(Restrictions.eq("ipProcessToCritPk", previousProcessToCrit.getIpProcessToCritPk()));
+                IpProcessToCritExt inactiveProcessToCritExt = (IpProcessToCritExt) processToCritExtQuery.uniqueResult();
+                if("I".equals(inactiveProcessToCritExt.getRStatus())) {
+                    session.delete(previousProcessToCrit);
+                    session.delete(inactiveProcessToCritExt);
+                    session.flush(); //by calling flush(), we force hibernate to execute the SQL commands though that changes are not "committed" yet.
+                }
+                session.clear(); //by calling clear(), all objects which are currently associate with particular session will be removed or no longer associate with that Session instance
+            }
             session.update(processCrit);
 
             Criteria ipProcessToCritExtQuery = session.createCriteria(IpProcessToCritExt.class);
@@ -2082,7 +2096,21 @@ public class CriteriaDAO extends BaseDAO{
         }
             return isSuccess;
     }
-    
+
+    public IpProcessToCrit getIpProcessToCrit(String processCode, String critCode, String businessUnit, Session session) {
+        IpProcessToCrit response;
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "processCode", processCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        if(session != null) {
+            response = querySingle(session, IpProcessToCrit.class, conditions);
+        } else {
+            response = querySingle(IpProcessToCrit.class, conditions);
+        }
+        return response;
+    }
+
     public AmCommCrit getAmCommCrit(String critCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmCommCrit.class);

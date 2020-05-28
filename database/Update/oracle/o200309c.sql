@@ -11,6 +11,7 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
 BEGIN
   filename := 'o200309c';
   res := update_begin_step(filename, '10.0.0.11');
@@ -25,15 +26,42 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
-		Execute Immediate
-		'ALTER TABLE STG_GT_CAL_RECORD MODIFY CAL_COMPLETE DEFAULT ''F''';
-		Execute Immediate
-		'ALTER TABLE STG_GT_CAL_RECORD MODIFY ATTACHMENT_GRP DEFAULT 0';
-		Execute Immediate
-		'ALTER TABLE STG_GT_CAL_RECORD MODIFY CAL_TYPE DEFAULT ''C''';
-		Execute Immediate
-		'ALTER TABLE STG_GT_CAL_RECORD MODIFY PM_COMPLETE DEFAULT ''F''';
+	  
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'CAL_COMPLETE'
+		  and upper(table_name) = 'STG_GT_CAL_RECORD';
+	  
+	  if (v_column_exists = 1) then
+		  execute immediate 'ALTER TABLE STG_GT_CAL_RECORD MODIFY CAL_COMPLETE DEFAULT ''F''';
+	  end if;
+	  
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'ATTACHMENT_GRP'
+		  and upper(table_name) = 'STG_GT_CAL_RECORD';
+	  
+	  if (v_column_exists = 1) then
+		  execute immediate 'ALTER TABLE STG_GT_CAL_RECORD MODIFY ATTACHMENT_GRP DEFAULT 0';
+	  end if;
+	  
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'CAL_TYPE'
+		  and upper(table_name) = 'STG_GT_CAL_RECORD';
+	  
+	  if (v_column_exists = 1) then
+		  execute immediate 'ALTER TABLE STG_GT_CAL_RECORD MODIFY CAL_TYPE DEFAULT ''C''';
+	  end if;
+	  
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'PM_COMPLETE'
+		  and upper(table_name) = 'STG_GT_CAL_RECORD';
+	  
+	  if (v_column_exists = 1) then
+		  execute immediate 'ALTER TABLE STG_GT_CAL_RECORD MODIFY PM_COMPLETE DEFAULT ''F''';
+	  end if;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -45,3 +73,5 @@ BEGIN
   End If;	 
 END;
 /
+
+Exit;

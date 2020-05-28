@@ -1,4 +1,4 @@
-// LINT_TAG D5B7D5A4338C1B86D5803FC9014C7E0B2EEB48C0E2DBF42D0BDA52940B8A3E6C
+// LINT_TAG D47F7A657CAB6D6EBB4EA0978749F38FC0DCEF21B994C05BCB7B651C2CE8CC0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -391,76 +391,10 @@ public class InterfaceDAO {
         List<Object[]> agentsInfo = query.list();
         for (Object[] queryResult : agentsInfo) {
             AgentInfoDTO dto = new AgentInfoDTO(queryResult);
-            
-            Date lastRan = null;
-            String tableName = null;
-
-            if(dto.getAgentType().equals("Commodity")){
-                tableName = "COMMODITY";
-            }
-            else if(dto.getAgentType().equals("ItemMaster")){
-                 tableName = "ITEM_MASTER";
-            }
-            else if(dto.getAgentType().equals("Vendor")){
-                 tableName = "VENDOR";
-            }
-            else if(dto.getAgentType().equals("WorkOrder")){
-                 tableName = "WORK_ORDER";
-            }
-            else if(dto.getAgentType().equals("POLine")){
-                 tableName = "POLINE";
-            }
-            else if(dto.getAgentType().equals("Receiver")){
-                 tableName = "RECEIVER";
-            }
-            else if(dto.getAgentType().equals("BOM")){
-                 tableName = "BOM";
-            }
-            else if(dto.getAgentType().equals("Routing")){
-                 tableName = "ROUTING";
-            }
-            else if(dto.getAgentType().equals("Customer")){
-                 tableName = "CUSTOMER";
-            }
-            else if(dto.getAgentType().equals("ASL")){
-                 tableName = "ASL";
-            }
-            else if(dto.getAgentType().equals("RepairOrder")){
-                 tableName = "REPAIR_ORDER";
-            }
-            else if(dto.getAgentType().equals("Inventory")){
-                 tableName = "LOT_TRANSACTION";
-            }
-            
-            if(dto.getInterfaceType().equals("ORACLETOQA") ){
-                if(businessUnitHelperDAO.checkDefaultOracleInboundAgents(dto.getAgentType(), dto.getInterfaceType())) {
-                    
-                    if(dto.getAgentType().equals("Contract")){
-                        tableName = "PROJECT";
-                    }
-                  
-                    if(tableName != null && !tableName.isEmpty()){
-                        GHostTableDates hostDateObj = getAgentHostTableDate(businessUnit, tableName);
-                        lastRan = hostDateObj.getDateModified();
-                        dto.setLastImportDate(lastRan);
-                    }
-                                       
-                    response.add(dto); 
-                } 
-            }else{
-                
-                if(dto.getAgentType().equals("Contract")){
-                    tableName = "CONTRACT";
-                }
-                
-                if(tableName != null && !tableName.isEmpty()){
-                    GHostTableDates hostDateObj = getAgentHostTableDate(businessUnit, tableName);
-                    lastRan = hostDateObj.getDateModified();
-                    dto.setLastImportDate(lastRan);
-                }
-                response.add(dto);
-            }
-        }    
+            String tableName = getTableName(dto.getAgentType());
+            dto.setLastImportDate(getHostLastImportDateForDTO(dto, tableName, businessUnit));
+            response.add(dto);
+        }
         return response;
     }
     
@@ -612,6 +546,8 @@ public class InterfaceDAO {
         List<Object[]> agentsInfo = query.list();
         for (Object[] queryResult : agentsInfo) {
             AgentInfoDTO dto = new AgentInfoDTO(queryResult);
+            String tableName = getTableName(dto.getAgentType());
+            dto.setLastImportDate(getHostLastImportDateForDTO(dto, tableName, dto.getBusinessUnit()));
             response.add(dto);
         }    
 
@@ -1168,5 +1104,74 @@ public class InterfaceDAO {
         }
 
         return response;
+    }
+
+    private String getTableName(String agentType) {
+        String tableName = null;
+        switch (agentType) {
+            case "Commodity":
+                tableName = "COMMODITY";
+                break;
+            case "ItemMaster":
+                tableName = "ITEM_MASTER";
+                break;
+            case "Vendor":
+                tableName = "VENDOR";
+                break;
+            case "WorkOrder":
+                tableName = "WORK_ORDER";
+                break;
+            case "POLine":
+                tableName = "POLINE";
+                break;
+            case "Receiver":
+                tableName = "RECEIVER";
+                break;
+            case "BOM":
+                tableName = "BOM";
+                break;
+            case "Routing":
+                tableName = "ROUTING";
+                break;
+            case "Customer":
+                tableName = "CUSTOMER";
+                break;
+            case "ASL":
+                tableName = "ASL";
+                break;
+            case "RepairOrder":
+                tableName = "REPAIR_ORDER";
+                break;
+            case "Inventory":
+                tableName = "LOT_TRANSACTION";
+                break;
+            default:
+                break;
+        }
+        return tableName;
+    }
+
+    private Date getHostLastImportDateForDTO(AgentInfoDTO dto, String tableName, String businessUnit) {
+        Date lastRan = null;
+        if (dto.getInterfaceType().equals("ORACLETOQA")) {
+            if (businessUnitHelperDAO.checkDefaultOracleInboundAgents(dto.getAgentType(), dto.getInterfaceType())) {
+                if (dto.getAgentType().equals("Contract")) {
+                    tableName = "PROJECT";
+                }
+                if (!StringHelper.isNullorEmpty(tableName)) {
+                    GHostTableDates hostDateObj = getAgentHostTableDate(businessUnit, tableName);
+                    lastRan = hostDateObj.getDateModified();
+                }
+            }
+        } else {
+            if (dto.getAgentType().equals("Contract")) {
+                tableName = "CONTRACT";
+            }
+            if (!StringHelper.isNullorEmpty(tableName)) {
+                GHostTableDates hostDateObj = getAgentHostTableDate(businessUnit, tableName);
+                lastRan = hostDateObj.getDateModified();
+            }
+        }
+        return lastRan;
     }
 }
