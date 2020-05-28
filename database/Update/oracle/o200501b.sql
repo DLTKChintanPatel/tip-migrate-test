@@ -17,6 +17,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
   table_does_not_exist EXCEPTION;
   PRAGMA EXCEPTION_INIT(table_does_not_exist, -942);
+  v_pk_exists number := 0;
 BEGIN
   filename := 'o200501b';
   res := update_begin_step(filename, '10.0.0.12');
@@ -44,7 +45,13 @@ BEGIN
 										WHERE RI_COMM_TO_CRIT_EXT.RI_COMM_TO_CRIT_PK = MAXQUERY.CRITPK 
 										AND RI_COMM_TO_CRIT_EXT.DATE_REVISED = MAXQUERY.MAXDATEREVISED
 									)';
-	   		Execute Immediate 'ALTER TABLE RI_COMM_TO_CRIT_EXT ADD CONSTRAINT RI_COMM_TO_CRIT_EXT_PK PRIMARY KEY (RI_COMM_TO_CRIT_PK)';
+			SELECT count(*) into v_pk_exists FROM all_constraints 
+			  WHERE upper(table_name) = 'RI_COMM_TO_CRIT_EXT' 
+			  AND CONSTRAINT_NAME = 'RI_COMM_TO_CRIT_EXT_PK'
+			  AND CONSTRAINT_TYPE = 'P';
+			if (v_pk_exists = 0) then
+				Execute Immediate 'ALTER TABLE RI_COMM_TO_CRIT_EXT ADD CONSTRAINT RI_COMM_TO_CRIT_EXT_PK PRIMARY KEY (RI_COMM_TO_CRIT_PK)';
+			end if;
 	   		EXCEPTION
 	   			WHEN table_does_not_exist THEN
 	        		NULL;
@@ -61,3 +68,5 @@ BEGIN
   End If;	 
 END;
 /
+
+Exit;

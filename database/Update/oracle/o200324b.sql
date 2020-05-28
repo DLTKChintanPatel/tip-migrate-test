@@ -17,6 +17,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  v_column_exists number := 0;
 BEGIN
   filename := 'o200324b';
   res := update_begin_step(filename, '10.0.0.11');
@@ -32,7 +33,14 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
         BEGIN
-          Execute Immediate 'ALTER TABLE STG_GT_CAL_RECORD RENAME COLUMN  STG_GT_CAL_RECORD_PK TO STG_GT_CAL_RECORD_ID';
+		  Select count(*) into v_column_exists
+			from user_tab_cols
+			where upper(column_name) = 'STG_GT_CAL_RECORD_ID'
+			  and upper(table_name) = 'STG_GT_CAL_RECORD';
+		  
+		  if (v_column_exists = 0) then
+			  execute immediate 'ALTER TABLE STG_GT_CAL_RECORD RENAME COLUMN  STG_GT_CAL_RECORD_PK TO STG_GT_CAL_RECORD_ID';
+		  end if;
         EXCEPTION
           WHEN column_not_exists THEN
             NULL;
@@ -83,3 +91,4 @@ BEGIN
   End If;	 
 END;
 /
+Exit;

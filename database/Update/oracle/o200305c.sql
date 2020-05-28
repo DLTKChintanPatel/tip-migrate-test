@@ -11,6 +11,9 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
+  v_column_exists number := 0;
 BEGIN
   filename := 'o200305c';
   res := update_begin_step(filename, '10.0.0.11');
@@ -25,7 +28,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
+      Begin
 		execute immediate
 		'CREATE TABLE STG_GT_CAL_RECORD(
 			TOOL_NUM VARCHAR2(32 char) NULL,
@@ -71,15 +74,38 @@ BEGIN
 		
 		execute immediate
 		'CREATE OR REPLACE TRIGGER STG_GT_CAL_RECORD_TRG BEFORE INSERT ON STG_GT_CAL_RECORD FOR EACH ROW WHEN ((NEW.STG_GT_CAL_RECORD_PK IS NULL) OR (NEW.STG_GT_CAL_RECORD_PK < 1)) BEGIN :NEW.STG_GT_CAL_RECORD_PK := STG_GT_CAL_RECORD_SEQ.NEXTVAL; END;';
-
-		execute immediate
-		'ALTER TABLE GT_CAL_RECORD ADD HOST_ORGANIZATION VARCHAR2(10 char) NULL';
-		
-		execute immediate
-		'ALTER TABLE GT_CAL_RECORD ADD HOST_LAST_IMPORT_DATE DATE NULL';
-		
-		execute immediate
-		'ALTER TABLE GT_CAL_RECORD ADD HOST_MRP_TYPE VARCHAR2(20 char) NULL';
+	
+	  EXCEPTION
+	    WHEN already_exists THEN
+		  NULL; 
+	  end;
+	  
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'HOST_MRP_TYPE'
+		  and upper(table_name) = 'GT_CAL_RECORD';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE GT_CAL_RECORD ADD HOST_MRP_TYPE VARCHAR2(20 char) NULL';
+	  end if;
+	  
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'HOST_LAST_IMPORT_DATE'
+		  and upper(table_name) = 'GT_CAL_RECORD';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE GT_CAL_RECORD ADD HOST_LAST_IMPORT_DATE DATE NULL';
+	  end if;
+	  
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'HOST_MRP_TYPE'
+		  and upper(table_name) = 'GT_CAL_RECORD';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE GT_CAL_RECORD ADD HOST_MRP_TYPE VARCHAR2(20 char) NULL';
+	  end if;
 
 		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -93,3 +119,5 @@ END;
 /
 
 
+
+Exit;
