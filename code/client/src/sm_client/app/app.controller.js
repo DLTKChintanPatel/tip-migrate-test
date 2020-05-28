@@ -1,10 +1,11 @@
-// LINT_TAG 6980E759AB07FA286AEDEB44644A27E8E7A9B991529D08E2F779C723EA4BADD0
+// LINT_TAG 68CBFF32C6E46C6C8DD98DD5BB819AE3D7EBC59AAD8ACE8D23BFE44FF56356EB
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
 import GridController from './components/grid/grid.controller';
 import TreeListController from './components/treeList/treeList.controller';
 import { openOperationFindForm } from './components/common/operationFindForm/operationFindForm.controller';
+import { openAssetTypeStockRoomSelect } from './components/common/assetTypeStockRoomSelect/assetTypeStockRoomSelect.controller';
 import { popTheMotdPopUp } from './components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.controller';
 import lodash from 'lodash';
 import { gridDoubleClick, gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from './components/grid/grid.controller';
@@ -272,7 +273,7 @@ class AppController extends ComponentController {
                 };
                 this.getUserFavorites();
                 if (this.vari) {
-                    this.getStockRoomLocation(true);
+                    this.updateAssetTypeStockRoom();
                 }
                 $scope.$apply();
             } else {
@@ -287,14 +288,14 @@ class AppController extends ComponentController {
             self.disableGT = true;
             self.loadGtAllAccessItem = true;
             self.getUserFavorites();
-            self.getStockRoomLocation(true);
+            self.updateAssetTypeStockRoom();
         });
 
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.disableGT = true;
             self.loadGtAllAccessItem = true;
             self.getUserFavorites();
-            self.getStockRoomLocation(true);
+            self.updateAssetTypeStockRoom();
         });
 
         $scope.$on('$stateChangeSuccess', function (event, toState, toParams, fromState, fromParams) {
@@ -457,7 +458,7 @@ class AppController extends ComponentController {
                         self.disableGT = true;
                         self.loadGtAllAccessItem = true;
                         // self.getUserFavorites();
-                        self.getStockRoomLocation(true);
+                        self.updateAssetTypeStockRoom();
                         this.$state.go("app.dashboard", {}, { "reload": 'app.dashboard' });
                     }
                 });
@@ -1132,7 +1133,7 @@ class AppController extends ComponentController {
                 self.disableGT = true;
                 self.loadGtAllAccessItem = true;
                 // self.getUserFavorites();
-                self.getStockRoomLocation(true);
+                self.updateAssetTypeStockRoom();
                 this.$state.go("app.transfer", {}, { "reload": 'app.transfer' });
             }
         });
@@ -1764,7 +1765,10 @@ class AppController extends ComponentController {
                     }
                 };
                 this.isGtMenu = true;
-                this.getStockRoomLocation();
+
+                if (!this.selectedStockRoom) {
+                    this.selectAssetTypeStockRoom();
+                }
 
                 this.megaMenuItem = {};
 
@@ -4973,51 +4977,62 @@ class AppController extends ComponentController {
         return megaMenu;
     }
 
-    getStockRoomLocation(updateGtFlag = false) {
-        this.gtStockRoomListWithDups = [];
-        let gtStockRoomList = [];
-        let request = {
-            "businessUnit": this.userData.businessUnit
-        };
-        return this.dataService.getToolTypeToStockRoom(request)
-            .then(data => {
-                if (data.data.message) {
-                    this.$state.go('error', { "data": data.data.message });
-                } else {
-                    this.gtStockRoomListWithDups = data.data.gtAccess; // list of AcGtAccess records
-                    this.stockRoomMap = {};
-                    for (let i = 0; i < this.gtStockRoomListWithDups.length; i++) {
-                        let key = this.gtStockRoomListWithDups[i].gtype + this.gtStockRoomListWithDups[i].stockRoom;
-                        if (!this.stockRoomMap[key]) {
-                            this.stockRoomMap[key] = [];
-                            gtStockRoomList.push(this.gtStockRoomListWithDups[i]);
-                            this.stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
-                        } else {
-                            this.stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
-                        }
-                    }
-                    for (let i = 0; i < gtStockRoomList.length; i++) {
-                        let groupKey = gtStockRoomList[i].gtype + gtStockRoomList[i].stockRoom;
-                        gtStockRoomList[i].gtsnGroup = this.stockRoomMap[groupKey];
-                    }
-                    this.gtStockRoomList = gtStockRoomList;
-                    if (this.gtStockRoomList.length == 0) {
-                        angular.element('#megaMenu').modal('hide');
-                        // this.warningMessage = this.vari[0].NO_ASSET_TYPES_FOR_SEC_GRPS;
-                        // angular.element('#warningMessageAMIAccess').modal('show');
-                        this.disableGT = true;
-                    } else if (this.gtStockRoomList.length == 1) {
-                        this.selectedStockRoom = this.gtStockRoomList[0];
-                        this.loadMenuItemAccessByStockRoom(updateGtFlag);
-                    } else {
-                        if (this.loadGtAllAccessItem) {
-                            this.loadGtAllAccessItem = false;
-                            this.loadAllGtAccessTypeOnceToCheckAccess();
-                        }
-                    }
-                }
-            });
+    selectAssetTypeStockRoom () {
+        angular.element('#assetTypeStockRoomSelect').modal('show');
+        this.updateGtFlag = false;
+        openAssetTypeStockRoomSelect(this);
     }
+
+    updateAssetTypeStockRoom () {
+        this.updateGtFlag = true;
+        openAssetTypeStockRoomSelect(this, true);
+    }
+
+    // getStockRoomLocation(updateGtFlag = false) {
+    //     this.gtStockRoomListWithDups = [];
+    //     let gtStockRoomList = [];
+    //     let request = {
+    //         "businessUnit": this.userData.businessUnit
+    //     };
+    //     return this.dataService.getToolTypeToStockRoom(request)
+    //         .then(data => {
+    //             if (data.data.message) {
+    //                 this.$state.go('error', { "data": data.data.message });
+    //             } else {
+    //                 this.gtStockRoomListWithDups = data.data.gtAccess; // list of AcGtAccess records
+    //                 this.stockRoomMap = {};
+    //                 for (let i = 0; i < this.gtStockRoomListWithDups.length; i++) {
+    //                     let key = this.gtStockRoomListWithDups[i].gtype + this.gtStockRoomListWithDups[i].stockRoom;
+    //                     if (!this.stockRoomMap[key]) {
+    //                         this.stockRoomMap[key] = [];
+    //                         gtStockRoomList.push(this.gtStockRoomListWithDups[i]);
+    //                         this.stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
+    //                     } else {
+    //                         this.stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
+    //                     }
+    //                 }
+    //                 for (let i = 0; i < gtStockRoomList.length; i++) {
+    //                     let groupKey = gtStockRoomList[i].gtype + gtStockRoomList[i].stockRoom;
+    //                     gtStockRoomList[i].gtsnGroup = this.stockRoomMap[groupKey];
+    //                 }
+    //                 this.gtStockRoomList = gtStockRoomList;
+    //                 if (this.gtStockRoomList.length == 0) {
+    //                     angular.element('#megaMenu').modal('hide');
+    //                     // this.warningMessage = this.vari[0].NO_ASSET_TYPES_FOR_SEC_GRPS;
+    //                     // angular.element('#warningMessageAMIAccess').modal('show');
+    //                     this.disableGT = true;
+    //                 } else if (this.gtStockRoomList.length == 1) {
+    //                     this.selectedStockRoom = this.gtStockRoomList[0];
+    //                     this.loadMenuItemAccessByStockRoom(updateGtFlag);
+    //                 } else {
+    //                     if (this.loadGtAllAccessItem) {
+    //                         this.loadGtAllAccessItem = false;
+    //                         this.loadAllGtAccessTypeOnceToCheckAccess();
+    //                     }
+    //                 }
+    //             }
+    //         });
+    // }
 
     loadAllGtAccessTypeOnceToCheckAccess() {
         this.gtMenuItemArray = [];
@@ -5050,15 +5065,21 @@ class AppController extends ComponentController {
             });
     }
 
-    loadMenuItemAccessByStockRoom(updateGtFlag = false) {
+    assetTypeStockRoomSelectGridClickOK (gtStockRoom, gtStockRoomList) {
+        this.selectedStockRoom = gtStockRoom;
+        this.gtStockRoomList = gtStockRoomList;
         this.userData.gtData = this.userData.gtData ? this.userData.gtData : {};
+        if (this.gtStockRoomList && this.gtStockRoomList.length > 0 && this.loadGtAllAccessItem) {
+            this.loadGtAllAccessItem = false;
+            this.loadAllGtAccessTypeOnceToCheckAccess();
+        }
         if (this.selectedStockRoom) {
             this.userData.gtData.gtype = this.selectedStockRoom.gtype;
             this.userData.gtData.stockRoom = this.selectedStockRoom.stockRoom;
             this.userData.gtData.gtTypeDesc = this.selectedStockRoom.gtTypeDesc;
             this.userData.gtData.stockRoomDesc = this.selectedStockRoom.stockRoomDesc;
             // this.userData.gtData.gtPwadmin = null;
-            this.updateMenuAccessMapForGt(this.selectedStockRoom, updateGtFlag);
+            this.updateMenuAccessMapForGt(this.selectedStockRoom, this.updateGtFlag);
             this.updatePwAdminForGt();
             this.dataService.getUser().setUserData(this.userData);
             this.getUserFavorites();

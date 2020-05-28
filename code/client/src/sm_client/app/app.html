@@ -589,10 +589,23 @@
                         <div class="col-md-6">
                             <h2> {{vm.megaMenuItem.megaMenu.heading}} </h2>
                         </div>
-                        <div class="col-md-6" ng-if="vm.isGtMenu">
-                            <label>{{vm.vari[0].SELECTED_TOOL_TYPE}}</label>
-                            <select ng-model="vm.selectedStockRoom" class="form-control" ng-options="option as (vm.vari[0].GT_TYPE + ' - '+ option.gtype + '; ' +vm.vari[0].STOCK_ROOM + ' - '+ option.stockRoom) for option in vm.gtStockRoomList track by option.gtsnGroup" ng-change="vm.loadMenuItemAccessByStockRoom()"></select>
+                        <div class="col-md-2" ng-if="vm.isGtMenu">
+                            <div class="pull-right">
+                                <button class="btn btn-primary" ng-click="vm.selectAssetTypeStockRoom()">{{vm.vari[0].SELECT_TOOL_TYPE}}</button>
+                            </div>
                         </div>
+                        <div class="col-sm-1" ng-if="vm.isGtMenu">
+                            <div class="pull-right">
+                                <input type="text" class="form-control" style="width: 60px;" ng-model="vm.userData.gtData.gtype" readonly>
+                            </div>
+                        </div>
+                        <div class="col-sm-1" ng-if="vm.isGtMenu">
+                            <div class="pull-right">
+                                <input type="text" class="form-control" style="width: 60px;" ng-model="vm.userData.gtData.stockRoom" readonly>
+                            </div>
+                        </div>
+                            <!-- <label>{{vm.vari[0].SELECTED_TOOL_TYPE}}</label>
+                            <select ng-model="vm.selectedStockRoom" class="form-control" ng-options="option as (vm.vari[0].GT_TYPE + ' - '+ option.gtype + '; ' +vm.vari[0].STOCK_ROOM + ' - '+ option.stockRoom) for option in vm.gtStockRoomList track by option.gtsnGroup" ng-change="vm.loadMenuItemAccessByStockRoom()"></select> -->
                     </div>
                     <div class="row">
                         <div class="col-md-3" style="min-height: 450px;" ng-repeat="menu in vm.megaMenuItem.megaMenu.menuItem">
@@ -681,6 +694,8 @@
 <!-- MOTD -->
 <themotdpopup lang='vm.vari[0]' pagescope='vm' ng-if="vm.motdPopUpLoaded"></themotdpopup>
 
+<!-- Asset Type Stock Room selection -->
+<tipassettypestockroomselect lang="vm.vari[0]" pagescope="vm"></tipassettypestockroomselect>
 
 <script>
  $('.panel-collapse').on('show.bs.collapse', function () {

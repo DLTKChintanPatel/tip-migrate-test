@@ -165,13 +165,13 @@
                             <legend class="scheduler-border">{{vm.vari[0].REPORT_OPTION}}</legend>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <label><input type="radio" ng-model="vm.processReport.reportOption" value="currentRecord" />
+                                    <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-model="vm.processReport.reportOption" value="currentRecord" />
                                         {{vm.vari[0].CURRENT_RECORD}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <label><input type="radio" ng-model="vm.processReport.reportOption" value="allRecordsInCurrentQuery" />
+                                    <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-model="vm.processReport.reportOption" value="allRecordsInCurrentQuery" />
                                         {{vm.vari[0].ALL_RECORD_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>

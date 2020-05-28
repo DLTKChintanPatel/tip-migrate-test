@@ -12,7 +12,7 @@
                     <div class="col-sm-6 form-group has-feedback">
                         <label ng-mouseenter="vm.openHelpInfo('Skill_Level', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKILL_LEVEL}}</label>
                         <input type="text" class="form-control input" list="skillLevelMRUList" ng-model="vm.commoncalibrationdomain.query.skillLevel"
-                            capitalize="true"  name="none" autocomplete="off"/>
+                            capitalize="true" maxlength="10" name="none" autocomplete="off"/>
                             <span ng-click="vm.openSkillLevelFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i></span>
