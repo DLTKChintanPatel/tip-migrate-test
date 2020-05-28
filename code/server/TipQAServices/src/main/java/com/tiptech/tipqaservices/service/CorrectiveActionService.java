@@ -1,4 +1,4 @@
-// LINT_TAG D51A19B9C85C8D17D52FB611CEF57F676337D84E7A9831F2725C15F8FCA5B5BB
+// LINT_TAG 343D9BBCF4FDB462D0A96C125BE9097236B63480E5A353C830DAFEAF2C3C65A6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -975,15 +975,14 @@ public class CorrectiveActionService extends BaseDAO {
             caTaskPlanDTO.setLastEscLoginid(null);
         }
         //set new escalation date on assigned to value change
-        if (caTaskPlanDTO.getAssignTo() != null && (!caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo()) || caTaskPlanOrig.getNextEscDate() == null)
-                && request.getEscNotifyWfl() != null && caTaskPlanDTO.getDateActionDue() != null && !isNullorEmpty(caTaskPlanDTO.getAssignTo())) {
+        if (caTaskPlanDTO.getAssignTo() != null && (caTaskPlanDTO.getDateActionDue() != null || caTaskPlanDTO.getDateExtended() != null) && (!caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo()) || caTaskPlanOrig.getNextEscDate() == null || ((caTaskPlanDTO.getDateActionDue() != null && !caTaskPlanDTO.getDateActionDue().equals(caTaskPlanOrig.getDateActionDue())) || (caTaskPlanDTO.getDateActionDue() == null && caTaskPlanOrig.getDateActionDue() != null)) || ((caTaskPlanDTO.getDateExtended() != null && !caTaskPlanDTO.getDateExtended().equals(caTaskPlanOrig.getDateExtended())) || (caTaskPlanDTO.getDateExtended() == null && caTaskPlanOrig.getDateExtended() != null)))
+                && request.getEscNotifyWfl() != null && !isNullorEmpty(caTaskPlanDTO.getAssignTo())) {
             Date indexDate = caTaskPlanDTO.getDateExtended() != null ? caTaskPlanDTO.getDateExtended() : caTaskPlanDTO.getDateActionDue();
             caTaskPlanDTO.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, request.getEscNotifyWfl(), caTaskPlanDTO.getBusinessUnit()));
         }
         //Send email on assignedTo field change
-        if(((!isNullorEmpty(caTaskPlanDTO.getAssignTo()) && caTaskPlanOrig.getAssignTo() !=null) && !caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo())) || (!isNullorEmpty(caTaskPlanDTO.getAssignTo()) && isNullorEmpty(caTaskPlanOrig.getAssignTo()))){
+        if(("WFL".equals(caRecord.getCaStatus()) || "WCL".equals(caRecord.getCaStatus())) && (((!isNullorEmpty(caTaskPlanDTO.getAssignTo()) && caTaskPlanOrig.getAssignTo() !=null) && !caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo())) || (!isNullorEmpty(caTaskPlanDTO.getAssignTo()) && isNullorEmpty(caTaskPlanOrig.getAssignTo())))){
             notificationTemplateService.writeEmailRecordForCa(caRecord, "", "", false, caTaskPlanDTO.getAssignTo(), "");
-            
         }
         //Clear escalation fields on clear of assigned to field
         if (isNullorEmpty(caTaskPlanDTO.getAssignTo()) && !isNullorEmpty(caTaskPlanOrig.getAssignTo())) {
@@ -1175,6 +1174,23 @@ public class CorrectiveActionService extends BaseDAO {
                         return response;
                     }
                 }
+
+                if("WCA".equals(caRecord.getCaStatus()) && ((caRecord.getCaDateReq() != null && !caRecord.getCaDateReq().equals(originalCaRecord.getCaDateReq())) || (caRecord.getCaDateReq() == null && originalCaRecord.getCaDateReq() != null) || (caRecord.getCaExtension() != null && caRecord.getCaExtension().equals(originalCaRecord.getCaExtension())))) {
+                    Date date = null;
+                    if (caRecord.getCaExtension() != null) {
+                        date = caRecord.getCaExtension();
+                    } else if (caRecord.getCaDateReq() != null) {
+                        date = caRecord.getCaDateReq();
+                    }
+                    Integer escNotifyWCA = caType.getEscNotifyWca();
+                    if (escNotifyWCA != null && date != null) {
+                        caRecord.setNextEscDate(nextDateInRange.calculateNextDate(date, escNotifyWCA, caRecord.getBusinessUnit()));
+                    } else {
+                        caRecord.setLastEscLoginid("");
+                        caRecord.setNextEscDate(null);
+                    }
+                }
+
 
                 //changed caType
                 if(originalCaRecord != null && originalCaRecord.getCaType() != null && !originalCaRecord.getCaType().equals(caRecord.getCaType())) {
@@ -2015,7 +2031,7 @@ public class CorrectiveActionService extends BaseDAO {
                     assignedTo = correctObj.getCaWhoResp();
                 }
                 reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, assignedTo, true, ccLoginId, true);
-
+                notifyTaskAssignee(correctObj);
                 break;
             case "WCL":
                 //server check to make sure processing from right state
@@ -2422,6 +2438,15 @@ public class CorrectiveActionService extends BaseDAO {
             }
         }
         return response;
+    }
+
+    private void notifyTaskAssignee(Correct carecord) throws Exception {
+        List<CaTaskPlan> caTaskPlans = caTaskPlanDAO.getCaTaskPlans(carecord.getBusinessUnit(), carecord.getCasn(), null);
+        for (CaTaskPlan caTaskPlan : caTaskPlans) {
+            if (!isNullorEmpty(caTaskPlan.getAssignTo())) {
+                notificationTemplateService.writeEmailRecordForCa(carecord, "", "", false, caTaskPlan.getAssignTo(), "");
+            }
+        }
     }
 
     private boolean isTaskPlansCompleted(Correct carecord) throws Exception {

@@ -1,4 +1,4 @@
-// LINT_TAG 1EE5799A708C03EB1652ACC70A83AF9B446955487AC31F3B3C5416CC4BBE57C9
+// LINT_TAG CB2B2398E214344836BDCA0DC7C18DC3D109274B0619466053673D6AFFF39260
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -461,7 +461,6 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("WHERE CORRECT.BUSINESS_UNIT = :businessUnit ");
             sql.append("AND CORRECT.CA_STATUS <> 'VD' ");
             sql.append("AND CORRECT.CANUMBER = :caNumber ");
-                
             sql.append("ORDER BY CORRECT.CASN \n");
 
             Session session = sessionFactory.getCurrentSession();
@@ -480,7 +479,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             
             if(req.getNcTypeToLimitTo() != null){
                 for (Object[] item : queryResponse) {
-                    if(req.getNcTypeToLimitTo() != null && "T".equals(item[1])) {
+                    if(req.getNcTypeToLimitTo() != null && item[1] != null && "T".equals(item[1].toString())) {
                         response.setInNcTypeToCaTypeRelation(true);
                         break;
                     }

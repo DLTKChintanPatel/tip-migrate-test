@@ -1,4 +1,4 @@
-// LINT_TAG 13A60AF87952F2AE23E7A2B7AD6D0EA23665FA0A3E25A9E8C9FCF5F2022CA7E6
+// LINT_TAG 5593F7A201C5910C7066FF1961E45B0944FBA731156E417045683C296842957C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -116,7 +116,7 @@ public class GridLayoutDAO extends BaseDAO{
         }
     }
     
-    public List<GUserSettings> getPrivateGridConfigs(String loginId, String screenName){
+    public List<GUserSettings> getPrivateGridConfigs(String loginId, String screenName, String whereFrom){
         Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(GUserSettings.class);
@@ -125,7 +125,11 @@ public class GridLayoutDAO extends BaseDAO{
         }
         cr.add(Restrictions.eq("module", MODULE));
         cr.add(Restrictions.eq("version", VERSION));
-        cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
+        if(whereFrom != null && "findFormSaveQuery".equals(whereFrom)) {
+            cr.add(Restrictions.eq("specificName", "FIND_FORM_SAVED_QUERY"));
+        } else {
+            cr.add(Restrictions.eq("specificName", SPECIFIC_NAME));
+        }
         cr.add(Restrictions.eq("settingType", SETTING_TYPE));
         cr.add(Restrictions.eq("genericName", screenName));
         cr.add(Restrictions.isNotNull("SData"));
@@ -159,7 +163,7 @@ public class GridLayoutDAO extends BaseDAO{
         return publicGridConfigs.size() > 0? publicGridConfigs.get(0) : null;
     }
     
-    public List<GUserSettings> getPublicGridConfigs(List<Long> securityGroups, String screenName){
+    public List<GUserSettings> getPublicGridConfigs(List<Long> securityGroups, String screenName, String whereFrom){
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sb = new StringBuilder(2000);
@@ -180,7 +184,11 @@ public class GridLayoutDAO extends BaseDAO{
         query.setParameterList("SECURITY_GROUPS", securityGroups);
         query.setParameter("GLOBAL_SETTING_TYPE", GLOBAL_SETTING_TYPE);
         query.setParameter("SCREEN_NAME", screenName);
-        query.setParameter("SPECIFIC_NAME", SPECIFIC_NAME);
+        if(whereFrom != null && "findFormSaveQuery".equals(whereFrom)) {
+            query.setParameter("SPECIFIC_NAME", "FIND_FORM_SAVED_QUERY");
+        } else {
+            query.setParameter("SPECIFIC_NAME", SPECIFIC_NAME);
+        }
         query.setParameter("VERSION", VERSION);
         List<GUserSettings> publicGridConfigs = query.list();
         return publicGridConfigs;

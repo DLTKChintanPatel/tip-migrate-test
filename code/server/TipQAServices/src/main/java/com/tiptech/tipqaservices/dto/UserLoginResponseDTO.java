@@ -1,10 +1,11 @@
-// LINT_TAG 5C9DE11A61CD3D00CFBECECAA838D0BCB60AD6A41AF37947D042EE1DDFDA3B33
+// LINT_TAG 1F2BF6B33F1777DA4367A61FB2D897406247A1DDE1C6D8170D2231989ECE55FE
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GMotd;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardQueryDTO;
@@ -27,6 +28,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private boolean activateSupplierBySiteCode;
     private String loginId;
     private boolean isWebAdmin;
+    private boolean isDmViewerOnly;
     private Boolean canEnableLanguages;
     private Boolean isSupplier;
     private String lastName;
@@ -423,6 +425,14 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     public void setPrimarySecurityGroup(String primarySecurityGroup) {
         this.primarySecurityGroup = primarySecurityGroup;
+    }
+
+    public boolean isDmViewerOnly() {
+        return isDmViewerOnly;
+    }
+
+    public void setDmViewerOnly(boolean dmViewerOnly) {
+        isDmViewerOnly = dmViewerOnly;
     }
 
     @Override

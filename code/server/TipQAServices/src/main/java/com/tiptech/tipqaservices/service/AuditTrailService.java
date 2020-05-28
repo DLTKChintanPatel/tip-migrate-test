@@ -1,4 +1,4 @@
-// LINT_TAG 51F6BDBB7859A024C036A55ADCBCFC8C0862DBFC36A3F6FE806E66679F379127
+// LINT_TAG AF524DA2794032F722000D7A2140C031FA06F4BF3F989C7C4D849931F1CCA945
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.ChIdentificationAudit;
 import com.tiptech.tipqadatamodel.domain.ChProductAudit;
 import com.tiptech.tipqadatamodel.domain.ChProductStdAudit;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
+import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmChildDocsHist;
 import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.GtCalResultHist;
@@ -195,6 +196,10 @@ public class AuditTrailService {
         //DM  audit trail config
         Map dmChildDocsHistTables = new LinkedHashMap();
         dmChildDocsHistTables.put( DmDocumentHist.class, "dmsn" );
+        addMemoAttach(DmDocumentHist.class.getSimpleName(), "RELEASE_COMMENTS", "relMtsn", "attachGrpRel");
+        addMemoAttach(DmDocumentHist.class.getSimpleName(), "EVALUATION_COMMENTS", "evalMtsn", "attachGrpEval");
+        addMemoAttach(DmDocumentHist.class.getSimpleName(), "APPROVAL_COMMENTS", "approvalMtsn", "attachGrpAppr");
+        dmChildDocsHistTables.put(DmAppr.class, "dmsn");
         dmChildDocsHistTables.put( DmChildDocsHist.class, "dmsn" );
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.DM.toString(), dmChildDocsHistTables);
         

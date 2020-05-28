@@ -1,4 +1,4 @@
-// LINT_TAG C196B85385B42E41577AB891F75B9C89FF24BA8AEF91A6FE5D1702E702E349AF
+// LINT_TAG B4053952D5F8008146E63CE2B2D27C3872B300A70B347E3907DF2C995CA99E68
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
@@ -23,6 +24,7 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RefreshSendAndCompleteResponseAndBUDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SAPAgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SoapConnectionRequestDTO;
@@ -636,6 +638,21 @@ public class InterfaceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/interface/getSendCompleteInspectionEnabled", method = RequestMethod.PUT)
+    public @ResponseBody RefreshSendAndCompleteResponseAndBUDTO getSendCompleteInspectionEnabled(@RequestBody BaseRequestDTO request) {
+        RefreshSendAndCompleteResponseAndBUDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = interfaceService.refreshSendCompleteInspectionEnabledAndBU(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(),e);
+            response = new RefreshSendAndCompleteResponseAndBUDTO();
             response.setMessage(e.getMessage());
         }
         return response;

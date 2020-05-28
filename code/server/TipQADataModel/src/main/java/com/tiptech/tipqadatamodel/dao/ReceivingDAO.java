@@ -1,4 +1,4 @@
-// LINT_TAG 911991489FEDFE98CC895B86EF06D201399D4BF19FC67C5C90046FBCE8F35157
+// LINT_TAG 9C24A9E685FFBDCC52A6DD8D065120EED64DDB40594ACC43C97BC1C46B74ED28
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -394,6 +394,39 @@ public class ReceivingDAO extends BaseDAO {
         }
 
         return receiverQueryResponseDTO;
+    }
+
+
+    public List<RiRecord> getSiRecordsByPOWithRemainingQty(Session session, String businessUnit, String poNumber, Long releaseNum, Long lineNumber) {
+        if(isNullorEmpty(poNumber) && isNull(releaseNum) && isNull(lineNumber)) {
+            return new ArrayList<>();
+        }
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiRecord> criteria = builder.createQuery(RiRecord.class);
+        Root<RiRecord> root = criteria.from(RiRecord.class);
+
+        final List<Predicate> predicates = new ArrayList<>(8);
+        predicates.add(builder.equal(root.get("inspOrigin"), "S"));
+        predicates.add(builder.equal(root.get("inspStatus"), "C"));
+        predicates.add(builder.greaterThan(root.get("srcRmainQtyAcpt"), 0));
+        predicates.add(builder.or(
+                builder.notEqual(root.get("srcFullyReceived"), "T"),
+                builder.isNull(root.get("srcFullyReceived"))));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        if(!isNullorEmpty(poNumber)) {
+            predicates.add(builder.equal(root.get("poNumber"), poNumber));
+        }
+        if(!isNull(releaseNum)) {
+            predicates.add(builder.equal(root.get("releaseNum"), releaseNum));
+        }
+        if(!isNull(lineNumber)) {
+            predicates.add(builder.equal(root.get("lineNumber"), lineNumber));
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        return session.createQuery(criteria).getResultList();
     }
 
     @Transactional
@@ -2717,6 +2750,9 @@ public class ReceivingDAO extends BaseDAO {
         if(request.isOnlyWithPoLineNumber()) {
             sb.append(" AND ((RI_PRIORITY.PO_NUMBER IS NOT NULL) OR (RI_PRIORITY.LINE_NUMBER IS NOT NULL))\n");
         }
+        if(request.isOnlyWithProject()) {
+            sb.append(" AND RI_PRIORITY.PROJECT IS NOT NULL\n");
+        }
         sb.append("ORDER BY RI_PRIORITY.INSP_PRIORITY DESC,\n"
                 + "         RI_PRIORITY.PO_NUMBER,\n"
                 + "         RI_PRIORITY.LINE_NUMBER");
@@ -3350,5 +3386,28 @@ public class ReceivingDAO extends BaseDAO {
         long result = ((Number) query.uniqueResult()).longValue();
         boolean res = result > 0 ? true : false;
         return res;
+    }
+
+    @Transactional
+    public List<RiRecord> getRiRecordPerPriorityChange(String partNumber, String wdsProject, String poNumber, Long lineNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiRecord.class);
+        if(!isNullorEmpty(partNumber)){
+            cr.add(Restrictions.eq("partNumber", partNumber));
+        }
+        if(!isNullorEmpty(wdsProject)){
+            cr.add(Restrictions.eq("wdsProject", wdsProject));
+        }
+        if(!isNullorEmpty(poNumber)){
+            cr.add(Restrictions.eq("poNumber", poNumber));
+        }
+        if(lineNumber != null && lineNumber != 0){
+            cr.add(Restrictions.eq("lineNumber", lineNumber));
+        }
+        cr.add(Restrictions.ne("inspStatus", "C"));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<RiRecord> response = cr.list();
+        return response;
     }
 }

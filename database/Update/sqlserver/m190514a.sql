@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE MSG_JOB (
+  if Not exists (select * from sysobjects where name = 'MSG_JOB')
+    CREATE TABLE MSG_JOB (
 	  JID NVARCHAR(50) NOT NULL,
 	  NID NVARCHAR(50) NOT NULL,
 	  TOPIC NVARCHAR(50) NOT NULL,
@@ -33,7 +34,8 @@ Begin
 	  CREATED DATETIME NOT NULL
 	);
 	
-	CREATE TABLE SERVICE_REG (
+  if Not exists (select * from sysobjects where name = 'SERVICE_REG')
+    CREATE TABLE SERVICE_REG (
 	  ID NVARCHAR(50) NOT NULL,
 	  CREATED DATETIME NOT NULL,
 	  UPDATED DATETIME NOT NULL
@@ -53,8 +55,10 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Alter Table MSG_JOB Add Constraint MSG_JOB_PK Primary Key (JID);  
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'MSG_JOB')
+    Alter Table MSG_JOB Add Constraint MSG_JOB_PK Primary Key (JID);
 
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'SERVICE_REG')
     Alter Table SERVICE_REG Add Constraint SERVICE_REG_PK Primary Key (ID);
 
 	-- ----------------------------------------------------------------------

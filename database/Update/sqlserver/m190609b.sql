@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_ASL (
+  if Not exists (select * from sysobjects where name = 'STG_ASL')
+    CREATE TABLE STG_ASL (
 	  ASL_ID NUMERIC(10) IDENTITY (1,1) NOT NULL,
 	  SUPPLIER_NUMBER NVARCHAR(30),
 	  SITE_CODE NVARCHAR(15) NOT NULL,
@@ -56,7 +57,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_ASL ADD CONSTRAINT STG_ASL_PK PRIMARY KEY(ASL_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_ASL')
+    ALTER TABLE STG_ASL ADD CONSTRAINT STG_ASL_PK PRIMARY KEY(ASL_ID);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

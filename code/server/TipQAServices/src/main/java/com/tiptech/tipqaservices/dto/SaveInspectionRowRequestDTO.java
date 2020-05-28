@@ -1,4 +1,4 @@
-// LINT_TAG 59D3FA3C840C31412A43346491702B55FA863AE976F68F771014412CB6B2175E
+// LINT_TAG 3C49510D47249C9F645C5671327DE274878A0FA0A700B92E4300FE2AD075BE4D
 package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -29,7 +29,7 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     private List<SerialNumberSaveDTO> serialNumbers;
     private String inspBy;
     private boolean isUpdatingOperation;
-    
+
     private String faiComplete;
     private String faiPartType;
     private String faiFaiType;
@@ -42,9 +42,13 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     private boolean remarksUpdated;
     private Long inspectorAttachment;
 
+    // if the operation step related to inspection is last step and step is going to complete for this save
+    // and Work order close verification failed then it will contains the failure message
+    private String woCloseVerificationMsg;
+
     public SaveInspectionRowRequestDTO(long ipsn, boolean isCompleting, String inspStatus, BigDecimal qtyAccepted, BigDecimal qtyRejected, BigDecimal qtyMrb, String hostOrderNumber, List<SerialNumberSaveDTO> serialNumbers, String inspBy, boolean remarksUpdated, Long inspectorAttachment) {
         this.ipsn = ipsn;
-        this.isCompleting = isCompleting;
+        this.setCompleting(isCompleting);
         this.inspStatus = inspStatus;
         this.qtyAccepted = qtyAccepted;
         this.qtyRejected = qtyRejected;
@@ -86,11 +90,11 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     
 
     public boolean isIsUpdatingOperation() {
-        return isUpdatingOperation;
+        return isUpdatingOperation();
     }
 
     public void setIsUpdatingOperation(boolean isUpdatingOperation) {
-        this.isUpdatingOperation = isUpdatingOperation;
+        this.setUpdatingOperation(isUpdatingOperation);
     }
 
     public Long getIpsn() {
@@ -102,27 +106,27 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     }
 
     public boolean isIsCompleting() {
-        return isCompleting;
+        return isCompleting();
     }
 
     public void setIsCompleting(boolean isCompleting) {
-        this.isCompleting = isCompleting;
+        this.setCompleting(isCompleting);
     }
 
     public boolean isIsSaving() {
-        return isSaving;
+        return isSaving();
     }
 
     public void setIsSaving(boolean isSaving) {
-        this.isSaving = isSaving;
+        this.setSaving(isSaving);
     }
 
     public boolean isIsCriteriaRowSaving() {
-        return isCriteriaRowSaving;
+        return isCriteriaRowSaving();
     }
 
     public void setIsCriteriaRowSaving(boolean isCriteriaRowSaving) {
-        this.isCriteriaRowSaving = isCriteriaRowSaving;
+        this.setCriteriaRowSaving(isCriteriaRowSaving);
     }
 
     public String getInspStatus() {
@@ -276,11 +280,11 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
                 .append("/n ipsn : ")
                 .append(this.ipsn)
                 .append("/n isCompleting : ")
-                .append(this.isCompleting)
+                .append(this.isCompleting())
                 .append("/n isSaving : ")
-                .append(this.isSaving)
+                .append(this.isSaving())
                 .append("/n isCriteriaRowSaving : ")
-                .append(this.isCriteriaRowSaving)
+                .append(this.isCriteriaRowSaving())
                 .append("/n inspStatus : ")
                 .append(this.inspStatus)
                 .append("/n qtyAccepted : ")
@@ -304,7 +308,15 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
         
             return strBu.toString(); 
     }
-    
+
+    public String getWoCloseVerificationMsg() {
+        return woCloseVerificationMsg;
+    }
+
+    public void setWoCloseVerificationMsg(String woCloseVerificationMsg) {
+        this.woCloseVerificationMsg = woCloseVerificationMsg;
+    }
+
     @Override
     public boolean validate() throws Exception {
         boolean result = super.validate(); //To change body of generated methods, choose Tools | Templates.
@@ -315,5 +327,37 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
         result = true;
 
         return result;
+    }
+
+    public boolean isCompleting() {
+        return isCompleting;
+    }
+
+    public void setCompleting(boolean completing) {
+        isCompleting = completing;
+    }
+
+    public boolean isSaving() {
+        return isSaving;
+    }
+
+    public void setSaving(boolean saving) {
+        isSaving = saving;
+    }
+
+    public boolean isCriteriaRowSaving() {
+        return isCriteriaRowSaving;
+    }
+
+    public void setCriteriaRowSaving(boolean criteriaRowSaving) {
+        isCriteriaRowSaving = criteriaRowSaving;
+    }
+
+    public boolean isUpdatingOperation() {
+        return isUpdatingOperation;
+    }
+
+    public void setUpdatingOperation(boolean updatingOperation) {
+        isUpdatingOperation = updatingOperation;
     }
 }

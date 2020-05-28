@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE NC_TYPE_EXT (
+  if Not exists (select * from sysobjects where name = 'NC_TYPE_EXT')
+    CREATE TABLE NC_TYPE_EXT (
 	  NC_TYPE_PK NUMERIC(10) NOT NULL,
 	  BUSINESS_UNIT NVARCHAR(3) NOT NULL,
 	  TYPE_CODE NVARCHAR(2) NOT NULL,
@@ -45,7 +46,8 @@ Begin
 	  FORCE_DEFECT_LOC NVARCHAR(1) NOT NULL
 	);
 	
-	CREATE TABLE NC_TYPE_EXT_HIST (
+  if Not exists (select * from sysobjects where name = 'NC_TYPE_EXT_HIST')
+    CREATE TABLE NC_TYPE_EXT_HIST (
 	  NC_TYPE_HIST_PK NUMERIC(10) NOT NULL,
 	  NC_TYPE_PK NUMERIC(10) NOT NULL,
 	  TYPE_REV NUMERIC(10) NOT NULL,
@@ -81,8 +83,10 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Alter table NC_TYPE_EXT ADD CONSTRAINT NC_TYPE_EXT_PRIMARY PRIMARY KEY (NC_TYPE_PK);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'NC_TYPE_EXT')
+    Alter table NC_TYPE_EXT ADD CONSTRAINT NC_TYPE_EXT_PRIMARY PRIMARY KEY (NC_TYPE_PK);
 
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'NC_TYPE_EXT_HIST')
     Alter table NC_TYPE_EXT_HIST ADD CONSTRAINT NC_TYPE_EXT_HIST_PRIMARY PRIMARY KEY (NC_TYPE_HIST_PK);
 
 	-- ----------------------------------------------------------------------

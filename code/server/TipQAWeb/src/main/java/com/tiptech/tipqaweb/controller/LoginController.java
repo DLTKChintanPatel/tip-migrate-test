@@ -1,4 +1,4 @@
-// LINT_TAG ABDEA71B08DAEC57347922D59CD05192654765FE3A2B6010EEFD1F104834756
+// LINT_TAG EAEE4F69B77A95720703AB2E136D867CAFC3CE84592F0F1ED823C53B491D575C
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
@@ -11,8 +11,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
-import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
+import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
 import com.tiptech.tipqaservices.dto.OtherUserChangePasswordRequestDTO;
@@ -65,6 +64,7 @@ import org.springframework.security.saml.SAMLCredential;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -278,10 +278,16 @@ public class LoginController {
             logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));
             requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
             logger.info("RelayState attribute:"+ credential.getRelayState());
-            if(StringHelper.isNullorEmpty(credential.getRelayState())) {
+            if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getModuleId())) {
+                //when switching to SFE from TIPQA
+                requestDTO.setModuleId(userLoginRequestDTO.getModuleId());
+                applicationId = userLoginRequestDTO.getModuleId();
+            } else if(isNullorEmpty(credential.getRelayState())) {
+                //saml/login
                 requestDTO.setModuleId(credential.getAttributeAsString("moduleId"));
                 applicationId = credential.getAttributeAsString("moduleId");
             } else {
+                //saml/login?moduleId=SFE
                 requestDTO.setModuleId(credential.getRelayState().toUpperCase());
                 applicationId = credential.getRelayState().toUpperCase();
             }
@@ -289,7 +295,11 @@ public class LoginController {
         } catch(Exception e){
             logger.info(e.getMessage());
             requestDTO.setLoginId(authentication.getName());
-            applicationId = userInfo.getApplicationId().toString();
+            if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getModuleId())) {
+                applicationId = userLoginRequestDTO.getModuleId();
+            } else {
+                applicationId = userInfo.getApplicationId().toString();
+            }
             if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getBusinessUnit())){
                 requestDTO.setBusinessUnit(userLoginRequestDTO.getBusinessUnit());
             } else if( !isNull(userLoginRequestDTO) && isNullorEmpty(userLoginRequestDTO.getBusinessUnit()) ) {
@@ -363,7 +373,7 @@ public class LoginController {
     }
     
     @RequestMapping(value = "/sqm/callback", method = RequestMethod.POST)
-    public String sqmCallback(String username, String businessUnit, String moduleId, HttpServletRequest request){
+    public String sqmCallback(@RequestParam(name = "username", required = false) String username, @RequestParam(name = "businessUnit", required = false) String businessUnit, @RequestParam(name = "moduleId", required = false) String moduleId, HttpServletRequest request){
          try {
           
             UserLoginRequestDTO login = new UserLoginRequestDTO();

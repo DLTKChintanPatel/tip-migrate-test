@@ -1,4 +1,4 @@
-// LINT_TAG 12CD9935D60FC7EFBA4E89A2091ED16473E2C6E5BC452E71A2BFBFCB300B5761
+// LINT_TAG 5CEBB138D7DE1BF4F83EE3034DE8C03C7DB09143C13CE756BAB379A5C5630D09
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,10 +13,12 @@ import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.service.SerialService;
+import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqaservices.service.SnProcService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -51,11 +53,14 @@ public class InspectionUtilService {
     
     @Autowired
     private SerialService serialService;
+
+    @Autowired
+    private ShopFloorService shopFloorService;
     
     @Autowired
     private GSerialAssignDAO serialAssignDAO;
 
-    public void updateWOAndWOOperationStepRecords(
+    public String updateWOAndWOOperationStepRecords(
             String workOrder,
             String businessUnit,
             String masterBusinessUnit,
@@ -65,13 +70,14 @@ public class InspectionUtilService {
             boolean updateQty,
             BigDecimal inspectionQty, BigDecimal scrapQty, String whoModified, Date modifiedDate) throws Exception {
 
+        String woCloseVerificationMsg = null;
         if (StringHelper.isNullorEmpty(workOrder)
                 || StringHelper.isNullorEmpty(businessUnit)
                 || StringHelper.isNullorEmpty(operationCode)
                 || stepOrder == 0
                 || subStepOrder == 0) {
             logger.debug("Unable to updateRelation WO And WOOperationStep records due to insufficient inputs.");
-            return;
+            return woCloseVerificationMsg;
         }
 
         GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(workOrder, businessUnit);
@@ -89,18 +95,19 @@ public class InspectionUtilService {
                 }
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
                 gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
-                updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, scrapQty, gWorkOrders.getOrderQty(), gWorkOrderOperationSteps);
+                woCloseVerificationMsg = updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, scrapQty, gWorkOrders.getOrderQty(), gWorkOrderOperationSteps);
             }
         }
+        return woCloseVerificationMsg;
     }
 
-    private void updateQtyAndStatusInWOOperationSteps(
+    private String updateQtyAndStatusInWOOperationSteps(
             boolean updateQty, 
             BigDecimal inspQty,
             BigDecimal scrapQty,
             BigDecimal orderQty,
             GWorkOrderOperationSteps gWorkOrderOperationSteps) throws Exception {
-
+        String woCloseVerificationMsg = null;
         if (updateQty) {
             BigDecimal qtyInspected = ((inspQty != null) ? inspQty : BigDecimal.ZERO);
             if (gWorkOrderOperationSteps.getQtyAccepted() != null) {
@@ -115,12 +122,23 @@ public class InspectionUtilService {
                 gWorkOrderOperationSteps.setQtyScrap(qtyScrapped);
             }
         }
+
         String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty);
         if (!newStatus.equals(gWorkOrderOperationSteps.getOperationStatus())) {
             gWorkOrderOperationSteps.setOperationStatus(newStatus);
+            GWorkOrders wo = workOrderDAO.getGWorkOrder(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit());
+            WorkOrderCompleteResponse workOrderCompleteResponse = shopFloorService.checkValidationForLastOperationStep(gWorkOrderOperationSteps.getWorkOrder(),
+                    wo.getRouteRev(),
+                    gWorkOrderOperationSteps.getOperationStatus(),
+                    gWorkOrderOperationSteps.getBusinessUnit());
+            if(workOrderCompleteResponse.isChangeOperationStatusToS()) {
+                gWorkOrderOperationSteps.setOperationStatus("S");
+                woCloseVerificationMsg = workOrderCompleteResponse.getResults() == null ? null : String.join("\n", workOrderCompleteResponse.getResults());
+            }
         }
 
         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+        return woCloseVerificationMsg;
     }
 
     private String getNewOperationStatus(GWorkOrderOperationSteps operationStep, BigDecimal orderQty) throws Exception {

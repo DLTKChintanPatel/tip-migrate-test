@@ -1,4 +1,4 @@
-// LINT_TAG 3225C1307626059F6AC3ED39F84A5566C557CDC1343CCCD800506606BF998610
+// LINT_TAG EBD7482A787FF27636BF59964813FE7F95355390A5F3E1ED9EC3FE6C66667362
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
@@ -37,6 +37,7 @@ import com.tiptech.tipqaservices.dto.RcminspInsplnInspdetails;
 import com.tiptech.tipqaservices.dto.RcminspInsplnrejRejectioninf;
 import com.tiptech.tipqaservices.dto.TipcpintfxsServiceClientBaseResponseDTO;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -51,13 +52,14 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
 @Service(value = "InterfaceTipQaToDeltekService")
 @Scope("singleton")
 public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
-    final static Logger logger = LogManager.getLogger(InterfaceTipQaToOracleService.class);
+    final static Logger logger = LogManager.getLogger(InterfaceTipQaToDeltekService.class);
     
     @Autowired
     InterfaceDAO interfaceDAO;
@@ -563,8 +565,13 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Fetching Host Trans Records.", logs);
             List <GHostTrans> hostTransList = gHostTransDAO.getGHostTransListForReceiver(agentInfo);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found "+ hostTransList.size() + " records.", logs);
+
+            Map<String, List<GHostTrans>> similarHostTransMap = new HashMap<>();
+            hostTransList = combineSimilarHostTransIntoSingleHostTrans(hostTransList, similarHostTransMap);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found "+ hostTransList.size() + " records after combining records.", logs);
+
             for(GHostTrans hostTrans: hostTransList) {
-                processSingleReceiverOutHostTrans(agentInfo, logId, logs, hostTrans);
+                processSingleReceiverOutHostTrans(agentInfo, logId, logs, hostTrans, similarHostTransMap);
             }
         } catch (Exception e) {
             putExceptionLog(agentInfo, logId, logs, "processAgentReceiverOut", e, null);
@@ -575,12 +582,103 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         return response;
     }
 
+    private String generateKeyForHostTrans(String qaOrderNumber, Long hostInspId) {
+        return qaOrderNumber + "#" + hostInspId; // as hostInspId is of Long, we can create key by just joining them with # delimiter
+    }
+
+    private List<GHostTrans> combineSimilarHostTransIntoSingleHostTrans(List<GHostTrans> hostTransList, Map<String, List<GHostTrans>> similarHostTransMap) {
+        Map<String, GHostTrans> combinedHostTransMap = new HashMap<>();
+
+        for(GHostTrans hostTrans: hostTransList) {
+            String hostTransKey = generateKeyForHostTrans(hostTrans.getQaOrderNumber(), hostTrans.getHostInspId());
+            processHostTransQuantityFields(hostTrans); // setting null quantity as 0
+            GHostTrans combinedHostTrans;
+            if(combinedHostTransMap.containsKey(hostTransKey)) {
+                combinedHostTrans = combinedHostTransMap.get(hostTransKey);
+                mergeAllQuantityField(hostTrans, combinedHostTrans);
+                combinedHostTrans.setTransId(hostTrans.getTransId());
+            } else {
+                combinedHostTrans = new GHostTrans();
+                PropertyHelper.copyProperties(hostTrans, combinedHostTrans);
+                similarHostTransMap.put(hostTransKey, new ArrayList<>());
+            }
+            combinedHostTransMap.put(hostTransKey, combinedHostTrans);
+            similarHostTransMap.get(hostTransKey).add(hostTrans);
+        }
+        List<GHostTrans> hostTransListWithCombinedInfo = combinedHostTransMap
+                .values()
+                .stream()
+                .sorted(Comparator.comparing(GHostTrans::getTransId))
+                .collect(Collectors.toList());
+
+        return hostTransListWithCombinedInfo;
+    }
+
+
+    private void processHostTransQuantityFields(GHostTrans hostTrans) {
+        if(hostTrans.getQtyAccepted() == null) {
+            hostTrans.setQtyAccepted(BigDecimal.ZERO);
+        }
+        if(hostTrans.getQtyRejected() == null) {
+            hostTrans.setQtyRejected(BigDecimal.ZERO);
+        }
+        if(hostTrans.getQtyMrb() == null) {
+            hostTrans.setQtyMrb(BigDecimal.ZERO);
+        }
+        if(hostTrans.getQtyScrap() == null) {
+            hostTrans.setQtyScrap(BigDecimal.ZERO);
+        }
+        if(hostTrans.getQtyDestroyed() == null) {
+            hostTrans.setQtyDestroyed(BigDecimal.ZERO);
+        }
+    }
+
+    /**
+     * will add all qty fields value from sourceHostTrans to targetHostTrans
+     * @param sourceHostTrans from host trans
+     * @param targetHostTrans to host trans
+     */
+    private void mergeAllQuantityField(GHostTrans sourceHostTrans, GHostTrans targetHostTrans) {
+        targetHostTrans.setQtyAccepted(targetHostTrans.getQtyAccepted().add(sourceHostTrans.getQtyAccepted()));
+        targetHostTrans.setQtyRejected(targetHostTrans.getQtyRejected().add(sourceHostTrans.getQtyRejected()));
+        targetHostTrans.setQtyMrb(targetHostTrans.getQtyMrb().add(sourceHostTrans.getQtyMrb()));
+        targetHostTrans.setQtyScrap(targetHostTrans.getQtyScrap().add(sourceHostTrans.getQtyScrap()));
+        targetHostTrans.setQtyDestroyed(targetHostTrans.getQtyDestroyed().add(sourceHostTrans.getQtyDestroyed()));
+
+        // This addition can be moved to a generic function
+        if(targetHostTrans.getHostQtyAccepted() == null || sourceHostTrans.getHostQtyAccepted() == null) {
+            targetHostTrans.setHostQtyAccepted(targetHostTrans.getHostQtyAccepted() == null ? sourceHostTrans.getHostQtyAccepted() : targetHostTrans.getHostQtyAccepted());
+        } else {
+            targetHostTrans.setHostQtyAccepted(targetHostTrans.getHostQtyAccepted().add(sourceHostTrans.getHostQtyAccepted()));
+        }
+        if(targetHostTrans.getHostQtyRejected() == null || sourceHostTrans.getHostQtyRejected() == null) {
+            targetHostTrans.setHostQtyRejected(targetHostTrans.getHostQtyRejected() == null ? sourceHostTrans.getHostQtyRejected() : targetHostTrans.getHostQtyRejected());
+        } else {
+            targetHostTrans.setHostQtyRejected(targetHostTrans.getHostQtyRejected().add(sourceHostTrans.getHostQtyRejected()));
+        }
+        if(targetHostTrans.getHostQtyMrb() == null || sourceHostTrans.getHostQtyMrb() == null) {
+            targetHostTrans.setHostQtyMrb(targetHostTrans.getHostQtyMrb() == null ? sourceHostTrans.getHostQtyMrb() : targetHostTrans.getHostQtyMrb());
+        } else {
+            targetHostTrans.setHostQtyMrb(targetHostTrans.getHostQtyMrb().add(sourceHostTrans.getHostQtyMrb()));
+        }
+        if(targetHostTrans.getHostQtyScrap() == null || sourceHostTrans.getHostQtyScrap() == null) {
+            targetHostTrans.setHostQtyScrap(targetHostTrans.getHostQtyScrap() == null ? sourceHostTrans.getHostQtyScrap() : targetHostTrans.getHostQtyScrap());
+        } else {
+            targetHostTrans.setHostQtyScrap(targetHostTrans.getHostQtyScrap().add(sourceHostTrans.getHostQtyScrap()));
+        }
+        if(targetHostTrans.getHostQtyDestroyed() == null || sourceHostTrans.getHostQtyDestroyed() == null) {
+            targetHostTrans.setHostQtyDestroyed(targetHostTrans.getHostQtyDestroyed() == null ? sourceHostTrans.getHostQtyDestroyed() : targetHostTrans.getHostQtyDestroyed());
+        } else {
+            targetHostTrans.setHostQtyDestroyed(targetHostTrans.getHostQtyDestroyed().add(sourceHostTrans.getHostQtyDestroyed()));
+        }
+    }
+
     private String getDateStringForDeltekOutbound(Date date) {
         SimpleDateFormat deltekDateFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
         return deltekDateFormatter.format(date);
     }
 
-    private void processSingleReceiverOutHostTrans(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, GHostTrans hostTrans) {
+    private void processSingleReceiverOutHostTrans(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, GHostTrans hostTrans, Map<String, List<GHostTrans>> similarHostTransMap) {
         try {
             String debugMsg = String.format("Processing GHostTrans for (Receiver Number = %s; RISN = %s; HOST_INSP_ID = %s; TRANS_ID = %s)",
                     hostTrans.getQaOrderNumber(),
@@ -601,7 +699,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                         logId,
                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         errorMsg, logs);
-                updateHostTransRecordForReceiverOut(hostTrans, "E", errorMsg);
+                updateHostTransRecordForReceiverOut(hostTrans, "E", errorMsg, similarHostTransMap);
                 return;
             }
             String inspImplId;
@@ -621,7 +719,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                         logId,
                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         errorMsg, logs);
-                updateHostTransRecordForReceiverOut(hostTrans, "E", errorMsg);
+                updateHostTransRecordForReceiverOut(hostTrans, "E", errorMsg, similarHostTransMap);
                 return;
             }
 
@@ -639,31 +737,32 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             setCommonInspectionRecordsForReceiverOut(receiverOutSoapRequestDTO, hostTrans, hostTransDispList);
 
             TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.updateReceiverOut(receiverOutSoapRequestDTO, hostTrans.getHostOrganization(), agentInfo);
-
             logger.debug("InterfaceTIipQaToDeltekService.processSingleReceiverOutHostTrans wsRequest: " + soapResponse.getSoapMethodRequest());
             //agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "wsRequest: " + soapResponse.getSoapMethodRequest(), logs);
-
+            String transtat = "R";
+            String errorMsg = "";
             switch(soapResponse.getSeverity()) {
                 case WARNING:
-                    hostTrans.setErrorMsg(soapResponse.getMessage());
+                    errorMsg = soapResponse.getMessage();
                     logger.error(soapResponse.getMessage());
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Info/Warning message: " + soapResponse.getMessage(), logs);
                 case SUCCESS:
-                    hostTrans.setTranstat("C");
+                    transtat = "C";
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Successfully saved in DELTEK Interface", logs);
                     processReceiverOutRecordAfterSuccessfulResponse(
                             hostTrans, receiverOutSoapRequestDTO, ghrStatus, agentInfo, logId, logs, currentDate);
                     break;
                 case ERROR:
-                    hostTrans.setTranstat("E");
-                    hostTrans.setErrorMsg(soapResponse.getMessage());
+                    transtat = "E";
+                    errorMsg = soapResponse.getMessage();
                     logger.error(soapResponse.getMessage());
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Error message: " + soapResponse.getMessage(), logs);
                     break;
                 default:
                     break;
             }
-            gHostTransDAO.updateGHostTrans(hostTrans);
+            hostTrans.setTranstat(transtat);
+            updateHostTransRecordForReceiverOut(hostTrans, transtat, errorMsg, similarHostTransMap);
             for(GHostTransDisp transDisp:hostTransDispList) {
                 if((!StringHelper.isNullorEmpty(transDisp.getDisposition())) && "ANRS".contains(transDisp.getDisposition())) {
                     transDisp.setTranstat(hostTrans.getTranstat());
@@ -675,12 +774,15 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         }
     }
 
-    private void updateHostTransRecordForReceiverOut(GHostTrans hostTrans, String transtat, String errorMsg){
-        hostTrans.setTranstat(transtat);
-        if(!StringHelper.isNullorEmpty(errorMsg)) {
-            hostTrans.setErrorMsg(errorMsg);
+    private void updateHostTransRecordForReceiverOut(GHostTrans combinedHostTrans, String transtat, String errorMsg, Map<String, List<GHostTrans>> similarHostTransMap){
+        List<GHostTrans> hostTransList = similarHostTransMap.get(generateKeyForHostTrans(combinedHostTrans.getQaOrderNumber(), combinedHostTrans.getHostInspId()));
+        for(GHostTrans hostTrans: hostTransList) {
+            hostTrans.setTranstat(transtat);
+            if (!StringHelper.isNullorEmpty(errorMsg)) {
+                hostTrans.setErrorMsg(errorMsg);
+            }
+            gHostTransDAO.saveOrUpdateGHostTrans(hostTrans, false);
         }
-        gHostTransDAO.saveOrUpdateGHostTrans(hostTrans, false);
     }
 
     private void setHeaderFieldsOfReceiverOutRootFromHostTrans(
@@ -971,7 +1073,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 : EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.INSERT);
         commonRecord.setSubKey(subKey);
         commonRecord.setTrnQty(objectToString(acceptedQty.add(mrbQty).add(rejectQty)));
-        commonRecord.setLotId(acceptedRecord.getLotCode());
+        commonRecord.setLotId(acceptedRecord != null ? acceptedRecord.getLotCode() : null);
         if(acceptedQty.compareTo(BigDecimal.ZERO) > 0) {
             commonRecord.setMmmsrltInvttrnlnsrltCommonAccptQty(objectToString(acceptedQty));
         }
@@ -984,10 +1086,10 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             commonRecord.setRejectionQty(objectToString(rejectedRecord.getQuantity()));
             commonRecord.setRejectionReason(objectToString(hostTrans.getReasonCdReject()));
         }
-        if(!StringHelper.isNullorEmpty(acceptedRecord.getSerialNum())) {
+        if(acceptedRecord != null && !StringHelper.isNullorEmpty(acceptedRecord.getSerialNum())) {
             commonRecord.setSerialId(acceptedRecord.getSerialNum());
         }
-        if(acceptedRecord.getShelfLifeExpire() != null) {
+        if(acceptedRecord != null && acceptedRecord.getShelfLifeExpire() != null) {
             commonRecord.setShelfLifeExpDt(getDateStringForDeltekOutbound(acceptedRecord.getShelfLifeExpire()));
         }
         commonRecord.setGhtStatus(ghtStatus);

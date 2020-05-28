@@ -9,14 +9,9 @@
  New Fields: N/A
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  already_exists exception;
-  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190808c';
   res := update_begin_step(filename, '7.10.10');
@@ -31,22 +26,17 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		Begin
-		Execute Immediate 
-			'CREATE TABLE POPUP_MIGRATION_STATUS (
-			FORM_ID numeric(10,0) NOT NULL,
-			MODULE varchar2(3 char) NOT NULL,
-			BUSINESS_UNIT varchar2(3 char) NOT NULL,
-			DATE_COMPLETED date
-			)'; 
+	  Execute Immediate 
+	  'CREATE TABLE POPUP_MIGRATION_STATUS (
+	    FORM_ID numeric(10,0) NOT NULL,
+	    MODULE varchar2(3 char) NOT NULL,
+	    BUSINESS_UNIT varchar2(3 char) NOT NULL,
+	    DATE_COMPLETED date
+	  )'; 
 
-		Execute Immediate
-			'CREATE UNIQUE INDEX POPUP_MIGRATION_STATUS001 ON POPUP_MIGRATION_STATUS (FORM_ID, MODULE, BUSINESS_UNIT)';
-			
-		exception
-		  WHEN already_exists THEN
-			NULL; -- suppresses ORA-00955 exception
-	  end;
+	  Execute Immediate
+	  'CREATE UNIQUE INDEX POPUP_MIGRATION_STATUS001 ON POPUP_MIGRATION_STATUS (FORM_ID, MODULE, BUSINESS_UNIT)';
+	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
@@ -57,4 +47,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

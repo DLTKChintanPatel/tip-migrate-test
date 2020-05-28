@@ -1,4 +1,4 @@
-// LINT_TAG F7D92175BC0C16C5AA9666E9F09466A38099ABFF465A88A32E47E6D105EE3022
+// LINT_TAG A224B6E206ACF64C699B59C3859CB230AE88B4119BAB9C38FD8FE9CC9CA75C05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,11 +17,13 @@ public class AcIdsBumAuditExt extends DomainBase {
     private long revision;
     private String mdAccess;
     private String tcmAccess;
+    private String dmViewerOnly;
 
     public AcIdsBumAuditExt() {
         super();
         this.mdAccess = "F";
         this.tcmAccess = "F";
+        this.dmViewerOnly = "F";
     }
 
 //    public long getAcIdsBumAuditExtPk() {
@@ -70,6 +72,14 @@ public class AcIdsBumAuditExt extends DomainBase {
 
     public void setTcmAccess(String tcmAccess) {
         this.tcmAccess = tcmAccess;
+    }
+
+    public String getDmViewerOnly() {
+        return dmViewerOnly;
+    }
+
+    public void setDmViewerOnly(String dmViewerOnly) {
+        this.dmViewerOnly = dmViewerOnly;
     }
 
     @Override

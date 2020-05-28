@@ -1,4 +1,4 @@
-// LINT_TAG 6440A5ACAA30DF3447FB0146057FE996D58937EE9EA1D446B4ED3392C8B1A812
+// LINT_TAG 457912293D2D764C63646111B04EC8A313FE51D5A8A0EAED500081E0539D3A0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,8 @@ public class DmDocumentReverseRequestDTO {
     
     private boolean dependancyVal = false;
     private boolean updateChildren = false;
+    private boolean parentVal = false;
+    private int reqLevel;
 
     public DmDocumentReverseRequestDTO() {
     }
@@ -76,6 +78,21 @@ public class DmDocumentReverseRequestDTO {
     public void setToState(String toState) {
         this.toState = toState;
     }
-            
-            
+
+
+    public int getReqLevel() {
+        return reqLevel;
+    }
+
+    public void setReqLevel(int reqLevel) {
+        this.reqLevel = reqLevel;
+    }
+
+    public boolean isParentVal() {
+        return parentVal;
+    }
+
+    public void setParentVal(boolean parentVal) {
+        this.parentVal = parentVal;
+    }
 }

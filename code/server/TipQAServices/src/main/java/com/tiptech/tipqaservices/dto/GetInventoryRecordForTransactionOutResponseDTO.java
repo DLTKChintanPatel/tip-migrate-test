@@ -1,4 +1,4 @@
-// LINT_TAG 11C40512CD272E6E8C1818177D35E2ED1BF7B747D7CE2DD901285F0CFBD916EF
+// LINT_TAG 4FF982545A229131ED57C32D49BF90DF89CBD9EE7699ECA148C00FB7E86822B3
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
@@ -24,6 +24,7 @@ public class GetInventoryRecordForTransactionOutResponseDTO extends BaseRequestD
     private Long coolerLifeWarningMinutes;
     private Long remainingRoomMinutes;
     private Long roomLifeWarningMinutes;
+    private String loginId;
 
     public GetInventoryRecordForTransactionOutResponseDTO() {
     }
@@ -154,5 +155,13 @@ public class GetInventoryRecordForTransactionOutResponseDTO extends BaseRequestD
 
     public void setTransactionPkList(List<Long> transactionPkList) {
         this.transactionPkList = transactionPkList;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
     }
 }

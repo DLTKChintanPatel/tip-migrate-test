@@ -8,9 +8,6 @@
        desc: Modification of stage table for Repair order agent
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -29,10 +26,10 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  Execute Immediate
-	  'alter table STG_REPAIR_ORDER modify WORK_ORDER VARCHAR2(80 char)';
+	  'alter table STG_REPAIR_ORDER modify WORK_ORDER VARCHAR2(80 char) NULL';
 	  
 	  Execute Immediate
-	  'alter table STG_REPAIR_ORDER modify HOST_MRP_TYPE VARCHAR2(12 char) default ''TIPQA''';
+	  'alter table STG_REPAIR_ORDER modify HOST_MRP_TYPE VARCHAR2(12 char) default ''TIPQA'' NOT NULL';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -44,4 +41,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

@@ -1,4 +1,4 @@
-// LINT_TAG 9C88BCB398C16CB37D6C2E1638CF043A66FA4921AE48C55FA72C8771A153919C
+// LINT_TAG CD69527ABDCF51D4138066A398F57497B5DAF0408BFF446D6B6E35DE52CBD5E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,8 +81,10 @@ public class PopupMigrationService {
             tx.setTimeout( 1000 );
             Map<String, String> migratableType = new HashMap<>();
             List<String> alreadyMigratedBusinessUnits = null;
+            List<Long> popIdToMigrate = new ArrayList<>();
+            popIdToMigrate.add(popupId);
             //Get all POPUP with PID 21 for all business units
-            List<GDllForms> popupsByBusinessUnits = popupMigrationDao.getPopUpById(popupId, session, "NC");
+            List<GDllForms> popupsByBusinessUnits = popupMigrationDao.getPopUpById(popIdToMigrate, session, "NC");
             Set<String> businessUnits = new HashSet<String>();
             //Check if request params has business unit list in request
             if(request.getBusinessUnits() != null && !request.getBusinessUnits().isEmpty()) {
@@ -96,7 +98,7 @@ public class PopupMigrationService {
             //Group by Nc Type by business units
             Map<String, List<NcTypeHist>> ncTypeByBusinessUnit = ncTypeByRevision.stream().collect(Collectors.groupingBy(NcTypeHist::getBusinessUnit));
 
-            List<PopupMigrationStatus> migrationStatus = popupMigrationDao.getStatusByPopupId(popupId, module, businessUnits, session);
+            List<PopupMigrationStatus> migrationStatus = popupMigrationDao.getStatusByPopupId(popIdToMigrate, module, businessUnits, session);
             if(migrationStatus != null) {
                 alreadyMigratedBusinessUnits = migrationStatus.stream().map(PopupMigrationStatus::getBusinessUnit).collect(Collectors.toList());
             }
@@ -455,7 +457,7 @@ public class PopupMigrationService {
         return uiElements;
     }
 
-    private SuccessDTO migrateCaPopup(PopupMigrationRequestDTO request, long popupId, String module) throws Exception {
+    private SuccessDTO migrateCaPopup(PopupMigrationRequestDTO request, String module) throws Exception {
         SuccessDTO response = new SuccessDTO();
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -465,7 +467,10 @@ public class PopupMigrationService {
             Map<String, String> migratableType = new HashMap<>();
             List<String> alreadyMigratedBusinessUnits = null;
             //Get all POPUP with PID 34 for all business units
-            List<GDllForms> popupsByBusinessUnits = popupMigrationDao.getPopUpById(popupId, session, "CA");
+            List<Long> popIdToMigrate = new ArrayList<>();
+            popIdToMigrate.add(new Long(34));
+            popIdToMigrate.add(new Long(35));
+            List<GDllForms> popupsByBusinessUnits = popupMigrationDao.getPopUpById(popIdToMigrate, session, "CA");
             Set<String> businessUnits = new HashSet<String>();
             //Check if request params has business unit list in request
             if(request.getBusinessUnits() != null && !request.getBusinessUnits().isEmpty()) {
@@ -475,11 +480,11 @@ public class PopupMigrationService {
             }
             Date dateNow = dateUtils.getCurrentDBDate();
             //Get all Ca Type with different revisions where Popup 34 is being used. List is ordered by Ca Type and Type Revision (It is important)
-            List<CaTypeHist> caTypeByRevision =  popupMigrationDao.getCaTypeByPopupId(popupId, session);
+            List<CaTypeHist> caTypeByRevision =  popupMigrationDao.getCaTypeByPopupId(popIdToMigrate, session);
             //Group by Ca Type by business units
             Map<String, List<CaTypeHist>> caTypeByBusinessUnit = caTypeByRevision.stream().collect(Collectors.groupingBy(CaTypeHist::getBusinessUnit));
 
-            List<PopupMigrationStatus> migrationStatus = popupMigrationDao.getStatusByPopupId(popupId, module, businessUnits, session);
+            List<PopupMigrationStatus> migrationStatus = popupMigrationDao.getStatusByPopupId(popIdToMigrate, module, businessUnits, session);
             if(migrationStatus != null) {
                 alreadyMigratedBusinessUnits = migrationStatus.stream().map(PopupMigrationStatus::getBusinessUnit).collect(Collectors.toList());
             }
@@ -489,11 +494,12 @@ public class PopupMigrationService {
                     Map<String, Long> elementIdByPopupField = new HashMap<>();
                     //For each business unit create G_UI_ELEMENTS record
                     List<GUiElements> uiElements = new ArrayList<>();
-                    if(popupId == 34) {
-                        uiElements = generateUiElementRecordsForCaPopUp34(businessUnit, dateNow, session, elementIdByPopupField);
-                    } else if(popupId == 35) {
-                        uiElements = generateUiElementRecordsForCaPopUp35(businessUnit, dateNow, session, elementIdByPopupField);
-                    }
+
+                    List<GUiElements> uiElementsFor34 = generateUiElementRecordsForCaPopUp34(businessUnit, dateNow, session, elementIdByPopupField);
+                    uiElements.addAll(uiElementsFor34);
+                    List<GUiElements> uiElementsFor35 = generateUiElementRecordsForCaPopUp35(businessUnit, dateNow, session, elementIdByPopupField);
+                    uiElements.addAll(uiElementsFor35);
+
                     List<CaTypeHist> caTypeListByRevision = caTypeByBusinessUnit.get(businessUnit);
                     if(caTypeListByRevision != null && !caTypeListByRevision.isEmpty()) {
                         for(CaTypeHist caType : caTypeListByRevision) {
@@ -517,28 +523,47 @@ public class PopupMigrationService {
                                 }
                                 if(caType != null) {
                                     caTypePk = caType.getCaTypePk();
-                                    GUiCustomRecords record = popupMigrationDao.getGUiCustomRecord(prevRevision, caTypePk, caTypeHist.getTypeRev(), session, "CA");
-                                    if(record == null) {
+//                                    GUiCustomRecords record = popupMigrationDao.getGUiCustomRecord(prevRevision, caTypePk, caTypeHist.getTypeRev(), session, "CA");
+//                                    GUiCustomRecords record = customElementDao.getLatestCustomRecord(session, caTypePk, caTypeHist.getTypeRev(), "CA");
+//                                    if(record == null) {
                                         //Create G_UI_CUSTOM_RECORDS record
-                                        record = new GUiCustomRecords(prevRevision, "system", dateNow, "A", module, caTypePk, caTypeHist.getTypeRev(), "T");
-                                        customElementDao.createOrUpdateCustomRecord(session, record);
-                                    }
+                                         GUiCustomRecords record = new GUiCustomRecords(prevRevision, "system", dateNow, "A", module, caTypePk, caTypeHist.getTypeRev(), "T");
+                                         customElementDao.createOrUpdateCustomRecord(session, record);
+//                                    }
                                     prevRevision++;
                                     //Insert G_UI_RECORDS_TO_ELEMENTS
-                                    for(GUiElements uiElement : uiElements) {
-                                        if(caTypeHist.getTypeIdnPopup() == popupId) {
+                                    for(GUiElements uiElement : uiElementsFor34) {
+                                        if(caTypeHist.getTypeIdnPopup() == 34) {
                                             GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caIdentification");
                                             customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                                         }
-                                        if(caTypeHist.getTypeDisPopup() != null && caTypeHist.getTypeDisPopup() == popupId) {
+                                        if(caTypeHist.getTypeDisPopup() != null && caTypeHist.getTypeDisPopup() == 34) {
                                             GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caDiscrepancy");
                                             customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                                         }
-                                        if(caTypeHist.getTypeCaPopup() != null && caTypeHist.getTypeCaPopup() == popupId) {
+                                        if(caTypeHist.getTypeCaPopup() != null && caTypeHist.getTypeCaPopup() == 34) {
                                             GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caCauseCorrectiveAction");
                                             customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                                         }
-                                        if(caTypeHist.getTypeFlwPopup() != null && caTypeHist.getTypeFlwPopup() == popupId) {
+                                        if(caTypeHist.getTypeFlwPopup() != null && caTypeHist.getTypeFlwPopup() == 34) {
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caFollowUp");
+                                            customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                        }
+                                    }
+                                    for(GUiElements uiElement : uiElementsFor35) {
+                                        if(caTypeHist.getTypeIdnPopup() == 35) {
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caIdentification");
+                                            customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                        }
+                                        if(caTypeHist.getTypeDisPopup() != null && caTypeHist.getTypeDisPopup() == 35) {
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caDiscrepancy");
+                                            customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                        }
+                                        if(caTypeHist.getTypeCaPopup() != null && caTypeHist.getTypeCaPopup() == 35) {
+                                            GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caCauseCorrectiveAction");
+                                            customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
+                                        }
+                                        if(caTypeHist.getTypeFlwPopup() != null && caTypeHist.getTypeFlwPopup() == 35) {
                                             GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(record.getGUiCustomRecordsPk(), uiElement.getElementId(), caTypeHist.getFrcCmpltDisPop(), "caFollowUp");
                                             customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                                         }
@@ -546,27 +571,26 @@ public class PopupMigrationService {
                                 }
                             }
                             //Migrate the data from popup table to CA_CUSTOM_DATA
-                            if(popupId == 34) {
-                                this.migrateDataForPopup34(session, businessUnit, elementIdByPopupField, dateNow);
-                            } else if(popupId == 35) {
-                                this.migrateDataForPopup35(session, businessUnit, elementIdByPopupField, dateNow);
-                            }
+                            this.migrateDataForPopup34(session, businessUnit, elementIdByPopupField, dateNow);
+                            this.migrateDataForPopup35(session, businessUnit, elementIdByPopupField, dateNow);
                         }
                     }
                 }
                 if(migratableType.isEmpty()) {
-                    response.setMessage("No CA Type available which has Popup "+popupId);
+                    response.setMessage("No CA Type available which has Popup 34 or 35");
                 } else {
                     response.setMessage("Migration completed successfully.");
                     for(String businessUnit: businessUnits) {
-                        PopupMigrationStatus statusRecord = new PopupMigrationStatus(popupId, module, businessUnit, dateNow);
-                        session.save(statusRecord);
+                        PopupMigrationStatus statusRecord34 = new PopupMigrationStatus(34, module, businessUnit, dateNow);
+                        session.save(statusRecord34);
+                        PopupMigrationStatus statusRecord35 = new PopupMigrationStatus(35, module, businessUnit, dateNow);
+                        session.save(statusRecord35);
                     }
                     response.setSuccess(true);
                 }
                 tx.commit();
             } else {
-                String message = "Popup("+popupId+") in one or more Business Units " +  String.join(",", alreadyMigratedBusinessUnits) +" has already been migrated.";
+                String message = "Popup(34 or 35) in one or more Business Units " +  String.join(",", alreadyMigratedBusinessUnits) +" has already been migrated.";
                 response.setMessage(message);
             }
         } catch ( Exception e ) {
@@ -581,10 +605,9 @@ public class PopupMigrationService {
         return response;
     }
 
-    public BaseDTO migrateCaPopup34(PopupMigrationRequestDTO request) throws Exception {
-        long popupId = 34;
+    public BaseDTO migrateCaPopup(PopupMigrationRequestDTO request) throws Exception {
         String module = "CA";
-        SuccessDTO response = migrateCaPopup(request, popupId, module);
+        SuccessDTO response = migrateCaPopup(request, module);
         return response;
     }
 
@@ -747,13 +770,6 @@ public class PopupMigrationService {
                 session.save(caCustomData);
             }
         }
-    }
-
-    public BaseDTO migrateCaPopup35(PopupMigrationRequestDTO request) throws Exception {
-        long popupId = 35;
-        String module = "CA";
-        SuccessDTO response = migrateCaPopup(request, popupId, module);
-        return response;
     }
 
     private List<GUiElements> generateUiElementRecordsForCaPopUp35(String businessUnit, Date dateNow, Session session, Map<String, Long> elementByPopupField) {

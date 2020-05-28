@@ -410,7 +410,19 @@ public class ItemMasterService {
     
     private boolean hasValidSnBasedOnSNpattern(ItemMasterDTO gItemMaster, SaveItemMasterRequestDTO response){
         boolean isValid = true;
-        if(!isNullorEmpty(gItemMaster.getPatternNumber())){
+
+        if("F".equals(gItemMaster.getSerialNumberUniqueness()) &&
+                !isNullorEmpty(gItemMaster.getPartFamily()) &&
+                gItemMaster.getPartNumber().equals(gItemMaster.getPartFamily())) {
+            if(isNullorEmpty(gItemMaster.getStartingSerialNumber())) {
+                isValid = false;
+                response.setMessage("ENTER_START_SN");
+            } else if(isNullorEmpty(gItemMaster.getPatternNumber())) {
+                isValid = false;
+                response.setMessage("ENTER_SN_FORMAT");
+            }
+        }
+        if(isValid && !isNullorEmpty(gItemMaster.getPatternNumber())){
             if(!isNullorEmpty(gItemMaster.getStartingSerialNumber())){
                isValid = serialNumberRangeService.serialPatternMatch(gItemMaster.getPatternNumber(), gItemMaster.getStartingSerialNumber());
                if(!isValid){

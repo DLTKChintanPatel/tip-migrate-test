@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE RI_TRANSACT_EXT (
+  if Not exists (select * from sysobjects where name = 'RI_TRANSACT_EXT')
+    CREATE TABLE RI_TRANSACT_EXT (
 	  RI_TRANSACT_PK numeric(10,0) NOT NULL,
 	  INVENTORY_ITEM_NUMBER nvarchar(100),
 	  BUSINESS_UNIT nvarchar(3) NOT NULL

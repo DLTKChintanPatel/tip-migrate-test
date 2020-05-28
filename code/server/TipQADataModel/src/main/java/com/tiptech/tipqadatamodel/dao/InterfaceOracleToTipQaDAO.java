@@ -1,4 +1,4 @@
-// LINT_TAG C66EBD16D412793EBD4CDDA14D6B874F80AA1AE8980EBAD47213308C2FC58E8C
+// LINT_TAG D8B7A904037FEEFCD42C5DC3D095490B406CEAB0E39E161120657FD25BEE1B17
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -161,7 +161,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     @Autowired
     private GSerialAssignDAO serialAssignDAO;
 
-    private String lastRunDefaultDate = "1970-01-01 00:00:00";
+    private String lastRunDefaultDate = "1970-01-01 01:00:00";
     
     @Autowired
     private ItemDAO itemDAO;
@@ -316,7 +316,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
 
                     currentDate = lastRan;
@@ -446,7 +446,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
 
                     currentDate = lastRan;
@@ -598,7 +598,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
 
                     currentDate = lastRan;
@@ -787,14 +787,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             Date hostRecordDate = null;
             Date currentDate = null;
 
-            StringBuilder projectSql = new StringBuilder(1024);
             String contractViewName = "TIPQA_CONTRACT_V";
-            projectSql.append("select PROJECT from TIPQA_CONTRACT_V ");
-            projectSql.append("where PROJECT_ID = :projectId ");
-            if (!agentOptions.organizationID.isEmpty()) {
-                projectSql.append("and ORGANIZATION_ID in (:orgIds) ");
-            }
-            projectSql.append(" ORDER BY PROJECT DESC");
 
 //            StringBuilder contractSql = new StringBuilder(1024);
 //            contractSql.append("select CONTRACT from G_PROJECT ");
@@ -817,7 +810,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
 
                     SQLQuery query = session.createSQLQuery(sql.toString());
-                    SQLQuery projectQuery = session.createSQLQuery(projectSql.toString());
 //                    SQLQuery contractQuery = session.createSQLQuery(contractSql.toString());
 
                     if (!isNull(subAgentWorkOrder)) {
@@ -831,7 +823,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!isNull(lastRan) && isNull(subAgentWorkOrder)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
 
                     currentDate = lastRan;
@@ -845,11 +837,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     for (Object[] queryResult : hostWorkOrders) {
                         hostRecordDate = (Date) queryResult[0];
                         Long projectId = (queryResult[9] != null) ? ((BigDecimal) queryResult[9]).longValue() : null;
-
+                        Long taskId = (queryResult[10] != null) ? ((BigDecimal) queryResult[10]).longValue() : null;
+                        SQLQuery projectQuery = getProjectQuery(agentOptions, session, taskId, contractViewName);
                         if (projectId != null) {
                             projectQuery.setParameter("projectId", projectId);
                             projectQuery.setParameter("orgIds", orgIds);
-
+                            if(!isNull(taskId)){
+                                projectQuery.setParameter("taskId", taskId);
+                            }
                             List<String> projectQueryResult = projectQuery.list();
                             if (projectQueryResult.size() == 0) {
                                 project = null;
@@ -882,8 +877,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWorkOrder.setOrderQty((BigDecimal) queryResult[5]);
                         stgWorkOrder.setJobDate((Date) queryResult[6]);
                         stgWorkOrder.setSchCompleteDate((Date) queryResult[7]);
-                        stgWorkOrder.setProjectId((queryResult[9] != null) ? ((BigDecimal) queryResult[9]).longValue() : null);
-                        stgWorkOrder.setTaskId((queryResult[10] != null) ? ((BigDecimal) queryResult[10]).longValue() : null);
+                        stgWorkOrder.setProjectId(projectId);
+                        stgWorkOrder.setTaskId(taskId);
                         stgWorkOrder.setPartNumber(queryResult[11] != null ? String.valueOf(queryResult[11]) : "");
                         stgWorkOrder.setPlanner(queryResult[12] != null ? String.valueOf(queryResult[12]) : "");
                         stgWorkOrder.setPartRevision(queryResult[13] != null ? String.valueOf(queryResult[13]) : "");
@@ -994,7 +989,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             if (!isNull(lastRan)) {
                                 query.setParameter("lastRan", lastRan);
                             } else {
-                                lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                                lastRan = dateUtils.getDateForMissingGHostTableDate();
                             }
                             currentDate = lastRan;
 
@@ -1224,17 +1219,24 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
 
                     SQLQuery query = session.createSQLQuery(sql.toString());
+
                     query.setParameter("orgIds", orgIdCodeMap.keySet());
 
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
 
                     currentDate = lastRan;
 
-                    List<Object[]> hostWoBomList = query.list();
+                    logger.debug("DEBUG WOBOM query is "+ sql.toString() +
+                            " and the OrgIds is ==> "+orgIdCodeMap.keySet().toString() +
+                            "lastRan " + lastRan.toString());
+
+                    //List<Object[]> hostWoBomList = query.list();
+                    Object queryList = query.list();
+                    List<Object[]> hostWoBomList = (List<Object[]>) queryList;
                     for (Object[] queryResult: hostWoBomList) {
                         String workOrder = (String) queryResult[5];
                         String businessUnit = agentInfo.getBusinessUnit();
@@ -1267,11 +1269,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
 
                         StgBomLower stgBomLower = stgBomDAO.getStgWoBomLower(queryResult, agentInfo);
-                        
-                        if(stgBomLower.getStepOrder() == null || stgBomLower.getStepOrder() == 1){
-                            stgBomLower.setStepOrder(10L);
-                        }
-                        
+
                         stgBomLower.setBomUpperId(lastStgUpperProcessed.getBomUpperId());
                         stgBomLower.setTransType(transType);
 
@@ -1280,7 +1278,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         if (!shouldSkipLower) {
                             response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
                         }
-                        if (currentDate != null && hostRecordDate.after(currentDate)) {
+                        if (currentDate == null || (currentDate != null && hostRecordDate.after(currentDate))) {
                             currentDate = hostRecordDate;
                         }
                     }
@@ -1441,7 +1439,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
                 sql.append(" ( ")
                         .append(" WIP_OPERATION = :wipOperation" + i)
-                        .append(" AND UPPER(WIP_TRANS_TYPE) = :wipreprocessForAutomationTransType" + i)
+                        .append(" AND UPPER(WIP_TRANS_TYPE) = :wipTransType" + i)
                         .append(" AND ORGANIZATION_ID IN :orgFilter" + i)
                         .append(" ) ");
             }
@@ -1453,30 +1451,33 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         Session session = null;
         try {
             session = sessionFactoryORA.openSession();
-             boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
-                if (!mainViewPresent) {
+            boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
+            if (!mainViewPresent) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "SerialNumberForWorkOrderWipOperation Error: " + mainViewName + " not found");
+                        "SerialNumberForWorkOrderWipOperation Error: " + mainViewName + " not found");
                 return false;
             }
             NativeQuery query = session.createNativeQuery(sql.toString());
             if (isNull(lastRan)) {
-                lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                lastRan = dateUtils.getDateForMissingGHostTableDate();
             }
 
             query.setParameter("lastUpdateDate", lastRan);
-            for (int i = 0; i < transTypeList.size(); i++) {
-                SNAssignTransTypeList transType = transTypeList.get(i);
-                String[] orgCodes;
-                if (StringHelper.isNullorEmpty(transType.invOrg)) {
-                    transType.invOrg = "";
+            if (transTypeList != null && !transTypeList.isEmpty()) {
+                for (int i = 0; i < transTypeList.size(); i++) {
+                    SNAssignTransTypeList transType = transTypeList.get(i);
+                    String[] orgCodes;
+                    if (StringHelper.isNullorEmpty(transType.invOrg)) {
+                        transType.invOrg = "";
+                    }
+                    orgCodes = transType.invOrg.split(";");
+                    List<String> orgFilter = getOrganizationIds(sessionFactoryORA, orgCodes);
+                    query.setParameter("wipOperation" + i, transType.wipOperation);
+                    query.setParameter("wipTransType" + i, transType.wipTransType);
+                    query.setParameterList("orgFilter" + i, orgFilter);
                 }
-                orgCodes = transType.invOrg.split(";");
-                List<String> orgFilter = getOrganizationIds(sessionFactoryORA, orgCodes);
-                query.setParameter("wipOperation" + i, transType.wipOperation);
-                query.setParameter("wipTransType" + i, transType.wipTransType);
-                query.setParameterList("orgFilter" + i, orgFilter);
             }
+
             List<Object[]> viewSnList = query.list();
             for (Object[] element : viewSnList) {
 
@@ -1527,7 +1528,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 finalList.add(newSn);
                 saveOracleSnToWorkOrder(agentInfo, workOrder, itemMaster, buObject, logId, finalList, logs);
             }
-            interfaceDAO.setAgentHostTableDate(hostDateObj, dateUtils.getCurrentDBDate(), lastRan);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order SN Assign", logs);
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -1535,6 +1535,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     "InterfaceOracleToTipQaDAO.processSerialNumberForWorkOrderWipOperation Exception: " + e.getMessage(), logs);
             logger.error("InterfaceOracleToTipQaDAO.processSerialNumberForWorkOrderWipOperation Exception[1454] ", e, stackTrace);
         } finally {
+            interfaceDAO.setAgentHostTableDate(hostDateObj, dateUtils.getCurrentDBDate(), lastRan);
             if (session != null) {
                 session.close();
             }
@@ -1705,7 +1706,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setHostOrganization(workOrder.getHostOrganization());
             newSn.setComponent(itemFamily.getPartNumber());
             newSn.setPartRev(workOrder.getPartRevision());
-            newSn.setLotCode(workOrder.getWorkOrder());
+            newSn.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
             newSn.setRStatus("A");
             newSn.setOperation(snSetup.getDefaultOpcodeConfig());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
@@ -1787,7 +1788,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setHostOrganization(workOrder.getHostOrganization());
             newSn.setComponent(itemFamily.getPartNumber());
             newSn.setPartRev(workOrder.getPartRevision());
-            newSn.setLotCode(workOrder.getWorkOrder());
+            newSn.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
             newSn.setRStatus("A");
             newSn.setOperation(snSetup.getDefaultOpcodeConfig());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
@@ -2052,7 +2053,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 if (!isNull(lastRan)) {
                     query.setParameter("lastRan", lastRan);
                 } else {
-                    lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                    lastRan = dateUtils.getDateForMissingGHostTableDate();
                 }
                 currentDate = lastRan;
                 
@@ -2131,10 +2132,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                 }
             } finally {
-                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                 if (session != null) {
                     session.close();
                 }
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order PickList", logs);
             }
         }
@@ -2267,7 +2268,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!isNull(lastRan)) {
                         aslQuery.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
 
                     currentDate = lastRan;
@@ -2424,7 +2425,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
                     currentDate = lastRan;
 
@@ -2560,7 +2561,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
                     currentDate = lastRan;
                     List<Object[]> hostVendor = query.list();
@@ -2645,7 +2646,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
                     currentDate = lastRan;
                     List<Object[]> hostVendorSites = query.list();
@@ -2734,7 +2735,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
                     currentDate = lastRan;
                     List<Object[]> hostVendorSitesContacts = query.list();
@@ -2804,6 +2805,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PROJECT");
             lastRan = hostDateObj.getDateModified();
 
+            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+
             StringBuilder sql = new StringBuilder(1024);
             String mainViewName = "TIPQA_PROJECT_V";
             sql.append("select * from ").append(mainViewName).append(" ");
@@ -2821,6 +2824,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 Session session = null;
                 try {
                     session = sessionFactoryORA.openSession();
+                    Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                     if (!mainViewPresent) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
@@ -2833,7 +2837,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
 
                     currentDate = lastRan;
@@ -2847,7 +2851,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgProject.setTransType("A");
                         stgProject.setrStatus("A");
                         stgProject.setBusinessUnit(agentInfo.getBusinessUnit());
-                        stgProject.setHostOrganization(queryResult[1].toString());
+                        stgProject.setHostOrganization(orgIdCodeMap.get(queryResult[1].toString()));
                         stgProject.setHostProjectId(((BigDecimal)queryResult[2]).longValue());
                         stgProject.setProject((String)queryResult[3]);
                         stgProject.setProjectDesc((String)queryResult[4]);
@@ -2963,7 +2967,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
 
                     currentDate = lastRan;
@@ -3037,7 +3041,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
                     currentDate = lastRan;
                     List<Object[]> hostCustomerSites = query.list();
@@ -3129,7 +3133,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
                     currentDate = lastRan;
                     List<Object[]> hostCustomerSiteContacts = query.list();
@@ -3318,7 +3322,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
 
                     if (!isNull(agentOptions.attachmentCategories) && !agentOptions.attachmentCategories.isEmpty()) {
@@ -3412,7 +3416,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
                     currentDate = lastRan;
 
@@ -3470,21 +3474,21 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 if ("PO_HEAD".equals(poLevel) || "PO_HEADERS".equals(poLevel) || "PO_VENDORS".equals(poLevel)) {
                                     if (!isNull(QR[23])) {
                                         headerText.append(QR[23].toString());
-                                        headerText.append("br br");
+                                        headerText.append("<br/><br/>");
                                     }
                                     if (!isNull(QR[22])) {
                                         headerText.append(QR[22].toString());
-                                        headerText.append("br br");
+                                        headerText.append("<br/><br/>");
                                     }
 
                                 } else if ("PO_LINES".equals(poLevel) || "MTL_SYSTEM_ITEMS".equals(poLevel)) {
                                     if (!isNull(QR[23])) {
                                         purchaseText.append(QR[23].toString());
-                                        purchaseText.append("br br");
+                                        purchaseText.append("<br/><br/>");
                                     }
                                     if (!isNull(QR[22])) {
                                         purchaseText.append(QR[22].toString());
-                                        purchaseText.append("br br");
+                                        purchaseText.append("<br/><br/>");
                                     }
                                 }
                             }
@@ -3507,10 +3511,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgPoLineItem.setPoLine(poLine == null ? null : poLine.longValue());
                         stgPoLineItem.setShipmentNum(shipmentNum == null ? null : shipmentNum.longValue());
                         stgPoLineItem.setShipmentQty(isNull(shiptmentQty) ? null : shiptmentQty.longValue());
-                        stgPoLineItem.setScheduleDate(stgPoLineItem.getValidDate((Date) queryResult[8]));
-
-                        stgPoLineItem.setDateMrpNeeded(stgPoLineItem.getValidDate((Date) queryResult[9]));
-                        stgPoLineItem.setDateOrgPromised(stgPoLineItem.getValidDate((Date) queryResult[10]));
+                        stgPoLineItem.setScheduleDate((Date) queryResult[8]);
+                        stgPoLineItem.setDateMrpNeeded((Date) queryResult[9]);
+                        stgPoLineItem.setDateOrgPromised((Date) queryResult[10]);
                         stgPoLineItem.setPartNumber((String) queryResult[11]);
                         stgPoLineItem.setPartRevision((String) queryResult[12]);
                         stgPoLineItem.setSupplier((String) queryResult[14]);
@@ -3600,7 +3603,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
 
                     if (!isNull(agentOptions.attachmentCategories) && !agentOptions.attachmentCategories.isEmpty()) {
@@ -3748,7 +3751,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
 
                     currentDate = lastRan;
@@ -3867,7 +3870,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
                     currentDate = lastRan;
                     List<Object[]> hostOperations = query.list();
@@ -4058,7 +4061,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
 
                     currentDate = lastRan;
@@ -4208,7 +4211,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 if (!isNull(lastRan)) {
                     query.setParameter("lastRan", lastRan);
                 } else {
-                    lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                    lastRan = dateUtils.getDateForMissingGHostTableDate();
                 }
 
                 currentDate = lastRan;
@@ -4339,7 +4342,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 List<Object[]> hostReceivers = getHostReceiver(sessionFactoryORA, sql, orgIds, lastRan);
 
                 if (isNull(lastRan)) {
-                    lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                    lastRan = dateUtils.getDateForMissingGHostTableDate();
                 }
                 currentDate = lastRan;
 
@@ -4476,6 +4479,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgReceiver.setAttachmentGrp(0);
                     stgReceiver.setAttachmentOnlyUpdate("F");
                     stgReceiver.setTransType("A");
+
+                    if(EnumTypes.RECEIVER_TRANSACTION_TYPE.RETURN_TO_RECEIVING.getValue().equals(stgReceiver.getTransactionType())) {
+                        populateProjectTaskIdFormReceiver(sessionFactoryORA, stgReceiver);
+                    }
+
                     response = stgReceiverDAO.saveReceiver(stgReceiver,true,logId, agentInfo, logs);
                     if(hostRecordDate.after(currentDate)) {
                         currentDate = hostRecordDate;
@@ -4497,6 +4505,50 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent Receiver");
         return  response;
+    }
+
+    private void populateProjectTaskIdFormReceiver(SessionFactory sessionFactoryORA, StgReceiver stgReceiver) throws Exception {
+        Object[] hostTransactionRecord = getHostPoTransactionRecord(sessionFactoryORA,stgReceiver.getParentTransactionId());
+        if(hostTransactionRecord == null) {
+            stgReceiver.setrStatus("C");
+            return;
+        }
+        String hostOrderNumber = hostTransactionRecord[1] == null ? null : ((BigDecimal) hostTransactionRecord[1]).toString();
+        Long projectId = hostTransactionRecord[2] == null ? null :((BigDecimal) hostTransactionRecord[2]).longValue();
+        Long taskId =  hostTransactionRecord[3] == null ? null : ((BigDecimal) hostTransactionRecord[3]).longValue();
+
+        //if project id or task id is null then there is no Return process needed.
+        if(projectId == null || taskId == null || projectId == 0 || taskId == 0) {
+            stgReceiver.setrStatus("C");
+            return;
+        }
+        stgReceiver.setHostOrderNumber(hostOrderNumber);
+        stgReceiver.setTaskId(taskId);
+        stgReceiver.setProjectId(projectId);
+
+    }
+
+    private Object[] getHostPoTransactionRecord(SessionFactory sessionFactoryORA, String parentTransactionId) throws Exception {
+        Session session = null;
+        try {
+            session = sessionFactoryORA.openSession();
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append("select TRANSACTION_ID, PARENT_TRANSACTION_ID, PROJECT_ID, TASK_ID " +
+                    " from APPS.RCV_TRANSACTIONS " +
+                    " where TRANSACTION_ID = :parentTransactionId ");
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameter("parentTransactionId", parentTransactionId);
+            List<Object[]> hostRecords = query.list();
+            if (hostRecords != null && !hostRecords.isEmpty()) {
+                return hostRecords.get(0);
+            }
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+
+        return  null;
     }
 
     private List<Object[]> getHostReceiver(SessionFactory sessionFactoryORA, StringBuilder sql, List<String> orgIds, Date lastRan) {
@@ -4860,13 +4912,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
                     currentDate = lastRan;
                     List<Object[]> hostSnTransactions = query.list();
                     for(Object[] queryResult : hostSnTransactions) {
 
-                        String logMessage = String.format("Sn Transcation Record: Part Number: %s, Quantity: %s, " +
+                        String logMessage = String.format("SN Transaction Record: Part Number: %s, Quantity: %s, " +
                                 "Serial Number : %s, Lot Expiration Date: %s, Warehouse: %s, " +
                                 "Subinventory: %s",String.valueOf(queryResult[3]), String.valueOf(queryResult[24]),String.valueOf(queryResult[18]),
                                 String.valueOf(queryResult[20]), String.valueOf(queryResult[2]), String.valueOf(queryResult[8]));
@@ -5016,12 +5068,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
                     } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
                     currentDate = lastRan;
                     List<Object[]> hostLotTransactions = query.list();
                     for(Object[] queryResult : hostLotTransactions) {
-                        String logMessage = String.format("Lot Transcation Record: Part Number: %s, Quantity: %s, " +
+                        String logMessage = String.format("Lot Transaction Record: Part Number: %s, Quantity: %s, " +
                                 "Lot Code: %s, Lot Expiration Date: %s, Warehouse: %s, " +
                                 "Subinventory: %s",String.valueOf(queryResult[3]), String.valueOf(queryResult[24]),String.valueOf(queryResult[19]),
                                 String.valueOf(queryResult[20]), String.valueOf(queryResult[2]), String.valueOf(queryResult[8]));
@@ -5099,4 +5151,19 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return  response;
     }
 
+    private SQLQuery getProjectQuery(OracleToQAOptions agentOptions, Session session, Long taskId, String viewName){
+        StringBuilder projectSql = new StringBuilder(1024);
+        projectSql.append(String.format("select PROJECT from %s ", viewName));
+        projectSql.append("where PROJECT_ID = :projectId ");
+        if (!agentOptions.organizationID.isEmpty()) {
+            projectSql.append("and ORGANIZATION_ID in (:orgIds) ");
+        }
+        if (!isNull(taskId)) {
+            projectSql.append("and TASK_ID = :taskId ");
+        }
+        projectSql.append(" ORDER BY PROJECT DESC");
+
+        SQLQuery projectQuery = session.createSQLQuery(projectSql.toString());
+        return projectQuery;
+    }
 }

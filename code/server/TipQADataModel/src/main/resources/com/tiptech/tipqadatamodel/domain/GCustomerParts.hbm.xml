@@ -25,7 +25,7 @@
             </column>
         </property>
         <property name="autoGenSerialNumber" type="string">
-            <column length="1" name="AUTO_GEN_SERIAL_NUMBER">
+            <column length="1" name="AUTO_GEN_SERIAL_NUMBER" default="'O'">
                 <comment>A code for the method allowed, if any for auto generation of customer serial numbers. Valid Values:
                     O Off
                     S From Screen
@@ -35,7 +35,7 @@
             </column>
         </property>
         <property name="serialNumberUniqueness" type="string">
-            <column length="1" name="SERIAL_NUMBER_UNIQUENESS">
+            <column length="1" name="SERIAL_NUMBER_UNIQUENESS" default="'P'">
                 <comment>A code for uniqueness of serial numbers. Valid Values:
                     P Part Serial
                     F Part Family
@@ -43,7 +43,7 @@
             </column>
         </property>
         <property name="autoAssignSerial" type="string">
-            <column length="1" name="AUTO_ASSIGN_SERIAL">
+            <column length="1" name="AUTO_ASSIGN_SERIAL" default="'F'">
                 <comment>A T/F field for auto-assign</comment>
             </column>
         </property>

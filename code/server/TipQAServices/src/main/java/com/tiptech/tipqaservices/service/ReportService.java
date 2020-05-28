@@ -1,4 +1,4 @@
-// LINT_TAG 403F61B1F606122AD28CAB1C0A836D65D491FCB484AC9BE635434AA47A6E62A2
+// LINT_TAG DDBA07C6F3368EE07B744EED786AA5A7754E6C7B44F488F905CF67C09FE2A0CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -137,8 +137,8 @@ public class ReportService {
     
     public void createLableValuePairForReport(List<LabelValuePairDTO> objectToFill, Object objectToPrint, Map<String,String> lablesToPrint, String screenPrefix) throws IllegalArgumentException, IllegalAccessException{
         Object fieldValueObject;
-        DateFormat dateFormat = new SimpleDateFormat("M/d/yyyy hh:mm:ss a");
-        DateFormat dateFormat1 = new SimpleDateFormat("M/d/yyyy");
+//        DateFormat dateFormat = new SimpleDateFormat("M/d/yyyy hh:mm:ss a");
+        DateFormat dateFormat = new SimpleDateFormat("M/d/yyyy");
         List<Field> allFields = getAllFields(new ArrayList(), objectToPrint.getClass());
         for (Field field : allFields){
             String key = StringHelper.isNullorEmpty(screenPrefix)? field.getName() : screenPrefix+"."+field.getName();
@@ -146,11 +146,7 @@ public class ReportService {
                 field.setAccessible(true);
                 fieldValueObject = field.get(objectToPrint);
                 if(fieldValueObject instanceof Date){
-                    if(key.equals("identification.caDateReq")) {
-                        fieldValueObject = dateFormat1.format(fieldValueObject);
-                    } else {
-                        fieldValueObject = dateFormat.format(fieldValueObject);
-                    }
+                    fieldValueObject = dateFormat.format(fieldValueObject);
                 }
                 if (fieldValueObject != null) {
                    objectToFill.add(new LabelValuePairDTO(lablesToPrint.get(key), fieldValueObject.toString()));
@@ -385,5 +381,16 @@ public class ReportService {
             singleObjectDataSource = new JRBeanCollectionDataSource(objectList);
         }
         return singleObjectDataSource;
+    }
+
+    public String removeSpecialCharacters(String fileName) {
+        if (StringHelper.isNullorEmpty(fileName)) {
+            return null;
+        }
+        String []specialCharecters = {"/", "\\", ":", "*", "?", "<", ">", "|"};
+        for (String specialCharecter : specialCharecters) {
+            fileName = fileName.replace(specialCharecter, "-");
+        }
+        return fileName;
     }
 }

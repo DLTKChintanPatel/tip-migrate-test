@@ -9,8 +9,7 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
-public class LogDetailsController{
-
+public class LogDetailsController {
     TextArea logTextArea;
     AnchorPane mainAnchorPane;
     AnchorPane logAnchorPane;
@@ -26,31 +25,31 @@ public class LogDetailsController{
 
         this.scaleValue = Settings.SCALE_VALUE;
         mainAnchorPane = new AnchorPane();
-        mainAnchorPane.setMaxSize(550.0*scaleValue, 550.0*scaleValue);
-        mainAnchorPane.setMinSize(550.0*scaleValue, 550.0*scaleValue);
+        mainAnchorPane.setMaxSize(550.0 * scaleValue, 550.0 * scaleValue);
+        mainAnchorPane.setMinSize(550.0 * scaleValue, 550.0 * scaleValue);
 
         logTopLabel = new Label();
         logTopLabel.setText("Part Number Log Details");
         logTopLabel.setAlignment(Pos.CENTER);
         logTopLabel.setStyle("-fx-font-weight: bold;-fx-font-size: 14px;");
-        AnchorPane.setTopAnchor(logTopLabel, 40.0*scaleValue);
-        AnchorPane.setRightAnchor(logTopLabel, 160.0*scaleValue);
-        AnchorPane.setLeftAnchor(logTopLabel, 160.0*scaleValue);
+        AnchorPane.setTopAnchor(logTopLabel, 40.0 * scaleValue);
+        AnchorPane.setRightAnchor(logTopLabel, 160.0 * scaleValue);
+        AnchorPane.setLeftAnchor(logTopLabel, 160.0 * scaleValue);
 
         logAnchorPane = new AnchorPane();
         logAnchorPane.setStyle("-fx-background-color: FFFFFF;-fx-border-color: #D3D3D3;");
-        AnchorPane.setTopAnchor(logAnchorPane, 90.0*scaleValue);
-        AnchorPane.setRightAnchor(logAnchorPane, 40.0*scaleValue);
-        AnchorPane.setLeftAnchor(logAnchorPane, 40.0*scaleValue);
-        AnchorPane.setBottomAnchor(logAnchorPane, 40.0*scaleValue);
+        AnchorPane.setTopAnchor(logAnchorPane, 90.0 * scaleValue);
+        AnchorPane.setRightAnchor(logAnchorPane, 40.0 * scaleValue);
+        AnchorPane.setLeftAnchor(logAnchorPane, 40.0 * scaleValue);
+        AnchorPane.setBottomAnchor(logAnchorPane, 40.0 * scaleValue);
 
         logTextArea = new TextArea();
-        logTextArea.setPrefSize(470.0*scaleValue, 420.0*scaleValue);
+        logTextArea.setPrefSize(470.0 * scaleValue, 420.0 * scaleValue);
         logTextArea.setStyle("-fx-focus-color: transparent;");
-        AnchorPane.setTopAnchor(logTextArea, 5.0*scaleValue);
-        AnchorPane.setRightAnchor(logTextArea, 5.0*scaleValue);
-        AnchorPane.setLeftAnchor(logTextArea, 5.0*scaleValue);
-        AnchorPane.setBottomAnchor(logTextArea, 5.0*scaleValue);
+        AnchorPane.setTopAnchor(logTextArea, 5.0 * scaleValue);
+        AnchorPane.setRightAnchor(logTextArea, 5.0 * scaleValue);
+        AnchorPane.setLeftAnchor(logTextArea, 5.0 * scaleValue);
+        AnchorPane.setBottomAnchor(logTextArea, 5.0 * scaleValue);
 
         logAnchorPane.getChildren().addAll(logTextArea);
 

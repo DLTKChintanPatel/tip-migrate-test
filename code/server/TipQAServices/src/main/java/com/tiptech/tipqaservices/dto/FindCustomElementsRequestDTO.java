@@ -1,4 +1,4 @@
-// LINT_TAG 6DBBD11058FD264A616FD10D27A4B2854E19E94AB03D9A05346B1A7D6F0EC445
+// LINT_TAG 844C65212A3CEF67B830850CBAECC205C019F90436E5FA85C6E6C722B4D0090D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ public class FindCustomElementsRequestDTO {
     private String appliesToGT;
     private String dataCaptureLevel;
     private boolean isFromDataSegmentQuery;
+    private String machineCapable;
 
     public boolean isIsFromDataSegmentQuery() {
         return isFromDataSegmentQuery;
@@ -138,7 +139,15 @@ public class FindCustomElementsRequestDTO {
     public void setDataCaptureLevel(String dataCaptureLevel) {
         this.dataCaptureLevel = dataCaptureLevel;
     }
-    
+
+    public String getMachineCapable() {
+        return machineCapable;
+    }
+
+    public void setMachineCapable(String machineCapable) {
+        this.machineCapable = machineCapable;
+    }
+
     public boolean validate() throws Exception {
         boolean result;
         if (StringHelper.isNullorEmpty(getBusinessUnit())) {

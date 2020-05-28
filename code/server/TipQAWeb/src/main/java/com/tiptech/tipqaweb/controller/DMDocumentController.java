@@ -1,4 +1,4 @@
-// LINT_TAG 6499DA300DE161C5040E265105CA7A0880FD83A0F7A54674FCDAEDFE574AA92D
+// LINT_TAG 190692560B180DC5BCD939D542A08A3DFFD716373A41B7AC9783084855D83972
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.aspect.LoggableList;
+import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
 import com.tiptech.tipqadatamodel.dao.DmApprDAO;
@@ -30,16 +32,22 @@ import com.tiptech.tipqadatamodel.dto.DmApprRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateAttachmentWithoutContentDTO;
+import com.tiptech.tipqadatamodel.dto.DmCreateMultipleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentReverseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentSecondaryDocRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentToKeywordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmNotificationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmRecordGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmRecordGetResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmReportHeaderPrintRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
@@ -49,6 +57,7 @@ import com.tiptech.tipqadatamodel.dto.DmTypeToAprovalsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCatRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCatRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeToCategoryRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmUpdateSubscriptionRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmValidateFilesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
@@ -60,45 +69,33 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DMVoidDocumentRequestDTO;
 import com.tiptech.tipqaservices.dto.DmApprResponseListDTO;
 import com.tiptech.tipqaservices.dto.DmApprovalCommentsRequestDTO;
+import com.tiptech.tipqaservices.dto.DmChildListResponseDTO;
 import com.tiptech.tipqaservices.dto.DmDcoumentManagementResponseDTO;
 import com.tiptech.tipqaservices.dto.DmDocumentCheckInOutRequestDTO;
 import com.tiptech.tipqaservices.dto.DmDocumentNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.DmNotificationsListResponseDTO;
+import com.tiptech.tipqaservices.dto.DmNotificationsResponseDTO;
 import com.tiptech.tipqaservices.dto.DmSortApprovalRequestDTO;
+import com.tiptech.tipqaservices.dto.DmTypeDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.GetDmEscalationListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetDmEscalationListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignDmRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignDmResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationResponseDTO;
-import com.tiptech.tipqaservices.service.DMDocumentService;
-import com.tiptech.tipqadatamodel.aspect.LoggableList;
-import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
-import com.tiptech.tipqadatamodel.dto.DmCreateMultipleResponseDTO;
-import com.tiptech.tipqadatamodel.dto.DmDocumentReverseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DmDocumentSecondaryDocRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelResponseDTO;
-import com.tiptech.tipqadatamodel.dto.DmReportHeaderPrintRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DmUpdateSubscriptionRelRequestDTO;
-import com.tiptech.tipqaservices.dto.DmNotificationsResponseDTO;
-import com.tiptech.tipqaservices.dto.DmTypeDeleteRequestDTO;
-import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
-import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.service.DMDocumentService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
-import java.util.ArrayList;
-import java.util.List;
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpServletRequest;
-
 import com.tiptech.tipqaweb.service.PushNotificationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
@@ -112,6 +109,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+
+import javax.servlet.ServletContext;
+import javax.servlet.http.HttpServletRequest;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -129,7 +131,7 @@ public class DMDocumentController {
     private DMTypeDAO dmTypeDAO;
     
     @Autowired
-    private DMDocumentDAO dMDocumentDAO;
+    private DMDocumentDAO dmDocumentDAO;
     
     @Autowired
     private  DmApprDAO dmApprDAO;
@@ -557,7 +559,7 @@ public class DMDocumentController {
         ResultDTO response = new ResultDTO();
         boolean isDeleted = false;
         try {
-            isDeleted = dMDocumentDAO.deleteDmDocumentToKeyword(request.getKeyword(),request.getDmsn());
+            isDeleted = dmDocumentDAO.deleteDmDocumentToKeyword(request.getKeyword(),request.getDmsn());
             if (isDeleted) {
                 response.setSuccess(isDeleted);
                 response.setMessage("RECORD_DELETED");
@@ -573,7 +575,7 @@ public class DMDocumentController {
     }
 
     @RequestMapping(value = "/dm/uploadDmDocument", method = RequestMethod.POST, consumes = {"multipart/form-data"})
-    public DmCreateAttachmentWithoutContentDTO uploadDmDocument(@RequestParam("file") MultipartFile file, @RequestParam("documentStoredAs") String documentStoredAs) {
+    public DmCreateAttachmentWithoutContentDTO uploadDmDocument(@RequestParam(name = "file", required = false) MultipartFile file, @RequestParam(name = "documentStoredAs", required = false) String documentStoredAs) {
         DmCreateAttachmentWithoutContentDTO response = null;
         try {
             response = dmDocumentService.uploadDmCreateAttachment(file, documentStoredAs);
@@ -619,21 +621,24 @@ public class DMDocumentController {
     }
         
     @RequestMapping(value = "/dm/saveOrUpdateDmChildDocument", method = RequestMethod.PUT)
-    public List<DmChildDocsResponseDTO> saveOrUpdateDmChildDocument(@RequestBody DmChildDocsRequestDTO request) throws Throwable {
-        ResultDTO response = new ResultDTO();
-        List<DmChildDocsResponseDTO> dmChildDocs = new ArrayList<>();
+    public DmChildListResponseDTO saveOrUpdateDmChildDocument(@RequestBody DmChildDocsRequestDTO req) throws Throwable {
+        DmChildListResponseDTO response = null;
+
         try {
-             if (request != null) {
-            response = dmDocumentService.saveOrUpdateDmChildDocument(request);
-            dmChildDocs = dMDocumentDAO.getDmChildDocsList(request.getDmsn(),request.getBusinessUnit());
-             }
-        } catch (Exception e) {
+            if (req != null) {
+                response = dmDocumentService.saveOrUpdateDmChildDocument(req);
+            }
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
-            response = new ResultDTO();
-            response.setMessage(e.getMessage());
+            String message = e.getMessage();
+            if (StringUtils.isEmpty(message)) {
+                message = e.getClass().getName();
+            }
+            response = new DmChildListResponseDTO();
+            response.setMessage(message);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        return dmChildDocs;
+        return response;
     }
     
     @RequestMapping(value = "/dm/deleteDmChildDocument", method = RequestMethod.PUT)
@@ -641,7 +646,7 @@ public class DMDocumentController {
         ResultDTO response = new ResultDTO();
         boolean isDeleted = false;
         try {
-            isDeleted = dMDocumentDAO.deleteDmChildDocument(request.getDmsn(),request.getChildDmsn());
+            isDeleted = dmDocumentDAO.deleteDmChildDocument(request.getDmsn(),request.getChildDmsn());
             if (isDeleted) {
                 response.setSuccess(isDeleted);
                 response.setMessage("RECORD_DELETED");
@@ -662,7 +667,7 @@ public class DMDocumentController {
         List<DmChildDocsResponseDTO> dmChildDocs = new ArrayList<>();
         try {
             if (req != null) {
-                dmChildDocs = dMDocumentDAO.getDmChildDocsList(req.getDmsn(),req.getBusinessUnit());
+                dmChildDocs = dmDocumentDAO.getDmChildDocsList(req.getDmsn(),req.getBusinessUnit());
             }
            
         } catch (Exception e) { 
@@ -783,7 +788,7 @@ public class DMDocumentController {
         List<DmChildDocsResponseDTO> dmChildDocsHist = new ArrayList<>();
         try {
             if (req != null) {
-                dmChildDocsHist = dMDocumentDAO.getDmChildDocsHistList(req.getDmsn(),req.getChildDmsn(),req.getBusinessUnit());
+                dmChildDocsHist = dmDocumentDAO.getDmChildDocsHistList(req.getDmsn(),req.getChildDmsn(),req.getBusinessUnit());
             }
            
         } catch (Exception e) { 
@@ -897,7 +902,7 @@ public class DMDocumentController {
         List<DmAging> dmDocuActionList = new ArrayList<>();
         try {
             if (req != null) {
-                dmDocuActionList = dMDocumentDAO.getDmDocumentActionList(req.getBusinessUnit(), req.getDmsn());
+                dmDocuActionList = dmDocumentDAO.getDmDocumentActionList(req.getBusinessUnit(), req.getDmsn());
             }
             response.setDmDocumentActionList(dmDocuActionList);
         } catch (Exception e) { 
@@ -1086,7 +1091,7 @@ public class DMDocumentController {
     
     @RequestMapping(value = "dm/unlockLogout", method = RequestMethod.PUT)
     public @ResponseBody RecordLockingResponseDTO dmUnlockLogout(@RequestBody DmRecordGetRequestDTO aRequest, HttpServletRequest request) {
-        RecordLockingResponseDTO response = null;
+        RecordLockingResponseDTO response = new RecordLockingResponseDTO();
         try {
             if (aRequest != null && aRequest.validate()) {
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();

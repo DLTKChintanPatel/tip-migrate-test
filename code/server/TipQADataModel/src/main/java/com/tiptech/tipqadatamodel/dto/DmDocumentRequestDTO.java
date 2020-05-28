@@ -1,4 +1,4 @@
-// LINT_TAG A4E135959FC9B49F9DB0540F65A48273A483DC54DBAA09FDBD644673E68839B9
+// LINT_TAG 79D6B35E0B8B9848A293AF5A881733B4B745166B4C58F334D55E24859EFABFE6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,20 +11,28 @@ package com.tiptech.tipqadatamodel.dto;
  * @author jmc
  */
 public class DmDocumentRequestDTO {
-     private String supplierNumber;
-     private String siteCode;
-     private String businessUnit;
-     private Long dmsn;
-     private String dmStatus; // This is used for dm processToNextStatus
-     
-     private boolean byPassSecondary = false;
-     private boolean byPassParent = false;
-     private String byPassUpdateChild;
+    private String supplierNumber;
+    private String siteCode;
+    private String businessUnit;
+    private Long dmsn;
+    private String dmStatus; // This is used for dm processToNextStatus
+
+    private boolean byPassSecondary = false;
+    private boolean byPassParent = false;
+    private boolean childCheckConfirmed = false;
+    private String byPassUpdateChild;
+    private String useSystemCalculatedDate;
+    private int reqLevel;
+
+    public DmDocumentRequestDTO() {
+        reqLevel = 0;
+    }
 
     public DmDocumentRequestDTO(String businessUnit, Long dmsn, String dmStatus) {
         this.businessUnit = businessUnit;
         this.dmsn = dmsn;
         this.dmStatus = dmStatus;
+        this.reqLevel = 0;
     }
 
     public String getByPassUpdateChild() {
@@ -59,9 +67,6 @@ public class DmDocumentRequestDTO {
         this.dmsn = dmsn;
     }
 
-    public DmDocumentRequestDTO() {
-    }
-
     public String getSupplierNumber() {
         return supplierNumber;
     }
@@ -93,7 +98,15 @@ public class DmDocumentRequestDTO {
     public void setDmStatus(String dmStatus) {
         this.dmStatus = dmStatus;
     }
-     
+
+    public String getUseSystemCalculatedDate() {
+        return useSystemCalculatedDate;
+    }
+
+    public void setUseSystemCalculatedDate(String useSystemCalculatedDate) {
+        this.useSystemCalculatedDate = useSystemCalculatedDate;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {
@@ -107,5 +120,20 @@ public class DmDocumentRequestDTO {
         
         return result;
     }
-     
+
+    public int getReqLevel() {
+        return reqLevel;
+    }
+
+    public void setReqLevel(int reqLevel) {
+        this.reqLevel = reqLevel;
+    }
+
+    public boolean isChildCheckConfirmed() {
+        return childCheckConfirmed;
+    }
+
+    public void setChildCheckConfirmed(boolean childCheckConfirmed) {
+        this.childCheckConfirmed = childCheckConfirmed;
+    }
 }

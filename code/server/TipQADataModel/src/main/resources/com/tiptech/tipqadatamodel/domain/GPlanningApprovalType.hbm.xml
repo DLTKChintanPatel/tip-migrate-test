@@ -3,8 +3,7 @@
         "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
 <!-- Generated Mar 28, 2019 6:13:00 PM -->
 <hibernate-mapping>
-  <class name="com.tiptech.tipqadatamodel.domain.GPlanningApprovalType" optimistic-lock="version"
-         table="G_PLANNING_APPROVAL_TYPE">
+  <class name="com.tiptech.tipqadatamodel.domain.GPlanningApprovalType" optimistic-lock="version" table="G_PLANNING_APPROVAL_TYPE">
     <comment></comment>
     <id name="gPlanningApprovalTypePk" type="long">
       <column name="G_PLANNING_APPROVAL_TYPE_PK" precision="10" scale="0"/>

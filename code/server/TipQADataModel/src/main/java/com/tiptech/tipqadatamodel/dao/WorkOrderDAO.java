@@ -1,4 +1,4 @@
-// LINT_TAG 16D0D42737368FEAD540ACD21E470101CE388B0999AA44DB0A9C6123D0C7E81
+// LINT_TAG 2AE36BC76F277EC24B0D4ACCF96C14244DB4E928F93421A5FC7AFE4A887B2FC7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -302,6 +302,60 @@ public class WorkOrderDAO extends BaseDAO {
         Object[] queryResponse = (Object[]) query.uniqueResult();
         if (queryResponse != null) {
             response = new GWorkOrderOperationSteps(queryResponse);
+        }
+
+        return response;
+    }
+
+    public List<GWorkOrderOperationSteps> getOrderedGWorkOrderOperationSteps(String workOrder, String operationCode, Long stepOrder, Long stepOrderSub, String businessUnit, String masterBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        //Build the query string:
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("Select * \n");
+        sql.append("from G_WORK_ORDER_OPERATION_STEPS \n");
+        sql.append("where STEP_SN IN ( \n");
+        sql.append("  Select Max(STEP_SN) \n");
+        sql.append("  from G_WORK_ORDER_OPERATION_STEPS \n");
+        sql.append("  where business_unit in (:businessUnit, :masterBusinessUnit) \n");
+        if(!isNullorEmpty(workOrder)) {
+            sql.append("  and (WORK_ORDER = :workOrder) \n");
+        }
+        if(!isNullorEmpty(operationCode)) {
+            sql.append("  and (OPERATION_CODE = :operation) \n");
+        }
+        if(!isNull(stepOrder)) {
+            sql.append("  and (STEP_ORDER = :stepOrder) \n");
+        }
+        if(!isNull(stepOrderSub)) {
+            sql.append("  and (STEP_ORDER_SUB = :stepOrderSub) \n");
+        }
+        sql.append("  group by STEP_ORDER, STEP_ORDER_SUB \n");
+        sql.append("  ) \n");
+        sql.append("and business_unit in (:businessUnit, :masterBusinessUnit) \n");
+        sql.append("order by STEP_ORDER, STEP_ORDER_SUB \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        if(!isNullorEmpty(workOrder)) {
+            query.setParameter("workOrder", workOrder);
+        }
+        if(!isNullorEmpty(operationCode)) {
+            query.setParameter("operation", operationCode);
+        }
+        if(!isNull(stepOrder)) {
+            query.setParameter("stepOrder", stepOrder);
+        }
+        if(!isNull(stepOrderSub)) {
+            query.setParameter("stepOrderSub", stepOrderSub);
+        }
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("masterBusinessUnit", masterBusinessUnit);
+
+        List<Object[]> queryResponse = (List<Object[]>)query.list();
+        List<GWorkOrderOperationSteps> response = new ArrayList<>();
+        if (!isNull(queryResponse) && !queryResponse.isEmpty()) {
+            for(Object[] item : queryResponse) {
+                response.add(new GWorkOrderOperationSteps(item));
+            }
         }
 
         return response;
@@ -1080,7 +1134,7 @@ public class WorkOrderDAO extends BaseDAO {
         // Second type: Operation having no plan details and is common operation
         sb.append(" AND ( \n ");
         sb.append(" (G_OPERATION_HIST.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION_HIST.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) \n ");
-        sb.append(" OR (G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (SELECT COUNT(1) FROM G_OPERATION WHERE G_OPERATION.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE AND G_OPERATION.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) = 0 ) \n ");
+        sb.append(" OR ( (SELECT COUNT(1) FROM G_OPERATION WHERE G_OPERATION.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE AND G_OPERATION.PLAN_NUMBER = G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION) = 0 ) \n ");
         sb.append(" ) \n ");
         sb.append("ORDER BY STEP_ORDER, STEP_ORDER_SUB");
         String sql = sb.toString();
@@ -1467,7 +1521,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDERS.CHANGE_EVENT_NUM, \n ");
         sb.append("G_WORK_ORDERS.LOT_CODE, \n ");
         sb.append("G_PROJECT.PRIORITY_RATING, \n ");
-        sb.append("SFE_PRIORITY.PRIORITY_SN ,\n ");
+        sb.append("SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE ,\n ");
         sb.append("G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY \n ");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
@@ -1479,11 +1533,13 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("LEFT JOIN G_MANUFACTURING_PLAN ON G_MANUFACTURING_PLAN.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER \n");
         sb.append(" 	 AND G_MANUFACTURING_PLAN.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION \n");
         sb.append(" 	 AND G_MANUFACTURING_PLAN.BUSINESS_UNIT IN ( :businessUnitList )  \n");
-        sb.append("LEFT JOIN G_PROJECT_TASK ON G_WORK_ORDERS.PROJECT_ID = G_PROJECT_TASK.PROJECT_ID \n");
+        sb.append("LEFT JOIN G_PROJECT_TASK ON G_WORK_ORDERS.PROJECT = G_PROJECT_TASK.PROJECT \n");
         sb.append(" 	 AND G_WORK_ORDERS.TASK_ID = G_PROJECT_TASK.TASK_ID \n");
         sb.append(" 	 AND G_PROJECT_TASK.BUSINESS_UNIT IN ( :businessUnitList )  \n");
         sb.append("LEFT JOIN G_PROJECT ON  G_WORK_ORDERS.PROJECT = G_PROJECT.PROJECT \n");
         sb.append("      AND G_PROJECT.BUSINESS_UNIT IN ( :businessUnitList )  \n");
+        sb.append("LEFT JOIN SFE_WORK_ORDER_PRIORITY ON ( SFE_PRIORITY.PRIORITY =  SFE_WORK_ORDER_PRIORITY.PRIORITY )  \n");
+        sb.append("      AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT IN ( :businessUnitList )  \n");
         if(!isNullorEmpty(req.getSerialNmber())) {
             sb.append("INNER JOIN G_SERIAL_ASSIGN GSN ON (G_WORK_ORDERS.WORK_ORDER = GSN.WORK_ORDER) \n ");
             sb.append("      AND GSN.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -1705,8 +1761,8 @@ public class WorkOrderDAO extends BaseDAO {
             }
         }
 
-        if(req.getPrioritySn() != null) {
-            sb.append(" AND SFE_PRIORITY.PRIORITY_SN = :prioritySn ");
+        if(req.getPrioritySequence() != null) {
+            sb.append(" AND SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE = :prioritySequence ");
         }
 
         if(req.getHostWorkOrderPriority() != null) {
@@ -1873,8 +1929,8 @@ public class WorkOrderDAO extends BaseDAO {
             query.setParameter("projectPriorityRating", req.getProjectPriorityRating());
         }
 
-        if(req.getPrioritySn() != null) {
-            query.setParameter("prioritySn", req.getPrioritySn());
+        if(req.getPrioritySequence() != null) {
+            query.setParameter("prioritySequence", req.getPrioritySequence());
         }
 
         if(req.getHostWorkOrderPriority() != null) {
@@ -1960,7 +2016,7 @@ public class WorkOrderDAO extends BaseDAO {
 			record.setChangeEventNum((element[66] != null) ? ((BigDecimal) element[66]).longValue() : 0L);
 			record.setLotCode((String) element[67]);
 			record.setProjectPriorityRating((String) element[68]);
-			record.setPrioritySn((element[69] != null) ? ((BigDecimal) element[69]).longValue() : null);
+			record.setPrioritySequence((element[69] != null) ? ((BigDecimal) element[69]).longValue() : null);
 			record.setHostWorkOrderPriority((element[70] != null) ? ((BigDecimal) element[70]).longValue() : null);
 			response.add(record);
         }
@@ -2788,7 +2844,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("        AND WO.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
         sb.append(" LEFT JOIN SN_SPEC_INSTRUCTIONS SPI ON SPI.WORK_ORDER = WO.WORK_ORDER\n");
         sb.append("        AND SPI.PART_NUMBER = WO.PART_NUMBER\n");
-        sb.append("        AND SPI.PART_REVISION = WO.PART_REVISION\n");
+        sb.append("        AND (SPI.PART_REVISION = WO.PART_REVISION or WO.PART_REVISION = '' or WO.PART_REVISION is null)\n");
         sb.append("        AND SPI.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n");
         sb.append("        AND SPI.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
         sb.append("        AND SPI.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n");

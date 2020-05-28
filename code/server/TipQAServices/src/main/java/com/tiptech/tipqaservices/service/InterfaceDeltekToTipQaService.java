@@ -1,4 +1,4 @@
-// LINT_TAG 4C3B4B8643FE1EB7703B5867FA90A3C25CD5055246802A1781F43BD4C5C81320
+// LINT_TAG 222001E8C2CC0CE51442C3A69F23AE1C164E1EA37207847448D1F42BA670371D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -187,7 +187,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     @Autowired
     private StgPersonnelBumDAO stgPersonnelBumDAO;
 
-    private String DEFAULT_LAST_RUN = "1970-01-01 00:00:00";
+    private String DEFAULT_LAST_RUN = "1970-01-01 01:00:00";
 
     @Autowired
     private InterfaceDeltekToTipQaDAO interfaceDeltekToTipQaDAO;
@@ -233,7 +233,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
             String mainViewName = "TIPQA_BOM_V";
 
-            hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "Bom");
+            hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "BOM");
             lastRan = hostDate.getDateModified();
 
             SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
@@ -1136,7 +1136,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             newSn.setHostOrganization(workOrder.getHostOrganization());
             newSn.setComponent(itemFamily.getPartNumber());
             newSn.setPartRev(workOrder.getPartRevision());
-            newSn.setLotCode(workOrder.getWorkOrder());
+            newSn.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
             newSn.setRStatus("A");
             newSn.setOperation(snSetup.getDefaultOpcodeConfig());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
@@ -1410,13 +1410,14 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return response;
     }
 
-    private void populateIntSnTransTmpFieldsFromWorkOrder (IntSnTransTmp intSnTransTmp, StgWorkOrder workOrder) throws SQLException {
+    private void populateIntSnTransTmpFieldsFromWorkOrder (IntSnTransTmp intSnTransTmp, StgWorkOrder workOrder, GBusinessUnit buObject) throws SQLException {
         intSnTransTmp.setPartNumber(workOrder.getPartNumber());
         intSnTransTmp.setWorkOrder(workOrder.getWorkOrder());
         intSnTransTmp.setHostOrganization(workOrder.getHostOrganization());
         intSnTransTmp.setComponent(workOrder.getPartNumber());
         intSnTransTmp.setPartRev(workOrder.getPartRevision());
         intSnTransTmp.setLotCode(workOrder.getWorkOrder());
+        intSnTransTmp.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
         intSnTransTmp.setRStatus("P");
         intSnTransTmp.setSerialnum(null);
         intSnTransTmp.setOpdatetime(dateUtils.getDateTime());
@@ -1442,7 +1443,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
             if (shouldRunLotCodeAgent) {
                 IntSnTransTmp intSnTransTmp = new IntSnTransTmp();
-                populateIntSnTransTmpFieldsFromWorkOrder(intSnTransTmp, workOrder);
+                populateIntSnTransTmpFieldsFromWorkOrder(intSnTransTmp, workOrder, buObject);
                 intSnTransTmp.setBusinessUnit(agentInfo.getBusinessUnit());
                 if (snSetup.getDefaultOpcodeConfig() != null) {
                     intSnTransTmp.setOperation(snSetup.getDefaultOpcodeConfig());
@@ -2242,17 +2243,17 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     List<Object[]> poLines = interfaceDeltekToTipQaDAO.getPOLineItemData(viewName, poLineTimeStamp, hrdNoteTimeStamp, lnNoteTimeStamp, agentOptions, sessionFactoryDel);
 
                     if(isNull(poLineTimeStamp)) {
-                        poLineTimeStamp = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        poLineTimeStamp = dateUtils.getDateForMissingGHostTableDate();
                     }
                     currentPoLineTimeStamp = poLineTimeStamp;
 
                     if(isNull(hrdNoteTimeStamp)) {
-                        hrdNoteTimeStamp = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        hrdNoteTimeStamp = dateUtils.getDateForMissingGHostTableDate();
                     }
                     currentHrdNoteTimeStamp = hrdNoteTimeStamp;
 
                     if(isNull(lnNoteTimeStamp)) {
-                        lnNoteTimeStamp = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lnNoteTimeStamp = dateUtils.getDateForMissingGHostTableDate();
                     }
                     currentLnNoteTimeStamp = lnNoteTimeStamp;
 
@@ -2354,11 +2355,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                     List<Object[]> hostQualityClause = interfaceDeltekToTipQaDAO.getPOLineClauseData(viewName, poLineClauseTimeStamp, stdTxtTimeStamp, agentOptions, sessionFactoryDel);
                     if(isNull(poLineClauseTimeStamp)) {
-                        poLineClauseTimeStamp = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        poLineClauseTimeStamp = dateUtils.getDateForMissingGHostTableDate();
                     }
 
                     if(isNull(stdTxtTimeStamp)) {
-                        stdTxtTimeStamp = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        stdTxtTimeStamp = dateUtils.getDateForMissingGHostTableDate();
                     }
 
                     currentPoLineClauseTimeStamp = poLineClauseTimeStamp;
@@ -2832,7 +2833,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                    List<Object[]> hostReceivers = interfaceDeltekToTipQaDAO.getHostReceivers(sessionFactoryDel, agentOptions,
                            viewName, lastRan, startDate, poLineTypes);
                    if (lastRan == null) {
-                       lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                       lastRan = dateUtils.getDateForMissingGHostTableDate();
                    }
                    currentDate = lastRan;
                    for (Object[] queryResult : hostReceivers) {
@@ -2967,7 +2968,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     }
                     List<Object[]> hostDepartments = interfaceDeltekToTipQaDAO.getHostDepartmentRecords(sessionFactoryDeltek, agentOptions, viewName, lastRan);
                     if (isNull(lastRan)) {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
                     currentDate = lastRan;
                     for (Object[] queryResult : hostDepartments) {
@@ -3039,7 +3040,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     List<Object[]> hostWorkCenters = interfaceDeltekToTipQaDAO.getHostWorkCenters(sessionFactoryDeltek, agentOptions, viewName,
                             lastRan);
                     if (lastRan == null) {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                        lastRan = dateUtils.getDateForMissingGHostTableDate();
                     }
                     currentDate = lastRan;
 
@@ -3112,7 +3113,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 List<Object[]> hostPersonnel = interfaceDeltekToTipQaDAO.getPersonnelData(viewName, lastRan, agentOptions, sessionFactoryDeltek);
                 
                 if (isNull(lastRan)) {
-                    lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
+                    lastRan = dateUtils.getDateForMissingGHostTableDate();
                 }
                 currentDate = lastRan;
                 

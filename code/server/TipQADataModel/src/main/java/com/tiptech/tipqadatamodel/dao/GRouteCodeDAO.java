@@ -1,4 +1,4 @@
-// LINT_TAG 2AA6A3653267A556266B767A0C44F06336552584FE02DF4736F63ACCDBF92EC
+// LINT_TAG 2E9558333EE921CCAB01211DA6ECE4728B2DA570D5C788E49F8AAC1CC63882E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,6 +57,8 @@ public class GRouteCodeDAO extends BaseDAO{
         cr.setProjection(Projections.projectionList().add(Projections.property("routeCode"), "routeCode"));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("planNumber", 0L));
+        cr.add(Restrictions.eq("planRevision", 0L));
         cr.addOrder(Order.asc("routeCode"));
         List<Object> RouteCodeList = cr.list();   
         return RouteCodeList;
@@ -851,7 +853,7 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append(" G_ROUTE_OPERATION_STEPS.STEP_ORDER_DESC, ");
         sql.append(" G_ROUTE_OPERATION_STEPS.STEP_ORDER_SUB, ");
         sql.append(" G_ROUTE_OPERATION_STEPS.OPERATION_CODE, ");
-        sql.append(" G_OPERATION.OPERATION_DESC, ");
+        sql.append(" G_OPERATION_HIST.OPERATION_DESC, ");
         sql.append(" G_ROUTE_OPERATION_STEPS.LAUNCH_EXTERNAL_TYPE, ");
         sql.append(" G_ROUTE_OPERATION_STEPS.OP_CONTROL_INSPECTION, ");
         sql.append(" G_ROUTE_OPERATION_STEPS.OP_CONTROL_MANUFACTURING, ");
@@ -872,8 +874,8 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append(" G_ROUTE_OPERATION_STEPS.MRP_ROUTE_REV, ");
         sql.append(" G_ROUTE_OPERATION_STEPS.ALTERNATE ");
         sql.append(" FROM G_ROUTE_OPERATION_STEPS  ");
-        sql.append(" LEFT JOIN G_OPERATION ON (G_OPERATION.OPERATION_CODE = G_ROUTE_OPERATION_STEPS.OPERATION_CODE AND G_OPERATION.BUSINESS_UNIT IN (:businessUnitList) ) ");
-        sql.append(" LEFT JOIN G_OPERATION_EXT ON (G_OPERATION.G_OPERATION_PK = G_OPERATION_EXT.G_OPERATION_PK) AND (G_ROUTE_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_EXT.REVISION)\n");
+        sql.append(" LEFT JOIN G_OPERATION_HIST ON (G_OPERATION_HIST.OPERATION_CODE = G_ROUTE_OPERATION_STEPS.OPERATION_CODE AND G_ROUTE_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_HIST.REVISION AND G_OPERATION_HIST.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append(" LEFT JOIN G_OPERATION_EXT ON (G_OPERATION_HIST.G_OPERATION_PK = G_OPERATION_EXT.G_OPERATION_PK) AND (G_ROUTE_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_EXT.REVISION)\n");
         sql.append(" WHERE     ( G_ROUTE_OPERATION_STEPS.ROUTE_CODE = :routeCode )  ");
         sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.ROUTE_REV = :routeRev )  ");
         sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.ROUTE_NUMBER = :routeNumber )  ");
@@ -891,8 +893,8 @@ public class GRouteCodeDAO extends BaseDAO{
         } else {
             sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.ALTERNATE = :alternate )  ");
         }
-        sql.append(" AND ( (G_OPERATION.OPERATION_CODE IS NULL) OR "); // Since left join, operation code could be null
-        sql.append(" (G_OPERATION.PLAN_NUMBER = G_ROUTE_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_ROUTE_OPERATION_STEPS.PLAN_REVISION )");
+        sql.append(" AND ( (G_OPERATION_HIST.OPERATION_CODE IS NULL) OR "); // Since left join, operation code could be null
+        sql.append(" (G_OPERATION_HIST.PLAN_NUMBER = G_ROUTE_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION_HIST.PLAN_REVISION = G_ROUTE_OPERATION_STEPS.PLAN_REVISION )");
         sql.append("  OR (G_ROUTE_OPERATION_STEPS.PLAN_NUMBER != 0 AND G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (");
         sql.append("  SELECT COUNT(*) FROM G_OPERATION OP2 ");
         sql.append("    WHERE OP2.OPERATION_CODE = G_ROUTE_OPERATION_STEPS.OPERATION_CODE ");

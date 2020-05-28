@@ -1,4 +1,4 @@
-// LINT_TAG 9AAA9A589C19B764068A0C83707C4A450BBDE41ADDAA8E42BDC2D06C75FE0FF2
+// LINT_TAG 91B4DFF1DBB6E8E8D99EAFDA568AC93A10D5716477AAE543FCAE87196D3A7723
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -85,6 +86,7 @@ public class GtMasterRequestDTO extends BaseDTO {
     private Date dateModified;
     private String whoModified;
     private Long toolNumRev;
+    @JsonProperty("RStatus")
     private String RStatus;
     private Long origFrequency;
     private String useAsFreqAdj;

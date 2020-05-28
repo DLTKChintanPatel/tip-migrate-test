@@ -1,4 +1,4 @@
-// LINT_TAG C0C78DC11AAB9C9AD4042C049B2323383BEB37030CB74984F8B44DDFE8D8C6DE
+// LINT_TAG 5842F023B153BDFEB05E76E6F68906A9A8D54624E6DA86D53F3CCC6524052189
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SFEToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.SfePriorityDAO;
+import com.tiptech.tipqadatamodel.dao.SfeWorkOrderPriorityDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
@@ -41,6 +42,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SfePriority;
+import com.tiptech.tipqadatamodel.domain.SfeWorkOrderPriority;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
@@ -50,6 +52,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
 import com.tiptech.tipqadatamodel.dto.GWorkOrderOperationStepsDTO;
+import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
@@ -93,7 +96,6 @@ import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
@@ -132,12 +134,20 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import javax.servlet.ServletContext;
+import javax.swing.JEditorPane;
+import java.awt.Graphics;
+import java.awt.GraphicsConfiguration;
+import java.awt.GraphicsDevice;
+import java.awt.GraphicsEnvironment;
+import java.awt.Image;
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.net.URI;
 import java.net.URL;
+import java.nio.channels.FileChannel;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -242,6 +252,9 @@ public class WorkOrderService {
     @Autowired
     private SfePriorityDAO sfePriorityDAO;
 
+    @Autowired
+    private SfeWorkOrderPriorityDAO sfeWorkOrderPriorityDAO;
+
 //    @Autowired
 //    private ShopFloorDAO shopFloorDAO;
 
@@ -278,11 +291,11 @@ public class WorkOrderService {
         GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
         request.setRouteRev(gWorkOrder.getRouteRev().longValue());
         List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(request, userInfo.getBusinessUnit(), businessUnitList);
-        if(resultList != null && resultList.size() > 0){
-            resultList = resultList.stream()
-                    .filter(item -> "APPROVED".equals(item.getPlanApprovalStatus()))
-                    .collect(Collectors.toList());            
-        }
+//        if(resultList != null && resultList.size() > 0){
+//            resultList = resultList.stream()
+//                    .filter(item -> "APPROVED".equals(item.getPlanApprovalStatus()))
+//                    .collect(Collectors.toList());
+//        }
         // for each response
         Map<String, NcTypeExtDTO> tmap = new HashMap<>();
 
@@ -551,7 +564,9 @@ public class WorkOrderService {
         SfePriorityResponseDTO response = new SfePriorityResponseDTO();
         SfePriority sfePriority = sfePriorityDAO.getWorkOrderSFEPriority(request.getWorkOrder(),
                 request.getBusinessUnit());
+        SfeWorkOrderPriority sfeWorkOrderPriority = sfeWorkOrderPriorityDAO.getSfeWorkOrderPriority(sfePriority.getPriority());
         response.setSfePriority(sfePriority);
+        response.setPrioritySequence(sfeWorkOrderPriority.getPrioritySequence());
         return response;
     }
 
@@ -561,7 +576,9 @@ public class WorkOrderService {
                 userInfo.getLoginId(), request.getBusinessUnit());
         SfePriority sfePriority = sfePriorityDAO.getWorkOrderSFEPriority(request.getWorkOrder(),
                 request.getBusinessUnit());
+        SfeWorkOrderPriority sfeWorkOrderPriority = sfeWorkOrderPriorityDAO.getSfeWorkOrderPriority(sfePriority.getPriority());
         response.setSfePriority(sfePriority);
+        response.setPrioritySequence(sfeWorkOrderPriority.getPrioritySequence());
         return response;
     }
 
@@ -1120,27 +1137,56 @@ public class WorkOrderService {
         return reportList;
     }
 
-   private String replaceSrc(String baseName, String input, List<File> temp_files) {
+    private static void wait(int ms){
+        try
+        {
+            Thread.sleep(ms);
+        }
+        catch(InterruptedException ex)
+        {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    private String replaceSrc(String baseName, String input, List<File> temp_files) {
         Pattern pat = Pattern.compile("src=\"data:image/([^;]+);base64,([^\"]+)\"");
         Matcher m = pat.matcher(input);
         StringBuffer sb = new StringBuffer();
         try {
+            Base64.Decoder decoder = Base64.getDecoder();
             while (m.find()) {
-                File newFile = File.createTempFile(baseName, "." + m.group(1));
                 String b64 = m.group(2);
+                String newSrc = "src=\"\"";
                 if (b64 != null && b64.length() > 0) {
-                    byte[] decoded = Base64.getDecoder().decode(b64);
+                    File newFile = File.createTempFile(baseName, "." + m.group(1));
+                    byte[] decoded = decoder.decode(b64);
                     FileOutputStream out = new FileOutputStream(newFile);
+                    FileChannel c = out.getChannel();
+                    logger.debug("start write: " + System.currentTimeMillis());
                     out.write(decoded);
                     out.flush();
+                    c.force(true);
+                    out.getFD().sync();
                     out.close();
-                }
-                URI uri = newFile.toURI();
-                URL url = uri.toURL();
-                String newSrc = "src=\"" + url.toExternalForm() + "\"";
-                m.appendReplacement(sb, newSrc);
-                temp_files.add(newFile);
+                    logger.debug( "close: " + System.currentTimeMillis());
+                    URI uri = newFile.toURI();
+                    URL url = uri.toURL();
+                    newSrc = "src=\"" + url.toExternalForm() + "\"";
+                    temp_files.add(newFile);
 
+                    Object obj = null;
+                    while (obj == null) {
+                        try {
+                            obj = url.getContent();
+                            logger.debug("obj: " + obj.getClass());
+                        } catch (Exception e) {
+                            logger.debug(e.getMessage());
+                        }
+                        wait(300);
+                    }
+                    logger.debug("newFile: " + newFile.getName() + ", " + newFile.length() + ", " + System.currentTimeMillis());
+                }
+                m.appendReplacement(sb, newSrc);
             }
             m.appendTail(sb);
         } catch (Exception e) {
@@ -1165,6 +1211,28 @@ public class WorkOrderService {
         m.appendTail(sb);
         logger.debug(sb.toString());
         return sb.toString();
+    }
+
+    private Image htmlToPng(String html, int width, int height) throws IOException {
+        logger.debug("htmlToPng: " + System.currentTimeMillis());
+        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+        GraphicsDevice gd = ge.getDefaultScreenDevice();
+        GraphicsConfiguration gc = gd.getDefaultConfiguration();
+
+        BufferedImage image = gc.createCompatibleImage(width, height);
+
+        Graphics graphics = image.createGraphics();
+
+        JEditorPane jep = new JEditorPane("text/html", html);
+        jep.setSize(width, height);
+        jep.print(graphics);
+
+        image.flush();
+
+//        ByteArrayOutputStream os = new ByteArrayOutputStream();
+//        ImageIO.write(image, "png", os);
+//        byte[] result = os.toByteArray();
+        return image;
     }
 
     public List<JasperPrint> getWorkInstructionReport(WorkOrderQueryRequestDTO req, String compiledReportFilePath) throws IOException, JRException {
@@ -1239,9 +1307,11 @@ public class WorkOrderService {
                     if ( memo != null ) {
                         String memoText = memo.getMemoHtml();
                         if ( StringUtils.isNotEmpty(memoText) ) {
+                            //memoText = "<html><body>" + memoText + "</body></html>";
                             String baseName = "SN" + Long.toString(mtsn);
-                            memoText = replaceBase64withFile(baseName, memoText, cleanupList);
-                            iDto.setInstText("<html>" + memoText + "</html>");
+                            memoText = "<html><body>" + replaceBase64withFile(baseName, memoText, cleanupList) + "</body></html>";
+                            Image image = htmlToPng(memoText, 900, 600);
+                            iDto.setInstImage(image);
                         }
                     }
                 }
@@ -1343,6 +1413,8 @@ public class WorkOrderService {
         GWorkOrders gWorkOrders = (GWorkOrders)workOrderDAO.getGWorkOrder(req.getOrderNum(), req.getBusinessUnit());
         routeRev = gWorkOrders.getRouteRev();
         orderQty = gWorkOrders.getOrderQty();
+
+        List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList = workOrderDAO.getGWorkOrderOperationSteps(req.getOrderNum(), req.getBusinessUnit(), routeRev);
 
         gBusinessUnit = (GBusinessUnit)businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         if(isNull(gBusinessUnit)) {
@@ -1478,11 +1550,6 @@ public class WorkOrderService {
 
         if(prvntWoCloseRoutedQty && (routeRev > 0) && !isBeforeCompletingStepOrder) {
             logger.debug("WO NUM : " + req.getOrderNum() + ", BUSINESS UNIT : " + req.getBusinessUnit() + ", ROUTE_REV : " + routeRev);
-            List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList
-                    = workOrderDAO.getGWorkOrderOperationSteps(
-                            req.getOrderNum(),
-                            req.getBusinessUnit(),
-                            routeRev);
 
             for(GWorkOrderOperationSteps gWorkOrderOperationSteps : gWorkOrderOperationStepsList) {
                 

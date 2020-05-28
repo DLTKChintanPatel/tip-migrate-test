@@ -1,4 +1,4 @@
-// LINT_TAG 31D7EF02262EEA9A65A29102C67000B81BBA3CCBCC2E48A84FBDE95B53A75F7F
+// LINT_TAG 1287B3E92F67A3009F7EA33AC26370E33E4CE9F10FCB4DCD99A61F274D8C7D4A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -136,7 +136,7 @@ public class SrReceiverDAO extends BaseDAO {
 //        return true;
 //    }
     public void updateSrReceiverRecordWithReiptNum(String receiptNum, String receiverNum, String businessUnit) {
-        Session session = sessionFactory.openSession();;
+        Session session = sessionFactory.openSession();
         Transaction tx = null;
         StringBuilder sql = new StringBuilder(1024);
         sql.append("UPDATE  SR_RECEIVER ");
@@ -169,5 +169,28 @@ public class SrReceiverDAO extends BaseDAO {
         cr.add(Restrictions.eq("srReceiverPk", srReceiverPk));
         return (SrReceiver) cr.uniqueResult();
     }
-    
+
+
+    public List<SrReceiver> getSrReceiverListOrderByLotQty(String receiverNum, String businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SrReceiver> criteria = builder.createQuery(SrReceiver.class);
+        Root<SrReceiver> root = criteria.from(SrReceiver.class);
+        final List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("receiverNum"), receiverNum));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(root.get("lotQty")));
+        List<SrReceiver> srReceivers = (List<SrReceiver>)session.createQuery(criteria).getResultList();
+        if(!isNull(srReceivers)) {
+            for(SrReceiver srReceiver : srReceivers) {
+                session.detach(srReceiver);
+            }
+            return srReceivers;
+        } else {
+            return new ArrayList<>();
+        }
+    }
+
 }

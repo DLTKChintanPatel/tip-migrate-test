@@ -31,7 +31,8 @@ Begin
 	)
 	DELETE FROM CTE WHERE RN > 1
 
-	ALTER TABLE DM_CATEGORY_EXT ADD PRIMARY KEY (DM_CATEGORY_PK)
+	if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'DM_CATEGORY_EXT')
+	 ALTER TABLE DM_CATEGORY_EXT ADD PRIMARY KEY (DM_CATEGORY_PK)
 
 	execute update_end_step @p_update_filename = @filename;
 end

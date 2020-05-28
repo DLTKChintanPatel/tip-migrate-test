@@ -334,7 +334,7 @@ public class DateUtils {
     };
     
     //Add a number of Days to a Date.
-    public Date addDay(Date date, int days) {
+    public static Date addDay(Date date, int days) {
         Calendar cal = Calendar.getInstance();
         cal.setTime(date);
         cal.add(Calendar.DAY_OF_YEAR, days);
@@ -566,7 +566,7 @@ public class DateUtils {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         Date date;
         date = null;
-        try {               
+        try {
             if ( ! StringHelper.isNullorEmpty(iso) ) {
                 date = sdf.parse(iso);
             }
@@ -574,6 +574,14 @@ public class DateUtils {
             date = null;
         }
         return date;
+    }
+
+    public Date getDateForMissingGHostTableDate() {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(getCurrentDBDate());
+        cal.add(Calendar.MONTH,-1);
+        Date result = cal.getTime();
+        return result;
     }
 
 }

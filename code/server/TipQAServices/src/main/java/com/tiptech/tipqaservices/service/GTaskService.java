@@ -18,6 +18,7 @@ import com.tiptech.tipqaservices.dto.GTaskPlanTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanUpdateDTO;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
 import java.util.logging.Level;
@@ -68,40 +69,46 @@ public class GTaskService {
         response.setApprovalGroups(gTaskDAO.getUsersApprGrps(businessUnit, loginId));
         return response;
     }
-    
-//    public NonconformanceTaskSaveResponseDTO saveNonconformanceTask(NonconformanceTaskSaveRequestDTO request) throws Exception{
-//        NonconformanceTaskSaveResponseDTO response = new NonconformanceTaskSaveResponseDTO();
-//        Long tpsn = request.getTpsn();
-//        Long gsn = request.getGsn();
-//        Long getGTaskPlanPk = request.getGTaskPlanPk();
-//        String businessUnit = request.getBusinessUnit();
-//        String resultsText = request.getResultsText();
-//        Boolean updateDateCompleted = request.getUpdateDateCompleted();
-//        Boolean modifyDateCompleted = request.getModifyDateCompleted();
-//        Boolean updateDateInspected = request.getUpdateDateInspected();
-//        Boolean modifyDateInspected = request.getModifyDateInspected();
-//        String isTaskResultTextRevised = request.getIsTaskResultTextRevised();
-//        String taskComplete = request.getTaskComplete();
-//        String completedBy = request.getCompletedBy();
-//        String inspectComplete = request.getInspectComplete();
-//        String inspectedBy = request.getInspectedBy();
-//        //TODO: check for null/empty values and set to known value.
-//        Long resultMtsn = 0L;
-//        if ("T".equals(isTaskResultTextRevised)){
-//            resultMtsn = memosDAO.updateMemo("NC", resultsText, businessUnit, gsn);
-//        }
-//        Long attachGrpResult = request.getAttachGrpResult();
-//        int recordsUpdated = gTaskDAO.updateTaskPlan(getGTaskPlanPk, isTaskResultTextRevised, taskComplete, completedBy, inspectComplete, inspectedBy, userInfo.getLoginId(), updateDateCompleted, updateDateInspected, resultMtsn, attachGrpResult, modifyDateCompleted, modifyDateInspected);
-//        if (recordsUpdated < 1){
-//            response.setMessage("There was an error updating the task plan records.");
-//            return response;
-//        }
-//        response.setTpsn(tpsn);
-//        response.setResultMtsn(resultMtsn);
-//        response.setDateCompleted(gTaskDAO.getDateCompleted(getGTaskPlanPk));
-//        response.setDateInspected(gTaskDAO.getDateInspected(getGTaskPlanPk));
-//        return response;
-//    }
+
+    public GTaskPlanListDTO completeOrReopenSelectedTasks(GTaskPlanUpdateDTO request)throws Exception {
+        List<GTaskPlanDTO> gTaskPlans = request.getGTaskPlans();
+
+        if(gTaskPlans != null && !gTaskPlans.isEmpty()) {
+            Date currentDBDate = dateUtils.getCurrentDBDate();
+
+            for (GTaskPlanDTO gTaskPlanDTO : gTaskPlans) {
+                if(gTaskPlanDTO.getDateVerified() == null && gTaskPlanDTO.getVerifiedBy() == null) {
+                    /** Task to be Completed */
+                    gTaskPlanDTO.setDateVerified(currentDBDate);
+                    gTaskPlanDTO.setVerifiedBy(request.getLoginId());
+                } else {
+                    /** Task to be Reopened */
+                    gTaskPlanDTO.setDateVerified(null);
+                    gTaskPlanDTO.setVerifiedBy(null);
+                }
+                gTaskPlanDTO.setRevision(gTaskPlanDTO.getRevision() + 1);
+                gTaskPlanDTO.setWhoModified(request.getLoginId());
+                gTaskPlanDTO.setDateModified(currentDBDate);
+                GTaskPlan gTaskPlan = new GTaskPlan();
+                BeanUtils.copyProperties(gTaskPlanDTO, gTaskPlan);
+                gTaskDAO.saveGTaskPlan(gTaskPlan);
+
+            }
+        }
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(request.getBusinessUnit());
+        List<GTaskPlan> gTaskPlansFromDb = gTaskDAO.getGTaskPlansFromDb(businessUnitList, request.getSn(), request.getModuleType());
+
+        GTaskPlanListDTO response = new GTaskPlanListDTO();
+        List<GTaskPlanDTO> responseList = new ArrayList<>();
+        for(GTaskPlan gTaskPlanFromDB: gTaskPlansFromDb) {
+            GTaskPlanDTO gTaskPlanDTO = new GTaskPlanDTO();
+            BeanUtils.copyProperties(gTaskPlanFromDB, gTaskPlanDTO);
+            responseList.add(gTaskPlanDTO);
+        }
+        response.setGTaskPlans(responseList);
+        return response;
+    }
     
     public GTaskPlanListDTO insertOrUpdateGTaskPlan(GTaskPlanUpdateDTO request)throws Exception {
         GTaskPlanListDTO response = new GTaskPlanListDTO();

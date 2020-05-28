@@ -1,4 +1,4 @@
-// LINT_TAG DBF1ACD495E5ED8DD6A745BD161D5ABAF8D3442F4F09F2A645174DB0EF927747
+// LINT_TAG AD2A3258FE49C30251498A719923127880DB6793914478C9BF666552AF754BB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.InterfaceOptions;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
@@ -73,6 +74,7 @@ import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentTEmailOptions;
 import com.tiptech.tipqadatamodel.dto.AgentTRIRoutingsOptions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DbConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EmailMsgResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileListResponseDTO;
@@ -80,6 +82,7 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RefreshSendAndCompleteResponseAndBUDTO;
 import com.tiptech.tipqadatamodel.dto.SoapConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -165,6 +168,9 @@ public class InterfaceService {
 
     @Autowired
     private InterfaceTipQaToDeltekService interfaceTipQaToDeltekService;
+
+    @Autowired
+    private UserService userService;
 
 
     public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
@@ -356,8 +362,8 @@ public class InterfaceService {
     public UpdateAgentStatusViewResponseDTO saveAgentsInfo(UpdateAgentStatusViewRequestDTO request) throws SQLException, IOException, Exception {
         AgentInfoDTO agentStatus = interfaceDAO.getAgentsInfoByStatusPk(request.getAgentStatusPk());
         if(request.isUpdateVendorOptions() == true) {
-            GBusinessUnit bu = businessUnitDAO.getHostOrganizations(request.getCurrentBusinessUnit());
-            
+            GBusinessUnit bu = businessUnitDAO.getBusinessUnitObjectFromBUString(request.getCurrentBusinessUnit());
+
             if(request.getOraPurchaseSupplierOnly() == null) {
                 request.setOraPurchaseSupplierOnly("F");
             }
@@ -381,7 +387,7 @@ public class InterfaceService {
             businessUnitService.saveOrUpdateBusinessUnit(saveBuRequestDto);
             
             UpdateAgentStatusViewResponseDTO response = new UpdateAgentStatusViewResponseDTO();
-            response.setCurrentBusinsessUnit(businessUnitDAO.getHostOrganizations(request.getCurrentBusinessUnit()));
+            response.setCurrentBusinsessUnit(businessUnitDAO.getBusinessUnitObjectFromBUString(request.getCurrentBusinessUnit()));
             return response;
         }
         if(agentStatus == null) {
@@ -425,6 +431,13 @@ public class InterfaceService {
                     dateUtils.getCurrentDBDate(),
                     userInfo.getLoginId()
             );
+            //If Transaction Type (2) "Send Receiving DELIVER Transactions for Subinventory Locations" is selected, the force Business Unit parameter "Only Send Receiving..." to be checked
+            InterfaceOptions interfaceOptions = agentStatus.jsonToTypeOptions(InterfaceOptions.class, request.getInterfaceOptions());
+            if ( EnumTypes.MRP_TYPE.ORACLE.getValue().equals(agentStatus.getMrpType())
+                    && EnumTypes.BACKGROUND_AGENT.RCEIVER_OUT.getValue().equals(agentStatus.getAgentType())
+                    && (interfaceOptions.qaToOracleOptions.transactionOption == 2)) {
+                interfaceDAO.updateBUCompletedTransParam(request.getBusinessUnit());
+            }
         }
         UpdateAgentStatusViewResponseDTO response = new UpdateAgentStatusViewResponseDTO();
         response.setAgentInfo(interfaceDAO.getAgentsInfoByStatusPk(request.getAgentStatusPk()));
@@ -2525,5 +2538,12 @@ public class InterfaceService {
         }
 
         return soapResponse;
+    }
+
+    public RefreshSendAndCompleteResponseAndBUDTO refreshSendCompleteInspectionEnabledAndBU(BaseRequestDTO request) throws Exception {
+        RefreshSendAndCompleteResponseAndBUDTO responseObj = new RefreshSendAndCompleteResponseAndBUDTO();
+        responseObj.setSendCompleteInspectionEnabled(interfaceDAO.getSendCompleteInspectionEnabled(request.getBusinessUnit()));
+        responseObj.setBusinessUnitObj(userService.getBUObj(request.getBusinessUnit()));
+        return responseObj;
     }
 }

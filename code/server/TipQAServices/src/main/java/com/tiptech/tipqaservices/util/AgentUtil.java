@@ -1,4 +1,4 @@
-// LINT_TAG 95C8DA4AC1363543D41D694E53269B3BB9A952A45E3B76B80CDD7EC35386D7F2
+// LINT_TAG 9864E80A6C96C3957E298A0BD65A546DD9936B931BCD2BC92152A9F85DDC88F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.InterfaceAgentOptions;
+import com.tiptech.tipqadatamodel.domain.TAutoSampOptions;
 import com.tiptech.tipqadatamodel.domain.TDpmResultsOptions;
 import com.tiptech.tipqadatamodel.domain.TEscalationOptions;
 import com.tiptech.tipqadatamodel.domain.TPODetailOptions;
@@ -220,6 +221,10 @@ public class AgentUtil {
                         TEscalationOptions tEscalationOptions = agent.getAgentOptions().tEscalationOptions;
                         scheduleType = tEscalationOptions.scheduleType;
                         break;
+                    case "AUTOSAMP":
+                        TAutoSampOptions autoSampOptions = agent.getAgentOptions().autoSampOptions;
+                        scheduleType = autoSampOptions.scheduleType;
+                        break;
                     default:
                         break;
                 }
@@ -234,6 +239,7 @@ public class AgentUtil {
                     default:
                         break;
                 }
+                break;
             default :
                 InterfaceAgentOptions agentOptions;
                 agentOptions = agent.getAgentOptions().interfaceAgentOptions;
@@ -269,6 +275,10 @@ public class AgentUtil {
                     case "ESCALATION":
                         TEscalationOptions tEscalationOptions = agent.getAgentOptions().tEscalationOptions;
                         scheduleInterval = tEscalationOptions.scheduleInterval;
+                        break;
+                    case "AUTOSAMP":
+                        TAutoSampOptions autoSampOptions = agent.getAgentOptions().autoSampOptions;
+                        scheduleInterval = autoSampOptions.scheduleInterval;
                         break;
                     default:
                         break;

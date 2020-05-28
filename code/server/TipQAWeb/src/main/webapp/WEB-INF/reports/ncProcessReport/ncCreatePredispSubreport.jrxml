@@ -230,6 +230,7 @@
 			</textField>
 		</band>
 		<band height="23">
+			<printWhenExpression><![CDATA[new Boolean($F{dataSegmentList} != null)]]></printWhenExpression>
 			<subreport>
 				<reportElement positionType="Float" x="0" y="0" width="555" height="17" uuid="10acb613-91a8-4a4e-aeec-813053e251cb">
 					<printWhenExpression><![CDATA[new Boolean($F{dataSegmentList} != null)]]></printWhenExpression>

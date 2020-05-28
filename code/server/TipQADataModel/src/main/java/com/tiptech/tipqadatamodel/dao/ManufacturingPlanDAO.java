@@ -1,4 +1,4 @@
-// LINT_TAG A74048C3CFC4883D10E837358E5D1A65BBCB4B798473106CC9E3F843F1444110
+// LINT_TAG 1353BCE4D568C0C0E5CDBF596D14C06F73164342551499769089DA06BD64B30D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -866,7 +866,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
         return isSuccess;
     }
-    
+
     public void processToApproved(GPlanAppr item, Session session, Date now, String whoModified, List <String> businessUnitsList, String prevWorkOrder) {
         if(session == null) {
             session = sessionFactory.getCurrentSession();
@@ -907,6 +907,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 ext.setGOperationPk(operation.getGOperationPk());
                 session.save(ext);
                 session.save(hist);
+                updateRouteOperationStep(operation, session);
             }
             
         } else if ("INSTRUCTIONS".equals(item.getPlanItem())) {
@@ -1025,6 +1026,38 @@ public class ManufacturingPlanDAO extends BaseDAO{
             // apply routing
         }
         item.setPlanApprovalStatus("APPROVED"); // This item will be sent to client so that client can know the plan item is approved along with the revision
+    }
+
+    public void updateRouteOperationStep(GOperation gOperation, Session session) {
+        try {
+            if (session == null) {
+                session = sessionFactory.getCurrentSession();
+            }
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append(" UPDATE G_ROUTE_OPERATION_STEPS ");
+            sql.append(" SET OPCODE_REVISION = :revision\n");
+            sql.append(" WHERE \n");
+            sql.append(" OPERATION_CODE = :operationCode\n");
+            sql.append(" AND PLAN_NUMBER = :planNumber\n");
+            sql.append(" AND PLAN_REVISION = :planRevision\n");
+            sql.append(" AND BUSINESS_UNIT = :businessUnit\n");
+            sql.append(" AND ROUTE_REV = (select max(ROUTE_REV) from\n");
+            sql.append(" G_ROUTE_OPERATION_STEPS\n");
+            sql.append(" WHERE OPERATION_CODE = :operationCode \n");
+            sql.append(" AND PLAN_NUMBER = :planNumber\n");
+            sql.append(" AND PLAN_REVISION = :planRevision\n");
+            sql.append(" AND BUSINESS_UNIT = :businessUnit) ");
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameter("revision", gOperation.getRevision());
+            query.setParameter("operationCode", gOperation.getOperationCode());
+            query.setParameter("planNumber", gOperation.getPlanNumber());
+            query.setParameter("planRevision", gOperation.getPlanRevision());
+            query.setParameter("businessUnit", gOperation.getBusinessUnit());
+
+            query.executeUpdate();
+        } catch (Exception e) {
+            throw e;
+        }
     }
 
         public GManufacturingPlan UpdateGManufactoringPlan(Long planNumber, Long planRivision, String loginId, String businessUnit, Session session) throws Exception {

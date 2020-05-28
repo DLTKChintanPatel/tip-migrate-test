@@ -1,4 +1,4 @@
-// LINT_TAG A438A68B16542B0FA534E674D7FBF04273D836666459C10F6C59620710334684
+// LINT_TAG 6BFFAF3EB43E328ED892C9E667506F7CBFDA24303561C49C09671A651B0E04ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -172,67 +172,53 @@ public class SupplierPerformanceService {
             
     private List<SpSupplierSearch> getSupplierCollection(SupplierPerformanceRequestDTO request,
             List<String> businessUnitMBUList, Date startDateOfMonth, Date endDateOfMonth) {
-        
-        List<SrSetup> srSetupList = srSetupDAO.getActiveCategories(businessUnitMBUList); 
-        GVendor gVendor = gVendorDAO.getGVendor(request.getSupplier(), request.getBusinessUnit());
-        if(isNull(gVendor)) {
-            return new ArrayList<>();
-        }
-        /* Filter to fetch the desired srSetup */
-        SrSetup srSetup = srSetupList.stream().filter(setup
-                -> setup.getSrCategory().equals(gVendor.getSrCategory())
-                && (setup.getBusinessUnit().equals(request.getBusinessUnit()))
-                && ("A".equals(setup.getRStatus())))
-                .findFirst()
-                .orElse(null);
-                    
-        SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType;
+
+        List<SUPPLIER_PERFORMANCE_BY_CALC_TYPE> requestedCalcTypes = new ArrayList();
         if (request.getRatingByPartNumber()) {
-            calcType = SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER;
+            requestedCalcTypes.add(SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER);
         }
-        else if (request.getRatingByCommodityCode()) {
-            calcType = SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY;
+        if (request.getRatingByCommodityCode()) {
+            requestedCalcTypes.add(SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY);
         }
-        else {  /* default */
-            calcType = SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER;
-        }
-                
-        List<SpSupplierSearch> suppliers = new ArrayList();
-        
-        if (SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER.equals(calcType)) {
-            suppliers.addAll(supplierPerformanceDAO.getSuppliersForRating(request));
+        if (request.getRatingBySupplier()) {
+            requestedCalcTypes.add(SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER);
         }
 
-        suppliers.addAll(supplierPerformanceReceivingDAO.getReceivingSuppliersForRating(
-                request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList));
-        
-        suppliers.addAll(supplierPerformancePoDAO.getPoSuppliersForRating(
-                request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList));
-        
-        suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
-                request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.CA_CREATED, srSetup));
-        
-        suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
-                request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_RESPONSE, srSetup));
-        
-        suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
-                request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_ACTION, srSetup));
-        
-        suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
-                request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_ACTION_IN_TASK, srSetup));
-        
-        suppliers.addAll(nonconformanceRatingDAO.getSuppliersForNcRating(
-                request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList));
-        
-        suppliers.addAll(supplierPerformanceQualitativeDAO.getSuppliersForQualitativeRating(
-                request, calcType, businessUnitMBUList));
-        
+        List<SpSupplierSearch> suppliers = new ArrayList();
+
+        for(SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType : requestedCalcTypes) {
+            if (SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER.equals(calcType)) {
+                suppliers.addAll(supplierPerformanceDAO.getSuppliersForRating(request));
+                suppliers.addAll(supplierPerformanceQualitativeDAO.getSuppliersForQualitativeRating(
+                        request, calcType, businessUnitMBUList));
+            }
+
+            suppliers.addAll(supplierPerformanceReceivingDAO.getReceivingSuppliersForRating(
+                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList));
+
+            suppliers.addAll(supplierPerformancePoDAO.getPoSuppliersForRating(
+                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList));
+
+            suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
+                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.CA_CREATED));
+
+            suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
+                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_RESPONSE));
+
+            suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
+                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_ACTION));
+
+            suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
+                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_ACTION_IN_TASK));
+
+            suppliers.addAll(nonconformanceRatingDAO.getSuppliersForNcRating(
+                    request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList));
+        }
+
         List<SpSupplierSearch> nonNullSuppliers = new ArrayList<>();
         for(SpSupplierSearch distinctSupplier : suppliers){
             if(!StringHelper.isNullorEmpty(distinctSupplier.getSupplier())){
                 nonNullSuppliers.add(distinctSupplier);
-                distinctSupplier.setPartNumber(request.getPartNumber());
-                distinctSupplier.setCommodity(request.getCommodityCode());
             }
         }
         List<SpSupplierSearch> distinctSuppliers = nonNullSuppliers.stream().filter(distinctByKey(s -> s.toString())).collect(Collectors.toList());
@@ -326,7 +312,7 @@ public class SupplierPerformanceService {
                             childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
                     logger.debug("executePoDeliveryRating");
                     poDeliveries = supplierPerformancePoService.executePoDeliveryRating(
-                            spSupplierSearch, request, srSetup, spSupplierRatingResult, 
+                            spSupplierSearch, request, srSetup, spSupplierRatingResult,
                             childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
                     logger.debug("executeCaRating");
                     caTransactions = supplierPerformanceCaService.executeCaRating(
@@ -388,7 +374,7 @@ public class SupplierPerformanceService {
                                             riQualities, supplierSite.getSiteCode(), spSiteRatingResult);
                                 logger.debug("executePoSiteDeliveryRating");
                                 supplierPerformancePoService.executePoSiteDeliveryRating(
-                                            spSupplierSearch, request, srSetup, 
+                                            spSupplierSearch, request, srSetup,
                                             poDeliveries, supplierSite.getSiteCode(), spSiteRatingResult);
                                 logger.debug("executeCaSiteRating");
                                 supplierPerformanceCaService.executeCaSiteRating(srSetup, caTransactions, 

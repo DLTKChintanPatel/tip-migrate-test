@@ -1,4 +1,4 @@
-// LINT_TAG 1E44D03D9EB3A35E0381A69D128451B126F20A02D0632786621BED94B6ABB14F
+// LINT_TAG 4A1CF2C4BD8DE25726070208838A2C798154A83A0D17276012B49BD134FC1EBA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -642,13 +642,17 @@ public class AssetManagementService {
         Date currentDate = dateUtils.getCurrentDBDate();
         if (!isNull(gtType)) {
             Long defaultNumDaysToReturn = gtType.getDfltNumDysCkO();
-            defaultNumDays = (int)((defaultNumDaysToReturn != null)? defaultNumDaysToReturn : 0);
+            if(defaultNumDaysToReturn != null) {
+                defaultNumDays = defaultNumDaysToReturn.intValue();
+                dueDate = nextDateInRange.getNextDateInRange(currentDate, defaultNumDays, businessUnit);
+                if (currentDate.compareTo(dueDate) == 0) {
+                    dueDate = dateUtils.addDay(dueDate, defaultNumDays);
+                }
+            } else {
+                //40673
+                return null;
+            }
         }
-        dueDate = nextDateInRange.getNextDateInRange(currentDate, defaultNumDays, businessUnit);
-        if (currentDate.compareTo(dueDate) == 0) {
-            dueDate = dateUtils.addDay(dueDate, defaultNumDays);
-        }
-
         return dueDate;
     }
     private void insertOrUpdateGtToolUse(AssetSaveRequestDTO asset, String toolType, String stockRoom, ASSET_TRANSACTION_TYPE assetTranType) throws SQLException, Exception {

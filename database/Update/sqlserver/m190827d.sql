@@ -24,11 +24,14 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_HOST_VENDOR_COMMODITY_STATUS ADD ERROR_CODE NUMERIC(1,0);
+  IF COL_LENGTH('G_HOST_VENDOR_COMMODITY_STATUS','ERROR_CODE') IS NULL
+    ALTER TABLE G_HOST_VENDOR_COMMODITY_STATUS ADD ERROR_CODE NUMERIC(1,0);
 	
-	ALTER TABLE G_HOST_VENDOR_COMMODITY_STATUS ADD ERROR_MSG NVARCHAR(MAX);
+  IF COL_LENGTH('G_HOST_VENDOR_COMMODITY_STATUS','ERROR_MSG') IS NULL
+    ALTER TABLE G_HOST_VENDOR_COMMODITY_STATUS ADD ERROR_MSG NVARCHAR(MAX);
 	
-	ALTER TABLE G_HOST_VENDOR_PART_STATUS ADD ERROR_CODE NUMERIC(1,0);
+  IF COL_LENGTH('G_HOST_VENDOR_PART_STATUS','ERROR_CODE') IS NULL
+    ALTER TABLE G_HOST_VENDOR_PART_STATUS ADD ERROR_CODE NUMERIC(1,0);
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

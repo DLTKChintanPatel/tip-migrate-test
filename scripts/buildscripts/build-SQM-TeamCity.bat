@@ -5,6 +5,9 @@ call mvn install:install-file -Dfile=.\TipQADataModel\lib\com\chilkatsoft\chilka
 call mvn install:install-file -Dfile=.\TipQAServices\lib\com\pd4ml\pd4mljava\3.10.7\pd4mljava-3.10.7.jar -DgroupId=com.pd4ml -DartifactId=pd4mljava -Dversion=3.10.7 -Dpackaging=jar
 call mvn install:install-file -Dfile=.\TipQAServices\lib\com\habarisoft\ScroogeXHTML\6.5.0\ScroogeXHTML-6.5.0.jar -DgroupId=com.habarisoft -DartifactId=ScroogeXHTML -Dversion=6.5.0 -Dpackaging=jar
 
+del .\TipQAWeb\src\main\webapp\WEB-INF\web.xml
+copy /B .\TipQAWeb\src\main\webapp\WEB-INF\web.xml.prod .\TipQAWeb\src\main\webapp\WEB-INF\web.xml
+
 IF "%~1" == ""  (call :Hashes %date%%time% %date%%time%) else (call :Hashes %~1 %~2)
 goto :EOF
 
@@ -14,9 +17,6 @@ set clientHash=%~2
 call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DexcludedFolders="asset/**, handheldasset/**"
 
 cd TipQAWeb
-
-del .\src\main\webapp\WEB-INF\web.xml
-copy /B .\src\main\webapp\WEB-INF\web.xml.prod .\src\main\webapp\WEB-INF\web.xml
 
 call mvn antrun:run
 cd ..
@@ -41,11 +41,18 @@ cd ..
 copy /B CleanDBToolApplication\target\CleanDB-Tool.jar ..\product\CleanDB-Tool.jar
 copy /B CleanDBToolApplication\target\CleanDB-Tool.jar ..\sqm_installer\sm_installation_root\CleanDB-Tool.jar
 
+cd ..
+cd SQLViewUtilty\SQLViewUtiltyApplication
+call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash%
+cd ..
+copy /B SQLViewUtiltyApplication\target\SQLViewUtilty.jar ..\product\SQLViewUtilty.jar
+copy /B SQLViewUtiltyApplication\target\SQLViewUtilty.jar ..\sqm_installer\sm_installation_root\SQLViewUtilty.jar
+
 
 
 cd ..
 cd sqm_installer
-call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.12DevA"
+call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.13DevA"
 cd ..
 REM md .\product\DBscripts
 xcopy /s .\database_scripts\Done .\product\DBscripts

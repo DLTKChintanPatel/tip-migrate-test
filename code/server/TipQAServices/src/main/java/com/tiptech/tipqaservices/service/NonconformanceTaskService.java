@@ -22,6 +22,7 @@ import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcTaskPlanDTO;
 import com.tiptech.tipqaservices.dto.NcTaskPlanListDTO;
 import com.tiptech.tipqaservices.dto.NcTaskPlanTemplateResponseDTO;
+import com.tiptech.tipqaservices.dto.NcTaskPlanTemplatesDTO;
 import com.tiptech.tipqaservices.dto.NcTaskPlanUpdateDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadResponseDTO;
@@ -457,8 +458,14 @@ public class NonconformanceTaskService {
         
     }
     
-    public List<NcTaskPlanTemplateResponseDTO> getTaskPlanTemplate(NcBaseDTO request)throws Exception{       
-        List<NcTypeTaskPlanTemplate> ncTaskPlanTemplateList = nonconformanceTaskDAO.getTaskPlanTemplate(request.getNcType(), request.getBusinessUnit());
+    public NcTaskPlanTemplatesDTO getTaskPlanTemplate(NcBaseDTO request)throws Exception{
+        NcTaskPlanTemplatesDTO responseObj = new NcTaskPlanTemplatesDTO();
+        List<NcTypeTaskPlanTemplate> ncTaskPlanTemplateList = nonconformanceTaskDAO.getTaskPlanTemplate(request.getNcType(), request.getDisposition(), request.getBusinessUnit());
+//       should only bring task plans which have a mapped relation on type and disposition.
+//        if(ncTaskPlanTemplateList == null || ncTaskPlanTemplateList.size() == 0 ) {
+//            ncTaskPlanTemplateList = nonconformanceTaskDAO.getTaskPlanTemplate(request.getNcType(), request.getBusinessUnit());
+//            responseObj.setTypeTemplateRel(false);
+//        }
         List<NcTaskPlanTemplateResponseDTO> response = new ArrayList();
         if(ncTaskPlanTemplateList.size() > 0){    
             for(NcTypeTaskPlanTemplate ncTaskPlanTemplate : ncTaskPlanTemplateList){
@@ -480,9 +487,11 @@ public class NonconformanceTaskService {
                 temp.setNcTaskPlanTemplateUpper(ncTaskPlanTemplateUpper);
                 temp.setNcTaskPlanTemplateLower(taskPlanLowerList);
                 response.add(temp);
+                responseObj.setTypeTemplateRel(false);
             }           
         }
-        return response;
+        responseObj.setTaskPlanTemplates(response);
+        return responseObj;
     }
     
     public List<NcTaskPlanTemplateResponseDTO> getTaskPlanTemplateList(BaseRequestDTO request)throws Exception{  

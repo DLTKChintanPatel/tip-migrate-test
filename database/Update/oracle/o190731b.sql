@@ -9,9 +9,6 @@
  New Fields: 
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -30,10 +27,10 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  Execute Immediate
-	  'ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS MODIFY OPERATION_CODE varchar2(15 char)';
+	  'ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS MODIFY OPERATION_CODE varchar2(15 char) NULL';
 	  
 	  Execute Immediate
-	  'ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS MODIFY STEP_ORDER number(10,0)';
+	  'ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS MODIFY STEP_ORDER number(10,0) NULL';
 	  
       -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -45,4 +42,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

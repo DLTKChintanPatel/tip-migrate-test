@@ -1,4 +1,4 @@
-// LINT_TAG 7FCFF1CA741A0211A8C03169AB23914BC034033910EDB542E8E2DB0930A14526
+// LINT_TAG C542BD0D6200EB2E67F6142EAFB363A795ACCD088FFF8E81CDDD642864CB9BF4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,17 +22,6 @@ import com.tiptech.tipqadatamodel.dto.ReceivingInspectionTraceableElementsReport
 import com.tiptech.tipqadatamodel.dto.RiRecordListDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-import static java.util.Objects.isNull;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -48,6 +37,19 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -731,7 +733,7 @@ public class RiRecordDAO extends BaseDAO{
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         return (List<RiRecord>) cr.list();
     }
-    
+
     public RiRecord getRiRecordByReceiverNum(String receiverNum, String businessUnit, String hostOrderNumber) {
         Session session = sessionFactory.getCurrentSession();
         return getRiRecordByReceiverNum(session, receiverNum, businessUnit, hostOrderNumber);

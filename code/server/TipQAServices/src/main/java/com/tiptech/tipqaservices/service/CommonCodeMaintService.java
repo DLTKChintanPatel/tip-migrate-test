@@ -1,4 +1,4 @@
-// LINT_TAG 12EFAB6896E1B1375B7AA74DA4E275E972C7C9842A78BCCCFAF6EE8C0F611C53
+// LINT_TAG 50367967C586F2E66979AC482D0A3EBD792CF42B7F93B99C16FBAC420D7ABBAF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1926,7 +1926,7 @@ public class CommonCodeMaintService {
     public LocationCodeListResponseDTO getLocationCodeList(LocationCodeListRequestDTO req) {
         LocationCodeListResponseDTO response = new LocationCodeListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        response.setLocCodeList(gLocationCodeDAO.getLocationList(req.getLocateCode(), req.getLocateCodeDesc(), req.getPrimaryLocationContact(), req.getSecondaryLocationContact(), req.getAlternateLocationContact(), req.getrStatus(), businessUnits, req.getAppliesToIm()));
+        response.setLocCodeList(gLocationCodeDAO.getLocationList(req, businessUnits));
         return response;
     }
 
@@ -3966,7 +3966,7 @@ public class CommonCodeMaintService {
                     sb.append("AND (GT_CAL_RECORD.CAL_TYPE = 'P') \n");
                     sb.append("AND (GT_CAL_RECORD.PM_COMPLETE = 'F') \n");
                     sb.append("AND (GT_PREVENT_MAINTENANCE.PM_STATUS = 'S') \n");
-                    sb.append("AND (GT_PREVENT_MAINTENANCE.PM_COMPLETE = 'F') \n");
+//                    sb.append("AND (GT_PREVENT_MAINTENANCE.PM_COMPLETE = 'F') \n");
 //                    sb.append("AND (GT_PREVENT_MAINTENANCE.PM_DUE_DATE IS NOT NULL) \n");
                     break;
                 case "C":

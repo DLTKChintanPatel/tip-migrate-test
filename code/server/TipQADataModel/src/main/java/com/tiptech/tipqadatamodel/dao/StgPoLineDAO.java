@@ -1,4 +1,4 @@
-// LINT_TAG C707AB7B4D9B3EBA284CA609F3F05A52BF8F3274C9375C0AA1605082FFDE1992
+// LINT_TAG 5FABA4FB8276C81439C7C40C8EB1AB60E32069B63C5A7C3A3C75C53765F4C734
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -15,20 +15,20 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
-import org.hibernate.SQLQuery;
-import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "StgPoLineDAO")
 @Transactional
@@ -276,7 +276,7 @@ public class StgPoLineDAO {
             cr.add(Restrictions.eq("businessUnit",businessUnit));
             cr.add(Restrictions.eq("clauseCode",clauseCode));
             cr.add(Restrictions.eq("poNumber",poNumber));
-            cr.add(Restrictions.eq("poLine", poLine));
+            cr.add(Restrictions.or(Restrictions.eq("poLine", 0L), Restrictions.eq("poLine", poLine)));
 
             RiPoLineItemClause riPoLineItemClause = (RiPoLineItemClause) cr.uniqueResult();
             if(Objects.isNull(riPoLineItemClause)) {

@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE TCM_PWADMIN ADD ALLOW_TRANS_ALLOC_LAB_WORK nvarchar(1) NOT NULL DEFAULT 'F';
+  IF COL_LENGTH('TCM_PWADMIN','ALLOW_TRANS_ALLOC_LAB_WORK') IS NULL
+    ALTER TABLE TCM_PWADMIN ADD ALLOW_TRANS_ALLOC_LAB_WORK nvarchar(1) NOT NULL DEFAULT 'F';
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_PERSONNEL (
+  if Not exists (select * from sysobjects where name = 'STG_PERSONNEL')
+    CREATE TABLE STG_PERSONNEL (
       STG_PERSONNEL_ID NUMERIC(10,0) IDENTITY(1,1) NOT NULL,
       TM_AC_RECORD NVARCHAR(1) DEFAULT ('T') NOT NULL,
       R_STATUS NVARCHAR(1) DEFAULT ('A') NOT NULL,
@@ -68,10 +69,14 @@ Begin
       HOST_MRP_TYPE NVARCHAR(12) DEFAULT 'TIPQA' NOT NULL
     );
 
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_PERSONNEL')
     ALTER TABLE STG_PERSONNEL ADD CONSTRAINT STG_PERSONNEL_PK PRIMARY KEY (STG_PERSONNEL_ID);
 
+  IF COL_LENGTH('TM_PERSONNEL','HOST_MRP_TYPE') IS NULL
     ALTER TABLE TM_PERSONNEL ADD HOST_MRP_TYPE NVARCHAR(12);
+  IF COL_LENGTH('TM_PERSONNEL','HOST_ORGANIZATION') IS NULL
     ALTER TABLE TM_PERSONNEL ADD HOST_ORGANIZATION NVARCHAR(10);
+  IF COL_LENGTH('TM_PERSONNEL','HOST_LAST_IMPORT_DATE') IS NULL
     ALTER TABLE TM_PERSONNEL ADD HOST_LAST_IMPORT_DATE DATETIME DEFAULT GETDATE();
 
     -- ----------------------------------------------------------------------

@@ -1,10 +1,11 @@
-// LINT_TAG 2D3674C541C81E149B0247E1156A3C26D2809FF5DC9EEAB137EE2317CF75CDEB
+// LINT_TAG 9EDE6F50A31601B22106B5008496B329B421C1E3941BE74C91FBED717BFF9E56
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.util;
+
 
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -13,6 +14,7 @@ import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.HibernateException;
@@ -95,18 +97,26 @@ public final class HostConnectionUtils {
         String driverClass = null;
 
         if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
-            dialect = "org.hibernate.dialect.OracleDialect";
+            dialect = "org.hibernate.dialect.Oracle10gDialect";
             driverClass = "oracle.jdbc.driver.OracleDriver";
         } else if (dbType.equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
             dialect = "org.hibernate.dialect.SQLServerDialect";
             driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
         }
-        prop.setProperty("dialect", dialect);
+        prop.setProperty("hibernate.dialect", dialect);
         prop.setProperty("hibernate.connection.driver_class", driverClass);
         prop.setProperty("hibernate.connection.url", connectionUrl);
         prop.setProperty("hibernate.connection.username", userName);
         prop.setProperty("hibernate.connection.password", password);
-        prop.setProperty("hibernate.connection.pool_size", "50");
+        prop.setProperty("hibernate.connection.provider_class", "org.hibernate.service.jdbc.connections.internal.C3P0ConnectionProvider");
+        prop.setProperty("hibernate.connection.driver_class", driverClass);
+        prop.setProperty("hibernate.c3p0.jdbcUrl", connectionUrl);
+        prop.setProperty("hibernate.c3p0.min_size", "15");
+        prop.setProperty("hibernate.c3p0.max_size", "50");
+        prop.setProperty("hibernate.c3p0.timeout", "300");
+        prop.setProperty("hibernate.c3p0.max_statements", "50");
+        prop.setProperty("hibernate.c3p0.idle_test_period", "3000");
+        //prop.setProperty("hibernate.connection.oracle.jdbc.ReadTimeout", "900000");
 
         SessionFactory sessionFactoryHost = new Configuration()
                 .addPackage("com.tiptech.tipqadatamodel")

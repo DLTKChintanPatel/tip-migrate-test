@@ -1,4 +1,4 @@
-// LINT_TAG 3C7C6BA1BB8424FD910352D85024EC197791866821E6A0B1A99FC96ED89B2484
+// LINT_TAG F3C464D800F5B9E0CD1A7B064CA9574BFF6C3493016BC994723CA77417F7337E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -233,6 +233,7 @@ import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -240,8 +241,10 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -684,7 +687,11 @@ public class LookupService {
         }
 
         List<FindFormLoginIdDTO> loginIdList = userDAO.getLoginIdList(req, businessUnits);
-        response.setLoginIdList(loginIdList);
+        Set<String> loginIdSet = new HashSet<>();
+        List<FindFormLoginIdDTO> distinctLoginId = loginIdList.stream()
+                .filter(e -> loginIdSet.add(e.getLoginId()))
+                .collect(Collectors.toList());
+        response.setLoginIdList(distinctLoginId);
         return response;
     }
 
@@ -1017,7 +1024,7 @@ public class LookupService {
         }
 
         //opRequest.setOpCodeList(new ArrayList<>());
-        if(req.getFilterOpcodeFindForm().equals("T")){
+        if(req.getFilterOpcodeFindForm().equals("T") && StringUtils.isNotEmpty(req.getWorkOrder())){
             List<GWorkOrderOperationSteps> woOpList = routeCodeDAO.getOpCodesFromWo(req.getWorkOrder(), businessUnits);
             if(woOpList != null && woOpList.size() > 0) {
                 opRequest.setPlanNumber(woOpList.get(0).getPlanNumber());
@@ -1186,9 +1193,9 @@ public class LookupService {
     public RecordLockFindFormResponseDTO getRecordLocks(RecordLockFindFormRequestDTO request) {
         RecordLockFindFormResponseDTO recordLockFindFormResponseDTO = new RecordLockFindFormResponseDTO();
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-        recordLockFindFormResponseDTO.setLockFileList(recordLockingDAO.getRecordLocks(request.getLockSn(),
+        recordLockFindFormResponseDTO.setLockFileList(recordLockingDAO.getRecordLocksWithValue(request.getLockSn(),
                 request.getLockBy(), request.getLockDateFrom(), request.getLockDateTo(),
-                request.getModuleCode(), request.getRecordLocked(), request.getLockedForOffline(), businessUnits));
+                request.getModuleCode(), request.getRecordLocked(), request.getLockedForOffline(), request.getLockValue(), businessUnits));
         return recordLockFindFormResponseDTO;
     }
 

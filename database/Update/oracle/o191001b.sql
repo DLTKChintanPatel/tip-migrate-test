@@ -8,8 +8,15 @@
        desc: Remove incorrect entries from Q_TYPE_QUICKFIELD
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2019
+    mods by: Enosis
+       date: 09/25/2019
+    versions: WEB
+      issue: 
+       desc: Add R_STATUS to STG_ASL_STATUS
+*/
 
 DECLARE 
   filename varchar(10);
@@ -41,4 +48,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

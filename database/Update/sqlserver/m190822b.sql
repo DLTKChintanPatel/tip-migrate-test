@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE Q_FIELD ADD FORCE_UPPER NVARCHAR(1) DEFAULT 'F' WITH VALUES;
+  IF COL_LENGTH('Q_FIELD','FORCE_UPPER') IS NULL
+    ALTER TABLE Q_FIELD ADD FORCE_UPPER NVARCHAR(1) DEFAULT 'F' WITH VALUES;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

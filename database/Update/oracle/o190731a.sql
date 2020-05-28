@@ -9,9 +9,6 @@
  New Fields: 
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -42,4 +39,3 @@ BEGIN
   End If;	 
 END;
 /
-Exit;

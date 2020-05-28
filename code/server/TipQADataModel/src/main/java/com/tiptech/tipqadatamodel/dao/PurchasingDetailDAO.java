@@ -1,4 +1,4 @@
-// LINT_TAG 14AE4825B677235614CED16882464097F749A2033B4B228E425B17F995DBB26D
+// LINT_TAG E5563AC422E27E12C9567471D591EE1C5A1D32EEE181C03285A4B21A3265E8B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -161,15 +161,16 @@ public class PurchasingDetailDAO extends BaseDAO {
             if(suppliers.size() > 0){
                 sql.append(") ");
             }
-        } else{
+        } else {
             if (supList != null && supList.size() > 0) {
                 if (supList.size() > 1) {
                     sql.append("and RI.SUPPLIER IN (:supplier) ");
-                } 
-                else if ((!StringHelper.isNullorEmpty(supList.get(0)))
-                    && (supList.get(0).contains("%") || supList.get(0).contains("_"))) {
+                } else if (!StringHelper.isNullorEmpty(supList.get(0))) {
+                    if ((supList.get(0).contains("%") || supList.get(0).contains("_"))) {
                         sql.append("and RI.SUPPLIER like :supplier ");
-                    
+                    } else {
+                        sql.append("and RI.SUPPLIER = :supplier ");
+                    }
                 }
             } 
             if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
@@ -322,13 +323,12 @@ public class PurchasingDetailDAO extends BaseDAO {
         
         if (isNull(supplierSiteCodeMap) || supplierSiteCodeMap.isEmpty()){
             if (supList != null && supList.size() > 0) {
-                if (supList.size() > 1) {
-                    query.setParameterList("supplier", supList);
-                } else if ((!StringHelper.isNullorEmpty(supList.get(0)))
-                    && (supList.get(0).contains("%") || supList.get(0).contains("_"))) {
-                        query.setParameter("supplier", supList.get(0)); 
-                }
-            } 
+                    if (supList.size() > 1) {
+                        query.setParameterList("supplier", supList);
+                    } else if (!StringHelper.isNullorEmpty(supList.get(0))) {
+                        query.setParameter("supplier", supList.get(0));
+                    }
+            }
 
             if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
                 query.setParameter("siteCode", request.getSiteCode());
@@ -462,13 +462,14 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append("from RI_PO_LINE_ITEM_CLAUSE RC, G_CLAUSE_CODE GC ");
         sql.append("where RC.CLAUSE_CODE = GC.CLAUSE_CODE and GC.BUSINESS_UNIT IN :businessUnits ");
         sql.append("and RC.PO_NUMBER = :poNumber and RC.RELEASE_NUM = :releaseNum ");
+        sql.append("and (RC.PO_LINE = :poLine or RC.PO_LINE = 0) ");
         sql.append("and RC.BUSINESS_UNIT IN :businessUnits ");
         sql.append("order by RC.CLAUSE_CODE");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("poNumber", poNumber);
-//        query.setParameter("poLine", poLineNumber);
+        query.setParameter("poLine", poLineNumber);
         query.setParameter("releaseNum", releaseNum);
         //query.setParameter("shipmentNum", shipmentNum);
         query.setParameterList("businessUnits", businessUnits);
@@ -960,41 +961,58 @@ public class PurchasingDetailDAO extends BaseDAO {
             if (!StringHelper.isNullorEmpty(request.getPartNumber())) {
                 sql.append(" AND ((RIC.PART_NUMBER = :partNumber) ");
                 sql.append(" OR (RIC.PART_NUMBER IS NULL)) \n");
+            } else {
+                sql.append(" AND (RIC.PART_NUMBER IS NULL) \n");
             }
 
             if (("F".equals(ignorePartRev)) && !StringHelper.isNullorEmpty(request.getPartRev())) {
                 sql.append(" AND ((RIC.PART_REVISION = :partRevision) ");
                 sql.append(" OR (RIC.PART_REVISION = 'N/A') ");
                 sql.append(" OR (RIC.PART_REVISION IS NULL)) \n");
+            } else {
+                sql.append(" AND ((RIC.PART_REVISION = 'N/A') ");
+                sql.append(" OR (RIC.PART_REVISION IS NULL)) \n");
             }
             
             if (!StringHelper.isNullorEmpty(request.getSupplier())) {
                 sql.append(" AND ((RIC.SUPPLIER = :supplier) ");
                 sql.append(" OR (RIC.SUPPLIER IS NULL)) \n");
+            } else {
+                sql.append(" AND (RIC.SUPPLIER IS NULL) \n");
             }
 
             if (!StringHelper.isNullorEmpty(request.getSiteCode())) {
                 sql.append(" AND ((RIC.SITE_CODE = :siteCode) ");
                 sql.append(" OR (RIC.SITE_CODE IS NULL)) \n");
+            } else {
+                sql.append(" AND (RIC.SITE_CODE IS NULL) \n");
             }
             
             if (!StringHelper.isNullorEmpty(request.getPoNumber())) {
                 sql.append(" AND ((RIC.PO_NUMBER = :poNumber) ");
                 sql.append(" OR (RIC.PO_NUMBER IS NULL)) \n");
+            } else {
+                sql.append(" AND (RIC.PO_NUMBER IS NULL) \n");
             }
             
             Long poLineObj = request.getPoLine();
             if ( poLineObj != null && poLineObj >= 0L) {
                 sql.append(" AND ((RIC.PO_LINE = :poLine) ");
                 sql.append(" OR (RIC.PO_LINE IS NULL) ) \n");
+            } else {
+                sql.append(" AND (RIC.PO_LINE IS NULL) \n");
             }
             
             if (StringUtils.isNotEmpty(request.getManufacturer())) {
                 sql.append(" AND (RIC.MANUFACTURER = :mfg OR RIC.MANUFACTURER IS NULL) \n");
+            } else {
+                sql.append(" AND (RIC.MANUFACTURER IS NULL) \n");
             }
             
             if (StringUtils.isNotEmpty(request.getCustomer())) {
                 sql.append(" AND (RIC.CUSTOMER_NUMBER = :customer OR RIC.CUSTOMER_NUMBER IS NULL) \n");
+            } else {
+                sql.append(" AND (RIC.CUSTOMER_NUMBER IS NULL) \n");
             }
             
             if (StringUtils.isNotEmpty(customer)) {

@@ -133,7 +133,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	UPDATE AC_ID_SECGRP_REL SET PRIMARY_SEC_GROUP = 'F' where PRIMARY_SEC_GROUP IS NULL;
 	UPDATE AC_ID_SECGRP_REL_AUDIT SET PRIMARY_SEC_GROUP = 'F' where PRIMARY_SEC_GROUP IS NULL;
-	CREATE UNIQUE INDEX AC_ITEM_MASTER_UI_CONFIG1 ON AC_ITEM_MASTER_UI_CONFIG (SECURITY_GROUP, UI_CONFIG_REV);
+	if Not exists (select * from sys.indexes where name='AC_ITEM_MASTER_UI_CONFIG1' AND object_id = OBJECT_ID('AC_ITEM_MASTER_UI_CONFIG'))
+	  CREATE UNIQUE INDEX AC_ITEM_MASTER_UI_CONFIG1 ON AC_ITEM_MASTER_UI_CONFIG (SECURITY_GROUP, UI_CONFIG_REV);
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

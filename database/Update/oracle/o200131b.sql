@@ -7,9 +7,6 @@
        desc: new stating table for Receiver Dates subagent
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;

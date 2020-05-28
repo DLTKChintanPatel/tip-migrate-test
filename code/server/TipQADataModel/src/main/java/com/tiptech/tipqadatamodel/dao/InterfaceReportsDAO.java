@@ -1,4 +1,4 @@
-// LINT_TAG AC3AEEC15DBB0888180096398266C54CF188B27079BC98B4B0885657F1187690
+// LINT_TAG 48E36D0D05A95358E59EE283539CB597884C2DCE04A47151460827173CF582D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiWarningReportDTO;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
@@ -33,6 +34,8 @@ import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 
 import java.util.*;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 //import org.hibernate.Session;
 
 
@@ -61,6 +64,9 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
     @Autowired
     private UserDAO userDAO;
 
+    @Autowired
+    private EmailMsgWebDAO emailMsgWebDAO;
+
     public void addInitializationLog(String agentName, long logId, AgentInfoDTO agentInfo) throws Exception {
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started " + agentName);
     }
@@ -76,40 +82,64 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
 
         GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
         
-        List<Object[]> poDetailList = getPoDetailsForRiWarning(businessUnit);
+        List<Object[]> poDetailList = getPoForRiWarning(businessUnit);
         
         List<RiWarningReportDTO> riWarningReportList = new ArrayList<RiWarningReportDTO>();
         for (Object[] item : poDetailList) {
-            RiPoLineItem poLine = new RiPoLineItem();
+//            RiPoLineItem poLine = new RiPoLineItem();
+//
+//            poLine.setBusinessUnit((String) item[0]);
+//            poLine.setPartNumber((String) item[1]);
+//            poLine.setPartRevision((String) item[2]);
+//            poLine.setSupplier((String) item[3]);
+//            poLine.setSiteCode((String) item[4]);
+//            poLine.setPoNumber((String) item[5]);
+//            poLine.setPoLine(((Number) item[6]).longValue());
             
-            poLine.setBusinessUnit((String) item[0]);
-            poLine.setPartNumber((String) item[1]);
-            poLine.setPartRevision((String) item[2]);
-            poLine.setSupplier((String) item[3]);
-            poLine.setSiteCode((String) item[4]);
-            poLine.setPoNumber((String) item[5]);
-            poLine.setPoLine(((Number) item[6]).longValue());
-            
-            if (hasSpecificCriteriaForRiWarning(poLine, businessUnit) == true 
-             || hasCommonCriteriaByClauseForRiWarning((String) item[5], businessUnit) == true
-             || hasCommonCriteriaByPartGroupForRiWarning((String) item[8], businessUnit) == true
-             || hasCommonCriteriaByCommodityCodeForRiWarning((String) item[7], businessUnit) == true) {
-                continue;
-            }
+//            if (hasSpecificCriteriaForRiWarning(poLine, businessUnit) == true
+//             || hasCommonCriteriaByClauseForRiWarning((String) item[5], businessUnit) == true
+//             || hasCommonCriteriaByPartGroupForRiWarning((String) item[8], businessUnit) == true
+//             || hasCommonCriteriaByCommodityCodeForRiWarning((String) item[7], businessUnit) == true) {
+//                continue;
+//            }
             
             RiWarningReportDTO riWarningReport = new RiWarningReportDTO();
-            riWarningReport.setBusinessUnit((String) item[0]);
-            riWarningReport.setPartNumber((String) item[1]);
-            riWarningReport.setPartRevision((String) item[2]);
-            riWarningReport.setCommRefNum((String) item[7]);
-            riWarningReport.setPartGroup((String) item[8]);
-            riWarningReport.setPartDesc((String) item[9]);
-            riWarningReport.setModelNumber((String) item[10]);
-            riWarningReport.setDateModified((Date) item[11]);
+            riWarningReport.setPartNumber((String) item[0]);
+            riWarningReport.setPartGroup((String) item[1]);
+            riWarningReport.setPartDesc((String) item[2]);
+            riWarningReport.setModelNumber((String) item[3]);
+            riWarningReport.setDateModified((Date) item[4]);
+            riWarningReport.setCommRefNum((String) item[5]);
+            riWarningReport.setBusinessUnit((String) item[6]);
+            riWarningReport.setPartRevision((String) item[7]);
+
+//            riWarningReport.setBusinessUnit((String) item[0]);
+//            riWarningReport.setPartNumber((String) item[1]);
+//            riWarningReport.setPartRevision((String) item[2]);
+//            riWarningReport.setCommRefNum((String) item[7]);
+//            riWarningReport.setPartGroup((String) item[8]);
+//            riWarningReport.setPartDesc((String) item[9]);
+//            riWarningReport.setModelNumber((String) item[10]);
+//            riWarningReport.setDateModified((Date) item[11]);
             
             riWarningReportList.add(riWarningReport);
         }
-        
+
+        List<Object[]> partDetailList = getPartDetailsForRiWarning(businessUnit);
+        List<RiWarningReportDTO> riPartWarningReportList = new ArrayList<RiWarningReportDTO>();
+        for(Object[] item : partDetailList) {
+            RiWarningReportDTO partWarning = new RiWarningReportDTO();
+            partWarning.setPartNumber((String) item[0]);
+            partWarning.setPartGroup((String) item[1]);
+            partWarning.setPartDesc((String) item[2]);
+            partWarning.setModelNumber((String) item[3]);
+            partWarning.setDateModified((Date) item[4]);
+            partWarning.setCommRefNum((String) item[5]);
+            partWarning.setBusinessUnit((String) item[6]);
+            partWarning.setPartRevision((String) item[7]);
+            riPartWarningReportList.add(partWarning);
+        }
+
         try {
             /* User home directory location */
             //String userHomeDirectory = System.getProperty("user.home");
@@ -118,10 +148,24 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
 
             /* Convert List to JRBeanCollectionDataSource */
             JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(riWarningReportList);
+            JRBeanCollectionDataSource partJRBean = new JRBeanCollectionDataSource(riPartWarningReportList);
+
+            //dont send email if no records to send.
+            if(riWarningReportList.size() <= 0 && riPartWarningReportList.size() <= 0) {
+                return response;
+            }
 
             /* Map to hold Jasper report Parameters */
             Map<String, Object> parameters = new HashMap<String, Object>();
             parameters.put("ItemDataSource", itemsJRBean);
+            parameters.put("PartDataSource", partJRBean);
+            if(riWarningReportList.size() > 0) {
+                parameters.put("Header1", "Parts Currently on PO");
+            }
+            if(riPartWarningReportList.size() > 0) {
+                String curDate = dateUtils.getCurrentDBDate().toString();
+                parameters.put("Header2", "Parts with no PO as of: " + curDate);
+            }
 
             /* Using compiled version(.jasper) of Jasper report to generate PDF */
             String webAppContextPath = context.getRealPath("");
@@ -139,22 +183,64 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
             List<FindFormLoginIdDTO> loginIdList = userDAO.getLoginIdDetailList(loginids);
             
             List<String> emailRecipients = new ArrayList<>();
+            String recString = "";
             for (FindFormLoginIdDTO loginId : loginIdList) {
                 String email = loginId.getEmail();
                 if (email != null && isValidEmail(email)) {
                     emailRecipients.add(email);
+                    recString = recString + email + ";";
                 }
             }
 
             TEmailOptions emailOptions = getEmailOptions(agentDetail.getBusinessUnit());
             
-            response = InterfaceReportsMailDAO.sendMail(jasperPrint, emailRecipients, dateUtils.getCurrentDBDate(), emailOptions);
-            
+            response = InterfaceReportsMailDAO.sendMail(jasperPrint, emailRecipients, dateUtils.getCurrentDBDate(), emailOptions, agentDetail.getAgentOptions().tRIWarningOptions.pageContent, agentInfo.getBusinessUnit());
+            if(response) {
+                //create email record to show in event viewer.
+                GEmailMsgWeb emailMsg = createEmailMsgWeb("RI", agentInfo.getBusinessUnit(), "",
+                        "", "", "", recString, "", "", "", dateUtils.getCurrentDBDate(), agentDetail.getAgentOptions().tRIWarningOptions.pageContent, "Supplier Parts Without Planning");
+                Session hibSession = sessionFactory.getCurrentSession();
+                emailMsgWebDAO.insertEmailMsgWebRecord(hibSession, emailMsg);
+            }
         } catch (Exception ex) {
             ex.printStackTrace();
         }
 
         return response;
+    }
+
+    public GEmailMsgWeb createEmailMsgWeb(String messageType, String businessUnit, String recipient, String rtype,
+                                          String primaryLogins, String ccLogins, String email1, String email2,
+                                          String cc1, String cc2, Date today, String contentText, String subject) {
+        GEmailMsgWeb emailMsg = new GEmailMsgWeb();
+        emailMsg.setRecipientCode(recipient);
+        emailMsg.setRecipientType(rtype);
+        emailMsg.setRecipntEmailAddr(email1);
+        emailMsg.setRecipntEmailAddr2(email2);
+        emailMsg.setMessageType(messageType);
+        emailMsg.setMessageText("");
+        emailMsg.setComments("");
+        emailMsg.setEnteredDate(today);
+        emailMsg.setSentDate(today);
+        emailMsg.setSentDate(today);
+        emailMsg.setrStatus("A");
+        emailMsg.setBusinessUnit(businessUnit);
+        emailMsg.setMessageText2(null);
+        emailMsg.setReportType(null);
+        emailMsg.setPrimaryLogins(primaryLogins);
+        emailMsg.setCcLogins(ccLogins);
+        emailMsg.setCcEmailAddr(cc1);
+        emailMsg.setCcEmailAddr2(cc2);
+        emailMsg.setMessageMtsn(0);
+        emailMsg.setDocumentSn(null);
+        emailMsg.setSiteCode(null);
+        emailMsg.setrStatus("D");
+        if(!isNullorEmpty(contentText)){
+            emailMsg.setContent(contentText);
+            //emailMsg.setMessageText(contentText);
+        }
+        emailMsg.setSubject(subject);
+        return emailMsg;
     }
     
     private boolean isValidEmail(String email) {
@@ -296,6 +382,44 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
         List<Object[]> commonCriteriaList = query.list();
         
         return commonCriteriaList.isEmpty() == false;
+    }
+
+    private List<Object[]> getPartDetailsForRiWarning(GBusinessUnit businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT im.part_number, im.part_group, im.part_desc, im.model_number, im.date_modified, im.COMM_REF_NUM, im.business_unit, im.part_revision ");
+        sql.append(" from G_ITEM_MASTER im ");
+        sql.append(" where 1=1 ");
+        sql.append(" and (select COUNT(PO_NUMBER) FROM RI_PO_LINE_ITEM ri where ri.PART_NUMBER = im.PART_NUMBER and ri.BUSINESS_UNIT = im.BUSINESS_UNIT) = 0 ");
+        sql.append(" and im.ri_planning_required = 'T' and im.INSP_REQUIRED = 'T' ");
+        sql.append(" and im.business_Unit in (:BU, :MB) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("BU", businessUnit.getBusinessUnit());
+        query.setParameter("MB", businessUnit.getParentBu());
+
+        List<Object[]> poDetailList = query.list();
+        return poDetailList;
+    }
+
+    private List<Object[]> getPoForRiWarning(GBusinessUnit businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT im.part_number, im.part_group, im.part_desc, im.model_number, im.date_modified, im.COMM_REF_NUM, im.business_unit, im.part_revision ");
+        sql.append(" from G_ITEM_MASTER im ");
+        sql.append(" where 1=1 ");
+        sql.append(" and (select COUNT(PO_NUMBER) FROM RI_PO_LINE_ITEM ri where ri.PART_NUMBER = im.PART_NUMBER and ri.BUSINESS_UNIT = im.BUSINESS_UNIT and ri.po_line_status = 'O') > 0 ");
+        sql.append(" and im.ri_planning_required = 'T' and im.INSP_REQUIRED = 'T' ");
+        sql.append(" and im.business_Unit in (:BU, :MB) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("BU", businessUnit.getBusinessUnit());
+        query.setParameter("MB", businessUnit.getParentBu());
+
+        List<Object[]> poDetailList = query.list();
+        return poDetailList;
     }
 
     private List<Object[]> getPoDetailsForRiWarning(GBusinessUnit businessUnit) {

@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_PO_DISTRIBUTIONS(
+  if Not exists (select * from sysobjects where name = 'STG_PO_DISTRIBUTIONS')
+    CREATE TABLE STG_PO_DISTRIBUTIONS(
 	  PO_DISTRIBUTIONS_ID numeric(10,0) IDENTITY(1,1) NOT NULL,
 	  BUSINESS_UNIT nvarchar(3) NOT NULL,
 	  RECEIVER_NUM NVARCHAR(50) NOT NULL,
@@ -41,7 +42,8 @@ Begin
 	  TRANS_TYPE nvarchar(1) NOT NULL
 	);
 
-	ALTER TABLE STG_PO_DISTRIBUTIONS ADD CONSTRAINT STG_PO_DISTRIBUTIONS_PK PRIMARY KEY(PO_DISTRIBUTIONS_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_PO_DISTRIBUTIONS')
+    ALTER TABLE STG_PO_DISTRIBUTIONS ADD CONSTRAINT STG_PO_DISTRIBUTIONS_PK PRIMARY KEY(PO_DISTRIBUTIONS_ID);
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

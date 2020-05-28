@@ -1,4 +1,4 @@
-// LINT_TAG 7279AC784E30EC9641284CCB1260D92D950D3DFC6F93B1B796E03A148B5E376F
+// LINT_TAG 30C91D4020EA97F587AB8CF3D756B41C136748FEE42E1D51782F67D9103208F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -108,7 +108,7 @@ public class GtProcessDAO extends BaseDAO {
             sql.append("GT_PREVENT_MAINTENANCE.PM_INTERVAL_FREQUENCY, \n");
             sql.append("GT_PREVENT_MAINTENANCE.MAINTAINED_INT_OR_EXT, \n");
             sql.append("GT_PREVENT_MAINTENANCE.COMM_REF_NUM AS CR_COMM_REF_NUM, \n");
-            sql.append("GT_PREVENT_MAINTENANCE.GT_PM_SN");   
+            sql.append("GT_PREVENT_MAINTENANCE.GT_PM_SN");
         } else {
             sql.append("GT_PREVENT_MAINTENANCE_HIST.PM_TYPE, \n");
             sql.append("GT_PREVENT_MAINTENANCE_HIST.LAST_PM_DATE, \n");

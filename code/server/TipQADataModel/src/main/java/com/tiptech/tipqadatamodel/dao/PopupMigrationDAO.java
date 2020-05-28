@@ -1,4 +1,4 @@
-// LINT_TAG 965FA6B7E654303A9F37D224FCF33C50B194693470ECC2C81F770183FDF5B35E
+// LINT_TAG EAAE48105FE79ECC18C0DE72835DE8588F100039A017C75E2B760331039ECBE3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.PopupMigrationStatus;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
+import org.hibernate.criterion.Order;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import javax.persistence.criteria.Predicate;
@@ -37,12 +38,12 @@ public class PopupMigrationDAO {
     
     final static Logger logger = LogManager.getLogger(PopupMigrationDAO.class);
     
-    public List<GDllForms> getPopUpById(long pid, Session session, String module) {
+    public List<GDllForms> getPopUpById(List<Long> pid, Session session, String module) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GDllForms> criteria = builder.createQuery(GDllForms.class);
         Root<GDllForms> root = criteria.from(GDllForms.class);
         List<Predicate> predicates = new ArrayList<>();
-        predicates.add(builder.equal(root.get("dllFormSn"), pid));
+        predicates.add(builder.in(root.get("dllFormSn")).value(pid));
         predicates.add(builder.equal(root.get("module"), module));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<GDllForms> popuosByBusinessUnit = session.createQuery(criteria).getResultList();
@@ -67,15 +68,15 @@ public class PopupMigrationDAO {
         return popuosByBusinessUnit;
     }
 
-    public List<CaTypeHist> getCaTypeByPopupId(long pid, Session session) {
+    public List<CaTypeHist> getCaTypeByPopupId(List<Long> pid, Session session) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<CaTypeHist> criteria = builder.createQuery(CaTypeHist.class);
         Root<CaTypeHist> root = criteria.from(CaTypeHist.class);
         List<Predicate> predicates = new ArrayList<>();
-        Predicate pred1 = builder.equal(root.get("typeIdnPopup"), pid);
-        Predicate pred2 = builder.equal(root.get("typeDisPopup"), pid);
-        Predicate pred3 = builder.equal(root.get("typeCaPopup"), pid);
-        Predicate pred4 = builder.equal(root.get("typeFlwPopup"), pid);
+        Predicate pred1 = builder.in(root.get("typeIdnPopup")).value(pid);
+        Predicate pred2 = builder.in(root.get("typeDisPopup")).value(pid);
+        Predicate pred3 = builder.in(root.get("typeCaPopup")).value(pid);
+        Predicate pred4 = builder.in(root.get("typeFlwPopup")).value(pid);
         Predicate or = builder.or(pred1, pred2, pred3, pred4);
         predicates.add(or);
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
@@ -98,12 +99,19 @@ public class PopupMigrationDAO {
 
     public GUiCustomRecords getGUiCustomRecord(long revision, long modulePk, long moduleRev,  Session session, String moduleName) {
         Criteria cr = session.createCriteria(GUiCustomRecords.class);
-        cr.add(Restrictions.eq("revision", revision));
+//        cr.add(Restrictions.eq("revision", revision));
         cr.add(Restrictions.eq("moduleFk", modulePk));
         cr.add(Restrictions.eq("moduleRev", moduleRev));
         cr.add(Restrictions.eq("moduleName", moduleName));
-        GUiCustomRecords popupsByBusinessUnit = (GUiCustomRecords) cr.uniqueResult();
-        return popupsByBusinessUnit;
+        cr.addOrder(Order.desc("revision"));
+//        GUiCustomRecords popupsByBusinessUnit = (GUiCustomRecords) cr.uniqueResult();
+        List<GUiCustomRecords> records = cr.list();
+        if(!records.isEmpty()) {
+            return records.get(0);
+        } else {
+            return null;
+        }
+//        return popupsByBusinessUnit;
     }
     
     public List<NcDisPopup> getNcDisPopup(String businessUnit, Session session) {
@@ -150,7 +158,7 @@ public class PopupMigrationDAO {
         return popupsByBusinessUnit;
     }
     
-    public List<PopupMigrationStatus> getStatusByPopupId(long formId, String module, Set<String> businessUnits, Session session) {
+    public List<PopupMigrationStatus> getStatusByPopupId(List<Long> formId, String module, Set<String> businessUnits, Session session) {
 //        CriteriaBuilder builder = session.getCriteriaBuilder();
 //        CriteriaQuery<PopupMigrationStatus> criteria = builder.createQuery(PopupMigrationStatus.class);
 //        Root<PopupMigrationStatus> root = criteria.from(PopupMigrationStatus.class);
@@ -163,7 +171,7 @@ public class PopupMigrationDAO {
 //        List<PopupMigrationStatus> migrationStatus = session.createQuery(criteria).getResultList();
         
         Criteria cr = session.createCriteria(PopupMigrationStatus.class);
-        cr.add(Restrictions.eq("formId", formId));
+        cr.add(Restrictions.in("formId", formId));
         cr.add(Restrictions.eq("module", module));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         List<PopupMigrationStatus> migrationStatus = cr.list();

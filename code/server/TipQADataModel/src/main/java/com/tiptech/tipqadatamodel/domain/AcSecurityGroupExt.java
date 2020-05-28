@@ -12,8 +12,8 @@ public class AcSecurityGroupExt {
     private long acSecurityGroupPk;
     private String performSkillOverride;
     private String allowAccessSupplierAudit;
-    private String restrictAcAuditTrail;
-    private String restrictAcLabelPrint;
+    private String allowAcAuditTrail;
+    private String allowAcLabelPrint;
     // one-to-one
     @JsonIgnore
     private AcSecurityGroup acSecurityGroup;
@@ -21,8 +21,8 @@ public class AcSecurityGroupExt {
     public AcSecurityGroupExt() {
         this.performSkillOverride = "F";
         this.allowAccessSupplierAudit = "F";
-        this.restrictAcAuditTrail = "F";
-        this.restrictAcLabelPrint = "F";
+        this.allowAcAuditTrail = "F";
+        this.allowAcLabelPrint = "F";
     }
 
     public long getAcSecurityGroupPk() {
@@ -49,20 +49,20 @@ public class AcSecurityGroupExt {
         this.allowAccessSupplierAudit = allowAccessSupplierAudit;
     }
 
-    public String getRestrictAcAuditTrail() {
-        return restrictAcAuditTrail;
+    public String getAllowAcAuditTrail() {
+        return allowAcAuditTrail;
     }
 
-    public void setRestrictAcAuditTrail(String restrictAcAuditTrail) {
-        this.restrictAcAuditTrail = restrictAcAuditTrail;
+    public void setAllowAcAuditTrail(String allowAcAuditTrail) {
+        this.allowAcAuditTrail = allowAcAuditTrail;
     }
 
-    public String getRestrictAcLabelPrint() {
-        return restrictAcLabelPrint;
+    public String getAllowAcLabelPrint() {
+        return allowAcLabelPrint;
     }
 
-    public void setRestrictAcLabelPrint(String restrictAcLabelPrint) {
-        this.restrictAcLabelPrint = restrictAcLabelPrint;
+    public void setAllowAcLabelPrint(String allowAcLabelPrint) {
+        this.allowAcLabelPrint = allowAcLabelPrint;
     }
 
     // one-to-one

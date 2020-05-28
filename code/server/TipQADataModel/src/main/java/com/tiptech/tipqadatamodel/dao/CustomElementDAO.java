@@ -1,4 +1,4 @@
-// LINT_TAG B02DA958EE1E83A2FE9C06160E5BA6FE9B8230DFBA665440FB3465A8C3A44D79
+// LINT_TAG C8A7375AD0C46190286024C9C6976FE62DA0CCF1AB20D8B332CDAA895B7D6525
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,35 +7,25 @@
 
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AmCustomData;
 import com.tiptech.tipqadatamodel.domain.CaCustomData;
 import com.tiptech.tipqadatamodel.domain.ChCustomData;
-import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
+import com.tiptech.tipqadatamodel.domain.DmCustomData;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiElementsData;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
-import com.tiptech.tipqadatamodel.domain.NcCustomData;
-import com.tiptech.tipqadatamodel.domain.SnCustomData;
-import com.tiptech.tipqadatamodel.domain.AmCustomData;
-import com.tiptech.tipqadatamodel.domain.DmCustomData;
+import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.GtCustomData;
 import com.tiptech.tipqadatamodel.domain.IpCustomData;
+import com.tiptech.tipqadatamodel.domain.NcCustomData;
 import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
 import com.tiptech.tipqadatamodel.domain.RiCustomData;
 import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
+import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.dto.OperationTimeLapseBatchDataDTO;
 import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.sql.Clob;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import static java.util.Objects.isNull;
-import java.util.Set;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -48,6 +38,18 @@ import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.sql.Clob;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Set;
+
+import static java.util.Objects.isNull;
 
 @Repository(value = "CustomElementDAO")
 @Transactional
@@ -882,14 +884,14 @@ public class CustomElementDAO extends BaseDAO {
     public List<GUiElements> findCustomElements(
             String label, String elementType, String businessUnit, String appliesToOperation, 
             String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, 
-            String appliesToAm, String appliesToDm, String appliesToGt, String dataCaptureLevel, boolean isFromDataSegmentQuery) {
+            String appliesToAm, String appliesToDm, String appliesToGt, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable) {
         Session session = sessionFactory.getCurrentSession();
-        return findCustomElements(session, label, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, dataCaptureLevel, isFromDataSegmentQuery);
+        return findCustomElements(session, label, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, dataCaptureLevel, isFromDataSegmentQuery, machineCapable);
     }
     
     public List<GUiElements> findCustomElements(
             Session session, String label, String elementType, String businessUnit, String appliesToOperation, 
-            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String dataCaptureLevel, boolean isFromDataSegmentQuery) {
+            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                     "FROM G_UI_ELEMENTS A\n" +
@@ -940,6 +942,13 @@ public class CustomElementDAO extends BaseDAO {
         }
         if(!StringHelper.isNullorEmpty(elementType)){            
             sql.append(" AND ELEMENT_TYPE = :elementType \n");
+        }
+        if(!StringHelper.isNullorEmpty(machineCapable)) {
+            if("T".equals(machineCapable)) {
+                sql.append(" AND MACHINE_CAPABLE = 'T' \n");
+            } else {
+                sql.append(" AND ((MACHINE_CAPABLE IS NULL) OR (MACHINE_CAPABLE <> 'T')) \n");
+            }
         }
         
         sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
@@ -1025,6 +1034,15 @@ public class CustomElementDAO extends BaseDAO {
     
     public boolean updateRecordsToElementsRelation(Session session, GUiRecordsToElements operationToCustomRecord) {
         session.save(operationToCustomRecord);
+        return true;
+    }
+
+    public boolean updateRecordsToElementsRelation(Session session, GUiRecordsToElements operationToCustomRecord, String elementSpecData) {
+        if(elementSpecData != null) {
+            Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(elementSpecData);
+            operationToCustomRecord.setElementSpecData(clob);
+        }
+        session.saveOrUpdate(operationToCustomRecord);
         return true;
     }
     

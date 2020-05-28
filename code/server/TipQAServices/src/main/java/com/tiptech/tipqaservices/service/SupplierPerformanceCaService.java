@@ -1,4 +1,4 @@
-// LINT_TAG 4B0C8F9EF38BA78A514CE16917AF35FC8A445929AA713837208C23BF1F8EEE33
+// LINT_TAG E5DDEACB83D6689F7035B2197B1F1220CDEA8EF0A2A87F4E8031D3EF7401BFC8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,8 +70,10 @@ public class SupplierPerformanceCaService {
 
         SpCaDemerit demerit = caRating.getDemerit();
         /* Demerit Total Qty = size of caTransactions (List<SupplierCaTransaction>) */
-        demerit.setTotalQty(new BigDecimal(resultListCaCreated.stream().count()));
-        
+        //set the Total Qty only if points to subtract for CA is gt zero
+        if ((!isNull(srSetup.getCaPoints()) && srSetup.getCaPoints().compareTo(BigDecimal.ZERO) > 0)) {
+            demerit.setTotalQty(new BigDecimal(resultListCaCreated.stream().count()));
+        }
                 
         /* Late Action-
             Charge 1pt Late Action on each Late Action Due only if:
@@ -142,17 +144,14 @@ public class SupplierPerformanceCaService {
         SpCaDemerit caDemerit = caRating.getDemerit();
 
         List<SupplierCaTransaction> resultListCaCreated = new ArrayList<>();
-        if ((!isNull(srSetup.getCaPoints()) && srSetup.getCaPoints().compareTo(BigDecimal.ZERO) > 0)) {
             resultListCaCreated = getSupplierCaRecords(spSupplierSearch, srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, EnumTypes.CA_PENALTY_TYPES.CA_CREATED);
-        }
+
         List<SupplierCaTransaction> resultListLateResponse = new ArrayList<>();
-        if ((!isNull(srSetup.getCaLatePoints()) && srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0)) {
             resultListLateResponse = resultListCaCreated;
-        }
+
         List<SupplierCaTransaction> resultListLateAction = new ArrayList<>();
-        if((!isNull(srSetup.getCaLateFlwPnts()) && srSetup.getCaLateFlwPnts().compareTo(BigDecimal.ZERO) > 0)) {
             resultListLateAction = resultListCaCreated;
-        }
+
         List<SupplierCaTransaction> resultListLateActionInTask = new ArrayList<>();
         if("T".equals(srSetup.getIncludeLateTasks())) {
             resultListLateActionInTask = resultListCaCreated;
@@ -170,7 +169,7 @@ public class SupplierPerformanceCaService {
             logger.debug("CA_TOTAL: " + caDemerit.getQtyTotal());
             logger.debug("CA_PENALTY: " + caDemerit.getResult());
             logger.debug("CA_RATE: " + caRating.getResult());
-        }    
+        }
         caTransactions.setCaCreated(resultListCaCreated);
         caTransactions.setLateResponse(resultListLateResponse);
         caTransactions.setLateAction(resultListLateAction);
@@ -184,12 +183,12 @@ public class SupplierPerformanceCaService {
             Date startDateOfMonth, Date endDateOfMonth) throws Exception {
         
         CaTransactionsByPenaltyType caTransactions = new CaTransactionsByPenaltyType();
-        if ((!isNull(srSetup.getCaPoints()) && srSetup.getCaPoints().compareTo(BigDecimal.ZERO) > 0)
-                || (!isNull(srSetup.getCaPoints())&& srSetup.getCaLateFlwPnts().compareTo(BigDecimal.ZERO) > 0
-                ) || (!isNull(srSetup.getCaPoints()) && srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0)) {
+//        if ((!isNull(srSetup.getCaPoints()) && srSetup.getCaPoints().compareTo(BigDecimal.ZERO) > 0)
+//                || (!isNull(srSetup.getCaPoints())&& srSetup.getCaLateFlwPnts().compareTo(BigDecimal.ZERO) > 0
+//                ) || (!isNull(srSetup.getCaPoints()) && srSetup.getCaLatePoints().compareTo(BigDecimal.ZERO) > 0)) {
             caTransactions = calculateCaRating(spSupplierSearch, srSetup, spSupplierRatingResult, 
                 childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
-        }
+//        }
         
         return caTransactions;
     }

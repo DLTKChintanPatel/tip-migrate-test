@@ -1,17 +1,10 @@
-// LINT_TAG A41E213024D0494C5B1134191886D9AD360D1B5EF2DBB59C1DDAE500369997AD
+// LINT_TAG 37E1D33D8BE6864FF8EA45958971432F994B6E987271913619857432BF8AA4D3
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLockFile;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaUpdate;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -21,20 +14,28 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaUpdate;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
 @Repository(value = "RecordLockingDAO")
 @Transactional
 public class RecordLockingDAO extends BaseDAO{
-    
+
     public Object[] determineRecordLock(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT G.LOCK_BY, G.LOCK_DATE, (\n");
-        
+
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sql.append("    SELECT FIRSTNAME || ' ' || LASTNAME \n");
         }else{
             sql.append("    SELECT ISNULL(FIRSTNAME, '') + ' ' + ISNULL(LASTNAME, '') \n");
         }
-    
+
         sql.append("    FROM AC_IDS \n");
         sql.append("    WHERE LOGINID = G.LOCK_BY) \n");
         sql.append("    AS NAME \n");
@@ -53,7 +54,38 @@ public class RecordLockingDAO extends BaseDAO{
         Object lockRecord = query.uniqueResult();
         return (Object[])lockRecord;
     }
-    
+
+    public Object[] determineRecordLockWithValue(long lockSN, String moduleCode, String loginId, String lockValue, String businessUnit) throws Exception{
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT G.LOCK_BY, G.LOCK_DATE, (\n");
+
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append("    SELECT FIRSTNAME || ' ' || LASTNAME \n");
+        }else{
+            sql.append("    SELECT ISNULL(FIRSTNAME, '') + ' ' + ISNULL(LASTNAME, '') \n");
+        }
+
+        sql.append("    FROM AC_IDS \n");
+        sql.append("    WHERE LOGINID = G.LOCK_BY) \n");
+        sql.append("    AS NAME \n");
+        sql.append("FROM G_LOCK_FILE G \n");
+        sql.append("WHERE LOCK_SN = :LOCKSN \n");
+        sql.append("AND MODULE_CODE = :MODULE_CODE \n");
+        sql.append("AND LOCK_VALUE = :LOCK_VALUE \n");
+        sql.append("AND BUSINESS_UNIT = :BUSINESS_UNIT \n");
+        sql.append("AND RECORD_LOCKED = 'T'");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        //Add parameters in:
+        query.setParameter("LOCKSN", lockSN);
+        query.setParameter("MODULE_CODE", moduleCode);
+        query.setParameter("LOCK_VALUE", lockValue);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        Object lockRecord = query.uniqueResult();
+        return (Object[])lockRecord;
+    }
+
     public int lockRecord(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
         sql.append("INSERT INTO G_LOCK_FILE (LOCK_SN, LOCK_BY, LOCK_DATE, MODULE_CODE, BUSINESS_UNIT, RECORD_LOCKED, LOCKED_FOR_OFFLINE) \n");
@@ -64,9 +96,21 @@ public class RecordLockingDAO extends BaseDAO{
         int updated = query.executeUpdate();
         return updated;
     }
-    
-    public boolean deleteLockRecord(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
-        
+
+    public int lockRecordWithValue(long lockSN, String moduleCode, String loginId, String lockValue, String businessUnit) throws Exception{
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("INSERT INTO G_LOCK_FILE (LOCK_SN, LOCK_BY, LOCK_DATE, MODULE_CODE, BUSINESS_UNIT, RECORD_LOCKED, LOCKED_FOR_OFFLINE, LOCK_VALUE) \n");
+        sql.append("VALUES (").append(lockSN).append(", '").append(loginId).append("', CURRENT_TIMESTAMP, '").append(moduleCode).append("', '").append(businessUnit).append("', 'T', 'T', :LOCK_VALUE)");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("LOCK_VALUE", lockValue);
+        int updated = query.executeUpdate();
+        return updated;
+    }
+
+     public boolean deleteLockRecord(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
+
         Session session = sessionFactory.getCurrentSession();
 //        CriteriaBuilder cb = session.getCriteriaBuilder();
 //        CriteriaDelete<GLockFile> cd = cb.createCriteriaDelete(GLockFile.class);
@@ -80,11 +124,11 @@ public class RecordLockingDAO extends BaseDAO{
 //        cd.where(cb.equal(root.get("businessUnit"), businessUnit));
 //        cd.where(cb.equal(root.get("recordLocked"), "T"));
 //        cd.where(cb.equal(root.get("lockBy"), loginId));
-//        
+//
 //        int deleteCount = session.createQuery(cd).executeUpdate();
-//        
+//
 //        return (deleteCount > 0);
-        
+
         StringBuilder sql = new StringBuilder(2048);
         sql.append("DELETE FROM G_LOCK_FILE WHERE \n");
         if (lockSN > 0L) {
@@ -110,24 +154,80 @@ public class RecordLockingDAO extends BaseDAO{
         }
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("LOGINID", loginId);
-        //int updated = 
+        //int updated =
         query.executeUpdate();
         return true;
     }
-    
+
+    public boolean deleteLockRecordWithValue(long lockSN, String moduleCode, String loginId, String lockValue, String businessUnit) throws Exception{
+
+        Session session = sessionFactory.getCurrentSession();
+//        CriteriaBuilder cb = session.getCriteriaBuilder();
+//        CriteriaDelete<GLockFile> cd = cb.createCriteriaDelete(GLockFile.class);
+//        Root root = cd.from(GLockFile.class);
+//        if (lockSN > 0L) {
+//            cd.where(cb.equal(root.get("lockSn"), lockSN));
+//        }
+//        if (moduleCode != null && moduleCode.trim().length() > 0) {
+//            cd.where(cb.equal(root.get("moduleCode"), moduleCode));
+//        }
+//        cd.where(cb.equal(root.get("businessUnit"), businessUnit));
+//        cd.where(cb.equal(root.get("recordLocked"), "T"));
+//        cd.where(cb.equal(root.get("lockBy"), loginId));
+//
+//        int deleteCount = session.createQuery(cd).executeUpdate();
+//
+//        return (deleteCount > 0);
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("DELETE FROM G_LOCK_FILE WHERE \n");
+        if (lockSN > 0L) {
+            sql.append(" LOCK_SN = :LOCK_SN \n");
+            sql.append(" AND \n");
+        }
+        if (moduleCode != null && moduleCode.trim().length() > 0) {
+            sql.append(" MODULE_CODE = :MODULE_CODE \n");
+            sql.append(" AND \n");
+        }
+        sql.append(" BUSINESS_UNIT = :BUSINESS_UNIT \n");
+        sql.append("AND RECORD_LOCKED = 'T' \n");
+        sql.append("AND LOCK_BY = :LOGINID \n");
+        if (StringHelper.isNullorEmpty(lockValue)) {
+            sql.append("AND LOCK_VALUE = :LOCK_VALUE \n");
+        }
+
+        //Get current session and create query:
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        //Add parameters to query:
+        if (lockSN > 0L) {
+            query.setParameter("LOCK_SN", lockSN);
+        }
+        if (moduleCode != null && moduleCode.trim().length() > 0) {
+            query.setParameter("MODULE_CODE", moduleCode);
+        }
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("LOGINID", loginId);
+        if (StringHelper.isNullorEmpty(lockValue)) {
+            query.setParameter("LOCK_VALUE", lockValue);
+        }
+        //int updated =
+        query.executeUpdate();
+        return true;
+    }
+
     public List<GLockFile> getRecordLocks(Long lockSn, String lockBy, Date lockDateFrom, Date lockDateTo, String moduleCode, String recordLocked, String lockedForOffline, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         return getRecordLocks(session, lockSn, lockBy, lockDateFrom, lockDateTo, moduleCode, recordLocked, lockedForOffline, businessUnitList);
     }
-    
+
     public List<GLockFile> getRecordLocks(Session session, Long lockSn, String lockBy, Date lockDateFrom, Date lockDateTo, String moduleCode, String recordLocked, String lockedForOffline, List<String> businessUnitList) {
         Criteria cr = session.createCriteria(GLockFile.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        
+
         if(lockSn != null) {
             cr.add(Restrictions.eq("lockSn", lockSn));
         }
-        
+
         if(!StringHelper.isNullorEmpty(lockBy)) {
             if(lockBy.contains("%") || lockBy.contains("_")) {
                 cr.add(Restrictions.like("lockBy", lockBy));
@@ -135,15 +235,15 @@ public class RecordLockingDAO extends BaseDAO{
                 cr.add(Restrictions.eq("lockBy", lockBy));
             }
         }
-        
+
         if(lockDateFrom != null) {
             cr.add(Restrictions.ge("lockDate", lockDateFrom));
         }
-        
+
         if(lockDateTo != null) {
             cr.add(Restrictions.le("lockDate", lockDateTo));
         }
-        
+
         if(!StringHelper.isNullorEmpty(moduleCode)) {
             if(moduleCode.contains("%") || moduleCode.contains("_")) {
                 cr.add(Restrictions.like("moduleCode", moduleCode));
@@ -151,11 +251,11 @@ public class RecordLockingDAO extends BaseDAO{
                 cr.add(Restrictions.eq("moduleCode", moduleCode));
             }
         }
-        
+
         if(!StringHelper.isNullorEmpty(recordLocked)) {
             cr.add(Restrictions.eq("recordLocked", recordLocked));
         }
-        
+
         if(!StringHelper.isNullorEmpty(lockedForOffline)) {
             cr.add(Restrictions.eq("lockedForOffline", lockedForOffline));
         }
@@ -163,7 +263,61 @@ public class RecordLockingDAO extends BaseDAO{
         List<GLockFile> gLockFiles = cr.list();
         return gLockFiles;
     }
-    
+
+    public List<GLockFile> getRecordLocksWithValue(Long lockSn, String lockBy, Date lockDateFrom, Date lockDateTo, String moduleCode, String recordLocked, String lockedForOffline, String lockValue, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        return getRecordLocksWithValue(session, lockSn, lockBy, lockDateFrom, lockDateTo, moduleCode, recordLocked, lockedForOffline, lockValue, businessUnitList);
+    }
+
+    public List<GLockFile> getRecordLocksWithValue(Session session, Long lockSn, String lockBy, Date lockDateFrom, Date lockDateTo, String moduleCode, String recordLocked, String lockedForOffline, String lockValue, List<String> businessUnitList) {
+        Criteria cr = session.createCriteria(GLockFile.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+
+        if(lockSn != null) {
+            cr.add(Restrictions.eq("lockSn", lockSn));
+        }
+
+        if(!StringHelper.isNullorEmpty(lockBy)) {
+            if(lockBy.contains("%") || lockBy.contains("_")) {
+                cr.add(Restrictions.like("lockBy", lockBy));
+            } else {
+                cr.add(Restrictions.eq("lockBy", lockBy));
+            }
+        }
+
+        if(lockDateFrom != null) {
+            cr.add(Restrictions.ge("lockDate", lockDateFrom));
+        }
+
+        if(lockDateTo != null) {
+            cr.add(Restrictions.le("lockDate", lockDateTo));
+        }
+
+        if(!StringHelper.isNullorEmpty(moduleCode)) {
+            if(moduleCode.contains("%") || moduleCode.contains("_")) {
+                cr.add(Restrictions.like("moduleCode", moduleCode));
+            } else {
+                cr.add(Restrictions.eq("moduleCode", moduleCode));
+            }
+        }
+
+        if(!StringHelper.isNullorEmpty(recordLocked)) {
+            cr.add(Restrictions.eq("recordLocked", recordLocked));
+        }
+
+        if(!StringHelper.isNullorEmpty(lockedForOffline)) {
+            cr.add(Restrictions.eq("lockedForOffline", lockedForOffline));
+        }
+
+        if(!StringHelper.isNullorEmpty(lockValue)) {
+            cr.add(Restrictions.eq("lockValue", lockValue));
+        }
+
+        cr.addOrder(Order.asc("lockSn"));
+        List<GLockFile> gLockFiles = cr.list();
+        return gLockFiles;
+    }
+
     public boolean saveOrUpdateRecordLock(GLockFile gLockFile, boolean isNew) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
@@ -176,7 +330,7 @@ public class RecordLockingDAO extends BaseDAO{
             } else {
                 session.update(gLockFile);
             }
-            
+
             transaction.commit();
             session.close();
             isSuccess = true;
@@ -188,10 +342,10 @@ public class RecordLockingDAO extends BaseDAO{
             isSuccess = false;
             throw e;
         }
-        
+
         return isSuccess;
     }
-    
+
     public boolean deleteRecordLock(GLockFile gLockFile) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
@@ -211,10 +365,10 @@ public class RecordLockingDAO extends BaseDAO{
             isSuccess = false;
             throw e;
         }
-        
+
         return isSuccess;
     }
-    
+
     public boolean unlockRecordLocks(List<Long> gLockFilePks) {
         Session session = sessionFactory.getCurrentSession();
         boolean isSuccess = false;
@@ -233,7 +387,7 @@ public class RecordLockingDAO extends BaseDAO{
             isSuccess = false;
             throw e;
         }
-        
+
         return isSuccess;
     }
 }

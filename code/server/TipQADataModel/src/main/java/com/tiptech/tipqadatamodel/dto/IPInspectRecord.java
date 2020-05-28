@@ -1,4 +1,4 @@
-// LINT_TAG 7DCCB2059A86DB7A4E1D4C31C7C00B5A86B9673BBAE1CCD6D0D01F70F4EE8D90
+// LINT_TAG 98956FDC79A4BA2AA94E3DEF0A32A40D7E4B8F1E1599E23F972859FB6E6F1DE3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -105,6 +105,7 @@ public class IPInspectRecord {
     private String supplier;
     private String additionalChanges;
     private Long origLotQty;
+    private String processCode;
 
     private List<CustomDataDTO> additionalFields;
 
@@ -703,4 +704,11 @@ public class IPInspectRecord {
         this.additionalFields = additionalFields;
     }
 
+    public String getProcessCode() {
+        return processCode;
+    }
+
+    public void setProcessCode(String processCode) {
+        this.processCode = processCode;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG C36EE63075EEDB38A4AD23780484B77C42B0931B2CB93A5B013A407E5737C17D
+// LINT_TAG 63E70FF0FB9D32F837A791A283E4C57708F8EA99FCE38997DEE171D0D863588F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -81,13 +81,13 @@ public class StgReceiverDAO {
 
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved Receiver: " + stgReceiver.getReceiverNum() ,logs);
+                        "Saved Stg Receiver: " + stgReceiver.getReceiverNum() ,logs);
             }
             response = true;
         } catch (Exception e) {
             stgReceiver.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved Receiver: " + stgReceiver.getReceiverNum() + "; Exception: " + e.getMessage(),logs);
+                    "Saved Stg Receiver: " + stgReceiver.getReceiverNum() + "; Exception: " + e.getMessage(),logs);
             logger.error(e);
             if (tx != null) {
                 tx.rollback();
@@ -117,7 +117,7 @@ public class StgReceiverDAO {
         cr.add(Restrictions.eq("hostOrganization", hostOrganization));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("moduleCode",moduleType));
-        return (List<GHostTrans>) cr.uniqueResult();
+        return (List<GHostTrans>) cr.list();
     }
 
     public List<GHostTransDisp> getGHostTransDispList(String hostOrderNumber, String businessUnit) {
@@ -163,7 +163,7 @@ public class StgReceiverDAO {
         receiver.setAttachmentOnlyUpdate(receiver.validate("ATTACHMENT_ONLY_UPDATE", receiver.getAttachmentOnlyUpdate(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         receiver.setReceiptNum(receiver.validate("RECEIPT_NUM", receiver.getReceiptNum(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
         receiver.setInspOrigin(receiver.validate("INSP_ORIGIN", receiver.getInspOrigin(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
-        receiver.setTransactionType(receiver.validate("TRANSACTION_TYPE", receiver.getTransactionType(), 12, false, logId, agentInfo, agentLog, currentTime, logs));
+        receiver.setTransactionType(receiver.validate("TRANSACTION_TYPE", receiver.getTransactionType(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
         receiver.setParentTransactionId(receiver.validate("PARENT_TRANSACTION_ID", receiver.getParentTransactionId(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
         receiver.setLotNumber(receiver.validate("LOT_NUMBER", receiver.getLotNumber(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
         receiver.setTransType(receiver.validate("TRANS_TYPE", receiver.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));

@@ -1,4 +1,4 @@
-// LINT_TAG 34C7C195E0957562B94A6BCB00F96CD2FDC3F6729505AFC700FBC117E2541B9D
+// LINT_TAG E86D23480D9241A0CC832B83090C24B815FD1A8662CB0352E3840A20BF53FF03
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -144,6 +144,7 @@ import com.tiptech.tipqaservices.dto.IpCriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
+import com.tiptech.tipqaservices.dto.IpModifyKeyDataRequestDTO;
 import com.tiptech.tipqaservices.dto.IpNcHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.IpNumCustDataCalcHistDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
@@ -177,6 +178,7 @@ import com.tiptech.tipqaservices.dto.SerialDTO;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialMapDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UploadIpCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.DTOHelper;
 import com.tiptech.tipqaservices.enums.ValidationType;
@@ -224,6 +226,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -905,6 +908,9 @@ public class InspectionService {
         }
         if ( isNullorEmpty(reqRec.getPartNumber())) {
             reqRec.setPartNumber( ipSetup.getDfltKeyValue() );
+        }
+        if ( isNullorEmpty(reqRec.getProcessCode())) {
+            reqRec.setProcessCode( ipSetup.getDfltKeyValue() );
         }
         if ( isNullorEmpty(reqRec.getReinspect()) ) {
             reqRec.setReinspect( "F" );
@@ -2689,9 +2695,12 @@ public class InspectionService {
     
     public BaseDTO deleteIpRecord(IpRecordDeleteRequestDTO req) throws Exception {
         BaseDTO response = new BaseDTO();
-       IpRecord record = inspectionDAO.getIpRecord(req.getBusinessUnit(), req.getIpsn() );
+        IpRecord record = inspectionDAO.getIpRecord(req.getBusinessUnit(), req.getIpsn() );
         if(!isNull(record)) {
             record.setRStatus("I");
+            record.setWhoModified(userInfo.getLoginId());
+            record.setDateModified(dateUtils.getCurrentDBDate());
+            record.setRevision(record.getRevision() + 1);
             inspectionDAO.saveIpRecord(record);
         } else {
             response.setMessage("RECORD_NOT_FOUND");
@@ -2714,8 +2723,7 @@ public class InspectionService {
         IpSetup ipSetup = inspectionDAO.getIpSetup( ipRecord.getBusinessUnit() );
         
         boolean isSerializedInspection = ( req.getSerialNumbers() != null && !req.getSerialNumbers().isEmpty() );
-        
-        
+
         boolean writeWoUpdates = false;
         
         if ( ipRecord == null ) {
@@ -2863,11 +2871,15 @@ public class InspectionService {
                     IpTransact ipTransact = transactionDAO.getIpTransact(req.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn() );
                     if ( ipTransact == null ) {
                         ipTransact = new IpTransact();
+                        BeanUtils.copyProperties( ipTransact, ipRecord );
                     }
-                    BeanUtils.copyProperties( ipTransact, ipRecord );
-                    BeanUtils.copyProperties( ipTransact, serialNumberSaveDTO );
+
+                    copyProperties(serialNumberSaveDTO, ipTransact, PropertyHelper.getNullPropertyNames(serialNumberSaveDTO));
                     ipTransact.setDateTransact( currentDBDate );
                     ipTransact.setMrpStatus( serialNumberSaveDTO.getMrpStatus() );
+                    ipTransact.setHeatCode( serialNumberSaveDTO.getHeatCode() );
+                    ipTransact.setDateCode( serialNumberSaveDTO.getDateCode() );
+                    ipTransact.setLotCode( serialNumberSaveDTO.getLotCode() );
                     ipTransact.setWhoResp(req.getInspBy() );
                     ipTransact.setUidConfirmed( "F" );
                     transactionDAO.saveIpTransact( ipTransact );
@@ -2900,7 +2912,7 @@ public class InspectionService {
             }
             
             if ( writeWoUpdates && (!inspectionQtyToAddOrRemove.equals( BigDecimal.ZERO ) || !inspectionQtyToScrap.equals( BigDecimal.ZERO ))) {
-                inspectionUtilService.updateWOAndWOOperationStepRecords(ipRecord.getWorkOrder(),
+                String wocvMsg = inspectionUtilService.updateWOAndWOOperationStepRecords(ipRecord.getWorkOrder(),
                         ipRecord.getBusinessUnit(),
                         ( ( req.getMasterBusinessUnit() != null ) ? req.getMasterBusinessUnit() : "" ),
                         ipRecord.getOperationCode(),
@@ -2911,6 +2923,7 @@ public class InspectionService {
                         inspectionQtyToScrap,
                         req.getWhoModified(),
                         currentDBDate ); //In Proficy's case, we are sending accepted quantity alone
+                response.setWoCloseVerificationMsg(wocvMsg);
             }
             
             logger.log(Level.DEBUG, "saveInspectionRow prepSaveGHostTrans IsCompleting=" + req.isIsCompleting() );
@@ -3118,7 +3131,7 @@ public class InspectionService {
         logger.log( Level.DEBUG, "callsaveGHostTrans" );
         saveGHostTrans( inspectionResponseDTO, ipRecord.getIpsn(), ipRecord.getHostOrderNumber(), ipRecord.getDateCompleted() );
     }
-    
+
     @Transactional
     public InsertCommonCriteriaResponseDTO addCommonCriteria( AddCommonCriteriaRequestDTO req ) throws Exception {
         InsertCommonCriteriaResponseDTO response = new InsertCommonCriteriaResponseDTO();
@@ -3822,8 +3835,10 @@ public class InspectionService {
         rec.setDateModified( now );
         rec.setWhoModified( loginId );
     }
-    
-    private FaiDTO createFirstReceipt( FaiDTO req, IpSetup ipSetup ) throws Exception {
+
+    private FaiDTO createFirstReceipt(FaiDTO req, IpSetup ipSetup) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+
         List<String> warningsAccepted = new ArrayList<>();
         FaiDTO response = new FaiDTO();
         
@@ -3919,19 +3934,20 @@ public class InspectionService {
         rec.setFaiScopeMtsn( mtsn );
         
         updateModified( rec );
-        
-        inspectionDAO.saveIpFirstReceipt ( rec );
+
+        inspectionDAO.saveIpFirstReceipt ( session, rec );
         Long id = rec.getIpFirstRecptId();
         
-        IpFirstReceipt newrec = inspectionDAO.getIpFirstReceipt( id, rec.getRevision(), rec.getBusinessUnit() );
+        IpFirstReceipt newrec = inspectionDAO.getIpFirstReceipt( session, id, rec.getRevision(), rec.getBusinessUnit() );
         if ( newrec != null ) {
             copyProperties( newrec, response );
         }
         
         return response;
     }
-    
+
     private FaiDTO updateFirstReceipt( FaiDTO req, IpSetup ipSetup ) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
         List<String> warningsAccepted = new ArrayList<>();
         IpFirstReceipt rec = inspectionDAO.getIpFirstReceipt( req.getIpFirstReceiptPk() );
         FaiDTO response = new FaiDTO();
@@ -3974,7 +3990,7 @@ public class InspectionService {
         
         updateModified( rec );
         
-        inspectionDAO.saveIpFirstReceipt ( rec );
+        inspectionDAO.saveIpFirstReceipt ( session, rec );
         
         copyProperties( rec, response );
         
@@ -3983,7 +3999,8 @@ public class InspectionService {
         
         return response;
     }
-    
+
+    @Transactional
     public FaiDTO saveFirstReceipt( FaiDTO req ) throws Exception {
         FaiDTO response = null;
         logger.debug( "saveFirstReceipt getIpFirstReceiptPk: " + req.getIpFirstReceiptPk() );
@@ -5742,5 +5759,49 @@ public class InspectionService {
 
     private Long getMtsnForMemoHist(String moduleType, String businessUnit, Long mtsn) throws IOException {
         return (mtsn == null || mtsn == 0) ? 0L : this.memoService.copyMemoForHistRecord(moduleType, businessUnit, mtsn);
+    }
+
+    @Transactional
+    public SuccessDTO ipModifyKeyData(IpModifyKeyDataRequestDTO req) {
+        SuccessDTO response = new SuccessDTO();
+
+        Session session = sessionFactory.getCurrentSession();
+
+        boolean chg = false;
+
+        for (SerialDTO item : req.getSerialNums()) {
+            if (item.getIpTransactPk() <= 0) {
+                continue;
+            }
+            IpTransact t = transactionDAO.getIpTransact(session, item.getIpTransactPk());
+            if (t == null) {
+                throw new IllegalArgumentException("IpTransact not found");
+            }
+            if (!Objects.equals(item.getSerialNum(), t.getSerialNum())) {
+                t.setSerialNum(item.getSerialNum());
+                chg = true;
+            }
+            if (!Objects.equals(item.getDateCode(), t.getDateCode())) {
+                t.setDateCode(item.getDateCode());
+                chg = true;
+            }
+            if (!Objects.equals(item.getHeatCode(), t.getHeatCode())) {
+                t.setHeatCode(item.getHeatCode());
+                chg = true;
+            }
+            if (!Objects.equals(item.getLotCode(), t.getLotCode())) {
+                t.setLotCode(item.getLotCode());
+                chg = true;
+            }
+            if ( chg ) {
+                t.setWhoResp(userInfo.getLoginId());
+                session.flush();
+                chg = false;
+            }
+        }
+
+        response.setSuccess(true);
+
+        return response;
     }
 }

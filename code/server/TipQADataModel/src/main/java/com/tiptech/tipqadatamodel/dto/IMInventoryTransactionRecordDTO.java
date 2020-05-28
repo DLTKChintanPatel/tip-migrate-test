@@ -1,7 +1,11 @@
-// LINT_TAG 6B9EE5AFEAD086E0FDDA5EF3C54C69857C7DB8D97C105842DF00833B2524D29E
+// LINT_TAG 5569BD8AE16951451D9E7BEA998402EAEBAE79DFEB43666102BDFA00ECA54180
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.TcmTransaction;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.math.BigDecimal;
@@ -58,6 +62,9 @@ public class IMInventoryTransactionRecordDTO {
     private Long roomLifeWarningMinutes;
     private Long coolerLifeMinutes;
     private TcmTransaction tcmTransaction;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
+    private Date shelfLifeWipExpDate;
 
     public IMInventoryTransactionRecordDTO() {
     }
@@ -526,5 +533,13 @@ public class IMInventoryTransactionRecordDTO {
 
     public void setLifeLimitExpDate(Date lifeLimitExpDate) {
         this.lifeLimitExpDate = lifeLimitExpDate;
+    }
+
+    public Date getShelfLifeWipExpDate() {
+        return shelfLifeWipExpDate;
+    }
+
+    public void setShelfLifeWipExpDate(Date shelfLifeWipExpDate) {
+        this.shelfLifeWipExpDate = shelfLifeWipExpDate;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG F966989987CF4443FD7E1F572435E94436B34C4EA3B5F980135474064592BF86
+// LINT_TAG 86C7714D279C833BC65B1B08287436CCF786B9688FF9373AB1CAC560D3A863BD
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
@@ -21,6 +21,7 @@ public class SaveTcmTransactionInRecordRequestDTO extends BaseRequestDTO {
     private String transactionType;
     private String storageType;
     private List<MaterialExpirSupOverride> materialExpirSupOverrides;
+    private String loginId;
 
     
     public SaveTcmTransactionInRecordRequestDTO() {
@@ -129,5 +130,12 @@ public class SaveTcmTransactionInRecordRequestDTO extends BaseRequestDTO {
     public void setMaterialExpirSupOverrides(List<MaterialExpirSupOverride> materialExpirSupOverrides) {
         this.materialExpirSupOverrides = materialExpirSupOverrides;
     }
-    
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
 }
