@@ -15,6 +15,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(object_exists, -955);
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  already_not_null EXCEPTION;
+  PRAGMA EXCEPTION_INIT(already_not_null, -1442);
 BEGIN
   filename := 'o200310a';
   res := update_begin_step(filename, '10.0.0.11');
@@ -53,9 +55,13 @@ BEGIN
 	  END;
 	   Execute Immediate
 		'UPDATE G_WORK_ORDERS_AUDIT SET WORK_ORDER_REVISION = ROUTE_REV WHERE WORK_ORDER_REVISION IS NULL';
-	
-	  Execute Immediate
-		'ALTER TABLE G_WORK_ORDERS_AUDIT MODIFY WORK_ORDER_REVISION NUMBER(10, 0) DEFAULT 1 NOT NULL';
+		
+	  BEGIN
+		Execute Immediate 'ALTER TABLE G_WORK_ORDERS_AUDIT MODIFY WORK_ORDER_REVISION NUMBER(10, 0) DEFAULT 1 NOT NULL';
+	  EXCEPTION
+	    WHEN already_not_null THEN
+		  NULL;
+	  END;	
 		
 	  Execute Immediate		
 		'DROP INDEX G_WORK_ORDERS_AUDIT001';

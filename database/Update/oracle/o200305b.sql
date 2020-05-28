@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o200305b';
   res := update_begin_step(filename, '10.0.0.11');
@@ -25,7 +27,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
+	  Begin
 		execute immediate
 		'CREATE TABLE STG_SN_CONFIG (
 			STG_SN_CONFIG_ID number(10,0) NOT NULL,
@@ -115,7 +117,12 @@ BEGIN
 
 		execute immediate
 		'CREATE OR REPLACE TRIGGER STG_SN_CONFIG_TRG BEFORE INSERT ON STG_SN_CONFIG FOR EACH ROW WHEN ((NEW.STG_SN_CONFIG_ID IS NULL) OR (NEW.STG_SN_CONFIG_ID < 1)) BEGIN :NEW.STG_SN_CONFIG_ID := STG_SN_CONFIG_SEQ.NEXTVAL; END;';
-		
+	
+	  EXCEPTION
+	    WHEN already_exists THEN
+		  NULL; 
+	  end;
+	  
 		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

@@ -8,6 +8,8 @@
        desc: Create CA Notification Setup and populate G_NOTIFICATION_TEMPLATE defaults for CA
  New Fields: 
 */
+SET DEFINE OFF;
+set serveroutput on;
 
 DECLARE 
   filename varchar(10);

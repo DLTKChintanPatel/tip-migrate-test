@@ -13,6 +13,8 @@ DECLARE
   res NUMBER;
   object_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
+  index_set_exist EXCEPTION;
+  PRAGMA EXCEPTION_INIT(index_set_exist, -1408);
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
   column_exists EXCEPTION;
@@ -66,6 +68,8 @@ BEGIN
 	    Execute Immediate 'CREATE UNIQUE INDEX G_UI_RECORDS_TO_ELEMENTS001 ON G_UI_RECORDS_TO_ELEMENTS (G_UI_CUSTOM_RECORDS_PK, G_UI_ELEMENTS_PK, SCREEN_NAME)';
 	  EXCEPTION
 	    WHEN object_exists THEN
+		  NULL;
+		WHEN index_set_exist THEN
 		  NULL;
 	  END;
 	    

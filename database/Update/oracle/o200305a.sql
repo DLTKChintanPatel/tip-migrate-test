@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o200305a';
   res := update_begin_step(filename, '10.0.0.11');
@@ -25,7 +27,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
+	  Begin
 		execute immediate
 		'CREATE TABLE STG_SPECIFIC_CRITERIA (
 			STG_SPECIFIC_CRITERIA_ID number(10,0) NOT NULL,
@@ -98,15 +100,21 @@ BEGIN
 			HOST_ORGANIZATION varchar2(10 char)
 		)';
 	
-		execute immediate
-		'ALTER TABLE STG_SPECIFIC_CRITERIA ADD CONSTRAINT STG_SPECIFIC_CRITERIA_PK PRIMARY KEY (STG_SPECIFIC_CRITERIA_ID)';
-
-		execute immediate
+	  
+	  execute immediate 
+	    'ALTER TABLE STG_SPECIFIC_CRITERIA ADD CONSTRAINT STG_SPECIFIC_CRITERIA_PK PRIMARY KEY (STG_SPECIFIC_CRITERIA_ID)';
+	  
+	  
+	  execute immediate
 		'CREATE SEQUENCE STG_SPECIFIC_CRITERIA_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20';
 
 		execute immediate
 		'CREATE OR REPLACE TRIGGER STG_SPECIFIC_CRITERIA_TRG BEFORE INSERT ON STG_SPECIFIC_CRITERIA FOR EACH ROW WHEN ((NEW.STG_SPECIFIC_CRITERIA_ID IS NULL) OR (NEW.STG_SPECIFIC_CRITERIA_ID < 1)) BEGIN :NEW.STG_SPECIFIC_CRITERIA_ID := STG_SPECIFIC_CRITERIA_SEQ.NEXTVAL; END;';
-
+		
+	  EXCEPTION
+	    WHEN already_exists THEN
+		  NULL; 
+	  end;
 		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

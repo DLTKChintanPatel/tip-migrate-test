@@ -11,6 +11,7 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_index_exists number := 0;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
   column_exists EXCEPTION;
@@ -53,9 +54,11 @@ BEGIN
 	        NULL;
 	    END;
 		
-		Execute Immediate		
-		'DROP INDEX G_UI_RECORDS_TO_ELEMENTS001';
-	  
+		SELECT COUNT(*) into v_index_exists FROM user_indexes WHERE index_name = 'G_UI_RECORDS_TO_ELEMENTS001';
+		if (v_index_exists = 1) then
+			Execute Immediate		
+			'DROP INDEX G_UI_RECORDS_TO_ELEMENTS001';
+		end if;
 	  BEGIN
 	    Execute Immediate 'CREATE UNIQUE INDEX G_UI_RECORDS_TO_ELEMENTS001 ON G_UI_RECORDS_TO_ELEMENTS (G_UI_CUSTOM_RECORDS_PK, G_UI_ELEMENTS_PK, SCREEN_NAME, ELEMENT_SPEC_INPUT_TYPE, ELEMENT_SPEC_INPUT_VALUE)';
 	  EXCEPTION

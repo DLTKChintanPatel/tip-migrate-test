@@ -13,6 +13,7 @@ DECLARE
   res NUMBER;
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  v_column_exists number := 0;
 BEGIN
   filename := 'o200317a';
   res := update_begin_step(filename, '10.0.0.11');
@@ -28,7 +29,14 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 		BEGIN
-		  Execute Immediate 'ALTER TABLE STG_GAGE_MASTER RENAME COLUMN TOOL_NU TO TOOL_NUM';
+		  Select count(*) into v_column_exists
+			from user_tab_cols
+			where upper(column_name) = 'TOOL_NUM'
+			  and upper(table_name) = 'STG_GAGE_MASTER';
+		  
+		  if (v_column_exists = 0) then
+			  execute immediate 'ALTER TABLE STG_GAGE_MASTER RENAME COLUMN TOOL_NU TO TOOL_NUM';
+		  end if;
 		EXCEPTION
 		  WHEN column_not_exists THEN
 			NULL;
