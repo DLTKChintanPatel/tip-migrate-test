@@ -1,4 +1,4 @@
-// LINT_TAG 9423DA2DBF2E9E3C1BB74DF7662E03AC47B4C5B30972DF658D1C8A7553C624B8
+// LINT_TAG B902C4B51573257A78810B741EC8746ABDE9EDC24E95FA28535AE32EF1A21822
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -7,8 +7,8 @@ import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClic
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class GTMasterTestStationController extends GTMasterController {
-    constructor(gtMasterTestStationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
-        super(gtMasterTestStationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile);
+    constructor(gtMasterTestStationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService) {
+        super(gtMasterTestStationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -71,8 +71,9 @@ class GTMasterTestStationController extends GTMasterController {
     }
 
     dataModified() {
-        if (this.domain.currentSelectedRecord.toolNum) {
-            this.domain.recordIsEdited();
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+            this.relationDataEdited = true;
+            super.lockGtMaster(this.domain.currentSelectedRecord.toolNum);
         }
     }
 
@@ -100,7 +101,29 @@ class GTMasterTestStationController extends GTMasterController {
                         this.useAsTestStation = true;
                         // this.isUseAsTestStation = true;
                         this.relationDataEdited = false;
-                        // }
+
+                        if (!this.domain.viewOnly) {
+                            //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                            this.checkRecordLockStatus(this.domain.currentSelectedRecord.toolNum).then(data => {
+                                if (data.message) {
+                                    this.warningMessage = this.getVariMessage(data.message);
+                                    angular.element('#gtMastertestStationWarningModal').modal('show');
+                                } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
+                                    this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                    angular.element('#gtMastertestStationWarningModal').modal('show');
+                                    this.domain.viewOnly = true;
+                                } else {
+                                    if (this.notificationService) {
+                                        this.notificationService.subscribe("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this);
+                                    }
+                                }
+                            });
+                        }
+                        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+                            if (this.notificationService) {
+                                this.notificationService.subscribe("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this);
+                            }
+                        }
                     }
                 });
         }
@@ -126,7 +149,7 @@ class GTMasterTestStationController extends GTMasterController {
     addTestStation() {
         //this.testStationDataEdited = true;
         this.testStationNewRecord = true;
-        this.relationDataEdited = true;
+        this.dataModified();
         let params = {
             "isNew":        true,
             "businessUnit": this.userData.businessUnit
@@ -160,6 +183,9 @@ class GTMasterTestStationController extends GTMasterController {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMessGTTestStation').modal('show');
             } else {
+                if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+                    super.unlockGtMaster(this.domain.currentSelectedRecord.toolNum);
+                }
                 this.domain.testStationData = data.data.gtTstStationList;
                 this.gtMasterTestStationListGridData = this.domain.testStationData ? this.domain.testStationData : [];
                 this.currentTestStationSelectedRecord = this.gtMasterTestStationListGridData[0] ? this.gtMasterTestStationListGridData[0] : {};
@@ -407,7 +433,7 @@ class GTMasterTestStationController extends GTMasterController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
-                                    self.relationDataEdited = true;
+                                    self.dataModified();
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.isGtMasterRecReadOnly) {
@@ -435,7 +461,7 @@ class GTMasterTestStationController extends GTMasterController {
                 // e.editorOptions.onValueChanged = function (args) {
                 //     $log.info('onValueChanged', args);
                 //     e.row.data.subToolNum = args.value;
-                //     self.relationDataEdited = true;
+                //     self.dataModified();
                 // };
             }
         };
@@ -651,7 +677,7 @@ class GTMasterTestStationController extends GTMasterController {
             this.LocationGridkey.whoModified = this.userData.loginId;
             this.LocationGridkey.dateModified = this.getCurrentDate();
             this.LocationGridkey.businessUnit = data[0].businessUnit;
-            this.relationDataEdited = true;
+            this.dataModified();
         }
     }
 
@@ -728,6 +754,47 @@ class GTMasterTestStationController extends GTMasterController {
 
     disableDeleteButton() {
         return this.domain.recordEdited || this.domain.viewOnly || this.domain.isGtMasterRecReadOnly || !this.useAsTestStation || this.relationDataEdited == true;
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        if (this.domain.currentSelectedRecord) {
+            switch (eventType) {
+                case "stateChange":
+                    if (event) {
+                        if (this.relationDataEdited && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+                            this.goingToStateWithoutSaving = super.getGoingToState();
+                            event.preventDefault();
+                            doLogout = false;
+                            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                            angular.element('#warningMessGTTestStation').modal('show');
+                            break;
+                        }
+                    }
+                    super.cleanup();
+                    $log.info("goingtostate=", super.getGoingToState());
+                    // this.saveData();
+                    this.checkNotGoingToLockedState();
+                    doLogout = false;
+                    break;
+                case "tip:download":
+                    doLogout = false;
+                    break;
+                case "unloadHandler":
+                case "tip:logout":
+                    $log.info("unloadHandler");
+                    super.cleanup();
+                    if (this.domain.gtMaster && this.domain.currentSelectedRecord.toolNum) {
+                        this.saveGtMasterDataToDb(true);
+                        super.unlockGtMaster(this.domain.currentSelectedRecord.toolNum);
+                        this.notificationService.unsubscribe("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this);
+                    }
+                    doLogout = false;
+                    break;
+            }
+        }
+        return doLogout;
     }
 }
 

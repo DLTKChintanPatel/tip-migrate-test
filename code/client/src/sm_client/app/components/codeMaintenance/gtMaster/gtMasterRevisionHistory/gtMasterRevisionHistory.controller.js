@@ -1,4 +1,4 @@
-// LINT_TAG A21320DEE1BA08E4273DA37505BA607F636C0DFF894B1EF3B1EDFD1559AC9E9
+// LINT_TAG 8FE73B17B26244259D4D0D6F48894083D55359DDDFA999DA573DE3E258A173FC
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class GTMasterGridViewController extends GTMasterController {
-    constructor(gtMasterRevisionHistoryService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
-        super(gtMasterRevisionHistoryService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile);
+    constructor(gtMasterRevisionHistoryService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService) {
+        super(gtMasterRevisionHistoryService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -154,7 +154,7 @@ class GTMasterGridViewController extends GTMasterController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'category',
+                "dataField": 'freqChangeDate',
                 "caption":   lang.DATE_FREQUENCY_CHANGED
             },
             {
@@ -440,7 +440,7 @@ class GTMasterGridViewController extends GTMasterController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'location',
+                "dataField": 'locationCode',
                 "caption":   lang.LOCATION_CODE
             }
 

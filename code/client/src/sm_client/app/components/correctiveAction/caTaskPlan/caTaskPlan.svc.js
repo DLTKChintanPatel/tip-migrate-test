@@ -1,4 +1,4 @@
-// LINT_TAG 36DCA4D44DBFE18E16499DF97951D250B37D8BED576626AD23EB90021D9509F3
+// LINT_TAG BEAFB0F1FB219CA43F173CAC13148999388FDF70BF6EBA1CB12974BC00FA2278
 'use strict';
 class caTaskPlanService {
     constructor ( dataService ) {
@@ -123,6 +123,21 @@ class caTaskPlanService {
                         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>`)($scope));
                     }
                 }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'nextEscDate',
+                "caption":      lang.NEXT_ESC_DATE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "dataType":     'date'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'lastEscLoginid',
+                "caption":      lang.LAST_ESC_LOGINID,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
         ];
         return columns;

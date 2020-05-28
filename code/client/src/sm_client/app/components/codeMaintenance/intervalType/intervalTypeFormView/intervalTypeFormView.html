@@ -3,7 +3,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERVAL_TYPE}}" ng-mouseenter="vm.openHelpInfo('Interval_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INTERVAL_TYPE}}</label>
-                <input type="text" maxlength="5" id="intervalType" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true"
+                <input type="text" maxlength="10" id="intervalType" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true"
                     class="form-control" ng-model="vm.record.intervalType" ng-change="vm.domain.recordIsEdited()"
                     capitalize="true" name="intervalType" autocomplete="off">
             </div>
@@ -14,7 +14,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.intervalDesc" ng-change="vm.domain.recordIsEdited()"
+                    <input type="text" maxlength="60" class="form-control" ng-model="vm.record.intervalDesc" ng-change="vm.domain.recordIsEdited()"
                         id="intervalDesc" name="intervalDesc" autocomplete="off">
                 </div>
             </div>

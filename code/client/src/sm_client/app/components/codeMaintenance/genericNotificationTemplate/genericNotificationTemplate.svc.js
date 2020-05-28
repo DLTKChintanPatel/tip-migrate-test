@@ -147,6 +147,16 @@ class genericNotificationTemplateService {
                 { 'displayKey': 'CUSTOMER_NUMBER', 'displayValue': 'Customer Number' }
             ];
         }
+        
+        if (moduleType == 'SN') {
+            return [
+                { 'displayKey': 'Upper Level', 'displayValue': 'Upper Level' },
+                { 'displayKey': 'Added Data', 'displayValue': 'Added Data' },
+                { 'displayKey': 'Removed Data', 'displayValue': 'Removed Data' },
+                { 'displayKey': 'Sysdate', 'displayValue': 'Sysdate' },
+                { 'displayKey': 'Current User', 'displayValue': 'Current User' }
+            ];
+        }
         return [];
     }
 

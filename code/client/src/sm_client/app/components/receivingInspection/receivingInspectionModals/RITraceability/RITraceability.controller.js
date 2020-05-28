@@ -1,4 +1,4 @@
-// LINT_TAG 9171E44F108B9C0630D8F6413809EB4509917861DC3576C0515F5858CCAA998B
+// LINT_TAG D13BBD71729420576855DEDD876C575B5CEAF01CEF395278C742657D7CE3F003
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -25,6 +25,11 @@ class RITraceabilityController extends ReceivingInspectionController {
         this.riTraceGridCanEdit = true; // TODO:
         ritc = this;
         this.RiTraceCount = 0;
+        this.domain = receivingInspectionDomain;
+        this.isViewOnly = false;
+        if (this.domain && this.domain.isScreenReadOnly) {
+            this.isViewOnly = true;
+        }
     }
 
     populateGridIfMultipleShipment() {  //Populate the grid with host number so quantity gets delivered to host correctly, If user want to split the qty within a host order number then it can be done in RI Result screen
@@ -139,7 +144,7 @@ class RITraceabilityController extends ReceivingInspectionController {
         this.lotCode =  '';
         this.heatCode =  '';
         this.traceCode = '';
-        this.shelfLifeExpire = null;
+        this.shelfLifeExpire = ((this.domain.modifiedRiIdentRec) ? this.domain.modifiedRiIdentRec.calculatedShelfLifeExpirationDate : null);
         this.manufacturer = '';
     }
 
@@ -350,9 +355,16 @@ class RITraceabilityController extends ReceivingInspectionController {
 
     addTraceRow() {
         let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
+
+        if (!this.shelfLifeExpire) {
+            this.shelfLifeExpire =
+            ((this.domain.modifiedRiIdentRec) ? this.domain.modifiedRiIdentRec.calculatedShelfLifeExpirationDate : null);
+        }
+
         let newTrace = {
-            "tempKey": this.RiTraceCount++,
-            "isNew":   true
+            "tempKey":         this.RiTraceCount++,
+            "shelfLifeExpire": this.shelfLifeExpire,
+            "isNew":           true
         };
         this.riTraceGridData.push(newTrace);
         this.currentSelectedTrace = newTrace;
@@ -376,8 +388,10 @@ class RITraceabilityController extends ReceivingInspectionController {
     }
 
     openManufacturerFindForm() {
-        openManufacturerFindForm(this);
-        angular.element('#manufacturerQuery').modal('show');
+        if (!this.isViewOnly) {
+            openManufacturerFindForm(this);
+            angular.element('#manufacturerQuery').modal('show');
+        }
     }
     manufacturerFindFormGridClickOK(data) {
         let record = data[0];

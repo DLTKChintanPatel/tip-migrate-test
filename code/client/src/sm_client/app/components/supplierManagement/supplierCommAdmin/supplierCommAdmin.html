@@ -16,7 +16,7 @@
             <label for="letterSetupType">{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
         </div>
         <div class="col-sm-2">
-            <input type="text" class="form-control input-sm uppercase" id="letterSetupType" ng-readonly="vm.supplierCommAdminService.isLetterReadOnly || !vm.supplierCommAdminService.addLetter" ng-change="vm.updateField()" ng-model="vm.supplierCommAdminService.commAdminData.configName" name="letterSetupType" autocomplete="off">
+            <input type="text" class="form-control input-sm uppercase" id="letterSetupType" ng-readonly="vm.supplierCommAdminService.isLetterReadOnly || !vm.supplierCommAdminService.addLetter" ng-change="vm.updateField()" ng-model="vm.supplierCommAdminService.commAdminData.configName" name="letterSetupType" autocomplete="off" maxlength="10">    
         </div>
         <div class="col-sm-2" style="margin: 0; padding: 0px">
             <label for="businessUnit">{{vm.vari[0].BUSINESS_UNIT}}</label>
@@ -26,7 +26,7 @@
         </div>
         <div class="col-sm-5">
             <button class="btn" title="New" ng-disabled="vm.supplierCommAdminService.addLetter || vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.isLetterUpdated" ng-click="vm.getNewLetterType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="vm.supplierCommAdminService.addLetter || vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.isLetterUpdated" ng-click="vm.deleteLetterType()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Delete" ng-disabled="vm.supplierCommAdminService.addLetter || vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.isLetterUpdated || (vm.supplierCommAdminService.letterSetupData == null || vm.supplierCommAdminService.letterSetupData.length == 0)" ng-click="vm.deleteLetterType()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" ng-disabled="!vm.supplierCommAdminService.addLetter && !vm.supplierCommAdminService.isLetterUpdated && !vm.supplierCommAdminService.isLetterReadOnly" ng-click="vm.saveLetterType()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" ng-disabled="!vm.supplierCommAdminService.addLetter && !vm.supplierCommAdminService.isLetterUpdated && !vm.supplierCommAdminService.isLetterReadOnly" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
         </div>

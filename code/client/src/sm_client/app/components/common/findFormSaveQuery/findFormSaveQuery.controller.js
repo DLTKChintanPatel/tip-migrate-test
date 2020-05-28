@@ -1,4 +1,4 @@
-// LINT_TAG 1EC7E6FEE2A17751EB597984AF10985962A62425E96A597D833A366E73F54DFC
+// LINT_TAG 88475781CBECB57BA8709D40F0C676CC0A77BBC68C80F9311C78883BE60F290
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -33,7 +33,7 @@ class FindFormSaveQueryController extends ComponentController {
             };
             this.securityGroups.push(element);
         }
-        this.dataService.getGridLayoutConfigList(this.getUser(), this.findformname).then(data => {
+        this.dataService.getGridLayoutConfigList(this.getUser(), this.findformname, "findFormSaveQuery").then(data => {
             if (data) {
                 //Create a configuration list to display in dropdown list
                 for (var i = 0; i < data.length; i++) {

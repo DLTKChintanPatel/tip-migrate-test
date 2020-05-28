@@ -1,4 +1,4 @@
-// LINT_TAG FD7BA56B3C7DDE43ABD50683A4AF1F9F21E5BB0C1A1AF409E8B1C1404BDD92EE
+// LINT_TAG F5402D962D49F3CD763CE57FC32F386B1EB535034CC5921494977521976E484
 'use strict';
 import $log from 'hlog';
 
@@ -28,6 +28,7 @@ class NonconformanceDomain {
         this.currentSelectedLetter = "";
         this.currentSelectedLine = "";
         this.ncTypeObject = null;
+        this.hasCanumber = false;
         this.displayLabelID = {
             "supplier":     'SUPPLIER',
             "siteCode":     'SITE_CODE',
@@ -70,6 +71,7 @@ class NonconformanceDomain {
         this.currentSelectedLine = "";
         this.ncTypeObject = null;
         this.failedLinkedRecMessage = "";
+        this.hasCanumber = false;
         this.clearMemoText();
     }
 

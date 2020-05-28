@@ -1,4 +1,4 @@
-// LINT_TAG B2D574EF7AC2973662BA421C391E41D6F6052363EFC4B357C02F49F84B8E13EF
+// LINT_TAG A73A5A0BB84E9A951690607C98CD4A72F915717E0D8945BA5A3CC65B9D7E0DDA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -97,6 +97,8 @@ class ReassigneeFindFormController {
                 parentScope.createCAApprovalGroup(this.userData.loginId);
             } else if (fromModuleScreen == "NC_APPROVALS") {
                 parentScope.createNCApprovalGroup(this.userData.loginId);
+            } else if ((fromModuleScreen == "NC_APPROVALS_NO_DEFAULT" || fromModuleScreen == "CA_APPROVALS_NO_DEFAULT") && parentScope.approvalGroupFindFormGridClickCancel) {
+                parentScope.approvalGroupFindFormGridClickCancel();
             }
         } else if (fromModuleScreen.startsWith("QB-")) {
             parentScope.approvalGroupFindFormGridClickCancel();
@@ -582,6 +584,9 @@ class ReassigneeFindFormController {
 
     assigneeGridClickOK() {
         var dataGrid = getGridInstance(this.assigneeListGridContainer);
+        if (!dataGrid) {
+            return;
+        }
         let rows = dataGrid.getSelectedRowsData();
         let assigneeRowData = rows[0];
         let multiResults = [];

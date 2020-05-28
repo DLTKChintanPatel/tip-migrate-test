@@ -53,7 +53,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.workOrder" capitalize="true" ng-blur="vm.populateWorkOrderFields()" name="none" autocomplete="off"><span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.workOrder" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -82,7 +82,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ASSET_IDENTIFIER}}">{{vm.vari[0].ASSET_IDENTIFIER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ASSET_IDENTIFIER}}" ng-mouseenter="vm.openHelpInfo('Identifier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSET_IDENTIFIER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
                     <input type="text" class="form-control"  ng-model="vm.domain.queryObject.assetIdentifier"  name="none" autocomplete="off">
@@ -115,7 +115,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PROJECT}}" ng-mouseenter="vm.openHelpInfo('Project_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROJECT}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback">
-                                <input type="text" class="form-control"  ng-model="vm.domain.queryObject.project" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control"  ng-model="vm.domain.queryObject.project" ng-blur="vm.populateContract()" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">

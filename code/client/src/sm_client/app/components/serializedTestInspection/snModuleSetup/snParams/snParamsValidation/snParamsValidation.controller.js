@@ -47,6 +47,13 @@ class SnParamsValidationController extends SnParamsController {
             "id":   'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
+        this.SerialPartNumberOptions = [ {
+            "id":   'S',
+            "name": "Unique Serial Number"
+        }, {
+            "id":   'P',
+            "name": "Unique Serial/Part Number Combination"
+        } ];
     }
 
     cleanup ( eventType, event ) {

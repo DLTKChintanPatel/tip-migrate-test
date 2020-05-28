@@ -27,7 +27,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Asset_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSET_NUMBER}}</label>
-                    <input type="text"  ng-disabled = "vm.screenIsViewOnly" class="form-control" capitalize="true" name="none" autocomplete="off" ng-model="vm.record.toolNum">
+                    <input type="text" ng-blur="vm.getAssetNumber()" ng-disabled = "vm.screenIsViewOnly" class="form-control" capitalize="true" name="none" autocomplete="off" ng-model="vm.record.toolNum">
                     <span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>

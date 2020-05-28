@@ -1,4 +1,4 @@
-// LINT_TAG 581D62B4438478D26BC5F3FEC5C8D2602329ABE7A3136BAB8E234ED5BEA86419
+// LINT_TAG 1BAE54332D340F54B566BA36AB163FC4591C47A2B6C63F21BC8A0602679CC45A
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -142,9 +142,9 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
                 this.setupAttachBars(this.clauseCodeAttachmentSettings);
             }
         };
-        gridConfig.stateStoring = initGridStateStoring( this, this.riMaintenanceClauseCodeListGridContainer, this.riMaintenanceClauseCodeListGenericName );
+        gridConfig.stateStoring = initGridStateStoring( self, self.riMaintenanceClauseCodeListGridContainer, self.riMaintenanceClauseCodeListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, this, this.riMaintenanceClauseCodeListGridContainer, this.riMaintenanceClauseCodeListGenericName, this.riMaintenanceClauseCodeListGridConfig, this.vari[0], this.qyeryButton );
+            getToolBarConfig( e, self, self.riMaintenanceClauseCodeListGridContainer, self.riMaintenanceClauseCodeListGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }

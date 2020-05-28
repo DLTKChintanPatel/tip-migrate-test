@@ -15,7 +15,7 @@
         </div>
         <div class="col-sm-3 col-md-3">
             <button class="btn" ng-attr-title="{{vm.vari[0].ALL_BUSINESS_UNITS}}" ng-click="vm.allBusinessUnit()">{{vm.vari[0].ALL_BUSINESS_UNITS}}</button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.currentBusinessUnitAuditTrail()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">{{vm.vari[0].AUDIT_TRAIL}}</button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.currentBusinessUnitAuditTrail()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vm.vari[0].AUDIT_TRAIL}}</button>
         </div>
         <div class="col-sm-1 col-md-1 text-right">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
@@ -221,6 +221,14 @@
                         </div>
                         <div class="col-sm-1 col-md-1" style="padding-left: 0;">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.webAdministratorValue"></div>
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-3 col-md-3 text-right">
+                            <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].DM_VIWER_ONLY}}" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DM_VIWER_ONLY}}</label>
+                        </div>
+                        <div class="col-sm-1 col-md-1" style="padding-left: 0;">
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly'}}" ng-model="vm.domain.currentBusinessUnitDetail.dmViewerOnlyValue" ng-change="vm.currentBusinessUnitDataChanged()"></div>
                         </div>
                     </div>
                 </div>

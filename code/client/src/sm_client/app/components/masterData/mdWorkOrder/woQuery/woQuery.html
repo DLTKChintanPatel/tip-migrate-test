@@ -181,7 +181,7 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="mdProductGroup" ng-mouseenter="vm.openHelpInfo('Product_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRODUCT_GROUP}}</label>
-                <input class="form-control   input-sm" ng-model="vm.dataObject.mdProductGroup" capitalize="true">
+                <input class="form-control   input-sm" maxlength="16" ng-model="vm.dataObject.mdProductGroup" capitalize="true">
                 <span ng-click="vm.queryProductGroup()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
@@ -256,7 +256,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="prioritySeq" >{{vm.vari[0].PRIORITY_SEQ}}</label>
-                <input type="number"  class="form-control input-sm"  ng-model="vm.dataObject.prioritySn">
+                <input type="number"  class="form-control input-sm"  ng-model="vm.dataObject.prioritySequence">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="hostWorkOrderPriority" >{{vm.vari[0].HOST_WORK_ORDER_PRIORITY}}</label>

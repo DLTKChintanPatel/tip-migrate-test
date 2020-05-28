@@ -177,7 +177,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="contractLineItem" style="float:right">{{vm.vari[0].CONTRACT_LINE_ITEM}}</label>
+                        <label for="contractLineItem" style="float:right" ng-mouseenter="vm.openHelpInfo('Contract_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONTRACT_LINE_ITEM}}</label>
                     </div>
                     <div class="col-sm-7">
                         <input type="number" step="1" class="form-control input-sm" id="contractLineItem" ng-model="vm.purchaseData.contractLineItem">

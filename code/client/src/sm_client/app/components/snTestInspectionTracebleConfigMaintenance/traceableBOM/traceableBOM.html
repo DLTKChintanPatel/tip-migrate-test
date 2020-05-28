@@ -30,8 +30,8 @@
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
                 <button class="btn" title="Delete" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.recordEdited || !vm.domain.isUpperListState" ng-click="vm.openDeleteConfirmModal()" ng-show="vm.domain.query.active"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly || !vm.domain.isUpperListState" ng-click="vm.saveUpperLevelRecord()" ng-show="vm.domain.query.active"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly || !vm.domain.isUpperListState" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.cancelChanges()" ng-show="vm.domain.query.active"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" title="Save" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-click="vm.saveUpperLevelRecord()" ng-show="vm.domain.query.active"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.cancelChanges()" ng-show="vm.domain.query.active"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" 
                     ng-show="!vm.domain.query.active"
                     ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isUpperListState"
@@ -51,7 +51,7 @@
                 <div class="col-sm-5">
                     <input type="text" class="form-control" maxlength="50" 
                         ng-model="vm.domain.currentSelectedRecord.ulPartNumber" 
-                        ng-disabled="!vm.domain.newRecord"
+                        ng-disabled="!vm.domain.newRecord" capitalize="true"
                      name="none" autocomplete="off">
                     <span ng-click="vm.domain.newRecord && vm.openPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.newRecord">
                         <i class="fa fa-ellipsis-v"></i>
@@ -94,10 +94,10 @@
                     <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.partDesc" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-sm-2">
-                    <button class="btn btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'" title="{{vm.vari[0].AUDIT_TRAIL}}" 
+                    <button class="btn btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" title="{{vm.vari[0].AUDIT_TRAIL}}" 
                         ng-click="vm.openAuditTrailModal()"
                         ng-disabled="!vm.domain.currentSelectedRecord.ulsn || vm.domain.recordEdited"
-                        ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'"
+                        ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"
                     >
                         {{vm.vari[0].AUDIT_TRAIL}}
                     </button>
@@ -132,7 +132,7 @@
                     <input type="text" class="form-control" maxlength="50" 
                         ng-model="vm.domain.currentSelectedRecord.workOrder"
                         ng-disabled="!vm.domain.newRecord || !vm.domain.currentSelectedRecord.ulPartNumber"
-                     name="none" autocomplete="off">
+                     name="none" autocomplete="off" capitalize="true">
                     <span ng-click="vm.domain.newRecord && vm.openWorkOrderFind()" list="workOrderMRUList" style="pointer-events: auto;cursor:pointer; left: calc(100% - 66px)" class="form-control-feedback"
                         ng-disabled="!vm.domain.newRecord"
                     >
@@ -336,7 +336,7 @@
 
 <!-- Audit Trail Modal -->
 <div class="modal" id="traceableBOMAuditTrail" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%;">
+    <div class="modal-dialog" role="document" style="margin-top: 70px !important; margin-bottom: 5px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
                 {{vm.vari[0].AUDIT_TRAIL}}

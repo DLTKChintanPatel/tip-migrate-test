@@ -1,41 +1,43 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
-    <div class="row">   
-        <div class="col-md-4 col-sm-4">
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-model="vm.dateModified" readonly name="none" autocomplete="off">    
+    <div ng-if="vm.displaySpecInstHeader">
+        <div class="row">   
+            <div class="col-md-4 col-sm-4">
+                <div class="equal-margin">
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
+                    <input type="text" class="form-control" ng-model="vm.dateModified" readonly name="none" autocomplete="off">    
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-4">
+                <div class="equal-margin">
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
+                    <input type="text" class="form-control" ng-model="vm.specificInstructionRecord.whoModified" readonly name="none" autocomplete="off">    
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-2">
+                <div class="equal-margin">
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISION}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
+                    <input type="text" class="form-control" ng-model="vm.specificInstructionRecord.specInstRev" readonly name="none" autocomplete="off">    
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-2">
+                <div class="equal-margin">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}" ng-mouseenter="vm.openHelpInfo('Display_Order_global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER}}</label>
+                    <input type="number" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.dataModified()" ng-model="vm.specificInstructionRecord.specInstOrder" class="form-control">
+                </div>
             </div>
         </div>
-        <div class="col-md-4 col-sm-4">
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.specificInstructionRecord.whoModified" readonly name="none" autocomplete="off">    
+        <div class="row">   
+            <div class="col-md-4 col-sm-4">
+                <div class="equal-margin">
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
+                    <input type="number" class="form-control" ng-model="vm.specificInstructionRecord.planNumber" readonly name="none" autocomplete="off">    
+                </div>
             </div>
-        </div>
-        <div class="col-md-2 col-sm-2">
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISION}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
-                <input type="text" class="form-control" ng-model="vm.specificInstructionRecord.specInstRev" readonly name="none" autocomplete="off">    
-            </div>
-        </div>
-        <div class="col-md-2 col-sm-2">
-            <div class="equal-margin">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}" ng-mouseenter="vm.openHelpInfo('Display_Order_global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER}}</label>
-                <input type="number" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.dataModified()" ng-model="vm.specificInstructionRecord.specInstOrder" class="form-control">
-            </div>
-        </div>
-    </div>
-    <div class="row">   
-        <div class="col-md-4 col-sm-4">
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
-                <input type="number" class="form-control" ng-model="vm.specificInstructionRecord.planNumber" readonly name="none" autocomplete="off">    
-            </div>
-        </div>
-        <div class="col-md-4 col-sm-4">
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].APPROVAL_STATUS}}">{{vm.vari[0].APPROVAL_STATUS}}</label>
-                <input type="text" class="form-control" ng-model="vm.specificInstructionRecord.planApprovalStatus" readonly name="none" autocomplete="off">    
+            <div class="col-md-4 col-sm-4">
+                <div class="equal-margin">
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].APPROVAL_STATUS}}">{{vm.vari[0].APPROVAL_STATUS}}</label>
+                    <input type="text" class="form-control" ng-model="vm.specificInstructionRecord.planApprovalStatus" readonly name="none" autocomplete="off">    
+                </div>
             </div>
         </div>
     </div>
@@ -45,6 +47,9 @@
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].VISIBLE_ATTACHMENT}}" ng-mouseenter="vm.openHelpInfo('Visible_Attachment', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].VISIBLE_ATTACHMENT}}</label>
                 <attachmentbar class="dropdown" settings="vm.visibleAttachmentSettings" save-parent="vm.saveVisibleAttachment(attachmentGrp)"></attachmentbar>
             </div>
+        </div>
+        <div class="col-md-2 col-sm-2">
+                <button class="btn btn-md" ng-if="vm.isInMfgPlanSpecificInstruction()" ng-class="{'btn-default': vm.displaySpecInstHeader == false, 'btn-primary': vm.displaySpecInstHeader == true}" ng-click="vm.toggleSpecInstHeader()">{{vm.vari[0].HEADER}}</button>
         </div>
     </div>
     <!-- <div class="row">
@@ -145,15 +150,15 @@
                 </div>
                 <div class="has-feedback" ng-hide="vm.segmentRecord.assetInputType != 'assetNumber'">
                     <label >{{vm.assetTypePromtLabel}}</label>
-                    <input type="text" maxlength="32" class="form-control input-sm" ng-model="vm.segmentRecord.assetNumber ">
+                    <input type="text" maxlength="32" class="form-control input-sm"  ng-model="vm.segmentRecord.assetNumber" capitalize="true">
                     <span ng-click="vm.openAssetNumberFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                       <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
                 <div class="has-feedback" ng-hide="vm.segmentRecord.assetInputType != 'assetFamily'">
                     <label>{{vm.assetTypePromtLabel}}</label>
-                    <input type="text" maxlength="32" class="form-control input-sm" ng-model="vm.segmentRecord.assetFamily">
-                    <span ng-click="vm.openAssetFamilyFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                    <input type="text" maxlength="32" class="form-control input-sm" ng-model="vm.segmentRecord.assetFamily" capitalize="true" >
+                    <span ng-click="vm.openAssetFamilyFindForm()"  ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                       <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>

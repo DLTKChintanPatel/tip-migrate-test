@@ -1,4 +1,4 @@
-// LINT_TAG 73310A1424DCBB0C00866048DA05902A15DD0124C240B581E1E381AC6E8E7CF1
+// LINT_TAG 755169950A697CE39E94245C273A519D3DF1E0199A9A538EE3BA62F5C3B9CF57
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -85,6 +85,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                     this.domain.clonedRoutingData = angular.copy(data.data);
                     this.domain.routingData = data.data;
                     this.scope.$broadcast('ROUTING_CHANGED');
+                    this.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
                 }
             });
         }
@@ -568,6 +569,18 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         });
     }
 
+    loadRoutingOperationsData(routeCode) {
+        if (!this.objectIsEmpty(routeCode)) {
+            this.getRouteCodeData(routeCode).then(data => {
+                if (data) {
+                    this.domain.routingData.operationSteps = data.operationSteps;
+                    this.domain.clonedRoutingData = angular.copy(this.domain.routingData);
+                    this.scope.$broadcast('ROUTING_CHANGED');
+                }
+            });
+        }
+    }
+
     canAddToPlan() {
         return this.domain.findRoutingStart == true && !this.objectIsEmpty(this.domain.routingData.gRouteCode) && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
     }
@@ -628,7 +641,6 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                                 this.domain.currentSelectedRecord.routeNumber = data.routeCode.routeNumber;
                             }
                             this.domain.routingData.gRouteCode = data.routeCode;
-                            this.domain.routingData.operationSteps = data.operationSteps;
                             this.domain.clonedRoutingData = angular.copy(this.domain.routingData);
                             this.domain.findRoutingStart = false;
                             this.domain.currentSelectedRecord.alternate = this.domain.routingData.gRouteCode.alternate;
@@ -636,6 +648,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                             this.scope.$broadcast('ROUTING_CHANGED');
                             this.domain.currentScreenName = this.name;
                             this.scope.$broadcast('MASS_UPDATE_WORK_ORDER');
+                            this.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
                         }
                     });
             }
@@ -754,6 +767,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                 self.scope.$broadcast('ROUTING_CHANGED');
                 self.domain.currentScreenName = this.name;
                 self.scope.$broadcast('MASS_UPDATE_WORK_ORDER');
+                this.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
             }
         });
     }

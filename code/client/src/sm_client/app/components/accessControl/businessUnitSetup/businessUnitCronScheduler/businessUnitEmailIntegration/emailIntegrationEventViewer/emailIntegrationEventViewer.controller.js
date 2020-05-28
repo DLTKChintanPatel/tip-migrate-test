@@ -1,4 +1,4 @@
-// LINT_TAG 8B1DF21C8E1E500FF9B4881114FF833FC619833BC44BE79A013B72F4A9D9B476
+// LINT_TAG 3052EA679BD6CF353DF57E5986949B218EFE21E93C27F4AEA13C1245D25F51A7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../../../grid/grid.controller';
@@ -171,8 +171,10 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
                 "dataField":          'content',
                 "caption":            lang.MESSAGE_TEXT,
                 "calculateCellValue": (rowData) => {
-                    if (rowData) {
+                    if (rowData && (rowData.messageText != null && rowData.messageText != undefined && rowData.messageText != "")) {
                         return $('<i>').html(rowData.messageText ? rowData.messageText : '').text();
+                    } else if (rowData) {
+                        return rowData.content;
                     }
                     return "";
                 },

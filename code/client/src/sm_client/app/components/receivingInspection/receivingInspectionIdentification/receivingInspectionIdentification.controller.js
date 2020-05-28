@@ -1,4 +1,4 @@
-// LINT_TAG 6B604ED45AD134023044E688C318B08A0D2071123B458709EF4F03A7A56E2833
+// LINT_TAG 4015FDED5CC89ABA1E58DD95E7197CDA3EFEFE2C47FF17CAF5999D3F6949D0BF
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -121,6 +121,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             } else {
                 this.formatDate(data.riRecord);
                 this.domain.riIdentRec = data;
+                if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
+                    this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                }
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                 getGridInstance(this.RIIdentDeliveryDateDetailGridContainer).refresh();
                 getGridInstance(this.RIIdentDeliveryDateDetailGridContainer).repaint();

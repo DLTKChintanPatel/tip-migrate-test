@@ -1,4 +1,4 @@
-// LINT_TAG 9C1369278228D5A08B39C13DC06BBBFBDDABF232CEC0B655F82C9DC2E51ABE41
+// LINT_TAG 862339FD9810F7D1774811525863E75D3700F15A820CBC61E6CBD944FD89B64F
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -503,7 +503,9 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
 
     handleRequiredToolChanged () {
         if ( this.domain.selectedListRow.toolNumbersRequired == "T" ) {
-            this.domain.selectedListRow.minimumNumberToolsRequired = 1;
+            if (!this.domain.selectedListRow.minimumNumberToolsRequired || this.domain.selectedListRow.minimumNumberToolsRequired < 1) {
+                this.domain.selectedListRow.minimumNumberToolsRequired = 1;
+            }
             // this.isToolNumberDisable = false;
             this.toolNumberBtnDisable.add = false;
             this.toolNumberBtnDisable.delete = false;
@@ -642,6 +644,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     instAttachmentSaveEvent ( attachmentGrp ) {
         this.domain.selectedListRow.attachmentGrp = attachmentGrp;
         this.domain.selectedListRow.isInstAttachmentRevised = "T";
+        this.dataChanged();
     }
 
     // updateDomainCritObjectOnTabChange () {
@@ -1614,6 +1617,27 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             this.htmlEditor.option('height', '1000px');
         } else {
             this.htmlEditor.option('height', '250px');
+        }
+    }
+
+    testConnection() {
+        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
+            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
+            let params = {
+                "deviceId":      this.domain.selectedListRow.machineDataDeviceId ? this.domain.selectedListRow.machineDataDeviceId : "",
+                "testName":      this.domain.selectedListRow.machineDataTestName ? this.domain.selectedListRow.machineDataTestName : "",
+                "orderNumber":   "",
+                "operationCode": ""
+            };
+            this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }, response => {
+                this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            });
         }
     }
 }

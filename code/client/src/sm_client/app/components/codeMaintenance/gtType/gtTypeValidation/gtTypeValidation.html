@@ -44,7 +44,7 @@
                                 <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ISSUED_TO_LOCATION}}</label>
                             </div>
                             <div class="col-xs-8 col-md-8">
-                                <select class="form-control" ng-model="vm.domain.gtType.categoryValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
+                                <select class="form-control" ng-model="vm.domain.gtType.issuedToValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                                     ng-options="item.id as item.name for item in vm.validationTypes2">
                                     <option value="{{item}}">{{item}}</option>
                                 </select>

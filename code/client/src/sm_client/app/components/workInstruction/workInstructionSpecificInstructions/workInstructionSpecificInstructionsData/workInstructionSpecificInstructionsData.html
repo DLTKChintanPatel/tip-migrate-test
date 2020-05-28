@@ -24,7 +24,7 @@
         </div>
         <div class="col-md-8">
             <div class="pull-right" style="padding-top:10px">
-                <button class="btn btn-md btn-primary"  ng-click="vm.openAuditTrailModal()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">{{vm.vari[0].AUDIT_TRAIL}}</button> 
+                <button class="btn btn-md btn-primary"  ng-click="vm.openAuditTrailModal()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vm.vari[0].AUDIT_TRAIL}}</button> 
             </div>
         </div>
     </div>
@@ -52,14 +52,14 @@
                 </div>
                 <div class="has-feedback" ng-hide="vm.segmentRecord.assetInputType != 'assetNumber'">
                     <label >{{vm.assetTypePromtLabel}}</label>
-                    <input type="text" maxlength="32" class="form-control input-sm" ng-model="vm.segmentRecord.assetNumber ">
+                    <input type="text" maxlength="32"  class="form-control input-sm" ng-model="vm.segmentRecord.assetNumber" capitalize="true">
                     <span ng-click="vm.openAssetNumberFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                       <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
                 <div class="has-feedback" ng-hide="vm.segmentRecord.assetInputType != 'assetFamily'">
                     <label>{{vm.assetTypePromtLabel}}</label>
-                    <input type="text" maxlength="32" class="form-control input-sm" ng-model="vm.segmentRecord.assetFamily">
+                    <input type="text" maxlength="32" class="form-control input-sm" ng-model="vm.segmentRecord.assetFamily" capitalize="true">
                     <span ng-click="vm.openAssetFamilyFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                       <i class="fa fa-ellipsis-v"></i>
                     </span>

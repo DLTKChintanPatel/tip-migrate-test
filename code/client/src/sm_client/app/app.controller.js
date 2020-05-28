@@ -1,10 +1,11 @@
-// LINT_TAG 94EA320B7C77AF80647FB456AEEBBC1A20695DC781B7550E01AB1962B8C7BC56
+// LINT_TAG 68CBFF32C6E46C6C8DD98DD5BB819AE3D7EBC59AAD8ACE8D23BFE44FF56356EB
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
 import GridController from './components/grid/grid.controller';
 import TreeListController from './components/treeList/treeList.controller';
 import { openOperationFindForm } from './components/common/operationFindForm/operationFindForm.controller';
+import { openAssetTypeStockRoomSelect } from './components/common/assetTypeStockRoomSelect/assetTypeStockRoomSelect.controller';
 import { popTheMotdPopUp } from './components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.controller';
 import lodash from 'lodash';
 import { gridDoubleClick, gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from './components/grid/grid.controller';
@@ -177,6 +178,9 @@ class AppController extends ComponentController {
 
         $(document).keydown(function (e) {
             let isEscape = false;
+            if (e.isComposing || e.keyCode === 229) {
+                return;
+            }
             if ("Key" in e) {
                 isEscape = (e.key === "Escape" || e.key === "Esc");
             } else {
@@ -202,6 +206,15 @@ class AppController extends ComponentController {
                             return false;
                         }
                         break;
+                    case 81:    //Q key
+                        if (e.altKey) {
+                            if ( $(e.target.helpName)) {
+                                let helpName = $(e.target.helpName);
+                                self.openHelpInfo(element.helpName, self);
+                            }
+                            event.stopPropagation();
+                            event.preventDefault();
+                        }
                 }
             }
         });
@@ -241,11 +254,11 @@ class AppController extends ComponentController {
                 // console.log("self.vari.length ==> " + self.vari.length);
                 // console.log("self.vari.toString ==> " + self.vari[0].toString());
                 //  console.log("self.vari[0].ENVIRONMENT ==> " + self.vari[0].ENVIRONMENT);
-                if (!showSfe) {
-                    setTimeout(function () {
-                        $("#sfeMenu").remove();
-                    }, 1000);
-                }
+                // if (!showSfe) {
+                //     setTimeout(function () {
+                //         $("#sfeMenu").remove();
+                //     }, 1000);
+                // }
                 let hideNC = ((showSfe) || !this.userData.licenseInfo.nc);
                 if (hideNC) {
                     setTimeout(function () {
@@ -260,7 +273,7 @@ class AppController extends ComponentController {
                 };
                 this.getUserFavorites();
                 if (this.vari) {
-                    this.getStockRoomLocation(true);
+                    this.updateAssetTypeStockRoom();
                 }
                 $scope.$apply();
             } else {
@@ -275,14 +288,14 @@ class AppController extends ComponentController {
             self.disableGT = true;
             self.loadGtAllAccessItem = true;
             self.getUserFavorites();
-            self.getStockRoomLocation(true);
+            self.updateAssetTypeStockRoom();
         });
 
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.disableGT = true;
             self.loadGtAllAccessItem = true;
             self.getUserFavorites();
-            self.getStockRoomLocation(true);
+            self.updateAssetTypeStockRoom();
         });
 
         $scope.$on('$stateChangeSuccess', function (event, toState, toParams, fromState, fromParams) {
@@ -445,7 +458,7 @@ class AppController extends ComponentController {
                         self.disableGT = true;
                         self.loadGtAllAccessItem = true;
                         // self.getUserFavorites();
-                        self.getStockRoomLocation(true);
+                        self.updateAssetTypeStockRoom();
                         this.$state.go("app.dashboard", {}, { "reload": 'app.dashboard' });
                     }
                 });
@@ -966,7 +979,12 @@ class AppController extends ComponentController {
         this.goHome = () => { //Called from session timeout logout modal dialog.
             $log.info('Redirect to home.html.');
             this.cleanup(); //Remove listeners.
-            if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
+            let link = window.location.href;
+            if (link.includes("/sfe/")) {
+                window.location.replace("./../sfe/home.html");
+            } else if (link.includes("/views/")) {
+                window.location.replace("home.html");
+            } else if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
                 window.location.replace("./../sfe/home.html");
             } else {
                 window.location.replace("home.html");
@@ -999,6 +1017,29 @@ class AppController extends ComponentController {
         });
         */
         //Get TipQaVersion
+    }
+
+    openHelpInfo(helpId, self_) {
+        //    Syntax:
+        //    FMCOpenHelp( id, skinName, searchQuery, firstPick )
+        //
+        //    id          - Identifier that was created in Flare. This can be either the identifier name or value. The topic and skin
+        //                  that is associated with the id will be used. If no skin is associated with the id, skinName will be used.
+        //                  Alternatively, id may contain a topic path. In this case, the specified topic will be loaded with the skin
+        //                  that is specified in skinName. Specify null to use the help system's default starting topic.
+        //    skinName    - This is a string indicating the name of the skin to use when opening the help system. Specify null to use
+        //                  the default skin or to use the skin that is associated with id. If a skin is associated with id AND a skin
+        //                  is specified in skinName, skinName will take precedence.
+        //    searchQuery - This is a string indicating the search query used when opening the help system. If a search query is specified,
+        //                  the help system will start with the search pane open and the search query executed. Specify null to open
+        //                  the help system without a search query.
+        //    firstPick   - This is a boolean indicating whether to automatically open the topic from the first search result that is
+        //                  returned by the search query (see searchQuery parameter). Use null if no search query was specified.
+        //
+        let timer = setTimeout(function () {
+            FMCOpenHelp( helpId, null, null, null );
+        }, 5000);
+        self_.timer = timer;
     }
 
     updateBU(BU) {
@@ -1048,6 +1089,57 @@ class AppController extends ComponentController {
     updateDocumentTitleDefault() {
         document.title = "TIPQA";
         this.$state.go("app.dashboard");
+    }
+
+    switchApplication(moduleId, confirm) {
+        if (this.userData.moduleId == moduleId && !confirm) {
+            return;
+        }
+        if (!confirm) {
+            this.warningMessage = this.vari[0].DO_YOU_WISH_TO_CHANGE_WORKFLOW;
+            angular.element("#warningMessageWorkflowSwitch").modal("show");
+        } else {
+            if (this.userData.moduleId == 'SFE') {
+                console.log("Switching to TIPQA");
+                this.loadUserOnSwitching("TIPQA");
+            } else {
+                console.log("Switching to TIPSFE");
+                if (!this.userData.licenseInfo.sfe) {
+                    this.warningMessage = this.vari[0].SHOP_FLOOR_EXECUTION_NOT_CURRENTLY_LICENSED;
+                    angular.element("#warningMessageAMIAccess").modal("show");
+                } else {
+                    this.loadUserOnSwitching("SFE");
+                }
+            }
+        }
+    }
+
+    loadUserOnSwitching(newModuleId) {
+        let self = this;
+        let buObj = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleId":     newModuleId
+        };
+        this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).then(result => {
+            // console.log("NEW User Data", result.data);
+            if (result.data.message) {
+                // angular.element("#selectBU").modal("hide");
+                // angular.element("#buChangeFailed").modal("hide");
+            } else {
+                this.dataService.getUser().setUserData(result.data);
+                this.openedModules = [];
+                this.userData = this.dataService.getUser().getUserData();
+                this.openItemsArray = [];
+                self.disableGT = true;
+                self.loadGtAllAccessItem = true;
+                // self.getUserFavorites();
+                self.updateAssetTypeStockRoom();
+                this.$state.go("app.transfer", {}, { "reload": 'app.transfer' });
+            }
+        });
+        $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
+        // $('#dashboard').addClass('active');
+        $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('active');
     }
 
     constructDownloadForm(path) {
@@ -1673,7 +1765,10 @@ class AppController extends ComponentController {
                     }
                 };
                 this.isGtMenu = true;
-                this.getStockRoomLocation();
+
+                if (!this.selectedStockRoom) {
+                    this.selectAssetTypeStockRoom();
+                }
 
                 this.megaMenuItem = {};
 
@@ -2266,13 +2361,6 @@ class AppController extends ComponentController {
                                 "url":        "app.rifai.rifaiquery",
                                 "parentName": "app.rifai",
                                 "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiFirstArticle70 ? this.userData.menuAccessMap.RIfrmRiFirstArticle70.accessType : "N"
-                            },
-                            {
-                                "isVisible":  this.userCanViewPage('MDfrmInspLevelToLotQty953'),
-                                "name":       lang.INSPECTION_LEVEL_TO_LOT_QUANTITY_RELATION,
-                                "url":        "app.riinspectionleveltolotqty.inspectionlevellist",
-                                "parentName": "app.riinspectionleveltolotqty",
-                                "accessType": this.userData && this.userData.menuAccessMap.MDfrmInspLevelToLotQty953 ? this.userData.menuAccessMap.MDfrmInspLevelToLotQty953.accessType : "N"
                             },
                             {
                                 "isVisible":  this.userCanViewPage('RIfrmRiPgrpToCrit70'),
@@ -4889,51 +4977,62 @@ class AppController extends ComponentController {
         return megaMenu;
     }
 
-    getStockRoomLocation(updateGtFlag = false) {
-        this.gtStockRoomListWithDups = [];
-        let gtStockRoomList = [];
-        let request = {
-            "businessUnit": this.userData.businessUnit
-        };
-        return this.dataService.getToolTypeToStockRoom(request)
-            .then(data => {
-                if (data.data.message) {
-                    this.$state.go('error', { "data": data.data.message });
-                } else {
-                    this.gtStockRoomListWithDups = data.data.gtAccess; // list of AcGtAccess records
-                    this.stockRoomMap = {};
-                    for (let i = 0; i < this.gtStockRoomListWithDups.length; i++) {
-                        let key = this.gtStockRoomListWithDups[i].gtype + this.gtStockRoomListWithDups[i].stockRoom;
-                        if (!this.stockRoomMap[key]) {
-                            this.stockRoomMap[key] = [];
-                            gtStockRoomList.push(this.gtStockRoomListWithDups[i]);
-                            this.stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
-                        } else {
-                            this.stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
-                        }
-                    }
-                    for (let i = 0; i < gtStockRoomList.length; i++) {
-                        let groupKey = gtStockRoomList[i].gtype + gtStockRoomList[i].stockRoom;
-                        gtStockRoomList[i].gtsnGroup = this.stockRoomMap[groupKey];
-                    }
-                    this.gtStockRoomList = gtStockRoomList;
-                    if (this.gtStockRoomList.length == 0) {
-                        angular.element('#megaMenu').modal('hide');
-                        // this.warningMessage = this.vari[0].NO_ASSET_TYPES_FOR_SEC_GRPS;
-                        // angular.element('#warningMessageAMIAccess').modal('show');
-                        this.disableGT = true;
-                    } else if (this.gtStockRoomList.length == 1) {
-                        this.selectedStockRoom = this.gtStockRoomList[0];
-                        this.loadMenuItemAccessByStockRoom(updateGtFlag);
-                    } else {
-                        if (this.loadGtAllAccessItem) {
-                            this.loadGtAllAccessItem = false;
-                            this.loadAllGtAccessTypeOnceToCheckAccess();
-                        }
-                    }
-                }
-            });
+    selectAssetTypeStockRoom () {
+        angular.element('#assetTypeStockRoomSelect').modal('show');
+        this.updateGtFlag = false;
+        openAssetTypeStockRoomSelect(this);
     }
+
+    updateAssetTypeStockRoom () {
+        this.updateGtFlag = true;
+        openAssetTypeStockRoomSelect(this, true);
+    }
+
+    // getStockRoomLocation(updateGtFlag = false) {
+    //     this.gtStockRoomListWithDups = [];
+    //     let gtStockRoomList = [];
+    //     let request = {
+    //         "businessUnit": this.userData.businessUnit
+    //     };
+    //     return this.dataService.getToolTypeToStockRoom(request)
+    //         .then(data => {
+    //             if (data.data.message) {
+    //                 this.$state.go('error', { "data": data.data.message });
+    //             } else {
+    //                 this.gtStockRoomListWithDups = data.data.gtAccess; // list of AcGtAccess records
+    //                 this.stockRoomMap = {};
+    //                 for (let i = 0; i < this.gtStockRoomListWithDups.length; i++) {
+    //                     let key = this.gtStockRoomListWithDups[i].gtype + this.gtStockRoomListWithDups[i].stockRoom;
+    //                     if (!this.stockRoomMap[key]) {
+    //                         this.stockRoomMap[key] = [];
+    //                         gtStockRoomList.push(this.gtStockRoomListWithDups[i]);
+    //                         this.stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
+    //                     } else {
+    //                         this.stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
+    //                     }
+    //                 }
+    //                 for (let i = 0; i < gtStockRoomList.length; i++) {
+    //                     let groupKey = gtStockRoomList[i].gtype + gtStockRoomList[i].stockRoom;
+    //                     gtStockRoomList[i].gtsnGroup = this.stockRoomMap[groupKey];
+    //                 }
+    //                 this.gtStockRoomList = gtStockRoomList;
+    //                 if (this.gtStockRoomList.length == 0) {
+    //                     angular.element('#megaMenu').modal('hide');
+    //                     // this.warningMessage = this.vari[0].NO_ASSET_TYPES_FOR_SEC_GRPS;
+    //                     // angular.element('#warningMessageAMIAccess').modal('show');
+    //                     this.disableGT = true;
+    //                 } else if (this.gtStockRoomList.length == 1) {
+    //                     this.selectedStockRoom = this.gtStockRoomList[0];
+    //                     this.loadMenuItemAccessByStockRoom(updateGtFlag);
+    //                 } else {
+    //                     if (this.loadGtAllAccessItem) {
+    //                         this.loadGtAllAccessItem = false;
+    //                         this.loadAllGtAccessTypeOnceToCheckAccess();
+    //                     }
+    //                 }
+    //             }
+    //         });
+    // }
 
     loadAllGtAccessTypeOnceToCheckAccess() {
         this.gtMenuItemArray = [];
@@ -4966,15 +5065,21 @@ class AppController extends ComponentController {
             });
     }
 
-    loadMenuItemAccessByStockRoom(updateGtFlag = false) {
+    assetTypeStockRoomSelectGridClickOK (gtStockRoom, gtStockRoomList) {
+        this.selectedStockRoom = gtStockRoom;
+        this.gtStockRoomList = gtStockRoomList;
         this.userData.gtData = this.userData.gtData ? this.userData.gtData : {};
+        if (this.gtStockRoomList && this.gtStockRoomList.length > 0 && this.loadGtAllAccessItem) {
+            this.loadGtAllAccessItem = false;
+            this.loadAllGtAccessTypeOnceToCheckAccess();
+        }
         if (this.selectedStockRoom) {
             this.userData.gtData.gtype = this.selectedStockRoom.gtype;
             this.userData.gtData.stockRoom = this.selectedStockRoom.stockRoom;
             this.userData.gtData.gtTypeDesc = this.selectedStockRoom.gtTypeDesc;
             this.userData.gtData.stockRoomDesc = this.selectedStockRoom.stockRoomDesc;
             // this.userData.gtData.gtPwadmin = null;
-            this.updateMenuAccessMapForGt(this.selectedStockRoom, updateGtFlag);
+            this.updateMenuAccessMapForGt(this.selectedStockRoom, this.updateGtFlag);
             this.updatePwAdminForGt();
             this.dataService.getUser().setUserData(this.userData);
             this.getUserFavorites();

@@ -1,4 +1,4 @@
-// LINT_TAG B3FB4CFD866ACA55295FD671AD47C849BBC4B63B6CAC7F37B70819F0843FD2ED
+// LINT_TAG CA8E378CAEE5F33E14B1A99733F8F858EB92BD3722BD740F66CBC8820C333C0B
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -531,6 +531,7 @@ class SmListController extends SupplierMasterController {
         let row = this.getSelectedRow();
         if (row != null) {
             row.pnCertAttachmentGrp = attachmentGrp;
+            this.dataModified();
         }
     }
 

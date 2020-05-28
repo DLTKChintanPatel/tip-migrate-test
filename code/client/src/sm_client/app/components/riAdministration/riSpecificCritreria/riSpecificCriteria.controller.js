@@ -1,4 +1,4 @@
-// LINT_TAG D8DF8F6E9FF71512021E3B78D984C45BD4EF93EE8D92082ACD0A66A1E5FBACFF
+// LINT_TAG CCE231376A9E3DF31FE091E883067ADC9FDBD99AECD2C25B129BEEB02761ECAF
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -18,6 +18,7 @@ class RiSpecificCriteriaController extends ComponentController {
         this.Scope = $scope.vm;
         this.critCodeScope = $scope;
         this.$state = $state;
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
@@ -326,7 +327,6 @@ class RiSpecificCriteriaController extends ComponentController {
                     angular.element("#specCriteriaParentWarningModal").modal("show");
                     return;
                 }
-
                 if (this.checkIfHeaderValuesEmpty()) {
                     this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
                     angular.element("#specCriteriaYesNoParentWarningModal").modal("show");
@@ -349,6 +349,11 @@ class RiSpecificCriteriaController extends ComponentController {
                 } else {
                     this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
                 }
+                angular.element("#specCriteriaParentWarningModal").modal("show");
+                return;
+            }
+            if (this.domain.modifiedCritRecord.preloadQtyType == 'S' && (!this.domain.modifiedCritRecord.numberRowsPerPiece || this.domain.modifiedCritRecord.numberRowsPerPiece < 1)) {
+                this.warningMessage = this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE');
                 angular.element("#specCriteriaParentWarningModal").modal("show");
                 return;
             }
@@ -401,6 +406,8 @@ class RiSpecificCriteriaController extends ComponentController {
         this.domain.headerData.critStatus = critRecord ? critRecord.critStatus : "";
         this.domain.headerData.partRevision = critRecord ? critRecord.partRevision : "";
         this.domain.headerData.supplier = critRecord ? critRecord.supplier : "";
+        this.domain.headerData.manufacturer = critRecord ? critRecord.manufacturer : "";
+        this.domain.headerData.poNumber = critRecord ? critRecord.poNumber : "";
     }
 
     mergeHeaderInfoToDataToBeSaved(objToBeMerged, objToBeMergedWith) {
@@ -554,10 +561,13 @@ class RiSpecificCriteriaController extends ComponentController {
     preventWarningMessageClickOk() {
         switch (this.warningMessage) {
             case this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING:
-                setTimeout("$( '#critCode' ).focus()", 10);
+                this.timeout(() => $( '#critCode' ).focus(), 10);
                 break;
             case this.vari[0].IP_CRIT_EXIST:
-                setTimeout("$( '#operationCode' ).focus()", 10);
+                this.timeout(() => $( '#operationCode' ).focus(), 10);
+                break;
+            case this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE'):
+                this.timeout(() => $( '#numberRowsPerPiece' ).focus(), 10);
                 break;
             default:
                 break;
@@ -692,11 +702,10 @@ class RiSpecificCriteriaController extends ComponentController {
 
     checkIfHeaderValuesEmpty() {
         $log.info("checkIfHeaderValuesEmpty");
-        if (!this.domain.headerData || (this.isEmptyOrNull(this.domain.headerData.partNumber) && this.isEmptyOrNull(this.domain.headerData.operationCode)
-            && this.isEmptyOrNull(this.domain.headerData.customerNumber) && this.isEmptyOrNull(this.domain.headerData.partRevision) &&
-            this.isEmptyOrNull(this.domain.headerData.processCode) && this.isEmptyOrNull(this.domain.headerData.stepOrder) &&
-            this.isEmptyOrNull(this.domain.headerData.stepOrderSub) && this.isEmptyOrNull(this.domain.headerData.supplier) &&
-            this.isEmptyOrNull(this.domain.headerData.siteCode))) {
+        if (!this.domain.headerData || (this.isEmptyOrNull(this.domain.headerData.partNumber) && this.isEmptyOrNull(this.domain.headerData.poNumber)
+            && this.isEmptyOrNull(this.domain.headerData.customerNumber) && this.isEmptyOrNull(this.domain.headerData.partRevision)
+            && this.isEmptyOrNull(this.domain.headerData.supplier) && this.isEmptyOrNull(this.domain.headerData.manufacturer)
+            && this.isEmptyOrNull(this.domain.headerData.siteCode))) {
             return true;
         }
         return false;
@@ -784,7 +793,8 @@ class RiSpecificCriteriaController extends ComponentController {
             "manufacturer": this.copyWizQuery.manufacturer ? this.copyWizQuery.manufacturer.toUpperCase() : "",
             "poNumber":     this.copyWizQuery.poNumber ? this.copyWizQuery.poNumber.toUpperCase() : "",
             "poLine":       this.copyWizQuery.poLine,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "RStatus":      "A"
         };
         this.dataService.getRiSpecCriteriaList(params).then(data => {
             if (data.data.message) {
@@ -989,6 +999,7 @@ class RiSpecificCriteriaController extends ComponentController {
                 angular.element("#specCriteriaParentWarningModal").modal("show");
             } else {
                 this.isCritCreated = true;
+                angular.element("#copyWizardModal").modal("hide");
             }
         });
     }
@@ -1293,9 +1304,13 @@ class RiSpecificCriteriaController extends ComponentController {
                 "caption":   lang.NUMBER_OF_ROWS_PER_PIECE
             },
             {
-                "alignment": 'center',
-                "dataField": 'gdtPrimary',
-                "caption":   lang.GDT
+                "alignment":    'center',
+                "dataField":    'gdtPrimary',
+                "caption":      lang.GDT,
+                "cellTemplate": function (cellElement, cellInfo) {
+                    cellElement.append("<div>" + cellInfo.text + "</div>")
+                        .css("font-family", "verisurfgdt");
+                },
             },
             {
                 "alignment": 'center',

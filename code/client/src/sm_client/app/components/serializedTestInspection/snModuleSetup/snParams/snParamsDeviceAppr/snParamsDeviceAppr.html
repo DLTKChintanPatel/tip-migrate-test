@@ -14,7 +14,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-10 col-sm-6 col-xs-6 ">
-                        <label style="float:right">{{ vm.vari[0].USE_LOWER_LEVEL_TRACEABILITY_CONTROL_IN_DEVICE_HISTORY_EXCEPTION_CHECKING}}</label>
+                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Use_Lower_Level_Traceability_Control', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].USE_LOWER_LEVEL_TRACEABILITY_CONTROL_IN_DEVICE_HISTORY_EXCEPTION_CHECKING}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.invokeTraceControlDevice"/>
@@ -34,7 +34,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-10 col-sm-6 col-xs-6 ">
-                                    <label style="float:right">{{ vm.vari[0].ALLOW_DEVICE_APPROVAL_FOR_NON_UNIQUE_NCS}}</label>
+                                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Allow_Configuration_Device_Approval', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].ALLOW_DEVICE_APPROVAL_FOR_NON_UNIQUE_NCS}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.allowDevApprOpenNc" ng-disabled="!vm.domain.setScreenAccess()" ng-options="item.id as item.name for item in vm.nmpOptions" ng-change="vm.dataChanged()">

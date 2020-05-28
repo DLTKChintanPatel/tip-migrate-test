@@ -1,4 +1,4 @@
-// LINT_TAG 766382CD9D4601C4DC2F828C1DCBB011783746298380B0269A9708C14C2933C3
+// LINT_TAG 873D3C338C5A1DDDD70A3E8C86ADEBAEBD9980FCE254D08E19199456E576A708
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -52,7 +52,7 @@ class SFEClockController extends ComponentController {
 
     sfeClockOnModalCancel() {
         angular.element("#sfeClockOnModal").modal("hide");
-        this.setFocusToBarcodeInput();
+        this.setFocusToBarcodeInput("barCodeInput");
         let val = {
             "userId":    this.userId,
             "message":   null,
@@ -86,7 +86,7 @@ class SFEClockController extends ComponentController {
                     this.deferred.resolve(val);
                 }
             });
-            this.setFocusToBarcodeInput();
+            this.setFocusToBarcodeInput("barCodeInput");
         }
     }
 
@@ -345,6 +345,7 @@ class SFEClockController extends ComponentController {
             this.laborTypeDisable = true;
         }
         angular.element("#sfeClockOnModal").modal("show");
+        this.setFocusToBarcodeInput("barCodeInputSfeClockOnModal");
     }
 
     newClockRec() {
@@ -409,7 +410,7 @@ class SFEClockController extends ComponentController {
 
     sfeClockYesNoNo() {
         angular.element("#sfeClockYesNoModal").modal("hide");
-        this.setFocusToBarcodeInput();
+        this.setFocusToBarcodeInput("barCodeInput");
         let val = {
             "userId":    this.userId,
             "message":   this.warningMessage,
@@ -437,7 +438,7 @@ class SFEClockController extends ComponentController {
     sfeClockYesNoYes() {
         var self = this;
         angular.element("#sfeClockYesNoModal").modal("hide");
-        this.setFocusToBarcodeInput();
+        this.setFocusToBarcodeInput("barCodeInput");
         switch (this.ynBranch) {
             case 'WarnClockOn':
                 this.doExtendChecks = false;
@@ -855,9 +856,9 @@ class SFEClockController extends ComponentController {
         return columns;
     }
 
-    setFocusToBarcodeInput() {
+    setFocusToBarcodeInput(id) {
         setTimeout(() => {
-            angular.element('#barCodeInput').focus();
+            angular.element('#' + id).focus();
         }, 50);
     }
 

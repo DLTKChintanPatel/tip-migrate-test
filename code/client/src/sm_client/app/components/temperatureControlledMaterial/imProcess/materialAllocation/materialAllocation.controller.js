@@ -1,4 +1,4 @@
-// LINT_TAG DB746FD49FB68ADE2E592E2BE8A583E930EE83053A06D2433F3F3A39170A8989
+// LINT_TAG 421F7B47DEE22DB2F77E7F49808FEFA5E3CEF999FD3D4905FD9AC9B1AA72C237
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -38,6 +38,20 @@ class MaterialAllocationController extends ComponentController {
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
+
+        $scope.$on('tip:logout', (event) => {
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+        
         self.setAccess();
         self.init();
         this.getTcmSetup();
@@ -463,7 +477,7 @@ class MaterialAllocationController extends ComponentController {
     addMaterialAllocationToLowerGrid(item) {
         item.materialAllocation.snBomLower.llQuantity = item.materialAllocation.snBomLower.llQuantity == null ? 0 : item.materialAllocation.snBomLower.llQuantity;
         item.materialAllocation.totalWoQtyRequired = this.domain.currentUpperSelectedRecord.orderQty * item.materialAllocation.snBomLower.llQuantity;
-        if (this.domain.currentLowerSelectedRecord.workingQty == null) {
+        if (this.domain.currentUpperSelectedRecord.workingQty == null) {
             item.materialAllocation.totalQtyToAllocate = 0;
             item.materialAllocation.transactionQuantity = 0;
         } else {
@@ -575,7 +589,7 @@ class MaterialAllocationController extends ComponentController {
 
             for (let item of newAllocList) {
                 if (item.totalQtyToAllocate <= 0) {
-                    this.messageDialogBoxService.show(this.getVariMessage('TOTAL_QTY_TO_ALLOCATE_CANNOT_BE_ZERO'), this.enums.MESSAGE_DIALOG_BOX);
+                    this.messageDialogBoxService.show(this.getVariMessage('TOTAL_QTY_TO_ALLOCATE_CANNOT_BE_ZERO'), this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
                 } else {
                     fullTotalQtyToAllocate += item.totalQtyToAllocate;

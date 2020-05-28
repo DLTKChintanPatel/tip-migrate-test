@@ -46,7 +46,7 @@
             || vm.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))" ng-click="vm.reactivateSpecificInstruction()">{{vm.vari[0].REACTIVATE}}</button> -->
             <button class="btn" title="Save" ng-hide="!vm.domain.activeRecords" ng-disabled="vm.domain.accessType != 'E' || vm.domain.saveDataDisable" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" ng-hide="!vm.domain.activeRecords" ng-disabled="vm.domain.accessType != 'E' || vm.domain.saveDataDisable" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" title="Audit Trail" ng-disabled="vm.domain.auditTrailDisable || !vm.domain.currentSelectedSpecificInstructionRecord" ng-click="vm.auditTrail()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'"><i class="fa fa-history noMargin"></i></button>                      
+            <button class="btn" title="Audit Trail" ng-disabled="vm.domain.auditTrailDisable || !vm.domain.currentSelectedSpecificInstructionRecord" ng-click="vm.auditTrail()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history noMargin"></i></button>                      
         </div>
     </div>
     <div ng-if="vm.displayDetail">

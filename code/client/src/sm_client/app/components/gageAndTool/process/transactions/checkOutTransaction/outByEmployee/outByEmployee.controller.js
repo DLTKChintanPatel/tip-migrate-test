@@ -1,4 +1,4 @@
-// LINT_TAG BBC82971FCF72D8A8DB5C9CD620B7B32411549AAE6F9045D64C2CB39C1741CE5
+// LINT_TAG 27B1DC091819B14E9A1B3F1CAFA0D680956E05796FE9BE7F0B85F1F5B7101C68
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -34,6 +34,7 @@ class OutByEmployeeController extends CheckOutTransactionController {
         this.restService = restService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.domain.header = {};
+        this.domain.header.loginId = this.userData.loginId;
         this.domain.requestingEmployee = {};
         this.currentSelectedRecord = {};
         this.currentCustomerFindFormField = '';
@@ -189,23 +190,29 @@ class OutByEmployeeController extends CheckOutTransactionController {
     // }
 
     togglePrintOutLabels() {
-        let currentRows = angular.copy(this.domain.originalTreeListData);
-        for (var a = 0; a < currentRows.length; a++) {
-            currentRows[a].locationCode = this.domain.outByEmployeeInfo.locationCode;
-        }
-        this.domain.employeeCheckedOutTempList = this.domain.employeeCheckedOutList.concat(currentRows);
         this.printSelection = "A";
         this.employeeCheckedOutGridContainer = 'employeeCheckedOutGridContainer';
         this.employeeCheckedOutGridConfig = this.employeeCheckedOutGridConfig1(this);
-        for (var i = 0; i < this.domain.employeeCheckedOutTempList.length; i++) {
-            if (this.domain.employeeCheckedOutTempList[i].lastCalDate) {
-                this.domain.employeeCheckedOutTempList[i].lastCalDate = this.dateToFrmtDate(this.domain.employeeCheckedOutTempList[i].lastCalDate);
-            }
-            if (this.domain.employeeCheckedOutTempList[i].calDueDate) {
-                this.domain.employeeCheckedOutTempList[i].calDueDate = this.dateToFrmtDate(this.domain.employeeCheckedOutTempList[i].calDueDate);
-            }
+        if (this.domain.toolListForLabelPrinting && this.domain.toolListForLabelPrinting.length) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "toolNums":     this.domain.toolListForLabelPrinting,
+            };
+            this.dataService.getToolForLabelPrinting(params).then(data => {
+                this.domain.employeeCheckedOutTempList = data.data.toolList ? data.data.toolList : [];
+                for (var i = 0; i < this.domain.employeeCheckedOutTempList.length; i++) {
+                    if (this.domain.employeeCheckedOutTempList[i].lastCalDate) {
+                        this.domain.employeeCheckedOutTempList[i].lastCalDate = this.dateToFrmtDate(this.domain.employeeCheckedOutTempList[i].lastCalDate);
+                    }
+                    if (this.domain.employeeCheckedOutTempList[i].calDueDate) {
+                        this.domain.employeeCheckedOutTempList[i].calDueDate = this.dateToFrmtDate(this.domain.employeeCheckedOutTempList[i].calDueDate);
+                    }
+                }
+                angular.element('#employeeCheckedOutModal').modal('show');
+            });
+        } else {
+            this.domain.employeeCheckedOutTempList = [];
         }
-        angular.element('#employeeCheckedOutModal').modal('show');
     }
 
     employeeCheckedOutGridConfig1(self) {

@@ -1,4 +1,4 @@
-// LINT_TAG 4B7B22665114F98F94941A31CE50FE0D5D20320DAF2F62DCA979A558DD1A9CAB
+// LINT_TAG 671A72FD65FFD3BAF119D04CAF3B107D731D982FAD66ED358EBF2B75A1A06CDB
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -7,6 +7,7 @@ import AppComponent from './app.component';
 import Common from './common/common';
 import Components from './components/components';
 import tipSplitter from './components/splitter/splitter';
+import assetTypeStockRoomSelect from './components/common/assetTypeStockRoomSelect/assetTypeStockRoomSelect';
 import domain from './components/transfer/transfer.domain';
 
 function ConfigureHttpProvider ( $httpProvider ) {
@@ -23,6 +24,7 @@ function ConfigureHttpProvider ( $httpProvider ) {
 
 let appModule = angular.module( 'app', [
     'ui.router', 'ngStorage', 'ui.bootstrap', 'grid', 'operationfindform', 'motdpopup',
+    assetTypeStockRoomSelect.name,
     tipSplitter.name,
     Common.name,
     Components.name
@@ -107,7 +109,13 @@ let appModule = angular.module( 'app', [
             "link":     function(scope, elm, attr, ngModel) {
                 function updateViewValue() {
                     if (this.contentEditable && this.contentEditable != 'false') {
-                        ngModel.$setViewValue(this.innerHTML);
+                        if (ngModel.$viewValue != null) {
+                            ngModel.$setViewValue(this.innerHTML);
+                        } else {
+                            if (this.innerHTML != "") {
+                                ngModel.$setViewValue(this.innerHTML);
+                            }
+                        }
                     }
                 }
                 //Or bind it to any other events

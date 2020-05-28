@@ -39,7 +39,7 @@
                             <input type="checkbox" ng-disabled="!vm.canEdit" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.sessionVar.enableRev">
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-disabled="vm.sessionVar.enableRev == 'F'" ng-model="vm.sessionVar.initalRev" name="none" autocomplete="off">
+                            <input type="text" maxlength="30" class="form-control" ng-disabled="vm.sessionVar.enableRev == 'F'" ng-model="vm.sessionVar.initalRev" maxlength="5" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

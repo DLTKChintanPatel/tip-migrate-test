@@ -1,4 +1,4 @@
-// LINT_TAG ACCBF20443044E783899958E489C323F05E9DB311DC2749CB19047E17221B90A
+// LINT_TAG E2E0522B636B30CDD5AB28CD76ECD6E396B76327B72364C3238C4F504504D88E
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import $log from 'hlog';
@@ -132,6 +132,7 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
                     }
                     this.domain.newRouteRecord = false;
                     this.domain.routeRecordEdited = false;
+                    this.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
                 }
             } );
     }

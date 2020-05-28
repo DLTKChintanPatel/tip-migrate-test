@@ -1,3 +1,4 @@
+// LINT_TAG 808536E9A8E3F5D1A490DCC9DB1CC5F9CB99C84B57ABC9047297C84DDD2DC5CF
 'use strict';
 import $log from 'hlog';
 
@@ -38,7 +39,8 @@ class faiListService {
                 "alignment": "center",
                 "dataField": 'firstDate',
                 "caption":   lang.DATE_FAI,
-                "dataType":  "date"
+                "dataType":  "date",
+                // "format":    "shortDateShortTime",
             },
             {
                 "alignment": "center",
@@ -54,7 +56,8 @@ class faiListService {
                 "alignment": "center",
                 "dataField": 'dateCompleted',
                 "caption":   lang.DATE_COMPLETED,
-                "dataType":  "date"
+                "dataType":  "date",
+                // "format":    "shortDateShortTime",
             },
             {
                 "alignment": "center",
@@ -95,7 +98,8 @@ class faiListService {
                 "alignment": "center",
                 "dataField": 'reviewDate',
                 "caption":   lang.DATE_REVIEW,
-                "dataType":  "date"
+                "dataType":  "date",
+                // "format":    "shortDateShortTime",
             },
             {
                 "alignment": "center",
@@ -126,7 +130,8 @@ class faiListService {
                 "alignment": "center",
                 "dataField": 'configEffectiveDate',
                 "caption":   lang.CONF_EFFECTIVE_DATE,
-                "dataType":  "date"
+                "dataType":  "date",
+                // "format":    "shortDateShortTime",
             },
             {
                 "alignment": "center",
@@ -207,7 +212,8 @@ class faiListService {
                 "alignment": "center",
                 "dataField": 'dateModified',
                 "caption":   lang.DATE_REVISED,
-                "dataType":  "date"
+                "dataType":  "date",
+                "format":    "shortDateShortTime",
             }
         ];
     }

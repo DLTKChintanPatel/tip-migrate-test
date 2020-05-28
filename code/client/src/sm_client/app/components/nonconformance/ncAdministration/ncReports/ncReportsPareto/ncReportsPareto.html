@@ -194,25 +194,25 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <input type="radio" ng-model="vm.record.paretoOption" value="N"/>
-                                <label>{{vm.vari[0].NONCONFORMANCE_COUNT}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NONCONFORMANCE_COUNT}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <input type="radio" ng-model="vm.record.paretoOption" value="Q"/>
-                                <label ng-mouseenter="vm.openHelpInfo('Quantity_Nonconforming', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY_NONCONFORMING }}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY_NONCONFORMING }}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <input type="radio" ng-model="vm.record.paretoOption" value="D"/>
-                                <label ng-mouseenter="vm.openHelpInfo('Defect_Qty', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFECT_QUANTITY }}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFECT_QUANTITY }}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <input type="radio" ng-model="vm.record.paretoOption" value="C"/>
-                                <label>{{vm.vari[0].COST_OF_QUANTITY }}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COST_OF_QUANTITY }}</label>
                             </div>
                         </div>
                     </fieldset>

@@ -1,4 +1,4 @@
-// LINT_TAG 9784B64D6D483A26D71688CE2E0DD1B36BD83E00085D2E482FB68BFC55ECBAEB
+// LINT_TAG 30215AF749114D73BFA69CBF2054265BBB0CE2B3C3234B24717425C810B4F08A
 'use strict';
 import $log from 'hlog';
 import documentManagementController from '../documentManagement.controller';
@@ -18,10 +18,10 @@ class SessionVariablesController extends documentManagementController {
             this.initLanguage($timeout);
         }
 
-        if(this.domain.getSessionVariables()){
+        if (this.domain.getSessionVariables()) {
             this.sessionVar = angular.copy(this.domain.getSessionVariables());
-        }else{
-           this.defaultVars(); 
+        } else {
+            this.defaultVars();
         }
 
         this.canEdit = this.userData.menuAccessMap.DMfrmDMSessionVars646.accessType == "E" ? true : false;
@@ -40,40 +40,39 @@ class SessionVariablesController extends documentManagementController {
         });
     }
 
-    updateSessionVars(){
-        if(this.sessionVar.enableRev ==='T'){
-            if(this.validateRevision()){
-                if(this.sessionVar.dmType){
+    updateSessionVars() {
+        if (this.sessionVar.enableRev === 'T') {
+            if (this.validateRevision()) {
+                if (this.sessionVar.dmType) {
                     this.validateType();
-                }else{
+                } else {
                     this.sessionVar.time = new Date().toLocaleString();
                     this.domain.setSessionVariables(this.sessionVar);
                 }
-            }else{
+            } else {
                 this.warningMessage = this.vari[0].DM_REVISION_NOT_FORMATTED_CORRECTLY;
                 angular.element('#sessionVariable').modal('show');
             }
         }
-        if(this.sessionVar.dmType){
+        if (this.sessionVar.dmType) {
             this.validateType();
-        }else{
+        } else {
             this.sessionVar.time = new Date().toLocaleString();
             this.domain.setSessionVariables(this.sessionVar);
         }
-
     }
 
-    validateType(){
+    validateType() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            dmType: this.sessionVar.dmType,
-        }
+            "businessUnit": this.userData.businessUnit,
+            "dmType":       this.sessionVar.dmType,
+        };
         this.dataService.getDmType(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element("#sessionVariable").modal("show");
             } else {
-                if(data.data.dmType){
+                if (data.data.dmType) {
                     this.sessionVar.time = new Date().toLocaleString();
                     this.sessionVar.type = data.data.dmType;
                     this.domain.setSessionVariables(this.sessionVar);
@@ -81,47 +80,45 @@ class SessionVariablesController extends documentManagementController {
                     this.warningMessage = this.vari[0].ENTER_VALID_DM_TYPE;
                     angular.element("#sessionVariable").modal("show");
                 }
-                
             }
-        }); 
+        });
     }
 
-    validateRevision(){
+    validateRevision() {
         var validRevision = false;
-        if(this.sessionVar.initalRev){
-            var fst = this.sessionVar.initalRev.slice(0,1);
-            if(!isNaN(fst)){
+        if (this.sessionVar.initalRev) {
+            var fst = this.sessionVar.initalRev.slice(0, 1);
+            if (!isNaN(fst)) {
                 if (this.sessionVar.initalRev.match(/[a-z]/i)) {
                     validRevision = true;
-                } 
+                }
             } else {
-                validRevision = false
+                validRevision = false;
             }
         }
 
         return validRevision;
     }
 
-    defaultVars(){
+    defaultVars() {
         this.sessionVar = {
-            enable: 'F',
-            dmType: null,
-            enableRev: 'F',
-            initalRev: null,
-            time: null
-        }
+            "enable":    'F',
+            "dmType":    null,
+            "enableRev": 'F',
+            "initalRev": null,
+            "time":      null
+        };
     }
 
-    dmTypeFindFormGridClickOK(data){
+    dmTypeFindFormGridClickOK(data) {
         this.sessionVar.dmType = data[0].dmTypeCode;
         angular.element('#dmTypeFormQuery').modal('hide');
     }
 
-    openDmTypeFindForm(){
+    openDmTypeFindForm() {
         openDmTypeFindForm(this);
         angular.element('#dmTypeFormQuery').modal('show');
     }
- 
 }
 
 export default SessionVariablesController;

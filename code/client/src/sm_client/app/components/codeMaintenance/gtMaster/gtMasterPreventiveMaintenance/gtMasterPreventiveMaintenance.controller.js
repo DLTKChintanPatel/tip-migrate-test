@@ -1,4 +1,4 @@
-// LINT_TAG CC430C7E1A24501AC908800A336B052D2DC6A3024A25A9304478FEE497D4811B
+// LINT_TAG D1131050E4A90755858B58D48A8C246B1E6F5287E86C415CEC6B12D535150732
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -9,8 +9,8 @@ import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierF
 import { openProcedureCodeFindForm } from '../../../common/procedureCodeFindForm/procedureCodeFindForm.controller';
 
 class GTMasterPreventiveMaintenanceController extends GTMasterController {
-    constructor(gtMasterPreventiveMaintenanceService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
-        super(gtMasterPreventiveMaintenanceService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile);
+    constructor(gtMasterPreventiveMaintenanceService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService) {
+        super(gtMasterPreventiveMaintenanceService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -70,6 +70,28 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                     this.currentSelectedRecordCopy = {};
                     this.preventiveMaintenanceListGridData = this.domain.gtMasterPreventMaintenanceData;
                     this.preventiveMaintenanceDataEdited = false;
+                    if (!this.domain.viewOnly) {
+                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                        this.checkRecordLockStatus(this.domain.currentSelectedRecord.toolNum).then(data => {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#gtMasterPreventiveMaintenanceWarningModal').modal('show');
+                            } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#gtMasterPreventiveMaintenanceWarningModal').modal('show');
+                                this.domain.viewOnly = true;
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this);
+                                }
+                            }
+                        });
+                    }
+                    if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+                        if (this.notificationService) {
+                            this.notificationService.subscribe("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this);
+                        }
+                    }
                     getGridInstance(this.preventiveMaintenanceGridContainer).refresh();
                 }
             });
@@ -275,7 +297,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
-                                    self.preventiveMaintenanceDataEdited = true;
+                                    self.dataModified();
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.isGtMasterRecReadOnly) {
@@ -314,7 +336,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
-                                    self.preventiveMaintenanceDataEdited = true;
+                                    self.dataModified();
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.isGtMasterRecReadOnly) {
@@ -436,63 +458,63 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
             if (e.dataField == "pmType") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.pmType = args.value;
-                    self.preventiveMaintenanceDataEdited = true;
+                    self.dataModified();
                 };
             // } else if (e.dataField == "VNumber") {
             //     e.editorOptions.onValueChanged = function (args) {
             //         e.row.data.VNumber = args.value;
-            //         self.preventiveMaintenanceDataEdited = true;
+            //         self.dataModified();
             //     };
             // } else if (e.dataField == "commRefNum") {
             //     e.editorOptions.onValueChanged = function (args) {
             //         e.row.data.commRefNum = args.value;
-            //         self.preventiveMaintenanceDataEdited = true;
+            //         self.dataModified();
             //     };
             } else if (e.dataField == "maintainedIntOrExt") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.maintainedIntOrExt = args.value;
-                    self.preventiveMaintenanceDataEdited = true;
+                    self.dataModified();
                 };
             } else if (e.dataField == "certificateNum") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.certificateNum = args.value;
-                    self.preventiveMaintenanceDataEdited = true;
+                    self.dataModified();
                 };
             } else if (e.dataField == "lastPmDate") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.lastPmDate = args.value;
-                    self.preventiveMaintenanceDataEdited = true;
+                    self.dataModified();
                 };
             } else if (e.dataField == "pmDueDate") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.pmDueDate = args.value;
-                    self.preventiveMaintenanceDataEdited = true;
+                    self.dataModified();
                 };
             } else if (e.dataField == "intervalType") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.intervalType = args.value;
-                    self.preventiveMaintenanceDataEdited = true;
+                    self.dataModified();
                 };
             } else if (e.dataField == "intervalsQtyToDate") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.intervalsQtyToDate = args.value;
-                    self.preventiveMaintenanceDataEdited = true;
+                    self.dataModified();
                 };
             } else if (e.dataField == "pmLastIntervalCompleted") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.pmLastIntervalCompleted = args.value;
-                    self.preventiveMaintenanceDataEdited = true;
+                    self.dataModified();
                 };
             } else if (e.dataField == "pmIntervalFrequency") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.pmIntervalFrequency = args.value;
                     e.row.data.pmIntervalsDue = args.value;
-                    self.preventiveMaintenanceDataEdited = true;
+                    self.dataModified();
                 };
             } else if (e.dataField == "pmIntervalsDue") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.pmIntervalsDue = e.row.data.pmIntervalFrequency;
-                    self.preventiveMaintenanceDataEdited = true;
+                    self.dataModified();
                 };
             }
         };
@@ -665,7 +687,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
 
     addPreventiveMaintenance() {
         this.preventiveMaintenanceNewRecord = true;
-        this.preventiveMaintenanceDataEdited = true;
+        this.dataModified();
         let params = {
             "isNew":        true,
             "businessUnit": this.userData.businessUnit,
@@ -711,6 +733,9 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         }
         this.preventiveMaintenanceDataEdited = false;
         this.preventiveMaintenanceNewRecord = false;
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+            super.unlockGtMaster(this.domain.currentSelectedRecord.toolNum);
+        }
     }
 
     modelClickYes() {
@@ -820,6 +845,9 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                     this.preventiveMaintenanceNewRecord = false;
                     this.currentSelectedRecord = this.preventiveMaintenanceListGridData[0] ? this.preventiveMaintenanceListGridData[0] : {};
                     this.currentSelectedRecordCopy = angular.copy(this.currentSelectedRecord);
+                    if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+                        super.unlockGtMaster(this.domain.currentSelectedRecord.toolNum);
+                    }
                     getGridInstance(this.preventiveMaintenanceGridContainer).refresh();
                 }
             });
@@ -836,7 +864,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
     supplierFindFormGridClickOK ( selectedRow ) {
         angular.element( '#supplierQuery' ).modal( 'hide' );
         this.currentSelectedRecord.VNumber = selectedRow.supplierNumber;
-        this.preventiveMaintenanceDataEdited = true;
+        this.dataModified();
     }
 
     validateSupplierAndGetSiteCodes() {
@@ -857,13 +885,61 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
     procedureCodeFindFormGridClickOK(selectedRow) {
         angular.element('#ProcedureCodeQuery').modal('hide');
         this.currentSelectedRecord.commRefNum = selectedRow[0].commRefNum;
-        this.preventiveMaintenanceDataEdited = true;
+        this.dataModified();
     }
 
     getCurrentDate() {
         let currentDate = new Date();
         currentDate = this.dateToFrmtDate(currentDate);
         return currentDate;
+    }
+
+    dataModified () {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+            this.preventiveMaintenanceDataEdited = true;
+            super.lockGtMaster(this.domain.currentSelectedRecord.toolNum);
+        }
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        if (this.domain.currentSelectedRecord) {
+            switch (eventType) {
+                case "stateChange":
+                    if (event) {
+                        if (this.preventiveMaintenanceDataEdited && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+                            this.goingToStateWithoutSaving = super.getGoingToState();
+                            event.preventDefault();
+                            doLogout = false;
+                            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                            angular.element('#gtMasterPreventiveMaintenanceWarningModal').modal('show');
+                            break;
+                        }
+                    }
+                    super.cleanup();
+                    $log.info("goingtostate=", super.getGoingToState());
+                    // this.saveData();
+                    this.checkNotGoingToLockedState();
+                    doLogout = false;
+                    break;
+                case "tip:download":
+                    doLogout = false;
+                    break;
+                case "unloadHandler":
+                case "tip:logout":
+                    $log.info("unloadHandler");
+                    super.cleanup();
+                    if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+                        this.saveGtMasterDataToDb(true);
+                        super.unlockGtMaster(this.domain.currentSelectedRecord.toolNum);
+                        this.notificationService.unsubscribe("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this);
+                    }
+                    doLogout = false;
+                    break;
+            }
+        }
+        return doLogout;
     }
 }
 

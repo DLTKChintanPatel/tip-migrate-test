@@ -1,4 +1,4 @@
-// LINT_TAG 99F987FADA3C88FEFBF44B0E7A0D846534EB08F306CBCA669A5CB84F67269EB3
+// LINT_TAG F83000958431922413EF21F731D80C97DBFBD91A805130FF3F9B6F354B22FDC4
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -283,14 +283,18 @@ class IpInspectInspectController extends IpInspectController {
         gridConfig.columns = this.ipInspectService.getIpInspectInspectionColumns( lang, this.ipType, this.inspectionData.ipRec, this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": this.canEditIP() && self.domain.inspectDetails.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F',
+            "mode": 'cell',
+            // "allowUpdating": this.canEditIP() && self.domain.inspectDetails.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F',
         };
         gridConfig.paging = {
             "pageSize": 10
         };
         gridConfig.sorting = {
             "mode": 'none'
+        };
+        gridConfig.bindingOptions = {
+            "dataSource":            'vm.results',
+            "editing.allowUpdating": 'vm.gridcanedit'
         };
         gridConfig.headerFilter = {
             "visible":     false,
@@ -1476,6 +1480,10 @@ class IpInspectInspectController extends IpInspectController {
         gridConfig.scrolling = {
             "mode": 'virtual'
         };
+        gridConfig.bindingOptions = {
+            "dataSource":            'vm.results',
+            "editing.allowUpdating": 'vm.gridcanedit',
+        };
         gridConfig.height = 300;
         // let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -1517,6 +1525,10 @@ class IpInspectInspectController extends IpInspectController {
                     };
                 }
             });
+        };
+        gridConfig.bindingOptions = {
+            "dataSource":            'vm.results',
+            "editing.allowUpdating": 'vm.gridcanedit',
         };
         gridConfig.height = 300;
         return gridConfig;
@@ -2598,7 +2610,7 @@ class IpInspectInspectController extends IpInspectController {
         gridConfig.wordWrapEnabled = true;
         gridConfig['bindingOptions'] = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': 'true'
+            'editing.allowUpdating': 'vm.gridcanedit'
         };
         gridConfig['selection'] = { "mode": 'single' };
         gridConfig['editing'] =  { "mode": 'cell' };

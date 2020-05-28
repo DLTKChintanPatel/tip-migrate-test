@@ -1,4 +1,4 @@
-// LINT_TAG 56538782E06B842C215360A25B6FA3BD68E80239677B229CD937FB9D6535F9B0
+// LINT_TAG 165FE26EDF2BB9B1F0FA61B51502F3CBD2DCF89158DBA35A83F8AF6AD31B8D5A
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -19,6 +19,7 @@ class ItemMasterQueryController extends ItemMasterController {
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
+        this.timeout = $timeout;
         this.itemmasterdomain = itemmasterdomain;
         this.itemMasterQueryService = itemMasterQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -115,6 +116,8 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.createNewDisable = true;
         this.itemmasterdomain.saveDataDisable = true;
 
+        this.handlingEnter = false;
+
         this.initUISortingOptions();
         if (!this.isFromUIConfig) {
             this.getUiConfig();
@@ -148,6 +151,7 @@ class ItemMasterQueryController extends ItemMasterController {
         let durationView = this.getViewWithoutDataSources(this.durationView);
         let traceView = this.getViewWithoutDataSources(this.traceView);
         let extraView = this.getViewWithoutDataSources(this.extraView);
+        let temperatureControlView = this.getViewWithoutDataSources(this.temperatureControlView);
         let riPlanningView = this.getViewWithoutDataSources(this.riPlanningView);
         let softwareTypeView = this.getViewWithoutDataSources(this.softwareTypeView);
         let itemTypeView = this.getViewWithoutDataSources(this.itemTypeView);
@@ -157,18 +161,19 @@ class ItemMasterQueryController extends ItemMasterController {
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
         let uiLayout = {
-            "generalView":      generalView,
-            "revisionView":     revisionView,
-            "durationView":     durationView,
-            "traceView":        traceView,
-            "extraView":        extraView,
-            "riPlanningView":   riPlanningView,
-            "softwareTypeView": softwareTypeView,
-            "itemTypeView":     itemTypeView,
-            "prvntWoCloseView": prvntWoCloseView,
-            "exportView":       exportView,
-            "snControlView":    snControlView,
-            "adminDrawerView":  adminDrawerView,
+            "generalView":            generalView,
+            "revisionView":           revisionView,
+            "durationView":           durationView,
+            "traceView":              traceView,
+            "extraView":              extraView,
+            "temperatureControlView": temperatureControlView,
+            "riPlanningView":         riPlanningView,
+            "softwareTypeView":       softwareTypeView,
+            "itemTypeView":           itemTypeView,
+            "prvntWoCloseView":       prvntWoCloseView,
+            "exportView":             exportView,
+            "snControlView":          snControlView,
+            "adminDrawerView":        adminDrawerView,
         };
         let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
@@ -308,6 +313,18 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.queryObj.coolerLifeMinutes = null;
         this.itemmasterdomain.queryObj.requalificationLimit = null;
         this.itemmasterdomain.queryObj.cureType = null;
+    }
+
+    handleEnterKey () {
+        if (!this.isFromUIConfig) {
+            if (!this.handlingEnter) {
+                this.handlingEnter = true;
+                this.performQuery();
+                this.timeout(() => {
+                    this.handlingEnter = false;
+                }, 250);
+            }
+        }
     }
 
     performQuery() {
@@ -551,6 +568,29 @@ class ItemMasterQueryController extends ItemMasterController {
                 }
             }
         };
+        this.sortableOptionsTemperatureControlView = {
+            "connectWith": '#ItemMasterQueryParentId .tipitem',
+            'ui-floating': true,
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "stop": () => {
+                self.updateUiConfig(self);
+            },
+            "update": () => {
+                if (this.receiving) {
+                    // this.extraView.map(function (i) {
+                    //     if (i.validationType == 'D') {
+                    //         i.validationType = 'O';
+                    //         self.updateUiConfig(self);
+                    //     }
+                    //     return i.id;
+                    // });
+                    this.receiving = false;
+                }
+            }
+        };
         this.sortableOptionsRiPlanningView = {
             "connectWith": '#ItemMasterQueryParentId .tipitem',
             'ui-floating': true,
@@ -709,6 +749,9 @@ class ItemMasterQueryController extends ItemMasterController {
             this.sortableOptionsExtraView = {
                 "disabled": true
             };
+            this.sortableOptionsTemperatureControlView = {
+                "disabled": true
+            };
             this.sortableOptionsRiPlanningView = {
                 "disabled": true
             };
@@ -735,7 +778,7 @@ class ItemMasterQueryController extends ItemMasterController {
         // this.formatDate();
         // this.populateCodes(this.lookUpUIElementById);
         // this.queryObjOrig = angular.copy(this.itemMaster);
-        this.assignViewDataSources(this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView);
+        this.assignViewDataSources(this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView);
     }
 
     /**Set screen in view only mode */
@@ -749,7 +792,7 @@ class ItemMasterQueryController extends ItemMasterController {
         //         });
         //     }
         // });
-        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
         // if (this.ncData.message) {
         //     this.warningMessage = this.ncData.message;
@@ -832,7 +875,7 @@ class ItemMasterQueryController extends ItemMasterController {
     loadUILayout() {
         //let self = this;
         this.defaultUiFields();
-        this.assignUILayoutDataSources(this.temperatureControlView);
+        // this.assignUILayoutDataSources(this.temperatureControlView); // NO - BAD - WRONG
         let securityGroup;
         if (this.isFromUIConfig) {
             securityGroup = this.itemmasteruiconfigdomain.securityGroup;
@@ -854,8 +897,8 @@ class ItemMasterQueryController extends ItemMasterController {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.revisionView, uiLayoutObj.durationView, uiLayoutObj.traceView, uiLayoutObj.extraView, uiLayoutObj.riPlanningView, uiLayoutObj.softwareTypeView, uiLayoutObj.itemTypeView, uiLayoutObj.prvntWoCloseView, uiLayoutObj.exportView, uiLayoutObj.snControlView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.riPlanningView, this.softwareTypeView, this.itemTypeView, this.prvntWoCloseView, this.exportView, this.snControlView, this.adminDrawerView ]);
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.revisionView, uiLayoutObj.durationView, uiLayoutObj.traceView, uiLayoutObj.extraView, uiLayoutObj.temperatureControlView, uiLayoutObj.riPlanningView, uiLayoutObj.softwareTypeView, uiLayoutObj.itemTypeView, uiLayoutObj.prvntWoCloseView, uiLayoutObj.exportView, uiLayoutObj.snControlView, uiLayoutObj.adminDrawerView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView, this.itemTypeView, this.prvntWoCloseView, this.exportView, this.snControlView, this.adminDrawerView ]);
                         if (uiLayoutObj.generalView) {
                             this.generalView = this.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
                         }
@@ -870,6 +913,9 @@ class ItemMasterQueryController extends ItemMasterController {
                         }
                         if (uiLayoutObj.extraView) {
                             this.extraView = this.mergeUiLayout(uiLayoutObj.extraView, this.extraView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.temperatureControlView) {
+                            this.temperatureControlView = this.mergeUiLayout(uiLayoutObj.temperatureControlView, this.temperatureControlView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.riPlanningView) {
                             this.riPlanningView = this.mergeUiLayout(uiLayoutObj.riPlanningView, this.riPlanningView, allSavedElements, allDefaultElements);
@@ -894,8 +940,8 @@ class ItemMasterQueryController extends ItemMasterController {
                         }
                     }
                 }
-                this.assignViewDataSources(this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView);
-                let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView ];
+                this.assignViewDataSources(this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView);
+                let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.manageScreenAccess();
                 this.enableDisableFields();
@@ -974,7 +1020,25 @@ class ItemMasterQueryController extends ItemMasterController {
                 this.extraView = this.extraView.filter(function (el) {
                     return el.id != element;
                 });
+                this.temperatureControlView = this.temperatureControlView.filter(function (el) {
+                    return el.id != element;
+                });
                 this.riPlanningView = this.riPlanningView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.softwareTypeView = this.softwareTypeView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.itemTypeView = this.itemTypeView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.prvntWoCloseView = this.prvntWoCloseView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.exportView = this.exportView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.snControlView = this.snControlView.filter(function (el) {
                     return el.id != element;
                 });
                 this.adminDrawerView.push(elmentToMove);
@@ -1002,22 +1066,23 @@ class ItemMasterQueryController extends ItemMasterController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock,validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView ];
         super.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the uiConfig in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView,  this.itemTypeView, this.prvntWoCloseView,  this.exportView, this.snControlView, this.adminDrawerView ];
         super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateUiConfig);
     }
 
-    assignViewDataSources(generalView, revisionView, durationView, traceView, extraView, riPlanningView, softwareTypeView,  itemTypeView, prvntWoCloseView,  exportView, snControlView, adminDrawerView) {
+    assignViewDataSources(generalView, revisionView, durationView, traceView, extraView, temperatureControlView, riPlanningView, softwareTypeView,  itemTypeView, prvntWoCloseView,  exportView, snControlView, adminDrawerView) {
         this.assignUILayoutDataSources(generalView);
         this.assignUILayoutDataSources(revisionView);
         this.assignUILayoutDataSources(durationView);
         this.assignUILayoutDataSources(traceView);
         this.assignUILayoutDataSources(extraView);
+        this.assignUILayoutDataSources(temperatureControlView);
         this.assignUILayoutDataSources(riPlanningView);
         this.assignUILayoutDataSources(softwareTypeView);
         this.assignUILayoutDataSources(itemTypeView);
@@ -1041,6 +1106,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "partNumber",
             // "ngChangeEventName":       "dataChanged",
             "blurEventName":           "validatePnWhenCreation",
+            "ngEnterEventName":        "handleEnterKey",
             "maxlength":               50,
             "helpName":                "Part_Number",
             "isLockIconVisible":       false,
@@ -1060,6 +1126,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "partRevision",
             // "ngChangeEventName":       "dataChanged",
             "maxlength":               10,
+            "ngEnterEventName":        "handleEnterKey",
             "helpName":                "Part_Revision",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
@@ -1077,6 +1144,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "dataSourceName":          "itemmasterdomain.queryObj",
             "bindValue":               "partIsOnHold",
             // "ngChangeEventName":       "dataChanged",
+            "ngEnterEventName":        "handleEnterKey",
             "helpName":                "On_Hold_chkbx",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
@@ -1096,6 +1164,7 @@ class ItemMasterQueryController extends ItemMasterController {
             // "ngChangeEventName":       "dataChanged",
             "isDrilldown":             true,
             "drilldownClickEventName": "drilldownPartBuyer",
+            "ngEnterEventName":        "handleEnterKey",
             "maxlength":               12,
             "helpName":                "Buyer",
             "isLockIconVisible":       false,
@@ -1116,6 +1185,7 @@ class ItemMasterQueryController extends ItemMasterController {
             // "ngChangeEventName":       "dataChanged",
             "isDrilldown":             true,
             "drilldownClickEventName": "drilldownPartPlanner",
+            "ngEnterEventName":        "handleEnterKey",
             "maxlength":               12,
             "helpName":                "Planner",
             "isLockIconVisible":       false,
@@ -1136,6 +1206,7 @@ class ItemMasterQueryController extends ItemMasterController {
             // "ngChangeEventName":       "dataChanged",
             "maxlength":               240,
             "helpName":                "Description",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1155,6 +1226,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "ngClickEventName":        "openProdGroupFindForm",
             "maxlength":               16,
             "helpName":                "Product_Group",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1174,6 +1246,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "ngClickEventName":        "openProductSubGroupFindForm",
             "maxlength":               16,
             "helpName":                "Product_Sub_Group",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1192,6 +1265,7 @@ class ItemMasterQueryController extends ItemMasterController {
             // "ngChangeEventName":       "dataChanged",
             "maxlength":               30,
             "helpName":                "Drawing_Number",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1210,6 +1284,7 @@ class ItemMasterQueryController extends ItemMasterController {
             // "ngChangeEventName":       "dataChanged",
             "dropdownselection":       this.mslLevelArray,
             "helpName":                "Moisture_Sensitivity_Lvl",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1229,6 +1304,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "ngClickEventName":        "openPartCriticalityForm",
             "maxlength":               15,
             "helpName":                "Part_Criticality",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1247,6 +1323,7 @@ class ItemMasterQueryController extends ItemMasterController {
             // "ngChangeEventName":       "dataChanged",
             "maxlength":               4,
             "helpName":                "Unit_of_Measure",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1266,6 +1343,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "ngClickEventName":        "openCommodityCodeFindForm",
             "maxlength":               81,
             "helpName":                "Commodity_Code",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1283,6 +1361,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "recevingOpportunityCount",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Receiving_Opportunity_Count",
+            "ngEnterEventName":        "handleEnterKey",
             "numMinValue":             0,
             "numMaxValue":             9999,
             "isLockIconVisible":       false,
@@ -1302,6 +1381,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "partStdCost",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Part_Standard_Cost",
+            "ngEnterEventName":        "handleEnterKey",
             "numMinValue":             -9999999999,
             "numMaxValue":             9999999999,
             "isLockIconVisible":       false,
@@ -1322,6 +1402,7 @@ class ItemMasterQueryController extends ItemMasterController {
             // "ngChangeEventName":       "dataChanged",
             "maxlength":               50,
             "helpName":                "End_Use_Part_Model_Number",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1340,6 +1421,7 @@ class ItemMasterQueryController extends ItemMasterController {
             // "ngChangeEventName":       "dataChanged",
             "maxlength":               6,
             "helpName":                "Item_Class_Code",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1358,6 +1440,7 @@ class ItemMasterQueryController extends ItemMasterController {
             // "ngChangeEventName":       "dataChanged",
             "maxlength":               6,
             "helpName":                "Inventory_Code",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1377,6 +1460,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "ngClickEventName":        "openPartGroupForm",
             "maxlength":               20,
             "helpName":                "Part_Group",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1396,6 +1480,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "ngClickEventName":        "openFactoryForm",
             "maxlength":               10,
             "helpName":                "Factory_Code",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1415,6 +1500,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "ngClickEventName":        "openRouteFindForm",
             "maxlength":               32,
             "helpName":                "Route_Code",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1433,6 +1519,7 @@ class ItemMasterQueryController extends ItemMasterController {
             // "ngChangeEventName":       "dataChanged",
             "maxlength":               50,
             "helpName":                "Supplier_Part_Number",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1450,6 +1537,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "dataSourceName":          "itemmasterdomain.queryObj",
             "bindValue":               "mfgPartNumber",
             // "ngChangeEventName":       "dataChanged",
+            "ngEnterEventName":        "handleEnterKey",
             "maxlength":               50,
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
@@ -1468,6 +1556,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "routeNumber",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Routing_Number",
+            "ngEnterEventName":        "handleEnterKey",
             "numMinValue":             0,
             "numMaxValue":             999999999,
             "isLockIconVisible":       false,
@@ -1488,6 +1577,7 @@ class ItemMasterQueryController extends ItemMasterController {
             // "ngChangeEventName":       "dataChanged",
             "maxlength":               15,
             "helpName":                "N_Stock_Number",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1505,6 +1595,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "endUsePartModelNumberLoginId",
             // "ngChangeEventName":       "dataChanged",
             "maxlength":               8,
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1522,6 +1613,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "emailReceipt",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Email_Recipient",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1540,6 +1632,7 @@ class ItemMasterQueryController extends ItemMasterController {
         //     // "ngChangeEventName":       "dataChanged",
         //     "trueValue":               "yes",
         //     "falselValue":             "no",
+        //     "ngEnterEventName":        "handleEnterKey",
         //     "isLockIconVisible":       false,
         //     "isRequiredIconVisible":   false,
         //     "isLookupIconVisible":     false,
@@ -1557,6 +1650,7 @@ class ItemMasterQueryController extends ItemMasterController {
         //     "bindValue":               "planningApprovalType",
         //     // "ngChangeEventName":       "dataChanged",
         //     "dropdownselection":       this.domain.headerData.planningApprovalTypeList,
+        //     "ngEnterEventName":        "handleEnterKey",
         //     "isLockIconVisible":       false,
         //     "isRequiredIconVisible":   false,
         //     "isLookupIconVisible":     false,
@@ -1573,6 +1667,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "dataSourceName":          "itemmasterdomain.queryObj",
             "bindValue":               "suppressMatAllocToHost",
             // "ngChangeEventName":       "dataChanged",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1587,6 +1682,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              true,
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1603,6 +1699,7 @@ class ItemMasterQueryController extends ItemMasterController {
         //     "dataSourceName":          "itemmasterdomain.queryObj",
         //     "bindValue":               "limitEditUserToChangeInventoryStatusOnly",
         //     // "ngChangeEventName":       "dataChanged",
+        //     "ngEnterEventName":        "handleEnterKey",
         //     "isLockIconVisible":       false,
         //     "isRequiredIconVisible":   false,
         //     "isLookupIconVisible":     false,
@@ -1619,6 +1716,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "dataSourceName":          "itemmasterdomain.queryObj",
             "bindValue":               "timeControlledItem",
             // "ngChangeEventName":       "dataChanged",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1638,6 +1736,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "helpName":                "Life_Cycle_Duration",
             "numMinValue":             -9999999999,
             "numMaxValue":             9999999999,
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1657,6 +1756,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "helpName":                "Shelf_Life_Days",
             "numMinValue":             -9999999999,
             "numMaxValue":             9999999999,
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1675,6 +1775,7 @@ class ItemMasterQueryController extends ItemMasterController {
         //     // "ngChangeEventName":       "dataChanged",
         //     "numMinValue":             -9999999999,
         //     "numMaxValue":             9999999999,
+        //     "ngEnterEventName":        "handleEnterKey",
         //     "isLockIconVisible":       false,
         //     "isRequiredIconVisible":   false,
         //     "isLookupIconVisible":     false,
@@ -1694,6 +1795,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "helpName":                "Shelf_Life_Days",
             "numMinValue":             -9999999999,
             "numMaxValue":             9999999999,
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1712,6 +1814,7 @@ class ItemMasterQueryController extends ItemMasterController {
         //     // "ngChangeEventName":       "dataChanged",
         //     "numMinValue":             0,
         //     "numMaxValue":             9999999999,
+        //     "ngEnterEventName":        "handleEnterKey",
         //     "isLockIconVisible":       false,
         //     "isRequiredIconVisible":   false,
         //     "isLookupIconVisible":     false,
@@ -1728,6 +1831,7 @@ class ItemMasterQueryController extends ItemMasterController {
         //     "dataSourceName":          "itemmasterdomain.queryObj",
         //     "bindValue":               "requireManufactureDate",
         //     // "ngChangeEventName":       "dataChanged",
+        //     "ngEnterEventName":        "handleEnterKey",
         //     "isLockIconVisible":       false,
         //     "isRequiredIconVisible":   false,
         //     "isLookupIconVisible":     false,
@@ -1746,6 +1850,7 @@ class ItemMasterQueryController extends ItemMasterController {
         //     // "ngChangeEventName":       "dataChanged",
         //     "numMinValue":             0,
         //     "numMaxValue":             999999999,
+        //     "ngEnterEventName":        "handleEnterKey",
         //     "isLockIconVisible":       false,
         //     "isRequiredIconVisible":   false,
         //     "isLookupIconVisible":     false,
@@ -1764,6 +1869,7 @@ class ItemMasterQueryController extends ItemMasterController {
         //     // "ngChangeEventName":       "dataChanged",
         //     "numMinValue":             0,
         //     "numMaxValue":             999999999,
+        //     "ngEnterEventName":        "handleEnterKey",
         //     "isLockIconVisible":       false,
         //     "isRequiredIconVisible":   false,
         //     "isLookupIconVisible":     false,
@@ -1782,6 +1888,7 @@ class ItemMasterQueryController extends ItemMasterController {
         //     // "ngChangeEventName":       "dataChanged",
         //     "numMinValue":             0,
         //     "numMaxValue":             999999999,
+        //     "ngEnterEventName":        "handleEnterKey",
         //     "isLockIconVisible":       false,
         //     "isRequiredIconVisible":   false,
         //     "isLookupIconVisible":     false,
@@ -1797,6 +1904,7 @@ class ItemMasterQueryController extends ItemMasterController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              true,
+                "ngEnterEventName":        "handleEnterKey",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1812,6 +1920,7 @@ class ItemMasterQueryController extends ItemMasterController {
                 "isReadOnly":              false,
                 "dataSourceName":          "itemmasterdomain.queryObj",
                 "bindValue":               "temperatureControlledItem",
+                "ngEnterEventName":        "handleEnterKey",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1829,6 +1938,7 @@ class ItemMasterQueryController extends ItemMasterController {
                 "bindValue":               "roomLifeMinutes",
                 "numMinValue":             -9999999999,
                 "numMaxValue":             9999999999,
+                "ngEnterEventName":        "handleEnterKey",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1846,6 +1956,7 @@ class ItemMasterQueryController extends ItemMasterController {
                 "bindValue":               "coolerLifeMinutes",
                 "numMinValue":             0,
                 "numMaxValue":             999999999,
+                "ngEnterEventName":        "handleEnterKey",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1863,6 +1974,7 @@ class ItemMasterQueryController extends ItemMasterController {
                 "bindValue":               "requalificationLimit",
                 "numMinValue":             0,
                 "numMaxValue":             999999999,
+                "ngEnterEventName":        "handleEnterKey",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1879,6 +1991,7 @@ class ItemMasterQueryController extends ItemMasterController {
                 "dataSourceName":          "itemmasterdomain.queryObj",
                 "bindValue":               "cureType",
                 "radioGroupOptions":       this.cureTypeArray,
+                "ngEnterEventName":        "handleEnterKey",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1893,6 +2006,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              true,
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1910,6 +2024,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "whoModified",
             "maxlength":               8,
             "helpName":                "Revised_By_or_Reviewed_By",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1928,6 +2043,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "dateModifiedFrom",
             "bindValue2":              "dateModifiedTo",
             "helpName":                "Date_Revised_or_Date_Reviewed",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1942,6 +2058,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              true,
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1959,6 +2076,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "traceBySerialNumber",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Trace_By_group",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1976,6 +2094,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "traceByHeatCode",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Trace_By_group",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -1993,6 +2112,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "traceByLotCode",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Trace_By_group",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2010,6 +2130,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "traceByTraceCode",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Trace_By_group",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2027,6 +2148,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "traceByDateCode",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Trace_By_group",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2044,6 +2166,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "traceByWorkOrder",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Trace_By_group",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2061,6 +2184,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "traceByReceiverNumber",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Trace_By_group",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2078,6 +2202,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "traceByUid",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Trace_By_group",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2095,6 +2220,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "traceByShelfLife",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Shelf_Life_Time_Sensitive",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2111,6 +2237,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "dataSourceName":          "itemmasterdomain.queryObj",
             "bindValue":               "traceByInventoryItemNumber",
             // "ngChangeEventName":       "dataChanged",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2131,6 +2258,7 @@ class ItemMasterQueryController extends ItemMasterController {
         //     // "ngChangeEventName":       "dataChanged",
         //     "helpName":                "Item_Type_GB",
         //     "radioGroupOptions":       this.itemTypeArray,
+        //     "ngEnterEventName":        "handleEnterKey",
         //     "isLockIconVisible":       false,
         //     "isRequiredIconVisible":   false,
         //     "isLookupIconVisible":     false,
@@ -2148,6 +2276,7 @@ class ItemMasterQueryController extends ItemMasterController {
                 "bindValue":               "appliesToFracas",
                 // "ngChangeEventName":       "dataChanged",
                 "helpName":                "Applies_to_FRACAS",
+                "ngEnterEventName":        "handleEnterKey",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -2165,6 +2294,7 @@ class ItemMasterQueryController extends ItemMasterController {
                 "bindValue":               "configurationRequired",
                 // "ngChangeEventName":       "dataChanged",
                 "helpName":                "Configuration_Record",
+                "ngEnterEventName":        "handleEnterKey",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -2182,6 +2312,7 @@ class ItemMasterQueryController extends ItemMasterController {
                 "bindValue":               "lineReplaceableUnit",
                 // "ngChangeEventName":       "dataChanged",
                 "helpName":                "Line_Replaceable_Unit",
+                "ngEnterEventName":        "handleEnterKey",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -2198,6 +2329,7 @@ class ItemMasterQueryController extends ItemMasterController {
                 "dataSourceName":          "itemmasterdomain.queryObj",
                 "bindValue":               "suppressMatAllocToHost",
                 // "ngChangeEventName":       "dataChanged",
+                "ngEnterEventName":        "handleEnterKey",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -2215,6 +2347,7 @@ class ItemMasterQueryController extends ItemMasterController {
                 "bindValue":               "hazmatControlled",
                 // "ngChangeEventName":       "dataChanged",
                 "helpName":                "Hazmat_Controlled",
+                "ngEnterEventName":        "handleEnterKey",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -2233,6 +2366,7 @@ class ItemMasterQueryController extends ItemMasterController {
                 // "ngChangeEventName":       "dataChanged",
                 "maxlength":               10,
                 "helpName":                "MSDS_Number",
+                "ngEnterEventName":        "handleEnterKey",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -2250,6 +2384,7 @@ class ItemMasterQueryController extends ItemMasterController {
                 "bindValue":               "cotsItem",
                 // "ngChangeEventName":       "dataChanged",
                 "helpName":                "COTS_Item",
+                "ngEnterEventName":        "handleEnterKey",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -2267,6 +2402,7 @@ class ItemMasterQueryController extends ItemMasterController {
             //     "bindValue":               "customerReportable",
             //     // "ngChangeEventName":       "dataChanged",
             //     "helpName":                "Customer_Reportable",
+            //     "ngEnterEventName":        "handleEnterKey",
             //     "isLockIconVisible":       false,
             //     "isRequiredIconVisible":   false,
             //     "isLookupIconVisible":     false,
@@ -2284,6 +2420,7 @@ class ItemMasterQueryController extends ItemMasterController {
                 "bindValue":               "softwareRequired",
                 // "ngChangeEventName":       "dataChanged",
                 "helpName":                "Software_Required",
+                "ngEnterEventName":        "handleEnterKey",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -2302,6 +2439,7 @@ class ItemMasterQueryController extends ItemMasterController {
         //     "radioGroupOptions":       this.itemTypeArray,
         //     // "ngChangeEventName":       "dataChanged",
         //     "helpName":                "Software_Type",
+        //     "ngEnterEventName":        "handleEnterKey",
         //     "isLockIconVisible":       false,
         //     "isRequiredIconVisible":   false,
         //     "isLookupIconVisible":     false,
@@ -2316,6 +2454,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              true,
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2333,6 +2472,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "softwareTypeNa",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Software_Type",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2350,6 +2490,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "softwareTypeCsc",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Software_Type",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2367,6 +2508,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "softwareTypeCsci",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Software_Type",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2381,6 +2523,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              true,
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2398,6 +2541,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "itemMake",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "RI_Planning_GB",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2415,6 +2559,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "itemBuy",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "RI_Planning_GB",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2432,6 +2577,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "itemCfeGfe",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "RI_Planning_GB",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2449,6 +2595,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "inspRequired",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "RI_Planning_GB",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2466,6 +2613,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "riPlanningRequired",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "RI_Planning_GB",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2480,6 +2628,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              true,
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2497,6 +2646,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "prvntWoCloseOpenIp",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Prevent_Associated_WO_from",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2514,6 +2664,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "prvntWoCloseOpenNc",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Prevent_Associated_WO_from",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2531,6 +2682,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "prvntWoCloseMissingConfig",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Prevent_Associated_WO_from",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2548,6 +2700,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "prvntWoCloseIncompConfig",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Prevent_Associated_WO_from",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2565,6 +2718,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "prvntWoCloseDeviceConfig",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Prevent_Associated_WO_from",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2582,6 +2736,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "prvntWoCloseRoutedQty",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Prevent_Associated_WO_from",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2596,6 +2751,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              true,
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2613,6 +2769,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "itemTypeEng",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Prevent_Associated_WO_from",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2630,6 +2787,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "itemTypeManf",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Prevent_Associated_WO_from",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2647,6 +2805,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "itemTypePhantom",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Prevent_Associated_WO_from",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2664,6 +2823,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "itemTypeRepair",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Prevent_Associated_WO_from",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2678,6 +2838,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              true,
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2695,6 +2856,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "proprietary",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Proprietary_Export_Restricted",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2713,6 +2875,7 @@ class ItemMasterQueryController extends ItemMasterController {
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Tariff_Code",
             "maxlength":               20,
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2731,6 +2894,7 @@ class ItemMasterQueryController extends ItemMasterController {
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Country",
             "maxlength":               3,
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2749,6 +2913,7 @@ class ItemMasterQueryController extends ItemMasterController {
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Country",
             "maxlength":               10,
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2763,6 +2928,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              true,
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2776,6 +2942,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              true,
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2793,6 +2960,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "autoGenSnOff",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Auto_Generate_Serial_Numbers",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2810,6 +2978,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "autoGenSnScreen",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Auto_Generate_Serial_Numbers",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2827,6 +2996,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "autoGenSnInterface",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Auto_Generate_Serial_Numbers",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2845,6 +3015,7 @@ class ItemMasterQueryController extends ItemMasterController {
             // "ngChangeEventName":       "dataChanged",
             "maxlength":               40,
             "helpName":                "Starting_Serial_Number",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2863,6 +3034,7 @@ class ItemMasterQueryController extends ItemMasterController {
             // "ngChangeEventName":       "dataChanged",
             "maxlength":               40,
             "helpName":                "Last_Serial_Number",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2881,6 +3053,7 @@ class ItemMasterQueryController extends ItemMasterController {
             // "ngChangeEventName":       "dataChanged",
             "maxlength":               40,
             "helpName":                "Ending_Serial_Number",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2894,6 +3067,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              true,
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2911,6 +3085,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "serialNumUniqnessPn",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Serial_Number_Unqns",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2928,6 +3103,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "serialNumUniqnessSn",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Serial_Number_Unqns",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2945,6 +3121,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "serialNumUniqnessFamily",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Serial_Number_Unqns",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2963,6 +3140,7 @@ class ItemMasterQueryController extends ItemMasterController {
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Part_Family",
             "maxlength":               50,
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2981,6 +3159,7 @@ class ItemMasterQueryController extends ItemMasterController {
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "SN_Pattern_Format",
             "maxlength":               40,
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -2994,6 +3173,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              true,
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -3011,6 +3191,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "promptCustSnInfo",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Prompt_for_Customer_SN_during",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -3028,6 +3209,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "allowQtyGreaterThanOne",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Allow_Qty_GreaterThan_1",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -3045,6 +3227,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "manageByAssetNumber",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Manage_By_Asset_Num",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -3062,6 +3245,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "externallyManaged",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Externally_Managed",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -3079,6 +3263,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "bindValue":               "allowSnSpecialChars",
             // "ngChangeEventName":       "dataChanged",
             "helpName":                "Allow_Special_Character_in_a_Serial_Number",
+            "ngEnterEventName":        "handleEnterKey",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,

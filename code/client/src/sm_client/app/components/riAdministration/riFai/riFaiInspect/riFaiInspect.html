@@ -188,7 +188,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-5">
                                     <div class="equal-margin has-feedback">
-                                        <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.currentRecord.faiComplete" ng-click="vm.doReview()">{{vm.vari[0].REVIEW}}</button>
+                                        <button class="btn btn-md btn-primary" ng-disabled="vm.userViewOnly || !vm.domain.currentRecord.faiComplete" ng-click="vm.doReview()">{{vm.vari[0].REVIEW}}</button>
                                     </div>
                                 </div>
                             </div>

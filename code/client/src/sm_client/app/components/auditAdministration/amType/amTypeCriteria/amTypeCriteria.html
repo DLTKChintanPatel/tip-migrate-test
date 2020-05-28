@@ -103,9 +103,8 @@
                             ng-model="vm.domain.currentSelectedRecord.showAuditScoring"
                             ng-change="vm.dataChanged()"
                             ng-disabled="vm.isScreenReadOnly"
+                            ng-options="x.id as x.name for x in vm.auditScoreList"
                         >
-                            <option value="O">O</option>
-                            <option value="D">D</option>
                         </select>               
                     </div>
                 </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 44BC232A07195F7B3946C94042A1180C82E24FF9175544A6EE3B0348B8FD9C2E
+// LINT_TAG AEBE8B66CCBA0936415029033493F0B2F0C0693537C436F6642494E116AC6BEF
 'use strict';
 import $log from 'hlog';
 import RiWarningController from '../riWarning.controller';
@@ -45,6 +45,9 @@ class RiWarningScheduleController extends RiWarningController {
         this.isActiveDeactivateHidden = false;
 
         this.getAgentDetailRiWarningSchedule();
+
+        this.interfaceServer = [];
+        this.getServerInfo();
     }
 
     valueChanged() {
@@ -152,6 +155,7 @@ class RiWarningScheduleController extends RiWarningController {
                 this.enableDisableBtn = this.getVariMessage(this.queryData.agentStatus == 'Stopped' ? "ACTIVE_AGENT" : "DEACTIVATE_AGENT");
                 this.tRIWarningOptions = angular.copy(data.data.agentInfoList[0].agentOptions['TRIWarningOptions.Data']);
                 this.OriginalTRIWarningOptions = angular.copy(data.data.agentInfoList[0].agentOptions['TRIWarningOptions.Data']);
+                this.PageContent = angular.copy(this.tRIWarningOptions.PageContent);
                 this.setScheduleTime();
             } else {
                 this.tRIWarningOptions = {};
@@ -161,6 +165,7 @@ class RiWarningScheduleController extends RiWarningController {
 
     saveScheduleData() {
         let agentOptionsJson = {};
+        this.tRIWarningOptions.PageContent = angular.copy(this.PageContent);
         agentOptionsJson["TRIWarningOptions.Data"] = angular.copy(this.tRIWarningOptions);
         agentOptionsJson["TRIWarningOptions.Data"].ScheduleInterval = this.convertScheduleTimeToString();
         let agentOptionsString = JSON.stringify(agentOptionsJson);
@@ -169,7 +174,8 @@ class RiWarningScheduleController extends RiWarningController {
             "businessUnit":   this.userData.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,
-            "updateOptions":  false
+            "updateOptions":  false,
+            "agentServer":    this.queryData.agentServer
         };
         this.dataService.saveAgentsInfo(params)
             .then(result => result.data)
@@ -181,6 +187,7 @@ class RiWarningScheduleController extends RiWarningController {
                     this.queryData = angular.copy(data.agentInfo);
                     this.OriginalTRIWarningOptions = angular.copy(data.agentInfo.agentOptions['TRIWarningOptions.Data']);
                     this.tRIWarningOptions = angular.copy(this.OriginalTRIWarningOptions);
+                    this.PageContent = angular.copy(this.tRIWarningOptions.PageContent);
                     this.setScheduleTime();
                 }
             });
@@ -189,6 +196,7 @@ class RiWarningScheduleController extends RiWarningController {
     cancelSaving() {
         this.recordEdited = false;
         this.tRIWarningOptions = angular.copy(this.OriginalTRIWarningOptions);
+        this.PageContent = angular.copy(this.tRIWarningOptions.PageContent);
         this.setScheduleTime();
     }
 
@@ -252,6 +260,17 @@ class RiWarningScheduleController extends RiWarningController {
             }
         }
         this.valueChanged();
+    }
+
+    getServerInfo() {
+        this.dataService.getAgentServers().then(data => {
+            if (data.data.agentServers) {
+                this.interfaceServer = data.data.agentServers;
+                this.interfaceServer.sort();
+            } else {
+                this.interfaceServer = [];
+            }
+        });
     }
 }
 

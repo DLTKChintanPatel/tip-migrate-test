@@ -17,7 +17,7 @@
             <h4>{{ vm.vari[0].SPECIFIC_CRITERIA}}</h4>
         </div>
         <div class="col-md-4 col-sm-4">
-            <button class="btn btn-md btn-default" ng-disabled="vm.domain.createNewDisable || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.critRev > 0) || vm.domain.headerDisable" ng-click="vm.copyHeader()">{{vm.vari[0].COPY_HEADER}}</button>
+            <button class="btn btn-md btn-default" ng-disabled="vm.domain.createNewDisable || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.critRev > 0) || vm.domain.headerDisable || vm.domain.disableCopyHeader" ng-click="vm.copyHeader()">{{vm.vari[0].COPY_HEADER}}</button>
             <button class="btn btn-md btn-default" ng-disabled="vm.domain.createNewDisable" ng-click="vm.openCopyWizard()">{{vm.vari[0].COPY_WIZARD}}</button>
             <button class="btn btn-md btn-default" ng-hide="!vm.domain.ipSetup.enableIpCriteriaImport == 'T'" ng-disabled="vm.domain.createNewDisable || vm.domain.ipPwadmin.allowIpCriteriaImport == 'F'" ng-click="vm.importIpCriteria()">{{vm.vari[0].IMPORT_CRITERIA}}</button>
         </div>
@@ -55,7 +55,7 @@
     <div class="row margin-btn-rows">
         <div class="col-md-3 col-sm-3 has-feedback">
             <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_NUMBER}}</label>
-            <input id="partNumber" type="text" ng-model="vm.domain.headerData.partNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="partNumber" autocomplete="off"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input id="partNumber" type="text" ng-model="vm.domain.headerData.partNumber" class="form-control" ng-blur="vm.populateForPartNumber()" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="partNumber" autocomplete="off"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-3 col-sm-3">
             <label ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_REVISION}}</label>
@@ -311,7 +311,7 @@
                         </div>
                         <div class="col-sm-6">
                             <div class="input-group add-on" style="width: 100%;">
-                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partNumber" capitalize="true"  name="none" autocomplete="off"/>
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partNumber" ng-blur="vm.populateNewHeaderForPartNumber()" capitalize="true"  name="none" autocomplete="off"/>
                                 <span ng-click="vm.openNewHeaderPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
@@ -339,7 +339,8 @@
                 <div id="copyCriteriaResult" class="tabcontent-copywizard white-bk">
                         <div class="row margin-btn-rows">
                             <div class="pull-right">
-                                <button type="button" class="btn btn-default" ng-click="vm.copyCritCancelClick()" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                                <button type="button" class="btn btn-default" ng-click="vm.copyCritCancelClick()" ng-show="!vm.isCritCreated" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</button>
+                                <button type="button" class="btn btn-default" ng-click="vm.copyCritCancelClick()" ng-show="vm.isCritCreated" ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK}}</button>
                                 <!-- <button type="button" class="btn btn-default" ng-disabled="true" ng-attr-title="{{vm.vari[0].CLEAR}}" >{{vm.vari[0].CLEAR }}</button> -->
                                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].BACK}}" ng-click="vm.navBackTab('copyCriteriaResultTab')" onclick="openTab(event, 'newHeader')">{{vm.vari[0].BACK_ARROW }}</button>
                                 <button type="button" class="btn btn-primary" ng-disabled="vm.isCritCreated" ng-click="vm.createCritFromWizard()" ng-attr-title="{{vm.vari[0].DONE}}">{{vm.vari[0].DONE }}</button>

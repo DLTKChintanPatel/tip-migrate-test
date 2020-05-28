@@ -1,4 +1,4 @@
-// LINT_TAG E3538FE814F099FFB7343AF759E60392C381412EBE76B9F5D38C2BDAFCA830D7
+// LINT_TAG 22692E67D0172DBC430FD0E1D91D2AA71C44A772EF9732CE361B992E4A628737
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -22,7 +22,7 @@ class LoginIdDetailsController extends LoginIdController {
         this.isScreenReadOnly = false;
         this.setMenuItemAccess("ACtsFormView319");
         if (!this.domain.isScreenReadOnly) {
-            if (this.userData.menuAccessMap.ACtsAccessControlPrivileges319.accessType == "E" && this.domain.acPwAdmin && this.domain.acPwAdmin.alwFullOrLimitedLoginEdit == 0) {
+            if (this.userData.menuAccessMap.ACtsAccessControlPrivileges319 && this.userData.menuAccessMap.ACtsAccessControlPrivileges319.accessType == "E" && this.domain.acPwAdmin && this.domain.acPwAdmin.alwFullOrLimitedLoginEdit == 0) {
                 this.isScreenReadOnly = false;
                 this.domain.isScreenReadOnly = true;
             }

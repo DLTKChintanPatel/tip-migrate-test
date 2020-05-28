@@ -22,6 +22,14 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
+                <label>{{vm.vari[0].LOCK_VALUE}}</label>
+                <input type="number" maxlength="50" class="form-control input-sm" ng-model="vm.domain.queryData.lockValue"/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin">
                 <label ng-mouseenter="vm.openHelpInfo('Locked_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCKED_BY}}</label>
                 <input type="text" maxlength="8" class="form-control input-sm" ng-model="vm.domain.queryData.lockBy" style="text-transform: lowercase;" name="none" autocomplete="off"/>
             </div>

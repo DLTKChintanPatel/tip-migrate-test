@@ -1,4 +1,4 @@
-// LINT_TAG E9789C7C67E4B0EDD67D1B3D19199E17E785E204BE3D9490017DB2880F8BC72F
+// LINT_TAG 5319405982BE5B43736562C018F10A8F9A37835167BA9F6B92EA02159ADAA1EA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -23,7 +23,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         this.opStepListGenericName = 'mfgRoutingStepGridListGenericName';
         if (this.domain.routingData && this.domain.routingData.operationSteps) {
             this.opStepListGridData = this.domain.routingData.operationSteps;
-            this.fillOpCodeDesc();
+            // this.fillOpCodeDesc();
         }
         this.opRecordedEdited = false;
         this.recordEdited = false;
@@ -47,7 +47,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
                 let dataGrid = getGridInstance( self.gridListContainer );
                 dataGrid.selectRows(self.selectedStep, false );
-                self.calculateGOperationPks();
+                // self.calculateGOperationPks();
             } else {
                 self.opStepListGridData = [];
                 self.domain.routingData.operationSteps = self.opStepListGridData;
@@ -83,15 +83,15 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
     }
 
     calculateGOperationPks() {
-        this.opStepListGridData = this.opStepListGridData.map(row => {
-            this.operationCodes.forEach(op => {
-                if (op.operationCode == row.operationCode) {
-                    row.commonOperation = op.commonOperation;
-                }
-            });
-            return row;
-        });
-        this.fillOpCodeDesc();
+        // this.opStepListGridData = this.opStepListGridData.map(row => {
+        //     this.operationCodes.forEach(op => {
+        //         if (op.operationCode == row.operationCode) {
+        //             row.commonOperation = op.commonOperation;
+        //         }
+        //     });
+        //     return row;
+        // });
+        // this.fillOpCodeDesc();
     }
 
     // getOperationCodeDetailsListForMfg() {
@@ -129,9 +129,9 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 } else {
                     // this.updateValueMap = true;
                     this.operationCodes = data.data.operationList ? data.data.operationList : [];
-                    this.calculateGOperationPks();
+                    // this.calculateGOperationPks();
                     this.gridListConfig = this.getListGridConfigs(this);
-                    this.fillOpCodeDesc();
+                    // this.fillOpCodeDesc();
                 }
             });
     }
@@ -203,7 +203,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             }
         }
 
-        if (data.opControlInspection != "T" && data.launchExternalType != "N") {
+        if (data.opControlInspection != "T" && data.launchExternalType != "N" && data.launchExternalType != "P") {
             response = false;
             this.warningMessage = this.vari[0].OPERATION_CODE_NOT_INSPECTION;
             angular.element('#generalRoutingOpWarningModal').modal('show');
@@ -329,7 +329,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         this.domain.clonedRoutingData = angular.copy(this.domain.routingData);
                         // this.getOperationCodeDetailsListForMfg();
                         this.opStepListGridData = data.data.operationSteps;
-                        this.fillOpCodeDesc();
+                        // this.fillOpCodeDesc();
                         this.domain.newRouteRecord = false;
                         this.domain.routeRecordEdited = false;
                         this.recordEdited = false;
@@ -348,6 +348,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         // this.$timeout(() => {
                         this.getOperationCodes();
                         // }, 0);
+                        this.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
                     }
                 });
         }
@@ -941,11 +942,11 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
     }
 
     fillOpCodeDesc() {
-        if (this.opStepListGridData) {
-            for (let i = 0; i < this.opStepListGridData.length ; i++) {
-                this.fillRowOpCodeDesc(this.opStepListGridData[i]);
-            }
-        }
+        // if (this.opStepListGridData) {
+        //     for (let i = 0; i < this.opStepListGridData.length ; i++) {
+        //         this.fillRowOpCodeDesc(this.opStepListGridData[i]);
+        //     }
+        // }
     }
 
     workCenterFind(index) {

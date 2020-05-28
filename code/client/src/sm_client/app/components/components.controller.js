@@ -1,4 +1,4 @@
-// LINT_TAG 4D318AFEE0F232517E3D32A109A17F04D27A21533F6F82AD338D877D0C7B8DB6
+// LINT_TAG 32EAF20DD119E8CA5BE8FD2E8B9549DC6E98E830D8EF3E23D91295F17FE9F815
 /**
  * Base controller class
  */
@@ -393,8 +393,13 @@ class ComponentController {
     }
 
     springlogout() {
-        this.dataService.springLogout().then(result2 => {
-            if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
+        this.dataService.springLogout().then(() => {
+            let link = window.location.href;
+            if (link.includes("/sfe/")) {
+                window.location.replace("./../sfe/login.html");
+            } else if (link.includes("/views/")) {
+                window.location.replace("login.html");
+            } else if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
                 window.location.replace("./../sfe/login.html");
             } else {
                 window.location.replace("login.html");
@@ -1956,10 +1961,10 @@ class ComponentController {
         //    firstPick   - This is a boolean indicating whether to automatically open the topic from the first search result that is
         //                  returned by the search query (see searchQuery parameter). Use null if no search query was specified.
         //
-        let timer = setTimeout(function () {
+        /*let timer = setTimeout(function () {
             FMCOpenHelp( helpId, null, null, null );
         }, 5000);
-        self_.timer = timer;
+        self_.timer = timer;*/
     }
 
     cleanHelpTimer(timer) {
@@ -2050,6 +2055,11 @@ class ComponentController {
                 angular.element('#' + id).focus();
             }
         }, 50);
+    }
+
+    //https://dev.to/alldanielscott/how-to-compare-numbers-correctly-in-javascript-1l4i
+    compareDecimalEqual(a, b, delta = Number.EPSILON) {
+        return Math.abs(a - b) < delta;
     }
 }
 

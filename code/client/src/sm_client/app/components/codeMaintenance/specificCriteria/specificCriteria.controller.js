@@ -1,4 +1,4 @@
-// LINT_TAG A1F7E7829E75953930660B3D181DBBAD2CB98946CD4768DC30A006C30403917F
+// LINT_TAG D2AF2872F0AD49978EEBA44507F8E5737FCBCF2C639647F8CA7658062D098DB0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -22,6 +22,7 @@ class SpecificCriteriaController extends ComponentController {
         this.Scope = $scope.vm;
         this.critCodeScope = $scope;
         this.$state = $state;
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.specificCriteriaService = specificcriteriaservice;
@@ -46,6 +47,9 @@ class SpecificCriteriaController extends ComponentController {
             "processCode":   "PROCESS_CODE"
         };
 
+        if (!this.$state.previousState.name.includes("app.specificcriteria")) {
+            this.domain.ipSetup = null;
+        }
         this.getIpPwAdmin();
         this.getIpSetup();
         this.gridCanEdit = false;
@@ -64,6 +68,8 @@ class SpecificCriteriaController extends ComponentController {
         this.prevSpecCritGridConfig = this.getPrevSpecCritWizListGridConfig();
         this.prevSpecCritGenericName = this.enums.PREV_SPEC_CRIT_WIZ_LIST_GENERIC_NAME;
         this.isCritCreated = false;
+
+        this.domain.disableCopyHeader = true;
 
         this.showError = false;
 
@@ -289,6 +295,7 @@ class SpecificCriteriaController extends ComponentController {
         if (rowData && rowData.length > 0 && rowData[0] && rowData[0].partNumber) {
             if (this.findFormTarget == 'main') {
                 this.domain.headerData.partNumber = rowData[0].partNumber;
+                this.domain.headerData.partRevision = rowData[0].partRevision;
             } else if (this.findFormTarget == 'copyCriteria') {
                 this.copyWizQuery.partNumber = rowData[0].partNumber;
                 //this.copyWizQuery.partRevision = rowData[0].partRevision;
@@ -298,6 +305,32 @@ class SpecificCriteriaController extends ComponentController {
                     this.newHeaderObj.partRevision = rowData[0].partRevision;
                 }
             }
+        }
+    }
+
+    populateForPartNumber () {
+        let params = {
+            "partNumber":   this.domain.headerData.partNumber,
+            "businessUnit": this.userData.businessUnit,
+        };
+        this.dataService.getItemMaster(params).then(result => result.data).then(data => {
+            if (!data.message && data.itemMaster) {
+                this.domain.headerData.partRevision = data.itemMaster.partRevision;
+            }
+        });
+    }
+
+    populateNewHeaderForPartNumber () {
+        if (this.domain.ipSetup.ignorePartRev != 'T') {
+            let params = {
+                "partNumber":   this.newHeaderObj.partNumber,
+                "businessUnit": this.userData.businessUnit,
+            };
+            this.dataService.getItemMaster(params).then(result => result.data).then(data => {
+                if (!data.message && data.itemMaster) {
+                    this.newHeaderObj.partRevision = data.itemMaster.partRevision;
+                }
+            });
         }
     }
 
@@ -354,6 +387,11 @@ class SpecificCriteriaController extends ComponentController {
                     angular.element("#specCriteriaParentWarningModal").modal("show");
                     return;
                 }
+            }
+            if (this.domain.modifiedCritRecord.preloadQtyType == 'S' && (!this.domain.modifiedCritRecord.numberRowsPerPiece || this.domain.modifiedCritRecord.numberRowsPerPiece < 1)) {
+                this.warningMessage = this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE');
+                angular.element("#specCriteriaParentWarningModal").modal("show");
+                return;
             }
             this.domain.userAcceptedWarnings = [];
             return this.saveDataToDb();
@@ -512,10 +550,13 @@ class SpecificCriteriaController extends ComponentController {
     preventWarningMessageClickOk () {
         switch ( this.warningMessage ) {
             case this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING:
-                setTimeout( "$( '#critCode' ).focus()", 10 );
+                this.timeout(() => $( '#critCode' ).focus(), 10 );
                 break;
             case this.vari[0].IP_CRIT_EXIST:
-                setTimeout( "$( '#operationCode' ).focus()", 10 );
+                this.timeout(() => $( '#operationCode' ).focus(), 10 );
+                break;
+            case this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE'):
+                this.timeout(() => $('#numberRowsPerPiece').focus(), 10);
                 break;
             default:
                 break;
@@ -863,6 +904,10 @@ class SpecificCriteriaController extends ComponentController {
             this.warningMessage = this.vari[0].SELECT_ATLEAST_ONE_CRITERIA_TO_PROCEED;
             angular.element("#specCriteriaParentWarningModal").modal("show");
         }
+    }
+
+    clearWizQuery () {
+        this.copyWizQuery = {};
     }
 
     clearNewHeader() {

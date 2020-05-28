@@ -17,7 +17,7 @@
             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].INITIATE}}" ng-disabled="!vm.canInitiate()" ng-click="vm.initiate()">
                 {{vm.vari[0].INITIATE }}
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.domain.gtSelectRow || vm.domain.recordEdited || vm.domain.gtSelectRow.inspStatus == 'W'" ng-if="(vm.domain.processChoice == 'C' && vm.userData.gtData.gtPwadmin.alwRvrsRvsCal == 'T') || (vm.domain.processChoice == 'P' && vm.userData.gtData.gtPwadmin.alwRvrsRvsPm == 'T')" ng-click="vm.reverseGT()">
+            <button class="btn" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.domain.gtSelectRow || vm.domain.recordEdited || vm.domain.gtSelectRow.inspStatus == 'W' || vm.domain.viewOnlyUser" ng-if="(vm.domain.processChoice == 'C' && vm.userData.gtData.gtPwadmin.alwRvrsRvsCal == 'T') || (vm.domain.processChoice == 'P' && vm.userData.gtData.gtPwadmin.alwRvrsRvsPm == 'T')" ng-click="vm.reverseGT()">
             {{ vm.vari[0].REVERSE }}
             </button>
             <button class="btn btn-primary" type="button" ng-click="vm.openPreviewCriteriaModal()" ng-disabled="vm.domain.recordEdited || !vm.canInitiate()" ng-attr-title="{{vm.vari[0].PREVIEW_CRITERIA}}" style="width: 140px;">{{vm.vari[0].PREVIEW_CRITERIA}}</button>
@@ -334,19 +334,19 @@
                             <legend class="scheduler-border">{{vm.vari[0].REPORT_OPTION}}</legend>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <label><input type="radio" ng-model="vm.processReport.reportOption" value="currentToolNumber" />
+                                    <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-model="vm.processReport.reportOption" value="currentToolNumber" />
                                         {{vm.vari[0].CURRENT_ASSET_NUMBER}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <label><input type="radio" ng-model="vm.processReport.reportOption" value="listOfAllToolNumbers" />
+                                    <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-model="vm.processReport.reportOption" value="listOfAllToolNumbers" />
                                         {{vm.vari[0].LIST_OF_SELECTED_ASSET_NUMBERS}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <label><input type="radio" ng-model="vm.processReport.reportOption" value="selectedToolNumbers" />
+                                    <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-model="vm.processReport.reportOption" value="selectedToolNumbers" />
                                         {{vm.vari[0].SELECTED_ASSET_NUMBERS}}</label>
                                 </div>
                             </div>
