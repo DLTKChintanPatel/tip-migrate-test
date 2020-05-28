@@ -1,4 +1,4 @@
-// LINT_TAG B62F0E976C3CC811E75DB984C5DD4F6CE9CFFADCFCB25CF63F0A91A4EEC50930
+// LINT_TAG 4ACC3A12FD8E1C5649127DB95B32513A36AAF57745FE61FEC4E9841F2DE7539E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -672,7 +672,7 @@ public class InterfaceDAO {
             response.setBusinessUnit(businessUnit);
             response.setTableName(tableName);
         }
-        if (Object.isNull(response.getDateModified())) {
+        if (Objects.isNull(response.getDateModified())) {
             response.setDateModified(dateUtils.getDateForMissingGHostTableDate());
         }
         return response;
