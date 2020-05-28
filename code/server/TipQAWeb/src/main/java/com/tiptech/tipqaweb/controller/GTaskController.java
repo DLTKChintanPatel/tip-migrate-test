@@ -117,6 +117,22 @@ public class GTaskController {
         return response;
     }
 
+    @RequestMapping(value = "/g/completeOrReopenTasks", method = RequestMethod.PUT)
+    public GTaskPlanListDTO completeOrReopenSelectedTasks(@RequestBody GTaskPlanUpdateDTO request) {
+        GTaskPlanListDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = gTaskService.completeOrReopenSelectedTasks(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GTaskPlanListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/g/getGTaskPlanTemplates", method = RequestMethod.PUT)
     public GTaskPlanTemplatesDTO getGTaskPlanTemplates(@RequestBody GTaskBaseDTO req) {
         GTaskPlanTemplatesDTO response = null;

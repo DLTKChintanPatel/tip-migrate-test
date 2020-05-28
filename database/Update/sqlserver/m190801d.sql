@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE DM_TYPE_EXT (
+  if Not exists (select * from sysobjects where name = 'DM_TYPE_EXT')
+    CREATE TABLE DM_TYPE_EXT (
 	  DM_TYPE_PK NUMERIC(10,0) NOT NULL,
 	  BUSINESS_UNIT NVARCHAR(3) NOT NULL,
 	  TYPE_CODE NVARCHAR(2) NOT NULL,	
@@ -35,7 +36,8 @@ Begin
 	  NOTI_TEMPLT_ESCALATION NVARCHAR(100) DEFAULT 'DEFAULT DM ESCALATION TEMPLATE'
 	);
 
-	ALTER TABLE DM_TYPE_EXT ADD CONSTRAINT DM_TYPE_EXT_PK PRIMARY KEY (DM_TYPE_PK);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'DM_TYPE_EXT')
+    ALTER TABLE DM_TYPE_EXT ADD CONSTRAINT DM_TYPE_EXT_PK PRIMARY KEY (DM_TYPE_PK);
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

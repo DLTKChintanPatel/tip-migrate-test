@@ -9,13 +9,9 @@
  New Fields: N/A
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_column_exists number := 0;
 BEGIN
   filename := 'o190808d';
   res := update_begin_step(filename, '7.10.10');
@@ -30,19 +26,14 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'CARRY_FORWARD_DATA'
-		  and upper(table_name) = 'G_UI_ELEMENTS';
-	  if (v_column_exists = 0) then
-		Execute Immediate 'alter table G_UI_ELEMENTS add CARRY_FORWARD_DATA varchar2(1 char)';
-	  end if;
+	  Execute Immediate
+	  'alter table G_UI_ELEMENTS add CARRY_FORWARD_DATA varchar2(1 char)';
 	  
 	  Execute Immediate
 	  'update G_UI_ELEMENTS set CARRY_FORWARD_DATA = ''F''';
 	  
 	  Execute Immediate
-	  'alter table G_UI_ELEMENTS modify (CARRY_FORWARD_DATA varchar2(1 char))';
+	  'alter table G_UI_ELEMENTS modify (CARRY_FORWARD_DATA varchar2(1 char) not null)';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -54,4 +45,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

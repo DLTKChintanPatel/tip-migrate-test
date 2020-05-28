@@ -25,7 +25,8 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-	CREATE TABLE STG_SN_CONFIG (
+	if Not exists (select * from sysobjects where name = 'STG_SN_CONFIG')
+	  CREATE TABLE STG_SN_CONFIG (
 		STG_SN_CONFIG_ID numeric(10,0) IDENTITY(1,1) NOT NULL,
 		BUSINESS_UNIT nvarchar(3) NOT NULL,
 		ECP_NUMBER nvarchar(30),
@@ -106,7 +107,7 @@ Begin
 		HOST_MRP_TYPE nvarchar(20) DEFAULT 'TIPQA' NOT NULL,
 		HOST_ORGANIZATION nvarchar(10),
 		CONSTRAINT STG_SN_CONFIG_PK PRIMARY KEY (STG_SN_CONFIG_ID)
-	)
+	  );
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

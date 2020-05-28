@@ -1,4 +1,4 @@
-// LINT_TAG D5A0F3E80E6673196711B83602AFD393C8B9C85057847F81609221723CC32946
+// LINT_TAG E21625C09F260E03F703CD79DE8F63C9A6B791FCD16E4997FEAEDFF9CEE4A874
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -813,6 +813,7 @@ public class AccessControlDAO extends BaseDAO {
         if (acIdsBumExt!= null) {
             acIdsBum.setMdAccess(acIdsBumExt.getMdAccess());
             acIdsBum.setTcmAccess(acIdsBumExt.getTcmAccess());
+            acIdsBum.setDmViewerOnly(acIdsBumExt.getDmViewerOnly());
         }
 
         return acIdsBum;
@@ -951,6 +952,7 @@ public class AccessControlDAO extends BaseDAO {
         if (acIdsBumExt != null) {
             acIdsBumExt.setMdAccess(login.getMdAccess());
             acIdsBumExt.setTcmAccess(login.getTcmAccess());
+            acIdsBumExt.setDmViewerOnly(login.getDmViewerOnly());
             session.update(acIdsBumExt);
         } else {
             acIdsBumExt = new AcIdsBumExt();
@@ -958,6 +960,7 @@ public class AccessControlDAO extends BaseDAO {
             acIdsBumExt.setBusinessUnit(login.getBusinessUnit());
             acIdsBumExt.setMdAccess(login.getMdAccess());
             acIdsBumExt.setTcmAccess(login.getTcmAccess());
+            acIdsBumExt.setDmViewerOnly(login.getDmViewerOnly());
             session.save(acIdsBumExt);
         }
     }
@@ -968,6 +971,7 @@ public class AccessControlDAO extends BaseDAO {
         bumAuditExt.setBusinessUnit(acIdsBumAudit.getBusinessUnit());
         bumAuditExt.setMdAccess(acIdsBumAudit.getMdAccess());
         bumAuditExt.setTcmAccess(acIdsBumAudit.getTcmAccess());
+        bumAuditExt.setDmViewerOnly(acIdsBumAudit.getDmViewerOnly());
         bumAuditExt.setRevision(acIdsBumAudit.getRevision());
         session.save(bumAuditExt);
     }

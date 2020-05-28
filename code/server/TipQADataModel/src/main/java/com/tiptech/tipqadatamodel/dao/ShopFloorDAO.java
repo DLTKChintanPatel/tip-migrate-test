@@ -1,4 +1,4 @@
-// LINT_TAG 51FBE328D6E5E6D1CE4F6A063D1444AB825675C13972DC9D4B7C515A55BF02F1
+// LINT_TAG 26DCD2CFD3D2E85860941908E797188567993E504D6E940B26F2BB2D99C08EC1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1902,7 +1902,10 @@ public class ShopFloorDAO extends BaseDAO {
             gHostTrans.setStepOrder(steps.getStepOrder());
             gHostTrans.setStepOrderSub(steps.getStepOrderSub());
             gHostTrans.setHoldStatus("F");
-            gHostTrans.setQtyAccepted(new BigDecimal(operationStepsReq.getDateCodeQuantity()));
+            gHostTrans.setQtyAccepted(
+                    (operationStepsReq != null && operationStepsReq.getDateCodeQuantity() != null) ?
+                            new BigDecimal(((Number)operationStepsReq.getDateCodeQuantity()).toString()) :
+                            (operationStepsReq.getQtyAccepted() != null ? operationStepsReq.getQtyAccepted() : BigDecimal.ZERO));
             gHostTrans.setQtyRejected(BigDecimal.ZERO);
             gHostTrans.setQtyScrap(BigDecimal.ZERO);
             gHostTrans.setQtyDestroyed(BigDecimal.ZERO);

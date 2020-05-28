@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE IP_NUM_CUST_DATA_CALC_HIST (
+  if Not exists (select * from sysobjects where name = 'IP_NUM_CUST_DATA_CALC_HIST')
+    CREATE TABLE IP_NUM_CUST_DATA_CALC_HIST (
 	  IP_NUM_CUST_DATA_CALC_HIST_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
 	  WHO_MODIFIED nvarchar(8) NOT NULL,
 	  DATE_MODIFIED datetime NOT NULL,
@@ -53,7 +54,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Alter Table IP_NUM_CUST_DATA_CALC_HIST Add Constraint IP_NUM_CUST_DATA_CALC_HIST_PK Primary Key (IP_NUM_CUST_DATA_CALC_HIST_PK);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'IP_NUM_CUST_DATA_CALC_HIST')
+    Alter Table IP_NUM_CUST_DATA_CALC_HIST Add Constraint IP_NUM_CUST_DATA_CALC_HIST_PK Primary Key (IP_NUM_CUST_DATA_CALC_HIST_PK);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

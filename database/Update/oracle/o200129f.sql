@@ -7,9 +7,6 @@
        desc: add find forms to fields for AM, CA, and NC
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -201,3 +198,4 @@ BEGIN
   End If;	 
 END;
 /
+Exit;

@@ -9,9 +9,6 @@
  New Fields: SEND_BUYER_MAT_OVER_CONS_NOTIF, MATL_OVER_CONS_NOTIF_TEMPLATE
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -42,14 +39,8 @@ BEGIN
 	  execute immediate
 	  'update G_ITEM_MASTER_EXT set SEND_BUYER_MAT_OVER_CONS_NOTIF = ''F'' where SEND_BUYER_MAT_OVER_CONS_NOTIF is null';
 	  
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'MATL_OVER_CONS_NOTIF_TEMPLATE'
-		  and upper(table_name) = 'TCM_SETUP';
-	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'alter table TCM_SETUP add MATL_OVER_CONS_NOTIF_TEMPLATE varchar2(100 char)';
-	  end if;
+	  execute immediate
+	  'alter table TCM_SETUP add MATL_OVER_CONS_NOTIF_TEMPLATE varchar2(100 char)';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -61,4 +52,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

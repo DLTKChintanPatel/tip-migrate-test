@@ -1,4 +1,4 @@
-// LINT_TAG 6DFD47D1414B85DDA12013922D500623BB6FD51D11817E75B9083E5559E5E13F
+// LINT_TAG 1287B3E92F67A3009F7EA33AC26370E33E4CE9F10FCB4DCD99A61F274D8C7D4A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -169,5 +169,28 @@ public class SrReceiverDAO extends BaseDAO {
         cr.add(Restrictions.eq("srReceiverPk", srReceiverPk));
         return (SrReceiver) cr.uniqueResult();
     }
-    
+
+
+    public List<SrReceiver> getSrReceiverListOrderByLotQty(String receiverNum, String businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SrReceiver> criteria = builder.createQuery(SrReceiver.class);
+        Root<SrReceiver> root = criteria.from(SrReceiver.class);
+        final List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("receiverNum"), receiverNum));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.orderBy(builder.asc(root.get("lotQty")));
+        List<SrReceiver> srReceivers = (List<SrReceiver>)session.createQuery(criteria).getResultList();
+        if(!isNull(srReceivers)) {
+            for(SrReceiver srReceiver : srReceivers) {
+                session.detach(srReceiver);
+            }
+            return srReceivers;
+        } else {
+            return new ArrayList<>();
+        }
+    }
+
 }

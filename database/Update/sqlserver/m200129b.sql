@@ -24,8 +24,10 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	ALTER TABLE SN_SPEC_INSTRUCTIONS ADD MRP_ROUTE_REV varchar(6) NULL;
-	ALTER TABLE SN_SPEC_INSTRUCTIONS ADD ALTERNATE varchar(10) NULL;
+	IF COL_LENGTH('SN_SPEC_INSTRUCTIONS','MRP_ROUTE_REV') IS NULL
+	 ALTER TABLE SN_SPEC_INSTRUCTIONS ADD MRP_ROUTE_REV varchar(6) NULL;
+	IF COL_LENGTH('SN_SPEC_INSTRUCTIONS','ALTERNATE') IS NULL
+	 ALTER TABLE SN_SPEC_INSTRUCTIONS ADD ALTERNATE varchar(10) NULL;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

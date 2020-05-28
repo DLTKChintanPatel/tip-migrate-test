@@ -9,14 +9,9 @@
  New Fields: 
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  trigger_exists exception;
-  pragma exception_init(trigger_exists, -38824);
 BEGIN
   filename := 'o190809a';
   res := update_begin_step(filename, '7.10.10');
@@ -31,13 +26,9 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		begin
-			Execute Immediate
-		    'CREATE OR REPLACE TRIGGER AM_RESULT_TRG BEFORE INSERT ON AM_RESULT FOR EACH ROW WHEN ((NEW.AM_RESULT_PK IS NULL) OR (NEW.AM_RESULT_PK < 1)) BEGIN :NEW.AM_RESULT_PK := AM_RESULT_SEQ.NEXTVAL; END;';
-		exception
-		   WHEN trigger_exists THEN
-			NULL;
-		end;
+	  Execute Immediate
+	  'CREATE OR REPLACE TRIGGER AM_RESULT_TRG BEFORE INSERT ON AM_RESULT FOR EACH ROW WHEN ((NEW.AM_RESULT_PK IS NULL) OR (NEW.AM_RESULT_PK < 1)) BEGIN :NEW.AM_RESULT_PK := AM_RESULT_SEQ.NEXTVAL; END;';
+	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
@@ -48,4 +39,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

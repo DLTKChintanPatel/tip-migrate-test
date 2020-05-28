@@ -9,13 +9,9 @@
  New Fields: ALTERNATE
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_column_exists number := 0;
 BEGIN
   filename := 'o190516a';
   res := update_begin_step(filename, '7.10.9');
@@ -30,22 +26,11 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-    Select count(*) into v_column_exists
-    from user_tab_cols
-    where upper(column_name) = 'ALTERNATE'
-      and upper(table_name) = 'G_MANUFACTURING_PLAN';
-    if (v_column_exists = 0) then
-      execute immediate 'alter table G_MANUFACTURING_PLAN add ALTERNATE varchar2(10 char)';
-    end if;
+	  Execute Immediate
+	  'alter table G_MANUFACTURING_PLAN add ALTERNATE varchar2(10 char)';
 	  
-	  
-    Select count(*) into v_column_exists
-    from user_tab_cols
-    where upper(column_name) = 'ALTERNATE'
-      and upper(table_name) = 'G_MANUFACTURING_PLAN_AUDIT';
-    if (v_column_exists = 0) then
-      execute immediate 'alter table G_MANUFACTURING_PLAN_AUDIT add ALTERNATE varchar2(10 char)';
-    end if;
+	  Execute Immediate
+	  'alter table G_MANUFACTURING_PLAN_AUDIT add ALTERNATE varchar2(10 char)';
 	  
 	  
 	  -- ----------------------------------------------------------------------
@@ -58,4 +43,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

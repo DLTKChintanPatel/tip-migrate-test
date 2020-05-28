@@ -9,14 +9,9 @@
  New Fields: 
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  already_exists exception;
-  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190627c';
   res := update_begin_step(filename, '7.10.9');
@@ -31,20 +26,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  BEGIN
-		    Execute Immediate 
-			  'CREATE TABLE G_AQL_SAMPLE_EXT (
-				G_AQL_SAMPLE_PK NUMBER(10,0) NOT NULL,
-				REVISED_BY varchar2(8 char) NOT NULL,
-				DATE_REVISED date NOT NULL,
-				BUSINESS_UNIT varchar2(3 char) NOT NULL
-			  )';
-			 exception
-			  WHEN already_exists THEN
-				NULL; -- suppresses ORA-00955 exception
-	  END;
-
-
+	  Execute Immediate 
+	  'CREATE TABLE G_AQL_SAMPLE_EXT (
+	    G_AQL_SAMPLE_PK NUMBER(10,0) NOT NULL,
+		REVISED_BY varchar2(8 char) NOT NULL,
+		DATE_REVISED date NOT NULL,
+		BUSINESS_UNIT varchar2(3 char) NOT NULL
+	  )'; 
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -56,4 +44,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

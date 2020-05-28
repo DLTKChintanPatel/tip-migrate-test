@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	alter table G_DLL_CODES alter column CODE_DESC nvarchar(255);
+    IF COL_LENGTH('G_DLL_CODES','CODE_DESC') IS NOT NULL
+      alter table G_DLL_CODES alter column CODE_DESC nvarchar(255);
 	
 
 	
@@ -45,8 +46,11 @@ Begin
 
 	Update G_DLL_CODETYPES set DESC_LENGTH = 255 where CODE_NAME = 'Causes';
 
-	if exists (select * from sysindexes where name = 'GDLLCODES001') DROP INDEX G_DLL_CODES.GDLLCODES001;
-	CREATE UNIQUE INDEX GDLLCODES001 ON G_DLL_CODES (CODETYPE_SN, CODE_ID, BUSINESS_UNIT, PARENT_PK);
+	if exists (select * from sysindexes where name = 'GDLLCODES001') 
+    DROP INDEX G_DLL_CODES.GDLLCODES001;
+  
+  if Not exists (select * from sysindexes where name = 'GDLLCODES001')
+    CREATE UNIQUE INDEX GDLLCODES001 ON G_DLL_CODES (CODETYPE_SN, CODE_ID, BUSINESS_UNIT, PARENT_PK);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

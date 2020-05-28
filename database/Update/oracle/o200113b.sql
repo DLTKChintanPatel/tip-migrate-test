@@ -8,13 +8,9 @@
        desc: Add AUTO_GEN_LABEL column in TCM_SETUP table.
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_column_exists number := 0;
 BEGIN
   filename := 'o200113b';
   res := update_begin_step(filename, '10.0.0.09');
@@ -29,14 +25,8 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'SAVE_PUBLIC'
-		  and upper(table_name) = 'Q_SAVED_QUERY';
-	  if (v_column_exists = 0) then
-		  Execute Immediate
-		  'ALTER TABLE TCM_SETUP ADD AUTO_GEN_LABEL VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';	  
-	  end if;
+	  Execute Immediate
+	  'ALTER TABLE TCM_SETUP ADD AUTO_GEN_LABEL VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';	  
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -48,4 +38,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

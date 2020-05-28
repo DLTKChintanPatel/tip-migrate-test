@@ -1,4 +1,4 @@
-// LINT_TAG E634E36103EDF6FFCC67CB016ABCD4CBFA61E759B74375ACC009ABE8F7E9B312
+// LINT_TAG 2033751A736EE627F729EDE50003A1D4DC5896AD9A5BF96CDC92CB94434D84A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,7 +45,7 @@ import com.tiptech.tipqadatamodel.dto.getToolForBuCreateRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
+import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateBusinessUnitRequestDTO;
 import java.net.InetAddress;

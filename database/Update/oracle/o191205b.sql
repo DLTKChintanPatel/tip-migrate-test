@@ -9,14 +9,9 @@
  New Fields: 
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  already_exists exception;
-  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o191205b';
   res := update_begin_step(filename, '10.0.0.08');
@@ -31,20 +26,17 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Begin
-			Execute Immediate
-			'CREATE TABLE G_AUTO_LEVEL_EXT (
-			  G_AUTO_LEVEL_PK NUMBER(10) NOT NULL,
-			  REVISED_BY VARCHAR2(8 CHAR) NOT NULL,
-			  DATE_REVISED DATE NOT NULL
-			)';
-			
-			Execute Immediate
-			'CREATE UNIQUE INDEX G_AUTO_LEVEL_EXT001 ON G_AUTO_LEVEL_EXT (G_AUTO_LEVEL_PK)';
-		exception
-		  WHEN already_exists THEN
-			NULL;
-		end;
+
+		Execute Immediate
+		'CREATE TABLE G_AUTO_LEVEL_EXT (
+		  G_AUTO_LEVEL_PK NUMBER(10) NOT NULL,
+		  REVISED_BY VARCHAR2(8 CHAR) NOT NULL,
+		  DATE_REVISED DATE NOT NULL
+		)';
+		
+		Execute Immediate
+		'CREATE UNIQUE INDEX G_AUTO_LEVEL_EXT001 ON G_AUTO_LEVEL_EXT (G_AUTO_LEVEL_PK)';
+		
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
@@ -55,4 +47,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

@@ -9,9 +9,6 @@
  New Fields: TRACE_BY_INVENTORY_ITEM_NUMBER
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -49,4 +46,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

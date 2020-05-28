@@ -9,9 +9,6 @@
  New Fields: Make the following fields Nullable
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -30,13 +27,13 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  Execute Immediate
-	  'ALTER TABLE STG_PROJECT MODIFY TASK_ID NUMBER(10, 0)';
+	  'ALTER TABLE STG_PROJECT MODIFY TASK_ID NUMBER(10, 0) NULL';
 	  
 	  Execute Immediate
-	  'ALTER TABLE STG_PROJECT MODIFY TASK_NUMBER varchar2(30 char)';
+	  'ALTER TABLE STG_PROJECT MODIFY TASK_NUMBER varchar2(30 char) NULL';
 	  
       Execute Immediate
-	  'ALTER TABLE STG_PROJECT MODIFY TASK_NAME varchar2(60 char)';
+	  'ALTER TABLE STG_PROJECT MODIFY TASK_NAME varchar2(60 char) NULL';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -48,4 +45,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

@@ -4,7 +4,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.tiptech.tipqaservices.dto;
+package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -793,6 +793,7 @@ public class BusinessUnitDTO{
         this.reportHeaderImage = reportHeaderImage;
     }
 
+    /** TODO!!! Should be moved to GBusinessUnit object */
     public void setReportHeaderImageFromBlob(Blob reportHeaderImage) throws SQLException {
         if (reportHeaderImage != null){            
             if (reportHeaderImage.length() == 0 ) {

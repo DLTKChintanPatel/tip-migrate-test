@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_CLAUSE_CODE ADD CLAUSE_TEXT NVARCHAR(MAX);
+  IF COL_LENGTH('STG_CLAUSE_CODE','CLAUSE_TEXT') IS NULL
+    ALTER TABLE STG_CLAUSE_CODE ADD CLAUSE_TEXT NVARCHAR(MAX);
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

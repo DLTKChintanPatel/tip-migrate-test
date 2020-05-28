@@ -7,13 +7,11 @@
       issue: 39428
        desc: Modified STG_REPAIR_ORDER and STG_WORK_CENTER table fields
 */
-
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  already_not_null EXCEPTION;
+  PRAGMA EXCEPTION_INIT(already_not_null, -1442);
 BEGIN
   filename := 'o200214h';
   res := update_begin_step(filename, '10.0.0.10');
@@ -39,8 +37,13 @@ BEGIN
 		'ALTER TABLE STG_WORK_CENTER MODIFY R_STATUS DEFAULT ''A''';
 		execute immediate 
 		'UPDATE STG_WORK_CENTER SET HOST_LAST_IMPORT_DATE = SYSDATE';
-		execute immediate 
-		'ALTER TABLE STG_WORK_CENTER MODIFY HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+
+	  BEGIN
+		Execute Immediate 'ALTER TABLE STG_WORK_CENTER MODIFY HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+	  EXCEPTION
+	    WHEN already_not_null THEN
+		  NULL;
+	  END;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -53,3 +56,5 @@ BEGIN
 END;
 /
 
+
+Exit;

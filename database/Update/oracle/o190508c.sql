@@ -9,14 +9,9 @@
  New Fields: INVENTORY_ITEM_NUMBER
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  already_exists EXCEPTION;
-  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190508c';
   res := update_begin_step(filename, '7.10.9');
@@ -31,17 +26,12 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-    BEGIN 
-  	  Execute Immediate 
-    	  'create table RI_TRANSACT_EXT (
-    		RI_TRANSACT_PK number(10,0) not null,
-    		INVENTORY_ITEM_NUMBER varchar2(100 char),
-    		BUSINESS_UNIT varchar2(3 char) not null
-    	  )';
-      exception
-      WHEN already_exists THEN
-      NULL;
-    END;
+	  Execute Immediate 
+	  'create table RI_TRANSACT_EXT (
+		RI_TRANSACT_PK number(10,0) not null,
+		INVENTORY_ITEM_NUMBER varchar2(100 char),
+		BUSINESS_UNIT varchar2(3 char) not null
+	  )'; 
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -53,4 +43,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

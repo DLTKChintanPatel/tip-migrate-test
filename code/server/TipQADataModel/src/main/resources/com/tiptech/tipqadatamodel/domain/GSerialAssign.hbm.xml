@@ -131,7 +131,7 @@
       <column length="50" name="PROJECT"/>
     </property>
     <property name="fromHost" type="string">
-      <column length="1" name="FROM_HOST">
+      <column length="1" name="FROM_HOST" default="'F'">
         <comment>From Host</comment>
       </column>
     </property>

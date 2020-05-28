@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	alter table AC_SECURITY_GROUP_EXT add ALLOW_ACCESS_SUPPLIER_AUDIT nvarchar(1) NOT NULL DEFAULT 'F';
+  IF COL_LENGTH('AC_SECURITY_GROUP_EXT','ALLOW_ACCESS_SUPPLIER_AUDIT') IS NULL
+    alter table AC_SECURITY_GROUP_EXT add ALLOW_ACCESS_SUPPLIER_AUDIT nvarchar(1) NOT NULL DEFAULT 'F';
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

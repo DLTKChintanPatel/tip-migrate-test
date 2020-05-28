@@ -8,9 +8,6 @@
        desc: Do additional cleanup on AC_MENU_WEB table
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -53,4 +50,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

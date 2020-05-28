@@ -1,4 +1,4 @@
-// LINT_TAG B82F0E1BB12A211398797816A41CD8EDCC1FAD1512C587DF19F3F73805CB340
+// LINT_TAG FA28A5F4B52BAD0793F75C06F7422C9FFC8F7A176A2BDB114D75748D59188312
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -329,7 +329,7 @@ public class DMDocumentDAO extends BaseDAO {
         return sb.toString();
     }
 
-    public List<DmDocumentResultDTO> getDmDocumentQueryList ( DMDocumentQueryRequestDTO req, List<String> businessUnits, List<String> allowedTypes, DmPwadmin dmPwAdmin ) {
+    public List<DmDocumentResultDTO> getDmDocumentQueryList ( DMDocumentQueryRequestDTO req, List<String> businessUnits, List<String> allowedTypes, DmPwadmin dmPwAdmin, boolean limitedTypes ) {
         StringBuilder sql = new StringBuilder( 512 );
         sql.append( "SELECT d.dmsn, \n" );
         sql.append( " d.doc_title, \n" );
@@ -422,6 +422,10 @@ public class DMDocumentDAO extends BaseDAO {
 
         if ( StringUtils.isNotEmpty( req.getIsParentDocument() ) ) {
             sql.append( " AND (d.Parent_Document = :isParentDocument) \n" );
+        }
+
+        if(limitedTypes) {
+            sql.append( " AND (t.TYPE_RESTRICTED = 'U') \n" );
         }
 
         if ( StringUtils.isNotEmpty( req.getIsOwnedByParent() ) ) {

@@ -11,8 +11,6 @@
 
 --ORACLE
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
 
 DECLARE
   filename varchar(10);
@@ -60,4 +58,5 @@ BEGIN
 
 END;
 /
+
 Exit;

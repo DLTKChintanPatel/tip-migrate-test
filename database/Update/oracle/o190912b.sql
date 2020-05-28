@@ -8,9 +8,6 @@
        desc: refactor bad operation data, if an opreation has plan number NULL then plan revision must be NULL
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -47,4 +44,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

@@ -1,4 +1,4 @@
-// LINT_TAG 3AF3343FDFC700CF528D76CFCB14A91CE56ED8E35473EAEA67DEF3E30CACA489
+// LINT_TAG 5842F023B153BDFEB05E76E6F68906A9A8D54624E6DA86D53F3CCC6524052189
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1414,6 +1414,8 @@ public class WorkOrderService {
         routeRev = gWorkOrders.getRouteRev();
         orderQty = gWorkOrders.getOrderQty();
 
+        List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList = workOrderDAO.getGWorkOrderOperationSteps(req.getOrderNum(), req.getBusinessUnit(), routeRev);
+
         gBusinessUnit = (GBusinessUnit)businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
         if(isNull(gBusinessUnit)) {
             throw new IllegalArgumentException(objToString(gBusinessUnit, GBusinessUnit.class));
@@ -1548,11 +1550,6 @@ public class WorkOrderService {
 
         if(prvntWoCloseRoutedQty && (routeRev > 0) && !isBeforeCompletingStepOrder) {
             logger.debug("WO NUM : " + req.getOrderNum() + ", BUSINESS UNIT : " + req.getBusinessUnit() + ", ROUTE_REV : " + routeRev);
-            List<GWorkOrderOperationSteps> gWorkOrderOperationStepsList
-                    = workOrderDAO.getGWorkOrderOperationSteps(
-                            req.getOrderNum(),
-                            req.getBusinessUnit(),
-                            routeRev);
 
             for(GWorkOrderOperationSteps gWorkOrderOperationSteps : gWorkOrderOperationStepsList) {
                 

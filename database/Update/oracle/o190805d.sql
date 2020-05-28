@@ -9,9 +9,8 @@
  New Fields: 
 */
 
+SET DEFINE OFF;
 set serveroutput on;
-set escape on;
-whenever sqlerror exit sql.sqlcode;
 
 DECLARE 
   filename varchar(10);
@@ -46,4 +45,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

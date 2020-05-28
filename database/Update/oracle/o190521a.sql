@@ -8,9 +8,6 @@
        desc: Request maximum description text limit be increased to 80 characters for all fields listed in the ticket
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -53,4 +50,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

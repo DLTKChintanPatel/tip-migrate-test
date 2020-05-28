@@ -8,9 +8,6 @@
        desc: Remove join for CALINE_CA_CO from q_join as it is now hardcoded into query
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -44,3 +41,5 @@ BEGIN
   End If;	 
 END;
 /
+
+Exit;

@@ -8,9 +8,6 @@
        desc: Populate missing records in SN_SPEC_INSTRUCTIONS_EXT 
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -42,4 +39,6 @@ BEGIN
   End If;	 
 END;
 /
+
+
 Exit;

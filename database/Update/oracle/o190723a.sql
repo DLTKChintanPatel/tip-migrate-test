@@ -8,13 +8,9 @@
        desc: Add Setup fields for Criteria importing
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_column_exists number := 0;
 BEGIN
   filename := 'o190723a';
   res := update_begin_step(filename, '7.10.10');
@@ -29,59 +25,23 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'ENABLE_IP_CRITERIA_IMPORT'
-		  and upper(table_name) = 'IP_SETUP';
+	  Execute Immediate
+	  'alter table IP_SETUP add ENABLE_IP_CRITERIA_IMPORT varchar2(1 char) default ''F''';
 	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'alter table IP_SETUP add ENABLE_IP_CRITERIA_IMPORT varchar2(1 char) default ''F''';
-	  end if;
+	  Execute Immediate
+	  'alter table RI_SETUP add ENABLE_RI_CRITERIA_IMPORT varchar2(1 char) default ''F''';
 	  
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'ENABLE_RI_CRITERIA_IMPORT'
-		  and upper(table_name) = 'RI_SETUP';
+      Execute Immediate
+	  'alter table IP_PWADMIN add ALLOW_IP_CRITERIA_IMPORT varchar2(1 char) default ''F''';
 	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'alter table RI_SETUP add ENABLE_RI_CRITERIA_IMPORT varchar2(1 char) default ''F''';
-	  end if;
+	  Execute Immediate
+	  'alter table IP_PWADMIN add ALLOW_IP_RESULTS_IMPORT varchar2(1 char) default ''F''';
 	  
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'ALLOW_IP_CRITERIA_IMPORT'
-		  and upper(table_name) = 'IP_PWADMIN';
+	  Execute Immediate
+	  'alter table RI_PWADMIN add ALLOW_RI_CRITERIA_IMPORT varchar2(1 char) default ''F''';
 	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'alter table IP_PWADMIN add ALLOW_IP_CRITERIA_IMPORT varchar2(1 char) default ''F''';
-	  end if;
-	  
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'ALLOW_IP_RESULTS_IMPORT'
-		  and upper(table_name) = 'IP_PWADMIN';
-	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'alter table IP_PWADMIN add ALLOW_IP_RESULTS_IMPORT varchar2(1 char) default ''F''';
-	  end if;
-	  
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'ALLOW_RI_CRITERIA_IMPORT'
-		  and upper(table_name) = 'RI_PWADMIN';
-	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'alter table RI_PWADMIN add ALLOW_RI_CRITERIA_IMPORT varchar2(1 char) default ''F''';
-	  end if;
-	  
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'ALLOW_RI_RESULTS_IMPORT'
-		  and upper(table_name) = 'RI_PWADMIN';
-	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'alter table RI_PWADMIN add ALLOW_RI_RESULTS_IMPORT varchar2(1 char) default ''F''';
-	  end if;
+	  Execute Immediate
+	  'alter table RI_PWADMIN add ALLOW_RI_RESULTS_IMPORT varchar2(1 char) default ''F''';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -93,4 +53,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

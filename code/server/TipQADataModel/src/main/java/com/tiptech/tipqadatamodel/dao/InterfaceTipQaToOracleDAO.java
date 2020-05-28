@@ -1,4 +1,4 @@
-// LINT_TAG 1E474521C6F5F55CD7A9F75B53505CF0DC0834FAA3C230DD5D09F270A6A4D1E6
+// LINT_TAG E20C48964297E6DA9912C7068B80CA8ABC2465A03100B90364195D330C12F56B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1525,7 +1525,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    public Long insertIntoRcvTransInterfaceForDeliveryEnable(AgentInfoDTO agentInfo, int iter, GHostTrans record, List<BigDecimal> qtyValues, String status, Long orgId, Long interfaceTransId, SessionFactory sessionFactoryORA,
+    public Long insertIntoRcvTransInterfaceForDeliveryEnable(AgentInfoDTO agentInfo, int iter, GHostTrans record, List<BigDecimal> qtyValues,BigDecimal deliveryQty, String status, Long orgId, Long interfaceTransId, SessionFactory sessionFactoryORA,
                                                              Long logId, List<AgentLogDTO> logs, Date now) throws Exception {
         Long response = null;
         List<Object[]> queryResult;
@@ -1616,7 +1616,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 addSqlValue(sql, inspectOrigin && receiverData != null ?  receiverData[0] : null ,true);
                 addSqlValue(sql, inspectOrigin && receiverData != null ? receiverData[1] : null,true);
                 sql.append(" 'INVENTORY', 'Y', ");
-                addSqlValue(sql, qtyValues.get(iter), true); //26
+                addSqlValue(sql, deliveryQty, true); //26
                 addSqlValue(sql, locatorFields[0], true);
                 addSqlValue(sql, locatorFields[1], true);
                 addSqlValue(sql, locatorFields[2], true);
@@ -1669,7 +1669,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         }
     }
 
-    private List<BigDecimal> getDeliverQuantity(List<RiPoDistributions> riPoDistributionsList, GHostTrans gHostTransRecord) {
+    private BigDecimal getDeliverQuantity(List<RiPoDistributions> riPoDistributionsList, GHostTrans gHostTransRecord, int iteratorNo) {
         List<BigDecimal> response = new ArrayList<>();
         response.add(gHostTransRecord.getQtyAccepted());
         response.add(gHostTransRecord.getQtyRejected());
@@ -1677,7 +1677,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         response.add(gHostTransRecord.getQtyMrb());
         response.add(gHostTransRecord.getQtyDestroyed());
         if(riPoDistributionsList.isEmpty()) {
-            return response;
+            return response.get(iteratorNo);
         }
         for(RiPoDistributions riPoDistributions : riPoDistributionsList) {
             BigDecimal actualRemaining = bigDecimalAddOrSubstract(riPoDistributions.getQuantityOrdered(),
@@ -1691,36 +1691,34 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 riPoDistributions.setQtyOpen(qtyOpen);
             }
         }
-        for(int i = 0; i<5 ;i++) {
-            BigDecimal currentQty = response.get(i);
-            BigDecimal deliveryQty = BigDecimal.ZERO;
-            for (RiPoDistributions riPoDistributions: riPoDistributionsList) {
-                List<BigDecimal> rpdQtyList = new ArrayList<>();
-                rpdQtyList.add(gHostTransRecord.getQtyAccepted());
-                rpdQtyList.add(gHostTransRecord.getQtyRejected());
-                rpdQtyList.add(gHostTransRecord.getQtyScrap());
-                rpdQtyList.add(gHostTransRecord.getQtyMrb());
-                rpdQtyList.add(gHostTransRecord.getQtyDestroyed());
 
-                BigDecimal currentQtyfield = rpdQtyList.get(i);
-                deliveryQty = BigDecimal.ZERO;
-                if(BigDecimal.ZERO.compareTo(currentQty) > 0 && BigDecimal.ZERO.compareTo(currentQtyfield) >= 0) {
-                    continue;
-                }
-                if(BigDecimal.ZERO.compareTo(currentQty) < 0 && BigDecimal.ZERO.compareTo(riPoDistributions.getQtyOpen()) >= 0) {
-                    continue;
-                }
-                if(currentQty != null && currentQty.compareTo(riPoDistributions.getQtyOpen()) > 0) {
-                    deliveryQty = currentQty;
-                    currentQty = BigDecimal.ZERO;
-                } else {
-                    deliveryQty = riPoDistributions.getQtyOpen();
-                    currentQty = bigDecimalAddOrSubstract(currentQty, deliveryQty, false);
-                }
+        BigDecimal currentQty = response.get(iteratorNo);
+        BigDecimal deliveryQty = BigDecimal.ZERO;
+        for (RiPoDistributions riPoDistributions: riPoDistributionsList) {
+            List<BigDecimal> rpdQtyList = new ArrayList<>();
+            rpdQtyList.add(gHostTransRecord.getQtyAccepted());
+            rpdQtyList.add(gHostTransRecord.getQtyRejected());
+            rpdQtyList.add(gHostTransRecord.getQtyScrap());
+            rpdQtyList.add(gHostTransRecord.getQtyMrb());
+            rpdQtyList.add(gHostTransRecord.getQtyDestroyed());
+
+            BigDecimal currentQtyfield = rpdQtyList.get(iteratorNo);
+            deliveryQty = BigDecimal.ZERO;
+            if(BigDecimal.ZERO.compareTo(currentQty) > 0 && BigDecimal.ZERO.compareTo(currentQtyfield) >= 0) {
+                continue;
             }
-            response.set(i, deliveryQty);
+            if(BigDecimal.ZERO.compareTo(currentQty) < 0 && BigDecimal.ZERO.compareTo(riPoDistributions.getQtyOpen()) >= 0) {
+                continue;
+            }
+            if(currentQty != null && currentQty.compareTo(riPoDistributions.getQtyOpen()) > 0) {
+                deliveryQty = currentQty;
+                currentQty = BigDecimal.ZERO;
+            } else {
+                deliveryQty = riPoDistributions.getQtyOpen();
+                currentQty = bigDecimalAddOrSubstract(currentQty, deliveryQty, false);
+            }
         }
-        return response;
+        return deliveryQty;
     }
 
     private String getDelimiter(Session session, String sql) {
@@ -1774,7 +1772,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
     private String getSubSQLForLocationControlCode(String fieldName, String alais) {
         String sql = "( select fieldName " +
-                " from APPS.MTL_ITEM_LOC_DEFAULTS DF, INV.MTL_ITEM_LOCATIONS IL " +
+                " from APPS.MTL_ITEM_LOC_DEFAULTS DF, APPS.MTL_ITEM_LOCATIONS IL " +
                 " where DF.ORGANIZATION_ID = IL.ORGANIZATION_ID " +
                 " and DF.INVENTORY_ITEM_ID = IM.INVENTORY_ITEM_ID " +
                 " and DF.LOCATOR_ID = IL.INVENTORY_LOCATION_ID " +
@@ -2223,15 +2221,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         }
     }
 
-    private void resetQuantitiesInPoDistributionAndUpdate(List<RiPoDistributions> riPoDistributionsList, List<BigDecimal> qtyList, int lenght, GHostTrans gHostTrans) throws Exception {
+    private void resetQuantitiesInPoDistributionAndUpdate(List<RiPoDistributions> riPoDistributionsList, BigDecimal deliveryQty, GHostTrans gHostTrans, int iteratorNo) throws Exception {
         for(RiPoDistributions riPoDistributions : riPoDistributionsList) {
-            for(int iterator = 0 ; iterator< lenght ; iterator++) {
-                BigDecimal qtyDelivered = bigDecimalAddOrSubstract(riPoDistributions.getQuantityDelivered(), qtyList.get(iterator), true) ;
-                riPoDistributions.setQuantityDelivered(qtyDelivered);
-                updatePoDistributionCurrentField(riPoDistributions, qtyList.get(iterator), iterator);
-                BigDecimal qtyOpen = bigDecimalAddOrSubstract(riPoDistributions.getQtyOpen(), qtyList.get(iterator), false);
-                riPoDistributions.setQtyOpen(qtyOpen);
-            }
+            BigDecimal qtyDelivered = bigDecimalAddOrSubstract(riPoDistributions.getQuantityDelivered(), deliveryQty, true) ;
+            riPoDistributions.setQuantityDelivered(qtyDelivered);
+            updatePoDistributionCurrentField(riPoDistributions, deliveryQty, iteratorNo);
+            BigDecimal qtyOpen = bigDecimalAddOrSubstract(riPoDistributions.getQtyOpen(), deliveryQty, false);
+            riPoDistributions.setQtyOpen(qtyOpen);
+
             riPoDistributions.setLocationAccept(gHostTrans.getLocationAccept());
             riPoDistributions.setLocationAcceptBin(gHostTrans.getLocationAcceptBin());
 
@@ -2247,7 +2244,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             riPoDistributions.setLocationDit(gHostTrans.getLocationDit());
             riPoDistributions.setLocationDitBin(gHostTrans.getLocationDitBin());
 
-
             riPoDistributionsDAO.savePoDistribution(riPoDistributions);
         }
 
@@ -2258,7 +2254,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     Boolean deliveryDisable, Boolean lotCodeProcess, Long logId, List<AgentLogDTO> logs, Date now) throws Exception {
         Boolean response = false;
         List<BigDecimal> qtyValues;
-        List<BigDecimal> tipQaReceiverValues;
         Long nextSequence;
         Session session = null;
         StringBuilder sql = new StringBuilder(5000);
@@ -2271,7 +2266,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             tx = session.beginTransaction();
             List<RiPoDistributions> riPoDistributionsList = riPoDistributionsDAO.getRiPoDistributionListByReceiverAndHostOrderNum(
                     record.getQaOrderNumber(), record.getHostOrderNumber(),record.getBusinessUnit());
-            qtyValues = getDeliverQuantity(riPoDistributionsList, record);
+            qtyValues = getQtyValues(agentInfo,record, logId, logs);
             Object[] receiverData = getReceiverRecordFromView(session, record.getInspOrigin(), record.getHostOrderNumber());
             boolean inspectOrigin = "I".equals(record.getInspOrigin());
             Boolean enableOkay = true;
@@ -2333,13 +2328,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     if (deliveryDisable) {
                         insertIntoGHostTransDeliver(agentInfo, record, interfaceTransId, orgId, status, logId, logs);
                     } else {
-                        Long interfaceTransIdForLotCode = insertIntoRcvTransInterfaceForDeliveryEnable(agentInfo, iter, record, qtyValues, acceptReject[iter],
+                        BigDecimal deliveryQty = getDeliverQuantity(riPoDistributionsList, record, iter);
+                        Long interfaceTransIdForLotCode = insertIntoRcvTransInterfaceForDeliveryEnable(agentInfo, iter, record, qtyValues, deliveryQty, acceptReject[iter],
                                 orgId, interfaceTransId, sessionFactoryORA, logId, logs, now);
                         enableOkay &= (notNull(interfaceTransIdForLotCode));
                         if (lotCodeProcess) {
                             enableOkay &= processLotSnTraceableDeliveryEnabled(agentInfo, record, orgId, interfaceTransIdForLotCode, sessionFactoryORA, logId, logs, now);
                         }
-                        resetQuantitiesInPoDistributionAndUpdate(riPoDistributionsList, qtyValues, acceptReject.length, record);
+                        resetQuantitiesInPoDistributionAndUpdate(riPoDistributionsList, deliveryQty, record , iter);
                     }
                 }
                 tx.commit();
@@ -2380,7 +2376,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             gHostTransDAO.saveOrUpdateGHostTrans(record, false);
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                "Receiver Number: " + record.getQaOrderNumber()+ ", Transaction Type: " + status
+                                "Exception : Receiver Number: " + record.getQaOrderNumber()+ ", Transaction Type: " + status
                                         + ", Host Order Number: " + record.getHostOrderNumber()
                                         + ", Error Message: " + e.getMessage(), logs, stackTrace);
         } finally {

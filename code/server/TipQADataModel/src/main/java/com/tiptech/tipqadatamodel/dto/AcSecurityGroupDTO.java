@@ -49,8 +49,8 @@ public class AcSecurityGroupDTO implements Serializable {
     // from the EXT class
     private String performSkillOverride;
     private String allowAccessSupplierAudit;
-    private String restrictAcAuditTrail;
-    private String restrictAcLabelPrint;
+    private String allowAcAuditTrail;
+    private String allowAcLabelPrint;
 
     public AcSecurityGroupDTO() {
     }
@@ -303,19 +303,19 @@ public class AcSecurityGroupDTO implements Serializable {
         this.allowAccessSupplierAudit = allowAccessSupplierAudit;
     }
 
-    public String getRestrictAcAuditTrail() {
-        return restrictAcAuditTrail;
+    public String getAllowAcAuditTrail() {
+        return allowAcAuditTrail;
     }
 
-    public void setRestrictAcAuditTrail(String restrictAcAuditTrail) {
-        this.restrictAcAuditTrail = restrictAcAuditTrail;
+    public void setAllowAcAuditTrail(String allowAcAuditTrail) {
+        this.allowAcAuditTrail = allowAcAuditTrail;
     }
 
-    public String getRestrictAcLabelPrint() {
-        return restrictAcLabelPrint;
+    public String getAllowAcLabelPrint() {
+        return allowAcLabelPrint;
     }
 
-    public void setRestrictAcLabelPrint(String restrictAcLabelPrint) {
-        this.restrictAcLabelPrint = restrictAcLabelPrint;
+    public void setAllowAcLabelPrint(String allowAcLabelPrint) {
+        this.allowAcLabelPrint = allowAcLabelPrint;
     }
 }

@@ -9,14 +9,9 @@
  New Fields: CERT_NUM
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  already_exists EXCEPTION;
-  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190508b';
   res := update_begin_step(filename, '7.10.9');
@@ -31,20 +26,15 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-    BEGIN 
-  	  Execute Immediate 
-	  	  'create table RI_RECORD_EXT (
-	  	    RI_RECORD_PK number(10,0) not null,
-	  	    CERT_NUM varchar2(30 char),
-	  	    BUSINESS_UNIT varchar2(3 char) not null
-	  	  )'; 
+	  Execute Immediate 
+	  'create table RI_RECORD_EXT (
+	    RI_RECORD_PK number(10,0) not null,
+	    CERT_NUM varchar2(30 char),
+	    BUSINESS_UNIT varchar2(3 char) not null
+	  )'; 
 
-  	  Execute Immediate
-  	  	'CREATE UNIQUE INDEX RI_RECORD_EXT0001 ON RI_RECORD_EXT (RI_RECORD_PK,BUSINESS_UNIT)';
-  		exception
-		  	WHEN already_exists THEN
-					NULL;
-    END;
+	  Execute Immediate
+	  'CREATE UNIQUE INDEX RI_RECORD_EXT0001 ON RI_RECORD_EXT (RI_RECORD_PK,BUSINESS_UNIT)';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -56,4 +46,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

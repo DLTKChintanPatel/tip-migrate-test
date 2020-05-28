@@ -1,4 +1,4 @@
-// LINT_TAG 73494B4305C29CDC24FC23D28F46A31AB3DF58D35D3F321A7A506F1DFB7F81BF
+// LINT_TAG EDAC89ED5D36EE8AB4F24B804D4CEAF8D3C8E7D8031714D7414B6555E30478A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ public class TcBOMUpdateRequestDTO extends BaseRequestDTO{
     private boolean ulMemoTextEdited;
     private String ulMemoText;
     private SnBomUpper upper;
+    private SnBomUpper orignalRecord;
     private List<SnBomLower> lowerList;
     private String itemConfigRequired;
     private boolean rStatusToggle;
@@ -104,5 +105,13 @@ public class TcBOMUpdateRequestDTO extends BaseRequestDTO{
 
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
+    }
+
+    public SnBomUpper getOrignalRecord() {
+        return orignalRecord;
+    }
+
+    public void setOrignalRecord(SnBomUpper orignalRecord) {
+        this.orignalRecord = orignalRecord;
     }
 }

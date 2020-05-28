@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_WORK_CENTER ADD TRANS_TYPE nvarchar(1) NOT NULL;
+  IF COL_LENGTH('STG_WORK_CENTER','TRANS_TYPE') IS NULL
+    ALTER TABLE STG_WORK_CENTER ADD TRANS_TYPE nvarchar(1) NOT NULL;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

@@ -1,4 +1,4 @@
-// LINT_TAG 66A55BB30BE52FDAD3599307E2834D03B05887FC2288F1B2CF0994AE40A0334D
+// LINT_TAG BC3EF7979A5D3FBA63B0436CCB33E4CFEC521253C575C6788FE4BF5D6A896CA0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ExportLicenseAuditTrailListResponseDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ExportLicenseGetResponseDTO;
@@ -298,8 +299,8 @@ public class ExportLicenseService {
     
     public <T> boolean checkForExportLicense(List<AcExportLicenseDetail> exportLicenseList, ExportItemDTO<T> item) {
         for(AcExportLicenseDetail exportLicense : exportLicenseList) {
-            if(("C".equals(exportLicense.getRecordType()) && item.getCountryCode().equals(exportLicense.getCountryCode()) ||
-                    (!"C".equals(exportLicense.getRecordType()) && !"L".equals(exportLicense.getRecordType()) && item.getPartNumber().equals(exportLicense.getPartNumber())))) {
+            if(("C".equals(exportLicense.getRecordType()) && StringHelper.areEqual(item.getCountryCode(), exportLicense.getCountryCode()) ||
+                    (!"C".equals(exportLicense.getRecordType()) && !"L".equals(exportLicense.getRecordType()) && StringHelper.areEqual(item.getPartNumber(), exportLicense.getPartNumber())))) {
                 return true;
             }
         }

@@ -92,7 +92,7 @@
             <column name="TCM_INVENTORY_PK" precision="10" scale="0" not-null="true"/>
         </property>
         <property name="containerOpened" type="string">
-            <column name="CONTAINER_OPENED" length="1" not-null="true"/>
+            <column name="CONTAINER_OPENED" length="1" not-null="true" default="'F'"/>
         </property>
         <property name="dateContainerOpened" type="timestamp">
             <column name="DATE_CONTAINER_OPENED" length="8"/>
@@ -123,7 +123,7 @@
             <column name="REQUALIFICATION_LIMIT" precision="10" scale="0"/>
         </property>
         <property name="mslLevel" type="string">
-            <column length="2" name="MSL_LEVEL" not-null="true"/>
+            <column length="2" name="MSL_LEVEL" not-null="true" default="1"/>
         </property>
         <property name="msdsNumber" type="string">
             <column length="10" name="MSDS_NUMBER"/>

@@ -25,8 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-
-	ALTER TABLE STG_OPERATION ADD HOST_MRP_TYPE NVARCHAR(20) NOT NULL DEFAULT 'TIPQA';
+    IF COL_LENGTH('STG_OPERATION','HOST_MRP_TYPE') IS NULL
+	 ALTER TABLE STG_OPERATION ADD HOST_MRP_TYPE NVARCHAR(20) NOT NULL DEFAULT 'TIPQA';
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

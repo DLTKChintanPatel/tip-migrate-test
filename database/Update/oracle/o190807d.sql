@@ -9,13 +9,9 @@
  New Fields: 
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_record_exists number := 0;
 BEGIN
   filename := 'o190807d';
   res := update_begin_step(filename, '7.10.10');
@@ -30,17 +26,11 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-    Select count(*) into v_record_exists from CONDITIONAL_FIELD where ID = 'timeLapseExpirationDate' AND MODULE_TYPE = 'SN';
-    if (v_record_exists = 0) then
-      Execute Immediate
-      'INSERT INTO CONDITIONAL_FIELD VALUES (''timeLapseExpirationDate'', ''SN'', ''TIME_LAPSE_EXPIRATION_DATE'', 14, ''tcmDate'')';
-    end if;
-
-    Select count(*) into v_record_exists from CONDITIONAL_FIELD where ID = 'timeLapseWarning' AND MODULE_TYPE = 'SN';
-    if (v_record_exists = 0) then
-      Execute Immediate
-      'INSERT INTO CONDITIONAL_FIELD VALUES (''timeLapseWarning'', ''SN'', ''TIME_LAPSE_WARNING'', 15, ''tcmDate'')';
-    end if;
+	  Execute Immediate
+	  'INSERT INTO CONDITIONAL_FIELD VALUES (''timeLapseExpirationDate'', ''SN'', ''TIME_LAPSE_EXPIRATION_DATE'', 14, ''tcmDate'')';
+	  
+	  Execute Immediate
+	  'INSERT INTO CONDITIONAL_FIELD VALUES (''timeLapseWarning'', ''SN'', ''TIME_LAPSE_WARNING'', 15, ''tcmDate'')';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -52,4 +42,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

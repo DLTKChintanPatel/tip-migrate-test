@@ -8,9 +8,6 @@
        desc: Add field for query builder for DM
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -47,4 +44,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

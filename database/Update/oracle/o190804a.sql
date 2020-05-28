@@ -9,13 +9,9 @@
  New Fields: 
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_column_exists number := 0;
 BEGIN
   filename := 'o190804a';
   res := update_begin_step(filename, '7.10.10');
@@ -30,23 +26,11 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'CONTENT'
-		  and upper(table_name) = 'G_NOTIFICATION_TEMPLATE';
+	  Execute Immediate
+	  'ALTER TABLE G_NOTIFICATION_TEMPLATE ADD CONTENT clob';
 	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'ALTER TABLE G_NOTIFICATION_TEMPLATE ADD CONTENT clob';
-	  end if;
-	  
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'CONTENT_MTSN'
-		  and upper(table_name) = 'G_NOTIFICATION_TEMPLATE';
-	  
-	  if (v_column_exists = 1) then
-		  execute immediate 'ALTER TABLE G_NOTIFICATION_TEMPLATE DROP COLUMN CONTENT_MTSN';
-	  end if;
+	  Execute Immediate
+	  'ALTER TABLE G_NOTIFICATION_TEMPLATE DROP COLUMN CONTENT_MTSN';
 	  
       -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -58,4 +42,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

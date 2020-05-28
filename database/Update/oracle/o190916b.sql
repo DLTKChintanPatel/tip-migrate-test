@@ -8,16 +8,10 @@
        desc: Bring over TCM_INVENTORY db changes from GD OTS so we can add on from here.
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
   v_column_exists number := 0;
-  v_sql LONG;
-  index_not_exists exception;
-  pragma exception_init(index_not_exists, -01418);
 BEGIN
   filename := 'o190916b';
   res := update_begin_step(filename, '10.0.0.06');
@@ -320,14 +314,9 @@ BEGIN
 		  execute immediate 'ALTER TABLE TCM_INVENTORY_HIST ADD COOLER_LIFE_WARNING_MINUTES NUMBER(10)';
 	  end if;
 	  
-	BEGIN
-		v_sql := 'DROP INDEX TCM_INVENTORY0001';
-		execute immediate v_sql;
-	exception
-		WHEN index_not_exists THEN
-    		NULL;
-	END;
-	
+	  execute immediate
+	  'DROP INDEX TCM_INVENTORY0001';
+	  
 	  execute immediate
 	  'ALTER TABLE TCM_INVENTORY MODIFY INVENTORY_ITEM_NUMBER VARCHAR2(60 char)';
 	  
@@ -347,4 +336,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

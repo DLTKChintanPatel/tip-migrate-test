@@ -11,6 +11,8 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o200226a';
   res := update_begin_step(filename, '10.0.0.11');
@@ -25,7 +27,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
+	  Begin
 		execute immediate
 		'CREATE TABLE STG_RECEIVER_STOCK (
 			STG_RECEIVER_STOCK_ID number(10,0) NOT NULL,
@@ -50,7 +52,10 @@ BEGIN
 		
 		execute immediate
 		'CREATE OR REPLACE TRIGGER STG_RECEIVER_STOCK_TRG BEFORE INSERT ON STG_RECEIVER_STOCK FOR EACH ROW WHEN ((NEW.STG_RECEIVER_STOCK_ID IS NULL) OR (NEW.STG_RECEIVER_STOCK_ID < 1)) BEGIN :NEW.STG_RECEIVER_STOCK_ID := STG_RECEIVER_STOCK_SEQ.NEXTVAL; END;';
-		
+	  EXCEPTION
+	    WHEN already_exists THEN
+		  NULL; 
+	  end;	
 		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
@@ -61,3 +66,5 @@ BEGIN
   End If;	 
 END;
 /
+
+Exit;

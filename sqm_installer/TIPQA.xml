@@ -229,7 +229,7 @@
                     <description>Program Files</description>
                     <destination>${installdir}</destination>
                     <name>programfileswindows</name>
-                    <platforms>windows</platforms>
+                    <platforms>windows-x64</platforms>
                     <distributionFileList>
                         <distributionFile>
                             <origin>sm_installation_root/apache-tomcat-9.0.34-windows-x64.zip</origin>
@@ -256,12 +256,6 @@
                             <origin>sm_installation_root/TIPEncryptor.class</origin>
                         </distributionFile>
 						<distributionFile>
-                            <origin>sm_installation_root/DB-Updater.jar</origin>
-                        </distributionFile>
-						<distributionFile>
-                            <origin>sm_installation_root/CleanDB-Tool.jar</origin>
-                        </distributionFile>
-						<distributionFile>
                             <origin>sm_installation_root/SQLViewUtilty.jar</origin>
                         </distributionFile>
                     </distributionFileList>
@@ -272,81 +266,37 @@
                     <name>programfilesosx</name>
                     <platforms>osx</platforms>
                 </folder>
-				<folder>
-                    <destination>${installdir}/dbupdater/</destination>
-                    <name>dbupdater</name>
-                    <platforms>all</platforms>
-					<actionList>
-						<clearWindowsACL>
-							<files>${installdir}/dbupdater/*</files>
-						</clearWindowsACL>
-						<setWindowsACL>
-							<action>allow</action>
-							<files>${installdir}/*;${installdir}/dbupdater/*</files>
-							<permissions>file_read_data file_write_data file_execute</permissions>
-							<users>S-1-1-0</users>
-						</setWindowsACL>
-					</actionList>
-					<actionList>
-						<changePermissions permissions="0777" files="${installdir}/dbupdater/*"/>
-					</actionList>
-                </folder>
-				<folder>
-                    <destination>${installdir}/cleandbtool/</destination>
-                    <name>cleandbtool</name>
-                    <platforms>all</platforms>
-					<actionList>
-						<clearWindowsACL>
-							<files>${installdir}/cleandbtool/*</files>
-						</clearWindowsACL>
-						<setWindowsACL>
-							<action>allow</action>
-							<files>${installdir}/*;${installdir}/cleandbtool/*</files>
-							<permissions>file_read_data file_write_data file_execute</permissions>
-							<users>S-1-1-0</users>
-						</setWindowsACL>
-					</actionList>
-					<actionList>
-						<changePermissions permissions="0777" files="${installdir}/cleandbtool/*"/>
-					</actionList>
-                </folder>
-				<folder>
+                <folder>
                     <destination>${installdir}/sqlviewutilty/</destination>
                     <name>sqlviewutilty</name>
                     <platforms>all</platforms>
-					<actionList>
-						<clearWindowsACL>
-							<files>${installdir}/sqlviewutilty/*</files>
-						</clearWindowsACL>
-						<setWindowsACL>
-							<action>allow</action>
-							<files>${installdir}/*;${installdir}/sqlviewutilty/*</files>
-							<permissions>file_read_data file_write_data file_execute</permissions>
-							<users>S-1-1-0</users>
-						</setWindowsACL>
-					</actionList>
-					<actionList>
-						<changePermissions permissions="0777" files="${installdir}/sqlviewutilty/*"/>
-					</actionList>
+                    <actionList>
+                        <clearWindowsACL>
+                            <files>${installdir}/sqlviewutilty/*</files>
+                        </clearWindowsACL>
+                        <setWindowsACL>
+                            <action>allow</action>
+                            <files>${installdir}/*;${installdir}/sqlviewutilty/*</files>
+                            <permissions>file_read_data file_write_data file_execute</permissions>
+                        </setWindowsACL>
+                        <changePermissions files="${installdir}/sqlviewutilty/*" permissions="0777"/>
+                    </actionList>
                 </folder>
-				<folder>
+                <folder>
                     <destination>${installdir}/domainXmlFiles/</destination>
                     <name>domainXmlFiles</name>
                     <platforms>all</platforms>
-					<actionList>
-						<clearWindowsACL>
-							<files>${installdir}/domainXmlFiles/*</files>
-						</clearWindowsACL>
-						<setWindowsACL>
-							<action>allow</action>
-							<files>${installdir}/*;${installdir}/domainXmlFiles/*</files>
-							<permissions>file_read_data file_write_data file_execute</permissions>
-							<users>S-1-1-0</users>
-						</setWindowsACL>
-					</actionList>
-					<actionList>
-						<changePermissions permissions="0777" files="${installdir}/domainXmlFiles/*"/>
-					</actionList>
+                    <actionList>
+                        <clearWindowsACL>
+                            <files>${installdir}/domainXmlFiles/*</files>
+                        </clearWindowsACL>
+                        <setWindowsACL>
+                            <action>allow</action>
+                            <files>${installdir}/*;${installdir}/domainXmlFiles/*</files>
+                            <permissions>file_read_data file_write_data file_execute</permissions>
+                        </setWindowsACL>
+                        <changePermissions files="${installdir}/domainXmlFiles/*" permissions="0777"/>
+                    </actionList>
                 </folder>
             </folderList>
             <startMenuShortcutList>
@@ -371,13 +321,13 @@
     </initializationActionList>
     <preInstallationActionList>
         <autodetectJava>
-            <explanation>Oracle Java Runtime Environment (JRE) 14 update 1(or higher) or OpenJDK 14, update 1(or higher) is required to be installed.</explanation>
+            <explanation>Oracle Java Runtime Environment (JRE) 8 update 251(or higher) or OpenJDK 8 update 192(or higher) is required to be installed.</explanation>
             <promptUser>0</promptUser>
             <selectionOrder>newest</selectionOrder>
             <onErrorActionList>
                 <showWarning>
                     <text>Java is required to run TIPWEB.  An existing installation of Java cannot be found on this system.
-The application supports Oracle Java Runtime Environment (JRE) 14 update 1(or higher) or OpenJDK 14, update 1(or higher). Please install the supported version.
+The application supports Oracle Java Runtime Environment (JRE) 1.8 update 251(or higher) or OpenJDK 1.8 update 192(or higher). Please install the supported version.
 If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </showWarning>
                 <exit>
@@ -387,15 +337,15 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
             <validVersionList>
                 <validVersion>
                     <bitness>64</bitness>
-                    <maxVersion>10.0</maxVersion>
+                    <maxVersion>14.0</maxVersion>
                     <minVersion>1.8.0_192</minVersion>
                     <requireJDK>0</requireJDK>
                     <vendor>openjdk</vendor>
                 </validVersion>
                 <validVersion>
                     <bitness>64</bitness>
-                    <maxVersion>1.8</maxVersion>
-                    <minVersion>1.8.0_181</minVersion>
+                    <maxVersion>14.0</maxVersion>
+                    <minVersion>1.8.0_251</minVersion>
                     <requireJDK>0</requireJDK>
                     <vendor>sun</vendor>
                 </validVersion>
@@ -590,6 +540,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
             </ruleList>
         </addEnvironmentVariable>
         <unzip>
+            <addToUninstaller>0</addToUninstaller>
             <destinationDirectory>${installdir}</destinationDirectory>
             <explanation>Unzipping Tomcat</explanation>
             <zipFile>${installdir}\apache-tomcat-9.0.34-windows-x64.zip</zipFile>
@@ -1436,7 +1387,7 @@ SMPP_PASSWORD = ${smppPassword}
         </showInfo>
         <showInfo>
             <text>The installer cannot install the TIPQA Tomcat server on Port 80.  The installer will continue, but use Port 8080 instead.   
-Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat Administrator to change the port if requried after installation is completed.</text>
+Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat Administrator to change the port if required after installation is completed.</text>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -1599,6 +1550,19 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
         <runProgram>
             <program>${tomcatDir}\bin\service.bat</program>
             <programArguments>install TIPWEBAppServer</programArguments>
+            <runAs>administrator</runAs>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>complete</value1>
+                    <value2>${autoInstall}</value2>
+                </compareValues>
+            </ruleList>
+        </runProgram>
+        <runProgram>
+            <explanation>Change user for the service to run</explanation>
+            <program>sc</program>
+            <programArguments> config TIPWEBAppServer obj=LocalSystem</programArguments>
             <runAs>administrator</runAs>
             <ruleList>
                 <compareValues>
@@ -1816,6 +1780,10 @@ The installer found Java at = ${javaw_executable}</text>
                 </compareValues>
             </ruleList>
         </actionGroup>
+        <setWindowsACL>
+            <action>allow</action>
+            <files>${installdir}/*</files>
+        </setWindowsACL>
     </postInstallationActionList>
     <preUninstallationActionList>
         <stopWindowsService>

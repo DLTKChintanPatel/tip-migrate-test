@@ -10,9 +10,6 @@
        Note: We are keeping the m190903c name inside the file since this SQL is also in an earlier GDOTS SQL file and we do not want the migration to run twice 
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -74,4 +71,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

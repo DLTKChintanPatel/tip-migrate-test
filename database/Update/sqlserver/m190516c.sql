@@ -25,21 +25,24 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE GT_STOCK_ROOM_EXT (
+  if Not exists (select * from sysobjects where name = 'GT_STOCK_ROOM_EXT')
+    CREATE TABLE GT_STOCK_ROOM_EXT (
 	  STOCK_ROOM nvarchar(2) NOT NULL,
 	  REVISED_BY nvarchar(8) NOT NULL,
 	  DATE_REVISED datetime NOT NULL,
 	  BUSINESS_UNIT nvarchar(3) NOT NULL
 	);
 
-	CREATE TABLE GT_FED_SUPPLY_CODE_EXT (
+  if Not exists (select * from sysobjects where name = 'GT_FED_SUPPLY_CODE_EXT')
+    CREATE TABLE GT_FED_SUPPLY_CODE_EXT (
 	  FED_SUPPLY_CODE nvarchar(8) NOT NULL,
 	  REVISED_BY nvarchar(8) NOT NULL,
 	  DATE_REVISED datetime NOT NULL,
 	  BUSINESS_UNIT nvarchar(3) NOT NULL
 	);
 
-	CREATE TABLE GT_REPAIR_EXT (
+  if Not exists (select * from sysobjects where name = 'GT_REPAIR_EXT')
+    CREATE TABLE GT_REPAIR_EXT (
 	  REPAIR_SN numeric(10,0) NOT NULL,
 	  REVISED_BY nvarchar(8) NOT NULL,
 	  DATE_REVISED datetime NOT NULL,

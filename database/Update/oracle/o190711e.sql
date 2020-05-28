@@ -8,9 +8,6 @@
        desc: Correct issue where SM query builder wasn't loading the Audit Type list
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -41,4 +38,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

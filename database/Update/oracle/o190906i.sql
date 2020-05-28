@@ -9,14 +9,9 @@
  New Fields: 
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  table_exists exception;
-  pragma exception_init(table_exists, -942);
 BEGIN
   filename := 'o190906i';
   res := update_begin_step(filename, '7.10.11');
@@ -31,8 +26,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	begin
-        Execute Immediate
+	    Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_ATTACHMENTS_TRG
 		BEFORE INSERT ON SR_ATTACHMENTS
 		FOR EACH ROW 
@@ -40,13 +34,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_ATTACHMENTS_PK := SR_ATTACHMENTS_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_ATTACH_HIST_TRG
 		BEFORE INSERT ON SR_ATTACH_HIST
 		FOR EACH ROW 
@@ -54,13 +43,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_ATTACH_HIST_PK := SR_ATTACH_HIST_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_COMMODITY_STATUS_TRG
 		BEFORE INSERT ON SR_COMMODITY_STATUS
 		FOR EACH ROW 
@@ -68,13 +52,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_COMMODITY_STATUS_PK := SR_COMMODITY_STATUS_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 		
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_COMMODITY_STATUS_AUDIT_TRG
 		BEFORE INSERT ON SR_COMMODITY_STATUS_AUDIT
 		FOR EACH ROW 
@@ -82,13 +61,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_COMMODITY_STATUS_AUDIT_PK := SR_COMMODITY_STATUS_AUDIT_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_CRIT_ATTACH_TRG
 		BEFORE INSERT ON SR_CRIT_ATTACH
 		FOR EACH ROW 
@@ -96,13 +70,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_CRIT_ATTACH_PK := SR_CRIT_ATTACH_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 		
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_DELIVERY_TRG
 		BEFORE INSERT ON SR_DELIVERY
 		FOR EACH ROW 
@@ -110,13 +79,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_DELIVERY_PK := SR_DELIVERY_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_DEL_SCALE_TRG
 		BEFORE INSERT ON SR_DEL_SCALE
 		FOR EACH ROW 
@@ -124,13 +88,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_DEL_SCALE_PK := SR_DEL_SCALE_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_GRP_TO_ATTACH_TRG
 		BEFORE INSERT ON SR_GRP_TO_ATTACH
 		FOR EACH ROW 
@@ -138,13 +97,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_GRP_TO_ATTACH_PK := SR_GRP_TO_ATTACH_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_MEMO_HIST_TRG
 		BEFORE INSERT ON SR_MEMO_HIST
 		FOR EACH ROW 
@@ -152,13 +106,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_MEMO_HIST_PK := SR_MEMO_HIST_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_MEMO_TEXT_TRG
 		BEFORE INSERT ON SR_MEMO_TEXT
 		FOR EACH ROW 
@@ -166,13 +115,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_MEMO_TEXT_PK := SR_MEMO_TEXT_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_NC_SCALE_TRG
 		BEFORE INSERT ON SR_NC_SCALE
 		FOR EACH ROW 
@@ -180,13 +124,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_NC_SCALE_PK := SR_NC_SCALE_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_PART_NUMBER_STATUS_TRG
 		BEFORE INSERT ON SR_PART_NUMBER_STATUS
 		FOR EACH ROW 
@@ -194,13 +133,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_PART_NUMBER_STATUS_PK := SR_PART_NUMBER_STATUS_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_PART_NUM_STATUS_AUDIT_TRG
 		BEFORE INSERT ON SR_PART_NUMBER_STATUS_AUDIT
 		FOR EACH ROW 
@@ -208,13 +142,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_PART_NUM_STATUS_AUDIT_PK := SR_PART_NUM_STATUS_AUDIT_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_PN_CERT_TRG
 		BEFORE INSERT ON SR_PN_CERT
 		FOR EACH ROW 
@@ -222,13 +151,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_PN_CERT_PK := SR_PN_CERT_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_PN_CERT_AUDIT_TRG
 		BEFORE INSERT ON SR_PN_CERT_AUDIT
 		FOR EACH ROW 
@@ -236,13 +160,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_PN_CERT_AUDIT_PK := SR_PN_CERT_AUDIT_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_PWADMIN_TRG
 		BEFORE INSERT ON SR_PWADMIN
 		FOR EACH ROW 
@@ -250,13 +169,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_PWADMIN_PK := SR_PWADMIN_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_P_CODES_TRG
 		BEFORE INSERT ON SR_P_CODES
 		FOR EACH ROW 
@@ -264,13 +178,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_P_CODES_PK := SR_P_CODES_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_P_CODE_STATUS_TRG
 		BEFORE INSERT ON SR_P_CODE_STATUS
 		FOR EACH ROW 
@@ -278,13 +187,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_P_CODE_STATUS_PK := SR_P_CODE_STATUS_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_QIC_CODES_TRG
 		BEFORE INSERT ON SR_QIC_CODES
 		FOR EACH ROW 
@@ -292,13 +196,8 @@ BEGIN
 		BEGIN
 		  :NEW.QIC_CODE_PK := SR_QIC_CODES_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_RECEIVER_TRG
 		BEFORE INSERT ON SR_RECEIVER
 		FOR EACH ROW 
@@ -306,13 +205,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_RECEIVER_PK := SR_RECEIVER_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_SETUP_TRG
 		BEFORE INSERT ON SR_SETUP
 		FOR EACH ROW 
@@ -320,13 +214,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_SETUP_PK := SR_SETUP_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_SETUP_HIST_TRG
 		BEFORE INSERT ON SR_SETUP_HIST
 		FOR EACH ROW 
@@ -334,13 +223,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_SETUP_HIST_PK := SR_SETUP_HIST_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_STAT_CHANGE_TRG
 		BEFORE INSERT ON SR_STAT_CHANGE
 		FOR EACH ROW 
@@ -348,13 +232,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_STAT_CHANGE_PK := SR_STAT_CHANGE_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_VALID_STATUS_TRG
 		BEFORE INSERT ON SR_VALID_STATUS
 		FOR EACH ROW 
@@ -362,13 +241,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_VALID_STATUS_PK := SR_VALID_STATUS_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_VENDOR_LETTER_TRG
 		BEFORE INSERT ON SR_VENDOR_LETTER
 		FOR EACH ROW 
@@ -376,13 +250,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_VENDOR_LETTER_PK := SR_VENDOR_LETTER_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_VENDOR_RATE_TRG
 		BEFORE INSERT ON SR_VENDOR_RATE
 		FOR EACH ROW 
@@ -390,13 +259,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_VENDOR_RATE_PK := SR_VENDOR_RATE_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_VENDOR_RATE_CC_TRG
 		BEFORE INSERT ON SR_VENDOR_RATE_CC
 		FOR EACH ROW 
@@ -404,13 +268,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_VENDOR_RATE_CC_PK := SR_VENDOR_RATE_CC_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_VENDOR_RATE_PN_TRG
 		BEFORE INSERT ON SR_VENDOR_RATE_PN
 		FOR EACH ROW 
@@ -418,13 +277,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_VENDOR_RATE_PN_PK := SR_VENDOR_RATE_PN_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER SR_VENDOR_TYPE_TRG
 		BEFORE INSERT ON SR_VENDOR_TYPE
 		FOR EACH ROW 
@@ -432,13 +286,8 @@ BEGIN
 		BEGIN
 		  :NEW.SR_VENDOR_TYPE_PK := SR_VENDOR_TYPE_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_ASL_TRG
 		BEFORE INSERT ON STG_ASL
 		FOR EACH ROW 
@@ -446,13 +295,8 @@ BEGIN
 		BEGIN
 		 :NEW.ASL_ID := STG_ASL_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_ASL_STATUS_TRG
 		BEFORE INSERT ON STG_ASL_STATUS
 		FOR EACH ROW 
@@ -460,13 +304,8 @@ BEGIN
 		BEGIN
 		 :NEW.ASL_STATUS_ID := STG_ASL_STATUS_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_BOM_LOWER_TRG
 		BEFORE INSERT ON STG_BOM_LOWER
 		FOR EACH ROW 
@@ -474,13 +313,8 @@ BEGIN
 		BEGIN
 		 :NEW.BOM_LOWER_ID := STG_BOM_LOWER_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_BOM_UPPER_TRG
 		BEFORE INSERT ON STG_BOM_UPPER
 		FOR EACH ROW 
@@ -488,13 +322,8 @@ BEGIN
 		BEGIN
 		 :NEW.BOM_UPPER_ID := STG_BOM_UPPER_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_CLAUSE_CODE_TRG
 		BEFORE INSERT ON STG_CLAUSE_CODE
 		FOR EACH ROW 
@@ -502,13 +331,8 @@ BEGIN
 		BEGIN
 		 :NEW.CLAUSE_CODE_ID := STG_CLAUSE_CODE_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_COMM_CODE_TRG
 		BEFORE INSERT ON STG_COMM_CODE
 		FOR EACH ROW 
@@ -516,13 +340,8 @@ BEGIN
 		BEGIN
 		 :NEW.COMM_CODE_ID := STG_COMM_CODE_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_CUSTOMER_SEQ_TR
 		BEFORE INSERT ON STG_CUSTOMER
 		FOR EACH ROW 
@@ -530,13 +349,8 @@ BEGIN
 		BEGIN
 		 :NEW.CUSTOMER_ID := STG_CUSTOMER_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_CUSTOMER_SITES_SEQ_TR
 		BEFORE INSERT ON STG_CUSTOMER_SITES
 		FOR EACH ROW 
@@ -544,13 +358,8 @@ BEGIN
 		BEGIN
 		 :NEW.CUSTOMER_SITES_ID := STG_CUSTOMER_SITES_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_CUST_SITE_CONTACTS_SEQ_TR
 		BEFORE INSERT ON STG_CUSTOMER_SITE_CONTACTS
 		FOR EACH ROW 
@@ -558,13 +367,8 @@ BEGIN
 		BEGIN
 		 :NEW.CUSTOMER_SITE_CONTACTS_ID := STG_CUSTOMER_SITE_CONTACTS_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_DEPARTMENT_SEQ_TR
 		BEFORE INSERT ON STG_DEPARTMENT
 		FOR EACH ROW 
@@ -572,13 +376,8 @@ BEGIN
 		BEGIN
 		 :NEW.DEPARTMENT_ID := STG_DEPARTMENT_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_ITEM_MASTER_TRG
 		BEFORE INSERT ON STG_ITEM_MASTER
 		FOR EACH ROW 
@@ -586,13 +385,8 @@ BEGIN
 		BEGIN
 		 :NEW.ITEM_MASTER_ID := STG_ITEM_MASTER_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_LOCATION_CODES_TRG
 		BEFORE INSERT ON STG_LOCATION_CODES
 		FOR EACH ROW 
@@ -600,13 +394,8 @@ BEGIN
 		BEGIN
 		 :NEW.LOCATION_CODES_ID := STG_LOCATION_CODES_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_OPERATION_SEQ_TR
 		BEFORE INSERT ON STG_OPERATION
 		FOR EACH ROW 
@@ -614,13 +403,8 @@ BEGIN
 		BEGIN
 		 :NEW.OPERATION_ID := STG_OPERATION_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_PO_DISTRIBUTIONS_TRG
 		BEFORE INSERT ON STG_PO_DISTRIBUTIONS
 		FOR EACH ROW 
@@ -628,13 +412,8 @@ BEGIN
 		BEGIN
 		 :NEW.PO_DISTRIBUTIONS_ID := STG_PO_DISTRIBUTIONS_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_PO_LINE_ITEM_TRG
 		BEFORE INSERT ON STG_PO_LINE_ITEM
 		FOR EACH ROW 
@@ -642,13 +421,8 @@ BEGIN
 		BEGIN
 		 :NEW.PO_LINE_ITEM_ID :=  STG_PO_LINE_ITEM_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_PO_LINE_ITEM_CLAUSE_TRG
 		BEFORE INSERT ON STG_PO_LINE_ITEM_CLAUSE
 		FOR EACH ROW 
@@ -656,13 +430,8 @@ BEGIN
 		BEGIN
 		 :NEW.PO_LINE_ITEM_CLAUSE_ID := STG_PO_LINE_ITEM_CLAUSE_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_PROJECT_TRG
 		BEFORE INSERT ON STG_PROJECT
 		FOR EACH ROW 
@@ -670,13 +439,8 @@ BEGIN
 		BEGIN
 		 :NEW.PROJECT_ID := STG_PROJECT_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_RECEIVER_TRG
 		BEFORE INSERT ON STG_RECEIVER
 		FOR EACH ROW 
@@ -684,13 +448,8 @@ BEGIN
 		BEGIN
 		 :NEW.RECEIVER_ID := STG_RECEIVER_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_REPAIR_ORDER_TRG
 		BEFORE INSERT ON STG_REPAIR_ORDER
 		FOR EACH ROW 
@@ -698,13 +457,8 @@ BEGIN
 		BEGIN
 		 :NEW.REPAIR_ORDER_ID := STG_REPAIR_ORDER_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_ROUTE_CODE_SEQ_TR
 		BEFORE INSERT ON STG_ROUTE_CODE
 		FOR EACH ROW 
@@ -712,13 +466,8 @@ BEGIN
 		BEGIN
 		 :NEW.ROUTE_CODE_ID := STG_ROUTE_CODE_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_SERIAL_NUM_TRG
 		BEFORE INSERT ON STG_SERIAL_NUM
 		FOR EACH ROW 
@@ -726,13 +475,8 @@ BEGIN
 		BEGIN
 		 :NEW.SERIAL_NUM_ID := STG_SERIAL_NUM_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_VENDOR_TRG
 		BEFORE INSERT ON STG_VENDOR
 		FOR EACH ROW 
@@ -740,13 +484,8 @@ BEGIN
 		BEGIN
 		 :NEW.VENDOR_ID := STG_VENDOR_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_VENDOR_SITES_TRG
 		BEFORE INSERT ON STG_VENDOR_SITES
 		FOR EACH ROW 
@@ -754,13 +493,8 @@ BEGIN
 		BEGIN
 		 :NEW.VENDOR_SITES_ID := STG_VENDOR_SITES_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_WORK_CENTER_SEQ_TR
 		BEFORE INSERT ON STG_WORK_CENTER
 		FOR EACH ROW 
@@ -768,13 +502,8 @@ BEGIN
 		BEGIN
 		 :NEW.WORK_CENTER_ID := STG_WORK_CENTER_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_WORK_ORDER_SEQ_TR
 		BEFORE INSERT ON STG_WORK_ORDER
 		FOR EACH ROW 
@@ -782,13 +511,8 @@ BEGIN
 		BEGIN
 		 :NEW.WORK_ORDER_ID := STG_WORK_ORDER_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_WORK_ORDER_CUSTOMER_SEQ_TR
 		BEFORE INSERT ON STG_WORK_ORDER_CUSTOMER
 		FOR EACH ROW 
@@ -796,13 +520,8 @@ BEGIN
 		BEGIN
 		 :NEW.WORK_ORDER_CUSTOMER_ID := STG_WORK_ORDER_CUSTOMER_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_WO_OPERATION_STEPS_SEQ_TR
 		BEFORE INSERT ON STG_WORK_ORDER_OPERATION_STEPS
 		FOR EACH ROW 
@@ -810,13 +529,8 @@ BEGIN
 		BEGIN
 		 :NEW.WORK_ORDER_OPERATION_STEPS_ID := STG_WO_OPERATION_STEPS_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_WO_ROUTE_HEADER_SEQ_TR
 		BEFORE INSERT ON STG_WORK_ORDER_ROUTE_HEADER
 		FOR EACH ROW 
@@ -824,13 +538,8 @@ BEGIN
 		BEGIN
 		 :NEW.WORK_ORDER_ROUTE_HEADER_ID := STG_WO_ROUTE_HEADER_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER STG_WO_PICK_LIST_TRG
 		BEFORE INSERT ON STG_WO_PICK_LIST
 		FOR EACH ROW 
@@ -838,13 +547,8 @@ BEGIN
 		BEGIN
 		 :NEW.WO_PICK_LIST_ID := STG_WO_PICK_LIST_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_CLASS_SCHEDULE_TRG
 		BEFORE INSERT ON TM_CLASS_SCHEDULE
 		FOR EACH ROW 
@@ -852,13 +556,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_CLASS_SCHEDULE_PK := TM_CLASS_SCHEDULE_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_CLASS_SCHEDULE_HIST_TRG
 		BEFORE INSERT ON TM_CLASS_SCHEDULE_HIST
 		FOR EACH ROW 
@@ -866,13 +565,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_CLASS_SCHEDULE_HIST_PK := TM_CLASS_SCHEDULE_HIST_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_COURSE_TEMPLATES_TRG
 		BEFORE INSERT ON TM_COURSE_TEMPLATES
 		FOR EACH ROW 
@@ -880,13 +574,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_COURSE_TEMPLATES_PK := TM_COURSE_TEMPLATES_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_CRIT_ATTACH_TRG
 		BEFORE INSERT ON TM_CRIT_ATTACH
 		FOR EACH ROW 
@@ -894,13 +583,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_CRIT_ATTACH_PK := TM_CRIT_ATTACH_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_GRP_TO_ATTACH_TRG
 		BEFORE INSERT ON TM_GRP_TO_ATTACH
 		FOR EACH ROW 
@@ -908,13 +592,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_GRP_TO_ATTACH_PK := TM_GRP_TO_ATTACH_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_JOB_CODE_TRG
 		BEFORE INSERT ON TM_JOB_CODE
 		FOR EACH ROW 
@@ -922,13 +601,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_JOB_CODE_PK := TM_JOB_CODE_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_JOB_CODE_TO_SKILLS_TRG
 		BEFORE INSERT ON TM_JOB_CODE_TO_SKILLS
 		FOR EACH ROW 
@@ -936,13 +610,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_JOB_CODE_TO_SKILLS_PK := TM_JOB_CODE_TO_SKILLS_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_MEMO_HIST_TRG
 		BEFORE INSERT ON TM_MEMO_HIST
 		FOR EACH ROW 
@@ -950,13 +619,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_MEMO_HIST_PK := TM_MEMO_HIST_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_MEMO_TEXT_TRG
 		BEFORE INSERT ON TM_MEMO_TEXT
 		FOR EACH ROW 
@@ -964,13 +628,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_MEMO_TEXT_PK := TM_MEMO_TEXT_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_PERSONNEL_TRG
 		BEFORE INSERT ON TM_PERSONNEL
 		FOR EACH ROW 
@@ -978,13 +637,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_PERSONNEL_PK := TM_PERSONNEL_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_PERSONNEL_AUDIT_TRG
 		BEFORE INSERT ON TM_PERSONNEL_AUDIT
 		FOR EACH ROW 
@@ -992,13 +646,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_PERSONNEL_AUDIT_PK := TM_PERSONNEL_AUDIT_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_PERSONNEL_BUM_TRG
 		BEFORE INSERT ON TM_PERSONNEL_BUM
 		FOR EACH ROW 
@@ -1006,13 +655,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_PERSONNEL_BUM_PK := TM_PERSONNEL_BUM_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_PERSONNEL_BUM_AUDIT_TRG
 		BEFORE INSERT ON TM_PERSONNEL_BUM_AUDIT
 		FOR EACH ROW 
@@ -1020,13 +664,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_PERSONNEL_BUM_AUDIT_PK := TM_PERSONNEL_BUM_AUDIT_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_PERSONNEL_BUM_JOB_TRG
 		BEFORE INSERT ON TM_PERSONNEL_BUM_JOB
 		FOR EACH ROW 
@@ -1034,13 +673,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_PERSONNEL_BUM_JOB_PK := TM_PERSONNEL_BUM_JOB_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_PERSONNEL_CLASS_TRG
 		BEFORE INSERT ON TM_PERSONNEL_CLASS
 		FOR EACH ROW 
@@ -1048,13 +682,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_PERSONNEL_CLASS_PK := TM_PERSONNEL_CLASS_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_PERSONNEL_SIGNATURES_TRG
 		BEFORE INSERT ON TM_PERSONNEL_SIGNATURES
 		FOR EACH ROW 
@@ -1062,13 +691,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_PERSONNEL_SIGNATURES_PK := TM_PERSONNEL_SIGNATURES_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_PERSONNEL_TYPE_TRG
 		BEFORE INSERT ON TM_PERSONNEL_TYPE
 		FOR EACH ROW 
@@ -1076,13 +700,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_PERSONNEL_TYPE_PK := TM_PERSONNEL_TYPE_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_PWADMIN_TRG
 		BEFORE INSERT ON TM_PWADMIN
 		FOR EACH ROW 
@@ -1090,13 +709,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_PWADMIN_PK := TM_PWADMIN_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_ROOM_SETUP_TRG
 		BEFORE INSERT ON TM_ROOM_SETUP
 		FOR EACH ROW 
@@ -1104,13 +718,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_ROOM_SETUP_PK := TM_ROOM_SETUP_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_SETUP_TRG
 		BEFORE INSERT ON TM_SETUP
 		FOR EACH ROW 
@@ -1118,13 +727,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_SETUP_PK := TM_SETUP_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_SKILL_TO_COURSE_TEMPL_TRG
 		BEFORE INSERT ON TM_SKILL_TO_COURSE_TEMPLATE
 		FOR EACH ROW 
@@ -1132,13 +736,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_SKILL_TO_COURSE_TEMPL_PK := TM_SKILL_TO_COURSE_TEMPL_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_SKILL_TO_PREREQ_SKILL_TRG
 		BEFORE INSERT ON TM_SKILL_TO_PREREQ_SKILL
 		FOR EACH ROW 
@@ -1146,13 +745,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_SKILL_TO_PREREQ_SKILL_PK := TM_SKILL_TO_PREREQ_SKILL_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_SKILL_TO_PROC_TRG
 		BEFORE INSERT ON TM_SKILL_TO_PROC
 		FOR EACH ROW 
@@ -1160,13 +754,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_SKILL_TO_PROC_PK := TM_SKILL_TO_PROC_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_SURVEY_FREQ_TRG
 		BEFORE INSERT ON TM_SURVEY_FREQ
 		FOR EACH ROW 
@@ -1174,13 +763,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_SURVEY_FREQ_PK := TM_SURVEY_FREQ_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_TRAINING_CLASS_TRG
 		BEFORE INSERT ON TM_TRAINING_CLASS
 		FOR EACH ROW 
@@ -1188,13 +772,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_TRAINING_CLASS_PK := TM_TRAINING_CLASS_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_TRAINING_CLASS_HIST_TRG
 		BEFORE INSERT ON TM_TRAINING_CLASS_HIST
 		FOR EACH ROW 
@@ -1202,13 +781,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_TRAINING_CLASS_HIST_PK := TM_TRAINING_CLASS_HIST_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_TRAINING_METHOD_TRG
 		BEFORE INSERT ON TM_TRAINING_METHOD
 		FOR EACH ROW 
@@ -1216,13 +790,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_TRAINING_METHOD_PK := TM_TRAINING_METHOD_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_TRAINING_TYPE_TRG
 		BEFORE INSERT ON TM_TRAINING_TYPE
 		FOR EACH ROW 
@@ -1230,13 +799,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_TRAINING_TYPE_PK := TM_TRAINING_TYPE_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER TM_WORK_SHIFT_TRG
 		BEFORE INSERT ON TM_WORK_SHIFT
 		FOR EACH ROW 
@@ -1244,13 +808,8 @@ BEGIN
 		BEGIN
 		  :NEW.TM_WORK_SHIFT_PK := TM_WORK_SHIFT_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER XFR_TRG
 		BEFORE INSERT ON XFR
 		FOR EACH ROW 
@@ -1258,13 +817,8 @@ BEGIN
 		BEGIN
 		  :NEW.XFR_PK := XFR_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
-	begin
-        Execute Immediate
+		Execute Immediate
 		'CREATE OR REPLACE TRIGGER Z_NEXT_ID_TRG
 		BEFORE INSERT ON Z_NEXT_ID
 		FOR EACH ROW 
@@ -1272,10 +826,6 @@ BEGIN
 		BEGIN
 		  :NEW.Z_NEXT_ID_PK := Z_NEXT_ID_SEQ.NEXTVAL; 
 		END;';
-    exception
-     WHEN table_exists THEN
-      NULL;
-    end;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

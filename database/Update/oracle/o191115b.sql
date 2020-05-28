@@ -8,13 +8,9 @@
        desc: Add field for IP inspection deletion security 
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_column_exists number := 0;
 BEGIN
   filename := 'o191115b';
   res := update_begin_step(filename, '10.0.0.07');
@@ -29,14 +25,8 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'ALLOW_INSP_DELETE'
-		  and upper(table_name) = 'IP_PWADMIN';
-	  if (v_column_exists = 0) then
-		  Execute Immediate 'alter table IP_PWADMIN add ALLOW_INSP_DELETE varchar2(1 char) default ''F''';  
-	  end if;
+	  Execute Immediate
+	  'alter table IP_PWADMIN add ALLOW_INSP_DELETE varchar2(1 char) default ''F''';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -48,4 +38,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

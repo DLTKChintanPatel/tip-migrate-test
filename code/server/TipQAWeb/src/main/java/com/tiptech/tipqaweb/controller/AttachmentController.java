@@ -125,7 +125,7 @@ public class AttachmentController {
     }
 
     @RequestMapping(value = "/downloadDMDocument", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadDMDocument(@RequestParam(value = "dmsn") long dmsn, @RequestParam(value = "docRev") String docRev, @RequestParam(value = "fileName") String fileName, @RequestParam(value = "businessUnit") String businessUnit, @RequestParam(value = "useDmDocument") boolean useDmDocument) {
+    public ResponseEntity<byte[]> downloadDMDocument(@RequestParam(name = "dmsn", required = false) long dmsn, @RequestParam(name = "docRev", required = false) String docRev, @RequestParam(name = "fileName", required = false) String fileName, @RequestParam(name = "businessUnit", required = false) String businessUnit, @RequestParam(name = "useDmDocument", required = false) boolean useDmDocument) {
         ResponseEntity<byte[]> response = null;
         try {
             if (fileName != null && businessUnit != null && docRev != null && Long.valueOf(dmsn) != null) {
@@ -161,7 +161,7 @@ public class AttachmentController {
     }
 
     @RequestMapping(value = "sm/DMDocumentGET", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.GET)
-    public ResponseEntity<byte[]> DMDocument(@RequestParam long dmsn, @RequestParam String docRev, @RequestParam String fileName, @RequestParam String businessUnit) {
+    public ResponseEntity<byte[]> DMDocument (@RequestParam(name = "dmsn", required = false) long dmsn, @RequestParam(name = "docRev", required = false) String docRev, @RequestParam(name = "fileName", required = false) String fileName, @RequestParam(name = "businessUnit", required = false) String businessUnit) {
         ResponseEntity<byte[]> response = null;
         try {
             if (fileName != null && businessUnit != null && docRev != null && Long.valueOf(dmsn) != null) {
@@ -256,7 +256,7 @@ public class AttachmentController {
     }
 
     @RequestMapping(value = "/downloadDMDocumentGET", method = RequestMethod.PUT)
-    public ResponseEntity<byte[]> downloadDMDocumentGET(@RequestParam long dmsn, @RequestParam String docRev, @RequestParam String fileName, @RequestParam String businessUnit) {
+    public ResponseEntity<byte[]> downloadDMDocumentGET(@RequestParam(name = "dmsn", required = false) long dmsn, @RequestParam(name = "docRev", required = false) String docRev, @RequestParam(name = "fileName", required = false) String fileName, @RequestParam(name = "businessUnit", required = false) String businessUnit) {
         ResponseEntity<byte[]> response = null;
         try {
             if (fileName != null && businessUnit != null && docRev != null && Long.valueOf(dmsn) != null) {

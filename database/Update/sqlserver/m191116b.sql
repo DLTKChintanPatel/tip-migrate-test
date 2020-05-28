@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	insert into ac_menu_web (
+	if Not exists (select * from ac_menu_web where menu_id = 1066)
+	 insert into ac_menu_web (
 		menu_id, 
 		module_type, 
 		module_seq, 
@@ -42,6 +43,7 @@ Begin
 		'frmNotificationTemplate', 
 		'Notification Template'
 	);
+	
 	execute update_end_step @p_update_filename = @filename;
 end
 go

@@ -8,9 +8,6 @@
        desc: Request maximum description text limit be increased to 80 characters
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -50,4 +47,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

@@ -8,11 +8,9 @@
        desc: Database script for default notification template for SN module
  New Fields: N/A
 */
-
+SET DEFINE OFF;
 set serveroutput on;
-set escape on;
-whenever sqlerror exit sql.sqlcode;
-
+	
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -43,5 +41,7 @@ BEGIN
   End If;	 
 END;
 /
-Exit;
 
+
+
+Exit;

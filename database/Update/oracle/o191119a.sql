@@ -7,10 +7,6 @@
       issue: 38765
        desc: Update TOOL_FAMILY column in all tables.
 */
-
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -53,4 +49,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

@@ -8,9 +8,6 @@
        desc: Remove default constraints and make HOST_MRP_TYPE nullable 
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -29,13 +26,13 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  Execute Immediate
-	  'Alter Table G_DEPARTMENTS MODIFY HOST_LAST_IMPORT_DATE';
+	  'Alter Table G_DEPARTMENTS MODIFY HOST_LAST_IMPORT_DATE Default NULL';
 	  
 	  Execute Immediate
-	  'Alter Table G_DEPARTMENTS MODIFY HOST_MRP_TYPE';
+	  'Alter Table G_DEPARTMENTS MODIFY HOST_MRP_TYPE Default NULL';
 	  
 	  Execute Immediate
-	  'ALTER TABLE G_DEPARTMENTS MODIFY HOST_MRP_TYPE VARCHAR2(20 CHAR)';
+	  'ALTER TABLE G_DEPARTMENTS MODIFY HOST_MRP_TYPE VARCHAR2(20 CHAR) NULL';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -47,4 +44,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

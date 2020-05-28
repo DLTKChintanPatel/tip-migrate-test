@@ -26,10 +26,18 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-	ALTER TABLE STG_GT_CAL_RECORD ADD DEFAULT 'F' FOR CAL_COMPLETE;
-	ALTER TABLE STG_GT_CAL_RECORD ADD DEFAULT 0 FOR ATTACHMENT_GRP;
-	ALTER TABLE STG_GT_CAL_RECORD ADD DEFAULT 'C' FOR CAL_TYPE;
-	ALTER TABLE STG_GT_CAL_RECORD ADD DEFAULT 'F' FOR PM_COMPLETE;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'STG_GT_CAL_RECORD'
+      AND column_name = 'CAL_COMPLETE' AND column_default is NULL)
+	    ALTER TABLE STG_GT_CAL_RECORD ADD DEFAULT 'F' FOR CAL_COMPLETE;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'STG_GT_CAL_RECORD'
+      AND column_name = 'ATTACHMENT_GRP' AND column_default is NULL)
+	    ALTER TABLE STG_GT_CAL_RECORD ADD DEFAULT 0 FOR ATTACHMENT_GRP;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'STG_GT_CAL_RECORD'
+      AND column_name = 'CAL_TYPE' AND column_default is NULL)
+	    ALTER TABLE STG_GT_CAL_RECORD ADD DEFAULT 'C' FOR CAL_TYPE;
+	IF EXISTS(SELECT * FROM information_schema.columns WHERE table_name = 'STG_GT_CAL_RECORD'
+      AND column_name = 'PM_COMPLETE' AND column_default is NULL)
+	    ALTER TABLE STG_GT_CAL_RECORD ADD DEFAULT 'F' FOR PM_COMPLETE;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

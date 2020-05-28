@@ -7,9 +7,14 @@
        desc: add table GT_TYPE and GT_TYPE_EXT  for GT email notification, insert defaul GT notification and Escalation template and Insert motofocation template in menu item access. 
 */
 
+SET DEFINE OFF;
+set serveroutput on;
+
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o200220a';
   res := update_begin_step(filename, '10.0.0.10');
@@ -24,7 +29,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
+	  Begin
 		execute immediate
 		'CREATE TABLE GT_TYPE_EXT (
 			GT_TYPE_PK number(10,0) NOT NULL,
@@ -37,7 +42,12 @@ BEGIN
 		
 		execute immediate
 		'ALTER TABLE GT_TYPE_EXT ADD CONSTRAINT GT_TYPE_EXT_PK PRIMARY KEY (GT_TYPE_PK)';
-		
+	  EXCEPTION
+	    WHEN already_exists THEN
+		  NULL; 
+	  end;
+	  
+	  Begin
 		execute immediate 
 		'CREATE TABLE GT_TYPE_EXT_HIST (
 			GT_TYPE_HIST_PK number(10,0) NOT NULL,
@@ -50,7 +60,10 @@ BEGIN
 		
 		execute immediate
 		'ALTER TABLE GT_TYPE_EXT_HIST ADD CONSTRAINT GT_TYPE_EXT_HIST_PK PRIMARY KEY (GT_TYPE_HIST_PK)';
-
+	  EXCEPTION
+	    WHEN already_exists THEN
+		  NULL; 
+	  end;
 		
 		execute immediate
 		'INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT) SELECT DISTINCT ''Default GT Notification Template'',BUSINESS_UNIT,''GT'',''TIPQA Alert'',''SMTP_USERNAME'',''GT Asset \&lt;ASSET_NUMBER\&gt; in Asset Type(\&lt;GT_TYPE\&gt;) and Stock Room Location (\&lt;STOCK_ROOM\&gt;) needs your action on one or more of the following: Calibration Due (\&lt;CALIBRATION_DUE_DATE\&gt;), Transaction Due (\&lt;TRANSACTION_DUE_DATE\&gt;) or Preventive Maintenance Due (\&lt;PM_DUE_DATE\&gt;) in Business Unit \&lt;BUSINESS_UNIT\&gt;'' FROM G_BUSINESS_UNIT WHERE R_STATUS = ''A''';
@@ -70,3 +83,4 @@ BEGIN
 END;
 /
 	
+Exit;

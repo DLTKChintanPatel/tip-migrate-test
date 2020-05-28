@@ -8,9 +8,6 @@
        desc: Add missing 1916 verification level letter
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -41,4 +38,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

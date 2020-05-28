@@ -1,9 +1,9 @@
-// LINT_TAG CB8DFBA93F2B86430CFD1D4B053668122D2E41BD376B37EEE84BD1272D6BB936
+// LINT_TAG 8263133BF1B8AED04D5701B8C270C0C1DC29762945C7EE8DA58CEC9A6BE7DC03
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
-import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
+import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
 import com.tiptech.tipqaservices.dto.ChangeBUResponseDTO;
 import com.tiptech.tipqaservices.dto.SQMDashboardPrefsRequestDTO;

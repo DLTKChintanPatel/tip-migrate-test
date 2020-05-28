@@ -24,9 +24,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SR_QIC_RANKS ADD COMMENTS_MTSN NUMERIC(10, 0);
+  IF COL_LENGTH('SR_QIC_RANKS','COMMENTS_MTSN') IS NULL
+    ALTER TABLE SR_QIC_RANKS ADD COMMENTS_MTSN NUMERIC(10, 0);
 	
-	ALTER TABLE SR_QIC_RANKS ADD ATTACHMENT_GRP NUMERIC(10, 0);
+  IF COL_LENGTH('SR_QIC_RANKS','ATTACHMENT_GRP') IS NULL
+    ALTER TABLE SR_QIC_RANKS ADD ATTACHMENT_GRP NUMERIC(10, 0);
 	
 
 end
@@ -44,7 +46,9 @@ Begin
 	-- ----------------------------------------------------------------------
 	
 	UPDATE SR_QIC_RANKS SET ATTACHMENT_GRP = 0;
-	ALTER TABLE SR_QIC_RANKS ALTER COLUMN ATTACHMENT_GRP NUMERIC(10, 0) NOT NULL;
+  
+  IF COL_LENGTH('SR_QIC_RANKS','ATTACHMENT_GRP') IS NOT NULL
+    ALTER TABLE SR_QIC_RANKS ALTER COLUMN ATTACHMENT_GRP NUMERIC(10, 0) NOT NULL;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

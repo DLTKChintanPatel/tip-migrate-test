@@ -1,4 +1,4 @@
-// LINT_TAG F30674B472C5CEBE2C3D97AC0D72D9970200914AC2ABF65F0F83C23C4BE3DDDD
+// LINT_TAG AC51AF975FE16F96CE058B2C6234805D6702FA7281759E228DEF260DA65547E5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1632,6 +1632,15 @@ public class ShopFloorService {
                 lastDto = serialList.get(serialList.size() - 1);
                 gItemMaster.setLastSerialNumberUsed(lastDto.getSerialNum());
                 itemDAO.updateItemMaster(gItemMaster);
+                if ("F".equals(gItemMaster.getSerialNumberUniqueness()) && !gItemMaster.getPartNumber().equals(gItemMaster.getPartFamily())) {
+                    GItemMaster gItemMasterFamily = itemDAO.getItemMaster(gItemMaster.getPartFamily(), buList, session);
+                    if (!isNull(gItemMasterFamily)) {
+                        GItemMaster gItemMasterFamilyCopy = new GItemMaster();
+                        BeanUtils.copyProperties(gItemMasterFamily, gItemMasterFamilyCopy);
+                        gItemMasterFamilyCopy.setLastSerialNumberUsed(lastDto.getSerialNum());
+                        itemDAO.updateItemMaster(gItemMasterFamilyCopy);
+                    }
+                }
             }
             
             if(lastDto != null && StringUtils.isNotEmpty(lastDto.getCustSerialNumber()) && wo != null && StringUtils.isNotEmpty(wo.getCustomerId())) {
@@ -1955,7 +1964,7 @@ public class ShopFloorService {
         }
 
         SerialNumberRangeResponseDTO response = serialNumberRangeService.getSerialNumberRange(session, rangeDTO);
-        if (response.getSerialNumbers().size() > 0) {
+        if ((response.getSerialNumbers() !=null) && response.getSerialNumbers().size() > 0) {
             if (removeStarting ) {
                 response.getSerialNumbers().remove(0);
             }
@@ -2746,7 +2755,7 @@ public class ShopFloorService {
                 break;
             }
         }
-        if(allOperationsComplete){
+        if(allOperationsComplete || request.isForceClose()){
             GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(request.getWorkOrderOperationStep().getBusinessUnit());
             if(businessUnitObj.getActivateOutboundMfg().equals("T")){
                 createOutBoudRecordsForShopFloorWO(request);

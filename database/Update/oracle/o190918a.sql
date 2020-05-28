@@ -9,13 +9,9 @@
  New Fields: TASK_ID, PROJECT_ID, LOCATOR_ID
 */
 
-set serveroutput on;
-whenever sqlerror exit sql.sqlcode;
-
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  v_column_exists number := 0;
 BEGIN
   filename := 'o190918a';
   res := update_begin_step(filename, '10.0.0.06');
@@ -30,32 +26,14 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'TASK_ID'
-		  and upper(table_name) = 'G_HOST_TRANS';
+	  Execute Immediate
+	  'ALTER TABLE G_HOST_TRANS ADD TASK_ID NUMBER(10,0)';
 	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'ALTER TABLE G_HOST_TRANS ADD TASK_ID NUMBER(10,0)';
-	  end if;
-
-    Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'PROJECT_ID'
-		  and upper(table_name) = 'G_HOST_TRANS';
+	  Execute Immediate
+	  'ALTER TABLE G_HOST_TRANS ADD PROJECT_ID NUMBER(10,0)';
 	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'ALTER TABLE G_HOST_TRANS ADD PROJECT_ID NUMBER(10,0)';
-	  end if;
-
-    Select count(*) into v_column_exists
-		from user_tab_cols
-		where upper(column_name) = 'LOCATOR_ID'
-		  and upper(table_name) = 'G_HOST_TRANS';
-	  
-	  if (v_column_exists = 0) then
-		  execute immediate 'ALTER TABLE G_HOST_TRANS ADD LOCATOR_ID NUMBER(10,0)';
-	  end if;
+	  Execute Immediate
+	  'ALTER TABLE G_HOST_TRANS ADD LOCATOR_ID NUMBER(10,0)';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -67,4 +45,5 @@ BEGIN
   End If;	 
 END;
 /
+
 Exit;

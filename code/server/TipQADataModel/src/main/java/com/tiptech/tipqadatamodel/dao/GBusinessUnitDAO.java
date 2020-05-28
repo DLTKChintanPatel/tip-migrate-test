@@ -1,4 +1,4 @@
-// LINT_TAG A45296B2F142FE2F07520684A51D4E70E9F3EB7B250F1EE557914D95035855DC
+// LINT_TAG 24F3602BDF828A2D07E6640D4D9369AF05D92442B78DC66862CBC3F16A74C257
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,7 +32,7 @@ public class GBusinessUnitDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public GBusinessUnit getHostOrganizations(String businessUnit){
+    public GBusinessUnit getBusinessUnitObjectFromBUString(String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GBusinessUnit.class);
