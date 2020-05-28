@@ -1,4 +1,4 @@
-// LINT_TAG 78819C0732824F899043205AF7267A141B6E52A05D4E5C9F47673DD8C706793C
+// LINT_TAG 3B8DA96F61E01C4DFFBC99170A81D3DF21C33144598C2E37BC29234C73D74D68
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -637,10 +637,30 @@ public class AttachmentsDAO extends BaseDAO {
     }
 
     public AttachmentResponseDTO getDMDocumentFileByRev(Session session, long dmsn, String docRev, String businessUnit, boolean useDmDocument) throws SQLException {
+        List<DmRepository> resultList = getDMRepositoryByRev(session, dmsn, docRev, businessUnit);
+
+        AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
+        if (!resultList.isEmpty()) {
+            DmRepository row = resultList.get(0);
+            responseDTO.setFilename(row.getFilename());
+            responseDTO.setAttachment(row.getDocument());
+            responseDTO.setBusinessUnit(businessUnit);
+            responseDTO.setDmsn(dmsn);
+            responseDTO.setDmsnBusinessUnit(businessUnit);
+            responseDTO.setDocRev(docRev);
+
+            return responseDTO;
+        } else {
+            responseDTO.setMessage("Failure: Attachment not found");
+        }
+        return responseDTO;
+    }
+
+    public List<DmRepository> getDMRepositoryByRev(Session session, long dmsn, String docRev, String busUnit) {
         StringBuilder sql = new StringBuilder(200);
 
         if (isNullorEmpty(docRev) || "null".equals(docRev)) {
-            docRev = dmDocumentDAO.getLatestReleasedDocRev(session, businessUnit, dmsn);
+            docRev = dmDocumentDAO.getLatestReleasedDocRev(session, busUnit, dmsn);
         }
         
         sql.append("select * ");
@@ -680,24 +700,11 @@ public class AttachmentsDAO extends BaseDAO {
         if(!isNullorEmpty(docRev)) {
             query.setParameter("DOC_REV", docRev);
         }
-        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("BUSINESS_UNIT", busUnit);
                 
         List<DmRepository> resultList = query.list();
-        AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
-        if (!resultList.isEmpty()) {
-            DmRepository row = resultList.get(0);
-            responseDTO.setFilename(row.getFilename());
-            responseDTO.setAttachment(row.getDocument());                
-            responseDTO.setBusinessUnit(businessUnit);
-            responseDTO.setDmsn(dmsn);
-            responseDTO.setDmsnBusinessUnit(businessUnit);
-            responseDTO.setDocRev(docRev);
 
-            return responseDTO;
-        } else {
-            responseDTO.setMessage("Failure: Attachment not found");
-        }
-        return responseDTO;
+        return resultList;
     }
 		
     @Transactional
@@ -1089,7 +1096,7 @@ public class AttachmentsDAO extends BaseDAO {
         
     }
     
-    private CritAttach getAttachmentCrit(Session session, Class myClass, long atSn, long atRev, String businessUnit) {
+    public CritAttach getAttachmentCrit(Session session, Class myClass, long atSn, long atRev, String businessUnit) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<CritAttach> criteria = builder.createQuery(myClass);
         Root<CritAttach> root = criteria.from(myClass);
