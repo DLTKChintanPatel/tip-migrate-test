@@ -9972,6 +9972,10 @@ ENTER_START_SN=Please enter a Starting Serial Number before continuing
 DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE=Do you want to update the Work Order Status to Complete?
 PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE = Please specify the number of rows per piece
 ONE_OR_MORE_SERIAL_NUMBERS_NOT_ASSOCIATED_TO_FAILED_CRITERIA_CODE = One or more Serial Numbers selected has not been associated to a failed Criteria Code. Do you wish to continue?
-NUMBER_OF_PERIODS_TO_CALCULATE_FOR_EACH_RUN = Number of Periods to Calculate for each run
+INVALID_NUMERIC_FORMAT = Numeric field has an invalid numeric format
+INVALID_NUMERIC_RANGE_MAX = Numeric field has an out-of-range numeric value; it has a maximum of %1%
+INVALID_NUMERIC_RANGE_MIN = Numeric field has an out-of-range numeric value; it has a minimum of %1%
+INVALID_NUMERIC_RANGE_MIN_MAX = Numeric field has an out-of-range numeric value; it has a minimum of %1% and a maximum of %2%
+INVALID_NUMERIC_RANGE = Numeric field has an out-of-range numeric valueNUMBER_OF_PERIODS_TO_CALCULATE_FOR_EACH_RUN = Number of Periods to Calculate for each run
 NONCONFORMING_QTY = Nonconforming Qty
 INSPECTED_QTY = Inspected Qty
