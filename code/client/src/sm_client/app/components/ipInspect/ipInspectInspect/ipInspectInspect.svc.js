@@ -550,6 +550,13 @@ class ipInspectInspectService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
+            {
+                "alignment":    "center",
+                "dataField":    'critType',
+                "caption":      lang.CRITERIA_TYPE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
         ];
     }
 
