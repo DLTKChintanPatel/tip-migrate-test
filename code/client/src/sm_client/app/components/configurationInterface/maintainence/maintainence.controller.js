@@ -1,4 +1,4 @@
-// LINT_TAG D21B4FD3D4BFD8C58B9DBB364E60B5830E4FF49567953E488806F028AB503073
+// LINT_TAG 795A54C34486652103B0476EA7495FEFA6D3C491E49206F48FFE002FC5F7F394
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -306,6 +306,9 @@ class maintainenceController extends configurationInterface {
                                 if (!column.isEditable) {
                                     columnJson.cssClass = 'readonly';
                                 }
+                                if (column.columnName == 'hostLastImportDate') {
+                                    columnJson.sortOrder = 'desc';
+                                }
                                 this.arrayOfGridColumns[this.agentGrids[i].grid].push(columnJson);
                             });
                         }
@@ -331,6 +334,21 @@ class maintainenceController extends configurationInterface {
         }
         gridConfig.selection = {
             "mode": 'multiple'
+        };
+        gridConfig.remoteOperations = {
+            "paging": true
+        };
+        gridConfig.scrolling = {
+            "mode": 'none'
+        };
+        gridConfig.paging = {
+            "enabled":  true,
+            "pageSize": 20
+        };
+        gridConfig.pager = {
+            "showPageSizeSelector": true,
+            "allowedPageSizes":     [ 20, 50, 100 ],
+            "showInfo":             true
         };
         let self = this;
         gridConfig.onContentReady = (e) => {
@@ -1215,6 +1233,9 @@ class maintainenceController extends configurationInterface {
             }
         });
         stgTablesForCurrentAgent.forEach(table => {
+            if (table.tableData.length > 0 && table.tableData[0].hostLastImportDate) {
+                table.tableData = table.tableData.sort((a, b) => b.hostLastImportDate - a.hostLastImportDate);
+            }
             table.tableData.forEach(record => {
                 if (record.rStatus) {
                     record.agentStat = record.rStatus === 'E' ? 'FAILURE' : 'SUCCESS';
