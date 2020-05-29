@@ -1,4 +1,4 @@
-// LINT_TAG 85E18F4318885DBFD6B90680F82D3A26B9D70781BD5C091400A8D544C9092372
+// LINT_TAG 12A945B9CAB43604225D3756014BAD7E5EF47B804F6633BA2FAB8F95F20C784B
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -80,10 +80,13 @@ public class TSRMonthlyResultOptions {
     
     @JsonProperty("NoOfDaysToPurgeSuccRec")
     public Long noOfDaysToPurgeSuccRec;
-    
+
     @JsonIgnore
     public String EndMM;
-    
+
     @JsonIgnore
     public String EndYYYY;
+
+    @JsonProperty("PeriodPerRun")
+    public Long periodPerRun;
 }
