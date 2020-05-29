@@ -433,7 +433,7 @@ class SfeListController extends ShopFloorExecutionController {
                 };
                 e.toolbarOptions.items.unshift(mr);
             }
-            /*
+
             //Add conditional formatting icons
             if ( self.domain.getQueryType() == "SFE_WO") {
                 let settings = {
@@ -467,7 +467,7 @@ class SfeListController extends ShopFloorExecutionController {
                     }
                 }
             };
-            e.toolbarOptions.items.unshift(routeOperationCheckbox);*/
+            e.toolbarOptions.items.unshift(routeOperationCheckbox);
         };
         gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);

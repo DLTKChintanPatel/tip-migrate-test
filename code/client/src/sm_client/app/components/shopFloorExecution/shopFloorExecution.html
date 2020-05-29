@@ -128,7 +128,7 @@
 </div>
 <div class="header-menu detail-wrapper collapse">
     <p ng-if="vm.sfePwadmin.allowViewWorkOrderNotes == 'T'">
-        <label>{{vm.vari[0].WO_NOTES}}:</label>
+        <label ng-mouseenter="vm.openHelpInfo('Notes', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WO_NOTES}}:</label>
         <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.woNotes"></textarea>
         <attachmentbar class="dropdown" settings="vm.workOrderAttachSettings"  save-parent="vm.saveAttachments(attachmentGrp)"></attachmentbar>
     </p>
@@ -578,7 +578,7 @@
                                                 <label>{{vm.vari[0].CUSTOM_DATA_CALCULATION}}</label>
                                         </div>
                                         <div class="col-sm-3">
-                                            <label>{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
+                                            <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
                                             <div class="row">
                                                 <div class="col-sm-12">
                                                     <input type="text" class="form-control" readonly ng-model="element.label"  name="none" autocomplete="off"/>
@@ -2230,7 +2230,7 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-5 form-group has-feedback">
-                        <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER}}</label>
+                        <label for="txtToolNumber" ng-mouseenter="vm.openHelpInfo('Tool_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOOL_NUMBER}}</label>
                         <input type="text" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" class="form-control" ng-readonly="vm.toolNumEntry.toolBeingValidated || vm.recordIsViewOnly" capitalize="true" name="txtToolNumber" autocomplete="off"/>
                         <span ng-click="!vm.recordIsViewOnly && vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
@@ -2356,7 +2356,7 @@
                     <div class="slimAttachmentBar col-md-12 col-sm-12">
                         <div ng-attr-title="{{vm.vari[0].LOWER_LEVEL_COMMENTS}}">
                             <span>
-                                <label class="wrap-lablel" style="width:95px">{{vm.vari[0].LOWER_LEVEL_COMMENTS}}</label>
+                                <label class="wrap-lablel" style="width:95px" ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOWER_LEVEL_COMMENTS}}</label>
                                 <label ng-click="vm.openZoomMemoFindForm(vm.lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
                             <textarea id="lowerLevelComments" class="form-control" rows="4" ng-model="vm.lowerLevelComments" ng-change="vm.updateLowerLevelCommentsText()" ng-readonly="vm.configurationComplete || vm.recordIsViewOnly"></textarea>
