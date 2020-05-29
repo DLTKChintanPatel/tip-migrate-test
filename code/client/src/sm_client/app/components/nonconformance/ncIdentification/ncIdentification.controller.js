@@ -1,4 +1,4 @@
-// LINT_TAG 9F99F03445679EC7FD610A6528ECF63710E221BF982DB3A57D683E4BD2F7408A
+// LINT_TAG C8F8112FEFADE66904E3072495B340A88D4B04B12FA370B6AB2246B4A8F02EE2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3062,7 +3062,7 @@ class NcIdentificationController extends NonconformanceController {
         this.quantityView = [ {
             "id":                      "ncLotQty",
             "elementType":             "number",
-            "displayLabelID":          "LOT",
+            "displayLabelID":          "LOT_QTY",
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              false,
@@ -3080,7 +3080,7 @@ class NcIdentificationController extends NonconformanceController {
         {
             "id":                      "ncQtyInsp",
             "elementType":             "number",
-            "displayLabelID":          "INSPECTED",
+            "displayLabelID":          "INSPECTED_QTY",
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              false,
@@ -3098,7 +3098,7 @@ class NcIdentificationController extends NonconformanceController {
         {
             "id":                      "ncQtyNc",
             "elementType":             "number",
-            "displayLabelID":          "NONCONFORMING",
+            "displayLabelID":          "NONCONFORMING_QTY",
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              false,
