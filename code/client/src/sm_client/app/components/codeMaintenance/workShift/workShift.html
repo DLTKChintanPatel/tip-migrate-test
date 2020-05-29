@@ -5,6 +5,9 @@
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
+                <button class="btn btn-primary" type="button" ng-click="vm.openFileConversion()" ng-attr-title="Test" ng-if="vm.showTest">
+                    <div class="fixed-length" style="width: 60px;">Test </div>
+                </button>
                 <button class="btn" title="Beginning" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                 <button class="btn" title="Back" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button class="btn" title="Forward" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
@@ -44,5 +47,36 @@
             </li>
         </ul>
         <ui-view></ui-view>
+    </div>
+</div>
+<div class="modal" id="testConversion" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 165px;">
+        <div class="modal-content" style="height:300px;width:400px;">
+            <div class="modal-header text-center">
+                <h5 class="modal-title " ng-attr-title="Test Conversion">
+                    <div class="fixed-length" style="width: 270px;">Test Conversion</div>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="col-sm-3" align="right">
+                            <label for="filePath">File Path</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" id="filePath" ng-model="vm.filePath" maxlength="255" autocomplete="off"/>
+                        </div>
+                    </div>
+                    <div style="margin-top:10px" align="center">
+                        <button class="btn btn-primary" type="button" ng-click="vm.testFileConversion()" ng-attr-title="{{vm.vari[0].SUBMIT}}">
+                            <div class="fixed-length" style="width: 60px;">{{vm.vari[0].SUBMIT}} </div>
+                        </button>
+                        <button class="btn btn-default" type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                            <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}} </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>

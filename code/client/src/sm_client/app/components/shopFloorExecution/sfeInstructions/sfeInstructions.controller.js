@@ -1,4 +1,4 @@
-// LINT_TAG AD88BBE6D13745993067538F0631CCA0EB2B92952519BE24B7905A57AEFE5A67
+// LINT_TAG FC2AF8DF554EDF0BF1A7ED37D850FEB0F64E8181092AFA8CBF0B2BD80AE854F0
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -54,6 +54,11 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             self.getSpecificInstructions();
         } );
 
+        $scope.$on( 'BATCH_NUMBER_UPDATE', function ( event, arg ) {
+            $log.info( "Batch number changed" );
+            self.updateInstView(self.customInstElementsDataFromDb, null, self.currentSelectedBatch);
+        } );
+
         if ( !this.vari ) {
             $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
@@ -88,13 +93,20 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             this.getSavedElementsInstData();
             this.setInstructionHeader();
             this.loadSnTransHist();
-        } else {
-            this.getSpecificInstructions();
+            if (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.orderQty) {
+                this.orderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty;
+            }
         }
+        //  else {
+        //     this.getSpecificInstructions();
+        // }
         this.showSideBar();
     }
 
     getSpecificInstructions () {
+        this.customDataCaptureInstView = [];
+        this.customElementInstData = {};
+        this.domain.customElementsUpdated = false;
         $log.info( "getSpecificInstructions enter" );
         if ( this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord
             && this.domain.current.gridData[this.domain.current.recordIndex] &&
@@ -128,6 +140,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                         } else {
                             this.currentIndex = 0;
                         }
+                        this.orderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty;
                         this.domain.setSfeInstructionData( data );
                         this.setSpecificInstructions();
                         this.getSavedElementsInstData();
@@ -216,7 +229,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 element.id = element.elementId;
                 element.isRequired = (element.isRequired === "T" || element.isRequired == true) ? true : false;
                 element.mruCapable = element.mruCapable === "T" ? true : false;
-                if (this.domain.sfeViewOnly || this.recordIsViewOnly) {
+                if (this.domain.sfeViewOnly || this.recordIsViewOnly || this.objectIsEmpty(this.currentSelectedBatch) || !this.currentSelectedBatch.batchNumber || this.currentSelectedBatch.status == 'C') {
                     element.isReadOnly = true;
                 } else {
                     element.isReadOnly = false;
@@ -511,6 +524,11 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         return editorConfig;
     }
 
+    disableSaveInstDataCollection() {
+        return this.domain.sfeViewOnly || this.objectIsEmpty(this.currentSelectedBatch) || (!this.domain.customElementsUpdated
+            && !this.isBatchRecordEdited) || this.currentSelectedBatch.status == 'C';
+    }
+
     saveInstCustomElementsData() {
         let dataToSaveOperationLevel = this.createCustomElementDataDto();
         this.customElementInstSaveData = dataToSaveOperationLevel;
@@ -544,6 +562,15 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     saveCustomInstElementsData(dataToSave) {
         this.getMinStepSn().then(minStepSn => {
             if (minStepSn) {
+                let batchRecordsDTO = {};
+                batchRecordsDTO.serialNumbersAssociatedToBatch = this.batchToSerialNumsMap[this.currentSelectedBatch.batchNumber];
+                batchRecordsDTO.isNewBatch = this.isNewBatch;
+                this.currentSelectedBatch.snsn = minStepSn;
+                batchRecordsDTO.batchReocord = this.currentSelectedBatch;
+                if (this.isTimeLapseElementInStep)  {
+                    batchRecordsDTO.operationTimeLapseDataPk = this.customDataCaptureView[this.timeLapseElementIndex].dateTimeRow.operationTimeLapseDataPk;
+                    batchRecordsDTO.opCollectionBatchNumber = this.customDataCaptureView[this.timeLapseElementIndex].dateTimeRow.opCollectionBatchNumber;
+                }
                 let params = {
                     "customElementsData": dataToSave,
                     "moduleSn":           minStepSn,
@@ -679,32 +706,35 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     getSavedElementsInstData(snTransHistSn) {
-        let elementIdList = [];
-        if (this.customDataCaptureInstView) {
-            for (let key in this.customDataCaptureInstView) {
-                if (this.customDataCaptureInstView[key] && this.customDataCaptureInstView[key].elementId) {
-                    elementIdList.push(this.customDataCaptureInstView[key].elementId);
+        let promise1 = this.getWorkOrderSerialNumbers();
+        Promise.all([ promise1 ]).then(data => {
+            let elementIdList = [];
+            if (this.customDataCaptureInstView) {
+                for (let key in this.customDataCaptureInstView) {
+                    if (this.customDataCaptureInstView[key] && this.customDataCaptureInstView[key].elementId) {
+                        elementIdList.push(this.customDataCaptureInstView[key].elementId);
+                    }
                 }
             }
-        }
 
-        if (this.domain.currentOperationInfo.woOperationStepRecord &&
-            this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
-            let params = {
-                "businessUnit": this.userData.businessUnit,
-                "stepSn":       this.domain.currentOperationInfo.woOperationStepRecord.stepSn
-            };
-            return this.instructionService.getMinStepSn(params).then(data => {
-                let message = data.message;
-                if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    angular.element('#sfeWarningMess').modal('show');
-                } else {
-                    this.elementIdSn = data.stepSn;
-                    return this.getSavedElementsInstDataByMinStepSn(data.stepSn, elementIdList, snTransHistSn); // ModuleSn
-                }
-            });
-        }
+            if (this.domain.currentOperationInfo.woOperationStepRecord &&
+                this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
+                let params = {
+                    "businessUnit": this.userData.businessUnit,
+                    "stepSn":       this.domain.currentOperationInfo.woOperationStepRecord.stepSn
+                };
+                return this.instructionService.getMinStepSn(params).then(data => {
+                    let message = data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        angular.element('#sfeWarningMess').modal('show');
+                    } else {
+                        this.elementIdSn = data.stepSn;
+                        return this.getSavedElementsInstDataByMinStepSn(data.stepSn, elementIdList, snTransHistSn); // ModuleSn
+                    }
+                });
+            }
+        });
     }
 
     getSavedElementsInstDataByMinStepSn(minStepSn, elementIdList, snTransHistSn) {
@@ -725,8 +755,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     $log.info('customElementsData', data.customElementsData);
                     if (data.customElementsData) {
                         //this.customDataCaptureInstView = data.customElementsData;
+                        this.customInstElementsDataFromDb = data.customElementsData;
                         this.buildCustomDataElements();
-                        this.updateInstView(data.customElementsData);
+                        this.updateInstView(data.customElementsData, snTransHistSn, this.currentSelectedBatch);
                         //this.updateInstView(this.instructionData.instructionData[this.currentIndex].customElementsData);
                     }
                 }
@@ -734,12 +765,16 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         }
     }
 
-    updateInstView(dataFromDb) {
+    updateInstView(dataFromDb, snTransHistSn, batchRecord ) {
+        let batchNumber = null;
+        if (!this.objectIsEmpty(batchRecord)) {
+            batchNumber = batchRecord.batchNumber;
+        }
         this.customElementInstData = {};
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
                 for (let j = 0; j < this.customDataCaptureInstView.length; j++) {
-                    if (dataFromDb[i].elementId == this.customDataCaptureInstView[j].elementId) { //Do this only for operation level elements
+                    if (dataFromDb[i].elementId == this.customDataCaptureInstView[j].elementId && this.customDataCaptureInstView[j].dataCaptureLevel == 'O' && dataFromDb[i].batchNumber == batchNumber) { //Do this only for operation level elements
                         switch (this.customDataCaptureInstView[j].elementType) {
                             case 'input':
                             case 'checkbox':
