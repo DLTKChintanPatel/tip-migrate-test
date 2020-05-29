@@ -1,4 +1,4 @@
-// LINT_TAG 7FC484A54AF4B4ED276175368AEED8C620B38C7D78014663674EAC897B90BA28
+// LINT_TAG C5D9EE9CA2A76580011359153B12166E68C8C4FB87C9CFA0C1C479228B7F05C9
 import angular from 'angular';
 import RestServiceProvider from './dataservice/restServiceProvider';
 import DataService from './dataservice/dataService';
@@ -7,22 +7,86 @@ import './routerdebug/routerdebug.svc';
 import 'gsklee/ngStorage';
 
 export default angular.module('app.common', [
-    'ConsoleLogger','ngStorage'
+    'ConsoleLogger', 'ngStorage'
 ]).provider('restService', RestServiceProvider)
     .factory('dataService', DataService.factory)
     .factory('userService', UserService.factory)
+    .directive('validateNumber', () => {
+        // allows the validation of strings as numbers
+        return {
+            "restrict": 'A',
+            "require":  'ngModel',
+            "link":     (scope, element, attrs, modelCtrl) => {
+                scope.$on('$destroy', () => {
+                    element.off('blur');
+                });
+                element.on('blur', () => {
+                    let value = modelCtrl.$viewValue;
+                    let valid = true;
+                    if (value !== null && value !== undefined && value.length > 0) {
+                        let firstRegex = /^-?[0-9]+$/g;
+                        let secondRegex = /^\.[0-9]+$/g;
+                        let decimalIndex = value.indexOf('.');
+                        if (decimalIndex == -1) {
+                            if (!value.match(firstRegex)) {
+                                valid = false;
+                            }
+                        } else {
+                            if (!value.substring(0, decimalIndex).match(firstRegex) || !value.substring(decimalIndex).match(secondRegex)) {
+                                valid = false;
+                            }
+                        }
+                    }
+                    if (valid) {
+                        element.removeClass('invalid-number-format');
+                    } else {
+                        element.focus();
+                        element.addClass('invalid-number-format');
+                    }
+                    // if (typeof value == 'number') {
+                    //     return true;
+                    // }
+                    if (value !== null && value !== undefined && value.length > 0 && valid) {
+                        if (typeof value != 'number') {
+                            value = parseFloat(value);
+                        }
+                    }
+                    if (valid) {
+                        if (value == Number.MIN_VALUE || value == Number.MAX_VALUE || value == Infinity || value == -Infinity || isNaN(value)) {
+                            valid = false;
+                        }
+                        if ((attrs.min !== undefined && attrs.min !== null) && value < parseFloat(attrs.min)) {
+                            valid = false;
+                        }
+                        if ((attrs.max !== undefined && attrs.max !== null) && value > parseFloat(attrs.max)) {
+                            valid = false;
+                        }
+                        if (valid) {
+                            element.removeClass('invalid-number-range');
+                        } else {
+                            element.focus();
+                            element.addClass('invalid-number-range');
+                        }
+                    } else {
+                        element.removeClass('invalid-number-range');
+                    }
+                    scope.$apply();
+                });
+            }
+        };
+    })
     .directive('capitalize', function() {
         // allows the ability to force fields to capitalize through a single directive name call
         //requires ng-model to work.
         //if you need to dynamically change from caps to lowercase, use this ng-change instead:
         //ng-change="vm.ctrValue = (vm.capitalize == 'checkValue' ? (vm.ctrValue | uppercase) : vm.ctrValue)"
-        //where ctrValue is the ng-model or bind you need to set, 
+        //where ctrValue is the ng-model or bind you need to set,
         //and vm.capitalize can be whatever value determines uppercase
         return {
-            require: 'ngModel',
-            link: function(scope, element, attrs, modelCtrl) {
-                attrs.$observe('capitalize', function(value){
-                    if(value){
+            "require": 'ngModel',
+            "link":    function(scope, element, attrs, modelCtrl) {
+                attrs.$observe('capitalize', function(value) {
+                    if (value) {
                         let capitalize = function(inputValue) {
                             if (inputValue == undefined) inputValue = '';
                             let capitalized = inputValue.toUpperCase();
@@ -36,8 +100,8 @@ export default angular.module('app.common', [
                                 element[0].selectionStart = selectionStart;
                                 element[0].selectionEnd = selectionEnd;
                             }
-                        return capitalized;
-                        }
+                            return capitalized;
+                        };
                         modelCtrl.$parsers.push(capitalize);
                         capitalize(scope[attrs.ngModel]); // capitalize initial value
                     }
@@ -47,10 +111,10 @@ export default angular.module('app.common', [
     })
     .directive('tolowercase', function() {
         return {
-            require: 'ngModel',
-            link: function(scope, element, attrs, modelCtrl) {
-                attrs.$observe('tolowercase', function(value){
-                    if(value){
+            "require": 'ngModel',
+            "link":    function(scope, element, attrs, modelCtrl) {
+                attrs.$observe('tolowercase', function(value) {
+                    if (value) {
                         let tolowercase = function(inputValue) {
                             if (inputValue == undefined) inputValue = '';
                             let lowercased = inputValue.toLowerCase();
@@ -64,8 +128,8 @@ export default angular.module('app.common', [
                                 element[0].selectionStart = selectionStart;
                                 element[0].selectionEnd = selectionEnd;
                             }
-                        return lowercased;
-                        }
+                            return lowercased;
+                        };
                         modelCtrl.$parsers.push(tolowercase);
                         tolowercase(scope[attrs.ngModel]); // lowercase initial value
                     }
