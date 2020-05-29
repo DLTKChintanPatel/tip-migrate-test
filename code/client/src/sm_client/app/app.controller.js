@@ -1,4 +1,4 @@
-// LINT_TAG 68CBFF32C6E46C6C8DD98DD5BB819AE3D7EBC59AAD8ACE8D23BFE44FF56356EB
+// LINT_TAG 6144B44C1CFBD2FC7BE0D7D5A29792CE52FDD09822285A963F6F016B6C444C87
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -306,6 +306,54 @@ class AppController extends ComponentController {
         });
 
         Layout.init();
+
+        this.mutationObserver = new MutationObserver((mutations) => {
+            for (let mutation of mutations) {
+                if (mutation.type == 'attributes' && mutation.attributeName == 'class') {
+                    let target = $(mutation.target);
+                    if (target.hasClass('invalid-number-format') || target.hasClass('invalid-number-range')) {
+                        if (target.hasClass('invalid-number-format')) {
+                            this.warningMessage = this.vari[0].INVALID_NUMERIC_FORMAT;
+                        } else {
+                            if (target.attr('min') !== undefined && target.attr('min') !== null) {
+                                if (target.attr('max') !== undefined && target.attr('max') !== null) {
+                                    this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN_MAX.replace('%1%', target.attr('min')).replace('%2%', target.attr('max'));
+                                } else {
+                                    this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN.replace('%1%', target.attr('min'));
+                                }
+                            } else if (target.attr('max') !== undefined && target.attr('max') !== null) {
+                                this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MAX.replace('%1%', target.attr('max'));
+                            } else {
+                                this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE;
+                            }
+                        }
+                        angular.element("#warningMessageNumberValidation").modal("show");
+                        target.removeClass('invalid-number-format');
+                        target.removeClass('invalid-number-range');
+                        this.handleNumberValidation = () => {
+                            setTimeout(() => {
+                                target.focus();
+                            }, 0);
+                        };
+                        $scope.$apply();
+                    }
+                }
+            }
+        });
+
+        $scope.$on('$destroy', () => {
+            this.mutationObserver.disconnect();
+        });
+
+        this.mutationObserver.observe(document.documentElement || document.body, {
+            "childList":             false,
+            "attributes":            true,
+            "characterData":         false,
+            "subtree":               true,
+            "attributeFilter":       [ 'class' ],
+            "attributeOldValue":     false,
+            "characterDataOldValue": false
+        });
 
         this.dropdownSettings = {
             "scrollableHeight": '300px',

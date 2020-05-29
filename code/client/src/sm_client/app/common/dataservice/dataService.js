@@ -1,4 +1,4 @@
-// LINT_TAG 76B4EF1DE271CF6217E26E6414DDDCE08F3D3B7C0FBE2C60BB72039754EB0EAB
+// LINT_TAG DF117E3BC08F1E5A6F7B29B5AAABFAD137DBB251F078D4B62F110CE79803CC03
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -222,6 +222,10 @@ class DataService {
 
     returnLanguage() {
         return this.languageObject;
+    }
+
+    testConversion(params) {
+        return this.doPut('conversion/testConvertFile', params);
     }
 
     getLanguage(language) {
