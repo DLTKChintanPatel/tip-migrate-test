@@ -1,4 +1,4 @@
-// LINT_TAG 795A54C34486652103B0476EA7495FEFA6D3C491E49206F48FFE002FC5F7F394
+// LINT_TAG ACF778A1CA1A01B01E8970A9DF9866B41CDCFCAF56765F653090CB95E333F5D3
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -886,9 +886,9 @@ class maintainenceController extends configurationInterface {
                     if (loadOptions.requireTotalCount) {  // force load
                         params.requireTotalCount = true;
                         return this.getPaginatedAgentMaintenanceGridData(params);
-                        }    
                     }
-                });
+                }
+            });
         }
     }
 
@@ -1314,17 +1314,17 @@ class maintainenceController extends configurationInterface {
             if (message) {
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return {
-                    "data":         [],
-                    "totalCount":   0
-                }
+                    "data":       [],
+                    "totalCount": 0
+                };
             } else {
                 if (data.data.gridData) {
                     this.domain.recordEdited = false;
                     let agentGridData = this.processGridData(data.data.gridData);
                     return {
-                        "data":         this.distributePaginatedAgentGridData(agentGridData, data.data.gridDataCount),
-                        "totalCount":   data.data.totalCount
-                    }
+                        "data":       this.distributePaginatedAgentGridData(agentGridData, data.data.gridDataCount),
+                        "totalCount": data.data.totalCount
+                    };
                 }
             }
         });
