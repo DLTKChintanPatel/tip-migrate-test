@@ -1,4 +1,4 @@
-// LINT_TAG 11B3C644CF02393B9B6498A1CC67625CF7BC1979B5591E4E69D30041BB5006D0
+// LINT_TAG 62204F1054227E1558B9789FB2C89B0B31F1A9F2B263E3A7C967685A1DA71127
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -605,7 +605,7 @@ class MaterialAllocationController extends ComponentController {
                 "businessUnit":              this.userData.businessUnit,
                 "materialExpirSupOverrides": this.materialExpirSupOverrides,
                 "continueClicked":           continueClicked,
-                "workingQty":                this.workingQty
+                "workingQty":                this.workingQty,
             };
 
             this.materialAllocationService.saveData(params).then(result => {

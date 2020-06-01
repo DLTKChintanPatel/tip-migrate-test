@@ -161,7 +161,7 @@
         <div class="col-sm-4">
             <div class="row" style="margin-bottom: 10px !important;">
                 <div class="col-sm-2">
-                    <label>{{vm.vari[0].ALTERNATE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Alternate_Routing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALTERNATE}}</label>
                 </div>
                 <div class="col-sm-3">
                     <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.alternate" readonly name="none" autocomplete="off">
@@ -319,7 +319,7 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <label>{{ vm.vari[0].OPTIONAL_COMMENTS_REASONS_FOR_CHANGE }}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].OPTIONAL_COMMENTS_REASONS_FOR_CHANGE }}</label>
                                 <div id="modifyKeyCommentsMemoMemoContainer" dx-html-editor="vm.getEditorConfiModifyKeyCommentsMemo()"></div>
                             </div>
                         </div>
