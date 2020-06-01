@@ -1,4 +1,4 @@
-// LINT_TAG D47F7A657CAB6D6EBB4EA0978749F38FC0DCEF21B994C05BCB7B651C2CE8CC0A
+// LINT_TAG D500A1899CD7AD20099E8630A5D52EACDAAA287EB81E1586BAD2130365594EEB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -608,12 +608,15 @@ public class InterfaceDAO {
             response.setBusinessUnit(businessUnit);
             response.setTableName(tableName);
         }
+        if (Objects.isNull(response.getDateModified())) {
+            response.setDateModified(dateUtils.getDateForMissingGHostTableDate());
+        }
         return response;
     }
     
     public void setAgentHostTableDate(GHostTableDates hostDateObj, Date currentDate, Date lastRan) throws SQLException {
         
-        if (!Objects.isNull(currentDate) && currentDate.after(lastRan)) {
+        if (!Objects.isNull(currentDate) && !currentDate.before(lastRan)) {
             hostDateObj.setDateModified(currentDate);
             Transaction tx = null;
             Session session = sessionFactory.openSession();
