@@ -1,4 +1,4 @@
-// LINT_TAG 71AB938EBC8F3C6CC1E9E5280FA4776971250972304896E7B852DFBF6F8DEB0B
+// LINT_TAG B1E2AAAFC2BD9C07A2ECFDF33462C278F94507CBCD2AC9135015D104F4DAC9D0
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -66,10 +66,12 @@ class CustomerMasterGeneralController extends CustomerMasterController {
         }
 
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if (self.generalDataObj.customerNumber && self.generalDataObj.customerName != "") {
-                self.saveData(self.generalDataObj);
+            if (self.generalDataObj.customerNumber == null || self.generalDataObj.customerNumber == "") {
+                self.messageDialogBoxService.show("WARRING_PLEASE_ENTER_CUSTOMER", self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (self.generalDataObj.customerName == null || self.generalDataObj.customerName == "") {
+                self.messageDialogBoxService.show("PLEASE_ENTER_CUSTOMER_NAME_BEFORE_CONTINUING", self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.messageDialogBoxService.show("PLEASE_ENTER_CUSTOMER_NAME_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
+                self.saveData(self.generalDataObj);
             }
         } );
 

@@ -1,4 +1,4 @@
-// LINT_TAG C5D9EE9CA2A76580011359153B12166E68C8C4FB87C9CFA0C1C479228B7F05C9
+// LINT_TAG 2896CB656B52FE544D78740BA15F913FE8E8AFAB0C7CBE523BF6D95FFB355BED
 import angular from 'angular';
 import RestServiceProvider from './dataservice/restServiceProvider';
 import DataService from './dataservice/dataService';
@@ -62,6 +62,7 @@ export default angular.module('app.common', [
                             valid = false;
                         }
                         if (valid) {
+                            modelCtrl.$modelValue = value;
                             element.removeClass('invalid-number-range');
                         } else {
                             element.focus();

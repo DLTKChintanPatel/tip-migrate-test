@@ -1,5 +1,5 @@
 'use strict';
-// LINT_TAG D5C5AFC315DF33F8ED459F067D11325D49C1CFA379EC071EEFD5AE533F53D2A0
+// LINT_TAG 1AB65250F3963838A995C218131312E643FC7CAE25895120A50F1ED2823651F3
 'use strict';
 import $log from 'hlog';
 import GridController from './../../../grid/grid.controller';
@@ -21,6 +21,9 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
         this.gridListContainer = this.enums.MD_MANUFACTURING_PLAN_GRID_LIST_CONTAINER;
         this.gridListGenericName = this.enums.MD_MANUFACTURING_PLAN_GRID_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
+        if (!this.$state.previousState.name.includes('mdmanufacturingplan')) {
+            this.domain.displayDetail = false;
+        }
         this.timeout = $timeout;
 
         if ($stateParams.data) {

@@ -1,4 +1,4 @@
-// LINT_TAG 3C62999D45340E8AEEA985CA998EF0A2F5977ADC23EB23FFC3510C98719B0EBE
+// LINT_TAG 371A32A64A64C7EAD8EFA1FF9A2655139BA45261A10F68C50B2B840CF5A36DD3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -133,6 +133,19 @@ class RIResultController extends ReceivingInspectionController {
                     this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
                 }
                 this.domain.modifiedRiIdentRec = angular.copy(data);
+                if ((this.domain.modifiedRiIdentRec.isSerialized == 'T' ||
+                        (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') ||
+                        this.domain.modifiedRiIdentRec.isLotControlled == 'T' ||
+                        (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled == 'T') ||
+                        (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0))) {
+                    if (!this.$state.current.name.includes('.traceableresult')) {
+                        this.$state.go('app.receivinginspection.traceableresult');
+                    }
+                } else {
+                    if (!this.$state.current.name.includes('.nontraceableresult')) {
+                        this.$state.go('app.receivinginspection.nontraceableresult');
+                    }
+                }
                 this.loadUILayout();
                 this.loadGridData();
                 this.loadResultRemarks();

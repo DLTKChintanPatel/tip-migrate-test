@@ -1,4 +1,4 @@
-// LINT_TAG C8E46B2D36387491228181AE6EC243BF0AB53D9DE636EAEC374DCFF3C813F8EE
+// LINT_TAG 5B4D6F733CB715F9742209E5DCDBB369BD74915B36FD65F69D702A4BCE8EBEC1
 'use strict';
 import $log from 'hlog';
 
@@ -55,6 +55,11 @@ class PartGroupToCommonCriteriaService {
                 "alignment": 'center',
                 "dataField": 'operationCode',
                 "caption":   lang.OPERATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'warehouse',
+                "caption":   lang.WAREHOUSE
             },
             {
                 "alignment":    'center',
