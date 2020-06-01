@@ -1,4 +1,4 @@
-// LINT_TAG B20864467BEBA16B92D8C49B91067F93B72EA5A7DA5EA7DF3C165D75F55BF628
+// LINT_TAG 971DBA770FCA1ECBFED69DED7215025D8DB957327E6E4196FF74ADE4F97A5027
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4030,7 +4030,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "RECEIVER_LOCATION");
         lastRan = hostDateObj.getDateModified();
-        if(!isNull(startDate) && startDate.compareTo(lastRan)>0){
+        if(!isNull(startDate) && startDate.compareTo(lastRan)>0) {
             lastRan = startDate;
         }
         StringBuilder sql = new StringBuilder(1024);
@@ -4131,7 +4131,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         String mainViewName = viewName;
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
         lastRan = hostDateObj.getDateModified();
-        if(!isNull(startDate) && startDate.compareTo(lastRan)>0)){
+        if(!isNull(startDate) && startDate.compareTo(lastRan)>0) {
             lastRan = startDate;
         }
         StringBuilder sql = new StringBuilder(1024);
