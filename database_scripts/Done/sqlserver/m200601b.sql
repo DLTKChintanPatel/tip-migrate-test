@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2019
     mods by: Enosis
        date: 06/01/2020
-   versions: WEB
+   versions: 10.0.0.13
       issue: TQ-2903
        desc: 
  New Fields: For Removal unnecessary Json Field data FOR TIPQA, DELTEK
