@@ -1,4 +1,4 @@
-// LINT_TAG 92C96CDBE844649A70D866DE93B514BC3CE1496B99C74715461A3F8145FE522F
+// LINT_TAG 646D596C92C3D4DFC0462A56D53D7EFAA329F71818A7C38271F6717133C76D9F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -158,10 +158,10 @@ class DataSegmentFindFormController {
         return levelTypes;
     }
 
-    addNewDataSegment() {
-        angular.element('#dataSegmentQuery').modal('hide');
-        this.$state.go('app.datasegment.datasegmentdetail', { "redirectToState": this.$state.current.name });
-    }
+    // addNewDataSegment() {
+    //     angular.element('#dataSegmentQuery').modal('hide');
+    //     this.$state.go('app.datasegment.datasegmentdetail', { "redirectToState": this.$state.current.name });
+    // }
 
     getDataSegmentListGridColumns(lang, segmentTypeList) {
         let self = this;
