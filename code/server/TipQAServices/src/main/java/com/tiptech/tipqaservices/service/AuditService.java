@@ -1193,6 +1193,9 @@ public class AuditService {
         }
         amres.setRevision(1);
         amres.setWhoModified(userInfo.getLoginId());
+        if ("Common".equals(req.getCritType())) {
+            amres.setCritType("Inserted");
+        }
         Date now = utilDAO.getDBCurrentDate(session);
         amres.setRevisionDate(now);
         
@@ -1224,7 +1227,7 @@ public class AuditService {
         for(AmResult amResult : amResultList){
             CriteriaDetailsResponseDTO criteriaDetail = new CriteriaDetailsResponseDTO();
             criteriaDetail.setAmResult(amResult);
-            
+
             CommonCriteriaQueryResponseDTO commonCrit = this.getAmCriteriaDetail(amResult.getCritSn(), amResult.getOrigBusinessUnit(), amResult.getCritRev(), amResult.getCritType());
             PropertyHelper.copyProperties(commonCrit, criteriaDetail);
             if("X".equals(amResult.getCritType())) {
