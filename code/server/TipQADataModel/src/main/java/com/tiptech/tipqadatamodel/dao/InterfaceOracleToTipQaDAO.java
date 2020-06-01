@@ -1,4 +1,4 @@
-// LINT_TAG 8EE88987532919B877C1337B9D10281D342077618227CA4749E72BB296FD545A
+// LINT_TAG B9382868957985CFFE64E106AF217F916991111BA26E76C3FBC411D568C3AC55
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -589,6 +589,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     if (!agentOptions.organizationID.isEmpty()) {
                         List<String> organizationIDs = Arrays.asList(organizationID.split(";"));
+                        organizationIDs = new ArrayList<>(organizationIDs);
                         if(!agentOptions.masterItemOrganization.isEmpty()) {
                             organizationIDs.add(agentOptions.masterItemOrganization);
                         }

@@ -55,7 +55,9 @@
       <column name="DATE_MODIFIED" length="8"/>
     </property>
     <property name="hostOrganization" type="string">
-      <column length="10" name="HOST_ORGANIZATION"/>
+      <column length="10" name="HOST_ORGANIZATION">
+        <comment>Any alphanumeric value that is used by the ERP to denote their organization id</comment>
+      </column>
     </property>
 
   </class>
