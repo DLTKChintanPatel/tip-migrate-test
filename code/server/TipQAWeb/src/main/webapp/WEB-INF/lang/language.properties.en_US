@@ -9981,4 +9981,6 @@ INSPECTED_QTY = Inspected Qty
 ENABLE_WAREHOUSE_ITEM_RELATION = Enable Warehouse Item Relation
 MASTER_ORGANIZATION_CODE = Master Organization Code
 GAGE_R_R_ANALYSIS = Gage R&R Analysis
+TEMPORARY_DIS_CODE_USED = Warning! One or more of the disposition codes used are flagged as "Temporary". A reversal and change to a final disposition code(s) will be required to process further.
+
 
