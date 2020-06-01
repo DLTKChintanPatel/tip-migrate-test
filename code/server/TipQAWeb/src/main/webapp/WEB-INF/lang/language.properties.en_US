@@ -2934,7 +2934,6 @@ TRAINING_TYPE_CODE=Training Type Code
 SERIALIZED_ASSEMBLY_VALIDATION=Serialized Assembly Validation
 CLS_COMMENTS_EMPTY_WARN=Closure comments is empty for line
 DM_ESCALATION=DM Escalation
-GAGE_R_R_ANALYSIS=Gage R R Analysis
 LOGIN_ID_SETUP=Login ID Setup
 CC_SECONDARY_LOCATION_CONTACT=CC Secondary Location Contact
 INITIATE_DATA_ENTRY=Initiate Data Entry
@@ -9981,4 +9980,5 @@ NONCONFORMING_QTY = Nonconforming Qty
 INSPECTED_QTY = Inspected Qty
 ENABLE_WAREHOUSE_ITEM_RELATION = Enable Warehouse Item Relation
 MASTER_ORGANIZATION_CODE = Master Organization Code
+GAGE_R_R_ANALYSIS = Gage R&R Analysis
 
