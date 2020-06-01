@@ -1,4 +1,4 @@
-// LINT_TAG 78899A13766C106D90E8A622F05A357FDE1CF9FCB5D13FA2637D609991D87ED6
+// LINT_TAG 4A20AB948D41252D1D0B181432A3260A03B801FFF9D93974BC2D4152020A8CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ public class RiCommodityToCommonDTO {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRevised;
+    private boolean isCreating;
 
     public String getRevisedBy() {
         return revisedBy;
@@ -117,5 +118,13 @@ public class RiCommodityToCommonDTO {
 
     public void setCritDesc(String critDesc) {
         this.critDesc = critDesc;
+    }
+
+    public boolean isIsCreating() {
+        return isCreating;
+    }
+
+    public void setIsCreating(boolean isCreating) {
+        this.isCreating = isCreating;
     }
 }

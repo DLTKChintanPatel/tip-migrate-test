@@ -1,16 +1,20 @@
-// LINT_TAG 9BC6E0CF70F3599D145FB7684968B6F4CB2013AC1F7469B926D8535F21971691
+// LINT_TAG 479C77897D47F257ECE693C0AF7006949E9E80A7400ABC86D34D7C4D34FEB071
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
-import java.util.List;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;   //NOPMD
 import org.springframework.http.ResponseEntity;
+
+import java.util.List;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  *
@@ -218,9 +222,9 @@ public class AttachmentControllerTest {
             String fileName = null;
             String businessUnit = null;
             AttachmentController instance = new AttachmentController();
-            ResponseEntity expResult = null;
+            ResponseEntity<byte[]> expResult = null;
             //Act
-            ResponseEntity result = instance.downloadDMDocumentGET(dmsn, docRev, fileName, businessUnit);
+            ResponseEntity<byte[]> result = instance.downloadDMDocumentGET(dmsn, docRev, fileName, businessUnit);
             //Assert
             assertEquals(expResult, result);
             System.out.println(testDownloadDMDocumentGET + nullRequest + testPassed);
@@ -414,7 +418,7 @@ public class AttachmentControllerTest {
             AttachmentController instance = new AttachmentController();
             
             //Act
-            ResponseEntity result = instance.downloadDMDocumentGET(dmsn, docRev, fileName, businessUnit);
+            ResponseEntity<byte[]> result = instance.downloadDMDocumentGET(dmsn, docRev, fileName, businessUnit);
             
             resultValue = result.getStatusCode().toString();
             

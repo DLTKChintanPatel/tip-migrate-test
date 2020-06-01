@@ -1,4 +1,4 @@
-// LINT_TAG 48735CFA36BAFD688F92C9E48FE463DA401597894C0B62AAA016DD30C16D8EDC
+// LINT_TAG D05F2101518AA5360AA3DF2E3EB0A355F25D54D9C6BA1428778F5B83D850499A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,10 +19,11 @@ public class WorkOrderTravelerDetailReportDTO {
     private String workorder;
     private String stepOrderDesc;
     private String operationCode;
-    private String operationStaus;
+    private String operationStatus;
     private String whoModified;
     private String operationDesc;
-    private BigDecimal stepOrder;
+    private Long stepOrder;
+    private Long stepOrderSub;
     private Long changeEventNum;
     private List<WorkOrderTravelerInProcessInspectionDTO> procesInspectionList;
     private List<WorkOrderTravelerTransactionSequencesDTO> transactionSequencesList;
@@ -30,13 +31,14 @@ public class WorkOrderTravelerDetailReportDTO {
     private Map<String, List<WorkOrderTravelerTransactionSequencesDTO>> transactionSequencesListBySerial;
 
     public WorkOrderTravelerDetailReportDTO(Object[] element) {
-        this.stepOrder = (BigDecimal) element[0];
+        this.stepOrder = ((BigDecimal) element[0]).longValue();
         this.stepOrderDesc = (String) element[1];
-        this.operationCode = (String) element[2];
-        this.operationStaus = (String) element[3];
-        this.whoModified = (String) element[4];
-        this.operationDesc = (String) element[5];
-        this.changeEventNum = ((BigDecimal) element[6]).longValue();
+        this.stepOrderSub = ((BigDecimal) element[2]).longValue();
+        this.operationCode = (String) element[3];
+        this.operationStatus = (String) element[4];
+        this.whoModified = (String) element[5];
+        this.operationDesc = (String) element[6];
+        this.changeEventNum = ((BigDecimal) element[7]).longValue();
     }
 
     public Long getChangeEventNum() {
@@ -71,12 +73,12 @@ public class WorkOrderTravelerDetailReportDTO {
         this.operationCode = operationCode;
     }
 
-    public String getOperationStaus() {
-        return operationStaus;
+    public String getOperationStatus() {
+        return operationStatus;
     }
 
-    public void setOperationStaus(String operationStaus) {
-        this.operationStaus = operationStaus;
+    public void setOperationStatus(String operationStatus) {
+        this.operationStatus = operationStatus;
     }
 
     public String getWhoModified() {
@@ -95,11 +97,11 @@ public class WorkOrderTravelerDetailReportDTO {
         this.operationDesc = operationDesc;
     }
 
-    public BigDecimal getStepOrder() {
+    public Long getStepOrder() {
         return stepOrder;
     }
 
-    public void setStepOrder(BigDecimal stepOrder) {
+    public void setStepOrder(Long stepOrder) {
         this.stepOrder = stepOrder;
     }
 
@@ -135,4 +137,11 @@ public class WorkOrderTravelerDetailReportDTO {
         this.transactionSequencesListBySerial = transactionSequencesListBySerial;
     }
 
+    public Long getStepOrderSub() {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub(Long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
+    }
 }

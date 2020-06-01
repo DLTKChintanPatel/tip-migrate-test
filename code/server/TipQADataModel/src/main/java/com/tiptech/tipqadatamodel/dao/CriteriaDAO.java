@@ -1,4 +1,4 @@
-// LINT_TAG D9A368AB264A7D4E8F49455B2006516184200215501CEC0A11EE772D8693AEE2
+// LINT_TAG 76DDF3613CEEBD1E7C8292821442BA6154785D37C4D6D9F293C9B50D86F01590
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -68,6 +68,10 @@ import java.util.List;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 
 @Repository(value = "CriteriaDAO")
 @Transactional
@@ -1462,6 +1466,7 @@ public class CriteriaDAO extends BaseDAO{
             partGrpComCrit.setDateRevised( (item[5] != null) ? (Date)item[5] : null);
             partGrpComCrit.setOriginatingBusinessUnit( (String) item[6] );
             partGrpComCrit.setBusinessUnit( (String) item[7] );
+            partGrpComCrit.setWarehouse((String) item[8]);
                         
             criteriaList.add(partGrpComCrit);
         }
@@ -1881,6 +1886,7 @@ public class CriteriaDAO extends BaseDAO{
             IpProcessComCrit.setDateRevised( item[4] != null ? (Date)item[4] : null);
             IpProcessComCrit.setOriginatingBusinessUnit( (String) item[5] );
             IpProcessComCrit.setBusinessUnit( (String) item[6] );
+            IpProcessComCrit.setWarehouse( (String) item[7] );                        
             IpProcessComCrit.setIpProcessToCritPk(item[8] != null ? ((BigDecimal) item[8]).longValue() : null);
             criteriaList.add(IpProcessComCrit);
         }
@@ -2008,6 +2014,20 @@ public class CriteriaDAO extends BaseDAO{
             IpProcessToCrit processCrit = new IpProcessToCrit();
             copyProperties(request, processCrit);
             processCrit.setCritCode(request.getCriteriaCode());
+
+            IpProcessToCrit previousProcessToCrit = getIpProcessToCrit(request.getProcessCode(),
+                    request.getCriteriaCode(), request.getBusinessUnit(), session);
+            if(previousProcessToCrit != null){
+                Criteria processToCritExtQuery = session.createCriteria(IpProcessToCritExt.class);
+                processToCritExtQuery.add(Restrictions.eq("ipProcessToCritPk", previousProcessToCrit.getIpProcessToCritPk()));
+                IpProcessToCritExt inactiveProcessToCritExt = (IpProcessToCritExt) processToCritExtQuery.uniqueResult();
+                if("I".equals(inactiveProcessToCritExt.getRStatus())) {
+                    session.delete(previousProcessToCrit);
+                    session.delete(inactiveProcessToCritExt);
+                    session.flush(); //by calling flush(), we force hibernate to execute the SQL commands though that changes are not "committed" yet.
+                }
+                session.clear(); //by calling clear(), all objects which are currently associate with particular session will be removed or no longer associate with that Session instance
+            }
             session.update(processCrit);
 
             Criteria ipProcessToCritExtQuery = session.createCriteria(IpProcessToCritExt.class);
@@ -2082,7 +2102,21 @@ public class CriteriaDAO extends BaseDAO{
         }
             return isSuccess;
     }
-    
+
+    public IpProcessToCrit getIpProcessToCrit(String processCode, String critCode, String businessUnit, Session session) {
+        IpProcessToCrit response;
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "processCode", processCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        if(session != null) {
+            response = querySingle(session, IpProcessToCrit.class, conditions);
+        } else {
+            response = querySingle(IpProcessToCrit.class, conditions);
+        }
+        return response;
+    }
+
     public AmCommCrit getAmCommCrit(String critCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(AmCommCrit.class);
@@ -2161,5 +2195,223 @@ public class CriteriaDAO extends BaseDAO{
         }
         return response;
     }
-    
+
+    public List<RiClauseToCrit> getRiClauseToCritList(String clauseCode, String critCode, String warehouse, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiClauseToCrit> criteria = builder.createQuery(RiClauseToCrit.class);
+        Root<RiClauseToCrit> root = criteria.from(RiClauseToCrit.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("clauseCode"), clauseCode));
+        predicates.add(builder.equal(root.get("critCode"), critCode));
+
+        if(!isNullorEmpty(warehouse)){
+            Predicate wareHouseNullPredicate = builder.isNull(root.get("warehouse"));
+            Predicate warehouseValueCheckPredicate = builder.equal(root.get("warehouse"), warehouse);
+            Predicate warehousePredicate = builder.or(wareHouseNullPredicate, warehouseValueCheckPredicate);
+
+            predicates.add(warehousePredicate);
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<RiClauseToCrit> response = session.createQuery(criteria).getResultList();
+        return response;
+    }
+
+    public List<RiCommToCrit> getRiCommodityToCritList(String commRefNum, String critCode, String warehouse, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiCommToCrit> criteria = builder.createQuery(RiCommToCrit.class);
+        Root<RiCommToCrit> root = criteria.from(RiCommToCrit.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("commRefNum"), commRefNum));
+        predicates.add(builder.equal(root.get("critCode"), critCode));
+
+        if(!isNullorEmpty(warehouse)){
+            Predicate wareHouseNullPredicate = builder.isNull(root.get("warehouse"));
+            Predicate warehouseValueCheckPredicate = builder.equal(root.get("warehouse"), warehouse);
+            Predicate warehousePredicate = builder.or(wareHouseNullPredicate, warehouseValueCheckPredicate);
+
+            predicates.add(warehousePredicate);
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<RiCommToCrit> response = session.createQuery(criteria).getResultList();
+        return response;
+    }
+
+    public List<RiPgrpToCrit> getRiPartGroupToCritList(String partGroup, String critCode, String warehouse, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiPgrpToCrit> criteria = builder.createQuery(RiPgrpToCrit.class);
+        Root<RiPgrpToCrit> root = criteria.from(RiPgrpToCrit.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("partGroup"), partGroup));
+        predicates.add(builder.equal(root.get("critCode"), critCode));
+
+        if(!isNullorEmpty(warehouse)){
+            Predicate wareHouseNullPredicate = builder.isNull(root.get("warehouse"));
+            Predicate warehouseValueCheckPredicate = builder.equal(root.get("warehouse"), warehouse);
+            Predicate warehousePredicate = builder.or(wareHouseNullPredicate, warehouseValueCheckPredicate);
+
+            predicates.add(warehousePredicate);
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<RiPgrpToCrit> response = session.createQuery(criteria).getResultList();
+        return response;
+    }
+
+    public List<IpCommToCrit> getIpCommtoCritList(String commRefNum, String critCode, String warehouse, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<IpCommToCrit> criteria = builder.createQuery(IpCommToCrit.class);
+        Root<IpCommToCrit> root = criteria.from(IpCommToCrit.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("commRefNum"), commRefNum));
+        predicates.add(builder.equal(root.get("critCode"), critCode));
+
+        if(!isNullorEmpty(warehouse)){
+            Predicate wareHouseNullPredicate = builder.isNull(root.get("warehouse"));
+            Predicate warehouseValueCheckPredicate = builder.equal(root.get("warehouse"), warehouse);
+            Predicate warehousePredicate = builder.or(wareHouseNullPredicate, warehouseValueCheckPredicate);
+
+            predicates.add(warehousePredicate);
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<IpCommToCrit> response = session.createQuery(criteria).getResultList();
+        return response;
+    }
+
+    public List<IpOperationToCrit> getIpOperationtoCritList(String operationCode, String critCode, String warehouse, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<IpOperationToCrit> criteria = builder.createQuery(IpOperationToCrit.class);
+        Root<IpOperationToCrit> root = criteria.from(IpOperationToCrit.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("operationCode"), operationCode));
+        predicates.add(builder.equal(root.get("critCode"), critCode));
+
+        if(!isNullorEmpty(warehouse)){
+            Predicate wareHouseNullPredicate = builder.isNull(root.get("warehouse"));
+            Predicate warehouseValueCheckPredicate = builder.equal(root.get("warehouse"), warehouse);
+            Predicate warehousePredicate = builder.or(wareHouseNullPredicate, warehouseValueCheckPredicate);
+
+            predicates.add(warehousePredicate);
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<IpOperationToCrit> response = session.createQuery(criteria).getResultList();
+        return response;
+    }
+
+    public IpOperationToCrit getIpOperationtoCrit(String operationCode, String critCode, String warehouse, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<IpOperationToCrit> criteria = builder.createQuery(IpOperationToCrit.class);
+        Root<IpOperationToCrit> root = criteria.from(IpOperationToCrit.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        predicates.add(builder.equal(root.get("operationCode"), operationCode));
+        predicates.add(builder.equal(root.get("critCode"), critCode));
+        if(!isNullorEmpty(warehouse)){
+            predicates.add(builder.equal(root.get("warehouse"), warehouse));
+        }else{
+            predicates.add(builder.isNull(root.get("warehouse")));
+        }
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()]))).distinct(true);
+        List<IpOperationToCrit> response = session.createQuery(criteria).getResultList();
+        return response.get(0);
+    }
+
+    public List<IpPgrpToCrit> getIpPgrpToCritList(String partGroup, String critCode, String warehouse, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<IpPgrpToCrit> criteria = builder.createQuery(IpPgrpToCrit.class);
+        Root<IpPgrpToCrit> root = criteria.from(IpPgrpToCrit.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("partGroup"), partGroup));
+        predicates.add(builder.equal(root.get("critCode"), critCode));
+
+        if(!isNullorEmpty(warehouse)){
+            Predicate wareHouseNullPredicate = builder.isNull(root.get("warehouse"));
+            Predicate warehouseValueCheckPredicate = builder.equal(root.get("warehouse"), warehouse);
+            Predicate warehousePredicate = builder.or(wareHouseNullPredicate, warehouseValueCheckPredicate);
+
+            predicates.add(warehousePredicate);
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<IpPgrpToCrit> response = session.createQuery(criteria).getResultList();
+        return response;
+    }
+
+    public IpPgrpToCrit getIpPgrptoCrit(String partGroup, String critCode, String warehouse, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<IpPgrpToCrit> criteria = builder.createQuery(IpPgrpToCrit.class);
+        Root<IpPgrpToCrit> root = criteria.from(IpPgrpToCrit.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        predicates.add(builder.equal(root.get("partGroup"), partGroup));
+        predicates.add(builder.equal(root.get("critCode"), critCode));
+        if (!isNullorEmpty(warehouse)) {
+            predicates.add(builder.equal(root.get("warehouse"), warehouse));
+        } else {
+            predicates.add(builder.isNull(root.get("warehouse")));
+        }
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()]))).distinct(true);
+        List<IpPgrpToCrit> response = session.createQuery(criteria).getResultList();
+        return response.get(0);
+    }
+
+    public List<IpProcessToCrit> getIpProcessToCritList(String processCode, String critCode, String warehouse, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<IpProcessToCrit> criteria = builder.createQuery(IpProcessToCrit.class);
+        Root<IpProcessToCrit> root = criteria.from(IpProcessToCrit.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("processCode"), processCode));
+        predicates.add(builder.equal(root.get("critCode"), critCode));
+
+        if(!isNullorEmpty(warehouse)){
+            Predicate wareHouseNullPredicate = builder.isNull(root.get("warehouse"));
+            Predicate warehouseValueCheckPredicate = builder.equal(root.get("warehouse"), warehouse);
+            Predicate warehousePredicate = builder.or(wareHouseNullPredicate, warehouseValueCheckPredicate);
+
+            predicates.add(warehousePredicate);
+        }
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<IpProcessToCrit> response = session.createQuery(criteria).getResultList();
+        return response;
+    }
+
+    public IpProcessToCrit getIpProcessToCrit(String processCode, String critCode, String warehouse, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<IpProcessToCrit> criteria = builder.createQuery(IpProcessToCrit.class);
+        Root<IpProcessToCrit> root = criteria.from(IpProcessToCrit.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        predicates.add(builder.equal(root.get("processCode"), processCode));
+        predicates.add(builder.equal(root.get("critCode"), critCode));
+        if (!isNullorEmpty(warehouse)) {
+            predicates.add(builder.equal(root.get("warehouse"), warehouse));
+        } else {
+            predicates.add(builder.isNull(root.get("warehouse")));
+        }
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()]))).distinct(true);
+        List<IpProcessToCrit> response = session.createQuery(criteria).getResultList();
+        return response.get(0);
+    }
+
 }

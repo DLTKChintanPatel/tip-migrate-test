@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
+<!-- 2020-05-28T09:35:33 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="TCMLabelReport" pageWidth="792" pageHeight="595" orientation="Landscape" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="77d31eda-385c-433a-8543-b2a332e8a741">
 	<property name="ireport.zoom" value="0.7513148009015777"/>
 	<property name="ireport.x" value="0"/>
@@ -37,7 +39,7 @@
 				<text><![CDATA[Printed on ]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="534" y="79" width="218" height="20" uuid="77f696b9-3d41-45ef-a7ec-b32cb8f1b5b5"/>
+				<reportElement x="496" y="79" width="256" height="20" uuid="77f696b9-3d41-45ef-a7ec-b32cb8f1b5b5"/>
 				<textFieldExpression><![CDATA[$F{inventoryItemNumber}]]></textFieldExpression>
 			</textField>
 			<textField>
@@ -174,7 +176,7 @@
 				<textFieldExpression><![CDATA[$F{expirationDate}]]></textFieldExpression>
 			</textField>
 			<componentElement>
-				<reportElement positionType="Float" x="534" y="41" width="218" height="34" isRemoveLineWhenBlank="true" uuid="7ca5dff2-8f93-4f4b-bbbf-daeb52fb28cd"/>
+				<reportElement positionType="Float" x="496" y="41" width="256" height="34" isRemoveLineWhenBlank="true" uuid="7ca5dff2-8f93-4f4b-bbbf-daeb52fb28cd"/>
 				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
 					<jr:codeExpression><![CDATA[$F{inventoryItemNumber}]]></jr:codeExpression>
 				</jr:barbecue>

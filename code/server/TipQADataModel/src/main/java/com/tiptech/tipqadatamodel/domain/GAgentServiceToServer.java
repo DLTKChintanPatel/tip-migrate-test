@@ -1,3 +1,4 @@
+// LINT_TAG F3E9D2E03CE21AB950C1061E9603136E99F99AAA5BD91ECF269F9D3A1C936973
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;

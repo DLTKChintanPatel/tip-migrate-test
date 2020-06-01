@@ -1,4 +1,4 @@
-// LINT_TAG 54068E9547353289D340B95466EEEBEB7F7DF730D802935E71F082DE462A710D
+// LINT_TAG 193A056B3E6CB1A98CE46C233D34265F5A35587A0CE9312911DC4069AB054DBB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ public class RiClauseToCommonCrit {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRevised;
+    private boolean isCreating;
 
     public String getRevisedBy() {
         return revisedBy;
@@ -117,5 +118,13 @@ public class RiClauseToCommonCrit {
 
     public void setWarehouse(String warehouse) {
         this.warehouse = warehouse;
+    }
+
+    public boolean isIsCreating() {
+        return isCreating;
+    }
+
+    public void setIsCreating(boolean isCreating) {
+        this.isCreating = isCreating;
     }
 }

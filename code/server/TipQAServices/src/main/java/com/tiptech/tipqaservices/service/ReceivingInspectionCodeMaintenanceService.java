@@ -98,8 +98,8 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ListPartition;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.*;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -1104,6 +1104,14 @@ public class ReceivingInspectionCodeMaintenanceService {
             if (!isNull(comCrit)) {
                 RiClauseToCrit critRelRecord = new RiClauseToCrit();
                 copyProperties(request.getClauseToCommonCritList().get(i), critRelRecord);
+                List<RiClauseToCrit> existingCriteria = criteriaDAO.getRiClauseToCritList(critRelRecord.getClauseCode(), critRelRecord.getCritCode(), critRelRecord.getWarehouse(), businessUnitList);
+                if(!request.getClauseToCommonCritList().get(i).isIsDeleting()
+                        && ((request.getClauseToCommonCritList().get(i).isIsCreating() && existingCriteria.size() > 0 )
+                        || (existingCriteria.size() > 0 && !isNullorEmpty(existingCriteria.get(0).getWarehouse()))
+                        || existingCriteria.size() > 1 )){
+                    response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
+                    return response;
+                }
                 if (request.getClauseToCommonCritList().get(i).isIsDeleting()) {
                     criteriaDAO.deleteObject(critRelRecord);
                     RiClauseToCritExt clauseToCritExt = criteriaDAO.getRiClauseToCritExt(businessUnitList, critRelRecord.getRiClauseToCritPk());
@@ -1164,6 +1172,14 @@ public class ReceivingInspectionCodeMaintenanceService {
             if (!isNull(comCrit)) {
                 RiCommToCrit critRelRecord = new RiCommToCrit();
                 copyProperties(request.getRiCommodityToCommList().get(i), critRelRecord);
+                List<RiCommToCrit> existingCriteria = criteriaDAO.getRiCommodityToCritList(critRelRecord.getCommRefNum(), critRelRecord.getCritCode(), critRelRecord.getWarehouse(), businessUnitList);
+                if(!request.getRiCommodityToCommList().get(i).isIsDeleting()
+                        && ((request.getRiCommodityToCommList().get(i).isIsCreating() && existingCriteria.size() > 0 )
+                        || (existingCriteria.size() > 0 && !isNullorEmpty(existingCriteria.get(0).getWarehouse()))
+                        || existingCriteria.size() > 1 )){
+                    response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
+                    return response;
+                }
                 if (request.getRiCommodityToCommList().get(i).isIsDeleting()) {
                     criteriaDAO.deleteObject(critRelRecord);
                     RiCommToCritExt ext = criteriaDAO.getRiCommToCritExt(businessUnitList, critRelRecord.getRiCommToCritPk());
@@ -1224,6 +1240,14 @@ public class ReceivingInspectionCodeMaintenanceService {
             if (!isNull(comCrit)) {
                 RiPgrpToCrit critRelRecord = new RiPgrpToCrit();
                 copyProperties(request.getPartGrpToCommCritList().get(i), critRelRecord);
+                List<RiPgrpToCrit> existingCriteria = criteriaDAO.getRiPartGroupToCritList(critRelRecord.getPartGroup(), critRelRecord.getCritCode(), critRelRecord.getWarehouse(), businessUnitList);
+                if(!request.getPartGrpToCommCritList().get(i).isIsDeleting()
+                        && ((request.getPartGrpToCommCritList().get(i).isIsCreating() && existingCriteria.size() > 0 )
+                        || (existingCriteria.size() > 0 && !isNullorEmpty(existingCriteria.get(0).getWarehouse()))
+                        || existingCriteria.size() > 1 )){
+                    response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
+                    return response;
+                }
                 if (request.getPartGrpToCommCritList().get(i).isIsDeleting()) {
                     criteriaDAO.deleteObject(critRelRecord);
                     RiPgrpToCritExt ext = criteriaDAO.getRiPgrpToCritExt(businessUnitList, critRelRecord.getRiPgrpToCritPk());
