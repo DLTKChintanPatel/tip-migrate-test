@@ -1,7 +1,8 @@
-// LINT_TAG F280D2F88CF571947B529F4CC8AA2B69486348831DE29BBFA69BE4B6F72AA7CB
+// LINT_TAG CE830CB3022B26136542FA5A1882ED226A886D603D67B1696A2DB1AC03DB51B5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
@@ -59,6 +60,19 @@ public class GWarehouseToItemRelDAO extends BaseDAO {
             //defaults for new record
             warehouseToItemRel.setrStatus("A");
         }
+        return warehouseToItemRel;
+    }
+
+    public GWarehouseToItemRel getWarehouseToItemRel(String businessUnit, String partNumber, String warehouse, String hostOrganization){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GWarehouseToItemRel.class);
+        cr.add(Restrictions.eq("warehouse", warehouse));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        if(!StringHelper.isNullorEmpty(hostOrganization)){
+            cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+        }
+        GWarehouseToItemRel warehouseToItemRel = (GWarehouseToItemRel) cr.uniqueResult();
         return warehouseToItemRel;
     }
 
