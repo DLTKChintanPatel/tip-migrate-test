@@ -9979,3 +9979,6 @@ INVALID_NUMERIC_RANGE_MIN_MAX = Numeric field has an out-of-range numeric value;
 INVALID_NUMERIC_RANGE = Numeric field has an out-of-range numeric valueNUMBER_OF_PERIODS_TO_CALCULATE_FOR_EACH_RUN = Number of Periods to Calculate for each run
 NONCONFORMING_QTY = Nonconforming Qty
 INSPECTED_QTY = Inspected Qty
+ENABLE_WAREHOUSE_ITEM_RELATION = Enable Warehouse Item Relation
+MASTER_ORGANIZATION_CODE = Master Organization Code
+

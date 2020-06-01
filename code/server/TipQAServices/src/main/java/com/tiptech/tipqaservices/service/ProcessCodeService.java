@@ -9,14 +9,20 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.domain.IpProcessToCrit;
+import com.tiptech.tipqadatamodel.domain.IpProcessToCritExt;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaResponseDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
 import java.util.ArrayList;
 import java.util.List;
+
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -40,6 +46,9 @@ public class ProcessCodeService {
     
     @Autowired
     private CriteriaDAO criteriaDAO;
+
+    @Autowired
+    DateUtils dateUtils;
     
     
 
@@ -78,21 +87,43 @@ public class ProcessCodeService {
     public BaseDTO createOrUpdateIpProcessToCommonCriteria(IpProcessToCommonCriteriaRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-        boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
-        if(!critExists){
-            response.setMessage("PLEASE_ENTER_VALID_CRITERIA");
+        List<IpProcessToCrit> existingCriteria = criteriaDAO.getIpProcessToCritList(request.getProcessCode(), request.getCriteriaCode(), request.getWarehouse(), businessUnitList);
+        if((request.isIsNew() && existingCriteria.size() > 0 )
+                || existingCriteria.size() > 0 && !StringHelper.isNullorEmpty(existingCriteria.get(0).getWarehouse())
+                || existingCriteria.size() > 1 ){
+            response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
             return response;
         }
         if(request.isIsNew()){
-            boolean processCritExists = (criteriaDAO.getIpProcessToCommonCriteria(request.getProcessCode(), request.getCriteriaCode(), businessUnitList) != null);
-            if(processCritExists == true){
-                response.setMessage("A_DUPLICATE_COMMON_CRITERIA_RELATION_ALREADY_EXISTS_IN_THE_DATABASE");
+            boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
+            if(!critExists){
+                response.setMessage("PLEASE_ENTER_VALID_CRITERIA");
                 return response;
             }
-            criteriaDAO.createOrUpdateIpProcessToCommonCriteria(request, businessUnitList);
-        } else {
-            criteriaDAO.updateIpProcessToCommonCriteria(request);
         }
+        IpProcessToCrit ipProcessToCrit = new IpProcessToCrit();
+        IpProcessToCritExt ipProcessToCritExt = new IpProcessToCritExt();
+        BeanUtils.copyProperties(request, ipProcessToCrit);
+        ipProcessToCrit.setCritCode(request.getCriteriaCode());
+
+        long ipProcessToCritPk = 0L;
+        if(!request.isIsNew()){
+            ipProcessToCritPk = existingCriteria.get(0).getIpProcessToCritPk();
+            ipProcessToCrit.setIpProcessToCritPk(ipProcessToCritPk);
+        }
+        criteriaDAO.saveOrUpdate(ipProcessToCrit);
+
+        BeanUtils.copyProperties(request, ipProcessToCritExt);
+        ipProcessToCritExt.setRevisedBy(request.getLoginId());
+        ipProcessToCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+        ipProcessToCritExt.setRStatus("A");
+        if(ipProcessToCritPk == 0L){
+            ipProcessToCritPk = criteriaDAO.getIpProcessToCrit(request.getProcessCode(), request.getCriteriaCode(), request.getWarehouse(), request.getBusinessUnit()).getIpProcessToCritPk();
+        }
+        ipProcessToCritExt.setIpProcessToCritPk(ipProcessToCritPk);
+
+        criteriaDAO.saveOrUpdate(ipProcessToCritExt);
+        
         return response;
     }
     

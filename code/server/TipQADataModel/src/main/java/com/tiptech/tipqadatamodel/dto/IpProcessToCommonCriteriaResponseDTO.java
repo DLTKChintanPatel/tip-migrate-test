@@ -27,6 +27,7 @@ public class IpProcessToCommonCriteriaResponseDTO extends BaseDTO{
     private Date dateRevised;
     private String originatingBusinessUnit;
     private String businessUnit;
+    private String warehouse;
     private Long ipProcessToCritPk;
 
     public String getCriteriaCode() {
@@ -91,6 +92,14 @@ public class IpProcessToCommonCriteriaResponseDTO extends BaseDTO{
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
     }
 
     public Long getIpProcessToCritPk() {

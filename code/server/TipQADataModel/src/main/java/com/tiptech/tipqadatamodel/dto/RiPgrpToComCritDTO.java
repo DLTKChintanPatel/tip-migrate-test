@@ -1,4 +1,4 @@
-// LINT_TAG 21FB0E1A2AFCA669426CB091C87746592214961D2098A681BBDFDC406E6188F7
+// LINT_TAG 29923D9BD0B60768A4852B36C2B928ECF308242746C4A9F6688C72978645337A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ public class RiPgrpToComCritDTO {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRevised;
+    private boolean isCreating;
 
     public String getRevisedBy() {
         return revisedBy;
@@ -118,5 +119,13 @@ public class RiPgrpToComCritDTO {
 
     public void setIsDeleting(boolean isDeleting) {
         this.isDeleting = isDeleting;
+    }
+
+    public boolean isIsCreating() {
+        return isCreating;
+    }
+
+    public void setIsCreating(boolean isCreating) {
+        this.isCreating = isCreating;
     }
 }

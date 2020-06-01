@@ -1,4 +1,4 @@
-// LINT_TAG E5563AC422E27E12C9567471D591EE1C5A1D32EEE181C03285A4B21A3265E8B0
+// LINT_TAG 50DBFD207936DF96665D21EB284A028305F75741F39BD0FB87B4E45E3D85628
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1188,7 +1188,9 @@ public class PurchasingDetailDAO extends BaseDAO {
 //            sql.append("FROM RI_COMM_CRIT COMM ");
 //        }
         sql.append(String.format("INNER JOIN %s CRT ON CRT.CRIT_CODE = COMM.CRIT_CODE AND CRT.BUSINESS_UNIT IN (:businessUnits) ", criteriaRelationTable));
-
+        if(!StringHelper.isNullorEmpty(request.getWarehouse())){
+            sql.append("AND CRT.WAREHOUSE = :warehouse");
+        }
         sql.append("WHERE (COMM.BUSINESS_UNIT in (:businessUnits)) \n");
         sql.append(String.format(" AND (CRT.%s = :critObj) \n", criteriaFieldName));
         if (StringUtils.isNotEmpty(request.getFirstarticle())) {
@@ -1230,6 +1232,9 @@ public class PurchasingDetailDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnits", businessUnits);
         query.setParameter("critObj", criteriaObjectValue);
+        if(!StringHelper.isNullorEmpty(request.getWarehouse())){
+            query.setParameter("warehouse", criteriaObjectValue);
+        }
         if(!isNull(faiIncomplete)) {
             query.setParameterList("faiIncomplete", faiIncomplete);
         }
