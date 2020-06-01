@@ -50,8 +50,9 @@ class maintainenceController extends configurationInterface {
         this.showErrorRecords = true;
         this.basicGridContainerName = this.enums.GRID_AGENT_MAINTENANCE_CONTAINER;
         this.getAgentGridComponents();
+        this.initializeGridPaginatedDataSource();
         this.getAgentMaintenanceGridColumns(this.vari[0]);
-        this.getAgentMaintenanceGridData();
+        // this.getAgentMaintenanceGridData();
         this.messageDialogBoxService = messageDialogBoxService;
     }
 
@@ -306,9 +307,6 @@ class maintainenceController extends configurationInterface {
                                 if (!column.isEditable) {
                                     columnJson.cssClass = 'readonly';
                                 }
-                                if (column.columnName == 'hostLastImportDate') {
-                                    columnJson.sortOrder = 'desc';
-                                }
                                 this.arrayOfGridColumns[this.agentGrids[i].grid].push(columnJson);
                             });
                         }
@@ -321,7 +319,24 @@ class maintainenceController extends configurationInterface {
 
     getGridMaintenanceConfig(columns, agent) {
         let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.bindingOptions = {};
         gridConfig.columns = columns;
+        gridConfig.dataSource = this.paginatedGridDataSource[agent];
+        gridConfig.remoteOperations = {
+            "paging": true
+        };
+        gridConfig.scrolling = {
+            "mode": 'none'
+        };
+        gridConfig.paging = {
+            "enabled":  true,
+            "pageSize": 100
+        };
+        gridConfig.pager = {
+            "showPageSizeSelector": true,
+            "allowedPageSizes":     [ 100, 250, 500 ],
+            "showInfo":             true
+        };
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": !this.screenIsViewOnly,
@@ -334,21 +349,6 @@ class maintainenceController extends configurationInterface {
         }
         gridConfig.selection = {
             "mode": 'multiple'
-        };
-        gridConfig.remoteOperations = {
-            "paging": true
-        };
-        gridConfig.scrolling = {
-            "mode": 'none'
-        };
-        gridConfig.paging = {
-            "enabled":  true,
-            "pageSize": 20
-        };
-        gridConfig.pager = {
-            "showPageSizeSelector": true,
-            "allowedPageSizes":     [ 20, 50, 100 ],
-            "showInfo":             true
         };
         let self = this;
         gridConfig.onContentReady = (e) => {
@@ -390,6 +390,7 @@ class maintainenceController extends configurationInterface {
         this.agentGrids = [];
         this.gridAgentMaintenanceContainer = {};
         this.gridAgentMaintenanceConfig = {};
+        this.paginatedGridDataSource = {};
         this.arrayOfGridColumns = {};
         this.agentGridDataBackup = {};
         this.boundType = this.getBoundType();
@@ -865,6 +866,32 @@ class maintainenceController extends configurationInterface {
         }
     }
 
+    initializeGridPaginatedDataSource() {
+        for (let i = 0; i < this.agentGrids.length; i++) {
+            this.paginatedGridDataSource[this.agentGrids[i].grid] = new DevExpress.data.CustomStore({
+                "load": (loadOptions) => {
+                    let params = {};
+                    if (loadOptions.skip == 0 || loadOptions.skip) {
+                        params.skipRows = loadOptions.skip;
+                    }
+                    if (loadOptions.take == 0 || loadOptions.take != null) {
+                        params.takeRows = loadOptions.take;
+                    }
+                    if (this.objectIsEmpty(this.queryData)) {
+                        return Promise.resolve({
+                            "data":       [],
+                            "totalCount": 0
+                        });
+                    }
+                    if (loadOptions.requireTotalCount) {  // force load
+                        params.requireTotalCount = true;
+                        return this.getPaginatedAgentMaintenanceGridData(params);
+                        }    
+                    }
+                });
+        }
+    }
+
     getAgentMaintenanceGridConfigs() {
         for (let i = 0; i < this.agentGrids.length; i++) {
             this.gridAgentMaintenanceConfig[this.agentGrids[i].grid] = this.getGridMaintenanceConfig(this.arrayOfGridColumns[this.agentGrids[i].grid], this.agentGrids[i].grid);
@@ -1117,15 +1144,21 @@ class maintainenceController extends configurationInterface {
 
     toggleShowPendingRecords() {
         this.showPendingRecords = !this.showPendingRecords;
-        this.getAgentMaintenanceGridData();
+        for (let i = 0; i < this.agentGrids.length; i++) {
+            $("#" + this.gridAgentMaintenanceContainer[this.agentGrids[i].grid]).dxDataGrid('instance').refresh();
+        }
     }
     toggleShowSentRecords() {
         this.showSentRecords = !this.showSentRecords;
-        this.getAgentMaintenanceGridData();
+        for (let i = 0; i < this.agentGrids.length; i++) {
+            $("#" + this.gridAgentMaintenanceContainer[this.agentGrids[i].grid]).dxDataGrid('instance').refresh();
+        }
     }
     toggleShowErrorRecords() {
         this.showErrorRecords = !this.showErrorRecords;
-        this.getAgentMaintenanceGridData();
+        for (let i = 0; i < this.agentGrids.length; i++) {
+            $("#" + this.gridAgentMaintenanceContainer[this.agentGrids[i].grid]).dxDataGrid('instance').refresh();
+        }
     }
 
     getUpdatedRowsValidationResult(row) {
@@ -1233,9 +1266,6 @@ class maintainenceController extends configurationInterface {
             }
         });
         stgTablesForCurrentAgent.forEach(table => {
-            if (table.tableData.length > 0 && table.tableData[0].hostLastImportDate) {
-                table.tableData = table.tableData.sort((a, b) => b.hostLastImportDate - a.hostLastImportDate);
-            }
             table.tableData.forEach(record => {
                 if (record.rStatus) {
                     record.agentStat = record.rStatus === 'E' ? 'FAILURE' : 'SUCCESS';
@@ -1246,6 +1276,208 @@ class maintainenceController extends configurationInterface {
             data[table.tableName] = table.tableData;
         });
         return data;
+    }
+
+    getPaginatedAgentMaintenanceGridData(paginateParams) {
+        if (!this.queryData) {
+            return;
+        }
+        this.agentMaintenanceGrid = {};
+        let filteredStatuses = [];
+        if (this.showPendingRecords) {
+            if (this.boundType == "in") {
+                filteredStatuses.push('A');
+            } else if (this.boundType == "out") {
+                filteredStatuses.push('R');
+            }
+        }
+        if (this.showErrorRecords) {
+            filteredStatuses.push('E');
+        }
+        if (this.showSentRecords) {
+            if (this.queryData.agentType === "SNAssign") {
+                filteredStatuses.push('D');
+            } else {
+                filteredStatuses.push('C');
+            }
+        }
+        let params = {
+            ...paginateParams,
+            "agentType":        this.queryData ? this.queryData.agentType : "",
+            "hostMrpType":      this.queryData.mrpType,
+            "filteredStatuses": filteredStatuses,
+            "boundType":        this.boundType,
+            "businessUnit":     this.domain.originalGridDataFromInterface.businessUnit
+        };
+        return this.dataService.getAgentMaintenanceGridData(params).then(data => {
+            let message = data.data.message;
+            if (message) {
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return {
+                    "data":         [],
+                    "totalCount":   0
+                }
+            } else {
+                if (data.data.gridData) {
+                    this.domain.recordEdited = false;
+                    let agentGridData = this.processGridData(data.data.gridData);
+                    return {
+                        "data":         this.distributePaginatedAgentGridData(agentGridData, data.data.gridDataCount),
+                        "totalCount":   data.data.totalCount
+                    }
+                }
+            }
+        });
+    }
+
+    distributePaginatedAgentGridData(agentGridData, agentGridDataCount) {
+        this.agentMaintenanceGrid = {};
+        let agentType = this.queryData.agentType;
+        let boundType = this.getBoundType();
+        switch (agentType) {
+            case "ASL":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgAslData ? agentGridData.stgAslData : [];
+                if (this.queryData.mrpType === "ORACLE") {
+                    this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgAslStatusData ? agentGridData.stgAslStatusData : [];
+                }
+                break;
+            case "BOM":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgBomUpperData ? agentGridData.stgBomUpperData : [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgBomLowerData ?
+                    agentGridData.stgBomLowerData : [];
+                break;
+            case "Commodity":
+                return agentGridData.stgCommCodeData ? agentGridData.stgCommCodeData : [];
+            case "Contract":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgProjectData ? agentGridData.stgProjectData : [];
+                break;
+            case "Customer":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgCustomerData ? agentGridData.stgCustomerData : [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgCustomerSitesData ? agentGridData.stgCustomerSitesData : [];
+                if (this.queryData.mrpType === "ORACLE" || this.queryData.mrpType === "TIPQA") {
+                    this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgCustomerSiteContactsData ? agentGridData.stgCustomerSiteContactsData : [];
+                }
+                break;
+            case "Department":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgDepartmentsData ? agentGridData.stgDepartmentsData : [];
+                break;
+            case "ItemMaster":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgItemMasterData ? agentGridData.stgItemMasterData : [];
+                break;
+            case "Personnel":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgPersonnelData ? agentGridData.stgPersonnelData : [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgPersonnelBumData ? agentGridData.stgPersonnelBumData : [];
+                if (this.queryData.mrpType === "TIPQA") {
+                    this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgPersonnelBumJobData ? agentGridData.stgPersonnelBumJobData : [];
+                }
+                break;
+            case "POLine":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgPoLineItemData ? agentGridData.stgPoLineItemData : [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgPoLineItemClauseData ? agentGridData.stgPoLineItemClauseData : [];
+                break;
+            case "Inventory":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSnTransactionsData ? agentGridData.stgSnTransactionsData : [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgLotTransactionsData ? agentGridData.stgLotTransactionsData : [];
+                break;
+            case "Receiver":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgReceiverData ? agentGridData.stgReceiverData : [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgSerialNumData ? agentGridData.stgSerialNumData : [];
+                if (this.queryData.mrpType === "TIPQA") {
+                    this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgReceiverDatesData ? agentGridData.stgReceiverDatesData : [];
+                }
+                break;
+            case "ReceiverStock":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgReceiverStockData ? agentGridData.stgReceiverStockData : [];
+                break;
+            case "RepairOrder":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgRepairOrderData ? agentGridData.stgRepairOrderData : [];
+                break;
+            case "Routing":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgOperationData ? agentGridData.stgOperationData : [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgRouteCodeData ? agentGridData.stgRouteCodeData : [];
+                break;
+            case "SNAssign":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.intSnTransStampData ? agentGridData.intSnTransStampData : [];
+                break;
+            case "Vendor":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgVendorData ? agentGridData.stgVendorData : [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgVendorSitesData ? agentGridData.stgVendorSitesData : [];
+                break;
+            case "WorkCenter":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgWorkCenterData ? agentGridData.stgWorkCenterData : [];
+                break;
+            case "WorkOrder":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgWorkOrderData ? agentGridData.stgWorkOrderData : [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgWorkOrderRouteHeaderData ? agentGridData.stgWorkOrderRouteHeaderData : [];
+                this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgWorkOrderOperationSteps ? agentGridData.stgWorkOrderOperationSteps : [];
+                this.agentMaintenanceGrid[this.agentGrids[3].grid] = agentGridData.stgOperationData ? agentGridData.stgOperationData : [];
+                this.agentMaintenanceGrid[this.agentGrids[4].grid] = agentGridData.stgWoPickListData ? agentGridData.stgWoPickListData : [];
+                this.agentMaintenanceGrid[this.agentGrids[5].grid] = agentGridData.stgBomUpperData ? agentGridData.stgBomUpperData : [];
+                this.agentMaintenanceGrid[this.agentGrids[6].grid] = agentGridData.stgBomLowerData ? agentGridData.stgBomLowerData : [];
+                break;
+            case "ASLOut":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostVendorPartStatusData ? agentGridData.gHostVendorPartStatusData : [];
+                break;
+            case "ReceiverOut":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostTransData ? agentGridData.gHostTransData : [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.gHostTransDispData ? agentGridData.gHostTransDispData : [];
+                break;
+            case "MaterialTransactions":
+                this.agentMaintenanceGrid[
+                    this.agentGrids[0].grid
+                ] = agentGridData.gHostTransData
+                    ? agentGridData.gHostTransData
+                    : [];
+                this.agentMaintenanceGrid[
+                    this.agentGrids[1].grid
+                ] = agentGridData.gHostTransDispData || [];
+                break;
+            case "Operation":
+                if (boundType === "out") {
+                    this.agentMaintenanceGrid[
+                        this.agentGrids[0].grid
+                    ] = agentGridData.gHostTransData
+                        ? agentGridData.gHostTransData
+                        : [];
+                } else {
+                    this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgOperationData ? agentGridData.stgOperationData : [];
+                }
+                break;
+            case "SpecificCriteria":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSpecificCriteriaData ? agentGridData.stgSpecificCriteriaData : [];
+                break;
+
+            case "GtCalibration":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgGtCalRecordData ? agentGridData.stgGtCalRecordData : [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgGtCalResultData ? agentGridData.stgGtCalResultData : [];
+                this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgGtCalStdUsedData ? agentGridData.stgGtCalStdUsedData : [];
+                break;
+            case "SNConfig":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSnConfigData ? agentGridData.stgSnConfigData : [];
+                break;
+            case "NC":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgNcHeaderData || [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgNcDetailData || [];
+                this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgNcSerialData || [];
+                break;
+            case "Gage":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgGageMasterData ? agentGridData.stgGageMasterData : [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgGtTstStationData ? agentGridData.stgGtTstStationData : [];
+                break;
+            case "VendorApproval":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostVendorStatusData ? agentGridData.gHostVendorStatusData : [];
+                break;
+            case "Manufacturing":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostTransData ? agentGridData.gHostTransData : [];
+                break;
+            case "SNAssignOut":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostSerialAssignments ? agentGridData.gHostSerialAssignments : [];
+                break;
+            default:
+                break;
+        }
+        this.agentGridDataBackup = angular.copy(this.agentMaintenanceGrid);
+        return [];
     }
 }
 
