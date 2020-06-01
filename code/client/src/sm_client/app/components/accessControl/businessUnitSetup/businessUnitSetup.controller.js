@@ -1,4 +1,4 @@
-// LINT_TAG 46BF5907C02F00EB12B6934231BECD2CD78ACA4E68738627BBD1CB0B7C49BFD0
+// LINT_TAG 5BEAD974A1F3CF2E2809FD95B86AED5290FF7E8D88E756E5C151D9E56E0460E3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -35,7 +35,6 @@ class BusinessUnitSetupController extends ComponentController {
             }
         });
         this.interfaceTabEnabled = this.userData.menuAccessMap.ACtsAcBumInterface487 && this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'N';
-        this.alreadyEnabledWarehouseItemRel = this.domain.currentBuRecord.enableWarehouseItemRel === 'T';
         // this.activate();
     }
 

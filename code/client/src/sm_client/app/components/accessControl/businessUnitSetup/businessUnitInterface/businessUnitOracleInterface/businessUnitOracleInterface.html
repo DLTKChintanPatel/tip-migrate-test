@@ -38,7 +38,7 @@
                         <label> {{vm.vari[0].ENABLE_WAREHOUSE_ITEM_RELATION}}
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
                                 ng-model="vm.domain.currentBuRecord.enableWarehouseItemRel" ng-change="vm.dataModified()"
-                                ng-disabled="vm.screenIsViewOnly || vm.alreadyEnabledWarehouseItemRel" />
+                                ng-disabled="vm.screenIsViewOnly ||vm.domain.currentBuRecord.enableWarehouseItemRel === 'T'" />
                         </label>
                     </div>
                 </div>
