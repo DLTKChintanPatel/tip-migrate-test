@@ -1,4 +1,4 @@
-// LINT_TAG 222E31DD7DB66B32975CF2F55011D56F52D83CE7BD0991BF5EC837FEF80346BC
+// LINT_TAG C22333692A1BC8ED47AB9CE7EC3487C584B807390D15E481D494CBBEA1034B5
 'use strict';
 import $log from 'hlog';
 import AmPassFailCodeController from '../amPassFailCode.controller';
@@ -14,9 +14,9 @@ class AmPassFailCodeFormController extends AmPassFailCodeController {
         this.statusOptions = [ {
             "id":   '',
             "name": ''
-        },{
+        }, {
             "id":   'P',
-            "name": 'Pass' 
+            "name": 'Pass'
         }, {
             "id":   'F',
             "name": 'Fail'
@@ -27,7 +27,6 @@ class AmPassFailCodeFormController extends AmPassFailCodeController {
 
         $scope.$on('AMPF_RECORD_CREATE', function (event, arg) {
             self.createNewPfCode();
-
         });
 
         $scope.$on('AMPF_RECORD_SAVE', function (event, arg) {
@@ -42,7 +41,6 @@ class AmPassFailCodeFormController extends AmPassFailCodeController {
         if (this.state.params.isNew) {
             this.createNewPfCode();
         }
-
     }
 
     validateRecord() {
@@ -91,9 +89,6 @@ class AmPassFailCodeFormController extends AmPassFailCodeController {
     changeCancel() {
         this.domain.setCurrentAmPf(this.domain.origAmPfRecord, this.userData.businessUnit);
     }
-
-    
-
 }
 
 export default AmPassFailCodeFormController;

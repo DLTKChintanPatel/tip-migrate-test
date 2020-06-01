@@ -1,4 +1,4 @@
-// LINT_TAG 421F7B47DEE22DB2F77E7F49808FEFA5E3CEF999FD3D4905FD9AC9B1AA72C237
+// LINT_TAG 11B3C644CF02393B9B6498A1CC67625CF7BC1979B5591E4E69D30041BB5006D0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -51,7 +51,7 @@ class MaterialAllocationController extends ComponentController {
                 this.springlogout();
             }
         });
-        
+
         self.setAccess();
         self.init();
         this.getTcmSetup();
@@ -601,11 +601,11 @@ class MaterialAllocationController extends ComponentController {
             let params = {
                 "materialAllocationList":    newAllocList,
                 "partNumber":                this.domain.currentUpperSelectedRecord.partNumber,
-                "serialNumbers":             serialNumbers,
+                "serialNumbers":             serialNumbers || [],
                 "businessUnit":              this.userData.businessUnit,
                 "materialExpirSupOverrides": this.materialExpirSupOverrides,
                 "continueClicked":           continueClicked,
-                "workingQty":                this.domain.currentLowerSelectedRecord.totalQtyToAllocate,
+                "workingQty":                this.workingQty
             };
 
             this.materialAllocationService.saveData(params).then(result => {
