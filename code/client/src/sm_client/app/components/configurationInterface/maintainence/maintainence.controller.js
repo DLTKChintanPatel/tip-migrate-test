@@ -1349,8 +1349,7 @@ class maintainenceController extends configurationInterface {
             case "Commodity":
                 return agentGridData.stgCommCodeData ? agentGridData.stgCommCodeData : [];
             case "Contract":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgProjectData ? agentGridData.stgProjectData : [];
-                break;
+                return agentGridData.stgProjectData ? agentGridData.stgProjectData : [];
             case "Customer":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgCustomerData ? agentGridData.stgCustomerData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgCustomerSitesData ? agentGridData.stgCustomerSitesData : [];
@@ -1359,11 +1358,9 @@ class maintainenceController extends configurationInterface {
                 }
                 break;
             case "Department":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgDepartmentsData ? agentGridData.stgDepartmentsData : [];
-                break;
+                return agentGridData.stgDepartmentsData ? agentGridData.stgDepartmentsData : [];
             case "ItemMaster":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgItemMasterData ? agentGridData.stgItemMasterData : [];
-                break;
+                return agentGridData.stgItemMasterData ? agentGridData.stgItemMasterData : [];
             case "Personnel":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgPersonnelData ? agentGridData.stgPersonnelData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgPersonnelBumData ? agentGridData.stgPersonnelBumData : [];
@@ -1387,25 +1384,21 @@ class maintainenceController extends configurationInterface {
                 }
                 break;
             case "ReceiverStock":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgReceiverStockData ? agentGridData.stgReceiverStockData : [];
-                break;
+                return agentGridData.stgReceiverStockData ? agentGridData.stgReceiverStockData : [];
             case "RepairOrder":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgRepairOrderData ? agentGridData.stgRepairOrderData : [];
-                break;
+                return agentGridData.stgRepairOrderData ? agentGridData.stgRepairOrderData : [];
             case "Routing":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgOperationData ? agentGridData.stgOperationData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgRouteCodeData ? agentGridData.stgRouteCodeData : [];
                 break;
             case "SNAssign":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.intSnTransStampData ? agentGridData.intSnTransStampData : [];
-                break;
+                return agentGridData.intSnTransStampData ? agentGridData.intSnTransStampData : [];
             case "Vendor":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgVendorData ? agentGridData.stgVendorData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgVendorSitesData ? agentGridData.stgVendorSitesData : [];
                 break;
             case "WorkCenter":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgWorkCenterData ? agentGridData.stgWorkCenterData : [];
-                break;
+                return agentGridData.stgWorkCenterData ? agentGridData.stgWorkCenterData : [];
             case "WorkOrder":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgWorkOrderData ? agentGridData.stgWorkOrderData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgWorkOrderRouteHeaderData ? agentGridData.stgWorkOrderRouteHeaderData : [];
@@ -1416,8 +1409,7 @@ class maintainenceController extends configurationInterface {
                 this.agentMaintenanceGrid[this.agentGrids[6].grid] = agentGridData.stgBomLowerData ? agentGridData.stgBomLowerData : [];
                 break;
             case "ASLOut":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostVendorPartStatusData ? agentGridData.gHostVendorPartStatusData : [];
-                break;
+                return agentGridData.gHostVendorPartStatusData ? agentGridData.gHostVendorPartStatusData : [];
             case "ReceiverOut":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostTransData ? agentGridData.gHostTransData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.gHostTransDispData ? agentGridData.gHostTransDispData : [];
@@ -1444,17 +1436,14 @@ class maintainenceController extends configurationInterface {
                 }
                 break;
             case "SpecificCriteria":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSpecificCriteriaData ? agentGridData.stgSpecificCriteriaData : [];
-                break;
-
+                return agentGridData.stgSpecificCriteriaData ? agentGridData.stgSpecificCriteriaData : [];
             case "GtCalibration":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgGtCalRecordData ? agentGridData.stgGtCalRecordData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgGtCalResultData ? agentGridData.stgGtCalResultData : [];
                 this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgGtCalStdUsedData ? agentGridData.stgGtCalStdUsedData : [];
                 break;
             case "SNConfig":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSnConfigData ? agentGridData.stgSnConfigData : [];
-                break;
+                return agentGridData.stgSnConfigData ? agentGridData.stgSnConfigData : [];
             case "NC":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgNcHeaderData || [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgNcDetailData || [];
@@ -1465,14 +1454,11 @@ class maintainenceController extends configurationInterface {
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgGtTstStationData ? agentGridData.stgGtTstStationData : [];
                 break;
             case "VendorApproval":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostVendorStatusData ? agentGridData.gHostVendorStatusData : [];
-                break;
+                return agentGridData.gHostVendorStatusData ? agentGridData.gHostVendorStatusData : [];
             case "Manufacturing":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostTransData ? agentGridData.gHostTransData : [];
-                break;
+                return agentGridData.gHostTransData ? agentGridData.gHostTransData : [];
             case "SNAssignOut":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostSerialAssignments ? agentGridData.gHostSerialAssignments : [];
-                break;
+                return agentGridData.gHostSerialAssignments ? agentGridData.gHostSerialAssignments : [];
             default:
                 break;
         }
