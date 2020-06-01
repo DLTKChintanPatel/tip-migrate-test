@@ -1,4 +1,4 @@
-// LINT_TAG D500A1899CD7AD20099E8630A5D52EACDAAA287EB81E1586BAD2130365594EEB
+// LINT_TAG 7E06E3CDC37C9B256E144BC8766DBEA4878C034C880DE62617A6B0BAF1485685
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -393,7 +393,13 @@ public class InterfaceDAO {
             AgentInfoDTO dto = new AgentInfoDTO(queryResult);
             String tableName = getTableName(dto.getAgentType());
             dto.setLastImportDate(getHostLastImportDateForDTO(dto, tableName, businessUnit));
-            response.add(dto);
+            if (dto.getInterfaceType().equals("ORACLETOQA")) {
+                if (businessUnitHelperDAO.checkDefaultOracleInboundAgents(dto.getAgentType(), dto.getInterfaceType())) {
+                    response.add(dto);
+                }
+            } else {
+                response.add(dto);
+            }
         }
         return response;
     }
