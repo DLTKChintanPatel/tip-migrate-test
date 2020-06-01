@@ -11,6 +11,9 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o200129d';
   res := update_begin_step(filename, '10.0.0.10');
@@ -25,18 +28,39 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
-		Execute Immediate
-		'ALTER TABLE SR_QIC_RANKS ADD REVISED_BY VARCHAR2(20 char)'; 
-		Execute Immediate
-		'ALTER TABLE SR_QIC_RANKS ADD DATE_REVISED DATE'; 
-		Execute Immediate
-		'ALTER TABLE SR_QIC_RANKS ADD REVISION NUMBER(10,0)';
+	  
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'REVISED_BY'
+		  and upper(table_name) = 'SR_QIC_RANKS';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE SR_QIC_RANKS ADD REVISED_BY VARCHAR2(20 char)';
+	  end if;
+	  
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'DATE_REVISED'
+		  and upper(table_name) = 'SR_QIC_RANKS';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE SR_QIC_RANKS ADD DATE_REVISED DATE';
+	  end if;
+	  
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'REVISION'
+		  and upper(table_name) = 'SR_QIC_RANKS';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE SR_QIC_RANKS ADD REVISION NUMBER(10,0)';
+	  end if;
+	  
 		Execute Immediate
 		'UPDATE SR_QIC_RANKS SET REVISION = 1 WHERE REVISION IS NULL';
 		Execute Immediate
-		'ALTER TABLE SR_QIC_RANKS MODIFY REVISION NUMBER(10,0) NOT NULL';
-
+		'ALTER TABLE SR_QIC_RANKS MODIFY REVISION NUMBER(10,0)';
+		
 		Execute Immediate
 		'CREATE TABLE SR_QIC_RANKS_AUDIT (
 			SUPPLIER_NUMBER VARCHAR2(30 char) NOT NULL,
@@ -61,8 +85,12 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
       commit;
-	  
-    end;
+	  EXCEPTION
+	    WHEN already_exists THEN
+		  NULL; 
+	  end;
   End If;	 
 END;
 /
+
+Exit;

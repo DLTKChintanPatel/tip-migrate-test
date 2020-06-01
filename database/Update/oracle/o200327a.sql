@@ -16,6 +16,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(object_exists, -955);
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  already_not_null EXCEPTION;
+  PRAGMA EXCEPTION_INIT(already_not_null, -1442);
 BEGIN
   filename := 'o200327a';
   res := update_begin_step(filename, '10.0.0.11');
@@ -33,9 +35,13 @@ BEGIN
 	  	
 	  Execute Immediate
 		'UPDATE STG_WORK_ORDER SET WORK_ORDER_STATUS = ''REL'' WHERE WORK_ORDER_STATUS IS NULL';
-	  
-	  Execute Immediate
-		'ALTER TABLE STG_WORK_ORDER MODIFY WORK_ORDER_STATUS VARCHAR2(3 CHAR) DEFAULT ''REL'' NOT NULL';
+		
+	  BEGIN
+		Execute Immediate 'ALTER TABLE STG_WORK_ORDER MODIFY WORK_ORDER_STATUS VARCHAR2(3 CHAR) DEFAULT ''REL'' NOT NULL';
+	  EXCEPTION
+	    WHEN already_not_null THEN
+		  NULL;
+	  END;	
 			
 		
 	  -- ----------------------------------------------------------------------
@@ -48,3 +54,5 @@ BEGIN
   End If;	 
 END;
 /
+
+Exit;

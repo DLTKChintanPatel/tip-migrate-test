@@ -1,4 +1,4 @@
-// LINT_TAG CB2B2398E214344836BDCA0DC7C18DC3D109274B0619466053673D6AFFF39260
+// LINT_TAG D6C6F075579B83FFFBD9993B12766D3A1D523B13C8C6C93EA1E2A73245E1795E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -598,7 +598,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("CORRECT.CA_LN, CORRECT.RELEASE_NUM, CORRECT.REVISION, \n");
             sql.append("CORRECT.WHO_MODIFIED, CORRECT.DATE_MODIFIED, CORRECT.CA_WHO_RESP, \n");
             sql.append("CORRECT.CA_SUPPLIER, CORRECT.PROCESS_DATE_CLS, \n");
-            sql.append("CORRECT.CUSTOMER_NUMBER, \n");
+            sql.append("CORRECT.CUSTOMER_NUMBER, \n"); // 21
             sql.append("CORRECT.CA_QTY_NC, \n");
             sql.append("CORRECT.CA_LOT_QTY, \n");
             sql.append("CORRECT.CA_QTY_INSP, \n");
@@ -608,7 +608,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("CORRECT.CA_SUP_PN, \n");
             sql.append("CORRECT.DATE_RESPONSE_RECEIVED, \n");
             sql.append("CORRECT.CA_FLW_ACTION_DUE, \n");
-            sql.append("CORRECT.CA_COMMODITY, \n");
+            sql.append("CORRECT.CA_COMMODITY, \n");  // 31
             sql.append("CORRECT.CA_CONTRACT, \n");
             sql.append("CORRECT.CA_PROJECT, \n");
             sql.append("CORRECT.CA_PRIORITY, \n");
@@ -618,7 +618,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("CORRECT.CA_EFFECT_UNIT, \n");
             sql.append("CORRECT.CA_FLW_OK, \n");
             sql.append("CORRECT.CA_FLW_DATE, \n");
-            sql.append("CORRECT.CA_EXTENSION, \n");
+            sql.append("CORRECT.CA_EXTENSION, \n");  // 41
             sql.append("CORRECT.CA_FACTORY_CODE, \n");
             sql.append("CORRECT.CA_LOCATION, \n");
             sql.append("CORRECT.CA_PN_REV, \n");
@@ -627,7 +627,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("CORRECT.PLANNER, \n");
             sql.append("CORRECT.FLW_WHO_MODIFIED, \n");
             sql.append("CORRECT.FLW_DATE_MODIFIED, \n");
-            sql.append("AC_IDS1.FIRSTNAME AS ASSIGNED_TO_FIRSTNAME, AC_IDS1.LASTNAME AS ASSIGNED_TO_LASTNAME, \n");
+            sql.append("AC_IDS1.FIRSTNAME AS ASSIGNED_TO_FIRSTNAME, AC_IDS1.LASTNAME AS ASSIGNED_TO_LASTNAME, \n");  //51
             sql.append("AC_IDS2.FIRSTNAME AS AUTHOR_FIRSTNAME, AC_IDS2.LASTNAME AS AUTHOR_LASTNAME, \n");
             sql.append("G_VENDOR.V_NAME, \n");
             sql.append("G_CUSTOMER.CUSTOMER_NAME, \n");
@@ -636,7 +636,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("(SELECT SUM(CA_AGING.DELAY_MIN) FROM CA_AGING WHERE CA_AGING.CASN = CORRECT.CASN AND CA_AGING.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT) AS TOTAL_DELAY_MIN, \n");
             sql.append("CALINE_D.CA_LETTER AS CALINE_D_CA_LETTER, \n");
             sql.append("CALINE_D.CA_CATEGORY, \n");
-            sql.append("CA_CATEGORY.CA_CATEGORY_DESC, \n");
+            sql.append("CA_CATEGORY.CA_CATEGORY_DESC, \n");  //61
             sql.append("CALINE_D.PROCESS_CODE, \n");
             sql.append("G_PROCESS_CODES.PROCESS_DESC, \n");
             sql.append("CALINE_D.DEFECT_LOCATION, \n");
