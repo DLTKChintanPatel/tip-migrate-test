@@ -16,6 +16,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
   table_does_not_exist EXCEPTION;
   PRAGMA EXCEPTION_INIT(table_does_not_exist, -942);
+  object_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
 BEGIN
   filename := 'o200601a';
   res := update_begin_step(filename, '10.0.0.13');
@@ -37,16 +39,15 @@ BEGIN
         NULL;
     END;
    
-   BEGIN
-		BEGIN
-			cnt :=0;
-			SELECT COUNT(*) INTO CNT FROM USER_CONSTRAINTS WHERE CONSTRAINT_NAME='G_WAREHOUSE_TO_ITEM_REL_PK';
-			IF cnt > 0 THEN
-				Execute Immediate 'ALTER TABLE G_WAREHOUSE_TO_ITEM_REL DROP CONSTRAINT G_WAREHOUSE_TO_ITEM_REL_PK';
-			END If;
-		END;
-   		Execute Immediate 'CREATE UNIQUE INDEX G_WAREHOUSE_TO_ITEM_REL_PK ON G_WAREHOUSE_TO_ITEM_REL (BUSINESS_UNIT, WAREHOUSE, PART_NUMBER, HOST_ORGANIZATION)';
-   END;
+	   BEGIN
+			BEGIN
+			Execute Immediate 'DROP INDEX G_WAREHOUSE_TO_ITEM_REL_PK';
+			EXCEPTION
+			  WHEN object_not_exists THEN
+				NULL;
+			END;
+			Execute Immediate 'CREATE UNIQUE INDEX G_WAREHOUSE_TO_ITEM_REL_PK ON G_WAREHOUSE_TO_ITEM_REL (BUSINESS_UNIT, WAREHOUSE, PART_NUMBER, HOST_ORGANIZATION)';
+	   END;
 
 		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
