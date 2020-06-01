@@ -1,4 +1,4 @@
-// LINT_TAG 659511459AEAFA043C6B0ED46762FB1F441D0E3E0BFE4324796FCB7DE7E73E48
+// LINT_TAG 1C3E12D4AF2B3D35519DF277458099EA42D8A7E838029E9DCF405A6FFA90D608
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../riCommodityToCommonRelation.controller';
@@ -352,7 +352,8 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
                         "businessUnit":     this.userData.businessUnit,
                         "commRefNum":       this.domain.getCurrentCommodityCodeData().commRefNum,
-                        "rStatus":          "A"
+                        "rStatus":          "A",
+                        "isCreating":       true
                     };
                     newCriterias.push(criteriaObj);
                 }

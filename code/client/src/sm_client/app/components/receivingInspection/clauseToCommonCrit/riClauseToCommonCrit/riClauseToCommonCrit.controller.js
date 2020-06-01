@@ -1,4 +1,4 @@
-// LINT_TAG 43EBC3D0E7566AB7F1090F28BCECDF71CC3BDD91FA5208DDA6317ACEFA7E8FA
+// LINT_TAG 8F5CA9027381E93C548F9F78F3FE944C652D8793E81DD28E4A8478C803749679
 'use strict';
 import $log from 'hlog';
 import ClauseToCommonRelation from '../riClauseToCommonRelation.controller';
@@ -348,7 +348,8 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
                         "businessUnit":     this.userData.businessUnit,
                         "clauseCode":       this.domain.getCurrentClauseCodeData().clauseCode,
-                        "rStatus":          "A"
+                        "rStatus":          "A",
+                        "isCreating":       true
                     };
                     newCriterias.push(criteriaObj);
                 }

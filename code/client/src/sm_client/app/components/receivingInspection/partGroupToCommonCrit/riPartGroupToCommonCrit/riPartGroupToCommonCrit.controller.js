@@ -1,4 +1,4 @@
-// LINT_TAG 8D303E13663F8D8C3AE9ED865FAF6BB9BD602CB93C5DBDDA9E6A58B0ED42D96C
+// LINT_TAG 2A21E02E7E87EC974C03BB4FA0E7E95EF36CD9A1216B8ECBDDC2DB7D23406C8F
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
@@ -348,7 +348,8 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
                         "businessUnit":     this.userData.businessUnit,
                         "partGroup":        this.domain.getCurrentPartGroupData().partGroup,
-                        "rStatus":          "A"
+                        "rStatus":          "A",
+                        "isCreating":       true
                     };
                     newCriterias.push(criteriaObj);
                 }
