@@ -1,4 +1,4 @@
-// LINT_TAG 7166BFC8FE546431898CF25DD105DF4F194D84143C70991F8D18CA654C5B5718
+// LINT_TAG 7007B60CC1022FE58105655A2287FBD690168CDDB5E20ACE73015D8A251E426E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ public class InspectionPlanRequestDTO extends BaseRequestDTO {
     private String partGroup;
     private String manufacturer;
     private String customer;
+    private String warehouse;
     
     private String firstarticle;
     private String lotByLot;
@@ -156,5 +157,12 @@ public class InspectionPlanRequestDTO extends BaseRequestDTO {
     public void setAppliesToCertify(String appliesToCertify) {
         this.appliesToCertify = appliesToCertify;
     }
-    
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
 }
