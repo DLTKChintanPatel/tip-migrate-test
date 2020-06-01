@@ -13,6 +13,8 @@ DECLARE
   res NUMBER;
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  already_not_null EXCEPTION;
+  PRAGMA EXCEPTION_INIT(already_not_null, -1442);
 BEGIN
   filename := 'o200212b';
   res := update_begin_step(filename, '10.0.0.12');
@@ -44,7 +46,12 @@ BEGIN
 	  
 	  Execute Immediate 'UPDATE G_SETUP set STORE_ATTACHMENTS_TO_FILE = ''F'' where STORE_ATTACHMENTS_TO_FILE is null';
 	  
-	  Execute Immediate 'alter table G_SETUP modify STORE_ATTACHMENTS_TO_FILE varchar2(1 char) not null';	  
+	  BEGIN
+		Execute Immediate 'alter table G_SETUP modify STORE_ATTACHMENTS_TO_FILE varchar2(1 char) not null';
+	  EXCEPTION
+	    WHEN already_not_null THEN
+		  NULL;
+	  END;		  
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -56,3 +63,5 @@ BEGIN
   End If;	 
 END;
 /
+
+Exit;

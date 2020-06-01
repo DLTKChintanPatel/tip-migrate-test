@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
+<!-- 2020-05-28T08:43:08 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gtLabel" pageWidth="216" pageHeight="360" orientation="Landscape" columnWidth="216" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="4bce79e6-f8d1-4770-828f-475b51cc8992">
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -53,15 +55,11 @@
 				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
 			</textField>
 			<componentElement>
-				<reportElement positionType="Float" x="10" y="32" width="140" height="20" isRemoveLineWhenBlank="true" uuid="cdf85fdf-66b5-4cc6-8744-aab050316a34"/>
+				<reportElement positionType="Float" x="10" y="32" width="191" height="20" isRemoveLineWhenBlank="true" uuid="cdf85fdf-66b5-4cc6-8744-aab050316a34">
+					<printWhenExpression><![CDATA[$F{toolNum}.length() <= 15]]></printWhenExpression>
+				</reportElement>
 				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
 					<jr:codeExpression><![CDATA[$F{toolNum}]]></jr:codeExpression>
-				</jr:barbecue>
-			</componentElement>
-			<componentElement>
-				<reportElement positionType="Float" x="10" y="125" width="140" height="20" isRemoveLineWhenBlank="true" uuid="0648eba4-09e7-425e-a111-18fd798e2744"/>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
-					<jr:codeExpression><![CDATA[$F{partNumber}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
 			<staticText>
@@ -140,6 +138,32 @@
 					<font fontName="SansSerif" size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{certificationNum}]]></textFieldExpression>
+			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="10" y="125" width="191" height="20" isRemoveLineWhenBlank="true" uuid="62005f32-73a9-4922-81a1-97dbf38ff3df">
+					<printWhenExpression><![CDATA[$F{partNumber}.length() <= 15]]></printWhenExpression>
+				</reportElement>
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
+					<jr:codeExpression><![CDATA[$F{partNumber}]]></jr:codeExpression>
+				</jr:barbecue>
+			</componentElement>
+			<textField>
+				<reportElement x="10" y="32" width="114" height="20" uuid="1db03cb6-8790-42d1-9019-f433ae7af011">
+					<printWhenExpression><![CDATA[$F{toolNum}.length() > 15]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["BAR CODE TO LONG"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="10" y="125" width="114" height="20" uuid="b0c6717e-becf-419f-8abf-5ae280be8f66">
+					<printWhenExpression><![CDATA[$F{partNumber}.length() > 15]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["BAR CODE TO LONG"]]></textFieldExpression>
 			</textField>
 		</band>
 	</title>

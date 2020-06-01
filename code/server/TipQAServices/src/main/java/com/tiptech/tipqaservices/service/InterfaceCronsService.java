@@ -1,4 +1,4 @@
-// LINT_TAG 96DD1592A67434B15454B1DE7F5AF8BF391215F952A296F60B87F0C8E0A4C316
+// LINT_TAG F50E0549ECACCB50C4FC24C5B17E91CCCFA30E5D21A3A97C91215CB52CAA6A88
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,6 +52,7 @@ import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationCaDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationDmDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationNcDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierPerformanceDateListDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
@@ -67,6 +68,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -1568,25 +1570,64 @@ public class InterfaceCronsService extends InterfaceERPService {
         req.setCommodityCode(tSrMonthlyResultOptions.commCode);
         req.setPrintGroup(tSrMonthlyResultOptions.printGrp);
         req.setProcessType(EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE.CRON);
+
+        List<SupplierPerformanceDateListDTO> reqList = new ArrayList<>();
+
         if ("trbPrevious".equals(tSrMonthlyResultOptions.monthBtns)) {
             req.setMonthType(EnumTypes.SUPPLIER_PERFORMANCE_BY_MONTH_TYPE.PREVIOUS);
             Calendar c = Calendar.getInstance();
             int month = c.get(Calendar.MONTH) == 0 ? 12 : c.get(Calendar.MONTH); //month is zero indexed
             int year = c.get(Calendar.MONTH) == 0 ? c.get(Calendar.YEAR) - 1 :  c.get(Calendar.YEAR);
-            req.setRatingMonth(Integer.toString(month));
-            req.setRatingYear(Integer.toString(year));
+
+            reqList.add(new SupplierPerformanceDateListDTO(Integer.toString(month), Integer.toString(year)));
+
+//            req.setRatingMonth(Integer.toString(month));
+//            req.setRatingYear(Integer.toString(year));
         }
         else if ("trbSpecific".equals(tSrMonthlyResultOptions.monthBtns)) {
             req.setMonthType(EnumTypes.SUPPLIER_PERFORMANCE_BY_MONTH_TYPE.SPECIFIC);
-            req.setRatingMonth(tSrMonthlyResultOptions.MM);
-            req.setRatingYear(tSrMonthlyResultOptions.YYYY);
+
+            if(tSrMonthlyResultOptions.periodPerRun != null){
+                int month = Integer.valueOf(tSrMonthlyResultOptions.MM);
+                int year = Integer.valueOf(tSrMonthlyResultOptions.YYYY);
+                for(Long i = tSrMonthlyResultOptions.periodPerRun; i > 0; i--) {
+                    reqList.add(new SupplierPerformanceDateListDTO(Integer.toString(month), Integer.toString(year)));
+                    if(month > 1){
+                        month--;
+                    } else {
+                        month = 12;
+                        year--;
+                    }
+                }
+            } else {
+                reqList.add(new SupplierPerformanceDateListDTO(tSrMonthlyResultOptions.MM, tSrMonthlyResultOptions.YYYY));
+            }
+
+//            req.setRatingMonth(tSrMonthlyResultOptions.MM);
+//            req.setRatingYear(tSrMonthlyResultOptions.YYYY);
         }
         else if ("trbRange".equals(tSrMonthlyResultOptions.monthBtns)) {
             req.setMonthType(EnumTypes.SUPPLIER_PERFORMANCE_BY_MONTH_TYPE.RANGE);
-            req.setRatingMonth(tSrMonthlyResultOptions.dateGreater.substring(5, 7));
-            req.setRatingYear(tSrMonthlyResultOptions.dateGreater.substring(0, 4));
-            req.setRatingEndMonth(tSrMonthlyResultOptions.dateLess.substring(5, 7));
-            req.setRatingEndYear(tSrMonthlyResultOptions.dateLess.substring(0, 4));
+            Long difference = (Long.parseLong(tSrMonthlyResultOptions.dateGreater.substring(0, 4)) - Long.parseLong(tSrMonthlyResultOptions.dateLess.substring(0, 4))) * 12 + (Long.parseLong(tSrMonthlyResultOptions.dateGreater.substring(5, 7)) - Long.parseLong(tSrMonthlyResultOptions.dateLess.substring(5, 7))) + 1;
+            int month = Integer.valueOf(tSrMonthlyResultOptions.dateGreater.substring(5, 7));
+            int year = Integer.valueOf(tSrMonthlyResultOptions.dateGreater.substring(0, 4));
+
+            for(Long i = difference; i > 0; i--) {
+                reqList.add(new SupplierPerformanceDateListDTO(Integer.toString(month), Integer.toString(year)));
+                if(month > 1){
+                    month--;
+                } else {
+                    month = 12;
+                    year--;
+                }
+            }
+
+//            req.setRatingMonth(tSrMonthlyResultOptions.dateGreater.substring(5, 7));
+//            req.setRatingYear(tSrMonthlyResultOptions.dateGreater.substring(0, 4));
+//            req.setRatingEndMonth(tSrMonthlyResultOptions.dateLess.substring(5, 7));
+//            req.setRatingEndYear(tSrMonthlyResultOptions.dateLess.substring(0, 4));
+
+
         }
         req.setSiteCode(tSrMonthlyResultOptions.siteCode);
         req.setSrCategorySupplier(tSrMonthlyResultOptions.srCategory);
@@ -1601,12 +1642,19 @@ public class InterfaceCronsService extends InterfaceERPService {
         req.setBusinessUnit(agentInfo.getBusinessUnit());
         req.setAgentType(agentInfo.getAgentType());
         req.setLogId(logId);
+        // need reverse list. Calculate old to new.
+        Collections.reverse(reqList);
         try {
             interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
             if (req != null && req.validate()) {
-                supplierPerformanceService.calculateSupplierRating(req);
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Supplier Performance Calculated.", logs);
-                response = true;
+                for(SupplierPerformanceDateListDTO dates : reqList) {
+                    req.setRatingMonth(dates.getRatingMonth());
+                    req.setRatingYear(dates.getRatingYear());
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Supplier Performance Calculating for " + dates.getRatingMonth() + "/" + dates.getRatingYear() + ".", logs);
+                    supplierPerformanceService.calculateSupplierRating(req);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Supplier Performance Calculated for " + dates.getRatingMonth() + "/" + dates.getRatingYear() + ".", logs);
+                    response = true;
+                }
             }
         } catch (Exception e) {
             interfaceCronsDAO.pushExceptionLog(agentInfo, logs, logId, agentName, e);

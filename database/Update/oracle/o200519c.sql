@@ -17,6 +17,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  v_column_exists number := 0;
 BEGIN
   filename := 'o200519c';
   res := update_begin_step(filename, '10.0.0.12');
@@ -32,14 +33,28 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
         BEGIN
-          Execute Immediate 'ALTER TABLE AC_SECURITY_GROUP_EXT RENAME COLUMN RESTRICT_ACCESS_AUDIT_TRAIL TO ALLOW_ACCESS_AUDIT_TRAIL';
+		  Select count(*) into v_column_exists
+			from user_tab_cols
+			where upper(column_name) = 'ALLOW_ACCESS_AUDIT_TRAIL'
+			  and upper(table_name) = 'AC_SECURITY_GROUP_EXT';
+		  
+		  if (v_column_exists = 0) then
+			  execute immediate 'ALTER TABLE AC_SECURITY_GROUP_EXT RENAME COLUMN RESTRICT_ACCESS_AUDIT_TRAIL TO ALLOW_ACCESS_AUDIT_TRAIL';
+		  end if;
         EXCEPTION
           WHEN column_not_exists THEN
             NULL;
         END;
        
         BEGIN
-          Execute Immediate 'ALTER TABLE AC_SECURITY_GROUP_EXT RENAME COLUMN RESTRICT_ACCESS_LABEL_PRINT TO ALLOW_ACCESS_LABEL_PRINT';
+		  Select count(*) into v_column_exists
+			from user_tab_cols
+			where upper(column_name) = 'ALLOW_ACCESS_LABEL_PRINT'
+			  and upper(table_name) = 'AC_SECURITY_GROUP_EXT';
+		  
+		  if (v_column_exists = 0) then
+			  execute immediate 'ALTER TABLE AC_SECURITY_GROUP_EXT RENAME COLUMN RESTRICT_ACCESS_LABEL_PRINT TO ALLOW_ACCESS_LABEL_PRINT';
+		  end if;
         EXCEPTION
           WHEN column_not_exists THEN
             NULL;
@@ -111,3 +126,5 @@ BEGIN
   End If;	 
 END;
 /
+
+Exit;

@@ -1,4 +1,4 @@
-// LINT_TAG 2862609FDA4157013E4EAA5868187B5E620BBB4305AAD16E06C7825FD4E13578
+// LINT_TAG 3E75B931E75A04A11396016F67B92ABD4E664169B6D765BE653CE6C0E5BCDB26
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
@@ -7,6 +7,7 @@ import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
+import org.junit.Ignore;
 import org.junit.Test;
 
 import java.util.ArrayList;
@@ -83,6 +84,7 @@ public class SerialNumberRangeTest {
         }
     }
 
+    @Ignore
     @Test
     public void serialRangePattern () {
         LogMessage( "serialRangePattern" );
@@ -126,6 +128,7 @@ public class SerialNumberRangeTest {
 //        this.localTestRanges("1ABC1A2", "1ABC20A2", 20, "", "NonPattern 1ABC1A2-1ABC20A2");
     }
 
+    @Ignore
     @Test
     public void serialRegressionTests () {
         LogMessage( "serialRegressionTests" );
@@ -193,6 +196,7 @@ public class SerialNumberRangeTest {
         assertEquals( true, response.getMessageCode() == 3 );
     }
 
+    @Ignore
     @Test
     public void serialRangeAutoAssignLastUsed () {
         LogMessage( "serialRangeAutoAssignLastUsed" );
@@ -209,6 +213,7 @@ public class SerialNumberRangeTest {
         assertEquals( true, response.getSerialNumbers().size() == 10 && "RJW-011".equals( response.getSerialNumbers().get( 9 ) ) );
     }
 
+    @Ignore
     @Test
     public void serialRangeNoQty () {
         LogMessage( "serialRangeNoQty" );

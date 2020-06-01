@@ -1,4 +1,4 @@
-// LINT_TAG E3B5A0DF830523DFDE42A3B2CC1C56C4E964DA95717A8ED9E23C61AB7BF9F95F
+// LINT_TAG 75C06E0B66B5543717E86034F3C8FE7B94AAA95CB5C615FCF857920C891690AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -366,7 +366,6 @@ public class StgBomDAO {
 
         if(queryResult[17]!= null){
             Long value = ((BigDecimal)queryResult[17]).longValue();
-            value = value == 1? 10:value;
             stgBomLower.setStepOrder(value);
         }
         

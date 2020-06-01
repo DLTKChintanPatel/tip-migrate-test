@@ -1,4 +1,4 @@
-// LINT_TAG A8FDF375AC6F163E2435F3F9506AE08A34BF9B364E705799601E2BBEAEC08D0A
+// LINT_TAG B20864467BEBA16B92D8C49B91067F93B72EA5A7DA5EA7DF3C165D75F55BF628
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -401,7 +401,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Commodity");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-            if (agentOptions.commCode.isEmpty()) {
+            if (agentOptions.commCode == null || agentOptions.commCode.isEmpty()) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Commodity filter 'Commodity Category Set' is empty", logs);
                 return false;
             }

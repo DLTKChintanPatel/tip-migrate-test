@@ -1,4 +1,4 @@
-// LINT_TAG 5842F023B153BDFEB05E76E6F68906A9A8D54624E6DA86D53F3CCC6524052189
+// LINT_TAG 33E3FA03F2A9875970F57BA7F02F1D53305BB1894E7F259AB3E78F18DEDBF34D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -128,13 +128,13 @@ import org.apache.commons.lang.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.fit.cssbox.swingbox.BrowserPane;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import javax.servlet.ServletContext;
-import javax.swing.JEditorPane;
 import java.awt.Graphics;
 import java.awt.GraphicsConfiguration;
 import java.awt.GraphicsDevice;
@@ -1064,9 +1064,9 @@ public class WorkOrderService {
         boolean isAllStepInclude = true;
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<WorkOrderQueryResult> workOrderTravelerReportList = workOrderDAO.getWorkOrderQueryList(request, buList, null, true);
-        for (WorkOrderQueryResult workORder : workOrderTravelerReportList) {
-            List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailReportData = workOrderDAO.getWorkOrderTravelerDetailRepor(workORder.getWorkOrder(), workORder.getBusinessUnit(), request.getSerialNmber(), request.getWorkCenter(), workORder.getRouteRev());
-            List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(workORder.getWorkOrder(), workORder.getBusinessUnit());
+        for (WorkOrderQueryResult workOrder : workOrderTravelerReportList) {
+            List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailReportData = workOrderDAO.getWorkOrderTravelerDetailRepor(workOrder.getWorkOrder(), workOrder.getBusinessUnit(), request.getSerialNmber(), request.getWorkCenter(), workOrder.getRouteRev());
+            List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
             List<String> serialNums = gSerialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
             if (request.getSelectedWorkOrderSteps() != null) {
                 String[] stepOrdersToPrint = request.getSelectedWorkOrderSteps().split("\\s+");
@@ -1084,19 +1084,19 @@ public class WorkOrderService {
 
             Map parameters = new HashMap();
             parameters.put("reportHeader", "WORK ORDER TRAVELER");
-            parameters.put("workOrder", workORder.getWorkOrder());
-            parameters.put("partNumber", workORder.getPartNumber());
-            parameters.put("orderQty", workORder.getOrderQty());
-            parameters.put("woPriority", workORder.getWoPriority());
-            parameters.put("workOrderType", workORder.getWorkOrderType());
-            parameters.put("adddate", workORder.getAdddate());
-            parameters.put("schCompleteDate", workORder.getSchCompleteDate());
-            parameters.put("jobdate", workORder.getJobdate());
-            parameters.put("partRevision", workORder.getPartRevision());
-            parameters.put("project", workORder.getProject());
-            parameters.put("partDesc", workORder.getPartDesc());
+            parameters.put("workOrder", workOrder.getWorkOrder());
+            parameters.put("partNumber", workOrder.getPartNumber());
+            parameters.put("orderQty", workOrder.getOrderQty());
+            parameters.put("woPriority", workOrder.getWoPriority());
+            parameters.put("workOrderType", workOrder.getWorkOrderType());
+            parameters.put("adddate", workOrder.getAdddate());
+            parameters.put("schCompleteDate", workOrder.getSchCompleteDate());
+            parameters.put("jobdate", workOrder.getJobdate());
+            parameters.put("partRevision", workOrder.getPartRevision());
+            parameters.put("project", workOrder.getProject());
+            parameters.put("partDesc", workOrder.getPartDesc());
             parameters.put("stepIncludeMsg", isAllStepInclude ? "" : "Not all Operation Steps are Included in this Report");
-            parameters.put("partCriticalityCode", workORder.getPartCriticalityCode());
+            parameters.put("partCriticalityCode", workOrder.getPartCriticalityCode());
             parameters.put("changeEventNum", request.getChangeEventNum());
 
             if (request.isPrintOneReportForEachSerial() && serialNums != null && !serialNums.isEmpty()) {
@@ -1223,9 +1223,12 @@ public class WorkOrderService {
 
         Graphics graphics = image.createGraphics();
 
-        JEditorPane jep = new JEditorPane("text/html", html);
-        jep.setSize(width, height);
-        jep.print(graphics);
+        BrowserPane swingbox = new BrowserPane();
+        swingbox.setText(html);
+        //JEditorPane jep = new JEditorPane("text/html", html);
+        //jep.setContentType();
+        swingbox.setSize(width, height);
+        swingbox.print(graphics);
 
         image.flush();
 
@@ -1816,10 +1819,15 @@ public class WorkOrderService {
             busUnit = userInfo.getBusinessUnit();
         }
 
+        GWorkOrders wo = workOrderDAO.getGWorkOrder(req.getWorkOrder(), req.getBusinessUnit());
+        long maxChange = 0;
+        if (wo != null) {
+            maxChange = wo.getChangeEventNum();
+        }
+
         List<GWorkOrderOperationSteps> opSteps = workOrderDAO.getAllWorkOrderOperationSteps(req.getWorkOrder(), busUnit);
         List<GWorkOrderOperationStepsDTO> resList = new ArrayList<>();
         if (!opSteps.isEmpty()) {
-            long maxChange = opSteps.get(opSteps.size() - 1).getChangeEventNum();
             List<GWorkOrderOperationStepsDTO> baseSteps = new LinkedList<>();
             // get changeEventNum 0, that is our base
             List<GWorkOrderOperationSteps> subSteps = getChangeList(opSteps, 0);
@@ -1835,7 +1843,10 @@ public class WorkOrderService {
                 subSteps = getChangeList(opSteps, i);
                 int limit = subSteps.size();
                 int ssIdx = 0;
-                GWorkOrderOperationSteps current = subSteps.get(ssIdx);
+                GWorkOrderOperationSteps current = null;
+                if (ssIdx < limit) {
+                    current = subSteps.get(ssIdx);
+                }
                 for (int j = 0; j < baseSteps.size(); j++) {
                     GWorkOrderOperationStepsDTO bStep = baseSteps.get(j);
                     if (current != null && current.getGroupId() == bStep.getGroupId()) {

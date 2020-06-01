@@ -12,6 +12,7 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
 BEGIN
   filename := 'o200318b';
   res := update_begin_step(filename, '10.0.0.11');
@@ -26,17 +27,42 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-		'ALTER TABLE NC_TYPE_EXT DROP COLUMN PO_VALIDATE';
-	
-      Execute Immediate
-	  	'ALTER TABLE NC_TYPE_EXT DROP COLUMN NC_RELEASE_VALIDATE';
 	  
-      Execute Immediate
-	  	'ALTER TABLE NC_TYPE_EXT_HIST DROP COLUMN PO_VALIDATE';
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'PO_VALIDATE'
+		  and upper(table_name) = 'NC_TYPE_EXT';
 	  
-      Execute Immediate
-		'ALTER TABLE NC_TYPE_EXT_HIST DROP COLUMN NC_RELEASE_VALIDATE';
+	  if (v_column_exists = 1) then
+		  execute immediate 'ALTER TABLE NC_TYPE_EXT DROP COLUMN PO_VALIDATE';
+	  end if;
+	  
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'NC_RELEASE_VALIDATE'
+		  and upper(table_name) = 'NC_TYPE_EXT';
+	  
+	  if (v_column_exists = 1) then
+		  execute immediate 'ALTER TABLE NC_TYPE_EXT DROP COLUMN NC_RELEASE_VALIDATE';
+	  end if;
+	  
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'PO_VALIDATE'
+		  and upper(table_name) = 'NC_TYPE_EXT_HIST';
+	  
+	  if (v_column_exists = 1) then
+		  execute immediate 'ALTER TABLE NC_TYPE_EXT_HIST DROP COLUMN PO_VALIDATE';
+	  end if;
+	  
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'NC_RELEASE_VALIDATE'
+		  and upper(table_name) = 'NC_TYPE_EXT_HIST';
+	  
+	  if (v_column_exists = 1) then
+		  execute immediate 'ALTER TABLE NC_TYPE_EXT_HIST DROP COLUMN NC_RELEASE_VALIDATE';
+	  end if;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -48,3 +74,5 @@ BEGIN
   End If;	 
 END;
 /
+
+Exit;

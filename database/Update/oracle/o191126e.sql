@@ -8,7 +8,9 @@
        desc: Database script for default notification template for SN module
  New Fields: N/A
 */
-
+SET DEFINE OFF;
+set serveroutput on;
+	
 DECLARE 
   filename varchar(10);
   res NUMBER;
@@ -41,3 +43,5 @@ END;
 /
 
 
+
+Exit;
