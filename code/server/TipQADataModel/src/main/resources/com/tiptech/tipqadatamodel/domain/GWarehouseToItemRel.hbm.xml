@@ -54,6 +54,9 @@
     <property name="dateModified" type="timestamp">
       <column name="DATE_MODIFIED" length="8"/>
     </property>
+    <property name="hostOrganization" type="string">
+      <column length="10" name="HOST_ORGANIZATION"/>
+    </property>
 
   </class>
 

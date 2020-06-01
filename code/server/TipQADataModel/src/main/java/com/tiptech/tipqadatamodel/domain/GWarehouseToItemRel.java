@@ -1,4 +1,4 @@
-// LINT_TAG D8803B5B23CE50D2466E5A81AC42F93832E7B2F3BA37DFA71A0B21B224988069
+// LINT_TAG 587B02CB83EB723F19688D3803157524234556E2505A3A3F5F6A8F599CC8C1F
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -19,6 +19,7 @@ public class GWarehouseToItemRel extends DomainBase {
     private String rStatus;
     private String whoModified;
     private Date dateModified;
+    private String hostOrganization;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -130,5 +131,13 @@ public class GWarehouseToItemRel extends DomainBase {
 
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
     }
 }
