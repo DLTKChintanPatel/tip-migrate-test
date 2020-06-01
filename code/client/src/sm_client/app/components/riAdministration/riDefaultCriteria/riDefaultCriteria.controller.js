@@ -1,4 +1,4 @@
-// LINT_TAG A96CF4B49E8330839CED24E1BA6EB43BA539BD67582C02BE6D5AF2FE94A5C23C
+// LINT_TAG 994340158BF70F193638547DB7837D2B4655858B6B43F53A17EECBB4AB554274
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -458,6 +458,7 @@ class RiDefaultCriteriaController extends ComponentController {
             } else {
                 this.inspectionLevelDisable = false;
             }
+            this.percentageQtyDisable = true;
         } else if (this.critRecord.planCode == "1916") {
             if (!this.critRecord.classification || !this.getFieldValue("classCriticalityCode", this.critRecord.classification, "classification", this.classCodeList)) {
                 this.aqlDisable = true;

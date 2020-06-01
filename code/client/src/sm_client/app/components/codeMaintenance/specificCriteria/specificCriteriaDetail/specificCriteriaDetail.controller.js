@@ -1,4 +1,4 @@
-// LINT_TAG 540640E90C233C05F1999DB79F062196BBED329FC5B0019903F57C86C20D4079
+// LINT_TAG 10E002D9F28CAAAC5564ED76DC00BBCB4FD00B6E78062E3E2C2D0589735B934
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -596,6 +596,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             } else {
                 this.inspectionLevelDisable = false;
             }
+            this.percentQtyDisable = true;
         } else if ( this.critRecord.planCode == "1916" ) {
             let cls = this.critRecord.classification;
             let level = this.getFieldValue( "classification", cls, "classification", this.classCodeList );
