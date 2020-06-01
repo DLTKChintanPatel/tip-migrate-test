@@ -1,4 +1,4 @@
-// LINT_TAG 69F0E71760B7C6C754CC9645AEF0A6716C7033FA132AF681D311D82A810DB1EF
+// LINT_TAG B6E78226C6C808D97D12A1F1A619601F7E2A12C4FCB0D47B2A3E1D1C4E24B18B
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -3074,7 +3074,7 @@ class IpInspectResultController extends IpInspectController {
         } else {
             this.currentInspectorRemarks = data;
         }
-
+        this.inspectionData.ipRec.remarksUpdated = true;
         this.dataModified();
         this.setHasChanged();
     }
