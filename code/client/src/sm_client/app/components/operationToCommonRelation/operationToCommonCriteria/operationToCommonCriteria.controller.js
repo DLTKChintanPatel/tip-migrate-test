@@ -1,4 +1,4 @@
-// LINT_TAG C1D8BF16C7859E017B73D623CEA3C6DD315182D620623E69FA2C4185E26B0B94
+// LINT_TAG A6F3E659652F84590A4A4CCFF7420653A271FC6C87CF6D4483EC22AE7CA1B6A2
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelationController from '../operationToCommonRelation.controller';
@@ -179,7 +179,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                 return;
             }
             if ( e.column.dataField === 'criteriaCode') {
-                if (!e.row.inserted ) {
+                if (!e.row.isNewRow ) {
                     e.component.columnOption( "criteriaCode", "cssClass", 'readonly' );
                     e.component.columnOption("criteriaCode", "allowEditing", false);
                 } else {

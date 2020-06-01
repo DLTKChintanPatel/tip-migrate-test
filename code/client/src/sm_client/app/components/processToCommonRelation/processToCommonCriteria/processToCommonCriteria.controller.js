@@ -1,4 +1,4 @@
-// LINT_TAG E3DF7EE1591A672101D15327B37A95F9FE0CDB6E975D862BE425C71992DC2036
+// LINT_TAG FF95BAB934DF8A642DDF9F1A690C78B56DB0746B3EFA986F86B1DD25E0F3BE8B
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -175,7 +175,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                 return;
             }
             if ( e.column.dataField === 'criteriaCode') {
-                if (!e.row.inserted ) {
+                if (!e.row.isNewRow ) {
                     e.component.columnOption("criteriaCode", "allowEditing", false);
                 } else {
                     e.cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-click="vm.openCommonCriteriaFindFormSingle()"></i>`)(self.$scope));
