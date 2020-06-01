@@ -1,4 +1,4 @@
-// LINT_TAG F676895CB12FD22A09867DA509EF6F0C58BC84F0232390D4A32FBFCB3B4B17F9
+// LINT_TAG EBB184B29C462958BE58D0FE749BB2D84F63B465E54AACA1B9B5E9C6DD5FB81
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -589,19 +589,19 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             return;
         }
         let params = {
-            "businessUnit":   this.userData.businessUnit,
-            "elementType":    "recordAsset",
-            "assetInputType": this.segmentRecord.assetInputType
+            "label":        this.assetSegmentRecordToAdd.label,
+            "businessUnit": this.userData.businessUnit,
+            "elementType":  "recordAsset"
         };
         if (this.segmentRecord.assetInputType === 'assetNumber') {
             params.assetNumber = this.segmentRecord.assetNumber;
         } else if (this.segmentRecord.assetInputType === 'assetFamily') {
-            params.assetNumber = this.segmentRecord.assetFamily;
+            params.assetFamily = this.segmentRecord.assetFamily;
         }
         this.dataService.validateAssetNumberOrFamily(params).then(result => result.data).then(data => {
             if (data.message) {
                 this.warningMessage = this.vari[0][data.message] || data.message;
-                angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
+                angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
                 return;
             }
             this.prepareElementToDisplay( newElementToAdd );

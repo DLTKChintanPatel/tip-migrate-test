@@ -1,4 +1,4 @@
-// LINT_TAG 40CD49ED8577BAFF859F7F604E3FE102207FFCBD4706AC8F984E99C667521E5C
+// LINT_TAG E3ACA659A51461AE7CCFC3F480D5A8C5F820F1019BE6F817A1FB8C6A1FA780C5
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -965,18 +965,18 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     assetPromptClickOk() {
         let params = {
-            "businessUnit":   this.userData.businessUnit,
-            "elementType":    "recordAsset",
-            "assetInputType": this.segmentRecord.assetInputType
+            "businessUnit": this.userData.businessUnit,
+            "elementType":  "recordAsset",
+            "label":        this.assetSegmentRecordToAdd.label
         };
 
+        angular.element('#assetTypeDataSegmentModal').modal('hide');
         if (this.segmentRecord.assetInputType === 'assetNumber') {
             params.assetNumber = this.segmentRecord.assetNumber;
         } else if (this.segmentRecord.assetInputType === 'assetFamily') {
             params.assetNumber = this.segmentRecord.assetFamily;
         }
         this.specificInstructionDetailsService.validateAssetNumberOrFamily(params).then(data => {
-            angular.element('#assetTypeDataSegmentModal').modal('hide');
             if (data.message) {
                 this.warningMessage = this.vari[0][data.message] || data.message;
                 angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
