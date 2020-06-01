@@ -594,7 +594,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" ng-disabled="!(vm.splitBySerial || vm.splitByLot || vm.splitByLetter)" ng-click="vm.ncSplitTypeClickOK()">{{vm.vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.ncSplitTypeCancel()">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -613,7 +613,7 @@
                     <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.ncnumber}}">{{vm.ncnumber}}</div>
                     <div class="pull-right">
                         <button type="button" class="btn btn-default" ng-disabled="!vm.splitSelectCount" ng-click="vm.ncTraceSplitClickOK()">{{vm.vari[0].OK}}</button>
-                        <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                        <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.ncSplitTypeCancel()">{{vm.vari[0].CANCEL}}</button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -641,7 +641,7 @@
                     <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.ncnumber}}">{{vm.ncnumber}}</div>
                     <div class="pull-right">
                         <button type="button" class="btn btn-default" ng-disabled="!vm.splitSelectCount" ng-click="vm.ncLetterSplitClickOK()">{{vm.vari[0].OK}}</button>
-                        <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                        <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.ncSplitTypeCancel()">{{vm.vari[0].CANCEL}}</button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
