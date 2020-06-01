@@ -1893,7 +1893,7 @@ public class NonconformanceController {
     public @ResponseBody BaseDTO getNcValidateDispositionCodes(@RequestBody NonconformanceGetRequestDTO req) {
         BaseDTO response = null;
         try {
-            response = nonconformanceService.getNcValidateDispositionCodes(req.getNcsn(),req.getBusinessUnit(), false);
+            response = nonconformanceService.getNcValidateDispositionCodes(req.getNcsn(),req.getBusinessUnit(), false, null);
         } catch (Exception e) {
             response = new BaseDTO();
             logger.error(e.getMessage(), e);
