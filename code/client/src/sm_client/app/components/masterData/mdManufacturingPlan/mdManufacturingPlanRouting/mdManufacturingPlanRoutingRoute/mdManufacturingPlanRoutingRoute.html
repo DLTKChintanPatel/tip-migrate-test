@@ -5,6 +5,11 @@
                 <div class="col-md-12">
                     <div class="row">
                         <div class="col-md-12">
+                            <button class="btn btn-md" ng-class="{'btn-default': vm.domain.displayDetail == false, 'btn-primary': vm.domain.displayDetail == true}" ng-click="vm.toggleHeader()">{{vm.vari[0].HEADER}}</button>
+                        </div>
+                    </div>    
+                    <div class="row">
+                        <div class="col-md-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_CODE}}">{{vm.vari[0].ROUTE_CODE}}</label>
                             <input id="routeCode" capitalize="true" type="text" class="form-control" maxlength="32" ng-disabled="vm.domain.routeScreenReadOnly || !vm.domain.newRouteRecord" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.routeCode">
                         </div>
@@ -15,7 +20,7 @@
                             <input type="text" class="form-control"  ng-disabled="!vm.allowUpdatingRoute()" maxlength="60" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.routeDesc" >
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row" ng-if="vm.domain.displayDetail">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
                             <input type="number" class="form-control"  ng-disabled="true" ng-model="vm.gRouteCode.planNumber" >
@@ -25,7 +30,7 @@
                             <input type="number" class="form-control"  ng-disabled="true" ng-model="vm.gRouteCode.planRevision" >
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row" ng-if="vm.domain.displayDetail">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}">{{vm.vari[0].ROUTING_NUMBER}}</label>
                             <input id="routeNumber" type="number" class="form-control" ng-disabled="vm.domain.routeScreenReadOnly || !vm.domain.newRouteRecord" max="9999999999" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.routeNumber">
@@ -36,7 +41,7 @@
                                     ng-true-value="'T'" ng-false-value="'F'">{{vm.vari[0].ROUTING_RELEASED}}</label>
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row" ng-if="vm.domain.displayDetail">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}">{{vm.vari[0].NC_NUMBER}}</label>
                             <input type="text" class="form-control"  ng-disabled="vm.domain.routeScreenReadOnly || !vm.domain.newRouteRecord" maxlength="10" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.ncnumber">
@@ -46,8 +51,8 @@
                             <input type="text" class="form-control" ng-model="vm.gRouteCode.businessUnit" readonly>
                         </div>
                     </div>
-                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING_TYPE}}">{{vm.vari[0].ROUTING_TYPE}}</label>
-                    <div class="row">
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING_TYPE}}" ng-if="vm.domain.displayDetail">{{vm.vari[0].ROUTING_TYPE}}</label>
+                    <div class="row" ng-if="vm.domain.displayDetail">
                         <div class="col-md-6">
                             <label> <input type="radio" ng-change="vm.startedEditing()" ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeType" value="P">{{vm.vari[0].PRIMARY}}</label>
                         </div>
@@ -55,7 +60,7 @@
                             <label> <input type="radio" ng-change="vm.startedEditing()" ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeType" value="S">{{vm.vari[0].STANDARD}}</label>
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row" ng-if="vm.domain.displayDetail">
                         <div class="col-md-6">
                             <label> <input type="radio" ng-change="vm.startedEditing()" ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeType" value="R">{{vm.vari[0].REWORK}}</label>
                         </div>
@@ -63,7 +68,7 @@
                             <label> <input type="radio" ng-change="vm.startedEditing()" ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeType" value="O">{{vm.vari[0].OTHER}}</label>
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row" ng-if="vm.domain.displayDetail">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                             <input type="text" class="form-control" ng-model="vm.gRouteCode.dateModified"  readonly>
@@ -73,7 +78,7 @@
                             <input type="text" class="form-control" ng-model="vm.gRouteCode.whoModified"  readonly>
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row" ng-if="vm.domain.displayDetail">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
                             <input type="text" class="form-control" ng-model="vm.gRouteCode.routeRev"  readonly>

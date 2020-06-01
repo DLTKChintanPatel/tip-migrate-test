@@ -1,4 +1,4 @@
-// LINT_TAG 6716648A0A41967CAEBA5F09859D2209A297FB87E21C6AFF6F3DE902BF395935
+// LINT_TAG 7B249A85CC8B5D434CD3E0BD0412BDAA49095B525D0E9E5DB4409E9DFA6BD615
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -600,7 +600,7 @@ class CaIdentificationController extends CorrectiveActionController {
             {
                 "id":                      "caLotQty",
                 "elementType":             "number",
-                "displayLabelID":          "LOT",
+                "displayLabelID":          "LOT_QTY",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
@@ -617,7 +617,7 @@ class CaIdentificationController extends CorrectiveActionController {
             {
                 "id":                      "caQtyInsp",
                 "elementType":             "number",
-                "displayLabelID":          "INSPECTED",
+                "displayLabelID":          "INSPECTED_QTY",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
@@ -634,7 +634,7 @@ class CaIdentificationController extends CorrectiveActionController {
             {
                 "id":                      "caQtyNc",
                 "elementType":             "number",
-                "displayLabelID":          "NONCONFORMING",
+                "displayLabelID":          "NONCONFORMING_QTY",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,

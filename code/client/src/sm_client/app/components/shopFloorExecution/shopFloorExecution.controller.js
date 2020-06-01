@@ -1,4 +1,4 @@
-// LINT_TAG FE5E86FC21A511B13F8EB242679DB97E3FFF51CCFC4D60ED880E6CF6C9E892C0
+// LINT_TAG 7A9D727FA1A53E6D0FA0DD8EEC5AC1E3966678152DAC869C8A0378DD6089364
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2539,8 +2539,11 @@ class ShopFloorExecutionController extends ComponentController {
         this.pieceLevelElementsGridCanEdit = !this.recordIsViewOnly;
         Promise.all([ promise1 ]).then(data1 => {
             this.updateView(this.customElementsDataFromDb, null, this.currentSelectedBatch);
-            this.updatePieceLevelElementsData(this.customElementsDataFromDb, this.currentSelectedBatch);
+            if (this.customElementsDataFromDb) {
+                this.updatePieceLevelElementsData(this.customElementsDataFromDb, this.currentSelectedBatch);
+            }
             this.loadUILayout();
+            this.scope.$broadcast('BATCH_NUMBER_UPDATE');
         });
     }
 
@@ -5027,7 +5030,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     updateElementAssign(dataFromDb, customElement, batchNumber) {
-        if (dataFromDb.elementId == customElement.elementId && customElement.dataCaptureLevel == 'O' && (dataFromDb.batchNumber == batchNumber || dataFromDb.screenName == "specificInstructions")) { //Do this only for operation level elements
+        if (dataFromDb.elementId == customElement.elementId && customElement.dataCaptureLevel == 'O' && dataFromDb.batchNumber == batchNumber) { //Do this only for operation level elements
             if (customElement.defaultSelectedOption) {
                 this.customElementData[customElement.bindValue] = customElement.defaultSelectedOption;
             }
@@ -5175,12 +5178,14 @@ class ShopFloorExecutionController extends ComponentController {
             }
             for (let i = 0; i < this.customDataCaptureInstView.length; i++) {
                 if (this.customDataCaptureInstView[i].isRequired && this.customDataCaptureInstView[i].elementType != 'sectionHeader') {
-                    this.customElementData = {};
-                    this.updateView(this.customElementsDataFromDb, null, null, true);
-                    if (this.isNullOrEmpty(this.customElementData[this.customDataCaptureInstView[i].elementId])) {
-                        this.warningMessage = this.warningMessage.concat("\n" + this.customDataCaptureInstView[i].label + " in batch " + batchRecord.batchNumber);
-                        isValid = false;
-                    }
+                    batches.forEach(batchRecord => {
+                        this.customElementData = {};
+                        this.updateView(this.customElementsDataFromDb, null, batchRecord, true);
+                        if (this.isNullOrEmpty(this.customElementData[this.customDataCaptureInstView[i].elementId])) {
+                            this.warningMessage = this.warningMessage.concat("\n" + this.customDataCaptureInstView[i].label + " in batch " + batchRecord.batchNumber);
+                            isValid = false;
+                        }
+                    });
                 }
             }
             if (!isValid) {
@@ -5301,6 +5306,8 @@ class ShopFloorExecutionController extends ComponentController {
                         this.customCalcNeedToBeSaved = false;
                         this.isBatchRecordEdited = false;
                         this.materialExpirSupOverrides = [];
+                        // possible new batch recrods send batch update.
+                        this.scope.$broadcast('OPERATION_CHANGED');
                     }
                 });
             }
@@ -9665,10 +9672,13 @@ class ShopFloorExecutionController extends ComponentController {
         let promise1 = this.loadCustomElements();
         Promise.all([ promise1 ]).then(data => {
             this.dataCaptureIndex = this.snTransHistSnList.length - 1;
-            this.updateView(this.customElementsDataFromDb, null, this.currentSelectedBatch);
-            this.updatePieceLevelElementsData(this.customElementsDataFromDb, this.currentSelectedBatch);
-            this.loadUILayout();
-            this.loadPieceLevelDataCaptureGrid();
+            if (this.customElementsDataFromDb) {
+                this.updateView(this.customElementsDataFromDb, null, this.currentSelectedBatch);
+                this.updatePieceLevelElementsData(this.customElementsDataFromDb, this.currentSelectedBatch);
+                this.loadUILayout();
+                this.loadPieceLevelDataCaptureGrid();
+            }
+            this.scope.$broadcast('BATCH_NUMBER_UPDATE');
         });
     }
 
@@ -10089,11 +10099,13 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     updateDataSegmentsAccordingToBatchQuantity() {
-        this.customDataCaptureView.forEach(element => {
-            if (element.elementType === 'spcDataEntry' && element.method === '%') {
-                this.setSpcDataEntrySampleQtyForPercentage(element);
-            }
-        });
+        if (this.customDataCaptureView) {
+            this.customDataCaptureView.forEach(element => {
+                if (element.elementType === 'spcDataEntry' && element.method === '%') {
+                    this.setSpcDataEntrySampleQtyForPercentage(element);
+                }
+            });
+        }
     }
 
     setSpcDataEntrySampleQtyForPercentage(element) {
