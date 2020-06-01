@@ -1,4 +1,4 @@
-// LINT_TAG F6B69044938C74468BFD25B346EEEDB900DBF8FD79DE759742693435B4AB2E11
+// LINT_TAG D241B2CEF77AC0CFF079C0BE9433C416BBB1B491B60BC21A93D34C5D39F465C7
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -340,6 +340,7 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
                 "bindValue":         "productGroup",
                 "ngClickEventName":  "openProdGroupFind",
                 "ngChangeEventName": "valChanged",
+                "maxlength":         16
             },
             {
                 "id":                "productSubgroup",

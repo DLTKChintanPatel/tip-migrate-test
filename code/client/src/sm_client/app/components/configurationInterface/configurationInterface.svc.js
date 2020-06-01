@@ -1,4 +1,4 @@
-// LINT_TAG 6A2F2C936F32438ECF82F976DA8E17930AA3E654FA3D04543C2230F1DC2BB3D4
+// LINT_TAG CCC7D8026A1C79D5194C5E2031A680A5B47D6B446CCB103FFC9C850AD8E2BFD8
 'use strict';
 
 class TransactionLogService {
@@ -6,10 +6,10 @@ class TransactionLogService {
         this.dataService = dataService;
     }
 
-    saveOrUpdateSecurityGroup(params){
+    saveOrUpdateSecurityGroup(params) {
         return this.dataService.saveOrUpdateSecurityGroup(params).then(result => result.data.data);
     }
-	
+
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new TransactionLogService( dataService );

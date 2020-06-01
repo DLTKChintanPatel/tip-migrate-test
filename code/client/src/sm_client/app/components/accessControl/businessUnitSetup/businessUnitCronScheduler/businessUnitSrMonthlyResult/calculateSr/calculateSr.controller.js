@@ -1,4 +1,4 @@
-// LINT_TAG 8CE1D9616645D301F4549904A4E48424FA2E1D2D36D8B5197A62C9505CE07AD2
+// LINT_TAG CEC1C9EE5C8CEF6F0622024665D14464A0790A7DB7014CD64DB376D658FB4C7A
 'use strict';
 import businessUnitSrMonthlyResult from '../businessUnitSrMonthlyResult.controller';
 import lodash from 'lodash';
@@ -17,7 +17,7 @@ class calculateSrController extends businessUnitSrMonthlyResult {
         this.recordIsEdited = false;
         this.interfaceProfiles = [] ;
         this.TSrMonthlyResultOptions = {};
-
+        this.messageDialogBoxService = messageDialogBoxService;
         $scope.$on('CANCEL_SR_MONTHLY_RESULT_CHANGES', () => {
             this.activate();
         });
@@ -51,18 +51,47 @@ class calculateSrController extends businessUnitSrMonthlyResult {
             this.isByCommodityCode = true;
         }
         if (this.TSrMonthlyResultOptions.MonthBtns == "trbSpecific") {
-            this.startMM = this.TSrMonthlyResultOptions.MM;
-            this.startYYYY = this.TSrMonthlyResultOptions.YYYY;
+            this.startMM = parseInt(this.TSrMonthlyResultOptions.MM);
+            this.startYYYY = parseInt(this.TSrMonthlyResultOptions.YYYY);
+            this.periodPerRun = this.TSrMonthlyResultOptions.PeriodPerRun;
+            if (this.periodPerRun == null || this.periodPerRun == undefined) {
+                this.periodPerRun = 1;
+            }
         }
         if (this.TSrMonthlyResultOptions.MonthBtns == "trbRange") {
-            this.startYYYY = this.TSrMonthlyResultOptions.DateGreater.substring(0, 4);
-            this.startMM = this.TSrMonthlyResultOptions.DateGreater.substring(5, 7);
-            this.endYYYY = this.TSrMonthlyResultOptions.DateLess.substring(0, 4);
-            this.endMM = this.TSrMonthlyResultOptions.DateLess.substring(5, 7);
+            this.startYYYY = parseInt(this.TSrMonthlyResultOptions.DateGreater.substring(0, 4));
+            this.startMM = parseInt(this.TSrMonthlyResultOptions.DateGreater.substring(5, 7));
+            this.endYYYY = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(0, 4));
+            this.endMM = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(5, 7));
         }
     }
 
+    valueCalcChanged() {
+        if (this.TSrMonthlyResultOptions.MonthBtns == "trbSpecific") {
+            this.startMM = parseInt(this.TSrMonthlyResultOptions.MM);
+            this.startYYYY = parseInt(this.TSrMonthlyResultOptions.YYYY);
+            this.periodPerRun = this.TSrMonthlyResultOptions.PeriodPerRun;
+            if (this.periodPerRun == null || this.periodPerRun == undefined) {
+                this.periodPerRun = 1;
+            }
+        }
+        if (this.TSrMonthlyResultOptions.MonthBtns == "trbRange") {
+            this.startYYYY = parseInt(this.TSrMonthlyResultOptions.DateGreater.substring(0, 4));
+            this.startMM = parseInt(this.TSrMonthlyResultOptions.DateGreater.substring(5, 7));
+            this.endYYYY = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(0, 4));
+            this.endMM = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(5, 7));
+        }
+        this.valueChanged();
+    }
+
     saveScheduleData() {
+        //validate range
+        if (this.TSrMonthlyResultOptions.MonthBtns == "trbRange" &&
+             ((this.startYYYY == null || this.startYYYY == undefined || this.startYYYY < 1900) || (this.endYYYY == null || this.endYYYY == undefined || this.endYYYY < 1900) || (this.startMM == null || this.startMM == undefined || this.startMM < 1 || this.startMM > 12) || (this.endMM == null || this.endMM == undefined || this.endMM < 1 || this.endMM > 12)
+             || ((this.startYYYY - this.endYYYY) * 12 + (this.startMM - this.endMM) + 1) <= 0)) {
+            this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_DATE_RANGE, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
         let agentOptionsJson = {};
         agentOptionsJson["TSRMnthRsltOptions.Data"] = angular.copy(this.TSrMonthlyResultOptions);
         agentOptionsJson["TSRMnthRsltOptions.Data"].SupplierNum = this.TSrMonthlyResultOptions.SupplierNum === '<ALL>' ?  '' : this.TSrMonthlyResultOptions.SupplierNum;
@@ -82,18 +111,18 @@ class calculateSrController extends businessUnitSrMonthlyResult {
         }
         agentOptionsJson["TSRMnthRsltOptions.Data"].CalcTypeSet += "]";
         if (this.TSrMonthlyResultOptions.MonthBtns == "trbSpecific") {
-            agentOptionsJson["TSRMnthRsltOptions.Data"].MM = this.startMM;
-            agentOptionsJson["TSRMnthRsltOptions.Data"].YYYY = this.startYYYY;
+            agentOptionsJson["TSRMnthRsltOptions.Data"].MM = this.startMM.toString();
+            agentOptionsJson["TSRMnthRsltOptions.Data"].YYYY = this.startYYYY.toString();
+            agentOptionsJson["TSRMnthRsltOptions.Data"].PeriodPerRun = this.periodPerRun;
         }
         if (this.TSrMonthlyResultOptions.MonthBtns == "trbRange") {
-            if (this.startMM.length == 1) {
-                this.startMM = "0" + this.startMM;
-            }
-            if (this.endMM.length == 1) {
-                this.endMM = "0" + this.endMM;
-            }
-            agentOptionsJson["TSRMnthRsltOptions.Data"].DateGreater = this.startYYYY + "-" + this.startMM + "-30";
-            agentOptionsJson["TSRMnthRsltOptions.Data"].DateLess = this.endYYYY + "-" + this.endMM + "-30";
+            let startMM = ("0" + this.startMM).slice(-2);
+            //this.startMM = ("0" + this.startMM).slice(-2);
+            let endMM = ("0" + this.endMM).slice(-2);
+            //this.endMM = ("0" + this.endMM).slice(-2);
+
+            agentOptionsJson["TSRMnthRsltOptions.Data"].DateGreater = this.startYYYY.toString() + "-" + startMM + "-30";
+            agentOptionsJson["TSRMnthRsltOptions.Data"].DateLess = this.endYYYY.toString() + "-" + endMM + "-30";
         }
         let agentOptionsString = JSON.stringify(agentOptionsJson);
 

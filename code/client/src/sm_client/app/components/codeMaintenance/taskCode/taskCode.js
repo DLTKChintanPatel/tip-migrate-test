@@ -1,4 +1,4 @@
-// LINT_TAG C9060A106DAF18E909A20ADEB7146DA5036FE5C2E4BFF450A8A8BD554D9DB18F
+// LINT_TAG 115CECF0F20784AA256CEEA85CC84775BFD5C9E36B5D74B26CE026E41D61A63
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -25,15 +25,15 @@ let taskCode = angular.module('taskcode', [
 
         $stateProvider
             .state('app.codemaintenance.taskcode', {
-                abstract: false,
-                url: '/taskcode',
-                params: {
-                    accessType: null,
+                "abstract": false,
+                "url":      '/taskcode',
+                "params":   {
+                    "accessType": null,
                 },
-                template: '<taskcode></taskcode>'
+                "template": '<taskcode></taskcode>'
             });
     })
-.directive('taskcode', taskCodeComponent)
-.factory('taskcodedomain', taskCodeDomain.factory)
-.factory('taskcodeservice', taskCodeService.factory)
+    .directive('taskcode', taskCodeComponent)
+    .factory('taskcodedomain', taskCodeDomain.factory)
+    .factory('taskcodeservice', taskCodeService.factory);
 export default taskCode;

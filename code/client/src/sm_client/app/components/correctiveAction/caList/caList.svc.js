@@ -1,4 +1,4 @@
-// LINT_TAG C5C041630BB9BB33B7D4724386082749890C7E4E414CC69301CCA7354B62D540
+// LINT_TAG F78464FBCEBB7C34E561ADE3C580271720B69067BA42BBE5AB7FB25D7F446E1
 'use strict';
 
 class caListService {
@@ -390,7 +390,7 @@ class caListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'factoryCode',
+                "dataField": 'caFactoryCode',
                 "dataType":  'string',
                 "caption":   lang.FACTORY_CODE
             },

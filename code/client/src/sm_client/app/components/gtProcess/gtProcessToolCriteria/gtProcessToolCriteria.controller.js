@@ -1,4 +1,4 @@
-// LINT_TAG A72B8992CCE131B08240E52AD0E2ECE2F4E97A7515B29185BA008D8BEF4BB6C4
+// LINT_TAG 4CAF345271EA2D82C470AC8B161FBA08AE0A7CC2308D4CA2691417B9FA6A7D3E
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -345,10 +345,11 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 } else if (e.dataField == "measure") {
                     e.editorOptions.onKeyDown = (args) => {
                         if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
-                            e.setValue(args.event.target.value);
+                            let measureValue = args.event.target.value;
+                            e.setValue(measureValue);
                             e.component.saveEditData().done(() => {
                                 let index = e.component.getRowIndexByKey(e.row.key);
-                                self.onMeasurementChange(e.row.key, args.event.target.value);
+                                self.onMeasurementChange(e.row.key, measureValue);
                                 if (args.event.keyCode == 38) {
                                     e.component.cancelEditData();
                                     index--;

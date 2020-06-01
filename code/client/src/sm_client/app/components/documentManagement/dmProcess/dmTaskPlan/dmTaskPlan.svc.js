@@ -1,4 +1,4 @@
-// LINT_TAG BEAA8FBDFF006A2A33720097A0394A5D322E606E55FB200F706B387A108A9634
+// LINT_TAG 875DF49A90F2B0C9D1CF36DFE4A301E95DE5B64010C94DF6169760BB11C28E41
 'use strict';
 import $log from 'hlog';
 
@@ -33,7 +33,11 @@ class dmTaskPlanService {
         return this.dataService.saveGTaskPlans(request, hideLoadPanel).then(result => result.data);
     }
 
-    getGTaskPlanGridData(request){  
+    completeOrReopenTasks(request) {
+        return this.dataService.completeOrReopenTasks(request).then(result => result.data);
+    }
+
+    getGTaskPlanGridData(request) {
         return this.dataService.loadGTask(request).then(result => {
             $log.info('GTaskPlanGridData received', result);
             // for (let i = 0; i < result.data.taskPlanData.length; i++) {
@@ -55,7 +59,7 @@ class dmTaskPlanService {
         return this.dataService.getGTaskPlanTemplates(request).then(result => result.data);
     }
 
-    validateAssignToDataForDm(request){
+    validateAssignToDataForDm(request) {
         return this.dataService.validateAssignToData(request).then(result => result.data);
     }
 
@@ -64,7 +68,7 @@ class dmTaskPlanService {
     }
 
     isTaskCompleteEditable(taskPlanType, request) {
-        if (request.dmStatus.toLowerCase() == 'wa' || request.dmStatus.toLowerCase() == 'wr'){//&& request.dmPwadmin.allowMarkTaskComplete == 'T') {
+        if (request.dmStatus.toLowerCase() == 'wa' || request.dmStatus.toLowerCase() == 'wr') {//&& request.dmPwadmin.allowMarkTaskComplete == 'T') {
             return false;
             // switch (taskPlanType.toLowerCase()) {
             // case 't':
@@ -100,32 +104,32 @@ class dmTaskPlanService {
         }
     }
 
-    getTaskPlanGridColumns(lang, self){
-         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'taskCode',
-                caption: lang.TASK_CODE,
-                allowEditing: false,
-                cssClass: 'readonly'
-            }, 
+    getTaskPlanGridColumns(lang, self) {
+        let columns = [
             {
-                alignment: 'center',
-                dataField: 'taskDesc',
-                caption: lang.TASK_CODE_DESC,
-                allowEditng: false,
-                cssClass: 'readonly'
+                "alignment":    'center',
+                "dataField":    'taskCode',
+                "caption":      lang.TASK_CODE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":   'center',
+                "dataField":   'taskDesc',
+                "caption":     lang.TASK_CODE_DESC,
+                "allowEditng": false,
+                "cssClass":    'readonly'
                 // allowEditing: (self.dmPwadmin.allowEditDescTaskPlanTemp == 'T') ? true : false,
                 // cssClass: (self.dmPwadmin.allowEditDescTaskPlanTemp == 'F') ? 'readonly':''
-            }, 
+            },
             {
-                alignment: 'center',
-                dataField: 'taskSequence',
-                caption: lang.TASK_SEQUENCE,
-                allowEditing: false,
-                cssClass: 'readonly',
-                sortOrder: 'asc',
-            }, 
+                "alignment":    'center',
+                "dataField":    'taskSequence',
+                "caption":      lang.TASK_SEQUENCE,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "sortOrder":    'asc',
+            },
             // {
             //     alignment: 'center',
             //     dataField: 'ncLetter',
@@ -135,7 +139,7 @@ class dmTaskPlanService {
             //         container[0].innerText = options.data.dmLetter? options.data.dmLetter : "Z";
             //     },
             //     // cssClass: (self.dmType.consolidateTaskPlan == 'T')? '':'readonly',
-            // }, 
+            // },
             // {
             //     alignment: 'center',
             //     dataField: 'taskComplete',
@@ -156,7 +160,7 @@ class dmTaskPlanService {
             //         return cellvalue;
             //     }
             // },
-            // {            
+            // {
             //     alignment: 'center',
             //     dataField: 'skillLevel',
             //     caption: lang.SKILL_LEVEL,
@@ -164,13 +168,13 @@ class dmTaskPlanService {
             //     cssClass: 'readonly'
 
             // },
-            {            
-                alignment: 'center',
-                dataField: 'assignTo',
-                caption: lang.ASSIGNED_TO,
-                allowEditing: true,
+            {
+                "alignment":    'center',
+                "dataField":    'assignTo',
+                "caption":      lang.ASSIGNED_TO,
+                "allowEditing": true,
             },
-            // {            
+            // {
             //     alignment: 'center',
             //     dataField: 'dateCompleted',
             //     caption: lang.DATE_COMPLETED,
@@ -178,76 +182,76 @@ class dmTaskPlanService {
             //     allowEditing: false,
             //     cssClass: 'readonly'
             // },
-            {            
-                alignment: 'center',
-                dataField: 'dateActionDue',
-                caption: lang.DATE_ACTION_DUE,
-                dataType: "date",
-                allowEditing: true
+            {
+                "alignment":    'center',
+                "dataField":    'dateActionDue',
+                "caption":      lang.DATE_ACTION_DUE,
+                "dataType":     "date",
+                "allowEditing": true
             },
-            {            
-                alignment: 'center',
-                dataField: 'dateExtended',
-                caption: lang.DATE_EXTENDED,
-                dataType: "date",
-                allowEditing: true
+            {
+                "alignment":    'center',
+                "dataField":    'dateExtended',
+                "caption":      lang.DATE_EXTENDED,
+                "dataType":     "date",
+                "allowEditing": true
             },
-            {            
-                alignment: 'center',
-                dataField: 'extendedBy',
-                caption: lang.EXTENDED_BY,
-                allowEditing: false,
-                cssClass: 'readonly'
+            {
+                "alignment":    'center',
+                "dataField":    'extendedBy',
+                "caption":      lang.EXTENDED_BY,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
-            {            
-                alignment: 'center',
-                dataField: 'dateVerified',
-                caption: lang.DATE_VERIFIED,
-                dataType: "date",
-                allowEditing: false,
-                cssClass: 'readonly'
+            {
+                "alignment":    'center',
+                "dataField":    'dateVerified',
+                "caption":      lang.DATE_COMPLETED,
+                "dataType":     "date",
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
-            {            
-                alignment: 'center',
-                dataField: 'verifiedBy',
-                caption: lang.VERIFIED_BY,
-                allowEditing: false,
-                cssClass: 'readonly'
+            {
+                "alignment":    'center',
+                "dataField":    'verifiedBy',
+                "caption":      lang.COMPLETED_BY,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
-            {            
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_MODIFIED,
-                dataType: "date",
-                allowEditing: false,
-                cssClass: 'readonly'
+            {
+                "alignment":    'center',
+                "dataField":    'dateModified',
+                "caption":      lang.DATE_MODIFIED,
+                "dataType":     "date",
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
-            {            
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.MODIFIED_BY,
-                allowEditing: false,
-                cssClass: 'readonly'
+            {
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "caption":      lang.MODIFIED_BY,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
-            // {            
+            // {
             //     alignment: 'center',
             //     dataField: 'taskPlanType',
             //     caption: "Task Plan Type",
             //     allowEditing: false,
             //     cssClass: 'readonly'
             // },
-            // {            
+            // {
             //     alignment: 'center',
             //     dataField: 'inspectedBy',
             //     caption: lang.COMPLETED_BY
             // },
-            // {            
+            // {
             //     alignment: 'center',
             //     dataField: 'isResultTextRevisedBool',
             //     caption: lang.COMPLETED_BY,
             //     dataType: "boolean"
             // },
-            // {            
+            // {
             //     alignment: 'center',
             //     dataField: 'preventTaskPlanEditSeqBool',
             //     caption: lang.COMPLETED_BY,
@@ -256,87 +260,87 @@ class dmTaskPlanService {
         ];
         return columns;
     }
-    
-    getDmTaskCodesGridColumns(lang){
+
+    getDmTaskCodesGridColumns(lang) {
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'taskCode',
-                caption: lang.TASK_CODE
-            }, 
             {
-                alignment: 'center',
-                dataField: 'taskDesc',
-                caption: lang.DESCRIPTION
-            }, 
+                "alignment": 'center',
+                "dataField": 'taskCode',
+                "caption":   lang.TASK_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'taskDesc',
+                "caption":   lang.DESCRIPTION
+            },
             // {
             //     alignment: 'center',
             //     dataField: 'skillLevel',
             //     caption: lang.APPLIES_TO_FRACAS
             // },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            } 
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            }
         ];
         return columns;
     }
 
-    getTaskPlanGridTemplateUpperColumns(lang){
+    getTaskPlanGridTemplateUpperColumns(lang) {
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'gtaskPlanTemplateUpper.templateName',
-                caption: lang.TASK_PLAN_TEMPLATES_NAME
-            }, 
             {
-                alignment: 'center',
-                dataField: 'gtaskPlanTemplateUpper.templateDesc',
-                caption: lang.TASK_PLAN_DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'gtaskPlanTemplateUpper.templateName',
+                "caption":   lang.TASK_PLAN_TEMPLATES_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'gtaskPlanTemplateUpper.businessUnit',
-                caption: lang.BUSINESS_UNIT
-            } 
+                "alignment": 'center',
+                "dataField": 'gtaskPlanTemplateUpper.templateDesc',
+                "caption":   lang.TASK_PLAN_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'gtaskPlanTemplateUpper.businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            }
         ];
         return columns;
     }
 
-    getTaskPlanGridTemplateLowerColumns(lang){
+    getTaskPlanGridTemplateLowerColumns(lang) {
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'taskCode',
-                caption: lang.TASK_CODE
-            }, 
             {
-                alignment: 'center',
-                dataField: 'taskDesc',
-                caption: lang.TASK_CODE_DESC
+                "alignment": 'center',
+                "dataField": 'taskCode',
+                "caption":   lang.TASK_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'taskSequence',
-                caption: lang.TASK_SEQUENCE
+                "alignment": 'center',
+                "dataField": 'taskDesc',
+                "caption":   lang.TASK_CODE_DESC
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                "alignment": 'center',
+                "dataField": 'taskSequence',
+                "caption":   lang.TASK_SEQUENCE
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType : 'date',
-                caption: lang.DATE_REVISED
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            } 
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            }
         ];
         return columns;
     }
@@ -346,5 +350,5 @@ class dmTaskPlanService {
     }
 }
 
-dmTaskPlanService.factory.$inject = ['dataService'];
+dmTaskPlanService.factory.$inject = [ 'dataService' ];
 export default dmTaskPlanService;

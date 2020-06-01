@@ -1,4 +1,4 @@
-// LINT_TAG F7AFE125A3114D0D6821822868DB32E2D3B676F65CACF72621B0A98A48E27647
+// LINT_TAG 892522880C0EECAE12272ED7D9E0DB0A34ADDDA2252BB7832572C161EA81BB1F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -12,6 +12,7 @@ class IpCommonCriteriaController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.critCodeScope = $scope;
         this.$state = $state;
+        this.timeout = $timeout;
         this.domain.requiredToolsList = [];
         this.domain.requiredToolChanged = false;
         this.vari = this.dataService.returnLanguage();
@@ -280,6 +281,11 @@ class IpCommonCriteriaController extends ComponentController {
                 angular.element("#ipCommonCriteriaParentWarningModal").modal("show");
                 return;
             }
+            if (this.domain.modifiedCritRecord.preloadQtyType == 'S' && (!this.domain.modifiedCritRecord.numberRowsPerPiece || this.domain.modifiedCritRecord.numberRowsPerPiece < 1)) {
+                this.warningMessage = this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE');
+                angular.element("#ipCommonCriteriaParentWarningModal").modal("show");
+                return;
+            }
             this.domain.userAcceptedWarnings = [];
             return this.saveDataToDb();
         }
@@ -371,7 +377,10 @@ class IpCommonCriteriaController extends ComponentController {
     preventWarningMessageClickOk () {
         switch ( this.warningMessage ) {
             case this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING:
-                setTimeout( "$( '#critCode' ).focus()", 10 );
+                this.timeout(() => $( '#critCode' ).focus(), 10 );
+                break;
+            case this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE'):
+                this.timeout(() => $('numberRowsPerPiece').focus(), 10);
                 break;
             default:
                 break;

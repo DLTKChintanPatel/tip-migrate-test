@@ -1,4 +1,4 @@
-// LINT_TAG F1D9265644A43D9E60883FE309634C3A58EDD21786DF095EE1BD655FEEE619EA
+// LINT_TAG A1997616EF1ED939359D288FE2FD2258C9E865959BE9FD3F0CBDA28A7A599363
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -405,7 +405,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
         clipboardLink = clipboardLink.replace("%http%", split[0]);
         clipboardLink = clipboardLink.replace("%url%", split[2]);
         clipboardLink = clipboardLink.replace("%state%", state);
-        clipboardLink = clipboardLink.replace("%query%", JSON.stringify(query));
+        clipboardLink = clipboardLink.replace("%query%", encodeURIComponent(JSON.stringify(query)));
         window.open(clipboardLink, "_blank");
     }
 }

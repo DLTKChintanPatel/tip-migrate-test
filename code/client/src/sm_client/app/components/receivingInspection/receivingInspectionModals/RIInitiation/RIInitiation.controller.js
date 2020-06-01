@@ -1,4 +1,4 @@
-// LINT_TAG D590F6B38FB68AFBE4580702E233A361BB4601F474211134751693F30AC5A4C0
+// LINT_TAG 1AED60542B84DB4DA872649EED930A250291FFAA21151F82E3802238554D5E7D
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -91,6 +91,9 @@ class RIInitiationController extends ReceivingInspectionController {
                 } else {
                     data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
                     this.domain.riIdentRec = data;
+                    if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
+                        this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                    }
                     this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                     this.initializeUILayout(true);
                 }

@@ -4,7 +4,6 @@
             <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING}}">{{vm.vari[0].ROUTING}}</label>
         </div>
         <div class="col-md-8">
-            <button class="btn btn-md" ng-class="{'btn-default': vm.displayDetail == false, 'btn-primary': vm.displayDetail == true}" ng-click="vm.toggleHeader()">{{vm.vari[0].HEADER}}</button>
             <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].FIND_ROUTING}}" ng-disabled="!vm.canFindRouting()" ng-click="vm.findRouting()">
                 {{vm.vari[0].FIND_ROUTING}}
             </button>
@@ -21,7 +20,7 @@
                 {{vm.vari[0].SPECIFIC_INSTRUCTIONS}}
             </button>
         </div>
-        <div class="col-md-2" ng-if="vm.displayDetail">
+        <div class="col-md-2">
             <div class="pull-right">
                 <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.allowCreate()" ng-click="vm.createRouting()" >
                     <i class="glyphicon glyphicon-plus noMargin"></i>
@@ -32,62 +31,9 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.canSaveOrCancel()" ng-click="vm.cancelRouting()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.canAudit()" ng-click="vm.openAuditHistory()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">
+                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.canAudit()" ng-click="vm.openAuditHistory()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">
                     <i class="fa fa-history noMargin"></i>
                 </button>
-            </div>
-        </div>
-    </div>
-    <div ng-if="vm.displayDetail">
-        <div class="row margin-btn-rows">
-            <div class="col-md-4">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_CODE}}" ng-mouseenter="vm.openHelpInfo('Route_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTE_CODE}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.routeCode" readonly>
-            </div>
-            <div class="col-md-4">
-                <label class="wrap-lablel"
-                    ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Routing_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTING_NUMBER}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.routeNumber" readonly>
-            </div>
-            <div class="col-md-4">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_REVISION}}" ng-mouseenter="vm.openHelpInfo('MRP_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MRP_REVISION}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.mrpRouteRev" readonly>
-            </div>
-        </div>
-        <div class="row margin-btn-rows">
-            <div class="col-md-4">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.routeDesc" readonly>
-            </div>
-            <div class="col-md-4">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE}}">{{vm.vari[0].ALTERNATE}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.alternate" readonly>
-            </div>
-            <div class="col-md-4">
-                <label class="wrap-lablel"
-                    ng-attr-title="{{vm.vari[0].HOST_ORGANIZATION}}" ng-mouseenter="vm.openHelpInfo('Host_Organization', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HOST_ORGANIZATION}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.hostOrganization"
-                    readonly>
-            </div>
-        </div>
-        <div class="row margin-btn-rows">
-            <div class="col-md-3">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.planNumber" readonly>
-            </div>
-            <div class="col-md-3">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_REVISION}}">{{vm.vari[0].PLAN_REVISION}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.planRevision" readonly>
-            </div>
-            <div class="col-md-3">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_TYPE}}">{{vm.vari[0].APPROVAL_TYPE}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.planningApprovalType"
-                    readonly>
-            </div>
-            <div class="col-md-3">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_STATUS}}">{{vm.vari[0].APPROVAL_STATUS}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.routingData.gRouteCode.planApprovalStatus"
-                    readonly>
             </div>
         </div>
     </div>

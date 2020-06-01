@@ -1,4 +1,4 @@
-// LINT_TAG 189184C5952708A94D2F52E40908EC1906184081E7485D6FE688908E84D24C88
+// LINT_TAG 25C4F796162420F42D4122E0C16B39EEFD462850042ED1DDF7B2E8DEEABE10C0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -74,6 +74,7 @@ class RiFaiInspectController extends RiFaiController {
             this.newRecord( this );
         } else {
             this.initAttachmentBars();
+            this.faiScopeAttachSettings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
             this.getFaiScope();
         }
     }

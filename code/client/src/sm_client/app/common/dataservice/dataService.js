@@ -1,4 +1,4 @@
-// LINT_TAG C5855CD11A0FB4F7995774E7C2B925BAEA6CD5AF533E6015048A48EC5F85FA06
+// LINT_TAG 3446250C18E7E9C142726018D5398A2E2DDBE651A2D0066CB48CD959EDA895EF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -222,6 +222,10 @@ class DataService {
 
     returnLanguage() {
         return this.languageObject;
+    }
+
+    testConversion(params) {
+        return this.doPut('conversion/testConvertFile', params);
     }
 
     getLanguage(language) {
@@ -3584,6 +3588,10 @@ class DataService {
 
     saveGTaskPlans(params) {
         return this.doPut('g/saveGTaskPlans', params);
+    }
+
+    completeOrReopenTasks(params) {
+        return this.doPut('g/completeOrReopenTasks', params);
     }
 
     getZNextId(params) {

@@ -1,4 +1,4 @@
-// LINT_TAG 4B7B22665114F98F94941A31CE50FE0D5D20320DAF2F62DCA979A558DD1A9CAB
+// LINT_TAG FD6BE6C3B140DB5E50A35989402D50B81B2AA91D371D06875962CB7270306F7C
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -7,6 +7,7 @@ import AppComponent from './app.component';
 import Common from './common/common';
 import Components from './components/components';
 import tipSplitter from './components/splitter/splitter';
+import assetTypeStockRoomSelect from './components/common/assetTypeStockRoomSelect/assetTypeStockRoomSelect';
 import domain from './components/transfer/transfer.domain';
 
 function ConfigureHttpProvider ( $httpProvider ) {
@@ -23,6 +24,7 @@ function ConfigureHttpProvider ( $httpProvider ) {
 
 let appModule = angular.module( 'app', [
     'ui.router', 'ngStorage', 'ui.bootstrap', 'grid', 'operationfindform', 'motdpopup',
+    assetTypeStockRoomSelect.name,
     tipSplitter.name,
     Common.name,
     Components.name

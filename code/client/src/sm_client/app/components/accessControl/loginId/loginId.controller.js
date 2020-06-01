@@ -1,4 +1,4 @@
-// LINT_TAG FFB7210DE35D73667CD46C8D843556C465121778371173B2629AE7E12D0BAE36
+// LINT_TAG C06FB4FDCFCCD6B7FA1D9CD461DBD4B09F2608D697CD6FBCA8552CAF74DB8B2C
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -241,7 +241,8 @@ class LoginIdController extends ComponentController {
             "allowBuAccessValue":    true,
             "webAdministratorValue": false,
             "mdAccessValue":         false,
-            "tcmAccessValue":        false
+            "tcmAccessValue":        false,
+            "dmViewerOnlyValue":     false,
         };
     }
 
@@ -321,6 +322,7 @@ class LoginIdController extends ComponentController {
             this.domain.currentBusinessUnitDetail.webAdministrator = this.domain.currentBusinessUnitDetail.webAdministratorValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.mdAccess = this.domain.currentBusinessUnitDetail.mdAccessValue == true ? 'T' : 'F';
             this.domain.currentBusinessUnitDetail.tcmAccess = this.domain.currentBusinessUnitDetail.tcmAccessValue == true ? 'T' : 'F';
+            this.domain.currentBusinessUnitDetail.dmViewerOnly = this.domain.currentBusinessUnitDetail.dmViewerOnlyValue == true ? 'T' : 'F';
             currentBusinessUnitToSave = angular.copy(this.domain.currentBusinessUnitDetail);
         }
 
@@ -689,6 +691,7 @@ class LoginIdController extends ComponentController {
             self.domain.currentBusinessUnitDetail.webAdministratorValue = self.domain.currentBusinessUnitDetail.webAdministrator == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.mdAccessValue = self.domain.currentBusinessUnitDetail.mdAccess == 'T' ? true : false;
             self.domain.currentBusinessUnitDetail.tcmAccessValue = self.domain.currentBusinessUnitDetail.tcmAccess == 'T' ? true : false;
+            self.domain.currentBusinessUnitDetail.dmViewerOnlyValue = self.domain.currentBusinessUnitDetail.dmViewerOnly == 'T' ? true : false;
         }
     }
 

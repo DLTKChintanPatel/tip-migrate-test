@@ -1,4 +1,4 @@
-// LINT_TAG 39F010A60336089178A0F5550B35470A99394E0B7D5CA35CEB197853C3A6F37B
+// LINT_TAG A62A461A6FA68059F3C02D5ABE31952D58077B83ECB476F3B5B7B3BA0BEF73DA
 'use strict';
 import $log from 'hlog';
 import RiWarningController from '../riWarning.controller';
@@ -45,6 +45,9 @@ class RiWarningScheduleController extends RiWarningController {
         this.isActiveDeactivateHidden = false;
 
         this.getAgentDetailRiWarningSchedule();
+
+        this.interfaceServer = [];
+        this.getServerInfo();
     }
 
     valueChanged() {
@@ -171,7 +174,8 @@ class RiWarningScheduleController extends RiWarningController {
             "businessUnit":   this.userData.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,
-            "updateOptions":  false
+            "updateOptions":  false,
+            "agentServer":    this.queryData.agentServer
         };
         this.dataService.saveAgentsInfo(params)
             .then(result => result.data)
@@ -256,6 +260,17 @@ class RiWarningScheduleController extends RiWarningController {
             }
         }
         this.valueChanged();
+    }
+
+    getServerInfo() {
+        this.dataService.getAgentServers().then(data => {
+            if (data.data.agentServers) {
+                this.interfaceServer = data.data.agentServers;
+                this.interfaceServer.sort();
+            } else {
+                this.interfaceServer = [];
+            }
+        });
     }
 }
 

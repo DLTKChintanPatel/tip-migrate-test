@@ -1,4 +1,4 @@
-// LINT_TAG 1063697035DEC718687DF6BDCA80547730953B166D99EA7812F1D325DE07BD6C
+// LINT_TAG 3A0F2AE30CE4569C031F2B4523E4F0D87C23D819F95B7333C9D2CE6F75FF52D8
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -1511,7 +1511,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             {
                 "id":                      "chQtyCh",
                 "elementType":             "number",
-                "displayLabelID":          "COMPLAINT",
+                "displayLabelID":          "COMPLAINT_QTY",
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,

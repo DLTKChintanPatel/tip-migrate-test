@@ -1,4 +1,4 @@
-// LINT_TAG 5470F021D6ED60AB41EB1B165958F590D21BAB6C023A4A9ECD14D0A094D9A65F
+// LINT_TAG 77CA06F4DC806112E19481502BD86C8C3A874A7C309592ACED5B64DC8B54322D
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -47,9 +47,9 @@ class TraceableResultController extends RIResultController {
         let self = this;
         this.getAttachmentSettings();
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', () => {
-            if (!this.isTraceControlled()) {
-                this.$state.go('app.receivinginspection.nontraceableresult');
-            }
+            // if (!this.isTraceControlled()) {
+            //     this.$state.go('app.receivinginspection.nontraceableresult');
+            // }
             self.loadGridData(self);
         });
 
@@ -1357,6 +1357,20 @@ class TraceableResultController extends RIResultController {
                 };
             } )
         };
+    }
+
+    getSelectedMrbSerials () {
+        let serials = [];
+        let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
+        if (dataGrid) {
+            let selectedSerials = dataGrid.getSelectedRowsData();
+            for (let serial of selectedSerials) {
+                if (serial.action == 'N' && !serial.riNcsn) {
+                    serials.push(serial);
+                }
+            }
+        }
+        return serials;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 9CA711D431CDB5842F6C1F4C9182889DA40E6ABB448345CC4FFA4D3A717DEF2A
+// LINT_TAG 4E8379C1051EE679F6FE9042089F38F804EC3D2089D8007C32D2278E9FDF2512
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -113,10 +113,10 @@ class DmTaskPlanController extends dmProcessController {
                             this.addDeleteDisable = true;
                             this.reSeqDisable = true;
                         } else {
-                            super.lockDm(this.domain.dmData.dmRecord.dmsn);
+                            // super.lockDm(this.domain.dmData.dmRecord.dmsn);
                         }
                     });
-                }   
+                }
             }
         }
     }
@@ -315,6 +315,7 @@ class DmTaskPlanController extends dmProcessController {
             dataGrid.saveEditData().then( () => {
                 this.saveTaskPlans( true );
             } );
+            super.lockDm(this.domain.dmData.dmRecord.dmsn);
             // this.isRowUpdated = true;
         };
         gridConfig.onRowUpdating = ( e ) =>{
@@ -793,12 +794,10 @@ class DmTaskPlanController extends dmProcessController {
                         }
                         angular.element( '#warningMessDmTask' ).modal( 'show' );
                     } else {
-                        // this.updateWithDmRecord(this.domain.dmData.dmRecord);
                         if ( this.domain.dmData.dmRecord.dmStatus == 'REL' ) {
                             this.recordIsViewOnly = true;
                             this.addDeleteDisable = true;
                             this.reSeqDisable = true;
-                            // super.setHeaderInfo( this.domain.dmData.dmRecord, this.parentScope );
                         }
                         this.dmTaskPlanGridData = this.decideRowEditOrNot( data.gtaskPlans );
                         this.resetRevisionFlag();
@@ -884,6 +883,7 @@ class DmTaskPlanController extends dmProcessController {
     }*/
 
     updateTaskPlanText () {
+        super.lockDm(this.domain.dmData.dmRecord.dmsn);
         $log.info( 'updateTaskPlanText ' );
         let row = this.getSelectedRow();
         if ( row != null ) {
@@ -893,6 +893,7 @@ class DmTaskPlanController extends dmProcessController {
     }
 
     updateResultText () {
+        super.lockDm(this.domain.dmData.dmRecord.dmsn);
         $log.info( 'updateResultText ' );
         let row = this.getSelectedRow();
         if ( row != null ) {
@@ -1008,8 +1009,53 @@ class DmTaskPlanController extends dmProcessController {
         this.saveTaskPlans( true );
     }
 
+    completeOrReopenTasks () {
+        if (!this.domain.dmData || !this.domain.dmData.dmRecord ||  !this.dmTaskPlanGridContainer) {
+            return false;
+        }
+        let dataGrid = getGridInstance( this.dmTaskPlanGridContainer );
+        if (dataGrid) {
+            let selectedRows = dataGrid.getSelectedRowsData( 0 );
+            let selectedRowsCopy = angular.copy(selectedRows);
+
+            if (selectedRowsCopy.length > 0) {
+                let request = {
+                    "businessUnit": this.userData.businessUnit,
+                    "sn":           this.domain.dmData.dmRecord.dmsn,
+                    "moduleType":   'DM',
+                    "loginId":      this.userData.loginId,
+                    "gTaskPlans":   selectedRowsCopy
+                };
+
+                return this.dmTaskPlanService.completeOrReopenTasks( request )
+                    .then( data => {
+                        let message = data.message;
+                        if ( message ) {
+                            if ( message.indexOf( "exception" ) >= 0 ) {
+                                this.warningMessage = message;
+                            } else {
+                                this.warningMessage = this.vari[0][message];
+                            }
+                            angular.element( '#warningMessDmTask' ).modal( 'show' );
+                        } else {
+                            if ( this.domain.dmData.dmRecord.dmStatus == 'REL' ) {
+                                this.recordIsViewOnly = true;
+                                this.addDeleteDisable = true;
+                                this.reSeqDisable = true;
+                            }
+                            this.dmTaskPlanGridData = this.decideRowEditOrNot( data.gtaskPlans );
+                            this.resetRevisionFlag();
+                            this.updateViews();
+                            this.fillMemoText();
+                        }
+                    } );
+            }
+        }
+    }
+
     insertTaskByDmTaskCodes () {
         $log.info( 'insertTask' );
+        super.lockDm(this.domain.dmData.dmRecord.dmsn);
         let dataGrid = getGridInstance( this.dmTaskCodesGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData( 0 );
         // angular.element('#CategoryCodeSelect').modal('hide');
@@ -1030,6 +1076,7 @@ class DmTaskPlanController extends dmProcessController {
 
     insertTasksUsingTemplate () {
         $log.info( 'insertTask Template' );
+        super.lockDm(this.domain.dmData.dmRecord.dmsn);
         angular.element( '#taskPlanTemplateSelect' ).modal( 'hide' );
         let lastSequence = this.findLastSequenceNumber();
         let selectedRowsCopy = angular.copy(this.taskPlanTemplateLower);
@@ -1355,6 +1402,7 @@ class DmTaskPlanController extends dmProcessController {
             } else if (selectedRow[0].loginId) {
                 this.gridKey.assignTo = selectedRow[0].loginId;
             }
+            super.lockDm(this.domain.dmData.dmRecord.dmsn);
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 9BBE07B3BA3CD5E937F7EBFFCDE8B2C8726730C1CC98EED0608C30769A45C1BE
+// LINT_TAG 7A2CE9CF2658F1E2E681A4308CDE6BD8EC15712F7371BEBDC77C6F1733AC59FA
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -1182,6 +1182,10 @@ class inventoryController extends InventoryMasterController {
         } else {
             this.record.lifeLimitExpDate = null;
         }
+    }
+
+    disablePoNumberFields() {
+        return this.disableFldBasedOnCondition() || this.record.workOrder || this.record.receiverNumber;
     }
 }
 

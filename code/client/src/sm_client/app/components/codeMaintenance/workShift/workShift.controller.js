@@ -1,4 +1,4 @@
-// LINT_TAG 3AC56BE02FDAE8D45B9903C780BABD6C4E191A7AA61D2BAC3263B7F568297C92
+// LINT_TAG 7F09368638C22488548EA0EA2127DFDC23AE729792C89D0B2044E867CEF0B278
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -42,6 +42,7 @@ class WorkShiftController extends ComponentController {
         } else {
             this.readOnly = true;
         }
+        this.showTest = false;
     }
 
     prevRecord() {
@@ -193,6 +194,26 @@ class WorkShiftController extends ComponentController {
     openSaveCancelWarningModal() {
         let warningMessage = this.vari[0].SAVE_DATA_WARNING;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    // test conversion button
+    openFileConversion() {
+        this.filePath = "";
+        angular.element("#testConversion").modal("show");
+    }
+
+    testFileConversion() {
+        angular.element("#testConversion").modal("hide");
+        let params = {};
+        params.filePath = this.filePath;
+        this.dataService.testConversion(params).then( result => {
+            let data = result.data;
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.messageDialogBoxService.show("Success", this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
     }
 }
 

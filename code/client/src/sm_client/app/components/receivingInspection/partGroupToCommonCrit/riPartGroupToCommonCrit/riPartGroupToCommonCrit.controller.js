@@ -1,10 +1,11 @@
-// LINT_TAG AFC8020ADD85E699210C4005118AAED0AE3126C8B290792FC01DC59D70A8383F
+// LINT_TAG DF229F48BAB3183C3FF749016AEB620C847A0E03BD4AE4E72929170815890863
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance } from '../../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
+import { openWarehouseFindForm } from '../../../common/warehouseFindForm/warehouseFindForm.controller';
 
 class RiPartGroupToCommonCritController extends PartGroupToCommonRelationController {
     constructor(riPartGroupToCommonCritService, dataService, $state, ripartgrouptocommonrelationdomain, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService) {
@@ -186,6 +187,26 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                             cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
+                } else if (col.dataField === 'warehouse') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.warehouse) {
+                            container.append(`${options.data.warehouse} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                 }
             });
         };
@@ -308,13 +329,7 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         angular.element('#commonCriteriaQuery').modal('hide');
 
         if (selectedCriterias && selectedCriterias.length) {
-            const currentCritCodes = this.riPartGroupToCommonCritListGridData.map(crit => crit.critCode);
-            const hasDuplicate = selectedCriterias.some(crit => currentCritCodes.includes(crit.critCode));
-
-            if (hasDuplicate) {
-                this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                angular.element('#partGroupCritWarningModal').modal('show');
-            } else if (!this.multiSelectCommonCritFindForm) {
+            if (!this.multiSelectCommonCritFindForm) {
                 this.locationGridKey.critCode = selectedCriterias[0].critCode;
                 this.locationGridKey.critDesc = selectedCriterias[0].critDesc;
                 this.locationGridKey.critCodeOrder = selectedCriterias[0].critCodeOrder;
@@ -333,7 +348,8 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
                         "businessUnit":     this.userData.businessUnit,
                         "partGroup":        this.domain.getCurrentPartGroupData().partGroup,
-                        "rStatus":          "A"
+                        "rStatus":          "A",
+                        "isCreating":       true
                     };
                     newCriterias.push(criteriaObj);
                 }
@@ -446,6 +462,7 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
             "businessUnit":       this.userData.businessUnit,
             "origBusinessUnit":   this.userData.businessUnit,
             "partGroup":          this.domain.getCurrentPartGroupData().partGroup,
+            "isCreating":         true
         };
         this.riPartGroupToCommonCritListGridData.push(newPartGroupToCommonCrit);
         this.refreshMapSource();
@@ -464,6 +481,24 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         if (this.riPartGroupToCommonCritListGridData.length) {
             this.currentSelectedRecord = this.riPartGroupToCommonCritListGridData[0];
             this.changeSelectedRow();
+        }
+    }
+
+    openWarehouseFindFormModal(index) {
+        let dataGrid = getGridInstance(this.riPartGroupToCommonCritListGridContainer);
+        this.locationGridKey = dataGrid.getKeyByRowIndex(index);
+        if ((this.relationDataEdited || this.relationNewRecord) && this.currentSelectedRecord != this.locationGridKey) {
+            return;
+        }
+        angular.element('#warehouseQuery').modal('show');
+        openWarehouseFindForm(this);
+    }
+
+    warehouseFindFormGridClickOK(rowData) {
+        angular.element('#warehouseQuery').modal('hide');
+        if (rowData) {
+            this.currentSelectedRecord.warehouse = rowData.warehouse;
+            this.relationDataEdited = true;
         }
     }
 }

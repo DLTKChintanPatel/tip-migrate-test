@@ -1,4 +1,4 @@
-// LINT_TAG F59E13A62AB2790D8E53F57A10DB4A7DF41E6292C92981B4373C10A05DE482F6
+// LINT_TAG 3927EB7B235A7DD561AB65F8D377FDF4A6C9634C280C5C7A81FE38087C14D50C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -129,7 +129,23 @@ class RIResultController extends ReceivingInspectionController {
             } else {
                 data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
                 this.domain.riIdentRec = data;
+                if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
+                    this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                }
                 this.domain.modifiedRiIdentRec = angular.copy(data);
+                if ((this.domain.modifiedRiIdentRec.isSerialized == 'T' ||
+                        (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') ||
+                        this.domain.modifiedRiIdentRec.isLotControlled == 'T' ||
+                        (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled == 'T') ||
+                        (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0))) {
+                    if (!this.$state.current.name.includes('.traceableresult')) {
+                        this.$state.go('app.receivinginspection.traceableresult');
+                    }
+                } else {
+                    if (!this.$state.current.name.includes('.nontraceableresult')) {
+                        this.$state.go('app.receivinginspection.nontraceableresult');
+                    }
+                }
                 this.loadUILayout();
                 this.loadGridData();
                 this.loadResultRemarks();
@@ -1031,7 +1047,9 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     allowGenerateNc() {
-        return !this.fieldReadOnly && !this.domain.recordIsEdited && this.domain.riSetup.usingNcTrace === 'T' && this.domain.riIdentRec && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.qtyMrb > 0 && this.getInspStatus() == 'S';
+        return !this.fieldReadOnly && !this.domain.recordIsEdited && this.domain.riSetup.usingNcTrace === 'T'
+            && this.domain.riIdentRec && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.qtyMrb > 0
+            && this.getInspStatus() == 'S' && this.getSelectedMrbSerials().length > 0;
     }
 
     saveMultiRow(rowData) {
@@ -1270,7 +1288,7 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     askAboutQtysForNcGenerate() {
-        let mrbSerials = this.getMrbSerials();
+        let mrbSerials = this.getSelectedMrbSerials();
         if (mrbSerials.length == 0 && this.domain.riIdentRec.riRecord.lotQty > 1) {
             this.failedCriteriaQtyInsp = this.domain.riIdentRec.riRecord.lotQty || 0;
             this.failedCriteriaQtyMrb = this.domain.riIdentRec.riRecord.qtyMrb || 0;
@@ -1363,9 +1381,14 @@ class RIResultController extends ReceivingInspectionController {
         }
     }
 
-    actuallyGenerateNc(qtyInsp, qtyMrb) {
+    actuallyGenerateNc(qtyInsp, qtyMrb, isSerialNumValidated) {
         let evaluations = [];
         var uniqueCriterias = getUniqueCriterias(angular.copy(this.selectedFailedCriteria));
+        let mrbSerials = this.getSelectedMrbSerials();
+        if (this.domain.riSetup.requireSerialMeasurements === 'T' && !isSerialNumValidated && mrbSerials.length > 0) {
+            this.validateSerialNumForNC(mrbSerials, qtyInsp, qtyMrb);
+            return;
+        }
 
         for (let i = 0; i < uniqueCriterias.length; i++) {
             evaluations.push({
@@ -1409,7 +1432,6 @@ class RIResultController extends ReceivingInspectionController {
             "ncPartCriticality":    "partCriticalityCode",
             "ncPriority":           "inspPriority"
         };
-        let mrbSerials = this.getMrbSerials();
         // CH Sequence, Work Order Number, Part Number, Contract, Project, and Program Code
         let params = {
             "parentRecord":      riRecord,     //Object from where you want to copy data to NC identification
@@ -1427,7 +1449,7 @@ class RIResultController extends ReceivingInspectionController {
             "lotControlled":               this.isLotControlled(mrbSerials),
             "selectLinesNotSerialNumbers": true,
             "selectedFailedCriteria":      this.selectedFailedCriteria,
-            "transactionList":             this.getMrbSerials()
+            "transactionList":             this.getSelectedMrbSerials()
         };
         this.findFormLoaded.tiplinkednccreationprompt = true;
         this.timeout(() => {
@@ -1511,7 +1533,7 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     createLinkedNcCallback(ncRecord, selectedRecords) {
-        for (let assigned of this.getMrbSerials()) {
+        for (let assigned of this.getSelectedMrbSerials()) {
             if (!assigned.riNcsn) {
                 assigned.riNcsn = ncRecord.ncsn;
             }
@@ -1595,6 +1617,9 @@ class RIResultController extends ReceivingInspectionController {
             } else {
                 this.formatDate(data.data.riRecord);
                 this.domain.riIdentRec = data.data;
+                if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
+                    this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                }
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                 this.domain.currentSelectedRI = this.domain.riIdentRec.riRecord;
             }
@@ -1618,6 +1643,30 @@ class RIResultController extends ReceivingInspectionController {
         this.zoomElement = this.inspectorRemarkElement;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
+    }
+
+    validateSerialNumForNC(mrbSerials, qtyInsp, qtyMrb) {
+        let failedSerials = [];
+        mrbSerials.forEach(serial => {
+            let index = this.selectedFailedCriteria.findIndex(row => row.serialNum === serial.beginningSn);
+            if (index < 0) {
+                failedSerials.push(serial.beginningSn);
+            }
+        });
+
+        if (failedSerials.length > 0) {
+            let warningMessage = this.getVariMessage('ONE_OR_MORE_SERIAL_NUMBERS_NOT_ASSOCIATED_TO_FAILED_CRITERIA_CODE');
+            warningMessage += "\n";
+            failedSerials.forEach(serial => warningMessage += "\n" + serial);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.actuallyGenerateNc(qtyInsp, qtyMrb, true);
+                    }
+                });
+        } else {
+            this.actuallyGenerateNc(qtyInsp, qtyMrb, true);
+        }
     }
 }
 

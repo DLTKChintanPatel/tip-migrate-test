@@ -1,4 +1,4 @@
-// LINT_TAG 8378D173FE7BB3BF2F73CD0F0351284BE950CCF67807661B0A5F86966FCAD036
+// LINT_TAG 2062F72539097D4F565E1187DBB7148A60FB8BFF09D2CEBAADC6FC292F8E5FB0
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -114,12 +114,12 @@ class NcTaskPlanController extends NonconformanceController {
         this.initAttachmentBars();
         this.loadTaskPlanGrid();
         this.applyEditCapabilities();
-        if (this.gridCanEdit) {
-            //Lock the record
-            if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
-                super.lockNc(this.ncRecord.ncsn);
-            }
-        }
+        // if (this.gridCanEdit) {
+        //     //Lock the record
+        //     if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+        //         super.lockNc(this.ncRecord.ncsn);
+        //     }
+        // }
     }
 
     initAttachmentBars () {
@@ -332,6 +332,9 @@ class NcTaskPlanController extends NonconformanceController {
             //     this.saveTaskPlans( true, false, false, false, this.skipDateActionDueValidation );
             // } );
             // this.isRowUpdated = true;
+            if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+                super.lockNc(this.ncRecord.ncsn);
+            }
         };
         gridConfig.onRowUpdating = ( e ) =>{
             $log.info( 'onRowUpdating', e );
@@ -930,6 +933,9 @@ class NcTaskPlanController extends NonconformanceController {
     }
 
     updateTaskPlanText (scope) {
+        if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+            super.lockNc(this.ncRecord.ncsn);
+        }
         if (!scope) {
             scope = this;
         }
@@ -942,6 +948,9 @@ class NcTaskPlanController extends NonconformanceController {
     }
 
     updateResultText (scope) {
+        if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+            super.lockNc(this.ncRecord.ncsn);
+        }
         if (!scope) {
             scope = this;
         }
@@ -1065,6 +1074,9 @@ class NcTaskPlanController extends NonconformanceController {
 
     insertTaskByNcTaskCodes () {
         $log.info( 'insertTask' );
+        if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+            super.lockNc(this.ncRecord.ncsn);
+        }
         let dataGrid = getGridInstance( this.ncTaskCodesGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData( 0 );
         // angular.element('#CategoryCodeSelect').modal('hide');
@@ -1085,6 +1097,9 @@ class NcTaskPlanController extends NonconformanceController {
 
     insertTasksUsingTemplate () {
         $log.info( 'insertTask Template' );
+        if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+            super.lockNc(this.ncRecord.ncsn);
+        }
         angular.element( '#taskPlanTemplateSelect' ).modal( 'hide' );
         let lastSequence = this.findLastSequenceNumber();
         let selectedRowsCopy = angular.copy(this.taskPlanTemplateLower);
@@ -1543,6 +1558,9 @@ class NcTaskPlanController extends NonconformanceController {
                 this.gridKey.assignTo = selectedRow[0].apprGrp;
             } else if (selectedRow[0].loginId) {
                 this.gridKey.assignTo = selectedRow[0].loginId;
+            }
+            if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+                super.lockNc(this.ncRecord.ncsn);
             }
         }
     }

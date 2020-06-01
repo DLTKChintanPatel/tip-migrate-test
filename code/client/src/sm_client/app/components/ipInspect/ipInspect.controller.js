@@ -1,4 +1,4 @@
-// LINT_TAG 889DA8EBE27E1D45BDADFC4EAF24617010A6ED6BE263ADCBF3FE2FE0631DB20A
+// LINT_TAG 7D23B3CC26A82F9CB5873A65411D1FC002BAF1F48B3485DFB008B38233BFC107
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1804,10 +1804,10 @@ class IpInspectController extends ComponentController {
     }
 
     partSubLoad() {
-        this.getPartNumberData().then( () => {
-            this.newRec.partDesc = this.domain.part.partDesc;
-            this.newRec.partRevision = this.domain.part.partRevision;
-        });
+        this.newRec.partDesc = null;
+        this.newRec.partRevision = null;
+        this.autoFillProcessCodes();
+        this.getPartNumberData();
     }
 
     getPartNumberData() {
@@ -1823,6 +1823,10 @@ class IpInspectController extends ComponentController {
                     this.domain.part = null;
                 } else {
                     this.domain.part = idata.data.itemMaster;
+                    if (this.newRec) {
+                        this.newRec.partDesc = this.domain.part.partDesc ? this.domain.part.partDesc : null;
+                        this.newRec.partRevision = this.domain.part.partRevision ? this.domain.part.partRevision : null;
+                    }
                 }
             } );
         }
@@ -1831,6 +1835,7 @@ class IpInspectController extends ComponentController {
     getOperationCodeData() {
         let opProm;
         if ( this.newRec.operationCode && this.domain.locus != "SFE" ) {
+            this.autoFillProcessCodes();
             let oparm = {
                 "operation":    this.newRec.operationCode,
                 "businessUnit": this.userData.businessUnit
@@ -1849,6 +1854,8 @@ class IpInspectController extends ComponentController {
                     this.domain.operation = data.data;
                 }
             } );
+        } else {
+            this.inspectionProcessCodeGridData = [];
         }
 
         if ( opProm ) {
@@ -2471,31 +2478,6 @@ class IpInspectController extends ComponentController {
 
         angular.element( '#inspectionProcessCodeModal' ).modal( 'show' );
         this.inspectionProcessCodeGridConfig = this.getInspectionProcessCodeConfig();
-        if ( this.inspectionProcessCodeGridData && this.inspectionProcessCodeGridData.length == 0 ) {
-            let ipType = this.getIPType( this.newRec.typeCode );
-            if (this.newRec.partNumber && this.newRec.operationCode) {
-                let params = {
-                    "partNumber":    this.newRec.partNumber,
-                    "operationCode": this.newRec.operationCode,
-                    "businessUnit":  this.userData.businessUnit
-                };
-                this.dataService.getAutoFillingInspectionProcessCodes( params ).then( data =>{
-                    if ( data.data.message ) {
-                        this.setIpInspectMessage( data.data.message );
-                        angular.element( "#ipInspectWarn" ).modal( "show" );
-                    } else {
-                        if ( data.data.processCodeList ) {
-                            this.inspectionProcessCodeGridData = data.data.processCodeList;
-                            for ( let i = 0;i < this.inspectionProcessCodeGridData.length;i++ ) {
-                                this.inspectionProcessCodeGridData[i].ipsn = 0;
-                                this.inspectionProcessCodeGridData[i].ipRecordToProcPk = 0;
-                                this.inspectionProcessCodeGridData[i].canDelete = ipType.lockProcessCode == "T" ? true : false;
-                            }
-                        }
-                    }
-                } );
-            }
-        }
     }
 
     openProcessCodeFindFormModal () {
@@ -2733,6 +2715,7 @@ class IpInspectController extends ComponentController {
             this.getPartNumberData().then( () => {
                 this.newRec.partRevision = this.domain.part.partRevision;
             });
+            this.autoFillProcessCodes();
         }
     }
 
@@ -2788,6 +2771,7 @@ class IpInspectController extends ComponentController {
         angular.element( '#projectQuery' ).modal( 'hide' );
         if (rowData && rowData.length > 0) {
             this.newRec.project = rowData[0].project;
+            this.newRec.contract = rowData[0].contract;
         }
     }
 
@@ -2823,6 +2807,7 @@ class IpInspectController extends ComponentController {
         angular.element( '#OperationFind' ).modal( 'hide' );
         if (rowData && rowData.length > 0) {
             this.newRec.operationCode = rowData[0].operationCode;
+            this.autoFillProcessCodes();
         }
     }
 
@@ -2867,6 +2852,7 @@ class IpInspectController extends ComponentController {
         angular.element( '#contractQuery' ).modal( 'hide' );
         if (rowData && rowData.length > 0) {
             this.newRec.contract = rowData[0].contract;
+            this.newRec.project = rowData[0].project;
         }
     }
 
@@ -3437,13 +3423,10 @@ class IpInspectController extends ComponentController {
     }
 
     updateRecordsToElementsRelation() {
-        let elementSpecData = [];
+        let elementIds = {};
         for (let element in this.lookUpUIElementById) {
             if (this.lookUpUIElementById[element].isCustomElement) {
-                let spec = {};
-                spec.elementId = this.lookUpUIElementById[element].elementId;
-                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
-                elementSpecData.push(spec);
+                elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
             }
         }
         if (this.hasCustomElement && this.isCustomElementUpdated) {
@@ -3453,7 +3436,7 @@ class IpInspectController extends ComponentController {
                 "moduleRev":         this.iptypeparamsdomain.selectedListRow.typeRev,
                 "moduleName":        "IP",
                 "loginId":           this.userData.loginId,
-                "elementSpecData":   elementSpecData,
+                "elementIds":        elementIds,
                 "screenName":        this.name,
                 "businessUnit":      this.userData.businessUnit
             };
@@ -4163,6 +4146,35 @@ class IpInspectController extends ComponentController {
                 }
             });
         });
+    }
+
+    autoFillProcessCodes() {
+        this.inspectionProcessCodeGridData = [];
+        if (!this.isNullOrEmpty(this.newRec.operationCode) && !this.isNullOrEmpty(this.newRec.partNumber)) {
+            let ipType = this.getIPType(this.newRec.typeCode);
+            if (this.newRec.partNumber && this.newRec.operationCode) {
+                let params = {
+                    "partNumber":    this.newRec.partNumber,
+                    "operationCode": this.newRec.operationCode,
+                    "businessUnit":  this.userData.businessUnit
+                };
+                this.dataService.getAutoFillingInspectionProcessCodes(params).then(data =>{
+                    if (data.data.message) {
+                        this.setIpInspectMessage(data.data.message);
+                        angular.element("#ipInspectWarn").modal("show");
+                    } else {
+                        if (data.data.processCodeList) {
+                            this.inspectionProcessCodeGridData = data.data.processCodeList;
+                            for (let i = 0; i < this.inspectionProcessCodeGridData.length; i++) {
+                                this.inspectionProcessCodeGridData[i].ipsn = 0;
+                                this.inspectionProcessCodeGridData[i].ipRecordToProcPk = 0;
+                                this.inspectionProcessCodeGridData[i].canDelete = ipType.lockProcessCode == "T" ? true : false;
+                            }
+                        }
+                    }
+                });
+            }
+        }
     }
 }
 

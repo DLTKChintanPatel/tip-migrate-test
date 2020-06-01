@@ -1,4 +1,4 @@
-// LINT_TAG F922EDEFC429306CCEDC79FF64D2F90ADE49C0356F108091B55838FE51F390D1
+// LINT_TAG D14A96D840E03AAB7B46FB2393ED5459D3DB629E33D0A819CD7F1795BB106A85
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -191,7 +191,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":     options.data.skillLevel,
-                                "maxLength": 40,
+                                "maxLength": 10,
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },

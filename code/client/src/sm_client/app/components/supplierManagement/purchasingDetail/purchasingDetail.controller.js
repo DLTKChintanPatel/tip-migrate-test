@@ -1,4 +1,4 @@
-// LINT_TAG 29D700593E28F25FD49EB8D7927A1A11DFD407A41E369C7DF43863C9001E0C18
+// LINT_TAG C1156B15F4685E177918B0DA975EFD25D4C94F5519CF51E70364CCC043647D96
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -80,8 +80,6 @@ class PurchasingDetailController extends SupplierManagementController {
                     this.moveToFirstShipment();
                 }
             }
-
-            this.pdService.getRouteCodeList({ "businessUnit": this.userData.businessUnit });
 
             this.pdService.canDelete = this.pdService.userCanEdit;
         }
@@ -276,7 +274,8 @@ class PurchasingDetailController extends SupplierManagementController {
         self.pdService.canSave = false;
     }
 
-    needUpdate() {
+    needUpdate(source) {
+        $log.info('needUpdate: ' + source);
         if ( this.pdService.userCanEdit ) {
             this.pdService.canSave = true;
         } else {

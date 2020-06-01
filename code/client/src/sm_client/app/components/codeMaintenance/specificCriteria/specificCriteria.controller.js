@@ -1,4 +1,4 @@
-// LINT_TAG 27B0046EE108FF13B36270E2D18A52E56D319551738FEA734AA8E67F40B81331
+// LINT_TAG E3BD6FBC7C3F76F23D00825990113BA9004001C1E5C87208801F32369EF47DBB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -22,6 +22,7 @@ class SpecificCriteriaController extends ComponentController {
         this.Scope = $scope.vm;
         this.critCodeScope = $scope;
         this.$state = $state;
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.specificCriteriaService = specificcriteriaservice;
@@ -387,6 +388,11 @@ class SpecificCriteriaController extends ComponentController {
                     return;
                 }
             }
+            if (this.domain.modifiedCritRecord.preloadQtyType == 'S' && (!this.domain.modifiedCritRecord.numberRowsPerPiece || this.domain.modifiedCritRecord.numberRowsPerPiece < 1)) {
+                this.warningMessage = this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE');
+                angular.element("#specCriteriaParentWarningModal").modal("show");
+                return;
+            }
             this.domain.userAcceptedWarnings = [];
             return this.saveDataToDb();
         }
@@ -544,10 +550,13 @@ class SpecificCriteriaController extends ComponentController {
     preventWarningMessageClickOk () {
         switch ( this.warningMessage ) {
             case this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING:
-                setTimeout( "$( '#critCode' ).focus()", 10 );
+                this.timeout(() => $( '#critCode' ).focus(), 10 );
                 break;
             case this.vari[0].IP_CRIT_EXIST:
-                setTimeout( "$( '#operationCode' ).focus()", 10 );
+                this.timeout(() => $( '#operationCode' ).focus(), 10 );
+                break;
+            case this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE'):
+                this.timeout(() => $('#numberRowsPerPiece').focus(), 10);
                 break;
             default:
                 break;

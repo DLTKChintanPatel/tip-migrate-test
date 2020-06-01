@@ -1,4 +1,4 @@
-// LINT_TAG 47B5B092E71B2FD2AFF5B8A5A97CF57DBF29E0F081C2C66A5E5A25AFC941D9AE
+// LINT_TAG 8512CF8B4EFDA9F2107D573446EAE5296D7A5B82126B5E410117447571CD50FF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -206,6 +206,19 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         return columns;
     }
 
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.faiTextArea',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
     checkSkillValidation(params) {
         if (!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) {
             this.validatingSkillLevel = true;
@@ -358,7 +371,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     } else {
                         data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
                         this.domain.riIdentRec = data;
-                        this.domain.modifiedRiIdentRec = angular.copy(data);
+                        if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
+                            this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                        }
+                        this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                         this.setEditingStatus();
                         resolve(data);
                     }
@@ -488,6 +504,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.receivingInspectionCriteriaService.getListGridColumns(this.vari[0], this.domain.riSetup, this.domain.currentSelectedRI, this.domain);
         gridConfig.columnAutoWidth = true;
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
         gridConfig.grouping = {
             "autoExpandAll": false
         };

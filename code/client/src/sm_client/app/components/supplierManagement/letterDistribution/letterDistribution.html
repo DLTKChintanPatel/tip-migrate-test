@@ -87,13 +87,13 @@
                     <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REPORT_OPTION}}</label>
                 </div>
                 <div class="col-sm-4">
-                    <label>
+                    <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                         <input type="radio" name='repOption' id="supplierLevel" value="supplier" checked="checked"  ng-model="vm.reportOption"  ng-disabled="vm.isLetterDisViewOnly">  
                         {{vm.vari[0].SUPPLIER_LEVEL}}
                     </label>
                 </div>
                 <div class="col-sm-4">
-                    <label>
+                    <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                         <input type="radio" name='repOption' id="siteCodeLevel" value='siteCode' ng-model="vm.reportOption"  ng-disabled="vm.isLetterDisViewOnly">  
                         {{vm.vari[0].SITE_CODE_LEVEL}}
                     </label>

@@ -1,4 +1,4 @@
-// LINT_TAG E54BC27E8442D14336179D2EF6E6126E4A1B6085C8D5CF7ECC02C23DFDC1352D
+// LINT_TAG C82022E9D6DC91E7BA10DD94EEB0532A1B05666C915EBA9A06997C7B45BA8736
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -42,6 +42,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         this.resolveInventoryPromise;
         this.invalidInventoryListGridContainer = this.enums.INVALID_INVENTORY_LIST_GRID_CONTAINER;
         this.riSubTierAssociationsToSave = [];
+        this.riSelectSIModalHasClosed = false;
         this.activate();
     }
 
@@ -200,6 +201,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     riRecord.dateInsp = riRecord.dateInsp ? new Date(riRecord.dateInsp) : null;
                     riRecord.dateCreated = riRecord.dateCreated ? new Date(riRecord.dateCreated) : null;
                     this.domain.riIdentRec = data;
+                    if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
+                        this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                    }
                     this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
                 }
             });
@@ -222,6 +226,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             });
         } else {
             this.domain.riAssociatedSubTierSuppliersGridData = [];
+            this.riSelectSIModalHasClosed = false;
             this.findFormLoaded.riinitiationmodal = true;
             this.timeout(() => {
                 openRIInitiationModal(this);
@@ -437,17 +442,22 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     selectSI () {
         this.selectSIDefer = this.$q.defer();
-        if (this.domain.riSetup.activateSrcInsp == 'T') {
-            openRiSelectSIModal();
+        if (!this.riSelectSIModalHasClosed) {
+            if (this.domain.riSetup.activateSrcInsp == 'T') {
+                openRiSelectSIModal();
+            } else {
+                this.selectedSIRecord = null;
+                this.autoFillWithSelectedSI = false;
+                this.selectSIDefer.resolve([]);
+            }
         } else {
-            this.selectedSIRecord = null;
-            this.autoFillWithSelectedSI = false;
             this.selectSIDefer.resolve([]);
         }
         return this.selectSIDefer.promise;
     }
 
     riSelectSIClickOk (siRecord) {
+        this.riSelectSIModalHasClosed = true;
         this.selectedSIRecord = siRecord;
         if (siRecord) {
             if (this.domain.riSetup.autofillRcvrCrit == 'M') {
@@ -469,6 +479,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     riSelectSIClickCancel () {
+        this.riSelectSIModalHasClosed = true;
         this.selectedSIRecord = null;
         this.autoFillWithSelectedSI = false;
         this.selectSIDefer.resolve([]);

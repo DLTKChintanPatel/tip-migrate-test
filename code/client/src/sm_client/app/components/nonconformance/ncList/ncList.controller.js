@@ -1,4 +1,4 @@
-// LINT_TAG 219CC692001A5B38FF2CEED6CBDAF21848FD2F66E6057A05AFA85CC705ADDBDD
+// LINT_TAG 3BBF67E00EFD6BE93E4F8E99984A0FF44152504D62C3344E650880694541E38A
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -415,6 +415,8 @@ class NcListController extends NonconformanceController {
                 }
 
                 if (Object.keys(self.domain.getNcData()).length == 0) {
+                    self.ncRowData = self.domain.selectedListRow;
+                    self.domain.setSelectedListRow(this.ncRowData);
                     self.loadSelectedListRow(self.domain.selectedListRow);
                 }
 
@@ -512,6 +514,19 @@ class NcListController extends NonconformanceController {
             //Add pivot grid button
             activatePivotGrid(e, self.vari[0], self.findFormLoaded);
         };
+        gridConfig.customizeExportData = (columns, rows) => {
+            // this is a deprecated method, but continuing with this as system does not have ExcelJS package
+            rows.forEach((row) => {
+                if (row.rowType == 'data') {
+                    let rowValues = row.values;
+                    columns.forEach((column, i) => {
+                        if (column.format && column.format.formatter) {
+                            rowValues[i] = column.format.formatter(rowValues[i]);
+                        }
+                    });
+                }
+            });
+        };
         return gridConfig;
     }
 
@@ -537,7 +552,7 @@ class NcListController extends NonconformanceController {
         return config;
     }
 
-    loadNcListGrid(params, qsource) {
+    loadNcListGrid(params, qsource, selectedRow) {
         if (qsource == 'QF') {
             this.domain.qfQuery = angular.copy(params);
         }
@@ -763,6 +778,7 @@ class NcListController extends NonconformanceController {
         $log.info("unReleaseSelected");
         this.physAcctStatus = "U";
         this.physAcctObj = {};
+        angular.element('#physicalAccountablilityConfirmation').modal('show');
     }
 
     massUpdatePhysAcct() {
@@ -789,6 +805,9 @@ class NcListController extends NonconformanceController {
                         this.warningMessage = data.data.message;
                         angular.element('#warningMessNcList').modal('show');
                     } else {
+                        this.emptyHeaderInfo(this.parentScope);
+                        //clear past selected
+                        this.domain.selectedListRow = null;
                         this.refreshData();
                     }
                 });
@@ -839,7 +858,9 @@ class NcListController extends NonconformanceController {
         let ncData = this.domain.getNcData();
         let ncRec = ncData ? ncData.ncRecord : {};
         this.clearSelectedLetterAndLine();
-        super.setHeaderInfo(ncRec, this.parentScope);
+        if (ncRec != undefined) {
+            super.setHeaderInfo(ncRec, this.parentScope);
+        }
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page

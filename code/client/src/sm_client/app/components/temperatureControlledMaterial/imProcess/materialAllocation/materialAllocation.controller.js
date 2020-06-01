@@ -1,4 +1,4 @@
-// LINT_TAG 421F7B47DEE22DB2F77E7F49808FEFA5E3CEF999FD3D4905FD9AC9B1AA72C237
+// LINT_TAG C13637A25768692799A5A927DDE81BC1A46D7B42148E6D8EBE1DCAEDF3DAC965
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -38,6 +38,20 @@ class MaterialAllocationController extends ComponentController {
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
+
+        $scope.$on('tip:logout', (event) => {
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
         self.setAccess();
         self.init();
         this.getTcmSetup();

@@ -1,4 +1,4 @@
-// LINT_TAG 430E7B650D2532AC040055512BD8C581F198590E9A33583B1A23DC3D7CA82217
+// LINT_TAG E1D961129FBAF7A12B97784A4052518C2A948D8F6BC0AFE1305011BD76CDA688
 'use strict';
 import $log from 'hlog';
 
@@ -85,6 +85,10 @@ class ShopFloorExecutionService {
 
     getLoginIdQueryResult(params) {
         return this.dataService.getLoginIdQueryResult(params).then(result => result.data);
+    }
+
+    getSFEInstructionData(request) {
+        return this.dataService.getSFEInstructionData(request).then(result => result.data);
     }
 
     getOpListGridColumns(lang) {

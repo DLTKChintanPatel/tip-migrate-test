@@ -1,4 +1,4 @@
-// LINT_TAG F7D0E8B22392963CBB79D518D53BD2BA9F565436F955E1A4D5D156DB8DA90E04
+// LINT_TAG CEAC619402BD38A419C4F3CCDAB6D2DFD62255A59197741C6D2684C2776BBCD8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2893,7 +2893,8 @@ class NonconformanceController extends ComponentController {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data = {};
                     data.elementId = key;
-                    data.carryForwardData = this.lookUpUIElementById[key].carryForwardData;
+                    data.carryForwardData =  ((this.lookUpUIElementById &&
+                        this.lookUpUIElementById[key]) ? this.lookUpUIElementById[key].carryForwardData : null);
 
                     if (!data.carryForwardData || data.carryForwardData == "F") {
                         data.carryForwardData = false;
@@ -2943,13 +2944,10 @@ class NonconformanceController extends ComponentController {
 
     /**Save screen to custom elements relation in database */
     updateRecordsToElementsRelation() {
-        let elementSpecData = [];
+        let elementIds = {};
         for (let element in this.lookUpUIElementById) {
             if (this.lookUpUIElementById[element].isCustomElement) {
-                let spec = {};
-                spec.elementId = this.lookUpUIElementById[element].elementId;
-                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
-                elementSpecData.push(spec);
+                elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
             }
         }
         if (this.hasCustomElement && this.isCustomElementUpdated) {
@@ -2959,7 +2957,7 @@ class NonconformanceController extends ComponentController {
                 "moduleRev":         this.ncType.typeRev,
                 "moduleName":        "NC",
                 "loginId":           this.userData.loginId,
-                "elementSpecData":   elementSpecData,
+                "elementIds":        elementIds,
                 "screenName":        this.name,
                 "businessUnit":      this.userData.businessUnit
             };

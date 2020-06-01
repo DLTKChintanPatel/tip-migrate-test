@@ -13,12 +13,12 @@
     <div class="row">
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SFE_WORK_ORDER_PRIORITY}}"> {{vm.vari[0].SFE_WORK_ORDER_PRIORITY}} </label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SFE_WORK_ORDER_PRIORITY}}" ng-mouseenter="vm.openHelpInfo('Work_Order_Priority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].SFE_WORK_ORDER_PRIORITY}} </label>
                 <select class="form-control input-sm" ng-disabled="vm.isEditable() || !vm.getCurrentSelectedWorkOrder() || (!vm.isSfePriorityExist() && !vm.recordEdited )"  ng-model="vm.sfePriority.priority" ng-change="vm.dataChanged()" ng-disabled="" ng-options="sfeWOPriority for sfeWOPriority in vm.domain.sfeWorkOrderPriorityList"></select>
             </div>
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
-            <label class="wrap-lablel" >{{vm.vari[0].HOST_WORK_ORDER_PRIORITY}}</label>
+            <label class="wrap-lablel" ng-mouseenter="vm.openHelpInfo('Work_Order_Priority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HOST_WORK_ORDER_PRIORITY}}</label>
             <input type="number" readonly class="form-control input-sm"  ng-model="vm.workOrderData.hostWorkOrderPriority">
         </div>
     </div>

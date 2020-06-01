@@ -13,7 +13,7 @@
                     <div class="col-sm-6 form-group has-feedback">
                         <label ng-mouseenter="vm.openHelpInfo('Skill_Level', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKILL_LEVEL}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" list="skillLevelMRUList" ng-model="vm.ipcommoncriteriadomain.query.skillLevel" capitalize="true"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input" maxlength="10" list="skillLevelMRUList" ng-model="vm.ipcommoncriteriadomain.query.skillLevel" capitalize="true"  name="none" autocomplete="off"/>
                             <span ng-click="vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;"class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             <datalist id="skillLevelMRUList">
                                 <option ng-repeat="mruData in vm.skillLevelMRUValues" value="{{mruData}}"></option>

@@ -38,8 +38,8 @@
             </div>
             <!-- <div class="btn" title="Copy" ng-disabled="!vm.allowCopyToClipboard()" ng-click="vm.copyToClipboard()"><i class="far fa-clipboard"></i></div> -->
             <div class="pull-right">
-                <button class="btn btn-primary" ng-attr-title="{{vm.domain.recordLockStatusMessage}}" ng-click="vm.unlockNc(vm.domain.ncData.ncRecord.ncsn)" ng-hide="vm.domain.lockedNcsn == 0 && !vm.domain.lockedByOther" ng-disabled = "vm.isNullOrEmpty(vm.domain.selectedListRow)"><i class="fa fa-lock fa-lg"></i></button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-click="vm.lockNc(vm.domain.ncData.ncRecord.ncsn)" ng-hide="vm.domain.lockedNcsn != 0 || vm.domain.lockedByOther" ng-disabled = "vm.isNullOrEmpty(vm.domain.selectedListRow)"><i class="fa fa-unlock fa-lg"></i></button>
+                <button class="btn btn-primary" ng-attr-title="{{vm.domain.recordLockStatusMessage}}" ng-click="" ng-hide="vm.domain.lockedNcsn == 0 && !vm.domain.lockedByOther" ng-disabled = "vm.isNullOrEmpty(vm.domain.selectedListRow)"><i class="fa fa-lock fa-lg"></i></button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-click="" ng-hide="vm.domain.lockedNcsn != 0 || vm.domain.lockedByOther" ng-disabled = "vm.isNullOrEmpty(vm.domain.selectedListRow)"><i class="fa fa-unlock fa-lg"></i></button>
                 <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                 <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
@@ -48,7 +48,7 @@
                 <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-click="vm.deleteWarning()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-click="vm.saveData()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-click="vm.cancelChanges()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('NC', vm.ncsn)" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'"><i class="fa fa-history"></i></button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('NC', vm.ncsn)" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
                 <!-- future report button -->
                 <button class="btn" title="Report" ng-disabled="!vm.allowPrintReport()" ng-click="vm.openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 <!-- <button class="btn" title="Download" ng-disabled="!vm.allowPrintReport()" ng-click="vm.downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
@@ -59,7 +59,7 @@
     <div class="row">
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
             <button class="btn btn-md btn-primary" ng-click="vm.createCa()" ng-disabled="!vm.domain.isCreateCAEnabled() || vm.ncStatus == 'VD' || vm.domain.hasCanumber" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].CREATE_CA}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].PRINT_LABEL}}" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcLabelPrint === 'T'" ng-disabled="!vm.allowPrintLabel() || vm.ncStatus == 'VD'" ng-click="vm.downloadReport('Label')">{{vm.vari[0].PRINT_LABEL}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].PRINT_LABEL}}" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'" ng-disabled="!vm.allowPrintLabel() || vm.ncStatus == 'VD'" ng-click="vm.downloadReport('Label')">{{vm.vari[0].PRINT_LABEL}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="!vm.isReassignEnabled() " ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.splitNcPrompt()" ng-disabled="!vm.isSplitEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].SPLIT_NC}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].PURCH_DETAIL}}" ng-click="vm.getPurchasingDetailInfo() || vm.ncStatus == 'VD'" ng-disabled="!vm.isPurchasingDetailEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PURCH_DETAIL}}</button>

@@ -1,4 +1,4 @@
-// LINT_TAG 8E6C26FF5C87963660E3140CF55D89878EE3BCB89BC61ABEADD0A18E8F7EAB68
+// LINT_TAG 9FC32C9997542A165914CD59562156689F94CC403883776E6314E928CF9EE463
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -11,6 +11,7 @@ class IpDefaultCriteriaController extends ComponentController {
         this.Scope = $scope.vm;
         this.critCodeScope = $scope;
         this.$state = $state;
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.defaultCriteriaService = ipdefaultcriteriaservice;
@@ -469,7 +470,7 @@ class IpDefaultCriteriaController extends ComponentController {
         let tarr;
         switch (pcode) {
             case "1916": {
-                let tempArray = this.classCodeList.filter(item => item.classCriticalityCode);
+                let tempArray = angular.copy(this.classCodeList);
                 this.generateElementArrayFromObjects(tempArray, this.classCodeElementArrayList, "classification", "description");
 
                 tarr = this.levelList.filter(item => item.planCode == "1916");
@@ -627,6 +628,16 @@ class IpDefaultCriteriaController extends ComponentController {
         this.dataChanged();
     }
 
+    warnClickOK () {
+        switch (this.warningMessage) {
+            case this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE'):
+                this.timeout(() => $('numberRowsPerPiece').focus(), 10);
+                break;
+            default:
+                break;
+        }
+    }
+
     validateCriteriaBeforeSaving() {
         let isValid = true;
         if (this.critRecord.planCode == '1916' && !this.critRecord.classification) {
@@ -653,6 +664,10 @@ class IpDefaultCriteriaController extends ComponentController {
              && this.getFieldValue("classCriticalityCode", this.critRecord.classification, "classification", this.classCodeList) != 'Critical'
              && this.levelElementArrayList.length > 0 && this.critRecord.inspectionLevel == this.levelElementArrayList[this.levelElementArrayList.length - 1].value) {
             this.warningMessage = this.getVariMessage('CLASSCODE_REQUIRED_1916');
+            angular.element("#ipCommonCriteriaDetailWarningModal").modal("show");
+            isValid = false;
+        } else if (this.critRecord.preloadQtyType == 'S' && (!this.critRecord.numberRowsPerPiece || this.critRecord.numberRowsPerPiece < 1)) {
+            this.warningMessage = this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE');
             angular.element("#ipCommonCriteriaDetailWarningModal").modal("show");
             isValid = false;
         }

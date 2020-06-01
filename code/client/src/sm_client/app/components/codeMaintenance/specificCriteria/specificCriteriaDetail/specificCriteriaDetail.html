@@ -300,7 +300,7 @@
                         </label> 
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.preloadQtyType != 'S'" ng-model="vm.critRecord.numberRowsPerPiece" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"/>
+                        <input type="number" id="numberRowsPerPiece" max="9999999999" min="1" step="1" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.preloadQtyType != 'S'" ng-model="vm.critRecord.numberRowsPerPiece" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"/>
                     </div>
                 </div>          
             </div>
@@ -676,7 +676,7 @@
             <input type="text" ng-model="vm.critRecord.critRev" ng-disabled="vm.isScreenReadOnly"  class="form-control" ng-class="{'required-field': vm.drawRedBorder}" readonly name="none" autocomplete="off"/>                
         </div>
         <div class="col-sm-3">
-            <button class="btn btn-primary" ng-click="vm.openIpCriteriaHistory()" ng-hide="vm.userData.consolidatedSecurityGroup.restrictAcAuditTrail === 'T'">{{ vm.vari[0].AUDIT_TRAIL }}</button>
+            <button class="btn btn-primary" ng-click="vm.openIpCriteriaHistory()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vm.vari[0].AUDIT_TRAIL }}</button>
         </div>
     </div>
 </div>

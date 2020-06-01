@@ -1,18 +1,18 @@
-// LINT_TAG DFA93539AFD1CAEC690EE77AD8609252A057ABA34E064560B5A0D0AF7B047DED
+// LINT_TAG 74946099F25688254C63E89C454190903C06BAFA103375CBBC278FFBC5D48190
 'use strict';
 
 import template from './schedule.html!text';
 import controller from './schedule.controller';
 
-let scheduleComponent = function(){
+let scheduleComponent = function() {
     return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-        scope: {},
-        bindToController: true
-	};
-}
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
+};
 
 export default scheduleComponent;

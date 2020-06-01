@@ -1,4 +1,4 @@
-// LINT_TAG EA1389405BA3748D83A1FFCE7414A18BDB273DAAB4278D440AFE1874BC1659D5
+// LINT_TAG 4FBCF6B9F5830974BB2D0D6BA3D14A70EEF71E85539CE69F2D1B6A8DAD0F284E
 
 'use strict';
 import $log from 'hlog';
@@ -250,6 +250,14 @@ class ItemMasterController extends ComponentController {
                         this.warningMessage = this.vari[0][data.data.message];
                         angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
                     } else if ( data.data.message.includes("SN_MATCH_PATTERN") ) {
+                        this.messageDialogBoxService.show(this.vari[0][data.data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
+                        });
+                    }  else if ( data.data.message.includes("ENTER_START_SN") ) {
+                        this.messageDialogBoxService.show(this.vari[0][data.data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
+                        });
+                    } else if ( data.data.message.includes("ENTER_SN_FORMAT") ) {
                         this.messageDialogBoxService.show(this.vari[0][data.data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                             this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
                         });

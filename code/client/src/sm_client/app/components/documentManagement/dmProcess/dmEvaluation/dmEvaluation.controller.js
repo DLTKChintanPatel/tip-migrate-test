@@ -1,4 +1,4 @@
-// LINT_TAG 79856F3D5EB9049B28AD67158D4C5FEDD1FD57D6C0245F36BE46519409046039
+// LINT_TAG 94CFF1E4AF50A02CCF88C307F5043BD4A1F8811B45B0A551FBD706392B723283
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -341,13 +341,10 @@ class DmEvaluationController extends dmProcessController {
 
     /**Save screen to custom elements relation in database */
     updateRecordsToElementsRelation() {
-        let elementSpecData = [];
+        let elementIds = {};
         for (let element in this.lookUpUIElementById) {
             if (this.lookUpUIElementById[element].isCustomElement) {
-                let spec = {};
-                spec.elementId = this.lookUpUIElementById[element].elementId;
-                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
-                elementSpecData.push(spec);
+                elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
             }
         }
         if (this.hasCustomElement && this.isCustomElementUpdated) {
@@ -357,7 +354,7 @@ class DmEvaluationController extends dmProcessController {
                 "moduleRev":         1,
                 "moduleName":        "DM",
                 "loginId":           this.userData.loginId,
-                "elementSpecData":   elementSpecData,
+                "elementIds":        elementIds,
                 "businessUnit":      this.userData.businessUnit,
                 "screenName":        this.name
             };

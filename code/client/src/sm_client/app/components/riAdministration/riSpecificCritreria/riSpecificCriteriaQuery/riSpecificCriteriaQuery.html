@@ -75,7 +75,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}" ng-mouseenter="vm.openHelpInfo('Skill_Level', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKILL_LEVEL}}</label>
                 <div class="input-group add-on" style="width: 100%;">
-                    <input type="text" class="form-control input" ng-model="vm.domain.queryObject.skillLevel" capitalize="true" maxlength="15" name="none" autocomplete="off">
+                    <input type="text" class="form-control input" ng-model="vm.domain.queryObject.skillLevel" capitalize="true" maxlength="10" name="none" autocomplete="off">
                     <span ng-click="vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 6DC8BF177C3776B4EC9353292DF28248EF1F5187E670D0517A7F42A06959A8A
+// LINT_TAG 972B97F0CD07662B60B4B6583E9D14B9FFF98D3721E4369FB3F4578249E4ECC7
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -128,13 +128,10 @@ class CorrectiveActionController extends ComponentController {
 
     /**Save screen to custom elements relation in database */
     updateRecordsToElementsRelation ( ) {
-        let elementSpecData = [];
-        for (let element in this.lookUpUIElementById) {
+        let elementIds = {};
+        for ( let element in this.lookUpUIElementById) {
             if ( this.lookUpUIElementById[element].isCustomElement ) {
-                let spec = {};
-                spec.elementId = this.lookUpUIElementById[element].elementId;
-                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
-                elementSpecData.push(spec);
+                elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
             }
         }
         if ( this.hasCustomElement && this.isCustomElementUpdated ) {
@@ -144,7 +141,7 @@ class CorrectiveActionController extends ComponentController {
                 "moduleRev":         this.caType.typeRev,
                 "moduleName":        "CA",
                 "loginId":           this.userData.loginId,
-                "elementSpecData":   elementSpecData,
+                "elementIds":        elementIds,
                 "screenName":        this.name,
                 "businessUnit":      this.userData.businessUnit
             };
@@ -1245,7 +1242,6 @@ class CorrectiveActionController extends ComponentController {
     returnToParent() {
         let destination = this.domain.getCaReturnState();
         if (destination) {
-            this.domain.setCaReturnState(null);
             this.dataService.setCaReturning(true);
             this.$state.go(destination);
         }
@@ -2373,7 +2369,8 @@ class CorrectiveActionController extends ComponentController {
                 $log.info( "goingtostate=", super.getGoingToState() );
                 // this.saveData();
                 if ( ( !super.getGoingToState().includes( "app.correctiveaction" ) ) ) {
-                    this.domain.clearPreviousStateData();
+                    //needs to be inside child methods otherwise if you are in edit mode you lose your link to parent if save was not done first
+                    //this.domain.clearPreviousStateData();
                 }
                 doLogout = false;
                 break;

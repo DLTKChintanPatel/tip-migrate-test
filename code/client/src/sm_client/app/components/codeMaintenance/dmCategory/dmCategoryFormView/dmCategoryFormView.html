@@ -18,13 +18,13 @@
             <div class="equal-margin form-group">
                 <label class="wrap-lablel"
                     ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}" ng-mouseenter="vm.openHelpInfo('DM_Category_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DM_CATEGORY_CODE}}</label>
-                <input type="text" class="form-control" ng-disabled="vm.disabledState.dmCategory" maxlength="30"
+                <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly || vm.disabledState.dmCategory" maxlength="30"
                     class="form-control input-sm" ng-model="vm.record.dmCategory" ng-change="vm.valueChanged()"
                     capitalize="true" name="none" autocomplete="off">
             </div>
             <div class="equal-margin form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-disabled="vm.disabledState.dmCategoryDesc" maxlength="40"
+                <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly || vm.disabledState.dmCategoryDesc" maxlength="40"
                     class="form-control input-sm" ng-model="vm.record.dmCategoryDesc" ng-change="vm.valueChanged()" name="none" autocomplete="off">
             </div>
             <div class="equal-margin form-group"></div>
@@ -40,7 +40,7 @@
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin form-group-checkbox pl128 active-box">
-                <input type="checkbox" ng-disabled="vm.disabledState.appliesToDmViewer" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.checkBoxToggled()" ng-model="vm.record.appliesToDmViewer"/>
+                <input type="checkbox" ng-disabled="vm.domain.viewOnly || vm.disabledState.appliesToDmViewer" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.checkBoxToggled()" ng-model="vm.record.appliesToDmViewer"/>
                 <!-- <div id="" dx-check-box='{value: undefined, disabled:"vm.disabledState.appliesToDmViewer"}'
                     ng-change="vm.checkBoxToggled()" ng-model="vm.record.appliesToDmViewer"></div>&nbsp; -->
                 <label
@@ -77,16 +77,16 @@
                         <i class="glyphicon glyphicon-forward noMargin"></i></button>
                     <button class="btn" title="End" ng-disabled="vm.disableBtn.Last" ng-click="vm.lastRecord()">
                         <i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                    <button class="btn" title="New" ng-disabled="vm.disableBtn.New" ng-hide="vm.hideBtn.New"
+                    <button class="btn" title="New" ng-disabled="vm.domain.viewOnly || vm.disableBtn.New" ng-hide="vm.hideBtn.New"
                         ng-click="vm.newRecord()">
                         <i class="glyphicon glyphicon-plus noMargin"></i></button>
-                    <button class="btn" title="Delete" ng-disabled="vm.disableBtn.Delete" ng-hide="vm.hideBtn.Delete"
+                    <button class="btn" title="Delete" ng-disabled="vm.domain.viewOnly || vm.disableBtn.Delete" ng-hide="vm.hideBtn.Delete"
                         ng-click="vm.deleteRecord()">
                         <i class="glyphicon glyphicon-minus noMargin"></i></button>
-                    <button class="btn" title="Save" ng-disabled="vm.disableBtn.Accept" ng-hide="vm.hideBtn.Accept"
+                    <button class="btn" title="Save" ng-disabled="vm.domain.viewOnly || vm.disableBtn.Accept" ng-hide="vm.hideBtn.Accept"
                         ng-click="vm.acceptChange()">
                         <i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" ng-disabled="vm.disableBtn.Cancel" ng-hide="vm.hideBtn.Cancel"
+                    <button class="btn" title="Cancel" ng-disabled="vm.domain.viewOnly || vm.disableBtn.Cancel" ng-hide="vm.hideBtn.Cancel"
                         ng-click="vm.cancelChange()">
                         <i class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>

@@ -195,7 +195,8 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>{{ vm.vari[0].SCOPE_FAI }}</label>
-                                    <textarea readonly id="" name="" ng-model="vm.faiTextArea" class="form-control" style="height:100px"></textarea>
+                                    <!-- <textarea readonly id="" name="" ng-model="vm.faiTextArea" class="form-control" style="height:100px"></textarea> -->
+                                    <div id="faiTextArea" dx-html-editor="vm.getEditorConfig()"></div>
                                 </div>
                             </div>
                             <div class="row">

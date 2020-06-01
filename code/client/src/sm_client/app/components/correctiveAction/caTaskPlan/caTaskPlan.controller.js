@@ -1,4 +1,4 @@
-// LINT_TAG CB8B18E6344A9C95AC0A2765CFF6CF92A0D347652C4180231C43BC8181F02860
+// LINT_TAG A916D23074D00FBF5753CA82D57FF5AE131F2587692F58657A8EA8D93A86A48
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -238,6 +238,12 @@ class CaTaskPlanController extends CorrectiveActionController {
                 return;
             }
             e.rowElement.addClass( 'myRow' ).data( 'keyValue', e.key );
+        };
+        gridConfig.onRowUpdated = ( e ) =>{
+            $log.info( 'onRowUpdated', e );
+            if (this.domain.lockedSn != this.caRecord.casn) {
+                super.lockCa(this.caRecord.casn);
+            }
         };
         gridConfig.onRowUpdating = ( e ) =>{
             $log.info( 'onRowUpdating', e );
@@ -495,6 +501,9 @@ class CaTaskPlanController extends CorrectiveActionController {
     }
 
     updateTaskPlanText (scope) {
+        if (this.domain.lockedSn != this.caRecord.casn) {
+            super.lockCa(this.caRecord.casn);
+        }
         if (!scope) {
             scope = this;
         }
@@ -508,6 +517,9 @@ class CaTaskPlanController extends CorrectiveActionController {
     }
 
     updateFollowupText (scope) {
+        if (this.domain.lockedSn != this.caRecord.casn) {
+            super.lockCa(this.caRecord.casn);
+        }
         if (!scope) {
             scope = this;
         }
@@ -616,12 +628,12 @@ class CaTaskPlanController extends CorrectiveActionController {
             this.gridCanEdit = false;
         }
 
-        if (this.gridCanEdit) {
-            //Lock the record
-            if (this.domain.lockedSn != this.caRecord.casn) {
-                super.lockCa(this.caRecord.casn);
-            }
-        }
+        // if (this.gridCanEdit) {
+        //     //Lock the record
+        //     if (this.domain.lockedSn != this.caRecord.casn) {
+        //         super.lockCa(this.caRecord.casn);
+        //     }
+        // }
     }
 
     deleteTasks () {
@@ -637,6 +649,9 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     insertTaskByCaCodes () {
         $log.info( 'insertTask' );
+        if (this.domain.lockedSn != this.caRecord.casn) {
+            super.lockCa(this.caRecord.casn);
+        }
         let dataGrid = getGridInstance( this.caCodesGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData( 0 );
         angular.element( '#CategoryCodeSelect' ).modal( 'hide' );
@@ -656,6 +671,9 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     insertTasksUsingTemplate () {
         $log.info( 'insertTask' );
+        if (this.domain.lockedSn != this.caRecord.casn) {
+            super.lockCa(this.caRecord.casn);
+        }
         angular.element( '#TaskPlanTemplateSelect' ).modal( 'hide' );
         let lastSequence = this.findLastSequenceNumber();
         let selectedRowsCopy = angular.copy(this.taskPlanTemplateLower);
@@ -761,7 +779,8 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     openCorrectiveActionCodeGrid () {
         this.caCodesGridConfig = this.getCaCodesGridConfig();
-        this.caCodesGridData = this.caData.caCode;
+        this.caCodesGridData = angular.copy(this.caData.caCode);
+        this.caCodesGridData = this.caCodesGridData.filter(e => e.correctCode != "");
         angular.element( '#CategoryCodeSelect' ).modal( 'show' );
     }
 
@@ -847,10 +866,11 @@ class CaTaskPlanController extends CorrectiveActionController {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 // this.saveData();
-                if ( ( !super.getGoingToState().includes( "app.correctiveaction" ) || super.getGoingToState().includes( "app.correctiveaction.calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
+                if (this.caRecord && this.caRecord.casn > 0 ) {
                     super.unlockCa( this.caRecord.casn );
-                    this.domain.setCaReturnState(null);
                 }
+                this.domain.setCaReturnState(null);
+                this.domain.clearPreviousStateData();
                 doLogout = false;
                 break;
             case "tip:download":
@@ -930,6 +950,9 @@ class CaTaskPlanController extends CorrectiveActionController {
                     data.assignTo = selectedRow[0].apprGrp;
                 } else if (selectedRow[0].loginId) {
                     data.assignTo = selectedRow[0].loginId;
+                }
+                if (this.domain.lockedSn != this.caRecord.casn) {
+                    super.lockCa(this.caRecord.casn);
                 }
             });
         }
