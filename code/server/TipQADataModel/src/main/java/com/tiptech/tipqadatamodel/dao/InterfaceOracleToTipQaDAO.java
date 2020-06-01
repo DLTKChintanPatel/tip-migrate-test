@@ -1,4 +1,4 @@
-// LINT_TAG E73D4B1D093DDDE930C83630269DAFCC1EDE98EEFF2B1D5F81BADD2A8DD3802A
+// LINT_TAG A8FDF375AC6F163E2435F3F9506AE08A34BF9B364E705799601E2BBEAEC08D0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -278,24 +278,24 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     sql.append(viewColumns);
                     sql.append(" from TIPQA_MBOM_V ");
                     sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
-                    sql = appendLastRun(sql, lastRan);
+                    sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");
 
                     if (isDeletionViewPresent) {
                         sql.append(" UNION SELECT "+ viewColumns +" from TIPQA_MBOM_DV ");
                         sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
-                        sql = appendLastRun(sql, lastRan);
+                        sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");
 
                     }
 
                     if (agentOptions.explodeBOM) {
                         sql.append(" UNION SELECT "+ viewColumns +" from TIPQA_MBOM_RDES_V ");
                         sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
-                        sql = appendLastRun(sql, lastRan);
+                        sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");
 
                         if (isRedesDeletionViewPresent) {
                             sql.append(" UNION SELECT "+ viewColumns +" from TIPQA_MBOM_RDES_DV ");
                             sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
-                            sql = appendLastRun(sql, lastRan);
+                            sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");
                         }
                     }
                     sql.append(" ) ORDER BY UL_PART_NUMBER, UL_PART_REV, WORK_ORDER, BOM_CONFIG_ID, TYPE_RECORD, TRANS_TYPE ");
@@ -310,12 +310,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     SQLQuery query = session.createSQLQuery(sql.toString());
                     
                     query.setParameterList("orgIds", orgIdCodeMap.keySet());
+                    query.setParameter("lastRan", lastRan);
 
-                    if (!isNull(lastRan)) {
-                        query.setParameter("lastRan", lastRan);
-                    } else {
-                        lastRan = dateUtils.getDateForMissingGHostTableDate();
-                    }
 
                     currentDate = lastRan;
 
@@ -1166,18 +1162,18 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     viewColumns.append(" QTY_TYPE ");
                     sql.append(" SELECT " + viewColumns + " from TIPQA_WOBOM_V ");
                     sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
-                    sql = appendLastRun(sql, lastRan);
+                    sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");
 
                     if (isDeletionViewPresent) {
                         sql.append(" UNION SELECT " + viewColumns + " from TIPQA_WOBOM_DV ");
                         sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
-                        sql = appendLastRun(sql, lastRan);
+                        sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");
                     }
 
                     if (agentOptions.explodeBOM) {
                         sql.append(" UNION SELECT " + viewColumns + " from TIPQA_WOBOM_RDES_V ");
                         sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
-                        sql = appendLastRun(sql, lastRan);
+                        sql.append(" AND (LAST_UPDATE_DATE > :lastRan) ");
                     }
                     sql.append(" ) ORDER BY UL_PART_NUMBER, UL_PART_REV, WORK_ORDER, BOM_CONFIG_ID, TYPE_RECORD, TRANS_TYPE ");
                     Date hostRecordDate = null;
@@ -1193,12 +1189,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     SQLQuery query = session.createSQLQuery(sql.toString());
 
                     query.setParameter("orgIds", orgIdCodeMap.keySet());
+                    query.setParameter("lastRan", lastRan);
 
-                    if (!isNull(lastRan)) {
-                        query.setParameter("lastRan", lastRan);
-                    } else {
-                        lastRan = dateUtils.getDateForMissingGHostTableDate();
-                    }
 
                     currentDate = lastRan;
 
@@ -2435,9 +2427,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.append("select * from " );
         sql.append(viewName);
         sql.append(" where ( upper(ORG_ID) in :operatingUnits or  upper(ORG_ID) is NULL ) ");
-        if(!isNull(lastRan)) {
-            sql.append("and (LAST_UPDATE_DATE > :lastRan ) ");
-        }
+        sql.append("and (LAST_UPDATE_DATE > :lastRan ) ");
+
         if(flag) {
             if ("T".equals(gBusinessUnit.getOraPurchaseSupplierOnly())) {
                 sql.append(" and (PURCHASING_SITE_FLAG = 'Y') ");
@@ -2509,9 +2500,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                     
                     query.setParameterList("operatingUnits" ,operatingUnits);
-                    if (!isNull(lastRan)) {
-                        query.setParameter("lastRan", lastRan);
-                    }
+                    query.setParameter("lastRan", lastRan);
+
                     currentDate = lastRan;
                     List<Object[]> hostVendor = query.list();
                     for (Object[] queryResult : hostVendor) {
@@ -2592,9 +2582,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         return false;
                     }
                     query.setParameterList("operatingUnits" ,operatingUnits);
-                    if (!isNull(lastRan)) {
-                        query.setParameter("lastRan", lastRan);
-                    }
+                    query.setParameter("lastRan", lastRan);
                     currentDate = lastRan;
                     List<Object[]> hostVendorSites = query.list();
                     for (Object[] queryResult : hostVendorSites) {
@@ -2679,11 +2667,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     List<String> operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.organizationID.split(";"));
                     query.setParameterList("operatingUnits" ,operatingUnits);
 
-                    if (!isNull(lastRan)) {
-                        query.setParameter("lastRan", lastRan);
-                    } else {
-                        lastRan = dateUtils.getDateForMissingGHostTableDate();
-                    }
+                    query.setParameter("lastRan", lastRan);
+
                     currentDate = lastRan;
                     List<Object[]> hostVendorSitesContacts = query.list();
                     for(Object[] queryResult : hostVendorSitesContacts) {
@@ -4045,12 +4030,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "RECEIVER_LOCATION");
         lastRan = hostDateObj.getDateModified();
-        if(!isNull(startDate)){
-            if(isNull(lastRan)){
-                lastRan = startDate;
-            }else if(startDate.compareTo(lastRan)>0){
-                lastRan = startDate;
-            }
+        if(!isNull(startDate) && startDate.compareTo(lastRan)>0){
+            lastRan = startDate;
         }
         StringBuilder sql = new StringBuilder(1024);
         String mainViewName = "TIPQA_LOCATION_CODE_V";
@@ -4150,21 +4131,16 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         String mainViewName = viewName;
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
         lastRan = hostDateObj.getDateModified();
-        if(!isNull(startDate)){
-            if(isNull(lastRan)){
-                lastRan = startDate;
-            }else if(startDate.compareTo(lastRan)>0){
-                lastRan = startDate;
-            }
+        if(!isNull(startDate) && startDate.compareTo(lastRan)>0)){
+            lastRan = startDate;
         }
         StringBuilder sql = new StringBuilder(1024);
 
         sql.append("select * from ");
         sql.append(viewName);
         sql.append(" where ORGANIZATION_ID in :ORG_IDS ");
-        if(!isNull(lastRan)) {
-            sql.append("and (LAST_UPDATE_DATE > :lastRan) ");
-        }
+        sql.append("and (LAST_UPDATE_DATE > :lastRan) ");
+
         Date hostRecordDate = null;
         Date currentDate = null;
         Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
@@ -4210,9 +4186,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
                 List<Object[]> hostReceivers = getHostReceiver(sessionFactoryORA, sql, orgIds, lastRan);
 
-                if (isNull(lastRan)) {
-                    lastRan = dateUtils.getDateForMissingGHostTableDate();
-                }
                 currentDate = lastRan;
 
 
