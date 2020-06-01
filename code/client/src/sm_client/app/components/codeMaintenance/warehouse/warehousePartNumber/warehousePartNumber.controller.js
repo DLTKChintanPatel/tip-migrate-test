@@ -51,7 +51,7 @@ class WarehousePartNumberController extends WarehouseController {
         this.warehousePartNumberService.getWareHousePartNumberRelation(params).then(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                //TODO: show modal
+                angular.element('#warehousePartNumberWarningModal').modal('show');
             } else {
                 if (data.warehouseItemRelationList) {
                     let modifiedData = data.warehouseItemRelationList.map(row => {
