@@ -1,4 +1,4 @@
-// LINT_TAG 9587E79C188863AAF9EEF41117804A8D7976A723B31C38B9730C28B93FE3A72
+// LINT_TAG B03924FDC98DE86D0624E37970593CAFEC4788AD970E0E2FDCCCC798BAF37BA2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -650,7 +650,19 @@ public class NonconformanceController {
         BaseDTO response = null;
         try {
             if (req != null && req.validate()) {
+                RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getNcsn(), "NC", req.getLoginId(), req.getBusinessUnit(), false);
+                if (lockRes.isSuccess() ) {
+                    pushNotificationService.publish(req.getNcsn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                } else {
+                    response = new BaseDTO();
+                    response.setMessage("UNABLE_TO_GET_LOCK");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+
                 response = nonconformanceService.reverseNc(req);
+
+                lockRes = recordLockingService.unLockRecord(req.getNcsn(), "NC", req.getLoginId(), req.getBusinessUnit());
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -1103,12 +1115,16 @@ public class NonconformanceController {
         NcProcessToNextStatusResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
+                recordLockingService.lockRecord(req.getNcsn(), "NC", req.getLoginId(), req.getBusinessUnit(), false);
+
                 response = nonconformanceService.processToNextNcState(req);
+
+                recordLockingService.unLockRecord(req.getNcsn(), "NC", req.getLoginId(), req.getBusinessUnit());
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             response = new NcProcessToNextStatusResponseDTO();
             logger.error(e.getMessage(), e);
-            response.setMessage(((e.getMessage() == null) ? "Exception Occured. Please check server logs." : e.getMessage()));
+            response.setMessage(((e.getMessage() == null) ? e.getClass().getName() : e.getMessage()));
         }
         return response;
     }

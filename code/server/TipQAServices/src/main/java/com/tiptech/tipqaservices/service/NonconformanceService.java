@@ -1,4 +1,4 @@
-// LINT_TAG F6D03E4521078811F0F16B304DE9B5FDCD4186D464844A2339C61FA524C216C1
+// LINT_TAG A0E04B68EE9B4F338D09EA13943FB93AA0768F2EBC6E3F7A6D35331BB2EB18B9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2803,12 +2803,13 @@ public class NonconformanceService {
         String businessUnit = req.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         Nonconform fetched = nonconformanceDAO.getNonconformance(req.getNcsn(), businessUnit);
-        NcTypeHistDTO ncType = ncTypeDAO.getNcTypeHistForBu(fetched.getNcType(), fetched.getNcTypeRev(), businessUnit);
         if(fetched == null) {
-            response.setMessage(PropertyUtil.getString("NONCONFORMANCE_NOT_FOUND"));
+            response.setMessage("NONCONFORMANCE_NOT_FOUND");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }
+
+        NcTypeHistDTO ncType = ncTypeDAO.getNcTypeHistForBu(fetched.getNcType(), fetched.getNcTypeRev(), businessUnit);
 
         String previousStatus = fetched.getNcStatus();
         String newNcRev = StringHelper.IncRevLetter(fetched.getNcRev());

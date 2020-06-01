@@ -9981,5 +9981,6 @@ INSPECTED_QTY = Inspected Qty
 ENABLE_WAREHOUSE_ITEM_RELATION = Enable Warehouse Item Relation
 MASTER_ORGANIZATION_CODE = Master Organization Code
 GAGE_R_R_ANALYSIS = Gage R&R Analysis
-
+INVALID_NUMERIC_RANGE = Numeric field has an out-of-range numeric value
+UNABLE_TO_GET_LOCK = Unable to acquire the lock.
 
