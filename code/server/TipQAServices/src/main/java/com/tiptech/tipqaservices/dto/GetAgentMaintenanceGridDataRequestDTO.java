@@ -15,6 +15,9 @@ public class GetAgentMaintenanceGridDataRequestDTO extends BaseRequestDTO{
     private String hostMrpType;
     private List<String> filteredStatuses;
     private String boundType;
+    private Long skipRows;
+    private Long takeRows;
+    private Boolean requireTotalCount;
 
     public String getBoundType() {
         return boundType;
@@ -47,5 +50,28 @@ public class GetAgentMaintenanceGridDataRequestDTO extends BaseRequestDTO{
     public void setFilteredStatuses(List<String> filteredStatuses) {
         this.filteredStatuses = filteredStatuses;
     }
-    
+
+    public Long getSkipRows() {
+        return skipRows;
+    }
+
+    public void setSkipRows(Long skipRows) {
+        this.skipRows = skipRows;
+    }
+
+    public Long getTakeRows() {
+        return takeRows;
+    }
+
+    public void setTakeRows(Long takeRows) {
+        this.takeRows = takeRows;
+    }
+
+    public Boolean getRequireTotalCount() {
+        return requireTotalCount;
+    }
+
+    public void setRequireTotalCount(Boolean requireTotalCount) {
+        this.requireTotalCount = requireTotalCount;
+    }
 }

@@ -60,6 +60,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.TemporalType;
+import javax.persistence.TypedQuery;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
@@ -1176,5 +1177,115 @@ public class InterfaceDAO {
             }
         }
         return lastRan;
+    }
+
+    public <T> List<T> getPaginatedStgGridDataByBuAndHostMrpType(Class<T> domain, String businessUnit, String hostMrpType, List<String> statuses, String boundType,String moduleCode, Long skipRow, Long takeRow)  {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<T> criteria = builder.createQuery(domain);
+        Root<T> root = criteria.from(domain);
+        List<Predicate> predicates = new ArrayList<>();
+        String rStatusField = "rStatus";
+        if(domain == IntSnTransTmp.class) {
+            rStatusField = "RStatus";
+        }
+        String businessUnitField = "businessUnit";
+        if(domain == StgPersonnel.class) {
+            businessUnitField = "dfltBusinessUnit";
+        }
+        if(hostMrpType != null) {
+            predicates.add(builder.in(root.get("hostMrpType")).value(hostMrpType));
+        }
+        if(statuses != null && statuses.size() > 0){
+            if(boundType.equalsIgnoreCase("in")) {
+                predicates.add(builder.in(root.get(rStatusField)).value(statuses));
+            } else if(boundType.equalsIgnoreCase("out")) {
+                predicates.add(builder.in(root.get("transtat")).value(statuses));
+            }
+        } else {
+            List<String> excludedStatuses = new ArrayList(){
+                {
+                    add("E");
+                    add("C");
+                }
+            };
+            if(boundType.equalsIgnoreCase("in")) {
+                excludedStatuses.add("A");
+                predicates.add(root.get(rStatusField).in(excludedStatuses).not());
+            } else if(boundType.equalsIgnoreCase("out")) {
+                excludedStatuses.add("R");
+                predicates.add(root.get("transtat").in(excludedStatuses).not());
+            }
+        }
+
+        if(moduleCode != null) {
+            if (moduleCode.contains(";")) {
+                List<String> moduleCodeList = new ArrayList<>();
+                moduleCodeList = Arrays.asList(moduleCode.split(";"));
+                predicates.add(builder.in(root.get("moduleCode")).value(moduleCodeList));
+            } else {
+                predicates.add(builder.in(root.get("moduleCode")).value(moduleCode));
+            }
+        }
+
+        predicates.add(builder.in(root.get(businessUnitField)).value(businessUnit));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<T> response = session.createQuery(criteria).setFirstResult(skipRow.intValue()).setMaxResults(takeRow.intValue()).list();
+        return response;
+    }
+
+    public <T> Long getPaginatedCountForStgGridDataByBuAndHostMrpType(Class<T> domain, String businessUnit, String hostMrpType, List<String> statuses, String boundType,String moduleCode)  {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<Long> criteria = builder.createQuery(Long.class);
+        Root<T> root = criteria.from(domain);
+        List<Predicate> predicates = new ArrayList<>();
+        String rStatusField = "rStatus";
+        if(domain == IntSnTransTmp.class) {
+            rStatusField = "RStatus";
+        }
+        String businessUnitField = "businessUnit";
+        if(domain == StgPersonnel.class) {
+            businessUnitField = "dfltBusinessUnit";
+        }
+        if(hostMrpType != null) {
+            predicates.add(builder.in(root.get("hostMrpType")).value(hostMrpType));
+        }
+        if(statuses != null && statuses.size() > 0){
+            if(boundType.equalsIgnoreCase("in")) {
+                predicates.add(builder.in(root.get(rStatusField)).value(statuses));
+            } else if(boundType.equalsIgnoreCase("out")) {
+                predicates.add(builder.in(root.get("transtat")).value(statuses));
+            }
+        } else {
+            List<String> excludedStatuses = new ArrayList(){
+                {
+                    add("E");
+                    add("C");
+                }
+            };
+            if(boundType.equalsIgnoreCase("in")) {
+                excludedStatuses.add("A");
+                predicates.add(root.get(rStatusField).in(excludedStatuses).not());
+            } else if(boundType.equalsIgnoreCase("out")) {
+                excludedStatuses.add("R");
+                predicates.add(root.get("transtat").in(excludedStatuses).not());
+            }
+        }
+
+        if(moduleCode != null) {
+            if (moduleCode.contains(";")) {
+                List<String> moduleCodeList = new ArrayList<>();
+                moduleCodeList = Arrays.asList(moduleCode.split(";"));
+                predicates.add(builder.in(root.get("moduleCode")).value(moduleCodeList));
+            } else {
+                predicates.add(builder.in(root.get("moduleCode")).value(moduleCode));
+            }
+        }
+
+        predicates.add(builder.in(root.get(businessUnitField)).value(businessUnit));
+        criteria.select(builder.count(root)).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        TypedQuery<Long> response = session.createQuery(criteria);
+        return response.getSingleResult();
     }
 }

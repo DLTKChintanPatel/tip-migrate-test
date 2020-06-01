@@ -92,6 +92,7 @@ import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridColumnsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridColumnsresponseDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridDataRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridDataResponseDTO;
+import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridGenericDataCountDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridGenericDataDTO;
 import com.tiptech.tipqaservices.dto.GetAgentOverwriteSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAgentOverwriteSettingsResponseDTO;
@@ -2181,7 +2182,15 @@ public class InterfaceService {
                     gridResults.setStgDepartmentsData(departmentsData);
                     break;
                 case "Commodity":
-                    List<StgCommCode> stgCommCodeData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgCommCode.class, businessUnit, hostMrpType ,statuses, boundType, null);
+                    List<StgCommCode> stgCommCodeData;
+                    if (!Objects.isNull(request.getTakeRows()) && !Objects.isNull(request.getSkipRows())) {
+                        stgCommCodeData = interfaceDAO.getPaginatedStgGridDataByBuAndHostMrpType(StgCommCode.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows());
+                    } else {
+                        stgCommCodeData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgCommCode.class, businessUnit, hostMrpType ,statuses, boundType, null);
+                    }
+                    if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgCommCode.class, businessUnit, hostMrpType ,statuses, boundType, null));
+                    }
                     gridResults.setStgCommCodeData(stgCommCodeData);
                     break;
                 case "Contract":
