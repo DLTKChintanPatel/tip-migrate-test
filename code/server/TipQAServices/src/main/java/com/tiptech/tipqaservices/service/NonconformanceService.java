@@ -3879,7 +3879,11 @@ public class NonconformanceService {
                 break;
             case WA:
                 //do not allow lose if disposition codes prevent it.
-                BaseDTO validDispCode = getNcValidateDispositionCodes(nonconformObj.getNcsn(), nonconformObj.getBusinessUnit(), req.isFromInterface());
+                BaseDTO validDispCode = getNcValidateDispositionCodes(
+                        nonconformObj.getNcsn(),
+                        nonconformObj.getBusinessUnit(),
+                        req.isFromInterface(),
+                        finalStatus);
                 if(!isNullorEmpty(validDispCode.getMessage())){
                     response.setMessage(validDispCode.getMessage());
                     doSave = false;
@@ -3894,7 +3898,11 @@ public class NonconformanceService {
                 break;
             case WCL:
                 //do not allow lose if disposition codes prevent it.
-                validDispCode = getNcValidateDispositionCodes(nonconformObj.getNcsn(), nonconformObj.getBusinessUnit(), req.isFromInterface());
+                validDispCode = getNcValidateDispositionCodes(
+                        nonconformObj.getNcsn(),
+                        nonconformObj.getBusinessUnit(),
+                        req.isFromInterface(),
+                        finalStatus);
                 if(!isNullorEmpty(validDispCode.getMessage())){
                     response.setMessage(validDispCode.getMessage());
                     doSave = false;
@@ -3905,7 +3913,11 @@ public class NonconformanceService {
                 break;
             case CLS:
                 //do not allow lose if disposition codes prevent it.
-                validDispCode = getNcValidateDispositionCodes(nonconformObj.getNcsn(), nonconformObj.getBusinessUnit(), req.isFromInterface());
+                validDispCode = getNcValidateDispositionCodes(
+                        nonconformObj.getNcsn(),
+                        nonconformObj.getBusinessUnit(),
+                        req.isFromInterface(),
+                        finalStatus);
                 if(!isNullorEmpty(validDispCode.getMessage())){
                     response.setMessage(validDispCode.getMessage());
                 } else {
@@ -6860,7 +6872,7 @@ public class NonconformanceService {
         return response;
     }
     
-    public BaseDTO getNcValidateDispositionCodes(long ncsn, String businessUnit, boolean fromInterface) {
+    public BaseDTO getNcValidateDispositionCodes(long ncsn, String businessUnit, boolean fromInterface, NonconformanceStatus nextStatus) {
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList;
         if(fromInterface) {
@@ -6873,7 +6885,7 @@ public class NonconformanceService {
         List<NcLineDataDTO> ncLines = nonconformanceLineDAO.getOrderedNCLineDispositions(ncsn, businessUnit);
         for(NcLineDataDTO line : ncLines) {
             GDispCodes disp = dispositionCodesDAO.getDisposition(line.getDisposition(), businessUnitList);
-            if(disp != null && ("P").equals(disp.getMrpDisCode())){
+            if(disp != null && ("P").equals(disp.getMrpDisCode()) && NonconformanceStatus.CLS.equals(nextStatus)){
                 if(("WD").equals(nonconform.getNcStatus())){
                     response.setMessage("DISPOSITION_PREVENT_CLOSURE_ON_WD");
                 } else if(("WCL").equals(nonconform.getNcStatus())) {

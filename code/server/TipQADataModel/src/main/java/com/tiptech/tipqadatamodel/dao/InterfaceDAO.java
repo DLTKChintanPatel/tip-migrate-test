@@ -1,4 +1,4 @@
-// LINT_TAG D47F7A657CAB6D6EBB4EA0978749F38FC0DCEF21B994C05BCB7B651C2CE8CC0A
+// LINT_TAG 7E06E3CDC37C9B256E144BC8766DBEA4878C034C880DE62617A6B0BAF1485685
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -393,7 +393,13 @@ public class InterfaceDAO {
             AgentInfoDTO dto = new AgentInfoDTO(queryResult);
             String tableName = getTableName(dto.getAgentType());
             dto.setLastImportDate(getHostLastImportDateForDTO(dto, tableName, businessUnit));
-            response.add(dto);
+            if (dto.getInterfaceType().equals("ORACLETOQA")) {
+                if (businessUnitHelperDAO.checkDefaultOracleInboundAgents(dto.getAgentType(), dto.getInterfaceType())) {
+                    response.add(dto);
+                }
+            } else {
+                response.add(dto);
+            }
         }
         return response;
     }
@@ -608,12 +614,15 @@ public class InterfaceDAO {
             response.setBusinessUnit(businessUnit);
             response.setTableName(tableName);
         }
+        if (Objects.isNull(response.getDateModified())) {
+            response.setDateModified(dateUtils.getDateForMissingGHostTableDate());
+        }
         return response;
     }
     
     public void setAgentHostTableDate(GHostTableDates hostDateObj, Date currentDate, Date lastRan) throws SQLException {
         
-        if (!Objects.isNull(currentDate) && currentDate.after(lastRan)) {
+        if (!Objects.isNull(currentDate) && !currentDate.before(lastRan)) {
             hostDateObj.setDateModified(currentDate);
             Transaction tx = null;
             Session session = sessionFactory.openSession();
