@@ -1,4 +1,4 @@
-// LINT_TAG 28A535CBEF60E050A65B5DFA1484D5B1056D288EFB08D47F7F8EC961E54D6A18
+// LINT_TAG D9C1D69AC3059060A2A216C6A91B764E5A6E991C12FD3B914B9E112C2E454B05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.dto.CriteriaDetailReportDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AmAuditToCommCodeTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPgrpTabDTO;
@@ -281,17 +282,18 @@ public class AuditProcessReportService {
                 memoRequest.setBusinessUnit(criteria.getAmResult().getBusinessUnit());
                 MemoResponseDTO memoResponse = new MemoResponseDTO();
                 memoResponse = auditService.getMemoText(memoRequest);
-                criteriaDetailReportRow.setDescriptionText1(memoResponse.getText().replaceAll("\\<.*?\\>", ""));
+//                criteriaDetailReportRow.setDescriptionText1(memoResponse.getText().replaceAll("\\<.*?\\>", "")); // invalid regex, not all html tags are removing
+                criteriaDetailReportRow.setDescriptionText1(StringHelper.filterMemoTextForPdf(memoResponse.getText())); // only taking the elements inside the body tag
             }
-            if(criteria.getAmResult().getResultMtsn() != 0){
+            if(criteria.getAmResult().getResultMtsn() != null && criteria.getAmResult().getResultMtsn() != 0){
                 MemoRequestDTO memoRequest = new MemoRequestDTO();
                 memoRequest.setMtsn(criteria.getAmResult().getResultMtsn());
                 memoRequest.setBusinessUnit(criteria.getAmResult().getBusinessUnit());
                 MemoResponseDTO memoResponse = new MemoResponseDTO();
                 memoResponse = auditService.getMemoText(memoRequest);
-                criteriaDetailReportRow.setDescriptionText2(memoResponse.getText().replaceAll("\\<.*?\\>", ""));
+                criteriaDetailReportRow.setDescriptionText2(StringHelper.filterMemoTextForPdf(memoResponse.getText()));
             }
-            
+
             List<LabelValuePairDTO> criteriaContents = new ArrayList<>();
             if(!isNullorEmpty(criteria.getAmResult().getCritCode())){
                 criteriaContents.add(new LabelValuePairDTO(languageMap.get("critCode"), criteria.getAmResult().getCritCode()));
@@ -301,7 +303,7 @@ public class AuditProcessReportService {
             }
             if(!isNull(criteria.getAmResult().getCritRev()) && criteria.getAmResult().getCritRev() != null){
                 criteriaContents.add(new LabelValuePairDTO(languageMap.get("critRev"), String.valueOf(criteria.getAmResult().getCritRev())));
-            }  
+            }
             if(!isNullorEmpty(criteria.getAmResult().getCritType())){
                 criteriaContents.add(new LabelValuePairDTO(languageMap.get("critType"), criteria.getAmResult().getCritType()));
             }
@@ -352,7 +354,7 @@ public class AuditProcessReportService {
             memoRequest.setBusinessUnit(amRecord.getBusinessUnit());
             MemoResponseDTO memoResponse = new MemoResponseDTO();
             memoResponse = auditService.getMemoText(memoRequest);
-            criteriaDetailReport.setDescriptionText1(memoResponse.getText());
+            criteriaDetailReport.setDescriptionText1(StringHelper.filterMemoTextForPdf(memoResponse.getText()));
         }
         
         List<LabelValuePairDTO> labelValuePair = new ArrayList<>();
