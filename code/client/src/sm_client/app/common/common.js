@@ -1,4 +1,4 @@
-// LINT_TAG 2896CB656B52FE544D78740BA15F913FE8E8AFAB0C7CBE523BF6D95FFB355BED
+// LINT_TAG 79681B30B3AA304EFE436EB3BCE9CA504521406D416716F1ECD6F1791FDA0F59
 import angular from 'angular';
 import RestServiceProvider from './dataservice/restServiceProvider';
 import DataService from './dataservice/dataService';
