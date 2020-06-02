@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2020
    mods by: Enosis
    date: 06/02/2020
-   versions: 10.0.0.12
+   versions: 10.0.0.13
    issue: TQ-2316
    desc:  DROP ELEMENT_SPEC_DATA COLUMN AND ADD ELEMENT_SPEC_INPUT_TYPE AND ELEMENT_SPEC_INPUT_VALUE COLUMN in G_UI_RECORDS_TO_ELEMENTS AND UPDATE UNIQUE INDEX
 */
@@ -13,7 +13,7 @@ DECLARE @res int
 DECLARE @ex int
 select @filename = 'm200602a'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.12';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.13';
 if @res = 1
 Begin
   PRINT 'skipped ' + @filename 

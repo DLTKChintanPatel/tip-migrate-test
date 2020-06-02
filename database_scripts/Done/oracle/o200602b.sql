@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
        date: 05/19/2020
-   versions: 10.0.0.12
+   versions: 10.0.0.13
       issue: TQ-1623
        desc: Update ELEMENT_SPEC_INPUT_TYPE and ELEMENT_SPEC_INPUT_VALUE to be N/A
 */
@@ -19,7 +19,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
   filename := 'o200602b';
-  res := update_begin_step(filename, '10.0.0.12');
+  res := update_begin_step(filename, '10.0.0.13');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));
