@@ -1094,6 +1094,15 @@ class NcIdentificationController extends NonconformanceController {
             self.lookUpUIElementById.ncQtyNc.drawRedBorder = false;
         }
 
+        // 40756 - If supplier validation type set to "N" and supplier is not null then a site code is required.
+        if ( this.userData && (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') && self.ncType && ('N' == self.ncType.snValidate)) {
+            if ((self.ncRecord.ncSupplier != "" || self.ncRecord.ncSupplier != undefined) && self.ncRecord.siteCode == null) {
+                self.warningMessage = self.vari[0].PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING;
+                angular.element('#warningMessNcIdent').modal('show');
+                defer.resolve(false);
+            }
+        }
+        
         if (self.ncRecord.ncSummary && self.ncRecord.ncSummary.length > 255) {
             self.warningMessage = self.vari[0].NC_SUMMARY_IS_TOO_LONG;
             self.focusId = 'ncSummary';

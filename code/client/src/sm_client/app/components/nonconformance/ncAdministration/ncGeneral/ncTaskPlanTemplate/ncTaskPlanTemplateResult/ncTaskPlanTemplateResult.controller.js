@@ -1,4 +1,4 @@
-// LINT_TAG 26CF2F991F3072FE49630E725C286D7FBF14D6E52334A4D6A17EC13B87784CD2
+// LINT_TAG C201B2486A4F0A6366DA0F99EFADFB7937B43A67D1407704D2229EE884051097
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -35,7 +35,8 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         } else if (this.domain.selectedTemplateName) {
             this.loadTaskCodeTemplateData();
         }
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = this.enums.NC_TASK_PLAN_TEMPLATE_RESULT_LIST_CONTAINER;
+        this.gridListGenericName = this.enums.NC_TASK_PLAN_TEMPLATE_RESULT_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs();
 
         this.disabledUpperDataField = true;
@@ -413,8 +414,10 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             "mode":          'cell',
             "allowUpdating": true,
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && !self.newRec) {
                 e.component.selectRowsByIndexes(0);
@@ -585,6 +588,11 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                     self.taskCodeDataEdited = true;
                 };
             }
+        };
+
+        gridConfig.stateStoring = initGridStateStoring( self, self.gridListContainer, self.gridListGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0], false );
         };
 
         return gridConfig;

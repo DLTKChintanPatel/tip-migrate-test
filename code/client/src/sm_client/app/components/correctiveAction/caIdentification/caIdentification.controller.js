@@ -1900,6 +1900,16 @@ class CaIdentificationController extends CorrectiveActionController {
             return false;
         }
 
+        // 40756 - If supplier validation type set to "N" and supplier is not null then a site code is required.
+        if ( this.userData && (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') && self.caType && ('N' == self.caType.snValidate)) {
+            if ((self.caRecord.caSupplier != "" || self.caRecord.caSupplier != undefined) && self.caRecord.siteCode == null ) {
+                self.warningMessage = self.vari[0].PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING;
+                angular.element('#warningMessCaIdent').modal('show');
+                this.validData = false;
+                return false;
+            }
+        }
+
         if (this.caRecord.caSummary && this.caRecord.caSummary.length > 255) {
             this.warningMessage = self.vari[0].CA_SUMMARY_IS_TOO_LONG;
             this.focusId = 'caSummary';

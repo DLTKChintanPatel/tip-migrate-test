@@ -1,4 +1,4 @@
-// LINT_TAG C13637A25768692799A5A927DDE81BC1A46D7B42148E6D8EBE1DCAEDF3DAC965
+// LINT_TAG 62204F1054227E1558B9789FB2C89B0B31F1A9F2B263E3A7C967685A1DA71127
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -601,11 +601,11 @@ class MaterialAllocationController extends ComponentController {
             let params = {
                 "materialAllocationList":    newAllocList,
                 "partNumber":                this.domain.currentUpperSelectedRecord.partNumber,
-                "serialNumbers":             serialNumbers,
+                "serialNumbers":             serialNumbers || [],
                 "businessUnit":              this.userData.businessUnit,
                 "materialExpirSupOverrides": this.materialExpirSupOverrides,
                 "continueClicked":           continueClicked,
-                "workingQty":                this.domain.currentLowerSelectedRecord.totalQtyToAllocate,
+                "workingQty":                this.workingQty,
             };
 
             this.materialAllocationService.saveData(params).then(result => {

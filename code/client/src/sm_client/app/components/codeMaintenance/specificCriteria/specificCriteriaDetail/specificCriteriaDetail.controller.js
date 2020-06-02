@@ -596,6 +596,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             } else {
                 this.inspectionLevelDisable = false;
             }
+            this.percentQtyDisable = true;
         } else if ( this.critRecord.planCode == "1916" ) {
             let cls = this.critRecord.classification;
             let level = this.getFieldValue( "classification", cls, "classification", this.classCodeList );

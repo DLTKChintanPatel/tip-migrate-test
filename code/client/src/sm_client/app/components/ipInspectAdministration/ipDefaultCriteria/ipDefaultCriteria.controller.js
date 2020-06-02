@@ -444,6 +444,7 @@ class IpDefaultCriteriaController extends ComponentController {
             } else {
                 this.inspectionLevelDisable = false;
             }
+            this.percentageQtyDisable = true;
         } else if (this.critRecord.planCode == "1916") {
             let cls = this.critRecord.classification;
             let level = this.getFieldValue("classCriticalityCode", cls, "classification", this.classCodeList);

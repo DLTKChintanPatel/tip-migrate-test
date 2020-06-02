@@ -1,4 +1,4 @@
-// LINT_TAG A73A5A0BB84E9A951690607C98CD4A72F915717E0D8945BA5A3CC65B9D7E0DDA
+// LINT_TAG E80DBBED9043D15885FB4A571447DD9BFB777CBA2FE2DBFBE8F3F02F19817E50
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -564,6 +564,8 @@ class ReassigneeFindFormController {
         $("#newAssigneeId").css("border-color", "");
         angular.element('#reassignModel').modal('hide');
         if (this.fromModuleScreen == "MASS_CA_NC_COMM") {
+            parentScope.cancelReassignModal();
+        } else if (parentScope.cancelReassignModal) {
             parentScope.cancelReassignModal();
         }
     }
