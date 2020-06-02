@@ -1,4 +1,4 @@
-// LINT_TAG C8C16A6D2811DA01BB7B363B251966234272E69DF17EEB78C7BF910A535EB600
+// LINT_TAG ED46C0A56D947A1538ECB7166F1A513FBA862FF76FCA1E7EE18603EAF98A332B
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -439,7 +439,11 @@ class SmSurveyResultsController extends SupplierMasterController {
             isValid = false;
         }
         if (!isValid) {
-            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS'];
+            if (!this.domain.currentSiteCode) {
+                this.warningMessage = this.vari[0]['PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING'];
+            } else {
+                this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS'];
+            }
             angular.element('#warningMess').modal('show');
         }
         $log.info("validateRequired: " + isValid);
