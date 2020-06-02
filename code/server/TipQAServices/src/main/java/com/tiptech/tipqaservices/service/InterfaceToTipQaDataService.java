@@ -1,4 +1,4 @@
-// LINT_TAG 6C748460D9A35BAC12C9F5AEAADE2529C2151CA5E9A8DD48001FCEBB44F11321
+// LINT_TAG FC64EAF9E110E5989D53C9B5C0FFD9AEFE14CB064CC3C514F88D4EF9BF00CEC2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,7 +38,6 @@ import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtTstStationDAO;
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
-import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
@@ -458,9 +457,8 @@ public class InterfaceToTipQaDataService {
     @Autowired
     private SrSetupDAO srSetupDAO;
 
-
     @Autowired
-    private InterfaceDAO interfaceDAO;
+    private InterfaceService interfaceService;
 
     @Autowired
     private StgAslStatusDAO stgAslStatusDAO;
@@ -2010,7 +2008,7 @@ public class InterfaceToTipQaDataService {
             mergedPropertiesToSkip.add("rStatus");
             mergedPropertiesToSkip.add("RStatus");
 
-            List<GAgentOverwriteSettings> overwriteSettings = interfaceDAO.getAgentOverwriteSettings(
+            List<GAgentOverwriteSettings> overwriteSettings = interfaceService.getAgentOverwriteSettings(
                     agentInfo.getInterfaceType(), agentInfo.getAgentType(), agentInfo.getBusinessUnit());
 
             Map<String, String> mapDbColToClassProp = getDbColToClassProp(target, targetObjectProperties);
@@ -7982,7 +7980,7 @@ stgSpecificCriteria.getSiteCode() : null,
         UpdateSnUpperLevelRequestDTO requestDTO = new UpdateSnUpperLevelRequestDTO();
         applyOverwriteSettings(logId, agentInfo, stgSnConfig, snUpperLevel, false, new HashMap<>(), skipProperties);
 
-        List<GAgentOverwriteSettings> overwriteSettings = interfaceDAO.getAgentOverwriteSettings(
+        List<GAgentOverwriteSettings> overwriteSettings = interfaceService.getAgentOverwriteSettings(
                 agentInfo.getInterfaceType(), agentInfo.getAgentType(), agentInfo.getBusinessUnit());
 
         List<String> targetObjectProperties = getObjectProperties(snUpperLevel);
