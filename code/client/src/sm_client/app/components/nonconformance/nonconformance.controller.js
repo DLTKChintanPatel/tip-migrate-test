@@ -1,4 +1,4 @@
-// LINT_TAG BBF45F9D2A7392F2734560A8B8BD7CDD01849328DAC990F0AF6342E10F576823
+// LINT_TAG B98E147218DC9999A8B40FA9BF922302C27ADF0766C72F770F245661E0F496F3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2969,10 +2969,13 @@ class NonconformanceController extends ComponentController {
 
     /**Save screen to custom elements relation in database */
     updateRecordsToElementsRelation() {
-        let elementIds = {};
+        let elementSpecData = [];
         for (let element in this.lookUpUIElementById) {
             if (this.lookUpUIElementById[element].isCustomElement) {
-                elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                let spec = {};
+                spec.elementId = this.lookUpUIElementById[element].elementId;
+                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                elementSpecData.push(spec);
             }
         }
         if (this.hasCustomElement && this.isCustomElementUpdated) {
@@ -2982,7 +2985,7 @@ class NonconformanceController extends ComponentController {
                 "moduleRev":         this.ncType.typeRev,
                 "moduleName":        "NC",
                 "loginId":           this.userData.loginId,
-                "elementIds":        elementIds,
+                "elementSpecData":   elementSpecData,
                 "screenName":        this.name,
                 "businessUnit":      this.userData.businessUnit
             };

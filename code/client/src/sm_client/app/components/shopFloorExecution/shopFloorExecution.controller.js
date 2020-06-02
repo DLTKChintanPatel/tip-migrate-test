@@ -1,4 +1,4 @@
-// LINT_TAG 7A9D727FA1A53E6D0FA0DD8EEC5AC1E3966678152DAC869C8A0378DD6089364
+// LINT_TAG FA7FCACD16BD8C18D2A6720BA298C7840B353D4870D92944A824A4A62C93ED6E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4481,6 +4481,7 @@ class ShopFloorExecutionController extends ComponentController {
                         //For operation level
                         for (let i = 0; i < this.customDataCaptureView.length; i++) {
                             //
+                            this.customDataCaptureView[i].addedToCustomDTO = false; //To support duplicate element saving
                             this.customDataCaptureView[i].id = this.customDataCaptureView[i].elementId;
                             this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T" ? true : false;
                             this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
@@ -4568,16 +4569,26 @@ class ShopFloorExecutionController extends ComponentController {
                                 this.customDataCaptureView[i].labelOrig = this.customDataCaptureView[i].label;
                                 let elementSpecData = this.customDataCaptureView[i].elementSpecData ? JSON.parse(this.customDataCaptureView[i].elementSpecData) : {};
                                 let label = "";
+                                let bindValue = {};
+                                bindValue.elementId = this.customDataCaptureView[i].elementId;
+                                bindValue.specData = {};
                                 if (this.customDataCaptureView[i].assetInputType === "assetNumber" ) {
-                                    this.customDataCaptureView[i].assetNumber = this.customDataCaptureView[i].assetNumber || elementSpecData.assetNumber || '';
+                                    this.customDataCaptureView[i].assetNumber = this.customDataCaptureView[i].assetNumber || this.customDataCaptureView[i].elementSpecInputValue || '';
                                     label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', this.customDataCaptureView[i].assetNumber || '');
+                                    bindValue.specData.type = this.customDataCaptureView[i].assetInputType;
+                                    bindValue.specData.value = this.customDataCaptureView[i].assetNumber;
                                 } else if (this.customDataCaptureView[i].assetInputType === 'assetFamily') {
-                                    this.customDataCaptureView[i].assetFamily = this.customDataCaptureView[i].assetFamily || elementSpecData.assetFamily || '';
+                                    this.customDataCaptureView[i].assetFamily = this.customDataCaptureView[i].assetFamily || this.customDataCaptureView[i].elementSpecInputValue || '';
                                     label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', this.customDataCaptureView[i].assetFamily || '');
+                                    bindValue.specData.type = this.customDataCaptureView[i].assetInputType;
+                                    bindValue.specData.value = this.customDataCaptureView[i].assetFamily;
                                 } else {
                                     label = '""';
                                 }
                                 this.customDataCaptureView[i].label = label;
+                                /*Element Id is not unique for recordAsset type as it can
+                                be duplicated */
+                                this.customDataCaptureView[i].bindValue = JSON.stringify(bindValue);
                             }
                             if (this.customDataCaptureView[i].elementType === 'timeLapseEvent') {
                                 this.getMinStepSn().then(minStepSn => {
@@ -5038,7 +5049,6 @@ class ShopFloorExecutionController extends ComponentController {
                 case 'input':
                 case 'checkbox':
                 case 'dropdown':
-                case 'recordAsset':
                 case 'radiogroup': {
                     this.customElementData[dataFromDb.elementId] = dataFromDb.textValue;
                     break;
@@ -5106,6 +5116,11 @@ class ShopFloorExecutionController extends ComponentController {
                 case 'customDataCalculation': {
                     this.customElementData[dataFromDb.elementId] = dataFromDb.numberValue;
                     this.customDataCalculationElements[this.elementIdtoCustomElement[dataFromDb.elementId]].gridGenerated = true;
+                    break;
+                }
+                case 'recordAsset': {
+                    let key = this.formKeyForDuplicateDataSegments(dataFromDb);
+                    this.customElementData[key] = dataFromDb.textValue;
                     break;
                 }
                 default: {
@@ -5215,6 +5230,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     saveInitCustomElementsData() {
         let dataToSaveOperationLevel = this.createCustomElemenetDataDto();
+        //Prepare elements for next data collection
+        this.customDataCaptureView.forEach(record => record.addedToCustomDTO = false);
         let dataToSaveOperationPieceLevel = this.createPieceLeveCustomElemenetDataDto();
         this.dataToSave = dataToSaveOperationLevel.concat(dataToSaveOperationPieceLevel);
         this.validateCustomElementsData(this.dataToSave);
@@ -5416,14 +5433,25 @@ class ShopFloorExecutionController extends ComponentController {
             for (let key in this.customElementData) {
                 if (!key.includes('ev2') && !key.includes('ev3') && !key.includes('oven')) {
                     let data = {};
-                    data.elementId = key;
-                    let element = this.customDataCaptureView.find(o => o.elementId == key);
+                    let fullKey = null;
+                    let elemSearchId = null;
+                    if (key.indexOf("specData") !== -1) {
+                        //This element is duplicable
+                        //Element id is not unique for this type
+                        fullKey = JSON.parse(key);
+                        data.elementId = fullKey.elementId;
+                    } else {
+                        data.elementId = key;
+                    }
+                    elemSearchId = data.elementId;
+                    let elements = this.customDataCaptureView.filter(o => o.elementId == elemSearchId && !o.addedToCustomDTO);
+                    elements[0].addedToCustomDTO = true;
+                    let element = elements[0];
                     data.guiElementsFk = element.guiElementsPk;
                     switch (element.elementType) {
                         case 'input':
                         case 'checkbox':
                         case 'dropdown':
-                        case 'recordAsset':
                         case 'radiogroup': {
                             data.textValue = this.customElementData[key];
                             break;
@@ -5475,6 +5503,17 @@ class ShopFloorExecutionController extends ComponentController {
                                 data.numberValue = this.customElementData[key];
                             } else {
                                 data = null;
+                            }
+                            break;
+                        }
+                        case 'recordAsset': {
+                            if (!this.isNullOrEmpty(fullKey)) {
+                                data.textValue = this.customElementData[key];
+                                let specData = fullKey.specData;
+                                if (!this.isNullOrEmpty(specData)) {
+                                    data.elementSpecInputType = specData.type;
+                                    data.elementSpecInputValue = specData.value;
+                                }
                             }
                             break;
                         }
@@ -10691,6 +10730,21 @@ class ShopFloorExecutionController extends ComponentController {
     viewTimeModalClickOk() {
         angular.element("#viewClockedTime").modal("hide");
         this.setFocusToBarcodeInput("barCodeInput");
+    }
+
+    formKeyForDuplicateDataSegments(element) {
+        let key = {
+            "elementId": element.elementId,
+        };
+        if (!this.isNullOrEmpty(element.elementSpecInputType) && !this.isNullOrEmpty(element.elementSpecInputValue)) {
+            key.specData = {
+                "type":  element.elementSpecInputType,
+                "value": element.elementSpecInputValue
+            };
+        } else {
+            key.specData = {};
+        }
+        return JSON.stringify(key);
     }
 }
 
