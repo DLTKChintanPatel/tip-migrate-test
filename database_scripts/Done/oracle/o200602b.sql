@@ -32,14 +32,9 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 		
-		Execute Immediate
-			'update G_UI_RECORDS_TO_ELEMENTS set ELEMENT_SPEC_INPUT_TYPE = ''N/A'' where ELEMENT_SPEC_INPUT_TYPE IS NULL';
-			
-		Execute Immediate
-			'update G_UI_RECORDS_TO_ELEMENTS set ELEMENT_SPEC_INPUT_VALUE = ''N/A'' where ELEMENT_SPEC_INPUT_VALUE IS NULL';
-			
-			
-		-- ----------------------------------------------------------------------
+		-- TO Delete
+				
+	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
