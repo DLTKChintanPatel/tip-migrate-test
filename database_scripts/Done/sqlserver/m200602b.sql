@@ -26,9 +26,7 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------	
 	
-	UPDATE G_UI_RECORDS_TO_ELEMENTS SET ELEMENT_SPEC_INPUT_TYPE = 'N/A' WHERE ELEMENT_SPEC_INPUT_TYPE IS NULL;
-	
-	UPDATE G_UI_RECORDS_TO_ELEMENTS SET ELEMENT_SPEC_INPUT_VALUE = 'N/A' WHERE ELEMENT_SPEC_INPUT_VALUE IS NULL;
+	-- ORACLE ONLY SQL
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
