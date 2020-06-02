@@ -1,4 +1,4 @@
-// LINT_TAG 3A68089928769E9CC7075F5A378EDF5E104201A6F10EAEA7AC9355319778A9
+// LINT_TAG 8C9747800443F9238C605F19AB54977D542C845E625380DA0C1F2DC5FF0AE746
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2480,6 +2480,25 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return true;
     }
 
+    private String getVendorViewSql(String viewName, GBusinessUnit gBusinessUnit, Boolean flag) {
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("select * from " );
+        sql.append(viewName);
+        sql.append(" where ( upper(ORG_ID) in :operatingUnits or  upper(ORG_ID) is NULL ) ");
+        sql.append("and (LAST_UPDATE_DATE > :lastRan ) ");
+
+        if(flag) {
+            if ("T".equals(gBusinessUnit.getOraPurchaseSupplierOnly())) {
+                sql.append(" and (PURCHASING_SITE_FLAG = 'Y') ");
+            }
+            if ("T".equals(gBusinessUnit.getOraVendorSupplierOnly())) {
+                sql.append(" and (V_TYPE = 'VENDOR')");
+            }
+        }
+        return sql.toString();
+    }
+    
     private boolean setVendorContact(StgVendorSites vendorSites, String contactName, String contactPhone, String contactEmail) {
         if (!isNull(vendorSites.getContact1())) {
             if (!isNull(vendorSites.getContact2())) {
