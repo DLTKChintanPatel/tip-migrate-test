@@ -72,11 +72,9 @@ public class GNotificationDAO {
             tx.setTimeout( 1000 );
             session.saveOrUpdate(gNotification );
             tx.commit();
-            session.close();
             isSuccess = true;
         } catch ( IllegalArgumentException e ) {
             tx.rollback();
-            session.close();
             Exception exception = new Exception( e );
             throw exception;
         } finally {

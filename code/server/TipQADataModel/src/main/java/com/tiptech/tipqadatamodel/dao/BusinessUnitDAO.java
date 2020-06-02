@@ -472,7 +472,6 @@ public class BusinessUnitDAO extends BaseDAO {
            session.saveOrUpdate(object);
 
            tx.commit();
-           session.close();
         }catch(Exception e){
             if(tx != null){
                 tx.rollback();

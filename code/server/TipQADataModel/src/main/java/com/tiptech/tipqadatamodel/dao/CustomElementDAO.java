@@ -1057,7 +1057,6 @@ public class CustomElementDAO extends BaseDAO {
            tx.setTimeout(1000);
            session.save(operationToCustomRecord);
            tx.commit();
-           session.close();
            success = true;
         }catch(Exception e){
             if(tx != null){

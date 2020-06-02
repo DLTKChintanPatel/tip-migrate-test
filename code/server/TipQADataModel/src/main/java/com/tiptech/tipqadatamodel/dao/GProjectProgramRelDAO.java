@@ -116,7 +116,8 @@ public class GProjectProgramRelDAO extends BaseDAO{
            else {
                session.update(gprojectProgram);
            }
-         transaction.commit();
+           transaction.commit();
+           session.close();
        }
        catch (Exception e) {
             if (transaction!= null) {

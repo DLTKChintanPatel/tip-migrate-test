@@ -1376,10 +1376,8 @@ public class AccessControlDAO extends BaseDAO {
             session.delete(gProjectIdRel);
             session.saveOrUpdate(gProjectIdRelAudit);
             tx.commit();
-            session.close();
         } catch (IllegalArgumentException e) {
             tx.rollback();
-            session.close();
             Exception exception = new Exception(e);
             throw exception;
         } finally {
@@ -1415,10 +1413,8 @@ public class AccessControlDAO extends BaseDAO {
             session.saveOrUpdate(gProjectIdRel);
             session.saveOrUpdate(gProjectIdRelAudit);
             tx.commit();
-            session.close();
         } catch (IllegalArgumentException e) {
             tx.rollback();
-            session.close();
             Exception exception = new Exception(e);
             throw exception;
         } finally {
@@ -1472,7 +1468,6 @@ public class AccessControlDAO extends BaseDAO {
                 session.update(record);
             }
             tx.commit();
-            session.close();
         } catch (Exception e) {
             if ( tx != null ) {
                 tx.rollback();
@@ -1516,10 +1511,8 @@ public class AccessControlDAO extends BaseDAO {
                 session.update(acPersonnelTitle);
             }
             tx.commit();
-            session.close();
         } catch (IllegalArgumentException e) {
             tx.rollback();
-            session.close();
             Exception exception = new Exception(e);
             throw exception;
         } finally {
