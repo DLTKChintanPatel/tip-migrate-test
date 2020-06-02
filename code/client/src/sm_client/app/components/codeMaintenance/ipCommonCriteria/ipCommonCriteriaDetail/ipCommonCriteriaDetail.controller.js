@@ -1,4 +1,4 @@
-// LINT_TAG D53AE09773F26BE9500A6D69AC77B504294099778D6320299F8B6E44F4DD54C8
+// LINT_TAG E0A74D9C97A6EAD1D4FD0038E1C52D406986BFD41810A24A67201D857BE5C882
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -127,6 +127,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         } );
 
         this.initializeCustomDataVariables();
+        this.ipCommonCriteriaHistoryListGridContainer = this.enums.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
+        this.ipCommonCriteriaHistoryListGenericName = this.enums.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME;
         this.requiredToolsGridContainer = this.enums.REQUIRED_TOOLS_GRID_CONTAINER;
         this.requiredToolsGenericName = this.enums.REQUIRED_TOOLS_GENERIC_NAME;
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
@@ -1126,7 +1128,9 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     angular.element( "#ipCommonCriteriaDetailWarningModal" ).modal( "show" );
                 } else {
                     angular.element( "#ipCommonCriteriaAuditTrailModal" ).modal( "show" );
-                    this.ipCommonCriteriaHistoryListGridConfig = this.listGetGridConfig( this );
+                    if (!this.ipCommonCriteriaHistoryListGridConfig) {
+                        this.ipCommonCriteriaHistoryListGridConfig = this.listGetGridConfig( this );
+                    }
                     this.ipCommonCriteriaHistoryList = [];
                     if ( data.ipCommonCriteriaHistList ) {
                         this.ipCommonCriteriaHistoryList = data.ipCommonCriteriaHistList;
@@ -1227,11 +1231,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         gridConfig.onInitNewRow = ( e ) => {
             $log.info( 'onInitNewRow', e );
         };
-        gridConfig.stateStoring = initGridStateStoring( self, self.ipCommonCriteriaListGridContainer, self.ipCommonCriteriaListGenericName );
+        gridConfig.stateStoring = initGridStateStoring( self, self.ipCommonCriteriaHistoryListGridContainer, self.ipCommonCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.ipCommonCriteriaListGridContainer, self.ipCommonCriteriaListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+            getToolBarConfig( e, self, self.ipCommonCriteriaHistoryListGridContainer, self.ipCommonCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
             //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
+            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ipCommonCriteriaHistoryList );
         };
         return gridConfig;
     }
