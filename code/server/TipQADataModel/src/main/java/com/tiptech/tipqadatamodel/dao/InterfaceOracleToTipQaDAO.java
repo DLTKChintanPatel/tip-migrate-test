@@ -1,4 +1,4 @@
-// LINT_TAG B20864467BEBA16B92D8C49B91067F93B72EA5A7DA5EA7DF3C165D75F55BF628
+// LINT_TAG 8C9747800443F9238C605F19AB54977D542C845E625380DA0C1F2DC5FF0AE746
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2421,7 +2421,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return true;
     }
 
-    private String getVendorViewSql(String viewName, Date lastRan, GBusinessUnit gBusinessUnit, Boolean flag) {
+    private String getVendorViewSql(String viewName, GBusinessUnit gBusinessUnit, Boolean flag) {
         StringBuilder sql = new StringBuilder(1024);
 
         sql.append("select * from " );
@@ -2486,7 +2486,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             "Vendor agent Error: " + mainViewName + " not found");
                         return false;
                     }
-                    SQLQuery query = session.createSQLQuery( getVendorViewSql("TIPQA_VENDOR_V", lastRan, gBusinessUnit,true ));
+                    SQLQuery query = session.createSQLQuery( getVendorViewSql("TIPQA_VENDOR_V", gBusinessUnit,true ));
                     if(isNull(agentOptions.organizationID)){
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor agent Error: 'Agent Organization ID ' is null");
@@ -2569,7 +2569,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             "Vendor agent Error: " + mainViewName + " not found");
                         return false;
                     }
-                    SQLQuery query = session.createSQLQuery(getVendorViewSql("TIPQA_VENDOR_SITES_V", lastRan, gBusinessUnit, true));
+                    SQLQuery query = session.createSQLQuery(getVendorViewSql("TIPQA_VENDOR_SITES_V", gBusinessUnit, true));
                     if(isNull(agentOptions.organizationID)){
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor agent Error: 'Agent Organization ID ' is null");
@@ -2658,7 +2658,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             "Vendor agent Error: " + mainViewName + " not found");
                         return false;
                     }
-                    SQLQuery query = session.createSQLQuery(getVendorViewSql("TIPQA_VENDOR_CONTACTS_V", lastRan, gBusinessUnit, false));
+                    SQLQuery query = session.createSQLQuery(getVendorViewSql("TIPQA_VENDOR_CONTACTS_V", gBusinessUnit, false));
                     if(isNull(agentOptions.organizationID)){
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor agent Error: 'Agent Organization ID ' is null");
@@ -4030,7 +4030,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "RECEIVER_LOCATION");
         lastRan = hostDateObj.getDateModified();
-        if(!isNull(startDate) && startDate.compareTo(lastRan)>0){
+        if(!isNull(startDate) && startDate.compareTo(lastRan)>0) {
             lastRan = startDate;
         }
         StringBuilder sql = new StringBuilder(1024);
@@ -4131,7 +4131,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         String mainViewName = viewName;
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
         lastRan = hostDateObj.getDateModified();
-        if(!isNull(startDate) && startDate.compareTo(lastRan)>0)){
+        if(!isNull(startDate) && startDate.compareTo(lastRan)>0) {
             lastRan = startDate;
         }
         StringBuilder sql = new StringBuilder(1024);
