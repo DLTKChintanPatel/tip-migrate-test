@@ -1,4 +1,4 @@
-// LINT_TAG A0E04B68EE9B4F338D09EA13943FB93AA0768F2EBC6E3F7A6D35331BB2EB18B9
+// LINT_TAG 8F74348563921F64F15FA8E2EC8C291C630CAB33C147E5A94347B00BEFA8346C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -144,6 +144,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseNonconformanceDTO;
@@ -4099,6 +4100,7 @@ public class NonconformanceService {
 
         BeanUtils.copyProperties(updates, fetched, ignorePropertiesArr);
 
+        fetched.setNcDeptResp(updates.getNcDeptResp()); // to set null when updates's nc dept resp is null.
         fetched.setRevision(revision);
         fetched.setDateModified(utilDAO.getDBCurrentDate(session));
         fetched.setWhoModified(userInfo.getLoginId());
@@ -5471,6 +5473,13 @@ public class NonconformanceService {
     private void reassign(Session session, Nonconform nonconformance, String assignTo, NcTypeHistDTO ncTypeObj ) throws Exception {
         if (StringUtils.isNotEmpty(assignTo)) {
             nonconformance.setNcWhoResp(assignTo);
+            if(TipUtils.isApprovalGroup(assignTo)) {
+                nonconformance.setNcDeptResp(null); // approval groups don't have a dept num.
+            } else {
+                AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(assignTo, nonconformance.getBusinessUnit());
+                String ncDeptResp = (acIdsBum != null) ? acIdsBum.getDeptNum() : null;
+                nonconformance.setNcDeptResp(ncDeptResp);
+            }
         }
         
         if("T".equals(ncTypeObj.getResetEscIfReassign())){
