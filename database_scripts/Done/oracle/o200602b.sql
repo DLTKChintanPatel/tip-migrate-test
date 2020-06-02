@@ -5,7 +5,7 @@
        date: 05/19/2020
    versions: 10.0.0.13
       issue: TQ-1623
-       desc: Update ELEMENT_SPEC_INPUT_TYPE and ELEMENT_SPEC_INPUT_VALUE to be N/A
+       desc: ADD ELEMENT_SPEC_INPUT_TYPE AND ELEMENT_SPEC_INPUT_VALUE COLUMN in SN_CUSTOM_DATA
 */
 
 DECLARE 
@@ -18,7 +18,7 @@ DECLARE
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-  filename := 'o200602b';
+  filename := 'o200602c';
   res := update_begin_step(filename, '10.0.0.13');
   if res = 1 then
     Begin
@@ -32,9 +32,21 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 		
-		-- TO Delete
-				
-	  -- ----------------------------------------------------------------------
+		BEGIN
+	      Execute Immediate 'alter table SN_CUSTOM_DATA add ELEMENT_SPEC_INPUT_TYPE varchar2(20 char)';
+	    EXCEPTION
+	      WHEN column_exists THEN
+	        NULL;
+	    END;
+		
+		BEGIN
+	      Execute Immediate 'alter table SN_CUSTOM_DATA add ELEMENT_SPEC_INPUT_VALUE varchar2(20 char)';
+	    EXCEPTION
+	      WHEN column_exists THEN
+	        NULL;
+	    END;
+	    
+		-- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
