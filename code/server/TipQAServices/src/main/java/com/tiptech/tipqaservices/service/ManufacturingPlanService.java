@@ -1,4 +1,4 @@
-// LINT_TAG 697E216BED7DE9CAC9C6553AC6863F5630A7D9EACA90DA79353E3B4E3FA9F16C
+// LINT_TAG 9BAF59DB9839DCAE77A3DD96E4B5CAD84545EB400FF154F1E13084386604FA10
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
 import com.tiptech.tipqadatamodel.dto.GRouteOperationStepsDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
@@ -2760,15 +2761,17 @@ public class ManufacturingPlanService {
     
     private void updateSnInstructionsDataSegments(SnSpecInstructions inst, SnSpecInstructions origInst) throws Throwable{
         EnableCustomDataCaptureRequestDTO dataCapture = new EnableCustomDataCaptureRequestDTO(inst.getSnSpecInstructionsPk(), inst.getSpecInstRev(), "SN", "specificInstructions", true, inst.getWhoModified(), inst.getBusinessUnit());
-        Map<Long, String> elementIds = new HashMap<Long, String>();
-        Map<Long, String> elementSpcData = new HashMap<>();
+        List<ElementSpecificDataDTO> elementSpecData = new ArrayList<>();
         CustomElementGetResponseDTO allElements = customDataCaptureService.getElementsByCustomRecord(new CustomElementGetRequestDTO(origInst.getSnSpecInstructionsPk(), origInst.getSpecInstRev(), origInst.getBusinessUnit(), "SN", "specificInstructions"));
         for(CustomElementDTO element : allElements.getElements()){
-            elementIds.put(element.getElementId(), element.getIsRequired());
-            elementSpcData.put(element.getElementId(),element.getElementSpecData());
+            ElementSpecificDataDTO spec = new ElementSpecificDataDTO();
+            spec.setElementId(element.getElementId());
+            spec.setIsRequired(element.getIsRequired());
+            spec.setElementSpecInputType(element.getElementSpecInputType());
+            spec.setElementSpecInputValue(element.getElementSpecInputValue());
+            elementSpecData.add(spec);
         }
-        dataCapture.setElementIds(elementIds);
-        dataCapture.setElementSpecData(elementSpcData);
+        dataCapture.setElementSpecData(elementSpecData);
         customDataCaptureService.updateRecordsToElementsRelation(dataCapture);
     }
     

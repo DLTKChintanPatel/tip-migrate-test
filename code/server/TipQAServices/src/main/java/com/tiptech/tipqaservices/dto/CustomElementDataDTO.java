@@ -1,4 +1,4 @@
-// LINT_TAG AA0F60CD325417F166A06158350CAACDEB56AE0BD29CB4C497869E0D46775612
+// LINT_TAG CAB7E670BF6DFB9BC71F7B3D8823C7FDEBF1F72F226A716FE54EFF7A7C8937E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,8 @@ public class CustomElementDataDTO {
     private Long elapsedTime;
     private long elementId;
     private long GUiElementsFk;
+    private String elementSpecInputType;
+    private String elementSpecInputValue;
 
     public String getTextValue() {
         return textValue;
@@ -130,5 +132,22 @@ public class CustomElementDataDTO {
     public void setGUiElementsFk(long GUiElementsFk) {
         this.GUiElementsFk = GUiElementsFk;
     }
+
+    public String getElementSpecInputType() {
+        return elementSpecInputType;
+    }
+
+    public void setElementSpecInputType(String elementSpecInputType) {
+        this.elementSpecInputType = elementSpecInputType;
+    }
+
+    public String getElementSpecInputValue() {
+        return elementSpecInputValue;
+    }
+
+    public void setElementSpecInputValue(String elementSpecInputValue) {
+        this.elementSpecInputValue = elementSpecInputValue;
+    }
+
 
 }
