@@ -162,8 +162,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             String[] organizationFilter = getOrganizationIDFilters(agentOptions);
             session = sessionFactoryDeltek.openSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
-            String lastRanString =  lastRunDateFormat.format(lastRan);
-            query.setParameter("lastRan", lastRanString);
+            query.setParameter("lastRan", lastRan);
 
             addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
             result = query.list();
