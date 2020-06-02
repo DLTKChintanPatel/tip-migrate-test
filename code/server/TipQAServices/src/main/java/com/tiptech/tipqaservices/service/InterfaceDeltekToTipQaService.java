@@ -1,4 +1,4 @@
-// LINT_TAG CF7903276AB799D30139F865356624BC5821D7127FF45C53E05C49F91403E22A
+// LINT_TAG 19AFBB809022A9D66AD049F9FFA39B1126C6F49FFC9337C6C75402347EDFA45F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -188,8 +188,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
     @Autowired
     private StgPersonnelBumDAO stgPersonnelBumDAO;
-
-    private String DEFAULT_LAST_RUN = "1970-01-01 01:00:00";
 
     @Autowired
     private InterfaceDeltekToTipQaDAO interfaceDeltekToTipQaDAO;
@@ -1469,9 +1467,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     }
 
                     List<Object[]> hostOperations = interfaceDeltekToTipQaDAO.getHostWoOperations(sessionFactoryDeltek, agentOptions, mainViewName, lastRan);
-                    if(isNull(lastRan)) {
-                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
-                    }
                     currentDate = lastRan;
                     for (Object[] queryResult : hostOperations) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + (String) queryResult[9], logs);
@@ -1982,9 +1977,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER_SITE");
                 lastRan = hostDate.getDateModified();
                 List<Object[]> hostCustomerSites = interfaceDeltekToTipQaDAO.getCustomerSiteData(customerSiteViewName, lastRan, agentOptions, sessionFactoryDel);
-                if (isNull(lastRan)) {
-                    lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
-                }
                 currentDate = lastRan;
 
                 for (Object[] queryResult : hostCustomerSites) {
@@ -2076,9 +2068,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     }
 
                     List<Object[]> hostCustomers = interfaceDeltekToTipQaDAO.getCustomerData(customerViewName, lastRan, agentOptions, sessionFactoryDel);
-                    if (isNull(lastRan)) {
-                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
-                    }
                     currentDate = lastRan;
 
                     for (Object[] queryResult : hostCustomers) {
@@ -2546,9 +2535,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                                 "SubAgentOperations Error: " + mainViewName + " not found");
                         return false;
                     }
-                    if(lastRan == null){
-                        lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
-                    }
                     currentDate = lastRan;
 
                     List<Object[]> hostOperations = interfaceDeltekToTipQaDAO.getOperationsDataFromView(mainViewName, lastRan, agentOptions, sessionFactoryDEL);
@@ -2904,7 +2890,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             Date currentDate = null;
             SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
-        if(!isNull(sessionFactoryDeltek)) {
+            if(!isNull(sessionFactoryDeltek)) {
 
                 try {
                     Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewName, agentInfo);
