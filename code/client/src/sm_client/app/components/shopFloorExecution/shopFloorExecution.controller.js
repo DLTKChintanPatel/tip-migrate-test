@@ -1,4 +1,4 @@
-// LINT_TAG 7A9D727FA1A53E6D0FA0DD8EEC5AC1E3966678152DAC869C8A0378DD6089364
+// LINT_TAG FA7FCACD16BD8C18D2A6720BA298C7840B353D4870D92944A824A4A62C93ED6E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4573,12 +4573,12 @@ class ShopFloorExecutionController extends ComponentController {
                                 bindValue.elementId = this.customDataCaptureView[i].elementId;
                                 bindValue.specData = {};
                                 if (this.customDataCaptureView[i].assetInputType === "assetNumber" ) {
-                                    this.customDataCaptureView[i].assetNumber = this.customDataCaptureView[i].assetNumber || elementSpecData.assetNumber || '';
+                                    this.customDataCaptureView[i].assetNumber = this.customDataCaptureView[i].assetNumber || this.customDataCaptureView[i].elementSpecInputValue || '';
                                     label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', this.customDataCaptureView[i].assetNumber || '');
                                     bindValue.specData.type = this.customDataCaptureView[i].assetInputType;
                                     bindValue.specData.value = this.customDataCaptureView[i].assetNumber;
                                 } else if (this.customDataCaptureView[i].assetInputType === 'assetFamily') {
-                                    this.customDataCaptureView[i].assetFamily = this.customDataCaptureView[i].assetFamily || elementSpecData.assetFamily || '';
+                                    this.customDataCaptureView[i].assetFamily = this.customDataCaptureView[i].assetFamily || this.customDataCaptureView[i].elementSpecInputValue || '';
                                     label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', this.customDataCaptureView[i].assetFamily || '');
                                     bindValue.specData.type = this.customDataCaptureView[i].assetInputType;
                                     bindValue.specData.value = this.customDataCaptureView[i].assetFamily;
@@ -5049,7 +5049,6 @@ class ShopFloorExecutionController extends ComponentController {
                 case 'input':
                 case 'checkbox':
                 case 'dropdown':
-                case 'recordAsset':
                 case 'radiogroup': {
                     this.customElementData[dataFromDb.elementId] = dataFromDb.textValue;
                     break;
@@ -5119,9 +5118,9 @@ class ShopFloorExecutionController extends ComponentController {
                     this.customDataCalculationElements[this.elementIdtoCustomElement[dataFromDb.elementId]].gridGenerated = true;
                     break;
                 }
- 		case 'recordAsset': {
-                    let key = this.formKeyForDuplicateDataSegments(dataFromDb[i]);
-                    this.customElementData[key] = dataFromDb[i].textValue;
+                case 'recordAsset': {
+                    let key = this.formKeyForDuplicateDataSegments(dataFromDb);
+                    this.customElementData[key] = dataFromDb.textValue;
                     break;
                 }
                 default: {
