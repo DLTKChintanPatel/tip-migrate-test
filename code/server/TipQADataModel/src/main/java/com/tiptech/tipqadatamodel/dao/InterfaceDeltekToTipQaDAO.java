@@ -24,7 +24,6 @@ import javax.annotation.PreDestroy;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -50,7 +49,6 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         HostConnectionUtils.destroyConnectionFactories();
     }
 
-    private SimpleDateFormat lastRunDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
 
     private String[] getOrganizationIDFilters(DeltekToQAOptions agentOptions) {
         String organizationID = agentOptions.companyID;
@@ -122,8 +120,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     private void setLastRanQueryParam(SQLQuery query, Date lastRan) {
-            String lastRanString = lastRunDateFormat.format(lastRan);
-            query.setParameter("lastRan", lastRanString);
+            query.setParameter("lastRan", lastRan);
     }
 
     private void setOrganizationIdFilterParameter(DeltekToQAOptions agentOptions, SQLQuery query) {
@@ -228,14 +225,11 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             if (!agentOptions.companyID.isEmpty()) {
                 query.setParameterList("hostOrganizationFilter", agentOptions.companyID.split(";"));
             }
-            String partLastRanString = lastRunDateFormat.format(partLastRan);
-            query.setParameter("partTimeStamp", partLastRanString);
+            query.setParameter("partTimeStamp", partLastRan);
 
-            String itemLastRanString = lastRunDateFormat.format(itemLastRan);
-            query.setParameter("itemTimeStamp", itemLastRanString);
+            query.setParameter("itemTimeStamp", itemLastRan);
 
-            String cstLastRanString = lastRunDateFormat.format(cstLastRan);
-            query.setParameter("cstTimeStamp", cstLastRanString);
+            query.setParameter("cstTimeStamp", cstLastRan);
 
             hostItemMasters = query.list();
         } finally {
@@ -267,8 +261,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.setParameterList("companyIdFilter", agentOptions.companyID.split(";"));
             setOrganizationIdFilterParameter(agentOptions, query);
-            String lastRanString = lastRunDateFormat.format(lastRan);
-            query.setParameter("lastRan", lastRanString);
+            query.setParameter("lastRan", lastRan);
 
             departmentRecords = query.list();
         } finally {
@@ -323,8 +316,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.setParameterList("companyIdFilter", agentOptions.companyID.split(";"));
 
-            String lastRanString =  lastRunDateFormat.format(lastRan);
-            query.setParameter("lastRan", lastRanString);
+            query.setParameter("lastRan", lastRan);
 
             if ( (agentOptions.organizationID != null) && (!agentOptions.organizationID.isEmpty())) {
                     query.setParameterList("orgIdFilter", agentOptions.organizationID.split(";"));
@@ -355,8 +347,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             session = sessionFactoryDeltek.openSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
             addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
-            String lastRanString =  lastRunDateFormat.format(lastRan);
-            query.setParameter("lastRan", lastRanString);
+            query.setParameter("lastRan", lastRan);
             aslData = query.list();
             
         } finally {
@@ -382,8 +373,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             session = sessionFactoryDeltek.openSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
             addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
-            String lastRanString =  lastRunDateFormat.format(lastRan);
-            query.setParameter("lastRan", lastRanString);
+            query.setParameter("lastRan", lastRan);
 
             customerData = query.list();
             
@@ -413,8 +403,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             SQLQuery query = session.createSQLQuery(sql.toString());
             addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
 
-            String lastRanString =  lastRunDateFormat.format(lastRan);
-            query.setParameter("lastRan", lastRanString);
+            query.setParameter("lastRan", lastRan);
 
             customerSiteData = query.list();
             
@@ -566,8 +555,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             if (!agentOptions.companyID.isEmpty()) {
                 query.setParameterList("orgIds", getOrganizationIDFilters(agentOptions));
             }
-            String lastRanString = lastRunDateFormat.format(lastRan);
-            query.setParameter("lastRan", lastRanString);
+            query.setParameter("lastRan", lastRan);
 
             setOrganizationIdFilterParameter(agentOptions, query);
             setWareHouseFilterParameter(agentOptions, query);
@@ -616,8 +604,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             session = sessionFactory.openSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
             addHostOrganizationQueryParamValue(agentOptions, query);
-            String lastRanString = lastRunDateFormat.format(lastRan);
-            query.setParameter("lastRan", lastRanString);
+            query.setParameter("lastRan", lastRan);
 
             setOrganizationIdFilterParameter(agentOptions, query);
             setWareHouseFilterParameter(agentOptions, query);
@@ -679,8 +666,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             if (!agentOptions.companyID.isEmpty()) {
                 query.setParameterList("orgIds", orgIds);
             }
-            String lastRanString = lastRunDateFormat.format(lastRan);
-            query.setParameter("lastRan", lastRanString);
+            query.setParameter("lastRan", lastRan);
 
             setWareHouseFilterParameter(agentOptions, query);
             hostRoutings = query.list();
@@ -727,8 +713,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             SQLQuery query = session.createSQLQuery(woBomUpperSql.toString());
             query.setParameterList("orgIds", orgIds);
 
-            String lastRanString = lastRunDateFormat.format(lastRan);
-            query.setParameter("lastRan", lastRanString);
+            query.setParameter("lastRan", lastRan);
 
             hostBomUppers = query.list();
         } finally {
@@ -938,8 +923,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
     private List<Object[]> runQueryToRetrieveDataFromView(Session session, String sql, Date lastRan, DeltekToQAOptions agentOptions){
         String[] organizationFilter = getOrganizationIDFilters(agentOptions);
         SQLQuery query = session.createSQLQuery(sql);
-        String lastRanString = lastRunDateFormat.format(lastRan);
-        query.setParameter("lastRan", lastRanString);
+        query.setParameter("lastRan", lastRan);
         addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
         return query.list();
     }
@@ -976,8 +960,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             session = sessionFactoryDeltek.openSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
             addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
-            String lastRanString =  lastRunDateFormat.format(lastRan);
-            query.setParameter("lastRan", lastRanString);
+            query.setParameter("lastRan", lastRan);
 
             vendorData = query.list();
             
@@ -1036,8 +1019,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             session = sessionFactoryDeltek.openSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
             addOrganizationQueryParamValue(agentOptions, query, organizationFilter);
-            String lastRanString =  lastRunDateFormat.format(lastRan);
-            query.setParameter("lastRan", lastRanString);
+            query.setParameter("lastRan", lastRan);
 
             vendorSiteData = query.list();
             
@@ -1217,14 +1199,11 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             setWareHouseFilterParameter(agentOptions, query);
             query.setParameterList("poLineTypes", poLineTypes);
 
-            String lastRanString =  lastRunDateFormat.format(poLineTimeStamp);
-            query.setParameter("poLineTimeStamp", lastRanString);
+            query.setParameter("poLineTimeStamp", poLineTimeStamp);
 
-            lastRanString =  lastRunDateFormat.format(hrdNoteTimeStamp);
-            query.setParameter("hrdNoteTimeStamp", lastRanString);
+            query.setParameter("hrdNoteTimeStamp", hrdNoteTimeStamp);
 
-            lastRanString =  lastRunDateFormat.format(lnNoteTimeStamp);
-            query.setParameter("lnNoteTimeStamp", lastRanString);
+            query.setParameter("lnNoteTimeStamp", lnNoteTimeStamp);
 
             poLineItemData = query.list();
             
@@ -1297,12 +1276,10 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             setWareHouseFilterParameter(agentOptions, query);
             query.setParameterList("poLineTypes", poLineTypes);
             if (!isNull(poLineClauseTimeStamp)) {
-                String lastRanString =  lastRunDateFormat.format(poLineClauseTimeStamp);
-                query.setParameter("poLineClauseTimeStamp", lastRanString);
+                query.setParameter("poLineClauseTimeStamp", poLineClauseTimeStamp);
             }
             if (!isNull(stdTxtTimeStamp)) {
-                String lastRanString =  lastRunDateFormat.format(stdTxtTimeStamp);
-                query.setParameter("stdTxtTimeStamp", lastRanString);
+                query.setParameter("stdTxtTimeStamp", stdTxtTimeStamp);
             }
             poLineClauseData = query.list();
             
@@ -1350,11 +1327,9 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             
             query.setParameterList("hostOrganizationFilter", agentOptions.companyID.split(";"));
 
-            String lastProjTimeStampStr = lastRunDateFormat.format(lastProjTimeStamp);
-            query.setParameter("lastProjTimeStamp", lastProjTimeStampStr);
+            query.setParameter("lastProjTimeStamp", lastProjTimeStamp);
 
-            String lastAbbrvTimeStampStr = lastRunDateFormat.format(lastAbbrvTimeStamp);
-            query.setParameter("lastAbbrvTimeStamp", lastAbbrvTimeStampStr);
+            query.setParameter("lastAbbrvTimeStamp", lastAbbrvTimeStamp);
 
 
             hostProjects = query.list();
@@ -1440,12 +1415,10 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             addHostOrganizationQueryParamValue(agentOptions, query);
             setWareHouseFilterParameter(agentOptions, query);
 
-            String lastRanString = lastRunDateFormat.format(lastRan);
-            query.setParameter("lastRan", lastRanString);
+            query.setParameter("lastRan", lastRan);
 
             if(!isNull(startDate)) {
-                String startDateStr = lastRunDateFormat.format(startDate);
-                query.setParameter("receiptStartDate", startDateStr);
+                query.setParameter("receiptStartDate", startDate);
             }
             if(poLineTypes != null && poLineTypes.length > 0  && !"".equals(poLineTypes[0])) {
                 query.setParameterList("poLineTypes", poLineTypes);
