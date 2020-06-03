@@ -9988,3 +9988,4 @@ CAUSE_CODE_ANY = Cause Code - Any
 CAUSE_CODE_NEW = Cause Code - NEW
 CAUSE_CODE_WCA = Cause Code - WCA
 CAUSE_CODE_WD = Cause Code - WD
+IS_TEXT_REVISED = Is Text Revised ?
