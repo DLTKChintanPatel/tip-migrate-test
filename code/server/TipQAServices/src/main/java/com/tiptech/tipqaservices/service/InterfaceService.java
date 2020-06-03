@@ -1,4 +1,4 @@
-// LINT_TAG A449ECE9BCD03DCB48FBB8B430A2D68A2D82CA6D7AA2F4073020556ADF0DD1F
+// LINT_TAG 137525A3434AE3DAEF964E062E63816AC4BFC5BB135E23B2DC38D0224157DBF4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -488,11 +488,11 @@ public class InterfaceService {
 
     public GetAgentOverwriteSettingsResponseDTO getAgentOverwriteSettings(GetAgentOverwriteSettingsRequestDTO req) {
         GetAgentOverwriteSettingsResponseDTO response = new GetAgentOverwriteSettingsResponseDTO();
-        response.setOverwriteSettings(this.getAgentOverwriteSettings(req.getInterfaceType(), req.getAgentType(), req.getBusinessUnit()));
+        response.setOverwriteSettings(this.getAgentOverwriteSettings(req.getInterfaceType(), req.getAgentType(), req.getBusinessUnit(), req.getMrpType()));
         return response;
     }
 
-    public List<GAgentOverwriteSettings> getAgentOverwriteSettings(String interfaceType, String agentType, String businessUnit) {
+    public List<GAgentOverwriteSettings> getAgentOverwriteSettings(String interfaceType, String agentType, String businessUnit, String mrpType) {
         List<GAgentOverwriteSettings> response = interfaceDAO.getAgentOverwriteSettings(interfaceType,
                agentType, businessUnit);
         if(response != null && !response.isEmpty()) {
@@ -500,11 +500,11 @@ public class InterfaceService {
         }
         response = new ArrayList<>();
         response.addAll(getFormattedOverwriteSettings(getStagingDomainClassForAgent(agentType),
-                interfaceType, agentType, businessUnit, getStagingKeyFieldForAgent(agentType)));
+                interfaceType, agentType, businessUnit, mrpType,  getStagingKeyFieldForAgent(agentType)));
 
         List<Pair<Class, String>> childDomains = getChildAgentClasses(agentType);
         for(Pair<Class, String> child : childDomains) {
-            response.addAll(getFormattedOverwriteSettings(child.getLeft(), interfaceType, agentType, businessUnit, child.getRight()));
+            response.addAll(getFormattedOverwriteSettings(child.getLeft(), interfaceType, agentType, businessUnit, mrpType, child.getRight()));
         }
         return response;
     }
@@ -513,7 +513,7 @@ public class InterfaceService {
     public GetAgentOverwriteSettingsResponseDTO saveAgentOverwriteSettings(GetAgentOverwriteSettingsResponseDTO req) {
         GetAgentOverwriteSettingsResponseDTO response = new GetAgentOverwriteSettingsResponseDTO();
         interfaceDAO.saveOrUpdateObjectList(req.getOverwriteSettings());
-        response.setOverwriteSettings(this.getAgentOverwriteSettings(req.getInterfaceType(), req.getAgentType(), req.getBusinessUnit()));
+        response.setOverwriteSettings(this.getAgentOverwriteSettings(req.getInterfaceType(), req.getAgentType(), req.getBusinessUnit(), req.getMrpType()));
         return response;
     }
     
@@ -2839,15 +2839,32 @@ public class InterfaceService {
         Map<String, Long> overWriteSettingsForColumn = new HashMap<>();
         List<String> columns = utilDAO.getColumnsForEntity(className);
         List<String> missingColumnsInERP = new ArrayList<>() ;
-        //Commodity, Customer, DepartMent, All fields are populates
+        //For Commodity, Customer, Department, All fields are populates
 
 
-        if(className == SrPartNumberStatus.class) {  //ASL
+        if(className == SrPartNumberStatus.class) {
             missingColumnsInERP = getMissingColumnsInERPForAsl(mrpType);
+        }
+        else if(className == SnBomUpper.class) {
+            missingColumnsInERP = getMissingColumnsInERPForBOMUpper(mrpType);
+        } else if(className == SnBomLower.class) {
+            missingColumnsInERP =  getMissingColumnsInERPForBOMLower(mrpType);
         } else if(className == GProject.class) {
             missingColumnsInERP = getMissingColumnsInERPForProject(mrpType);
         } else if(className == GItemMaster.class) {
             missingColumnsInERP = getMissingColumnsInERPForItemMaster(mrpType);
+        } else if(className == TmPersonnel.class) {
+            missingColumnsInERP = getMissingColumnsInERPForPersonnel(mrpType);
+        } else if(className == RiPoLineItem.class) {
+            missingColumnsInERP = getMissingColumnsInERPForPoLine(mrpType);
+        } else if(className == RiRecord.class) {
+            missingColumnsInERP = getMissingColumnsInERPForReceiver(mrpType);
+        } else if(className == GRouteCode.class) {
+            missingColumnsInERP = getMissingColumnsInERPForRouting(mrpType);
+        } else if(className == GVendor.class) {
+            missingColumnsInERP = getMissingColumnsInERPForVendor(mrpType);
+        } else if(className == GWorkOrders.class) {
+            missingColumnsInERP = getMissingColumnsInERPForWorkOrder(mrpType);
         }
         //..so on
 
@@ -2921,15 +2938,147 @@ public class InterfaceService {
         return Arrays.asList(missingColumns);
     }
 
-    private List<GAgentOverwriteSettings> getFormattedOverwriteSettings(Class className, String interfaceType, String agentType, String businessUnit, String defaultKeyField){
+    public List<String> getMissingColumnsInERPForPersonnel(String mrpType) {
+        String[] missingColumns = {};
+        //personnel agent is not for ORACLE ERP
+        switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
+            case DELTEK:
+                missingColumns = new String[]{"LOGINID_ALIAS", "DATE_ASSIGNED", "INSP_STAMP_ID", "WORK_CENTER",
+                        "DEV_PLAN_CREATED", "SHOW_STATUS", "PART_BUYER", "PART_PLANNER", "DATE_ASSESSED",
+                        "NEXT_ASSESSMENT_DATE"};
+                break;
+            default:
+                break;
+        }
+        return Arrays.asList(missingColumns);
+    }
+
+    public List<String> getMissingColumnsInERPForPoLine(String mrpType) {
+        String[] missingColumns = {};
+        switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
+            case DELTEK:
+                missingColumns = new String[]{"MFG_PART_NUMBER", "CONTRACT_HEADER", "CONTRACT_LINE_ITEM", "PRIORITY_RATING",
+                        "PURCHASE_HEADER_TEXT", "PURCHASE_TEXT" };
+                break;
+            case ORACLE:
+                missingColumns = new String[]{"MFG_PART_NUMBER", "CONTRACT_HEADER", "CONTRACT_LINE_ITEM", "PRIORITY_RATING" };
+                break;
+            default:
+                break;
+        }
+        return Arrays.asList(missingColumns);
+    }
+
+    public List<String> getMissingColumnsInERPForReceiver(String mrpType) {
+        String[] missingColumns = {};
+        switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
+            case DELTEK:
+                missingColumns = new String[]{"PURCH_PRICE", "HOST_PO_KEY", "INSP_PRIORITY", "MFG_PART_NUMBER", "SUPPLIER_PART_NUMBER",
+                        "CUSTOMER_NUMBER", "ATTACHMENT_GRP", "PARENT_TRANSACTION_ID", "LOT_NUMBER", "WORK_ORDER",
+                        "STEP_ORDER_DESC" };
+                break;
+            case ORACLE:
+                missingColumns = new String[]{"HOST_PO_KEY", "INSP_PRIORITY", "MFG_PART_NUMBER", "SUPPLIER_PART_NUMBER",
+                        "RECEIPT_LINE", "MANUFACTURER", "DUE_DATE", "FACTORY_CODE", "DATE_COMPLETED", "UNIT_OF_MEASURE" };
+                break;
+            default:
+                break;
+        }
+        return Arrays.asList(missingColumns);
+    }
+
+    public List<String> getMissingColumnsInERPForRouting(String mrpType)  {
+        String[] missingColumns = {};
+        switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
+            case DELTEK:
+                missingColumns = new String[]{"WORK_ORDER", "OPERATION_DESC", "OPERATION_REMARKS", "WORK_CENTER", "OPERATION_STATUS",
+                        "DEPT_CODE", "REWORK_TYPE", "PROCESS_CODE", "TOOL_NUM", "PRIORITY_OVERRIDE_TYPE", "SKILL_LEVEL",
+                        "STEP_ORDER_DESC", "OP_CONTROL_INSPECTION", "OP_CONTROL_MANUFACTURING", "OP_CONTROL_OSP", "TYPE_RECORD",
+                        "ROUTING_SEQUENCE_ID", "ALTERNATE" };
+                break;
+            case ORACLE:
+                missingColumns = new String[]{"WORK_ORDER", "OPERATION_DESC", "OPERATION_REMARKS", "WORK_CENTER", "OPERATION_STATUS",
+                        "REWORK_TYPE", "PROCESS_CODE", "TOOL_NUM", "PRIORITY_OVERRIDE_TYPE", "SKILL_LEVEL", "OP_CONTROL_INSPECTION",
+                        "OP_CONTROL_MANUFACTURING", "OP_CONTROL_OSP" };
+                break;
+            default:
+                break;
+        }
+        return Arrays.asList(missingColumns);
+    }
+
+    public List<String> getMissingColumnsInERPForVendor(String mrpType) {
+        String[] missingColumns = {};
+        switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
+            case DELTEK:
+                missingColumns = new String[]{"PO_YR_TO_DATE_AMT", "PYMNT_YR_TO_DATE_AMT", "PREVS_YR_PO_TOTAL_AMT", "PARENT_V_NUMBER" };
+                break;
+            case ORACLE:
+                missingColumns = new String[]{"PO_YR_TO_DATE_AMT", "PYMNT_YR_TO_DATE_AMT", "PREVS_YR_PO_TOTAL_AMT", "PARENT_V_NUMBER" };
+                break;
+            default:
+                break;
+        }
+        return Arrays.asList(missingColumns);
+    }
+
+    public List<String> getMissingColumnsInERPForWorkOrder(String mrpType) {
+        String[] missingColumns = {};
+        switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
+            case DELTEK:
+                missingColumns = new String[]{"PRODUCT_GROUP", "PRODUCT_SUBGROUP", "FRACAS_IDENTIFIER", "ACTUAL_COST",
+                        "ACCT_CLASS_CODE", "REPAIR_NUMBER", "TOTAL_INCURRED_COST", "CONTRACT", "COMPLETION_SUBINVENTORY",
+                        "PROJECT_ID", "TASK_ID", "PLANNING_GROUP", "MRP_ROUTE_REV", "ALTERNATE", "HOST_WORK_ORDER_PRIORITY",
+                        "LOT_CODE" };
+                break;
+            case ORACLE:
+                missingColumns = new String[]{"PART_STD_COST", "CONFIG_EFF_DATE", "BOM_CONFIG_ID", "WORK_SUPERVISOR",
+                        "PRODUCT_GROUP", "PRODUCT_SUBGROUP", "FRACAS_IDENTIFIER", "ACTUAL_COST", "REPAIR_NUMBER", "TOTAL_INCURRED_COST" };
+                break;
+            default:
+                break;
+        }
+        return Arrays.asList(missingColumns);
+    }
+
+    public List<String> getMissingColumnsInERPForBOMUpper(String mrpType) {
+        String[] missingColumns = {};
+        switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
+            case DELTEK:
+                missingColumns = new String[]{"UL_BOM_MTSN", "ALTERNATE", "BOM_CONFIG_ID" };
+                break;
+            case ORACLE:
+                missingColumns = new String[]{"UL_BOM_MTSN" };
+                break;
+            default:
+                break;
+        }
+        return Arrays.asList(missingColumns);
+    }
+
+    public List<String> getMissingColumnsInERPForBOMLower(String mrpType) {
+        String[] missingColumns = {};
+        switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
+            case DELTEK:
+                missingColumns = new String[]{"LIFE_CYCLE_DURATION", "PHANTOM_NEXT_ASSEMBLY", "ECP_NUMBER", "STEP_ORDER", "LL_CUST_CODE" };
+                break;
+            case ORACLE:
+                missingColumns = new String[]{"PHANTOM_NEXT_ASSEMBLY", "ECP_NUMBER", "STEP_ORDER", "LIFE_CYCLE_DURATION",
+                        "LL_COMPONENT_LN_NUMBER", "LL_COMPONENT_TYPE", "LL_COMPONENT_RELEASE_DATE", "LL_MAKE_BUY" };
+                break;
+            default:
+                break;
+        }
+        return Arrays.asList(missingColumns);
+    }
+
+    private List<GAgentOverwriteSettings> getFormattedOverwriteSettings(Class className, String interfaceType, String agentType,
+                                                                        String businessUnit, String mrpType, String defaultKeyField){
         List<GAgentOverwriteSettings> columnList = new ArrayList<>();
         if(className != null) {
-            List<String> columns = utilDAO.getColumnsForEntity(className);
-            for(String column: columns) {
-                String colReplace = column.replace("\"", "");   //Remove the quotes, we need PART_NUMBER, not "PART_NUMBER"
-                colReplace = colReplace.replace("[", "");       //Remove the [, we need PART_NUMBER, not [PART_NUMBER
-                colReplace = colReplace.replace("]", "");       //Remove the ], we need PART_NUMBER, not PART_NUMBER]
-                if(ignoreColumnForOverwriteSettings(colReplace, agentType)) {
+            Map<String, Long> overWriteSettings = this.getOverWriteSettings(className, mrpType);
+            for(String column: overWriteSettings.keySet()) {
+                if(ignoreColumnForOverwriteSettings(column, agentType)) {
                     continue;
                 }
                 GAgentOverwriteSettings newRecord = new GAgentOverwriteSettings();
@@ -2937,8 +3086,8 @@ public class InterfaceService {
                 newRecord.setAgentObject(agentType);
                 newRecord.setKeyField(defaultKeyField);
                 newRecord.setKeyValue("<ALL>");
-                newRecord.setOverwriteField(colReplace);
-                newRecord.setOverwriteSetting(0);
+                newRecord.setOverwriteField(column);
+                newRecord.setOverwriteSetting(overWriteSettings.get(column));
                 newRecord.setBusinessUnit(businessUnit);
                 columnList.add(newRecord);
             }

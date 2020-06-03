@@ -1,4 +1,4 @@
-// LINT_TAG FD8A0D916664968205671A679255031617C5C9F50A26A6A75D0191B4F0E12B2C
+// LINT_TAG 1E2E6EF7E1BFB58694EB5D1BAFB8D6E7A9F63828698B10F13D7A18D19472896A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2009,7 +2009,7 @@ public class InterfaceToTipQaDataService {
             mergedPropertiesToSkip.add("RStatus");
 
             List<GAgentOverwriteSettings> overwriteSettings = interfaceService.getAgentOverwriteSettings(
-                    agentInfo.getInterfaceType(), agentInfo.getAgentType(), agentInfo.getBusinessUnit());
+                    agentInfo.getInterfaceType(), agentInfo.getAgentType(), agentInfo.getBusinessUnit(), agentInfo.getMrpType());
 
             Map<String, String> mapDbColToClassProp = getDbColToClassProp(target, targetObjectProperties);
 
@@ -2422,7 +2422,7 @@ public class InterfaceToTipQaDataService {
                              "prvntWoCloseIncompConfig", "prvntWoCloseDeviceConfig", "prvntWoCloseRoutedQty",
                              "traceByShelfLife", "timeControlledItem", "softwareRequired", "hazmatControlled",
                              "itemType", "softwareType", "setLineReplaceableUnit", "mslLevel", "cotsItem",
-                             "externallyManaged", "startingSerialNumber", "patternNumber"};
+                             "externallyManaged"};
 
                             propertiesToSkip = defaultProperties;
                         }
@@ -7981,7 +7981,7 @@ stgSpecificCriteria.getSiteCode() : null,
         applyOverwriteSettings(logId, agentInfo, stgSnConfig, snUpperLevel, false, new HashMap<>(), skipProperties);
 
         List<GAgentOverwriteSettings> overwriteSettings = interfaceService.getAgentOverwriteSettings(
-                agentInfo.getInterfaceType(), agentInfo.getAgentType(), agentInfo.getBusinessUnit());
+                agentInfo.getInterfaceType(), agentInfo.getAgentType(), agentInfo.getBusinessUnit(), agentInfo.getMrpType());
 
         List<String> targetObjectProperties = getObjectProperties(snUpperLevel);
         Map<String, String> mapDbColToClassProp = getDbColToClassProp(snUpperLevel, targetObjectProperties);
