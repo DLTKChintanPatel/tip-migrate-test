@@ -1,4 +1,4 @@
-// LINT_TAG FC64EAF9E110E5989D53C9B5C0FFD9AEFE14CB064CC3C514F88D4EF9BF00CEC2
+// LINT_TAG FD8A0D916664968205671A679255031617C5C9F50A26A6A75D0191B4F0E12B2C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1061,7 +1061,7 @@ public class InterfaceToTipQaDataService {
     }
 
     private String processBomLower(String businessUnit, AgentInfoDTO agentInfo, long logId, boolean isWOSubAgent, List<AgentLogDTO> logs, String agentLogExceptionPrefix,
-                                 boolean shouldExplodeBom, StgBomUpper stgBomUpper, SnBomUpper snBomUpper, BigDecimal previousUlRev) throws SQLException {
+                                 boolean shouldExplodeBom, StgBomUpper stgBomUpper, SnBomUpper snBomUpper, BigDecimal previousUlRev) throws SQLException, IOException {
         Boolean lowerBomResponse = false;
         Boolean lowerBomExtResponse = false;
         SnBomLower snBomLower = null;
@@ -1181,7 +1181,7 @@ public class InterfaceToTipQaDataService {
                             Arrays.stream(propertiesToSkip)).toArray(String[]::new);
                 }
 
-                copyProperties(stgBomlower, snBomLower, lowerPropertiesToSkip);
+                applyOverwriteSettings(logId, agentInfo, stgBomlower,snBomLower, newLowerRecord, new HashMap<>(), lowerPropertiesToSkip);
                 boolean explodeCurrentBom = shouldExplodeBom &&
                         (!isNullorEmpty(stgBomlower.getLlRefDesignator()) ||
                         "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()));

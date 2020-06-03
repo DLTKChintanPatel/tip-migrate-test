@@ -1,4 +1,4 @@
-// LINT_TAG 782C4AAB5CE25A86A866E0D7A2C58EE2A82DC82DD00558CDE42E1EBDE5233AC6
+// LINT_TAG A449ECE9BCD03DCB48FBB8B430A2D68A2D82CA6D7AA2F4073020556ADF0DD1F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,6 +40,7 @@ import com.tiptech.tipqadatamodel.domain.InterfaceOptions;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
@@ -105,6 +106,7 @@ import com.tiptech.tipqadatamodel.dto.RefreshSendAndCompleteResponseAndBUDTO;
 import com.tiptech.tipqadatamodel.dto.SoapConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqaservices.dto.AgnetMaintenanceGridDynamicColumnDTO;
 import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridColumnsRequestDTO;
@@ -497,28 +499,14 @@ public class InterfaceService {
             return response;
         }
         response = new ArrayList<>();
-            Class className = getStagingDomainClassForAgent(agentType);
-            if(className != null) {
-                //List<String> columns = utilDAO.getColumnsForEntity(className);
-                String mrpType = interfaceType.split("TO")[0]; //todo
-                Map<String, Long> overWriteSettings = getOverWriteSettings(className, mrpType);
+        response.addAll(getFormattedOverwriteSettings(getStagingDomainClassForAgent(agentType),
+                interfaceType, agentType, businessUnit, getStagingKeyFieldForAgent(agentType)));
 
-                for(String column: overWriteSettings.keySet()) {
-                    if(ignoreColumnForOverwriteSettings(column, agentType)) {
-                        continue;
-                    }
-                    GAgentOverwriteSettings newRecord = new GAgentOverwriteSettings();
-                    newRecord.setAgent(interfaceType);
-                    newRecord.setAgentObject(agentType);
-                    newRecord.setKeyField(getStagingKeyFieldForAgent(agentType));
-                    newRecord.setKeyValue("<ALL>");
-                    newRecord.setOverwriteField(column);
-                    newRecord.setOverwriteSetting(overWriteSettings.get(column));
-                    newRecord.setBusinessUnit(businessUnit);
-                    response.add(newRecord);
-                }
-            }
-            return response;
+        List<Pair<Class, String>> childDomains = getChildAgentClasses(agentType);
+        for(Pair<Class, String> child : childDomains) {
+            response.addAll(getFormattedOverwriteSettings(child.getLeft(), interfaceType, agentType, businessUnit, child.getRight()));
+        }
+        return response;
     }
 
     
@@ -2718,6 +2706,49 @@ public class InterfaceService {
             ignoredColumns.add("DATE_REVISED");
             ignoredColumns.add("REVISED_BY");
             switch(agentType){
+                case "BOM":
+                    ignoredColumns.add("ATTACHMENT_GRP");
+                    ignoredColumns.add("BUSINESS_UNIT");
+                    ignoredColumns.add("CUSTOMER_REPORTABLE");
+                    ignoredColumns.add("DATE_CODE");
+                    ignoredColumns.add("ECP_NUMBER");
+                    ignoredColumns.add("HEAT_CODE");
+                    ignoredColumns.add("HOST_ITEMID");
+                    ignoredColumns.add("ITEM_TYPE");
+                    ignoredColumns.add("LIFE_CYCLE_DURATION");
+                    ignoredColumns.add("LINE_REPLACEABLE_UNIT");
+                    ignoredColumns.add("LL_COMPONENT_BOM_CONFIG_ID");
+                    ignoredColumns.add("LL_COMPONENT_LN_NUMBER");
+                    ignoredColumns.add("LL_COMPONENT_RELEASE");
+                    ignoredColumns.add("LL_COMPONENT_TYPE");
+                    ignoredColumns.add("LL_CUST_CODE");
+                    ignoredColumns.add("LL_CUST_MTSN");
+                    ignoredColumns.add("LL_MAKE_BUY");
+                    ignoredColumns.add("LL_ORDER");
+                    ignoredColumns.add("LL_PART_PLANNER");
+                    ignoredColumns.add("LL_ULSN");
+                    ignoredColumns.add("LLSN");
+                    ignoredColumns.add("LOT_CODE");
+                    ignoredColumns.add("PHANTOM_NEXT_ASSEMBLY");
+                    ignoredColumns.add("RECEIVER_NUMBER");
+                    ignoredColumns.add("SN_BOM_LOWER_PK");
+                    ignoredColumns.add("SOFTWARE_REQUIRED");
+                    ignoredColumns.add("SOFTWARE_TYPE");
+                    ignoredColumns.add("STEP_ORDER_SUB");
+                    ignoredColumns.add("STORED_UID");
+                    ignoredColumns.add("TIME_CONTROLLED_ITEM");
+                    ignoredColumns.add("TRACE_BY_DATE_CODE");
+                    ignoredColumns.add("TRACE_BY_HEAT_CODE");
+                    ignoredColumns.add("TRACE_BY_LOT_CODE");
+                    ignoredColumns.add("TRACE_BY_RECEIVER_NUMBER");
+                    ignoredColumns.add("TRACE_BY_SERIAL_NUMBER");
+                    ignoredColumns.add("TRACE_BY_SHELF_LIFE");
+                    ignoredColumns.add("TRACE_BY_TRACE_CODE");
+                    ignoredColumns.add("TRACE_BY_UID");
+                    ignoredColumns.add("TRACE_BY_WORK_ORDER");
+                    ignoredColumns.add("TRACE_CODE");
+                    ignoredColumns.add("UL_REV");
+                    ignoredColumns.add("WORK_ORDER");
                 case "Department":
                     ignoredColumns.add("DEPT_NUMBER");
                     break;
@@ -2890,5 +2921,40 @@ public class InterfaceService {
         return Arrays.asList(missingColumns);
     }
 
+    private List<GAgentOverwriteSettings> getFormattedOverwriteSettings(Class className, String interfaceType, String agentType, String businessUnit, String defaultKeyField){
+        List<GAgentOverwriteSettings> columnList = new ArrayList<>();
+        if(className != null) {
+            List<String> columns = utilDAO.getColumnsForEntity(className);
+            for(String column: columns) {
+                String colReplace = column.replace("\"", "");   //Remove the quotes, we need PART_NUMBER, not "PART_NUMBER"
+                colReplace = colReplace.replace("[", "");       //Remove the [, we need PART_NUMBER, not [PART_NUMBER
+                colReplace = colReplace.replace("]", "");       //Remove the ], we need PART_NUMBER, not PART_NUMBER]
+                if(ignoreColumnForOverwriteSettings(colReplace, agentType)) {
+                    continue;
+                }
+                GAgentOverwriteSettings newRecord = new GAgentOverwriteSettings();
+                newRecord.setAgent(interfaceType);
+                newRecord.setAgentObject(agentType);
+                newRecord.setKeyField(defaultKeyField);
+                newRecord.setKeyValue("<ALL>");
+                newRecord.setOverwriteField(colReplace);
+                newRecord.setOverwriteSetting(0);
+                newRecord.setBusinessUnit(businessUnit);
+                columnList.add(newRecord);
+            }
+        }
+        return columnList;
+    }
 
+    private List<Pair<Class, String>> getChildAgentClasses(String agent){
+        List<Pair<Class, String>> childDomains = new ArrayList<>();
+        switch(agent){
+            case "BOM":
+                childDomains.add(new Pair<>(SnBomLower.class, "LLSN"));
+                break;
+            default:
+                break;
+        }
+        return childDomains;
+    }
 }
