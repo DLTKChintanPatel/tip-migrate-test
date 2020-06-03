@@ -1,4 +1,4 @@
-// LINT_TAG ACF778A1CA1A01B01E8970A9DF9866B41CDCFCAF56765F653090CB95E333F5D3
+// LINT_TAG 5465F234F2D826D1E94591D7A3247CC619B67C3F3C43731379E9EB4DF4388432
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -129,7 +129,6 @@ class maintainenceController extends configurationInterface {
     }
 
     distributeAgentGridData(agentGridData) {
-        this.agentMaintenanceGrid = {};
         let agentType = this.queryData.agentType;
         let boundType = this.getBoundType();
         switch (agentType) {
@@ -319,9 +318,15 @@ class maintainenceController extends configurationInterface {
 
     getGridMaintenanceConfig(columns, agent) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.bindingOptions = {};
         gridConfig.columns = columns;
-        gridConfig.dataSource = this.paginatedGridDataSource[agent];
+        let isParentGrid = this.agentParentGrids.findIndex(row => row.grid == agent);
+        if (isParentGrid > -1) {
+            gridConfig.bindingOptions = {};
+            gridConfig.dataSource = this.paginatedGridDataSource[agent];
+            gridConfig.remoteOperations = {
+                "paging": true
+            };
+        }
         gridConfig.remoteOperations = {
             "paging": true
         };
@@ -386,8 +391,9 @@ class maintainenceController extends configurationInterface {
 
     getAgentGridComponents() {
         let agentType = this.queryData ? this.queryData.agentType : "";
-
+        this.agentMaintenanceGrid = {};
         this.agentGrids = [];
+        this.agentParentGrids = [];
         this.gridAgentMaintenanceContainer = {};
         this.gridAgentMaintenanceConfig = {};
         this.paginatedGridDataSource = {};
@@ -401,6 +407,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "asl"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].ASL;
@@ -409,6 +416,7 @@ class maintainenceController extends configurationInterface {
                         "grid": "aslStatus"
                     };
                     this.agentGrids.push(agent);
+                    this.agentParentGrids.push(agent);
                     this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                     this.arrayOfGridColumns[agent.grid] = [];
                     this.gridLabel[agent.grid] = this.vari[0].ASL_STATUS;
@@ -419,6 +427,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "bomUpper"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].BOM_UPPER;
@@ -426,6 +435,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "bomLower"
                 };
                 this.agentGrids.push(agent);
+                this.agentMaintenanceGrid[agent.grid] = [];
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].BOM_LOWER;
@@ -435,6 +445,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "commCode"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].COMMODITY_CODE;
@@ -444,6 +455,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "project"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].PROJECT;
@@ -453,6 +465,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "customer"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].CUSTOMER;
@@ -478,6 +491,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "department"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].DEPARTMENT;
@@ -487,6 +501,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "itemMaster"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].ITEM_MASTER;
@@ -496,6 +511,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "snTransactions"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].SERIAL_TRANSACTIONS;
@@ -503,6 +519,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "lotTransactions"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].LOT_TRANSACTIONS;
@@ -512,6 +529,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "personnel"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].PERSONNEL;
@@ -537,6 +555,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "poLineItem"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].PO_LINE_ITEM;
@@ -544,6 +563,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "poLineItemClause"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].PO_LINE_ITEM_CLAUSE;
@@ -553,6 +573,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "receiver"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].RECEIVER;
@@ -578,6 +599,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "receiverStock"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].RECEIVER_STOCK;
@@ -587,6 +609,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "repairOrder"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].REPAIR_ORDER;
@@ -596,6 +619,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "snAssign"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].SN_TRANS_STAMP;
@@ -605,6 +629,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "operation"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].OPERATION;
@@ -612,6 +637,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "routing"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].ROUTING;
@@ -621,6 +647,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "specificCriteria"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].SPECIFIC_CRITERIA;
@@ -630,6 +657,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "vendor"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].VENDOR;
@@ -646,6 +674,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "workCenter"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].WORK_CENTER;
@@ -655,6 +684,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "workOrder"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].WORK_ORDER;
@@ -676,6 +706,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "operation"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].OPERATION;
@@ -706,6 +737,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "vendorPartStatus"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].VENDOR_PART_STATUS;
@@ -715,6 +747,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "gHostTrans"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].HOST_TRANSACTION;
@@ -722,6 +755,9 @@ class maintainenceController extends configurationInterface {
                     "grid": "gHostTransDisp"
                 };
                 this.agentGrids.push(agent);
+                if (this.queryData.mrpType !== "DELTEK") {
+                    this.agentParentGrids.push(agent);
+                }
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].HOST_TRANSACTION_DISPLAY;
@@ -731,6 +767,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "gHostTrans"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].HOST_TRANSACTION;
@@ -738,6 +775,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "gHostTransDisp"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].HOST_TRANSACTION_DISPLAY;
@@ -748,6 +786,7 @@ class maintainenceController extends configurationInterface {
                         "grid": "gHostTrans"
                     };
                     this.agentGrids.push(agent);
+                    this.agentParentGrids.push(agent);
                     this.gridAgentMaintenanceContainer[agent.grid] =
                         this.basicGridContainerName + agent.grid;
                     this.arrayOfGridColumns[agent.grid] = [];
@@ -757,6 +796,7 @@ class maintainenceController extends configurationInterface {
                         "grid": "operation"
                     };
                     this.agentGrids.push(agent);
+                    this.agentParentGrids.push(agent);
                     this.gridAgentMaintenanceContainer[agent.grid] =
                         this.basicGridContainerName + agent.grid;
                     this.arrayOfGridColumns[agent.grid] = [];
@@ -768,6 +808,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "gtCalibration"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].GT_CAL_RECORD;
@@ -791,6 +832,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "snConfig"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].SN_CONFIG;
@@ -800,6 +842,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "ncHeader"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].HEADER;
@@ -823,6 +866,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "gage"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].GAGE_MASTER;
@@ -830,6 +874,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "gtTstStation"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].GT_TST_STATION;
@@ -839,6 +884,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "gHostVendorStatus"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].HOST_VENDOR_STATUS;
@@ -848,6 +894,7 @@ class maintainenceController extends configurationInterface {
                     "grid": "gHostTrans"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].HOST_TRANSACTION;
@@ -857,38 +904,13 @@ class maintainenceController extends configurationInterface {
                     "grid": "gHostSerialAssignments"
                 };
                 this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].HOST_SERIAL_ASSIGNMENTS;
                 break;
             default:
                 break;
-        }
-    }
-
-    initializeGridPaginatedDataSource() {
-        for (let i = 0; i < this.agentGrids.length; i++) {
-            this.paginatedGridDataSource[this.agentGrids[i].grid] = new DevExpress.data.CustomStore({
-                "load": (loadOptions) => {
-                    let params = {};
-                    if (loadOptions.skip == 0 || loadOptions.skip) {
-                        params.skipRows = loadOptions.skip;
-                    }
-                    if (loadOptions.take == 0 || loadOptions.take != null) {
-                        params.takeRows = loadOptions.take;
-                    }
-                    if (this.objectIsEmpty(this.queryData)) {
-                        return Promise.resolve({
-                            "data":       [],
-                            "totalCount": 0
-                        });
-                    }
-                    if (loadOptions.requireTotalCount) {  // force load
-                        params.requireTotalCount = true;
-                        return this.getPaginatedAgentMaintenanceGridData(params);
-                    }
-                }
-            });
         }
     }
 
@@ -1278,6 +1300,33 @@ class maintainenceController extends configurationInterface {
         return data;
     }
 
+    initializeGridPaginatedDataSource() {
+        for (let i = 0; i < this.agentParentGrids.length; i++) {
+            this.paginatedGridDataSource[this.agentParentGrids[i].grid] = new DevExpress.data.CustomStore({
+                "load": (loadOptions) => {
+                    let params = {};
+                    if (loadOptions.skip == 0 || loadOptions.skip) {
+                        params.skipRows = loadOptions.skip;
+                    }
+                    if (loadOptions.take == 0 || loadOptions.take != null) {
+                        params.takeRows = loadOptions.take;
+                    }
+                    params.parentTable = this.agentParentGrids[i].grid;
+                    if (this.objectIsEmpty(this.queryData)) {
+                        return Promise.resolve({
+                            "data":       [],
+                            "totalCount": 0
+                        });
+                    }
+                    if (loadOptions.requireTotalCount) {  // force load
+                        params.requireTotalCount = true;
+                        return this.getPaginatedAgentMaintenanceGridData(params);
+                    }
+                }
+            });
+        }
+    }
+
     getPaginatedAgentMaintenanceGridData(paginateParams) {
         if (!this.queryData) {
             return;
@@ -1322,7 +1371,7 @@ class maintainenceController extends configurationInterface {
                     this.domain.recordEdited = false;
                     let agentGridData = this.processGridData(data.data.gridData);
                     return {
-                        "data":       this.distributePaginatedAgentGridData(agentGridData, data.data.gridDataCount),
+                        "data":       this.distributePaginatedAgentGridData(agentGridData, params.parentTable),
                         "totalCount": data.data.totalCount
                     };
                 }
@@ -1330,51 +1379,67 @@ class maintainenceController extends configurationInterface {
         });
     }
 
-    distributePaginatedAgentGridData(agentGridData, agentGridDataCount) {
-        this.agentMaintenanceGrid = {};
+    distributePaginatedAgentGridData(agentGridData, parentTable) {
         let agentType = this.queryData.agentType;
         let boundType = this.getBoundType();
         switch (agentType) {
             case "ASL":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgAslData ? agentGridData.stgAslData : [];
-                if (this.queryData.mrpType === "ORACLE") {
+                if (parentTable == 'asl') {
+                    this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgAslData ? agentGridData.stgAslData : [];
+                    return this.agentMaintenanceGrid[this.agentGrids[0].grid];
+                } else if (parentTable == 'aslStatus' && this.queryData.mrpType === "ORACLE") {
                     this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgAslStatusData ? agentGridData.stgAslStatusData : [];
+                    return agentGridData.stgAslStatusData ? agentGridData.stgAslStatusData : [];
                 }
                 break;
             case "BOM":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgBomUpperData ? agentGridData.stgBomUpperData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgBomLowerData ?
                     agentGridData.stgBomLowerData : [];
-                break;
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "Commodity":
-                return agentGridData.stgCommCodeData ? agentGridData.stgCommCodeData : [];
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgCommCodeData ? agentGridData.stgCommCodeData : [];
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "Contract":
-                return agentGridData.stgProjectData ? agentGridData.stgProjectData : [];
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgProjectData ? agentGridData.stgProjectData : [];
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "Customer":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgCustomerData ? agentGridData.stgCustomerData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgCustomerSitesData ? agentGridData.stgCustomerSitesData : [];
                 if (this.queryData.mrpType === "ORACLE" || this.queryData.mrpType === "TIPQA") {
                     this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgCustomerSiteContactsData ? agentGridData.stgCustomerSiteContactsData : [];
                 }
-                break;
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "Department":
-                return agentGridData.stgDepartmentsData ? agentGridData.stgDepartmentsData : [];
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgDepartmentsData ? agentGridData.stgDepartmentsData : [];
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "ItemMaster":
-                return agentGridData.stgItemMasterData ? agentGridData.stgItemMasterData : [];
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgItemMasterData ? agentGridData.stgItemMasterData : [];
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "Personnel":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgPersonnelData ? agentGridData.stgPersonnelData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgPersonnelBumData ? agentGridData.stgPersonnelBumData : [];
                 if (this.queryData.mrpType === "TIPQA") {
                     this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgPersonnelBumJobData ? agentGridData.stgPersonnelBumJobData : [];
                 }
-                break;
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "POLine":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgPoLineItemData ? agentGridData.stgPoLineItemData : [];
-                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgPoLineItemClauseData ? agentGridData.stgPoLineItemClauseData : [];
+                if (parentTable == 'poLineItem') {
+                    this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgPoLineItemData ? agentGridData.stgPoLineItemData : [];
+                    return this.agentMaintenanceGrid[this.agentGrids[0].grid];
+                } else if (parentTable == 'aslStatus') {
+                    this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgPoLineItemClauseData ? agentGridData.stgPoLineItemClauseData : [];
+                    return this.agentMaintenanceGrid[this.agentGrids[1].grid];
+                }
                 break;
             case "Inventory":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSnTransactionsData ? agentGridData.stgSnTransactionsData : [];
-                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgLotTransactionsData ? agentGridData.stgLotTransactionsData : [];
+                if (parentTable == 'poLineItemClause') {
+                    this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSnTransactionsData ? agentGridData.stgSnTransactionsData : [];
+                    return this.agentMaintenanceGrid[this.agentGrids[0].grid];
+                } else if (parentTable == 'lotTransactions' && this.queryData.mrpType === "ORACLE") {
+                    this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgLotTransactionsData ? agentGridData.stgLotTransactionsData : [];
+                    return this.agentMaintenanceGrid[this.agentGrids[1].grid];
+                }
                 break;
             case "Receiver":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgReceiverData ? agentGridData.stgReceiverData : [];
@@ -1382,47 +1447,69 @@ class maintainenceController extends configurationInterface {
                 if (this.queryData.mrpType === "TIPQA") {
                     this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgReceiverDatesData ? agentGridData.stgReceiverDatesData : [];
                 }
-                break;
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "ReceiverStock":
-                return agentGridData.stgReceiverStockData ? agentGridData.stgReceiverStockData : [];
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgReceiverStockData ? agentGridData.stgReceiverStockData : [];
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "RepairOrder":
-                return agentGridData.stgRepairOrderData ? agentGridData.stgRepairOrderData : [];
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgRepairOrderData ? agentGridData.stgRepairOrderData : [];
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "Routing":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgOperationData ? agentGridData.stgOperationData : [];
-                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgRouteCodeData ? agentGridData.stgRouteCodeData : [];
+                if (parentTable == 'operation') {
+                    this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgOperationData ? agentGridData.stgOperationData : [];
+                    return this.agentMaintenanceGrid[this.agentGrids[0].grid];
+                } else if (parentTable == 'routing') {
+                    this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgRouteCodeData ? agentGridData.stgRouteCodeData : [];
+                    return this.agentMaintenanceGrid[this.agentGrids[1].grid];
+                }
                 break;
             case "SNAssign":
-                return agentGridData.intSnTransStampData ? agentGridData.intSnTransStampData : [];
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.intSnTransStampData ? agentGridData.intSnTransStampData : [];
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "Vendor":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgVendorData ? agentGridData.stgVendorData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgVendorSitesData ? agentGridData.stgVendorSitesData : [];
-                break;
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "WorkCenter":
-                return agentGridData.stgWorkCenterData ? agentGridData.stgWorkCenterData : [];
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgWorkCenterData ? agentGridData.stgWorkCenterData : [];
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "WorkOrder":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgWorkOrderData ? agentGridData.stgWorkOrderData : [];
-                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgWorkOrderRouteHeaderData ? agentGridData.stgWorkOrderRouteHeaderData : [];
-                this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgWorkOrderOperationSteps ? agentGridData.stgWorkOrderOperationSteps : [];
-                this.agentMaintenanceGrid[this.agentGrids[3].grid] = agentGridData.stgOperationData ? agentGridData.stgOperationData : [];
-                this.agentMaintenanceGrid[this.agentGrids[4].grid] = agentGridData.stgWoPickListData ? agentGridData.stgWoPickListData : [];
-                this.agentMaintenanceGrid[this.agentGrids[5].grid] = agentGridData.stgBomUpperData ? agentGridData.stgBomUpperData : [];
-                this.agentMaintenanceGrid[this.agentGrids[6].grid] = agentGridData.stgBomLowerData ? agentGridData.stgBomLowerData : [];
+                if (parentTable == 'workOrder') {
+                    this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgWorkOrderData ? agentGridData.stgWorkOrderData : [];
+                    this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgWorkOrderRouteHeaderData ? agentGridData.stgWorkOrderRouteHeaderData : [];
+                    this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgWorkOrderOperationSteps ? agentGridData.stgWorkOrderOperationSteps : [];
+                    this.agentMaintenanceGrid[this.agentGrids[4].grid] = agentGridData.stgWoPickListData ? agentGridData.stgWoPickListData : [];
+                    this.agentMaintenanceGrid[this.agentGrids[5].grid] = agentGridData.stgBomUpperData ? agentGridData.stgBomUpperData : [];
+                    this.agentMaintenanceGrid[this.agentGrids[6].grid] = agentGridData.stgBomLowerData ? agentGridData.stgBomLowerData : [];
+                    return this.agentMaintenanceGrid[this.agentGrids[0].grid];
+                } else if (parentTable == 'operation') {
+                    this.agentMaintenanceGrid[this.agentGrids[3].grid] = agentGridData.stgOperationData ? agentGridData.stgOperationData : [];
+                    return this.agentMaintenanceGrid[this.agentGrids[3].grid];
+                }
                 break;
             case "ASLOut":
-                return agentGridData.gHostVendorPartStatusData ? agentGridData.gHostVendorPartStatusData : [];
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostVendorPartStatusData ? agentGridData.gHostVendorPartStatusData : [];
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "ReceiverOut":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostTransData ? agentGridData.gHostTransData : [];
-                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.gHostTransDispData ? agentGridData.gHostTransDispData : [];
+                if (parentTable == 'gHostTrans') {
+                    this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostTransData ? agentGridData.gHostTransData : [];
+                    if (this.queryData.mrpType === "DELTEK") {
+                        this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.gHostTransDispData ? agentGridData.gHostTransDispData : [];
+                    }
+                    return this.agentMaintenanceGrid[this.agentGrids[0].grid];
+                } else if (this.queryData.mrpType !== "DELTEK" && parentTable == 'gHostTransDisp') {
+                    this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.gHostTransDispData ? agentGridData.gHostTransDispData : [];
+                    return this.agentMaintenanceGrid[this.agentGrids[1].grid];
+                }
                 break;
             case "MaterialTransactions":
-                this.agentMaintenanceGrid[
-                    this.agentGrids[0].grid
-                ] = agentGridData.gHostTransData
-                    ? agentGridData.gHostTransData
-                    : [];
-                this.agentMaintenanceGrid[
-                    this.agentGrids[1].grid
-                ] = agentGridData.gHostTransDispData || [];
+                if (parentTable == 'gHostTrans') {
+                    this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostTransData ? agentGridData.gHostTransData : [];
+                    return this.agentMaintenanceGrid[this.agentGrids[0].grid];
+                } else if (parentTable == 'gHostTransDisp') {
+                    this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.gHostTransDispData ? agentGridData.gHostTransDispData : [];
+                    return this.agentMaintenanceGrid[this.agentGrids[1].grid];
+                }
                 break;
             case "Operation":
                 if (boundType === "out") {
@@ -1434,31 +1521,41 @@ class maintainenceController extends configurationInterface {
                 } else {
                     this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgOperationData ? agentGridData.stgOperationData : [];
                 }
-                break;
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "SpecificCriteria":
-                return agentGridData.stgSpecificCriteriaData ? agentGridData.stgSpecificCriteriaData : [];
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSpecificCriteriaData ? agentGridData.stgSpecificCriteriaData : [];
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "GtCalibration":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgGtCalRecordData ? agentGridData.stgGtCalRecordData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgGtCalResultData ? agentGridData.stgGtCalResultData : [];
                 this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgGtCalStdUsedData ? agentGridData.stgGtCalStdUsedData : [];
-                break;
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "SNConfig":
-                return agentGridData.stgSnConfigData ? agentGridData.stgSnConfigData : [];
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSnConfigData ? agentGridData.stgSnConfigData : [];
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "NC":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgNcHeaderData || [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgNcDetailData || [];
                 this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgNcSerialData || [];
-                break;
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "Gage":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgGageMasterData ? agentGridData.stgGageMasterData : [];
-                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgGtTstStationData ? agentGridData.stgGtTstStationData : [];
+                if (parentTable == 'gage') {
+                    this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgGageMasterData ? agentGridData.stgGageMasterData : [];
+                    return this.agentMaintenanceGrid[this.agentGrids[0].grid];
+                } else if (parentTable == 'gtTstStation') {
+                    this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgGtTstStationData ? agentGridData.stgGtTstStationData : [];
+                    return this.agentMaintenanceGrid[this.agentGrids[1].grid];
+                }
                 break;
             case "VendorApproval":
-                return agentGridData.gHostVendorStatusData ? agentGridData.gHostVendorStatusData : [];
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostVendorStatusData ? agentGridData.gHostVendorStatusData : [];
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "Manufacturing":
-                return agentGridData.gHostTransData ? agentGridData.gHostTransData : [];
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostTransData ? agentGridData.gHostTransData : [];
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "SNAssignOut":
-                return agentGridData.gHostSerialAssignments ? agentGridData.gHostSerialAssignments : [];
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostSerialAssignments ? agentGridData.gHostSerialAssignments : [];
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             default:
                 break;
         }
