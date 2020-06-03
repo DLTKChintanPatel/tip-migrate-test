@@ -34,7 +34,7 @@ BEGIN
 	  
 		Execute Immediate		
 			'DROP INDEX G_UI_RECORDS_TO_ELEMENTS001';
-               
+	  
 		BEGIN
           Execute Immediate 'ALTER TABLE G_UI_RECORDS_TO_ELEMENTS DROP COLUMN ELEMENT_SPEC_DATA';
         EXCEPTION
@@ -55,6 +55,12 @@ BEGIN
 	      WHEN column_exists THEN
 	        NULL;
 	    END;
+		
+		Execute Immediate
+			'update G_UI_RECORDS_TO_ELEMENTS set ELEMENT_SPEC_INPUT_TYPE = ''N/A'' where ELEMENT_SPEC_INPUT_TYPE IS NULL';
+			
+		Execute Immediate
+			'update G_UI_RECORDS_TO_ELEMENTS set ELEMENT_SPEC_INPUT_VALUE = ''N/A'' where ELEMENT_SPEC_INPUT_VALUE IS NULL';
 		
 		Execute Immediate
 			'alter table G_UI_RECORDS_TO_ELEMENTS modify (ELEMENT_SPEC_INPUT_TYPE not null)';

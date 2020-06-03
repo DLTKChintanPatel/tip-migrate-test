@@ -158,5 +158,8 @@ Insert into Q_TYPE_QUICKFIELD (Q_TYPE,Q_FIELD_ID,Q_ORDER,Q_OP_GROUP_NAME,MRU_NAM
 Insert into Q_TYPE_QUICKFIELD (Q_TYPE,Q_FIELD_ID,Q_ORDER,Q_OP_GROUP_NAME,MRU_NAME,MODAL_NAME) values ('MANUFAC_PLAN',825,4,null,null,null);
 Insert into Q_TYPE_QUICKFIELD (Q_TYPE,Q_FIELD_ID,Q_ORDER,Q_OP_GROUP_NAME,MRU_NAME,MODAL_NAME) values ('MANUFAC_PLAN',826,5,null,null,null);
 Insert into Q_TYPE_QUICKFIELD (Q_TYPE,Q_FIELD_ID,Q_ORDER,Q_OP_GROUP_NAME,MRU_NAME,MODAL_NAME) values ('MANUFAC_PLAN',827,6,null,null,null);
+insert into Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME) values ('NC', 896, 18, 'textfind' , null, 'causeCodeFindForm');
+insert into Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME) values ('NC', 897, 19, 'textfind' , null, 'causeCodeFindForm');
+insert into Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME) values ('NC', 898, 20, 'textfind' , null, 'causeCodeFindForm');
 Commit;
 Exit;
