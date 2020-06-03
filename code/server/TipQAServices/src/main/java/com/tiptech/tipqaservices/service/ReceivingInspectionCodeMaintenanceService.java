@@ -1,4 +1,4 @@
-// LINT_TAG 2A77E1422CD9FF25A8272032AACE877442576CC4F58DB023A63962390934AEAA
+// LINT_TAG 2A9D108E47CC47C57529DFFDC6CBCF70CE10A974D36DDF88B33BBD3785F9AAA2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,6 +56,7 @@ import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
 import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListResponseDTO;
@@ -99,7 +100,38 @@ import com.tiptech.tipqadatamodel.util.ListPartition;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.*;
+import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
+import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
+import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
+import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.QIFCriteriaDataDTO;
+import com.tiptech.tipqaservices.dto.QIFTraceabilityDataDTO;
+import com.tiptech.tipqaservices.dto.QIFUploadDTO;
+import com.tiptech.tipqaservices.dto.RICriteriaListResponseDTO;
+import com.tiptech.tipqaservices.dto.RICriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiCommonCritQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.RiFirstRcptSkipLotSampleListRequestDTO;
+import com.tiptech.tipqaservices.dto.RiFirstReceiptHistoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiMasterMassUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiMasterQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.RiMasterSaveUpdateDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.RiReportCriteriaDTO;
+import com.tiptech.tipqaservices.dto.RiSampleLevelListRequestDTO;
+import com.tiptech.tipqaservices.dto.RiSampleLevelListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiSampleLevelSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiSkipLotHistoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiSpecCritListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiSpecCritQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.RiSpecCritUsageResponse;
+import com.tiptech.tipqaservices.dto.RiSpecCritUsageResponseListDTO;
+import com.tiptech.tipqaservices.dto.SaveDeleteRiCommonCritRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveMultipleRiSpecCritRequestDTO;
+import com.tiptech.tipqaservices.dto.UploadRiCriteriaResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -435,9 +467,12 @@ public class ReceivingInspectionCodeMaintenanceService {
                 customDataCaptureRequestDTO.setModuleRev(riCriteria.getCritRev());
                 customDataCaptureRequestDTO.setModuleName("RIC");
                 customDataCaptureRequestDTO.setLoginId(userInfo.getLoginId());
-                Map<Long, String> elementIds = new HashMap<>();
-                elementIds.put(customElementSaveResponse.getElement().getElementId(), "T");
-                customDataCaptureRequestDTO.setElementIds(elementIds);
+                List<ElementSpecificDataDTO> elementSpecData = new ArrayList<>();
+                ElementSpecificDataDTO elementSpec = new ElementSpecificDataDTO();
+                elementSpec.setElementId(customElementSaveResponse.getElement().getElementId());
+                elementSpec.setIsRequired("T");
+                elementSpecData.add(elementSpec);
+                customDataCaptureRequestDTO.setElementSpecData(elementSpecData);
                 customDataCaptureRequestDTO.setScreenName("riCommonCriteriaDetail");
                 customDataCaptureRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
                 customDataCaptureService.updateRecordsToElementsRelation(customDataCaptureRequestDTO);
@@ -673,9 +708,12 @@ public class ReceivingInspectionCodeMaintenanceService {
                 customDataCaptureRequestDTO.setModuleRev(riCriteria.getCritRev());
                 customDataCaptureRequestDTO.setModuleName("RIS");
                 customDataCaptureRequestDTO.setLoginId(userInfo.getLoginId());
-                Map<Long, String> elementIds = new HashMap<>();
-                elementIds.put(customElementSaveResponse.getElement().getElementId(), "T");
-                customDataCaptureRequestDTO.setElementIds(elementIds);
+                List<ElementSpecificDataDTO> elementSpecData = new ArrayList<>();
+                ElementSpecificDataDTO elementSpec = new ElementSpecificDataDTO();
+                elementSpec.setElementId(customElementSaveResponse.getElement().getElementId());
+                elementSpec.setIsRequired("T");
+                elementSpecData.add(elementSpec);
+                customDataCaptureRequestDTO.setElementSpecData(elementSpecData);
                 customDataCaptureRequestDTO.setScreenName("riSpecificCriteriaDetail");
                 customDataCaptureRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
                 customDataCaptureService.updateRecordsToElementsRelation(customDataCaptureRequestDTO);

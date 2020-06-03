@@ -372,7 +372,13 @@ public class InterfaceDAO {
             AgentInfoDTO dto = new AgentInfoDTO(queryResult);
             String tableName = getTableName(dto.getAgentType());
             dto.setLastImportDate(getHostLastImportDateForDTO(dto, tableName, businessUnit));
-            response.add(dto);
+            if (dto.getInterfaceType().equals("ORACLETOQA")) {
+                if (businessUnitHelperDAO.checkDefaultOracleInboundAgents(dto.getAgentType(), dto.getInterfaceType())) {
+                    response.add(dto);
+                }
+            } else {
+                response.add(dto);
+            }
         }
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG E81A1B559B0ABF50276A30C291554D5F2A3CFF44B61CFC4963E326F6C64D8A4B
+// LINT_TAG DC8ABC9710CB259230226CE35C235C0BFE2745131929C8FC5CF030E89B8B5F61
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2156,9 +2156,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         
         return response;
     }
-    
-    
-    
+
     public Boolean processSubAgentWoAsLotCode(AgentInfoDTO agentInfo, long logId, SnSetup snSetup, StgWorkOrder workOrder) throws Exception {
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order as LotCode");
         
@@ -2479,7 +2477,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         return true;
     }
-
+    
     private boolean setVendorContact(StgVendorSites vendorSites, String contactName, String contactPhone, String contactEmail) {
         if (!isNull(vendorSites.getContact1())) {
             if (!isNull(vendorSites.getContact2())) {

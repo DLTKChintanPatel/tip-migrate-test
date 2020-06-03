@@ -1,4 +1,4 @@
-// LINT_TAG C8A7375AD0C46190286024C9C6976FE62DA0CCF1AB20D8B332CDAA895B7D6525
+// LINT_TAG B969D44A403AD21D47BB27158B476FA2C20EC43237805B07204E85B0B16831BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,7 +71,8 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-    public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn, String serialNum, String businessUnit, String screenName, String batchNumber) {
+    public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn, String serialNum, String businessUnit, String screenName, String batchNumber,
+                                                        String elementSpecInputType, String elementSpecInputValue) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnCustomData.class);
         Projection proj = Projections.max("revision");
@@ -87,6 +88,12 @@ public class CustomElementDAO extends BaseDAO {
         }
         if(!StringHelper.isNullorEmpty(batchNumber)) {
             maxRevisionQuery.add(Restrictions.eq("batchNumber", batchNumber));
+        }
+        if(!StringHelper.isNullorEmpty(elementSpecInputType)) {
+            maxRevisionQuery.add(Restrictions.eq("elementSpecInputType", elementSpecInputType));
+        }
+        if(!StringHelper.isNullorEmpty(elementSpecInputValue)) {
+            maxRevisionQuery.add(Restrictions.eq("elementSpecInputValue", elementSpecInputValue));
         }
         maxRevisionQuery.setProjection(proj);
         Criteria cr = session.createCriteria(SnCustomData.class);
@@ -308,7 +315,9 @@ public class CustomElementDAO extends BaseDAO {
                         "AND A.BUSINESS_UNIT   = B.BUSINESS_UNIT\n" +
                         "AND A.SNSN        = B.SNSN\n" +
                         "AND ((A.SERIAL_NUM  = B.SERIAL_NUM) OR (A.SERIAL_NUM IS NULL OR A.SERIAL_NUM = ''))\n" +
-                        "AND ((A.BATCH_NUMBER = B.BATCH_NUMBER) OR (A.BATCH_NUMBER IS NULL AND B.BATCH_NUMBER IS NULL))\n");
+                        "AND ((A.BATCH_NUMBER = B.BATCH_NUMBER) OR (A.BATCH_NUMBER IS NULL AND B.BATCH_NUMBER IS NULL))\n" +
+                        "AND ((A.ELEMENT_SPEC_INPUT_TYPE = B.ELEMENT_SPEC_INPUT_TYPE) OR (A.ELEMENT_SPEC_INPUT_TYPE IS NULL AND B.ELEMENT_SPEC_INPUT_TYPE IS NULL))\n" +
+                        "AND ((A.ELEMENT_SPEC_INPUT_VALUE = B.ELEMENT_SPEC_INPUT_VALUE) OR (A.ELEMENT_SPEC_INPUT_VALUE IS NULL AND B.ELEMENT_SPEC_INPUT_VALUE IS NULL))\n");
         sql.append("AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
@@ -349,7 +358,9 @@ public class CustomElementDAO extends BaseDAO {
                         "AND A.BUSINESS_UNIT   = B.BUSINESS_UNIT\n" +
                         "AND A.SNSN        = B.SNSN\n" +
                         "AND ((A.SERIAL_NUM  = B.SERIAL_NUM) OR (A.SERIAL_NUM IS NULL OR A.SERIAL_NUM = ''))\n" +
-                        "AND ((A.BATCH_NUMBER = B.BATCH_NUMBER) OR (A.BATCH_NUMBER IS NULL AND B.BATCH_NUMBER IS NULL))\n");
+                        "AND ((A.BATCH_NUMBER = B.BATCH_NUMBER) OR (A.BATCH_NUMBER IS NULL AND B.BATCH_NUMBER IS NULL))\n" +
+                        "AND ((A.ELEMENT_SPEC_INPUT_TYPE = B.ELEMENT_SPEC_INPUT_TYPE) OR (A.ELEMENT_SPEC_INPUT_TYPE IS NULL AND B.ELEMENT_SPEC_INPUT_TYPE IS NULL))\n" +
+                        "AND ((A.ELEMENT_SPEC_INPUT_VALUE = B.ELEMENT_SPEC_INPUT_VALUE) OR (A.ELEMENT_SPEC_INPUT_VALUE IS NULL AND B.ELEMENT_SPEC_INPUT_VALUE IS NULL))\n");
         sql.append("AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
                        // "AND A.ELEMENT_ID IN (:elementIdList)\n" +
@@ -1036,15 +1047,6 @@ public class CustomElementDAO extends BaseDAO {
         session.save(operationToCustomRecord);
         return true;
     }
-
-    public boolean updateRecordsToElementsRelation(Session session, GUiRecordsToElements operationToCustomRecord, String elementSpecData) {
-        if(elementSpecData != null) {
-            Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(elementSpecData);
-            operationToCustomRecord.setElementSpecData(clob);
-        }
-        session.saveOrUpdate(operationToCustomRecord);
-        return true;
-    }
     
     public boolean updateRecordsToElementsRelation(GUiRecordsToElements operationToCustomRecord) {
         Transaction tx = null;
@@ -1055,7 +1057,6 @@ public class CustomElementDAO extends BaseDAO {
            tx.setTimeout(1000);
            session.save(operationToCustomRecord);
            tx.commit();
-           session.close();
            success = true;
         }catch(Exception e){
             if(tx != null){

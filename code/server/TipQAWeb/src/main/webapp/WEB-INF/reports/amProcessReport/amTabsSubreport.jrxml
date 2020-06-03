@@ -56,6 +56,7 @@
 				<reportElement positionType="Float" x="1" y="45" width="555" height="15" isRemoveLineWhenBlank="true" uuid="7dd8fc34-402e-409b-9887-e100eb5e4e40">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$F{descriptionText1}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
@@ -92,6 +93,7 @@
 				<reportElement positionType="Float" x="1" y="105" width="555" height="15" isRemoveLineWhenBlank="true" uuid="98908090-be93-4fd9-bc1e-090e85eb1ac7">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$F{descriptionText2}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">

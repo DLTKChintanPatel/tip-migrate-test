@@ -171,6 +171,7 @@ public class LoggedInUsersDAO extends BaseDAO {
             }
 
         }
+        session.close();
         return response;
     }
 
@@ -196,6 +197,7 @@ public class LoggedInUsersDAO extends BaseDAO {
         query.setParameter("date", date);
 
         Object[] queryResponse = (Object[]) query.uniqueResult();
+        session.close();
         return queryResponse;
     }
 
@@ -221,6 +223,7 @@ public class LoggedInUsersDAO extends BaseDAO {
         query.setParameter("date", date);
 
         Object[] queryResponse = (Object[]) query.uniqueResult();
+        session.close();
         return queryResponse;
     }
 
@@ -246,6 +249,7 @@ public class LoggedInUsersDAO extends BaseDAO {
         query.setParameter("date", date);
 
         Object[] queryResponse = (Object[]) query.uniqueResult();
+        session.close();
         return queryResponse;
     }
 }
