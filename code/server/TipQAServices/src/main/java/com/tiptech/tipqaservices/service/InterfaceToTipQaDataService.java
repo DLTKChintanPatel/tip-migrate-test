@@ -1,4 +1,4 @@
-// LINT_TAG 6C748460D9A35BAC12C9F5AEAADE2529C2151CA5E9A8DD48001FCEBB44F11321
+// LINT_TAG 1E2E6EF7E1BFB58694EB5D1BAFB8D6E7A9F63828698B10F13D7A18D19472896A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,7 +38,6 @@ import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtTstStationDAO;
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
-import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
@@ -458,9 +457,8 @@ public class InterfaceToTipQaDataService {
     @Autowired
     private SrSetupDAO srSetupDAO;
 
-
     @Autowired
-    private InterfaceDAO interfaceDAO;
+    private InterfaceService interfaceService;
 
     @Autowired
     private StgAslStatusDAO stgAslStatusDAO;
@@ -1063,7 +1061,7 @@ public class InterfaceToTipQaDataService {
     }
 
     private String processBomLower(String businessUnit, AgentInfoDTO agentInfo, long logId, boolean isWOSubAgent, List<AgentLogDTO> logs, String agentLogExceptionPrefix,
-                                 boolean shouldExplodeBom, StgBomUpper stgBomUpper, SnBomUpper snBomUpper, BigDecimal previousUlRev) throws SQLException {
+                                 boolean shouldExplodeBom, StgBomUpper stgBomUpper, SnBomUpper snBomUpper, BigDecimal previousUlRev) throws SQLException, IOException {
         Boolean lowerBomResponse = false;
         Boolean lowerBomExtResponse = false;
         SnBomLower snBomLower = null;
@@ -1183,7 +1181,7 @@ public class InterfaceToTipQaDataService {
                             Arrays.stream(propertiesToSkip)).toArray(String[]::new);
                 }
 
-                copyProperties(stgBomlower, snBomLower, lowerPropertiesToSkip);
+                applyOverwriteSettings(logId, agentInfo, stgBomlower,snBomLower, newLowerRecord, new HashMap<>(), lowerPropertiesToSkip);
                 boolean explodeCurrentBom = shouldExplodeBom &&
                         (!isNullorEmpty(stgBomlower.getLlRefDesignator()) ||
                         "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber()));
@@ -2010,8 +2008,8 @@ public class InterfaceToTipQaDataService {
             mergedPropertiesToSkip.add("rStatus");
             mergedPropertiesToSkip.add("RStatus");
 
-            List<GAgentOverwriteSettings> overwriteSettings = interfaceDAO.getAgentOverwriteSettings(
-                    agentInfo.getInterfaceType(), agentInfo.getAgentType(), agentInfo.getBusinessUnit());
+            List<GAgentOverwriteSettings> overwriteSettings = interfaceService.getAgentOverwriteSettings(
+                    agentInfo.getInterfaceType(), agentInfo.getAgentType(), agentInfo.getBusinessUnit(), agentInfo.getMrpType());
 
             Map<String, String> mapDbColToClassProp = getDbColToClassProp(target, targetObjectProperties);
 
@@ -2424,7 +2422,7 @@ public class InterfaceToTipQaDataService {
                              "prvntWoCloseIncompConfig", "prvntWoCloseDeviceConfig", "prvntWoCloseRoutedQty",
                              "traceByShelfLife", "timeControlledItem", "softwareRequired", "hazmatControlled",
                              "itemType", "softwareType", "setLineReplaceableUnit", "mslLevel", "cotsItem",
-                             "externallyManaged", "startingSerialNumber", "patternNumber"};
+                             "externallyManaged"};
 
                             propertiesToSkip = defaultProperties;
                         }
@@ -7982,8 +7980,8 @@ stgSpecificCriteria.getSiteCode() : null,
         UpdateSnUpperLevelRequestDTO requestDTO = new UpdateSnUpperLevelRequestDTO();
         applyOverwriteSettings(logId, agentInfo, stgSnConfig, snUpperLevel, false, new HashMap<>(), skipProperties);
 
-        List<GAgentOverwriteSettings> overwriteSettings = interfaceDAO.getAgentOverwriteSettings(
-                agentInfo.getInterfaceType(), agentInfo.getAgentType(), agentInfo.getBusinessUnit());
+        List<GAgentOverwriteSettings> overwriteSettings = interfaceService.getAgentOverwriteSettings(
+                agentInfo.getInterfaceType(), agentInfo.getAgentType(), agentInfo.getBusinessUnit(), agentInfo.getMrpType());
 
         List<String> targetObjectProperties = getObjectProperties(snUpperLevel);
         Map<String, String> mapDbColToClassProp = getDbColToClassProp(snUpperLevel, targetObjectProperties);
