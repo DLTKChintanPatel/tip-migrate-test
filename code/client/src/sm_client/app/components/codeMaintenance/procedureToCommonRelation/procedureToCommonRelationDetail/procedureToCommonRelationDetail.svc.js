@@ -1,4 +1,4 @@
-// LINT_TAG 7605E9D59BF02CA469068656B39113EC3E40A34FE35CD14F928F9D2FE92721AD
+// LINT_TAG 38101A9C8865950B5D0B792C32BB9FE21377879D81553DC971F080E03B42F699
 'use strict';
 
 class procedureToCommonRelationDetailService {
@@ -6,11 +6,11 @@ class procedureToCommonRelationDetailService {
         this.dataService = dataService;
     }
 
-    getDescriptionListsData(){
+    getDescriptionListsData() {
         return this.dataService.getDescriptionListsData().then(result => result.data);
     }
 
-    getAqlSampleList(request){
+    getAqlSampleList(request) {
         return this.dataService.getAqlSampleList(request).then(result => result.data);
     }
 
@@ -127,7 +127,7 @@ class procedureToCommonRelationDetailService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'bileteralTolerance',
+                "dataField": 'bilateralTolerance',
                 "caption":   lang.BILETERAL_TOLERANCE
             },
             {

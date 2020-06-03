@@ -1,4 +1,4 @@
-// LINT_TAG 21E52733BF6A8A3C2974881E1C2379B56D698ECAED51D2BAD4E0419E6F56670E
+// LINT_TAG 6DB0E58B8E90878367FE36C455C95D3BFD3A0135B3FFAF3E400882A1093DC6C0
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -28,11 +28,10 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         this.repaintGrid = false;
         this.firstLoad = true;
         this.specificcalibrationdomain.deleteDisable = true;
-        if(this.specificcalibrationdomain.accessType != "E"){
+        if (this.specificcalibrationdomain.accessType != "E") {
             this.specificcalibrationdomain.createNewDisable = true;
             this.specificcalibrationdomain.deleteDisable = true;
-        }
-        else{
+        } else {
             this.specificcalibrationdomain.createNewDisable = false;
             this.specificcalibrationdomain.deleteDisable = false;
         }
@@ -84,7 +83,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
             this.specificcalibrationdomain.newQueryExecuted = false;
             this.specificcalibrationdomain.currentRecordIndex = 0;
         }
-        if(!this.defaultCalibrationList || this.defaultCalibrationList.length == 0){
+        if (!this.defaultCalibrationList || this.defaultCalibrationList.length == 0) {
             this.specificcalibrationdomain.deleteDisable = true;
         }
     }
@@ -184,7 +183,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
             $log.info( 'onInitNewRow', e );
         };
         gridConfig.onRowPrepared = (e) => {
-            $(e.rowElement).attr({'data-row-index': e.rowIndex + 1});
+            $(e.rowElement).attr({ 'data-row-index': e.rowIndex + 1 });
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.defaultCalibrationListGridContainer, this.defaultCalibrationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -314,7 +313,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'bileteralTolerance',
+                "dataField": 'bilateralTolerance',
                 "caption":   lang.BILETERAL_TOLERANCE
             },
             {
@@ -323,9 +322,9 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
                 "caption":   lang.POSITIVE_TOLERANCE
             },
             {
-               "alignment": 'center',
-               "dataField": 'measurementType',
-               "caption": lang.ATTRIBUTE_VARIABLE
+                "alignment": 'center',
+                "dataField": 'measurementType',
+                "caption":   lang.ATTRIBUTE_VARIABLE
             },
             {
                 "alignment": 'center',
@@ -400,9 +399,9 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
                 "caption":   lang.DATE_COMPLETED
             },
             {
-               "alignment": 'center',
-               "dataField": 'preloadQtyType',
-               "caption": lang.PRELOAD_DATA_CAPTURE_GRID
+                "alignment": 'center',
+                "dataField": 'preloadQtyType',
+                "caption":   lang.PRELOAD_DATA_CAPTURE_GRID
             },
             {
                 "alignment": 'center',
@@ -420,9 +419,9 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
                 "caption":   lang.MINIMUM_NUM_OF_TOOL_REQUIRED
             },
             {
-               "alignment": 'center',
-               "dataField": 'showMeasurementLimits',
-               "caption": lang.SHOW_MEASUREMENT_LIMITS
+                "alignment": 'center',
+                "dataField": 'showMeasurementLimits',
+                "caption":   lang.SHOW_MEASUREMENT_LIMITS
             },
             {
                 "alignment": 'center',

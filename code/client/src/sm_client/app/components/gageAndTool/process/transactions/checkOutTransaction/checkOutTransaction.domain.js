@@ -1,4 +1,4 @@
-// LINT_TAG D71C086785EE1B9EF87D3A4BBAE9D1DF68E2A33B95588B939CDEAC8CB5CF812A
+// LINT_TAG 464769EA889B2F4BEEDE56C555614DA572D9CFA4A573121D33B09920D23A7E18
 'use strict';
 import $log from 'hlog';
 
@@ -33,6 +33,7 @@ class CheckOutTransactionDomain {
         this.byCustCommentEditable = false;
         this.byTransCommentEditable = false;
         this.toolListForLabelPrinting = [];
+        this.supplierName = null;
     }
 
     clearTab() {

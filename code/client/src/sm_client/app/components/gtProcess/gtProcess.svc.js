@@ -1,15 +1,14 @@
-// LINT_TAG FFFC39BED777D98012AE5AF6E639FBDCD9490FA2E511BB6CE109A5E65FD5EFC9
+// LINT_TAG 58EBD60780AB60B5F693010DA17ABC289AA687D8FF25B0137EAA511159C5D2E8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-
 
 class GtProcessService {
     constructor(dataService) {
         this.dataService = dataService;
     }
 
-    getGtCriteriaColumns( lang ){
+    getGtCriteriaColumns( lang ) {
         return [
             {
                 "alignment":    "center",
@@ -37,7 +36,14 @@ class GtProcessService {
                 "caption":      lang.MIN,
                 "allowEditing": false,
                 "cssClass":     'readonly',
-            },   
+                "cellTemplate": function ( container, options ) {
+                    if (options.data.specMin != null && options.data.minimumDecimalPrecision != null) {
+                        container[0].innerText = Number(options.data.specMin).toFixed(options.data.minimumDecimalPrecision);
+                    } else {
+                        container[0].innerText = options.data.specMin;
+                    }
+                }
+            },
             {
                 "alignment":    "center",
                 "dataField":    'critDesc',
@@ -55,11 +61,18 @@ class GtProcessService {
             {
                 "alignment":    "center",
                 "dataField":    'minimumNumberToolsRequired',
+                "caption":      lang.MINIMUM_NUMBER_OF_TOOL_REQUIRED,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'minimumDecimalPrecision',
                 "caption":      lang.MINIMUM_DECIMAL_PRECISION,
                 "allowEditing": false,
                 "cssClass":     'readonly',
-            }  
-        ]
+            },
+        ];
     }
 
     static factory(dataService) {
@@ -68,6 +81,6 @@ class GtProcessService {
     }
 }
 
-GtProcessService.factory.$inject = ['dataService'];
+GtProcessService.factory.$inject = [ 'dataService' ];
 
 export default GtProcessService;

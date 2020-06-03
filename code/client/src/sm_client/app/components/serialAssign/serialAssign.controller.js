@@ -1,4 +1,4 @@
-// LINT_TAG DA19A7AF8526C3932929FD25F313C6D646E597E07FF11E14844214D628D31D33
+// LINT_TAG FC48D8AA341CCCA0CEA65E1A42439BE5A78C93A27AF383FA2559D4A4FCFEA310
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -259,7 +259,7 @@ class SerialAssignController extends ComponentController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'row',
+            "mode":          'row',
             "allowUpdating": false,
         };
         gridConfig.selection = {
@@ -306,6 +306,10 @@ class SerialAssignController extends ComponentController {
         };
         gridConfig.export = {
             "enabled": true
+        };
+        gridConfig.selection = {
+            "mode":               'multiple',
+            "showCheckBoxesMode": 'none'
         };
         gridConfig.paging.enabled = false;
         gridConfig.scrolling = {
@@ -1509,8 +1513,23 @@ class SerialAssignController extends ComponentController {
     }
 
     serialRangeClear () {
-        this.snRangeGridData = [];
-        this.totalSerialAssign = 0;
+        this.rangePattern = null;
+        this.rangeStart = null;
+        this.rangeEnd = null;
+    }
+
+    serialRangeRemove () {
+        // this.snRangeGridData = [];
+        // this.totalSerialAssign = 0;
+        let dataGrid = getGridInstance(this.sfeSnRangeGridContainer);
+        let rows = dataGrid.getSelectedRowsData();
+        for (let row of rows) {
+            let index = this.snRangeGridData.indexOf(row);
+            if (index != -1) {
+                this.snRangeGridData.splice(index, 1);
+                this.totalSerialAssign--;
+            }
+        }
     }
 
     addSerialsFromFile () {

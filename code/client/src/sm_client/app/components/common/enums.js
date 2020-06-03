@@ -1,5 +1,5 @@
 
-// LINT_TAG 2A62F9370566864F467CFFEBB35F9B216C252D61804C14026D586D246B6E7196
+// LINT_TAG 9690DC54102EF87E3CF4F0415215D168FBEE0E31B42467A244176A9F4C5D11DF
 'use strict';
 
 class Enums {
@@ -1310,8 +1310,8 @@ class Enums {
         this.NC_TASK_PLAN_TEMPLATE_RESULT_LIST_CONTAINER = 'ncTaskPlanTemplateResultListContainer';
         this.NC_TASK_PLAN_TEMPLATE_RESULT_LIST_GENERIC_NAME = 'ncTaskPlanTemplateResultListGenericName';
 
-        this.DM_TASK_PLAN_TEMPLATE_RESULT_LIST_CONTAINER = 'dmTaskPlanTemplateResultListContainer';
-        this.DM_TASK_PLAN_TEMPLATE_RESULT_LIST_GENERIC_NAME = 'dmTaskPlanTemplateResultListGenericName';
+        this.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = 'ipCommonCriteriaHistoryListGridContainer';
+        this.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = 'ipCommonCriteriaHistoryListGenericName';
     }
 }
 
