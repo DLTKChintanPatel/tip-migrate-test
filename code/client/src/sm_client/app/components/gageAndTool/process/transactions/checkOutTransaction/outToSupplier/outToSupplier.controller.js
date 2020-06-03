@@ -1,4 +1,4 @@
-// LINT_TAG EB18F64AFB060356073F31EBE71F07A09B601B9E833DC40D8509C7BBFF2228C3
+// LINT_TAG DE3B9C7480D854B940770B3B82F1AC5773D0731BCBF0CA0B8A76B5336F8E22F0
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -31,6 +31,7 @@ class OutToSupplierController extends CheckOutTransactionController {
         this.findFormLoaded = {};
         this.currentCustomerFindFormField = '';
         this.domain.screenName = "OutToSupplier";
+        this.domain.supplierName = null;
         this.domain.outToSupplierInfo = {};
         this.domain.outToSupplierInfo.dateSentForUI = this.domain.transactionDate;
         this.domain.outToSupplierInfo.dateOfExpectedReturnForUI = this.domain.dateOfExpectedReturn ? this.domain.dateOfExpectedReturn : null;
@@ -91,12 +92,14 @@ class OutToSupplierController extends CheckOutTransactionController {
     supplierFindFormGridClickOK(selectedRow) {
         if (selectedRow != null) {
             this.domain.outToSupplierInfo.supplier = selectedRow.supplierNumber;
+            this.domain.supplierName = selectedRow.vName;
         }
         angular.element('#supplierQuery').modal('hide');
     }
 
     updateSiteCode() {
         this.siteCodeList = [];
+        this.domain.supplierName = null;
         if (this.domain.outToSupplierInfo && this.domain.outToSupplierInfo.supplier) {
             this.validateSupplierAndGetSiteCodes();
         }
@@ -110,12 +113,14 @@ class OutToSupplierController extends CheckOutTransactionController {
             };
             this.dataService.getSupplierName(params).then(data => {
                 this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+                this.domain.supplierName = data.data.supplierName;
                 if (this.siteCodeList && this.domain.outToSupplierInfo.siteCode && this.siteCodeList.indexOf(this.domain.outToSupplierInfo.siteCode) < 0) {
                     this.domain.outToSupplierInfo.siteCode = "";
                 }
             });
         } else {
             this.siteCodeList = [];
+            this.domain.supplierName = null;
         }
     }
 
