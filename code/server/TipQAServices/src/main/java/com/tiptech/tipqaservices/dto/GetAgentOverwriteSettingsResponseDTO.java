@@ -1,4 +1,4 @@
-// LINT_TAG 1F3EFADF51D8A7723D417DB9DB511525D83EE2F6B8085D08264E0452E2E1F065
+// LINT_TAG 675750087AF0E0F7D099443193D79E3E42267A95CB5B771A05EAB048CAFED2F4
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
@@ -10,6 +10,7 @@ public class GetAgentOverwriteSettingsResponseDTO extends BaseRequestDTO {
     private List<GAgentOverwriteSettings> overwriteSettings;
     private String interfaceType;
     private String agentType;
+    private String mrpType;
 
     public GetAgentOverwriteSettingsResponseDTO() {
     }
@@ -36,5 +37,13 @@ public class GetAgentOverwriteSettingsResponseDTO extends BaseRequestDTO {
 
     public void setAgentType(String agentType) {
         this.agentType = agentType;
+    }
+
+    public String getMrpType() {
+        return mrpType;
+    }
+
+    public void setMrpType(String mrpType) {
+        this.mrpType = mrpType;
     }
 }

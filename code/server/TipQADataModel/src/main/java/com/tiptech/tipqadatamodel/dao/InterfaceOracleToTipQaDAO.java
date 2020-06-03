@@ -1,4 +1,4 @@
-// LINT_TAG 8C9747800443F9238C605F19AB54977D542C845E625380DA0C1F2DC5FF0AE746
+// LINT_TAG DC8ABC9710CB259230226CE35C235C0BFE2745131929C8FC5CF030E89B8B5F61
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2156,9 +2156,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         
         return response;
     }
-    
-    
-    
+
     public Boolean processSubAgentWoAsLotCode(AgentInfoDTO agentInfo, long logId, SnSetup snSetup, StgWorkOrder workOrder) throws Exception {
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order as LotCode");
         
@@ -2478,25 +2476,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Status", logs);
         }
         return true;
-    }
-
-    private String getVendorViewSql(String viewName, GBusinessUnit gBusinessUnit, Boolean flag) {
-        StringBuilder sql = new StringBuilder(1024);
-
-        sql.append("select * from " );
-        sql.append(viewName);
-        sql.append(" where ( upper(ORG_ID) in :operatingUnits or  upper(ORG_ID) is NULL ) ");
-        sql.append("and (LAST_UPDATE_DATE > :lastRan ) ");
-
-        if(flag) {
-            if ("T".equals(gBusinessUnit.getOraPurchaseSupplierOnly())) {
-                sql.append(" and (PURCHASING_SITE_FLAG = 'Y') ");
-            }
-            if ("T".equals(gBusinessUnit.getOraVendorSupplierOnly())) {
-                sql.append(" and (V_TYPE = 'VENDOR')");
-            }
-        }
-        return sql.toString();
     }
     
     private boolean setVendorContact(StgVendorSites vendorSites, String contactName, String contactPhone, String contactEmail) {
