@@ -1,4 +1,4 @@
-// LINT_TAG 2481F9BE8ACA89A95D32CE42D101F17EB1AF2C315615ECC5FEF558DF9679DF45
+// LINT_TAG 31AADBA9FC354E0712684B5F81846563F5DEDAB6A66A3E8DEEE6D2E1ED3D7E65
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -441,7 +441,7 @@ class RiCommonCriteriaController extends ComponentController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'bileteralTolerance',
+                "dataField": 'bilateralTolerance',
                 "caption":   lang.BILETERAL_TOLERANCE
             },
             {

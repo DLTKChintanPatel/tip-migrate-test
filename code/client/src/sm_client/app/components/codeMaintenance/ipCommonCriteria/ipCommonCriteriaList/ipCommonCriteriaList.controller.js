@@ -1,4 +1,4 @@
-// LINT_TAG C92074754FD2AEE064C645D9BEF4F2C62839EA0115553CF09D4996A401C4FA68
+// LINT_TAG C54595461E0CA3B75476872913B935B8C57357F2C54FD9B0A612A7F6A3009CE1
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -313,7 +313,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'bileteralTolerance',
+                "dataField": 'bilateralTolerance',
                 "caption":   lang.BILETERAL_TOLERANCE
             },
             {

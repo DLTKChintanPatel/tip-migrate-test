@@ -1,4 +1,4 @@
-// LINT_TAG B759AC91B62799A2C45C1F28D2A9975FF415975DA51E3F217F71409B5C7ED909
+// LINT_TAG 14543D598BCB8D671E9C9395D877026A5B1012E4E9114675BD06C74D9153345E
 'use strict';
 
 class ipCommonCriteriaDetailService {
@@ -127,7 +127,7 @@ class ipCommonCriteriaDetailService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'bileteralTolerance',
+                "dataField": 'bilateralTolerance',
                 "caption":   lang.BILETERAL_TOLERANCE
             },
             {

@@ -1,4 +1,4 @@
-// LINT_TAG 7605E9D59BF02CA469068656B39113EC3E40A34FE35CD14F928F9D2FE92721AD
+// LINT_TAG 78BCD8F7C9E388737416E161061E6FCD77F731CE0F496E73687A189658407DFB
 'use strict';
 
 class programToNotificationRelationDetailService {
@@ -6,11 +6,11 @@ class programToNotificationRelationDetailService {
         this.dataService = dataService;
     }
 
-    getDescriptionListsData(){
+    getDescriptionListsData() {
         return this.dataService.getDescriptionListsData().then(result => result.data);
     }
 
-    getAqlSampleList(request){
+    getAqlSampleList(request) {
         return this.dataService.getAqlSampleList(request).then(result => result.data);
     }
 
@@ -127,7 +127,7 @@ class programToNotificationRelationDetailService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'bileteralTolerance',
+                "dataField": 'bilateralTolerance',
                 "caption":   lang.BILETERAL_TOLERANCE
             },
             {
