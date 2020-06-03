@@ -5,6 +5,8 @@
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
+                <button type="button" class="btn btn-md btn-primary" ng-click="vm.printLabel()" ng-disabled="!(vm.domain.currentSelectedRecord && vm.domain.currentSelectedRecord.toolNum) || vm.domain.viewOnly || !vm.domain.enablePrintLable">
+                    {{vm.vari[0].PRINT_LABELS}}</button>
                 <button class="btn btn-md  btn-primary" ng-attr-title="{{vm.vari[0].COPY_WIZARD}}" ng-disabled="!(vm.domain.currentSelectedRecord && vm.domain.currentSelectedRecord.toolNum) || vm.domain.viewOnly"
                      ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.triggerCopy()">{{ vm.vari[0].COPY_WIZARD }}</button>
                 <button class="btn btn-primary" ng-attr-title="{{vm.domain.recordLockStatusMessage}}" ng-click="" ng-hide="vm.domain.lockedToolNum == 0 && !vm.domain.lockedByOther" ng-disabled = "!vm.checkEnableLock() || vm.isNullOrEmpty(vm.domain.currentSelectedRecord)"><i class="fa fa-lock fa-lg"></i></button>
