@@ -55,7 +55,7 @@ class caEscalationResultController extends caEscalationController {
             self.lastEscLoginid = self.resultObject.lastEscLoginid;
             self.domain.escalationDataEdited = false;
             self.domain.disabledNavigationBar = false;
-            self.caTaskPlanGridData = self.orignalCaTaskPlanGridData;
+            self.caTaskPlanGridData =angular.copy( self.orignalCaTaskPlanGridData);
         });
 
         $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
