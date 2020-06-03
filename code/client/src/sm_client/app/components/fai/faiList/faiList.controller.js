@@ -1,4 +1,4 @@
-// LINT_TAG 6A94BABE08292AE009E44DDC04BD98C2523E4B8EE58A02057AE4EBC40849A795
+// LINT_TAG 2C18965D4BCE2AF2FC8F922BCCD23F75B4F734A0EF6E8DA96F623BBBA352BD4A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -83,7 +83,7 @@ class FaiListController extends FaiController {
 
             var lastSelectedRow = this.domain.getSelectedListRow();
             var keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 && lastSelectedRow == null ) {
+            if ( keys.length == 0 && (lastSelectedRow == null || Object.keys(lastSelectedRow).length === 0)) {
                 self.domain.faiListIdx = 0;
                 e.component.selectRowsByIndexes( [ 0 ] );
                 if ( e.component.getSelectedRowsData( 0 )[0] ) {
