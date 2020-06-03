@@ -1,4 +1,4 @@
-// LINT_TAG 137525A3434AE3DAEF964E062E63816AC4BFC5BB135E23B2DC38D0224157DBF4
+// LINT_TAG 62E03779CA1E07CA4FAB32D9F6B30C84449F6771DA09895A1FE5CE0444742BA7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2844,8 +2844,7 @@ public class InterfaceService {
 
         if(className == SrPartNumberStatus.class) {
             missingColumnsInERP = getMissingColumnsInERPForAsl(mrpType);
-        }
-        else if(className == SnBomUpper.class) {
+        } else if(className == SnBomUpper.class) {
             missingColumnsInERP = getMissingColumnsInERPForBOMUpper(mrpType);
         } else if(className == SnBomLower.class) {
             missingColumnsInERP =  getMissingColumnsInERPForBOMLower(mrpType);
@@ -2874,7 +2873,7 @@ public class InterfaceService {
             column = column.replace("]", "");       //Remove the ], we need PART_NUMBER, not PART_NUMBER]
 
             if(missingColumnsInERP.contains(column)) {
-                overWriteSettingsForColumn.put(column, 2L); // 2 = Do Not Allow in overweite setting. These columns are not populating form ERP
+                overWriteSettingsForColumn.put(column, 2L); // 2 = Do Not Allow in overwrite setting. These columns are not populating form ERP
             } else {
                 overWriteSettingsForColumn.put(column, 0L); // 0 = Allow
             }
@@ -2945,7 +2944,9 @@ public class InterfaceService {
             case DELTEK:
                 missingColumns = new String[]{"LOGINID_ALIAS", "DATE_ASSIGNED", "INSP_STAMP_ID", "WORK_CENTER",
                         "DEV_PLAN_CREATED", "SHOW_STATUS", "PART_BUYER", "PART_PLANNER", "DATE_ASSESSED",
-                        "NEXT_ASSESSMENT_DATE"};
+                        "NEXT_ASSESSMENT_DATE", "RECEIVE_AM_EMAIL", "RECEIVE_CA_EMAIL", "RECEIVE_CH_EMAIL", "RECEIVE_DM_EMAIL",
+                        "RECEIVE_GT_EMAIL", "RECEIVE_NC_EMAIL", "RECEIVE_RI_EMAIL", "RECEIVE_SPR_EMAIL", "RECEIVE_TM_EMAIL",
+                        "TM_AC_RECORD", "VALID_DL", "DEV_PLAN_CREATED" };
                 break;
             default:
                 break;
@@ -2975,11 +2976,13 @@ public class InterfaceService {
             case DELTEK:
                 missingColumns = new String[]{"PURCH_PRICE", "HOST_PO_KEY", "INSP_PRIORITY", "MFG_PART_NUMBER", "SUPPLIER_PART_NUMBER",
                         "CUSTOMER_NUMBER", "ATTACHMENT_GRP", "PARENT_TRANSACTION_ID", "LOT_NUMBER", "WORK_ORDER",
-                        "STEP_ORDER_DESC" };
+                        "STEP_ORDER_DESC", "INSP_ORIGIN", "TRANSACTION_TYPE", "PROJECT_ID", "TASK_ID", "STEP_ORDER",
+                        "ATTACHMENT_GRP", "ATTACHMENT_ONLY_UPDATE" };
                 break;
             case ORACLE:
                 missingColumns = new String[]{"HOST_PO_KEY", "INSP_PRIORITY", "MFG_PART_NUMBER", "SUPPLIER_PART_NUMBER",
-                        "RECEIPT_LINE", "MANUFACTURER", "DUE_DATE", "FACTORY_CODE", "DATE_COMPLETED", "UNIT_OF_MEASURE" };
+                        "RECEIPT_LINE", "MANUFACTURER", "DUE_DATE", "FACTORY_CODE", "DATE_COMPLETED", "UNIT_OF_MEASURE",
+                        "INSP_ORIGIN", "STEP_ORDER", "ATTACHMENT_GRP" , "ATTACHMENT_ONLY_UPDATE"};
                 break;
             default:
                 break;
@@ -2994,12 +2997,13 @@ public class InterfaceService {
                 missingColumns = new String[]{"WORK_ORDER", "OPERATION_DESC", "OPERATION_REMARKS", "WORK_CENTER", "OPERATION_STATUS",
                         "DEPT_CODE", "REWORK_TYPE", "PROCESS_CODE", "TOOL_NUM", "PRIORITY_OVERRIDE_TYPE", "SKILL_LEVEL",
                         "STEP_ORDER_DESC", "OP_CONTROL_INSPECTION", "OP_CONTROL_MANUFACTURING", "OP_CONTROL_OSP", "TYPE_RECORD",
-                        "ROUTING_SEQUENCE_ID", "ALTERNATE" };
+                        "ROUTING_SEQUENCE_ID", "ALTERNATE", "SUPERSEDE_PREV", "LAUNCH_EXTERNAL_TYPE", "ALT_OPERATION" };
                 break;
             case ORACLE:
                 missingColumns = new String[]{"WORK_ORDER", "OPERATION_DESC", "OPERATION_REMARKS", "WORK_CENTER", "OPERATION_STATUS",
                         "REWORK_TYPE", "PROCESS_CODE", "TOOL_NUM", "PRIORITY_OVERRIDE_TYPE", "SKILL_LEVEL", "OP_CONTROL_INSPECTION",
-                        "OP_CONTROL_MANUFACTURING", "OP_CONTROL_OSP" };
+                        "OP_CONTROL_MANUFACTURING", "OP_CONTROL_OSP", "SUPERSEDE_PREV", "LAUNCH_EXTERNAL_TYPE", "ALT_OPERATION",
+                        "ROUTE_RELEASED", "ROUTE_TYPE", "STEP_ORDER_SUB"};
                 break;
             default:
                 break;
@@ -3011,10 +3015,10 @@ public class InterfaceService {
         String[] missingColumns = {};
         switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
             case DELTEK:
-                missingColumns = new String[]{"PO_YR_TO_DATE_AMT", "PYMNT_YR_TO_DATE_AMT", "PREVS_YR_PO_TOTAL_AMT", "PARENT_V_NUMBER" };
-                break;
+                //missing columns are same for DELTEK and ORACLE ERP
             case ORACLE:
-                missingColumns = new String[]{"PO_YR_TO_DATE_AMT", "PYMNT_YR_TO_DATE_AMT", "PREVS_YR_PO_TOTAL_AMT", "PARENT_V_NUMBER" };
+                missingColumns = new String[]{"PO_YR_TO_DATE_AMT", "PYMNT_YR_TO_DATE_AMT", "PREVS_YR_PO_TOTAL_AMT", "PARENT_V_NUMBER" ,
+                        "SUBTIER_TYPE"};
                 break;
             default:
                 break;
@@ -3045,10 +3049,10 @@ public class InterfaceService {
         String[] missingColumns = {};
         switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
             case DELTEK:
-                missingColumns = new String[]{"UL_BOM_MTSN", "ALTERNATE", "BOM_CONFIG_ID" };
+                missingColumns = new String[]{"UL_BOM_MTSN", "ALTERNATE", "BOM_CONFIG_ID", "ATTACHMENT_GRP" };
                 break;
             case ORACLE:
-                missingColumns = new String[]{"UL_BOM_MTSN" };
+                missingColumns = new String[]{"UL_BOM_MTSN", "ATTACHMENT_GRP" };
                 break;
             default:
                 break;
@@ -3060,11 +3064,16 @@ public class InterfaceService {
         String[] missingColumns = {};
         switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
             case DELTEK:
-                missingColumns = new String[]{"LIFE_CYCLE_DURATION", "PHANTOM_NEXT_ASSEMBLY", "ECP_NUMBER", "STEP_ORDER", "LL_CUST_CODE" };
+                missingColumns = new String[]{"LIFE_CYCLE_DURATION", "PHANTOM_NEXT_ASSEMBLY", "ECP_NUMBER", "STEP_ORDER",
+                        "LL_CUST_CODE", "ITEM_TYPE", "SOFTWARE_REQUIRED", "SOFTWARE_TYPE", "TIME_CONTROLLED_ITEM", "TRACE_BY_HEAT_CODE",
+                        "TRACE_BY_SHELF_LIFE", "TRACE_BY_UID", "TRACE_BY_WORK_ORDER", };
                 break;
             case ORACLE:
                 missingColumns = new String[]{"PHANTOM_NEXT_ASSEMBLY", "ECP_NUMBER", "STEP_ORDER", "LIFE_CYCLE_DURATION",
-                        "LL_COMPONENT_LN_NUMBER", "LL_COMPONENT_TYPE", "LL_COMPONENT_RELEASE_DATE", "LL_MAKE_BUY" };
+                        "LL_COMPONENT_LN_NUMBER", "LL_COMPONENT_TYPE", "LL_COMPONENT_RELEASE_DATE", "LL_MAKE_BUY", "ITEM_TYPE",
+                        "SOFTWARE_REQUIRED", "SOFTWARE_TYPE", "TIME_CONTROLLED_ITEM", "TRACE_BY_HEAT_CODE", "TRACE_BY_SHELF_LIFE",
+                        "TRACE_BY_UID", "TRACE_BY_WORK_ORDER", "TRACE_BY_SERIAL_NUMBER", "TRACE_BY_RECEIVER_NUMBER", "LL_COMPONENT_RELEASE",
+                        "TRACE_BY_LOT_CODE", "TRACE_BY_DATE_CODE", "STEP_ORDER_SUB"};
                 break;
             default:
                 break;
