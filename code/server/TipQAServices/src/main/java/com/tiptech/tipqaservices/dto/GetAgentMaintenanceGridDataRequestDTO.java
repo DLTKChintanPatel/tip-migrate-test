@@ -1,4 +1,4 @@
-// LINT_TAG 51AA13561FF463EB68771C8DA5E13258D1C45BBD69F1CB5A719992A16D54A4F1
+// LINT_TAG FA59C193939C5051E32B9AA0B3240AE317FCDE73D5705F37406B13C09AE33777
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ public class GetAgentMaintenanceGridDataRequestDTO extends BaseRequestDTO{
     private Long skipRows;
     private Long takeRows;
     private Boolean requireTotalCount;
+    private String parentTable;
 
     public String getBoundType() {
         return boundType;
@@ -73,5 +74,13 @@ public class GetAgentMaintenanceGridDataRequestDTO extends BaseRequestDTO{
 
     public void setRequireTotalCount(Boolean requireTotalCount) {
         this.requireTotalCount = requireTotalCount;
+    }
+
+    public String getParentTable() {
+        return parentTable;
+    }
+
+    public void setParentTable(String parentTable) {
+        this.parentTable = parentTable;
     }
 }
