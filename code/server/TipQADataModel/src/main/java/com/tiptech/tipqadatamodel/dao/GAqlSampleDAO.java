@@ -1,4 +1,4 @@
-// LINT_TAG 354D03E6691E77B80C97F071C9424EA3221375D7017278FC6C347DF66FEF7049
+// LINT_TAG 240E8470BA1781293D2029F246072E9B1619F70DDB892CE24B2A3D56A9F17CA6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,23 +8,26 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
 import com.tiptech.tipqadatamodel.domain.GAqlSampleExt;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.NonUniqueResultException;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 /**
  *
@@ -99,6 +102,7 @@ public class GAqlSampleDAO extends BaseDAO{
         ca.add(Restrictions.eq("rStatus", "A"));
         ca.add(Restrictions.isNotNull("aql"));
 //        ca.setProjection(Projections.distinct(Projections.property("aql")));
+        ca.addOrder(Order.asc("aql"));
         List<GAqlSample> repsonse = ca.list();
         return repsonse;
     }
