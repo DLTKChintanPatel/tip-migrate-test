@@ -1,4 +1,4 @@
-// LINT_TAG 2DB71104D86930E8C51FEFC8487CD1E91655684103D9D18AFA828EFBBCB060BE
+// LINT_TAG DD7D376E94F3C1B7E86D286D068E4F61F862CF54313E310F95CD0AD4D5D79310
 'use strict';
 
 class commonCalibrationDetailService {
@@ -144,7 +144,7 @@ class commonCalibrationDetailService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'bileteralTolerance',
+                "dataField": 'bilateralTolerance',
                 "caption":   lang.BILETERAL_TOLERANCE
             },
             {

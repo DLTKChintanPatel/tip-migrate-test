@@ -1,4 +1,4 @@
-// LINT_TAG 755169950A697CE39E94245C273A519D3DF1E0199A9A538EE3BA62F5C3B9CF57
+// LINT_TAG FE6ECE0149D18CE98D26BA6CF7AEED563EE8EA9930A89A67E73CA5006B4F7A14
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -24,8 +24,8 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             }
         }
 
-        if (this.displayDetail == null) {
-            this.displayDetail = false;
+        if (this.domain.displayDetail == null) {
+            this.domain.displayDetail = false;
         }
 
         if (!this.objectIsEmpty(this.domain.currentSelectedRecord)) {
@@ -136,6 +136,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
     createRouting() {
         this.domain.routingData = {};
         this.domain.newRouteRecord = true;
+        this.domain.displayDetail = true;
         this.domain.routingData.gRouteCode = {
             "routeRev":           1,
             "whoModified":        this.userData.loginId,
@@ -559,6 +560,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                     this.initSelectRouteStepModal(data);
                 } else {
                     this.domain.findRoutingStart = true;
+                    this.domain.displayDetail = true;
                     this.domain.routingData.gRouteCode = data.routeCode;
                     this.domain.routingData.gRouteCode.partNumber = routeCode.partNumber;
                     this.domain.routingData.gRouteCode.partRevision = routeCode.partRevision;
@@ -645,6 +647,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                             this.domain.findRoutingStart = false;
                             this.domain.currentSelectedRecord.alternate = this.domain.routingData.gRouteCode.alternate;
                             this.domain.currentSelectedRecord.mrpRouteRev = this.domain.routingData.gRouteCode.mrpRouteRev;
+                            this.domain.displayDetail = false;
                             this.scope.$broadcast('ROUTING_CHANGED');
                             this.domain.currentScreenName = this.name;
                             this.scope.$broadcast('MASS_UPDATE_WORK_ORDER');
@@ -774,10 +777,6 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
 
     goToMfgSpecificCriteria() {
         this.scope.$broadcast('GO_TO_MFG_SPECIFIC_INSTRUCTION');
-    }
-
-    toggleHeader() {
-        this.displayDetail = !this.displayDetail;
     }
 }
 

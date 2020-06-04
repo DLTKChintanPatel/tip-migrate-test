@@ -1,4 +1,4 @@
-// LINT_TAG 540640E90C233C05F1999DB79F062196BBED329FC5B0019903F57C86C20D4079
+// LINT_TAG EC44CEC1EDF50B49E406959E4929A26304F84792B8C4B108F87B6E32DD348181
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -596,6 +596,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             } else {
                 this.inspectionLevelDisable = false;
             }
+            this.percentQtyDisable = true;
         } else if ( this.critRecord.planCode == "1916" ) {
             let cls = this.critRecord.classification;
             let level = this.getFieldValue( "classification", cls, "classification", this.classCodeList );
@@ -1372,15 +1373,17 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     updateRecordsToElementsRelation(selectedElement) {
-        let elementIds = {};
-        elementIds[selectedElement.elementId] = "T";
+        let elementSpecData = [ {
+            "elementId":  selectedElement.elementId,
+            "isRequired": "T"
+        } ];
         let params = {
             "enableDataCapture": true,
             "moduleFk":          this.critRecord.ipCriteriaPk,
             "moduleRev":         this.critRecord.critRev,
             "moduleName":        "IPS",
             "loginId":           this.userData.loginId,
-            "elementIds":        elementIds,
+            "elementSpecData":   elementSpecData,
             "screenName":        this.name,
             "businessUnit":      this.userData.businessUnit
         };

@@ -114,12 +114,12 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findPartQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findPartQuery')">
-                        <a id="fprtQuery" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="tab_disposition">
+                        <a id="fprtQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="tab_disposition">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
                     <li id="findPartQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findPartQueryResult')">
-                        <a id="fprtResult" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="tab_disposition">
+                        <a id="fprtResult" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " aria-controls="tab_disposition">
                             {{vm.vari[0].LIST}}
                         </a>
                     </li>
@@ -127,11 +127,12 @@
                 <div id="findPartQuery" class="tabcontent white-bk" style="display: block;">
                     <div class="row">
                         <div class="pull-right">
-                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR }}</button>
+                            <button type="button" class="btn btn-default" ng-click="vm.clearPartNumber()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR }}</button>
+                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}">{{vm.vari[0].CANCEL }}</button>
                             <button type="button" class="btn btn-primary" ng-click="vm.findPartNumber()" ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY }}</button>
                         </div>
                     </div>
-                    </br>
+                    <br>
                     <div class="row">
                         <div class="col-sm-4">
                             <label for="routeCode" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
@@ -175,16 +176,19 @@
                 </div>
                 <div id="findPartQueryResult" class="tabcontent white-bk">
                     <div class="row">
+                        <div class="pull-right">
+                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}">{{vm.vari[0].CANCEL }} </button>
+                            <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.massUpdatePopup(true)" ng-attr-title="{{vm.vari[0].OK }}">{{vm.vari[0].OK }}</button>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="row">
                         <div class="col-sm-12">
                             <tipgrid gridcontainer="vm.partListGridContainer" gridconfig="vm.partListGridConfig" results="vm.partListGridData">
                             </tipgrid>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.massUpdatePopup(true)" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
-                <button class="btn btn-default " type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>
             </div>
         </div>
     </div>

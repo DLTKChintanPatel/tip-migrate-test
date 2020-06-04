@@ -1,4 +1,4 @@
-// LINT_TAG 4B0FD882AC353C97DD44CFEC5EFC3FCE5C39C6319406F97F7208FFC314E85E8A
+// LINT_TAG BB8817C6DA237C77BED469DA8EC93BF5E087D261F20F2B264D02B109F40F1B02
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -110,7 +110,7 @@ class SnParamsHistListController extends SnParamsController {
             "enabled": true,
         };
         gridConfig.paging = {
-            "enabled": false,
+            "enabled":  false,
             "pageSize": 14
         };
         gridConfig.scrolling = {
@@ -141,6 +141,7 @@ class SnParamsHistListController extends SnParamsController {
                     this.domain.selectedListRow =   this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex];
                     this.domain.selectedListRow.revisionDateString = this.dateToFrmtDateDetailed(this.domain.selectedListRow.revisionDate);
                     // self.updateHeaderInfo(self.ipGlobalRowData);
+                    this.resetFlags();
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
@@ -176,6 +177,7 @@ class SnParamsHistListController extends SnParamsController {
         dataGrid.selectRows( this.domain.selectedListRow, false );
         this.scrollToSelectedListRow( dataGrid, this.domain.currentSnParamsRecordIndex );
         this.domain.selectedListRow.revisionDateString = this.dateToFrmtDateDetailed(this.domain.selectedListRow.revisionDate);
+        this.resetFlags();
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page

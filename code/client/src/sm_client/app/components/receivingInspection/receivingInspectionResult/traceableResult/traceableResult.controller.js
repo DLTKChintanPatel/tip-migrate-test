@@ -1,4 +1,4 @@
-// LINT_TAG 4BB440D724D0169DE64BD5E4789EEE5CBD39FEF9389677408F118B8FD351964A
+// LINT_TAG 77CA06F4DC806112E19481502BD86C8C3A874A7C309592ACED5B64DC8B54322D
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -47,9 +47,9 @@ class TraceableResultController extends RIResultController {
         let self = this;
         this.getAttachmentSettings();
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', () => {
-            if (!this.isTraceControlled()) {
-                this.$state.go('app.receivinginspection.nontraceableresult');
-            }
+            // if (!this.isTraceControlled()) {
+            //     this.$state.go('app.receivinginspection.nontraceableresult');
+            // }
             self.loadGridData(self);
         });
 

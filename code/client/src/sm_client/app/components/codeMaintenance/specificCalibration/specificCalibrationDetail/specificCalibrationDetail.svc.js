@@ -1,4 +1,4 @@
-// LINT_TAG DAAC24F08D25A56D43C01291C735A933637438513D2FAFC891A6D865F5CBA0D3
+// LINT_TAG EFD2D909E0271969A78308915E534FD5892C64C4892B13003EACAD6C9FB256F
 'use strict';
 
 class specificCalibrationDetailService {
@@ -114,7 +114,7 @@ class specificCalibrationDetailService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'bileteralTolerance',
+                "dataField": 'bilateralTolerance',
                 "caption":   lang.BILETERAL_TOLERANCE
             },
             {

@@ -1,4 +1,4 @@
-// LINT_TAG 7841995DF55D02DE4A378D86F49441F8E8A291AFC232EC5FDCA6650F2D88584F
+// LINT_TAG A761021756C1FBF0EEF650EB6B109AC9B3EEDBC7E44B834BD71BA0D253D3BF3C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -118,34 +118,41 @@ class CustomerMasterController extends ComponentController {
     }
 
     reactivateCustomer() {
-        let params = {
-            "gCustomerPk":    this.domain.currentSelectedRecord.gCustomerPk,
-            "customerNumber": this.domain.currentSelectedRecord.customerNumber,
-            "businessUnit":   this.userData.businessUnit,
-            "RStatus":        "A"
-        };
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].CUSTOMER);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = {
+                        "gCustomerPk":    this.domain.currentSelectedRecord.gCustomerPk,
+                        "customerNumber": this.domain.currentSelectedRecord.customerNumber,
+                        "businessUnit":   this.userData.businessUnit,
+                        "RStatus":        "A"
+                    };
 
-        this.dataService.inactivateOrActiveCustomer(params)
-            .then(data => {
-                $log.info('reactivateCustomer: ', data);
-                if (data.data.message) {
-                    this.customerScope.$emit("SET_WARNING_MESS", data.data.message);
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    this.domain.customerListGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.customerListGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    this.dataService.inactivateOrActiveCustomer(params)
+                        .then(data => {
+                            $log.info('reactivateCustomer: ', data);
+                            if (data.data.message) {
+                                this.customerScope.$emit("SET_WARNING_MESS", data.data.message);
+                                angular.element('#warningMess').modal('show');
+                            } else {
+                                this.domain.customerListGridData.splice(this.domain.currentRecordIndex, 1);
+                                if (this.domain.customerListGridData.length > 0) {
+                                    if (this.domain.currentRecordIndex == 0) {
+                                        this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
+                                    } else {
+                                        this.domain.currentRecordIndex--;
+                                        this.domain.currentSelectedRecord = this.domain.customerListGridData[this.domain.currentRecordIndex];
+                                    }
+                                    this.domain.saveCancel();
+                                } else {
+                                    this.domain.currentSelectedRecord = null;
+                                    this.domain.saveCancel();
+                                    this.navToQueryTab();
+                                }
+                            }
+                        });
                 }
             });
     }

@@ -1,5 +1,5 @@
 
-// LINT_TAG D81BC6EE760E7AB0C81AE52AC2E0405773C5B9FFBA75B7E72A0E9B3A61FCE6EB
+// LINT_TAG 9690DC54102EF87E3CF4F0415215D168FBEE0E31B42467A244176A9F4C5D11DF
 'use strict';
 
 class Enums {
@@ -1308,6 +1308,12 @@ class Enums {
         //Receiving Inspection Select Completed Source Inspection
         this.RI_SELECT_SI_LIST_GRID_CONTAINER = "riSelectSIListGridContainer";
         this.RI_SELECT_SI_LIST_GENERIC_NAME = "riSelectSIListGenericName";
+
+        this.NC_TASK_PLAN_TEMPLATE_RESULT_LIST_CONTAINER = 'ncTaskPlanTemplateResultListContainer';
+        this.NC_TASK_PLAN_TEMPLATE_RESULT_LIST_GENERIC_NAME = 'ncTaskPlanTemplateResultListGenericName';
+
+        this.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = 'ipCommonCriteriaHistoryListGridContainer';
+        this.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = 'ipCommonCriteriaHistoryListGenericName';
     }
 }
 

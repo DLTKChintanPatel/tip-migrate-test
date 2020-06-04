@@ -1,4 +1,4 @@
-// LINT_TAG F6345724C6CA40E73ADC682091DFAEAA996B83610DDC1A65425649706763243C
+// LINT_TAG DA6E9352AE096C0BF652D46B24328B5BDEF77B778817150D42D419011B5E7DD1
 'use strict';
 
 class riSpecificCriteriaListService {
@@ -171,7 +171,7 @@ class riSpecificCriteriaListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'bileteralTolerance',
+                "dataField": 'bilateralTolerance',
                 "caption":   lang.BILETERAL_TOLERANCE
             },
             {
@@ -266,9 +266,9 @@ class riSpecificCriteriaListService {
                 "caption":   lang.NUMBER_OF_ROWS_PER_PIECE
             },
             {
-                "alignment": 'center',
-                "dataField": 'gdtPrimary',
-                "caption":   lang.GDT,
+                "alignment":    'center',
+                "dataField":    'gdtPrimary',
+                "caption":      lang.GDT,
                 "cellTemplate": function (cellElement, cellInfo) {
                     cellElement.append("<div>" + cellInfo.text + "</div>")
                         .css("font-family", "verisurfgdt");

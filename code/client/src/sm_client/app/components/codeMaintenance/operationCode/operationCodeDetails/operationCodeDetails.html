@@ -27,10 +27,10 @@
                     <select ng-model="vm.operationRecord.launchExternalType" class="form-control" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.operationMethodChanged();"></select>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.reworkStep" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].REWORK_STEP}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.reworkStep" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label ng-mouseenter="vm.openHelpInfo('Rework', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REWORK_STEP}}</label>
                 </div>
                 <div>
-                    <input type="checkbox" ng-model="vm.operationRecord.useForFaiProcessing"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-change="vm.dataModified()"/><label>{{vm.vari[0].USE_FOR_FAI_PROCESSING}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.useForFaiProcessing"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-change="vm.dataModified()"/><label ng-mouseenter="vm.openHelpInfo('Use_for_FAI_Processing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_FOR_FAI_PROCESSING}}</label>
                 </div>          
             </div>
             <div>

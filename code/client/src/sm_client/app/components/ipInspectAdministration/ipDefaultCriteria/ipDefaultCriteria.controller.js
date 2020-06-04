@@ -1,4 +1,4 @@
-// LINT_TAG F68F360BCA1F865FC4A5A1FBB7494F51FB532FEFDCE204E169EF43979274CA30
+// LINT_TAG 9FC32C9997542A165914CD59562156689F94CC403883776E6314E928CF9EE463
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -444,6 +444,7 @@ class IpDefaultCriteriaController extends ComponentController {
             } else {
                 this.inspectionLevelDisable = false;
             }
+            this.percentageQtyDisable = true;
         } else if (this.critRecord.planCode == "1916") {
             let cls = this.critRecord.classification;
             let level = this.getFieldValue("classCriticalityCode", cls, "classification", this.classCodeList);

@@ -1,4 +1,4 @@
-// LINT_TAG 34B69A9764860ABE96FFA69F70203AD07962E8D54F9A3C5CD26D70A5621326BC
+// LINT_TAG 34539712F90A558B35582FE989AB1229D3ADBD076B79EFA9864D653E292D8FF0
 'use strict';
 import $log from 'hlog';
 import GageRRController from '../../gageRR.controller';
@@ -13,18 +13,28 @@ class GageRRAppraiserController extends GageRRController {
         this.fromState = $stateParams.fromState;
         this.gageRRAppraiserService = gageRRAppraiserService;
 
-        if(!this.domain.recordCreationInProcess && this.domain.selectedListRow) {
+        if (!this.domain.recordCreationInProcess && this.domain.selectedListRow) {
             this.loadDetails();
         }
 
         let self = this;
 
-        $scope.$on('RECORD_CHANGED', function(){
+        $scope.$on('RECORD_CHANGED', function() {
             self.loadDetails();
         });
 
-        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(){
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function() {
             //self.loadDetails();
+        });
+
+        $(document).on('wheel', 'input[type=number]', function (e) {
+            return false;
+        });
+
+        $(document).on('keydown', 'input[type=number]', function (e) {
+            if (e.keyCode === 38 || e.keyCode === 40) {
+                e.preventDefault();
+            }
         });
     }
 
@@ -35,7 +45,7 @@ class GageRRAppraiserController extends GageRRController {
         let self = this;
         this.gageRRAppraiserService.getGageRrDetailsResults(params).then( data => {
             $log.info("getGageRrDetailsResults", data);
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = self.getVariMessage(data.message);
                 self.dialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -49,9 +59,9 @@ class GageRRAppraiserController extends GageRRController {
         let cnt = 0;
         let total = 0;
         let fname = '';
-        for(let i = 1; i <= 10; i++) {
+        for (let i = 1; i <= 10; i++) {
             fname = 'test' + i;
-            if(typeof trial[fname] != 'undefined' && trial[fname] != null ) {
+            if (typeof trial[fname] != 'undefined' && trial[fname] != null ) {
                 cnt++;
                 total += trial[fname];
             }
@@ -68,20 +78,20 @@ class GageRRAppraiserController extends GageRRController {
         let suff = cname.substring(4);
         let aname = 'avg' + suff;
         let rname = 'range' + suff;
-        for(let i = 0; i < 3; i++) {
-            if(typeof detail.trial[i][cname] != 'undefined' && detail.trial[i][cname] != null) {
+        for (let i = 0; i < 3; i++) {
+            if (typeof detail.trial[i][cname] != 'undefined' && detail.trial[i][cname] != null) {
                 val = detail.trial[i][cname];
                 cnt++;
                 total += val;
-                if(val > max || max == null) {
+                if (val > max || max == null) {
                     max = val;
                 }
-                if(val < min || min == null) {
+                if (val < min || min == null) {
                     min = val;
                 }
             }
         }
-        if( cnt > 0) {
+        if ( cnt > 0) {
             detail[aname] = +(total / cnt).toFixed(6);
             detail[rname] = +(max - min).toFixed(6);
         } else {
@@ -94,7 +104,7 @@ class GageRRAppraiserController extends GageRRController {
         let cnt = 0;
         let total = 0;
         let fname = '';
-        for(let i = 1; i <= 10; i++) {
+        for (let i = 1; i <= 10; i++) {
             fname = 'avg' + i;
             if (typeof detail[fname] != 'undefined' && detail[fname] != null) {
                 cnt++;
@@ -105,7 +115,7 @@ class GageRRAppraiserController extends GageRRController {
 
         cnt = 0;
         total = 0;
-        for(let i = 1; i <= 10; i++) {
+        for (let i = 1; i <= 10; i++) {
             fname = 'range' + i;
             if (typeof detail[fname] != 'undefined' && detail[fname] != null) {
                 cnt++;
@@ -159,9 +169,9 @@ class GageRRAppraiserController extends GageRRController {
         openLoginIdFindForm(this, false);
     }
 
-    loginIdFindFormGridClickOK(selectedRowData){
+    loginIdFindFormGridClickOK(selectedRowData) {
         angular.element("#loginIdQuery").modal("hide");
-        if(selectedRowData && selectedRowData[0].loginId){
+        if (selectedRowData && selectedRowData[0].loginId) {
             this.domain.details[this.idx].loginid = selectedRowData[0].loginId;
         }
     }
@@ -173,11 +183,10 @@ class GageRRAppraiserController extends GageRRController {
 
     partNumberFindFormGridClickOK ( row ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(row && row[0].partNumber){
+        if (row && row[0].partNumber) {
             this.domain.details[this.idx].partNumber = row[0].partNumber;
         }
     }
-
 }
 
 export default GageRRAppraiserController;

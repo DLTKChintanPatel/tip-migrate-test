@@ -1,4 +1,4 @@
-// LINT_TAG CFDE01769686D9697CC71B3DF385604F1A5C24C4820FA8231EEB72C7D4D1BE42
+// LINT_TAG 5EE9C9E70A15F865E98C78A138830A8655AB9D39069394F736AF73A22EF9750B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -257,6 +257,7 @@ class BusinessUnitSetupController extends ComponentController {
                     this.domain.saveDataDisable = true;
                     this.domain.newGtType = null;
                     this.domain.newGtTypeBusUnit = null;
+                    this.alreadyEnabledWarehouseItemRel = this.domain.currentBuRecord.enableWarehouseItemRel === 'T';
                 }
             }
         });

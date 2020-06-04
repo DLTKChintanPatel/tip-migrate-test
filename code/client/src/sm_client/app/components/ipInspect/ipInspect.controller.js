@@ -1,4 +1,4 @@
-// LINT_TAG E8B29206CA4E3FA6E8F43BFE0398E727DB7248562C39C9013F31C2DBE9411EB8
+// LINT_TAG EEC718AC8ACE286EF363CDC9326E6F944952C8EA83030E42D9E2EC76D9E72F63
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -996,17 +996,21 @@ class IpInspectController extends ComponentController {
     }
 
     openIpNcHistory(self) {
-        this.checkHistoryModal(this.domain.ipSelectRow);
+        if (this.savingNewIpRecord && this.newRec) {
+            this.checkHistoryModal(this.newRec);
+        } else {
+            this.checkHistoryModal(this.domain.ipSelectRow);
+        }
         self.ipInspectGridConfig = self.getIpGridConfig( self.getIPInspectGridColumns( self.vari[0] ) );
         self.ncGridConfig = self.getNcGridConfig( self.getNCGridColumns( self.vari[0] ) );
 
         let partNumber = null;
-        if (this.domain.woInfo && this.domain.woInfo.partNumber) {
+        if (self.newRec && self.newRec.partNumber) {
+            partNumber = self.newRec.partNumber;
+        } else if (this.domain.woInfo && this.domain.woInfo.partNumber) {
             partNumber = this.domain.woInfo.partNumber;
         }  else if (this.domain.ipSelectRow && this.domain.ipSelectRow.partNumber) {
             partNumber = this.domain.ipSelectRow.partNumber;
-        } else if (self.newRec) {
-            partNumber = self.newRec.partNumber;
         }
         let promises = [];
         this.ipInspectGridData = [];
@@ -3423,10 +3427,13 @@ class IpInspectController extends ComponentController {
     }
 
     updateRecordsToElementsRelation() {
-        let elementIds = {};
+        let elementSpecData = [];
         for (let element in this.lookUpUIElementById) {
             if (this.lookUpUIElementById[element].isCustomElement) {
-                elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                let spec = {};
+                spec.elementId = this.lookUpUIElementById[element].elementId;
+                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                elementSpecData.push(spec);
             }
         }
         if (this.hasCustomElement && this.isCustomElementUpdated) {
@@ -3436,7 +3443,7 @@ class IpInspectController extends ComponentController {
                 "moduleRev":         this.iptypeparamsdomain.selectedListRow.typeRev,
                 "moduleName":        "IP",
                 "loginId":           this.userData.loginId,
-                "elementIds":        elementIds,
+                "elementSpecData":   elementSpecData,
                 "screenName":        this.name,
                 "businessUnit":      this.userData.businessUnit
             };

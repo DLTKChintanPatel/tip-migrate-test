@@ -1,4 +1,4 @@
-// LINT_TAG 5AF32FAB77768D8ABECA27D781CC9FE9F296DB909BB7535DF9F2901DB92ADA27
+// LINT_TAG A251D10C2D1269DCBBDC299BA2D4EC0BF0C2DE0B89BDB09CB7F8B5EE021D2FD9
 'use strict';
 import $log from 'hlog';
 
@@ -54,6 +54,11 @@ class ProcessToCommonCriteriaService {
                 "caption":   lang.DISPLAY_ORDER
             },
             {
+                "alignment": 'center',
+                "dataField": 'warehouse',
+                "caption":   lang.WAREHOUSE
+            },
+            {
                 "alignment":    'center',
                 "dataField":    'revisedBy',
                 "caption":      lang.REVISED_BY,
@@ -63,7 +68,7 @@ class ProcessToCommonCriteriaService {
             {
                 "alignment":    'center',
                 "dataField":    'dateRevised',
-                "dataType" : 'date',
+                "dataType":     'date',
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly'

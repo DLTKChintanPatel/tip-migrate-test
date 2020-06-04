@@ -1,4 +1,4 @@
-// LINT_TAG F4651C37CFDC3C388EA917B569F4B1050F725A7BD760C95ED9DE034E120CC544
+// LINT_TAG 72EA4FE0EC6F3D10FBE7BA74704C59348D6BDAE914CBA2A8CCA8587CF7A44A52
 
 'use strict';
 import $log from 'hlog';
@@ -33,6 +33,7 @@ class Ca6mPopUpController {
         this.ca6mPopupData = [];
         this.ca6mPopupCodes = [];
         this.selectedRows = [];
+        this.selecedRowKeys = [];
         this.primaryCauseList = [];
         this.secondaryCauseList = [];
         this.tertiaryCauseList = [];
@@ -43,28 +44,44 @@ class Ca6mPopUpController {
     }
 
     getCa6mPopUpGridConfig() {
+        let self = this;
         let treeListConfig = new TreeListController().getGridDefaultConfig();
         treeListConfig.keyExpr = 'gDllCodesPk';
         treeListConfig.columns = this.getCa6mPopUpGridColumns(this.vari[0]);
         treeListConfig.parentIdExpr = 'parentPk';
-        treeListConfig.onContentReady = () => {
+        treeListConfig.onContentReady = (e) => {
             let treeList = getTreeListInstance(this.ca6mPopUpGridContainer);
             treeList.option('selection.mode', 'single');
+            if (self.selectedRowKeys && self.selectedRowKeys.length > 0) {
+                if (self.expandRowKey && self.expandRowKey.length > 0) {
+                    self.expandRowKey.forEach(key => e.component.expandRow(key));
+                    self.expandRowKey = [];
+                }
+                e.component.selectRows(self.selectedRowKeys, false);
+                self.selectedRows = e.component.getSelectedRowsData();
+            }
         };
         treeListConfig.onSelectionChanged = (event) => {
-            this.selectedRows = event.selectedRowsData;
+            self.selectedRows = event.selectedRowsData;
+            self.selectedRowKeys = [];
+            self.selectedRows.forEach(record => self.selectedRowKeys.push(record.gDllCodesPk));
         };
         return treeListConfig;
     }
 
     getCa6mPopUpAddCodesGridConfig() {
+        let self = this;
         let treeListConfig = new TreeListController().getGridDefaultConfig();
         treeListConfig.keyExpr = 'gDllCodesPk';
         treeListConfig.columns = this.getCa6mPopUpGridColumns(this.vari[0]);
         treeListConfig.parentIdExpr = 'parentPk';
-        treeListConfig.onContentReady = () => {
-            let treeList = getTreeListInstance(this.ca6mPopUpAddCodesGridContainer);
+        treeListConfig.onContentReady = (e) => {
+            let treeList = getTreeListInstance(self.ca6mPopUpAddCodesGridContainer);
             treeList.option('selection.mode', 'single');
+            if (self.ca6mPopupAddCodesGridData && self.ca6mPopupAddCodesGridData.length > 0) {
+                e.component.selectRows([ self.ca6mPopupAddCodesGridData[0].gDllCodesPk ], false);
+                e.component.expandRow(self.ca6mPopupAddCodesGridData[0].gDllCodesPk);
+            }
         };
         treeListConfig.onSelectionChanged = (event) => {
             this.addCauseSelectedRows = event.selectedRowsData;
@@ -147,12 +164,31 @@ class Ca6mPopUpController {
         });
     }
 
-    populatePopupGridData() {
+    populatePopupGridData(toBeSelected) {
         this.ca6mPopupGridData = [];
         let gridCodes = this.ca6mPopupCodes.filter(allCodes => allCodes.selected == "T");
         gridCodes.forEach(item => {
             this.ca6mPopupGridData.push(item);
         });
+        if (toBeSelected) {
+            this.selectedRowKeys = [];
+            this.selectedRowKeys.push(toBeSelected);
+            let selectedRecord = this.ca6mPopupGridData.find(record => record.gDllCodesPk == toBeSelected);
+            if (selectedRecord && selectedRecord.parentPk != 0) {
+                this.expandRowKey = [];
+                this.findRowKeyToExpand(selectedRecord);
+            }
+        }
+    }
+
+    findRowKeyToExpand(currentRow) {
+        if (currentRow.parentPk == 0) {
+            this.expandRowKey.push(currentRow.gDllCodesPk);
+        } else {
+            let previousRow = this.ca6mPopupGridData.find(record => record.gDllCodesPk == currentRow.parentPk);
+            this.expandRowKey.push(previousRow.gDllCodesPk);
+            this.findRowKeyToExpand(previousRow);
+        }
     }
 
     setupCauseSelections() {
@@ -217,7 +253,7 @@ class Ca6mPopUpController {
             selectedCauseRows[0].updated = "A";
             this.updateSelectedRecords(selectedCauseRows[0].parentPk);
             angular.element('#addCa6MCauseModalCodeTreeView').modal('hide');
-            this.populatePopupGridData();
+            this.populatePopupGridData(selectedCauseRows[0].gDllCodesPk);
             this.dataModified();
         }
     }

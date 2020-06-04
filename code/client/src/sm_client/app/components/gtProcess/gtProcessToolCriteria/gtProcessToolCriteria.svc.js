@@ -1,4 +1,4 @@
-// LINT_TAG 29F67E042D70E1A4FA3961AC46BACFA0AA0B8702220AEF7321699F590F1D8CED
+// LINT_TAG 53CFA91851490A676BD149F0AD92727F704AAE8865794B6E6DFD3AE6271A7621
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -48,6 +48,13 @@ class GtProcessToolCriteriaService {
             {
                 "alignment":    "center",
                 "dataField":    'minimumNumberToolsRequired',
+                "caption":      lang.MINIMUM_NUMBER_OF_TOOL_REQUIRED,
+                "allowEditing": false,
+                "cssClass":     'readonly',
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'minimumDecimalPrecision',
                 "caption":      lang.MINIMUM_DECIMAL_PRECISION,
                 "allowEditing": false,
                 "cssClass":     'readonly',
@@ -58,6 +65,13 @@ class GtProcessToolCriteriaService {
                 "caption":      lang.MIN,
                 "allowEditing": false,
                 "cssClass":     'readonly',
+                "cellTemplate": function ( container, options ) {
+                    if (options.data.specMin != null && options.data.minimumDecimalPrecision != null) {
+                        container[0].innerText = Number(options.data.specMin).toFixed(options.data.minimumDecimalPrecision);
+                    } else {
+                        container[0].innerText = options.data.specMin;
+                    }
+                }
             },
             {
                 "alignment":    "center",
@@ -65,6 +79,13 @@ class GtProcessToolCriteriaService {
                 "caption":      lang.TARGET,
                 "allowEditing": false,
                 "cssClass":     'readonly',
+                "cellTemplate": function ( container, options ) {
+                    if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
+                        container[0].innerText = Number(options.data.target).toFixed(options.data.minimumDecimalPrecision);
+                    } else {
+                        container[0].innerText = options.data.target;
+                    }
+                },
             },
             {
                 "alignment":    "center",
@@ -72,6 +93,13 @@ class GtProcessToolCriteriaService {
                 "caption":      lang.MAX,
                 "allowEditing": false,
                 "cssClass":     'readonly',
+                "cellTemplate": function ( container, options ) {
+                    if (options.data.specMax != null && options.data.minimumDecimalPrecision != null) {
+                        container[0].innerText = Number(options.data.specMax).toFixed(options.data.minimumDecimalPrecision);
+                    } else {
+                        container[0].innerText = options.data.specMax;
+                    }
+                }
             },
             {
                 "alignment":    "center",
@@ -100,7 +128,11 @@ class GtProcessToolCriteriaService {
                 "dataField":    'measure',
                 "caption":      lang.VARIABLE_ACTUAL,
                 "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.measure;
+                    if (options.data.measure != null && options.data.minimumDecimalPrecision != null) {
+                        container[0].innerText = Number(options.data.measure).toFixed(options.data.minimumDecimalPrecision);
+                    } else {
+                        container[0].innerText = options.data.measure;
+                    }
                     if (options.data.measurementType == "A") {
                         container.addClass('readonly');
                     } else {
@@ -310,6 +342,13 @@ class GtProcessToolCriteriaService {
                 "caption":      lang.MIN,
                 "allowEditing": false,
                 "cssClass":     'readonly',
+                "cellTemplate": function ( container, options ) {
+                    if (options.data.specMin != null && options.data.minimumDecimalPrecision != null) {
+                        container[0].innerText = Number(options.data.specMin).toFixed(options.data.minimumDecimalPrecision);
+                    } else {
+                        container[0].innerText = options.data.specMin;
+                    }
+                }
             },
             {
                 "alignment":    "center",
@@ -320,18 +359,18 @@ class GtProcessToolCriteriaService {
             },
             {
                 "alignment":    "center",
-                "dataField":    'measurementType',
-                "caption":      lang.AV_TYPE,
+                "dataField":    'minimumNumberToolsRequired',
+                "caption":      lang.MINIMUM_NUMBER_OF_TOOL_REQUIRED,
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
             {
                 "alignment":    "center",
-                "dataField":    'minimumNumberToolsRequired',
+                "dataField":    'minimumDecimalPrecision',
                 "caption":      lang.MINIMUM_DECIMAL_PRECISION,
                 "allowEditing": false,
                 "cssClass":     'readonly',
-            }
+            },
         ];
     }
 

@@ -51,7 +51,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ALTERNATE}}">{{vm.vari[0].ALTERNATE}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ALTERNATE}}" ng-mouseenter="vm.openHelpInfo('Alternate_Routing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALTERNATE}}</label>
                             <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.query.ulAlternate" name="none" autocomplete="off">
                         </div>
                     </div>
@@ -133,7 +133,7 @@
                             </span>
                         </div>
                         <div class="col-sm-6 equal-margin has-feedback">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].STEP_ORDER}}">{{vm.vari[0].STEP_ORDER}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].STEP_ORDER}}" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STEP_ORDER}}</label>
                             <input type="number" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" class="form-control" ng-model="vm.domain.query.stepOrder" name="none" autocomplete="off">
                         </div>
                     </div>

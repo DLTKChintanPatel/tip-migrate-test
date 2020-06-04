@@ -1,4 +1,4 @@
-// LINT_TAG 71A4546E8DE599E40EBFFBA1291CCA46638A432748CBDE220CBC65C538242870
+// LINT_TAG 14B3548DC8C9EDD270FD1B2988301E3E2602F62457CA27AB4152C7123EED04F2
 'use strict';
 import $log from 'hlog';
 
@@ -55,6 +55,11 @@ class OperationToCommonCriteriaService {
                 "caption":      lang.OPERATION_CODE,
             },
             {
+                "alignment": 'center',
+                "dataField": 'warehouse',
+                "caption":   lang.WAREHOUSE
+            },
+            {
                 "alignment":    'center',
                 "dataField":    'revisedBy',
                 "caption":      lang.REVISED_BY,
@@ -64,7 +69,7 @@ class OperationToCommonCriteriaService {
             {
                 "alignment":    'center',
                 "dataField":    'dateRevised',
-                "dataType" : 'date',
+                "dataType":     'date',
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly'

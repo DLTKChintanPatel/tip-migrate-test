@@ -1,4 +1,4 @@
-// LINT_TAG 862339FD9810F7D1774811525863E75D3700F15A820CBC61E6CBD944FD89B64F
+// LINT_TAG 84875898416CCAB1E07C350403A44028151994DF3B0185A8466539E1F91C8EA
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -467,6 +467,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             } else {
                 this.inspectionLevelDisable = false;
             }
+            this.percentQtyDisable = true;
         } else if ( this.domain.selectedListRow.planCode == "1916" ) {
             if ( !this.domain.selectedListRow.classification || !this.getFieldValue( "classCriticalityCode", this.domain.selectedListRow.classification, "classification", this.classCodeList ) ) {
                 this.aqlDisable = true;
