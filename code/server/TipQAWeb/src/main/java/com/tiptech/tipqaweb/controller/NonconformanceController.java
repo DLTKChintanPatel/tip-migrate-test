@@ -1,4 +1,4 @@
-// LINT_TAG 9587E79C188863AAF9EEF41117804A8D7976A723B31C38B9730C28B93FE3A72
+// LINT_TAG D2FABDFCC5783BBB53A3D0DE1687BCE63CB3935774F2F6F2E64666D7B5BA53CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,8 @@ import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcToCaReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTraceableHistoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTraceableHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
@@ -2164,6 +2166,23 @@ public class NonconformanceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CreateMultiNcDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/nc/getTraceableHistory", method = RequestMethod.PUT)
+    public @ResponseBody
+    NcTraceableHistoryResponseDTO getTraceableHistory(@RequestBody NcTraceableHistoryRequestDTO aRequest) {
+        NcTraceableHistoryResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = nonconformanceService.getTraceableHistory(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NcTraceableHistoryResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

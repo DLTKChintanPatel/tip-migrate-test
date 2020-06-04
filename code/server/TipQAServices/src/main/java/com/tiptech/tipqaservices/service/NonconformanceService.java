@@ -1,4 +1,4 @@
-// LINT_TAG F6D03E4521078811F0F16B304DE9B5FDCD4186D464844A2339C61FA524C216C1
+// LINT_TAG DEF45514F685FED0BBBE11B39A8B2A4D1D9D81B0E60144CC02EFD81F16E2D928
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -125,6 +125,9 @@ import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcTracePopupDetailInfoDTO;
+import com.tiptech.tipqadatamodel.dto.NcTraceableHistObj;
+import com.tiptech.tipqadatamodel.dto.NcTraceableHistoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTraceableHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
@@ -7005,6 +7008,21 @@ public class NonconformanceService {
             }
         } 
         response.setNcList(ncList);
+        return response;
+    }
+
+    public NcTraceableHistoryResponseDTO getTraceableHistory(NcTraceableHistoryRequestDTO req) {
+        NcTraceableHistoryResponseDTO response = new NcTraceableHistoryResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<NcTraceableHistObj> traceList = new ArrayList<>();
+        traceList = nonconformanceDAO.getTraceableHistoryList(req.getBusinessUnit(), businessUnitList, req.getPartNumber(), req.getSn(), req.getLotCode(), req.getDateCode(), req.getHeatCode(), req.getTraceCode());
+        for(NcTraceableHistObj trace : traceList) {
+            Nonconform nc = nonconformanceDAO.getNonconformance(trace.getNcsn(), req.getBusinessUnit());
+            if(!isNull(nc)){
+                copyProperties(nc, trace);
+            }
+        }
+        response.setTraceList(traceList);
         return response;
     }
 }

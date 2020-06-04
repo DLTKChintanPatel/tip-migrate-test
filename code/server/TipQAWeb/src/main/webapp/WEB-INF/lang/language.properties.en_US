@@ -9979,3 +9979,12 @@ INVALID_NUMERIC_RANGE_MIN_MAX = Numeric field has an out-of-range numeric value;
 INVALID_NUMERIC_RANGE = Numeric field has an out-of-range numeric valueNUMBER_OF_PERIODS_TO_CALCULATE_FOR_EACH_RUN = Number of Periods to Calculate for each run
 NONCONFORMING_QTY = Nonconforming Qty
 INSPECTED_QTY = Inspected Qty
+NO_NC_TRACEABLE_HISTORY_FOR_ITEM = There is no Traceable History due to the fact that there are either no Disposition records, or no Disposition Traceable items at this line item.
+NC_TRACEABLE_HISTORY = NC Traceable History
+PRODUCTION_SUB_GROUP = Production Sub Group
+PRODUCTION_GROUP = Production Group
+PRODUCTION_RECEIVING_OR_COMPLAINT = Production Receiving or Complaint
+AUTHOR_NAME = Author Name
+DATE_PREDISPOSITIONED = Date Predispositoned
+FILTER_BY_COMPONENT_PART_NUMBER = Filter by Component Part Number / Reference Designator History
+FILTER_BY_DISPOSITION_CODE_HISTORY = Filter by Disposition Code History
