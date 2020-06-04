@@ -8767,6 +8767,10 @@ class DataService {
         return this.doPut('sn/dataCapture/validateAssetNumberOrFamily', params);
     }
 
+    getNcTraceableHistory(params) {
+        return this.doPut('nc/getTraceableHistory', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
