@@ -1,4 +1,4 @@
-// LINT_TAG DF117E3BC08F1E5A6F7B29B5AAABFAD137DBB251F078D4B62F110CE79803CC03
+// LINT_TAG F26486CB10180D96591CD4E1D704AF4DDB33EB368341168BA9FB2E4E8EB03606
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8764,6 +8764,10 @@ class DataService {
 
     validateAssetNumberOrFamily(params) {
         return this.doPut('sn/dataCapture/validateAssetNumberOrFamily', params);
+    }
+
+    getNcTraceableHistory(params) {
+        return this.doPut('nc/getTraceableHistory', params);
     }
 
     static factory($q, $http, restService) {

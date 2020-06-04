@@ -1,5 +1,5 @@
 
-// LINT_TAG FA491C07879CD03EF85B5ECE656B43266C21A7C4D6369D36F123C0156F139ED5
+// LINT_TAG D81BC6EE760E7AB0C81AE52AC2E0405773C5B9FFBA75B7E72A0E9B3A61FCE6EB
 'use strict';
 
 class Enums {
@@ -567,6 +567,8 @@ class Enums {
         this.DISP_CODE_NC_TYPE_LIST_GRID_GENERIC_NAME = "ncTypeDispCodeRelationListGeneraicName";
         this.TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "taskPlanTemplateUpperGridContainer";
         this.TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "taskPlanTemplateLowerGridContainer";
+        this.NC_TRACEABLE_HISTORY_GRID_CONTAINER = "ncTraceableHistoryGridContainer";
+        this.NC_TRACEABLE_HISTORY_GRID_GENERIC_NAME = "ncTraceableHistoryGenericName";
 
         //Item Master
         this.ITEM_MASTER_LIST_GRID_CONTAINER = "itemMasterListGridContainer";
