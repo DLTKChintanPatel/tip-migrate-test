@@ -483,7 +483,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgItemMaster.setItemMake((String) queryResult[fieldNo++]);
         stgItemMaster.setItemBuy((String) queryResult[fieldNo++]);
         stgItemMaster.setInspRequired( (String) queryResult[fieldNo++]);
-        stgItemMaster.setRiPlanningRequired((String) queryResult[fieldNo]);
+        stgItemMaster.setRiPlanningRequired(queryResult[fieldNo].toString());
     }
 
     @Override
@@ -2666,7 +2666,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         Long shipmentNum =  stgReceiver.convertToLong(queryResult[17]);
         stgReceiver.setCommRefNum((String) queryResult[21]);
         stgReceiver.setHostOrderNumber(queryResult[22].toString());
-        stgReceiver.setInspRequired((String) queryResult[23]);
+        stgReceiver.setInspRequired(queryResult[23].toString());
         BigDecimal lotQty = (BigDecimal) queryResult[24];
         BigDecimal lotQtyUom = (BigDecimal) queryResult[25];
         stgReceiver.setDateRec((Date) queryResult[27]);
