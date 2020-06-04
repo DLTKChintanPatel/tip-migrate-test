@@ -1,4 +1,4 @@
-// LINT_TAG 419D42980F7F14AE7665186F553266CB8903F9BF7FD3B952A141A87879B32248
+// LINT_TAG A21E3ACC26B3AA58E880957EC7DDC087BC55D0DD8F3D114A7A14F6FC9524179B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1181,16 +1181,16 @@ public class InterfaceDAO {
                 case "string":
                     switch (filterOption.getFilterType()) {
                         case "contains":
-                            predicates.add(builder.like(root.get(filterOption.getFieldName()), "%" + filterOption.getStringValues() + "%"));
+                            predicates.add(builder.like(root.get(filterOption.getFieldName()), "%" + filterOption.getStringValues().get(0) + "%"));
                             break;
                         case "notcontains":
                             predicates.add(builder.notLike(root.get(filterOption.getFieldName()), "%" + filterOption.getStringValues().get(0) + "%"));
                             break;
                         case "startswith":
-                            predicates.add(builder.notLike(root.get(filterOption.getFieldName()), filterOption.getStringValues().get(0) + "%"));
+                            predicates.add(builder.like(root.get(filterOption.getFieldName()), filterOption.getStringValues().get(0) + "%"));
                             break;
                         case "endswith":
-                            predicates.add(builder.notLike(root.get(filterOption.getFieldName()), "%" + filterOption.getStringValues().get(0)));
+                            predicates.add(builder.like(root.get(filterOption.getFieldName()), "%" + filterOption.getStringValues().get(0)));
                             break;
                         case "=":
                             predicates.add(root.get(filterOption.getFieldName()).in(filterOption.getStringValues()));
