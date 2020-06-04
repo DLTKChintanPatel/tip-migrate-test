@@ -1,4 +1,4 @@
-// LINT_TAG CD145F2CB7A594E0A8E822A861B97FA51005F476E9FCA7196570D748AF759016
+// LINT_TAG F799A3BBC854518CDE370CA4AF16BAF8DF1BA495C183C83E9C1E12DD77C0F6BF
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -7,7 +7,7 @@ import { getGridInstance } from '../../../grid/grid.controller';
 let childScope;
 class RiNcHistoryController extends ReceivingInspectionController {
     constructor(RiNcHistoryService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
-        super("RiNcHistory", RiNcHistoryService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout)
+        super("RiNcHistory", RiNcHistoryService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -22,25 +22,25 @@ class RiNcHistoryController extends ReceivingInspectionController {
 
     loadRiNcHistory() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            partNumber: this.domain.currentSelectedRI.partNumber
+            "businessUnit": this.userData.businessUnit,
+            "partNumber":   this.domain.currentSelectedRI.partNumber
         };
         this.RiNcHistoryService.riGetRiNcHistory(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 this.showWarningMessages(data.message);
             } else {
                 this.riHistoryListGridData = data.riRecords;
                 this.riNcHistoryListGridData = data.nonconform;
             }
         });
-        if (this.domain.riSetup.dispRiNcBthHst == 'R' || this.domain.riSetup.dispRiNcBthHst == 'B'){
+        if (this.domain.riSetup.dispRiNcBthHst == 'R' || this.domain.riSetup.dispRiNcBthHst == 'B') {
             this.riHistoryListGridConfig = this.getRiHistoryListGridConfig();
         }
         if (this.domain.riSetup.dispRiNcBthHst == 'C' || this.domain.riSetup.dispRiNcBthHst == 'B') {
             this.riNcHistoryListGridConfig = this.getNcHistoryListGridConfig();
         }
     }
-    
+
     getRiHistoryListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.RiNcHistoryService.getRiHistoryGridColumns(this.vari[0]);
@@ -95,7 +95,7 @@ class RiNcHistoryController extends ReceivingInspectionController {
 
 export function openRiNcHistoryModal() {
     angular.element('#riNcHistoryModal').modal('show');
-    if (childScope.domain.riSetup.dispRiNcBthHst != 'N'){
+    if (childScope.domain.riSetup.dispRiNcBthHst != 'N') {
         childScope.loadRiNcHistory();
     }
 }

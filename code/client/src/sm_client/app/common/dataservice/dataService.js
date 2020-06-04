@@ -1,5 +1,5 @@
 
-// LINT_TAG 879C7F75A4495EBB012FEB85CA89484C6C1A4353BFEBE04A1643DB8CB521406A
+// LINT_TAG 5B3FE812573552CC842513952DD40D07C6EC5D9F8A08669CC8B26214D6DE7252
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6938,7 +6938,7 @@ class DataService {
     }
 
     reverseInspectionRecord(params) {
-        return this.doPut("/ip/reverseInspectionRecord", params);
+        return this.doPut("ip/reverseInspectionRecord", params);
     }
 
     getCaListForEsca(params) {

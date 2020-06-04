@@ -183,7 +183,7 @@
                         <br />
                         <div class="row">
                             <div class="col-sm-4" align="right">
-                                <label>{{vm.vari[0].FAI_PARTIAL_REASON}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Reason_for_Partial_FAI', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FAI_PARTIAL_REASON}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <input readonly id="faiPartialReason" type="text" class="form-control" ng-model="vm.domain.riFirstArticle.reason"

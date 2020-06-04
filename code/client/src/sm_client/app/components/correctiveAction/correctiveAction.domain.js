@@ -1,4 +1,4 @@
-// LINT_TAG D8830E93065B6BF4E6603125F7D7648A0D885F629116BB5782E3219268A61B65
+// LINT_TAG 8FCA5D1C3A9E56496EB4DE982D96C87196903B9CF68C06491A83931DE09C4F7F
 'use strict';
 import $log from 'hlog';
 
@@ -159,7 +159,7 @@ class CorrectiveActionDomain {
     }
 
     getProcessEnabled () {
-        return this.processEnabled;
+        return this.processEnabled && !this.lockedByOther;
     }
 
     setProcessEnabled ( processEnabled ) {

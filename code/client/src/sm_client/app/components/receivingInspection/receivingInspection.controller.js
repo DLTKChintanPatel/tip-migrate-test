@@ -1,4 +1,4 @@
-// LINT_TAG B4DCFA2288CF792F2B6E89FCFF8555D2AF888C6CC62C6E1A94FF1B7C47849D14
+// LINT_TAG F6400DD9BAA8E683059DE04FC9AF380BF3D4B769CB61C6B7C846B5794B7D5797
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -528,13 +528,13 @@ class ReceivingInspectionController extends ComponentController {
             "lockSN":       lockSn,
             "moduleCode":   "RI"
         };
-        this.dataService.lockRecord(params).then( result => {
+        return this.dataService.lockRecord(params).then( result => {
             if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
                 this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
                 this.domain.lockedByOther = false;
+                this.domain.lockedSn = lockSn;
             }
         });
-        this.domain.lockedSn = lockSn;
     }
 
     checkRecordLockStatus(lockSn) {

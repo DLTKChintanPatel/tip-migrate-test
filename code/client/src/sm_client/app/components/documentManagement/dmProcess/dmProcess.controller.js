@@ -1,4 +1,4 @@
-// LINT_TAG 24F1178F52E29DD113229604B5CFC2BD65D77DBB6597506BEF43291A40DD4AC1
+// LINT_TAG 2FF8721B071DEE10E19E07774B3B4F1BFE2C3D1773A9D69D6BBDBAC0BE35973E
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -169,10 +169,21 @@ class dmProcessController extends ComponentController {
         return columns;
     }
 
-    showDmObosolete() {
-        this.warningMessage = this.vari[0].MARK_DOC_OBSOLETE_YES_NO;
+    showDmObsolete() {
         this.isObsoleteFlag = true;
-        angular.element('#warningMessYesNoDm').modal('show');
+        this.messageDialogBoxService.show("MARK_DOC_OBSOLETE_YES_NO", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.lockDm(this.domain.dmData.dmRecord.dmsn).then( () => {
+                    if (this.domain.lockedDmsn == this.domain.dmData.dmRecord.dmsn) {
+                        if (this.domain.dmData.dmType.promptForCommentsStatus === "T") {
+                            angular.element('#obsoleteCommentsModal').modal('show');
+                        } else {
+                            this.setDmObosolete("");
+                        }
+                    }
+                });
+            }
+        });
     }
 
     setDmObosolete(comments) {
@@ -193,11 +204,16 @@ class dmProcessController extends ComponentController {
                 this.documentObsoletedClickRestore();
             }
             this.isObsoleteFlag = false;
+            this.unlockDm();
         });
     }
 
     documentObsoletedClickRestore () {
         this.documentObsoleteCommentModel = "";
+    }
+
+    documentObsoletedCancel() {
+        this.unlockDm();
     }
 
     documentObsoletedClickOk () {
@@ -859,33 +875,29 @@ class dmProcessController extends ComponentController {
                     this.warningMessage = this.vari[0].NO_SECONDARY_DOCUMENT_ASSOICATED_PRVT;
                     angular.element("#warningMessDm").modal("show");
                 } else if (data.data.message == "NO_SECONDARY_DOCUMENT_ASSOICATED_WARN") {
-                    this.warningMessage = this.vari[0].NO_SECONDARY_DOCUMENT_ASSOICATED_WARN;
-                    //bypass secondary warning and reprocess
-                    this.yesAction = () => {
-                        angular.element('#warningMessYesNoDm').modal('hide');
-                        this.dmProcessValid.byPassSecondary = true;
-                        this.processDm();
-                    };
-                    //cancel process
-                    this.noAction = () => {
-                        angular.element('#warningMessYesNoDm').modal('hide');
-                        this.dmProcessValid = {};
-                    };
-                    angular.element("#warningMessYesNoDm").modal("show");
+                    this.messageDialogBoxService.show("NO_SECONDARY_DOCUMENT_ASSOICATED_WARN", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            //bypass secondary warning and reprocess
+                            angular.element('#warningMessYesNoDm').modal('hide');
+                            this.dmProcessValid.byPassSecondary = true;
+                            this.processDm();
+                        } else {
+                            angular.element('#warningMessYesNoDm').modal('hide');
+                            this.dmProcessValid = {};
+                        }
+                    });
                 } else if (data.data.message == "ONE_OR_MORE_CHILD_DOC_REQ_PROCESS_WARN") {
-                    this.warningMessage = this.vari[0].ONE_OR_MORE_CHILD_DOC_REQ_PROCESS_WARN;
-                    //bypass secondary warning and reprocess
-                    this.yesAction = () => {
-                        angular.element('#warningMessYesNoDm').modal('hide');
-                        this.dmProcessValid.childCheckConfirmed = true;
-                        this.processDm();
-                    };
-                    //cancel process
-                    this.noAction = () => {
-                        angular.element('#warningMessYesNoDm').modal('hide');
-                        this.dmProcessValid = {};
-                    };
-                    angular.element("#warningMessYesNoDm").modal("show");
+                    this.messageDialogBoxService.show("ONE_OR_MORE_CHILD_DOC_REQ_PROCESS_WARN", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            //bypass secondary warning and reprocess
+                            angular.element('#warningMessYesNoDm').modal('hide');
+                            this.dmProcessValid.childCheckConfirmed = true;
+                            this.processDm();
+                        } else {
+                            angular.element('#warningMessYesNoDm').modal('hide');
+                            this.dmProcessValid = {};
+                        }
+                    });
                 } else if (data.data.message == "ALL_RECORDS_MUST_BE_APPROVED") {
                     this.warningMessage = this.vari[0].ALL_RECORDS_MUST_BE_APPROVED;
                     angular.element("#warningMessDm").modal("show");
@@ -899,36 +911,33 @@ class dmProcessController extends ComponentController {
                     this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList);
                     angular.element("#warningMessDm").modal("show");
                 } else if (data.data.message == "UPDATE_OWNED_CHILD_DOCUMENTS_WARN") {
-                    this.warningMessage = this.vari[0].UPDATE_OWNED_CHILD_DOCUMENTS_WARN;
-                    //bypass secondary warning and reprocess
-                    this.yesAction = () => {
-                        angular.element('#warningMessYesNoDm').modal('hide');
-                        this.dmProcessValid.byPassUpdateChild = "F";
-                        this.processDm();
-                    };
-                    //cancel process
-                    this.noAction = () => {
-                        angular.element('#warningMessYesNoDm').modal('hide');
-                        this.dmProcessValid.byPassUpdateChild = "T";
-                        this.processDm();
-                    };
-                    angular.element("#warningMessYesNoDm").modal("show");
+                    this.messageDialogBoxService.show("UPDATE_OWNED_CHILD_DOCUMENTS_WARN", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            //bypass secondary warning and reprocess
+                            angular.element('#warningMessYesNoDm').modal('hide');
+                            this.dmProcessValid.byPassUpdateChild = "F";
+                            this.processDm();
+                        } else {
+                            angular.element('#warningMessYesNoDm').modal('hide');
+                            this.dmProcessValid.byPassUpdateChild = "T";
+                            this.processDm();
+                        }
+                    });
                 } else if (data.data.message == "DATE_PERIODIC_DOCUMENT_REVIEW_WARN") {
-                    this.warningMessage = this.vari[0].DATE_PERIODIC_DOCUMENT_REVIEW_WARN;
-                    //bypass secondary warning and reprocess
-                    this.yesAction = () => {
-                        //Use system calculated date
-                        angular.element('#warningMessYesNoDm').modal('hide');
-                        this.dmProcessValid.useSystemCalculatedDate = "T";
-                        this.processDm();
-                    };
-                    this.noAction = () => {
-                        //Use the date entered by user
-                        angular.element('#warningMessYesNoDm').modal('hide');
-                        this.dmProcessValid.useSystemCalculatedDate = "F";
-                        this.processDm();
-                    };
-                    angular.element("#warningMessYesNoDm").modal("show");
+                    this.messageDialogBoxService.show("DATE_PERIODIC_DOCUMENT_REVIEW_WARN", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            //bypass secondary warning and reprocess
+                            //Use system calculated date
+                            angular.element('#warningMessYesNoDm').modal('hide');
+                            this.dmProcessValid.useSystemCalculatedDate = "T";
+                            this.processDm();
+                        } else {
+                            //Use the date entered by user
+                            angular.element('#warningMessYesNoDm').modal('hide');
+                            this.dmProcessValid.useSystemCalculatedDate = "F";
+                            this.processDm();
+                        }
+                    });
                 } else if (data.data.message == "DATE_PERIODIC_DOCUMENT_REVIEW_ERROR") {
                     this.warningMessage = this.vari[0].DATE_PERIODIC_DOCUMENT_REVIEW_ERROR;
                     angular.element("#warningMessDm").modal("show");
@@ -983,7 +992,9 @@ class dmProcessController extends ComponentController {
 
     processDisable() {
         let disable = false;
-        if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly && this.hasTypeEditAccess())  {
+        if ( this.domain.lockedByOther ) {
+            disable = true;
+        } else if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly && this.hasTypeEditAccess())  {
             if (this.domain.dmData.dmRecord.dmStatus == "WE") {
                 if (!this.$state.current.name.includes("dmevaluation") || this.domain.dmData.dmRecord.dateCheckedout) { //Disable process when document is checked out
                     disable = true;
@@ -1015,7 +1026,9 @@ class dmProcessController extends ComponentController {
 
     updateDisable() {
         let disable = false;
-        if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly && this.hasTypeEditAccess()) {
+        if (this.domain.lockedByOther) {
+            disable = true;
+        } else if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly && this.hasTypeEditAccess()) {
             if (!this.$state.current.name.includes("dmrelease")) {
                 disable = true;
             }
@@ -1189,13 +1202,13 @@ class dmProcessController extends ComponentController {
             "lockSN":       lockSn,
             "moduleCode":   "DM"
         };
-        this.dataService.lockRecord(params).then( result => {
+        return this.dataService.lockRecord(params).then( result => {
             if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
                 this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
                 this.domain.lockedByOther = false;
+                this.domain.lockedDmsn = lockSn;
             }
         });
-        this.domain.lockedDmsn = lockSn;
     }
 
     checkRecordLockStatus(dmsn) {
@@ -1244,8 +1257,11 @@ class dmProcessController extends ComponentController {
         }
     }
 
-    allowReverse() {
+    disallowReverse() {
         //defaults no record or record edited
+        if ( this.domain.lockedByOther ) {
+            return true;
+        }
         if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly) {
             return true;
         }
@@ -1274,44 +1290,64 @@ class dmProcessController extends ComponentController {
         return true;
     }
 
-    toggleReverseDm() {
-        this.warningMessage = "";
-        if (this.domain.dmData.dmType.promptForCommentsReassign === "T") {
-            if (this.pwAdmin.alwRvrsRvsOther == "T" && this.domain.dmData.dmType.alwRvrsFromObs === "T" && this.domain.dmData.dmRecord.dmStatus === "OBS") {
-                this.warningMessage = this.vari[0].DM_REVERSE_OBSOLETE;
-            } else {
-                this.warningMessage = this.vari[0].REVERSE_DM_TO_STATUS;
-                if (this.$state.current.name.includes("dmevaluation")) {
-                    this.warningMessage = this.warningMessage + ' "WE"';
-                } else if (this.$state.current.name.includes("dmapprovals")) {
-                    this.warningMessage = this.warningMessage + ' "WA"';
-                } else if (this.$state.current.name.includes("dmrelease")) {
-                    this.warningMessage = this.warningMessage + ' "WR"';
-                }
-            }
-            this.documentReverseCommentModel = "";
-            this.errorMessageShow = false;
-            angular.element("#reverseCommentsModal").modal("show");
-        } else {
-            let warningMessage = this.vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT_DOCUMENT;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.reverseDm(false, false, false);
-                    }
-                });
+    disallowObsolete() {
+        if ( this.domain.lockedByOther ) {
+            return true;
         }
+        if ( !this.domain.dmData || !this.domain.dmData.dmRecord || !this.domain.dmData.dmRecord.dmStatus || this.domain.dmData.dmRecord.dmStatus == 'VD') {
+            return true;
+        }
+        if ( this.domain.obsoleteDis ||  this.isRecordObsolete() || !this.hasTypeEditAccess() ) {
+            return true;
+        }
+        return false;
+    }
+
+    toggleReverseDm() {
+        this.lockDm(this.domain.dmData.dmRecord.dmsn).then( () => {
+            if (this.domain.lockedDmsn == this.domain.dmData.dmRecord.dmsn) {
+                this.warningMessage = "";
+                if (this.domain.dmData.dmType.promptForCommentsReverse === "T") {
+                    if (this.pwAdmin.alwRvrsRvsOther == "T" && this.domain.dmData.dmType.alwRvrsFromObs === "T" && this.domain.dmData.dmRecord.dmStatus === "OBS") {
+                        this.warningMessage = this.vari[0].DM_REVERSE_OBSOLETE;
+                    } else {
+                        this.warningMessage = this.vari[0].REVERSE_DM_TO_STATUS;
+                        if (this.$state.current.name.includes("dmevaluation")) {
+                            this.warningMessage = this.warningMessage + ' "WE"';
+                        } else if (this.$state.current.name.includes("dmapprovals")) {
+                            this.warningMessage = this.warningMessage + ' "WA"';
+                        } else if (this.$state.current.name.includes("dmrelease")) {
+                            this.warningMessage = this.warningMessage + ' "WR"';
+                        }
+                    }
+                    this.documentReverseCommentModel = "";
+                    this.errorMessageShow = false;
+                    angular.element("#reverseCommentsModal").modal("show");
+                } else {
+                    let warningMessage = this.vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT_DOCUMENT;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        .then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.reverseDm(false, false, false);
+                            } else {
+                                this.unlockDm();
+                            }
+                        });
+                }
+            } else {
+                this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    cancelCommentsClick() {
+        this.unlockDm();
     }
 
     reverseCommentsClick() {
-        if (this.domain.dmData.dmType.forceReassignComment === "T") {
-            if (this.documentReverseCommentModel == "") {
-                this.errorMessageShow = true;
-                angular.element("#reverseCommentsModal").modal("show");
-            } else {
-                this.reverseDm(false, false, false);
-                angular.element("#reverseCommentsModal").modal("hide");
-            }
+        if (this.domain.dmData.dmType.forceReverseComment === "T" && this.documentReverseCommentModel == "") {
+            this.errorMessageShow = true;
+            angular.element("#reverseCommentsModal").modal("show");
         } else {
             this.reverseDm(false, false, false);
             angular.element("#reverseCommentsModal").modal("hide");
@@ -1361,11 +1397,14 @@ class dmProcessController extends ComponentController {
                     this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.reverseDm(true, updateChildren, true);
+                        } else {
+                            this.unlockDm();
                         }
                     });
                 } else {
                     // this accomodates all other error messages, including MUST_UPDATE_DM_TO_FOLLOWING_STATE
                     this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.unlockDm();
                 }
             } else {
                 //set new dmRecord
@@ -1384,12 +1423,16 @@ class dmProcessController extends ComponentController {
                 }
 
                 this.Scope.$broadcast("SELECTED_ROW_CHANGED");
+                this.unlockDm();
             }
         });
     }
 
-    allowReassign() {
+    disallowReassign() {
         //defaults no record or record edited
+        if (this.domain.lockedByOther) {
+            return true;
+        }
         if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly) {
             return true;
         }
@@ -1404,11 +1447,17 @@ class dmProcessController extends ComponentController {
     }
 
     toggleReassign() {
-        this.documentReassignCommentModel = "";
-        this.errorMessageShow = false;
-        this.reassign = {};
-        this.promptForCommentsReassign = this.domain.dmData.dmType.promptForCommentsReassign === "T" ? true : false;
-        angular.element("#reassignCommentsModal").modal("show");
+        this.lockDm(this.domain.dmData.dmRecord.dmsn).then( () => {
+            if (this.domain.lockedDmsn == this.domain.dmData.dmRecord.dmsn) {
+                this.documentReassignCommentModel = "";
+                this.errorMessageShow = false;
+                this.reassign = {};
+                this.promptForCommentsReassign = this.domain.dmData.dmType.promptForCommentsReassign === "T" ? true : false;
+                angular.element("#reassignCommentsModal").modal("show");
+            } else {
+                this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
     }
 
     reassignRestore() {
@@ -1440,15 +1489,14 @@ class dmProcessController extends ComponentController {
         }, 0);
     }
 
+    cancelReassignClick() {
+        this.unlockDm();
+    }
+
     reassignCommentsClick() {
-        if (this.domain.dmData.dmType.forceReassignComment === "T") {
-            if (this.documentReassignCommentModel == "") {
-                this.errorMessageShow = true;
-                angular.element("#reassignCommentsModal").modal("show");
-            } else {
-                this.reassignDm();
-                angular.element("#reassignCommentsModal").modal("hide");
-            }
+        if (this.domain.dmData.dmType.forceReassignComment === "T" && this.documentReassignCommentModel == "") {
+            this.errorMessageShow = true;
+            angular.element("#reassignCommentsModal").modal("show");
         } else {
             this.reassignDm();
             angular.element("#reassignCommentsModal").modal("hide");
@@ -1456,19 +1504,17 @@ class dmProcessController extends ComponentController {
     }
 
     reassignDm() {
-        let reverseComments = this.documentReassignCommentModel;
-
         let params = {
             "businessUnit": this.userData.businessUnit,
             "dmsn":         this.domain.dmData.dmRecord.dmsn,
             "newDmWhoResp": this.reassign.loginId,
             "emailResp":    this.reassign.emailId,
-            "comments":     reverseComments,
+            "comments":     this.documentReassignCommentModel
         };
 
         this.dataService.reassignDmDocument(params).then(data => {
             if (data.data.message) {
-                //empty block
+                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 //set new dmRecord
                 this.domain.dmData.dmRecord = angular.copy(data.data.dmDocument);
@@ -1478,6 +1524,7 @@ class dmProcessController extends ComponentController {
 
                 this.Scope.$broadcast("SELECTED_ROW_CHANGED");
             }
+            this.unlockDm();
         });
     }
 
@@ -1802,6 +1849,7 @@ class dmProcessController extends ComponentController {
 
     cancelChanges() {
         this.Scope.$broadcast("DM_CANCEL_CHANGES");
+        this.unlockDm();
     }
 
     drilldownAssignedTo() {

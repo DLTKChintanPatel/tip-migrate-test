@@ -1,4 +1,4 @@
-// LINT_TAG 85FB7246C812F8228725E86EC8CC4BF731468299DA68D9256AB0DED586FF0D9D
+// LINT_TAG 74208F9C2EC2477C9AFDA6514F816FDC313FEB1F2FC46068CD2696459D665429
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -410,15 +410,15 @@ class AuditProcessController extends ComponentController {
             "lockSN":       lockSn,
             "moduleCode":   "AM"
         };
-        this.dataService.lockRecord(params).then( result => {
+        return this.dataService.lockRecord(params).then( result => {
             if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
                 this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
                 this.domain.lockedByOther = false;
+                this.domain.lockedSn = lockSn;
             }
             // this.domain.setSelectedViewOnlyStatus( false );
             // this.setReassignButton();
         });
-        this.domain.lockedSn = lockSn;
     }
 
     checkRecordLockStatus(lockSn) {
@@ -573,6 +573,7 @@ class AuditProcessController extends ComponentController {
             (!this.userData.restrictSupplier && this.domain.amRecord.auditStatus == 'W'
             && this.domain.amRecord.amsn && this.domain.amRecord.amsn > 0
             && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled
+            && !this.domain.lockedByOther
             && (this.domain.amRecord.assignedTo == this.userData.loginId || (this.domain.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'F'))))  {
             canView = true;
         }
@@ -593,7 +594,7 @@ class AuditProcessController extends ComponentController {
             //
         }
         if (this.$state.current.name == 'app.auditprocess.auditidentification') {
-            if (!this.userData.restrictSupplier && this.domain.amRecord && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled) {
+            if (!this.userData.restrictSupplier && this.domain.amRecord && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled && !this.domain.lockedByOther) {
                 canView = true;
             } else {
                 canView = false;
@@ -651,7 +652,7 @@ class AuditProcessController extends ComponentController {
         // if (this.domain.amRecord) {
         //     $log.info('auditStatus', this.domain.amRecord.auditStatus);
         // }
-        return  (!this.domain.isAuditReadOnly &&
+        return  (!this.domain.isAuditReadOnly && !this.domain.lockedByOther &&
                 this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCompleteAudit == 'T' &&
                 this.domain.amRecord && this.domain.amRecord.auditStatus == 'S');
     }
@@ -667,7 +668,8 @@ class AuditProcessController extends ComponentController {
         if (this.$state.current.name == 'app.auditprocess.auditresult') {
             return canView;
         }
-        if (!this.domain.isAuditReadOnly && this.domain.getAuditList().length > 0 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().businessUnit == this.userData.businessUnit) {
+        if (!this.domain.isAuditReadOnly && this.domain.getAuditList().length > 0 && this.domain.getSelectedListRow() 
+                && this.domain.getSelectedListRow().businessUnit == this.userData.businessUnit && !this.domain.lockedByOther) {
             if (this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().auditStatus == "C") {
                 canView = true;
             }
