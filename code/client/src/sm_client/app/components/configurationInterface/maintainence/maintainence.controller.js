@@ -1,4 +1,4 @@
-// LINT_TAG 5465F234F2D826D1E94591D7A3247CC619B67C3F3C43731379E9EB4DF4388432
+// LINT_TAG E848C7147A01661FC90545AB1730E7479300601AC6AC7ED398696382C934B0FD
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -287,6 +287,7 @@ class maintainenceController extends configurationInterface {
             "hostMrpType":  this.queryData.mrpType,
             "boundType":    this.getBoundType(),
         };
+        let self = this;
         this.dataService.getAgentMaintenanceGridColumns(params).then(data => {
             let message = data.data.message;
             if (message) {
@@ -306,6 +307,22 @@ class maintainenceController extends configurationInterface {
                                 if (!column.isEditable) {
                                     columnJson.cssClass = 'readonly';
                                 }
+                                columnJson.headerFilter = {
+                                    "dataSource": {
+                                        "load": function () {
+                                            var uniquePriorities = [ ...new Set(self.agentMaintenanceGrid[self.agentGrids[i].grid].map(row => row[column.columnName])) ];
+                                            var result = [];
+
+                                            for (var j = 0; j < uniquePriorities.length; j++) {
+                                                result.push({
+                                                    "text":  uniquePriorities[j],
+                                                    "value": [ column.columnName, "=", uniquePriorities[j] ]
+                                                });
+                                            }
+                                            return result;
+                                        }
+                                    }
+                                };
                                 this.arrayOfGridColumns[this.agentGrids[i].grid].push(columnJson);
                             });
                         }
@@ -324,22 +341,19 @@ class maintainenceController extends configurationInterface {
             gridConfig.bindingOptions = {};
             gridConfig.dataSource = this.paginatedGridDataSource[agent];
             gridConfig.remoteOperations = {
-                "paging": true
+                "groupPaging": true
             };
         }
-        gridConfig.remoteOperations = {
-            "paging": true
-        };
         gridConfig.scrolling = {
             "mode": 'none'
         };
         gridConfig.paging = {
             "enabled":  true,
-            "pageSize": 100
+            "pageSize": 50
         };
         gridConfig.pager = {
             "showPageSizeSelector": true,
-            "allowedPageSizes":     [ 100, 250, 500 ],
+            "allowedPageSizes":     [ 50, 100, 200 ],
             "showInfo":             true
         };
         gridConfig.editing = {
@@ -355,6 +369,9 @@ class maintainenceController extends configurationInterface {
         gridConfig.selection = {
             "mode": 'multiple'
         };
+
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
         let self = this;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -1311,6 +1328,14 @@ class maintainenceController extends configurationInterface {
                     if (loadOptions.take == 0 || loadOptions.take != null) {
                         params.takeRows = loadOptions.take;
                     }
+                    if (loadOptions.sort) {
+                        params.sortOptions = loadOptions.sort;
+                    }
+                    if (loadOptions.filter && loadOptions.filter.length > 0) {
+                        let filterOptions = [];
+                        this.prepareFilterOptionsList(loadOptions.filter, filterOptions, this.agentParentGrids[i].grid);
+                        params.filterOptions = filterOptions;
+                    }
                     params.parentTable = this.agentParentGrids[i].grid;
                     if (this.objectIsEmpty(this.queryData)) {
                         return Promise.resolve({
@@ -1328,10 +1353,6 @@ class maintainenceController extends configurationInterface {
     }
 
     getPaginatedAgentMaintenanceGridData(paginateParams) {
-        if (!this.queryData) {
-            return;
-        }
-        this.agentMaintenanceGrid = {};
         let filteredStatuses = [];
         if (this.showPendingRecords) {
             if (this.boundType == "in") {
@@ -1561,6 +1582,49 @@ class maintainenceController extends configurationInterface {
         }
         this.agentGridDataBackup = angular.copy(this.agentMaintenanceGrid);
         return [];
+    }
+
+    prepareFilterOptionsList(gridFilters, filterOptionsList, agentGrid) {
+        if (gridFilters[1] !== "and" && gridFilters[1] !== "or") {
+            if (filterOptionsList.length > 0) {
+                let index = filterOptionsList.findIndex(row => (row.fieldName == gridFilters[0] &&
+                    row.filterType == gridFilters[1]));
+                if (index > -1) {
+                    this.addFilterValue(filterOptionsList[index], gridFilters[2]);
+                    return;
+                }
+            }
+            let newFilter = {
+                "fieldName":  gridFilters[0],
+                "filterType": gridFilters[1]
+            };
+            let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[agentGrid]);
+            newFilter.filterDataType = dataGrid.columnOption(gridFilters[0], "dataType");
+            this.addFilterValue(newFilter, gridFilters[2]);
+            filterOptionsList.push(newFilter);
+            return;
+        } else {
+            this.prepareFilterOptionsList(gridFilters[0], filterOptionsList, agentGrid);
+            let tempFilters = gridFilters.length > 3 ? gridFilters.slice(2, gridFilters.length) : gridFilters[2];
+            this.prepareFilterOptionsList(tempFilters, filterOptionsList, agentGrid);
+        }
+    }
+
+    addFilterValue(filterOption, value) {
+        switch (filterOption.filterDataType) {
+            case "string":
+                filterOption.stringValues = filterOption.stringValues ? filterOption.stringValues : [];
+                filterOption.stringValues.push(value);
+                break;
+            case "number":
+                filterOption.numberValues = filterOption.numberValues ? filterOption.numberValues : [];
+                filterOption.numberValues.push(value);
+                break;
+            case "date":
+                filterOption.dateValues = filterOption.dateValues ? filterOption.dateValues : [];
+                filterOption.dateValues.push(value);
+                break;
+        }
     }
 }
 
