@@ -114,7 +114,7 @@
 				<text><![CDATA[Assigned To]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="157" y="25" width="187" height="18" uuid="70260685-76d8-498c-b0bc-c147fd34db32">
+				<reportElement x="157" y="25" width="393" height="18" uuid="70260685-76d8-498c-b0bc-c147fd34db32">
 					<printWhenExpression><![CDATA[new Boolean(($F{partNumber} != null && $F{partNumber} != "")
     || ($F{serialNumber} != null && $F{serialNumber} != "")
     || ($F{childNcNumber} != null && $F{childNcNumber} != "")
