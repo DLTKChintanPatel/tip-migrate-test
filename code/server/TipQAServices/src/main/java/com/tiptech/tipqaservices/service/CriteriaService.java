@@ -1,14 +1,18 @@
-// LINT_TAG CA373C43BDAAED502CCB09982AADCC4A0D2C917A8D1888911A7EBB1CCDFDB8E2
+// LINT_TAG 47961E1239591AEAF1FE3126B2E1D6D2B36BED736C1B6B4EDC66AEE12F6A0027
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
+import com.tiptech.tipqadatamodel.domain.IpCommToCrit;
+import com.tiptech.tipqadatamodel.domain.IpCommToCritExt;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.IpCommodityCodeToCommonCriteriaResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.IpCommodityToCommonCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpCommodityToCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpCommodityToCommonCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SingleCommonCriteriaLookupDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CommonCriteriaLookupRequestDTO;
 import com.tiptech.tipqaservices.dto.CommonCriteriaLookupResponseDTO;
@@ -18,6 +22,8 @@ import com.tiptech.tipqaservices.util.CalculationHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -34,6 +40,9 @@ public class CriteriaService {
     
     @Autowired
     private OperationCodeService operationCodeService;
+
+    @Autowired
+    DateUtils dateUtils;
 
     public CommonCriteriaLookupResponseDTO lookupCommonCriteria(CommonCriteriaLookupRequestDTO request) throws Exception{
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -75,9 +84,17 @@ public class CriteriaService {
     public BaseDTO createOrUpdateIpCommodityToCommonCriteria(IpCommodityToCommonCritRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<IpCommToCrit> existingCriteria = criteriaDAO.getIpCommtoCritList(request.getCommRefNum(), request.getCritCode(), request.getWarehouse(), businessUnitList);
+        if(request.isIsNew() && existingCriteria.size() > 0
+                || existingCriteria.size() > 0 && !StringHelper.isNullorEmpty(existingCriteria.get(0).getWarehouse())
+                || existingCriteria.size() > 1 ){
+            response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
+            return response;
+        }
         if(request.isIsNew()){
-            boolean isCritValid = isNewCritRelationValid(request.getCommRefNum(),request.getCritCode(), businessUnitList, response);
-            if(!isCritValid){
+            boolean critExists = criteriaDAO.commonCriteriaExists(request.getCritCode(), businessUnitList);
+            if(!critExists){
+                response.setMessage("INVALID_CRITERIA");
                 return response;
             }
         }
@@ -92,7 +109,16 @@ public class CriteriaService {
                 return response;
             }
         }
-        criteriaDAO.createOrUpdateIpCommodityToCommonCriteria(request, businessUnitList);
+        IpCommToCrit ipCommToCrit = new IpCommToCrit();
+        IpCommToCritExt ipCommToCritExt = new IpCommToCritExt();
+        BeanUtils.copyProperties(request, ipCommToCrit);
+        criteriaDAO.saveOrUpdate(ipCommToCrit);
+
+        BeanUtils.copyProperties(request, ipCommToCritExt);
+        ipCommToCritExt.setRevisedBy(request.getLoginId());
+        ipCommToCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+        ipCommToCritExt.setrStatus("A");
+        criteriaDAO.saveOrUpdate(ipCommToCritExt);
         
         return response;
     }

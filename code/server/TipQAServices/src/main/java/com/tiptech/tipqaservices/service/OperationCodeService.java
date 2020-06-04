@@ -1,4 +1,4 @@
-// LINT_TAG 7B870C4F479894ACC6F86B667271A4AF1E2804B42F51730DCCBF1E4A576AAC5D
+// LINT_TAG 1F12C0F5C29A465CCC85A1F1499B7D9830ECCE7AB4C5AD45567C272D32F86755
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.IpOperationToCrit;
+import com.tiptech.tipqadatamodel.domain.IpOperationToCritExt;
 import com.tiptech.tipqadatamodel.domain.OpCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -37,6 +38,8 @@ import com.tiptech.tipqadatamodel.dto.OperationToCommonCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CloneOperationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
@@ -669,20 +672,44 @@ public class OperationCodeService {
     public BaseDTO createOrUpdateOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-        if(request.isIsNew() || request.getIpOperationToCritPk() == 0L){
+        List<IpOperationToCrit> existingCriteria = criteriaDAO.getIpOperationtoCritList(request.getOperationCode(), request.getCriteriaCode(), request.getWarehouse(), businessUnitList);
+        if((request.isIsNew() && existingCriteria.size() > 0 )
+                || existingCriteria.size() > 0 && !StringHelper.isNullorEmpty(existingCriteria.get(0).getWarehouse())
+                || existingCriteria.size() > 1 ){
+            response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
+            return response;
+        }
+        if(request.isIsNew()){
             boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
             if(!critExists){
                 response.setMessage("No Active Criteria Exists");
                 return response;
             }
+            }
+
+        IpOperationToCrit ipOpToCrit = new IpOperationToCrit();
+        IpOperationToCritExt ipOpToCritExt = new IpOperationToCritExt();
+
+        BeanUtils.copyProperties(request, ipOpToCrit);
+        ipOpToCrit.setCritCode(request.getCriteriaCode());
+
+        long ipOpToCritPk = 0L;
+        if(!request.isIsNew()){
+            ipOpToCritPk = existingCriteria.get(0).getIpOperationToCritPk();
+            ipOpToCrit.setIpOperationToCritPk(ipOpToCritPk);
+        }
+        criteriaDAO.saveOrUpdate(ipOpToCrit);
+
+        ipOpToCritExt.setRevisedBy(request.getLoginId());
+        ipOpToCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+        ipOpToCritExt.setRStatus("A");
+
+       if(ipOpToCritPk == 0L){
+            ipOpToCritPk = criteriaDAO.getIpOperationtoCrit(request.getOperationCode(), request.getCriteriaCode(), request.getWarehouse(), request.getBusinessUnit()).getIpOperationToCritPk();
         }
 
-        boolean opToCritExists = (criteriaDAO.getOperationCodeToCommonCriteria(request.getOperationCode(), request.getCriteriaCode(), businessUnitList) != null);
-        if(opToCritExists){
-            response.setMessage("DUPLICATE_CRITERIA_EXISTS");
-            return response;
-        }
-        criteriaDAO.createOrUpdateOperationCodeToCommonCriteria(request, businessUnitList);
+        ipOpToCritExt.setIpOperationToCritPk(ipOpToCritPk);
+        criteriaDAO.saveOrUpdate(ipOpToCritExt);
         
         return response;
     }

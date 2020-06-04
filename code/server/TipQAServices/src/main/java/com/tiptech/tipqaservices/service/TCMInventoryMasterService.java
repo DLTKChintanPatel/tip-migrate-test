@@ -1,4 +1,4 @@
-// LINT_TAG 42C9932468B40CC191FCE3CFB5D1FCD32B97627A6FE1B87366A8F872CD5AE50D
+// LINT_TAG 996CD4BC60C3F3BDF106713EECE676BF1472DEA73F1080F871BD69A653DF7A4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -755,7 +755,8 @@ public class TCMInventoryMasterService {
                 SnLowerLevel snLowerLevel = snLowerLevelList.get(0);
 
                 BigDecimal transactionQuantity = workingQty.multiply(snLowerLevel.getLlQuantity());
-                BigDecimal snQuantity = transactionQuantity.divide(new BigDecimal(request.getSerialNumbers().size()), RoundingMode.DOWN);
+                int serialCount = !isNull(request.getSerialNumbers()) ? request.getSerialNumbers().size() : 1;
+                BigDecimal snQuantity = transactionQuantity.divide(new BigDecimal(serialCount > 0 ? serialCount : 1), RoundingMode.DOWN);
 
                 TCMAllocationStatus allocationStatus = tCMAllocationStatusDAO.getAllocationStatus(materialAllocation.getAllocationStatus(), businessUnitList);
                 ValidateGLotTransResponseDTO gLotTransResponse = gLotTransactionsDAO.validateGLotTransactions(

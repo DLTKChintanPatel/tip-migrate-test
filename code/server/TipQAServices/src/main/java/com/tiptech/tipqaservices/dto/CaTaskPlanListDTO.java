@@ -7,6 +7,8 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CaTaskPlanDTO;
+
 import java.util.List;
 /**
  *

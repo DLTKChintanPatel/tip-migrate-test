@@ -1,4 +1,4 @@
-// LINT_TAG 1353BCE4D568C0C0E5CDBF596D14C06F73164342551499769089DA06BD64B30D
+// LINT_TAG FFA5B9B8FC55FC2D7ACC0B4530320359A75F55625E9FDA3EAAE2D1A1CDB3CB78
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1643,6 +1643,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
     }
 
     public List<SnSpecInstructions> getSpecificInstructionsWithNoWorkOrderForPlan(long planNumber, long planRevision, List<String> businessUnitList) {
+        return getSpecificInstructionsWithNoWorkOrderForPlan(planNumber, planRevision, businessUnitList, null, null);
+    }
+    public List<SnSpecInstructions> getSpecificInstructionsWithNoWorkOrderForPlan(long planNumber, long planRevision, List<String> businessUnitList, String operationCode, String partNumber) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
         sql.append("        LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
@@ -1659,27 +1662,40 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        AND EXT.PLAN_REVISION = :planRevision");
         sql.append("        AND A.R_STATUS = 'A'");
         sql.append("        AND A.WORK_ORDER = 'N/A'");
+        if(partNumber != null) {
+            sql.append("        AND A.PART_NUMBER = :partNumber ");
+        }
+        if(operationCode != null) {
+            sql.append("        AND A.OPERATION_CODE = :operationCode ");
+        }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
         query.setParameter("businessUnitList", businessUnitList);
         query.setParameter("planNumber", planNumber);
         query.setParameter("planRevision", planRevision);
+        if(partNumber != null) {
+            query.setParameter("partNumber", partNumber);
+        }
+        if(operationCode != null) {
+            query.setParameter("operationCode", operationCode);
+        }
 
         List<SnSpecInstructions> specificInstructions = query.list();
 
-        GManufacturingPlan manufacturingPlan = getManufacturingPlan(planNumber, planRevision, businessUnitList, null);
+//        GManufacturingPlan manufacturingPlan = getManufacturingPlan(planNumber, planRevision, businessUnitList, null);
 
-        if(manufacturingPlan != null && specificInstructions != null) {
-            specificInstructions = specificInstructions.stream()
-                    .map(item -> {
-                        item.setPlanNumber(manufacturingPlan.getPlanNumber());
-                        item.setPlanRevision(manufacturingPlan.getPlanRevision());
-                        item.setPlanApprovalStatus(manufacturingPlan.getPlanApprovalStatus());
-                        item.setPlanningApprovalType(manufacturingPlan.getPlanningApprovalType());
-                        return item;
-                    })
-                    .collect(Collectors.toList());
+        if(specificInstructions != null) {
+            // commenting as these properties are being overwritten again by snSpecInstDAO.getSpecificInstructionDetails
+//            specificInstructions = specificInstructions.stream()
+//                    .map(item -> {
+//                        item.setPlanNumber(manufacturingPlan.getPlanNumber());
+//                        item.setPlanRevision(manufacturingPlan.getPlanRevision());
+//                        item.setPlanApprovalStatus(manufacturingPlan.getPlanApprovalStatus());
+//                        item.setPlanningApprovalType(manufacturingPlan.getPlanningApprovalType());
+//                        return item;
+//                    })
+//                    .collect(Collectors.toList());
             for(SnSpecInstructions row: specificInstructions) {
                 SnSpecInstructions instruction = snSpecInstDAO.getSpecificInstructionDetails(
                         row.getSpecInstSn(),

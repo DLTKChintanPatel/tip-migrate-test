@@ -23,6 +23,7 @@ public class SaveCaEscalationDataRequestDTO {
     private Date nextEscDate;
     private List<String> selectedNcStatus; //DDD: Need to change name. Do not have time for me to fix everything as nothing was working for April 2019 release.
     private String businessUnit;
+    private List<CaTaskPlanDTO> caTaskPlans;
 
     public Correct getCorrect() {
         return correct;
@@ -71,6 +72,12 @@ public class SaveCaEscalationDataRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
-    
+
+    public List<CaTaskPlanDTO> getCaTaskPlans() {
+        return caTaskPlans;
+    }
+
+    public void setCaTaskPlans(List<CaTaskPlanDTO> caTaskPlans) {
+        this.caTaskPlans = caTaskPlans;
+    }
 }

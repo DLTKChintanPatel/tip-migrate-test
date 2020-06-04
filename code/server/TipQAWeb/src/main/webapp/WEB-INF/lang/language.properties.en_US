@@ -2934,7 +2934,6 @@ TRAINING_TYPE_CODE=Training Type Code
 SERIALIZED_ASSEMBLY_VALIDATION=Serialized Assembly Validation
 CLS_COMMENTS_EMPTY_WARN=Closure comments is empty for line
 DM_ESCALATION=DM Escalation
-GAGE_R_R_ANALYSIS=Gage R R Analysis
 LOGIN_ID_SETUP=Login ID Setup
 CC_SECONDARY_LOCATION_CONTACT=CC Secondary Location Contact
 INITIATE_DATA_ENTRY=Initiate Data Entry
@@ -9979,6 +9978,17 @@ INVALID_NUMERIC_RANGE_MIN_MAX = Numeric field has an out-of-range numeric value;
 INVALID_NUMERIC_RANGE = Numeric field has an out-of-range numeric valueNUMBER_OF_PERIODS_TO_CALCULATE_FOR_EACH_RUN = Number of Periods to Calculate for each run
 NONCONFORMING_QTY = Nonconforming Qty
 INSPECTED_QTY = Inspected Qty
+ENABLE_WAREHOUSE_ITEM_RELATION = Enable Warehouse Item Relation
+MASTER_ORGANIZATION_CODE = Master Organization Code
+GAGE_R_R_ANALYSIS = Gage R&R Analysis
+INVALID_NUMERIC_RANGE = Numeric field has an out-of-range numeric value
+UNABLE_TO_GET_LOCK = Unable to acquire the lock.
+PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING = Please enter Site Code before continuing
+CAUSE_CODE_ANY = Cause Code - Any
+CAUSE_CODE_NEW = Cause Code - NEW
+CAUSE_CODE_WCA = Cause Code - WCA
+CAUSE_CODE_WD = Cause Code - WD
+IS_TEXT_REVISED = Is Text Revised ?INSPECTED_QTY = Inspected Qty
 NO_NC_TRACEABLE_HISTORY_FOR_ITEM = There is no Traceable History due to the fact that there are either no Disposition records, or no Disposition Traceable items at this line item.
 NC_TRACEABLE_HISTORY = NC Traceable History
 PRODUCTION_SUB_GROUP = Production Sub Group

@@ -1,4 +1,4 @@
-// LINT_TAG DE1EB8D71ADF0B53A1195330069117E302DAA3FB4CC2F5346EA696B6294B109B
+// LINT_TAG E2CFBD81B6BC85B8BD5AA0061E10F94C2164B7ACFF521472064187F1CAF8C10E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSubtiersDAO;
+import com.tiptech.tipqadatamodel.dao.GWarehouseToItemRelDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -60,6 +61,7 @@ import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.GVendorSubtiers;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
+import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
@@ -437,6 +439,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private InterfaceDAO interfaceDAO;
+
+    @Autowired
+    private GWarehouseToItemRelDAO gWarehouseToItemRelDAO;
 
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -1256,6 +1261,7 @@ public class ReceivingInspectionService {
         }
         critReq.setPartGroup(riRecord.getPartGroup());
         critReq.setCommodity(riRecord.getCommRefNum());
+        critReq.setWarehouse(riRecord.getWarehouse());
         String iiType = riRecord.getIitype();
         if(StringUtils.isEmpty(iiType)) {
             iiType = "L";
@@ -1865,7 +1871,7 @@ public class ReceivingInspectionService {
         // validate trace by if needed
         if(!"O".equals(riRecord.getIitype()) && !"N".equals(riSetup.getInvokeTraceControl())) {
 
-            String fkey = validateByPartTrace(req.getSerialList(), itemMaster);
+            String fkey = validateByPartTrace(req.getSerialList(), getTraceabilityInformation(req.getBusinessUnit(), req.getWarehouse(), req.getPartNumber(), itemMaster));
 
             if(fkey.length() > 0) {
                 resultPair = new ResultAndMessage();
@@ -4279,7 +4285,7 @@ public class ReceivingInspectionService {
 
             GItemMaster part = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
 
-            String fkey = validateByPartTrace(req.getTransactList(), part);
+            String fkey = validateByPartTrace(req.getTransactList(), getTraceabilityInformation(req.getBusinessUnit(), riRecord.getWarehouse(), riRecord.getPartNumber(), part));
 
             if(fkey.length() > 0) {
                 resultPair = new ResultAndMessage();
@@ -7374,5 +7380,17 @@ public class ReceivingInspectionService {
         response.setSuccess(success);
 
         return response;
+    }
+
+    public GItemMaster getTraceabilityInformation(String businessUnit, String warehouse, String partNumber, GItemMaster itemMaster){
+        GBusinessUnit gBusinessUnit = businessUnitDao.getMaxRevBusinessUnit(businessUnit);
+        GItemMaster traceabilityInformation = new GItemMaster();
+        GWarehouseToItemRel warehouseItemRelation = gWarehouseToItemRelDAO.getWarehouseToItemRel(businessUnit, partNumber, warehouse, itemMaster.getHostOrganization());
+        if("F".equals(gBusinessUnit.getEnableWarehouseItemRel()) || warehouseItemRelation == null){
+            traceabilityInformation = itemMaster;
+        }else{
+            copyProperties(warehouseItemRelation, traceabilityInformation);
+        }
+        return traceabilityInformation;
     }
 }

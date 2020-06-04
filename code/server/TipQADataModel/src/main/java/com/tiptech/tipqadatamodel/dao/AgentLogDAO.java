@@ -277,7 +277,7 @@ public class AgentLogDAO {
     }
 
     public GAgentLogHeader getAgentLogHeader(long logId){
-        Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GAgentLogHeader.class);
         cr.add(Restrictions.eq("logId", logId));
         GAgentLogHeader record = (GAgentLogHeader) cr.uniqueResult();

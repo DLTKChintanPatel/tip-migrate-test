@@ -98,12 +98,10 @@ public class BaseDAO {
             tx.setTimeout(1000);
             session.delete(object);
             tx.commit();
-            session.close();
             success = true;
         } catch (Exception e) {
             tx.rollback();
             success = false;
-            session.close();
             throw e;
         } finally {
             session.close();
@@ -126,7 +124,6 @@ public class BaseDAO {
         } catch (Exception e) {
             tx.rollback();
             success = false;
-            session.close();
             throw e;
         } finally {
             session.close();

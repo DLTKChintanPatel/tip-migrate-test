@@ -1,4 +1,4 @@
-// LINT_TAG D7F5E5054FB4D8D70F51F04119A80E6452388B88D5CF414560275146A3D9496D
+// LINT_TAG 4482DE39A23AECEAC41186C3D34F6779D3243623F63247723226B3023D52DF08
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ public class PartGroupToCommonCriteriaResponseDTO extends BaseDTO{
     private Date dateRevised;
     private String originatingBusinessUnit;
     private String businessUnit;
+    private String warehouse;
 
     public PartGroupToCommonCriteriaResponseDTO() {
     }
@@ -94,7 +95,12 @@ public class PartGroupToCommonCriteriaResponseDTO extends BaseDTO{
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
-    
-    
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
 }

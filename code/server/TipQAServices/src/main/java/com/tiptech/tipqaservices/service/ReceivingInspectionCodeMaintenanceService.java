@@ -1,4 +1,4 @@
-// LINT_TAG C8B13BD76ED23F8AC6D4D9E3BA5F84A1D13E7544F294BFF6A47E5515BB0750C4
+// LINT_TAG 2A9D108E47CC47C57529DFFDC6CBCF70CE10A974D36DDF88B33BBD3785F9AAA2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,6 +56,7 @@ import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
 import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListResponseDTO;
@@ -97,8 +98,40 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ListPartition;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.*;
+import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
+import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
+import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
+import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.QIFCriteriaDataDTO;
+import com.tiptech.tipqaservices.dto.QIFTraceabilityDataDTO;
+import com.tiptech.tipqaservices.dto.QIFUploadDTO;
+import com.tiptech.tipqaservices.dto.RICriteriaListResponseDTO;
+import com.tiptech.tipqaservices.dto.RICriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiCommonCritQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.RiFirstRcptSkipLotSampleListRequestDTO;
+import com.tiptech.tipqaservices.dto.RiFirstReceiptHistoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiMasterMassUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiMasterQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.RiMasterSaveUpdateDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.RiReportCriteriaDTO;
+import com.tiptech.tipqaservices.dto.RiSampleLevelListRequestDTO;
+import com.tiptech.tipqaservices.dto.RiSampleLevelListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiSampleLevelSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.RiSkipLotHistoryListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiSpecCritListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiSpecCritQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.RiSpecCritUsageResponse;
+import com.tiptech.tipqaservices.dto.RiSpecCritUsageResponseListDTO;
+import com.tiptech.tipqaservices.dto.SaveDeleteRiCommonCritRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveMultipleRiSpecCritRequestDTO;
+import com.tiptech.tipqaservices.dto.UploadRiCriteriaResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -434,9 +467,12 @@ public class ReceivingInspectionCodeMaintenanceService {
                 customDataCaptureRequestDTO.setModuleRev(riCriteria.getCritRev());
                 customDataCaptureRequestDTO.setModuleName("RIC");
                 customDataCaptureRequestDTO.setLoginId(userInfo.getLoginId());
-                Map<Long, String> elementIds = new HashMap<>();
-                elementIds.put(customElementSaveResponse.getElement().getElementId(), "T");
-                customDataCaptureRequestDTO.setElementIds(elementIds);
+                List<ElementSpecificDataDTO> elementSpecData = new ArrayList<>();
+                ElementSpecificDataDTO elementSpec = new ElementSpecificDataDTO();
+                elementSpec.setElementId(customElementSaveResponse.getElement().getElementId());
+                elementSpec.setIsRequired("T");
+                elementSpecData.add(elementSpec);
+                customDataCaptureRequestDTO.setElementSpecData(elementSpecData);
                 customDataCaptureRequestDTO.setScreenName("riCommonCriteriaDetail");
                 customDataCaptureRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
                 customDataCaptureService.updateRecordsToElementsRelation(customDataCaptureRequestDTO);
@@ -672,9 +708,12 @@ public class ReceivingInspectionCodeMaintenanceService {
                 customDataCaptureRequestDTO.setModuleRev(riCriteria.getCritRev());
                 customDataCaptureRequestDTO.setModuleName("RIS");
                 customDataCaptureRequestDTO.setLoginId(userInfo.getLoginId());
-                Map<Long, String> elementIds = new HashMap<>();
-                elementIds.put(customElementSaveResponse.getElement().getElementId(), "T");
-                customDataCaptureRequestDTO.setElementIds(elementIds);
+                List<ElementSpecificDataDTO> elementSpecData = new ArrayList<>();
+                ElementSpecificDataDTO elementSpec = new ElementSpecificDataDTO();
+                elementSpec.setElementId(customElementSaveResponse.getElement().getElementId());
+                elementSpec.setIsRequired("T");
+                elementSpecData.add(elementSpec);
+                customDataCaptureRequestDTO.setElementSpecData(elementSpecData);
                 customDataCaptureRequestDTO.setScreenName("riSpecificCriteriaDetail");
                 customDataCaptureRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
                 customDataCaptureService.updateRecordsToElementsRelation(customDataCaptureRequestDTO);
@@ -1097,6 +1136,14 @@ public class ReceivingInspectionCodeMaintenanceService {
             if (!isNull(comCrit)) {
                 RiClauseToCrit critRelRecord = new RiClauseToCrit();
                 copyProperties(request.getClauseToCommonCritList().get(i), critRelRecord);
+                List<RiClauseToCrit> existingCriteria = criteriaDAO.getRiClauseToCritList(critRelRecord.getClauseCode(), critRelRecord.getCritCode(), critRelRecord.getWarehouse(), businessUnitList);
+                if(!request.getClauseToCommonCritList().get(i).isIsDeleting()
+                        && ((request.getClauseToCommonCritList().get(i).isIsCreating() && existingCriteria.size() > 0 )
+                        || (existingCriteria.size() > 0 && !isNullorEmpty(existingCriteria.get(0).getWarehouse()))
+                        || existingCriteria.size() > 1 )){
+                    response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
+                    return response;
+                }
                 if (request.getClauseToCommonCritList().get(i).isIsDeleting()) {
                     criteriaDAO.deleteObject(critRelRecord);
                     RiClauseToCritExt clauseToCritExt = criteriaDAO.getRiClauseToCritExt(businessUnitList, critRelRecord.getRiClauseToCritPk());
@@ -1157,6 +1204,14 @@ public class ReceivingInspectionCodeMaintenanceService {
             if (!isNull(comCrit)) {
                 RiCommToCrit critRelRecord = new RiCommToCrit();
                 copyProperties(request.getRiCommodityToCommList().get(i), critRelRecord);
+                List<RiCommToCrit> existingCriteria = criteriaDAO.getRiCommodityToCritList(critRelRecord.getCommRefNum(), critRelRecord.getCritCode(), critRelRecord.getWarehouse(), businessUnitList);
+                if(!request.getRiCommodityToCommList().get(i).isIsDeleting()
+                        && ((request.getRiCommodityToCommList().get(i).isIsCreating() && existingCriteria.size() > 0 )
+                        || (existingCriteria.size() > 0 && !isNullorEmpty(existingCriteria.get(0).getWarehouse()))
+                        || existingCriteria.size() > 1 )){
+                    response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
+                    return response;
+                }
                 if (request.getRiCommodityToCommList().get(i).isIsDeleting()) {
                     criteriaDAO.deleteObject(critRelRecord);
                     RiCommToCritExt ext = criteriaDAO.getRiCommToCritExt(businessUnitList, critRelRecord.getRiCommToCritPk());
@@ -1217,6 +1272,14 @@ public class ReceivingInspectionCodeMaintenanceService {
             if (!isNull(comCrit)) {
                 RiPgrpToCrit critRelRecord = new RiPgrpToCrit();
                 copyProperties(request.getPartGrpToCommCritList().get(i), critRelRecord);
+                List<RiPgrpToCrit> existingCriteria = criteriaDAO.getRiPartGroupToCritList(critRelRecord.getPartGroup(), critRelRecord.getCritCode(), critRelRecord.getWarehouse(), businessUnitList);
+                if(!request.getPartGrpToCommCritList().get(i).isIsDeleting()
+                        && ((request.getPartGrpToCommCritList().get(i).isIsCreating() && existingCriteria.size() > 0 )
+                        || (existingCriteria.size() > 0 && !isNullorEmpty(existingCriteria.get(0).getWarehouse()))
+                        || existingCriteria.size() > 1 )){
+                    response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));
+                    return response;
+                }
                 if (request.getPartGrpToCommCritList().get(i).isIsDeleting()) {
                     criteriaDAO.deleteObject(critRelRecord);
                     RiPgrpToCritExt ext = criteriaDAO.getRiPgrpToCritExt(businessUnitList, critRelRecord.getRiPgrpToCritPk());

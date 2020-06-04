@@ -63,21 +63,21 @@
 		<groupHeader>
 			<band height="67">
 				<rectangle>
-					<reportElement x="-4" y="5" width="280" height="24" backcolor="#CCCCCC" uuid="ead205c8-8770-43f4-9d1d-f55c6b546762"/>
+					<reportElement x="-4" y="5" width="591" height="24" backcolor="#CCCCCC" uuid="ead205c8-8770-43f4-9d1d-f55c6b546762"/>
 				</rectangle>
 				<textField isBlankWhenNull="true">
-					<reportElement x="-4" y="10" width="90" height="15" uuid="7a9ef900-30e8-4df7-a905-251f6c01618e"/>
+					<reportElement x="-4" y="9" width="69" height="20" uuid="7a9ef900-30e8-4df7-a905-251f6c01618e"/>
 					<textElement textAlignment="Center">
 						<font isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$P{groupByName}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
-					<reportElement x="96" y="10" width="100" height="20" uuid="9075ec2b-ae18-4a4f-8220-caa5634399d5"/>
+					<reportElement x="70" y="9" width="290" height="20" uuid="9075ec2b-ae18-4a4f-8220-caa5634399d5"/>
 					<textFieldExpression><![CDATA[$F{grouByField}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
-					<reportElement x="196" y="10" width="100" height="20" uuid="b02e6377-31ee-4497-9bec-2d25dcab0719"/>
+					<reportElement positionType="Float" x="360" y="9" width="227" height="20" uuid="b02e6377-31ee-4497-9bec-2d25dcab0719"/>
 					<textFieldExpression><![CDATA[$F{groupByDesc}]]></textFieldExpression>
 				</textField>
 				<textField pattern="M/d/yy">
@@ -147,8 +147,8 @@
 					</textElement>
 					<textFieldExpression><![CDATA["Date Due"]]></textFieldExpression>
 				</textField>
-				<textField pattern="M/d/yy">
-					<reportElement positionType="Float" x="600" y="31" width="89" height="29" isRemoveLineWhenBlank="true" uuid="0db2ec26-6099-48f5-b3ef-46e79c7e20f9">
+				<textField isStretchWithOverflow="true" pattern="M/d/yy">
+					<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="600" y="31" width="89" height="29" isRemoveLineWhenBlank="true" uuid="0db2ec26-6099-48f5-b3ef-46e79c7e20f9">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<printWhenExpression><![CDATA[new Boolean(!$P{groupBy}.equals("partNumber"))]]></printWhenExpression>
 					</reportElement>
@@ -270,8 +270,8 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncDueDate}]]></textFieldExpression>
 			</textField>
-			<textField pattern="M/d/yy" isBlankWhenNull="true">
-				<reportElement x="601" y="1" width="87" height="15" isRemoveLineWhenBlank="true" uuid="79936e0c-b286-4639-b906-525514e49019">
+			<textField isStretchWithOverflow="true" pattern="M/d/yy" isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="601" y="1" width="87" height="15" isRemoveLineWhenBlank="true" uuid="79936e0c-b286-4639-b906-525514e49019">
 					<printWhenExpression><![CDATA[new Boolean(!$P{groupBy}.equals("partNumber"))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">

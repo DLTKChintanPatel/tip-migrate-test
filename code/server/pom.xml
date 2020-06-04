@@ -147,7 +147,7 @@
                     </execution>
                 </executions>
             </plugin>
-            <!-- <plugin>
+            <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
                 <version>3.2.0</version>
@@ -166,7 +166,7 @@
                         ${excludedFolders}
                     </warSourceExcludes>
                 </configuration>
-            </plugin> -->
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-dependency-plugin</artifactId>
@@ -192,7 +192,7 @@
                     </execution>
                 </executions>
             </plugin>
-            <!-- <plugin>
+            <!--plugin>
                 <groupId>org.apache.tomcat.maven</groupId>
                 <artifactId>tomcat8-maven-plugin</artifactId>
                 <version>${apache.tomcat.maven.deploy.version}</version>
@@ -202,7 +202,7 @@
                     <username>${deploy.user}</username>
                     <password>${deploy.password}</password>
                 </configuration>
-            </plugin> -->
+            </plugin-->
         </plugins>
     </build>
 </project>

@@ -1,4 +1,4 @@
-// LINT_TAG E86D23480D9241A0CC832B83090C24B815FD1A8662CB0352E3840A20BF53FF03
+// LINT_TAG 5ABFE528780FB59C70F40308D212013F2CEE457C8FEA12D86F70E51F608CA95C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -77,6 +77,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaUsageListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
 import com.tiptech.tipqadatamodel.dto.FaiDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
@@ -4303,9 +4304,12 @@ public class InspectionService {
                 customDataCaptureRequestDTO.setModuleRev(ipCriteria.getCritRev());
                 customDataCaptureRequestDTO.setModuleName("IPS");
                 customDataCaptureRequestDTO.setLoginId(userInfo.getLoginId());
-                Map<Long, String> elementIds = new HashMap<>();
-                elementIds.put(customElementSaveResponse.getElement().getElementId(), "T");
-                customDataCaptureRequestDTO.setElementIds(elementIds);
+                List<ElementSpecificDataDTO> elementSpecData = new ArrayList<>();
+                ElementSpecificDataDTO elementSpec = new ElementSpecificDataDTO();
+                elementSpec.setElementId(customElementSaveResponse.getElement().getElementId());
+                elementSpec.setIsRequired("T");
+                elementSpecData.add(elementSpec);
+                customDataCaptureRequestDTO.setElementSpecData(elementSpecData);
                 customDataCaptureRequestDTO.setScreenName("ipSpecificCriteriaDetail");
                 customDataCaptureRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
                 customDataCaptureService.updateRecordsToElementsRelation(customDataCaptureRequestDTO);
@@ -4585,9 +4589,12 @@ public class InspectionService {
                 customDataCaptureRequestDTO.setModuleRev(ipCommonCriteria.getCritRev());
                 customDataCaptureRequestDTO.setModuleName("IPC");
                 customDataCaptureRequestDTO.setLoginId(userInfo.getLoginId());
-                Map<Long, String> elementIds = new HashMap<>();
-                elementIds.put(customElementSaveResponse.getElement().getElementId(), "T");
-                customDataCaptureRequestDTO.setElementIds(elementIds);
+                List<ElementSpecificDataDTO> elementSpecData = new ArrayList<>();
+                ElementSpecificDataDTO elementSpec = new ElementSpecificDataDTO();
+                elementSpec.setElementId(customElementSaveResponse.getElement().getElementId());
+                elementSpec.setIsRequired("T");
+                elementSpecData.add(elementSpec);
+                customDataCaptureRequestDTO.setElementSpecData(elementSpecData);
                 customDataCaptureRequestDTO.setScreenName("ipCommonCriteriaDetail");
                 customDataCaptureRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
                 customDataCaptureService.updateRecordsToElementsRelation(customDataCaptureRequestDTO);

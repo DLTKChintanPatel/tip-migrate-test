@@ -16,9 +16,9 @@
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="41" splitType="Immediate">
+		<band height="53" splitType="Immediate">
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="150" height="15" backcolor="#CCCCCC" uuid="7066df54-7f62-46ef-b28a-eadcfe9337f4">
+				<reportElement positionType="Float" mode="Opaque" x="1" y="0" width="165" height="28" backcolor="#CCCCCC" uuid="7066df54-7f62-46ef-b28a-eadcfe9337f4">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -27,7 +27,7 @@
 				<textFieldExpression><![CDATA[$F{headerValue1}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="150" y="0" width="130" height="15" backcolor="#CCCCCC" uuid="95561d63-ccc9-435e-8863-d6bb17277909">
+				<reportElement positionType="Float" mode="Opaque" x="166" y="0" width="203" height="28" backcolor="#CCCCCC" uuid="95561d63-ccc9-435e-8863-d6bb17277909">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -36,7 +36,7 @@
 				<textFieldExpression><![CDATA[$F{headerValue2} != null ?  $F{headerValue2} : "<Blank>"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="false">
-				<reportElement positionType="Float" mode="Opaque" x="280" y="0" width="275" height="15" backcolor="#CCCCCC" uuid="b093b3ba-c0cd-4ca7-9029-27dbeb06d4bd">
+				<reportElement positionType="Float" mode="Opaque" x="369" y="0" width="187" height="28" backcolor="#CCCCCC" uuid="b093b3ba-c0cd-4ca7-9029-27dbeb06d4bd">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -45,7 +45,7 @@
 				<textFieldExpression><![CDATA[$F{headerValue3}!=null?$F{headerValue3}:""]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="15" width="555" height="25" isRemoveLineWhenBlank="true" uuid="278a4acf-bc02-418a-b757-b28b2aec6571"/>
+				<reportElement positionType="Float" x="0" y="28" width="555" height="25" isRemoveLineWhenBlank="true" uuid="278a4acf-bc02-418a-b757-b28b2aec6571"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncParetoList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncParetoNcSubreport.jasper"]]></subreportExpression>
 			</subreport>
