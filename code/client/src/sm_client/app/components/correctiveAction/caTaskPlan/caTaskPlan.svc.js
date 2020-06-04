@@ -138,7 +138,42 @@ class caTaskPlanService {
                 "caption":      lang.LAST_ESC_LOGINID,
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'extendedBy',
+                "caption":      lang.EXTENDED_BY,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'revision',
+                "caption":      lang.REVISION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dateModified',
+                "caption":      lang.DATE_REVISED,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "caption":      lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'isTaskPlanTextRevised',
+                "caption":      lang.IS_TEXT_REVISED,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
         ];
         return columns;
     }
