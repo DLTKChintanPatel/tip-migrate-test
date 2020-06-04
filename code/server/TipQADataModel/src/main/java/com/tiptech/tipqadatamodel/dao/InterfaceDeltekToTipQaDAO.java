@@ -363,10 +363,10 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         
         try{
             StringJoiner sql = new StringJoiner(" ");
-            sql.add("SELECT [CUSTOMER_NUMBER], [HOST_CUSTOMER_ID], [CUSTOMER_NAME], [HOST_ORGANIZATION], [TIME_STAMP]")
+            sql.add(" SELECT [CUSTOMER_NUMBER], [HOST_CUSTOMER_ID], [CUSTOMER_NAME], [HOST_ORGANIZATION], [TIME_STAMP] ")
                     .add(" FROM ")
                     .add(viewName)
-                    .add(" WHERE 1=1");
+                    .add(" WHERE 1=1 ");
             String[] organizationFilter = getOrganizationIDFilters(agentOptions);
             addHostOrganizationFilter(agentOptions, sql, "");
             appendLastRun(sql);

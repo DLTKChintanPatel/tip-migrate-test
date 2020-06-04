@@ -6162,9 +6162,10 @@ public class InterfaceToTipQaDataService {
 
             } else {
                 BigDecimal lotQty = stgReceiver.getLotQty();
-                if (isCombined && lotQty != null) {
+                if (isCombined && lotQty != null && (!riRecord.getHostOrderNumber().equals(stgReceiver.getHostOrderNumber()))) {
                     totalLot = totalLot.add(lotQty);
                 }
+
                 riRecord.setLotQty(totalLot);
                 BigDecimal qtyOpen = isNull(totalLot) ? null : totalLot.subtract(
                         isNull(riRecord.getQtyAccepted()) ? BigDecimal.ZERO : riRecord.getQtyAccepted()).subtract(
