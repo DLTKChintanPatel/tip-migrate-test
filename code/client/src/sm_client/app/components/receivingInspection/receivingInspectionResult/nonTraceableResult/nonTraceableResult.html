@@ -274,15 +274,15 @@
             <div class="modal-body">
                 <div class='col-sm-12'>
                     <div class="equal-margins">
-                        <label>{{vm.vari[0].LOT}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Lot_Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOT}}</label>
                         <input type="number" class="form-control" ng-disabled="true" ng-model="vm.domain.riIdentRec.riRecord.lotQty">
                     </div>
                     <div class="equal-margins">
-                        <label>{{vm.vari[0].INSPECTED}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Quantity_Inspected', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSPECTED}}</label>
                         <input type="number" class="form-control" min="0" step="1" ng-model="vm.failedCriteriaQtyInsp">
                     </div>
                     <div class="equal-margins">
-                        <label>{{vm.vari[0].NCR}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Quantity_NCR', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCR}}</label>
                         <input type="number" class="form-control" min="0" step="1" ng-model="vm.failedCriteriaQtyMrb">
                     </div>
                 </div>
