@@ -149,8 +149,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].AQL}}">{{vm.vari[0].AQL }}</label>
-                        <select class="form-control" ng-model="vm.critRecord.aql" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.aqlDisable">
-                            <option ng-repeat="select in vm.aqlArrayList" value="{{select}}">{{select}}</option>
+                        <select class="form-control" ng-model="vm.critRecord.aql" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.aqlDisable" ng-options="temp.aql as temp.aql for temp in vm.aqlArrayList | orderBy: 'order'">
                         </select>
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">

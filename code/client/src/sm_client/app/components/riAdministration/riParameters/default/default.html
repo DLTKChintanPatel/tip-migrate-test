@@ -15,7 +15,7 @@
                     <div class="col-md-12">
                         <label ng-mouseenter="vm.openHelpInfo('AQL', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AQL}}</label>
                         <select class="form-control" ng-model="vm.domain.currentSelectedRevision.aqlDflt" ng-change="vm.valueChanged()" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                            ng-options="select for select in vm.aqlArrayList"></select>
+                            ng-options="temp.aql as temp.aql for temp in vm.aqlArrayList | orderBy: 'order'"></select>
                     </div>
                 </div>
                 <div class="row has-feedback" style="">
@@ -41,7 +41,7 @@
                     <div class="col-md-12">
                         <label ng-mouseenter="vm.openHelpInfo('AQL', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AQL}}</label>
                         <select class="form-control" ng-model="vm.domain.currentSelectedRevision.asAqlDflt" ng-change="vm.valueChanged()" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                            ng-options="select for select in vm.asAqlArrayList"></select>
+                            ng-options="temp.aql as temp.aql for temp in vm.asAqlArrayList | orderBy: 'order'"></select>
                     </div>
                 </div>
                 <div class="row has-feedback" style="">
