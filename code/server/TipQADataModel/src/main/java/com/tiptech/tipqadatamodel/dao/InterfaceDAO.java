@@ -1,4 +1,4 @@
-// LINT_TAG 285941F0049C2BB3EF95CB0F1E965461842C89C1BA782F31A65AB49A0E0DC0D2
+// LINT_TAG 419D42980F7F14AE7665186F553266CB8903F9BF7FD3B952A141A87879B32248
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,6 +39,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.FilterOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.DxDataGridCustomSourceSortDTO;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -64,9 +65,11 @@ import javax.persistence.TemporalType;
 import javax.persistence.TypedQuery;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Order;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.io.IOException;
+import java.lang.reflect.Field;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -998,7 +1001,7 @@ public class InterfaceDAO {
     }
     
     public <T> List<T> getStgGridDataByBuAndHostMrpType(Class<T> domain, String businessUnit, String hostMrpType, List<String> statuses, String boundType,String moduleCode)  {
-        return getStgGridDataByBuAndHostMrpType(domain, businessUnit, hostMrpType, statuses, boundType, moduleCode, null, null, null);
+        return getStgGridDataByBuAndHostMrpType(domain, businessUnit, hostMrpType, statuses, boundType, moduleCode, null, null, null, null);
     }
 
     public String getCommonStockPlanningGroup(String businessUnit) {
@@ -1129,13 +1132,29 @@ public class InterfaceDAO {
         return lastRan;
     }
 
-    public <T> List<T> getStgGridDataByBuAndHostMrpType(Class<T> domain, String businessUnit, String hostMrpType, List<String> statuses, String boundType, String moduleCode, Long skipRow, Long takeRow, List<FilterOptionsDTO> filterOptions)  {
+    public <T> List<T> getStgGridDataByBuAndHostMrpType(Class<T> domain, String businessUnit, String hostMrpType, List<String> statuses, String boundType, String moduleCode, Long skipRow, Long takeRow, List<FilterOptionsDTO> filterOptions, List<DxDataGridCustomSourceSortDTO> sortOptions)  {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<T> criteria = builder.createQuery(domain);
         Root<T> root = criteria.from(domain);
         List<Predicate> predicates = getPredicatesFroStgGridData(domain, builder, root, businessUnit, hostMrpType, statuses, boundType, moduleCode, filterOptions);
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<Order> orderList = new ArrayList<>();
+        if(sortOptions != null && !sortOptions.isEmpty()) {
+            for(DxDataGridCustomSourceSortDTO sortOption: sortOptions) {
+                if(sortOption.isDesc()) {
+                    orderList.add(builder.desc(root.get(sortOption.getSelector())));
+                } else {
+                    orderList.add(builder.asc(root.get(sortOption.getSelector())));
+                }
+            }
+        }
+        if (checkClassHasField(domain, "hostLastImportDate")) {
+            orderList.add(builder.desc(root.get("hostLastImportDate")));
+        }
+        if (!orderList.isEmpty()) {
+            criteria.orderBy(orderList);
+        }
         List<T> response = null;
         if (!Objects.isNull(skipRow) && !Objects.isNull(takeRow) ) {
             response = session.createQuery(criteria).setFirstResult(skipRow.intValue()).setMaxResults(takeRow.intValue()).list();
@@ -1159,14 +1178,74 @@ public class InterfaceDAO {
     private <T> void applyFilterOptions(CriteriaBuilder builder, List<Predicate> predicates, Root<T> root, List<FilterOptionsDTO> filterOptions) {
         for (FilterOptionsDTO filterOption : filterOptions) {
             switch (filterOption.getFilterDataType()) {
-                case "text":
-                    predicates.add(builder.in(root.get(filterOption.getFieldName())).value(filterOption.getStringValues()));
+                case "string":
+                    switch (filterOption.getFilterType()) {
+                        case "contains":
+                            predicates.add(builder.like(root.get(filterOption.getFieldName()), "%" + filterOption.getStringValues() + "%"));
+                            break;
+                        case "notcontains":
+                            predicates.add(builder.notLike(root.get(filterOption.getFieldName()), "%" + filterOption.getStringValues().get(0) + "%"));
+                            break;
+                        case "startswith":
+                            predicates.add(builder.notLike(root.get(filterOption.getFieldName()), filterOption.getStringValues().get(0) + "%"));
+                            break;
+                        case "endswith":
+                            predicates.add(builder.notLike(root.get(filterOption.getFieldName()), "%" + filterOption.getStringValues().get(0)));
+                            break;
+                        case "=":
+                            predicates.add(root.get(filterOption.getFieldName()).in(filterOption.getStringValues()));
+                            break;
+                        case "<>":
+                            predicates.add(root.get(filterOption.getFieldName()).in(filterOption.getStringValues()).not());
+                            break;
+                        default:
+                            break;
+                    }
                     break;
                 case "number":
-                    predicates.add(builder.in(root.get(filterOption.getFieldName())).value(filterOption.getNumberValues()));
+                    switch (filterOption.getFilterType()) {
+                        case "<":
+                            predicates.add(builder.lt(root.get(filterOption.getFieldName()), filterOption.getNumberValues().get(0)));
+                            break;
+                        case ">":
+                            predicates.add(builder.gt(root.get(filterOption.getFieldName()), filterOption.getNumberValues().get(0)));
+                            break;
+                        case "<=":
+                            predicates.add(builder.le(root.get(filterOption.getFieldName()), filterOption.getNumberValues().get(0)));
+                            break;
+                        case ">=":
+                            predicates.add(builder.ge(root.get(filterOption.getFieldName()), filterOption.getNumberValues().get(0)));
+                            break;
+                        case "=":
+                            predicates.add(root.get(filterOption.getFieldName()).in(filterOption.getNumberValues()));
+                            break;
+                        case "<>":
+                            predicates.add(root.get(filterOption.getFieldName()).in(filterOption.getNumberValues()).not());
+                            break;
+                        default:
+                            break;
+                    }
                     break;
                 case "date":
-                    predicates.add(builder.in(root.get(filterOption.getFieldName())).value(filterOption.getDateValues()));
+                    switch (filterOption.getFilterType()) {
+                        case "<":
+                            predicates.add(builder.lessThan(root.get(filterOption.getFieldName()), filterOption.getDateValues().get(0)));
+                            break;
+                        case ">":
+                            predicates.add(builder.greaterThan(root.get(filterOption.getFieldName()), filterOption.getDateValues().get(0)));
+                            break;
+                        case "<=":
+                            predicates.add(builder.lessThanOrEqualTo(root.get(filterOption.getFieldName()), filterOption.getDateValues().get(0)));
+                            break;
+                        case ">=":
+                            predicates.add(builder.greaterThanOrEqualTo(root.get(filterOption.getFieldName()), filterOption.getDateValues().get(0)));
+                            break;
+                        case "=":
+                            predicates.add(root.get(filterOption.getFieldName()).in(filterOption.getDateValues()));
+                            break;
+                        default:
+                            break;
+                    }
                     break;
                 default:
                     break;
@@ -1225,5 +1304,17 @@ public class InterfaceDAO {
 
         predicates.add(builder.in(root.get(businessUnitField)).value(businessUnit));
         return predicates;
+    }
+
+    private <T> boolean checkClassHasField(Class<T> domain, String fieldName) {
+        try {
+            if (domain.getCanonicalName().contains("DomainBase")) {
+                return false;
+            }
+            Field field = domain.getDeclaredField(fieldName);
+            return !Objects.isNull(field);
+        } catch (NoSuchFieldException e) {
+            return checkClassHasField(domain.getSuperclass(), fieldName);
+        }
     }
 }

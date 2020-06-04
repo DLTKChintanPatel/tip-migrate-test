@@ -1,4 +1,4 @@
-// LINT_TAG FA59C193939C5051E32B9AA0B3240AE317FCDE73D5705F37406B13C09AE33777
+// LINT_TAG 7D0BF91AD8A9DCA6A0FC5FEDC9AB39267030691090AA67EE5DA833766CDEB842
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,9 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DxDataGridCustomSourceSortDTO;
+import com.tiptech.tipqadatamodel.dto.FilterOptionsDTO;
+
 import java.util.List;
 
 
@@ -19,6 +22,8 @@ public class GetAgentMaintenanceGridDataRequestDTO extends BaseRequestDTO{
     private Long takeRows;
     private Boolean requireTotalCount;
     private String parentTable;
+    private List<DxDataGridCustomSourceSortDTO> sortOptions;
+    private List<FilterOptionsDTO> filterOptions;
 
     public String getBoundType() {
         return boundType;
@@ -82,5 +87,21 @@ public class GetAgentMaintenanceGridDataRequestDTO extends BaseRequestDTO{
 
     public void setParentTable(String parentTable) {
         this.parentTable = parentTable;
+    }
+
+    public List<DxDataGridCustomSourceSortDTO> getSortOptions() {
+        return sortOptions;
+    }
+
+    public void setSortOptions(List<DxDataGridCustomSourceSortDTO> sortOptions) {
+        this.sortOptions = sortOptions;
+    }
+
+    public List<FilterOptionsDTO> getFilterOptions() {
+        return filterOptions;
+    }
+
+    public void setFilterOptions(List<FilterOptionsDTO> filterOptions) {
+        this.filterOptions = filterOptions;
     }
 }
