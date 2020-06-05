@@ -1,4 +1,4 @@
-// LINT_TAG 1A30FE0A8AE2ABE448A9A3D67CDE42C0C60050B91C28B6F8E885528CE7BEC99F
+// LINT_TAG A6E0628548E05F174906422E8AFB7740B234B651C60F1FFC97C53B21C09D1780
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
@@ -55,6 +55,7 @@ import com.tiptech.tipqaservices.dto.RITransactInventoryRequestDTO;
 import com.tiptech.tipqaservices.dto.RITransactListRequestDTO;
 import com.tiptech.tipqaservices.dto.RITransactListResponseDTO;
 import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ReprocessForAutomationReqDTO;
 import com.tiptech.tipqaservices.dto.ReprocessForAutomationRespDTO;
 import com.tiptech.tipqaservices.dto.RiCommonCritListResponseDTO;
@@ -96,7 +97,10 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateSiRecordTotalQtyRequestDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
+import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.RiToolUsageService;
+import com.tiptech.tipqaservices.service.UserInfo;
+import com.tiptech.tipqaweb.service.PushNotificationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -111,10 +115,19 @@ public class ReceivingInspectionController {
     final static Logger logger = LogManager.getLogger(ReceivingInspectionController.class);
 
     @Autowired
+    private PushNotificationService pushNotificationService;
+
+    @Autowired
     private ReceivingInspectionService receivingInspectionService;
 
     @Autowired
+    private RecordLockingService recordLockingService;
+
+    @Autowired
     private RiToolUsageService riToolUsageService;
+
+    @Autowired
+    private UserInfo userInfo;
 
     @RequestMapping(value = "ri/queryRIList", method = RequestMethod.PUT)
     public RIListResponseDTO queryRiList(@RequestBody QueryRequestDTO req) {
@@ -210,7 +223,7 @@ public class ReceivingInspectionController {
     }
     
     @RequestMapping(value = "ri/getRiCriteriaList", method = RequestMethod.PUT)
-    public RICriteriaListResponseDTO getRiCriteriaList(@RequestBody RICriteriaRequestDTO req) { // QueryRequestDTO should be replaced with original request dto !!!!
+    public RICriteriaListResponseDTO getRiCriteriaList(@RequestBody RICriteriaRequestDTO req) {
         RICriteriaListResponseDTO response = null;
         try {
             if(req != null && req.validate()) {
@@ -848,7 +861,20 @@ public class ReceivingInspectionController {
         RIIdentificationRecordDTO response = null;
         try {
             if(req != null && req.validate()) {
+                RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getRisn(), "RI", userInfo.getLoginId(), req.getBusinessUnit(), false);
+                if (lockRes.isSuccess() ) {
+                    pushNotificationService.publish(req.getRisn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                } else {
+                    response = new RIIdentificationRecordDTO();
+                    response.setMessage("UNABLE_TO_GET_LOCK");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+
                 response = receivingInspectionService.reverseRiRecord(req);
+
+                lockRes = recordLockingService.unLockRecord(req.getRisn(), "RI", userInfo.getLoginId(), req.getBusinessUnit());
+
             } else if(req == null) {
                 response = new RIIdentificationRecordDTO();
                 response.setMessage("REQUEST_PARAMS_MISSING");

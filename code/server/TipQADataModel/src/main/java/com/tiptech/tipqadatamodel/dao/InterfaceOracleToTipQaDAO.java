@@ -647,7 +647,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgItemMaster.setItemMake((String) queryResult[fieldNo++]);
                         stgItemMaster.setItemBuy((String) queryResult[fieldNo++]);
                         stgItemMaster.setInspRequired(queryResult[fieldNo++].toString());
-                        stgItemMaster.setRiPlanningRequired((String) queryResult[fieldNo++].toString());
+                        stgItemMaster.setRiPlanningRequired(queryResult[fieldNo++].toString());
 
                         stgItemMaster.setTransType("A");
                         stgItemMaster.setrStatus("A");

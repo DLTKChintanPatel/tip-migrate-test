@@ -1,4 +1,4 @@
-// LINT_TAG 2ACA7FE69384FA75F5FF1C37B01E397F4EC62E9745CBF981C06B9FBA6DF43FB7
+// LINT_TAG AF7D7F7883EF89A0CB1ADC2F29CC24E56934F89A7FF83281627E68BB8F4C47E9
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -608,7 +608,9 @@ public class NonconformanceListDAO extends BaseDAO {
             if (!isNull(customer) && !customer.isEmpty()) {
                 sql.append("AND (NONCONFORM.CUSTOMER_NUMBER = :customer) \n");
             }
-            if ( !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"NONCONFORM.NC_STATUS")) {
+            if ( !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"NONCONFORM.NC_STATUS") &&
+                !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"NONCONFORM.NCNUMBER =")
+            ) {
                 sql.append("AND NONCONFORM.NC_STATUS IN ( 'NEW', 'SPR', 'WPD', 'WCA', 'WD', 'WA', 'WCL', 'CLS', 'DAM' ) \n");
             }
             for (String crit : qOptions.getCriteria()) {

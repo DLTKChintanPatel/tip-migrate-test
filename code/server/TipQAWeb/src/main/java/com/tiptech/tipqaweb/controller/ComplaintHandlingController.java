@@ -1,4 +1,4 @@
-// LINT_TAG 5134738A5E1B3F533EC290BBEDE15A3FF3B4E5B66AE1783024827C46708E661A
+// LINT_TAG 3BF44E4F4EFB2E12FB63C6FBF59175EC84D449D4B449408239562FFFF9B2D3EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,12 +7,17 @@
 
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.aspect.LoggableList;
+import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChSerialProductDTO;
+import com.tiptech.tipqadatamodel.dto.ChSerialProductListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetChVoidComplaintRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProductGroupListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProductSubgroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -93,35 +98,28 @@ import com.tiptech.tipqaservices.dto.ChTypeToSourceDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToSourceListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToSourceListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeToSourceSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ComplaintCleanupRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCodeForChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
 import com.tiptech.tipqaservices.dto.GetChLetterTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetChVoidComplaintResponsetDTO;
-import com.tiptech.tipqaservices.dto.ReassignChRequestDTO;
-import com.tiptech.tipqaservices.dto.ReassignChResponseDTO;
-import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
-import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeRequestDTO;
-import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeResponseDTO;
-import com.tiptech.tipqaservices.dto.VoidChIdentificationStatusRequestDTO;
-import com.tiptech.tipqaservices.service.ComplaintHandlingService;
-import com.tiptech.tipqaservices.service.RecordLockingService;
-import com.tiptech.tipqadatamodel.aspect.LoggableList;
-import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
-import com.tiptech.tipqadatamodel.dto.ChSerialProductListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ProductGroupListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ProductSubgroupListRequestDTO;
-import com.tiptech.tipqaservices.dto.ComplaintCleanupRequestDTO;
 import com.tiptech.tipqaservices.dto.ProductGroupListResponseDTO;
 import com.tiptech.tipqaservices.dto.ProductGroupUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ProductGroupUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ProductSubgroupListResponseDTO;
 import com.tiptech.tipqaservices.dto.ProductSubgroupUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ProductSubgroupUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.ReassignChRequestDTO;
+import com.tiptech.tipqaservices.dto.ReassignChResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.dto.VoidChIdentificationStatusRequestDTO;
+import com.tiptech.tipqaservices.service.ComplaintHandlingService;
+import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaweb.service.PushNotificationService;
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -131,6 +129,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import javax.servlet.ServletContext;
+import javax.servlet.http.HttpServletRequest;
 
 @RestController(value = "ComplaintHandlingController")
 public class ComplaintHandlingController {
@@ -482,7 +483,19 @@ public class ComplaintHandlingController {
         BaseDTO response = null;
         try {
             if (req != null && req.validate()) {
+                RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit(), false);
+                if (lockRes.isSuccess() ) {
+                    pushNotificationService.publish(req.getChsn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                } else {
+                    response = new BaseDTO();
+                    response.setMessage("UNABLE_TO_GET_LOCK");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+
                 response = complaintHandlingService.reverseCh(req);
+
+                lockRes = recordLockingService.unLockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit());
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -545,7 +558,19 @@ public class ComplaintHandlingController {
         ChProcessToNextStatusResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
+                RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit(), false);
+                if (lockRes.isSuccess() ) {
+                    pushNotificationService.publish(req.getChsn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                } else {
+                    response = new ChProcessToNextStatusResponseDTO();
+                    response.setMessage("UNABLE_TO_GET_LOCK");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+
                 response = complaintHandlingService.processToNextState(req);
+
+                lockRes = recordLockingService.unLockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit());
             }
         } catch (Exception e) {
             response = new ChProcessToNextStatusResponseDTO();

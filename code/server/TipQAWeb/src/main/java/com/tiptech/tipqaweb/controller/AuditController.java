@@ -1,4 +1,4 @@
-// LINT_TAG 2D232980468E4667FB306CB38205604C4D43E508976AF07670DA72D646F77953
+// LINT_TAG 2E7568477DFC6C54006C0327D475673676BE02855AB76385F8DC93953153797C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.aspect.LoggableList;
+import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.dto.AmCommonCriteriaHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmProcessReportDTO;
@@ -31,24 +33,42 @@ import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSpecificCriteriaUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSpecificCriteriaUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
-import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmProccessCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetAmSpecificCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetAuditSpecificCriteriaListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCaTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCommCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ViewableAuditTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.AmApprovalRequestDTO;
+import com.tiptech.tipqaservices.dto.AmApprovalResponseDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToCommSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumberSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToProcessCodeSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmDeleteScheduledAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.AmEscalationListRequestDTO;
+import com.tiptech.tipqaservices.dto.AmEscalationListResponseDTO;
+import com.tiptech.tipqaservices.dto.AmEscalationRequestDTO;
+import com.tiptech.tipqaservices.dto.AmObjectiveCommentSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.AmObjectiveCommentSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.AmObjectiveCommentsRequestDTO;
+import com.tiptech.tipqaservices.dto.AmObjectiveCommentsResponseDTO;
 import com.tiptech.tipqaservices.dto.AmPartGroupToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.AmPassFailCodesRequestDTO;
+import com.tiptech.tipqaservices.dto.AmPassFailCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.AmProcessToCritSaveOrUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.AmPwadminDTO;
 import com.tiptech.tipqaservices.dto.AmReactivateScheduledAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.AmReverseAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.AmReverseAuditResponseDTO;
@@ -57,10 +77,13 @@ import com.tiptech.tipqaservices.dto.AuditIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditInitiateRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditListResponseDTO;
+import com.tiptech.tipqaservices.dto.AuditResultAddRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSchedulingQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditTypesRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
+import com.tiptech.tipqaservices.dto.DeleteBlankResultRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAmCommodityCodeToCommonCritListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAmCommodityCodeToCommonCritListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetAmPartGroupToCommonCritListRequestDTO;
@@ -76,12 +99,6 @@ import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCaTypeRequestDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCommCritRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ViewableAuditTypeListRequestDTO;
-import com.tiptech.tipqaservices.dto.AmObjectiveCommentSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.AmObjectiveCommentSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -89,10 +106,10 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.dto.UpdateBlankResultRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
-import com.tiptech.tipqaservices.dto.AmObjectiveCommentsRequestDTO;
-import com.tiptech.tipqaservices.dto.AmObjectiveCommentsResponseDTO;
 import com.tiptech.tipqaservices.service.AuditProcessReportService;
 import com.tiptech.tipqaservices.service.AuditReportService;
 import com.tiptech.tipqaservices.service.AuditService;
@@ -100,33 +117,13 @@ import com.tiptech.tipqaservices.service.PartGroupService;
 import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
-import com.tiptech.tipqadatamodel.aspect.LoggableList;
-import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
-import com.tiptech.tipqaservices.dto.AmApprovalRequestDTO;
-import com.tiptech.tipqaservices.dto.AmApprovalResponseDTO;
-import com.tiptech.tipqaservices.dto.AmEscalationListRequestDTO;
-import com.tiptech.tipqaservices.dto.AmEscalationListResponseDTO;
-import com.tiptech.tipqaservices.dto.AmEscalationRequestDTO;
-import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.AmPassFailCodeSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.AmPassFailCodesRequestDTO;
-import com.tiptech.tipqaservices.dto.AmPassFailCodesResponseDTO;
-import com.tiptech.tipqaservices.dto.AmPwadminDTO;
-import com.tiptech.tipqaservices.dto.AuditResultAddRequestDTO;
-import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
-import com.tiptech.tipqaservices.dto.DeleteBlankResultRequestDTO;
-import com.tiptech.tipqaservices.dto.SuccessDTO;
-import com.tiptech.tipqaservices.dto.UpdateBlankResultRequestDTO;
-import java.util.List;
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpServletRequest;
+import com.tiptech.tipqaweb.service.PushNotificationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -134,6 +131,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import javax.servlet.ServletContext;
+import javax.servlet.http.HttpServletRequest;
+import java.util.List;
+
+import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
 /**
  *
@@ -160,6 +163,9 @@ public class AuditController {
     @Autowired
     private PartGroupService partGroupService;
     
+    @Autowired
+    private PushNotificationService pushNotificationService;
+
     @Autowired
     ServletContext context;
     
@@ -1176,12 +1182,23 @@ public class AuditController {
     
     
     @RequestMapping(value = "/audit/reverseAudit", method = RequestMethod.PUT)
-    public @ResponseBody AmReverseAuditResponseDTO reverseAudit(@RequestBody AmReverseAuditRequestDTO request) {
+    public @ResponseBody AmReverseAuditResponseDTO reverseAudit(@RequestBody AmReverseAuditRequestDTO req) {
         AmReverseAuditResponseDTO response = null;
         try {
-            if (request != null && request.validate()) {
-                //recordLockingService.unLockRecord(request.getAmsn(), "AM", request.getLoginID(), request.getBusinessUnit());
-                response = auditService.reverseAudit(request);
+            if (req != null && req.validate()) {
+                RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getAmsn(), "AM", req.getLoginId(), req.getBusinessUnit(), false);
+                if (lockRes.isSuccess() ) {
+                    pushNotificationService.publish(req.getAmsn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                } else {
+                    response = new AmReverseAuditResponseDTO();
+                    response.setMessage("UNABLE_TO_GET_LOCK");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+            }
+
+                response = auditService.reverseAudit(req);
+
+                recordLockingService.unLockRecord(req.getAmsn(), "AM", req.getLoginId(), req.getBusinessUnit());
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
