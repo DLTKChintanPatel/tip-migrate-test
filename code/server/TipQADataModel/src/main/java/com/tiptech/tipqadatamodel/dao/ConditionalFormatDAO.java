@@ -121,7 +121,8 @@ public class ConditionalFormatDAO extends BaseDAO {
 
     public boolean save(boolean isNew, ConditionalFormat format) throws Throwable {
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()) {
+        Session session = sessionFactory.openSession();
+        try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if (isNew) {
@@ -136,7 +137,10 @@ public class ConditionalFormatDAO extends BaseDAO {
             }
             logger.error(e.getMessage());
             throw (e);
+        } finally {
+            session.close();
         }
+
         return true;
     }
 

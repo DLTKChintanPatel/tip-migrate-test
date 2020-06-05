@@ -1,6 +1,15 @@
 // LINT_TAG 55D9B40FDECBE2861857F122B33546F085F758D4518C754AAA00BE20A79BF55F
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
+import java.sql.Clob;
+import java.sql.SQLException;
+
 /**
  *
  * @author Paul
@@ -16,6 +25,13 @@ public class ConditionalFormat extends DomainBase {
     private String sendEmail;
     private String sendSms;
     private String recipients;
+
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "CONDITIONS", columnDefinition = "CLOB", nullable = true)
+    private Clob conditionsClob;
+
     private String conditions;
 
     public ConditionalFormat() {
@@ -97,8 +113,34 @@ public class ConditionalFormat extends DomainBase {
         return conditions;
     }
 
-    public void setConditions(String conditions) {
+    public void setConditions(String conditions) throws SQLException {
         this.conditions = conditions;
+        this.conditionsClob = stringToClob(conditions);
+    }
+
+    public Clob getConditionsClob() {
+        return conditionsClob;
+    }
+
+    public void setConditionsClob(Clob conditionsClob) throws SQLException {
+        this.conditionsClob = conditionsClob;
+        this.conditions = clobToString(conditionsClob);
+    }
+
+    public Clob stringToClob(String str) throws SQLException {
+        Clob clobObject = null;
+        if (str != null) {
+            clobObject = new javax.sql.rowset.serial.SerialClob(str.toCharArray());
+        }
+        return clobObject;
+    }
+
+    public String clobToString(Clob clobObject) throws SQLException {
+        String str = "";
+        if (clobObject != null) {
+            str = clobObject.getSubString(1, (int) clobObject.length());
+        }
+        return str;
     }
 
 }
