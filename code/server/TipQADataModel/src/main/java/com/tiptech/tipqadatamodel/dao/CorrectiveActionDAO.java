@@ -1,4 +1,4 @@
-// LINT_TAG 29B1D486D9A5712EEE9AD89AAC4ABB7D98A4AEB7453A0B2E31FAE23E608F2400
+// LINT_TAG FA83CDD2E7A66145BCA0C618CA79252F75724D52336CE72B72FD308FE47D6DA2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -747,7 +747,9 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("LEFT JOIN G_CA_CODE G_CA_CODE ON CALINE_CA_CO.CORRECT_CODE = G_CA_CODE.CORRECT_CODE AND G_CA_CODE.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append("LEFT JOIN CA_SUPREC_POP_HEADER SUPREC ON CORRECT.CASN = SUPREC.CASN AND CALINE_D.CA_LETTER = SUPREC.CA_LETTER AND SUPREC.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append(" WHERE (CORRECT.CA_TYPE IN (:caTypes))\n");
-            if ( !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"CORRECT.CA_STATUS")) {
+            if ( !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"CORRECT.CA_STATUS")  &&
+                 !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"CORRECT.CANUMBER =")
+            ) {
                 sql.append(" AND (CORRECT.CA_STATUS <> 'VD') \n");
             }
             sql.append(" AND (CORRECT.BUSINESS_UNIT = :businessUnit) \n");
