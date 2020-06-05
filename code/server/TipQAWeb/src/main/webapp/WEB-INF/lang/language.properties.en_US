@@ -9998,3 +9998,5 @@ AUTHOR_NAME = Author Name
 DATE_PREDISPOSITIONED = Date Predispositoned
 FILTER_BY_COMPONENT_PART_NUMBER = Filter by Component Part Number / Reference Designator History
 FILTER_BY_DISPOSITION_CODE_HISTORY = Filter by Disposition Code History
+NC_BUYER = NC Buyer
+NC_PN_COST = NC PN Cost
