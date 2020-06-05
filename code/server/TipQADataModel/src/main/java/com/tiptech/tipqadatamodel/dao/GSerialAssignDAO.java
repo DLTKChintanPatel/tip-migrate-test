@@ -1,4 +1,4 @@
-// LINT_TAG 169F50ACD63BAE30F832A346D5A657DF1D08FC69F7CC6332F2EFE8C9E06BAD7D
+// LINT_TAG 6D05983F9E17D6A0AA5F808928ADBFD96642100B20C9BD9BACFDB42C4667FF38
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1252,7 +1252,10 @@ public class GSerialAssignDAO {
             sql.append(projectAccess.createProjectSQL("G_WORK_ORDERS.PROJECT", loginId, businessUnit, false));
         }
         sql.append(" AND (SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit) \n");
-        sql.append(" AND (SN_TRANS_HIST.R_STATUS = :rStatus) ORDER BY SN_TRANS_HIST.SERIALNUM,\n" +
+        if(!isNullorEmpty(rStatus)) {
+            sql.append(" AND (SN_TRANS_HIST.R_STATUS = :rStatus) \n");
+        }
+        sql.append("ORDER BY SN_TRANS_HIST.SERIALNUM,\n" +
                     "         SN_TRANS_HIST.PART_NUMBER,\n" +
                     "         SN_TRANS_HIST.OPDATETIME \n");
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -1399,8 +1402,10 @@ public class GSerialAssignDAO {
         if(!isNullorEmpty(workShift)){
             query.setParameter("workShift", workShift);
         }
-        query.setParameter("rStatus", rStatus);
-        
+        if(!isNullorEmpty(rStatus)) {
+            query.setParameter("rStatus", rStatus);
+        }
+
         List<Object[]> qlist = query.list();
         TraceElemTransactionsQueryResponseDTO response = new TraceElemTransactionsQueryResponseDTO();
         List<TraceElemTransactionsQueryResponseObj> traceElementTransactionsList = new ArrayList();
