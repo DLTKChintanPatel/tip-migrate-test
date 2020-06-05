@@ -33,6 +33,7 @@
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromNcUIConfig" ng-disabled = "vm.nctypesetupdomain.screenIsViewOnly"
                             ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                            <button class="btn btn-sm btn-primary" ng-disabled="vm.disableTraceHist()" type="button" name="button" ng-click="vm.traceableHistoryClick()">{{vm.vari[0].TRACEABLE_HISTORY}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.allocatedDeallocate()"
                             id="allocatedDeallocate" ng-disabled="vm.isNcNonTraceable || !vm.canEditThisStatus || vm.ncRecord.ncStatus == 'VD'">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardDispo()"
@@ -435,7 +436,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <label>{{vm.vari[0].ASSEMBLY_PART_NUMBER_DESCRIPTION}}</label>                    
+                                    <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSEMBLY_PART_NUMBER_DESCRIPTION}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input type="text" ng-model="vm.popup75Obj.assemblyPartDesc" class="form-control" readonly>
@@ -451,7 +452,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <label>{{vm.vari[0].PART_CRITICALITY_DESCRIPTION}}</label>                    
+                                    <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_CRITICALITY_DESCRIPTION}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input type="text" ng-model="vm.popup75Obj.partCriticalityDesc" class="form-control" readonly>
@@ -544,6 +545,58 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" ng-click="vm.saveWcaComments()">{{vm.vari[0].OK}}</button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.cancelWcaComments()">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- NC Traceable History -->
+<div class="modal" id="NcTraceableHistory" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 80px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].NC_TRACEABLE_HISTORY}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tipgrid 
+                                    gridcontainer="vm.ncTraceableHistoryGridContainer" 
+                                    gridconfig="vm.ncTraceableHistoryGridConfig" 
+                                    results="vm.ncTraceableHistoryData"
+                                    stategenericname="vm.ncTraceableHistoryGenericName"
+                                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.ncTraceableHistoryGridContainer]"
+                                    lang="vm.vari[0]"
+                                    securitygroups= "vm.securityGroups"
+                                    savestate="vm.saveGridConfigOkClick"
+                                    deletestate="vm.onGridConfigDeleteClick"
+                                    pagescope="vm">
+                                </tipgrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <div class="equal-margin has-feedback">
+                            <div dx-check-box='{value: false}' ng-change="vm.toggleFilterPartNum()" ng-model="vm.ncTraceableHistoryFilterPart"></div>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_BY_COMPONENT_PART_NUMBER}}">{{vm.vari[0].FILTER_BY_COMPONENT_PART_NUMBER}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <div class="equal-margin has-feedback">
+                            <div dx-check-box='{value: false}' ng-change="vm.toggleFilterByDisp()" ng-model="vm.ncTraceableHistoryFilterDisp"></div>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_BY_DISPOSITION_CODE_HISTORY}}">{{vm.vari[0].FILTER_BY_DISPOSITION_CODE_HISTORY}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

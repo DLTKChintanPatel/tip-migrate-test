@@ -1,7 +1,7 @@
-// LINT_TAG 94700F082FBDE95D4BEB5EE35200BE82A2932C110D45ED31112BEB2B75FCD7CC
+// LINT_TAG 1636F2BD1284A02160B7D4F927091ADF4178279D05264AA53D9D3C378545DCC0
 'use strict';
 import $log from 'hlog';
-import DepartmentController from '../department.controller'
+import DepartmentController from '../department.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -14,7 +14,7 @@ import {
 
 class DepartmentListController extends DepartmentController {
     constructor(departmentListService, dataService, $state, departmentDomain, $stateParams, $q, $scope, $location, $timeout, departmentService) {
-        super("departmentlist",departmentListService, dataService, $state, departmentDomain, $stateParams, $q, $scope)
+        super("departmentlist", departmentListService, dataService, $state, departmentDomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -40,8 +40,8 @@ class DepartmentListController extends DepartmentController {
             self.changeSelectedRow();
         });
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.originalGridData.slice(),
-            paginate: false
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
         });
         this.loadData();
     }
@@ -66,14 +66,14 @@ class DepartmentListController extends DepartmentController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -92,7 +92,7 @@ class DepartmentListController extends DepartmentController {
                     e.component.selectRowsByIndexes(0);
                     self.departmentRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.departmentRowData) {
-                        this.domain.currentSelectedRecord = self.departmentRowData
+                        this.domain.currentSelectedRecord = self.departmentRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -133,11 +133,16 @@ class DepartmentListController extends DepartmentController {
             if (gridDoubleClick(e)) {
                 this.$state.go('app.codemaintenance.department.departmentformview');
             } else {
-                this.domain.currentSelectedRecord = e.data
+                this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
                 this.changeSelectedRow();
             }
-        }
+        };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            superOnRowScroll(e);
+        };
 
         return gridConfig;
     }

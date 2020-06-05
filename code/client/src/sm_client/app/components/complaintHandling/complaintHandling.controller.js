@@ -1,4 +1,4 @@
-// LINT_TAG D68E0298AF99240566768EE294270C338035E076B400C678C5227305FAF05DCF
+// LINT_TAG 3194E6966AFE3C8DA2BDED7AF8D21D9E71CF7F14C69CE14EA69C19478D61F1BC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -136,7 +136,7 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     setReassignButton() {
-        this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.Scope.name.indexOf('chlist') == -1 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isChViewOnly == false && this.domain.getSelectedListRow().chStatus != 'CLS');
+        this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.Scope.name.indexOf('chlist') == -1 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isChViewOnly == false && !this.domain.lockedByOther && this.domain.getSelectedListRow().chStatus != 'CLS');
     }
 
     getPwadmin() {
@@ -325,13 +325,13 @@ class ComplaintHandlingController extends ComponentController {
             "loginId":      this.userData.loginId,
             "chsn":         chsn,
         };
-        this.dataService.complaintHandlingLock(params).then( result => {
+        return this.dataService.complaintHandlingLock(params).then( result => {
             if ( result.data && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
                 this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
                 this.domain.lockedByOther = false;
+                this.domain.lockedChsn = chsn;
             }
         });
-        this.domain.lockedChsn = chsn;
     }
 
     checkRecordLockStatus(chsn) {
@@ -460,6 +460,9 @@ class ComplaintHandlingController extends ComponentController {
             return false;
         }
         if (row.chStatus === 'NEW' || row.chStatus === 'VD') {
+            return false;
+        }
+        if (this.domain.lockedByOther) {
             return false;
         }
         if ((this.domain.getPwadmin().alwRvrsRvsCls !== 'T' || (this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.alwRvrsFromCls !== 'T')) && row.chStatus === 'CLS') {
@@ -993,6 +996,9 @@ class ComplaintHandlingController extends ComponentController {
         if (this.domain.isChUpdating) {
             return false;
         }
+        if (this.domain.lockedByOther) {
+            return false;
+        }
         this.chRecord = (this.domain.chData && this.domain.chData.chRecord) ? this.domain.chData.chRecord : this.chRecord;
         if (this.domain.pwAdmin && this.chRecord) {
             if (this.domain.pwAdmin.allowProcWc == "F" && (this.chRecord.chStatus == 'NEW' || this.chRecord.chStatus == 'WC')) {
@@ -1023,13 +1029,23 @@ class ComplaintHandlingController extends ComponentController {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element('#warningMessCh').modal('show');
             } else {
-                this.domain.findFormLoaded.tipreassigneefindform = true;
-                this.timeout(() => {
-                    angular.element('#reassignModel').modal('show');
-                    openReassignModal(this.chType, this, "CH");
-                }, 0);
+                this.lockCh(this.chRecord.chsn).then (() =>{
+                    if (this.chRecord.chsn == this.domain.lockedChsn) {
+                        this.domain.findFormLoaded.tipreassigneefindform = true;
+                        this.timeout(() => {
+                            angular.element('#reassignModel').modal('show');
+                            openReassignModal(this.chType, this, "CH");
+                        }, 0);
+                    } else {
+                        this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                });
             }
         }
+    }
+
+    cancelReassignModal() {
+        this.unlockCh(this.chRecord.chsn, false);
     }
 
     reassignCh(newWhoResp, reassignComntText) {
@@ -1053,10 +1069,12 @@ class ComplaintHandlingController extends ComponentController {
                     this.warningMessage = this.vari[0].CH_REASSIGNED_TO + " " + data.data.chRecord.ChWhoResp;
                     this.scope.$broadcast('CH_RECORD_CHANGED');
                 }
+                this.unlockCh(this.chRecord.chsn, false);
             });
         } else {
             this.warningMessage = this.vari[0].SAVE_CH_FIRST;
             angular.element('#warningMessCh').modal('show');
+            this.unlockCh(this.chRecord.chsn, false);
         }
     }
 

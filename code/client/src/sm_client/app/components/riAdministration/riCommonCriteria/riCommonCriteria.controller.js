@@ -1,4 +1,4 @@
-// LINT_TAG 31AADBA9FC354E0712684B5F81846563F5DEDAB6A66A3E8DEEE6D2E1ED3D7E65
+// LINT_TAG DCAAF7469C46FEBDA18DA0725710C040EDC97082FBA3F860200D98405AB82350
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -261,6 +261,7 @@ class RiCommonCriteriaController extends ComponentController {
                     angular.element("#riCommCriteriaParentWarningModal").modal("show");
                 }
             } else {
+                this.fixDecimalPrecision(data.data.critRecord);
                 if (params.isUpdating) {
                     this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.data.critRecord;
                 } else if (params.isCreating) {
@@ -600,6 +601,18 @@ class RiCommonCriteriaController extends ComponentController {
 
     showWarningMessage(msg, decision) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
+    }
+
+    fixDecimalPrecision(data) {
+        if (data.minimumDecimalPrecision != null) {
+            data.target = data.target ? data.target.toFixed(data.minimumDecimalPrecision) : data.target;
+            data.specMin = data.specMin ? data.specMin.toFixed(data.minimumDecimalPrecision) : data.specMin;
+            data.specMax = data.specMax ? data.specMax.toFixed(data.minimumDecimalPrecision) : data.specMax;
+            data.positiveTolerance = data.positiveTolerance ? data.positiveTolerance.toFixed(data.minimumDecimalPrecision) : data.positiveTolerance;
+            data.negativeTolerance = data.negativeTolerance ? data.negativeTolerance.toFixed(data.minimumDecimalPrecision) : data.negativeTolerance;
+            data.bilateralTolerance = data.bilateralTolerance ? data.bilateralTolerance.toFixed(data.minimumDecimalPrecision) : data.bilateralTolerance;
+        }
+        return data;
     }
 }
 

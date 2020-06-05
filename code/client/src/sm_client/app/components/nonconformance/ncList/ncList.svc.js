@@ -1,4 +1,4 @@
-// LINT_TAG 2CB57549C5931D517E4A66FE966BA5CCC31EAC5D8E076C28E9E73246BF695C23
+// LINT_TAG DB6ECD16BD91ACC29E8AF59E2E54B489DEED1AD758EA3FBAC9B01C708CBC903F
 'use strict';
 import $log from 'hlog';
 
@@ -325,7 +325,7 @@ class ncListService {
                 "alignment": 'center',
                 "dataField": 'ncBuyer',
                 "dataType":  'string',
-                "caption":   lang.Buyer
+                "caption":   lang.NC_BUYER
             },
             {
                 "alignment": 'center',
@@ -367,7 +367,7 @@ class ncListService {
                 "alignment": 'center',
                 "dataField": 'ncPnCost',
                 "dataType":  'number',
-                "caption":   lang.PART_COST
+                "caption":   lang.NC_PN_COST
             },
             {
                 "alignment": 'center',

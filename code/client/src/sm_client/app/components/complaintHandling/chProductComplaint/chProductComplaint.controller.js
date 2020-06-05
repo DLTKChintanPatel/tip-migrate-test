@@ -1,4 +1,4 @@
-// LINT_TAG EA7EE43024612702CAA3AC62925E29DB74769CC7EBE7A60D363C7F16634D5396
+// LINT_TAG 7E4C3C04E55EDC824893C41A7F12C0AC8E4CB0E45021E0D80455987F9BCFAE70
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -54,6 +54,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         if ( this.$state.current.name.includes('chtypeuiconfig') ) {
             this.isFromChUIConfig = true;
             this.domain.clear();
+            this.domain.setIsStateFromChUIConfig(true);
             this.chTypeDomain = chTypeDomain;
             this.domain.setChType(this.chTypeDomain.currentSelectedRecord);
             $scope.$on('CANCEL_CH_TYPE_CHANGES', () => {

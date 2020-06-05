@@ -1,4 +1,4 @@
-// LINT_TAG 5F57A7EC69C105A897AC50DCA3F01BF14FC5D1EB5D3690EEDE9D84186761808F
+// LINT_TAG 166B35AC6CAF5979DA8FDA174A4C6D1CCFB8ACF3B733A49205DCF7BD5DB81E7F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,7 +11,7 @@ import serialNumAssignmentsService from './serialNumAssignments.svc.js';
 import serialNumAssignmentsQuery from './serialNumAssignmentsQuery/serialNumAssignmentsQuery.js';
 import serialNumAssignmentsList from './serialNumAssignmentsList/serialNumAssignmentsList.js';
 import serialNumAssignmentsFormView from './serialNumAssignmentsFormView/serialNumAssignmentsFormView.js';
-// import serialNumAssignmentsTrans from './serialNumAssignmentsTrans/serialNumAssignmentsTrans.js';
+import serialNumAssignmentsTransactions from './serialNumAssignmentsTransactions/serialNumAssignmentsTransactions.js';
 
 import partNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 import workOrderFindForm from '../../../common/workOrderFindForm/workOrderFindForm';
@@ -22,7 +22,7 @@ let serialNumAssignments = angular.module( 'app.serialnumassignments', [
     serialNumAssignmentsQuery.name,
     serialNumAssignmentsList.name,
     serialNumAssignmentsFormView.name,
-    // serialNumAssignmentsTrans.name,
+    serialNumAssignmentsTransactions.name,
     'partnumberfindform',
     'workorderfindform',
 ] )

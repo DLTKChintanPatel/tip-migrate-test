@@ -1,4 +1,4 @@
-// LINT_TAG CC6779ACD91C7B2BFEA016CEF6F0511A2BBDE18F3591CBED76E16C1766FECD7C
+// LINT_TAG 9A6BD1C2866D717445C1BFA3666A93A557ECCB766A7C3A0F1AE88EEFCDAB1DEC
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -355,9 +355,11 @@ class SmCommodityController extends SupplierMasterController {
 
     loadSupplierStatusList() {
         let baseSupplierRequestDTO = {
-            "loginId":        this.userData.loginId,
-            "statusCodeType": 'SUPPLIER',
-            "businessUnit":   this.userData.businessUnit
+            "loginId":            this.userData.loginId,
+            "statusCodeType":     'SUPPLIER',
+            "businessUnit":       this.userData.businessUnit,
+            "appliesToCommodity": 'T',
+            "rStatus":            'A'
         };
         this.dataService.getSupplierStatusList(baseSupplierRequestDTO)
             .then(data => {

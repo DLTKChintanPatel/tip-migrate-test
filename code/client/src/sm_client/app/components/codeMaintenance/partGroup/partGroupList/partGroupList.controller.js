@@ -1,4 +1,4 @@
-// LINT_TAG DB0E840180D47A820D1E276B7C10EFB3ADD74D988F1B86A8092E68A50E79E58A
+// LINT_TAG 81BC4FF50558468AE15412FC5199DE795412135CC6315EA75A49C7B21DB8E535
 'use strict';
 import $log from 'hlog';
 import PartGroupController from '../partGroup.controller';
@@ -49,6 +49,11 @@ class PartGroupListController extends PartGroupController {
         gridConfig.editing = {
             "mode": 'row'
         };
+
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -66,10 +71,13 @@ class PartGroupListController extends PartGroupController {
                 }
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            superOnRowScroll(e);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );

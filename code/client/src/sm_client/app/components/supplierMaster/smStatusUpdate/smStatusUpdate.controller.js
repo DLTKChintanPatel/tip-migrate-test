@@ -1,4 +1,4 @@
-// LINT_TAG 774331655753CD8BE230FE1B5E0BD6BDC5A8E477686EBE9F6303E0B6DB370E4E
+// LINT_TAG 6076AADFA0D6547F761A484C6DA8501FCBC24F1FAF977B5EEBC2B2D9BCD4532D
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -200,9 +200,11 @@ class SmStatusUpdateController extends SupplierMasterController {
 
     loadStatusCodeList() {
         let params = {
-            "loginId":        this.userData.loginId,
-            "businessUnit":   this.userData.businessUnit,
-            "statusCodeType": 'SUPPLIER'
+            "loginId":           this.userData.loginId,
+            "businessUnit":      this.userData.businessUnit,
+            "statusCodeType":    'SUPPLIER',
+            "appliesToSupplier": 'T',
+            "rStatus":           'A'
         };
         this.smStatusUpdateService.getSupplierStatusList(params)
             .then(data => {

@@ -4904,6 +4904,721 @@ class ncDispositionController extends NonconformanceController {
         let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsDisposition349.accessType == 'V';
         return isDisable;
     }
+
+    traceableHistoryClick() {
+        let params = {
+            "ncsn":         this.ncRecord.ncsn,
+            "businessUnit": this.userData.businessUnit,
+            "ncLetter":     this.ncLineItem.ncLetter,
+            "lineNumber":   this.ncLineItem.lineNumber
+        };
+        this.ncDispositionService.getAllocatedBasedOnLetter( params )
+            .then( data => {
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    //angular.element( '#warningMessNcDisp' ).modal( 'show' );
+                    this.displayErrorMessage(this.warningMessage);
+                } else {
+                    if ( data.ncSerialMasterList) {
+                        this.openTraceableHistory(data.ncSerialMasterList);
+                    }
+                }
+            } );
+    }
+
+    openTraceableHistory( serialList ) {
+        this.ncTraceableHistoryFilterPart = false;
+        this.ncTraceableHistoryFilterDisp = false;
+        this.ncTraceableHistoryGridContainer = this.enums.NC_TRACEABLE_HISTORY_GRID_CONTAINER;
+        this.ncTraceableHistoryGenericName = this.enums.NC_TRACEABLE_HISTORY_GRID_GENERIC_NAME;
+        this.ncTraceableHistoryGridConfig = this.getNcTraceableHistoryGridConfigs(this.ncTraceableHistoryGridContainer);
+        let sn = [];
+        let lotCode = [];
+        let dateCode = [];
+        let heatCode = [];
+        let traceCode = [];
+        if (serialList.length == 0) {
+            let warningMessage = this.vari[0].NO_NC_TRACEABLE_HISTORY_FOR_ITEM;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        for (var i = 0;i < serialList.length;i++) {
+            if (serialList[i].sn != undefined && serialList[i].sn != null && serialList[i].sn != "") {
+                sn.push(serialList[i].sn);
+            }
+            if (serialList[i].lotCode != undefined && serialList[i].lotCode != null && serialList[i].lotCode != "") {
+                lotCode.push(serialList[i].lotCode);
+            }
+            if (serialList[i].dateCode != undefined && serialList[i].dateCode != null && serialList[i].dateCode != "") {
+                dateCode.push(serialList[i].dateCode);
+            }
+            if (serialList[i].heatCode != undefined && serialList[i].heatCode != null && serialList[i].heatCode != "") {
+                heatCode.push(serialList[i].heatCode);
+            }
+            if (serialList[i].traceCode != undefined && serialList[i].traceCode != null && serialList[i].traceCode != "") {
+                traceCode.push(serialList[i].traceCode);
+            }
+        }
+        let params = {
+            "businessUnit": this.ncRecord.businessUnit,
+            "partNumber":   this.ncRecord.ncPn,
+            "sn":           sn,
+            "lotCode":      lotCode,
+            "dateCode":     dateCode,
+            "heatCode":     heatCode,
+            "traceCode":    traceCode
+        };
+        this.dataService.getNcTraceableHistory(params).then(data =>{
+            if (data.data.message) {
+                let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.ncTraceableHistoryData = data.data.traceList || [];
+                if (data.data.traceList.length == 0) {
+                    let warningMessage = this.vari[0].NO_NC_TRACEABLE_HISTORY_FOR_ITEM;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    angular.element('#NcTraceableHistory').modal('show');
+                }
+            }
+        });
+    }
+
+    getNcTraceableHistoryGridConfigs(containerName) {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getNcTraceableHistoryGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+        };
+        gridConfig.onKeyDown = (e) => {
+            $log.info('onKeyDown', e.jQueryEvent.key);
+            switch (e.jQueryEvent.key) {
+                case "Escape":
+                    e.handled = true;
+                    angular.element('#NcTraceableHistory').modal('hide');
+                    break;
+            }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, containerName, self.ncTraceableHistoryGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.ncTraceableHistoryGridContainer, self.ncTraceableHistoryGenericName, self.gridConfigList, self.vari[0]);
+        };
+        return gridConfig;
+    }
+
+    getNcTraceableHistoryGridColumns(lang) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'ncnumber',
+                "dataType":     'string',
+                "caption":      lang.NC_NUMBER,
+                "cellTemplate": (container, options) => {
+                    if (options.data.ncnumber) {
+                        container.append(`${options.data.ncnumber} `);
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.openNonconformance(${options.rowIndex})"></i>`)(this.ncScope));
+                    }
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncStatus',
+                "dataType":  'string',
+                "caption":   lang.STATUS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncWhoResp',
+                "dataType":  'string',
+                "caption":   lang.ASSIGNED_TO
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'assignToFullName',
+                "dataType":  'string',
+                "caption":   lang.ASSIGNED_TO_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": '',
+                "dataType":  'string',
+                "caption":   lang.ASSIGNEE_DEPARTMENT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncDateCreat',
+                "dataType":  'string',
+                "caption":   lang.DATE_CREATED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncSummary',
+                "dataType":  'string',
+                "caption":   lang.SUMMARY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncPn',
+                "dataType":  'string',
+                "caption":   lang.PART_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partDesc',
+                "dataType":  'string',
+                "caption":   lang.PART_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncPartCriticality',
+                "dataType":  'string',
+                "caption":   lang.PART_CRITICALITY_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": '',
+                "dataType":  'string',
+                "caption":   lang.AUTHOR
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'authorFullName',
+                "dataType":  'string',
+                "caption":   lang.AUTHOR_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncSupplier',
+                "dataType":  'string',
+                "caption":   lang.SM_SUPPLIER_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "dataType":  'string',
+                "caption":   lang.SITE_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncBuyer',
+                "dataType":  'string',
+                "caption":   lang.BUYER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "dataType":  'string',
+                "caption":   lang.WORK_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncRecNum',
+                "dataType":  'string',
+                "caption":   lang.RECEIVER_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncPo',
+                "dataType":  'string',
+                "caption":   lang.PO_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncLn',
+                "dataType":  'string',
+                "caption":   lang.PO_LINE_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncCommodity',
+                "dataType":  'string',
+                "caption":   lang.COMMODITY_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncFactoryCode',
+                "dataType":  'string',
+                "caption":   lang.FACTORY_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncLocation',
+                "dataType":  'string',
+                "caption":   lang.LOCATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncContract',
+                "dataType":  'string',
+                "caption":   lang.CONTRACT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncProject',
+                "dataType":  'string',
+                "caption":   lang.PROJECT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncPriority',
+                "dataType":  'string',
+                "caption":   lang.PRIORITY_RAITING
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncProgramcode',
+                "dataType":  'string',
+                "caption":   lang.PROGRAM_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncType',
+                "dataType":  'string',
+                "caption":   lang.NC_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncTypeRev',
+                "dataType":  'string',
+                "caption":   lang.NC_TYPE_REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang.NC_REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncLotQty',
+                "dataType":  'string',
+                "caption":   lang.LOT_QUANTITY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncQtyNc',
+                "dataType":  'string',
+                "caption":   lang.QUANTITY_NC
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'planner',
+                "dataType":  'string',
+                "caption":   lang.PLANNER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'manufacturer',
+                "dataType":  'string',
+                "caption":   lang.MANUFACTURER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'processCode',
+                "dataType":  'string',
+                "caption":   lang.PROCESS_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workCenter',
+                "dataType":  'string',
+                "caption":   lang.WORK_CENTER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'nextEscDate',
+                "dataType":  'string',
+                "caption":   lang.DATE_NEXT_ESCALATION_DUE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastEscLoginid',
+                "dataType":  'string',
+                "caption":   lang.LAST_ESCALATION_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncsn',
+                "dataType":  'string',
+                "caption":   lang.NCSN
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'customerNumber',
+                "dataType":  'string',
+                "caption":   lang.CUSTOMER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'customerName',
+                "dataType":  'string',
+                "caption":   lang.CUSTOMER_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncDateCca',
+                "dataType":  'string',
+                "caption":   lang.DATE_CAUSE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncDatePre',
+                "dataType":  'string',
+                "caption":   lang.DATE_PREDISPOSITIONED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncDateDis',
+                "dataType":  'string',
+                "caption":   lang.DATE_DISPOSITIONED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncDateAppr',
+                "dataType":  'string',
+                "caption":   lang.DATE_APPROVED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncDateCls',
+                "dataType":  'string',
+                "caption":   lang.DATE_CLOSED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'string',
+                "caption":   lang.DATE_REVISED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dueDate',
+                "dataType":  'string',
+                "caption":   lang.DATE_DUE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncDrawNum',
+                "dataType":  'string',
+                "caption":   lang.DRAWING_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncEndItemSn',
+                "dataType":  'string',
+                "caption":   lang.END_ITEM_SERIAL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "dataType":  'string',
+                "caption":   lang.OPERATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'assocReceiverAdded',
+                "dataType":  'string',
+                "caption":   lang.PRODUCTION_RECEIVING_OR_COMPLAINT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncDocumentPriority',
+                "dataType":  'string',
+                "caption":   lang.NC_DOCUMENT_PRIORITY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'customerNcnumber',
+                "dataType":  'string',
+                "caption":   lang.CUSTOMER_NC_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncReferenceDoc',
+                "dataType":  'string',
+                "caption":   lang.REFERENCE_DOCUMENT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'fracasIdentifier',
+                "dataType":  'string',
+                "caption":   lang.FRACAS_IDENTIFIER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "dataType":  'string',
+                "caption":   lang.LOT_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'productGroup',
+                "dataType":  'string',
+                "caption":   lang.PRODUCTION_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'productSubgroup',
+                "dataType":  'string',
+                "caption":   lang.PRODUCTION_SUB_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'newNcLetter',
+                "dataType":  'string',
+                "caption":   lang.NEW + " - " + lang.NC_LETTER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'newLineQty',
+                "caption":   lang.NEW + " - " + lang.LINE_QUANTITY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'newDefectQty',
+                "dataType":  'string',
+                "caption":   lang.NEW + " - " + lang.DEFECT_QUANTITY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'newCauseCode',
+                "dataType":  'string',
+                "caption":   lang.NEW + " - " + lang.CAUSE_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'newDisposition',
+                "dataType":  'string',
+                "caption":   lang.NEW + " - " + lang.DISPOSITION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'newDefectCode',
+                "dataType":  'string',
+                "caption":   lang.NEW + " - " + lang.DEFECT_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'newDefectDesc',
+                "dataType":  'string',
+                "caption":   lang.NEW + " - " + lang.DEFECT_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'newProcessCode',
+                "dataType":  'string',
+                "caption":   lang.NEW + " - " + lang.PROCESS_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'newProcessDesc',
+                "dataType":  'string',
+                "caption":   lang.NEW + " - " + lang.PROCESS_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'newDispPn',
+                "dataType":  'string',
+                "caption":   lang.NEW + " - " + lang.SUBASSY_COMPONENT_PART
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'newDispPnSn',
+                "dataType":  'string',
+                "caption":   lang.NEW + " - " + lang.SUBASSY_SERIAL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'newChildDocNcsn',
+                "dataType":  'string',
+                "caption":   lang.NEW + " - " + lang.NC_CHILD_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'newDefectLocation',
+                "dataType":  'string',
+                "caption":   lang.NEW + " - " + lang.DEFECT_LOCATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'newComplaintCode',
+                "dataType":  'string',
+                "caption":   lang.NEW + " - " + lang.COMPLAINT_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'newCaNumber',
+                "dataType":  'string',
+                "caption":   lang.NEW + " - " + lang.CA_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'wdNcLetter',
+                "dataType":  'string',
+                "caption":   lang.WD + " - " + lang.NC_LETTER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'wdLineNumber',
+                "dataType":  'string',
+                "caption":   lang.WD + " - " + lang.LINE_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'wdLineQty',
+                "caption":   lang.WD + " - " + lang.QUANTITY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'wdDisposition',
+                "dataType":  'string',
+                "caption":   lang.WD + " - " + lang.DISPOSITION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'wdDispDesc',
+                "dataType":  'string',
+                "caption":   lang.WD + " - " + lang.DISPOSITION_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'wdCauseCode',
+                "dataType":  'string',
+                "caption":   lang.WD + " - " + lang.CAUSE_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'wdCostOfQuality',
+                "dataType":  'string',
+                "caption":   lang.WD + " - " + lang.COST_OF_QUALITY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'wdRouteCode',
+                "dataType":  'string',
+                "caption":   lang.WD + " - " + lang.ROUTE_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'wdDispPn',
+                "dataType":  'string',
+                "caption":   lang.WD + " - " + lang.SUBASSY_COMPONENT_PART
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'wdDispPnSn',
+                "dataType":  'string',
+                "caption":   lang.WD + " - " + lang.SUBASSY_SERIAL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'wdReferenceDesignator',
+                "dataType":  'string',
+                "caption":   lang.WD + " - " + lang.REFERENCE_DESIGNATOR
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'sn',
+                "dataType":  'string',
+                "caption":   lang.SERIAL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "dataType":  'string',
+                "caption":   lang.LOT_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateCode',
+                "dataType":  'string',
+                "caption":   lang.DATE_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'heatCode',
+                "dataType":  'string',
+                "caption":   lang.HEAT_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'traceCode',
+                "dataType":  'string',
+                "caption":   lang.TRACE_CODE
+            },
+        ];
+        return columns;
+    }
+
+    toggleFilterPartNum() {
+        let dataGrid = getGridInstance( this.ncTraceableHistoryGridContainer );
+        if (this.ncTraceableHistoryFilterPart) {
+            dataGrid.columnOption("ncPn", {
+                "sortOrder": "desc"
+            });
+        } else {
+            dataGrid.columnOption("ncPn", "sortOrder", undefined);
+        }
+    }
+
+    toggleFilterByDisp() {
+        let dataGrid = getGridInstance( this.ncTraceableHistoryGridContainer );
+        if (this.ncTraceableHistoryFilterDisp) {
+            dataGrid.columnOption("wdDisposition", {
+                "sortIndex": 2,
+                "sortOrder": "desc"
+            });
+        } else {
+            dataGrid.columnOption("wdDisposition", "sortOrder", undefined);
+        }
+    }
+    openNonconformance(rowIndex) {
+        let row = this.getFilteredLinkedDocumentData()[rowIndex];
+        let ncsn = this.getSnFromNumber(row.ncnumber);
+        if (ncsn) {
+            this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.$state.current.name });
+        }
+    }
+
+    getFilteredLinkedDocumentData () {
+        let dataGrid = getGridInstance(this.ncTraceableHistoryGridContainer);
+        if ( dataGrid ) {
+            let filterExpr = dataGrid.getCombinedFilter();
+            let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
+            let query = DevExpress.data.query(this.ncTraceableHistoryData);
+            if (filterExpr) {
+                query = query.filter(filterExpr);
+            }
+            return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
+        } else {
+            return [];
+        }
+    }
+
+    disableTraceHist() {
+        if (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F') {
+            return true;
+        }
+        let states = [ "NEW", "SPR", "WCA", "WPD" ];
+        if (states.includes(this.ncRecord.ncStatus)) {
+            return true;
+        }
+
+        return false;
+    }
 }
 
 export default ncDispositionController;
