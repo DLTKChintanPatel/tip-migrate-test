@@ -53,13 +53,13 @@ Begin
 			INSERT INTO CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME) VALUES('caNextEscDate', 'CA', 'DATE_ESC_DUE', 1, 'nextEscDate' );
 		End;
 
-		select @cnt = count(1) from CONDITIONAL_FIELD where id = 'caNextEscDate' and MODULE_TYPE = 'CA';
+		select @cnt = count(1) from CONDITIONAL_FIELD where id = 'caPriority' and MODULE_TYPE = 'CA';
 		if @cnt < 1
 		BEGIN
 			INSERT INTO CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME) VALUES('caPriority', 'CA', 'PRIORITY', 2, 'numeric' );
 		End;
 
-		select @cnt = count(1) from CONDITIONAL_FIELD where id = 'caNextEscDate' and MODULE_TYPE = 'CA';
+		select @cnt = count(1) from CONDITIONAL_FIELD where id = 'caStatus' and MODULE_TYPE = 'CA';
 		if @cnt < 1
 		BEGIN
 			INSERT INTO CONDITIONAL_FIELD (ID, MODULE_TYPE, DISPLAY_KEY, DISPLAY_ORDER, OP_GROUP_NAME) VALUES('caStatus', 'CA', 'CA_STATUS', 3, 'caStatus' );
@@ -112,11 +112,6 @@ Begin
 		if @cnt < 1
 		BEGIN
 			INSERT INTO CONDITIONAL_OPERATION (ID, OP_GROUP_NAME, DISPLAY_KEY, VALUE_TYPE, VALUE_ALLOWED) VALUES('INLIST6', 'ncStatus', 'TEXT_CONTAINED_IN_LIST', 'choicemulti', 'T');
-		End;
-		select @cnt = count(1) from CONDITIONAL_OPERATION where id = 'LTEQ2' and OP_GROUP_NAME = 'nextEscDate';
-		if @cnt < 1
-		BEGIN
-			INSERT INTO CONDITIONAL_OPERATION (ID, OP_GROUP_NAME, DISPLAY_KEY, VALUE_TYPE, VALUE_ALLOWED) VALUES('LTEQ2', 'nextEscDate', 'NUMERIC_LESS_OR_EQUAL', 'date', 'T');
 		End;
 		select @cnt = count(1) from CONDITIONAL_OPERATION where id = 'ISBLANK' and OP_GROUP_NAME = 'ncStatus';
 		if @cnt < 1
