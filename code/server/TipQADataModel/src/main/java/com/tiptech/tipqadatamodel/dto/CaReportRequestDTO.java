@@ -1,5 +1,5 @@
 // LINT_TAG 9CE83D16F3EF2CF9A188A058051B41530109F7A6A421934AE6EECA85D27D98A6
-package com.tiptech.tipqaservices.dto;
+package com.tiptech.tipqadatamodel.dto;
 
 import java.util.List;
 

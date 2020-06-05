@@ -1,4 +1,4 @@
-// LINT_TAG 78D4B2E97F14C2A784DFA0D0B6FEA891879B43E09B3ECC9A99683E582356F176
+// LINT_TAG 436AB6E86873A227B4A4F526A29442F437D78F3B1F5CDD631A7620275E6CEF31
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -1064,7 +1064,8 @@ public class AttachmentsDAO extends BaseDAO {
         }
         return success;
     }
-    
+
+    @Transactional
     public boolean insertEmailAttachment(Session session, long messageId, byte[] attachment, String fileName, String businessUnit){
         boolean success = false;
         ZNextId zNextIdEmailAttach = null;

@@ -1,4 +1,4 @@
-// LINT_TAG A4B2047A9807D358EB2602FF553327FACB8F46720F65056DE18A5F94751CA858
+// LINT_TAG 92BAD7C8E366C96B3F7A90DB77BE49FF673637B74A4A8E1FFF5642C0BED98CC3
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -23,7 +23,7 @@ import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
-import com.tiptech.tipqaservices.dto.NcReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcReportRequestDTO;
 import com.tiptech.tipqaservices.dto.NcSerialClsListDTO;
 import com.tiptech.tipqaservices.dto.NcSerialCreateListDTO;
 import com.tiptech.tipqaservices.dto.NcSerialDispListDTO;

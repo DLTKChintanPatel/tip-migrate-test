@@ -1,4 +1,4 @@
-// LINT_TAG 2E9E507E90E97FB552BA0160424F4651C75C40746ACFBF1066182DEF23A8B866
+// LINT_TAG D7E97F88EDA849687ECBF98B268221793E0C4E20EF99C3E252CE9164CB63900
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -74,7 +74,7 @@ import com.tiptech.tipqaservices.dto.CaProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CaReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanReportDTO;
 import com.tiptech.tipqaservices.dto.CaTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;

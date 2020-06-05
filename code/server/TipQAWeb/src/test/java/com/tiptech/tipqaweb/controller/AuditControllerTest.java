@@ -1,8 +1,9 @@
-// LINT_TAG FA2E91B0C69461D8EF6189C40CCF1AEFD0098A234F62827D9C366AAA41263117
+// LINT_TAG CD9DFE3A9AA48AC5013F92E962B95AEDC9908C61FAF33EC8EDD5C74C9D28CD24
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.AmType;
 
+import com.tiptech.tipqadatamodel.dto.AmProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
@@ -15,7 +16,6 @@ import com.tiptech.tipqaservices.dto.AmAuditToCommSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumberSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToProcessCodeSaveOrDeleteRequestDTO;
-import com.tiptech.tipqaservices.dto.AmBaseDTO;
 import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmDeleteScheduledAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPartGroupToCritSaveOrUpdateRequestDTO;
@@ -1016,7 +1016,7 @@ public class AuditControllerTest {
     public void testDownloadReport() {
         try {
             //Arrange
-            AmBaseDTO req = null;
+            AmProcessReportDTO req = null;
             AuditController instance = new AuditController();
             ResponseEntity expResult = null;
             //Act
@@ -2015,7 +2015,7 @@ public class AuditControllerTest {
     public void testDownloadReport_EmptyRequest() {
         try {
             //Arrange
-            AmBaseDTO req = new AmBaseDTO();
+            AmProcessReportDTO req = new AmProcessReportDTO();
             AuditController instance = new AuditController();
 
             //Act

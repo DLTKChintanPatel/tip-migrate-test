@@ -1,4 +1,4 @@
-// LINT_TAG 479EF968F811ADE808AD8220A099ACB17BC603DF9198E03F78DF6198631F2B8E
+// LINT_TAG 56F4E5D2AF64D6DBC34B8AE872224A63454E47CB7E95713A0D58CA0AC968F362
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -120,7 +120,7 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcClosureReportDTO;
 import com.tiptech.tipqaservices.dto.NcDispositionReportDTO;
-import com.tiptech.tipqaservices.dto.NcReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcReportRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;

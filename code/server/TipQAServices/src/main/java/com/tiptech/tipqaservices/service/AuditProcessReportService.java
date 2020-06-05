@@ -1,4 +1,4 @@
-// LINT_TAG D9C1D69AC3059060A2A216C6A91B764E5A6E991C12FD3B914B9E112C2E454B05
+// LINT_TAG BEA343E0AC5047BB0F176855B5EE114B41A53E7AA9E567B1E41E569ECF895642
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
+import com.tiptech.tipqadatamodel.dto.AmProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaDetailReportDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -16,7 +17,6 @@ import com.tiptech.tipqaservices.dto.AmAuditToCommCodeTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPgrpTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToProcTabDTO;
-import com.tiptech.tipqaservices.dto.AmBaseDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
@@ -107,7 +107,7 @@ public class AuditProcessReportService {
         }
    }
     
-   public ReportResponseDTO generateAuditProcessReport(AmBaseDTO request) throws IllegalArgumentException, IllegalAccessException, Exception{
+   public ReportResponseDTO generateAuditProcessReport(AmProcessReportDTO request) throws IllegalArgumentException, IllegalAccessException, Exception{
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"amProcessReport"+ File.separator + "amProcessReport.jasper";
@@ -115,7 +115,7 @@ public class AuditProcessReportService {
         return response; 
    }
     
-    private ReportResponseDTO fillJasperReport(String compiledReportFilePath, AmBaseDTO request) throws UnsupportedEncodingException, IOException, IllegalArgumentException, IllegalAccessException, Exception{
+    private ReportResponseDTO fillJasperReport(String compiledReportFilePath, AmProcessReportDTO request) throws UnsupportedEncodingException, IOException, IllegalArgumentException, IllegalAccessException, Exception{
         long start = System.currentTimeMillis();
         ReportResponseDTO response = new ReportResponseDTO();
         AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());

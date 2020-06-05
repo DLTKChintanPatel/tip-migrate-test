@@ -1,4 +1,4 @@
-// LINT_TAG FB210E02D915CD12D25280E108B49B895FDC915EE073E9B13EA2EF86A7D1305C
+// LINT_TAG 2D232980468E4667FB306CB38205604C4D43E508976AF07670DA72D646F77953
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.dto.AmCommonCriteriaHistRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.AmSpecificCriteriaHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmToCaRelReportDTO;
 import com.tiptech.tipqadatamodel.dto.AmTypeFindFormRequestDTO;
@@ -44,7 +45,6 @@ import com.tiptech.tipqaservices.dto.AmAuditToCommSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumberSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToProcessCodeSaveOrDeleteRequestDTO;
-import com.tiptech.tipqaservices.dto.AmBaseDTO;
 import com.tiptech.tipqaservices.dto.AmCommToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.AmDeleteScheduledAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.AmPartGroupToCritSaveOrUpdateRequestDTO;
@@ -1194,7 +1194,7 @@ public class AuditController {
     }
     
     @RequestMapping(value = "/am/getReport", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadReport(@ModelAttribute AmBaseDTO req) {
+    public ResponseEntity<byte[]> downloadReport(@ModelAttribute AmProcessReportDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             if (req != null && req.validate()) {

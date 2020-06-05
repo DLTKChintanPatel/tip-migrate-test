@@ -1,4 +1,4 @@
-// LINT_TAG FFE716A96E6DEE25E1446E54C5ADC7B01E827B2B7545AA265DB4C1498B8C7AD0
+// LINT_TAG 5F54AB3A1F6BBC8CE2A01EABF56C356D6A7633E02D88B674B32CAB041D982612
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -219,7 +219,7 @@ public class SupplierPerformanceReportService {
                     reportService.exportToPdf(jasperPrint, response, vendorOrSite.getSupplier() + " Supplier Performance Report.pdf");
                     String messageText = "Attached is your monthly supplier performance report.";
                     String siteCode = bySiteCode? vendorOrSite.getSiteCode() : null;
-                    emailService.writeEmailRecord(null, vendorOrSite.getSupplier(), "S", "SR", messageText, vendorOrSite.getSupplier(), "", request.getBusinessUnit(), "", 0, 0, false, siteCode,vendorOrSite.getDestinationEmail() ,true, response.getAttachment(), response.getFilename());
+                    emailService.writeEmailRecord(null, vendorOrSite.getSupplier(), "S", "SR", messageText, vendorOrSite.getSupplier(), "", request.getBusinessUnit(), "", 0, 0, false, siteCode,vendorOrSite.getDestinationEmail() ,true, response.getAttachment(), response.getFilename(), "");
                 }
             }
         }

@@ -1,4 +1,4 @@
-// LINT_TAG CD39B247F4363107A8A5904D352D708C2683743DAB0E4C8126CDB6C34C388D25
+// LINT_TAG 9AEC9E3FEA4DC06BD34327EC768C4A8A216CC1CDB4B9139F4DB6BB907305A79C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -132,7 +132,7 @@ import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.CaReportsActionPendingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaSupplierRecoveryDataDTO;
 import com.tiptech.tipqadatamodel.dto.caSupplierRecoverySaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypesForReportResponseDTO;
 import com.tiptech.tipqaweb.service.PushNotificationService;
 import org.springframework.beans.factory.annotation.Autowired;
