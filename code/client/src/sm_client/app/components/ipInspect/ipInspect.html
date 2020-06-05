@@ -361,7 +361,7 @@
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.getIpInspectMessage()}}
-                <label><u>{{vm.vari[0].INCOMPLETE_OPERATIONS}}</u></label>
+                <label ng-mouseenter="vm.openHelpInfo('Prevent_Processing_if_Prior_Ops', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><u>{{vm.vari[0].INCOMPLETE_OPERATIONS}}</u></label>
                 <div class="row">
                     <div class="col-sm-12">
                         <tipgrid id="incompOpGridContainerIpInspect"></tipgrid>
