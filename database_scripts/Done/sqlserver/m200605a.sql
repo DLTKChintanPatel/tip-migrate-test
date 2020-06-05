@@ -66,19 +66,19 @@ Begin
 		End;
 		
 		
-		select @cnt = count(1) from CONDITIONAL_OP_GROUP where id = 'nextEscDate';
+		select @cnt = count(1) from CONDITIONAL_OP_GROUP where NAME = 'nextEscDate';
 		if @cnt < 1
 		BEGIN
 			INSERT INTO CONDITIONAL_OP_GROUP (NAME) VALUES ('nextEscDate');
 		End;
 
-		select @cnt = count(1) from CONDITIONAL_OP_GROUP where id = 'ncStatus';
+		select @cnt = count(1) from CONDITIONAL_OP_GROUP where NAME = 'ncStatus';
 		if @cnt < 1
 		BEGIN
 			INSERT INTO CONDITIONAL_OP_GROUP (NAME,QUERY) VALUES ('ncStatus','select q_value as "VAL" from q_choice where OP_ID = 182');
 		End;
 		
-		select @cnt = count(1) from CONDITIONAL_OP_GROUP where id = 'caStatus';
+		select @cnt = count(1) from CONDITIONAL_OP_GROUP where NAME = 'caStatus';
 		if @cnt < 1
 		BEGIN
 			INSERT INTO CONDITIONAL_OP_GROUP (NAME,QUERY) VALUES ('caStatus','select q_value as "VAL" from q_choice where OP_ID = 172');
