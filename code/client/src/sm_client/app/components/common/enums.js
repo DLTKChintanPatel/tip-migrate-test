@@ -1,5 +1,5 @@
 
-// LINT_TAG 9690DC54102EF87E3CF4F0415215D168FBEE0E31B42467A244176A9F4C5D11DF
+// LINT_TAG CF33AAEAB285F1D59F9AD6016333DDF5B4CD061F7050CAF246F233C2A6CE26FB
 'use strict';
 
 class Enums {
@@ -1314,6 +1314,9 @@ class Enums {
 
         this.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = 'ipCommonCriteriaHistoryListGridContainer';
         this.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = 'ipCommonCriteriaHistoryListGenericName';
+
+        this.SERIAL_NUM_ASSIGNMENTS_TRANSACTIONS_LIST_GRID_CONTAINER = 'serialNumAssignmentsTransactionsListGridContainer';
+        this.SERIAL_NUM_ASSIGNMENTS_TRANSACTIONS_LIST_GENERIC_NAME = 'serialNumAssignmentsTransactionsListGenericName';
     }
 }
 
