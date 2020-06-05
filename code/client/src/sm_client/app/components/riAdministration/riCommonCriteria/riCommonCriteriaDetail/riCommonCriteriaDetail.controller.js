@@ -1,4 +1,4 @@
-// LINT_TAG 83394B853721F0C56B044AEBB85C9A7AF987C696F4D63D33B1557DCCF95B8D32
+// LINT_TAG CD3DF1D4C7F880E9852EF15C191D93076AEF521A052697FD1B20E30F676AE904
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -864,7 +864,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
 
     calculateToleranceFieldValues() {
         if (!this.dataLoading) {
-            if (this.domain.selectedListRow.toleranceType == "B" && this.domain.selectedListRow.target != null) {
+            if (this.domain.selectedListRow.toleranceType == "B" && !this.isNullOrEmpty(this.domain.selectedListRow.target)
+                && !this.isNullOrEmpty(this.domain.selectedListRow.bilateralTolerance)) {
                 this.domain.selectedListRow.specMin = parseFloat(this.domain.selectedListRow.target) - parseFloat(this.domain.selectedListRow.bilateralTolerance);
                 this.domain.selectedListRow.specMax = parseFloat(this.domain.selectedListRow.target) + parseFloat(this.domain.selectedListRow.bilateralTolerance);
                 this.domain.selectedListRow.specMin = this.convertToDecimalPlaces(this.domain.selectedListRow.specMin);
@@ -873,12 +874,15 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 this.domain.selectedListRow.bilateralTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.bilateralTolerance);
                 this.domain.selectedListRow.target = this.convertToDecimalPlaces(this.domain.selectedListRow.target);
             }
-            if (this.domain.selectedListRow.toleranceType == "U" && this.domain.selectedListRow.target != null) {
+            if (this.domain.selectedListRow.toleranceType == "U" && !this.isNullOrEmpty(this.domain.selectedListRow.target)
+                    && !this.isNullOrEmpty(this.domain.selectedListRow.negativeTolerance)
+                    && !this.isNullOrEmpty(this.domain.selectedListRow.positiveTolerance)) {
                 this.domain.selectedListRow.specMin = parseFloat(this.domain.selectedListRow.target) - parseFloat(this.domain.selectedListRow.negativeTolerance);
                 this.domain.selectedListRow.specMax = parseFloat(this.domain.selectedListRow.target) + parseFloat(this.domain.selectedListRow.positiveTolerance);
                 this.domain.selectedListRow.specMin = this.convertToDecimalPlaces(this.domain.selectedListRow.specMin);
                 this.domain.selectedListRow.specMax = this.convertToDecimalPlaces(this.domain.selectedListRow.specMax);
                 this.domain.selectedListRow.negativeTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.negativeTolerance);
+                this.domain.selectedListRow.positiveTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.positiveTolerance);
                 this.domain.selectedListRow.target = this.convertToDecimalPlaces(this.domain.selectedListRow.target);
             }
             this.dataChanged();
@@ -1646,6 +1650,46 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             }, response => {
                 this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
+        }
+    }
+
+    validateNumberValue(field) {
+        switch (field) {
+            case "specMin":
+                this.domain.selectedListRow.specMin = this.getValidFloatingNumber(this.domain.selectedListRow.specMin);
+                break;
+            case "specMax":
+                this.domain.selectedListRow.specMax = this.getValidFloatingNumber(this.domain.selectedListRow.specMax);
+                break;
+            case "target":
+                this.domain.selectedListRow.target = this.getValidFloatingNumber(this.domain.selectedListRow.target);
+                break;
+            case "positiveTolerance":
+                this.domain.selectedListRow.positiveTolerance = this.getValidFloatingNumber(this.domain.selectedListRow.positiveTolerance);
+                break;
+            case "negativeTolerance":
+                this.domain.selectedListRow.negativeTolerance = this.getValidFloatingNumber(this.domain.selectedListRow.negativeTolerance);
+                break;
+            case "bilateralTolerance":
+                this.domain.selectedListRow.bilateralTolerance = this.getValidFloatingNumber(this.domain.selectedListRow.bilateralTolerance);
+                break;
+        }
+        this.dataChanged();
+    }
+
+    getValidFloatingNumber(val) {
+        if (this.isNullOrEmpty(val)) {
+            return val;
+        } else {
+            while (val.length > 0) {
+                let tmp = parseFloat(val);
+                if (tmp == val || (val[val.length - 1] == '.' && val.substr(0, val.length - 1) == tmp)) {
+                    return val;
+                } else {
+                    val = val.substr(0, val.length - 1);
+                }
+            }
+            return val;
         }
     }
 }

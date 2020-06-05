@@ -1,4 +1,4 @@
-// LINT_TAG B648CE375A08AC02A0599C2E42416A63F0EC56E30BC9D7CA88079C9F9821753A
+// LINT_TAG F5F6167294E07D893AA871E22F7CBF947E3E70E42718531FCE548E62F116FABF
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -93,6 +93,9 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
             } else {
                 this.domain.clear();
                 this.domain.criteriaGridData = data.riCommCritList;
+                this.domain.criteriaGridData = this.domain.criteriaGridData.map((data) => {
+                    return this.fixDecimalPrecision(data);
+                });
                 this.domain.newQueryExecuted = true;
                 this.domain.modifiedCritRecord = null;
                 this.$state.go( 'app.ricommoncriteria.ricommoncriterialist' );
