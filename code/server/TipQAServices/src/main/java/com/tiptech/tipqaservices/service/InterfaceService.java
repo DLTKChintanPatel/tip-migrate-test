@@ -1,4 +1,4 @@
-// LINT_TAG CB6B665C48D15004C0764ED87141BB93E03E3452CE661906BAC641380EC2D35A
+// LINT_TAG 5277D01D0A05F18F9D80790507FBC9F0BA9D26668D7E105F15C45C239566A5B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2499,7 +2499,7 @@ public class InterfaceService {
                 case "Customer":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgCustomerData());
                     objects.addAll(req.getSavedOrUpdatedObj().getStgCustomerSitesData());
-                    if(req.getSavedOrUpdatedObj().getStgReceiverDatesData() != null) {
+                    if(req.getSavedOrUpdatedObj().getStgCustomerSiteContactsData() != null) {
                         objects.addAll(req.getSavedOrUpdatedObj().getStgCustomerSiteContactsData());
                     }
                     break;
