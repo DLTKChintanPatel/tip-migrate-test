@@ -1,4 +1,4 @@
-// LINT_TAG 466D06AD9F4696074868E76293CFDDEB8090B7F865050B97A8735AA46EBCFB64
+// LINT_TAG 442C93164A1045E721322CE5443F962D0902ABA64D854449D811A6F49127787B
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -1440,9 +1440,16 @@ class maintainenceController extends configurationInterface {
             gridFilters[0][1] = "<>";
             gridFilters[2][1] = "<>";
         }
-        if (gridFilters[0] === "!" && gridFilters[1][1] == "=") {
-            gridFilters[1][1] = "<>";
+        if (gridFilters[0] === "!") {
+            if (gridFilters[1][1] === "or") {
+                for (let i = 0; i < gridFilters[1].length; i = i + 2) {
+                    gridFilters[1][i][1] = "<>";
+                }
+            } else {
+                gridFilters[1][1] = "<>";
+            }
             this.prepareFilterOptionsList(gridFilters[1], filterOptionsList, agentGrid);
+            return;
         }
         if (gridFilters[1] !== "and" && gridFilters[1] !== "or") {
             if (filterOptionsList.length > 0) {
