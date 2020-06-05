@@ -1,4 +1,4 @@
-// LINT_TAG 42E05842D117FD839AE9B919EEB57D6556A0C7624DE8CB67DDBDA694056672DF
+// LINT_TAG 9145A07D39D20FD40E0A59BF161C185E0229E352D407DCF1330FBBD133A5382B
 'use strict';
 import $log from 'hlog';
 import BinLocationController from '../binLocation.controller';
@@ -45,6 +45,9 @@ class BinLocationListController extends BinLocationController {
         gridConfig.columns = this.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
         gridConfig.editing = {
             "mode": 'row'
         };
@@ -65,10 +68,13 @@ class BinLocationListController extends BinLocationController {
                 }
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            superOnRowScroll(e);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );

@@ -1,7 +1,7 @@
-// LINT_TAG 96417C1F96A031231809AD174465F49B51AEC076318B62EEE7C7F58F4258E238
+// LINT_TAG CFC404883E266B3C0D6796F15398BA2030BDE64D21A8C7B5EF793ABBB51DF423
 'use strict';
 import $log from 'hlog';
-import MachineCodeController from '../machineCode.controller'
+import MachineCodeController from '../machineCode.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class MachineCodeListController extends MachineCodeController {
     constructor(machineCodeListService, dataService, $state, machineCodeDomain, $stateParams, $q, $scope, $location, $timeout, machineCodeService, messageDialogBoxService) {
-        super("machineCodeList", machineCodeService, dataService, $state, machineCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("machineCodeList", machineCodeService, dataService, $state, machineCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.machineCodeListService = machineCodeListService;
@@ -45,14 +45,14 @@ class MachineCodeListController extends MachineCodeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -71,7 +71,7 @@ class MachineCodeListController extends MachineCodeController {
                     e.component.selectRowsByIndexes(0);
                     self.machineCodeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.machineCodeRowData) {
-                        this.domain.currentSelectedRecord = self.machineCodeRowData
+                        this.domain.currentSelectedRecord = self.machineCodeRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -100,6 +100,11 @@ class MachineCodeListController extends MachineCodeController {
             this.setAccess();
         };
 
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            superOnRowScroll(e);
+        };
+
         gridConfig.stateStoring = initGridStateStoring(self, self.machineCodeGridContainer, self.machineCodeGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.machineCodeGridContainer, self.machineCodeGridGenericName, self.gridConfigList, self.vari[0]);
@@ -108,7 +113,7 @@ class MachineCodeListController extends MachineCodeController {
             if (gridDoubleClick(e)) {
                 this.$state.go('app.codemaintenance.machinecode.machinecodeformview');
             } else {
-                this.domain.currentSelectedRecord = e.data
+                this.domain.currentSelectedRecord = e.data;
                 this.setAccess();
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
                 this.changeSelectedRow();
