@@ -1,4 +1,4 @@
-// LINT_TAG AE304796C998DC6D29C0D8E7E723023C768E12A1C644B4E5F699A908D59758D3
+// LINT_TAG 26E278C331B2C96CC91C676D3C2ABB60E6FCFDE9CFC11F3FEE113D0392B6C7BC
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -68,6 +68,9 @@ class CustomerMasterListController extends CustomerMasterController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -86,11 +89,14 @@ class CustomerMasterListController extends CustomerMasterController {
                 self.loadCustomerSiteData(false);
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.customerListGridData.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.customerListGridData[self.domain.customerListGridData.indexOf(e.selectedRowsData[0])];
             self.loadCustomerSiteData(false);
+            superOnRowScroll(e);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );

@@ -1,4 +1,4 @@
-// LINT_TAG AFBED301E46D3E4380E8922126F8A68D1A9A32F26A055650DA2F8440A71CE65F
+// LINT_TAG 890CB157D2FC597ED6E8E7081AD52BD436B61CE89F209CEAC0A9D66A20813DE4
 'use strict';
 import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
@@ -107,13 +107,20 @@ class DefaultController extends RiParametersController {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX_OK);
                     this.aqlArrayList = [];
                 } else {
-                    this.aqlArrayList = [];
+                    let initAqlArrayList = [];
                     for (let item of data.aqlSampleList) {
-                        if (this.aqlArrayList.indexOf(item.aql) == -1) {
-                            this.aqlArrayList.push(item.aql);
+                        if (initAqlArrayList.indexOf(item.aql) == -1) {
+                            initAqlArrayList.push(item.aql);
                         }
                     }
-                    this.aqlArrayList.sort;
+                    let index = 0;
+                    this.aqlArrayList = [];
+                    for (let item of initAqlArrayList) {
+                        this.aqlArrayList.push({
+                            "aql":   item,
+                            "order": index++
+                        });
+                    }
                 }
             } );
         } else {
@@ -132,13 +139,20 @@ class DefaultController extends RiParametersController {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX_OK);
                     this.asAqlArrayList = [];
                 } else {
-                    this.asAqlArrayList = [];
+                    let initAqlArrayList = [];
                     for (let item of data.aqlSampleList) {
-                        if (this.asAqlArrayList.indexOf(item.aql) == -1) {
-                            this.asAqlArrayList.push(item.aql);
+                        if (initAqlArrayList.indexOf(item.aql) == -1) {
+                            initAqlArrayList.push(item.aql);
                         }
                     }
-                    this.asAqlArrayList.sort();
+                    let index = 0;
+                    this.asAqlArrayList = [];
+                    for (let item of initAqlArrayList) {
+                        this.asAqlArrayList.push({
+                            "aql":   item,
+                            "order": index++
+                        });
+                    }
                 }
             } );
         } else {

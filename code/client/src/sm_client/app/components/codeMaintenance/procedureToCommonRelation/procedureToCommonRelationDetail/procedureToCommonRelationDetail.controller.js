@@ -1,4 +1,4 @@
-// LINT_TAG F5639A303FE8BBB22B02BFAC6B36ED256EC92A7A8BE7EA978187D3D0BF6DA6E0
+// LINT_TAG 6971FF98BAC55CC837D137C9CC20F932A4DFD0059F62D8D770BE79D84730BCDE
 'use strict';
 import $log from 'hlog';
 import ProcedureToCommonRelationController from '../procedureToCommonRelation.controller';
@@ -535,8 +535,20 @@ class ProcedureToCommonRelationListController extends ProcedureToCommonRelationC
                     angular.element( "#procedureToCommonRelationDetailWarningModal" ).modal( "show" );
                     deferred.reject();
                 } else {
+                    let initAqlArrayList = [];
+                    for (let item of data.aqlSampleList) {
+                        if (initAqlArrayList.indexOf(item.aql) == -1) {
+                            initAqlArrayList.push(item.aql);
+                        }
+                    }
+                    let index = 0;
                     this.aqlArrayList = [];
-                    this.aqlArrayList =  data.aqlSampleList;
+                    for (let item of initAqlArrayList) {
+                        this.aqlArrayList.push({
+                            "aql":   item,
+                            "order": index++
+                        });
+                    }
                     deferred.resolve();
                 }
             } );

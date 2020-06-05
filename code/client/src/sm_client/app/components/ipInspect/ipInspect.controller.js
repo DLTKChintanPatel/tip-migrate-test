@@ -1,4 +1,4 @@
-// LINT_TAG 306219635DE394D63377A66242543899119A9EFF89354450C6C7A298418496A6
+// LINT_TAG BE9B9943768080718E07718A75C387A400D2E9A9A376DCDCB01F58CDE6E2CB9D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1317,20 +1317,10 @@ class IpInspectController extends ComponentController {
                 this.domain.setFlagChange( false );
                 this.lastIP();
                 break;
-            case "ipTypeWarn":
-                this.newRec.iptype = 'F';
-                this.headerText ();
-                break;
             case "faiNotComplete":
                 this.domain.ipDto.faiIpsn = this.faiRecs[0].ipsn;
                 this.newRec.iptype = 'F';
                 this.headerText ();
-                break;
-            case "statusCToSWarn":
-                this.statusChange("S");
-                break;
-            case "statusSToWWarn":
-                this.statusChange("W");
                 break;
             default: {
                 var self = this;
@@ -1352,17 +1342,8 @@ class IpInspectController extends ComponentController {
     clickWarningNo () {
         angular.element( '#warningMessYesNo' ).modal( 'hide' );
         switch ( this.ynSelect ) {
-            case "ipTypeWarn":
-                this.domain.ipDto.faiIpsn = null;
-                this.domain.focusId = "iptype";
-                this.doFocus();
-                break;
             case "faiNotComplete":
                 this.domain.ipDto.faiIpsn = null;
-                break;
-            case "statusCToSWarn":
-                break;
-            case "statusSToWWarn":
                 break;
             default:
                 this.doFocus();
@@ -1517,13 +1498,13 @@ class IpInspectController extends ComponentController {
             "lockSN":       lockSn,
             "moduleCode":   "IP"
         };
-        this.dataService.lockRecord(params).then( result => {
+        return this.dataService.lockRecord(params).then( result => {
             if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
                 this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
                 this.domain.lockedByOther = false;
+                this.domain.lockedSn = lockSn;
             }
         });
-        this.domain.lockedSn = lockSn;
     }
 
     checkRecordLockStatus(lockSn) {
@@ -2679,9 +2660,16 @@ class IpInspectController extends ComponentController {
         this.headerText();
         if ( this.iptypeSetFlag && this.newRec.iptype != 'F' && this.myType.notifyFai === 'T' ) {
             let msg = this.vari[0].FAI_NOT_ON_FILE.replace( "%1%", this.newRec.partNumber );
-            this.setIpInspectYesNoMessage( msg );
-            this.ynSelect = "ipTypeWarn";
-            angular.element( '#warningMessYesNo' ).modal( 'show' );
+            this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.newRec.iptype = 'F';
+                    this.headerText ();
+                } else {
+                    this.domain.ipDto.faiIpsn = null;
+                    this.domain.focusId = "iptype";
+                    this.doFocus();
+                }
+            });
         } else if ( this.iptypeSetFlag && this.newRec.iptype != 'F' ) {
             this.domain.ipDto.faiIpsn = null;
         }
@@ -3119,9 +3107,11 @@ class IpInspectController extends ComponentController {
     reverseIP() {
         if (this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipRecordPk) {
             if (this.domain.inspectDetails.ipRec.inspStatus == "C") {
-                this.domain.ipInspectYesNoMessage = this.vari[0].DO_YOU_WANT_TO_REVERSE_IP_TO_A_STARTED_STATUS;
-                this.ynSelect = "statusCToSWarn";
-                angular.element( '#warningMessYesNo' ).modal( 'show' );
+                this.messageDialogBoxService.show("DO_YOU_WANT_TO_REVERSE_IP_TO_A_STARTED_STATUS", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.statusChange("S");
+                    }
+                });
                 return;
             } else if (this.domain.inspectDetails.ipRec.inspStatus == "S") {
                 if (this.domain.inspectDetails.ipRec.qtyAccepted > 0 || this.domain.inspectDetails.ipRec.qtyScrap > 0 || this.domain.inspectDetails.ipRec.qtyMrb > 0) {
@@ -3130,8 +3120,11 @@ class IpInspectController extends ComponentController {
                     return;
                 } else if (this.domain.inspectDetails.ipRec.qtyAccepted == 0 && this.domain.inspectDetails.ipRec.qtyScrap == 0 && this.domain.inspectDetails.ipRec.qtyMrb == 0) {
                     this.domain.ipInspectYesNoMessage = this.vari[0].REVERSE_TO_W_WARNING;
-                    this.ynSelect = "statusSToWWarn";
-                    angular.element( '#warningMessYesNo' ).modal( 'show' );
+                    this.messageDialogBoxService.show("REVERSE_TO_W_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.statusChange("W");
+                        }
+                    });
                     return;
                 }
             }
@@ -3411,6 +3404,7 @@ class IpInspectController extends ComponentController {
 
     //Initiate IP
     initiateIPModal() {
+        this.lockRecord();
         this.isInitiating =  true;
         this.setDataForNewRecord(true);
         this.loadHeaderAndLayout();
@@ -4153,13 +4147,23 @@ class IpInspectController extends ComponentController {
         this.firstKeyResultLoad = true;
 
         if ( this.keyDataList && this.keyDataList.length > 0) {
+            this.lockRecord(this.domain.inspectDetails.ipRec.ipsn).then( () => {
+                if (this.domain.lockedSn == this.domain.inspectDetails.ipRec.ipsn) {
             this.keyDataMapSource = new DevExpress.data.DataSource( {
                 "store":    this.keyDataList,
                 "paginate": false
             } );
             this.keyDataGridConfig = this.getKeyDataGridConfig();
             angular.element( '#modifyKeyDataModal' ).modal( 'show' );
+                } else {
+                    this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
+            });
+    }
+    }
+
+    modifyKeyDataCancel() {
+        this.unlockIP(false);
     }
 
     modifyKeyDataClickOk() {
@@ -4188,6 +4192,7 @@ class IpInspectController extends ComponentController {
                         this.messageDialogBoxService.show("UPDATE_FAILED", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 }
+                this.unlockIP(false);
             });
         });
     }

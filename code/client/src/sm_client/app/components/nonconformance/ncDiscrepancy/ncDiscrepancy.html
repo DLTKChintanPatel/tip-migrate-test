@@ -436,7 +436,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <label>{{vm.vari[0].ASSEMBLY_PART_NUMBER_DESCRIPTION}}</label>                    
+                                    <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSEMBLY_PART_NUMBER_DESCRIPTION}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input type="text" ng-model="vm.popup75Obj.assemblyPartDesc" class="form-control" readonly>
@@ -452,7 +452,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <label>{{vm.vari[0].PART_CRITICALITY_DESCRIPTION}}</label>                    
+                                    <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_CRITICALITY_DESCRIPTION}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input type="text" ng-model="vm.popup75Obj.partCriticalityDesc" class="form-control" readonly>

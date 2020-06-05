@@ -1,4 +1,4 @@
-// LINT_TAG 547BE3D4E88EDB46909C5A2EE332A76BF63C76AA294C8EA37687629DFC0C847B
+// LINT_TAG C0A093A4B2A623F4A0B3C95C8CD9F53422407CEEA07788DD3F493B1B43265E5A
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -2189,21 +2189,31 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     reassignAmPrompt() {
-        this.findFormLoaded.reassign = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            if ( !this.isNullOrEmpty(this.amRecord.amsn) && this.amRecord.amsn != 0 ) {
-                if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
-                    this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-                    angular.element('#warningMess').modal('show');
-                } else {
+        if ( this.isNullOrEmpty(this.amRecord.amsn) || this.amRecord.amsn == 0 ) {
+            this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN;
+            angular.element('#warningMess').modal('show');
+            return;
+        }
+        if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
+            this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
+            angular.element('#warningMess').modal('show');
+            return;
+        }
+        this.lockAudit(this.amRecord.amsn).then( () => {
+            if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
+                this.findFormLoaded.reassign = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     angular.element('#reassignModel').modal('show');
                     openReassignModal(this.amRecord.auditType, this, "AM");
-                }
+                }, 0);
             } else {
-                this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN;
-                angular.element('#warningMess').modal('show');
+                this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
             }
-        }, 0);
+        });
+    }
+
+    cancelReassignModal() {
+        this.unlockAudit();
     }
 
     reassignAm(toWho) {
@@ -2223,10 +2233,12 @@ class AuditIdentificationController extends AuditProcessController {
                     this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.data.assignedTo;
                     angular.element('#warningMess').modal('show');
                 }
+                this.unlockAudit();
             });
         } else {
             this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN;
             angular.element('#warningMess').modal('show');
+            this.unlockAudit();
         }
     }
 
@@ -2251,7 +2263,6 @@ class AuditIdentificationController extends AuditProcessController {
 
     // Audit set Parameters
     openAuditSetParameters(isPreview) {
-        angular.element('#setAuditParams').modal('show');
         this.setParams = {
             "supplier":     this.auditIdentificationData.amRecord.supplier,
             "siteCode":     this.auditIdentificationData.amRecord.siteCode,
@@ -2311,6 +2322,23 @@ class AuditIdentificationController extends AuditProcessController {
         }
 
         this.isFromPreview = isPreview ? true : false;
+        if (isPreview) {
+            angular.element('#setAuditParams').modal('show');
+        } else {
+            this.lockAudit(this.domain.selectedListRow.amsn).then( () => {
+                if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
+                    angular.element('#setAuditParams').modal('show');
+                } else {
+                    this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        }
+    }
+
+    cancelSetAuditParameters(isPreview) {
+        if (!isPreview) {
+            this.unlockAudit();
+        }
     }
 
     clickOkSetAuditParameters(isPreview) {
@@ -2366,7 +2394,10 @@ class AuditIdentificationController extends AuditProcessController {
                     this.clearRecordChanged();
                     self.$state.go('app.auditprocess.auditresult');
                 }
-                this.isFromPreview = false;
+            }
+            this.isFromPreview = false;
+            if (!isPreview) {
+                this.unlockAudit();
             }
         });
     }

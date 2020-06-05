@@ -1,7 +1,7 @@
-// LINT_TAG 94F1FE0AD3D5E16BC7B33FBD4A38E19CFE6430E18F934EE0CFE6D967E3EE9744
+// LINT_TAG 9FB5F5753A1DBE67696D97B0EC827CCC791A9DEEC69F5C1904C0D6676179DA61
 'use strict';
 import $log from 'hlog';
-import FindingCodeController from '../findingCode.controller'
+import FindingCodeController from '../findingCode.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class FindingCodeListController extends FindingCodeController {
     constructor(findingCodeListService, dataService, $state, findingCodeDomain, $stateParams, $q, $scope, $location, $timeout, findingCodeService, messageDialogBoxService) {
-        super("findingCodeList", findingCodeService, dataService, $state, findingCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("findingCodeList", findingCodeService, dataService, $state, findingCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.findingCodeListService = findingCodeListService;
@@ -44,14 +44,14 @@ class FindingCodeListController extends FindingCodeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -70,7 +70,7 @@ class FindingCodeListController extends FindingCodeController {
                     e.component.selectRowsByIndexes(0);
                     self.findingCodeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.findingCodeRowData) {
-                        this.domain.currentSelectedRecord = self.findingCodeRowData
+                        this.domain.currentSelectedRecord = self.findingCodeRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -103,11 +103,17 @@ class FindingCodeListController extends FindingCodeController {
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.findingCodeGridContainer, self.findingCodeGridGenericName, self.gridConfigList, self.vari[0]);
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            superOnRowScroll(e);
+        };
+
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
                 this.$state.go('app.codemaintenance.findingcode.findingcodeformview');
             } else {
-                this.domain.currentSelectedRecord = e.data
+                this.domain.currentSelectedRecord = e.data;
                 this.setAccess();
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
                 this.changeSelectedRow();

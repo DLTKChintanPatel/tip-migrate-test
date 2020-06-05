@@ -1,7 +1,7 @@
-// LINT_TAG E264B71DFFD7775669594DA6BFAC71884A73411DA150816278B2A7749D4E8FA5
+// LINT_TAG EA64F0E98728EE92C4E2BAA9F20A6FD84135ADA710D30F8BC541B364A7F3A04D
 'use strict';
 import $log from 'hlog';
-import InspectionLevelController from '../inspectionLevel.controller'
+import InspectionLevelController from '../inspectionLevel.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -14,7 +14,7 @@ import {
 
 class InspectionLevelListController extends InspectionLevelController {
     constructor(inspectionLevelListService, dataService, $state, inspectionLevelDomain, $stateParams, $q, $scope, $location, $timeout, inspectionLevelService) {
-        super("inspectionLevelList", inspectionLevelService, dataService, $state, inspectionLevelDomain, $stateParams, $q, $scope, $timeout)
+        super("inspectionLevelList", inspectionLevelService, dataService, $state, inspectionLevelDomain, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -44,21 +44,21 @@ class InspectionLevelListController extends InspectionLevelController {
         }
     }
 
-    loadData(){
+    loadData() {
         let params = {
-            businessUnit: this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         this.inspectionLevelListService.getInspectionLevel(params).then(data => {
-            if(data.message){
+            if (data.message) {
                 this.scope.$emit("SET_WARNING_MESS", data.message);
                 angular.element('#warningMess').modal('show');
             } else {
-                this.domain.originalGridData = data.inspectionLevelList; 
-                this.domain.currentRecordIndex = 0;   
+                this.domain.originalGridData = data.inspectionLevelList;
+                this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedRecord = {};
                 this.loadGridData();
             }
-        })
+        });
     }
 
     loadGridData() {
@@ -68,8 +68,8 @@ class InspectionLevelListController extends InspectionLevelController {
             this.inspectionLevelListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.inspectionLevelListData.slice(),
-            paginate: false
+            "store":    this.inspectionLevelListData.slice(),
+            "paginate": false
         });
         this.inspectionLevelGridConfig = this.getListGridConfig(this);
     }
@@ -85,14 +85,14 @@ class InspectionLevelListController extends InspectionLevelController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -111,7 +111,7 @@ class InspectionLevelListController extends InspectionLevelController {
                     e.component.selectRowsByIndexes(0);
                     self.inspectionLevelRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.inspectionLevelRowData) {
-                        this.domain.currentSelectedRecord = self.inspectionLevelRowData
+                        this.domain.currentSelectedRecord = self.inspectionLevelRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -146,9 +146,14 @@ class InspectionLevelListController extends InspectionLevelController {
             if (gridDoubleClick(e)) {
                 this.$state.go('app.codemaintenance.inspectionlevel.inspectionlevelformview');
             }
-            this.domain.currentSelectedRecord = e.data
+            this.domain.currentSelectedRecord = e.data;
             this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
             this.changeSelectedRow();
+        };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            superOnRowScroll(e);
         };
 
         return gridConfig;

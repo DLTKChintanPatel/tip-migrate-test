@@ -1,4 +1,4 @@
-// LINT_TAG E0A74D9C97A6EAD1D4FD0038E1C52D406986BFD41810A24A67201D857BE5C882
+// LINT_TAG C17514620DFD27BB58970AABF4671A55AEBA4B580101A1CA6C1B92EEC751DA89
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -780,13 +780,20 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     angular.element( "#ipCommonCriteriaDetailWarningModal" ).modal( "show" );
                     deferred.reject();
                 } else {
-                    this.aqlArrayList = [];
+                    let initAqlArrayList = [];
                     for (let item of data.aqlSampleList) {
-                        if (this.aqlArrayList.indexOf(item.aql) == -1) {
-                            this.aqlArrayList.push(item.aql);
+                        if (initAqlArrayList.indexOf(item.aql) == -1) {
+                            initAqlArrayList.push(item.aql);
                         }
                     }
-                    this.aqlArrayList.sort();
+                    let index = 0;
+                    this.aqlArrayList = [];
+                    for (let item of initAqlArrayList) {
+                        this.aqlArrayList.push({
+                            "aql":   item,
+                            "order": index++
+                        });
+                    }
                     deferred.resolve();
                 }
             } );

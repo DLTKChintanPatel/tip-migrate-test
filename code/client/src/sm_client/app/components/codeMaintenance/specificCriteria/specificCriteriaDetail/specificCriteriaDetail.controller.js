@@ -1,4 +1,4 @@
-// LINT_TAG EC44CEC1EDF50B49E406959E4929A26304F84792B8C4B108F87B6E32DD348181
+// LINT_TAG C37A02C311132ABC3FAE91AF96AF10AAB15BBCF2B08A75EA3560B63746B45C53
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -688,13 +688,20 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                     angular.element( "#specCriteriaDetailWarningModal" ).modal( "show" );
                     deferred.reject();
                 } else {
-                    this.aqlArrayList = [];
+                    let initAqlArrayList = [];
                     for (let item of data.aqlSampleList) {
-                        if (this.aqlArrayList.indexOf(item.aql) == -1) {
-                            this.aqlArrayList.push(item.aql);
+                        if (initAqlArrayList.indexOf(item.aql) == -1) {
+                            initAqlArrayList.push(item.aql);
                         }
                     }
-                    this.aqlArrayList.sort();
+                    let index = 0;
+                    this.aqlArrayList = [];
+                    for (let item of initAqlArrayList) {
+                        this.aqlArrayList.push({
+                            "aql":   item,
+                            "order": index++
+                        });
+                    }
                     deferred.resolve();
                 }
             } );

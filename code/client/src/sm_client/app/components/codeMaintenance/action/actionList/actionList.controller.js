@@ -1,7 +1,7 @@
-// LINT_TAG C2375EB432810BAF4485266B6C2A108D8DC75431606AD36F13825FE956C1D324
+// LINT_TAG FD59880ED24CEE38349B9DE571932ADBDAA2AFF14CC3B44CD9C2E94321FFF92D
 'use strict';
 import $log from 'hlog';
-import ActionController from '../action.controller'
+import ActionController from '../action.controller';
 import GridController from '../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class ActionListController extends ActionController {
     constructor(actionListService, dataService, $state, actionDomain, $stateParams, $q, $scope, $location, $timeout, actionService, messageDialogBoxService) {
-        super("actionList", actionService, dataService, $state, actionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("actionList", actionService, dataService, $state, actionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.actionListService = actionListService;
@@ -45,14 +45,14 @@ class ActionListController extends ActionController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -71,7 +71,7 @@ class ActionListController extends ActionController {
                     e.component.selectRowsByIndexes(0);
                     self.actionRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.actionRowData) {
-                        this.domain.currentSelectedRecord = self.actionRowData
+                        this.domain.currentSelectedRecord = self.actionRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -100,6 +100,11 @@ class ActionListController extends ActionController {
             this.setAccess();
         };
 
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            superOnRowScroll(e);
+        };
+
         gridConfig.stateStoring = initGridStateStoring(self, self.actionGridContainer, self.actionListGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.actionGridContainer, self.actionListGridGenericName, self.gridConfigList, self.vari[0]);
@@ -108,7 +113,7 @@ class ActionListController extends ActionController {
             if (gridDoubleClick(e)) {
                 this.$state.go('app.codemaintenance.action.actionformview');
             } else {
-                this.domain.currentSelectedRecord = e.data
+                this.domain.currentSelectedRecord = e.data;
                 this.setAccess();
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
                 this.changeSelectedRow();

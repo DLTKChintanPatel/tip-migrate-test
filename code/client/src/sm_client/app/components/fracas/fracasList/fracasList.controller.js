@@ -1,4 +1,4 @@
-// LINT_TAG 36B3F7D8D2228CA9A286254663E3EE5620DD62709F80C7F0F1B309AB175B2C08
+// LINT_TAG DA837BE9D928A165313E329048FEDEE5C5BFD549D4C0554FD4F886D8D9037C6A
 'use strict';
 import $log from 'hlog';
 import FracasController from '../fracas.controller';
@@ -62,7 +62,7 @@ class FracasListController extends FracasController {
         };
         gridConfig.paginate = false;
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'standard'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -109,9 +109,13 @@ class FracasListController extends FracasController {
                     } );
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            superOnRowScroll(e);
         };
+
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if ( e.key ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 640E0C500C3B77229E2ED314D0A5419119A59316E6712B75F5A1A8949925BC35
+// LINT_TAG 4BA170B424824FE12EB1BF7B0DE728B0C1FC003504E2E62E175F5FC99EAD04D7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -42,13 +42,20 @@ class IpGlobalParamsController extends ComponentController {
                     angular.element( "#riCommonCriteriaDetailWarningModal" ).modal( "show" );
                     deferred.reject();
                 } else {
-                    this.domain.aqlArrayList = [];
+                    let initAqlArrayList = [];
                     for (let item of data.data.aqlSampleList) {
-                        if (this.domain.aqlArrayList.indexOf(item.aql) == -1) {
-                            this.domain.aqlArrayList.push(item.aql);
+                        if (initAqlArrayList.indexOf(item.aql) == -1) {
+                            initAqlArrayList.push(item.aql);
                         }
                     }
-                    this.domain.aqlArrayList.sort();
+                    let index = 0;
+                    this.domain.aqlArrayList = [];
+                    for (let item of initAqlArrayList) {
+                        this.domain.aqlArrayList.push({
+                            "aql":   item,
+                            "order": index++
+                        });
+                    }
                     deferred.resolve();
                 }
                 this.domain.isAqlListDataLoaded = true;
