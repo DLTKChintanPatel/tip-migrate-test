@@ -1,4 +1,4 @@
-// LINT_TAG A21E3ACC26B3AA58E880957EC7DDC087BC55D0DD8F3D114A7A14F6FC9524179B
+// LINT_TAG 547F4D981EBEF43CE58EF78D1EACFFDF2A4996F04402FE217DC5B828FCE3A429
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1140,8 +1140,11 @@ public class InterfaceDAO {
         List<Predicate> predicates = getPredicatesFroStgGridData(domain, builder, root, businessUnit, hostMrpType, statuses, boundType, moduleCode, filterOptions);
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<Order> orderList = new ArrayList<>();
-        if(sortOptions != null && !sortOptions.isEmpty()) {
+        if(!Objects.isNull(sortOptions) && !sortOptions.isEmpty()) {
             for(DxDataGridCustomSourceSortDTO sortOption: sortOptions) {
+                if ("errorMsg".equals(sortOption.getSelector()) && checkClassHasField(domain, "errorMsgClob")) {
+                    sortOption.setSelector("errorMsgClob");
+                }
                 if(sortOption.isDesc()) {
                     orderList.add(builder.desc(root.get(sortOption.getSelector())));
                 } else {
@@ -1149,7 +1152,8 @@ public class InterfaceDAO {
                 }
             }
         }
-        if (checkClassHasField(domain, "hostLastImportDate")) {
+        if ((Objects.isNull(sortOptions) || sortOptions.stream().noneMatch(record -> "hostLastImportDate".equals(record.getSelector()))) &&
+                checkClassHasField(domain, "hostLastImportDate")) {
             orderList.add(builder.desc(root.get("hostLastImportDate")));
         }
         if (!orderList.isEmpty()) {
@@ -1175,10 +1179,13 @@ public class InterfaceDAO {
         return response.getSingleResult();
     }
 
-    private <T> void applyFilterOptions(CriteriaBuilder builder, List<Predicate> predicates, Root<T> root, List<FilterOptionsDTO> filterOptions) {
+    private <T> void applyFilterOptions(Class<T> domain, CriteriaBuilder builder, List<Predicate> predicates, Root<T> root, List<FilterOptionsDTO> filterOptions) {
         for (FilterOptionsDTO filterOption : filterOptions) {
             switch (filterOption.getFilterDataType()) {
                 case "string":
+                    if ("errorMsg".equals(filterOption.getFieldName()) && checkClassHasField(domain, "errorMsgClob")) {
+                        filterOption.setFieldName("errorMsgClob");
+                    }
                     switch (filterOption.getFilterType()) {
                         case "contains":
                             predicates.add(builder.like(root.get(filterOption.getFieldName()), "%" + filterOption.getStringValues().get(0) + "%"));
@@ -1243,6 +1250,11 @@ public class InterfaceDAO {
                         case "=":
                             predicates.add(root.get(filterOption.getFieldName()).in(filterOption.getDateValues()));
                             break;
+                        case "<>":
+                            Predicate notEqualPredicateFirst = builder.lessThan(root.get(filterOption.getFieldName()), filterOption.getDateValues().get(0));
+                            Predicate notEqualPredicateSecond = builder.greaterThanOrEqualTo(root.get(filterOption.getFieldName()), filterOption.getDateValues().get(1));
+                            predicates.add(builder.or(notEqualPredicateFirst, notEqualPredicateSecond));
+                            break;
                         default:
                             break;
                     }
@@ -1299,7 +1311,7 @@ public class InterfaceDAO {
         }
 
         if(!Objects.isNull(filterOptions) && !filterOptions.isEmpty()) {
-            applyFilterOptions(builder, predicates, root, filterOptions);
+            applyFilterOptions(domain, builder, predicates, root, filterOptions);
         }
 
         predicates.add(builder.in(root.get(businessUnitField)).value(businessUnit));
