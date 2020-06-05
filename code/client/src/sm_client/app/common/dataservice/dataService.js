@@ -1,5 +1,5 @@
 
-// LINT_TAG 879C7F75A4495EBB012FEB85CA89484C6C1A4353BFEBE04A1643DB8CB521406A
+// LINT_TAG 290118911FD80632F8E9677B4D7673FAB1787F32E0837DCA7743D250DED62087
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8769,6 +8769,10 @@ class DataService {
 
     getNcTraceableHistory(params) {
         return this.doPut('nc/getTraceableHistory', params);
+    }
+
+    emailReport(params) {
+        return this.doPut('emailReport', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,4 +1,4 @@
-// LINT_TAG 695FD96F99EDB1D6EA3E0E589C9EED8939D8BF09285CA3830B98FA3FDFD39360
+// LINT_TAG 4DAE23EF10EDA84898AD8E4F3E95A85D54AA49AD2DC019BA66481DD3586D700E
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -6,6 +6,7 @@ import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindFo
 import ComponentController from '../components.controller';
 import GridController, { getGridInstance, getToolBarConfig, gridDoubleClick, initGridStateStoring } from '../grid/grid.controller';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import { openEmailReport } from './../common/emailReport/emailReport.controller';
 
 class CorrectiveActionController extends ComponentController {
     constructor ( name, dataService, correctiveactiondomain, correctiveactionservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile, notificationService) {
@@ -939,6 +940,12 @@ class CorrectiveActionController extends ComponentController {
             document.body.removeChild( form );
         }
         return;
+    }
+
+    emailReport() {
+        if ( this.validateRequestData() ) {
+            openEmailReport(this, this.prepParamsForReport(), 'CaReportRequestDTO');
+        }
     }
 
     validateRequestData () {

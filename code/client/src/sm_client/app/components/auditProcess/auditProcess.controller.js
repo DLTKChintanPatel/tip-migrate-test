@@ -1,9 +1,10 @@
-// LINT_TAG 85FB7246C812F8228725E86EC8CC4BF731468299DA68D9256AB0DED586FF0D9D
+// LINT_TAG BD1FA6A0F578F75934D6F9EF56D5C95B7DD23A43623EC4DCE9A5C8CB8C6D1BA6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import { openEmailReport, openReportOption } from './../common/emailReport/emailReport.controller';
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 
 class AuditProcessController extends ComponentController {
@@ -748,11 +749,18 @@ class AuditProcessController extends ComponentController {
 
     downloadReport() {
         if (this.validateRequestData()) {
-            let form = this.constructDownloadForm();
+            openReportOption(this);
+        }
+    }
+
+    reportSelectChoice(choice) {
+        let form = this.constructDownloadForm();
+        if (choice == 'download') {
             form.submit();
             document.body.removeChild(form);
+        } else if (choice == 'email') {
+            openEmailReport(this, this.prepParamsForReport(), 'AmProcessReportDTO');
         }
-        return;
     }
 
     validateRequestData() {

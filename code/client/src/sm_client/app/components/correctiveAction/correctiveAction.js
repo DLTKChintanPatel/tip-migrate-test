@@ -1,4 +1,4 @@
-// LINT_TAG 9145B24E2B5133A0386599A7BCD920A14D785CB7266F550903606E50B88BFF66
+// LINT_TAG 9DA7FCEEDFB7FD8C13AC75F94F96761E501CF03375D182575E1249B9A30621F8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -28,38 +28,40 @@ import caProcessReportType from './caAdministration/caModuleSetup/caProcessRepor
 import 'angular-ui-sortable';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
 import LoginIdFindForm from '../common/loginIdFindForm/loginIdFindForm';
+import emailReport from './../common/emailReport/emailReport';
 
 let correctiveAction = angular.module('app.correctiveaction', [
     'ui.router',
     'ui.bootstrap',
-     caList.name,
-     caIdentification.name,
-     caCauseCorrectiveAction.name,
-     caClosure.name,
-     caDiscrepancy.name,
-     caApprovals.name,
-     caFollowUp.name,
-     caTaskPlan.name,
-     caActionHistory.name,
-     'infodrilldownform',
-     caType.name,
-     caReports.name,
-     caLetter.name,
-     caProcessReportType.name,
-     messageDialogBox.name,
-     LoginIdFindForm.name
+    caList.name,
+    caIdentification.name,
+    caCauseCorrectiveAction.name,
+    caClosure.name,
+    caDiscrepancy.name,
+    caApprovals.name,
+    caFollowUp.name,
+    caTaskPlan.name,
+    caActionHistory.name,
+    'infodrilldownform',
+    caType.name,
+    caReports.name,
+    caLetter.name,
+    caProcessReportType.name,
+    messageDialogBox.name,
+    LoginIdFindForm.name,
+    emailReport.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.correctiveaction', {
-                abstract: true,
-                url: '/correctiveaction',
-                template: '<correctiveaction></correctiveaction>'
+                "abstract": true,
+                "url":      '/correctiveaction',
+                "template": '<correctiveaction></correctiveaction>'
             });
     })
-.directive('correctiveaction', correctiveActionComponent)
-.factory('correctiveactiondomain', correctiveActionDomain.factory)
-.factory('correctiveactionservice', correctiveActionService.factory);
+    .directive('correctiveaction', correctiveActionComponent)
+    .factory('correctiveactiondomain', correctiveActionDomain.factory)
+    .factory('correctiveactionservice', correctiveActionService.factory);
 export default correctiveAction;

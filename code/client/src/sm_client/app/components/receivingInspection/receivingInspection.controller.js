@@ -1,8 +1,9 @@
-// LINT_TAG B4DCFA2288CF792F2B6E89FCFF8555D2AF888C6CC62C6E1A94FF1B7C47849D14
+// LINT_TAG 770C16D2261B759ADEF4FB160148CC554C3A11D486F6EE1DADBE5EB42213799
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import { openEmailReport } from './../common/emailReport/emailReport.controller';
 
 class ReceivingInspectionController extends ComponentController {
     constructor(name, receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, loadRiSetupData = true, notificationService) {
@@ -902,6 +903,10 @@ class ReceivingInspectionController extends ComponentController {
             form,
             allowPrint
         };
+    }
+
+    emailReport() {
+        openEmailReport(this, this.prepParamsForReport(), 'ReceivingInspectionRecordRequestDTO');
     }
 
     addFieldsToDownloadForm(form) {

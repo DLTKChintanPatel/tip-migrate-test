@@ -595,6 +595,7 @@
                 <h5 class="modal-title text-center">{{vm.vari[0].IP_PROCESS}}</h5>
                 <div class="modal-title text-right">
                     <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                    <button type="button" style="margin-left: 10px;" class="btn btn-default" ng-click="vm.emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button></button>
                     <button type="button" class="btn-sm btn-primary" ng-click="vm.downloadReport('Report')"><i
                             class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
@@ -782,3 +783,5 @@
         </div>
     </div>
 </div>
+
+<tipemailreport lang='vm.vari[0]' pagescope='vm'></tipemailreport>

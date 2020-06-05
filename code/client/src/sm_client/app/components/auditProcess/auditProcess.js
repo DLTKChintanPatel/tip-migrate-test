@@ -1,4 +1,4 @@
-// LINT_TAG 654043F246281F27598C4B4F0B1086325B528DA4E71E4555564B38785F591089
+// LINT_TAG 411800E99CA1A0989C98C32DE27A415B84BF33957B231B7609B2086E15714856
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,9 +19,10 @@ import auditSchedulingQuery from './auditSchedulingQuery/auditSchedulingQuery';
 // import auditResult from './auditResult/auditResult';
 import auditProcessDomain from './auditProcess.domain';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
-import amType from '../auditAdministration/amType/amType'
+import amType from '../auditAdministration/amType/amType';
 import 'angular-ui-sortable';
 import queryBuilder from './../common/queryBuilder/queryBuilder';
+import emailReport from './../common/emailReport/emailReport';
 
 let auditProcess = angular.module('app.auditprocess', [
     'ui.router',
@@ -34,19 +35,20 @@ let auditProcess = angular.module('app.auditprocess', [
     'auditSchedulingQuery',
     'infodrilldownform',
     amType.name,
-    queryBuilder.name
+    queryBuilder.name,
+    emailReport.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.auditprocess', {
-                abstract: true,
-                url: '/auditprocess',
-                template: '<auditprocess></auditprocess>'
+                "abstract": true,
+                "url":      '/auditprocess',
+                "template": '<auditprocess></auditprocess>'
             });
     })
-.directive('auditprocess', auditProcessComponent)
-.factory('auditprocessdomain', auditProcessDomain.factory)
-.factory('auditprocessservice', auditProcessService.factory);
+    .directive('auditprocess', auditProcessComponent)
+    .factory('auditprocessdomain', auditProcessDomain.factory)
+    .factory('auditprocessservice', auditProcessService.factory);
 export default auditProcess;

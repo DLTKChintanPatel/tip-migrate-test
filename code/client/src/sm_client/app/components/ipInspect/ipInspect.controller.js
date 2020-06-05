@@ -1,4 +1,4 @@
-// LINT_TAG EEC718AC8ACE286EF363CDC9326E6F944952C8EA83030E42D9E2EC76D9E72F63
+// LINT_TAG 306219635DE394D63377A66242543899119A9EFF89354450C6C7A298418496A6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -19,6 +19,7 @@ import { runClockOn } from '../common/sfeClock/sfeClock.controller';
 import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
 import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFindForm.controller';
+import { openEmailReport } from '../common/emailReport/emailReport.controller';
 import Enums from '../common/enums';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../grid/grid.controller';
@@ -3934,6 +3935,42 @@ class IpInspectController extends ComponentController {
                 angular.element('#downloadCommentsModel').modal('hide');
             });
         }
+    }
+
+    emailReport() {
+        openEmailReport(this, this.prepParamsForReport(), 'IpReportRequestDTO');
+    }
+
+    prepParamsForReport() {
+        let ipsnList = [];
+        if (this.processReport.reportOption === "selectedCurIp") {
+            if (!this.domain.ipSelectRow) {
+                return;
+            }
+            ipsnList.push(this.domain.ipSelectRow.ipsn);
+        } else if ( this.processReport.reportOption === "selectedIp") {
+            ipsnList = this.domain.allSelectedListRows.map( ipRecord => {
+                return ipRecord.ipsn;
+            });
+        } else {
+            ipsnList = this.domain.ipInspectListGridData.map( ipRecord => {
+                return ipRecord.ipsn;
+            });
+        }
+        let params = {
+            'businessUnit':          this.userData.businessUnit,
+            'reportOption':          this.processReport.reportOption,
+            'reportLayout':          this.processReport.reportLayout,
+            'includeCriteria':       this.processReport.includeInspectionCriteria,
+            'includeMeasurement':    this.processReport.includeDetailedManagementResult,
+            'measurementInCriteria': this.processReport.printWithCriteria,
+            'printAttachment':       this.processReport.printRelatedAttachments,
+            'includeGraphicImage':   this.processReport.includeGraphicImageOnHeader,
+            'includeToolNumberList': this.processReport.includeToolNumberList,
+            'showSqlQuery':          this.processReport.showSqlQueryOnReport,
+            'ipsnList':              ipsnList
+        };
+        return params;
     }
 
     handleNcValidationErrors(message) {

@@ -1,4 +1,4 @@
-// LINT_TAG B98E147218DC9999A8B40FA9BF922302C27ADF0766C72F770F245661E0F496F3
+// LINT_TAG 2F88CE9F458F377029578652DA5FE90F27EDD88BAE24B0E0510D85026D31610B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12,6 +12,7 @@ import { hideFirstPane, showFirstPane } from '../splitter/splitter';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/linkedCaCreationPrompt.controller';
 import { openStepOrderFindForm } from './../common/stepOrderFindForm/stepOrderFindForm.controller';
+import { openEmailReport } from './../common/emailReport/emailReport.controller';
 import * as dx from 'DevExpress/dist/js/dx.all';
 
 class NonconformanceController extends ComponentController {
@@ -472,6 +473,10 @@ class NonconformanceController extends ComponentController {
         document.body.appendChild(form);
 
         return form;
+    }
+
+    emailReport() {
+        openEmailReport(this, this.prepParamsForReport(), 'NcReportRequestDTO');
     }
 
     addFieldsToDownloadForm(form) {
