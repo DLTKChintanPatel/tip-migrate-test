@@ -3,6 +3,7 @@
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
+import { setupConditionFormat, openConditionFormat } from '../../common/conditionFormat/conditionFormat.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import { openMassReassCommForNcCa } from '../../common/massReassCommForNcCa/massReassCommForNcCa.controller';
 
@@ -28,6 +29,7 @@ class CaListController extends CorrectiveActionController {
         $log.info("internalUser: ", this.internalUser, this.userData.suppliers.length);
         this.firstLoad = true;
         this.caListGridData = [];
+        this.formattingConditions = [];
         this.domain.setProcessEnabled( false );
 
         this.autoload = ((this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) || this.passedQuery) ? false : true;
@@ -108,6 +110,10 @@ class CaListController extends CorrectiveActionController {
             $log.info( "Broadcast for prep_querybuilder" );
             $scope.$broadcast( "PREP_QUERYBUILDER", self.queryArg );
         } );
+
+        $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
+            setupConditionFormat(self, "CA");
+        });
 
         $scope.$on( 'CA_RECORD_CHANGED', function () {
             self.changeSelectedRow(false);
@@ -325,6 +331,12 @@ class CaListController extends CorrectiveActionController {
             }
             self.lastRowCLickedId = e.rowIndex;
         };
+        gridConfig.onRowPrepared = (e) => {
+            $log.info('onRowPrepared', e);
+            if (e.rowType == 'data') {
+                self.formatRows(e);
+            }
+        };
         gridConfig.stateStoring = initGridStateStoring( this, this.caListGridContainer, this.caListConfigGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.caListGridContainer, self.caListConfigGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
@@ -341,10 +353,31 @@ class CaListController extends CorrectiveActionController {
                 }
             };
             e.toolbarOptions.items.push( mr );
+
+             //Add conditional formatting icons
+             let settings = {
+                "location": "after",
+                "widget":   "dxButton",
+                "options":  {
+                    "hint":     self.vari[0].CONDITIONAL_FORMATTING,
+                    "disabled": false,
+                    "icon":     "fa fa-dashboard",
+                    "onClick":  function () {
+                        self.openConditionalFormattingModal();
+                    },
+                }
+            };
+
+            e.toolbarOptions.items.unshift(settings);
+
             //Add pivot grid button
             activatePivotGrid( e, this.vari[0], this.findFormLoaded );
         };
         return gridConfig;
+    }
+
+    openConditionalFormattingModal() {
+        openConditionFormat();
     }
 
     getDataAndGo(source) {
@@ -613,6 +646,169 @@ class CaListController extends CorrectiveActionController {
             return true;
         }
         return false;
+    }
+
+    formatRows(e) {
+        $log.info("formatRows", e);
+        if (e.rowType == 'data') {
+            for (let i = 0; i < this.formattingConditions.length; i++) {
+                let cf = this.formattingConditions[i];
+                if ( cf.enabled == 'T') {
+                    let appliesToRow = this.processFormatGroup(cf.details, e.data);
+                    //If condition conflicts with each other than later condition will override previous condition
+                    if (appliesToRow && cf.fillColor) {
+                        e.rowElement.css('background', cf.fillColor);
+                        e.rowElement.removeClass("dx-row-alt");
+                    }
+                    if (appliesToRow && cf.textColor) {
+                        e.rowElement.css('color', cf.fillColor);
+                    }
+                }
+            }
+        }
+    }
+
+    processFormatGroup(group, data) {
+        $log.info("processFormatGroup", group);
+        let relation = group.relation;
+        let conditions = group.conditions;
+        if (relation == 'AND') {
+            for (let i = 0; i < conditions.length; i++) {
+                let obj = conditions[i];
+                let res;
+                if (obj.conditions) {
+                    res = this.processFormatGroup(obj, data);
+                } else {
+                    res = this.processFormatCriteria(obj, data);
+                }
+                if (!res) {
+                    return false;
+                }
+            }
+            return true;
+        } else {
+            for (let i = 0; i < conditions.length; i++) {
+                let obj = conditions[i];
+                let res;
+                if (obj.conditions) {
+                    res = this.processFormatGroup(obj, data);
+                } else {
+                    res = this.processFormatCriteria(obj, data);
+                }
+                if (res) {
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+
+    nextEscDateProcess(lval, compare, rarr) {
+        let res = false;
+        for (let i = 0; i < rarr.length; i++) {
+            let val = rarr[i];
+            switch (compare) {
+                case "EQUALS2":
+                    if (lval == val) {
+                        res = true;
+                    }
+                    break;
+                case "NOTEQ2":
+                    if (lval != val) {
+                        res = true;
+                    }
+                    break;
+                case "GTEQ2":
+                    if (lval >= val) {
+                        res = true;
+                    }
+                    break;
+                case "LTEQ2":
+                    if (lval <= val) {
+                        res = true;
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+        return res;
+    }
+
+    numberProcess(lval, compare, rarr) {
+        let res = false;
+        for (let i = 0; i < rarr.length; i++) {
+            let val = rarr[i];
+            switch (compare) {
+                case "EQUALS":
+                    if (lval == val) {
+                        res = true;
+                    }
+                    break;
+                case "NOTEQ":
+                    if (lval != val) {
+                        res = true;
+                    }
+                    break;
+                case "GTEQ":
+                    if (lval >= val) {
+                        res = true;
+                    }
+                    break;
+                case "LTEQ":
+                    if (lval <= val) {
+                        res = true;
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+        return res;
+    }
+
+    processFormatCriteria(crit, data) {
+        $log.info("processFormatCriteria: ", crit, data);
+        let arr = crit.criteriaValue;
+        switch (crit.columnValue) {
+            case "caNextEscDate":
+                if (data.nextEscDate ) {
+                    return this.nextEscDateProcess(data.nextEscDate, crit.operationValue, arr);
+                } else {
+                    return false;
+                }
+            case "caPriority":
+                if (data.customDataSegments) {
+                    return this.numberProcess(data.caPriority, crit.operationValue, arr);
+                } else {
+                    return false;
+                }
+            case "caStatus":
+                if (data.caStatus) {
+                    let obj = arr.find(function (o) {
+                        return o == data.caStatus;
+                    });
+                    switch (crit.operationValue) {
+                        case "INLIST7":
+                            if (obj) {
+                                return true;
+                            } else {
+                                return false;
+                            }
+                        case "ISBLANK1":
+                            if (obj) {
+                                return false;
+                            } else {
+                                return true;
+                            }
+                        default:
+                            break;
+                    }
+                }
+                return false;
+            default:
+                return false;
+        }
     }
 }
 

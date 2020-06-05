@@ -6,6 +6,7 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import { openCopyMultiNcForm } from '../../common/copyMultiNcForm/copyMultiNcForm.controller';
 import { openMassReassCommForNcCa } from '../../common/massReassCommForNcCa/massReassCommForNcCa.controller';
+import { setupConditionFormat, openConditionFormat } from '../../common/conditionFormat/conditionFormat.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 
@@ -36,6 +37,7 @@ class NcListController extends NonconformanceController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.win = $window;
+        this.formattingConditions = [];
         this.findFormLoaded = {};
 
         // Need to handle loading of grid differently when we're in sfeNonconformance vs nonconformance.
@@ -80,6 +82,11 @@ class NcListController extends NonconformanceController {
                 self.ncListGridConfig = self.listGetGridConfig(self);
             });
         }
+
+        $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
+            setupConditionFormat(self, "NC");
+        });
+
         $scope.$on('tip:logout', () => {
             $log.info("nclist tip:logout");
             this.removeOrAddListeners(false);
@@ -496,6 +503,12 @@ class NcListController extends NonconformanceController {
         gridConfig.onInitNewRow = (e) => {
             $log.info('onInitNewRow', e);
         };
+        gridConfig.onRowPrepared = (e) => {
+            $log.info('onRowPrepared', e);
+            if (e.rowType == 'data') {
+                self.formatRows(e);
+            }
+        };
         gridConfig.stateStoring = self.ourInitGridStateStoring(self.ncListGridContainer, self.ncListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.ncListGridContainer, self.ncListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
@@ -511,6 +524,23 @@ class NcListController extends NonconformanceController {
                 }
             };
             e.toolbarOptions.items.push(mr);
+
+            //Add conditional formatting icons
+            let settings = {
+                "location": "after",
+                "widget":   "dxButton",
+                "options":  {
+                    "hint":     self.vari[0].CONDITIONAL_FORMATTING,
+                    "disabled": false,
+                    "icon":     "fa fa-dashboard",
+                    "onClick":  function () {
+                        self.openConditionalFormattingModal();
+                    },
+                }
+            };
+
+            e.toolbarOptions.items.unshift(settings);
+
             //Add pivot grid button
             activatePivotGrid(e, self.vari[0], self.findFormLoaded);
         };
@@ -550,6 +580,10 @@ class NcListController extends NonconformanceController {
             }
         };
         return config;
+    }
+
+    openConditionalFormattingModal() {
+        openConditionFormat();
     }
 
     loadNcListGrid(params, qsource, selectedRow) {
@@ -1131,6 +1165,170 @@ class NcListController extends NonconformanceController {
         this.physAcctObj.loginId = "";
         angular.element('#changeApprovalModel').modal('hide');
         angular.element('#physicalAccountablilityConfirmation').modal('show');
+    }
+
+    formatRows(e) {
+        $log.info("formatRows", e);
+        if (e.rowType == 'data') {
+            for (let i = 0; i < this.formattingConditions.length; i++) {
+                let cf = this.formattingConditions[i];
+                if ( cf.enabled == 'T') {
+                    let appliesToRow = this.processFormatGroup(cf.details, e.data);
+                    //If condition conflicts with each other than later condition will override previous condition
+                    if (appliesToRow && cf.fillColor) {
+                        e.rowElement.css('background', cf.fillColor);
+                        e.rowElement.removeClass("dx-row-alt");
+                    }
+                    if (appliesToRow && cf.textColor) {
+                        e.rowElement.css('color', cf.fillColor);
+                    }
+                }
+            }
+        }
+    }
+
+    processFormatGroup(group, data) {
+        $log.info("processFormatGroup", group);
+        let relation = group.relation;
+        let conditions = group.conditions;
+        if (relation == 'AND') {
+            for (let i = 0; i < conditions.length; i++) {
+                let obj = conditions[i];
+                let res;
+                if (obj.conditions) {
+                    res = this.processFormatGroup(obj, data);
+                } else {
+                    res = this.processFormatCriteria(obj, data);
+                }
+                if (!res) {
+                    return false;
+                }
+            }
+            return true;
+        } else {
+            for (let i = 0; i < conditions.length; i++) {
+                let obj = conditions[i];
+                let res;
+                if (obj.conditions) {
+                    res = this.processFormatGroup(obj, data);
+                } else {
+                    res = this.processFormatCriteria(obj, data);
+                }
+                if (res) {
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+
+    nextEscDateProcess(lval, compare, rarr) {
+        let res = false;
+        for (let i = 0; i < rarr.length; i++) {
+            let val = rarr[i];
+            switch (compare) {
+                case "EQUALS2":
+                    if (lval == val) {
+                        res = true;
+                    }
+                    break;
+                case "NOTEQ2":
+                    if (lval != val) {
+                        res = true;
+                    }
+                    break;
+                case "GTEQ2":
+                    if (lval >= val) {
+                        res = true;
+                    }
+                    break;
+                case "LTEQ2":
+                    if (lval <= val) {
+                        res = true;
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+        return res;
+    }
+
+    numberProcess(lval, compare, rarr) {
+        let res = false;
+        for (let i = 0; i < rarr.length; i++) {
+            let val = rarr[i];
+            switch (compare) {
+                case "EQUALS":
+                    if (lval == val) {
+                        res = true;
+                    }
+                    break;
+                case "NOTEQ":
+                    if (lval != val) {
+                        res = true;
+                    }
+                    break;
+                case "GTEQ":
+                    if (lval >= val) {
+                        res = true;
+                    }
+                    break;
+                case "LTEQ":
+                    if (lval <= val) {
+                        res = true;
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+        return res;
+    }
+
+    processFormatCriteria(crit, data) {
+        $log.info("processFormatCriteria: ", crit, data);
+        let arr = crit.criteriaValue;
+        switch (crit.columnValue) {
+            case "ncNextEscDate":
+                if (data.nextEscDate ) {
+                    data.nextEscDate = this.dateToFrmtDate(data.nextEscDate);
+                    return this.nextEscDateProcess(data.nextEscDate, crit.operationValue, arr);
+                } else {
+                    return false;
+                }
+            case "ncPriority":
+                if (data.ncPriority) {
+                    return this.numberProcess(data.ncPriority, crit.operationValue, arr);
+                } else {
+                    return false;
+                }
+            case "ncStatus":
+                if (data.ncStatus) {
+                    let obj = arr.find(function (o) {
+                        return o == data.ncStatus;
+                    });
+                    switch (crit.operationValue) {
+                        case "INLIST6":
+                            if (obj) {
+                                return true;
+                            } else {
+                                return false;
+                            }
+                        case "ISBLANK":
+                            if (obj) {
+                                return false;
+                            } else {
+                                return true;
+                            }
+                        default:
+                            break;
+                    }
+                }
+                return false;
+            default:
+                return false;
+        }
     }
 }
 
