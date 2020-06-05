@@ -1,4 +1,4 @@
-// LINT_TAG C4E1C1A476E39835945EF641CCA52FDB8594C625F856A625231791FA3877F524
+// LINT_TAG 466D06AD9F4696074868E76293CFDDEB8090B7F865050B97A8735AA46EBCFB64
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -45,6 +45,8 @@ class maintainenceController extends configurationInterface {
         $scope.$on('CANCEL_CONFIGURATION_INTERFACE_CHANGES', () => {
             this.cancelAgentGridMaintenanceEdits();
         });
+        this.agentStatFilter = [];
+        this.agentStatSort = null;
 
         this.showPendingRecords = false;
         this.showSentRecords = false;
@@ -121,8 +123,8 @@ class maintainenceController extends configurationInterface {
 
                                             for (var j = 0; j < uniquePriorities.length; j++) {
                                                 result.push({
-                                                    "text":  uniquePriorities[j],
-                                                    "value": [ column.columnName, "=", uniquePriorities[j] ]
+                                                    "text":  columnJson.dataType == "date" ? self.dateToFrmtDate(uniquePriorities[j]) : uniquePriorities[j],
+                                                    "value": columnJson.dataType == "date" ? new Date(uniquePriorities[j]) : uniquePriorities[j]
                                                 });
                                             }
                                             return result;
@@ -174,6 +176,9 @@ class maintainenceController extends configurationInterface {
         }
         gridConfig.selection = {
             "mode": 'multiple'
+        };
+        gridConfig.sorting = {
+            "mode": "multiple"
         };
 
         gridConfig.columnAutoWidth = true;
@@ -1148,8 +1153,15 @@ class maintainenceController extends configurationInterface {
                     if (loadOptions.take == 0 || loadOptions.take != null) {
                         params.takeRows = loadOptions.take;
                     }
-                    if (loadOptions.sort) {
-                        params.sortOptions = loadOptions.sort;
+                    if (loadOptions.sort && loadOptions.sort.length > 0) {
+                        params.sortOptions = [];
+                        loadOptions.sort.forEach(option => {
+                            if (option.selector == "agentStat") {
+                                this.agentStatSort = option;
+                            } else {
+                                params.sortOptions.push(option);
+                            }
+                        });
                     }
                     if (loadOptions.filter && loadOptions.filter.length > 0) {
                         let filterOptions = [];
@@ -1217,8 +1229,21 @@ class maintainenceController extends configurationInterface {
                     this.domain.recordEdited = false;
                     let agentGridData = this.processGridData(data.data.gridData);
                     this.totalCountList[params.parentTable] = data.data.totalCount;
+                    let dataSource = this.distributePaginatedAgentGridData(agentGridData, params.parentTable);
+                    if (dataSource.length > 0 && this.agentStatFilter.length > 0) {
+                        dataSource = this.applyFilters(dataSource, this.agentStatFilter);
+                        this.agentStatFilter = [];
+                    }
+                    if (dataSource.length > 0 && this.agentStatSort) {
+                        if (this.agentStatSort.desc) {
+                            dataSource.sort((a, b) => b.agentStat - a.agentStat);
+                        } else {
+                            dataSource.sort((a, b) => a.agentStat - b.agentStat);
+                        }
+                        this.agentStatSort = null;
+                    }
                     return {
-                        "data":       this.distributePaginatedAgentGridData(agentGridData, params.parentTable),
+                        "data":       dataSource,
                         "totalCount": data.data.totalCount
                     };
                 }
@@ -1411,6 +1436,14 @@ class maintainenceController extends configurationInterface {
     }
 
     prepareFilterOptionsList(gridFilters, filterOptionsList, agentGrid) {
+        if (gridFilters[1] === "or" && gridFilters[0][1] == "<" && gridFilters[2][1] == ">=") {
+            gridFilters[0][1] = "<>";
+            gridFilters[2][1] = "<>";
+        }
+        if (gridFilters[0] === "!" && gridFilters[1][1] == "=") {
+            gridFilters[1][1] = "<>";
+            this.prepareFilterOptionsList(gridFilters[1], filterOptionsList, agentGrid);
+        }
         if (gridFilters[1] !== "and" && gridFilters[1] !== "or") {
             if (filterOptionsList.length > 0) {
                 let index = filterOptionsList.findIndex(row => (row.fieldName == gridFilters[0] &&
@@ -1427,7 +1460,11 @@ class maintainenceController extends configurationInterface {
             let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[agentGrid]);
             newFilter.filterDataType = dataGrid.columnOption(gridFilters[0], "dataType");
             this.addFilterValue(newFilter, gridFilters[2]);
-            filterOptionsList.push(newFilter);
+            if (gridFilters[0] == "agentStat") {
+                this.agentStatFilter.push(newFilter);
+            } else {
+                filterOptionsList.push(newFilter);
+            }
             return;
         } else {
             this.prepareFilterOptionsList(gridFilters[0], filterOptionsList, agentGrid);
@@ -1457,6 +1494,36 @@ class maintainenceController extends configurationInterface {
         for (let i = 0; i < this.agentParentGrids.length; i++) {
             $("#" + this.gridAgentMaintenanceContainer[this.agentParentGrids[i].grid]).dxDataGrid('instance').refresh();
         }
+    }
+
+    applyFilters(dataSource, filterOptions) {
+        filterOptions.forEach(option => {
+            if (dataSource.length > 0) {
+                switch (option.filterType) {
+                    case "contains":
+                        dataSource = dataSource.filter(row => row.agentStat.includes( option.stringValues[0]));
+                        break;
+                    case "notcontains":
+                        dataSource = dataSource.filter(row => !row.agentStat.includes( option.stringValues[0]));
+                        break;
+                    case "startswith":
+                        dataSource = dataSource.filter(row => row.agentStat.startsWith( option.stringValues[0]));
+                        break;
+                    case "endswith":
+                        dataSource = dataSource.filter(row => row.agentStat.endsWith( option.stringValues[0]));
+                        break;
+                    case "=":
+                        dataSource = dataSource.filter(row => row.agentStat === option.stringValues[0]);
+                        break;
+                    case "<>":
+                        dataSource = dataSource.filter(row => row.agentStat !== option.stringValues[0]);
+                        break;
+                    default:
+                        break;
+                }
+            }
+        });
+        return dataSource;
     }
 }
 
