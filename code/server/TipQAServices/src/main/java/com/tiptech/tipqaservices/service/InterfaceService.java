@@ -1,4 +1,4 @@
-// LINT_TAG 5277D01D0A05F18F9D80790507FBC9F0BA9D26668D7E105F15C45C239566A5B1
+// LINT_TAG 379474DAFF16EC7505F0B9C13D96969B1C58BCF7149F2496306491EC976B4947
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2394,7 +2394,6 @@ public class InterfaceService {
                 case "GtCalibration":
                     List<StgGtCalRecord> stgGtCalRecordData;
                     stgGtCalRecordData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgGtCalRecord.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
-
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
                         response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgGtCalRecord.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
                     }
@@ -2408,7 +2407,6 @@ public class InterfaceService {
                 case "SNConfig":
                      List<StgSnConfig> stgSnConfigData;
                      stgSnConfigData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgSnConfig.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
-
                      if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
                          response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgSnConfig.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
                      }
@@ -2417,7 +2415,6 @@ public class InterfaceService {
                 case "NC":
                     List<StgNcHeader> stgNcHeaderData;
                     stgNcHeaderData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgNcHeader.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
-
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
                         response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgNcHeader.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
                     }
@@ -2432,7 +2429,6 @@ public class InterfaceService {
                     if (!StringHelper.isNullorEmpty(request.getParentTable()) && "gage".equals(request.getParentTable())) {
                         List<StgGageMaster> stgGageMasterData;
                         stgGageMasterData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgGageMaster.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
-
                         if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
                             response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgGageMaster.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
                         }
@@ -2440,7 +2436,6 @@ public class InterfaceService {
                     } else if(!StringHelper.isNullorEmpty(request.getParentTable()) && "gtTstStation".equals(request.getParentTable())) {
                         List<StgGtTstStation> stgGtTstStationData;
                         stgGtTstStationData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgGtTstStation.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
-
                         if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
                             response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgGtTstStation.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
                         }
@@ -2449,21 +2444,17 @@ public class InterfaceService {
                     break;
                 case "Manufacturing":
                     List<GHostTrans> gHostTransData;
-                    if (!Objects.isNull(request.getTakeRows()) && !Objects.isNull(request.getSkipRows())) {
-                        gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null ,statuses, boundType, "SFE", request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
-                    } else {
-                        gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null ,statuses, boundType, "SFE");
-                    }
+                    gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "SFE", request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(GHostTrans.class, null, hostMrpType ,statuses, boundType, "SFE", parentFilterOptions));
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "SFE", parentFilterOptions));
                     }
                     gridResults.setgHostTransData(gHostTransData);
                     break;
                 case "SNAssignOut":
                     List<GHostSerialAssignments> gHostSerialAssignments;
-                    gHostSerialAssignments = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostSerialAssignments.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                    gHostSerialAssignments = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostSerialAssignments.class, businessUnit, null, statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(GHostSerialAssignments.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(GHostSerialAssignments.class, businessUnit, null, statuses, boundType, null, parentFilterOptions));
                     }
                     gridResults.setgHostSerialAssignments(gHostSerialAssignments);
                     break;
