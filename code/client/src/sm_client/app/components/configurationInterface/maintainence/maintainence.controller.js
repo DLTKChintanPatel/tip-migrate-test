@@ -1,4 +1,4 @@
-// LINT_TAG 9E57633AE9BCAA234D39AD3D62B10771F52F77D3A7A02FFB3A089CF7531FC66E
+// LINT_TAG 4D824B99F33CF8A59ABA6EC50F846FA3290ACDFD5D25236C7DA60EA5DACD1DAA
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -122,11 +122,14 @@ class maintainenceController extends configurationInterface {
                                             var result = [];
 
                                             for (var j = 0; j < uniquePriorities.length; j++) {
-                                                let text = uniquePriorities[j] ? uniquePriorities[j] : "(Blanks)";
-                                                result.push({
-                                                    "text":  (columnJson.dataType == "date" && text != "(Blanks)")  ? self.dateToFrmtDate(text) : text,
-                                                    "value": (columnJson.dataType == "date" && text != "(Blanks)") ? new Date(uniquePriorities[j]) : uniquePriorities[j]
-                                                });
+                                                let text = uniquePriorities[j] ? columnJson.dataType == "date" ? self.dateToFrmtDate(uniquePriorities[j]) : uniquePriorities[j] : "(Blanks)";
+                                                let existIndex = result.findIndex(element => element.text === text);
+                                                if (existIndex == -1) {
+                                                    result.push({
+                                                        "text":  text,
+                                                        "value": (columnJson.dataType == "date" && text != "(Blanks)") ? new Date(uniquePriorities[j]) : uniquePriorities[j]
+                                                    });
+                                                }
                                             }
                                             return result;
                                         }
