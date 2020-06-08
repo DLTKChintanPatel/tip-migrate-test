@@ -778,7 +778,7 @@ class CaListController extends CorrectiveActionController {
                     return false;
                 }
             case "caPriority":
-                if (data.customDataSegments) {
+                if (data.caPriority) {
                     return this.numberProcess(data.caPriority, crit.operationValue, arr);
                 } else {
                     return false;
