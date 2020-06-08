@@ -1,4 +1,4 @@
-// LINT_TAG 379474DAFF16EC7505F0B9C13D96969B1C58BCF7149F2496306491EC976B4947
+// LINT_TAG 14E714A592EA395A7F04A60CD625C18441C6E0E46E362EACCFE6A9DBDE9FAEDC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -906,7 +906,7 @@ public class InterfaceService {
             case "personnel":
                 ignoredColumns = new ArrayList() {
                     {
-                        add("dfltBusinessUnit");
+                        add("businessUnit");
                         add("hostMrpType");
                         add("hostLastModifiedDate");
                         add("hostLastImportDate");

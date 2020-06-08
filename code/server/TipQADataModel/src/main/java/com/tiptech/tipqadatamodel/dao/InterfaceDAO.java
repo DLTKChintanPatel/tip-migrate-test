@@ -1,4 +1,4 @@
-// LINT_TAG 2CAFC4FE0F2AF4C05F532D80720D2F3407F93C8FEFF795C9F45CFC90BF0EE758
+// LINT_TAG 7E2B0FA81552A36D2E8BE6362E2B0AFF42CD108DF55346D8ABEA57C198CC9728
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1145,6 +1145,9 @@ public class InterfaceDAO {
                 if ("errorMsg".equals(sortOption.getSelector()) && checkClassHasField(domain, "errorMsgClob")) {
                     sortOption.setSelector("errorMsgClob");
                 }
+                if (!checkClassHasField(domain, sortOption.getSelector())) {
+                    continue;
+                }
                 if(sortOption.isDesc()) {
                     orderList.add(builder.desc(root.get(sortOption.getSelector())));
                 } else {
@@ -1183,6 +1186,9 @@ public class InterfaceDAO {
         for (FilterOptionsDTO filterOption : filterOptions) {
             if ("errorMsg".equals(filterOption.getFieldName()) && checkClassHasField(domain, "errorMsgClob")) {
                 filterOption.setFieldName("errorMsgClob");
+            }
+            if (!checkClassHasField(domain, filterOption.getFieldName())) {
+                continue;
             }
             switch (filterOption.getFilterDataType()) {
                 case "string":
