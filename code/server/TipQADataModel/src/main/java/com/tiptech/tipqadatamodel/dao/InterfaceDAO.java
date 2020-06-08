@@ -1,4 +1,4 @@
-// LINT_TAG 547F4D981EBEF43CE58EF78D1EACFFDF2A4996F04402FE217DC5B828FCE3A429
+// LINT_TAG 2CAFC4FE0F2AF4C05F532D80720D2F3407F93C8FEFF795C9F45CFC90BF0EE758
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1181,29 +1181,29 @@ public class InterfaceDAO {
 
     private <T> void applyFilterOptions(Class<T> domain, CriteriaBuilder builder, List<Predicate> predicates, Root<T> root, List<FilterOptionsDTO> filterOptions) {
         for (FilterOptionsDTO filterOption : filterOptions) {
+            if ("errorMsg".equals(filterOption.getFieldName()) && checkClassHasField(domain, "errorMsgClob")) {
+                filterOption.setFieldName("errorMsgClob");
+            }
             switch (filterOption.getFilterDataType()) {
                 case "string":
-                    if ("errorMsg".equals(filterOption.getFieldName()) && checkClassHasField(domain, "errorMsgClob")) {
-                        filterOption.setFieldName("errorMsgClob");
-                    }
                     switch (filterOption.getFilterType()) {
                         case "contains":
-                            predicates.add(builder.like(root.get(filterOption.getFieldName()), "%" + filterOption.getStringValues().get(0) + "%"));
+                            predicates.add(builder.like(root.get(filterOption.getFieldName()).as(String.class), "%" + filterOption.getStringValues().get(0) + "%"));
                             break;
                         case "notcontains":
-                            predicates.add(builder.notLike(root.get(filterOption.getFieldName()), "%" + filterOption.getStringValues().get(0) + "%"));
+                            predicates.add(builder.notLike(root.get(filterOption.getFieldName()).as(String.class), "%" + filterOption.getStringValues().get(0) + "%"));
                             break;
                         case "startswith":
-                            predicates.add(builder.like(root.get(filterOption.getFieldName()), filterOption.getStringValues().get(0) + "%"));
+                            predicates.add(builder.like(root.get(filterOption.getFieldName()).as(String.class), filterOption.getStringValues().get(0) + "%"));
                             break;
                         case "endswith":
-                            predicates.add(builder.like(root.get(filterOption.getFieldName()), "%" + filterOption.getStringValues().get(0)));
+                            predicates.add(builder.like(root.get(filterOption.getFieldName()).as(String.class), "%" + filterOption.getStringValues().get(0)));
                             break;
                         case "=":
-                            predicates.add(root.get(filterOption.getFieldName()).in(filterOption.getStringValues()));
+                            predicates.add(root.get(filterOption.getFieldName()).as(String.class).in(filterOption.getStringValues()));
                             break;
                         case "<>":
-                            predicates.add(root.get(filterOption.getFieldName()).in(filterOption.getStringValues()).not());
+                            predicates.add(root.get(filterOption.getFieldName()).as(String.class).in(filterOption.getStringValues()).not());
                             break;
                         default:
                             break;
