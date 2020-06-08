@@ -1,4 +1,4 @@
-// LINT_TAG F9E3945994639B529B10958703913E1FB5CEC85CF1422C5DFA0C7837211077D3
+// LINT_TAG 6084C83D0992AF840EAA06F2F56261E9B77A08149C8CDF616D7C1D2DC156D939
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -28,13 +28,12 @@ class UidFormController {
         this.form = {};
     }
 
-    initialize (partNumber, serialNumbers) {
+    initialize (partNumber, rows) {
         this.form = {};
         this.userData = this.dataService.getUser().getUserData();
         this.partNumber = partNumber;
-        this.serialNumbers = serialNumbers;
         this.serialNumberListGridConfig = null;
-        this.serialNumberListGridData = [];
+        this.serialNumberListGridData = angular.copy(rows);
         this.generateEnabled = false;
         this.applyEnabled = false;
         this.cancelEnabled = false;
@@ -335,9 +334,6 @@ class UidFormController {
         parentScope.uidFormGridClickOK(selectedRow);
     }
 
-    uidGridClickCancel() {
-    }
-
     openCustomerFindForm () {
         if (this.form.obtainFrom == 'CUSTOMER') {
             angular.element('#customerQuery').modal('show');
@@ -369,9 +365,9 @@ class UidFormController {
     }
 }
 
-export function openUidForm(pageScope, partNumber, serialNumbers) {
+export function openUidForm(pageScope, partNumber, rows) {
     parentScope = pageScope;
-    childScope.initialize(partNumber, serialNumbers);
+    childScope.initialize(partNumber, rows);
 }
 
 export default UidFormController;
