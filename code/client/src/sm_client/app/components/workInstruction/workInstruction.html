@@ -15,7 +15,7 @@
             <div class="col-sm-3">
                 <div class="row">
                     <div ng-hide="vm.domain.workInstructions.queryType == 'routing'" class="col-sm-12  has-feedback">
-                        <label>{{vm.vari[0].WORK_ORDER}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
                         <button class="btn btn-md" ng-class="{'btn-default': vm.displayDetail == false, 'btn-primary': vm.displayDetail == true}" ng-click="vm.toggleHeader()">
                             {{vm.vari[0].HEADER}}
                         </button>
@@ -30,7 +30,7 @@
                         </div>
                     </div>
                     <div ng-hide="vm.domain.workInstructions.queryType != 'routing'" class="col-sm-12  has-feedback">
-                        <label>{{vm.vari[0].ROUTE_CODE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Route_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTE_CODE}}</label>
                         <button class="btn btn-md" ng-class="{'btn-default': vm.displayDetail == false, 'btn-primary': vm.displayDetail == true}" ng-click="vm.toggleHeader()">
                             {{vm.vari[0].HEADER}}
                         </button>
@@ -52,7 +52,7 @@
                         </span>
                     </div>
                     <div ng-if="vm.displayDetail" class="col-sm-12  has-feedback">
-                        <label>{{vm.vari[0].PART_NUMBER}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
                         <div class="input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input" ng-disabled="vm.domain.workInstructions.queryType != 'routing'" list="partNumberMRUList" ng-model="vm.domain.workInstructions.header.partNumber" capitalize="true" name="none" autocomplete="off"/>
                             <datalist id="partNumberMRUList">
@@ -104,7 +104,7 @@
                 </div>
                 <div ng-hide="vm.domain.workInstructions.queryType != 'routing'" class="row" style="margin-top: 10px; margin-bottom: 10px;">
                     <div class="col-sm-4">
-                        <label>{{vm.vari[0].ROUTING_NUMBER}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Routing_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTING_NUMBER}}</label>
                         <div>
                             <input type="number" class="form-control input" id="routingNumber"  ng-disabled="vm.domain.workInstructions.queryType != 'routing'" ng-model="vm.domain.workInstructions.header.routingNumber" />
                         </div>
@@ -246,7 +246,7 @@
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin has-feedback">
-                                    <label>{{vm.vari[0].SERIAL_NUMBER}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Serial_Number_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SERIAL_NUMBER}}</label>
                                     <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.serialNumber" ng-readonly="true"/>
                                 </div>
                             </div>
@@ -254,7 +254,7 @@
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin has-feedback">
-                                    <label>{{vm.vari[0].PART_NUMBER}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
                                     <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.partNumber" ng-readonly="true"/>
                                 </div>
                             </div>
@@ -262,7 +262,7 @@
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin has-feedback">
-                                    <label>{{vm.vari[0].PART_REVISION}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
                                     <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.partRevision" ng-readonly="true"/>
                                 </div>
                             </div>
@@ -270,7 +270,7 @@
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin has-feedback">
-                                    <label>{{vm.vari[0].WORK_ORDER}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
                                     <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.workOrder" ng-readonly="true"/>
                                 </div>
                             </div>
@@ -278,7 +278,7 @@
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin has-feedback">
-                                    <label>{{vm.vari[0].WORK_CENTER}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Work_Center', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_CENTER}}</label>
                                     <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.workCenter" ng-readonly="true"/>
                                 </div>
                             </div>
