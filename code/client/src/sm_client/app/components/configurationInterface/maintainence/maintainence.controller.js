@@ -1,4 +1,4 @@
-// LINT_TAG 442C93164A1045E721322CE5443F962D0902ABA64D854449D811A6F49127787B
+// LINT_TAG 9E57633AE9BCAA234D39AD3D62B10771F52F77D3A7A02FFB3A089CF7531FC66E
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -122,9 +122,10 @@ class maintainenceController extends configurationInterface {
                                             var result = [];
 
                                             for (var j = 0; j < uniquePriorities.length; j++) {
+                                                let text = uniquePriorities[j] ? uniquePriorities[j] : "(Blanks)";
                                                 result.push({
-                                                    "text":  columnJson.dataType == "date" ? self.dateToFrmtDate(uniquePriorities[j]) : uniquePriorities[j],
-                                                    "value": columnJson.dataType == "date" ? new Date(uniquePriorities[j]) : uniquePriorities[j]
+                                                    "text":  (columnJson.dataType == "date" && text != "(Blanks)")  ? self.dateToFrmtDate(text) : text,
+                                                    "value": (columnJson.dataType == "date" && text != "(Blanks)") ? new Date(uniquePriorities[j]) : uniquePriorities[j]
                                                 });
                                             }
                                             return result;
@@ -1436,10 +1437,7 @@ class maintainenceController extends configurationInterface {
     }
 
     prepareFilterOptionsList(gridFilters, filterOptionsList, agentGrid) {
-        if (gridFilters[1] === "or" && gridFilters[0][1] == "<" && gridFilters[2][1] == ">=") {
-            gridFilters[0][1] = "<>";
-            gridFilters[2][1] = "<>";
-        }
+        let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[agentGrid]);
         if (gridFilters[0] === "!") {
             if (gridFilters[1][1] === "or") {
                 for (let i = 0; i < gridFilters[1].length; i = i + 2) {
@@ -1464,7 +1462,6 @@ class maintainenceController extends configurationInterface {
                 "fieldName":  gridFilters[0],
                 "filterType": gridFilters[1]
             };
-            let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[agentGrid]);
             newFilter.filterDataType = dataGrid.columnOption(gridFilters[0], "dataType");
             this.addFilterValue(newFilter, gridFilters[2]);
             if (gridFilters[0] == "agentStat") {
@@ -1473,6 +1470,12 @@ class maintainenceController extends configurationInterface {
                 filterOptionsList.push(newFilter);
             }
             return;
+        } else if ((gridFilters[0][1] == "<" && gridFilters[2][1] == ">=") || (gridFilters[0][1] == ">=" && gridFilters[2][1] == "<") &&
+            dataGrid.columnOption(gridFilters[0][0], "dataType") == "date" && gridFilters[0][0] == gridFilters[2][0]) {
+            gridFilters[0][1] = gridFilters[1] === "or" ? "<>" : "=";
+            gridFilters[2][1] = gridFilters[1] === "or" ? "<>" : "=";
+            this.prepareFilterOptionsList(gridFilters[0], filterOptionsList, agentGrid);
+            this.prepareFilterOptionsList(gridFilters[2], filterOptionsList, agentGrid);
         } else {
             this.prepareFilterOptionsList(gridFilters[0], filterOptionsList, agentGrid);
             let tempFilters = gridFilters.length > 3 ? gridFilters.slice(2, gridFilters.length) : gridFilters[2];
