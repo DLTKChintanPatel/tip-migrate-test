@@ -381,6 +381,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         //Setup the data items
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e, true);
         };
         gridConfig.height = 300;
         gridConfig.pageSize = 10;
