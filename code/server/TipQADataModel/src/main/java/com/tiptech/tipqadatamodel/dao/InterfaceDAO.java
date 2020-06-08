@@ -1,4 +1,4 @@
-// LINT_TAG 7E2B0FA81552A36D2E8BE6362E2B0AFF42CD108DF55346D8ABEA57C198CC9728
+// LINT_TAG 6582A7B23EDD96FD0C173480C6543FA9545F900B460C00CAD3A25122693DC2D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1192,6 +1192,10 @@ public class InterfaceDAO {
             }
             switch (filterOption.getFilterDataType()) {
                 case "string":
+                    boolean isNull  = filterOption.getStringValues().contains(null);
+                    if (isNull) {
+                        filterOption.getStringValues().removeIf(Objects::isNull);
+                    }
                     switch (filterOption.getFilterType()) {
                         case "contains":
                             predicates.add(builder.like(root.get(filterOption.getFieldName()).as(String.class), "%" + filterOption.getStringValues().get(0) + "%"));
@@ -1206,10 +1210,19 @@ public class InterfaceDAO {
                             predicates.add(builder.like(root.get(filterOption.getFieldName()).as(String.class), "%" + filterOption.getStringValues().get(0)));
                             break;
                         case "=":
-                            predicates.add(root.get(filterOption.getFieldName()).as(String.class).in(filterOption.getStringValues()));
+                            Predicate inPredicate = root.get(filterOption.getFieldName()).as(String.class).in(filterOption.getStringValues());
+                            if (isNull) {
+                                Predicate isNullPredicate = builder.isNull(root.get(filterOption.getFieldName()));
+                                predicates.add(builder.or(inPredicate, isNullPredicate));
+                            } else {
+                                predicates.add(inPredicate);
+                            }
                             break;
                         case "<>":
                             predicates.add(root.get(filterOption.getFieldName()).as(String.class).in(filterOption.getStringValues()).not());
+                            if (isNull) {
+                                predicates.add(builder.isNotNull(root.get(filterOption.getFieldName())));
+                            }
                             break;
                         default:
                             break;
