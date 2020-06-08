@@ -80,7 +80,7 @@
                         </span>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <label for="mdRoutingNum">{{vm.vari[0].PO_REL_NUM}}</label>
+                        <label for="mdRoutingNum" ng-mouseenter="vm.openHelpInfo('Release_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_REL_NUM}}</label>
                         <input class="form-control   input-sm" ng-model="vm.smDocumentsSubmittal.poReleaseNum" ng-disabled="vm.initViewOnlyDocSubmittal || vm.typeCodeNotP" capitalize="true">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
