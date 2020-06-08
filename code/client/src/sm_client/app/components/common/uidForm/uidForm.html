@@ -1,0 +1,160 @@
+<!-- loginId Find Form -->
+<div class="modal" id="uidForm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_TOOL_TYPE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label ng-attr-title="{{vm.vari[0].STORED_UID}}">{{vm.vari[0].STORED_UID}}</label>
+                                <input type="text" class="form-control" ng-model="vm.form.storedUid" readonly>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label ng-attr-title="{{vm.vari[0].SCANNED_UID}}">{{vm.vari[0].SCANNED_UID}}</label>
+                                <input type="text" class="form-control" ng-model="vm.form.scannedUid" capitalize="true" name="">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <fieldset>
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].USE_FOR_UID_GENERATION}}">{{vm.vari[0].USE_FOR_UID_GENERATION}}</legend>
+                                <div class="col-sm-4">
+                                    <input type="radio" value="CAGE_CODE" ng-disabled="vm.scanMode" ng-model="vm.form.useForUidGeneration" ng-attr-title="{{vm.vari[0].CAGE_CODE}}">
+                                    <label>{{vari[0].CAGE_CODE}}</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    <input type="radio" value="DODAAC" ng-disabled="vm.scanMode" ng-model="vm.form.useForUidGeneration" ng-attr-title="{{vm.vari[0].DODAAC}}">
+                                    <label>{{vari[0].DODAAC}}</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    <input type="radio" value="DUNS" ng-disabled="vm.scanMode" ng-model="vm.form.useForUidGeneration" ng-attr-title="{{vm.vari[0].DUNS}}">
+                                    <label>{{vari[0].DUNS}}</label>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="row">
+                            <fieldset>
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ENTERPRISE_IDENTIFIER}}">{{vm.vari[0].ENTERPRISE_IDENTIFIER}}</legend>
+                                <div class="col-sm-3">
+                                    <fieldset>
+                                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OBTAIN_FROM}}">{{vm.vari[0].OBTAIN_FROM}}</legend>
+                                        <div class="col-sm-12">
+                                            <div class="row">
+                                                <input type="radio" class="form-control" value="BUSINESS_UNIT" ng-disabled="vm.scanMode" ng-model="vm.form.obtainFrom" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">
+                                                <label>{{vari[0].BUSINESS_UNIT}}</label>
+                                            </div>
+                                            <div class="row">
+                                                <input type="radio" class="form-control" value="CUSTOMER" ng-disabled="vm.scanMode" ng-model="vm.form.obtainFrom" ng-attr-title="{{vm.vari[0].CUSTOMER}}">
+                                                <label>{{vari[0].CUSTOMER}}</label>
+                                            </div>
+                                            <div class="row">
+                                                <input type="radio" class="form-control" value="SUPPLIER" ng-disabled="vm.scanMode" ng-model="vm.form.obtainFrom" ng-attr-title="{{vm.vari[0].SUPPLIER}}">
+                                                <label>{{vari[0].SUPPLIER}}</label>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                                <div class="col-sm-9">
+                                    <div class="row">
+                                        <div class="col-sm-4"></div>
+                                        <div class="col-sm-4">
+                                            <label ng-attr-title="{{vm.vari[0].ENTERPRISE_IDENTIFIER}}">{{vm.vari[0].ENTERPRISE_IDENTIFIER}}</label>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <label ng-attr-title="{{vm.vari[0].ISSUING_AGENCY_CODE}}">{{vm.vari[0].ISSUING_AGENCY_CODE}}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-9">
+                                    <div class="row">
+                                        <div class="col-sm-4">
+                                            <input type="text" class="form-control" ng-disabled="vm.scanMode" ng-model="vm.form.businessUnit" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <input type="text" class="form-control" ng-disabled="vm.scanMode" ng-model="vm.form.buEnterpriseIdentifier" ng-attr-title="{{vm.vari[0].ENTERPRISE_IDENTIFIER}}">
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <input type="text" class="form-control" ng-disabled="vm.scanMode" ng-model="vm.form.buIssuingAgencyCode" ng-attr-title="{{vm.vari[0].iSSUING_AGENCY_CODE}}">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-9">
+                                    <div class="row">
+                                        <div class="col-sm-4">
+                                            <input type="text" class="form-control" ng-disabled="vm.scanMode" ng-model="vm.form.customer" ng-attr-title="{{vm.vari[0].CUSTOMER}}">
+                                        </div>
+                                        <div class="col-sm-4 has-feedback">
+                                            <input type="text" class="form-control" ng-disabled="vm.scanMode" ng-model="vm.form.customerEnterpriseIdentifier" ng-attr-title="{{vm.vari[0].ENTERPRISE_IDENTIFIER}}"><span ng-click="vm.openCustomer()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <input type="text" class="form-control" ng-disabled="vm.scanMode" ng-model="vm.form.customerIssuingAgencyCode" ng-attr-title="{{vm.vari[0].iSSUING_AGENCY_CODE}}">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-9">
+                                    <div class="row">
+                                        <div class="col-sm-4">
+                                            <input type="text" class="form-control" ng-disabled="vm.scanMode" ng-model="vm.form.supplier" ng-blur="vm.supplierChanged()" ng-attr-title="{{vm.vari[0].SUPPLIER}}">
+                                        </div>
+                                        <div class="col-sm-4 has-feedback">
+                                            <input type="text" class="form-control" ng-disabled="vm.scanMode" ng-model="vm.form.supplierEnterpriseIdentifier" ng-attr-title="{{vm.vari[0].ENTERPRISE_IDENTIFIER}}"><span ng-click="vm.openSupplier()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <input type="text" class="form-control" ng-disabled="vm.scanMode" ng-model="vm.form.supplierIssuingAgencyCode" ng-attr-title="{{vm.vari[0].iSSUING_AGENCY_CODE}}">
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3 text-right">
+                                <label ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
+                            </div>
+                            <div class="col-sm-3">
+                                <select class="form-control" ng-disabled="vm.scanMode" ng-model="vm.form.siteCode" ng-options="x in vm.siteCodes"></select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <fieldset>
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SERIAL_NUMBERS}}">{{vm.vari[0].SERIAL_NUMBERS}}</legend>
+                                <div class="col-sm-12">
+                                    <tipgrid gridcontainer="vm.serialNumberListGridContainer" gridconfig="vm.serialNumberListGridConfig"
+                                        results="vm.serialNumberListGridData"></tipgrid>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="row">
+                            <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.clickPrint()" ng-attr-title="{{vm.vari[0].PRINT}}">
+                                {{vm.vari[0].PRINT}}
+                            </button>
+                            <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.clickGenerate()" ng-attr-title="{{vm.vari[0].GENERATE}}">
+                                {{vm.vari[0].GENERATE}}
+                            </button>
+                            <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.clickConfirm()" ng-attr-title="{{vm.vari[0].CONFIRM}}">
+                                {{vm.vari[0].CONFIRM}}
+                            </button>
+                            <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.clickClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">
+                                {{vm.vari[0].CLEAR}}
+                            </button>
+                            <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.clickApply()" ng-attr-title="{{vm.vari[0].APPLY}}">
+                                {{vm.vari[0].APPLY}}
+                            </button>
+                            <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.clickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                                {{vm.vari[0].CANCEL}}
+                            </button>
+                            <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.clickOk()" ng-attr-title="{{vm.vari[0].OK}}">
+                                {{vm.vari[0].OK}}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
