@@ -1,4 +1,4 @@
-// LINT_TAG D7E97F88EDA849687ECBF98B268221793E0C4E20EF99C3E252CE9164CB63900
+// LINT_TAG BDD790831A8A4EE96A4F8B754F4B44F560744DD11A2ABD218086ADA64CAF4621
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -952,11 +952,21 @@ public class CorrectiveActionReportService {
             if(!isNull(caTaskPlan.getFollowupMtsn()) && (caTaskPlan.getFollowupMtsn() > 0)){
                 row.setFollowUpAttachmentsNames(reportService.getAttachmentFileNameList(session, caTaskPlan.getFollowupMtsn(), caTaskPlan.getBusinessUnit(), "A", "CA"));
             }
+            if (caTaskPlan.getAttachGrpFollowup() > 0) {
+                row.setFollowUpAttachmentsNames(reportService.getAttachmentFileNameList(session, caTaskPlan.getAttachGrpFollowup(), caTaskPlan.getBusinessUnit(), "A", "CA"));
+            }
             //row.setTaskPlanAttachmentNames(attachments);
             //row.setFollowUpAttachmentsNames(attachments);
             response.add(row);
             if(request.isPrintRelatedAttachments() && !isNull(caTaskPlan.getAttachGrpTaskPlan()) && (caTaskPlan.getAttachGrpTaskPlan() > 0)){
                 List<AttachmentResponseDTO> attachmentList1 = attachmentService.getAttachmentList(new AttachmentRequestDTO("CA", "A", caTaskPlan.getAttachGrpTaskPlan(), caTaskPlan.getBusinessUnit()));
+                for(AttachmentResponseDTO list : attachmentList1) {
+                    AttachmentResponseDTO contents = attachmentService.getAttachment(session, new AttachmentRequestDTO("CA", "A", caTaskPlan.getBusinessUnit(), list.getAtSn(), list.getAtRev()));
+                    attachmentList.put(contents.getFilename(), contents.getAttachment());
+                }
+            }
+            if (request.isPrintRelatedAttachments() && caTaskPlan.getAttachGrpFollowup() > 0) {
+                List<AttachmentResponseDTO> attachmentList1 = attachmentService.getAttachmentList(new AttachmentRequestDTO("CA", "A", caTaskPlan.getAttachGrpFollowup(), caTaskPlan.getBusinessUnit()));
                 for(AttachmentResponseDTO list : attachmentList1) {
                     AttachmentResponseDTO contents = attachmentService.getAttachment(session, new AttachmentRequestDTO("CA", "A", caTaskPlan.getBusinessUnit(), list.getAtSn(), list.getAtRev()));
                     attachmentList.put(contents.getFilename(), contents.getAttachment());
