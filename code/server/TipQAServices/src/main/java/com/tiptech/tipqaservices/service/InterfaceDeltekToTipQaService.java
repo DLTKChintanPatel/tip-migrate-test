@@ -1,4 +1,4 @@
-// LINT_TAG 19AFBB809022A9D66AD049F9FFA39B1126C6F49FFC9337C6C75402347EDFA45F
+// LINT_TAG 4F71017F237AD3B667C4A10DEF30550FD7851C9A89087869E747FFC691500680
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2192,6 +2192,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Line View: " + viewName + " is missing", logs);
                         return false;
                     }
+
+                    //Under TQ-1788, it was instructued to use multiple timestamp and we are saving all timestamp as well
+                    //this behavior is common to some other agent as well where view does not have last update field
+
                     List<Object[]> poLines = interfaceDeltekToTipQaDAO.getPOLineItemData(viewName, poLineTimeStamp, hrdNoteTimeStamp, lnNoteTimeStamp, agentOptions, sessionFactoryDel);
 
                     currentPoLineTimeStamp = poLineTimeStamp;
