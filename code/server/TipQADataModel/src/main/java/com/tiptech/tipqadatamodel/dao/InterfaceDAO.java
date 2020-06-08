@@ -1,4 +1,4 @@
-// LINT_TAG 6582A7B23EDD96FD0C173480C6543FA9545F900B460C00CAD3A25122693DC2D5
+// LINT_TAG C293D45DD04A8880578D3FEE831989E063D8682025478E88E9AB94A21CD3D946
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1267,12 +1267,20 @@ public class InterfaceDAO {
                             predicates.add(builder.greaterThanOrEqualTo(root.get(filterOption.getFieldName()), filterOption.getDateValues().get(0)));
                             break;
                         case "=":
-                            predicates.add(root.get(filterOption.getFieldName()).in(filterOption.getDateValues()));
+                            List<Predicate> equalPredicates = new ArrayList<>();
+                            for (int i = 0; i < filterOption.getDateValues().size(); i += 2) {
+                                Predicate equalPredicateFirst = builder.greaterThanOrEqualTo(root.get(filterOption.getFieldName()), filterOption.getDateValues().get(i));
+                                Predicate equalPredicateSecond = builder.lessThan(root.get(filterOption.getFieldName()), filterOption.getDateValues().get(i+1));
+                                equalPredicates.add(builder.and(equalPredicateFirst, equalPredicateSecond));
+                            }
+                            predicates.add(builder.or(equalPredicates.toArray(new Predicate[0])));
                             break;
                         case "<>":
-                            Predicate notEqualPredicateFirst = builder.lessThan(root.get(filterOption.getFieldName()), filterOption.getDateValues().get(0));
-                            Predicate notEqualPredicateSecond = builder.greaterThanOrEqualTo(root.get(filterOption.getFieldName()), filterOption.getDateValues().get(1));
-                            predicates.add(builder.or(notEqualPredicateFirst, notEqualPredicateSecond));
+                            for (int i = 0; i < filterOption.getDateValues().size(); i += 2) {
+                                Predicate notEqualPredicateFirst = builder.lessThan(root.get(filterOption.getFieldName()), filterOption.getDateValues().get(i));
+                                Predicate notEqualPredicateSecond = builder.greaterThanOrEqualTo(root.get(filterOption.getFieldName()), filterOption.getDateValues().get(i + 1));
+                                predicates.add(builder.or(notEqualPredicateFirst, notEqualPredicateSecond));
+                            }
                             break;
                         default:
                             break;
