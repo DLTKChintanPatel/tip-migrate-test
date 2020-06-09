@@ -1,4 +1,4 @@
-// LINT_TAG B6626CF69F604867FC268B9ADC9AFCEDFC6906B7875265170E7949A047DEF941
+// LINT_TAG 89BAD56465A36492B10E80502CF653F3489C54E5E7F0EE776D57767C05EC7D1F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1142,8 +1142,10 @@ public class InterfaceDAO {
         List<Order> orderList = new ArrayList<>();
         if(!Objects.isNull(sortOptions) && !sortOptions.isEmpty()) {
             for(DxDataGridCustomSourceSortDTO sortOption: sortOptions) {
-                if ("errorMsg".equals(sortOption.getSelector()) && checkClassHasField(domain, "errorMsgClob")) {
-                    sortOption.setSelector("errorMsgClob");
+                if (("errorMsg".equals(sortOption.getSelector()) && checkClassHasField(domain, "errorMsgClob")) ||
+                        ("purchaseText".equals(sortOption.getSelector()) && checkClassHasField(domain, "purchaseTextClob")) ||
+                        ("purchaseHeaderText".equals(sortOption.getSelector()) && checkClassHasField(domain, "purchaseHeaderTextClob"))) {
+                    sortOption.setSelector(sortOption.getSelector() + "Clob");
                 }
                 if (!checkClassHasField(domain, sortOption.getSelector())) {
                     continue;
@@ -1185,8 +1187,10 @@ public class InterfaceDAO {
     private <T> void applyFilterOptions(Class<T> domain, CriteriaBuilder builder, List<Predicate> predicates, Root<T> root, List<FilterOptionsDTO> filterOptions) {
         boolean isNull = false;
         for (FilterOptionsDTO filterOption : filterOptions) {
-            if ("errorMsg".equals(filterOption.getFieldName()) && checkClassHasField(domain, "errorMsgClob")) {
-                filterOption.setFieldName("errorMsgClob");
+            if (("errorMsg".equals(filterOption.getFieldName()) && checkClassHasField(domain, "errorMsgClob")) ||
+                    ("purchaseText".equals(filterOption.getFieldName()) && checkClassHasField(domain, "purchaseTextClob")) ||
+                    ("purchaseHeaderText".equals(filterOption.getFieldName()) && checkClassHasField(domain, "purchaseHeaderTextClob"))) {
+                filterOption.setFieldName(filterOption.getFieldName() + "Clob");
             }
             if (!checkClassHasField(domain, filterOption.getFieldName())) {
                 continue;
