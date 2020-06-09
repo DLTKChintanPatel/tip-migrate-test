@@ -599,7 +599,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" ng-click="vm.modifyKeyDataClickOk()">{{vm.vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.modifyKeyDataCancel()" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -639,6 +639,7 @@
                 <h5 class="modal-title text-center">{{vm.vari[0].RI_PROCESS}}</h5>
                 <div class="modal-title text-right">
                     <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                    <button type="button" style="margin-left: 10px;" class="btn btn-default" ng-click="vm.emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button></button>
                     <button type="button" class="btn-sm btn-primary" ng-click="vm.downloadReport()"><i
                             class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
@@ -805,3 +806,4 @@
                    cancelfunction="riInventoryMasterClickCancel"></riinventorymaster>
 <riselectsimodal lang="vm.vari[0]" parentscope="vm" okfunction="riSelectSIClickOk"
                  cancelfunction="riSelectSIClickCancel"></riselectsimodal>
+<tipemailreport lang='vm.vari[0]' pagescope='vm'></tipemailreport>

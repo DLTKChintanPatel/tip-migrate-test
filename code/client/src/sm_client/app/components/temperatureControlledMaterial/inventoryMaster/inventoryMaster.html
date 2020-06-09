@@ -200,7 +200,7 @@
                         <fieldset>
                             <div class="row mt50">
                                 <div class="col-md-12">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].REQUALIFICATION_COMMENTS}}</label>
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}" ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUALIFICATION_COMMENTS}}</label>
                                     <div id="inventoryMasterMemoContainer" dx-html-editor="vm.getEditorConfigInvMasMemo()"></div>
                                     <attachmentbar class="dropup" settings="vm.requalificationAttachSettings"
                                                    save-parent="vm.saveRequalificationAttachments(attachmentGrp)"></attachmentbar>

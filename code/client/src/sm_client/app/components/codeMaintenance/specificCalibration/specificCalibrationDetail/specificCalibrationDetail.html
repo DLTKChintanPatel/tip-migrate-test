@@ -350,9 +350,9 @@
                             <label class="section-font-size-header" ng-mouseenter="vm.openHelpInfo('Characteristic', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].CHARECTERISTIC }}</label>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}" ng-mouseenter="vm.openHelpInfo('Minimum_Decimal_Precision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MINIMUM_DECIMAL_PRECISION}}</label>
-                            <input type="number" ng-change="vm.dataChanged()" id="minimumDecimalPrecision" ng-disabled="vm.critRecord.allowAttributeSpecs != 'T' || vm.isScreenReadOnly"
-                                ng-model="vm.critRecord.MinDecimalPrecision" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" />
+                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM_DECIMAL_PRECISION}}" ng-mouseenter="vm.openHelpInfo('Minimum_Decimal_Precision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MINIMUM_DECIMAL_PRECISION}}</label>
+                            <input type="number" ng-change="vm.dataChanged()" id="minimumDecimalPrecision" ng-disabled="vm.critRecord.allowAttributeSpecs == 'T' || vm.isScreenReadOnly"
+                                ng-model="vm.critRecord.minimumDecimalPrecision" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" />
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -407,20 +407,20 @@
                                 </div>
                                 <div class="col-sm-6">
                                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POS_TOLERANCE}}" ng-mouseenter="vm.openHelpInfo('Unit_of_Measure', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].UNIT_OF_MEASURE}}</label>
-                                    <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.critRecord.allowAttributeSpecs != 'T' || vm.isScreenReadOnly"
+                                    <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.critRecord.allowAttributeSpecs == 'T' || vm.isScreenReadOnly"
                                         ng-model="vm.critRecord.units2" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
                                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].GD_AND_T}}" ng-mouseenter="vm.openHelpInfo('GD_T', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GD_AND_T}}</label>
-                                    <select class="form-control" style="font-family: verisurfgdt;" ng-model="vm.critRecord.gdtPrimary" ng-disabled="vm.critRecord.allowAttributeSpecs != 'T' || vm.isScreenReadOnly">
+                                    <select class="form-control" style="font-family: verisurfgdt;" ng-model="vm.critRecord.gdtPrimary" ng-disabled="vm.critRecord.allowAttributeSpecs == 'T' || vm.isScreenReadOnly">
                                         <option ng-repeat="select in vm.gdtPrimaryList" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
                                 <div class="col-sm-6">
                                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                                    <input type="text" style="font-family: verisurfgdt;" ng-model="vm.critRecord.gdtDescription" ng-disabled="vm.critRecord.allowAttributeSpecs != 'T' || vm.isScreenReadOnly" class="form-control" 
+                                    <input type="text" style="font-family: verisurfgdt;" ng-model="vm.critRecord.gdtDescription" ng-disabled="vm.critRecord.allowAttributeSpecs == 'T' || vm.isScreenReadOnly" class="form-control" 
                                     ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
                                     <!-- ng-class="{'required-field': vm.drawRedBorder}" readonly /> -->
                                 </div>
@@ -591,6 +591,14 @@
                             lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick"
                             deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
                         </tipgrid>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="memoTextContainer" dx-html-editor="vm.getAuditEditorConfig()"></div>
+                    </div>
+                    <div class="col-sm-12">
+                        <attachmentbar settings="vm.auditTextAttachSettings"></attachmentbar>
                     </div>
                 </div>
             </div>

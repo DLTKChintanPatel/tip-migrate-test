@@ -1,4 +1,4 @@
-// LINT_TAG 5ACCB6C7BE4007407688C41E42DFB88B02ACD1653505E274612B0B428848EC6F
+// LINT_TAG 6C180C60C4F13C8E9AEF241F9CD96F70491EC575151C479FC8661EA11D12052B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -92,7 +92,7 @@ class SnParamsController extends ComponentController {
     resetFlags() {
         this.domain.dataChanged = false;
         this.domain.saveDataDisable = true;
-        this.domain.recordNotEditing = true;
+        this.domain.recordNotEditing = false;
     }
 
     checkSaveDataFlag () {

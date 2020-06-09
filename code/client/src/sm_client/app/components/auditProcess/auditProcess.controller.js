@@ -1,9 +1,10 @@
-// LINT_TAG D4D4D189C9906AE745E1EF3684DBD56FC556797B4F81C1878AC772CEE57B4F97
+// LINT_TAG 74208F9C2EC2477C9AFDA6514F816FDC313FEB1F2FC46068CD2696459D665429
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import { openEmailReport, openReportOption } from './../common/emailReport/emailReport.controller';
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 
 class AuditProcessController extends ComponentController {
@@ -149,8 +150,8 @@ class AuditProcessController extends ComponentController {
 
     canSaveOrCancelAudits() {
         let res = false;
-        if (!this.domain.recordChanged) {
-            return false;
+        if (!this.domain.recordChanged) {
+            return false;
         }
         if (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T") {
             if (this.domain.getAuditIdentificationParams() && !this.domain.isAuditReadOnly) {
@@ -410,15 +411,15 @@ class AuditProcessController extends ComponentController {
             "lockSN":       lockSn,
             "moduleCode":   "AM"
         };
-        this.dataService.lockRecord(params).then( result => {
+        return this.dataService.lockRecord(params).then( result => {
             if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
                 this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
                 this.domain.lockedByOther = false;
+                this.domain.lockedSn = lockSn;
             }
             // this.domain.setSelectedViewOnlyStatus( false );
             // this.setReassignButton();
         });
-        this.domain.lockedSn = lockSn;
     }
 
     checkRecordLockStatus(lockSn) {
@@ -573,6 +574,7 @@ class AuditProcessController extends ComponentController {
             (!this.userData.restrictSupplier && this.domain.amRecord.auditStatus == 'W'
             && this.domain.amRecord.amsn && this.domain.amRecord.amsn > 0
             && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled
+            && !this.domain.lockedByOther
             && (this.domain.amRecord.assignedTo == this.userData.loginId || (this.domain.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'F'))))  {
             canView = true;
         }
@@ -593,7 +595,7 @@ class AuditProcessController extends ComponentController {
             //
         }
         if (this.$state.current.name == 'app.auditprocess.auditidentification') {
-            if (!this.userData.restrictSupplier && this.domain.amRecord && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled) {
+            if (!this.userData.restrictSupplier && this.domain.amRecord && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled && !this.domain.lockedByOther) {
                 canView = true;
             } else {
                 canView = false;
@@ -651,7 +653,7 @@ class AuditProcessController extends ComponentController {
         // if (this.domain.amRecord) {
         //     $log.info('auditStatus', this.domain.amRecord.auditStatus);
         // }
-        return  (!this.domain.isAuditReadOnly &&
+        return  (!this.domain.isAuditReadOnly && !this.domain.lockedByOther &&
                 this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCompleteAudit == 'T' &&
                 this.domain.amRecord && this.domain.amRecord.auditStatus == 'S');
     }
@@ -667,7 +669,8 @@ class AuditProcessController extends ComponentController {
         if (this.$state.current.name == 'app.auditprocess.auditresult') {
             return canView;
         }
-        if (!this.domain.isAuditReadOnly && this.domain.getAuditList().length > 0 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().businessUnit == this.userData.businessUnit) {
+        if (!this.domain.isAuditReadOnly && this.domain.getAuditList().length > 0 && this.domain.getSelectedListRow() 
+                && this.domain.getSelectedListRow().businessUnit == this.userData.businessUnit && !this.domain.lockedByOther) {
             if (this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().auditStatus == "C") {
                 canView = true;
             }
@@ -748,11 +751,18 @@ class AuditProcessController extends ComponentController {
 
     downloadReport() {
         if (this.validateRequestData()) {
-            let form = this.constructDownloadForm();
+            openReportOption(this);
+        }
+    }
+
+    reportSelectChoice(choice) {
+        let form = this.constructDownloadForm();
+        if (choice == 'download') {
             form.submit();
             document.body.removeChild(form);
+        } else if (choice == 'email') {
+            openEmailReport(this, this.prepParamsForReport(), 'AmProcessReportDTO');
         }
-        return;
     }
 
     validateRequestData() {
@@ -1103,10 +1113,13 @@ class AuditProcessController extends ComponentController {
 
     /**Save screen to custom elements relation in database */
     updateRecordsToElementsRelation() {
-        let elementIds = {};
+        let elementSpecData = [];
         for (let element in this.lookUpUIElementById) {
             if (this.lookUpUIElementById[element].isCustomElement) {
-                elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                let spec = {};
+                spec.elementId = this.lookUpUIElementById[element].elementId;
+                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                elementSpecData.push(spec);
             }
         }
         if (this.hasCustomElement && this.isCustomElementUpdated) {
@@ -1117,7 +1130,7 @@ class AuditProcessController extends ComponentController {
                 "moduleRev":         auditType.typeRev,
                 "moduleName":        "AM",
                 "loginId":           this.userData.loginId,
-                "elementIds":        elementIds,
+                "elementSpecData":   elementSpecData,
                 "screenName":        this.name,
                 "businessUnit":      this.userData.businessUnit
             };

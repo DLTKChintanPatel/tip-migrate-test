@@ -1,4 +1,4 @@
-// LINT_TAG 4EA4BEC7DD38B356145330B861B18A9AAD599A15C15FADA5F01ECBE53A927AC9
+// LINT_TAG E7EB9FA87A64C090C294DFE69C97D172376D6255D8D179AD6605F982334B19E2
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -283,6 +283,9 @@ class RIInitiationController extends ReceivingInspectionController {
 
     cancelChanges() {
         this.domain.cancelChanges();
+        if (this.parentscope.RIInitiationClickCancel) {
+            this.parentscope.RIInitiationClickCancel();
+        }
     }
 
     getDefaultUIConfig() {

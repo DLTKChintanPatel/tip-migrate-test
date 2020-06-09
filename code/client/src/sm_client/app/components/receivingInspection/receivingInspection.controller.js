@@ -1,8 +1,9 @@
-// LINT_TAG 6072B395774AE8D995B9AF4F69987E89A663E9A8CB5F1E365AC5D0875CD07AF8
+// LINT_TAG F6400DD9BAA8E683059DE04FC9AF380BF3D4B769CB61C6B7C846B5794B7D5797
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import { openEmailReport } from './../common/emailReport/emailReport.controller';
 
 class ReceivingInspectionController extends ComponentController {
     constructor(name, receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, loadRiSetupData = true, notificationService) {
@@ -410,10 +411,13 @@ class ReceivingInspectionController extends ComponentController {
     // }
 
     updateRecordsToElementsRelation() {
-        let elementIds = {};
+        let elementSpecData = [];
         for (let element in this.domain.lookUpUIElementById) {
             if (this.domain.lookUpUIElementById[element].isCustomElement) {
-                elementIds[this.domain.lookUpUIElementById[element].elementId] = this.domain.lookUpUIElementById[element].isRequired ? "T" : "F";
+                let spec = {};
+                spec.elementId = this.domain.lookUpUIElementById[element].elementId;
+                spec.isRequired = this.domain.lookUpUIElementById[element].isRequired ? "T" : "F";
+                elementSpecData.push(spec);
             }
         }
         if (this.hasCustomElement && this.isCustomElementUpdated) {
@@ -423,7 +427,7 @@ class ReceivingInspectionController extends ComponentController {
                 "moduleRev":         this.domain.riSetup.risetupSn,
                 "moduleName":        "RI",
                 "loginId":           this.userData.loginId,
-                "elementIds":        elementIds,
+                "elementSpecData":   elementSpecData,
                 "screenName":        this.name,
                 "businessUnit":      this.userData.businessUnit
             };
@@ -525,13 +529,13 @@ class ReceivingInspectionController extends ComponentController {
             "lockSN":       lockSn,
             "moduleCode":   "RI"
         };
-        this.dataService.lockRecord(params).then( result => {
+        return this.dataService.lockRecord(params).then( result => {
             if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
                 this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
                 this.domain.lockedByOther = false;
+                this.domain.lockedSn = lockSn;
             }
         });
-        this.domain.lockedSn = lockSn;
     }
 
     checkRecordLockStatus(lockSn) {
@@ -899,6 +903,10 @@ class ReceivingInspectionController extends ComponentController {
             form,
             allowPrint
         };
+    }
+
+    emailReport() {
+        openEmailReport(this, this.prepParamsForReport(), 'ReceivingInspectionRecordRequestDTO');
     }
 
     addFieldsToDownloadForm(form) {

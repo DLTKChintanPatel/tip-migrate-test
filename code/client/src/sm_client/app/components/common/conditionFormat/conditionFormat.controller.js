@@ -195,7 +195,7 @@ class ConditionFormatController extends ComponentController {
         self.lang = self.vari[0];
         this.buildRelations(self);
         let params = {
-            "moduleType": "SN"
+            "moduleType": this.moduleType
         };
         self.dataService.getConditionalFormatSetup(params).then(data => {
             $log.info("getSetup: ", data);
@@ -693,6 +693,14 @@ class ConditionFormatController extends ComponentController {
                         break;
                     case "choicemulti":
                         criteriaField.defaultValue = item.criteriaValue;
+                        criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
+                        break;
+                    case "date":
+                        if ( op.valAllowed == "T") {
+                            criteriaField.defaultValue = item.criteriaValue[0] ? new Date(item.criteriaValue[0]) : null;
+                        } else {
+                            criteriaField.defaultValue = null;
+                        }
                         criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
                         break;
                     default:

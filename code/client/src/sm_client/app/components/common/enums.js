@@ -1,5 +1,5 @@
 
-// LINT_TAG FA491C07879CD03EF85B5ECE656B43266C21A7C4D6369D36F123C0156F139ED5
+// LINT_TAG 54587F1FCDDCEAB0F7C6BDB9E54087D4F53541F30C6398A0E7932817BA7D55DA
 'use strict';
 
 class Enums {
@@ -567,6 +567,8 @@ class Enums {
         this.DISP_CODE_NC_TYPE_LIST_GRID_GENERIC_NAME = "ncTypeDispCodeRelationListGeneraicName";
         this.TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER = "taskPlanTemplateUpperGridContainer";
         this.TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER = "taskPlanTemplateLowerGridContainer";
+        this.NC_TRACEABLE_HISTORY_GRID_CONTAINER = "ncTraceableHistoryGridContainer";
+        this.NC_TRACEABLE_HISTORY_GRID_GENERIC_NAME = "ncTraceableHistoryGenericName";
 
         //Item Master
         this.ITEM_MASTER_LIST_GRID_CONTAINER = "itemMasterListGridContainer";
@@ -1306,6 +1308,18 @@ class Enums {
         //Receiving Inspection Select Completed Source Inspection
         this.RI_SELECT_SI_LIST_GRID_CONTAINER = "riSelectSIListGridContainer";
         this.RI_SELECT_SI_LIST_GENERIC_NAME = "riSelectSIListGenericName";
+
+        this.NC_TASK_PLAN_TEMPLATE_RESULT_LIST_CONTAINER = 'ncTaskPlanTemplateResultListContainer';
+        this.NC_TASK_PLAN_TEMPLATE_RESULT_LIST_GENERIC_NAME = 'ncTaskPlanTemplateResultListGenericName';
+
+        this.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = 'ipCommonCriteriaHistoryListGridContainer';
+        this.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = 'ipCommonCriteriaHistoryListGenericName';
+
+        this.SERIAL_NUM_ASSIGNMENTS_TRANSACTIONS_LIST_GRID_CONTAINER = 'serialNumAssignmentsTransactionsListGridContainer';
+        this.SERIAL_NUM_ASSIGNMENTS_TRANSACTIONS_LIST_GENERIC_NAME = 'serialNumAssignmentsTransactionsListGenericName';
+
+        this.SPECIFIC_CALIBRATION_HISTORY_LIST_GRID_CONTAINER = 'specificCalibrationHistoryListGridContainer';
+        this.SPECIFIC_CALIBRATION_HISTORY_LIST_GENERIC_NAME = 'specificCalibrationHistoryListGenericName';
     }
 }
 

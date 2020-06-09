@@ -1,4 +1,4 @@
-// LINT_TAG 8378D173FE7BB3BF2F73CD0F0351284BE950CCF67807661B0A5F86966FCAD036
+// LINT_TAG 2062F72539097D4F565E1187DBB7148A60FB8BFF09D2CEBAADC6FC292F8E5FB0
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1435,7 +1435,7 @@ class NcTaskPlanController extends NonconformanceController {
     loginIdFindFormGridClickOK (rows) {
         angular.element('#loginIdQuery').modal('hide');
         if (this.gridKey && rows && rows.length > 0) {
-            this.gridKey.assignTo = rows[0].loginId;        
+            this.gridKey.assignTo = rows[0].loginId;
         }
     }
 

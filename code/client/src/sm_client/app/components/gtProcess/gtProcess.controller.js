@@ -1,9 +1,10 @@
-// LINT_TAG 3DF0D9ABD6C85681C541C063A8358E9393614CDB0A23A1A5F0491C96242D8860
+// LINT_TAG 3BFD4D165A5A2A0D30D2156238DDB4E9ABF64EDC751BC02B319297EF75BFB090
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowsDataAll, getGridInstance } from '../grid/grid.controller';
+import { openEmailReport } from './../common/emailReport/emailReport.controller';
 
 class GtProcessController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
@@ -777,6 +778,10 @@ class GtProcessController extends ComponentController {
             form,
             allowPrint
         };
+    }
+
+    emailReport() {
+        openEmailReport(this, this.prepParamsForReport(), 'GtProcessReportRequestDTO');
     }
 
     addFieldsToDownloadForm(form) {

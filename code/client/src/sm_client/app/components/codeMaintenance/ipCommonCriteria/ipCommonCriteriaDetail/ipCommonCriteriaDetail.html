@@ -171,7 +171,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].AQL}}" ng-mouseenter="vm.openHelpInfo('AQL', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AQL }}</label>
-                        <select class="form-control" ng-model="vm.critRecord.aql" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.aqlDisable" ng-options="temp for temp in vm.aqlArrayList"></select>
+                        <select class="form-control" ng-model="vm.critRecord.aql" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.aqlDisable" ng-options="temp.aql as temp.aql for temp in vm.aqlArrayList | orderBy: 'order'"></select>
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label ng-mouseenter="vm.openHelpInfo('Inspection_Level', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].INSPECTION_LEVEL }}</label><span ng-show="vm.isRequired" class="required">*</span>
@@ -714,6 +714,13 @@
                                     </tipgrid>
                                 </div>
                     </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label>{{vm.vari[0].CRITERIA_INSTRUCTION}}</label>
+                        <div ng-model="vm.ipCritInst" class="form-control" style="height:83px; overflow: auto;" contenteditable="false"></div>
+                        <attachmentbar class="dropup" settings="vm.auditTrailAttachmentSettings"></attachmentbar>
+                    </div>
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>

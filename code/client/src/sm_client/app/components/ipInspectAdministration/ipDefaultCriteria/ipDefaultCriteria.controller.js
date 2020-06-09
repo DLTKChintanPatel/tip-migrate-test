@@ -1,4 +1,4 @@
-// LINT_TAG F68F360BCA1F865FC4A5A1FBB7494F51FB532FEFDCE204E169EF43979274CA30
+// LINT_TAG 12B341E20FBB6AF6738D76E6DD7F111067F438C3D26B1B33BDE3A3FCD822A556
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -409,13 +409,20 @@ class IpDefaultCriteriaController extends ComponentController {
                     angular.element("#ipCommonCriteriaDetailWarningModal").modal("show");
                     deferred.reject();
                 } else {
-                    this.aqlArrayList = [];
+                    let initAqlArrayList = [];
                     for (let item of data.aqlSampleList) {
-                        if (this.aqlArrayList.indexOf(item.aql) == -1) {
-                            this.aqlArrayList.push(item.aql);
+                        if (initAqlArrayList.indexOf(item.aql) == -1) {
+                            initAqlArrayList.push(item.aql);
                         }
                     }
-                    this.aqlArrayList.sort();
+                    let index = 0;
+                    this.aqlArrayList = [];
+                    for (let item of initAqlArrayList) {
+                        this.aqlArrayList.push({
+                            "aql":   item,
+                            "order": index++
+                        });
+                    }
                     deferred.resolve();
                 }
             });
@@ -444,6 +451,7 @@ class IpDefaultCriteriaController extends ComponentController {
             } else {
                 this.inspectionLevelDisable = false;
             }
+            this.percentageQtyDisable = true;
         } else if (this.critRecord.planCode == "1916") {
             let cls = this.critRecord.classification;
             let level = this.getFieldValue("classCriticalityCode", cls, "classification", this.classCodeList);

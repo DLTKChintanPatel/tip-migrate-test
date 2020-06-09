@@ -1,4 +1,4 @@
-// LINT_TAG A96CF4B49E8330839CED24E1BA6EB43BA539BD67582C02BE6D5AF2FE94A5C23C
+// LINT_TAG EBAF4F237C702E26D235A9164A39261AAD85C1CE21F9121386B6525D8FF0A877
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -423,13 +423,20 @@ class RiDefaultCriteriaController extends ComponentController {
                     angular.element("#riCommonCriteriaDetailWarningModal").modal("show");
                     deferred.reject();
                 } else {
-                    this.aqlArrayList = [];
+                    let initAqlArrayList = [];
                     for (let item of data.aqlSampleList) {
-                        if (this.aqlArrayList.indexOf(item.aql) == -1) {
-                            this.aqlArrayList.push(item.aql);
+                        if (initAqlArrayList.indexOf(item.aql) == -1) {
+                            initAqlArrayList.push(item.aql);
                         }
                     }
-                    this.aqlArrayList.sort();
+                    let index = 0;
+                    this.aqlArrayList = [];
+                    for (let item of initAqlArrayList) {
+                        this.aqlArrayList.push({
+                            "aql":   item,
+                            "order": index++
+                        });
+                    }
                     deferred.resolve();
                 }
             });
@@ -458,6 +465,7 @@ class RiDefaultCriteriaController extends ComponentController {
             } else {
                 this.inspectionLevelDisable = false;
             }
+            this.percentageQtyDisable = true;
         } else if (this.critRecord.planCode == "1916") {
             if (!this.critRecord.classification || !this.getFieldValue("classCriticalityCode", this.critRecord.classification, "classification", this.classCodeList)) {
                 this.aqlDisable = true;

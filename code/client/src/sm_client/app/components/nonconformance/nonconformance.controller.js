@@ -1,4 +1,4 @@
-// LINT_TAG A2AC9EE72F1FD38B08D76DEA019E1068DC5F5D68125A1CFE979DA9DF85700FA8
+// LINT_TAG 2F88CE9F458F377029578652DA5FE90F27EDD88BAE24B0E0510D85026D31610B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12,6 +12,7 @@ import { hideFirstPane, showFirstPane } from '../splitter/splitter';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/linkedCaCreationPrompt.controller';
 import { openStepOrderFindForm } from './../common/stepOrderFindForm/stepOrderFindForm.controller';
+import { openEmailReport } from './../common/emailReport/emailReport.controller';
 import * as dx from 'DevExpress/dist/js/dx.all';
 
 class NonconformanceController extends ComponentController {
@@ -371,13 +372,13 @@ class NonconformanceController extends ComponentController {
             "ncsn":         ncsn,
         };
 
-        this.dataService.nonconformanceLock(params).then( result => {
+        return this.dataService.nonconformanceLock(params).then( result => {
             if ( result.data && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
                 this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
                 this.domain.lockedByOther = false;
+                this.domain.lockedNcsn = ncsn;
             }
         });
-        this.domain.lockedNcsn = ncsn;
     }
 
     checkRecordLockStatus(ncsn) {
@@ -474,6 +475,10 @@ class NonconformanceController extends ComponentController {
         return form;
     }
 
+    emailReport() {
+        openEmailReport(this, this.prepParamsForReport(), 'NcReportRequestDTO');
+    }
+
     addFieldsToDownloadForm(form) {
         let params = this.prepParamsForReport();
 
@@ -527,6 +532,9 @@ class NonconformanceController extends ComponentController {
         if (!row || this.domain.isNCOnHold()) {
             return false;
         }
+        if (this.domain.ncData && this.domain.lockedByOther) {
+            return false;
+        }
         if (row.ncStatus === 'NEW' || row.ncStatus === 'VD') {
             return false;
         }
@@ -568,7 +576,7 @@ class NonconformanceController extends ComponentController {
     }
 
     allowModifyKeyData() {
-        return !this.domain.isNCOnHold() && this.keyDataNcsn && this.domain.getPwadmin().allowEditKeyData === 'T' && (this.domain.ncData && this.domain.ncData.seralized);
+        return !this.domain.isNCOnHold() && this.keyDataNcsn && this.domain.getPwadmin().allowEditKeyData === 'T' && this.domain.ncData && this.domain.ncData.seralized && !this.domain.lockedByOther;
     }
 
     allowPrintLabel() {
@@ -622,7 +630,7 @@ class NonconformanceController extends ComponentController {
             this.domain.isNcCreateInit = false;
             this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
             if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
-                this.unlockNc(this.domain.ncData.ncRecord.ncsn);
+                this.unlockNc(this.domain.ncData.ncsn);
             }
             this.clearSelectedLetterAndLine();
             this.ncscope.$broadcast('NC_RECORD_CHANGED');
@@ -661,7 +669,7 @@ class NonconformanceController extends ComponentController {
 
     selectNcGridRow(index) {
         if (index > -1) {
-            this.unlockNc(this.domain.selectedListRow.ncsn);
+            this.unlockNc(this.domain.ncData.ncsn);
             this.domain.currentNcRecordIndex = index;
             this.clearSelectedLetterAndLine();
             this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
@@ -803,14 +811,7 @@ class NonconformanceController extends ComponentController {
         let comments = this.documentReversalCommentModel;
         if (this.domain.getNcData().ncTypeObject && this.domain.getNcData().ncTypeObject.rvrsCmntPrmpt === 'T') {
             if (this.domain.getNcData().ncTypeObject.forceReverseComment === 'T' && comments.trim() === '') {
-                this.warningMessage = this.vari[0].PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING;
-                this.okAction = () => {
-                    // setTimeout(() => {
-                    //     $('#documentReversalComments').focus();
-                    // }, 0);
-                    angular.element('#warningMessNc').modal('hide');
-                };
-                angular.element('#warningMessNc').modal('show');
+                this.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             } else {
                 angular.element('#documentReversalMess').modal('hide');
@@ -981,7 +982,7 @@ class NonconformanceController extends ComponentController {
 
         if (selectedRows.length > 0) {
             if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn) {
-                this.unlockNc(this.domain.getNcData().ncRecord.ncsn);
+                this.unlockNc(this.domain.getNcData().ncsn);
             }
             if (this.domain.getPwadmin().allowViewWdPriorToWcl == 'F') {
                 $('#ncDisposition').hide();
@@ -1074,12 +1075,21 @@ class NonconformanceController extends ComponentController {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element('#warningMessNc').modal('show');
             } else {
-                this.findFormLoaded.reassign = true;
-                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                    angular.element('#reassignModel').modal('show');
-                    openReassignModal(this.ncType, this, "NC", this.domain.getPwadmin().allowReassignEmailCc == 'T');
-                }, 0);
+                this.lockNc(this.domain.ncData.ncsn).then( () => {
+                    if (this.domain.lockedNcsn == this.ncRecord.ncsn) {
+                        this.findFormLoaded.reassign = true;
+                        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                            angular.element('#reassignModel').modal('show');
+                            openReassignModal(this.ncType, this, "NC", this.domain.getPwadmin().allowReassignEmailCc == 'T');
+                        }, 0);
+                    } else {
+                        this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                });
             }
+        } else {
+            this.warningMessage = this.vari[0].SAVE_NC_FIRST;
+            angular.element('#warningMessNc').modal('show');
         }
     }
 
@@ -1111,6 +1121,11 @@ class NonconformanceController extends ComponentController {
             this.warningMessage = this.vari[0].SAVE_NC_FIRST;
             angular.element('#warningMessNc').modal('show');
         }
+        this.unlockNc(this.domain.ncData.ncsn, false, false);
+    }
+
+    cancelReassignModal() {
+        this.unlockNc(this.domain.ncData.ncsn, false, false);
     }
 
     isSplitEnabled() {
@@ -1134,7 +1149,9 @@ class NonconformanceController extends ComponentController {
             if (result) {
                 //
                 let nc = this.domain.getNcData();
-                if (nc && nc.ncsn == this.domain.selectedListRow.ncsn) {
+                if (this.domain.lockedByOther) {
+                    result = false;
+                } else if (nc && nc.ncsn == this.domain.selectedListRow.ncsn) {
                     //multiple work orders?
                     if (nc.workOrderList && nc.workOrderList.length > 0) {
                         result = false;
@@ -1176,11 +1193,19 @@ class NonconformanceController extends ComponentController {
     }
 
     splitNcPrompt() {
-        // starting values
-        this.splitBySerial = false;
-        this.splitByLot = false;
-        this.splitByLetter = false;
-        angular.element("#splitTypeChoice").modal('show');
+        this.lockNc(this.domain.ncData.ncsn).then( () => {
+            if (this.domain.lockedNcsn == this.domain.ncData.ncsn) {
+                // starting values
+                this.splitBySerial = false;
+                this.splitByLot = false;
+                this.splitByLetter = false;
+                angular.element("#splitTypeChoice").modal('show');
+            }
+        });
+    }
+
+    ncSplitTypeCancel() {
+        this.unlockNc(this.domain.ncData.ncsn, false);
     }
 
     splitChange(type) {
@@ -1262,12 +1287,14 @@ class NonconformanceController extends ComponentController {
         if (this.splitGridData.length == this.splitSelectCount) {
             let message = this.vari[0].AT_LEAST_ONE_UNSELECTED;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.unlockNc(this.domain.ncData.ncsn, false);
             return;
         }
 
         let message = this.emptyLetterCheck(selected);
         if (message) {
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.unlockNc(this.domain.ncData.ncsn, false);
             return;
         }
 
@@ -1289,6 +1316,7 @@ class NonconformanceController extends ComponentController {
                     this.splitToSingle = 'F';
                 } else {
                     // they cancelled, so do nothing.
+                    this.unlockNc(this.ncRecord.ncsn, false);
                     return;
                 }
                 if (this.splitBySerial) {
@@ -1328,8 +1356,7 @@ class NonconformanceController extends ComponentController {
         this.splitNcTraceable(params).then(data => {
             $log.info("splitNcTraceable result: ", data);
             if (data.message) {
-                let warningMessage = self.getVariMessage(data.message);
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.domain.setNcData(data);
                 self.setHeaderInfo(data.ncRecord, this.ncscope);
@@ -1338,6 +1365,7 @@ class NonconformanceController extends ComponentController {
                 self.splitByChoices();
                 self.letterLists = null;
             }
+            this.unlockNc(this.domain.ncData.ncsn, false);
         });
     }
 
@@ -1359,8 +1387,7 @@ class NonconformanceController extends ComponentController {
         this.splitNcLetter(params).then(data => {
             $log.info("splitNcLetter result: ", data);
             if (data.message) {
-                let warningMessage = self.getVariMessage(data.message);
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.domain.setNcData(data);
                 self.setHeaderInfo(data.ncRecord, self.Scope);
@@ -1369,6 +1396,7 @@ class NonconformanceController extends ComponentController {
                 self.splitByChoices();
                 self.letterLists = null;
             }
+            this.unlockNc(this.domain.ncData.ncsn, false);
         });
     }
 
@@ -2134,29 +2162,36 @@ class NonconformanceController extends ComponentController {
 
     showModifyKeyData() {
         if (this.keyDataNcsn) {
-            if (!this.keyDataGridConfig) {
-                this.keyDataGridConfig = this.getKeyDataGridConfig();
-            }
-            this.keyDataGridData = [];
-            this.keyDataModified = false;
-            this.keyDataModifiedRow = null;
-            this.keyDataSavedRow = null;
-            let params = {
-                "ncsn":         this.keyDataNcsn,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.nonconformanceservice.getNcKeyData(params).then(data => {
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessNc').modal('show');
-                } else {
-                    for (let i = 0; i < data.keyData.length; i++) {
-                        data.keyData[i].index = i;
+            this.lockNc(this.domain.ncData.ncsn).then( () => {
+                if (this.domain.lockedNcsn == this.domain.ncData.ncsn) {
+                    if (!this.keyDataGridConfig) {
+                        this.keyDataGridConfig = this.getKeyDataGridConfig();
                     }
-                    this.keyDataOriginalData = angular.copy(data.keyData);
-                    this.keyDataCurrentData = angular.copy(data.keyData);
-                    this.keyDataGridData = data.keyData;
-                    angular.element('#modifyKeyDataModal').modal('show');
+                    this.keyDataGridData = [];
+                    this.keyDataModified = false;
+                    this.keyDataModifiedRow = null;
+                    this.keyDataSavedRow = null;
+                    let params = {
+                        "ncsn":         this.keyDataNcsn,
+                        "businessUnit": this.userData.businessUnit
+                    };
+                    this.nonconformanceservice.getNcKeyData(params).then(data => {
+                        if (data.message) {
+                            this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                            angular.element('#warningMessNc').modal('show');
+                            this.unlockNc(this.domain.ncData.ncsn, false);
+                        } else {
+                            for (let i = 0; i < data.keyData.length; i++) {
+                                data.keyData[i].index = i;
+                            }
+                            this.keyDataOriginalData = angular.copy(data.keyData);
+                            this.keyDataCurrentData = angular.copy(data.keyData);
+                            this.keyDataGridData = data.keyData;
+                            angular.element('#modifyKeyDataModal').modal('show');
+                        }
+                    });
+                } else {
+                    this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
         }
@@ -2166,30 +2201,25 @@ class NonconformanceController extends ComponentController {
         this.saveKeyData();
         for (let row of this.keyDataCurrentData) {
             if (row.fromHost) {
-                this.warningMessage = this.vari[0].FROM_HOST_WARNING;
-                this.yesAction = () => {
-                    angular.element('#warningMessYesNoNc').modal('hide');
-                    this.warningMessage = this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS;
-                    this.okAction = () => {
-                        angular.element('#warningMessNc').modal('hide');
-                        this.saveKeyDataToDb();
-                    };
-                    angular.element('#warningMessNc').modal('show');
-                };
-                angular.element('#warningMessYesNoNc').modal('show');
-                return;
+                this.messageDialogBoxService.show("FROM_HOST_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.messageDialogBoxService.show("PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            this.saveKeyDataToDb();
+                        });
+                    }
+                });
+                return; // exit after 1st row.fromHost
             }
         }
-        this.warningMessage = this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS;
-        this.okAction = () => {
-            angular.element('#warningMessNc').modal('hide');
+        // no row.fromHost
+        this.messageDialogBoxService.show("PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
             this.saveKeyDataToDb();
-        };
-        angular.element('#warningMessNc').modal('show');
+        });
     }
 
     modifyKeyDataClickCancel() {
         angular.element('#modifyKeyDataModal').modal('hide');
+        this.unlockNc(this.domain.ncData.ncsn, false);
     }
 
     getFilteredKeyDataGridData() {
@@ -2408,12 +2438,12 @@ class NonconformanceController extends ComponentController {
         console.log(`STUFF: ${JSON.stringify(params)}`);
         this.nonconformanceservice.updateNcKeyData(params).then(data => {
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                angular.element('#warningMessNc').modal('show');
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.ncscope.$broadcast('NC_MODIFY_KEY_DATA_UPDATED');
                 angular.element('#modifyKeyDataModal').modal('hide');
             }
+            this.unlockNc(this.domain.ncData.ncsn, false);
         });
     }
 
@@ -2944,10 +2974,13 @@ class NonconformanceController extends ComponentController {
 
     /**Save screen to custom elements relation in database */
     updateRecordsToElementsRelation() {
-        let elementIds = {};
+        let elementSpecData = [];
         for (let element in this.lookUpUIElementById) {
             if (this.lookUpUIElementById[element].isCustomElement) {
-                elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                let spec = {};
+                spec.elementId = this.lookUpUIElementById[element].elementId;
+                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                elementSpecData.push(spec);
             }
         }
         if (this.hasCustomElement && this.isCustomElementUpdated) {
@@ -2957,7 +2990,7 @@ class NonconformanceController extends ComponentController {
                 "moduleRev":         this.ncType.typeRev,
                 "moduleName":        "NC",
                 "loginId":           this.userData.loginId,
-                "elementIds":        elementIds,
+                "elementSpecData":   elementSpecData,
                 "screenName":        this.name,
                 "businessUnit":      this.userData.businessUnit
             };

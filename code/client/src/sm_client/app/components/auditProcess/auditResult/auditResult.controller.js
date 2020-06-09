@@ -1,4 +1,4 @@
-// LINT_TAG 9ED5B1761A80F274405F0CF7A76D80D780453AFE9675CA6E18C4A1EBF994C74B
+// LINT_TAG ABF8C9681C5725E6446295EFB0431351471F3580685F2392ACA5E94B20EAF689
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1375,51 +1375,59 @@ class AuditResultController extends AuditProcessController {
         };
         var self = this;
         if (request.amSn && request.loginId && request.businessUnit) {
-            this.dataService.getAuditIdentificationData(request).then(response => {
-                let data = response.data;
-                $log.info('Received: ', data);
-                if (data.message) {
-                    self.warningMessage = self.getVariMessage(data.message);
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    let params1 = {
-                        "amRecord":             data.amRecord,
-                        "isAuditUpdating":      true,
-                        "isAuditCreating":      false,
-                        "amAuditToCommList":    data.amAuditToCommCodeTabDTO,
-                        "amAuditToPnList":      data.amAuditToPartNumTabDTO,
-                        "amAuditToPartGrp":     data.amAuditToPgrpTabDTO,
-                        "amAuditToProcessCode": data.amAuditToProcTabDTO
-                    };
-                    self.updateAmRecordOnSave(params1.amRecord);
-                    self.updateAmRecordOnComplete(params1.amRecord);
-                    self.dataService.createOrUpdateAudit(params1).then(response1 => {
-                        let data1 = response1.data;
-                        if (data1.message) {
-                            self.warningMessage = self.getVariMessage(data1.message);
+            this.lockAudit(request.amsn).then( () => {
+                if (request.amsn == this.domain.lockedSn ) {
+                    this.dataService.getAuditIdentificationData(request).then(response => {
+                        let data = response.data;
+                        $log.info('Received: ', data);
+                        if (data.message) {
+                            self.warningMessage = self.getVariMessage(data.message);
                             angular.element('#warningMess').modal('show');
-                        }
-                        self.domain.amRecord = data1.auditIdentificationData.amRecord;
-                        self.auditCriteriaAndDetails.auditRecord = self.domain.amRecord;
-                        this.domain.selectedListRow = self.domain.amRecord;
-                        let auditList = this.domain.getAuditList();
-                        auditList.forEach(function(row) {
-                            if (row.amsn == self.domain.amRecord.amsn) {
-                                row.auditStatus = "C";
-                                return;
-                            }
-                        });
-                        self.setHeaderInfo(self.domain.amRecord, self.parentScope);
-                        self.updateResultSection(self.domain.amRecord);
-                        self.applyMenuItemAccess();
-                        if (self.auditCriteriaAndDetails.amType.freqNumber > 0) {
-                            self.createFutureAmRecord(angular.copy(self.domain.amRecord),
-                                angular.copy(data.amAuditToCommCodeTabDTO),
-                                angular.copy(data.amAuditToPartNumTabDTO),
-                                angular.copy(data.amAuditToPgrpTabDTO),
-                                angular.copy(data.amAuditToProcTabDTO));
+                            self.unlockAudit();
+                        } else {
+                            let params1 = {
+                                "amRecord":             data.amRecord,
+                                "isAuditUpdating":      true,
+                                "isAuditCreating":      false,
+                                "amAuditToCommList":    data.amAuditToCommCodeTabDTO,
+                                "amAuditToPnList":      data.amAuditToPartNumTabDTO,
+                                "amAuditToPartGrp":     data.amAuditToPgrpTabDTO,
+                                "amAuditToProcessCode": data.amAuditToProcTabDTO
+                            };
+                            self.updateAmRecordOnSave(params1.amRecord);
+                            self.updateAmRecordOnComplete(params1.amRecord);
+                            self.dataService.createOrUpdateAudit(params1).then(response1 => {
+                                let data1 = response1.data;
+                                if (data1.message) {
+                                    self.warningMessage = self.getVariMessage(data1.message);
+                                    angular.element('#warningMess').modal('show');
+                                }
+                                self.domain.amRecord = data1.auditIdentificationData.amRecord;
+                                self.auditCriteriaAndDetails.auditRecord = self.domain.amRecord;
+                                this.domain.selectedListRow = self.domain.amRecord;
+                                let auditList = this.domain.getAuditList();
+                                auditList.forEach(function(row) {
+                                    if (row.amsn == self.domain.amRecord.amsn) {
+                                        row.auditStatus = "C";
+                                        return;
+                                    }
+                                });
+                                self.setHeaderInfo(self.domain.amRecord, self.parentScope);
+                                self.updateResultSection(self.domain.amRecord);
+                                self.applyMenuItemAccess();
+                                if (self.auditCriteriaAndDetails.amType.freqNumber > 0) {
+                                    self.createFutureAmRecord(angular.copy(self.domain.amRecord),
+                                        angular.copy(data.amAuditToCommCodeTabDTO),
+                                        angular.copy(data.amAuditToPartNumTabDTO),
+                                        angular.copy(data.amAuditToPgrpTabDTO),
+                                        angular.copy(data.amAuditToProcTabDTO));
+                                }
+                                self.unlockAudit();
+                            });
                         }
                     });
+                } else {
+                    this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
         }
@@ -2357,21 +2365,31 @@ class AuditResultController extends AuditProcessController {
     }
 
     reassignAmPrompt() {
-        this.findFormLoaded.reassign = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            if ( !this.isNullOrEmpty(this.uiDataSource.amsn) && this.uiDataSource.amsn != 0 ) {
-                if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
-                    this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-                    angular.element('#warningMess').modal('show');
-                } else {
+        if ( this.isNullOrEmpty(this.uiDataSource.amsn) || this.uiDataSource.amsn == 0 ) {
+            this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN;
+            angular.element('#warningMess').modal('show');
+            return;
+        }
+        if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
+            this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
+            angular.element('#warningMess').modal('show');
+            return;
+        }
+        this.lockAudit(this.uiDataSource.amsn).then( () => {
+            if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
+                this.findFormLoaded.reassign = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     angular.element('#reassignModel').modal('show');
                     openReassignModal(this.uiDataSource.auditType, this, "AM");
-                }
+                }, 0);
             } else {
-                this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN;
-                angular.element('#warningMess').modal('show');
+                this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
             }
-        }, 0);
+        });
+    }
+
+    cancelReassignModal() {
+        this.unlockAudit();
     }
 
     reassignAm(toWho) {
@@ -2381,7 +2399,7 @@ class AuditResultController extends AuditProcessController {
                 "assignTo": toWho
             };
             this.dataService.reassignAudit(params).then(data =>{
-                $log.info("reassignAm: " + data);
+                $log.info("reassignAm: ", data);
                 $log.info("message: " + data.data.message);
                 if (data.data.message) {
                     this.warningMessage = this.vari[0][data.data.message];
@@ -2391,10 +2409,12 @@ class AuditResultController extends AuditProcessController {
                     this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.data.assignedTo;
                     angular.element('#warningMess').modal('show');
                 }
+                this.unlockAudit();
             });
         } else {
             this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN;
             angular.element('#warningMess').modal('show');
+            this.unlockAudit();
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG CA8E378CAEE5F33E14B1A99733F8F858EB92BD3722BD740F66CBC8820C333C0B
+// LINT_TAG 60E99F09D5BF68E213B516C8F3AEFBEB05804BB28EF4D4F59A7E385D77C63D28
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -709,7 +709,15 @@ class SmListController extends SupplierMasterController {
         return gridConfig;
     }
 
-    findPartNumber() {
+    clearPartNumber () {
+        this.partNumberToFind = null;
+        this.partGroupToFind = null;
+        this.commodityCodeToFind = null;
+        this.routeCodeToFind = null;
+        this.altMfgPartToFind = null;
+    }
+
+    findPartNumber () {
         angular.element('#fprtResult').trigger('click');
         let request = {
             "partNumber":    this.partNumberToFind ? angular.uppercase(this.partNumberToFind) : null,

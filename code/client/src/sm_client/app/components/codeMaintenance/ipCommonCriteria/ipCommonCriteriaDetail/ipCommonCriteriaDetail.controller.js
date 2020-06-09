@@ -1,4 +1,4 @@
-// LINT_TAG D53AE09773F26BE9500A6D69AC77B504294099778D6320299F8B6E44F4DD54C8
+// LINT_TAG E634701D35610F934A168D6C05A8518DB9A92BE6259AE97110158CFDDC5DC0BB
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -127,6 +127,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         } );
 
         this.initializeCustomDataVariables();
+        this.ipCommonCriteriaHistoryListGridContainer = this.enums.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
+        this.ipCommonCriteriaHistoryListGenericName = this.enums.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME;
         this.requiredToolsGridContainer = this.enums.REQUIRED_TOOLS_GRID_CONTAINER;
         this.requiredToolsGenericName = this.enums.REQUIRED_TOOLS_GENERIC_NAME;
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
@@ -178,6 +180,16 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             // "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
         };
 
+        this.auditTrailAttachmentSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "IP",
+            "canInsertAttachment": false,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.userData.businessUnit,
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
@@ -379,6 +391,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         //Setup the data items
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e, true);
         };
         gridConfig.height = 300;
         gridConfig.pageSize = 10;
@@ -778,13 +792,20 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     angular.element( "#ipCommonCriteriaDetailWarningModal" ).modal( "show" );
                     deferred.reject();
                 } else {
-                    this.aqlArrayList = [];
+                    let initAqlArrayList = [];
                     for (let item of data.aqlSampleList) {
-                        if (this.aqlArrayList.indexOf(item.aql) == -1) {
-                            this.aqlArrayList.push(item.aql);
+                        if (initAqlArrayList.indexOf(item.aql) == -1) {
+                            initAqlArrayList.push(item.aql);
                         }
                     }
-                    this.aqlArrayList.sort();
+                    let index = 0;
+                    this.aqlArrayList = [];
+                    for (let item of initAqlArrayList) {
+                        this.aqlArrayList.push({
+                            "aql":   item,
+                            "order": index++
+                        });
+                    }
                     deferred.resolve();
                 }
             } );
@@ -1126,10 +1147,12 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     angular.element( "#ipCommonCriteriaDetailWarningModal" ).modal( "show" );
                 } else {
                     angular.element( "#ipCommonCriteriaAuditTrailModal" ).modal( "show" );
-                    this.ipCommonCriteriaHistoryListGridConfig = this.listGetGridConfig( this );
                     this.ipCommonCriteriaHistoryList = [];
                     if ( data.ipCommonCriteriaHistList ) {
                         this.ipCommonCriteriaHistoryList = data.ipCommonCriteriaHistList;
+                    }
+                    if (!this.ipCommonCriteriaHistoryListGridConfig) {
+                        this.ipCommonCriteriaHistoryListGridConfig = this.listGetGridConfig( this );
                     }
                 }
             } );
@@ -1162,7 +1185,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
-
+            if (this.ipCommonCriteriaHistoryList && this.ipCommonCriteriaHistoryList.length > 0) {
+                e.component.selectRowsByIndexes(0);
+                this.currentCommCritHistRecord = this.ipCommonCriteriaHistoryList[0];
+                this.getMemoTextHistForCommCrit();
+            }
             // if ( this.ipcommoncriteriadomain.criteriaGridData && this.ipcommoncriteriadomain.criteriaGridData.length > 0 && this.firstLoad ) {
             //     this.firstLoad = false;
             //     var dataGrid = getGridInstance( self.ipCommonCriteriaListGridContainer );
@@ -1216,10 +1243,12 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            // self.domain.clear();
+            let index = this.ipCommonCriteriaHistoryList.indexOf(e.selectedRowsData[0]);
+            this.currentCommCritHistRecord = this.ipCommonCriteriaHistoryList[index];
+            this.getMemoTextHistForCommCrit();
         };
         gridConfig.onRowClick = ( e ) => {
-
+            this.currentCommCritHistRecord = e.data;
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -1227,11 +1256,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         gridConfig.onInitNewRow = ( e ) => {
             $log.info( 'onInitNewRow', e );
         };
-        gridConfig.stateStoring = initGridStateStoring( self, self.ipCommonCriteriaListGridContainer, self.ipCommonCriteriaListGenericName );
+        gridConfig.stateStoring = initGridStateStoring( self, self.ipCommonCriteriaHistoryListGridContainer, self.ipCommonCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.ipCommonCriteriaListGridContainer, self.ipCommonCriteriaListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+            getToolBarConfig( e, self, self.ipCommonCriteriaHistoryListGridContainer, self.ipCommonCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
             //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
+            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ipCommonCriteriaHistoryList );
         };
         return gridConfig;
     }
@@ -1744,6 +1773,28 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             }, response => {
                 this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
+        }
+    }
+
+    getMemoTextHistForCommCrit() {
+        if (this.currentCommCritHistRecord) {
+            this.auditTrailAttachmentSettings.attachmentGrp = this.currentCommCritHistRecord.attachmentGrp;
+            if (this.currentCommCritHistRecord.instMtsn !== null && this.currentCommCritHistRecord.instMtsn > 0) {
+                let params = {
+                    "moduleType":   "IP",
+                    "rStatus":      "A",
+                    "mtsn":         this.currentCommCritHistRecord.instMtsn,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.dataService.getMemoHistText(params).then(data => {
+                    if (data.data.message) {
+                        let warningMessage = this.getVariMessage(data.data.message);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.ipCritInst = data.data.text;
+                    }
+                });
+            }
         }
     }
 }

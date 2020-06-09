@@ -1,4 +1,4 @@
-// LINT_TAG 3FE10C2598786DD56851C70CB6C52996BF53060AC787B364E9E1CE78EBBB6D0A
+// LINT_TAG EE096EE992E85A586AA3A4020F065210EF1A3C2F708E2F4D0C44066E63A030B6
 'use strict';
 import $log from 'hlog';
 import RiPriorityByInspectionController from './../riPriorityByInspection.controller';
@@ -118,7 +118,7 @@ class RiPriorityByInspectionListController extends RiPriorityByInspectionControl
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
         };
-        
+
         gridConfig.stateStoring = initGridStateStoring(self, self.riPriorityByInspectionListGridContainer, self.riPriorityByInspectionListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.riPriorityByInspectionListGridContainer, self.riPriorityByInspectionListGenericName, self.gridConfigList, self.vari[0]);

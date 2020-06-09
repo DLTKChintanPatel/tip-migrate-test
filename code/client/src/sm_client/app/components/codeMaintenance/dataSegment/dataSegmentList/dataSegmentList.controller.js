@@ -1,4 +1,4 @@
-// LINT_TAG D4BE479A6910C3BBD9987EE309EADB57672F85E2A49A89FC5082466802D152E3
+// LINT_TAG D18DE2185E7D7FF8AC92B5507FEAC2D199013CE8296AFA1C7B14010C7F1BFBF7
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -54,7 +54,7 @@ class DataSegmentListController extends DataSegmentController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.dataSegmentListService.getListGridColumns(this.vari[0], this.segmentTypeList);
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
@@ -108,6 +108,12 @@ class DataSegmentListController extends DataSegmentController {
                 }
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            superOnRowScroll(e);
+        };
+
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {

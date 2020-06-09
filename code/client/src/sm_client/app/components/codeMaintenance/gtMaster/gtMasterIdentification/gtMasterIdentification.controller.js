@@ -1,4 +1,4 @@
-// LINT_TAG F89E519490EA0DD5D51ED764306B9A01EAECA2F3A4CF41CD7E6985155FB1F7E
+// LINT_TAG 133952650C3BF4CA548977DF6D1242E73B7DA8FA493AA360BC7B0AE27FFB928D
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -64,6 +64,10 @@ class GTMasterIdentificationController extends GTMasterController {
         } );
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
+        });
+
+        $scope.$on('GT_MASTER_PRINT_LABELS', () => {
+            self.fetchLabels();
         });
         // $scope.$on( '$stateChangeStart', function ( event ) {
         //     if ( self.domain.recordEdited ) {
@@ -2341,6 +2345,92 @@ class GTMasterIdentificationController extends GTMasterController {
             this.domain.gtMaster.invDate = moment().milliseconds(0).seconds(0).toDate();
             this.dataModified();
         }
+    }
+
+    fetchLabels() {
+        var self = this;
+        let selectedRows = [];
+        if (this.domain.currentSelectedRecord) {
+            selectedRows.push(this.domain.currentSelectedRecord);
+        }
+
+        if (this.userData.businessUnitObj.printCsvLblFile == "F") {
+            if (selectedRows.length > 0) {
+                let form = self.constructDownloadForm(selectedRows);
+                form.submit();
+                document.body.removeChild( form );
+            }
+        } else {
+            let form = this.constructDownloadCvsForm(selectedRows);
+            form.submit();
+            document.body.removeChild( form );
+        }
+    }
+
+    constructDownloadCvsForm (rows) {
+        this.API_BASE_URL = this.restService.getUrl();
+        var url = this.API_BASE_URL + '/gt/downloadTransactionOutCSV';
+        var form = document.createElement( "form" );
+        form.target = '_blank';
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadCvsForm( form, rows );
+
+        document.body.appendChild( form );
+        this.$scope.$emit("SET_WARNING_MESS", this.vari[0].CSV_CREATED);
+        angular.element('#warningMess').modal('show');
+
+        return form;
+    }
+
+    addFieldsToDownloadCvsForm ( form, rows ) {
+        let data = JSON.stringify( this.prepParamsForReportCvs(rows) );
+        let hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "data" );
+        hiddenField.setAttribute( "value", data );
+        form.appendChild( hiddenField );
+    }
+
+    prepParamsForReportCvs (rows) {
+        return {
+            "toolNum": rows[0].toolNum,
+            "cvsList": rows.map( entry => {
+                return {
+                    "toolNum":      entry.toolNum,
+                    "calDueDate":   entry.calDueDate,
+                    "locationCode": entry.locationCode
+                };
+            } )
+        };
+    }
+
+    constructDownloadForm (rows) {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + '/gt/downloadTransactionOutPDF';
+        var form = document.createElement( "form" );
+        form.target = '_blank';
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadForm( form, rows );
+
+        document.body.appendChild( form );
+
+        return form;
+    }
+
+    addFieldsToDownloadForm ( form, rows ) {
+        let params = JSON.stringify( this.prepParamsForReportCvs(rows) );
+
+        let hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "data" );
+        hiddenField.setAttribute( "value", params );
+        form.appendChild( hiddenField );
     }
 }
 

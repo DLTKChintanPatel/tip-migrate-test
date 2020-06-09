@@ -1,4 +1,4 @@
-// LINT_TAG F37CF2FF3110239B659DEE073C50AE7A69E6A0E8870C5B015227B9A3BC1F2AAB
+// LINT_TAG DCAAF7469C46FEBDA18DA0725710C040EDC97082FBA3F860200D98405AB82350
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -261,6 +261,7 @@ class RiCommonCriteriaController extends ComponentController {
                     angular.element("#riCommCriteriaParentWarningModal").modal("show");
                 }
             } else {
+                this.fixDecimalPrecision(data.data.critRecord);
                 if (params.isUpdating) {
                     this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.data.critRecord;
                 } else if (params.isCreating) {
@@ -441,7 +442,7 @@ class RiCommonCriteriaController extends ComponentController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'bileteralTolerance',
+                "dataField": 'bilateralTolerance',
                 "caption":   lang.BILETERAL_TOLERANCE
             },
             {
@@ -600,6 +601,18 @@ class RiCommonCriteriaController extends ComponentController {
 
     showWarningMessage(msg, decision) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
+    }
+
+    fixDecimalPrecision(data) {
+        if (data.minimumDecimalPrecision != null) {
+            data.target = data.target ? data.target.toFixed(data.minimumDecimalPrecision) : data.target;
+            data.specMin = data.specMin ? data.specMin.toFixed(data.minimumDecimalPrecision) : data.specMin;
+            data.specMax = data.specMax ? data.specMax.toFixed(data.minimumDecimalPrecision) : data.specMax;
+            data.positiveTolerance = data.positiveTolerance ? data.positiveTolerance.toFixed(data.minimumDecimalPrecision) : data.positiveTolerance;
+            data.negativeTolerance = data.negativeTolerance ? data.negativeTolerance.toFixed(data.minimumDecimalPrecision) : data.negativeTolerance;
+            data.bilateralTolerance = data.bilateralTolerance ? data.bilateralTolerance.toFixed(data.minimumDecimalPrecision) : data.bilateralTolerance;
+        }
+        return data;
     }
 }
 

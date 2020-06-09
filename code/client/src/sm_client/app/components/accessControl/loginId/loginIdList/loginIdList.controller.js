@@ -1,4 +1,4 @@
-// LINT_TAG 9FF4B3CE2161D291772C97F2BF9C4852D75B4BD9E590D1C22BE15B7F408F4570
+// LINT_TAG E57E04CBBC8331EE15E5D0AC180E84590C5EF9FB03B318F5420E17781C21D0E3
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -81,7 +81,7 @@ class loginIdListController extends LoginIdController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -142,8 +142,10 @@ class loginIdListController extends LoginIdController {
             }
         };
 
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             this.selectedLoginids = e.selectedRowsData;
+            superOnRowScroll(e);
         };
 
         gridConfig.onRowClick = (e) => {

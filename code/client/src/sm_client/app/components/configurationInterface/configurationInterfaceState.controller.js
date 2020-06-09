@@ -1,4 +1,4 @@
-// LINT_TAG 41B729699BF656E9565190A935B8F64AD2809EC34C2D6795E644036D0FB3CB3B
+// LINT_TAG 701769EDB543D3F6A0FBB97863AF481175F957ABBCA137500DEEDB249879E0C1
 'use strict';
 import $log from 'hlog';
 import configurationInterfaceController from './configurationInterface.controller';

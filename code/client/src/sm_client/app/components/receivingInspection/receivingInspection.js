@@ -1,4 +1,4 @@
-// LINT_TAG BBE02BF256E14472514DCE9B7A8F4E37FB36B3BB209D8008E6F560097D241E31
+// LINT_TAG E1068FFCD6AF1913345759216A7DA3ACD1649F68BF15F7BB1374217B9DE20201
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -43,6 +43,7 @@ import DataSegmentFindForm from './../common/dataSegmentFindForm/dataSegmentFind
 import OperationFindForm from '../common/operationFindForm/operationFindForm';
 import RIInventoryMaster from './receivingInspectionModals/RIInventoryMaster/RIInventoryMaster';
 import queryBuilder from './../common/queryBuilder/queryBuilder';
+import emailReport from './../common/emailReport/emailReport';
 
 import 'angular-ui-sortable';
 let receivingInspection = angular.module('app.receivinginspection', [
@@ -78,7 +79,8 @@ let receivingInspection = angular.module('app.receivinginspection', [
     RIInventoryMaster.name,
     queryBuilder.name,
     RIAssociatedSubTierSuppliersListing.name,
-    riSelectSI.name
+    riSelectSI.name,
+    emailReport.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

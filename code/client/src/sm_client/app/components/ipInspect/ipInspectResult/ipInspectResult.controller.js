@@ -1,4 +1,4 @@
-// LINT_TAG B6E78226C6C808D97D12A1F1A619601F7E2A12C4FCB0D47B2A3E1D1C4E24B18B
+// LINT_TAG 967F2EB158D7A8D4E1D4B039334749F64A465F649BAADE9A179D7AE20630E922
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2594,7 +2594,8 @@ class IpInspectResultController extends IpInspectController {
             "serialNum":  selectedRow.serialNum,
             "partNumber": selectedRow.partNumber,
             "snSetup":    this.snSetup,
-            "snPwadmin":  this.snPwadmin
+            "snPwadmin":  this.snPwadmin,
+            "accessType": "E"
         };
         if ( this.fromState.indexOf( 'shopfloorexecution' ) !== -1 ) {
             this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', params );
@@ -3074,7 +3075,7 @@ class IpInspectResultController extends IpInspectController {
         } else {
             this.currentInspectorRemarks = data;
         }
-        this.inspectionData.ipRec.remarksUpdated = true;
+
         this.dataModified();
         this.setHasChanged();
     }

@@ -175,7 +175,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].AQL}}" ng-mouseenter="vm.openHelpInfo('AQL', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AQL }}</label>
-                        <select class="form-control" ng-model="vm.critRecord.aql" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.aqlDisable" ng-options="temp for temp in vm.aqlArrayList" ></select>
+                        <select class="form-control" ng-model="vm.critRecord.aql" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.aqlDisable" ng-options="temp.aql as temp.aql for temp in vm.aqlArrayList | orderBy: 'order'" ></select>
                         <!-- <option ng-repeat="select in vm.aqlArrayList" >{{select}}</option> -->
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
@@ -718,6 +718,14 @@
                                 deletestate= "vm.onGridConfigDeleteClick"
                                 pagescope= "vm">
                             </tipgrid>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="memoTextContainer" dx-html-editor="vm.getAuditEditorConfig()"></div>
+                        </div>
+                        <div class="col-sm-12">
+                            <attachmentbar settings="vm.auditTextAttachSettings"></attachmentbar>
                         </div>
                     </div>
             </div>

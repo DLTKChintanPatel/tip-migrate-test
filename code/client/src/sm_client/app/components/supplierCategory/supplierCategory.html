@@ -205,7 +205,7 @@
 
                 <div class="col-md-4 col-sm-6 col-xs-12">
                     
-                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:175px" ng-attr-title="{{vm.vari[0].SKIP_LOT_MANAGEMENT}}">{{vm.vari[0].SKIP_LOT_MANAGEMENT}}</label>
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:175px" ng-attr-title="{{vm.vari[0].SKIP_LOT_MANAGEMENT}}" ng-mouseenter="vm.openHelpInfo('Skip_Lot_Management_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKIP_LOT_MANAGEMENT}}</label>
                     <hr class="sqm-hr">
                     <div>
                         <div >
@@ -237,7 +237,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-9">
-                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:117px" ng-attr-title="{{vm.vari[0].USE_RATING_OF}}" ng-mouseenter="vm.openHelpInfo('Use_Rating_Of', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_RATING_OF}}</label>
+                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:117px" ng-attr-title="{{vm.vari[0].SKIP_PARAMETERS}}" ng-mouseenter="vm.openHelpInfo('SKIP_PARAMETERS', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKIP_PARAMETERS}}</label>
                             <hr class="sqm-hr">
                             <div>   
                                 <label ng-attr-title="{{vm.vari[0].SKIP_LOTS}}" class="wrap-lablel" style="width:117px" ng-mouseenter="vm.openHelpInfo('Skip_Lots', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKIP_LOTS}}</label>
@@ -294,7 +294,7 @@
                         <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.includeLateTasks" ng-change="vm.updateField()" ng-disabled="vm.isSrSetupReadOnly">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].CA_STATUS_RATE}}" class="wrap-lablel" style="width:440px">{{vm.vari[0].CA_STATUS_RATE}}</label>
+                        <label ng-attr-title="{{vm.vari[0].CA_STATUS_RATE}}" class="wrap-lablel" style="width:440px" ng-mouseenter="vm.openHelpInfo('Base_rating_CA_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CA_STATUS_RATE}}</label>
 						<select ng-options="key as value for (key, value) in vm.caStatusRates" class="form-control" ng-model="vm.caStatusRate" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                         <!-- <input type="text" class="form-control" ng-model="vm.caStatusRate" ng-readonly="" ng-change="vm.updateField()" name="none" autocomplete="off"> -->
                     </div>
@@ -658,11 +658,11 @@
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].SUPPLIER_RATING_SCORECARD_REPORT}}">{{vm.vari[0].SUPPLIER_RATING_SCORECARD_REPORT}}</label>
                     <hr class="sqm-hr">
                     <div>
-                        <label class="wrap-lablel" style="width:155px;" ng-attr-title="{{vm.vari[0].DEFAULT_DELIVERY_TARGET}}">{{vm.vari[0].DEFAULT_DELIVERY_TARGET}}</label>
+                        <label class="wrap-lablel" style="width:155px;" ng-attr-title="{{vm.vari[0].DEFAULT_DELIVERY_TARGET}}" ng-mouseenter="vm.openHelpInfo('Del_Perf_Target', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_DELIVERY_TARGET}}</label>
                         <input type="number" class="form-control" ng-model="vm.gblDlvrPrfmTrgt" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:190px;" ng-attr-title="{{vm.vari[0].DEFAULT_PERFORMANCE_TARGET}}">{{vm.vari[0].DEFAULT_PERFORMANCE_TARGET}}</label>
+                        <label class="wrap-lablel" style="width:190px;" ng-attr-title="{{vm.vari[0].DEFAULT_PERFORMANCE_TARGET}}" ng-mouseenter="vm.openHelpInfo('Qual_Perf_Target', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_PERFORMANCE_TARGET}}</label>
                         <input type="number" class="form-control" ng-model="vm.gblQltyPrfmTrgt" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                 </div>

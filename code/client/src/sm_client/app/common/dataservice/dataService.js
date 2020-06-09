@@ -1,4 +1,5 @@
-// LINT_TAG DF117E3BC08F1E5A6F7B29B5AAABFAD137DBB251F078D4B62F110CE79803CC03
+
+// LINT_TAG 5B3FE812573552CC842513952DD40D07C6EC5D9F8A08669CC8B26214D6DE7252
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6937,7 +6938,7 @@ class DataService {
     }
 
     reverseInspectionRecord(params) {
-        return this.doPut("/ip/reverseInspectionRecord", params);
+        return this.doPut("ip/reverseInspectionRecord", params);
     }
 
     getCaListForEsca(params) {
@@ -8764,6 +8765,14 @@ class DataService {
 
     validateAssetNumberOrFamily(params) {
         return this.doPut('sn/dataCapture/validateAssetNumberOrFamily', params);
+    }
+
+    getNcTraceableHistory(params) {
+        return this.doPut('nc/getTraceableHistory', params);
+    }
+
+    emailReport(params) {
+        return this.doPut('emailReport', params);
     }
 
     static factory($q, $http, restService) {

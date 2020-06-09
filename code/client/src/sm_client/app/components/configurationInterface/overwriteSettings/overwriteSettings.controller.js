@@ -1,4 +1,4 @@
-// LINT_TAG 69DCEC1001A85BC7E83A47DC3CDD746255827720798DBFE3D3CA87C4F57F4276
+// LINT_TAG E11BB352C30594B8A97BF216E8CD4847321590D0F9E0F2F9A973F0BBF3129B08
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -33,7 +33,8 @@ class overwriteSettingsController extends configurationInterface {
             let params = {
                 "interfaceType": this.queryData.interfaceType,
                 "agentType":     this.queryData.agentType,
-                "businessUnit":  this.queryData.businessUnit
+                "businessUnit":  this.queryData.businessUnit,
+                "mrpType":       this.queryData.mrpType
             };
             this.dataService.getAgentOverwriteSettings(params)
                 .then(result => result.data)
@@ -76,7 +77,8 @@ class overwriteSettingsController extends configurationInterface {
             "overwriteSettings": this.overwriteSettings,
             "interfaceType":     this.queryData.interfaceType,
             "agentType":         this.queryData.agentType,
-            "businessUnit":      this.queryData.businessUnit
+            "businessUnit":      this.queryData.businessUnit,
+            "mrpType":           this.queryData.mrpType
         };
         return this.dataService.saveAgentOverwriteSettings(params)
             .then(result => result.data)

@@ -1,4 +1,4 @@
-// LINT_TAG 7FE60412A47B4BACC3CFE75F59C7B1A9EF8018BF5637544ECD36BD52FFDDF967
+// LINT_TAG BCBC4C3404D7BAC6096A27F41BBC1197D96B511C9169FD193E48781D432DEF71
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -388,7 +388,9 @@ class SmPartStatusController extends SupplierMasterController {
         let codeRequestDTO = {
             "loginId":        this.userData.loginId,
             "businessUnit":   this.userData.businessUnit,
-            "statusCodeType": 'PART'
+            "statusCodeType": 'PART',
+            "appliesToPart":  'T',
+            "rStatus":        'A'
         };
         this.dataService.getSupplierStatusList(codeRequestDTO)
             .then(data => {

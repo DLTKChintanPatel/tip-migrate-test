@@ -1,4 +1,4 @@
-// LINT_TAG 2ADD2F54C2EA3422EF8EE16121C630ABB76FBF33364ECC867DEF1E9C58239A3A
+// LINT_TAG EE19AFABCF9CCA6C1DEAE68B9473B5A2F78A6165181CAEC6670B500491375CF6
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -149,7 +149,7 @@ class ItemMasterSnControl extends ItemMasterController {
             this.itemMasterRecord.partFamily = rowData[0].partNumber;
             this.itemMasterRecord.patternNumber = rowData[0].patternNumber;
             this.itemMasterRecord.startingSerialNumber = rowData[0].startingSerialNumber;
-            this.itemMasterRecord.endingSerialNumber = rowData[0].endingSerialNumber;   
+            this.itemMasterRecord.endingSerialNumber = rowData[0].endingSerialNumber;
             this.itemMasterRecord.lastSerialNumberUsed = rowData[0].lastSerialNumberUsed;
             this.dataChanged();
         }

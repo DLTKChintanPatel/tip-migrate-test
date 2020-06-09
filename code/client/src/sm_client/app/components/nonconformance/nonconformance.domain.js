@@ -1,4 +1,4 @@
-// LINT_TAG F5402D962D49F3CD763CE57FC32F386B1EB535034CC5921494977521976E484
+// LINT_TAG D17BFBF14835688F332309D4E6B55D1E8EDBCA80588517CE25B58A302A4A9786
 'use strict';
 import $log from 'hlog';
 
@@ -213,7 +213,7 @@ class NonconformanceDomain {
     }
 
     getProcessEnabled () {
-        return (this.processEnabled && !this.isNCOnHold());
+        return (this.processEnabled && !this.isNCOnHold() && this.ncData && !this.lockedByOther);
     }
 
     isCreateCAEnabled () {
@@ -238,6 +238,7 @@ class NonconformanceDomain {
             this.getNcData().ncRecord &&
             this.getNcData().ncRecord.ncStatus != 'CLS' &&
             this.getNcData().ncRecord.ncStatus != 'VD' &&
+            !this.lockedByOther &&
             this.pwAdmin.alwReassign == 'T');
     }
 

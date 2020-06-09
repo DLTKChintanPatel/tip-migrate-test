@@ -1,4 +1,4 @@
-// LINT_TAG 8F92F2561504E17CADB53100D86191F174B58805F96F1A96B9FBF129FB96FFC5
+// LINT_TAG FC6C4A1A72269C327D3A01C0BFF6F79788CB7715A2997BD00AA881EE31F504BC
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -32,6 +32,7 @@ let tcDetail = angular.module( 'tcDetail', [
                     "snSetup":    null,
                     "snPwadmin":  null,
                     "ulsn":       null,
+                    "accessType": null
                 },
                 "template": '<tcdetail></tcdetail>'
             } );

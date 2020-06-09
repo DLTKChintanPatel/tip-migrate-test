@@ -1,4 +1,4 @@
-// LINT_TAG 9CBC9983E020EE08A5175689F0F082B26A6C86C3CA020EB97B0A2024D1BC529
+// LINT_TAG 16D95B0FD1E8CCA2B9CA9BD5AE35981C64E4B364BDBB7C8BE85E3F16BDAB361F
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -89,7 +89,7 @@ class WOListController extends MasterDataController {
             "enabled": false
         };
         gridConfig.scrolling = {
-            "mode": "virtual"
+            "mode": "standard"
         };
 
         if (this.domain.fromSfeWoPriorty) {
@@ -149,9 +149,12 @@ class WOListController extends MasterDataController {
                 }
             }
         };
-        gridConfig.onSelectionChanged = ( e ) => {
 
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            superOnRowScroll(e);
         };
+
         gridConfig.onRowClick = ( e ) => {
             if (e.data) {
                 if (gridDoubleClick(e)) {

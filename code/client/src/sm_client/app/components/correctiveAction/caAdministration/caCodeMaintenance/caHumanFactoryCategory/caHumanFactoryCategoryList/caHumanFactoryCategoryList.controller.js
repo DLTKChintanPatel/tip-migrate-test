@@ -1,4 +1,4 @@
-// LINT_TAG 40D480B3C259AD02A7C1B3BF605419C44FB6B9363DE2ACDCFA30E0B71E226F96
+// LINT_TAG 50C4B4116922D1A342D65404A2EB58B2DA684967C8876478BA752470187C1DB4
 'use strict';
 import $log from 'hlog';
 import CAHumanFactoryCategoryController from './../caHumanFactoryCategory.controller';
@@ -16,7 +16,7 @@ class CAHumanFactoryCategoryListController extends CAHumanFactoryCategoryControl
         this.caHumanFactoryCategoryListGridContainer = this.enums.APPROVAL_GROUP_LIST_GRID_CONTAINER;
         this.caHumanFactoryCategoryListGenericName = this.enums.APPROVAL_GROUP_LIST_GENERIC_NAME;
         this.caHumanFactoryCategoryListGridCanEdit = false;
-        this.caHumanFactoryCategoryGridData =[]
+        this.caHumanFactoryCategoryGridData = [];
         this.warningMessage = "";
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = true;
@@ -35,58 +35,55 @@ class CAHumanFactoryCategoryListController extends CAHumanFactoryCategoryControl
                 this.springlogout();
             }
         });
-        
-        let self1 = this
+
+        let self1 = this;
         $scope.$on('LANGUAGE_READY', function ( event ) {
             self1.vari = self.dataService.returnLanguage();
             self1.caHumanFactoryCategoryListGridConfig = self1.listGetGridConfig(self1);
         });
-        $scope.$on('RECORD_CHANGED', function( event ){
+        $scope.$on('RECORD_CHANGED', function( event ) {
             self1.changeSelectedRow();
-         });
-
-        this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.caHumanFactoryCategoryGridData,
-            paginate: false
         });
 
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.caHumanFactoryCategoryGridData,
+            "paginate": false
+        });
     }
 
-    loadData(){
-        if(this.domain.caHumanFactoryCategoryGridData){
-            this.caHumanFactoryCategoryGridData = this.domain.caHumanFactoryCategoryGridData
+    loadData() {
+        if (this.domain.caHumanFactoryCategoryGridData) {
+            this.caHumanFactoryCategoryGridData = this.domain.caHumanFactoryCategoryGridData;
+        } else {
+            this.caHumanFactoryCategoryGridData = [];
         }
-        else{
-            this.caHumanFactoryCategoryGridData = []
-        }
-        this.caHumanFactoryCategoryListGridConfig = this.listGetGridConfig(this)
-        
+        this.caHumanFactoryCategoryListGridConfig = this.listGetGridConfig(this);
     }
 
     listGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.caHumanFactoryCategoryListService.getListGridColumns(this.vari[0]);
         gridConfig.scrolling = {
-            mode: 'virtual'
-        }
+            "mode": 'standard'
+        };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {   
+        gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             let dataGrid = getGridInstance(self.caHumanFactoryCategoryListGridContainer);
 
-            if(this.domain.caHumanFactoryCategoryGridData.length > 0) {
+            if (this.domain.caHumanFactoryCategoryGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow,{})) ) {
+                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {})) ) {
                     e.component.selectRowsByIndexes(0);
                     let rowData = e.component.getSelectedRowsData(0)[0];
-                    if(rowData){
+                    if (rowData) {
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = rowData;
                         this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
@@ -95,42 +92,47 @@ class CAHumanFactoryCategoryListController extends CAHumanFactoryCategoryControl
                     this.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter: null);
-                self.mapSource.sort(sortOptions ? sortOptions:null);
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
 
                 self.domain.originalGridData = self.mapSource.store()._array;
 
                 let self_ = this;
-                if (filter || sortOptions){
+                if (filter || sortOptions) {
                     self_.mapSource.load()
-                    .done(function (items) {
-                        $log.info('My filtered datasource', items);
-                        self_.domain.originalGridData = items;
-                        if(!self_.domain.firstLoad){
-                            self_.domain.currentRecordIndex = 0;
-                            self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
-                            self_.changeSelectedRow();
-                        }
-                        else{
-                            self_.domain.firstLoad = false;
-                        }
-                    });
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self_.domain.originalGridData = items;
+                            if (!self_.domain.firstLoad) {
+                                self_.domain.currentRecordIndex = 0;
+                                self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
+                                self_.changeSelectedRow();
+                            } else {
+                                self_.domain.firstLoad = false;
+                            }
+                        });
                 }
             }
-        }
+        };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            superOnRowScroll(e);
+        };
+
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
                 this.$state.go("app.cahumanfactorycategory.cahumanfactorycategoryformview");
             } else {
-                this.domain.currentSelectedRecord = e.data
+                this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
             }
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring(self, self.caHumanFactoryCategoryListGridContainer, self.caHumanFactoryCategoryListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.caHumanFactoryCategoryListGridContainer, self.caHumanFactoryCategoryListGenericName, self.gridConfigList, self.vari[0]);
-        }
+        };
         return gridConfig;
     }
 

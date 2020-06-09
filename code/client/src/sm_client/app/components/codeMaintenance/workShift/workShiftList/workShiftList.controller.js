@@ -1,4 +1,4 @@
-// LINT_TAG 79E6270AF8DFB79275A87606211B816D74715E4A121F8CD83CD15F7461F74FE
+// LINT_TAG CA028D8C46F510C3D11DF16A9DBDFB101980042A2351DDEF571184049B1B4150
 'use strict';
 import $log from 'hlog';
 import WorkShiftController from '../workShift.controller';
@@ -80,7 +80,7 @@ class WorkShiftListController extends WorkShiftController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -143,6 +143,12 @@ class WorkShiftListController extends WorkShiftController {
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
                 this.changeSelectedRow();
             }
+        };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
         };
 
         return gridConfig;

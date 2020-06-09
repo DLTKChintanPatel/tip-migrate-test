@@ -65,7 +65,7 @@
                     <label style="float:right">{{ vm.vari[0].OPERATION_CODE_REVISION}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="number" ng-model="vm.domain.selectedListRow.opcodeRevision" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                    <input type="number" ng-model="vm.domain.selectedListRow.opcodeRevision" class="form-control" ng-change="vm.dataModified()" readonly>
                 </div>
             </div>
             <div class="row margin-btn-rows">   

@@ -1,4 +1,4 @@
-// LINT_TAG ED26F005DF2626C02314166C345E04939B9653B041307BD49852597EF56EAA50
+// LINT_TAG D05E469205117B1137366E1CA11FBFCAD3742BAD9FFFF962CD934463AB54BA5A
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -10,6 +10,7 @@ class GtProcessListController extends GtProcessController {
         super("gtProcessList", dataService, gtprocessdomain, gtProcessListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
 
         this.gtProcessListService = gtProcessListService;
+        this.timeout = $timeout;
 
         this.gtProcessGridContainer = this.enums.GT_PROCESS_LIST_GRID_CONTAINER;
         this.gtProcessGenericName = this.enums.GT_PROCESS_LIST_GENERIC_NAME;
@@ -102,7 +103,9 @@ class GtProcessListController extends GtProcessController {
             this.buildPmStatusChoices(this);
             this.buildPmTypeChoices(this);
         }
-        //this.changeProcessChoice();
+        this.timeout(() => {
+            this.changeProcessChoice();
+        }, 0);
     }
 
     getStockRoomLocation () {
@@ -226,21 +229,21 @@ class GtProcessListController extends GtProcessController {
                 this.domain.calStatus = "W";
             }
             // fix columns
-            let grid = getGridInstance( this.gtProcessGridContainer );
-            grid.beginUpdate();
-            grid.columnOption( "pmType", "visible", false);
-            grid.columnOption( "commRefNum", "visible", false);
-            grid.columnOption( "pmDueDate", "visible", false);
-            grid.columnOption( "nextPmDate", "visible", false);
-            grid.columnOption( "crCalDueDate", "visible", true);
-            grid.columnOption( "nextCalDate", "visible", true);
-            grid.columnOption( "crSiteCode", "visible", true);
-            grid.columnOption( "calAdjReq", "visible", true);
-            grid.columnOption( "toolFamily", "visible", false);
-            grid.columnOption( "gtPmSn", "visible", false);
-            grid.columnOption( "modelNum", "visible", true);
-            grid.columnOption( "owningDepartment", "visible", true);
-            grid.endUpdate();
+            // let grid = getGridInstance( this.gtProcessGridContainer );
+            // grid.beginUpdate();
+            // grid.columnOption( "pmType", "visible", false);
+            // grid.columnOption( "commRefNum", "visible", false);
+            // grid.columnOption( "pmDueDate", "visible", false);
+            // grid.columnOption( "nextPmDate", "visible", false);
+            // grid.columnOption( "crCalDueDate", "visible", true);
+            // grid.columnOption( "nextCalDate", "visible", true);
+            // grid.columnOption( "crSiteCode", "visible", true);
+            // grid.columnOption( "calAdjReq", "visible", true);
+            // grid.columnOption( "toolFamily", "visible", false);
+            // grid.columnOption( "gtPmSn", "visible", false);
+            // grid.columnOption( "modelNum", "visible", true);
+            // grid.columnOption( "owningDepartment", "visible", true);
+            // grid.endUpdate();
         }
         if (this.domain.processChoice == 'P') {
             if (!this.domain.pmStatus) {
@@ -259,21 +262,21 @@ class GtProcessListController extends GtProcessController {
                 ];
             }
             // fix columns
-            let grid = getGridInstance( this.gtProcessGridContainer );
-            grid.beginUpdate();
-            grid.columnOption( "pmType", "visible", true);
-            grid.columnOption( "commRefNum", "visible", true);
-            grid.columnOption( "pmDueDate", "visible", true);
-            grid.columnOption( "nextPmDate", "visible", true);
-            grid.columnOption( "crCalDueDate", "visible", false);
-            grid.columnOption( "nextCalDate", "visible", false);
-            grid.columnOption( "crSiteCode", "visible", false);
-            grid.columnOption( "calAdjReq", "visible", false);
-            grid.columnOption( "toolFamily", "visible", true);
-            grid.columnOption( "gtPmSn", "visible", true);
-            grid.columnOption( "modelNum", "visible", false);
-            grid.columnOption( "owningDepartment", "visible", false);
-            grid.endUpdate();
+            // let grid = getGridInstance( this.gtProcessGridContainer );
+            // grid.beginUpdate();
+            // grid.columnOption( "pmType", "visible", true);
+            // grid.columnOption( "commRefNum", "visible", true);
+            // grid.columnOption( "pmDueDate", "visible", true);
+            // grid.columnOption( "nextPmDate", "visible", true);
+            // grid.columnOption( "crCalDueDate", "visible", false);
+            // grid.columnOption( "nextCalDate", "visible", false);
+            // grid.columnOption( "crSiteCode", "visible", false);
+            // grid.columnOption( "calAdjReq", "visible", false);
+            // grid.columnOption( "toolFamily", "visible", true);
+            // grid.columnOption( "gtPmSn", "visible", true);
+            // grid.columnOption( "modelNum", "visible", false);
+            // grid.columnOption( "owningDepartment", "visible", false);
+            // grid.endUpdate();
         }
     }
 
@@ -341,7 +344,7 @@ class GtProcessListController extends GtProcessController {
                         }
                     } );
             }
-            this.changeProcessChoice();
+            // this.changeProcessChoice();
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

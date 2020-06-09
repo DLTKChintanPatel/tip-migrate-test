@@ -1,4 +1,4 @@
-// LINT_TAG 94E7D203431719F8FCEBA7E9B5516B9195A5A8D34C1788AE33B71A5294E9048A
+// LINT_TAG 4AA17BF5A8A9DA0B14DEDB3FA62019F379C83EC83E2981D80FD40B3B9903CB9A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -35,6 +35,8 @@ import offlineIpInspect from './offlineIpInspect/offlineIpInspect';
 import ipInspectDomain from './ipInspect.domain';
 import ipInspectService from './ipInspect.svc';
 
+import emailReport from '../common/emailReport/emailReport';
+
 //'warehousefindform',
 let ipInspectModule = angular.module( 'app.ipinspect', [
     'ui.router', 'ui.bootstrap', 'partnumberfindform', 'locationfindform', 'factoryfindform',
@@ -47,7 +49,8 @@ let ipInspectModule = angular.module( 'app.ipinspect', [
     ipInspectIdent.name,
     ipInspectList.name,
     messageDialogBox.name,
-    offlineIpInspect.name
+    offlineIpInspect.name,
+    emailReport.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

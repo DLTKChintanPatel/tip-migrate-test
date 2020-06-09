@@ -22,8 +22,7 @@
                                 </div>
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
                                     <span>
-                                        <select class="form-control" ng-model="vm.domain.selectedListRow.aqlDflt" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                                            <option ng-repeat="select in vm.domain.aqlArrayList" value="{{select}}">{{select}}</option>
+                                        <select class="form-control" ng-model="vm.domain.selectedListRow.aqlDflt" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-options="temp.aql as temp.aql for temp in vm.domain.aqlArrayList | orderBy: 'order'">
                                         </select> 
                                     </span>
                                 </div>

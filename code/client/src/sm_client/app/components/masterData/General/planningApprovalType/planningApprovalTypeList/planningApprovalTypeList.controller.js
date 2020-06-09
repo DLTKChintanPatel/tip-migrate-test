@@ -1,4 +1,4 @@
-// LINT_TAG 7641FD1B553E5B14FEE1EBC71A08CDD4C9CB962425CB5CF9EBE2EC338B5AD0B1
+// LINT_TAG ABD0450CB6E9F84A51A3109AAEFC6229B5C8B7893FB663382EC433F097B6361A
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from '../planningApprovalType.controller';
@@ -72,7 +72,7 @@ class PlanningApprovalTypeListController extends PlanningApprovalTypeController 
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 450;
 
@@ -98,6 +98,12 @@ class PlanningApprovalTypeListController extends PlanningApprovalTypeController 
             if (gridDoubleClick(e)) {
                 this.$state.go('app.planningapprovaltype.planningapprovaltypeformview');
             }
+        };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            superOnRowScroll(e);
         };
 
         //Focus row in the grid, when visiting the tab
