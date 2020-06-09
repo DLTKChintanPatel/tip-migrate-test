@@ -112,6 +112,25 @@
                         </div>
                     </div>
                 </fieldset>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ATTACHMENT_FILE_STORAGE}}">{{vm.vari[0].ATTACHMENT_FILE_STORAGE}}</legend>
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6 text-right">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].STORE_ATTACHMENTS_TO_FILE_STORAGE}}">{{vm.vari[0].STORE_ATTACHMENTS_TO_FILE_STORAGE}}</label>
+                        </div>
+                        <div class="col-sm-6 col-md-6" style="padding-left: 0;">
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.storeAttachmentsToFile">
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-6 col-md-6 text-right">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FILE_STORAGE_PATH}}">{{vm.vari[0].FILE_STORAGE_PATH}}</label>
+                        </div>
+                        <div class="col-sm-6 col-md-6" style="padding-left: 0;">
+                            <input type="text" maxlength="255" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.fileStoragePath" name="none" autocomplete="off">
+                        </div>
+                    </div>
+                </fieldset>
             </div>
         </div>
     </div>
