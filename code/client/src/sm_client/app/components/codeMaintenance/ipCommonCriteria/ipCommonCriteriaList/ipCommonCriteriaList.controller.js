@@ -100,6 +100,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             "mode": "virtual"
         };
         gridConfig.height = 500;
+        gridConfig.keyExpr = [ 'ipCommCritPk', 'businessUnit' ];
+        gridConfig.focusedRowEnabled = true;
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
             'editing.allowUpdating': false,
@@ -125,6 +127,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     this.critRowData = e.component.getSelectedRowsData( 0 )[0];
                     this.ipcommoncriteriadomain.setSelectedListRow( this.critRowData );
                     this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.indexOf( this.critRowData );
+                    dataGrid.option("focusedRowIndex", this.ipcommoncriteriadomain.currentCritRecordIndex );
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
@@ -197,7 +200,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.ipCommonCriteriaListGridContainer );
         dataGrid.selectRows( this.ipcommoncriteriadomain.selectedListRow, false );
-        this.scrollToSelectedListRow( this.ipcommoncriteriadomain.currentCritRecordIndex );
+        // this.scrollToSelectedListRow( this.ipcommoncriteriadomain.currentCritRecordIndex );
+        dataGrid.option("focusedRowIndex", this.ipcommoncriteriadomain.currentCritRecordIndex );
         this.updateHeaderInfo( this.ipcommoncriteriadomain.selectedListRow );
     }
 
