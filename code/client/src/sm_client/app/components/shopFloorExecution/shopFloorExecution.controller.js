@@ -1,4 +1,4 @@
-// LINT_TAG FA7FCACD16BD8C18D2A6720BA298C7840B353D4870D92944A824A4A62C93ED6E
+// LINT_TAG B5BD6385B7FEA584A925CAB7C551B3762980A25C8251DE23E405F211ABD6A129
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1064,9 +1064,11 @@ class ShopFloorExecutionController extends ComponentController {
         self.setHeaderInfo(rowData, self);
         self.domain.stepsToColor = [];
 
-        self.domain.disableWOButtons = this.hasViewOnlyAccess() || (rowData && rowData.planApprovalStatus != null &&
-            rowData.planApprovalStatus != 'APPROVED') || (self.domain.selectedWorkOrderData && self.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED') ||
-            (rowData && rowData.launchExternalType && rowData.launchExternalType == "P");
+        self.domain.disableWOButtons = (this.hasViewOnlyAccess() ||
+                    (rowData && rowData.planApprovalStatus != null && rowData.planApprovalStatus != 'APPROVED') ||
+                    (self.domain.selectedWorkOrderData && self.domain.selectedWorkOrderData.planApprovalStatus != null && self.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED') ||
+                    (rowData && rowData.launchExternalType && rowData.launchExternalType == "P")
+        );
         if (rowData) {
             let promise1 = self.doCheckItemMasterControl(self, showItemHoldWarning);
             let promise2 = self.loadWoOperationsList(self.domain.selectedWorkOrderData, self, fromNotification);
@@ -5441,7 +5443,7 @@ class ShopFloorExecutionController extends ComponentController {
                         fullKey = JSON.parse(key);
                         data.elementId = fullKey.elementId;
                     } else {
-                        data.elementId = key;
+                    data.elementId = key;
                     }
                     elemSearchId = data.elementId;
                     let elements = this.customDataCaptureView.filter(o => o.elementId == elemSearchId && !o.addedToCustomDTO);
@@ -10743,7 +10745,7 @@ class ShopFloorExecutionController extends ComponentController {
             };
         } else {
             key.specData = {};
-        }
+}
         return JSON.stringify(key);
     }
 }
