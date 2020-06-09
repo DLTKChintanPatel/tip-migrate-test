@@ -35,7 +35,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
-                        <label> {{vm.vari[0].ENABLE_WAREHOUSE_ITEM_RELATION}}
+                        <label ng-mouseenter="vm.openHelpInfo('Oracle_Enable_Warehouse_Item_Relation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ENABLE_WAREHOUSE_ITEM_RELATION}}
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
                                 ng-model="vm.domain.currentBuRecord.enableWarehouseItemRel" ng-change="vm.dataModified()"
                                 ng-disabled="vm.screenIsViewOnly ||vm.domain.currentBuRecord.enableWarehouseItemRel === 'T'" />
