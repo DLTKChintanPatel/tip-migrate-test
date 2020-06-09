@@ -1,4 +1,4 @@
-// LINT_TAG 7BF4D30273E89D56EFA76507A78A234F3A209FC01B6EE0031F3BEA761F783B62
+// LINT_TAG 2FD82AE86FF8EB73D8826FBE0E584B8744EC5609E1563ED161E8D9B471460AB9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2668,7 +2668,7 @@ public class GageAndToolService {
                             ("T".equalsIgnoreCase(request.getGtCalRecordDTO().getIsRemarkRevised())) || isLocationUpdated);
         
         if(canSave || request.isIsCompleting()){
-            String resp = validateGtCalRecordData(gtCalRecordFromReq, request.getBusinessUnit(), gtType, request.isUserAcceptedAllWarnings(), isLocationUpdated, request.getGtCalRecordDTO().getLocationCode());
+            String resp = validateGtCalRecordData(gtCalRecordFromReq, request.getBusinessUnit(), gtType, request.isUserAcceptedAllWarnings(), isLocationUpdated, request.getGtCalRecordDTO().getLocationCode(), request.isRequireSupplierValidation());
             if (!("".equals(resp))) {
                 response =  new GtProcCalibResultsResponseDTO();
                 response.setMessage(resp);
@@ -2676,7 +2676,9 @@ public class GageAndToolService {
                 return response;
             }
             else{
-                resp = validateSupplierByGtParams(gtCalRecordFromReq.getVNumber(), gtType, request.getBusinessUnit());
+                if(request.isRequireSupplierValidation()) {
+                    resp = validateSupplierByGtParams(gtCalRecordFromReq.getVNumber(), gtType, request.getBusinessUnit());
+                }
                 if (!isNullorEmpty(resp)) {
                     response =  new GtProcCalibResultsResponseDTO();
                     response.setMessage(resp);
@@ -2894,7 +2896,8 @@ public class GageAndToolService {
 //    
 //    }
     
-    private String validateGtCalRecordData(GtCalRecord gtCalRecord, String businessUnit, GtType gtType, boolean userAcceptedWarnings, boolean isLocationCodeUpdated, String locationCode) throws JsonProcessingException{
+    private String validateGtCalRecordData(GtCalRecord gtCalRecord, String businessUnit, GtType gtType, boolean userAcceptedWarnings,
+                          boolean isLocationCodeUpdated, String locationCode, boolean requireSupplierValidation) throws JsonProcessingException{
          ResultAndMessage resultPair;
         Map<String, String> fails = new HashMap();
         if(businessUnit == null) {
@@ -2903,19 +2906,20 @@ public class GageAndToolService {
 
         ValidationType validation = ValidationType.Off;
 
-        validation = ValidationType.fromString(gtType.getSupValidate());
-        resultPair = validationService.validateSupplier(gtCalRecord.getVNumber(), gtCalRecord.getBusinessUnit(), validation);
-        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.put("supplier", validation.getText());
-        }
-        
-        if (resultPair.isSuccessful && userInfo.isActivateSupplierBySiteCode()) {
-            resultPair = validationService.validateSupplierSite(gtCalRecord.getSiteCode(), gtCalRecord.getBusinessUnit(), validation, gtCalRecord.getVNumber());
+        if(requireSupplierValidation) {
+            validation = ValidationType.fromString(gtType.getSupValidate());
+            resultPair = validationService.validateSupplier(gtCalRecord.getVNumber(), gtCalRecord.getBusinessUnit(), validation);
             if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-                fails.put("siteCode", validation.getText());
+                fails.put("supplier", validation.getText());
+            }
+            if (resultPair.isSuccessful && userInfo.isActivateSupplierBySiteCode()) {
+                resultPair = validationService.validateSupplierSite(gtCalRecord.getSiteCode(), gtCalRecord.getBusinessUnit(), validation, gtCalRecord.getVNumber());
+                if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+                    fails.put("siteCode", validation.getText());
+                }
             }
         }
-        
+
         if(isLocationCodeUpdated){
             //mob 3/29/16 #32187: Validate location code, program code, part criticality, and work center
             validation = ValidationType.fromString(gtType.getLocValidate());
