@@ -1,4 +1,4 @@
-// LINT_TAG 7A9D727FA1A53E6D0FA0DD8EEC5AC1E3966678152DAC869C8A0378DD6089364
+// LINT_TAG B5BD6385B7FEA584A925CAB7C551B3762980A25C8251DE23E405F211ABD6A129
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1064,9 +1064,11 @@ class ShopFloorExecutionController extends ComponentController {
         self.setHeaderInfo(rowData, self);
         self.domain.stepsToColor = [];
 
-        self.domain.disableWOButtons = this.hasViewOnlyAccess() || (rowData && rowData.planApprovalStatus != null &&
-            rowData.planApprovalStatus != 'APPROVED') || (self.domain.selectedWorkOrderData && self.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED') ||
-            (rowData && rowData.launchExternalType && rowData.launchExternalType == "P");
+        self.domain.disableWOButtons = (this.hasViewOnlyAccess() ||
+                    (rowData && rowData.planApprovalStatus != null && rowData.planApprovalStatus != 'APPROVED') ||
+                    (self.domain.selectedWorkOrderData && self.domain.selectedWorkOrderData.planApprovalStatus != null && self.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED') ||
+                    (rowData && rowData.launchExternalType && rowData.launchExternalType == "P")
+        );
         if (rowData) {
             let promise1 = self.doCheckItemMasterControl(self, showItemHoldWarning);
             let promise2 = self.loadWoOperationsList(self.domain.selectedWorkOrderData, self, fromNotification);
