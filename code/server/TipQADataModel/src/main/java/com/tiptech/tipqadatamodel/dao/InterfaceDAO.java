@@ -1,4 +1,4 @@
-// LINT_TAG C293D45DD04A8880578D3FEE831989E063D8682025478E88E9AB94A21CD3D946
+// LINT_TAG B6626CF69F604867FC268B9ADC9AFCEDFC6906B7875265170E7949A047DEF941
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1183,6 +1183,7 @@ public class InterfaceDAO {
     }
 
     private <T> void applyFilterOptions(Class<T> domain, CriteriaBuilder builder, List<Predicate> predicates, Root<T> root, List<FilterOptionsDTO> filterOptions) {
+        boolean isNull = false;
         for (FilterOptionsDTO filterOption : filterOptions) {
             if ("errorMsg".equals(filterOption.getFieldName()) && checkClassHasField(domain, "errorMsgClob")) {
                 filterOption.setFieldName("errorMsgClob");
@@ -1192,7 +1193,7 @@ public class InterfaceDAO {
             }
             switch (filterOption.getFilterDataType()) {
                 case "string":
-                    boolean isNull  = filterOption.getStringValues().contains(null);
+                    isNull  = filterOption.getStringValues().contains(null);
                     if (isNull) {
                         filterOption.getStringValues().removeIf(Objects::isNull);
                     }
@@ -1253,6 +1254,10 @@ public class InterfaceDAO {
                     }
                     break;
                 case "date":
+                    isNull  = filterOption.getDateValues().contains(null);
+                    if (isNull) {
+                        filterOption.getDateValues().removeIf(Objects::isNull);
+                    }
                     switch (filterOption.getFilterType()) {
                         case "<":
                             predicates.add(builder.lessThan(root.get(filterOption.getFieldName()), filterOption.getDateValues().get(0)));
@@ -1268,6 +1273,9 @@ public class InterfaceDAO {
                             break;
                         case "=":
                             List<Predicate> equalPredicates = new ArrayList<>();
+                            if (isNull)  {
+                                equalPredicates.add(builder.isNull(root.get(filterOption.getFieldName())));
+                            }
                             for (int i = 0; i < filterOption.getDateValues().size(); i += 2) {
                                 Predicate equalPredicateFirst = builder.greaterThanOrEqualTo(root.get(filterOption.getFieldName()), filterOption.getDateValues().get(i));
                                 Predicate equalPredicateSecond = builder.lessThan(root.get(filterOption.getFieldName()), filterOption.getDateValues().get(i+1));
