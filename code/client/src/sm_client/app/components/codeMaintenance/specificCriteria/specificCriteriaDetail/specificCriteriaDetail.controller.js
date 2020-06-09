@@ -1,4 +1,4 @@
-// LINT_TAG C37A02C311132ABC3FAE91AF96AF10AAB15BBCF2B08A75EA3560B63746B45C53
+// LINT_TAG C0EF12CED151AC75783F1428ADB6CFD68B101D907A4D940B504AEAECCBF02664
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -263,9 +263,23 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             // "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
         };
 
+        this.auditTextAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "IP",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
+            "excludeDocRev":       true
+        };
+
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
+        this.setupAttachBars( this.auditTextAttachSettings );
     }
 
     loadDataOnScreen () {
@@ -1096,6 +1110,37 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         }
     }
 
+    loadAuditInstructionMemoText (rowData) {
+        let memoTextReqDto = {
+            "moduleType":   "IP",
+            "rStatus":      "A",
+            "mtsn":         rowData.instMtsn,
+            "businessUnit": rowData.businessUnit
+        };
+        this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
+        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            return this.dataService.getMemoHistText( memoTextReqDto )
+                .then( data => {
+                    this.auditMemoText = data.data.text;
+                } );
+        } else {
+            this.auditMemoText = "";
+        }
+    }
+
+    getAuditEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.auditMemoText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
     openIpCriteriaHistory() {
         if (this.critRecord && this.critRecord.critSn > 0) {
             let params = {
@@ -1108,6 +1153,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                     angular.element("#specCriteriaDetailWarningModal").modal("show");
                 } else {
                     angular.element("#criteriaAuditTrailModal").modal("show");
+                    this.auditMemoText = "";
                     this.specificCriteriaHistoryListGridConfig = this.listGetGridConfig(this);
                     this.specificCriteriaHistorccyList = [];
                     if (data.ipCriteriaHistList) {
@@ -1133,6 +1179,22 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
+            let dataGrid = getGridInstance( self.specificCriteriaHistoryListGridContainer );
+            let keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 && self.specificCriteriaHistoryList && self.specificCriteriaHistoryList.length > 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                let rowdata = e.component.getSelectedRowsData(0)[0];
+                if (rowdata) {
+                    self.loadAuditInstructionMemoText(rowdata);
+                }
+            } else {
+                self.loadAuditInstructionMemoText(keys[0]);
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            if ( e.data ) {
+                self.loadAuditInstructionMemoText(e.data);
+            }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.specificCriteriaHistoryListGridContainer, self.specificCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
