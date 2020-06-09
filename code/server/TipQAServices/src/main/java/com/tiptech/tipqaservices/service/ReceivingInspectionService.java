@@ -1,4 +1,4 @@
-// LINT_TAG E2CFBD81B6BC85B8BD5AA0061E10F94C2164B7ACFF521472064187F1CAF8C10E
+// LINT_TAG 64ED19562212DCDE814C0237DDE089F6B0CFDA1D20605CD2C535361AAE87FD0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -212,6 +212,7 @@ import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiResultSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RiResultSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.RiSampleLevelSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSkipLotRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateResponseDTO;
@@ -442,6 +443,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private GWarehouseToItemRelDAO gWarehouseToItemRelDAO;
+
+    @Autowired
+    private ReceivingInspectionCodeMaintenanceService riCodeMaintenanceService;
 
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -1982,6 +1986,12 @@ public class ReceivingInspectionService {
             logger.debug(" RiMaster: " + riMaster);
             logger.debug(" getRiSampLevel start");
             RiSampLevel sl = receivingDAO.getRiSampLevel(session, riMaster.getRiMasterPk(), planCode, businessUnit);
+            if(sl == null){
+                String currentLevel = getCurrentLevel(session, planCode, riMaster.getBusinessUnit(), null, riSetup);
+                if(!isNull(currentLevel)){
+                    sl = getNewCreatedRiSampLevel(riMaster.getRiMasterPk(), riMaster.getBusinessUnit(), planCode, currentLevel);
+                }
+            }
             discontinueSampling = fromInitiation
                     && sl != null
                     && "T".equals(sl.getDiscontinue())
@@ -2400,6 +2410,14 @@ public class ReceivingInspectionService {
             }
 
             RiMaster riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), "A");
+            if(riMaster == null){
+                String riMasterBU = "T".equals(gBusinessUnit.getControlInspectionsAtMbu()) ?
+                        !isNullorEmpty(gBusinessUnit.getParentBu()) ? gBusinessUnit.getParentBu() : businessUnit
+                        : businessUnit;
+                RiSampleLevelSaveUpdateRequestDTO riMasterCreateRequest = riCodeMaintenanceService.buildRiMasterSampleLevelDTO(riRecord, riSetup, riMasterBU, true, null);
+                RiSampleLevelSaveUpdateRequestDTO riMasterCreateResponse = riCodeMaintenanceService.saveUpdateRiSampleLevel(riMasterCreateRequest);
+                riMaster = riMasterCreateResponse.getRiMaster();
+            }
 
             //
             long ordCnt = 0;
@@ -7393,4 +7411,21 @@ public class ReceivingInspectionService {
         }
         return traceabilityInformation;
     }
+
+    public RiSampLevel getNewCreatedRiSampLevel(long riMasterPk, String businessUnit, String planCode, String currentLevel) throws Exception {
+        List<RiSampLevel> sampleRelations = new ArrayList<>();
+        RiSampLevel newSampRelation = new RiSampLevel();
+        newSampRelation.setBusinessUnit(businessUnit);
+        newSampRelation.setPlanCode(planCode);
+        newSampRelation.setrStatus("A");
+        newSampRelation.setCurrLevel(currentLevel);
+        newSampRelation.setUseAsSamp("T");
+        newSampRelation.setDiscontinue("T");
+
+        sampleRelations.add(newSampRelation);
+        riMasterDAO.saveUpdateRiSmapleLevel(sampleRelations, riMasterPk);
+        newSampRelation = receivingDAO.getRiSampLevel(riMasterPk, planCode, businessUnit);
+        return newSampRelation;
+    }
+
 }
