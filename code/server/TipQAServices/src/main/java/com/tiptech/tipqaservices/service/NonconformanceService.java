@@ -1,4 +1,4 @@
-// LINT_TAG E0A9732C67AA01BE2DF34C8C514104C8A83713CFA8F44F9493604C42246BFDD6
+// LINT_TAG A50C70FF1F0B2286ED41A5F8941B7B7942A4D57F1A831311D5F391C6EB4A8321
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3864,7 +3864,7 @@ public class NonconformanceService {
         if("WPD".equals(originalStatus.toString()) && !this.isPopup75valid(nonconformObj, response, ncTypeHistObj)){
             return response;
         }
-        
+        BaseDTO validDispCode = new BaseDTO();
         NonconformanceStatus finalStatus = getNextConfiguredStatus(null, ncTypeHistObj, originalStatus, ncPwadmin);
 //        NonconformanceStatus tempStatus = originalStatus;
         boolean doSave= true;
@@ -3884,11 +3884,13 @@ public class NonconformanceService {
                 break;
             case WA:
                 //do not allow lose if disposition codes prevent it.
-                BaseDTO validDispCode = getNcValidateDispositionCodes(
-                        nonconformObj.getNcsn(),
-                        nonconformObj.getBusinessUnit(),
-                        req.isFromInterface(),
-                        finalStatus);
+                if (req.getUserAcceptedAllWarnings() == false) {
+                    validDispCode = getNcValidateDispositionCodes(
+                            nonconformObj.getNcsn(),
+                            nonconformObj.getBusinessUnit(),
+                            req.isFromInterface(),
+                            finalStatus);
+                }
                 if(!isNullorEmpty(validDispCode.getMessage())){
                     response.setMessage(validDispCode.getMessage());
                     doSave = false;
@@ -3903,11 +3905,14 @@ public class NonconformanceService {
                 break;
             case WCL:
                 //do not allow lose if disposition codes prevent it.
-                validDispCode = getNcValidateDispositionCodes(
-                        nonconformObj.getNcsn(),
-                        nonconformObj.getBusinessUnit(),
-                        req.isFromInterface(),
-                        finalStatus);
+                if (req.getUserAcceptedAllWarnings() == false) {
+                    validDispCode = getNcValidateDispositionCodes(
+                            nonconformObj.getNcsn(),
+                            nonconformObj.getBusinessUnit(),
+                            req.isFromInterface(),
+                            finalStatus);
+                }
+
                 if(!isNullorEmpty(validDispCode.getMessage())){
                     response.setMessage(validDispCode.getMessage());
                     doSave = false;
