@@ -1,4 +1,4 @@
-// LINT_TAG 1B7EC1278729F2B598719F6AA5356EF9D148135651849DD0C0F92D23AFF6B243
+// LINT_TAG E82818E4CCE9AEA9D4AE04C180ABAC290981550EE832E7BB0275660CFD3CDA3B
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -20,6 +20,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
 
         var self = this;
 
+        this.amSpecificCriteriaHistoryListGridContainer = this.enums.AM_SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
         $scope.$on( 'tip:logout', () => {
             $log.info( "amSpecificCriteriaDetail tip:logout" );
             self.removeOrAddListeners( false );
@@ -95,8 +96,22 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             "excludeDocRev":       true
         };
 
+        this.auditTextAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "AM",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
+            "excludeDocRev":       true
+        };
+
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
+        this.setupAttachBars( this.auditTextAttachSettings );
     }
 
     loadDataOnScreen () {
@@ -315,6 +330,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
                     angular.element( "#amSpecificCriteriaDetailWarningModal" ).modal( "show" );
                 } else {
                     angular.element( "#amSpecificCriteriaAuditTrailModal" ).modal( "show" );
+                    this.auditMemoText = "";
                     this.amSpecificCriteriaHistoryListGridConfig = this.listGetGridConfig( this );
                     this.amSpecificCriteriaHistoryList = [];
                     if ( data.amCriteriaList ) {
@@ -345,13 +361,26 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
+            let dataGrid = getGridInstance( self.amSpecificCriteriaHistoryListGridContainer );
+            let keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 && self.amSpecificCriteriaHistoryList && self.amSpecificCriteriaHistoryList.length > 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                let rowData = e.component.getSelectedRowsData(0)[0];
+                if (rowData) {
+                    self.loadAuditInstructionMemoText(rowData);
+                }
+            } else {
+                self.loadAuditInstructionMemoText(keys[0]);
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-
+            if ( e.data ) {
+                self.loadAuditInstructionMemoText(e.data);
+            }
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -366,6 +395,37 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
         };
         return gridConfig;
+    }
+
+    loadAuditInstructionMemoText (rowData) {
+        let memoTextReqDto = {
+            "moduleType":   "AM",
+            "rStatus":      "A",
+            "mtsn":         rowData.instMtsn,
+            "businessUnit": rowData.businessUnit
+        };
+        this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
+        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            return this.dataService.getMemoText( memoTextReqDto )
+                .then( data => {
+                    this.auditMemoText = data.data.text;
+                } );
+        } else {
+            this.auditMemoText = "";
+        }
+    }
+
+    getAuditEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.auditMemoText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 
     emptyDescriptionFields() {

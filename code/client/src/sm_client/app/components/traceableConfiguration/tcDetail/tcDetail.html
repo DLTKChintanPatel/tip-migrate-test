@@ -65,6 +65,7 @@
                 <button id="cancelSFETcDetailFrom" name="cancelSFETcDetailFrom" class="btn btn-default btn-sm" ng-disabled="!vm.isTcDetailFromChange"  ng-click="vm.cancel()">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button> 
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.onDoneClick()" ng-if="vm.canClickDone()">{{vm.vari[0].DONE}}</button>
             </div>
         </div>
         <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12" ng-if="!vm.massDataEntry">

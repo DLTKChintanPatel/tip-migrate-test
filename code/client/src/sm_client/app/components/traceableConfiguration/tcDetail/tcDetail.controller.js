@@ -1,4 +1,4 @@
-// LINT_TAG B056DC49729AF87EC041A870CA2B57630D285BC130458528CB8162807CE3819
+// LINT_TAG BE0B4BD28BFD5BDAD63791A1124B418B7AF51D4B1465D750D74DFCC7BBF50A43
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -122,7 +122,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.warningMessageOk = null;
         this.llSerialNumberChanged = false;
         this.llPartNumberChanged = false;
-
+        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : $state.previousState.name;
         $scope.$on( 'tip:logout', () => {
             $log.info( "tcDetail tip:logout" );
             self.removeOrAddListeners( false );
@@ -197,6 +197,10 @@ class TcDetailController extends TraceableConfigurationController {
             this.upperLevelAuditComments = "";
             this.lowerLevelAuditComments = "";
             this.initAuditAttachmentBars();
+
+            if (this.stateParams && this.stateParams.accessType) {
+                this.domain.accessType = this.stateParams.accessType;
+            }
 
             if (this.$state.current.name.includes("traceconfigmassdataentry")) {
                 this.$timeout(() => {
@@ -3760,6 +3764,15 @@ class TcDetailController extends TraceableConfigurationController {
         if ( dataGrid ) {
             dataGrid.option("editing.allowUpdating", false);
         }
+    }
+
+    canClickDone() {
+        return this.domain.stateToReturn.includes("ipinspectresult");
+    }
+
+    onDoneClick() {
+        this.$state.go(this.domain.stateToReturn);
+        this.domain.stateToReturn = null;
     }
 }
 

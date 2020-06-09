@@ -1,4 +1,4 @@
-// LINT_TAG 52C923BFC811DE0399FB76610F1788784B1E4F00AF29D7430F1F15ED04FD4ABC
+// LINT_TAG 1000B9B8784CCE0903D2F2CB6A191370502FA442BB3ADBC8442F00DCDC807441
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -171,6 +171,7 @@ class ncDispositionController extends NonconformanceController {
         if ($stateParams.reverse) {
             this.handleReverse();
         }
+        this.acceptedWarning = false;
     }
 
     updateProcessEnabled () {
@@ -2197,6 +2198,7 @@ class ncDispositionController extends NonconformanceController {
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    this.acceptedWarning = true;
                                     this.processToNextStatus();
                                 }
                             });
@@ -2233,6 +2235,7 @@ class ncDispositionController extends NonconformanceController {
             // "isCreateApprovalGroup":      false,
             "isInternalUser":             this.internalUser,
             "ncWhoResp":                  this.ncRecord.ncWhoResp,
+            "userAcceptedAllWarnings":    this.acceptedWarning
             // "apprGroup":                  this.nextStatusAssignee ? this.nextStatusAssignee : null
         };
         this.ncDispositionService.processToNextNcStatus( params )
@@ -2302,6 +2305,7 @@ class ncDispositionController extends NonconformanceController {
                 "isInternalUser":             this.internalUser,
                 "isCreateApprovalGroup":      true,
                 "ncWhoResp":                  newWhoResp,
+                "userAcceptedAllWarnings":    this.acceptedWarning
 
             };
             this.createApproval( params ).then( data => {

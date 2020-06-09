@@ -714,6 +714,13 @@
                                     </tipgrid>
                                 </div>
                     </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label>{{vm.vari[0].CRITERIA_INSTRUCTION}}</label>
+                        <div ng-model="vm.ipCritInst" class="form-control" style="height:83px; overflow: auto;" contenteditable="false"></div>
+                        <attachmentbar class="dropup" settings="vm.auditTrailAttachmentSettings"></attachmentbar>
+                    </div>
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
