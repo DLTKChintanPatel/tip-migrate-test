@@ -44,6 +44,12 @@ class assetRepairFormViewController extends AssetRepairController {
             this.updateRecordAndSave($stateParams.ncsn);
         }
 
+        if (this.userData.gtData.gtAccessMap.GTfrmGtRepair233.accessType == "E") {
+            this.domain.viewOnly = false;
+        } else {
+            this.domain.viewOnly = true;
+        }
+
         this.commentAttachmentSetting = {
             "isViewOnly":          this.domain.viewOnly,
             "moduleType":          "GT",
@@ -347,6 +353,12 @@ class assetRepairFormViewController extends AssetRepairController {
             "screenName":                  "GT_REPAIR"
         };
         openLinkedNcCreationPrompt(this, params);
+    }
+
+    navigateToNc (record) {
+        if (record && record.ncsn) {
+            this.$state.go("app.nonconformance.ncidentification", { "ncsn": record.ncsn });
+        }
     }
 
     updateRecordAndSave(ncsn) {
