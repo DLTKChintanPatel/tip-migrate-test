@@ -9988,7 +9988,8 @@ CAUSE_CODE_ANY = Cause Code - Any
 CAUSE_CODE_NEW = Cause Code - NEW
 CAUSE_CODE_WCA = Cause Code - WCA
 CAUSE_CODE_WD = Cause Code - WD
-IS_TEXT_REVISED = Is Text Revised ?INSPECTED_QTY = Inspected Qty
+IS_TEXT_REVISED = Is Text Revised ?
+INSPECTED_QTY = Inspected Qty
 NO_NC_TRACEABLE_HISTORY_FOR_ITEM = There is no Traceable History due to the fact that there are either no Disposition records, or no Disposition Traceable items at this line item.
 NC_TRACEABLE_HISTORY = NC Traceable History
 PRODUCTION_SUB_GROUP = Production Sub Group
@@ -10006,3 +10007,6 @@ PLEASE_ENTER_EMAILS_SEPERATED_BY_SEMICOLON = Please enter emails separated by se
 EMAIL_REPORT = Email Report
 CC=Cc
 PLEASE_SELECT_FILE_DESTINATION = Please Select a File Destination
+FAILURE_SEQUENCE = Failure Sequence
+FAILURE_PARENT = Failure Parent
+FAILURE_GROUP = Failure Group
