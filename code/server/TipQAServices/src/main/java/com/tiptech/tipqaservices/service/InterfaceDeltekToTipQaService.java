@@ -1,4 +1,4 @@
-// LINT_TAG 4F71017F237AD3B667C4A10DEF30550FD7851C9A89087869E747FFC691500680
+// LINT_TAG B40DB21A2667D161F2FBCAA3393B8F55CCF6A13354452347C7F8424A237BAF6B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -253,7 +253,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                     currentDate = lastRan;
 
-                    List<Object[]> hostBomList = interfaceDeltekToTipQaDAO.getBOMDataFromView(mainViewName, lastRan, agentOptions, sessionFactoryDel);
+                    List<Object[]> hostBomList = interfaceDeltekToTipQaDAO.getBOMDataFromView(mainViewName, lastRan,
+                            agentOptions, sessionFactoryDel, agentInfo);
 
                     if (hostBomList.size() < 1) {
                         session.close();
@@ -375,7 +376,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         return false;
                     }
 
-                    List<Object[]> hostCommodities = interfaceDeltekToTipQaDAO.getCommodityData(viewName, lastRan, agentOptions, sessionFactoryDeltek);
+                    List<Object[]> hostCommodities = interfaceDeltekToTipQaDAO.getCommodityData(viewName, lastRan, agentOptions,
+                            sessionFactoryDeltek, agentInfo);
 
                     currentDate = lastRan;
 
@@ -533,7 +535,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     }
 
                     List<Object[]> hostItemMasters = interfaceDeltekToTipQaDAO.getHostItemMasters(sessionFactoryDel, agentOptions, viewName,
-                            itemLastRan, partLastRan, cstLastRan);
+                            itemLastRan, partLastRan, cstLastRan, agentInfo);
 
                     currentPartDate = partLastRan;
                     currentItemDate = itemLastRan;
@@ -646,7 +648,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
 
                     List<Object[]> hostWorkOrders = interfaceDeltekToTipQaDAO.getHostWorkOrder(sessionFactoryDeltek, agentOptions, mainViewName,
-                            lastRan, subAgentWorkOrder);
+                            lastRan, subAgentWorkOrder, agentInfo);
 
                     currentDate = lastRan;
                     for (Object[] queryResult : hostWorkOrders) {
@@ -764,7 +766,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         return false;
                     }
 
-                    List<Object[]> hostWoBomUpperList = interfaceDeltekToTipQaDAO.getHostWoBomUppers(sessionFactoryDeltek, agentOptions, mainViewName, lastRan);
+                    List<Object[]> hostWoBomUpperList = interfaceDeltekToTipQaDAO.getHostWoBomUppers(sessionFactoryDeltek,
+                            agentOptions, mainViewName, lastRan, agentInfo);
 
                     currentDate = lastRan;
                     Date hostRecordDate = null;
@@ -948,7 +951,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         return false;
                     }
 
-                    List<Object[]> hostSnAssign = interfaceDeltekToTipQaDAO.getHostSnAssgign(sessionFactoryDeltek, agentOptions, viewName, lastRan);
+                    List<Object[]> hostSnAssign = interfaceDeltekToTipQaDAO.getHostSnAssgign(sessionFactoryDeltek, agentOptions,
+                            viewName, lastRan, agentInfo);
 
                     currentDate = lastRan;
                     for(Object[] queryResult: hostSnAssign) {
@@ -1347,7 +1351,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         return false;
                     }
                     String currentWorkOrder = null;
-                    List<Object[]> hostWoPickLists = interfaceDeltekToTipQaDAO.getHostPickLists(sessionFactoryDeltek, agentOptions, mainViewName, lastRan);
+                    List<Object[]> hostWoPickLists = interfaceDeltekToTipQaDAO.getHostPickLists(sessionFactoryDeltek, agentOptions,
+                            mainViewName, lastRan, agentInfo);
 
                     currentDate = lastRan;
                     for (Object[] queryResult : hostWoPickLists) {
@@ -1466,7 +1471,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         return false;
                     }
 
-                    List<Object[]> hostOperations = interfaceDeltekToTipQaDAO.getHostWoOperations(sessionFactoryDeltek, agentOptions, mainViewName, lastRan);
+                    List<Object[]> hostOperations = interfaceDeltekToTipQaDAO.getHostWoOperations(sessionFactoryDeltek, agentOptions,
+                            mainViewName, lastRan, agentInfo);
                     currentDate = lastRan;
                     for (Object[] queryResult : hostOperations) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + (String) queryResult[9], logs);
@@ -1571,7 +1577,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     }
 
                     List<Object[]> hostWoRouting = interfaceDeltekToTipQaDAO.getHostWorkOrderRoutings(sessionFactoryDeltek,
-                            agentOptions, mainViewName, lastRan);
+                            agentOptions, mainViewName, lastRan, agentInfo);
 
                     currentDate = lastRan;
                     Object[] prevHeader = {null, null, null};
@@ -1655,9 +1661,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         return false;
                     }
 
-                    List<Object[]> hostASLs = interfaceDeltekToTipQaDAO.getASLData(viewName, lastRan, agentOptions, sessionFactoryDel);
-                    currentDate = lastRan;
+                    List<Object[]> hostASLs = interfaceDeltekToTipQaDAO.getASLData(viewName, lastRan, agentOptions,
+                            sessionFactoryDel, agentInfo);
 
+                    currentDate = lastRan;
                     for (Object[] queryResult : hostASLs) {
 
                         hostRecordDate = (Date) (queryResult[4]);
@@ -1743,7 +1750,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                             "Vendor View: " + viewName + " is missing", logs);
                     return false;
                 }
-                List<Object[]> hostVendor = interfaceDeltekToTipQaDAO.getVendorData(viewName, lastRan, agentOptions, sessionFactoryDel);
+                List<Object[]> hostVendor = interfaceDeltekToTipQaDAO.getVendorData(viewName, lastRan, agentOptions, sessionFactoryDel, agentInfo);
 
                 currentDate = lastRan;
                 for (Object[] queryResult : hostVendor) {
@@ -1808,7 +1815,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                             "Vendor Sites View: " + viewName + " is missing", logs);
                     return false;
                 }
-                List<Object[]> hostVendorSites = interfaceDeltekToTipQaDAO.getVendorSiteData(viewName, lastRan, agentOptions, sessionFactoryDel);;
+                List<Object[]> hostVendorSites = interfaceDeltekToTipQaDAO.getVendorSiteData(viewName, lastRan, agentOptions,
+                        sessionFactoryDel, agentInfo);
 
                 currentDate = lastRan;
                 
@@ -1908,7 +1916,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         return false;
                     }
                     
-                    List<Object[]> hostProjects = interfaceDeltekToTipQaDAO.getHostProject(sessionFactoryDeltek, agentOptions, mainViewName, lastProjTimeStamp, lastAbbrvTimeStamp);
+                    List<Object[]> hostProjects = interfaceDeltekToTipQaDAO.getHostProject(sessionFactoryDeltek, agentOptions,
+                            mainViewName, lastProjTimeStamp, lastAbbrvTimeStamp, agentInfo);
 
 
                     currentProjTimeStamp = lastProjTimeStamp;
@@ -1976,7 +1985,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                 hostDate = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "CUSTOMER_SITE");
                 lastRan = hostDate.getDateModified();
-                List<Object[]> hostCustomerSites = interfaceDeltekToTipQaDAO.getCustomerSiteData(customerSiteViewName, lastRan, agentOptions, sessionFactoryDel);
+                List<Object[]> hostCustomerSites = interfaceDeltekToTipQaDAO.getCustomerSiteData(customerSiteViewName, lastRan,
+                        agentOptions, sessionFactoryDel, agentInfo);
                 currentDate = lastRan;
 
                 for (Object[] queryResult : hostCustomerSites) {
@@ -2067,7 +2077,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         return false;
                     }
 
-                    List<Object[]> hostCustomers = interfaceDeltekToTipQaDAO.getCustomerData(customerViewName, lastRan, agentOptions, sessionFactoryDel);
+                    List<Object[]> hostCustomers = interfaceDeltekToTipQaDAO.getCustomerData(customerViewName, lastRan,
+                            agentOptions, sessionFactoryDel, agentInfo);
                     currentDate = lastRan;
 
                     for (Object[] queryResult : hostCustomers) {
@@ -2196,7 +2207,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     //Under TQ-1788, it was instructued to use multiple timestamp and we are saving all timestamp as well
                     //this behavior is common to some other agent as well where view does not have last update field
 
-                    List<Object[]> poLines = interfaceDeltekToTipQaDAO.getPOLineItemData(viewName, poLineTimeStamp, hrdNoteTimeStamp, lnNoteTimeStamp, agentOptions, sessionFactoryDel);
+                    List<Object[]> poLines = interfaceDeltekToTipQaDAO.getPOLineItemData(viewName, poLineTimeStamp, hrdNoteTimeStamp,
+                            lnNoteTimeStamp, agentOptions, sessionFactoryDel, agentInfo);
 
                     currentPoLineTimeStamp = poLineTimeStamp;
 
@@ -2300,7 +2312,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 Date currentStdTxtTimeStamp = null;
                 try {
 
-                    List<Object[]> hostQualityClause = interfaceDeltekToTipQaDAO.getPOLineClauseData(viewName, poLineClauseTimeStamp, stdTxtTimeStamp, agentOptions, sessionFactoryDel);
+                    List<Object[]> hostQualityClause = interfaceDeltekToTipQaDAO.getPOLineClauseData(viewName, poLineClauseTimeStamp,
+                            stdTxtTimeStamp, agentOptions, sessionFactoryDel, agentInfo);
                     if(isNull(poLineClauseTimeStamp)) {
                         poLineClauseTimeStamp = dateUtils.getDateForMissingGHostTableDate();
                     }
@@ -2451,7 +2464,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     List<String> viewNames = new ArrayList<>();
                     viewNames.add(routeViewName);
                     viewNames.add(operationViewName);
-                    List<Object[]> hostRouting = interfaceDeltekToTipQaDAO.getRoutingDataFromView(viewNames, lastRan, agentOptions, sessionFactoryDEL);
+                    List<Object[]> hostRouting = interfaceDeltekToTipQaDAO.getRoutingDataFromView(viewNames, lastRan, agentOptions,
+                            sessionFactoryDEL, agentInfo);
 
                     currentDate = lastRan;
 
@@ -2541,7 +2555,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     }
                     currentDate = lastRan;
 
-                    List<Object[]> hostOperations = interfaceDeltekToTipQaDAO.getOperationsDataFromView(mainViewName, lastRan, agentOptions, sessionFactoryDEL);
+                    List<Object[]> hostOperations = interfaceDeltekToTipQaDAO.getOperationsDataFromView(mainViewName, lastRan,
+                            agentOptions, sessionFactoryDEL, agentInfo);
                     for (Object[] queryResult : hostOperations) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + (String) queryResult[2], logs);
 
@@ -2608,7 +2623,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                     currentDate = lastRan;
 
-                    List<Object[]> hostOperations = interfaceDeltekToTipQaDAO.getOperationsDataFromView(viewName, lastRan, agentOptions, sessionFactoryDEL);
+                    List<Object[]> hostOperations = interfaceDeltekToTipQaDAO.getOperationsDataFromView(viewName, lastRan, agentOptions,
+                            sessionFactoryDEL, agentInfo);
 
                     for (Object[] queryResult: hostOperations) {
                         hostRecordDate = (Date) queryResult[0];
@@ -2769,7 +2785,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                    }
 
                    List<Object[]> hostReceivers = interfaceDeltekToTipQaDAO.getHostReceivers(sessionFactoryDel, agentOptions,
-                           viewName, lastRan, startDate, poLineTypes);
+                           viewName, lastRan, startDate, poLineTypes, agentInfo);
 
                    currentDate = lastRan;
                    for (Object[] queryResult : hostReceivers) {
@@ -2902,7 +2918,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Department View: " + viewName + " is missing", logs);
                         return false;
                     }
-                    List<Object[]> hostDepartments = interfaceDeltekToTipQaDAO.getHostDepartmentRecords(sessionFactoryDeltek, agentOptions, viewName, lastRan);
+                    List<Object[]> hostDepartments = interfaceDeltekToTipQaDAO.getHostDepartmentRecords(sessionFactoryDeltek,
+                            agentOptions, viewName, lastRan, agentInfo);
                     currentDate = lastRan;
                     for (Object[] queryResult : hostDepartments) {
                         String deptCode = StringHelper.getStringValueFromQueryResult(queryResult[2]);
@@ -2971,7 +2988,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         return false;
                     }
                     List<Object[]> hostWorkCenters = interfaceDeltekToTipQaDAO.getHostWorkCenters(sessionFactoryDeltek, agentOptions, viewName,
-                            lastRan);
+                            lastRan, agentInfo);
 
                     currentDate = lastRan;
 
@@ -3041,7 +3058,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
                 lastRan = hostDateObj.getDateModified();
                 
-                List<Object[]> hostPersonnel = interfaceDeltekToTipQaDAO.getPersonnelData(viewName, lastRan, agentOptions, sessionFactoryDeltek);
+                List<Object[]> hostPersonnel = interfaceDeltekToTipQaDAO.getPersonnelData(viewName, lastRan, agentOptions,
+                        sessionFactoryDeltek, agentInfo);
 
                 currentDate = lastRan;
                 
