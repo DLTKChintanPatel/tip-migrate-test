@@ -1,9 +1,9 @@
-// LINT_TAG A916D23074D00FBF5753CA82D57FF5AE131F2587692F58657A8EA8D93A86A48
+// LINT_TAG F0D3438FAD8EC8A23615672D6DF62F34480F4092A3AAA9695E62EEE79C3DDC1F
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+import { getGridInstance, gridSelectRows, initGridStateStoring, getToolBarConfig, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
@@ -17,6 +17,7 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.caCodesGridContainer = 'caCodesGridContainer';
         this.taskPlanTemplateUpperGridContainer = 'taskPlanTemplateUpperGridContainer';
         this.taskPlanTemplateLowerGridContainer = 'taskPlanTemplateLowerGridContainer';
+        this.caTaskPlanGridGenericName = 'cataskplan';
         this.filter = $filter;
         this.parentScope = $scope.$parent.$parent.vm;
         this.gridCanEdit = true;
@@ -272,6 +273,10 @@ class CaTaskPlanController extends CorrectiveActionController {
             } else {
                 d.resolve();
             }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.caTaskPlanGridContainer, self.caTaskPlanGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.caTaskPlanGridContainer, self.caTaskPlanGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.hoverStateEnabled = true;
         return gridConfig;
