@@ -163,10 +163,10 @@
             <div>
                 <input type="checkbox" id="physicalAccountability" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.physicalAccountability" ng-change="vm.domain.setEditedNcType('physicalAccountability', vm.domain.ncType.physicalAccountability);"/>
-                <label>{{vm.vari[0].NCTYPE_PHYSICAL_ACCOUNTABILITY}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Enhanced_NC_Section', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_PHYSICAL_ACCOUNTABILITY}}</label>
             </div>
             <div class="equal-margin">
-                <label ng-attr-title="{{vm.vari[0].NCTYPE_PREV_CLOSE_NOT_CHECKED_IN}}">{{vm.vari[0].NCTYPE_PREV_CLOSE_NOT_CHECKED_IN}}</label>
+                <label ng-attr-title="{{vm.vari[0].NCTYPE_PREV_CLOSE_NOT_CHECKED_IN}}" ng-mouseenter="vm.openHelpInfo('Enhanced_NC_Section', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_PREV_CLOSE_NOT_CHECKED_IN}}</label>
                 <select class="form-control" ng-model="vm.domain.ncType.prevCloseNotCheckedIn" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.setEditedNcType('prevCloseNotCheckedIn', vm.domain.ncType.prevCloseNotCheckedIn)" style="max-width:140px" ng-options="x.id as x.name for x in vm.nmpOptions"/>
             </div>
         </fieldset>
@@ -179,7 +179,7 @@
             <div>
                 <input type="checkbox" id="activateGtFieldSection" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.activateGtFieldSection" ng-change="vm.domain.setEditedNcType('activateGtFieldSection', vm.domain.ncType.activateGtFieldSection);"/>
-                <label>{{vm.vari[0].NCTYPE_ACTIVATE_GT_FIELD_SECTION}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Activate_GT_Field_Section', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_ACTIVATE_GT_FIELD_SECTION}}</label>
             </div>
         </fieldset>
         <fieldset class="scheduler-border">
@@ -187,7 +187,7 @@
             <div>
                 <input type="checkbox" id="activateParallelEmails" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.activateParallelEmails" ng-change="vm.domain.setEditedNcType('activateParallelEmails', vm.domain.ncType.activateParallelEmails);"/>
-                <label>{{vm.vari[0].NCTYPE_ACTIVATE_PARALLEL_EMAILS}}</label>
+                <label ng-mouseenter="vm.openHelpInfo('Activate_Parallel_Email_Approval_Not', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_ACTIVATE_PARALLEL_EMAILS}}</label>
             </div>
         </fieldset>
     </div>
@@ -200,22 +200,22 @@
                         <div>
                             <input type="checkbox" id="allowMultipleWorkOrders" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                             ng-model="vm.domain.ncType.allowMultipleWorkOrders" ng-change="vm.allowMultipleWorkOrdersEdit(vm.domain.ncType.allowMultipleWorkOrders)"/>
-                            <label>{{vm.vari[0].NCTYPE_ALLOW_MULTIPLE_WORK_ORDERS}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Multiple_Work_Orders', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_ALLOW_MULTIPLE_WORK_ORDERS}}</label>
                         </div>
                         <div>
                             <input type="checkbox" id="adjustNcQtyToWoQty" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.allowMultipleWorkOrders == 'F'" ng-true-value="'T'" ng-false-value="'F'"
                             ng-model="vm.domain.ncType.adjustNcQtyToWoQty" ng-change="vm.domain.setEditedNcType('adjustNcQtyToWoQty', vm.domain.ncType.adjustNcQtyToWoQty);"/>
-                            <label>{{vm.vari[0].NCTYPE_ADJUST_NC_QTY_TO_WO_QTY}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Multiple_Work_Orders', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_ADJUST_NC_QTY_TO_WO_QTY}}</label>
                         </div>
                         <div>
                             <input type="checkbox" id="autoAllocateWoSn" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.allowMultipleWorkOrders == 'F'" ng-true-value="'T'" ng-false-value="'F'"
                             ng-model="vm.domain.ncType.autoAllocateWoSn" ng-change="vm.domain.setEditedNcType('autoAllocateWoSn', vm.domain.ncType.autoAllocateWoSn);"/>
-                            <label>{{vm.vari[0].NCTYPE_AUTO_ALLOCATE_WO_SN}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Multiple_Work_Orders', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_AUTO_ALLOCATE_WO_SN}}</label>
                         </div>
                         <div>
                             <input type="checkbox" id="activateMultiWoSnInt" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.allowMultipleWorkOrders == 'F'" ng-true-value="'T'" ng-false-value="'F'"
                             ng-model="vm.domain.ncType.activateMultiWoSnInt" ng-change="vm.domain.setEditedNcType('activateMultiWoSnInt', vm.domain.ncType.activateMultiWoSnInt);"/>
-                            <label>{{vm.vari[0].NCTYPE_ACTIVATE_MULTI_WO_SN_INT}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Multiple_Work_Orders', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_ACTIVATE_MULTI_WO_SN_INT}}</label>
                         </div>
                     </div>
                         <!--2nd half-->
@@ -223,22 +223,22 @@
                         <div>
                             <input type="checkbox" id="allowMultipleReceivers" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                             ng-model="vm.domain.ncType.allowMultipleReceivers" ng-change="vm.allowMultipleReceiversEdit(vm.domain.ncType.allowMultipleReceivers);"/>
-                            <label>{{vm.vari[0].NCTYPE_ALLOW_MULTIPLE_RECEIVERS}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Multiple_Work_Orders', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_ALLOW_MULTIPLE_RECEIVERS}}</label>
                         </div>
                         <div>
                             <input type="checkbox" id="adjustNcQtyToRiQty" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.allowMultipleReceivers == 'F'" ng-true-value="'T'" ng-false-value="'F'"
                             ng-model="vm.domain.ncType.adjustNcQtyToRiQty" ng-change="vm.domain.setEditedNcType('adjustNcQtyToRiQty', vm.domain.ncType.adjustNcQtyToRiQty);"/>
-                            <label>{{vm.vari[0].NCTYPE_ADJUST_NC_QTY_TO_RI_QTY}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Multiple_Work_Orders', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_ADJUST_NC_QTY_TO_RI_QTY}}</label>
                         </div>
                         <div>
                             <input type="checkbox" id="autoAllocateRiSnTrace" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.allowMultipleReceivers == 'F'" ng-true-value="'T'" ng-false-value="'F'"
                             ng-model="vm.domain.ncType.autoAllocateRiSnTrace" ng-change="vm.domain.setEditedNcType('autoAllocateRiSnTrace', vm.domain.ncType.autoAllocateRiSnTrace);"/>
-                            <label>{{vm.vari[0].NCTYPE_AUTO_ALLOCATE_RI_SN_TRACE}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Multiple_Work_Orders', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_AUTO_ALLOCATE_RI_SN_TRACE}}</label>
                         </div>
                         <div>
                             <input type="checkbox" id="activateMultiRecTraceInt" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.allowMultipleReceivers == 'F'" ng-true-value="'T'" ng-false-value="'F'"
                             ng-model="vm.domain.ncType.activateMultiRecTraceInt" ng-change="vm.domain.setEditedNcType('activateMultiRecTraceInt', vm.domain.ncType.activateMultiRecTraceInt);"/>
-                            <label>{{vm.vari[0].NCTYPE_ACTIVATE_MULTI_REC_TRACE_INT}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Multiple_Work_Orders', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_ACTIVATE_MULTI_REC_TRACE_INT}}</label>
                         </div>
                     </div>
                 </div>

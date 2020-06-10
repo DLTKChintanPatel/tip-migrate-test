@@ -15,7 +15,7 @@
             <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.ncType.typePrePopup" ng-options="option.dllFormSn as option.formDesc for option in vm.popupListforWPD" ng-change="vm.popupModified()"/>
         </div>
         <div class="col-md-2">
-            <input type="checkbox" ng-model="vm.domain.ncType.frcCmpltPrePop" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"><label>{{vm.vari[0].PREDISPOSITION}}</label>
+            <input type="checkbox" ng-model="vm.domain.ncType.frcCmpltPrePop" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"><label ng-mouseenter="vm.openHelpInfo('PreDisposition', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PREDISPOSITION}}</label>
         </div>
         <div class="col-md-2">
             <input type="checkbox" ng-model="vm.domain.ncType.frcDsplyPrePop" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
