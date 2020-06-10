@@ -1,4 +1,4 @@
-// LINT_TAG 64ED19562212DCDE814C0237DDE089F6B0CFDA1D20605CD2C535361AAE87FD0
+// LINT_TAG B2250E35079D9B37D5A370EF22AB792F98FC36F1EF477F672D6AA201411C6021
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1982,15 +1982,14 @@ public class ReceivingInspectionService {
         receiverResult.setPlanCode(planCode);
         boolean discontinueSampling = false;
 
+        String currentLevel = this.getCurrentLevel(session, planCode, businessUnit, riMaster, riSetup);
+
         if(!isNull(riMaster)) {
             logger.debug(" RiMaster: " + riMaster);
             logger.debug(" getRiSampLevel start");
             RiSampLevel sl = receivingDAO.getRiSampLevel(session, riMaster.getRiMasterPk(), planCode, businessUnit);
-            if(sl == null){
-                String currentLevel = getCurrentLevel(session, planCode, riMaster.getBusinessUnit(), null, riSetup);
-                if(!isNull(currentLevel)){
-                    sl = getNewCreatedRiSampLevel(riMaster.getRiMasterPk(), riMaster.getBusinessUnit(), planCode, currentLevel);
-                }
+            if(sl == null && isValidPlanCode(planCode)){
+                sl = getNewCreatedRiSampLevel(riMaster.getRiMasterPk(), riMaster.getBusinessUnit(), planCode, currentLevel);
             }
             discontinueSampling = fromInitiation
                     && sl != null
@@ -2000,8 +1999,6 @@ public class ReceivingInspectionService {
             logger.debug(" getRiSampLevel end");
             logger.debug(" discontinueSampling: "+discontinueSampling);
         }
-
-        String currentLevel = this.getCurrentLevel(session, planCode, businessUnit, riMaster, riSetup);
 
         if(discontinueSampling) {
             currentLevel = "%";
@@ -2412,8 +2409,7 @@ public class ReceivingInspectionService {
             RiMaster riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), "A");
             if(riMaster == null){
                 String riMasterBU = "T".equals(gBusinessUnit.getControlInspectionsAtMbu()) ?
-                        !isNullorEmpty(gBusinessUnit.getParentBu()) ? gBusinessUnit.getParentBu() : businessUnit
-                        : businessUnit;
+                        businessUnitService.getValidParentBu(gBusinessUnit) : businessUnit;
                 RiSampleLevelSaveUpdateRequestDTO riMasterCreateRequest = riCodeMaintenanceService.buildRiMasterSampleLevelDTO(riRecord, riSetup, riMasterBU, true, null);
                 RiSampleLevelSaveUpdateRequestDTO riMasterCreateResponse = riCodeMaintenanceService.saveUpdateRiSampleLevel(riMasterCreateRequest);
                 riMaster = riMasterCreateResponse.getRiMaster();
@@ -7426,6 +7422,10 @@ public class ReceivingInspectionService {
         riMasterDAO.saveUpdateRiSmapleLevel(sampleRelations, riMasterPk);
         newSampRelation = receivingDAO.getRiSampLevel(riMasterPk, planCode, businessUnit);
         return newSampRelation;
+    }
+
+    public boolean isValidPlanCode(String planCode){
+        return "AUTO".equals(planCode) || "Z14".equals(planCode) || "1916".equals(planCode);
     }
 
 }
