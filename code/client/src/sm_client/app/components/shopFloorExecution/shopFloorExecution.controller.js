@@ -1,4 +1,4 @@
-// LINT_TAG B5BD6385B7FEA584A925CAB7C551B3762980A25C8251DE23E405F211ABD6A129
+// LINT_TAG 5D01A10F08B3AF7A4B3888C7B04A59C3A731F0825B9A0716B5D5CF81E2990BB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5443,7 +5443,7 @@ class ShopFloorExecutionController extends ComponentController {
                         fullKey = JSON.parse(key);
                         data.elementId = fullKey.elementId;
                     } else {
-                    data.elementId = key;
+                        data.elementId = key;
                     }
                     elemSearchId = data.elementId;
                     let elements = this.customDataCaptureView.filter(o => o.elementId == elemSearchId && !o.addedToCustomDTO);
@@ -10745,7 +10745,7 @@ class ShopFloorExecutionController extends ComponentController {
             };
         } else {
             key.specData = {};
-}
+        }
         return JSON.stringify(key);
     }
 }

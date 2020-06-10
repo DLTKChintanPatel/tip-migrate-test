@@ -1,4 +1,4 @@
-// LINT_TAG AD9BAF4825A2899C5C8D660CA5F40F4852269266A5AFC58A78CE35591ADFD57D
+// LINT_TAG 63D956B1305BBD93DE3307BCD6F7A51A86B00FC775D107DC14BF750B220706F4
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -32,6 +32,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.buildElementsList = {};
 
         this.stateParams = $stateParams;
+
+        this.initializeCustomVariable();
 
         // $('#summernote').summernote('disable');
 
@@ -724,8 +726,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                             elementSpecData.elementSpecInputType = 'assetFamily';
                             elementSpecData.elementSpecInputValue = element.assetFamily;
                         }
-                        elementList.push(elementSpecData);
                     }
+                    elementList.push(elementSpecData);
                 });
             }
         }
@@ -828,7 +830,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         for (var n = 0; n < fillElements.length; n++) {
             let elemId = this.getElementIdFromID(fillElements[n].id);
             if (elemId != 0) {
-                let html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElements[n].id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span></span>`);
+                let html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
+                //let html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElements[n].id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
                 let element = document.getElementById(fillElements[n].id);
                 element = angular.element(element);
                 element.append(html);
@@ -1107,6 +1110,13 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             elementToView.id = elementToView.id + spec;
             this.setAssetRecordTypeElementLabel(elementToView);
         }
+        if (elementToView.elementType === 'customDataCalculation') {
+            if (elementToView.customGrid) {
+                this.customDataCalcGridData[elementToView.elementId] = elementToView.customGrid;
+            } else {
+                this.customDataCalcGridData[elementToView.elementId] = [];
+            }
+        }
     }
 
     createHtml(elementToView) {
@@ -1130,8 +1140,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             }
             this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( '<span style="display:none">%&amp;@&amp;%</span>', '&nbsp<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp' );
             this.timeout(() => {
-                let html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${elementToView.id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span></span>`);
-                let element = document.getElementById(elementToView.id);
+                let html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
+                let element = document.getElementById(elementToView.elementId);
                 element = angular.element(element);
                 element.append(html);
                 html = self.$compile(html)(self.$scope);
@@ -1142,6 +1152,209 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.warningMessage = this.vari[0].DUPLICATE_CUSTOM_ELEMENT_ADDED;
             angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
         }
+    }
+
+    extraElementArguments() {
+        let string = `
+        <div class="equal-margin" ng-if="element.elementType == 'customDataCalculation'">
+            <div class="scheduler-border"  ng-show="true">
+                <div class="row margin-btn-rows" ng-show="true">
+                    <div class = "col-md-6">
+                        <label > {{vm.vari[0].CUSTOM_DATA_CALCULATION}} </label>
+                    </div>
+                    <div class = "col-md-3">
+                        <input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="element.isRequired" />
+		                <label>{{vm.vari[0].REQUIRED}}</label>
+                    </div>
+                    <div class = "col-mid-3">
+                        <button class="btn" title="New" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button class="btn" title="Delete" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button class="btn" title="Save"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button class="btn" title="Cancel"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    </div>
+                    <div class='col-xs-12' >
+                        <tipgrid
+                            gridcontainer="vm.customDataCalcGridContainer"
+                            gridconfig="vm.customDataCalcGridConfig"
+                            results="vm.customDataCalcGridData[element.elementId]"
+                            lang= "vm.vari[0]"
+                            pagescope= "vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+        return string;
+    }
+
+    initializeCustomVariable() {
+        this.retrievalMethods = [
+            {
+                "method": "Entry"
+            },
+            {
+                "method": "Formula"
+            },
+            {
+                "method": "Polling"
+            },
+            {
+                "method": "Static"
+            }
+        ];
+        this.customDataCalcGridData = {};
+        this.customDataCalcGridContainer = "opCodeCustomDataCalcGridContainer";
+        this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
+    }
+
+    getCustomDataCalcGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig['bindingOptions'] = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': 'true'
+        };
+
+        gridConfig['filterRow'] = {
+            "visible": false
+        };
+
+        gridConfig['groupPanel'] = {
+            "visible": false
+        };
+
+        gridConfig.sorting = {
+            "mode": "none"
+        };
+
+        gridConfig.headerFilter =  {
+            "visible":     false,
+            "allowSearch": false
+        };
+
+        gridConfig['selection'] = { "mode": 'single' };
+
+        gridConfig['editing'] =  { "mode": 'cell' };
+
+        gridConfig.onContentReady = ( e ) => {
+            this.customDataCalcGridInstance = e.component;
+        };
+
+        gridConfig['onEditorPreparing'] = (e) => {
+            if (e.row && e.row.data) {
+                e.component.selectRowsByIndexes([ e.row.dataIndex ]);
+                if (e.row.data.finalChekbox == "F") {
+                    if (e.dataField == "retrievalMethod") {
+                        e.editorOptions.readOnly = false;
+                    } else if (e.dataField == "deviceId") {
+                        if (e.row.data.retrievalMethod == "Entry" || e.row.data.retrievalMethod == "Formula") {
+                            e.editorOptions.readOnly = true;
+                        } else {
+                            e.editorOptions.readOnly = false;
+                        }
+                    } else if (e.dataField == "formula") {
+                        if (e.row.data.retrievalMethod != "Formula") {
+                            e.editorOptions.readOnly = true;
+                        }
+                    }
+                } else {
+                    e.row.data.retrievalMethod = "Formula";
+                    if (e.dataField == "retrievalMethod" || e.dataField == "deviceId") {
+                        e.editorOptions.readOnly = true;
+                    } else if (e.dataField == "formula") {
+                        e.editorOptions.readOnly = false;
+                    }
+                }
+            }
+        };
+
+        gridConfig.onRowClick = ( e ) => {
+
+        };
+
+        gridConfig['onRowUpdated'] = (e) => {
+
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+        };
+
+        return gridConfig;
+    }
+
+    getCustomDataCalcGridColumns(lang) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'identifier',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.IDENTIFIER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'displayOrder',
+                "allowEditing": true,
+                "caption":      lang.DISPLAY_ORDER
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'finalChekbox',
+                "dataType":           "boolean",
+                "cssClass":           'readonly',
+                "allowEditing":       false,
+                "caption":            lang.FINAL,
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.finalChekbox == 'T' ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'valueDesc',
+                "caption":   lang.VALUE_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": "retrievalMethod",
+                "caption":   lang.RETRIEVAL_METHOD,
+                "lookup":    {
+                    "dataSource":  this.retrievalMethods,
+                    "valueExpr":   "method",
+                    "displayExpr": "method"
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'deviceId',
+                "caption":   lang.DEVICE_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toleranceMin',
+                "caption":   lang.TOLERANCE_MIN
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toleranceMax',
+                "caption":   lang.TOLERANCE_MAX
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'formula',
+                "caption":   lang.FORMULA,
+                "minWidth":  300
+            }
+        ];
+        return columns;
     }
 
     cleanup ( eventType, event ) {
