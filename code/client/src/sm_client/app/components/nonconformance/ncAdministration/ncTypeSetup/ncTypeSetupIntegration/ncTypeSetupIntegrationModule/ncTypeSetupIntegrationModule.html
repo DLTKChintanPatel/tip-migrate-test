@@ -198,13 +198,13 @@
                 <div>
                     <input type="checkbox" id="usingCaTrace" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                     ng-model="vm.domain.ncType.usingCaTrace" ng-disabled="!vm.userData.licenseInfo.ca" ng-change="vm.usingCaTraceEdit(vm.domain.ncType.usingCaTrace);"/>
-                    <label>{{vm.vari[0].NCTYPE_USING_CA_TRACE}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Allow_Generation_of_Linked_CAs', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_USING_CA_TRACE}}</label>
                 </div>
                 <div>
                     <input type="checkbox" id="pventClsWOpnCa" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
                     ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.usingCaTrace != 'T'"
                     ng-model="vm.domain.ncType.pventClsWOpnCa" ng-change="vm.domain.setEditedNcType('pventClsWOpnCa', vm.domain.ncType.pventClsWOpnCa);"/>
-                    <label>{{vm.vari[0].NCTYPE_PVENT_CLS_W_OPN_CA}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Require_Linked_CA_Closure', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_PVENT_CLS_W_OPN_CA}}</label>
                 </div>
                 <div>
                     <fieldset class="scheduler-border">
@@ -215,7 +215,7 @@
                             ng-model="vm.domain.ncType.enablePartCostEvaluation" ng-change="vm.enablePartCostEvaluationEdit(vm.domain.ncType.enablePartCostEvaluation)"/>
                             <label ng-mouseenter="vm.openHelpInfo('Part_Cost_Evaluation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCTYPE_ENABLE_PART_COST_EVALUATION}}</label>
                         <div>
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_REQUIRE_SCRAP_CA_AT_STATUS}}" ng-mouseenter="vm.openHelpInfo('replace', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)" >{{vm.vari[0].NCTYPE_REQUIRE_SCRAP_CA_AT_STATUS}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_REQUIRE_SCRAP_CA_AT_STATUS}}">{{vm.vari[0].NCTYPE_REQUIRE_SCRAP_CA_AT_STATUS}}</label>
                             <select class="form-control" ng-model="vm.domain.ncType.requireScrapCaAtStatus" style="max-width:80px" ng-options="x for x in vm.statusOptions"
                             ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.enablePartCostEvaluation != 'T'"
                             ng-change="vm.domain.setEditedNcType('requireScrapCaAtStatus', vm.domain.ncType.requireScrapCaAtStatus)"/>

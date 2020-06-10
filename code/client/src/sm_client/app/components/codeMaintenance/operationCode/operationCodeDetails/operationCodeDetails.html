@@ -111,6 +111,10 @@
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
                 <input type="number" class="form-control" ng-model="vm.operationRecord.planNumber" readonly>
             </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PLAN_REVISION}}">{{vm.vari[0].PLAN_REVISION}}</label>
+                <input type="number" class="form-control" ng-model="vm.operationRecord.planRevision" readonly>
+            </div>
             <div>
                 <!-- <input type="checkbox" ng-model="vm.operationRecord.commonOperation" ng-disabled="vm.disableCommonOperation()" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].COMMON_OPERATION}}</label> -->
                 <div dx-check-box="{bindingOptions: {disabled: 'vm.disableCommonOperation()'}, value: false}" 

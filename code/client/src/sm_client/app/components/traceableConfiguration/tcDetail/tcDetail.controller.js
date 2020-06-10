@@ -1,4 +1,4 @@
-// LINT_TAG BE0B4BD28BFD5BDAD63791A1124B418B7AF51D4B1465D750D74DFCC7BBF50A43
+// LINT_TAG E974329C0F4A7F391639B768008F0F3B8BD5F91D433CF456E9897CEA46C5C041
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -28,6 +28,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.UlCompleteDefer = [];
         this.haveChangesBeenMade = false;
+        this.rowConfirmationChanged = false;
         // this.hasAddData = false;
         this.lowerLevelPartNumberEditingStart = false;
         this.lowerLevelReceiverNumEditingStart = false;
@@ -2007,7 +2008,7 @@ class TcDetailController extends TraceableConfigurationController {
         let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
         if (dataGrid) {
             return (dataGrid.hasEditData() || this.lowerLevelPartNumberEditingStart === true || this.defaultAllSelectedEdit === true || this.lowerLevelReceiverNumEditingStart
-            || this.lowerLevelWorkOrderEditingStart);
+            || this.lowerLevelWorkOrderEditingStart || this.rowConfirmationChanged);
         } else {
             return false;
         }
@@ -2024,6 +2025,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.lowerLevelPartNumberEditingStart = false;
             this.lowerLevelReceiverNumEditingStart = false;
             this.lowerLevelWorkOrderEditingStart = false;
+            this.rowConfirmationChanged = false;
             this.currentLowerRecord = angular.copy(this.originalCurrentLowerRecord);
             let index = dataGrid.getSelectedRowKeys()[0];
             if (index != -1) {
@@ -2046,6 +2048,7 @@ class TcDetailController extends TraceableConfigurationController {
                 row.dateQaConfirmed = date;
                 this.updateModifiedRow( this.tcDetailService.convertRow( row, false, true, false ) );
             }
+            this.rowConfirmationChanged = true;
             this.showUnconfirmRow = this.allowShowConfirmRow;
             this.showConfirmRow = false;
         }, () => {
@@ -2063,6 +2066,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.updateModifiedRow( this.tcDetailService.convertRow( row, false, true, false ) );
             }
         }
+        this.rowConfirmationChanged = true;
         this.showConfirmRow = this.allowShowConfirmRow;
         this.showUnconfirmRow = false;
     }
@@ -2632,6 +2636,7 @@ class TcDetailController extends TraceableConfigurationController {
             this.lowerLevelWorkOrderEditingStart = false;
             this.defaultAllSelectedEdit = false;
             this.haveChangesBeenMade = true;
+            this.rowConfirmationChanged = false;
             if (!this.massDataEntry) {
                 this.lockIfUnlocked();
             }
