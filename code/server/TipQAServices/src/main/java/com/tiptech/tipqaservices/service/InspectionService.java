@@ -1,4 +1,4 @@
-// LINT_TAG 5ABFE528780FB59C70F40308D212013F2CEE457C8FEA12D86F70E51F608CA95C
+// LINT_TAG 22C284081EC1A54881DA5F87BCE128A42074DD3618844A6AC3C0EF37DB8555AA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2882,7 +2882,12 @@ public class InspectionService {
                     ipTransact.setDateCode( serialNumberSaveDTO.getDateCode() );
                     ipTransact.setLotCode( serialNumberSaveDTO.getLotCode() );
                     ipTransact.setWhoResp(req.getInspBy() );
-                    ipTransact.setUidConfirmed( "F" );
+                    ipTransact.setStoredUid(serialNumberSaveDTO.getStoredUid());
+                    ipTransact.setRawUid(serialNumberSaveDTO.getRawUid());
+                    ipTransact.setConcatenatedUid(serialNumberSaveDTO.getConcatenatedUid());
+                    ipTransact.setUidConfirmed( !isNullorEmpty(serialNumberSaveDTO.getUidConfirmed()) ? serialNumberSaveDTO.getUidConfirmed() : "F");
+                    ipTransact.setWhoConfirmed(serialNumberSaveDTO.getWhoConfirmed());
+                    ipTransact.setDateConfirmed(serialNumberSaveDTO.getDateConfirmed());
                     transactionDAO.saveIpTransact( ipTransact );
                     //mwi 4/26/2016 #32380 - added check to see if the MRP Status is N.  If it is, we will write the 
                     //SnTrans record when the NC is completed.

@@ -10008,6 +10008,7 @@ CHANGES_HAVE_BEEN_MADE_TO_THIS_LOWER_LEVEL_WILL_UNCONFIRM = Changes have been ma
 SCANNED_UID = Scanned UID
 USE_FOR_UID_GENERATION = Use for UID Generation
 OBTAIN_FROM = Obtain From
+ENTERPRISE_IDENTIFIER_AND_AGENCY_CODE_REQUIRED = An Enterprise Identifier needs to be populated along with the Issuing Agency Code. A UID cannot be generated
 GENERATE = Generate
 PLEASE_ENTER_EMAILS_SEPERATED_BY_SEMICOLON = Please enter emails separated by semicolons
 EMAIL_REPORT = Email Report
