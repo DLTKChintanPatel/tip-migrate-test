@@ -1,5 +1,5 @@
 
-// LINT_TAG CF33AAEAB285F1D59F9AD6016333DDF5B4CD061F7050CAF246F233C2A6CE26FB
+// LINT_TAG 54587F1FCDDCEAB0F7C6BDB9E54087D4F53541F30C6398A0E7932817BA7D55DA
 'use strict';
 
 class Enums {
@@ -1317,6 +1317,9 @@ class Enums {
 
         this.SERIAL_NUM_ASSIGNMENTS_TRANSACTIONS_LIST_GRID_CONTAINER = 'serialNumAssignmentsTransactionsListGridContainer';
         this.SERIAL_NUM_ASSIGNMENTS_TRANSACTIONS_LIST_GENERIC_NAME = 'serialNumAssignmentsTransactionsListGenericName';
+
+        this.SPECIFIC_CALIBRATION_HISTORY_LIST_GRID_CONTAINER = 'specificCalibrationHistoryListGridContainer';
+        this.SPECIFIC_CALIBRATION_HISTORY_LIST_GENERIC_NAME = 'specificCalibrationHistoryListGenericName';
     }
 }
 

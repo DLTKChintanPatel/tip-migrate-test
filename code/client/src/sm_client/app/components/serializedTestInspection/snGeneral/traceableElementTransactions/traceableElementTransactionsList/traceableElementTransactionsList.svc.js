@@ -320,6 +320,21 @@ class traceableElementTransactionsListService {
                 "alignment": 'center',
                 "dataField": 'batchNumber',
                 "caption":   lang.BATCH_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'failureSn',
+                "caption":   lang.FAILURE_SEQUENCE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'failureParent',
+                "caption":   lang.FAILURE_PARENT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'failureGrouping',
+                "caption":   lang.FAILURE_GROUP
             }
         ];
 

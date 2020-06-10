@@ -1,4 +1,4 @@
-// LINT_TAG 6124148548577F5EF7EE66808C452EE9684A849CA85DAF6202DB42BB55A4F78D
+// LINT_TAG AD9BAF4825A2899C5C8D660CA5F40F4852269266A5AFC58A78CE35591ADFD57D
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -715,8 +715,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 elts.forEach(element => {
                     let elementSpecData = {};
                     elementSpecData.elementId = elementId;
-                    elementSpecData.isRequired = 'F';
-                    // elementList[elementId] = "F";
+                    elementSpecData.isRequired = element.isRequired ? "T" : "F";
                     if (element.elementType == 'recordAsset') {
                         if (element.assetInputType === "assetNumber") {
                             elementSpecData.elementSpecInputType = 'assetNumber';
@@ -805,6 +804,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                             element.embeddedHtml = true;
                             element.isVisible = true;
                             element.isReadOnly = true;
+                            element.updateElement = true;
+                            element.isRequired = element.isRequired == 'T' ? true : false;
                             element.id = element.elementId;
                         });
                         data.elements.forEach(item => {
@@ -827,8 +828,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         for (var n = 0; n < fillElements.length; n++) {
             let elemId = this.getElementIdFromID(fillElements[n].id);
             if (elemId != 0) {
-                //let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElements[n].id}'} : true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
-                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElements[n].id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
+                let html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElements[n].id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span></span>`);
                 let element = document.getElementById(fillElements[n].id);
                 element = angular.element(element);
                 element.append(html);
@@ -1082,6 +1082,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         elementToView.canDelete = false;
         elementToView.isDataModified = false;
         elementToView.embeddedHtml = true;
+        elementToView.updateElement = true;
         elementToView.isReadOnly = true;
         // if (elementToView.elementType === 'timeControlled') {
         //     elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
@@ -1129,7 +1130,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             }
             this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( '<span style="display:none">%&amp;@&amp;%</span>', '&nbsp<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp' );
             this.timeout(() => {
-                let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${elementToView.id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
+                let html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${elementToView.id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span></span>`);
                 let element = document.getElementById(elementToView.id);
                 element = angular.element(element);
                 element.append(html);

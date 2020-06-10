@@ -1,4 +1,4 @@
-// LINT_TAG F90583DFA4ADD3A5EAE8B2D6F550EE0BD00B95EEC8C0BF92254C0D74406E3ECD
+// LINT_TAG 4DED06C335654D1B84CA8887EB486B8231862F319C4EF614C5E38BD958AC1073
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -767,17 +767,18 @@ class GtProcessPmResultsController extends GtResultController {
     }
 
     validateBeforeSave() {
-        if (this.domain.gtType.supValidate == 'V' && !this.currentPrevMaintRec.supplier) {
+        if (this.domain.gtType.supValidate == 'V' && !this.currentPrevMaintRec.supplier && this.isSupplierSiteCodeEditable(this.maintSchedulingGridData)) {
             this.warningMessage = this.vari[0].ENTER_VALID_SUPPLIER;
             angular.element("#gtPrevMaintResultsWarningModal").modal("show");
             return false;
         }
-        if (this.currentPrevMaintRec.startDate && this.currentPrevMaintRec.completeDate &&
-            (this.currentPrevMaintRec.startDate > this.currentPrevMaintRec.completeDate)) {
-            this.warningMessage = this.vari[0].COMPLETION_DATE_CANNOT_PRECEDE_START_DATE;
-            angular.element("#gtPrevMaintResultsWarningModal").modal("show");
-            return false;
-        }
+        // according to TQ-2935 date PM Complete is allowed to be prior day of start date
+        // if (this.currentPrevMaintRec.startDate && this.currentPrevMaintRec.completeDate &&
+        //     (this.currentPrevMaintRec.startDate > this.currentPrevMaintRec.completeDate)) {
+        //     this.warningMessage = this.vari[0].COMPLETION_DATE_CANNOT_PRECEDE_START_DATE;
+        //     angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+        //     return false;
+        // }
         return true;
     }
 
@@ -818,6 +819,7 @@ class GtProcessPmResultsController extends GtResultController {
 
     saveOrCompleteCalibration(isComplete) {
         if (this.domain.gtSelectRow.gtsn && this.currentPrevMaintRec.gtsn) {
+            let requireSupplierValidation = this.isSupplierSiteCodeEditable(this.maintSchedulingGridData);
             // this.covertDateFieldsForDB();
             this.currentPrevMaintRec.remarkText = this.removeHeadAndBodyTagsFromHTML(this.currentPrevMaintRec.remarkText);
             let params = {
@@ -825,12 +827,13 @@ class GtProcessPmResultsController extends GtResultController {
                 "isUpdating":     !isComplete,
                 "gtCalRecordDTO": this.covertDateFieldsForDB(this.currentPrevMaintRec),
 
-                "userAcceptedAllWarnings":  this.userAcceptedAllWarnings,
-                "gtType":                   this.userData.gtData.gtype,
-                "businessUnit":             this.domain.gtSelectRow.businessUnit,
-                "gtsn":                     this.domain.gtSelectRow.gtsn,
-                "toolValidWarningAccepted": this.toolValidWarningAccepted ? true : false,
-                "recordType":               "PREVENTIVE_MAINTENANCE"
+                "userAcceptedAllWarnings":   this.userAcceptedAllWarnings,
+                "gtType":                    this.userData.gtData.gtype,
+                "businessUnit":              this.domain.gtSelectRow.businessUnit,
+                "gtsn":                      this.domain.gtSelectRow.gtsn,
+                "toolValidWarningAccepted":  this.toolValidWarningAccepted ? true : false,
+                "recordType":                "PREVENTIVE_MAINTENANCE",
+                "requireSupplierValidation": requireSupplierValidation
             };
             this.gtProcessPmResultsService.updateGtCalibResultRecord(params).then(data => {
                 if (data.message && !data.message.includes("TOOL_VALID_FAILED=") && !data.message.includes("CRIT_STATUS_VALID_FAILED=")) {

@@ -1,4 +1,4 @@
-// LINT_TAG F1A9FD1429748C642ED719ECAB07205D237CF7BF0C14487E2764222E39592900
+// LINT_TAG A430EF5B04DCFE35A0D7F53E8DB125AAE77C67594410DF187C12C47256F67637
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -161,6 +161,7 @@ class ncDiscrepancyController extends NonconformanceController {
         if ( self.vari ) {
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         }
+        this.acceptedWarning = false;
     }
 
     loadData ( self ) {
@@ -1935,21 +1936,26 @@ class ncDiscrepancyController extends NonconformanceController {
 
     processToNextStatus () {
         let self = this;
-
         let params = {
             "ncsn":                       this.ncRecord.ncsn,
             "businessUnit":               this.userData.businessUnit,
             "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true : false,
             "locateCode":                 this.ncRecord.ncLocation,
             "loginId":                    this.userData.loginId,
-            "ncWhoResp":                  this.ncRecord.ncWhoResp
+            "ncWhoResp":                  this.ncRecord.ncWhoResp,
+            "userAcceptedAllWarnings":    this.acceptedWarning
         };
         this.ncDiscrepancyService.processToNextNcStatus( params )
             .then( data =>{
                 if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                     if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
                         this.warningMessage = this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL;
-                        angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                        this.messageDialogBoxService.show(this.warningMessage.this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.acceptedWarning = true;
+                                this.processToNextStatus();
+                            }
+                        });
                     } else {
                         self.warningMessage = self.vari[0][data.message];
                         if ( !self.warningMessage ) {

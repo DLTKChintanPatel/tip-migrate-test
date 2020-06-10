@@ -1,4 +1,4 @@
-// LINT_TAG 342E0B00EC2AD68B804DD85F193ECE87EF15334D144F6DEB299C4EB407AB25D0
+// LINT_TAG 7EA3FB063D9FC7696A538617BBD9A7FD81DFB45631407FB92B8A54CDA41C9194
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -20,6 +20,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
 
         var self = this;
 
+        this.amCommonCriteriaHistoryListGridContainer = this.enums.AM_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
         $scope.$on( 'tip:logout', () => {
             $log.info( "amCommonCriteriaDetail tip:logout" );
             self.removeOrAddListeners( false );
@@ -98,8 +99,22 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             "excludeDocRev":       true
         };
 
+        this.auditTextAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "AM",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
+            "excludeDocRev":       true
+        };
+
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
+        this.setupAttachBars( this.auditTextAttachSettings );
     }
 
     loadDataOnScreen () {
@@ -329,6 +344,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
                     angular.element( "#amCommonCriteriaDetailWarningModal" ).modal( "show" );
                 } else {
                     angular.element( "#amCommonCriteriaAuditTrailModal" ).modal( "show" );
+                    this.auditMemoText = "";
                     this.amCommonCriteriaHistoryListGridConfig = this.listGetGridConfig( this );
                     this.amCommonCriteriaHistoryList = [];
                     if ( data.auditCommonCriteriaList ) {
@@ -359,13 +375,26 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
+            let dataGrid = getGridInstance( self.amCommonCriteriaHistoryListGridContainer );
+            let keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 && self.amCommonCriteriaHistoryList && self.amCommonCriteriaHistoryList.length > 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                let rowData = e.component.getSelectedRowsData(0)[0];
+                if (rowData) {
+                    self.loadAuditInstructionMemoText(rowData);
+                }
+            } else {
+                self.loadAuditInstructionMemoText(keys[0]);
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-
+            if ( e.data ) {
+                self.loadAuditInstructionMemoText(e.data);
+            }
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -380,6 +409,37 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
         };
         return gridConfig;
+    }
+
+    loadAuditInstructionMemoText (rowData) {
+        let memoTextReqDto = {
+            "moduleType":   "AM",
+            "rStatus":      "A",
+            "mtsn":         rowData.instMtsn,
+            "businessUnit": rowData.businessUnit
+        };
+        this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
+        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            return this.dataService.getMemoText( memoTextReqDto )
+                .then( data => {
+                    this.auditMemoText = data.data.text;
+                } );
+        } else {
+            this.auditMemoText = "";
+        }
+    }
+
+    getAuditEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.auditMemoText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 
     emptyDescriptionFields() {

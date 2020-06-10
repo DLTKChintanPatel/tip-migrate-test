@@ -1,4 +1,4 @@
-// LINT_TAG C17514620DFD27BB58970AABF4671A55AEBA4B580101A1CA6C1B92EEC751DA89
+// LINT_TAG E634701D35610F934A168D6C05A8518DB9A92BE6259AE97110158CFDDC5DC0BB
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -180,6 +180,16 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             // "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
         };
 
+        this.auditTrailAttachmentSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "IP",
+            "canInsertAttachment": false,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.userData.businessUnit,
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
@@ -1137,12 +1147,12 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     angular.element( "#ipCommonCriteriaDetailWarningModal" ).modal( "show" );
                 } else {
                     angular.element( "#ipCommonCriteriaAuditTrailModal" ).modal( "show" );
-                    if (!this.ipCommonCriteriaHistoryListGridConfig) {
-                        this.ipCommonCriteriaHistoryListGridConfig = this.listGetGridConfig( this );
-                    }
                     this.ipCommonCriteriaHistoryList = [];
                     if ( data.ipCommonCriteriaHistList ) {
                         this.ipCommonCriteriaHistoryList = data.ipCommonCriteriaHistList;
+                    }
+                    if (!this.ipCommonCriteriaHistoryListGridConfig) {
+                        this.ipCommonCriteriaHistoryListGridConfig = this.listGetGridConfig( this );
                     }
                 }
             } );
@@ -1175,7 +1185,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
-
+            if (this.ipCommonCriteriaHistoryList && this.ipCommonCriteriaHistoryList.length > 0) {
+                e.component.selectRowsByIndexes(0);
+                this.currentCommCritHistRecord = this.ipCommonCriteriaHistoryList[0];
+                this.getMemoTextHistForCommCrit();
+            }
             // if ( this.ipcommoncriteriadomain.criteriaGridData && this.ipcommoncriteriadomain.criteriaGridData.length > 0 && this.firstLoad ) {
             //     this.firstLoad = false;
             //     var dataGrid = getGridInstance( self.ipCommonCriteriaListGridContainer );
@@ -1229,10 +1243,12 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            // self.domain.clear();
+            let index = this.ipCommonCriteriaHistoryList.indexOf(e.selectedRowsData[0]);
+            this.currentCommCritHistRecord = this.ipCommonCriteriaHistoryList[index];
+            this.getMemoTextHistForCommCrit();
         };
         gridConfig.onRowClick = ( e ) => {
-
+            this.currentCommCritHistRecord = e.data;
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -1757,6 +1773,28 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             }, response => {
                 this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
+        }
+    }
+
+    getMemoTextHistForCommCrit() {
+        if (this.currentCommCritHistRecord) {
+            this.auditTrailAttachmentSettings.attachmentGrp = this.currentCommCritHistRecord.attachmentGrp;
+            if (this.currentCommCritHistRecord.instMtsn !== null && this.currentCommCritHistRecord.instMtsn > 0) {
+                let params = {
+                    "moduleType":   "IP",
+                    "rStatus":      "A",
+                    "mtsn":         this.currentCommCritHistRecord.instMtsn,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.dataService.getMemoHistText(params).then(data => {
+                    if (data.data.message) {
+                        let warningMessage = this.getVariMessage(data.data.message);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.ipCritInst = data.data.text;
+                    }
+                });
+            }
         }
     }
 }

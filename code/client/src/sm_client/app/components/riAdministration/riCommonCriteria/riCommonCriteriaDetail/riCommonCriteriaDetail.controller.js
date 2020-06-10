@@ -1,4 +1,4 @@
-// LINT_TAG CD3DF1D4C7F880E9852EF15C191D93076AEF521A052697FD1B20E30F676AE904
+// LINT_TAG ACBE05AF1070104905A6AFD581EBE3E56FF74525041CA71414BFD8542E3AE3CD
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -178,9 +178,23 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             // "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG", "bmp" ]
         };
 
+        this.auditTextAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "RI",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
+            "excludeDocRev":       true
+        };
+
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
+        this.setupAttachBars( this.auditTextAttachSettings );
     }
 
     loadDataOnScreen () {
@@ -938,6 +952,17 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             let selectedRows = dataGrid.getSelectedRowsData();
             if (!selectedRows || selectedRows.length == 0) {
                 dataGrid.selectRows(this.riCommonCriteriaHistoryList[0], false);
+                let rowData = e.component.getSelectedRowsData(0)[0];
+                if (rowData) {
+                    self.loadAuditInstructionMemoText(rowData);
+                }
+            } else {
+                self.loadAuditInstructionMemoText(selectedRows[0]);
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            if ( e.data ) {
+                self.loadAuditInstructionMemoText(e.data);
             }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.riCommonCriteriaHistoryListGridContainer, self.riCommonCriteriaHistoryListGenericName );
@@ -961,6 +986,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                     angular.element("#riCommonCriteriaDetailWarningModal").modal("show");
                 } else {
                     angular.element("#riCommonCriteriaAuditTrailModal").modal("show");
+                    this.auditMemoText = "";
                     this.riCommonCriteriaHistoryList = [];
                     if (data.riCommCritHistList) {
                         this.riCommonCriteriaHistoryList = data.riCommCritHistList;
@@ -974,6 +1000,37 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
 
     closeRiCommonCriteriaHistory() {
         getGridInstance(this.riCommonCriteriaHistoryListGridContainer).hideColumnChooser();
+    }
+
+    loadAuditInstructionMemoText (rowData) {
+        let memoTextReqDto = {
+            "moduleType":   "RI",
+            "rStatus":      "A",
+            "mtsn":         rowData.instMtsn,
+            "businessUnit": rowData.businessUnit
+        };
+        this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
+        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            return this.dataService.getMemoHistText( memoTextReqDto )
+                .then( data => {
+                    this.auditMemoText = data.data.text;
+                } );
+        } else {
+            this.auditMemoText = "";
+        }
+    }
+
+    getAuditEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.auditMemoText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 
     cleanup ( eventType, event ) {
