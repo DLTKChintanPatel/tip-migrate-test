@@ -1,4 +1,4 @@
-// LINT_TAG E1F2567AA2B81A1A0C7C5417E2FB4EC694CDDABD96EF333D8583BC5610966711
+// LINT_TAG 41B5A24E34155E0E999DC96102D4E272F259E6C89635B3CB467AE107C9ABEAEF
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -10,6 +10,7 @@ import { openOperationFindForm } from '../../common/operationFindForm/operationF
 import { openSerialAssignFindForm } from '../../common/serialAssignFindForm/serialAssignFindForm.controller';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openUidForm } from '../../common/uidForm/uidForm.controller';
 
 class TcDetailController extends TraceableConfigurationController {
     constructor ( tcDetailService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain, $compile, messageDialogBoxService, notificationService ) {
@@ -122,6 +123,8 @@ class TcDetailController extends TraceableConfigurationController {
         this.warningMessageOk = null;
         this.llSerialNumberChanged = false;
         this.llPartNumberChanged = false;
+        this.uidLowerEnabled = false;
+        this.uidUpperEnabled = false;
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "tcDetail tip:logout" );
@@ -857,6 +860,9 @@ class TcDetailController extends TraceableConfigurationController {
                     self.lowerRowData = e.component.getSelectedRowsData( 0 )[0];
                     if ( self.lowerRowData ) {
                         self.currentLowerRecord = self.lowerRowData;
+                        self.uidLowerEnabled = self.lowerRowData.llSerialNumber ? true : false;
+                    } else {
+                        self.uidLowerEnabled = false;
                     }
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
@@ -873,6 +879,7 @@ class TcDetailController extends TraceableConfigurationController {
                             self.lowerGridResults = items;
                             if ( self.firstLoad ) {
                                 self.currentLowerIndex = 0;
+                                self.uidLowerEnabled = items[0] ? (items[0].llSerialNumber ? true : false) : false;
                                 self.changeSelectedRow();
                             } else {
                                 self.firstLoad = false;
@@ -906,6 +913,9 @@ class TcDetailController extends TraceableConfigurationController {
                         this.enableConfirmRow = this.savedEnableConfirmRow;
                         this.showConfirmRow = this.allowShowConfirmRow && row.qaConfirmed !== 'T';
                         this.showUnconfirmRow = this.allowShowConfirmRow && row.qaConfirmed === 'T';
+                        this.uidLowerEnabled = row.llSerialNumber ? true : false;
+                    } else {
+                        this.uidLowerEnabled = false;
                     }
                     this.currentLowerRecord = row;
                 }
@@ -1471,6 +1481,7 @@ class TcDetailController extends TraceableConfigurationController {
             if ( self.snUpperLevel.isConfigComplete == 'T' ) {
                 self.userCanEditLower = false;
                 this.configurationComplete = true;
+                this.uidUpperEnabled = self.snUpperLevel.ulSerialNumber ? true : false;
                 self.isScreenViewOnly = true;
                 self.gridCanEdit = self.userCanEditLower;
             }
@@ -1594,6 +1605,7 @@ class TcDetailController extends TraceableConfigurationController {
                     this.snUpperLevel = data.data.snUpperLevel;
                     this.upperLevelComments = data.data.upperLevelComments;
                     this.configurationComplete = data.data.snUpperLevel.isConfigComplete === 'T';
+                    this.uidUpperEnabled = data.data.snUpperLevel.ulSerialNumber ? true : false;
                     //$("#saveSFETcDetailFrom").attr('disabled', 'disabled');
                     this.isTcDetailFromChange = false;
                     this.updateRows().then(() => {
@@ -2226,6 +2238,7 @@ class TcDetailController extends TraceableConfigurationController {
                         if ( self.snUpperLevel.isConfigComplete == 'T' ) {
                             self.userCanEditLower = false;
                             self.configurationComplete = true;
+                            self.uidUpperEnabled = self.snUpperLevel.ulSerialNumber ? true : false;
                             self.gridCanEdit = self.userCanEditLower;
                             self.domain.snUpperLevel = self.snUpperLevel;
                         }
@@ -2721,6 +2734,7 @@ class TcDetailController extends TraceableConfigurationController {
     loadChangedTcRecord() {
         this.domain.tcSelectedRow = this.domain.tcList[this.domain.currentRecordIndex];
         this.configurationComplete = this.domain.tcSelectedRow.isConfigComplete === 'T';
+        this.uidUpperEnabled = this.domain.tcSelectedRow.ulSerialNumber ? true : false;
         this.userCanEditLower = !this.configurationComplete;
         this.getTcLowerLevelList();
         this.loadUpperLevelCommentAttachments(this.domain.tcSelectedRow);
@@ -3766,7 +3780,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.upperLevelUidForm = upperLevel;
         let rows;
         if (upperLevel) {
-            let row = [ this.snUpperLevel.ulSerialNumber ];
+            rows = [ this.snUpperLevel.ulSerialNumber ];
         } else {
             let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
             rows = dataGrid.getSelectedRowsData().map(row => row.llSerialNumber);
@@ -3778,6 +3792,7 @@ class TcDetailController extends TraceableConfigurationController {
         }
         if (upperLevel) {
             let row = angular.copy(this.snUpperLevel);
+            row.serialNumber = row.ulSerialNumber;
             row.partNumber = row.ulPartNumber;
             row.dateUidConfirmed = row.dateConfirmed;
             row.whoUidConfirmed = row.whoConfirmed;
@@ -3789,6 +3804,7 @@ class TcDetailController extends TraceableConfigurationController {
                 rows = rows.map(row => angular.copy(row));
                 for (let row of rows) {
                     row.partNumber = row.llPartNumber;
+                    row.serialNumber = row.llSerialNumber;
                     row.dateUidConfirmed = row.dateConfirmed;
                     row.whoUidConfirmed = row.whoConfirmed;
                 }
@@ -3815,7 +3831,7 @@ class TcDetailController extends TraceableConfigurationController {
     updateUidRows (rows) {
         let serialMap = new Map();
         if (this.upperLevelUidForm) {
-            serialMap.set(this.snUpperLevel.ulSerialNumber, row);
+            serialMap.set(this.snUpperLevel.ulSerialNumber, this.snUpperLevel);
         } else {
             for (let row of this.tcLowerLevelList) {
                 serialMap.set(row.llSerialNumber, row);
@@ -3829,7 +3845,7 @@ class TcDetailController extends TraceableConfigurationController {
                 "concatenatedUid": row.concatenatedUid,
                 "uidConfirmed":    row.uidConfirmed,
                 "whoConfirmed":    row.whoUidConfirmed,
-                "dateConfirmed":   row.dateUidConfirmed
+                "dateConfirmed":   this.dateToFrmtDate(row.dateUidConfirmed)
             };
             let foundRow = serialMap.get(row.serialNumber);
             if (foundRow) {

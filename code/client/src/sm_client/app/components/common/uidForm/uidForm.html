@@ -17,21 +17,21 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label ng-attr-title="{{vm.vari[0].SCANNED_UID}}">{{vm.vari[0].SCANNED_UID}}</label>
-                                <input type="text" class="form-control" id="scannedUid" ng-change="vm.scannedUidChanged()" ng-model="vm.form.scannedUid" capitalize="true" name="">
+                                <input type="text" class="form-control" id="scannedUid" ng-disabled="!vm.allowConfirm" ng-change="vm.scannedUidChanged()" ng-model="vm.form.scannedUid" capitalize="true" name="">
                             </div>
                         </div>
                         <div class="row">
                             <fieldset>
                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].USE_FOR_UID_GENERATION}}">{{vm.vari[0].USE_FOR_UID_GENERATION}}</legend>
-                                <div class="col-sm-4">
+                                <div class="col-sm-2 col-xs-4">
                                     <input type="radio" value="D" ng-change="vm.setEnterpriseIdentifier()" ng-model="vm.form.cageCode" ng-attr-title="{{vm.vari[0].CAGE_CODE}}">
                                     <label>{{vm.vari[0].CAGE_CODE}}</label>
                                 </div>
-                                <div class="col-sm-4">
+                                <div class="col-sm-2 col-xs-4">
                                     <input type="radio" value="LD" ng-change="vm.setEnterpriseIdentifier()" ng-model="vm.form.cageCode" ng-attr-title="{{vm.vari[0].DODAAC}}">
                                     <label>{{vm.vari[0].DODAAC}}</label>
                                 </div>
-                                <div class="col-sm-4">
+                                <div class="col-sm-2 col-xs-4">
                                     <input type="radio" value="UN" ng-change="vm.setEnterpriseIdentifier()" ng-model="vm.form.cageCode" ng-attr-title="{{vm.vari[0].DUNS}}">
                                     <label>{{vm.vari[0].DUNS}}</label>
                                 </div>
@@ -40,74 +40,61 @@
                         <div class="row">
                             <fieldset>
                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ENTERPRISE_IDENTIFIER}}">{{vm.vari[0].ENTERPRISE_IDENTIFIER}}</legend>
-                                <div class="col-sm-3">
-                                    <fieldset>
-                                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OBTAIN_FROM}}">{{vm.vari[0].OBTAIN_FROM}}</legend>
-                                        <div class="col-sm-12">
-                                            <div class="row">
-                                                <input type="radio" value="BUSINESS_UNIT" ng-disabled="vm.enterpriseIdentifierEnabled" ng-model="vm.form.obtainFrom" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">
-                                                <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-                                            </div>
-                                            <div class="row">
-                                                <input type="radio" value="CUSTOMER" ng-disabled="vm.enterpriseIdentifierEnabled" ng-blur="vm.getCustomer()" ng-model="vm.form.obtainFrom" ng-attr-title="{{vm.vari[0].CUSTOMER}}">
-                                                <label>{{vm.vari[0].CUSTOMER}}</label>
-                                            </div>
-                                            <div class="row">
-                                                <input type="radio" value="SUPPLIER" ng-disabled="vm.enterpriseIdentifierEnabled" ng-blur="vm.getSupplier()" ng-model="vm.form.obtainFrom" ng-attr-title="{{vm.vari[0].SUPPLIER}}">
-                                                <label>{{vm.vari[0].SUPPLIER}}</label>
-                                            </div>
-                                        </div>
-                                    </fieldset>
-                                </div>
-                                <div class="col-sm-9">
-                                    <div class="row">
-                                        <div class="col-sm-4"></div>
-                                        <div class="col-sm-4">
-                                            <label ng-attr-title="{{vm.vari[0].ENTERPRISE_IDENTIFIER}}">{{vm.vari[0].ENTERPRISE_IDENTIFIER}}</label>
-                                        </div>
-                                        <div class="col-sm-4">
-                                            <label ng-attr-title="{{vm.vari[0].ISSUING_AGENCY_CODE}}">{{vm.vari[0].ISSUING_AGENCY_CODE}}</label>
-                                        </div>
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <label ng-attr-title="{{vm.vari[0].OBTAIN_FROM}}">{{vm.vari[0].OBTAIN_FROM}}</label>
+                                    </div>
+                                    <div class="col-sm-3"></div>
+                                    <div class="col-sm-3">
+                                        <label ng-attr-title="{{vm.vari[0].ENTERPRISE_IDENTIFIER}}">{{vm.vari[0].ENTERPRISE_IDENTIFIER}}</label>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <label ng-attr-title="{{vm.vari[0].ISSUING_AGENCY_CODE}}">{{vm.vari[0].ISSUING_AGENCY_CODE}}</label>
                                     </div>
                                 </div>
-                                <div class="col-sm-9">
-                                    <div class="row">
-                                        <div class="col-sm-4">
-                                            <input type="text" class="form-control" readonly ng-model="vm.form.businessUnit" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">
-                                        </div>
-                                        <div class="col-sm-4">
-                                            <input type="text" class="form-control" ng-model="vm.form.buEnterpriseIdentifier" ng-attr-title="{{vm.vari[0].ENTERPRISE_IDENTIFIER}}" readonly>
-                                        </div>
-                                        <div class="col-sm-4">
-                                            <input type="text" class="form-control" ng-model="vm.form.buIssuingAgencyCode" ng-attr-title="{{vm.vari[0].iSSUING_AGENCY_CODE}}" readonly>
-                                        </div>
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <input type="radio" value="BUSINESS_UNIT" ng-change="vm.setColumns()" ng-model="vm.form.obtainFrom" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">
+                                        <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <input type="text" class="form-control" readonly ng-model="vm.form.businessUnit" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <input type="text" class="form-control" ng-model="vm.form.buEnterpriseIdentifier" ng-attr-title="{{vm.vari[0].ENTERPRISE_IDENTIFIER}}" readonly>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <input type="text" class="form-control" ng-model="vm.form.buIssuingAgencyCode" ng-attr-title="{{vm.vari[0].iSSUING_AGENCY_CODE}}" readonly>
                                     </div>
                                 </div>
-                                <div class="col-sm-9">
-                                    <div class="row">
-                                        <div class="col-sm-4 has-feedback">
-                                            <input type="text" class="form-control" ng-blur="vm.getCustomer()" ng-disabled="vm.form.obtainFrom != 'CUSTOMER'" ng-model="vm.form.customer" ng-attr-title="{{vm.vari[0].CUSTOMER}}" capitalize><span ng-click="vm.openCustomerFindForm()" class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                                        </div>
-                                        <div class="col-sm-4">
-                                            <input type="text" class="form-control" ng-model="vm.form.customerEnterpriseIdentifier" ng-attr-title="{{vm.vari[0].ENTERPRISE_IDENTIFIER}}" readonly>
-                                        </div>
-                                        <div class="col-sm-4">
-                                            <input type="text" class="form-control" ng-model="vm.form.customerIssuingAgencyCode" ng-attr-title="{{vm.vari[0].iSSUING_AGENCY_CODE}}" readonly>
-                                        </div>
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <input type="radio" value="CUSTOMER" ng-change="vm.setColumns()" ng-model="vm.form.obtainFrom" ng-attr-title="{{vm.vari[0].CUSTOMER}}">
+                                        <label>{{vm.vari[0].CUSTOMER}}</label>
+                                    </div>
+                                    <div class="col-sm-3 has-feedback">
+                                        <input type="text" class="form-control" ng-blur="vm.getCustomer()" ng-disabled="vm.form.obtainFrom != 'CUSTOMER'" ng-model="vm.form.customer" ng-blur="vm.getCustomer()" ng-attr-title="{{vm.vari[0].CUSTOMER}}" capitalize><span ng-click="vm.openCustomerFindForm()" class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <input type="text" class="form-control" ng-model="vm.form.customerEnterpriseIdentifier" ng-attr-title="{{vm.vari[0].ENTERPRISE_IDENTIFIER}}" readonly>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <input type="text" class="form-control" ng-model="vm.form.customerIssuingAgencyCode" ng-attr-title="{{vm.vari[0].iSSUING_AGENCY_CODE}}" readonly>
                                     </div>
                                 </div>
-                                <div class="col-sm-9">
-                                    <div class="row">
-                                        <div class="col-sm-4 has-feedback">
-                                            <input type="text" class="form-control" ng-blur="vm.getSupplier()" ng-disabled="vm.form.obtainFrom != 'SUPPLIER'" ng-model="vm.form.supplier" ng-blur="vm.supplierChanged()" ng-attr-title="{{vm.vari[0].SUPPLIER}}" capitalize><span ng-click="vm.openSupplierFindForm()" class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                                        </div>
-                                        <div class="col-sm-4">
-                                            <input type="text" class="form-control" ng-model="vm.form.supplierEnterpriseIdentifier" ng-attr-title="{{vm.vari[0].ENTERPRISE_IDENTIFIER}}" readonly>
-                                        </div>
-                                        <div class="col-sm-4">
-                                            <input type="text" class="form-control" ng-model="vm.form.supplierIssuingAgencyCode" ng-attr-title="{{vm.vari[0].iSSUING_AGENCY_CODE}}" readonly>
-                                        </div>
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <input type="radio" value="SUPPLIER" ng-change="vm.setColumns()" ng-model="vm.form.obtainFrom" ng-attr-title="{{vm.vari[0].SUPPLIER}}">
+                                        <label>{{vm.vari[0].SUPPLIER}}</label>
                                     </div>
+                                    <div class="col-sm-3 has-feedback">
+                                        <input type="text" class="form-control" ng-blur="vm.getSupplier()" ng-disabled="vm.form.obtainFrom != 'SUPPLIER'" ng-model="vm.form.supplier" ng-blur="vm.getSupplier()" ng-attr-title="{{vm.vari[0].SUPPLIER}}" capitalize><span ng-click="vm.openSupplierFindForm()" class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <input type="text" class="form-control" ng-model="vm.form.supplierEnterpriseIdentifier" ng-attr-title="{{vm.vari[0].ENTERPRISE_IDENTIFIER}}" readonly>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <input type="text" class="form-control" ng-model="vm.form.supplierIssuingAgencyCode" ng-attr-title="{{vm.vari[0].iSSUING_AGENCY_CODE}}" readonly>
                                     </div>
                                 </div>
                             </fieldset>
@@ -117,7 +104,7 @@
                                 <label ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <select class="form-control" ng-disabled="vm.form.obtainFrom != 'SUPPLIER'" ng-model="vm.form.siteCode" ng-options="x in vm.siteCodes"></select>
+                                <select class="form-control" ng-disabled="vm.form.obtainFrom != 'SUPPLIER'" ng-model="vm.form.siteCode" ng-options="x for x in vm.siteCodesList"></select>
                             </div>
                         </div>
                         <div class="row">
@@ -133,13 +120,13 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-12 pull-right">
-                                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.clickPrint()" ng-attr-title="{{vm.vari[0].PRINT}}">
+                                <button class="btn btn-primary" type="button" ng-click="vm.clickPrint()" ng-attr-title="{{vm.vari[0].PRINT}}">
                                     {{vm.vari[0].PRINT}}
                                 </button>
                                 <button class="btn btn-primary" type="button" ng-disabled="!vm.generateEnabled" ng-click="vm.clickGenerate()" ng-attr-title="{{vm.vari[0].GENERATE}}">
                                     {{vm.vari[0].GENERATE}}
                                 </button>
-                                <button class="btn btn-primary" type="button" ng-disabled="!vm.confirmEnabled && vm.allowConfirm" ng-click="vm.clickConfirm()" ng-attr-title="{{vm.vari[0].CONFIRM}}">
+                                <button class="btn btn-primary" type="button" ng-disabled="!vm.confirmEnabled || !vm.allowConfirm" ng-click="vm.clickConfirm()" ng-attr-title="{{vm.vari[0].CONFIRM}}">
                                     {{vm.vari[0].CONFIRM}}
                                 </button>
                                 <button class="btn btn-primary" type="button" ng-disabled="!vm.clearEnabled" ng-click="vm.clickClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">
@@ -148,7 +135,7 @@
                                 <button class="btn btn-primary" type="button" ng-disabled="!vm.applyEnabled" ng-click="vm.clickApply()" ng-attr-title="{{vm.vari[0].APPLY}}">
                                     {{vm.vari[0].APPLY}}
                                 </button>
-                                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-disabled="!vm.cancelEnabled" ng-click="vm.clickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                                <button class="btn btn-primary" type="button" ng-disabled="!vm.cancelEnabled" ng-click="vm.clickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">
                                     {{vm.vari[0].CANCEL}}
                                 </button>
                                 <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.clickOk()" ng-attr-title="{{vm.vari[0].OK}}">

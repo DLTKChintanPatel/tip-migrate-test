@@ -1,4 +1,4 @@
-// LINT_TAG 22A91B7BD38500DDFF62FCD667CA0293B03578E8D1247AEC8860A1CC3023A703
+// LINT_TAG DA5DD0256521BA335C3B19F232F07F0A977865BF60898A903EA378347EF084B9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1490,7 +1490,7 @@ class SerialAssignController extends ComponentController {
             rowData = this.snRangeGridData[i];
             let uids;
             if (enterpriseId && agencyCode == 'D') {
-                uids = generateUid(enterpriseId, agencyCode, this.itemMaster.partNumber, rowData.serialNumber);
+                uids = this.generateUid(enterpriseId, agencyCode, this.itemMaster.partNumber, rowData.serialNumber);
             } else {
                 uids = {
                     "storedUid":       "",

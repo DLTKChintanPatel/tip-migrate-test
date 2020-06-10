@@ -1,4 +1,4 @@
-// LINT_TAG F988095C740B99CAA181B730DF9496685ED8AFB871D99BE2419648537229B583
+// LINT_TAG 9539E9174384DAB6D2CBE202CC995780B53CC5EEE054E7109E7AC6AC71B7D205
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignments from '../serialNumAssignments.controller';
@@ -341,7 +341,7 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
             "rawUid":          this.domain.selectedListRow.rawUid,
             "concatenatedUid": this.domain.selectedListRow.concatenatedUid
         } ];
-        openUidForm(this, this.domain.selectedListRow.partNumber, rows, false);
+        openUidForm(this, rows, false);
     }
 
     uidFormGridClickOK () {
@@ -363,7 +363,7 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
         this.domain.selectedListRow.storedUid = rows[0].storedUid;
         this.domain.selectedListRow.rawUid = rows[0].rawUid;
         this.domain.selectedListRow.concatenatedUid = rows[0].concatenatedUid;
-        this.saveDataToDb(false);
+        this.saveDataToDb(false, false);
     }
 }
 

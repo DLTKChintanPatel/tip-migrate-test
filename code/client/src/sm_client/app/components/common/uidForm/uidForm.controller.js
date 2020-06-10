@@ -1,4 +1,4 @@
-// LINT_TAG C4F0CEA81DFACA527F574CA034AA4A915CB1B6418CE6CD502126A6AEB0E7F426
+// LINT_TAG 218F283F3DAEAB7601B05B14F94B40C0CDBB5A5DB32EFE4B1EB8CC9BAD32726C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -26,6 +26,7 @@ class UidFormController {
         this.vari = this.dataService.returnLanguage();
         childScope = this;
         this.form = {};
+        this.siteCodesList = [];
     }
 
     initialize (rows, allowConfirm) {
@@ -35,6 +36,11 @@ class UidFormController {
             this.serialNumberListGridConfig = this.getSerialNumberListGridConfig(this);
         }
         this.serialNumberListGridData = angular.copy(rows);
+        for (let row of this.serialNumberListGridData) {
+            if (row.dateUidConfirmed) {
+                row.dateUidConfirmed = new Date(row.dateUidConfirmed);
+            }
+        }
         this.generateEnabled = false;
         this.applyEnabled = false;
         this.cancelEnabled = false;
@@ -43,6 +49,7 @@ class UidFormController {
         this.selectedRow = null;
         this.form.cageCode = 'D';
         this.form.obtainFrom = 'BUSINESS_UNIT';
+        this.siteCodesList = [];
         this.setColumns();
     }
 
@@ -74,8 +81,10 @@ class UidFormController {
         return this.dataService.getCustomerData(params).then(result => result.data).then(data => {
             if (!data.message) {
                 this.customerData = data;
-                this.setColumns();
+            } else {
+                this.customerData = {};
             }
+            this.setColumns();
         });
     }
 
@@ -89,8 +98,11 @@ class UidFormController {
             if (!data.message) {
                 this.gVendor = data.gVendor;
                 this.siteCodesList = data.siteCodes;
-                this.setColumns();
+            } else {
+                this.gVendor = {};
+                this.siteCodesList = [];
             }
+            this.setColumns();
         });
     }
 
@@ -121,6 +133,10 @@ class UidFormController {
     }
 
     clickGenerate() {
+        if (!this.enterpriseIdentifier || !this.issuingAgencyCode) {
+            this.messageDialogBoxService.show(this.vari[0].ENTERPRISE_IDENTIFIER_AND_AGENCY_CODE_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
         let dataGrid = getGridInstance(this.serialNumberListGridContainer);
         let rows = dataGrid.getSelectedRowsData();
         for (let row of rows) {
@@ -128,6 +144,9 @@ class UidFormController {
         }
         this.cancelEnabled = true;
         this.applyEnabled = true;
+        this.confirmEnabled = false;
+        this.generateEnabled = false;
+        this.clearEnabled = false;
     }
 
     clickApply() {
@@ -137,11 +156,26 @@ class UidFormController {
             row.storedUid = row.uids.storedUid;
             row.rawUid = row.uids.rawUid;
             row.concatenatedUid = row.uids.concatenatedUid;
+            this.form.storedUid = row.storedUid;
             delete row.uids;
             parentScope.applyUidRow(row);
         }
         this.cancelEnabled = false;
         this.applyEnabled = false;
+        this.clearEnabled = true;
+        this.confirmEnabled = true;
+        this.generateEnabled = true;
+    }
+
+    clickCancel() {
+        let dataGrid = getGridInstance(this.serialNumberListGridContainer);
+        let rows = dataGrid.getSelectedRowsData();
+        for (let row of rows) {
+            row.uids = null;
+        }
+        this.cancelEnabled = false;
+        this.applyEnabled = false;
+        this.generateEnabled = true;
     }
 
     clickConfirm() {
@@ -150,12 +184,13 @@ class UidFormController {
         for (let row of rows) {
             if (this.form.storedUid == this.form.scannedUid) {
                 this.messageDialogBoxService.show(this.vari[0].UID_BARCODE_DOES_MATCH, this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                    row.uidConfirmed = 'T';
                     row.whoUidConfirmed = this.userData.loginId;
                     row.dateUidConfirmed = new Date();
                     parentScope.confirmUidRow(row);
                 });
             } else {
-                this.messageDialogBoxService.show(this.vari[0].UID_BARCODE_DOES_NOT_MATCH, this.enums.MESSAGE_DIALOG_BOX).then(choice => {
+                this.messageDialogBoxService.show(this.vari[0].UID_BARCODE_DOES_NOT_MATCH, this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
                     this.timeout(() => {
                         $('#scannedUid').focus();
                     }, 10);
@@ -171,14 +206,21 @@ class UidFormController {
                 let dataGrid = getGridInstance(this.serialNumberListGridContainer);
                 let rows = dataGrid.getSelectedRowsData();
                 for (let row of rows) {
+                    row.uids = null;
                     row.storedUid = null;
-                    row.uidConfirmed = false;
+                    row.rawUid = null;
+                    row.concatenatedUid = null;
+                    row.uidConfirmed = 'F';
                     row.whoUidConfirmed = null;
                     row.dateUidConfirmed = null;
                     parentScope.clearUidRow(row);
                 }
+                this.form.storedUid = null;
                 this.clearEnabled = false;
                 this.cancelEnabled = false;
+                this.generateEnabled = true;
+                this.applyEnabled = false;
+                this.confirmEnabled = false;
             }
         });
     }
@@ -187,9 +229,9 @@ class UidFormController {
         if (this.form.scannedUid) {
             let dataGrid = getGridInstance(this.serialNumberListGridContainer);
             let rows = dataGrid.getSelectedRowsData();
-            this.uidConfirmedEnabled = false;
+            this.confirmEnabled = false;
             for (let row of rows) {
-                if (!row.uidConfirmed) {
+                if (row.uidConfirmed != 'T') {
                     this.confirmEnabled = true;
                 }
             }
@@ -205,12 +247,12 @@ class UidFormController {
             this.form.customerEnterpriseIdentifier = null;
             this.form.supplierEnterpriseIdentifier = null;
         } else if (this.form.obtainFrom == 'CUSTOMER') {
-            this.enterpriseIdentifier = this.customerData.enterpriseIdentifier;
+            this.enterpriseIdentifier = this.customerData ? this.customerData.enterpriseIdentifier : null;
             this.form.customerEnterpriseIdentifier = this.enterpriseIdentifier;
             this.form.buEnterpriseIdentifier = null;
             this.form.supplierEnterpriseIdentifier = null;
         } else {
-            this.enterpriseIdentifier = this.gVendor.enterpriseIdentifier;
+            this.enterpriseIdentifier = this.gVendor ? this.gVendor.enterpriseIdentifier : null;
             this.form.supplierEnterpriseIdentifier = this.enterpriseIdentifier;
             this.form.buEnterpriseIdentifier = null;
             this.form.customerEnterpriseIdentifier = null;
@@ -224,12 +266,12 @@ class UidFormController {
             this.form.customerIssuingAgencyCode = null;
             this.form.supplierIssuingAgencyCode = null;
         } else if (this.form.obtainFrom == 'CUSTOMER') {
-            this.issuingAgencyCode = this.customerData.issuingAgencyCode;
+            this.issuingAgencyCode = this.customerData ? this.customerData.issuingAgencyCode : null;
             this.form.customerIssuingAgencyCode = this.issuingAgencyCode;
             this.form.buIssuingAgencyCode = null;
             this.form.supplierIssuingAgencyCode = null;
         } else {
-            this.issuingAgencyCode = this.gVendor.issuingAgencyCode;
+            this.issuingAgencyCode = this.gVendor ? this.gVendor.issuingAgencyCode : null;
             this.form.supplierIssuingAgencyCode = this.issuingAgencyCode;
             this.form.buIssuingAgencyCode = null;
             this.form.customerIssuingAgencyCode = null;
@@ -260,6 +302,7 @@ class UidFormController {
                 } else {
                     self.generateEnabled = true;
                     self.clearEnabled = false;
+                    self.form.storedUid = self.selectedRow.storedUid;
                 }
             } else {
                 e.component.selectRows(self.selectedRow, false);
@@ -267,24 +310,37 @@ class UidFormController {
         };
         gridConfig.onSelectionChanged = (e) => {
             self.selectedRow = e.component.getSelectedRowsData()[0];
-            self.form.storedUid = self.selectedRow.storedUid;
-            if (self.selectedRow.storedUid) {
+            if (self.selectedRow) {
+                self.form.storedUid = self.selectedRow.storedUid;
+                if (self.selectedRow.storedUid) {
+                    self.generateEnabled = false;
+                    self.clearEnabled = true;
+                } else {
+                    self.generateEnabled = true;
+                    self.clearEnabled = false;
+                }
+                if (self.selectedRow.uids) {
+                    self.applyEnabled = true;
+                    self.cancelEnabled = true;
+                } else {
+                    self.applyEnabled = false;
+                    self.cancelEnabled = false;
+                }
+                if (self.selectedRow.storedUid && self.selectedRow.uidConfirmed != 'T') {
+                    self.confirmEnabled = true;
+                } else {
+                    self.confirmEnabled = false;
+                }
+            } else {
                 self.generateEnabled = false;
-                self.clearEnabled = true;
-            } else {
-                self.generateEnabled = true;
                 self.clearEnabled = false;
-            }
-            if (self.selectedRow.uids) {
-                self.applyEnabled = true;
-            } else {
                 self.applyEnabled = false;
-            }
-            if (self.selectedRow.storedUid && !self.selectedRow.uidConfirmed) {
-                self.confirmEnabled = true;
-            } else {
+                self.cancelEnabled = false;
                 self.confirmEnabled = false;
             }
+        };
+        gridConfig.onRowClick = (e) => {
+            e.component.selectRows(e.key, false);
         };
         return gridConfig;
     }
@@ -307,10 +363,11 @@ class UidFormController {
                 "caption":   lang.STORED_UID
             },
             {
-                "alignment": 'center',
-                "dataField": 'uidConfirmed',
-                "dataType":  'boolean',
-                "caption":   lang.UID_CONFIRMED
+                "alignment":          'center',
+                "dataField":          'uidConfirmed',
+                "dataType":           'boolean',
+                "caption":            lang.UID_CONFIRMED,
+                "calculateCellValue": (data) => data.uidConfirmed == 'T' ? true : false
             },
             {
                 "alignment": 'center',
@@ -320,6 +377,7 @@ class UidFormController {
             {
                 "alignment": 'center',
                 "dataField": 'dateUidConfirmed',
+                "dateType":  'date',
                 "caption":   lang.DATE_UID_CONFIRMED
             },
         ];
