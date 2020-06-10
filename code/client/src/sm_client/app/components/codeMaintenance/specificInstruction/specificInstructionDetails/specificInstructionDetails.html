@@ -123,7 +123,7 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" ng-mouseenter="vm.openHelpInfo('Specific_Instructions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
-                            <textarea id="" class="form-control" rows="10" ng-model="vm.specificInstructionAuditTrailSelectedRecord.specificInstruction" ng-readonly="true"></textarea>
+                            <div ng-model="vm.specificInstructionAuditTrailSelectedRecord.specificInstruction" class="form-control" style="height:83px; overflow: auto;" contenteditable="false"></div>
                             <attachmentbar class="dropdown" settings="vm.specificInstructionAuditTrailAttachmentSettings"></attachmentbar>
                         </div>
                     </div>
