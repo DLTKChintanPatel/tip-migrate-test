@@ -8,13 +8,13 @@
                         <div class="row equal-margin">
                             <div class="col-md-12 col-sm-12">
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.useContractToLocation" ng-change="vm.dataModified();"/>
-                                <label>{{vm.vari[0].USE_CONTRACT_TO_LOCATION_RELATION}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Use_Contract_to_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_CONTRACT_TO_LOCATION_RELATION}}</label>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-md-12 col-sm-12">
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.useFactoryToOperation" ng-change="vm.dataModified();"/>
-                                <label>{{vm.vari[0].USE_FACTORY_TO_OPERATION_RELATION}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Use_Factory_to_Op', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_FACTORY_TO_OPERATION_RELATION}}</label>
                             </div>
                         </div>
                     </div>
@@ -25,19 +25,19 @@
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-click="vm.domain.ncType.useProjectToProgram = 'F'; vm.domain.ncType.useProgramToProject = 'F' " ng-model="vm.domain.ncType.useContractToProgram" ng-change="vm.dataModified();"/>
-                                        <label>{{vm.vari[0].USE_CONTRACT_TO_PROGRAM_CODE_RELATION}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Use_Contract_to_Program', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_CONTRACT_TO_PROGRAM_CODE_RELATION}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-click="vm.domain.ncType.useContractToProgram = 'F'; vm.domain.ncType.useProgramToProject = 'F' " ng-model="vm.domain.ncType.useProjectToProgram" ng-change="vm.dataModified();"/>
-                                        <label>{{vm.vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Use_Project_to_Program_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-click="vm.domain.ncType.useProjectToProgram = 'F'; vm.domain.ncType.useContractToProgram = 'F' " ng-model="vm.domain.ncType.useProgramToProject" ng-change="vm.dataModified();"/>
-                                        <label>{{vm.vari[0].USE_PROGRAM_CODE_TO_PROJECT_RELATION}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Use_Program_to_Proj_Rel', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_PROGRAM_CODE_TO_PROJECT_RELATION}}</label>
                                     </div>
                                 </div>
                             </div>
@@ -62,13 +62,13 @@
                         <div class="row equal-margin">
                             <div class="col-md-12 col-sm-12">
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.useDisToTypRel" ng-change="vm.dataModified();"/>
-                                <label>{{vm.vari[0].USE_NC_TYPE_TO_DISPOSITION_CODE_RELATION}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Use_NC_Type_to_Disposition_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_NC_TYPE_TO_DISPOSITION_CODE_RELATION}}</label>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-md-12 col-sm-12">
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.allowZeroSplit" ng-change="vm.dataModified();"/>
-                                <label>{{vm.vari[0].ALLOW_SPLIT_DISPOSITION_WITH_ZERO_QUANTITY}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Allow_Split_Dispositions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_SPLIT_DISPOSITION_WITH_ZERO_QUANTITY}}</label>
                             </div>
                         </div>
                     </div>
@@ -77,13 +77,13 @@
                             <div class="row equal-margin">
                                 <div class="col-md-12 col-sm-12">
                                     <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.useFctryStdDsp" ng-change="vm.dataModified();"/>
-                                    <label>{{vm.vari[0].USE_FACTORY_TO_DISPOSITION_COMMENTS_RELATION}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Use_Factory_to_Disp', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_FACTORY_TO_DISPOSITION_COMMENTS_RELATION}}</label>
                                 </div>
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-md-12 col-sm-12">
                                     <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.ncShowDisDesc" ng-change="vm.dataModified();"/>
-                                    <label>{{vm.vari[0].AUTO_FILL_DESCRIPTION_BASED_ON_DISPOSITION_CODE}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Auto_Fill_CA_Cause_Disposition_Defect', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTO_FILL_DESCRIPTION_BASED_ON_DISPOSITION_CODE}}</label>
                                 </div>
                             </div>
                             <div class="row equal-margin">
@@ -107,7 +107,7 @@
                                             <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"  ng-model="vm.domain.ncType.dfltDispMngDispCode" ng-change="vm.dataModified();"/>
                                         </div>
                                         <div class="col-md-9 col-sm-9">
-                                            <label>{{vm.vari[0].DEFAULT_DISPOSITION_CODE_FOR_DISPOSITION_MANAGER}}</label>
+                                            <label ng-mouseenter="vm.openHelpInfo('Default_Disp_Code_for_Disp_Manager', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_DISPOSITION_CODE_FOR_DISPOSITION_MANAGER}}</label>
                                         </div>
                                     </div>                             
                                 </div>
@@ -127,7 +127,7 @@
                         <div class="row equal-margin">
                             <div class="col-md-12 col-sm-12">
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.useCcToTypeRel" ng-change="vm.dataModified();"/>
-                                <label>{{vm.vari[0].USE_NC_TYPE_TO_CAUSE_CODE_RELATION}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Use_NC_Type_to_Cause_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_NC_TYPE_TO_CAUSE_CODE_RELATION}}</label>
                             </div>
                         </div>
                     </div>
@@ -136,7 +136,7 @@
                             <div class="row equal-margin">
                                 <div class="col-md-12 col-sm-12">
                                     <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.ncShowCcDesc" ng-change="vm.dataModified();"/>
-                                    <label>{{vm.vari[0].AUTO_FILL_CAUSE_CODE_DESCRIPTION_BASED_ON_CAUSE_CODE}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Auto_Fill_CA_Cause_Disposition_Defect', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTO_FILL_CAUSE_CODE_DESCRIPTION_BASED_ON_CAUSE_CODE}}</label>
                                 </div>
                             </div>
                         </div>
@@ -152,7 +152,7 @@
                 <div class="row equal-margin">
                     <div class="col-md-12 col-sm-12">
                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.ncShowDefDesc" ng-change="vm.dataModified();"/>
-                        <label>{{vm.vari[0].AUTO_FILL_NC_DESC_BASED_ON_DEFECT_CODE}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Auto_Fill_NC', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTO_FILL_NC_DESC_BASED_ON_DEFECT_CODE}}</label>
                     </div>
                 </div>
             </div>
@@ -163,25 +163,25 @@
                         <div class="row equal-margin">
                             <div class="col-md-12 col-sm-12">
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-click="vm.domain.ncType.useDefToTypRel = 'F';vm.domain.ncType.useDefectLocRel = 'F';vm.domain.ncType.useProcessToDefect = 'F';" ng-model="vm.domain.ncType.useFactoryToDef" ng-change="vm.dataModified();"/>
-                                <label>{{vm.vari[0].USE_FACTORY_TO_DEFECT_CODE_RELATION}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Use_Factory_to_Def_Rel', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_FACTORY_TO_DEFECT_CODE_RELATION}}</label>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-md-12 col-sm-12">
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-click="vm.domain.ncType.useFactoryToDef = 'F';vm.domain.ncType.useDefectLocRel = 'F';vm.domain.ncType.useProcessToDefect = 'F';" ng-model="vm.domain.ncType.useDefToTypRel" ng-change="vm.dataModified();"/>
-                                <label>{{vm.vari[0].USE_NC_TYPE_TO_DEFECT_CODE_RELATION}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Use_NC_Type_to_Defect_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_NC_TYPE_TO_DEFECT_CODE_RELATION}}</label>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-md-12 col-sm-12">
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-click="vm.domain.ncType.useFactoryToDef = 'F';vm.domain.ncType.useDefToTypRel = 'F';vm.domain.ncType.useProcessToDefect = 'F';" ng-model="vm.domain.ncType.useDefectLocRel" ng-change="vm.dataModified();"/>
-                                <label>{{vm.vari[0].USE_DEFECT_LOCATION_TO_DEFECT_CODE_RELATION}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Use_Defect_Location_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_DEFECT_LOCATION_TO_DEFECT_CODE_RELATION}}</label>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-md-12 col-sm-12">
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-click="vm.domain.ncType.useFactoryToDef = 'F';vm.domain.ncType.useDefToTypRel = 'F';vm.domain.ncType.useDefectLocRel = 'F';" ng-model="vm.domain.ncType.useProcessToDefect" ng-change="vm.dataModified();"/>
-                                <label>{{vm.vari[0].USE_PROCESS_CODE_TO_DEFECT_CODE_RELATION}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Use_Proc_Code_to_Def_Rel', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_PROCESS_CODE_TO_DEFECT_CODE_RELATION}}</label>
                             </div>
                         </div>
                     </div>
@@ -198,7 +198,7 @@
                         <div class="row equal-margin">
                             <div class="col-md-12 col-sm-12">
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.ncShowCaDesc" ng-change="vm.dataModified();"/>
-                                <label>{{vm.vari[0].AUTO_FILL_CORRECTIVE_ACTION_DESCRIPTION_BASED_ON_CORRECTIVE_ACTION_CODE}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Auto_Fill_CA_Cause_Disposition_Defect', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTO_FILL_CORRECTIVE_ACTION_DESCRIPTION_BASED_ON_CORRECTIVE_ACTION_CODE}}</label>
                             </div>
                         </div>
                     </div>
