@@ -1,10 +1,11 @@
-// LINT_TAG 699AFBA3FAC0C97875D6F9FA2E3F19B1EB55B776C1A033105334857944592B00
+// LINT_TAG A75CE5596DCC6C601A5FCDD848F1F7F3537F8F50EEC306760E0667893C928F48
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -107,12 +108,7 @@ public class StgWorkCenterDAO {
 
     private void validateStgWorkCenter(StgWorkCenter stgWorkCenter, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Date currentTime = dateUtils.getCurrentDBDate();
-        stgWorkCenter.setWorkCenter(stgWorkCenter.validate("WORK_CENTER", stgWorkCenter.getWorkCenter(), 30, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkCenter.setWcDesc(stgWorkCenter.validate("WC_DESC", stgWorkCenter.getWcDesc(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkCenter.setrStatus(stgWorkCenter.validate("R_STATUS", stgWorkCenter.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkCenter.setTransType(stgWorkCenter.validate("TRANS_TYPE", stgWorkCenter.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkCenter.setBusinessUnit(stgWorkCenter.validate("BUSINESS_UNIT", stgWorkCenter.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkCenter.setHostMrpType(stgWorkCenter.validate("HOST_MRP_TYPE", stgWorkCenter.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkCenter.setHostOrganization(stgWorkCenter.validate("HOST_ORGANIZATION", stgWorkCenter.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
+        ClassValidationDTO validationDto = new ClassValidationDTO(stgWorkCenter, logId, agentInfo, currentTime, logs);
+        stgWorkCenter.validateAllStringColumns(validationDto);
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 84A6878DE1936A542D58CDFAF40717A50B962722395894CC46C367B59161BD5F
+// LINT_TAG E4AC8E6700FEAEE7FD4B28EAF91F6F24AACD9DE6EF25EB19C6C745169E8ABE73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.StgBomUpper;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -115,16 +116,8 @@ public class StgBomDAO {
 
     private void validateBomUpper(StgBomUpper bomUpper, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentDBDate();
-        bomUpper.setUlPartNumber(bomUpper.validate("UL_PART_NUMBER", bomUpper.getUlPartNumber(), 50, true, logId, agentInfo, agentLog, currentTime, logs));
-        bomUpper.setUlPartRev(bomUpper.validate("UL_PART_REV", bomUpper.getUlPartRev(), 6, false, logId, agentInfo, agentLog, currentTime, logs));
-        bomUpper.setBusinessUnit(bomUpper.validate("BUSINESS_UNIT", bomUpper.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
-        bomUpper.setrStatus(bomUpper.validate("R_STATUS", bomUpper.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        bomUpper.setTransType(bomUpper.validate("TRANS_TYPE", bomUpper.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        bomUpper.setWorkOrder(bomUpper.validate("WORK_ORDER", bomUpper.getWorkOrder(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
-        bomUpper.setAlternate(bomUpper.validate("ALTERNATE", bomUpper.getAlternate(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
-        bomUpper.setHostMrpType(bomUpper.validate("HOST_MRP_TYPE", bomUpper.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-        bomUpper.setHostOrganization(bomUpper.validate("HOST_ORGANIZATION", bomUpper.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
-
+        ClassValidationDTO validationDto = new ClassValidationDTO(bomUpper, logId, agentInfo, currentTime, logs);
+        bomUpper.validateAllStringColumns(validationDto);
     }
 
     public List<StgBomLower> getBomLowers(String businessUnit, long bomUpperId){
@@ -179,33 +172,8 @@ public class StgBomDAO {
 
     private void validateBomLower(StgBomLower bomLower, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentDBDate();
-        bomLower.setBusinessUnit(bomLower.validate("BUSINESS_UNIT", bomLower.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setrStatus(bomLower.validate("R_STATUS", bomLower.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setTransType(bomLower.validate("TRANS_TYPE", bomLower.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setLlPartNumber(bomLower.validate("LL_PART_NUMBER", bomLower.getLlPartNumber(), 50, true, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setLlPartRev(bomLower.validate("LL_PART_REV", bomLower.getLlPartRev(), 6, false, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setLlCustCode(bomLower.validate("LL_CUST_CODE", bomLower.getLlCustCode(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setLlRefDesignator(bomLower.validate("LL_REF_DESIGNATOR", bomLower.getLlRefDesignator(), 255, false, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setTraceBySerialNumber(bomLower.validate("TRACE_BY_SERIAL_NUMBER", bomLower.getTraceBySerialNumber(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setTraceByLotCode(bomLower.validate("TRACE_BY_LOT_CODE", bomLower.getTraceByLotCode(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setTraceByDateCode(bomLower.validate("TRACE_BY_DATE_CODE", bomLower.getTraceByDateCode(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setTraceByReceiverNumber(bomLower.validate("TRACE_BY_RECEIVER_NUMBER", bomLower.getTraceByReceiverNumber(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setLlQtyType(bomLower.validate("LL_QTY_TYPE", bomLower.getLlQtyType(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setLlComponentFindNumber(bomLower.validate("LL_COMPONENT_FIND_NUMBER", bomLower.getLlComponentFindNumber(), 4, false, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setLlComponentType(bomLower.validate("LL_COMPONENT_TYPE", bomLower.getLlComponentType(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setLlComponentRelease(bomLower.validate("LL_COMPONENT_RELEASE", bomLower.getLlComponentRelease(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setLlComponentBomConfigId(bomLower.validate("LL_COMPONENT_BOM_CONFIG_ID", bomLower.getLlComponentBomConfigId(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setLlMakeBuy(bomLower.validate("LL_MAKE_BUY", bomLower.getLlMakeBuy(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setTraceByUid(bomLower.validate("TRACE_BY_UID", bomLower.getTraceByUid(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setTraceByHeatCode(bomLower.validate("TRACE_BY_HEAT_CODE", bomLower.getTraceByHeatCode(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setTraceByWorkOrder(bomLower.validate("TRACE_BY_WORK_ORDER", bomLower.getTraceByWorkOrder(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setTraceByShelfLife(bomLower.validate("TRACE_BY_SHELF_LIFE", bomLower.getTraceByShelfLife(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setTimeControlledItem(bomLower.validate("TIME_CONTROLLED_ITEM", bomLower.getTimeControlledItem(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setSoftwareRequired(bomLower.validate("SOFTWARE_REQUIRED", bomLower.getSoftwareRequired(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setItemType(bomLower.validate("ITEM_TYPE", bomLower.getItemType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setSoftwareType(bomLower.validate("SOFTWARE_TYPE", bomLower.getSoftwareType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setPhantomNextAssembly(bomLower.validate("PHANTOM_NEXT_ASSEMBLY", bomLower.getPhantomNextAssembly(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
-        bomLower.setEcpNumber(bomLower.validate("ECP_NUMBER", bomLower.getEcpNumber(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
+        ClassValidationDTO validationDto = new ClassValidationDTO(bomLower, logId, agentInfo, currentTime, logs);
+        bomLower.validateAllStringColumns(validationDto);
         if(bomLower.getLlQuantity() != null) {
             bomLower.setLlQuantity(bomLower.getLlQuantity().setScale(4, RoundingMode.HALF_UP));
         }

@@ -1,9 +1,10 @@
-// LINT_TAG 132EBDCA2C96BD7E40581B3D97CE2A2701E7A5604E052619785C0B4036CE34A
+// LINT_TAG E7993D412F3F2BDE123D743CFB70F4DFA8CE9A9A847F8D18110BBA65B0A4FCB3
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -66,40 +67,16 @@ public class StgPersonnelDAO extends BaseDAO{
         }
         return response;
     }
+    private List<String> getPropertiesToSkip(){
+        List<String> propertiesToSkip = new ArrayList<>();
+        propertiesToSkip.add("hostOrganization");
+        return propertiesToSkip;
+    }
 
     private void validateStgPersonnel(StgPersonnel stgPersonnel, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Date currentTime = dateUtils.getCurrentDBDate();
-        stgPersonnel.setTmAcRecord(stgPersonnel.validate("TM_AC_RECORD", stgPersonnel.getTmAcRecord(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setrStatus(stgPersonnel.validate("R_STATUS", stgPersonnel.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setTransType(stgPersonnel.validate("TRANS_TYPE", stgPersonnel.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setPersonnelId(stgPersonnel.validate("PERSONNEL_ID", stgPersonnel.getPersonnelId(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setLoginid(stgPersonnel.validate("LOGINID", stgPersonnel.getLoginid(), 8, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setLoginidAlias(stgPersonnel.validate("LOGINID_ALIAS", stgPersonnel.getLoginidAlias(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setFirstname(stgPersonnel.validate("FIRSTNAME", stgPersonnel.getFirstname(), 80, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setMiddleInitial(stgPersonnel.validate("MIDDLE_INITIAL", stgPersonnel.getMiddleInitial(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setLastname(stgPersonnel.validate("LASTNAME", stgPersonnel.getLastname(), 80, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setPhone(stgPersonnel.validate("PHONE", stgPersonnel.getPhone(), 25, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setPhoneExtension(stgPersonnel.validate("PHONE_EXTENSION", stgPersonnel.getPhoneExtension(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setEmail(stgPersonnel.validate("EMAIL", stgPersonnel.getEmail(), 100, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setPersonnelType(stgPersonnel.validate("PERSONNEL_TYPE", stgPersonnel.getPersonnelType(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setPersonnelClass(stgPersonnel.validate("PERSONNEL_CLASS", stgPersonnel.getPersonnelClass(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setInspStampId(stgPersonnel.validate("INSP_STAMP_ID", stgPersonnel.getInspStampId(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setWorkCenter(stgPersonnel.validate("WORK_CENTER", stgPersonnel.getWorkCenter(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setValidDl(stgPersonnel.validate("VALID_DL", stgPersonnel.getValidDl(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setDevPlanCreated(stgPersonnel.validate("DEV_PLAN_CREATED", stgPersonnel.getDevPlanCreated(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setDfltBusinessUnit(stgPersonnel.validate("DFLT_BUSINESS_UNIT", stgPersonnel.getDfltBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setShowStatus(stgPersonnel.validate("SHOW_STATUS", stgPersonnel.getShowStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setReceiveAmEmail(stgPersonnel.validate("RECEIVE_AM_EMAIL", stgPersonnel.getReceiveAmEmail(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setReceiveCaEmail(stgPersonnel.validate("RECEIVE_CA_EMAIL", stgPersonnel.getReceiveCaEmail(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setReceiveChEmail(stgPersonnel.validate("RECEIVE_CH_EMAIL", stgPersonnel.getReceiveChEmail(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setReceiveDmEmail(stgPersonnel.validate("RECEIVE_DM_EMAIL", stgPersonnel.getReceiveDmEmail(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setReceiveNcEmail(stgPersonnel.validate("RECEIVE_NC_EMAIL", stgPersonnel.getReceiveNcEmail(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setReceiveTmEmail(stgPersonnel.validate("RECEIVE_TM_EMAIL", stgPersonnel.getReceiveTmEmail(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setReceiveSprEmail(stgPersonnel.validate("RECEIVE_SPR_EMAIL", stgPersonnel.getReceiveSprEmail(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setReceiveRiEmail(stgPersonnel.validate("RECEIVE_RI_EMAIL", stgPersonnel.getReceiveRiEmail(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setReceiveGtEmail(stgPersonnel.validate("RECEIVE_GT_EMAIL", stgPersonnel.getReceiveGtEmail(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setErrorMsg(stgPersonnel.validate("ERROR_MSG", stgPersonnel.getErrorMsg(), 23, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setHostMrpType(stgPersonnel.validate("HOST_MRP_TYPE", stgPersonnel.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
+        ClassValidationDTO validationDto = new ClassValidationDTO(stgPersonnel, logId, agentInfo, currentTime, logs, getPropertiesToSkip(), null);
+        stgPersonnel.validateAllStringColumns(validationDto);
     }
 
     public List<StgPersonnel> getStgPersonnelList(String businessUnit) {

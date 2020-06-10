@@ -1,10 +1,11 @@
-// LINT_TAG 70672A4BA0D420FECC7BA01C66FE5A9A77E88D6E97C50F001C3FE3A0E5AB5A8B
+// LINT_TAG B9A46EE4B61787F14A81D39F4982D1D9A7A067D760BF8DA32014BBDDA8DE60E2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
 import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -107,17 +108,10 @@ public class StgAslStatusDAO {
 
         return response;
     }
-
     private void validateAslStatus(StgAslStatus stgAslStatus, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentDBDate();
-        stgAslStatus.setStatusCode(stgAslStatus.validate("STATUS_CODE", stgAslStatus.getStatusCode(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgAslStatus.setSupplierStatus(stgAslStatus.validate("STATUS", stgAslStatus.getSupplierStatus(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgAslStatus.setStatusDescription(stgAslStatus.validate("STATUS_DESC", stgAslStatus.getStatusDescription(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgAslStatus.setTransactionType(stgAslStatus.validate("TRANS_TYPE", stgAslStatus.getTransactionType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgAslStatus.setrStatus(stgAslStatus.validate("R_STATUS", stgAslStatus.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgAslStatus.setBusinessUnit(stgAslStatus.validate("BUSINESS_UNIT", stgAslStatus.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgAslStatus.setHostMrpType(stgAslStatus.validate("HOST_MRP_TYPE", stgAslStatus.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgAslStatus.setHostOrganization(stgAslStatus.validate("HOST_ORGANIZATION", stgAslStatus.getHostOrganization(), 7, false, logId, agentInfo, agentLog, currentTime, logs));
+        ClassValidationDTO validationDto = new ClassValidationDTO(stgAslStatus, logId, agentInfo, currentTime, logs);
+        stgAslStatus.validateAllStringColumns(validationDto);
     }
     
     public SrValidStatus getSrValidStatus(String statusCode, String supplierStatus, String businessUnit) {

@@ -1,4 +1,4 @@
-// LINT_TAG 7639EB20D7A4680BA52193161CAA83560AAE85BB3B2D4AB610DE1448C950FF74
+// LINT_TAG D35F9F8837E9C3DAA3E77E493C0495C99D213EAAD47EBC0FE81DFFB214A1B756
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,8 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
@@ -61,6 +63,8 @@ public class StgBase extends DomainBase {
 
     // Non-DB field
     private String errorMsg;
+    private static Map<String, List<ClassProperties> > savedClassProperties = new HashMap<>();
+    final static Logger logger = LogManager.getLogger(StgBase.class);
 
     public StgBase() {
         setAgentStat(EnumTypes.AGENT_STAT.SUCCESS);
@@ -89,9 +93,10 @@ public class StgBase extends DomainBase {
                         String.format("Trimming value for property '%s' from '%s' to '%s'", propName, value, response),
                         currentTime));
             }
-        } catch (Exception e) {
+        } catch (Exception ex) {
             list.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
-                    "StgBase.validate Exception: " + e.getMessage(), currentTime));
+                    "StgBase.validate Exception: " + ex.getMessage(), currentTime));
+            logger.error("StgBase.Validation Exception ", ex);
         }
 
         return response;
@@ -123,10 +128,11 @@ public class StgBase extends DomainBase {
                 }
 
             }
-        } catch (Exception e) {
+        } catch (Exception ex) {
             setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             classValidationDTO.getLogs().add(new AgentLogDTO(classValidationDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
-                    "StgBase.validateAllStringColumns Exception: " + e.getMessage(), classValidationDTO.getCurrentTime()));
+                    "StgBase.validateAllStringColumns Exception: " + ex.getMessage(), classValidationDTO.getCurrentTime()));
+            logger.error("StgBase.validateAllStringColumns Exception ", ex);
         }
     }
 
@@ -164,9 +170,12 @@ public class StgBase extends DomainBase {
         Object object = classValidationDTO.getObject();
         List<ClassProperties> classProperties = new ArrayList<>();
         String domainBaseName = object.getClass().getSimpleName() + ".hbm.xml";
+        String keyForObject = generateKeyForClassPropertes(classValidationDTO.getAgentInfo(), domainBaseName);
+        if(savedClassProperties.containsKey(keyForObject)) {
+            return savedClassProperties.get(keyForObject);
+        }
         String domainPath = File.separator + "com" + File.separator + "tiptech" + File.separator + "tipqadatamodel" +
                 File.separator + "domain" + File.separator + domainBaseName;
-
         InputStream in = this.getClass().getClassLoader().getResourceAsStream(domainPath);
 
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
@@ -175,17 +184,25 @@ public class StgBase extends DomainBase {
         doc.getDocumentElement().normalize();
         Element classNode = (Element) doc.getElementsByTagName("class").item(0);
 
-        NodeList propertyList =  classNode.getElementsByTagName("property");
+        NodeList propertyList = classNode.getElementsByTagName("property");
 
-        for(int i = 0; i < propertyList.getLength();i++) {
+        for (int i = 0; i < propertyList.getLength(); i++) {
             Element columnElement = (Element) propertyList.item(i);
             ClassProperties property = getPropertiesFromElement(columnElement, classValidationDTO);
-            if(property != null) {
+            if (property != null) {
                 classProperties.add(property);
             }
         }
+        savedClassProperties.put(keyForObject, classProperties);
         return classProperties;
+    }
 
+    String generateKeyForClassPropertes(AgentInfoDTO agentInfoDTO, String domainBaseName) {
+        String key = "";
+        key = (agentInfoDTO.getMrpType() == null ? "" : agentInfoDTO.getMrpType()) +
+                (agentInfoDTO.getAgentType() == null ? "" : agentInfoDTO.getAgentType()) +
+                    domainBaseName;
+        return key;
     }
     private ClassProperties getPropertiesFromElement(Element columnElement,ClassValidationDTO classValidationDTO) throws Exception {
         String dataType = columnElement.getAttribute("type");

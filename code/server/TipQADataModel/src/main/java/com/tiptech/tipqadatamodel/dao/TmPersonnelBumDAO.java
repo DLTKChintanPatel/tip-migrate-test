@@ -1,4 +1,4 @@
-// LINT_TAG 86F73669752B9A3CA5AC37ECFE4C0C7F08C813E2AB0D8E342075DA35F3F7D51
+// LINT_TAG CB30BD9E7ED082ADE4BD6D0C52F1CDA75A464FE06CC29F0CB03A9A8B3EE4CC30
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO.ConditionType;
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumJob;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -187,11 +188,8 @@ public class TmPersonnelBumDAO extends BaseDAO {
     private void validatePersonnelBumJob(StgPersonnelBumJob personnelBumJob, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)
             throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentDBDate();
-        personnelBumJob.setrStatus(personnelBumJob.validate("R_STATUS", personnelBumJob.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        personnelBumJob.setBusinessUnit(personnelBumJob.validate("BUSINESS_UNIT", personnelBumJob.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
-        personnelBumJob.setTransType(personnelBumJob.validate("TRANS_TYPE", personnelBumJob.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        personnelBumJob.setJobCode(personnelBumJob.validate("JOB_CODE", personnelBumJob.getJobCode(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-
+        ClassValidationDTO validationDto = new ClassValidationDTO(personnelBumJob, logId, agentInfo, currentTime, logs);
+        personnelBumJob.validateAllStringColumns(validationDto);
     }
 
 }

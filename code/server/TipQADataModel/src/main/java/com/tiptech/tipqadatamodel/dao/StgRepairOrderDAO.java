@@ -1,4 +1,4 @@
-// LINT_TAG 3EB2E411784D72AC8FFB2409793A39BC6A3535CF803A514DD378476148502E88
+// LINT_TAG B7C8BC6047D657CAA5DCC4F691FBB550DDEF329B0983824B39E31C813019B8A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GRepairOrders;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -78,22 +79,8 @@ public class StgRepairOrderDAO {
      
     private void validateRepairOrder(StgRepairOrder repairOrder, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentDBDate();
-        repairOrder.setRepairNumber(repairOrder.validate("REPAIR_NUMBER",repairOrder.getRepairNumber(),30, true, logId, agentInfo, agentLog, currentTime, logs));
-        repairOrder.setWorkOrder(repairOrder.validate("WORK_ORDER",repairOrder.getWorkOrder(),50, true, logId, agentInfo, agentLog, currentTime, logs));
-        repairOrder.setPartNumber(repairOrder.validate("PART_NUMBER",repairOrder.getPartNumber(),50, true, logId, agentInfo, agentLog, currentTime, logs));
-        repairOrder.setPartRevision(repairOrder.validate("PART_REVISION",repairOrder.getPartRevision(),10, false, logId, agentInfo, agentLog, currentTime, logs));
-        repairOrder.setSerialNumber(repairOrder.validate("SERIAL_NUMBER",repairOrder.getSerialNumber(),40, false, logId, agentInfo, agentLog, currentTime, logs));
-        repairOrder.setProblemDescription(repairOrder.validate("PROBLEM_DESCRIPTION",repairOrder.getProblemDescription(),80, false, logId, agentInfo, agentLog, currentTime, logs));
-        repairOrder.setCustomerNumber(repairOrder.validate("CUSTOMER_NUMBER",repairOrder.getCustomerNumber(),30, false, logId, agentInfo, agentLog, currentTime, logs));
-        repairOrder.setServiceRequestNumber(repairOrder.validate("SERVICE_REQUEST_NUMBER",repairOrder.getServiceRequestNumber(),64, false, logId, agentInfo, agentLog, currentTime, logs));
-        repairOrder.setRequestType(repairOrder.validate("REQUEST_TYPE",repairOrder.getRequestType(),90, false, logId, agentInfo, agentLog, currentTime, logs));
-        repairOrder.setUnitOfMeasure(repairOrder.validate("UNIT_OF_MEASURE",repairOrder.getUnitOfMeasure(),3, false, logId, agentInfo, agentLog, currentTime, logs));
-        repairOrder.setBusinessUnit(repairOrder.validate("BUSINESS_UNIT",repairOrder.getBusinessUnit(),3, true, logId, agentInfo, agentLog, currentTime, logs));
-        repairOrder.setrStatus(repairOrder.validate("R_STATUS",repairOrder.getrStatus(),1, true, logId, agentInfo, agentLog, currentTime, logs));
-        repairOrder.setTransType(repairOrder.validate("TRANS_TYPE",repairOrder.getTransType(),1, true, logId, agentInfo, agentLog, currentTime, logs));
-        repairOrder.setHostMrpType(repairOrder.validate("HOST_MRP_TYPE",repairOrder.getHostMrpType(),20, true, logId, agentInfo, agentLog, currentTime, logs));
-        repairOrder.setHostOrganization(repairOrder.validate("HOST_ORGANIZATION",repairOrder.getHostOrganization(),10, false, logId, agentInfo, agentLog, currentTime, logs));
- 
+        ClassValidationDTO validationDto = new ClassValidationDTO(repairOrder, logId, agentInfo, currentTime, logs);
+        repairOrder.validateAllStringColumns(validationDto);
     }
 
     public Boolean saveRepairOrder(StgRepairOrder repairOrder, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{

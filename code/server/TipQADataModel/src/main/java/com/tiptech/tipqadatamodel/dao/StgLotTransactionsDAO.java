@@ -1,9 +1,10 @@
-// LINT_TAG 1D67697D7BDB353D8D108B4EC6DF9970E06A0346A9995FDE9B303E612AE191CD
+// LINT_TAG 6319B2841C0A9271449A59E93A26BB0610CA549C3CDB4F8B22BA79E599843A9A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -110,25 +111,7 @@ public class StgLotTransactionsDAO {
     private void validateLotTransactions(StgLotTransactions lotTransactions, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)
             throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentDBDate();
-        lotTransactions.setHostOrganization(lotTransactions.validate("HOST_ORGANIZATION", lotTransactions.getHostOrganization(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setBusinessUnit(lotTransactions.validate("BUSINESS_UNIT", lotTransactions.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setWarehouse(lotTransactions.validate("WAREHOUSE", lotTransactions.getWarehouse(), 8, false, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setPartNumber(lotTransactions.validate("PART_NUMBER", lotTransactions.getPartNumber(), 50, true, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setPartDesc(lotTransactions.validate("PART_DESC", lotTransactions.getPartDesc(), 240, false, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setPartDesc2(lotTransactions.validate("PART_DESC_2", lotTransactions.getPartDesc2(), 240, false, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setUnitOfMeasure(lotTransactions.validate("UNIT_OF_MEASURE", lotTransactions.getUnitOfMeasure(), 3, false, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setPartRevision(lotTransactions.validate("PART_REVISION", lotTransactions.getPartRevision(), 3, false, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setLocationDescription(lotTransactions.validate("LOCATION_DESCRIPTION", lotTransactions.getLocationDescription(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setRow(lotTransactions.validate("ROW", lotTransactions.getRow(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setRack(lotTransactions.validate("RACK", lotTransactions.getRack(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setBin(lotTransactions.validate("BIN", lotTransactions.getBin(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setDelimiter(lotTransactions.validate("DELIMITER", lotTransactions.getDelimiter(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setLocator(lotTransactions.validate("LOCATOR", lotTransactions.getLocator(), 204, false, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setLotNumber(lotTransactions.validate("LOT_NUMBER", lotTransactions.getLotNumber(), 80, false, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setPlanningGroup(lotTransactions.validate("PLANNING_GROUP", lotTransactions.getPlanningGroup(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setrStatus(lotTransactions.validate("R_STATUS", lotTransactions.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setTransType(lotTransactions.validate("TRANS_TYPE", lotTransactions.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setHostMrpType(lotTransactions.validate("HOST_MRP_TYPE", lotTransactions.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-        lotTransactions.setSubinventory(lotTransactions.validate("SUBINVENTORY", lotTransactions.getSubinventory(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
+        ClassValidationDTO validationDto = new ClassValidationDTO(lotTransactions, logId, agentInfo, currentTime, logs);
+        lotTransactions.validateAllStringColumns(validationDto);
     }
 }

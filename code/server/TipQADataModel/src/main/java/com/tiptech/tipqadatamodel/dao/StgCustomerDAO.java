@@ -1,4 +1,4 @@
-// LINT_TAG 293CE25223E12C863142B8B519A8716FCAC2D681885B75B88BAAB0D5C5852D20
+// LINT_TAG 542AF6DCBA4E8A9AE5F98780BE4B6BC2ADCF6181BD663CFDB0E2CCF4ED30E9C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -287,56 +288,19 @@ public class StgCustomerDAO {
     // validation
     private void validateCustomer(StgCustomer stgCustomer, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentDBDate();
-        stgCustomer.setBusinessUnit(stgCustomer.validate("BUSINESS_UNIT", stgCustomer.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomer.setCustomerNumber(stgCustomer.validate("CUSTOMER_NUMBER", stgCustomer.getCustomerNumber(), 30, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomer.setCustomerName(stgCustomer.validate("CUSTOMER_NAME", stgCustomer.getCustomerName(), 80, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomer.setHostCustomerId(stgCustomer.validate("HOST_CUSTOMER_ID", stgCustomer.getHostCustomerId(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomer.setTransType(stgCustomer.validate("TRANS_TYPE", stgCustomer.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomer.setrStatus(stgCustomer.validate("R_STATUS", stgCustomer.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomer.setHostMrpType(stgCustomer.validate("HOST_MRP_TYPE", stgCustomer.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomer.setHostOrganization(stgCustomer.validate("HOST_ORGANIZATION", stgCustomer.getHostOrganization(), 7, false, logId, agentInfo, agentLog, currentTime, logs));
+        ClassValidationDTO validationDto = new ClassValidationDTO(stgCustomer, logId, agentInfo, currentTime, logs);
+        stgCustomer.validateAllStringColumns(validationDto);
     }
     
     private void validateCustomerSites(StgCustomerSites stgCustomerSites, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentDBDate();
-        stgCustomerSites.setBusinessUnit(stgCustomerSites.validate("BUSINESS_UNIT", stgCustomerSites.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setCustomerNumber(stgCustomerSites.validate("CUSTOMER_NUMBER", stgCustomerSites.getCustomerNumber(), 30, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setHostAddressId(stgCustomerSites.validate("HOST_ADDRESS_ID", stgCustomerSites.getHostAddressId(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setAddress1(stgCustomerSites.validate("ADDRESS_1", stgCustomerSites.getAddress1(), 240, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setAddress2(stgCustomerSites.validate("ADDRESS_2", stgCustomerSites.getAddress2(), 240, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setAddress3(stgCustomerSites.validate("ADDRESS_3", stgCustomerSites.getAddress3(), 240, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setAddress4(stgCustomerSites.validate("ADDRESS_4", stgCustomerSites.getAddress4(), 240, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setCity(stgCustomerSites.validate("CITY", stgCustomerSites.getCity(), 60, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setState(stgCustomerSites.validate("STATE", stgCustomerSites.getState(), 60, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setCounty(stgCustomerSites.validate("COUNTY", stgCustomerSites.getCounty(), 60, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setProvince(stgCustomerSites.validate("PROVINCE", stgCustomerSites.getProvince(), 60, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setCountry(stgCustomerSites.validate("COUNTRY", stgCustomerSites.getCountry(), 60, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setPostalCode(stgCustomerSites.validate("POSTAL_CODE", stgCustomerSites.getPostalCode(), 60, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setLocation(stgCustomerSites.validate("LOCATION", stgCustomerSites.getLocation(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setPhoneNumber(stgCustomerSites.validate("PHONE_NUMBER", stgCustomerSites.getPhoneNumber(), 25, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setFaxNumber(stgCustomerSites.validate("FAX_NUMBER", stgCustomerSites.getFaxNumber(), 25, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setEmailAddress(stgCustomerSites.validate("EMAIL_ADDRESS", stgCustomerSites.getEmailAddress(), 240, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setInstitution(stgCustomerSites.validate("INSTITUTION", stgCustomerSites.getInstitution(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setTransType(stgCustomerSites.validate("TRANS_TYPE", stgCustomerSites.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setrStatus(stgCustomerSites.validate("R_STATUS", stgCustomerSites.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setUseForComplaintReport(stgCustomerSites.validate("USE_FOR_COMPLAINT_REPORT", stgCustomerSites.getUseForComplaintReport(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setAddress5(stgCustomerSites.validate("ADDRESS_5", stgCustomerSites.getAddress5(), 240, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setAddress6(stgCustomerSites.validate("ADDRESS_6", stgCustomerSites.getAddress6(), 240, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSites.setCustomerName2(stgCustomerSites.validate("CUSTOMER_NAME_2", stgCustomerSites.getCustomerName2(), 80, false, logId, agentInfo, agentLog, currentTime, logs));
+        ClassValidationDTO validationDto = new ClassValidationDTO(stgCustomerSites, logId, agentInfo, currentTime, logs);
+        stgCustomerSites.validateAllStringColumns(validationDto);
     }
     
     private void validateCustomerSiteContacts(StgCustomerSiteContacts stgCustomerSiteContacts, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentDBDate();
-        stgCustomerSiteContacts.setBusinessUnit(stgCustomerSiteContacts.validate("BUSINESS_UNIT", stgCustomerSiteContacts.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSiteContacts.setCustomerNumber(stgCustomerSiteContacts.validate("CUSTOMER_NUMBER", stgCustomerSiteContacts.getCustomerNumber(), 30, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSiteContacts.setHostAddressId(stgCustomerSiteContacts.validate("HOST_ADDRESS_ID", stgCustomerSiteContacts.getHostAddressId(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSiteContacts.setHostContactId(stgCustomerSiteContacts.validate("HOST_CONTACT_ID", stgCustomerSiteContacts.getHostContactId(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSiteContacts.setLastName(stgCustomerSiteContacts.validate("LAST_NAME", stgCustomerSiteContacts.getLastName(), 50, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSiteContacts.setFirstName(stgCustomerSiteContacts.validate("FIRST_NAME", stgCustomerSiteContacts.getFirstName(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSiteContacts.setPhoneNumber(stgCustomerSiteContacts.validate("PHONE_NUMBER", stgCustomerSiteContacts.getPhoneNumber(), 25, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSiteContacts.setFaxNumber(stgCustomerSiteContacts.validate("FAX_NUMBER", stgCustomerSiteContacts.getFaxNumber(), 25, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSiteContacts.setEmailAddress(stgCustomerSiteContacts.validate("EMAIL_ADDRESS", stgCustomerSiteContacts.getEmailAddress(), 240, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSiteContacts.setrStatus(stgCustomerSiteContacts.validate("R_STATUS", stgCustomerSiteContacts.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomerSiteContacts.setTransType(stgCustomerSiteContacts.validate("TRANS_TYPE", stgCustomerSiteContacts.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        ClassValidationDTO validationDto = new ClassValidationDTO(stgCustomerSiteContacts, logId, agentInfo, currentTime, logs);
+        stgCustomerSiteContacts.validateAllStringColumns(validationDto);
     }
 }
