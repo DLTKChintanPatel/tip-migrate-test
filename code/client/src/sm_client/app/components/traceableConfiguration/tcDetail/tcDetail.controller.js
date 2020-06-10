@@ -1,4 +1,4 @@
-// LINT_TAG E974329C0F4A7F391639B768008F0F3B8BD5F91D433CF456E9897CEA46C5C041
+// LINT_TAG 41B5A24E34155E0E999DC96102D4E272F259E6C89635B3CB467AE107C9ABEAEF
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -10,6 +10,7 @@ import { openOperationFindForm } from '../../common/operationFindForm/operationF
 import { openSerialAssignFindForm } from '../../common/serialAssignFindForm/serialAssignFindForm.controller';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openUidForm } from '../../common/uidForm/uidForm.controller';
 
 class TcDetailController extends TraceableConfigurationController {
     constructor ( tcDetailService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain, $compile, messageDialogBoxService, notificationService ) {
@@ -124,6 +125,9 @@ class TcDetailController extends TraceableConfigurationController {
         this.llSerialNumberChanged = false;
         this.llPartNumberChanged = false;
         this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : $state.previousState.name;
+        this.uidLowerEnabled = false;
+        this.uidUpperEnabled = false;
+
         $scope.$on( 'tip:logout', () => {
             $log.info( "tcDetail tip:logout" );
             self.removeOrAddListeners( false );
@@ -862,6 +866,9 @@ class TcDetailController extends TraceableConfigurationController {
                     self.lowerRowData = e.component.getSelectedRowsData( 0 )[0];
                     if ( self.lowerRowData ) {
                         self.currentLowerRecord = self.lowerRowData;
+                        self.uidLowerEnabled = self.lowerRowData.llSerialNumber ? true : false;
+                    } else {
+                        self.uidLowerEnabled = false;
                     }
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
@@ -878,6 +885,7 @@ class TcDetailController extends TraceableConfigurationController {
                             self.lowerGridResults = items;
                             if ( self.firstLoad ) {
                                 self.currentLowerIndex = 0;
+                                self.uidLowerEnabled = items[0] ? (items[0].llSerialNumber ? true : false) : false;
                                 self.changeSelectedRow();
                             } else {
                                 self.firstLoad = false;
@@ -911,6 +919,9 @@ class TcDetailController extends TraceableConfigurationController {
                         this.enableConfirmRow = this.savedEnableConfirmRow;
                         this.showConfirmRow = this.allowShowConfirmRow && row.qaConfirmed !== 'T';
                         this.showUnconfirmRow = this.allowShowConfirmRow && row.qaConfirmed === 'T';
+                        this.uidLowerEnabled = row.llSerialNumber ? true : false;
+                    } else {
+                        this.uidLowerEnabled = false;
                     }
                     this.currentLowerRecord = row;
                 }
@@ -1476,6 +1487,7 @@ class TcDetailController extends TraceableConfigurationController {
             if ( self.snUpperLevel.isConfigComplete == 'T' ) {
                 self.userCanEditLower = false;
                 this.configurationComplete = true;
+                this.uidUpperEnabled = self.snUpperLevel.ulSerialNumber ? true : false;
                 self.isScreenViewOnly = true;
                 self.gridCanEdit = self.userCanEditLower;
             }
@@ -1599,6 +1611,7 @@ class TcDetailController extends TraceableConfigurationController {
                     this.snUpperLevel = data.data.snUpperLevel;
                     this.upperLevelComments = data.data.upperLevelComments;
                     this.configurationComplete = data.data.snUpperLevel.isConfigComplete === 'T';
+                    this.uidUpperEnabled = data.data.snUpperLevel.ulSerialNumber ? true : false;
                     //$("#saveSFETcDetailFrom").attr('disabled', 'disabled');
                     this.isTcDetailFromChange = false;
                     this.updateRows().then(() => {
@@ -2234,6 +2247,7 @@ class TcDetailController extends TraceableConfigurationController {
                         if ( self.snUpperLevel.isConfigComplete == 'T' ) {
                             self.userCanEditLower = false;
                             self.configurationComplete = true;
+                            self.uidUpperEnabled = self.snUpperLevel.ulSerialNumber ? true : false;
                             self.gridCanEdit = self.userCanEditLower;
                             self.domain.snUpperLevel = self.snUpperLevel;
                         }
@@ -2730,6 +2744,7 @@ class TcDetailController extends TraceableConfigurationController {
     loadChangedTcRecord() {
         this.domain.tcSelectedRow = this.domain.tcList[this.domain.currentRecordIndex];
         this.configurationComplete = this.domain.tcSelectedRow.isConfigComplete === 'T';
+        this.uidUpperEnabled = this.domain.tcSelectedRow.ulSerialNumber ? true : false;
         this.userCanEditLower = !this.configurationComplete;
         this.getTcLowerLevelList();
         this.loadUpperLevelCommentAttachments(this.domain.tcSelectedRow);
@@ -3778,6 +3793,99 @@ class TcDetailController extends TraceableConfigurationController {
     onDoneClick() {
         this.$state.go(this.domain.stateToReturn);
         this.domain.stateToReturn = null;
+    }
+    
+    openUidForm (upperLevel) {
+        this.upperLevelUidForm = upperLevel;
+        let rows;
+        if (upperLevel) {
+            rows = [ this.snUpperLevel.ulSerialNumber ];
+        } else {
+            let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+            rows = dataGrid.getSelectedRowsData().map(row => row.llSerialNumber);
+        }
+        for (let row of rows) {
+            if (!row) {
+                return;
+            }
+        }
+        if (upperLevel) {
+            let row = angular.copy(this.snUpperLevel);
+            row.serialNumber = row.ulSerialNumber;
+            row.partNumber = row.ulPartNumber;
+            row.dateUidConfirmed = row.dateConfirmed;
+            row.whoUidConfirmed = row.whoConfirmed;
+            openUidForm(this, [ row ], true);
+        } else {
+            let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+            let rows = dataGrid.getSelectedRowsData()[0];
+            if (rows && rows.length > 0) {
+                rows = rows.map(row => angular.copy(row));
+                for (let row of rows) {
+                    row.partNumber = row.llPartNumber;
+                    row.serialNumber = row.llSerialNumber;
+                    row.dateUidConfirmed = row.dateConfirmed;
+                    row.whoUidConfirmed = row.whoConfirmed;
+                }
+                openUidForm(this, rows, true);
+            }
+        }
+    }
+
+    uidFormGridClickOK () {
+    }
+
+    applyUidRow (row) {
+        this.updateUidRows([ row ]);
+    }
+
+    confirmUidRow (row) {
+        this.updateUidRows([ row ]);
+    }
+
+    clearUidRow (row) {
+        this.updateUidRows([ row ]);
+    }
+
+    updateUidRows (rows) {
+        let serialMap = new Map();
+        if (this.upperLevelUidForm) {
+            serialMap.set(this.snUpperLevel.ulSerialNumber, this.snUpperLevel);
+        } else {
+            for (let row of this.tcLowerLevelList) {
+                serialMap.set(row.llSerialNumber, row);
+            }
+        }
+        let unconfirmed = false;
+        for (let row of rows) {
+            let rowPart = {
+                "storedUid":       row.storedUid,
+                "rawUid":          row.rawUid,
+                "concatenatedUid": row.concatenatedUid,
+                "uidConfirmed":    row.uidConfirmed,
+                "whoConfirmed":    row.whoUidConfirmed,
+                "dateConfirmed":   this.dateToFrmtDate(row.dateUidConfirmed)
+            };
+            let foundRow = serialMap.get(row.serialNumber);
+            if (foundRow) {
+                angular.merge(foundRow, rowPart);
+                if (foundRow.qaConfirmed === 'T') {
+                    foundRow.qaConfirmed = 'F';
+                    unconfirmed = true;
+                }
+            }
+        }
+        if (this.upperLevelUidForm) {
+            this.clickSave(this.snUpperLevel);
+        } else {
+            if (unconfirmed) {
+                this.messageDialogBoxService.show(this.getVariMessage('CHANGES_HAVE_BEEN_MADE_TO_THIS_LOWER_LEVEL_WILL_UNCONFIRM'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                    this.updateRows();
+                });
+            } else {
+                this.updateRows();
+            }
+        }
     }
 }
 

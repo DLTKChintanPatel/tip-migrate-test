@@ -218,6 +218,12 @@
                         <!-- <button class="btn btn-primary btn-sm" type="button" name="button" ng-if="vm.domain.fullView" ng-disabled="vm.configurationComplete || !vm.domain.snPwadmin.allowConfigComplete || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly" ng-click="vm.completeTc()">{{vm.vari[0].COMPLETE}}</button> -->
                     </div>
                 </div>
+                <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
+                    <div class='form-group'>
+                        <!-- <button class="btn btn-primary btn-sm" type="button" name="button" ng-if="vm.domain.fullView" ng-click="vm.openUidForm(true)" ng-disabled="!vm.uidUpperEnabled || vm.configurationComplete" ng-attr-title="{{vm.vari[0].UID}}">{{vm.vari[0].UID}}</button> -->
+                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-if="vm.domain.fullView" ng-click="vm.openUidForm(true)" ng-disabled="!vm.snUpperLevel.ulSerialNumber || vm.configurationComplete" ng-attr-title="{{vm.vari[0].UID}}">{{vm.vari[0].UID}}</button>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -321,6 +327,9 @@
                 <label><input id="tiMissing" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiMissing" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"/>{{vm.vari[0].MISSING_TRACEABILITY_ONLY}}</label>
             </div>
             <div class="col-sm-8 col-md-8" ng-class="{'col-sm-4 col-md-5': vm.massDataEntry}" style="position: absolute;bottom: 0;right: 0;">
+                    <div ng-if="!vm.massDataEntry">
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.openUidForm(false)" ng-disabled="!vm.uidLowerEnabled || vm.configurationComplete" ng-attr-title="{{vm.vari[0].UID}}">{{vm.vari[0].UID}}</button>
+                    </div>
                     <div ng-if="!vm.massDataEntry">
                         <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillUpData()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].DRILL_UP}}</button>
                     </div>
@@ -1029,6 +1038,7 @@
 <tipserialassignfindform lang="vm.vari[0]" pagescope="vm"></tipserialassignfindform>
 <tipreceiverfindform lang="vm.vari[0]" pagescope="vm"></tipreceiverfindform>
 <tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
+<tipuidform lang="vm.vari[0]" parentscope="vm"></tipuidform>
 
 
 

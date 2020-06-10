@@ -1,4 +1,4 @@
-// LINT_TAG 646D596C92C3D4DFC0462A56D53D7EFAA329F71818A7C38271F6717133C76D9F
+// LINT_TAG C13BC2579D7CC138BCF7C83060405CD8EA3B5B768CD40C09D489AD87D500E8D4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -102,18 +102,18 @@ class DataSegmentFindFormController {
             } else {
                 self.dataSegmentListGridConfig = self.getDataSegmentListGridConfig();
                 self.dataSegmentService.updateElementType(data.data.customElements);
-                if (embeddedHtml) {
-                    self.dataSegmentListGridData = [];
-                    //temp only allow following fields to be added into embedded html - will be removed in the future
-                    let allowList = [ "input", "checkbox", "date", "datetime", "number", "datetimewithstamp", "textarea", "attachmentbarWithTextarea", "dropdown", "timeControlled", "radiogroup", "recordAsset" ];
-                    for (var i = 0; i < data.data.customElements.length; i++) {
-                        if (allowList.includes(data.data.customElements[i].elementType)) {
-                            self.dataSegmentListGridData.push(data.data.customElements[i]);
-                        }
-                    }
-                } else {
-                    self.dataSegmentListGridData = data.data.customElements;
-                }
+                // if (embeddedHtml) {
+                //     self.dataSegmentListGridData = [];
+                //     //temp only allow following fields to be added into embedded html - will be removed in the future
+                //     let allowList = [ "input", "checkbox", "date", "datetime", "number", "datetimewithstamp", "textarea", "attachmentbarWithTextarea", "dropdown", "timeControlled", "radiogroup", "recordAsset" ];
+                //     for (var i = 0; i < data.data.customElements.length; i++) {
+                //         if (allowList.includes(data.data.customElements[i].elementType)) {
+                //             self.dataSegmentListGridData.push(data.data.customElements[i]);
+                //         }
+                //     }
+                // } else {
+                self.dataSegmentListGridData = data.data.customElements;
+                // }
             }
         });
     }

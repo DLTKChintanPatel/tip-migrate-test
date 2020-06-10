@@ -1,4 +1,4 @@
-// LINT_TAG 86900F3693EC8CA329042A93B4A0DA9E13EFDD3F4DD5EC8830E950D7CA49D8B2
+// LINT_TAG 7EB4D0D759B370B2BB970A9879D643FA2AB3291F8710BC9313371EEE208026A0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -68,14 +68,16 @@ class SerialNumAssignmentsController extends ComponentController {
         return this.domain.saveDataDisable;
     }
 
-    setRecord ( record, scope ) {
+    setRecord ( record, scope, doBroadcast ) {
         this.domain.selectedListRow = record;
         this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
         this.domain.dataChanged = false;
         this.domain.deleteDisable =  false;
         this.domain.createNewDisable =  false;
         this.domain.saveDataDisable = true;
-        this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        if (doBroadcast) {
+            this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        }
     }
 
     // Navigation
@@ -145,7 +147,7 @@ class SerialNumAssignmentsController extends ComponentController {
         this.saveDataToDb(true);
     }
 
-    saveDataToDb (isDeleting) {
+    saveDataToDb (isDeleting, doBroadcast = true) {
         $log.info( "saveDataToDb" );
         if (this.domain.selectedListRow) {
             this.domain.selectedListRow.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.commentsText);
@@ -190,7 +192,7 @@ class SerialNumAssignmentsController extends ComponentController {
                         return;
                     }
 
-                    this.setRecord( data.data.gSerialAssignRecord, this.Scope );
+                    this.setRecord( data.data.gSerialAssignRecord, this.Scope, doBroadcast );
                 }
             });
         }

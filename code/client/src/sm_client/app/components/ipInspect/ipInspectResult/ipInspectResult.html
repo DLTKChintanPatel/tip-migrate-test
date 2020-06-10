@@ -73,6 +73,9 @@
                             {{vm.vari[0].HISTORY}}
                         </button>
                     </div>
+                    <div class="col-md-4" style="padding-top:10px">
+                        <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].UID}}" ng-disabled="!vm.uidEnabled || !vm.canEditIP() || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.openUidForm()">{{vm.vari[0].UID}}</button>
+                    </div>
                 </div>
                 <!-- <div class="col-md-6" style="padding-top:10px">
                     <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].REVERSE}}"><div class="fixed-length" style="width: 60px;" style="font-size:12px">{{vm.vari[0].REVERSE}}</div></button>
@@ -751,6 +754,8 @@
 <tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>
 
 <tipspcpastresultsdetails lang='vm.vari[0]' pagescope='vm'></tipspcpastresultsdetails>
+
+<tipuidform lang="vm.vari[0]" parentscope="vm"></tipuidform>
 
 <!-- Audit trail grid model -->
 <div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

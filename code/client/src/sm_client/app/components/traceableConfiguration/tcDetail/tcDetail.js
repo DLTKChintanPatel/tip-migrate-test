@@ -1,4 +1,4 @@
-// LINT_TAG FC6C4A1A72269C327D3A01C0BFF6F79788CB7715A2997BD00AA881EE31F504BC
+// LINT_TAG 38A7EBDDA6B761D6884AAA7107542B8AAA21091F6569B9B9CDB40964182E7673
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -15,10 +15,12 @@ import operationFindForm  from '../../common/operationFindForm/operationFindForm
 import serialAssignFindForm  from '../../common/serialAssignFindForm/serialAssignFindForm';
 import receiverFindForm  from '../../common/receiverFindForm/receiverFindForm';
 import workOrderFindForm  from '../../common/workOrderFindForm/workOrderFindForm';
+import uidForm from '../../common/uidForm/uidForm';
 
 let tcDetail = angular.module( 'tcDetail', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'zoommemoform',
-    'operationfindform', 'serialassignfindform', 'partnumberfindform', 'receiverfindform', 'workorderfindform'
+    'operationfindform', 'serialassignfindform', 'partnumberfindform', 'receiverfindform', 'workorderfindform',
+    uidForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

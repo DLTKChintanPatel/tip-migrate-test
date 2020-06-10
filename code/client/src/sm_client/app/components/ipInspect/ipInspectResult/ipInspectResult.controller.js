@@ -1,4 +1,4 @@
-// LINT_TAG 967F2EB158D7A8D4E1D4B039334749F64A465F649BAADE9A179D7AE20630E922
+// LINT_TAG 9D5CCDBF955C4217D3939E974A74BFAC6226B530EB7990D3F558CDAB03CD5172
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -9,6 +9,7 @@ import { openOperationFindForm } from '../../common/operationFindForm/operationF
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
 import { runClockOff } from '../../common/sfeClock/sfeClock.controller';
+import { openUidForm } from '../../common/uidForm/uidForm.controller';
 
 class IpInspectResultController extends IpInspectController {
     constructor ( ipInspectResultService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $compile, $location, $timeout, restService, tcDetailService, messageDialogBoxService, notificationService ) {
@@ -77,6 +78,7 @@ class IpInspectResultController extends IpInspectController {
         this.tNcr = false;
         this.tAccept = false;
         this.canCreateConfig = true;
+        this.uidEnabled = false;
 
         this.faiPartTypes = [ { "id": 'D', "name": this.vari[0].DETAIL }, { "id": 'A', "name": this.vari[0].ASSEMBLY } ];
         this.faiFaiTypes = [ { "id": 'P', "name": this.vari[0].PARTIAL }, { "id": 'F', "name": this.vari[0].FULL } ];
@@ -244,6 +246,7 @@ class IpInspectResultController extends IpInspectController {
                     //self.setHeaderInfo(e.component.getSelectedRowsData(0)[0], this.parentScope);
                     self.ipResultTransRow = e.component.getSelectedRowsData( 0 )[0];
                     self.updateButtonStatus( self );
+                    self.updateUidEnabled();
                 }
             } else if ( lastSelectedRow ) {
                 e.component.selectRowsByIndexes( e.component.getRowIndexByKey( lastSelectedRow ) );
@@ -265,6 +268,7 @@ class IpInspectResultController extends IpInspectController {
         };
         gridConfig.onSelectionChanged = ( selectedRows ) => {
             self.canCreateConfig = self.canCreateConfiguration( selectedRows.selectedRowsData );
+            self.updateUidEnabled();
         };
         gridConfig.onRowUpdated = (e) => {
             $log.info("onRowUpdated", e);
@@ -287,6 +291,22 @@ class IpInspectResultController extends IpInspectController {
             }
         };
         return gridConfig;
+    }
+
+    updateUidEnabled () {
+        let dataGrid = getGridInstance(this.ipInspectResultGridContainer);
+        let rows = dataGrid.getSelectedRowsData();
+        if (rows.length === 0) {
+            this.uidEnabled = false;
+            return;
+        }
+        for (let row of rows) {
+            if (!row.serialNum) {
+                this.uidEnabled = false;
+                return;
+            }
+        }
+        this.uidEnabled = true;
     }
 
     getBomPartRevisionGrid ( lang ) {
@@ -3239,6 +3259,61 @@ class IpInspectResultController extends IpInspectController {
         } else {
             this.createNC(uniqueCriteriaList, instructionsList, true);
         }
+    }
+
+    openUidForm () {
+        let dataGrid = getGridInstance(this.ipInspectResultGridContainer);
+        let rows = dataGrid.getSelectedRowsData();
+        for (let row of rows) {
+            if (!row.serialNum) {
+                return;
+            }
+        }
+        rows = rows.map(row => angular.copy(row));
+        for (let row of rows) {
+            row.partNumber = this.domain.inspectDetails.ipRec.partNumber;
+            row.serialNumber = row.serialNum;
+            row.dateUidConfirmed = row.dateConfirmed;
+            row.whoUidConfirmed = row.whoConfirmed;
+        }
+        openUidForm(this, rows, true);
+    }
+
+    uidFormGridClickOK () {
+    }
+
+    applyUidRow (row) {
+        this.updateUidRows([ row ]);
+    }
+
+    confirmUidRow (row) {
+        this.updateUidRows([ row ]);
+    }
+
+    clearUidRow (row) {
+        this.updateUidRows([ row ]);
+    }
+
+    updateUidRows (rows) {
+        let serialMap = new Map();
+        for (let row of this.ipInspectResultGridData) {
+            serialMap.set(row.serialNum, row);
+        }
+        for (let row of rows) {
+            let rowPart = {
+                "storedUid":       row.storedUid,
+                "rawUid":          row.rawUid,
+                "concatenatedUid": row.concatenatedUid,
+                "uidConfirmed":    row.uidConfirmed,
+                "whoConfirmed":    row.whoUidConfirmed,
+                "dateConfirmed":   row.dateUidConfirmed
+            };
+            let foundRow = serialMap.get(row.serialNumber);
+            if (foundRow) {
+                angular.merge(foundRow, rowPart);
+            }
+        }
+        this.saveIpRecord();
     }
 }
 

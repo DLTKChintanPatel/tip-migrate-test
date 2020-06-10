@@ -109,7 +109,7 @@
                         <br />
                         <div class="row">
                             <div class="col-sm-4" align="right">
-                                <label>{{vm.vari[0].FAI_TYPE}}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('FAI_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FAI_TYPE}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <select ng-model="vm.riFirstArticle.faiType" class="form-control" ng-options="temp.id as temp.name for temp in vm.faiFaiTypes"></select>
