@@ -1,4 +1,4 @@
-// LINT_TAG 13DCFBC88C67C31057DD3C55B098438C37899D868A6EBBC28E9ADC15DFE8C785
+// LINT_TAG F988095C740B99CAA181B730DF9496685ED8AFB871D99BE2419648537229B583
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignments from '../serialNumAssignments.controller';
@@ -8,6 +8,7 @@ import { openContractFindForm } from '../../../../common/contractFindForm/contra
 import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
 import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openWorkOrderFindForm } from '../../../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openUidForm } from '../../../../common/uidForm/uidForm.controller';
 import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../../grid/grid.controller';
 
@@ -28,6 +29,7 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
         this.historyListGridContainer = this.enums.SN_SERIAL_ASSIGNS_HIST_LIST_GRID_CONTAINER;
         this.historyListGenericName = this.enums.SN_SERIAL_ASSIGNS_HIST_LIST_GENERIC_NAME;
         this.historyList = [];
+        this.itemStatus = {};
 
         var self = this;
 
@@ -51,6 +53,7 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
 
         $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.loadCommentData();
+            self.updateItemStatus();
         });
 
         this.initAttachmentBars();
@@ -59,6 +62,7 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
 
         this.timeout(() => {
             this.loadCommentData();
+            this.updateItemStatus();
         }, 0);
     }
 
@@ -308,6 +312,58 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    updateItemStatus () {
+        let params = {
+            "businessUnit":  this.userData.businessUnit,
+            "partNumber":    this.domain.queryObject.partNumber,
+            "serialNumber":  this.domain.selectedListRow.serialnum,
+            "workOrder":     this.domain.queryObject.workOrder,
+            "lastOperation": this.domain.queryObject.lastOperation,
+            "operator":      this.domain.queryObject.operator,
+        };
+        return this.dataService.getTraceElementStatusQueryResult(params).then(results => results.data).then(data =>{
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element("#warningMessTraceElementStatusQueryModal").modal("show");
+            } else {
+                this.itemStatus = data.traceElementStatusList[0] || {};
+            }
+        });
+    }
+
+    openUidForm () {
+        let rows = [ {
+            "partNumber":      this.domain.selectedListRow.partNumber,
+            "serialNumber":    this.domain.selectedListRow.serialnum,
+            "storedUid":       this.domain.selectedListRow.storedUid,
+            "rawUid":          this.domain.selectedListRow.rawUid,
+            "concatenatedUid": this.domain.selectedListRow.concatenatedUid
+        } ];
+        openUidForm(this, this.domain.selectedListRow.partNumber, rows, false);
+    }
+
+    uidFormGridClickOK () {
+    }
+
+    applyUidRow (row) {
+        this.updateUidRows([ row ]);
+    }
+
+    confirmUidRow (row) {
+        this.updateUidRows([ row ]);
+    }
+
+    clearUidRow (row) {
+        this.updateUidRows([ row ]);
+    }
+
+    updateUidRows (rows) {
+        this.domain.selectedListRow.storedUid = rows[0].storedUid;
+        this.domain.selectedListRow.rawUid = rows[0].rawUid;
+        this.domain.selectedListRow.concatenatedUid = rows[0].concatenatedUid;
+        this.saveDataToDb(false);
     }
 }
 

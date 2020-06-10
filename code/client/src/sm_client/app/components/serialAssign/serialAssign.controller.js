@@ -1,4 +1,4 @@
-// LINT_TAG FC48D8AA341CCCA0CEA65E1A42439BE5A78C93A27AF383FA2559D4A4FCFEA310
+// LINT_TAG 22A91B7BD38500DDFF62FCD667CA0293B03578E8D1247AEC8860A1CC3023A703
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1488,6 +1488,16 @@ class SerialAssignController extends ComponentController {
         for ( let i = 0; i < this.snRangeGridData.length; i++ ) {
             // serialNum = this.snRangeGridData[i].serialNumber;
             rowData = this.snRangeGridData[i];
+            let uids;
+            if (enterpriseId && agencyCode == 'D') {
+                uids = generateUid(enterpriseId, agencyCode, this.itemMaster.partNumber, rowData.serialNumber);
+            } else {
+                uids = {
+                    "storedUid":       "",
+                    "rawUid":          "",
+                    "concatenatedUid": ""
+                };
+            }
             let serialNumObj = {
                 "workOrder":        this.workOrderData.workOrder,
                 "businessUnit":     this.userData.businessUnit,
@@ -1504,12 +1514,50 @@ class SerialAssignController extends ComponentController {
                 "contract":         rowData.contract ? rowData.contract : "",
                 "contractLine":     rowData.contractLine ? rowData.contractLine : "",
                 "customerNumber":   rowData.customerNumber ? rowData.customerNumber : "",
-                "concatenatedUid":  "",
-                "storedUid":        ""
+                "concatenatedUid":  uids.concatenatedUid,
+                "storedUid":        uids.storeUid,
+                "rawUid":           uids.rawUid
             };
             serialNumberList.push( serialNumObj );
         }
         this.assignSerialNumbersToWO ( serialNumberList, customerNum );
+    }
+
+    getEncodedIssuingAgencyCode (issuingAgencyCode) {
+        switch (issuingAgencyCode) {
+            case "D":
+                return '17V';
+            case "LD":
+                return '7L';
+            case "UN":
+                return '12V';
+            case "0":
+            case "1":
+            case "2":
+            case "3":
+            case "4":
+            case "5":
+            case "6":
+            case "7":
+            case "8":
+            case "9":
+                return '3V';
+            default:
+                return '';
+        }
+    }
+
+    generateUid(enterpriseIdentifier, issuingAgencyCode, partNumber, serialNumber) {
+        let uidDelimiter = '\x1D';
+        if (this.userData.businessUnitObj.uidDelimiter) {
+            uidDelimiter = this.userData.businessUnitObj.uidDelimiter;
+        }
+        let encodedIssuingAgencyCode = this.getEncodedIssuingAgencyCode();
+        return {
+            "storedUid":       "[}>06" + encodedIssuingAgencyCode + enterpriseIdentifier + '1P' + partNumber + 'S' + serialNumber,
+            "rawUid":          "[)>06" + encodedIssuingAgencyCode + enterpriseIdentifier + uidDelimiter + '1P' + partNumber + uidDelimiter + 'S' + serialNumber + '\x1E\x04',
+            "concatenatedUid": "[}>06" + issuingAgencyCode + partNumber + serialNumber
+        };
     }
 
     serialRangeClear () {

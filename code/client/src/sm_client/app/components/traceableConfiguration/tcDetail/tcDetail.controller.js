@@ -1,4 +1,4 @@
-// LINT_TAG B056DC49729AF87EC041A870CA2B57630D285BC130458528CB8162807CE3819
+// LINT_TAG E1F2567AA2B81A1A0C7C5417E2FB4EC694CDDABD96EF333D8583BC5610966711
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -3759,6 +3759,97 @@ class TcDetailController extends TraceableConfigurationController {
         let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
         if ( dataGrid ) {
             dataGrid.option("editing.allowUpdating", false);
+        }
+    }
+
+    openUidForm (upperLevel) {
+        this.upperLevelUidForm = upperLevel;
+        let rows;
+        if (upperLevel) {
+            let row = [ this.snUpperLevel.ulSerialNumber ];
+        } else {
+            let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+            rows = dataGrid.getSelectedRowsData().map(row => row.llSerialNumber);
+        }
+        for (let row of rows) {
+            if (!row) {
+                return;
+            }
+        }
+        if (upperLevel) {
+            let row = angular.copy(this.snUpperLevel);
+            row.partNumber = row.ulPartNumber;
+            row.dateUidConfirmed = row.dateConfirmed;
+            row.whoUidConfirmed = row.whoConfirmed;
+            openUidForm(this, [ row ], true);
+        } else {
+            let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+            let rows = dataGrid.getSelectedRowsData()[0];
+            if (rows && rows.length > 0) {
+                rows = rows.map(row => angular.copy(row));
+                for (let row of rows) {
+                    row.partNumber = row.llPartNumber;
+                    row.dateUidConfirmed = row.dateConfirmed;
+                    row.whoUidConfirmed = row.whoConfirmed;
+                }
+                openUidForm(this, rows, true);
+            }
+        }
+    }
+
+    uidFormGridClickOK () {
+    }
+
+    applyUidRow (row) {
+        this.updateUidRows([ row ]);
+    }
+
+    confirmUidRow (row) {
+        this.updateUidRows([ row ]);
+    }
+
+    clearUidRow (row) {
+        this.updateUidRows([ row ]);
+    }
+
+    updateUidRows (rows) {
+        let serialMap = new Map();
+        if (this.upperLevelUidForm) {
+            serialMap.set(this.snUpperLevel.ulSerialNumber, row);
+        } else {
+            for (let row of this.tcLowerLevelList) {
+                serialMap.set(row.llSerialNumber, row);
+            }
+        }
+        let unconfirmed = false;
+        for (let row of rows) {
+            let rowPart = {
+                "storedUid":       row.storedUid,
+                "rawUid":          row.rawUid,
+                "concatenatedUid": row.concatenatedUid,
+                "uidConfirmed":    row.uidConfirmed,
+                "whoConfirmed":    row.whoUidConfirmed,
+                "dateConfirmed":   row.dateUidConfirmed
+            };
+            let foundRow = serialMap.get(row.serialNumber);
+            if (foundRow) {
+                angular.merge(foundRow, rowPart);
+                if (foundRow.qaConfirmed === 'T') {
+                    foundRow.qaConfirmed = 'F';
+                    unconfirmed = true;
+                }
+            }
+        }
+        if (this.upperLevelUidForm) {
+            this.clickSave(this.snUpperLevel);
+        } else {
+            if (unconfirmed) {
+                this.messageDialogBoxService.show(this.getVariMessage('CHANGES_HAVE_BEEN_MADE_TO_THIS_LOWER_LEVEL_WILL_UNCONFIRM'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                    this.updateRows();
+                });
+            } else {
+                this.updateRows();
+            }
         }
     }
 }

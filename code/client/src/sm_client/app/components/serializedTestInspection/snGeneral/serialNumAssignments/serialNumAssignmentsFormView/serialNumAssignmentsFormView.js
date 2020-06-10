@@ -1,4 +1,4 @@
-// LINT_TAG 24D3A14D4EDDE1A5C35E68D101C3FB730F99BA8BBE244041EE32BB50471E011
+// LINT_TAG CB61D8867503BE2F9C17B4940D1665619E7381B6A4BCE2278A83BC144CB7E8AE
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -15,24 +15,25 @@ import contractFindForm from '../../../../common/contractFindForm/contractFindFo
 import customerFindForm from '../../../../common/customerFindForm/customerFindForm';
 import partNumberFindForm from '../../../../common/partNumberFindForm/partNumberFindForm';
 import workOrderFindForm from '../../../../common/workOrderFindForm/workOrderFindForm';
-
+import uidForm from '../../../../common/uidForm/uidForm';
 
 let serialNumAssignmentsFormView = angular.module('serialNumAssignmentsFormView', [
-    'ui.router','dx','ngSanitize','app.common', 
+    'ui.router', 'dx', 'ngSanitize', 'app.common',
     'grid',
-    'locationfindform','projectfindform','contractfindform','customerfindform',
-    'partnumberfindform','workorderfindform',
+    'locationfindform', 'projectfindform', 'contractfindform', 'customerfindform',
+    'partnumberfindform', 'workorderfindform',
+    uidForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.serialnumassignments.serialnumassignmentsformview', {
-                url: '/serialnumassignmentsformview',
-                template: '<serialnumassignmentsformview></serialnumassignmentsformview>'
+                "url":      '/serialnumassignmentsformview',
+                "template": '<serialnumassignmentsformview></serialnumassignmentsformview>'
             });
     })
-.directive('serialnumassignmentsformview', serialNumAssignmentsFormViewComponent)
-.factory('serialNumAssignmentsFormViewService', serialNumAssignmentsFormViewService.factory);
+    .directive('serialnumassignmentsformview', serialNumAssignmentsFormViewComponent)
+    .factory('serialNumAssignmentsFormViewService', serialNumAssignmentsFormViewService.factory);
 
 export default serialNumAssignmentsFormView;

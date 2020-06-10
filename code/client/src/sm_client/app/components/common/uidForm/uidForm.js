@@ -1,4 +1,4 @@
-// LINT_TAG 8E9EE481C80C98937432B1ABA2261B13E2FC4C2F46AF47C2FF594F5491557A67
+// LINT_TAG 3B6A0AC65DA5A2A432BB284BE4FBA793E30F4A50C5664F4D55D35A6B58C6584B
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -11,9 +11,9 @@ import uidFormComponent from './uidForm.component';
 import supplierFindForm from '../supplierFindForm/supplierFindForm';
 import customerFindForm from '../customerFindForm/customerFindForm';
 
-let uidFormModule = angular.module('assettypestockroomselect', [
+let uidFormModule = angular.module('uidform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', supplierFindForm.name, customerFindForm.name
 ])
-    .directive('tipassettypestockroomselect', uidFormComponent);
+    .directive('tipuidform', uidFormComponent);
 
 export default uidFormModule;
