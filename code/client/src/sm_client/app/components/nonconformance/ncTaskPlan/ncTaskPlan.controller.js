@@ -1,9 +1,9 @@
-// LINT_TAG 2062F72539097D4F565E1187DBB7148A60FB8BFF09D2CEBAADC6FC292F8E5FB0
+// LINT_TAG 11FCDC6C0FB3A54CF2A200ACE95A40CD77E39474EFA76190B1E9A6A632FDD403
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+import { getGridInstance, gridSaveEditData, initGridStateStoring, getToolBarConfig, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import {
@@ -17,6 +17,7 @@ class NcTaskPlanController extends NonconformanceController {
         this.fromState = $stateParams.fromState;
         this.ncTaskPlanService = ncTaskPlanService;
         this.ncTaskPlanGridContainer = 'ncTaskPlanGridContainer';
+        this.ncTaskPlanGridGenericName = 'nctaskplan';
         this.ncTaskCodesGridContainer = 'ncTaskCodesGridContainer';
         this.taskPlanTemplateUpperGridContainer = 'taskPlanTemplateUpperGridContainer';
         this.taskPlanTemplateLowerGridContainer = 'taskPlanTemplateLowerGridContainer';
@@ -520,6 +521,10 @@ class NcTaskPlanController extends NonconformanceController {
                 return;
             }
             e.rowElement.addClass( 'myRow' ).data( 'keyValue', e.data );
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.ncTaskPlanGridContainer, self.ncTaskPlanGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.ncTaskPlanGridContainer, self.ncTaskPlanGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.hoverStateEnabled = true;
         return gridConfig;

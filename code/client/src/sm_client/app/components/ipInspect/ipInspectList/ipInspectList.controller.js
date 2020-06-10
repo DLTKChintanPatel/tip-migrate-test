@@ -1,4 +1,4 @@
-// LINT_TAG DF61FFA5E2C91D02D240429D21FDAB0C5B23D56333DD45A0377EBF2CE2275966
+// LINT_TAG 85B75BF98064F70E2BD5B6C882F96530D15535E017DD07F275A114CD5ECE64E1
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -272,7 +272,7 @@ class IpInspectListController extends IpInspectController {
                 }
                 //self.navigateToTab();
                 if (gridDoubleClick(e)) {
-                    this.scope.$emit("OPEN_IP_NC_HIST");
+                    this.navigateToTab();
                 }
             }
         };
