@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 public class GetAgentMaintenanceGridDataResponseDTO extends BaseDTO{
     GetAgentMaintenanceGridGenericDataDTO gridData;
+    Long totalCount;
 
     public GetAgentMaintenanceGridGenericDataDTO getGridData() {
         return gridData;
@@ -20,4 +21,11 @@ public class GetAgentMaintenanceGridDataResponseDTO extends BaseDTO{
         this.gridData = gridData;
     }
 
+    public Long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(Long totalCount) {
+        this.totalCount = totalCount;
+    }
 }
