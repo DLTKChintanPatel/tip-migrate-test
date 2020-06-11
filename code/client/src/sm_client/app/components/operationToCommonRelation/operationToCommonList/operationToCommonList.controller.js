@@ -132,6 +132,18 @@ class OperationToCommonListController extends OperationToCommonRelationControlle
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.operationToCommonListGridContainer );
         dataGrid.selectRows( this.domain.currentSelectedOperationRecord, false );
+        this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex );
+    }
+
+     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
+     scrollToSelectedListRow(dataGrid, rowIndex) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
+            }
+        }
     }
 }
 
