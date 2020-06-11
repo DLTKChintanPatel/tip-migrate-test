@@ -1,4 +1,4 @@
-// LINT_TAG 41B5A24E34155E0E999DC96102D4E272F259E6C89635B3CB467AE107C9ABEAEF
+// LINT_TAG 6C557B9A7ABA2041EFB3DB064D21C920F4F91537DCD5BDF6E0141CA846DAC74E
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1403,7 +1403,11 @@ class TcDetailController extends TraceableConfigurationController {
                     angular.element( '#warningMessageTcDetail' ).modal( 'show' );
                 } else {
                     self.domain.partNumberList.push( row.llPartNumber );
-                    self.domain.partList.push( { "partNo": self.snUpperLevel.ulPartNumber, "ulsn": self.snUpperLevel.ulsn } );
+                    self.domain.partList.push({
+                        "partNo":   self.snUpperLevel.ulPartNumber,
+                        "ulsn":     self.snUpperLevel.ulsn,
+                        "partDesc": self.snUpperLevel.partDescription
+                    });
                 }
             } );
         }
@@ -3188,7 +3192,11 @@ class TcDetailController extends TraceableConfigurationController {
                     this.domain.tcList.push(this.domain.tcSelectedRow);
                     this.domain.currentRecordIndex = this.domain.tcList.length - 1;
                     this.domain.partNumberList.push( data.snUpperLevelList[0].ulPartNumber );
-                    this.domain.partList.push({ "partNo": data.snUpperLevelList[0].ulPartNumber, "ulsn": data.snUpperLevelList[0].ulsn });
+                    this.domain.partList.push({
+                        "partNo":   data.snUpperLevelList[0].ulPartNumber,
+                        "ulsn":     data.snUpperLevelList[0].ulsn,
+                        "partDesc": data.snUpperLevelList[0].partDescription
+                    });
                     this.$timeout(() => {
                         this.$state.go( "app.traceableconfiguration.tcdetail", {}, { "reload": 'app.traceableconfiguration.tcdetail' } );
                     }, 0);
