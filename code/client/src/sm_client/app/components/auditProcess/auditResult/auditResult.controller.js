@@ -1,4 +1,4 @@
-// LINT_TAG ABF8C9681C5725E6446295EFB0431351471F3580685F2392ACA5E94B20EAF689
+// LINT_TAG 9D34B2D867CF46BE2D64655418C232765234C90F36C3514161A91CB0CD8990BD
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -352,7 +352,7 @@ class AuditResultController extends AuditProcessController {
                     col.validationRules = [
                         {
                             "type":    "required",
-                            "message": self1.vari[0].ENTER_VALID_CATEGORY_CODE
+                            "message": self1.vari[0].ENTER_VALID_CA_NUMBER
                         },
                     ];
                 }
