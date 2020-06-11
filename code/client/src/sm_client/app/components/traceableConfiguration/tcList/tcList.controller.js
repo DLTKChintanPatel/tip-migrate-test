@@ -1,4 +1,4 @@
-// LINT_TAG F368BB67E42C663ECD05D6FDD366AAB87580B9E85B7EE79C75C4B26E7D963812
+// LINT_TAG 6E0FA39DE553DE9F9776FB055A94399B89D12DEAD8E4F2F88CE887C6D289A55B
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -131,7 +131,11 @@ class TcListController extends TraceableConfigurationController {
         this.domain.partNumberList = [];
         this.domain.partList = [];
         this.domain.partNumberList.push(this.domain.tcSelectedRow.ulPartNumber);
-        this.domain.partList.push({ "partNo": this.domain.tcSelectedRow.ulPartNumber, "ulsn": this.domain.tcSelectedRow.ulsn });
+        this.domain.partList.push({
+            "partNo":   this.domain.tcSelectedRow.ulPartNumber,
+            "ulsn":     this.domain.tcSelectedRow.ulsn,
+            "partDesc": this.domain.tcSelectedRow.partDescription
+        });
         // getGridInstance(this.tcListGridContainer).selectRows(this.domain.tcSelectedRow, false);
         let dataGrid = getGridInstance(this.tcListGridContainer);
         dataGrid.selectRows(this.domain.tcSelectedRow, false);
@@ -166,7 +170,11 @@ class TcListController extends TraceableConfigurationController {
                 this.domain.currentRecordIndex = 0;
                 if (this.domain.tcSelectedRow) {
                     this.domain.partNumberList.push(this.domain.tcSelectedRow.ulPartNumber);
-                    this.domain.partList.push({ "partNo": this.domain.tcSelectedRow.ulPartNumber, "ulsn": this.domain.tcSelectedRow.ulsn });
+                    this.domain.partList.push({
+                        "partNo":   this.domain.tcSelectedRow.ulPartNumber,
+                        "ulsn":     this.domain.tcSelectedRow.ulsn,
+                        "partDesc": this.domain.tcSelectedRow.partDescription
+                    });
                     e.component.selectRows(this.domain.tcSelectedRow, false);
                     e.component.selectRowsByIndexes(0);
                 }
@@ -183,7 +191,11 @@ class TcListController extends TraceableConfigurationController {
                     self.domain.tcSelectedRow = e.key;
                     this.domain.currentRecordIndex = this.traceableConfigList.indexOf(self.domain.tcSelectedRow);
                     this.domain.partNumberList.push( e.key.ulPartNumber );
-                    this.domain.partList.push({ "partNo": e.key.ulPartNumber, "ulsn": e.key.ulsn });
+                    this.domain.partList.push({
+                        "partNo":   e.key.ulPartNumber,
+                        "ulsn":     e.key.ulsn,
+                        "partDesc": e.key.partDescription
+                    });
                     e.component.selectRows(e.key, false);
                 }
             }

@@ -69,7 +69,7 @@
             </div>
         </div>
         <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12" ng-if="!vm.massDataEntry">
-            <li ng-repeat="item in vm.domain.partList"><a ng-click="vm.onGetPart(item)">{{item.partNo}}</a></li>
+            <li ng-repeat="item in vm.domain.partList"><a ng-click="vm.onGetPart(item)">PN : {{item.partNo}} &nbsp&nbsp&nbsp&nbsp Desc : {{item.partDesc}}</a></li>
         </ul>  
         <form id="sfeTcDetailFrom" name="sfeTcDetailFrom" ng-keyup="vm.continueWithoutSaving = false"  novalidate>  
         <div style="display: -webkit-inline-box;" class="col-md-12" ng-if="!vm.massDataEntry">
@@ -142,20 +142,6 @@
                         <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION}}</label> 
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulOperation" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
                         <input class="form-control" ng-model="vm.snUpperLevel.ulOperation" type="text" ng-disabled="true"  name="none" autocomplete="off"/>
-                    </div>
-                </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
-                    <div class='form-group'>
-                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
-                        <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulPartNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulPartNumber" type="text" ng-disabled="true"  name="none" autocomplete="off"/>
-                    </div>
-                </div>
-                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
-                    <div class='form-group'>
-                        <label for="user_lastname">{{vm.vari[0].PART_DESCRIPTION}}</label>
-                        <!-- <input class="form-control" ng-model="vm.snUpperLevel.partDescription" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.partDescription" type="text" ng-disabled="true"  name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
