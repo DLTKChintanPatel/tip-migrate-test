@@ -1,4 +1,4 @@
-// LINT_TAG CFEAAD4C57C36FA90CF74C77B39747544583CDD103A416C1363FD3EA84BB417F
+// LINT_TAG 15F0A4FAC6943B83903BB720BBC2004DDBF9C28ECAE5D81D4095C58FA719318A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,6 +52,7 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.SfePriorityResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UpdateOrSaveSfePriorityRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusRequestDTO;
@@ -59,6 +60,7 @@ import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
+import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.WorkOrderService;
 import com.tiptech.tipqaweb.service.PushNotificationService;
@@ -91,6 +93,9 @@ public class WorkOrderController {
 
     @Autowired
     ItemMasterService itemMasterService;
+
+    @Autowired
+    private ShopFloorService shopFloorService;
 
     @Autowired
     private UserInfo userInfo;
@@ -719,6 +724,27 @@ public class WorkOrderController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
+        return response;
+    }
+
+    @RequestMapping(value = "api/autoAssignCustSerialNumbers", method = RequestMethod.PUT)
+    public SuccessDTO apiAssignCustSerialNumbers(@RequestBody WorkOrderRequestDTO req) {
+        SuccessDTO response = null;
+        try {
+            if (req.validate()) {
+                response = shopFloorService.apiAssignCustSerialNumbers(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new SuccessDTO();
+            String message = e.getMessage();
+            if (StringUtils.isEmpty(message)) {
+                message = e.getClass().getName();
+            }
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
         return response;
     }
 }
