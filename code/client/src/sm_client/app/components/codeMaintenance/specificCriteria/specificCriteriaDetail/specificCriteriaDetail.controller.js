@@ -1,4 +1,4 @@
-// LINT_TAG 540640E90C233C05F1999DB79F062196BBED329FC5B0019903F57C86C20D4079
+// LINT_TAG C0EF12CED151AC75783F1428ADB6CFD68B101D907A4D940B504AEAECCBF02664
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -263,9 +263,23 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             // "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
         };
 
+        this.auditTextAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "IP",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
+            "excludeDocRev":       true
+        };
+
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
+        this.setupAttachBars( this.auditTextAttachSettings );
     }
 
     loadDataOnScreen () {
@@ -596,6 +610,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             } else {
                 this.inspectionLevelDisable = false;
             }
+            this.percentQtyDisable = true;
         } else if ( this.critRecord.planCode == "1916" ) {
             let cls = this.critRecord.classification;
             let level = this.getFieldValue( "classification", cls, "classification", this.classCodeList );
@@ -687,13 +702,20 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                     angular.element( "#specCriteriaDetailWarningModal" ).modal( "show" );
                     deferred.reject();
                 } else {
-                    this.aqlArrayList = [];
+                    let initAqlArrayList = [];
                     for (let item of data.aqlSampleList) {
-                        if (this.aqlArrayList.indexOf(item.aql) == -1) {
-                            this.aqlArrayList.push(item.aql);
+                        if (initAqlArrayList.indexOf(item.aql) == -1) {
+                            initAqlArrayList.push(item.aql);
                         }
                     }
-                    this.aqlArrayList.sort();
+                    let index = 0;
+                    this.aqlArrayList = [];
+                    for (let item of initAqlArrayList) {
+                        this.aqlArrayList.push({
+                            "aql":   item,
+                            "order": index++
+                        });
+                    }
                     deferred.resolve();
                 }
             } );
@@ -1088,6 +1110,37 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         }
     }
 
+    loadAuditInstructionMemoText (rowData) {
+        let memoTextReqDto = {
+            "moduleType":   "IP",
+            "rStatus":      "A",
+            "mtsn":         rowData.instMtsn,
+            "businessUnit": rowData.businessUnit
+        };
+        this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
+        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            return this.dataService.getMemoHistText( memoTextReqDto )
+                .then( data => {
+                    this.auditMemoText = data.data.text;
+                } );
+        } else {
+            this.auditMemoText = "";
+        }
+    }
+
+    getAuditEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.auditMemoText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
     openIpCriteriaHistory() {
         if (this.critRecord && this.critRecord.critSn > 0) {
             let params = {
@@ -1100,6 +1153,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                     angular.element("#specCriteriaDetailWarningModal").modal("show");
                 } else {
                     angular.element("#criteriaAuditTrailModal").modal("show");
+                    this.auditMemoText = "";
                     this.specificCriteriaHistoryListGridConfig = this.listGetGridConfig(this);
                     this.specificCriteriaHistorccyList = [];
                     if (data.ipCriteriaHistList) {
@@ -1125,6 +1179,22 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
+            let dataGrid = getGridInstance( self.specificCriteriaHistoryListGridContainer );
+            let keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 && self.specificCriteriaHistoryList && self.specificCriteriaHistoryList.length > 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                let rowdata = e.component.getSelectedRowsData(0)[0];
+                if (rowdata) {
+                    self.loadAuditInstructionMemoText(rowdata);
+                }
+            } else {
+                self.loadAuditInstructionMemoText(keys[0]);
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            if ( e.data ) {
+                self.loadAuditInstructionMemoText(e.data);
+            }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.specificCriteriaHistoryListGridContainer, self.specificCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -1372,15 +1442,17 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     updateRecordsToElementsRelation(selectedElement) {
-        let elementIds = {};
-        elementIds[selectedElement.elementId] = "T";
+        let elementSpecData = [ {
+            "elementId":  selectedElement.elementId,
+            "isRequired": "T"
+        } ];
         let params = {
             "enableDataCapture": true,
             "moduleFk":          this.critRecord.ipCriteriaPk,
             "moduleRev":         this.critRecord.critRev,
             "moduleName":        "IPS",
             "loginId":           this.userData.loginId,
-            "elementIds":        elementIds,
+            "elementSpecData":   elementSpecData,
             "screenName":        this.name,
             "businessUnit":      this.userData.businessUnit
         };

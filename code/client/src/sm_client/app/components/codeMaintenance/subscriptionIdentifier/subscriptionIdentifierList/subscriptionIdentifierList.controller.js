@@ -1,7 +1,7 @@
-// LINT_TAG 813A2CB529E5DDA8A485E8F264D32B5DABD766E8CF94CE24AAFFE6C9D94A7F5E
+// LINT_TAG D083790B68DB28DC58DE06B96FF49604CDDDAB9F84E5F6C6F9144C7C36F5D395
 'use strict';
 import $log from 'hlog';
-import SubscriptionIdentifierController from '../subscriptionIdentifier.controller'
+import SubscriptionIdentifierController from '../subscriptionIdentifier.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -14,7 +14,7 @@ import {
 
 class SubscriptionIdentifierListController extends SubscriptionIdentifierController {
     constructor(subscriptionIdentifierListService, dataService, $state, subscriptionIdentifierDomain, $stateParams, $q, $scope, $location, $timeout, subscriptionIdentifierService) {
-        super("subscriptionidentifierlist", subscriptionIdentifierListService, dataService, $state, subscriptionIdentifierDomain, $stateParams, $q, $scope)
+        super("subscriptionidentifierlist", subscriptionIdentifierListService, dataService, $state, subscriptionIdentifierDomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -38,8 +38,8 @@ class SubscriptionIdentifierListController extends SubscriptionIdentifierControl
             self.changeSelectedRow();
         });
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.originalGridData.slice(),
-            paginate: false
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
         });
         this.loadData();
     }
@@ -64,14 +64,14 @@ class SubscriptionIdentifierListController extends SubscriptionIdentifierControl
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -90,7 +90,7 @@ class SubscriptionIdentifierListController extends SubscriptionIdentifierControl
                     e.component.selectRowsByIndexes(0);
                     self.subscriptionIdentifierRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.subscriptionIdentifierRowData) {
-                        this.domain.currentSelectedRecord = self.subscriptionIdentifierRowData
+                        this.domain.currentSelectedRecord = self.subscriptionIdentifierRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -121,11 +121,17 @@ class SubscriptionIdentifierListController extends SubscriptionIdentifierControl
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.subscriptionIdentifierGridContainer, self.subscriptionIdentifierGenericName, self.gridConfigList, self.vari[0]);
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            superOnRowScroll(e);
+        };
+
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {
                 this.$state.go('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview');
             } else {
-                this.domain.currentSelectedRecord = e.data
+                this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
                 this.changeSelectedRow();
             }

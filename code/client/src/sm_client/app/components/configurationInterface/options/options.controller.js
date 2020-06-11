@@ -1,4 +1,4 @@
-// LINT_TAG 9903AFEB7B7099B8F0307CFA87FE2270BE8E542DFBEEC0152718BD9944E9BA6F
+// LINT_TAG C960262E9C3E04093F1503DF3F00F4F6A82E5DC2A6EE87850938619A64EF50A8
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -51,7 +51,9 @@ class optionsController extends configurationInterface {
             }
             if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions[this.inboundOptionsDataKey])) {
                 this.interfaceAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.inboundOptionsDataKey]);
-                this.interfaceAgentOptionsData.SNAssignTransTypeList = this.interfaceAgentOptionsData.SNAssignTransTypeList || [];
+                if (this.queryData.mrpType == 'ORACLE') {
+                    this.interfaceAgentOptionsData.SNAssignTransTypeList = this.interfaceAgentOptionsData.SNAssignTransTypeList || [];
+                }
             }
             if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions[this.outboundOptionsDataKey])) {
                 this.outboundAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.outboundOptionsDataKey]);
@@ -160,7 +162,7 @@ class optionsController extends configurationInterface {
             'RSTATUS',
         ];
         this.formatPropertiesForAPI();
-        if (!this.objectIsEmpty(this.interfaceAgentOptionsData) && this.interfaceAgentOptionsData.SNAssignTransTypeList) {
+        if (!this.objectIsEmpty(this.interfaceAgentOptionsData) && this.queryData.mrpType == 'ORACLE' && this.interfaceAgentOptionsData.SNAssignTransTypeList) { //// ............
             this.interfaceAgentOptionsData.SNAssignTransTypeList = this.interfaceAgentOptionsData.SNAssignTransTypeList.map(row => {
                 let newObj = {};
                 allowedSnColumns.forEach(col => {

@@ -1,4 +1,4 @@
-// LINT_TAG 8EBE68EA4AEFE8BD905E8B22930BE3F4B9EACC60BDE1C51CF570E6032E8E1D8E
+// LINT_TAG CED5DAEABADA284F473AD11C446C6413BF6883391810114C3D24576B73CD0DC1
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -345,9 +345,23 @@ class CommonCalibrationListController extends CommonCalibrationController {
             "excludeDocRev":       true
         };
 
+        this.auditTextAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "GT",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
+            "excludeDocRev":       true
+        };
+
         this.setupAttachBars(this.dmTemplateAttachmentSettings);
         this.setupAttachBars(this.visibleAttachmentSettings);
         this.setupAttachBars(this.instructionAttachSettings);
+        this.setupAttachBars( this.auditTextAttachSettings );
     }
 
     loadDataOnScreen() {
@@ -902,6 +916,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
                     angular.element("#commonCalibrationDetailWarningModal").modal("show");
                 } else {
                     angular.element("#commonCalibrationAuditTrailModal").modal("show");
+                    this.auditMemoText = "";
                     this.commonCalibrationHistoryListGridConfig = this.listGetGridConfig(this);
                     this.commonCalibrationHistoryList = [];
                     if (data.commonCalibrationHistList) {
@@ -938,13 +953,26 @@ class CommonCalibrationListController extends CommonCalibrationController {
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             superOnContentReady(e);
+            let dataGrid = getGridInstance( self.commonCalibrationListGridContainer );
+            let keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 && self.commonCalibrationHistoryList && self.commonCalibrationHistoryList.length > 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                let rowData = e.component.getSelectedRowsData(0)[0];
+                if (rowData) {
+                    self.loadAuditInstructionMemoText(rowData);
+                }
+            } else {
+                self.loadAuditInstructionMemoText(keys[0]);
+            }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             // self.domain.clear();
         };
         gridConfig.onRowClick = (e) => {
-
+            if ( e.data ) {
+                self.loadAuditInstructionMemoText(e.data);
+            }
         };
         gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);
@@ -959,6 +987,37 @@ class CommonCalibrationListController extends CommonCalibrationController {
             activatePivotGrid(e, self.vari[0], self.pivotGridConfig, self.ncListGridData);
         };
         return gridConfig;
+    }
+
+    loadAuditInstructionMemoText (rowData) {
+        let memoTextReqDto = {
+            "moduleType":   "GT",
+            "rStatus":      "A",
+            "mtsn":         rowData.instMtsn,
+            "businessUnit": rowData.businessUnit
+        };
+        this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
+        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            return this.dataService.getMemoHistText( memoTextReqDto )
+                .then( data => {
+                    this.auditMemoText = data.data.text;
+                } );
+        } else {
+            this.auditMemoText = "";
+        }
+    }
+
+    getAuditEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.auditMemoText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 
     emptyDescriptionFields() {

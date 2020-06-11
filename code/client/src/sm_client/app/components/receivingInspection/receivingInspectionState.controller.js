@@ -1,4 +1,4 @@
-// LINT_TAG 35B1973455A7040BEC94CEEB161D142C4DD30D9A8B26B981FD88C95FE92E705F
+// LINT_TAG 6CAE122F0385D13092C6F15707E1601489D790825291BD52E69C2C62C4DD6219
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -186,52 +186,62 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     openInitiationModal() {
-        if (this.state.current.name.includes('receivinginspectionlist')) {
-            let params = {};
-            params.risn = this.domain.currentSelectedRI.risn;
-            params.businessUnit = this.userData.businessUnit;
-            this.dataService.getRIIdent(params).then(result => {
-                $log.info("getRIIdent results: ", result);
-                let data = result.data;
-                if (data.message) {
-                    this.warningMessage = this.getVariMessage(data.message);
-                    angular.element('#warningMessRiIdent').modal('show');
+        this.lockRecord(this.domain.currentSelectedRI.risn).then( () => {
+            if (this.domain.lockedSn == this.domain.currentSelectedRI.risn) {
+                if (this.state.current.name.includes('receivinginspectionlist')) {
+                    let params = {};
+                    params.risn = this.domain.currentSelectedRI.risn;
+                    params.businessUnit = this.userData.businessUnit;
+                    this.dataService.getRIIdent(params).then(result => {
+                        $log.info("getRIIdent results: ", result);
+                        let data = result.data;
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            angular.element('#warningMessRiIdent').modal('show');
+                        } else {
+                            let riRecord = data.riRecord;
+                            riRecord.dateInsp = riRecord.dateInsp ? new Date(riRecord.dateInsp) : null;
+                            riRecord.dateCreated = riRecord.dateCreated ? new Date(riRecord.dateCreated) : null;
+                            this.domain.riIdentRec = data;
+                            if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
+                                this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                            }
+                            this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
+                        }
+                    });
+                }
+                if (this.domain.currentSelectedRI.inspOrigin != 'R') {
+                    this.messageDialogBoxService.show('ASSIGN_SERIAL_TO_SI', this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then( response => {
+                        switch ( response ) {
+                            case this.enums.MESSAGE_DIALOG_BOX.YES:
+                                this.findFormLoaded.riserialmodal = true;
+                                this.timeout(() => {
+                                    openRISerialNumberModal(this);
+                                }, 0);
+                                break;
+                            case this.enums.MESSAGE_DIALOG_BOX.NO:
+                                this.RIInitiationClickOK();
+                                break;
+                            default:
+                                break;
+                        }
+                    });
                 } else {
-                    let riRecord = data.riRecord;
-                    riRecord.dateInsp = riRecord.dateInsp ? new Date(riRecord.dateInsp) : null;
-                    riRecord.dateCreated = riRecord.dateCreated ? new Date(riRecord.dateCreated) : null;
-                    this.domain.riIdentRec = data;
-                    if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
-                        this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
-                    }
-                    this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
+                    this.domain.riAssociatedSubTierSuppliersGridData = [];
+                    this.riSelectSIModalHasClosed = false;
+                    this.findFormLoaded.riinitiationmodal = true;
+                    this.timeout(() => {
+                        openRIInitiationModal(this);
+                    }, 0);
                 }
-            });
-        }
-        if (this.domain.currentSelectedRI.inspOrigin != 'R') {
-            this.messageDialogBoxService.show('ASSIGN_SERIAL_TO_SI', this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then( response => {
-                switch ( response ) {
-                    case this.enums.MESSAGE_DIALOG_BOX.YES:
-                        this.findFormLoaded.riserialmodal = true;
-                        this.timeout(() => {
-                            openRISerialNumberModal(this);
-                        }, 0);
-                        break;
-                    case this.enums.MESSAGE_DIALOG_BOX.NO:
-                        this.RIInitiationClickOK();
-                        break;
-                    default:
-                        break;
-                }
-            });
-        } else {
-            this.domain.riAssociatedSubTierSuppliersGridData = [];
-            this.riSelectSIModalHasClosed = false;
-            this.findFormLoaded.riinitiationmodal = true;
-            this.timeout(() => {
-                openRIInitiationModal(this);
-            }, 0);
-        }
+            } else {
+                this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    cancelSerialModal() {
+        this.unlockRecord(this.domain.currentSelectedRI.risn);
     }
 
     updateSiSerialList(data) {
@@ -397,6 +407,10 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         });
     }
 
+    RIInitiationClickCancel() {
+        this.unlockRecord(this.domain.currentSelectedRI.risn);
+    }
+
     RIInitiationClickOK() {
         this.riAssocaitedSubTierSuppliersCLickOk().then(() => {
             if (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R") {
@@ -528,6 +542,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     promise = promise.then(() => this.updateSiRecord());
                 }
                 promise.then(() => {
+                    this.unlockRecord(this.domain.currentSelectedRI.risn);
                     // this.domain.actualCriteriaGridData = data.riCriteriaRecords;
                     // this.domain.RICriteriaListData = angular.copy(data.riCriteriaRecords);
                     if (this.$state.current.name == "app.receivinginspection.receivinginspectioncriteria") {
@@ -657,6 +672,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
             }
+            this.unlockRecord(this.domain.currentSelectedRI.risn);
         });
     }
 
@@ -721,6 +737,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 this.domain.savedDataConfirmMsgs = [];
                 this.warningMessage = errorMsg;
                 angular.element('#riinspwarningmodal').modal('show');
+                this.unlockRecord(this.domain.currentSelectedRI.risn);
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (this.domain.savedDataConfirmMsgs && this.domain.savedDataConfirmMsgs.length > 0) {
@@ -822,29 +839,33 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     // Modify key Data
     showModifyKeyData() {
-        this.keyDataGridData = [];
-        this.keyDataModified = false;
-        this.keyDataModifiedRow = null;
-        this.keyDataSavedRow = null;
-        this.currentSelectedKeyData = {};
-        this.currentSelectedKeyDataIndex = 0;
-        if (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.riRecord.risn == this.domain.currentSelectedRI.risn) {
-            this.keyDataOriginalData = angular.copy(this.domain.modifiedRiIdentRec.transactList);
-            this.loadKeyDataGrid();
-        } else {
-            let params = {
-                "risn":         this.domain.currentSelectedRI.risn,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.receivingInspectionService.getRIIdent(params).then(data => {
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.keyDataOriginalData = data.transactList ? data.transactList : [];
+        this.lockRecord(this.domain.currentSelectedRI.risn).then( () => {
+            if (this.domain.lockedSn == this.domain.currentSelectedRI.risn) {
+                this.keyDataGridData = [];
+                this.keyDataModified = false;
+                this.keyDataModifiedRow = null;
+                this.keyDataSavedRow = null;
+                this.currentSelectedKeyData = {};
+                this.currentSelectedKeyDataIndex = 0;
+                if (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.riRecord.risn == this.domain.currentSelectedRI.risn) {
+                    this.keyDataOriginalData = angular.copy(this.domain.modifiedRiIdentRec.transactList);
                     this.loadKeyDataGrid();
+                } else {
+                    let params = {
+                        "risn":         this.domain.currentSelectedRI.risn,
+                        "businessUnit": this.userData.businessUnit
+                    };
+                    this.receivingInspectionService.getRIIdent(params).then(data => {
+                        if (data.message) {
+                            this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.keyDataOriginalData = data.transactList ? data.transactList : [];
+                            this.loadKeyDataGrid();
+                        }
+                    });
                 }
-            });
-        }
+            }
+        });
     }
 
     loadKeyDataGrid() {
@@ -861,6 +882,10 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         angular.element('#modifyKeyDataModal').modal('show');
     }
 
+    modifyKeyDataCancel() {
+        this.unlockRecord(this.domain.currentSelectedRI.risn);
+    }
+
     modifyKeyDataClickOk() {
         let fromHost = false;
         for (let row of this.keyDataCurrentData) {
@@ -872,20 +897,18 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             this.warningMessage = this.vari[0].FROM_HOST_WARNING;
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.messageDialogBoxService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(res2 => {
-                        if (res2 == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                            this.saveKeyDataToDb();
-                            angular.element('#modifyKeyDataModal').modal('hide');
-                        }
+                    this.messageDialogBoxService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.saveKeyDataToDb();
+                        angular.element('#modifyKeyDataModal').modal('hide');
                     });
+                } else {
+                    this.unlockRecord(this.domain.currentSelectedRI.risn);
                 }
             });
         } else {
-            this.messageDialogBoxService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
-                if (res == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                    this.saveKeyDataToDb();
-                    angular.element('#modifyKeyDataModal').modal('hide');
-                }
+            this.messageDialogBoxService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.saveKeyDataToDb();
+                angular.element('#modifyKeyDataModal').modal('hide');
             });
         }
     }
@@ -1050,11 +1073,14 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             "serialOnly":   false
         };
         this.receivingInspectionService.saveRITransactList(params).then(data => {
-            if (!data.message) {
+            if ( data.message ) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
                 this.keyDataOriginalData = data.transactList;
                 this.cancelKeyDataChanges();
                 this.scope.$broadcast('RECEIVING_INSPECTION_RECORD_CHANGED');
             }
+            this.unlockRecord(this.domain.currentSelectedRI.risn);
         });
     }
 

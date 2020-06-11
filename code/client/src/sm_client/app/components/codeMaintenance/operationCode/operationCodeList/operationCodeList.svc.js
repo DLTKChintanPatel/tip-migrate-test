@@ -235,6 +235,11 @@ class OperationCodeListService {
                 "caption":   lang.PLAN_NUMBER
             },
             {
+                "alignment": 'center',
+                "dataField": 'planRevision',
+                "caption":   lang.PLAN_REVISION
+            },
+            {
                 "alignment":          'center',
                 "dataField":          'commonOperation',
                 "caption":            lang.COMMON_OPERATION,

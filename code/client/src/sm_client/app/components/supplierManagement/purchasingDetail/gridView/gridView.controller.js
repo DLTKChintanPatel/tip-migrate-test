@@ -1,9 +1,9 @@
-// LINT_TAG 2E1A7187A9C83320AC8AA4027DABBE838E2E624E716917F75D6DCC5F2D446867
+// LINT_TAG C8DA0BE91D7BECDF89ADDA7AA77920697F314E279DCFF76981EB2457618BC4DC
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../../grid/grid.controller';
 
 class GridViewController extends PurchasingDetailController {
     constructor(gridViewService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -13,6 +13,7 @@ class GridViewController extends PurchasingDetailController {
         this.gridViewService = gridViewService;
         this.vari = this.dataService.returnLanguage();
         this.fromName = $state.previousState.name;
+        this.timeout = $timeout;
         $log.info("previous state: " + this.fromName);
 
         this.routeCode = "";
@@ -63,6 +64,15 @@ class GridViewController extends PurchasingDetailController {
         gridConfig['columns'] = this.gridViewService.getGridViewGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
+        gridConfig.scrolling = {
+            "mode":            "infinite",
+            "showScrollbar":   "always",
+            "useNative":       false,
+            "scrollByContent": true,
+            "scrollByThumb":   true
+        };
+        gridConfig.focusedRowEnabled = true;
+        gridConfig.keyExpr = [ "poNumber", "poLine", "releaseNumber", "businessUnit", "routeCode", "inspRequired", "poLineStatus", "hostOrganization", "revision" ];
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -84,22 +94,23 @@ class GridViewController extends PurchasingDetailController {
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
                 this.gridViewService.sortedFilteredGpoLineList = this.mapSource.store()._array;
+                this.mapSource.load()
+                    .done(function (items) {
+                        $log.info('My filtered datasource', items);
+                        self.gridViewService.sortedFilteredGpoLineList = items;
+                        self.gridViewService.anyPurchaseOrders =  self.gridViewService.sortedFilteredGpoLineList.length > 1;
+                        //set first row selected
+                        if (self.gridViewService.opLineIndex == null) {
+                            self.gridViewService.opLineIndex = 0;
+                        }
+                        if (self.gridViewService.sortedFilteredGpoLineList.length > 0) {
+                            this.gridViewService.getPurchaseLineData(e.data);
+                            self.updateHeaderSection(self.gridViewService.sortedFilteredGpoLineList[self.gridViewService.opLineIndex]);
+                            self.changeSelectedRow();
+                        }
+                    });
             }
             this.gridViewService.anyPurchaseOrders =  this.gridViewService.sortedFilteredGpoLineList.length > 1;
-            this.mapSource.load()
-                .done(function (items) {
-                    $log.info('My filtered datasource', items);
-                    self.gridViewService.sortedFilteredGpoLineList = items;
-                    self.gridViewService.anyPurchaseOrders =  self.gridViewService.sortedFilteredGpoLineList.length > 1;
-                    //set first row selected
-                    if (self.gridViewService.opLineIndex == null) {
-                        self.gridViewService.opLineIndex = 0;
-                    }
-                    if (self.gridViewService.sortedFilteredGpoLineList.length > 0) {
-                        self.updateHeaderSection(self.gridViewService.sortedFilteredGpoLineList[self.gridViewService.opLineIndex]);
-                        self.changeSelectedRow();
-                    }
-                });
         };
 
         gridConfig['onRowClick'] = (e) => {
@@ -107,8 +118,19 @@ class GridViewController extends PurchasingDetailController {
             var dataGrid = getGridInstance(this.gridContainer);
             if (dataGrid._options.selection.mode == "single") {
                 // this.gridViewService.currentRecordIndex = this.gridViewService.poLineList.indexOf(e.selectedRowsData[0]);
-                this.updateHeaderSection(e.data);
-                this.$state.go('app.suppliermanagement.purchasingdetail.poline', {});
+                let delayed = false;
+                if (gridDoubleClick(e)) {
+                    this.gridViewService.getPurchaseLineData(e.data);
+                    this.updateHeaderSection(e.data);
+                    this.$state.go('app.suppliermanagement.purchasingdetail.poline', {});
+                } else {
+                    this.timeout(() => {
+                        this.gridViewService.getPurchaseLineData(e.data);
+                    }, 350);
+                    this.updateHeaderSection(e.data);
+                    this.gridViewService.opLineIndex = e.rowIndex;
+                    this.changeSelectedRow();
+                }
             }
         };
 
@@ -155,8 +177,6 @@ class GridViewController extends PurchasingDetailController {
         this.gridViewService.purchaseData.poLine = rowData.poLine;
         //this.gridViewService.purchaseData.shipmentNumber = rowData.shipmentNumber;
         this.gridViewService.purchaseData.businessUnit = rowData.businessUnit;
-
-        this.gridViewService.getPurchaseLineData(rowData);
     }
 
     updatePOLines() {
@@ -239,6 +259,10 @@ class GridViewController extends PurchasingDetailController {
         let selectedRowData = this.gridViewService.sortedFilteredGpoLineList[this.gridViewService.opLineIndex];
         dataGrid.selectRows(selectedRowData, false);
         this.gridViewService.origPoLine = angular.copy(selectedRowData);
+        dataGrid.option('focusedRowIndex', this.gridViewService.opLineIndex);
+
+        // let element = dataGrid.getRowElement(this.gridViewService.opLineIndex);
+        // dataGrid.getScrollable().scrollToElement(element);
     }
 }
 

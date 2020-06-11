@@ -1137,7 +1137,7 @@
                 <div class="row margin-btn-rows">
                     <div class="slimAttachmentBar col-md-12 col-sm-12" id="witnessCommentsArea" >
                         <span>
-                        <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].WITNESS_COMMENTS}}">{{vm.vari[0].WITNESS_COMMENTS}}</label>
+                        <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].WITNESS_COMMENTS}}" ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WITNESS_COMMENTS}}</label>
                             <label ng-disabled="!vm.witnessAuthenticated" ng-click="vm.openZoomMemoFindForm(vm.witnessCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span><span class="required">*</span>
                         <textarea class="form-control form-control-static" rows="3" ng-model="vm.witnessComments" ng-disabled="!vm.witnessAuthenticated"></textarea>

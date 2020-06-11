@@ -1,4 +1,4 @@
-// LINT_TAG 826D0121A50E4F1FF8E360D4FD81851B6598A199D9836F3676EC77F9A9D23A0F
+// LINT_TAG 9ED490D7D77D26AAB265E4F1C0BB551067B2C23F6E121D52C66BAC0278A3CB0
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -54,6 +54,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.requiredToolsGridContainer = this.enums.REQUIRED_TOOLS_GRID_CONTAINER;
         this.requiredToolsGenericName = this.enums.REQUIRED_TOOLS_GENERIC_NAME;
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
+        this.specificCalibrationHistoryListGridContainer = this.enums.SPECIFIC_CALIBRATION_HISTORY_LIST_GRID_CONTAINER;
+        this.specificCalibrationHistoryListGenericName = this.enums.SPECIFIC_CALIBRATION_HISTORY_LIST_GENERIC_NAME;
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "specificCalibrationDetail tip:logout" );
@@ -382,9 +384,23 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             "excludeDocRev":       true
         };
 
+        this.auditTextAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "GT",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
+            "excludeDocRev":       true
+        };
+
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
+        this.setupAttachBars( this.auditTextAttachSettings );
     }
 
     loadDataOnScreen () {
@@ -876,6 +892,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                     angular.element( "#specificCalibrationDetailWarningModal" ).modal( "show" );
                 } else {
                     angular.element( "#specificCalibrationAuditTrailModal" ).modal( "show" );
+                    this.auditMemoText = "";
                     this.specificCalibrationHistoryListGridConfig = this.listGetGridConfig( this );
                     this.specificCalibrationHistoryList = [];
                     if ( data.gtCalCriteriahst ) {
@@ -912,13 +929,26 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
+            let dataGrid = getGridInstance( self.specificCalibrationHistoryListGridContainer );
+            let keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 && self.specificCalibrationHistoryList && self.specificCalibrationHistoryList.length > 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                let rowData = e.component.getSelectedRowsData(0)[0];
+                if (rowData) {
+                    self.loadAuditInstructionMemoText(rowData);
+                }
+            } else {
+                self.loadAuditInstructionMemoText(keys[0]);
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-
+            if ( e.data ) {
+                self.loadAuditInstructionMemoText(e.data);
+            }
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -933,6 +963,37 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
         };
         return gridConfig;
+    }
+
+    loadAuditInstructionMemoText (rowData) {
+        let memoTextReqDto = {
+            "moduleType":   "GT",
+            "rStatus":      "A",
+            "mtsn":         rowData.instMtsn,
+            "businessUnit": rowData.businessUnit
+        };
+        this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
+        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            return this.dataService.getMemoHistText( memoTextReqDto )
+                .then( data => {
+                    this.auditMemoText = data.data.text;
+                } );
+        } else {
+            this.auditMemoText = "";
+        }
+    }
+
+    getAuditEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.auditMemoText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 
     emptyDescriptionFields() {

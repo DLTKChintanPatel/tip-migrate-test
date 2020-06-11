@@ -1,4 +1,4 @@
-// LINT_TAG C5706F8B97142F39FEB18FDE6C51F5D87290017E0127E7B39CFB09467E1F3F79
+// LINT_TAG 3B928FC991EF081869B1C7EBE6A71C95ADF3AAF203AE059710D41CDB281D1AE1
 'use strict';
 import $log from 'hlog';
 import ProgramToNotificationRelationController from '../programToNotificationRelation.controller';
@@ -508,7 +508,7 @@ class ProgramToNotificationRelationListController extends ProgramToNotificationR
                         this.dataLoading = true;
                         this.critRecord.instText = data.memoHtml;
                     } else {
-                        this.critRecord.instText = "";                    
+                        this.critRecord.instText = "";
                     }
                     this.dataLoading = false;
                     deferred.resolve();
@@ -534,8 +534,20 @@ class ProgramToNotificationRelationListController extends ProgramToNotificationR
                     angular.element( "#programToNotificationRelationDetailWarningModal" ).modal( "show" );
                     deferred.reject();
                 } else {
+                    let initAqlArrayList = [];
+                    for (let item of data.aqlSampleList) {
+                        if (initAqlArrayList.indexOf(item.aql) == -1) {
+                            initAqlArrayList.push(item.aql);
+                        }
+                    }
+                    let index = 0;
                     this.aqlArrayList = [];
-                    this.aqlArrayList =  data.aqlSampleList;
+                    for (let item of initAqlArrayList) {
+                        this.aqlArrayList.push({
+                            "aql":   item,
+                            "order": index++
+                        });
+                    }
                     deferred.resolve();
                 }
             } );

@@ -1,4 +1,4 @@
-// LINT_TAG 21BBE8EAF4A1370650E3FB6C78A44B9750F1E890FA517FF9008558AABD9EE6B5
+// LINT_TAG EEF61CAF95747CC665317D9F2FCDB6CFB2FA304755E878C3D9A4E75BEAF52FDC
 'use strict';
 
 class specificCriteriaListService {
@@ -171,7 +171,7 @@ class specificCriteriaListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'bileteralTolerance',
+                "dataField": 'bilateralTolerance',
                 "caption":   lang.BILETERAL_TOLERANCE
             },
             {

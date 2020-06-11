@@ -1,4 +1,4 @@
-// LINT_TAG 6D40AEE4BF83420B7E72F175E6028D8532E95201ABB029A2EB0425B7806D75A0
+// LINT_TAG 42A4E1865D1A0772CAA84F7B94D47563C90F9BE314150952B0C2608AFC671523
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -6,6 +6,7 @@ import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindFo
 import ComponentController from '../components.controller';
 import GridController, { getGridInstance, getToolBarConfig, gridDoubleClick, initGridStateStoring } from '../grid/grid.controller';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import { openEmailReport } from './../common/emailReport/emailReport.controller';
 
 class CorrectiveActionController extends ComponentController {
     constructor ( name, dataService, correctiveactiondomain, correctiveactionservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile, notificationService) {
@@ -128,10 +129,13 @@ class CorrectiveActionController extends ComponentController {
 
     /**Save screen to custom elements relation in database */
     updateRecordsToElementsRelation ( ) {
-        let elementIds = {};
-        for ( let element in this.lookUpUIElementById) {
+        let elementSpecData = [];
+        for (let element in this.lookUpUIElementById) {
             if ( this.lookUpUIElementById[element].isCustomElement ) {
-                elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                let spec = {};
+                spec.elementId = this.lookUpUIElementById[element].elementId;
+                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                elementSpecData.push(spec);
             }
         }
         if ( this.hasCustomElement && this.isCustomElementUpdated ) {
@@ -141,7 +145,7 @@ class CorrectiveActionController extends ComponentController {
                 "moduleRev":         this.caType.typeRev,
                 "moduleName":        "CA",
                 "loginId":           this.userData.loginId,
-                "elementIds":        elementIds,
+                "elementSpecData":   elementSpecData,
                 "screenName":        this.name,
                 "businessUnit":      this.userData.businessUnit
             };
@@ -185,7 +189,7 @@ class CorrectiveActionController extends ComponentController {
     }
 
     isProcessEnabled () {
-        return this.domain.getProcessEnabled();
+        return this.domain.getProcessEnabled() && !this.domain.lockedByOther;
     }
 
     isReassignEnabled () {
@@ -199,6 +203,7 @@ class CorrectiveActionController extends ComponentController {
             this.domain.getCaRecord().casn > 0 &&
             (!this.domain.getCaRecord().isCaViewOnly || this.domain.getCaRecord().isCaViewOnly == false ) &&
             this.domain.getCaRecord().caStatus != 'CLS' &&  this.domain.getCaRecord().caStatus != 'VD' &&
+            !this.domain.lockedByOther &&
             this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T');
     }
 
@@ -412,16 +417,17 @@ class CorrectiveActionController extends ComponentController {
             "lockSN":       casn,
         };
 
-        this.dataService.lockCa(params).then( result => {
+        return this.dataService.lockCa(params).then( result => {
             if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
                 this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
                 this.domain.lockedByOther = false;
+                this.domain.lockedSn = casn;
+                this.domain.setSelectedViewOnlyStatus( false );
+            } else {
+                this.domain.lockedSn = 0;
             }
-            this.domain.setSelectedViewOnlyStatus( false );
             this.setReassignButton();
         });
-
-        this.domain.lockedSn = casn;
     }
 
     checkRecordLockStatus(lockSn) {
@@ -606,6 +612,9 @@ class CorrectiveActionController extends ComponentController {
     allowReverse () {
         let row = this.domain.getSelectedListRow();
         if ( !row ) {
+            return false;
+        }
+        if ( this.domain.lockedByOther ) {
             return false;
         }
         if ( row.caStatus === 'NEW' || row.caStatus === 'VD' ) {
@@ -938,6 +947,12 @@ class CorrectiveActionController extends ComponentController {
         return;
     }
 
+    emailReport() {
+        if ( this.validateRequestData() ) {
+            openEmailReport(this, this.prepParamsForReport(), 'CaReportRequestDTO');
+        }
+    }
+
     validateRequestData () {
         let isValid = true;
         if ( !this.canumber || !this.userData.businessUnit ) {
@@ -953,16 +968,22 @@ class CorrectiveActionController extends ComponentController {
     reassignCaPrompt () {
         this.caRecord = this.domain.getCaRecord();
         this.caType = this.domain.getCaType();
-        if ( !this.isNullOrEmpty( this.caRecord.casn ) ) {
+        if ( !this.isNullOrEmpty( this.domain.selectedListRow.casn ) ) {
             if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element( '#warningMessCa' ).modal( 'show' );
             } else {
+                this.lockCa(this.domain.selectedListRow.casn).then( () => {
+                    if (this.domain.lockedSn == this.domain.selectedListRow.casn) {
                 this.findFormLoaded.reassign = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     angular.element( '#reassignModel' ).modal( 'show' );
                     openReassignModal( this.caType, this, "CA", this.domain.getCaPwadmin().allowReassignEmailCc == 'T');
                 }, 0);
+                    } else {
+                        this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+                });
             }
         } else {
             this.warningMessage = this.vari[0].SAVE_CA_FIRST;
@@ -993,11 +1014,17 @@ class CorrectiveActionController extends ComponentController {
                     angular.element( '#warningMessCa' ).modal( 'show' );
                     this.scope.$broadcast( 'CA_REASSIGNED' );
                 }
+                this.unlockCa(this.domain.selectedListRow.casn);
             } );
         } else {
             this.warningMessage = this.vari[0].SAVE_CA_FIRST;
             angular.element( '#warningMessCa' ).modal( 'show' );
+            this.unlockCa(this.domain.selectedListRow.casn);
         }
+    }
+
+    cancelReassignModal() {
+        this.unlockCa(this.domain.selectedListRow.casn);
     }
 
     updateCaRecordFieldAfterReassign ( self, data ) {

@@ -1,4 +1,4 @@
-// LINT_TAG F911BC05A60E8E708AFB52184E551CFC03545467F6E3D4A558EDF8FFC737F8AB
+// LINT_TAG F5FBBBEED2315AB3E82227CD92184F4B7D8D349ABA04CCDAD9337FEB3F997C87
 'use strict';
 import $log from 'hlog';
 import ExportClassificationController from '../exportClassification.controller';
@@ -67,7 +67,7 @@ class ExportClassificationListController extends ExportClassificationController 
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -129,6 +129,11 @@ class ExportClassificationListController extends ExportClassificationController 
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
                 this.changeSelectedRow();
             }
+        };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            superOnRowScroll(e);
         };
 
         return gridConfig;

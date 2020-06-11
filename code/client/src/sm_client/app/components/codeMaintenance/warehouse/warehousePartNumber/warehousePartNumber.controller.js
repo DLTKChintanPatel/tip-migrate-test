@@ -1,4 +1,4 @@
-// LINT_TAG F10E6E92BDD57E338B6A7DC9BEAF03D57E1EFFCDD9D190218AE9E0921320A34E
+// LINT_TAG DDFAD7A9D1A58EADF295E63C415E40320CA6293602B6C74CFF463F79C2C469D3
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller';
@@ -51,7 +51,7 @@ class WarehousePartNumberController extends WarehouseController {
         this.warehousePartNumberService.getWareHousePartNumberRelation(params).then(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                //TODO: show modal
+                angular.element('#warehousePartNumberWarningModal').modal('show');
             } else {
                 if (data.warehouseItemRelationList) {
                     let modifiedData = data.warehouseItemRelationList.map(row => {

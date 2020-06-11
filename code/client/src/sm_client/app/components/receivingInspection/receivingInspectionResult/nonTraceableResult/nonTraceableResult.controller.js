@@ -1,4 +1,4 @@
-// LINT_TAG 239A4ABE301785F907407C3243480782A81B6BF6DF03DCB5D3B7B17D1D2C85E5
+// LINT_TAG 71C9C5A417FD057CEA4FED681981BD4D68D1D466CF06C98EB02BD7AB7C5B6616
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -37,9 +37,9 @@ class NonTraceableResultController extends RIResultController {
         // this.quantities = {};
         // this.previousQuantity = {};
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', () => {
-            if (this.isTraceControlled()) {
-                this.$state.go('app.receivinginspection.traceableresult');
-            }
+            // if (this.isTraceControlled()) {
+            //     this.$state.go('app.receivinginspection.traceableresult');
+            // }
         });
         if (this.$stateParams && this.$stateParams.ncsn > 0 && this.$state.previousState.name.includes("app.nonconformance")) {
             this.initializeRiIdentificationFields().then(() =>{

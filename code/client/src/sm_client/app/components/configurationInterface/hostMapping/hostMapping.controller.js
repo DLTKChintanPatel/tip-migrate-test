@@ -1,5 +1,5 @@
-// LINT_TAG 30D00EF78351EDE5B6C62D580EFA9039923501DFBF198C17B63B09B9AEE2ECF8
-// LINT_TAG CCC73954562786E1ADD440FFEAD825934FF19ED4880B9ECBA181604F26323E8D
+// LINT_TAG 21EAE55F54FF4FF0E6468F2AE3298AD2C39D75918944B64ED15DC4BBA6D29716
+// LINT_TAG CDB5A04249F89B3BAAA7764FDF9F64A20C980E701CF179612A909CC7099832DB
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -62,6 +62,7 @@ class hostMappingController extends configurationInterface {
         this.CompanyID = options.CompanyID;
         this.organizations = options.Organizations;
         this.warehouses = options.Warehouses;
+        this.masterOrganizationCode = options.MasterItemOrganization;
         if (agent.mrpType == 'DELTEK') {
             this.loadGridForDeltek(options);
         }
@@ -84,8 +85,10 @@ class hostMappingController extends configurationInterface {
         let agentOptionsJson = JSON.parse(agentOptionsString);
         if (agent.interfaceType.includes('TOQA')) {
             agentOptionsJson["TOracleToQAOptions.Data"].OrganizationID = this.hostOrganization;
+            agentOptionsJson["TOracleToQAOptions.Data"].MasterItemOrganization = this.masterOrganizationCode;
         } else if (agent.interfaceType.includes('QATO')) {
             agentOptionsJson["TQAToOracleOptions.Data"].OrganizationID = this.hostOrganization;
+            agentOptionsJson["TOracleToQAOptions.Data"].MasterItemOrganization = this.masterOrganizationCode;
         }
 
         return {

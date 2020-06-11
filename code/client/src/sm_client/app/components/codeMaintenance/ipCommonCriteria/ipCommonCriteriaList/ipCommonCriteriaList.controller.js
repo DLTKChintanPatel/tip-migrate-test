@@ -1,4 +1,4 @@
-// LINT_TAG C92074754FD2AEE064C645D9BEF4F2C62839EA0115553CF09D4996A401C4FA68
+// LINT_TAG C54595461E0CA3B75476872913B935B8C57357F2C54FD9B0A612A7F6A3009CE1
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -100,6 +100,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             "mode": "virtual"
         };
         gridConfig.height = 500;
+        gridConfig.keyExpr = [ 'ipCommCritPk', 'businessUnit' ];
+        gridConfig.focusedRowEnabled = true;
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
             'editing.allowUpdating': false,
@@ -125,6 +127,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     this.critRowData = e.component.getSelectedRowsData( 0 )[0];
                     this.ipcommoncriteriadomain.setSelectedListRow( this.critRowData );
                     this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.indexOf( this.critRowData );
+                    dataGrid.option("focusedRowIndex", this.ipcommoncriteriadomain.currentCritRecordIndex );
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
@@ -197,7 +200,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.ipCommonCriteriaListGridContainer );
         dataGrid.selectRows( this.ipcommoncriteriadomain.selectedListRow, false );
-        this.scrollToSelectedListRow( this.ipcommoncriteriadomain.currentCritRecordIndex );
+        // this.scrollToSelectedListRow( this.ipcommoncriteriadomain.currentCritRecordIndex );
+        dataGrid.option("focusedRowIndex", this.ipcommoncriteriadomain.currentCritRecordIndex );
         this.updateHeaderInfo( this.ipcommoncriteriadomain.selectedListRow );
     }
 
@@ -313,7 +317,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'bileteralTolerance',
+                "dataField": 'bilateralTolerance',
                 "caption":   lang.BILETERAL_TOLERANCE
             },
             {

@@ -1,4 +1,4 @@
-// LINT_TAG 21E52733BF6A8A3C2974881E1C2379B56D698ECAED51D2BAD4E0419E6F56670E
+// LINT_TAG 787BFEA622D5F32ABE6E2DED95C958C92089925C2AD8CE56E9D0D11CCD2626E2
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -28,11 +28,10 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.repaintGrid = false;
         this.firstLoad = true;
         this.commoncalibrationdomain.deleteDisable = true;
-        if(this.commoncalibrationdomain.accessType != "E"){
+        if (this.commoncalibrationdomain.accessType != "E") {
             this.commoncalibrationdomain.createNewDisable = true;
             this.commoncalibrationdomain.deleteDisable = true;
-        }
-        else{
+        } else {
             this.commoncalibrationdomain.createNewDisable = false;
             this.commoncalibrationdomain.deleteDisable = false;
         }
@@ -84,7 +83,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
             this.commoncalibrationdomain.newQueryExecuted = false;
             this.commoncalibrationdomain.currentRecordIndex = 0;
         }
-        if(!this.commonCalibrationList || this.commonCalibrationList.length == 0){
+        if (!this.commonCalibrationList || this.commonCalibrationList.length == 0) {
             this.commoncalibrationdomain.deleteDisable = true;
         }
     }
@@ -184,7 +183,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
             $log.info( 'onInitNewRow', e );
         };
         gridConfig.onRowPrepared = (e) => {
-            $(e.rowElement).attr({'data-row-index': e.rowIndex + 1});
+            $(e.rowElement).attr({ 'data-row-index': e.rowIndex + 1 });
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.commonCalibrationListGridContainer, this.commonCalibrationListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -273,39 +272,81 @@ class CommonCalibrationListController extends CommonCalibrationController {
                 "caption":   lang.MINIMUM_DECIMAL_PRECISION
             },
             {
-                "alignment": 'center',
-                "dataField": 'specMin',
-                "caption":   lang.MINIMUM
+                "alignment":    'center',
+                "dataField":    'specMin',
+                "caption":      lang.MINIMUM,
+                "cellTemplate": function ( container, options ) {
+                    if (options.data.specMin != null && options.data.minimumDecimalPrecision != null) {
+                        container[0].innerText = Number(options.data.specMin).toFixed(options.data.minimumDecimalPrecision);
+                    } else {
+                        container[0].innerText = options.data.specMin;
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'specMax',
+                "caption":      lang.MAXIMUM,
+                "cellTemplate": function ( container, options ) {
+                    if (options.data.specMax != null && options.data.minimumDecimalPrecision != null) {
+                        container[0].innerText = Number(options.data.specMax).toFixed(options.data.minimumDecimalPrecision);
+                    } else {
+                        container[0].innerText = options.data.specMax;
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'target',
+                "caption":      lang.TARGET,
+                "cellTemplate": function ( container, options ) {
+                    if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
+                        container[0].innerText = Number(options.data.target).toFixed(options.data.minimumDecimalPrecision);
+                    } else {
+                        container[0].innerText = options.data.target;
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'negativeTolerance',
+                "caption":      lang.NEGATIVE_TOLERANCE,
+                "cellTemplate": function ( container, options ) {
+                    if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
+                        container[0].innerText = Number(options.data.negativeTolerance).toFixed(options.data.minimumDecimalPrecision);
+                    } else {
+                        container[0].innerText = options.data.negativeTolerance;
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'bilateralTolerance',
+                "caption":      lang.BILETERAL_TOLERANCE,
+                "cellTemplate": function ( container, options ) {
+                    if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
+                        container[0].innerText = Number(options.data.bilateralTolerance).toFixed(options.data.minimumDecimalPrecision);
+                    } else {
+                        container[0].innerText = options.data.bilateralTolerance;
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'positiveTolerance',
+                "caption":      lang.POSITIVE_TOLERANCE,
+                "cellTemplate": function ( container, options ) {
+                    if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
+                        container[0].innerText = Number(options.data.positiveTolerance).toFixed(options.data.minimumDecimalPrecision);
+                    } else {
+                        container[0].innerText = options.data.positiveTolerance;
+                    }
+                }
             },
             {
                 "alignment": 'center',
-                "dataField": 'specMax',
-                "caption":   lang.MAXIMUM
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'target',
-                "caption":   lang.TARGET
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'negativeTolerance',
-                "caption":   lang.NEGATIVE_TOLERANCE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'bileteralTolerance',
-                "caption":   lang.BILETERAL_TOLERANCE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'positiveTolerance',
-                "caption":   lang.POSITIVE_TOLERANCE
-            },
-            {
-               "alignment": 'center',
-               "dataField": 'measurementType',
-               "caption": lang.ATTRIBUTE_VARIABLE
+                "dataField": 'measurementType',
+                "caption":   lang.ATTRIBUTE_VARIABLE
             },
             {
                 "alignment": 'center',
@@ -343,9 +384,9 @@ class CommonCalibrationListController extends CommonCalibrationController {
                 "caption":   lang.DEFECT_LOCATION
             },
             {
-               "alignment": 'center',
-               "dataField": 'preloadQtyType',
-               "caption": lang.PRELOAD_DATA_CAPTURE_GRID
+                "alignment": 'center',
+                "dataField": 'preloadQtyType',
+                "caption":   lang.PRELOAD_DATA_CAPTURE_GRID
             },
             {
                 "alignment": 'center',

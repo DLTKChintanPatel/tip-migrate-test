@@ -1,7 +1,8 @@
-// LINT_TAG FC2AF8DF554EDF0BF1A7ED37D850FEB0F64E8181092AFA8CBF0B2BD80AE854F0
+// LINT_TAG D3E488ABCF9F9B6DD32EC45099FE82B83FB899D840C32FA46E0CAFC3D094B43A
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
+import GridController, { getGridInstance, getToolBarConfig, gridGetSelectedRowsDataAll, gridRefresh, initGridStateStoring } from '../../grid/grid.controller';
 
 class SfeInstructionsController extends ShopFloorExecutionController {
     constructor ( sfeInstructionsService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService, notificationService, $compile ) {
@@ -84,6 +85,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         } );
 
         this.activate();
+        this.initializeCustomInstDataMeasurementVariables();
     }
 
     activate () {
@@ -303,7 +305,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     this.shopFloorExecutionService.getTimeLapseInfoGridData(dataFetchParams).then(data => {
                         if (data.message) {
                             this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                            angular.element('#sfeWarningMess').modal('show');
+                            angular.element('#sfeInstWarningMess').modal('show');
                         } else {
                             var endTime = this.customElementData[element.bindValue];
                             element.dateTimeRow = data.dateTimeRow;
@@ -370,7 +372,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             var fillElements = document.getElementsByClassName("customElement");
             for (var n = 0; n < fillElements.length; n++) {
                 if (fillElements[n].id != 0) {
-                    let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureInstView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
+                    let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureInstView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
                     let element = document.getElementById(fillElements[n].id);
                     element = angular.element(element);
                     element.append(html);
@@ -380,6 +382,70 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             this.domain.customElementsUpdated = false;
             this.assignUILayoutDataSources(this.customDataCaptureInstView);
         }
+    }
+
+    sortCustomDataByDisplayOrder(gridData) {
+        var i = 0;
+        if (gridData && gridData.length > 0) {
+            gridData.sort((a, b)=>{
+                if (a.displayOrder < b.displayOrder) {
+                    return -1;
+                }
+                if (a.displayOrder > b.displayOrder) {
+                    return 1;
+                }
+                return 0;
+            });
+        }
+        return gridData;
+    }
+
+    extraElementArguments() {
+        let string = `
+        <div class="row" style="margin-bottom: 10px;" ng-show="element.elementType === 'customDataCalculation'" >
+            <div class='col-sm-3 text-left'>
+                <label>{{vm.vari[0].CUSTOM_DATA_CALCULATION}}</label>
+            </div>
+            <div class="col-sm-3">
+                <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <input type="text" class="form-control" readonly ng-model="element.label"  name="none" autocomplete="off"/>
+                    </div>
+                </div>
+            </div>
+            <div class = "col-sm-3">
+                <button class="btn btn-md btn-sm btn-primary" ng-hide = "!vm.hideAcceptForMachine(element) || element.elementType != 'customDataCalculation'" ng-disabled="vm.isMachineDisabled(element)" ng-click="vm.machine(element)"> {{ vm.vari[0].MACHINE }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-hide = "vm.hideAcceptForMachine(element)" ng-click="vm.acceptPolingValueForMachineFunction(element)"> {{ vm.vari[0].ACCEPT }}</button>
+            </div>
+            <div class="col-sm-3">
+                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="vm.disableBackCustom(element)" ng-click="vm.goFirstCustom(element)">
+                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="vm.disableBackCustom(element)" ng-click="vm.goBackCustom(element)">
+                    <i class="glyphicon glyphicon-backward noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="vm.disableForwardCustom(element)" ng-click="vm.goForwardCustom(element)">
+                    <i class="glyphicon glyphicon-forward noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="vm.disableForwardCustom(element)" ng-click="vm.goLastCustom(element)">
+                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                </button>
+                <button class="btn" title="Save" ng-disabled="!vm.editCustomDataRow[element.id] ||vm.objectIsEmpty(vm.currentSelectedBatch)" ng-click="vm.saveCustomDataChanges(element)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-disabled="!vm.editCustomDataRow[element.id] ||vm.objectIsEmpty(vm.currentSelectedBatch)" ng-click="vm.cancelCustomDataChanges(element)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <!-- <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button> -->
+            </div>
+        </div>
+        <div class="row margin-btn-rows" ng-show="element.elementType === 'customDataCalculation'" >
+            <div class='col-xs-12 margin-btn-rows' style="height: 400px">
+                    <tipgrid gridcontainer="vm.customDataCalcGridContainer + element.id"
+                    gridconfig="vm.customDataCalcGridConfig"
+                    results="vm.customDataCalcGridData[element.id]"
+                    lang= "vm.vari[0]"
+                    pagescope= "vm"></tipgrid>
+            </div>
+        </div>`;
+        return string;
     }
 
     customeElementDataInstUpdated() {
@@ -581,15 +647,15 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     "businessUnit":       this.userData.businessUnit,
                     "moduleFk":           this.domain.currentOperationInfo.operation.goperationPk,
                     "moduleRev":          this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
+                    "customDataEdited":   this.isCustomElementEdited || this.customCalcNeedToBeSaved,
                     "screenName":         "specificInstructions",
-                    "customDataEdited":   true,
                     "batchRecordDTO":     batchRecordsDTO
                 };
                 this.instructionService.saveCustomElementDataForSn(params).then(data => {
                     let message = data.message;
                     if (message) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                        angular.element('#sfeWarningMess').modal('show');
+                        angular.element('#sfeInstWarningMess').modal('show');
                     } else {
                         //this.startOperationIfNotStarted();
                         // this.initSaveMaterialAllocationCustomData(dataToSave, angular.copy(this.customElementMaterialAllocation), angular.copy(this.deletedMaterialAllocation));
@@ -598,7 +664,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                             this.setSpecificInstructions();
                             this.getSavedElementsInstData();
                         });
-                        this.domain.customElementsUpdated = false;
+                        this.isCustomElementEdited = false;
+                        this.customCalcNeedToBeSaved = false;
+                        this.isBatchRecordEdited = false;
                         //this.domain.externalDomain.refreshData = true;
                         this.$scope.$emit('UPDATE_OP_STATUS');
                         // this.materialExpirSupOverrides = [];
@@ -727,7 +795,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     let message = data.message;
                     if (message) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                        angular.element('#sfeWarningMess').modal('show');
+                        angular.element('#sfeInstWarningMess').modal('show');
                     } else {
                         this.elementIdSn = data.stepSn;
                         return this.getSavedElementsInstDataByMinStepSn(data.stepSn, elementIdList, snTransHistSn); // ModuleSn
@@ -858,8 +926,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         if (this.domain.currentOperationInfo.isOperationReadOnly) {
             super.setScreenViewOnly([ this.customDataCaptureInstView ]);
         }
-        // this.customDataCalcIndex = 0;
-        // this.customDataCalc();
+        this.customDataCalcIndex = 0;
+        this.customDataCalc(snTransHistSn);
     }
 
     allowPrevInstDataCapture () {
@@ -976,7 +1044,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             element.dataSource[element.bindValue3] = "";
             this.updateTimeDurationFields(element);
         }
-        this.customeElementDataUpdated();
+        this.customeElementDataInstUpdated();
     }
 
     cleanup(eventType, event) {
@@ -1012,6 +1080,563 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         if (this.customDataCaptureInstView && this.customDataCaptureInstView.length > 0) {
             $('#' + this.customDataCaptureInstView[0].elementId + ' input').focus();
         }
+    }
+
+    initializeCustomInstDataMeasurementVariables() {
+        this.retrievalMethods = [
+            {
+                "Method": "Entry"
+            },
+            {
+                "Method": "Formula"
+            },
+            {
+                "Method": "Polling"
+            },
+            {
+                "Method": "Static"
+            },
+            {
+                "Method": "Text"
+            }
+        ];
+        this.customDataCalculationElements = [];
+        this.elementIdtoCustomElement = {};
+        this.customDataCalcGridContainer = "sfeCustomDataCalcGridContainer";
+        this.customDataCalcGridConfig = this.customDataInstCalcGridConfig(this);
+        this.customDataCalcGridData = {};
+        this.currentCustomGrid = {};
+        this.currentSnCustomData = {};
+        this.editCustomDataRow = {};
+        this.numOfCustomRows = {};
+    }
+
+    customDataInstCalcGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig['bindingOptions'] = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': 'true'
+        };
+        gridConfig['height'] = 350;
+        gridConfig['selection'] = { "mode": 'single' };
+        gridConfig['editing'] =  { "mode": 'cell' };
+        gridConfig.onContentReady = ( e ) => {
+            let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
+            var dataGrid = getGridInstance(this.customDataCalcGridContainer + id);
+            self.customDataCalcGridInstance = e.component;
+        };
+        gridConfig['onEditorPreparing'] = (e) => {
+            if (e.row && e.row.data) {
+                e.component.selectRowsByIndexes([ e.row.dataIndex ]);
+                if (e.dataField == "measure") {
+                    if (e.row.data.retrievalMethod == "Formula" || this.objectIsEmpty(this.currentSelectedBatch) || !this.currentSelectedBatch.batchNumber) {
+                        e.editorOptions.readOnly = true;
+                    } else {
+                        e.editorOptions.readOnly = false;
+                    }
+                }
+                if (self.recordIsViewOnly) {
+                    e.editorOptions.readOnly = true;
+                }
+            }
+            // e.editorOptions.onValueChanged = function ( args ) {
+            //     e.setValue(args.value);
+            //     self.customeElementDataInstUpdated();
+            // };
+        };
+        gridConfig.onRowClick = ( e ) => {
+        };
+
+        gridConfig['onRowUpdated'] = (e) => {
+            let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
+            self.editCustomDataRow[id] = true;
+            self.editedCustomDataCalcId = id;
+            self.evaluateFormula(id);
+        };
+
+        // gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        // gridConfig.onToolbarPreparing = (e) => {
+        //     getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+        // };
+
+        return gridConfig;
+    }
+
+    getCustomDataCalcGridColumns(lang) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'identifier',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.IDENTIFIER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'testName',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.TEST_NAME
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'finalChekbox',
+                "dataType":           "boolean",
+                "cssClass":           'readonly',
+                "allowEditing":       false,
+                "caption":            lang.FINAL,
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.finalChekbox == 'T' ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'valueDesc',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.VALUE_DESCRIPTION
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'measure',
+                "caption":      lang.VARIABLE_ACTUAL,
+                "cellTemplate": function ( container, options ) {
+                    if (options.data.measure) {
+                        container[0].innerText = Number(options.data.measure).toFixed(4);
+                    } else {
+                        container[0].innerText = 0;
+                    }
+
+                    if ( options.data.retrievalMethod == 'Formula' ) {
+                        container.addClass('readonly');
+                    }
+                    if (options.data.toleranceMin && options.data.toleranceMax) {
+                        if (options.data.measure) {
+                            let measureVar = options.data.measure ? Number(options.data.measure) : 0;
+                            let minVar = Number(options.data.toleranceMin);
+                            let maxVar = Number(options.data.toleranceMax);
+                            if (measureVar >= minVar
+                                && measureVar <= maxVar) {
+                                container.css('background-color', 'green');
+                            } else {
+                                container.css('background-color', 'red');
+                            }
+                        }
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    "retrievalMethod",
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.RETRIEVAL_METHOD,
+                "lookup":       {
+                    "dataSource":  this.retrievalMethods,
+                    "valueExpr":   "Method",
+                    "displayExpr": "Method"
+                },
+            },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'deviceId',
+            //     "caption":   lang.DEVICE_ID
+            // },
+            {
+                "alignment":    'center',
+                "dataField":    'toleranceMin',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.TOLERANCE_MIN
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'toleranceMax',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.TOLERANCE_MAX
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'formula',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.FORMULA,
+                "minWidth":     300
+            }
+        ];
+        return columns;
+    }
+
+    evaluateFormula(id) {
+        for (let item in this.customDataCalcGridData[id]) {
+            if (!this.isNullOrEmpty(this.customDataCalcGridData[id][item].formula)) {
+                let identifierValues = {};
+                this.customDataCalcGridData[id].forEach(element => {
+                    identifierValues[element.identifier] = element.measure ? Number(element.measure) : 0;
+                });
+                let currentFormula = this.customDataCalcGridData[id][item].formula;
+                for (let key in identifierValues) {
+                    currentFormula = currentFormula.split(key).join(identifierValues[key]);
+                }
+                this.customDataCalcGridData[id][item].measure = eval(currentFormula);
+            }
+        }
+        getGridInstance(this.customDataCalcGridContainer + id).refresh();
+    }
+
+    hideAcceptForMachine(element) {
+        return !element.isInPollingMode;
+    }
+
+    disableMachineDataPromptOk(deviceId) {
+        return !(deviceId != null && deviceId.length > 0);
+    }
+
+    disableForwardCustom(customCalcElement) {
+        let dataGrid = getGridInstance( this.customDataCalcGridContainer + customCalcElement.id);
+        if (dataGrid) {
+            let rows = dataGrid.getVisibleRows();
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+                return (rowIndex == rows.length - 1);
+            }
+            return true;
+        } else {
+            return true;
+        }
+    }
+
+    disableBackCustom(customCalcElement) {
+        let dataGrid = getGridInstance( this.customDataCalcGridContainer + customCalcElement.id);
+        if (dataGrid) {
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+                return (rowIndex == 0);
+            }
+            return true;
+        } else {
+            return true;
+        }
+    }
+
+    cancelCustomDataChanges(customCalcElement) {
+        this.customDataCalcGridData[customCalcElement.id] = angular.copy(this.currentCustomGrid[customCalcElement.id]);
+        this.editCustomDataRow[customCalcElement.id] = false;
+    }
+
+    saveCustomDataChanges(customCalcElement) {
+        let index = 0;
+        for (; index < this.customDataCalcGridData[customCalcElement.id].length ; index++) {
+            let row = this.customDataCalcGridData[customCalcElement.id][index];
+            if (row.measure && row.toleranceMin && row.toleranceMax) {
+                if (Number(row.measure) < Number(row.toleranceMin) || Number(row.measure) > Number(row.toleranceMax)) {
+                    let message = this.vari[0].ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE;
+                    this.warningMessage = message.replace("%1%", customCalcElement.label);
+                    angular.element('#sfeInstWarningMess').modal('show');
+                    return;
+                }
+            }
+        }
+
+        if (!this.doBatchValidation()) {
+            return;
+        }
+
+        this.saveCustomDataToDb(customCalcElement);
+    }
+
+    saveCustomDataToDb(customCalcElement) {
+        let customDataCalc = {};
+        var gridData = [];
+        customDataCalc.customGrid = this.customDataCalcGridData[customCalcElement.id];
+        let gridString = JSON.stringify(customDataCalc);
+        let snCustomDataCalc = this.currentSnCustomData[customCalcElement.id] ? this.currentSnCustomData[customCalcElement.id] : null;
+        if (snCustomDataCalc) {
+            snCustomDataCalc.customDataCalc = gridString;
+        }
+        let params = {
+            "snCustDataCalc": snCustomDataCalc,
+            "businessUnit":   this.userData.businessUnit
+        };
+        this.dataService.saveCustomDataCalcRunTimeDataForSn(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.messsage;
+                angular.element('#sfeInstWarningMess').modal('show');
+            } else {
+                if (data.data.snCustDataCalc) {
+                    this.currentSnCustomData[customCalcElement.id] = data.data.snCustDataCalc;
+                    let customData = data.data.snCustDataCalc.customDataCalc;
+                    gridData = JSON.parse(customData).customGrid;
+                    this.editCustomDataRow[customCalcElement.id] = false;
+                    this.editedCustomDataCalcId = null;
+                    let finalValue = 0;
+                    var i = 0;
+                    for (; i < this.customDataCalcGridData[customCalcElement.id].length ; i++) {
+                        if (this.customDataCalcGridData[customCalcElement.id][i].finalChekbox == "T") {
+                            this.customElementInstData[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id][i].measure;
+                        }
+                    }
+                    this.savedCustomDataCalcElementId = customCalcElement.id;
+                    this.preventReload = true;
+                    //This variable is for saving custom data calculation number value
+                    this.customCalcNeedToBeSaved = true;
+                    this.saveInitCustomElementsData();
+                } else {
+                    gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData[customCalcElement.id]);
+                    this.manipulateCustomGridData(gridData);
+                }
+                this.isCustomElementEdited = false;
+                this.isBatchRecordEdited = false;
+                this.editCustomDataRow = {};
+            }
+        });
+    }
+
+    saveInitCustomElementsData() {
+        let dataToSaveOperationLevel = this.createCustomElemenetDataDto();
+        //Prepare elements for next data collection
+        this.customDataCaptureInstView.forEach(record => record.addedToCustomDTO = false);
+        this.dataToSave = dataToSaveOperationLevel;
+        this.validateCustomElementsData(this.dataToSave);
+    }
+
+    createCustomElemenetDataDto() {
+        let customElementDataDTO = [];
+        if (this.customElementInstData) {
+            for (var key1 in this.customElementInstData) {
+                if (key1.includes('ev2') && !this.customElementInstData[key1.replace('ev2', '')]) {
+                    let newKey = key1.replace('ev2', '');
+                    this.customElementInstData[newKey] = "";
+                }
+                if (key1.includes('ev3') && !this.customElementInstData[key1.replace('ev3', '')]) {
+                    let newKey = key1.replace('ev3', '');
+                    this.customElementInstData[newKey] = "";
+                }
+                if (key1.includes('oven') && !this.customElementInstData[key1.replace('oven', '')]) {
+                    let newKey = key1.replace('oven', '');
+                    this.customElementInstData[newKey] = "";
+                }
+            }
+            for (let key in this.customElementInstData) {
+                if (!key.includes('ev2') && !key.includes('ev3') && !key.includes('oven')) {
+                    let data = {};
+                    let fullKey = null;
+                    let elemSearchId = null;
+                    if (key.indexOf("specData") !== -1) {
+                        //This element is duplicable
+                        //Element id is not unique for this type
+                        fullKey = JSON.parse(key);
+                        data.elementId = fullKey.elementId;
+                    } else {
+                        data.elementId = key;
+                    }
+                    elemSearchId = data.elementId;
+                    let elements = this.customDataCaptureInstView.filter(o => o.elementId == elemSearchId && !o.addedToCustomDTO);
+                    elements[0].addedToCustomDTO = true;
+                    let element = elements[0];
+                    data.guiElementsFk = element.guiElementsPk;
+                    switch (element.elementType) {
+                        case 'input':
+                        case 'checkbox':
+                        case 'dropdown':
+                        case 'radiogroup': {
+                            data.textValue = this.customElementInstData[key];
+                            break;
+                        }
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea': {
+                            data.memoText = this.customElementInstData[key];
+                            if (data.memoText != element.memoTextOriginal) {
+                                data.isMemoTextChanged = true;
+                            }
+                            if (element.attachmentSettings && element.attachmentSettings.attachmentGrp) {
+                                data.attachmentGrp = element.attachmentSettings.attachmentGrp;
+                            }
+                            break;
+                        }
+                        case 'number': {
+                            data.numberValue = Number(this.customElementInstData[key]);
+                            data.numMaxValue = element.tempNumMaxValue;
+                            data.numMinValue = element.tempNumMinValue;
+                            break;
+                        }
+                        case 'spcDataEntry': {
+                            let fields = {
+                                "showSpcDataEntryGrid": element.showSpcDataEntryGrid,
+                                "spcDataEntryList":     element.spcDataEntryList
+                            };
+                            data.memoText = JSON.stringify(fields);
+                            if (data.memoText != element.memoTextOriginal) {
+                                data.isMemoTextChanged = true;
+                            }
+                            break;
+                        }
+                        case 'date':
+                        case 'datetime':
+                        case 'datetimewithstamp':
+                        case 'timeLapseEvent': {
+                            data.dateValue = this.customElementInstData[key] ? this.frmtDateDetailedToDate(this.customElementInstData[key], true) : null;
+                            break;
+                        }
+                        case 'timeControlled': {//TODO
+                            data.startTime = this.customElementInstData[key + 'ev2'] ? this.frmtDateDetailedToDate(this.customElementInstData[key + 'ev2'], true) : null;
+                            data.endTime = this.customElementInstData[key + 'ev3'] ? this.frmtDateDetailedToDate(this.customElementInstData[key + 'ev3'], true) : null;
+                            data.elapsedTime = this.customElementInstData[key];
+                            data.textValue = this.customElementInstData[key + 'oven'];
+                            break;
+                        }
+                        case 'customDataCalculation': {
+                            if (this.savedCustomDataCalcElementId && element.elementId == this.savedCustomDataCalcElementId) {
+                                data.numberValue = this.customElementInstData[key];
+                            } else {
+                                data = null;
+                            }
+                            break;
+                        }
+                        case 'recordAsset': {
+                            if (!this.isNullOrEmpty(fullKey)) {
+                                data.textValue = this.customElementInstData[key];
+                                let specData = fullKey.specData;
+                                if (!this.isNullOrEmpty(specData)) {
+                                    data.elementSpecInputType = specData.type;
+                                    data.elementSpecInputValue = specData.value;
+                                }
+                            }
+                            break;
+                        }
+                        default: {
+                            break;
+                        }
+                    }
+                    if (data) {
+                        data.screenName = "specificInstructions";
+                        customElementDataDTO.push(data);
+                    }
+                }
+            }
+        }
+        $log.info('customElementDataDTO', customElementDataDTO);
+        return customElementDataDTO;
+    }
+
+    validateCustomElementsData(dataToSave) {
+        let failed = false;
+        for (var i = 0; i < dataToSave.length - 1; i++) {
+            if ( dataToSave[i].numberValue && (dataToSave[i].numberValue > dataToSave[i].numMaxValue) || (dataToSave[i].numberValue < dataToSave[i].numMinValue)) {
+                let range = dataToSave[i].numMinValue + " to " + dataToSave[i].numMaxValue;
+                this.customeDatawarningMessage = this.vari[0].RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO.replace('%1%', dataToSave[i].numberValue);
+                this.customeDatawarningMessage = this.customeDatawarningMessage.replace('%2%', range);
+                angular.element('#customeInstDataWarningMessYesNo').modal('show');
+                failed = true;
+                return;
+            }
+        }
+
+        if (this.editedCustomDataCalcId != null && this.editCustomDataRow[this.editedCustomDataCalcId]) {
+            let customCalcElement = this.customDataCaptureInstView.find(x => x.id == this.editedCustomDataCalcId);
+            this.saveCustomDataChanges(customCalcElement);
+            return;
+        }
+
+        failed = failed || !this.doBatchValidation();
+
+        if (!failed) {
+            this.validateAllRecordAssetNumberElementData(this.customDataCaptureInstView).done(() => {
+                this.saveCustomInstElementsData(this.dataToSave);
+            });
+        }
+    }
+
+    customDataCalc(snTransHistSnsn) {
+        if (this.customDataCalcIndex < this.customDataCalculationElements.length) {
+            if (this.customDataCalculationElements[this.customDataCalcIndex].gridGenerated) {
+                this.getCustomDataCalcRunTimeData(this.customDataCalculationElements[this.customDataCalcIndex], this.elementIdSn, snTransHistSnsn);
+            } else {
+                let customCalcElement = this.customDataCalculationElements[this.customDataCalcIndex];
+                var gridData = angular.copy(this.customDataCalcGridData[customCalcElement.id]);
+                var i = 0;
+                for (;i < gridData.length;i++) {
+                    if (gridData[i].finalChekbox == "T") {
+                        gridData[i].measure = customCalcElement ? this.customElementInstData[customCalcElement.elementId] ? this.customElementInstData[customCalcElement.elementId] : "" : "";
+                    } else {
+                        gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
+                    }
+                }
+                this.customDataCalcGridData[customCalcElement.id] = angular.copy(gridData);
+                this.numOfCustomRows[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id].length;
+                this.currentCustomGrid[customCalcElement.id] = angular.copy(this.customDataCalcGridData[customCalcElement.id]);
+                this.currentSnCustomData[customCalcElement.id].snsn =  this.elementIdSn;
+                this.currentSnCustomData[customCalcElement.id].batchNumber = this.currentSelectedBatch.batchNumber;
+                this.customDataCalcIndex += 1;
+                this.customDataCalc();
+            }
+        }
+    }
+
+    getCustomDataCalcRunTimeData(customCalcElement, stepSn, snTransHistSnsn) {
+        var gridData = [];
+        let params = {
+            "snsn":            stepSn,
+            // "gUiElementFk": customCalcElement.guiElementsPk,
+            // "opCodePk":     this.domain.currentOperationInfo.woOperationStepRecord.goperationPk,
+            "businessUnit":    this.userData.businessUnit,
+            "elementId":       customCalcElement.id,
+            "snTransHistSnsn": snTransHistSnsn,
+            "batchNumber":     this.currentSelectedBatch ? this.currentSelectedBatch.batchNumber : null
+        };
+        this.dataService.getCustomDataCalcRunTimeDataForSn(params).then(data => {
+            if (data.data.message) {
+                this.domain.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.data.customData) {
+                    this.currentSnCustomData[customCalcElement.id] = data.data.customData;
+                    let customData = data.data.customData.customDataCalc;
+                    gridData = this.sortCustomDataByDisplayOrder(JSON.parse(customData).customGrid);
+                } else {
+                    gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData[customCalcElement.id]);
+                    let customJson = {
+                        "customGrid": gridData
+                    };
+                    this.currentSnCustomData[customCalcElement.id] = {};
+                    let gridString = JSON.stringify(customJson);
+                    let snCustomDataCalc = {
+                        "customDataCalc": gridString,
+                        "businessUnit":   this.userData.businessUnit,
+                        "opCodePk":       this.domain.currentOperationInfo.operation.goperationPk,
+                        "gUiElementsFk":  customCalcElement.guiElementsPk,
+                        "elementId":      customCalcElement.elementId,
+                        "snsn":           this.elementIdSn,
+                        "moduleName":     "SN",
+                        "batchNumber":    this.currentSelectedBatch.batchNumber
+                    };
+                    this.currentSnCustomData[customCalcElement.id] = snCustomDataCalc;
+                }
+                var i = 0;
+                for (;i < gridData.length;i++) {
+                    if (gridData[i].finalChekbox == "T") {
+                        gridData[i].measure = customCalcElement ? this.customElementInstData[customCalcElement.elementId] ? this.customElementInstData[customCalcElement.elementId] : "" : "";
+                    } else {
+                        gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
+                    }
+                }
+                this.customDataCalcGridData[customCalcElement.id] = angular.copy(gridData);
+                this.numOfCustomRows[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id].length;
+                this.currentCustomGrid[customCalcElement.id] = angular.copy(this.customDataCalcGridData[customCalcElement.id]);
+                this.customDataCalcIndex += 1;
+                this.customDataCalc();
+            }
+        });
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 6716648A0A41967CAEBA5F09859D2209A297FB87E21C6AFF6F3DE902BF395935
+// LINT_TAG A2576AE10314A3337678A34AD67AB50AF7B43E5F2F5ECF4BC8097D7ABF9CDD3E
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -600,7 +600,7 @@ class CaIdentificationController extends CorrectiveActionController {
             {
                 "id":                      "caLotQty",
                 "elementType":             "number",
-                "displayLabelID":          "LOT",
+                "displayLabelID":          "LOT_QTY",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
@@ -617,7 +617,7 @@ class CaIdentificationController extends CorrectiveActionController {
             {
                 "id":                      "caQtyInsp",
                 "elementType":             "number",
-                "displayLabelID":          "INSPECTED",
+                "displayLabelID":          "INSPECTED_QTY",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
@@ -634,7 +634,7 @@ class CaIdentificationController extends CorrectiveActionController {
             {
                 "id":                      "caQtyNc",
                 "elementType":             "number",
-                "displayLabelID":          "NONCONFORMING",
+                "displayLabelID":          "NONCONFORMING_QTY",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
@@ -1898,6 +1898,16 @@ class CaIdentificationController extends CorrectiveActionController {
             this.focusId = "caExtension";
             this.validData = false;
             return false;
+        }
+
+        // 40756 - If supplier validation type set to "N" and supplier is not null then a site code is required.
+        if ( this.userData && (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') && self.caType && ('N' == self.caType.snValidate)) {
+            if ( self.caRecord.caSupplier != "" && self.caRecord.caSupplier != undefined && self.caRecord.siteCode == null ) {
+                self.warningMessage = self.vari[0].PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING;
+                angular.element('#warningMessCaIdent').modal('show');
+                this.validData = false;
+                return false;
+            }
         }
 
         if (this.caRecord.caSummary && this.caRecord.caSummary.length > 255) {

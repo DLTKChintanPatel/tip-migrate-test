@@ -1,4 +1,4 @@
-// LINT_TAG E2E0522B636B30CDD5AB28CD76ECD6E396B76327B72364C3238C4F504504D88E
+// LINT_TAG F434594E0DC8CD915332D157483BAE0CC55616FD1C0B4FF343B0875861104654
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import $log from 'hlog';
@@ -20,7 +20,11 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
             this.domain.routeRecordEdited = true;
         }
 
-        var self = this;
+        if (this.domain.displayDetail == null) {
+            this.domain.displayDetail = false;
+        }
+
+        let self = this;
 
         $scope.$on( 'ROUTING_CREATE', function ( event, arg ) {
             self.gRouteCode = self.domain.routingData.gRouteCode;
@@ -163,6 +167,10 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
                     this.domain.routeRecordEdited = false;
                 }
             } );
+    }
+
+    toggleHeader() {
+        this.domain.displayDetail = !this.domain.displayDetail;
     }
 }
 

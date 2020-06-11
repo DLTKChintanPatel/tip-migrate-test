@@ -330,7 +330,7 @@
                     <div class="col-xs-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <label>{{ vm.vari[0].PURCHASE_ORDER_LINE_NOTES }}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Notes', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PURCHASE_ORDER_LINE_NOTES }}</label>
                                 <div id="poLineNotesContainer" dx-html-editor="vm.getEditorConfigLineNotes()"></div>
                             </div>
                         </div>
@@ -345,7 +345,7 @@
                     <div class="col-xs-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <label>{{ vm.vari[0].PURCHASE_ORDER_HEADER_NOTES }}</label>
+                                <label ng-mouseenter="vm.openHelpInfo('Notes', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PURCHASE_ORDER_HEADER_NOTES }}</label>
                                 <div id="poLineHeaderNotesContainer" dx-html-editor="vm.getEditorConfigHeaderNotes()"></div>
                             </div>
                         </div>

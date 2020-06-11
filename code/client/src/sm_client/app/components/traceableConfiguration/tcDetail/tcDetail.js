@@ -1,4 +1,4 @@
-// LINT_TAG 8F92F2561504E17CADB53100D86191F174B58805F96F1A96B9FBF129FB96FFC5
+// LINT_TAG 38A7EBDDA6B761D6884AAA7107542B8AAA21091F6569B9B9CDB40964182E7673
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -15,10 +15,12 @@ import operationFindForm  from '../../common/operationFindForm/operationFindForm
 import serialAssignFindForm  from '../../common/serialAssignFindForm/serialAssignFindForm';
 import receiverFindForm  from '../../common/receiverFindForm/receiverFindForm';
 import workOrderFindForm  from '../../common/workOrderFindForm/workOrderFindForm';
+import uidForm from '../../common/uidForm/uidForm';
 
 let tcDetail = angular.module( 'tcDetail', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'zoommemoform',
-    'operationfindform', 'serialassignfindform', 'partnumberfindform', 'receiverfindform', 'workorderfindform'
+    'operationfindform', 'serialassignfindform', 'partnumberfindform', 'receiverfindform', 'workorderfindform',
+    uidForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
@@ -32,6 +34,7 @@ let tcDetail = angular.module( 'tcDetail', [
                     "snSetup":    null,
                     "snPwadmin":  null,
                     "ulsn":       null,
+                    "accessType": null
                 },
                 "template": '<tcdetail></tcdetail>'
             } );

@@ -1,4 +1,4 @@
-// LINT_TAG DA19A7AF8526C3932929FD25F313C6D646E597E07FF11E14844214D628D31D33
+// LINT_TAG BCA0724348BDE5B6A798F4A7ABFDD7F4D29924D974D1FD9E303B3E2904536C52
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -259,7 +259,7 @@ class SerialAssignController extends ComponentController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'row',
+            "mode":          'row',
             "allowUpdating": false,
         };
         gridConfig.selection = {
@@ -306,6 +306,10 @@ class SerialAssignController extends ComponentController {
         };
         gridConfig.export = {
             "enabled": true
+        };
+        gridConfig.selection = {
+            "mode":               'multiple',
+            "showCheckBoxesMode": 'none'
         };
         gridConfig.paging.enabled = false;
         gridConfig.scrolling = {
@@ -1484,6 +1488,16 @@ class SerialAssignController extends ComponentController {
         for ( let i = 0; i < this.snRangeGridData.length; i++ ) {
             // serialNum = this.snRangeGridData[i].serialNumber;
             rowData = this.snRangeGridData[i];
+            let uids;
+            if (enterpriseId && agencyCode == 'D') {
+                uids = this.generateUid(enterpriseId, agencyCode, this.itemMaster.partNumber, rowData.serialNumber);
+            } else {
+                uids = {
+                    "storedUid":       "",
+                    "rawUid":          "",
+                    "concatenatedUid": ""
+                };
+            }
             let serialNumObj = {
                 "workOrder":        this.workOrderData.workOrder,
                 "businessUnit":     this.userData.businessUnit,
@@ -1500,17 +1514,70 @@ class SerialAssignController extends ComponentController {
                 "contract":         rowData.contract ? rowData.contract : "",
                 "contractLine":     rowData.contractLine ? rowData.contractLine : "",
                 "customerNumber":   rowData.customerNumber ? rowData.customerNumber : "",
-                "concatenatedUid":  "",
-                "storedUid":        ""
+                "concatenatedUid":  uids.concatenatedUid,
+                "storedUid":        uids.storeUid,
+                "rawUid":           uids.rawUid
             };
             serialNumberList.push( serialNumObj );
         }
         this.assignSerialNumbersToWO ( serialNumberList, customerNum );
     }
 
+    getEncodedIssuingAgencyCode (issuingAgencyCode) {
+        switch (issuingAgencyCode) {
+            case "D":
+                return '17V';
+            case "LD":
+                return '7L';
+            case "UN":
+                return '12V';
+            case "0":
+            case "1":
+            case "2":
+            case "3":
+            case "4":
+            case "5":
+            case "6":
+            case "7":
+            case "8":
+            case "9":
+                return '3V';
+            default:
+                return '';
+        }
+    }
+
+    generateUid(enterpriseIdentifier, issuingAgencyCode, partNumber, serialNumber) {
+        let uidDelimiter = '\x1D';
+        if (this.userData.businessUnitObj.uidDelimiter) {
+            uidDelimiter = this.userData.businessUnitObj.uidDelimiter;
+        }
+        let encodedIssuingAgencyCode = this.getEncodedIssuingAgencyCode();
+        return {
+            "storedUid":       "[}>06" + encodedIssuingAgencyCode + enterpriseIdentifier + '1P' + partNumber + 'S' + serialNumber,
+            "rawUid":          "[)>06" + encodedIssuingAgencyCode + enterpriseIdentifier + uidDelimiter + '1P' + partNumber + uidDelimiter + 'S' + serialNumber + '\x1E\x04',
+            "concatenatedUid": "[}>06" + issuingAgencyCode + partNumber + serialNumber
+        };
+    }
+
     serialRangeClear () {
-        this.snRangeGridData = [];
-        this.totalSerialAssign = 0;
+        this.rangePattern = null;
+        this.rangeStart = null;
+        this.rangeEnd = null;
+    }
+
+    serialRangeRemove () {
+        // this.snRangeGridData = [];
+        // this.totalSerialAssign = 0;
+        let dataGrid = getGridInstance(this.sfeSnRangeGridContainer);
+        let rows = dataGrid.getSelectedRowsData();
+        for (let row of rows) {
+            let index = this.snRangeGridData.indexOf(row);
+            if (index != -1) {
+                this.snRangeGridData.splice(index, 1);
+                this.totalSerialAssign--;
+            }
+        }
     }
 
     addSerialsFromFile () {

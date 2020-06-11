@@ -1,4 +1,4 @@
-// LINT_TAG C22F029132B983341388D23790E18A95A120BD668F06E27FE321227AE4E36AA8
+// LINT_TAG DF3163E95A6C9A69D583E0C55925FF43DD3853CF31A8A05E88FCAE85261804AA
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -81,6 +81,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     var fileRef = null;
     var fileName = null;
     var fileData = null;
+    var fileRefList = [];
 
     var getDefaultModalSettings = function () {
         return {
@@ -171,7 +172,24 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         thisScope.showDelete = false;
     };
 
-    var uploadFile = function () {
+    var uploadFileRefList = function () { // will upload one file at a time
+        if (fileRefList && fileRefList.length > 0) {
+            let fileObj = fileRefList.pop(); // stack; LIFO
+            if (fileObj.attachmentDTO) {
+                attachmentUploadDTO = fileObj.attachmentDTO;
+                attachmentUploadDTO.attachment = undefined;
+                attachmentUploadDTO.attachmentFile = fileObj.fileRef;
+                fileName = fileObj.name;
+                uploadFile().then(() => {
+                    uploadFileRefList();
+                });
+            }
+        } else {
+            fileRefList = null;
+        }
+    };
+
+    var  uploadFile = function () {
         attachmentUploadDTO.moduleType = thisScope.settings.moduleType;
         attachmentUploadDTO.filename = fileName;
         attachmentUploadDTO.attachmentGrp = thisScope.settings.attachmentGrp;
@@ -182,7 +200,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         attachmentUploadDTO.docViewed = "F";
         attachmentUploadDTO.reuseAttachGrp = thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false;
 
-        thisScope.dataService.updateAttachmentWithMultipart(attachmentUploadDTO.attachmentFile, attachmentUploadDTO) // using dataService to enable the loading screen
+        return thisScope.dataService.updateAttachmentWithMultipart(attachmentUploadDTO.attachmentFile, attachmentUploadDTO) // using dataService to enable the loading screen
             .then(response => {
                 if ( response.data.attachmentGrp != null && response.data.attachmentGrp > 0 ) {
                     thisScope.attachments = $filter( 'filter' )( thisScope.attachments,
@@ -288,7 +306,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         //     reader.readAsArrayBuffer(fileData);
         // }
 
-        var item = fileRef ? fileRef : fileData; // item is a file
+        // var item = fileRef ? fileRef : fileData; // item is a file
         // var BYTES_PER_CHUNK = 1000 * 1024;
         // var start = 0;
         // var temp_end = start + BYTES_PER_CHUNK;
@@ -332,9 +350,13 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         //     attachmentUploadDTO.attachment = window.btoa( content );
         //     uploadFile();
         // });
-        attachmentUploadDTO.attachment = undefined;
-        attachmentUploadDTO.attachmentFile = item;
-        uploadFile();
+        if (fileRefList && fileRefList.length > 0) {
+            uploadFileRefList();
+        } else { // else attachment might be capture image/video
+            attachmentUploadDTO.attachment = undefined;
+            attachmentUploadDTO.attachmentFile = fileData;
+            uploadFile();
+        }
     };
 
     thisScope.$watch( function ( scope ) {
@@ -355,6 +377,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         if ( inputElem == null ) {
             inputElem = document.createElement( "INPUT" );
             inputElem.setAttribute( "type", "file" );
+            inputElem.setAttribute( "multiple", "true" );
             inputElem.setAttribute( "ng-model", "file" );
             inputElem.setAttribute( "ng-change", "uploadFileChecks(false)" );
             //inputElem = document.getElementById('fileSelect');
@@ -362,8 +385,14 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
             inputElem.addEventListener( 'change', function ( evt ) {
                 var selectedFiles = evt.target.files;
                 //                $scope.$apply(function() {
-                fileRef = selectedFiles[0];
-                fileName = fileRef.name;
+                fileRefList = null;
+                if (selectedFiles) { // converting the file list to array list with populating some other attributes
+                    fileRefList = [];
+                    for (let i = 0;i < selectedFiles.length;i++) {
+                        fileRefList.push({ "name": selectedFiles[i].name, "fileRef": selectedFiles[i], "attachmentDTO": null });
+                        // attachmentDTO attribute is the request object
+                    }
+                }
                 thisScope.uploadFileChecks(false);
                 evt.target.value = null; //JPC 3/16/16 Joe found that inserting the same attachment again does nothing.
                 //                });
@@ -485,15 +514,29 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     thisScope.uploadFileChecks = function (isImageOrVideo = false) {
         var modalInstance = null;
         var modalSettings = {};
+        let fileRefExist = fileRefList && fileRefList.length > 0;
         //User presses cancel on the file dialog the fileRef can be null.
-        if (!fileRef && !fileData) {
+        if (!fileRefExist && !fileData) {
             return;
         }
 
-        if ((fileRef || fileData) && thisScope.settings.allowedFileTypes && thisScope.settings.allowedFileTypes.length > 0) {
-            let filenameSplit = fileName.split(".");
-            let fileExtention = filenameSplit[filenameSplit.length - 1];
-            if (thisScope.settings.allowedFileTypes.indexOf(fileExtention) == -1) {
+        let fileList = []; // will hold the files in this function
+
+        if (!isImageOrVideo) {
+            fileList = [ ...fileRefList ];
+        } else {
+            fileList.push({ "name": fileName, "fileRef": fileData });
+        }
+
+        if ((fileRefExist || fileData) && thisScope.settings.allowedFileTypes && thisScope.settings.allowedFileTypes.length > 0) { // check if all of the files have allowed type
+            let showExtensionWarning = false;
+            fileList.forEach(file => {
+                let filenameSplit = file.name.split(".");
+                let fileExtension = filenameSplit[filenameSplit.length - 1];
+                showExtensionWarning = showExtensionWarning || (thisScope.settings.allowedFileTypes.indexOf(fileExtension) == -1);
+            });
+
+            if (showExtensionWarning) {
                 modalSettings = getDefaultModalSettings();
                 modalSettings.size = 'md';
 
@@ -506,15 +549,25 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 }
                 showModal(modalSettings);
 
-                fileRef = null;
+                fileRefList = null;
                 fileData = null;
                 return;
             }
         }
 
-        if (thisScope.settings.maxAttachmentSize > 0 &&
-            ((fileRef && fileRef.size > thisScope.settings.maxAttachmentSize * 1048576) ||
-             (fileData && fileData.size > thisScope.settings.maxAttachmentSize * 1048576))) {
+        let showAttachmentSizeWarning = false;
+        let showingAttachmentWarningForSize = 0;
+
+        if (thisScope.settings.maxAttachmentSize > 0) { // check if any of the attachment exceeds limit
+            fileList.forEach(file => {
+                if (file.fileRef && file.fileRef.size > thisScope.settings.maxAttachmentSize * 1048576) {
+                    showAttachmentSizeWarning = true;
+                    showingAttachmentWarningForSize = file.fileRef.size;
+                }
+            });
+        }
+
+        if (showAttachmentSizeWarning) {
             modalSettings = getDefaultModalSettings();
 
             let message;
@@ -524,17 +577,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 message = thisScope.vari[0].FILE_SIZE_OF_THE_IMAGE_VIDEO_BEING_SAVED_IS_GREATER_THAN_THE_MAXIMUM_ATTACHMENT_FILE_SIZE;
             }
 
-            let size;
-            if (fileRef) {
-                size = fileRef.size;
-                if (fileData) {
-                    if (fileData.size > size) {
-                        size = fileData.size;
-                    }
-                }
-            } else {
-                size = fileData.size;
-            }
+            let size = showingAttachmentWarningForSize;
             message = message.replace('%1%', `${Math.ceil(size / 1048576)}`);
             message = message.replace('%2%', `${thisScope.settings.maxAttachmentSize}`);
 
@@ -543,70 +586,105 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
 
             showModal( modalSettings );
 
-            fileRef = null;
+            fileRefList = null;
             fileData = null;
             return;
         }
 
         var tempArray = [];
 
-        if ( fileRef != null || fileData != null ) {
-            tempArray = $filter( 'filter' )( thisScope.attachments, { "filename": fileName } );
-        }
+        let newFileNamesCount = 0;
+        let showExistingFileWarning = false;
 
-        if ( tempArray.length > 0 ) {
-            attachmentUploadDTO = tempArray[0];
-            attachmentUploadDTO.updateKind = "Update";
+        fileList.forEach((file) => {
+            // check if any of the filename match existing files
+            // if found then user can continue the file upload as update or Else will cancel the upload operation for all files
+            tempArray = $filter( 'filter' )( thisScope.attachments, { "filename": file.name } );
+            if ( tempArray.length > 0 ) {
+                attachmentUploadDTO = tempArray[0];
+                attachmentUploadDTO.updateKind = "Update";
+                showExistingFileWarning = true;
+                file.attachmentDTO = angular.copy(attachmentUploadDTO);
+            } else {
+                attachmentUploadDTO.updateKind = "Insert";
+                newFileNamesCount++;
+            }
+        });
 
-            modalSettings = getDefaultModalSettings();
+        let existingFileWarningPromise = Promise.resolve(true);
 
-            modalSettings.modalHeader = thisScope.vari[0].WARNING + ":";
-            modalSettings.modalMessage = thisScope.vari[0].EXISTING_ATTACHMENT_WITH_NAME_ALREADY_EXISTS_DO_YOU_WISH_TO_UPDATE_IT;
-            modalSettings.size = 'md';
-            modalSettings.canShowCancel = true;
+        if (showExistingFileWarning) {
+            existingFileWarningPromise = new Promise((resolve) => {
+                modalSettings = getDefaultModalSettings();
+                modalSettings.modalHeader = thisScope.vari[0].WARNING + ":";
+                modalSettings.modalMessage = thisScope.vari[0].EXISTING_ATTACHMENT_WITH_NAME_ALREADY_EXISTS_DO_YOU_WISH_TO_UPDATE_IT;
+                modalSettings.size = 'md';
+                modalSettings.canShowCancel = true;
 
-            modalInstance = showModal( modalSettings );
+                modalInstance = showModal( modalSettings );
 
-            modalInstance.result.then( function () {
-                thisScope.canDoUpload = true;
-            }, function () {
-                thisScope.canDoUpload = false;
-                fileRef = null;
-                fileData = null;
-            } );
-
-            return;
-        } else {
-            attachmentUploadDTO.updateKind = "Insert";
-        }
-
-        if ( thisScope.settings.allowProprietary && thisScope.settings.canShowProprietary ) {
-            modalSettings = getDefaultModalSettings();
-            modalSettings.modalHeader = thisScope.vari[0].WARNING + ":";
-            modalSettings.modalMessage = thisScope.vari[0].IS_THIS_ATTACHMENT_CONSIDERED_PROPRIETARY_OR_EXPORT_CONTROLLED;
-            modalSettings.canShowCancel = true;
-            modalSettings.modalOkText = "Yes";
-            modalSettings.modalCancelText = "No";
-            modalSettings.size = 'md';
-
-            modalInstance = showModal( modalSettings );
-
-            modalInstance.result.then( function () {
-                attachmentUploadDTO.proprietary = "T";
-                thisScope.canDoUpload = true;
-            }, function () {
-                attachmentUploadDTO.proprietary = "F";
-                thisScope.canDoUpload = true;
-            } );
-
-            return;
-        } else {
-            attachmentUploadDTO.proprietary = "F";
-            thisScope.canDoUpload = true;
-            setTimeout(()=>{
-                thisScope.$apply();
+                modalInstance.result.then( function () {
+                    resolve(true);
+                }, function () {
+                    resolve(false);
+                    fileRef = null;
+                    fileData = null;
+                } );
             });
         }
+
+        const updateAttachmentDTOForEachFile = () => { // populate request dto for all files which are new files
+            fileList.forEach(file => {
+                if (!file.attachmentDTO) {
+                    attachmentUploadDTO.updateKind = "Insert";
+                    file.attachmentDTO = angular.copy(attachmentUploadDTO);
+                }
+            });
+        };
+
+        existingFileWarningPromise.then(allowUpdate => {
+            if (allowUpdate) {
+                if (newFileNamesCount > 0) { // we need to do Proprietary check for the new files
+                    if ( thisScope.settings.allowProprietary && thisScope.settings.canShowProprietary ) {
+                        modalSettings = getDefaultModalSettings();
+                        modalSettings.modalHeader = thisScope.vari[0].WARNING + ":";
+                        modalSettings.modalMessage = thisScope.vari[0].IS_THIS_ATTACHMENT_CONSIDERED_PROPRIETARY_OR_EXPORT_CONTROLLED;
+                        modalSettings.canShowCancel = true;
+                        modalSettings.modalOkText = "Yes";
+                        modalSettings.modalCancelText = "No";
+                        modalSettings.size = 'md';
+
+                        modalInstance = showModal( modalSettings );
+
+                        modalInstance.result.then( function () {
+                            attachmentUploadDTO.proprietary = "T";
+                            updateAttachmentDTOForEachFile();
+                            thisScope.canDoUpload = true;
+                        }, function () {
+                            attachmentUploadDTO.proprietary = "F";
+                            updateAttachmentDTOForEachFile();
+                            thisScope.canDoUpload = true;
+                        } );
+
+                        return;
+                    } else {
+                        attachmentUploadDTO.proprietary = "F";
+                        updateAttachmentDTOForEachFile();
+                        thisScope.canDoUpload = true;
+                        setTimeout(()=>{
+                            thisScope.$apply();
+                        });
+                    }
+                } else {
+                    thisScope.canDoUpload = true;
+                    setTimeout(()=>{
+                        thisScope.$apply();
+                    });
+                }
+            } else {
+                thisScope.canDoUpload = false;
+            }
+        });
     };
 
     thisScope.linkFileChecks = function (url) {

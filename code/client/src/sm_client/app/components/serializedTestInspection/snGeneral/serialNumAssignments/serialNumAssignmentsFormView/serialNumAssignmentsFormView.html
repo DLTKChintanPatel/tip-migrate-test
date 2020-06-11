@@ -96,18 +96,21 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].STORED_ID}}" ng-mouseenter="vm.openHelpInfo('Stored_UID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STORED_ID}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].STORED_UID}}" ng-mouseenter="vm.openHelpInfo('Stored_UID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STORED_UID}}</label>
                 </div>
-                <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.storedId" readonly name="none" autocomplete="off">
+                <div class="col-md-6 col-sm-5 has-feedback">
+                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.storedUid" readonly name="none" autocomplete="off">
+                </div>
+                <div class="col-md-2 col-sm-2">
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].UID}}" ng-click="vm.openUidForm()">{{vm.vari[0].UID}}</button>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CONCATENATED_ID}}" ng-mouseenter="vm.openHelpInfo('Concatenated_UID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONCATENATED_ID}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CONCATENATED_UID}}" ng-mouseenter="vm.openHelpInfo('Concatenated_UID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONCATENATED_UID}}</label>
                 </div>
-                <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.concatenatedId" readonly name="none" autocomplete="off">
+                <div class="col-md-6 col-sm-5 has-feedback">
+                    <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.concatenatedUid" readonly name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -228,7 +231,7 @@
                     </fieldset>
                 </div>
             </div>
-            <!-- <div class="row margin-btn-rows">
+            <div class="row margin-btn-rows">
                 <div class="col-md-12">
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].ITEM_STATUS}}</legend>
@@ -237,7 +240,7 @@
                                 <label style="float:right">{{ vm.vari[0].LAST_OPERATION}}</label>
                             </div>
                             <div class="col-md-8 col-sm-6">
-                                <input type="text" ng-model="vm.domain.selectedListRow.lastOperationItemStatus" class="form-control"  ng-disabled="true" name="none" autocomplete="off">
+                                <input type="text" ng-model="vm.itemStatus.lastOperation" class="form-control"  ng-disabled="true" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">   
@@ -245,7 +248,7 @@
                                 <label style="float:right">{{ vm.vari[0].STEP_ORDER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="number" ng-model="vm.domain.selectedListRow.stepOrderItemStatus" class="form-control" ng-disabled="true">
+                                <input type="number" ng-model="vm.itemStatus.stepOrder" class="form-control" ng-disabled="true">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">   
@@ -253,7 +256,7 @@
                                 <label style="float:right">{{ vm.vari[0].SUB_STEP_ORDER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="number" ng-model="vm.domain.selectedListRow.subStepOrderItemStatus" class="form-control" ng-disabled="true">
+                                <input type="number" ng-model="vm.itemStatus.subStepOrder" class="form-control" ng-disabled="true">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">   
@@ -261,7 +264,7 @@
                                 <label style="float:right">{{ vm.vari[0].PART_REVISION}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" ng-model="vm.domain.selectedListRow.partRevisionItemStatus" class="form-control" ng-disabled="true" name="none" autocomplete="off">
+                                <input type="text" ng-model="vm.itemStatus.partRevision" class="form-control" ng-disabled="true" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">   
@@ -269,7 +272,7 @@
                                 <label style="float:right">{{ vm.vari[0].PASS_OR_FAIL}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="number" ng-model="vm.domain.selectedListRow.passOrFailItemStatus" class="form-control" ng-disabled="true">
+                                <input type="number" ng-model="vm.itemStatus.passOrFail" class="form-control" ng-disabled="true">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">   
@@ -277,7 +280,7 @@
                                 <label style="float:right">{{ vm.vari[0].NEXT_OPERATION}}</label>
                             </div>
                             <div class="col-md-8 col-sm-6">
-                                <input type="text" ng-model="vm.domain.selectedListRow.nextOperationItemStatus" class="form-control"  ng-disabled="true" name="none" autocomplete="off">
+                                <input type="text" ng-model="vm.itemStatus.nextOperation" class="form-control"  ng-disabled="true" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">   
@@ -285,7 +288,7 @@
                                 <label style="float:right">{{ vm.vari[0].OPERATOR}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" ng-model="vm.domain.selectedListRow.operatorItemStatus" class="form-control"  ng-disabled="true" name="none" autocomplete="off">
+                                <input type="text" ng-model="vm.itemStatus.operator" class="form-control"  ng-disabled="true" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">   
@@ -293,7 +296,7 @@
                                 <label style="float:right">{{ vm.vari[0].DATE_OF_OPERATION}}</label>
                             </div>
                             <div class="col-md-8 col-sm-6">
-                                <input type="text" ng-model="vm.domain.selectedListRow.dateoptimeItemStatus" class="form-control"  ng-disabled="true" name="none" autocomplete="off">
+                                <input type="text" ng-model="vm.itemStatus.dateoptime" class="form-control"  ng-disabled="true" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">   
@@ -301,13 +304,12 @@
                                 <label style="float:right">{{ vm.vari[0].NC_SEQUENCE_NUMBER}}</label>
                             </div>
                             <div class="col-md-8 col-sm-6">
-                                <input type="text" ng-model="vm.domain.selectedListRow.ncSeqNumItemStatus" class="form-control"  ng-disabled="true" name="none" autocomplete="off">
+                                <input type="text" ng-model="vm.itemStatus.ncSeqNum" class="form-control"  ng-disabled="true" name="none" autocomplete="off">
                             </div>
                         </div>
                     </fieldset>
                 </div>
-            </div> -->
-           
+            </div>
         </div>
     </div>
 </div>
@@ -316,6 +318,7 @@
 <tipprojectfindform lang='vm.vari[0]' pagescope='vm'></tipprojectfindform>
 <tipcontractfindform lang='vm.vari[0]' pagescope='vm'></tipcontractfindform>
 <tipcustomerfindform lang='vm.vari[0]' pagescope='vm'></tipcustomerfindform>
+<tipuidform lang="vm.vari[0]" parentscope="vm"></tipuidform>
 
 <!-- Warning Modal -->
 <div class="modal" id="warningMessSerialNumAssignmentsQueryModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

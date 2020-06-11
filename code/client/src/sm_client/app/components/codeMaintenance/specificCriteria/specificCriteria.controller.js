@@ -1,4 +1,4 @@
-// LINT_TAG D2AF2872F0AD49978EEBA44507F8E5737FCBCF2C639647F8CA7658062D098DB0
+// LINT_TAG 25E0D27535A212836F92216FA1E76B09A5C77A6C5C82BCF6E8E8BDA8E3879F93
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1224,7 +1224,7 @@ class SpecificCriteriaController extends ComponentController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'bileteralTolerance',
+                "dataField": 'bilateralTolerance',
                 "caption":   lang.BILETERAL_TOLERANCE
             },
             {

@@ -1,4 +1,4 @@
-// LINT_TAG D9202F3EFC5F53CE8FCF496B70B3F6D63DD8AB7178F9BFF22C47033FE952335C
+// LINT_TAG B82B5F9D8B3642349BDD1A0692DFDA0AABA40F7DE6688F50B36D7D3276B4B950
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -105,6 +105,10 @@ class caTaskPlanTemplateListController extends caTaskPlanTemplateController {
             "mode": 'row'
         };
 
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -123,10 +127,13 @@ class caTaskPlanTemplateListController extends caTaskPlanTemplateController {
                 //}
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             self.domain.selectedTemplateNameIndex = self.domain.templateNameList.indexOf(e.selectedRowsData[0]);
             self.domain.selectedTemplateName = self.domain.templateNameList[self.domain.templateNameList.indexOf(e.selectedRowsData[0])];
+            superOnRowScroll(e);
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);

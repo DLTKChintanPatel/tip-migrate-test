@@ -1,4 +1,4 @@
-// LINT_TAG 862339FD9810F7D1774811525863E75D3700F15A820CBC61E6CBD944FD89B64F
+// LINT_TAG ACBE05AF1070104905A6AFD581EBE3E56FF74525041CA71414BFD8542E3AE3CD
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -178,9 +178,23 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             // "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG", "bmp" ]
         };
 
+        this.auditTextAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "RI",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
+            "excludeDocRev":       true
+        };
+
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.instructionAttachSettings );
+        this.setupAttachBars( this.auditTextAttachSettings );
     }
 
     loadDataOnScreen () {
@@ -467,6 +481,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             } else {
                 this.inspectionLevelDisable = false;
             }
+            this.percentQtyDisable = true;
         } else if ( this.domain.selectedListRow.planCode == "1916" ) {
             if ( !this.domain.selectedListRow.classification || !this.getFieldValue( "classCriticalityCode", this.domain.selectedListRow.classification, "classification", this.classCodeList ) ) {
                 this.aqlDisable = true;
@@ -566,13 +581,20 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                     angular.element( "#riCommonCriteriaDetailWarningModal" ).modal( "show" );
                     deferred.reject();
                 } else {
-                    this.aqlArrayList = [];
+                    let initAqlArrayList = [];
                     for (let item of data.aqlSampleList) {
-                        if (this.aqlArrayList.indexOf(item.aql) == -1) {
-                            this.aqlArrayList.push(item.aql);
+                        if (initAqlArrayList.indexOf(item.aql) == -1) {
+                            initAqlArrayList.push(item.aql);
                         }
                     }
-                    this.aqlArrayList.sort();
+                    let index = 0;
+                    this.aqlArrayList = [];
+                    for (let item of initAqlArrayList) {
+                        this.aqlArrayList.push({
+                            "aql":   item,
+                            "order": index++
+                        });
+                    }
                     deferred.resolve();
                 }
             } );
@@ -856,7 +878,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
 
     calculateToleranceFieldValues() {
         if (!this.dataLoading) {
-            if (this.domain.selectedListRow.toleranceType == "B" && this.domain.selectedListRow.target != null) {
+            if (this.domain.selectedListRow.toleranceType == "B" && !this.isNullOrEmpty(this.domain.selectedListRow.target)
+                && !this.isNullOrEmpty(this.domain.selectedListRow.bilateralTolerance)) {
                 this.domain.selectedListRow.specMin = parseFloat(this.domain.selectedListRow.target) - parseFloat(this.domain.selectedListRow.bilateralTolerance);
                 this.domain.selectedListRow.specMax = parseFloat(this.domain.selectedListRow.target) + parseFloat(this.domain.selectedListRow.bilateralTolerance);
                 this.domain.selectedListRow.specMin = this.convertToDecimalPlaces(this.domain.selectedListRow.specMin);
@@ -865,12 +888,15 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 this.domain.selectedListRow.bilateralTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.bilateralTolerance);
                 this.domain.selectedListRow.target = this.convertToDecimalPlaces(this.domain.selectedListRow.target);
             }
-            if (this.domain.selectedListRow.toleranceType == "U" && this.domain.selectedListRow.target != null) {
+            if (this.domain.selectedListRow.toleranceType == "U" && !this.isNullOrEmpty(this.domain.selectedListRow.target)
+                    && !this.isNullOrEmpty(this.domain.selectedListRow.negativeTolerance)
+                    && !this.isNullOrEmpty(this.domain.selectedListRow.positiveTolerance)) {
                 this.domain.selectedListRow.specMin = parseFloat(this.domain.selectedListRow.target) - parseFloat(this.domain.selectedListRow.negativeTolerance);
                 this.domain.selectedListRow.specMax = parseFloat(this.domain.selectedListRow.target) + parseFloat(this.domain.selectedListRow.positiveTolerance);
                 this.domain.selectedListRow.specMin = this.convertToDecimalPlaces(this.domain.selectedListRow.specMin);
                 this.domain.selectedListRow.specMax = this.convertToDecimalPlaces(this.domain.selectedListRow.specMax);
                 this.domain.selectedListRow.negativeTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.negativeTolerance);
+                this.domain.selectedListRow.positiveTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.positiveTolerance);
                 this.domain.selectedListRow.target = this.convertToDecimalPlaces(this.domain.selectedListRow.target);
             }
             this.dataChanged();
@@ -926,6 +952,17 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             let selectedRows = dataGrid.getSelectedRowsData();
             if (!selectedRows || selectedRows.length == 0) {
                 dataGrid.selectRows(this.riCommonCriteriaHistoryList[0], false);
+                let rowData = e.component.getSelectedRowsData(0)[0];
+                if (rowData) {
+                    self.loadAuditInstructionMemoText(rowData);
+                }
+            } else {
+                self.loadAuditInstructionMemoText(selectedRows[0]);
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            if ( e.data ) {
+                self.loadAuditInstructionMemoText(e.data);
             }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.riCommonCriteriaHistoryListGridContainer, self.riCommonCriteriaHistoryListGenericName );
@@ -949,6 +986,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                     angular.element("#riCommonCriteriaDetailWarningModal").modal("show");
                 } else {
                     angular.element("#riCommonCriteriaAuditTrailModal").modal("show");
+                    this.auditMemoText = "";
                     this.riCommonCriteriaHistoryList = [];
                     if (data.riCommCritHistList) {
                         this.riCommonCriteriaHistoryList = data.riCommCritHistList;
@@ -962,6 +1000,37 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
 
     closeRiCommonCriteriaHistory() {
         getGridInstance(this.riCommonCriteriaHistoryListGridContainer).hideColumnChooser();
+    }
+
+    loadAuditInstructionMemoText (rowData) {
+        let memoTextReqDto = {
+            "moduleType":   "RI",
+            "rStatus":      "A",
+            "mtsn":         rowData.instMtsn,
+            "businessUnit": rowData.businessUnit
+        };
+        this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
+        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+            return this.dataService.getMemoHistText( memoTextReqDto )
+                .then( data => {
+                    this.auditMemoText = data.data.text;
+                } );
+        } else {
+            this.auditMemoText = "";
+        }
+    }
+
+    getAuditEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.auditMemoText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 
     cleanup ( eventType, event ) {
@@ -1638,6 +1707,46 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             }, response => {
                 this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
+        }
+    }
+
+    validateNumberValue(field) {
+        switch (field) {
+            case "specMin":
+                this.domain.selectedListRow.specMin = this.getValidFloatingNumber(this.domain.selectedListRow.specMin);
+                break;
+            case "specMax":
+                this.domain.selectedListRow.specMax = this.getValidFloatingNumber(this.domain.selectedListRow.specMax);
+                break;
+            case "target":
+                this.domain.selectedListRow.target = this.getValidFloatingNumber(this.domain.selectedListRow.target);
+                break;
+            case "positiveTolerance":
+                this.domain.selectedListRow.positiveTolerance = this.getValidFloatingNumber(this.domain.selectedListRow.positiveTolerance);
+                break;
+            case "negativeTolerance":
+                this.domain.selectedListRow.negativeTolerance = this.getValidFloatingNumber(this.domain.selectedListRow.negativeTolerance);
+                break;
+            case "bilateralTolerance":
+                this.domain.selectedListRow.bilateralTolerance = this.getValidFloatingNumber(this.domain.selectedListRow.bilateralTolerance);
+                break;
+        }
+        this.dataChanged();
+    }
+
+    getValidFloatingNumber(val) {
+        if (this.isNullOrEmpty(val)) {
+            return val;
+        } else {
+            while (val.length > 0) {
+                let tmp = parseFloat(val);
+                if (tmp == val || (val[val.length - 1] == '.' && val.substr(0, val.length - 1) == tmp)) {
+                    return val;
+                } else {
+                    val = val.substr(0, val.length - 1);
+                }
+            }
+            return val;
         }
     }
 }

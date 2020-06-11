@@ -1,4 +1,4 @@
-// LINT_TAG 4F9AA8846BE853357A9A34B09CF7F259B6F5FB40D9D1C98C8EEB15CC2E014EEB
+// LINT_TAG 63D956B1305BBD93DE3307BCD6F7A51A86B00FC775D107DC14BF750B220706F4
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -32,6 +32,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.buildElementsList = {};
 
         this.stateParams = $stateParams;
+
+        this.initializeCustomVariable();
 
         // $('#summernote').summernote('disable');
 
@@ -644,7 +646,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     saveData () {
         if ( this.specificInstructionRecord && this.specificInstructionRecord.operationCode ) {
             if ( this.domain.isDataModified ) {
-                let elementIds = this.updateRecordsToElementsRelation();
+                let elementSpecs = this.updateRecordsToElementsRelation();
                 let params = {};
                 if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
                     params =  {
@@ -690,7 +692,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         this.domain.currentSelectedSpecificInstructionRecord = this.specificInstructionRecord;
                         this.originalSpecificInstruction = angular.copy( this.specificInstructionRecord );
                         //this.loadSpecificInstrucion();
-                        this.saveUpdateElementsRelation(elementIds);
+                        this.saveUpdateElementsRelation(elementSpecs);
                         this.checkForEditable();
                         this.domain.isSpecficInstructionAddToPlan = false;
                         this.domain.cancelDataModified();
@@ -706,27 +708,34 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     updateRecordsToElementsRelation() {
         var elements = document.getElementsByClassName("customElement");
         let elementIds = [];
-        let elementList = {};
-        let elementSpecData = {};
+        let elementList = [];
         for (var i = 0; i < elements.length; i++) {
-            if (elementIds.indexOf(Number(elements[i].id)) === -1 && elements[i].id != 0) {
-                elementIds.push(Number(elements[i].id));
-                var element = this.customDataCaptureView.find(x => x.elementId  == elements[i].id);
-                elementList[Number(elements[i].id)] = element.isRequired ? "T" : "F";
-                if (element.elementType == 'recordAsset') {
-                    let attr = {};
-                    if (element.assetInputType === "assetNumber") {
-                        attr.assetNumber = element.assetNumber;
-                    } else if (element.assetInputType === 'assetFamily') {
-                        attr.assetFamily = element.assetFamily;
+            let elementId = Number(this.getElementIdFromID(elements[i].id));
+            if (elementIds.indexOf(elementId) === -1 && elementId != 0) {
+                elementIds.push(elementId);
+                var elts = this.customDataCaptureView.filter(x => x.elementId  == elementId);
+                elts.forEach(element => {
+                    let elementSpecData = {};
+                    elementSpecData.elementId = elementId;
+                    elementSpecData.isRequired = element.isRequired ? "T" : "F";
+                    if (element.elementType == 'recordAsset') {
+                        if (element.assetInputType === "assetNumber") {
+                            elementSpecData.elementSpecInputType = 'assetNumber';
+                            elementSpecData.elementSpecInputValue = element.assetNumber;
+                        } else if (element.assetInputType === 'assetFamily') {
+                            elementSpecData.elementSpecInputType = 'assetFamily';
+                            elementSpecData.elementSpecInputValue = element.assetFamily;
+                        }
                     }
-                    if (!this.objectIsEmpty(attr)) {
-                        elementSpecData[Number(elements[i].id)] = JSON.stringify(attr);
-                    }
-                }
+                    elementList.push(elementSpecData);
+                });
             }
         }
-        return { "requiredMap": elementList, "elementSpecDataMap": elementSpecData };
+        return elementList;
+    }
+
+    getElementIdFromID(id) {
+        return id && isNaN(id) ? id.split('-', 1)[0] : id;
     }
 
     updateHtml5ToSave() {
@@ -734,22 +743,21 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         saveHtml = angular.copy(this.specificInstructionRecord.specificInstruction);
         var elements = document.getElementsByClassName("customElement");
         for (var i = 0; i < elements.length; i++) {
-            if (elements[i].id != 0) {
+            if (this.getElementIdFromID(elements[i].id) != 0) {
                 saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
             }
         }
         return saveHtml;
     }
 
-    saveUpdateElementsRelation(elementIds) {
+    saveUpdateElementsRelation(elementSpecs) {
         let params = {
             "enableDataCapture": true,
             "moduleFk":          this.specificInstructionRecord.snSpecInstructionsPk,
             "moduleRev":         this.specificInstructionRecord.specInstRev,
             "moduleName":        "SN",
             "loginId":           this.userData.loginId,
-            "elementIds":        elementIds.requiredMap,
-            "elementSpecData":   elementIds.elementSpecDataMap,
+            "elementSpecData":   elementSpecs,
             "screenName":        "specificInstructions",
             "businessUnit":      this.userData.businessUnit
         };
@@ -800,6 +808,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                             element.isReadOnly = true;
                             element.updateElement = true;
                             element.isRequired = element.isRequired == 'T' ? true : false;
+                            element.id = element.elementId;
                         });
                         data.elements.forEach(item => {
                             this.setAssetRecordSpecData(item);
@@ -819,8 +828,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         let self = this;
         var fillElements = document.getElementsByClassName("customElement");
         for (var n = 0; n < fillElements.length; n++) {
-            if (fillElements[n].id != 0) {
-                let html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span></span>`);
+            let elemId = this.getElementIdFromID(fillElements[n].id);
+            if (elemId != 0) {
+                let html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
+                //let html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElements[n].id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
                 let element = document.getElementById(fillElements[n].id);
                 element = angular.element(element);
                 element.append(html);
@@ -984,16 +995,15 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     assetPromptClickOk() {
         let params = {
-            "label":          this.assetSegmentRecordToAdd.label,
-            "businessUnit":   this.userData.businessUnit,
-            "elementType":    "recordAsset",
-            "assetInputType": this.segmentRecord.assetInputType
+            "businessUnit": this.userData.businessUnit,
+            "elementType":  "recordAsset",
+            "label":        this.assetSegmentRecordToAdd.label
         };
         angular.element('#assetTypeDataSegmentModal').modal('hide');
         if (this.segmentRecord.assetInputType === 'assetNumber') {
             params.assetNumber = this.segmentRecord.assetNumber;
         } else if (this.segmentRecord.assetInputType === 'assetFamily') {
-            params.assetNumber = this.segmentRecord.assetFamily;
+            params.assetFamily = this.segmentRecord.assetFamily;
         }
         this.specificInstructionDetailsService.validateAssetNumberOrFamily(params).then(data => {
             if (data.message) {
@@ -1030,13 +1040,17 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     setAssetRecordSpecData(elementToView) {
         if (elementToView.elementType === 'recordAsset') {
+            let spec = '';
             let elementAttributes = JSON.parse(elementToView.attributes);
             let elementSpecData = elementToView.elementSpecData ? JSON.parse(elementToView.elementSpecData) : {};
             if (elementAttributes.assetInputType === "assetNumber") {
-                elementToView.assetNumber = elementAttributes.assetNumber || elementSpecData.assetNumber || '';
+                elementToView.assetNumber = elementAttributes.assetNumber || elementToView.elementSpecInputValue || '';
+                spec = '-an-' + elementToView.assetNumber;
             } else if (elementAttributes.assetInputType === 'assetFamily') {
-                elementToView.assetFamily = elementAttributes.assetFamily || elementSpecData.assetFamily || '';
+                elementToView.assetFamily = elementAttributes.assetFamily || elementToView.elementSpecInputValue || '';
+                spec = '-af-' + elementToView.assetFamily;
             }
+            elementToView.id = elementToView.id + spec;
         }
     }
 
@@ -1087,7 +1101,21 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         }
 
         if (elementToView.elementType === 'recordAsset') {
+            let spec = '';
+            if (elementToView.assetInputType === "assetNumber") {
+                spec = '-an-' + elementToView.assetNumber;
+            } else if (elementToView.assetInputType === 'assetFamily') {
+                spec = '-af-' + elementToView.assetFamily;
+            }
+            elementToView.id = elementToView.id + spec;
             this.setAssetRecordTypeElementLabel(elementToView);
+        }
+        if (elementToView.elementType === 'customDataCalculation') {
+            if (elementToView.customGrid) {
+                this.customDataCalcGridData[elementToView.elementId] = elementToView.customGrid;
+            } else {
+                this.customDataCalcGridData[elementToView.elementId] = [];
+            }
         }
     }
 
@@ -1096,23 +1124,23 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         let allowAdd = true;
         var fillElements = document.getElementsByClassName("customElement");
         for (var n = 0; n < fillElements.length; n++) {
-            if (fillElements[n].id != 0 && fillElements[n].id == elementToView.elementId) {
+            if (this.getElementIdFromID(fillElements[n].id) != 0 && fillElements[n].id == elementToView.id) {
                 allowAdd = false;
             }
         }
         if (allowAdd) {
             let existsInCapture = false;
             this.customDataCaptureView.forEach(element => {
-                if (element.elementId == elementToView.elementId) {
+                if (element.id == elementToView.id) {
                     existsInCapture = true;
                 }
             });
             if (!existsInCapture) {
                 this.customDataCaptureView.push(elementToView);
             }
-            this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( '<span style="display:none">%&amp;@&amp;%</span>', '&nbsp<span id="' + elementToView.elementId + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp' );
+            this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( '<span style="display:none">%&amp;@&amp;%</span>', '&nbsp<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp' );
             this.timeout(() => {
-                let html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span></span>`);
+                let html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
                 let element = document.getElementById(elementToView.elementId);
                 element = angular.element(element);
                 element.append(html);
@@ -1124,6 +1152,209 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.warningMessage = this.vari[0].DUPLICATE_CUSTOM_ELEMENT_ADDED;
             angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
         }
+    }
+
+    extraElementArguments() {
+        let string = `
+        <div class="equal-margin" ng-if="element.elementType == 'customDataCalculation'">
+            <div class="scheduler-border"  ng-show="true">
+                <div class="row margin-btn-rows" ng-show="true">
+                    <div class = "col-md-6">
+                        <label > {{vm.vari[0].CUSTOM_DATA_CALCULATION}} </label>
+                    </div>
+                    <div class = "col-md-3">
+                        <input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="element.isRequired" />
+		                <label>{{vm.vari[0].REQUIRED}}</label>
+                    </div>
+                    <div class = "col-mid-3">
+                        <button class="btn" title="New" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button class="btn" title="Delete" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button class="btn" title="Save"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button class="btn" title="Cancel"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    </div>
+                    <div class='col-xs-12' >
+                        <tipgrid
+                            gridcontainer="vm.customDataCalcGridContainer"
+                            gridconfig="vm.customDataCalcGridConfig"
+                            results="vm.customDataCalcGridData[element.elementId]"
+                            lang= "vm.vari[0]"
+                            pagescope= "vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+        return string;
+    }
+
+    initializeCustomVariable() {
+        this.retrievalMethods = [
+            {
+                "method": "Entry"
+            },
+            {
+                "method": "Formula"
+            },
+            {
+                "method": "Polling"
+            },
+            {
+                "method": "Static"
+            }
+        ];
+        this.customDataCalcGridData = {};
+        this.customDataCalcGridContainer = "opCodeCustomDataCalcGridContainer";
+        this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
+    }
+
+    getCustomDataCalcGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig['bindingOptions'] = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': 'true'
+        };
+
+        gridConfig['filterRow'] = {
+            "visible": false
+        };
+
+        gridConfig['groupPanel'] = {
+            "visible": false
+        };
+
+        gridConfig.sorting = {
+            "mode": "none"
+        };
+
+        gridConfig.headerFilter =  {
+            "visible":     false,
+            "allowSearch": false
+        };
+
+        gridConfig['selection'] = { "mode": 'single' };
+
+        gridConfig['editing'] =  { "mode": 'cell' };
+
+        gridConfig.onContentReady = ( e ) => {
+            this.customDataCalcGridInstance = e.component;
+        };
+
+        gridConfig['onEditorPreparing'] = (e) => {
+            if (e.row && e.row.data) {
+                e.component.selectRowsByIndexes([ e.row.dataIndex ]);
+                if (e.row.data.finalChekbox == "F") {
+                    if (e.dataField == "retrievalMethod") {
+                        e.editorOptions.readOnly = false;
+                    } else if (e.dataField == "deviceId") {
+                        if (e.row.data.retrievalMethod == "Entry" || e.row.data.retrievalMethod == "Formula") {
+                            e.editorOptions.readOnly = true;
+                        } else {
+                            e.editorOptions.readOnly = false;
+                        }
+                    } else if (e.dataField == "formula") {
+                        if (e.row.data.retrievalMethod != "Formula") {
+                            e.editorOptions.readOnly = true;
+                        }
+                    }
+                } else {
+                    e.row.data.retrievalMethod = "Formula";
+                    if (e.dataField == "retrievalMethod" || e.dataField == "deviceId") {
+                        e.editorOptions.readOnly = true;
+                    } else if (e.dataField == "formula") {
+                        e.editorOptions.readOnly = false;
+                    }
+                }
+            }
+        };
+
+        gridConfig.onRowClick = ( e ) => {
+
+        };
+
+        gridConfig['onRowUpdated'] = (e) => {
+
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
+        };
+
+        return gridConfig;
+    }
+
+    getCustomDataCalcGridColumns(lang) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'identifier',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.IDENTIFIER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'displayOrder',
+                "allowEditing": true,
+                "caption":      lang.DISPLAY_ORDER
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'finalChekbox',
+                "dataType":           "boolean",
+                "cssClass":           'readonly',
+                "allowEditing":       false,
+                "caption":            lang.FINAL,
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.finalChekbox == 'T' ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'valueDesc',
+                "caption":   lang.VALUE_DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": "retrievalMethod",
+                "caption":   lang.RETRIEVAL_METHOD,
+                "lookup":    {
+                    "dataSource":  this.retrievalMethods,
+                    "valueExpr":   "method",
+                    "displayExpr": "method"
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'deviceId',
+                "caption":   lang.DEVICE_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toleranceMin',
+                "caption":   lang.TOLERANCE_MIN
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toleranceMax',
+                "caption":   lang.TOLERANCE_MAX
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'formula',
+                "caption":   lang.FORMULA,
+                "minWidth":  300
+            }
+        ];
+        return columns;
     }
 
     cleanup ( eventType, event ) {

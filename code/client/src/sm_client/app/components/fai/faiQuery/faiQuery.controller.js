@@ -1,4 +1,4 @@
-// LINT_TAG 353BF177BB00051111C6030FB01440AD4FEAD36930F4A61B39E8D047E17BF8B7
+// LINT_TAG 23C56FDA54E7CD82880B9C3C9BA8BCE835D09705724743544C40792F7FAD832B
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -563,6 +563,7 @@ class FaiQueryController extends FaiController {
                 angular.element( '#warningMess' ).modal( 'show' );
             } else {
                 self.domain.faiListData = data.faiList;
+                self.domain.selectedRow = null;
                 self.$state.go( 'app.fai.failist' );
             }
         } );

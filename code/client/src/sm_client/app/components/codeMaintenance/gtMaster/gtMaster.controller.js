@@ -1,4 +1,4 @@
-// LINT_TAG C7E4D625571633F9ACF0DE927EE8D33DA326768783B7FF1E0CDED98CB9F074AA
+// LINT_TAG 883DEF6E231EECFF46154D5F7B71CA01DDF5FFD4482E9FF2E3427A0C0298B9E0
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -16,6 +16,11 @@ class GTMasterController extends CodeMaintenanceController {
         this.focusId = "";
         this.messageDialogBoxService = messageDialogBoxService;
         this.notificationService = notificationService;
+        this.domain.enablePrintLable = false;
+
+        if (this.$state.current.name.includes("gtmasteridentification")) {
+            this.domain.enablePrintLable = true;
+        }
 
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -929,6 +934,10 @@ class GTMasterController extends CodeMaintenanceController {
             params.toolNumList = this.domain.originalGridData.map(item => item.toolNum);
         }
         return params;
+    }
+
+    printLabel() {
+        this.segmentScope.$broadcast('GT_MASTER_PRINT_LABELS');
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 4BB440D724D0169DE64BD5E4789EEE5CBD39FEF9389677408F118B8FD351964A
+// LINT_TAG 2241C15D6794236033697E7FFF3DD01BFD0D81A71B605D2822D79F1595E8DD4D
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -14,6 +14,7 @@ import {
 import { openRITraceabilityModal } from '../../receivingInspectionModals/RITraceability/RITraceability.controller';
 import { openRiAuditTrailModal } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
+import { openUidForm } from '../../../common/uidForm/uidForm.controller';
 
 class TraceableResultController extends RIResultController {
     constructor(traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, restService, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, $compile, notificationService) {
@@ -31,6 +32,7 @@ class TraceableResultController extends RIResultController {
         this.Timeout = $timeout;
         this.canCreateConfig = true;
         this.$compile = $compile;
+        this.uidEnabled = false;
         this.RITraceableResultGridContainer = this.enums.RI_TRACEABLE_RESULT_LIST_GRID_CONTAINER;
         this.RITraceableResultGenericName = this.enums.RI_TRACEABLE_RESULT_LIST_GENERIC_NAME;
         this.RITraceableResultGridConfig = this.getListGridConfig(this);
@@ -47,9 +49,9 @@ class TraceableResultController extends RIResultController {
         let self = this;
         this.getAttachmentSettings();
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', () => {
-            if (!this.isTraceControlled()) {
-                this.$state.go('app.receivinginspection.nontraceableresult');
-            }
+            // if (!this.isTraceControlled()) {
+            //     this.$state.go('app.receivinginspection.nontraceableresult');
+            // }
             self.loadGridData(self);
         });
 
@@ -197,6 +199,7 @@ class TraceableResultController extends RIResultController {
                     if (self.receivingInspectionTraceableResultRowData) {
                         this.domain.currentRITraceableResultRecord = self.receivingInspectionTraceableResultRowData;
                     }
+                    self.updateUidEnabled();
                 } else if ( keys.length < 1 && lastSelectedRow) {
                     this.changeSelectedRow();
                 }
@@ -215,6 +218,7 @@ class TraceableResultController extends RIResultController {
                                 self.domain.currentRITraceableResultIndex = 0;
                                 self.domain.currentRITraceableResultRecord = self.domain.currentRITraceableResultResults[self.domain.currentRITraceableResultIndex];
                                 self.changeSelectedRow();
+                                self.updateUidEnabled();
                             } else {
                                 self.domain.firstRITraceableResultLoad = false;
                             }
@@ -237,6 +241,7 @@ class TraceableResultController extends RIResultController {
         // let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            self.updateUidEnabled();
             // superOnRowScroll(e);
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
@@ -258,6 +263,22 @@ class TraceableResultController extends RIResultController {
             });
         };
         return gridConfig;
+    }
+
+    updateUidEnabled () {
+        let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
+        let rows = dataGrid.getSelectedRowsData();
+        if (rows.length === 0) {
+            this.uidEnabled = false;
+            return;
+        }
+        for (let row of rows) {
+            if (!row.beginningSn) {
+                this.uidEnabled = false;
+                return;
+            }
+        }
+        this.uidEnabled = true;
     }
 
     navigateToLinkedDocument(rowIndex) {
@@ -1371,6 +1392,64 @@ class TraceableResultController extends RIResultController {
             }
         }
         return serials;
+    }
+
+    openUidForm () {
+        let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
+        let rows = dataGrid.getSelectedRowsData();
+        for (let row of rows) {
+            if (!row.beginningSn) {
+                return;
+            }
+        }
+        rows = rows.map(row => angular.copy(row));
+        for (let row of rows) {
+            row.partNumber = this.domain.modifiedRiIdentRec.riRecord.partNumber;
+            row.serialNumber = row.beginningSn;
+            row.dateUidConfirmed = row.dateConfirmed;
+            row.whoUidConfirmed = row.whoConfirmed;
+        }
+        this.findFormLoaded.tipuidform = true;
+        this.timeout(() => {
+            openUidForm(this, rows, true);
+        }, 0);
+    }
+
+    uidFormGridClickOK () {
+    }
+
+    applyUidRow (row) {
+        this.updateUidRows([ row ]);
+    }
+
+    confirmUidRow (row) {
+        this.updateUidRows([ row ]);
+    }
+
+    clearUidRow (row) {
+        this.updateUidRows([ row ]);
+    }
+
+    updateUidRows (rows) {
+        let serialMap = new Map();
+        for (let row of this.domain.RITraceableResultData) {
+            serialMap.set(row.beginningSn, row);
+        }
+        for (let row of rows) {
+            let rowPart = {
+                "storedUid":       row.storedUid,
+                "rawUid":          row.rawUid,
+                "concatenatedUid": row.concatenatedUid,
+                "uidConfirmed":    row.uidConfirmed,
+                "whoConfirmed":    row.whoUidConfirmed,
+                "dateConfirmed":   row.dateUidConfirmed
+            };
+            let foundRow = serialMap.get(row.beginningSn);
+            if (foundRow) {
+                angular.merge(foundRow, rowPart);
+            }
+        }
+        this.updateTransactList(this.domain.RITraceableResultData);
     }
 }
 

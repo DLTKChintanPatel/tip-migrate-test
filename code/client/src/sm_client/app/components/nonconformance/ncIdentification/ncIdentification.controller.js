@@ -1,4 +1,4 @@
-// LINT_TAG 9F99F03445679EC7FD610A6528ECF63710E221BF982DB3A57D683E4BD2F7408A
+// LINT_TAG 7929777E2D8AE21FC0C5A0D2AFA9758B04AB096C78DC2016E52839C343EE883F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1094,6 +1094,15 @@ class NcIdentificationController extends NonconformanceController {
             self.lookUpUIElementById.ncQtyNc.drawRedBorder = false;
         }
 
+        // 40756 - If supplier validation type set to "N" and supplier is not null then a site code is required.
+        if ( this.userData && (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') && self.ncType && ('N' == self.ncType.snValidate)) {
+            if (self.ncRecord.ncSupplier != "" && self.ncRecord.ncSupplier != undefined && self.ncRecord.siteCode == null) {
+                self.warningMessage = self.vari[0].PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING;
+                angular.element('#warningMessNcIdent').modal('show');
+                defer.resolve(false);
+            }
+        }
+        
         if (self.ncRecord.ncSummary && self.ncRecord.ncSummary.length > 255) {
             self.warningMessage = self.vari[0].NC_SUMMARY_IS_TOO_LONG;
             self.focusId = 'ncSummary';
@@ -3062,7 +3071,7 @@ class NcIdentificationController extends NonconformanceController {
         this.quantityView = [ {
             "id":                      "ncLotQty",
             "elementType":             "number",
-            "displayLabelID":          "LOT",
+            "displayLabelID":          "LOT_QTY",
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              false,
@@ -3080,7 +3089,7 @@ class NcIdentificationController extends NonconformanceController {
         {
             "id":                      "ncQtyInsp",
             "elementType":             "number",
-            "displayLabelID":          "INSPECTED",
+            "displayLabelID":          "INSPECTED_QTY",
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              false,
@@ -3098,7 +3107,7 @@ class NcIdentificationController extends NonconformanceController {
         {
             "id":                      "ncQtyNc",
             "elementType":             "number",
-            "displayLabelID":          "NONCONFORMING",
+            "displayLabelID":          "NONCONFORMING_QTY",
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              false,

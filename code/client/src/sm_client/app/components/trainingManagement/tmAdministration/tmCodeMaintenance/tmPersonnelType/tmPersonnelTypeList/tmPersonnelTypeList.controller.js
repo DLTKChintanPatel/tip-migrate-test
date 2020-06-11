@@ -1,4 +1,4 @@
-// LINT_TAG FC0F932DF4F89B5B81BD4D0A66FA389267B1605394C2334449B9BB87CE46B4F8
+// LINT_TAG F2D8F8F205757D9AC4736CC45C1E07C752B6321687FD4E997E26C301B09D904
 'use strict';
 import $log from 'hlog';
 import TmPersonnelTypeController from '../tmPersonnelType.controller';
@@ -49,6 +49,9 @@ class TmPersonnelTypeListController extends TmPersonnelTypeController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -68,10 +71,13 @@ class TmPersonnelTypeListController extends TmPersonnelTypeController {
             }
             e.component.endUpdate();
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            superOnRowScroll(e);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );

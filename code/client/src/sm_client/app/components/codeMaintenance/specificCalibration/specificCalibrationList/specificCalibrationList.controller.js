@@ -1,4 +1,4 @@
-// LINT_TAG 1FE9F02630F54F81D86D45BA7FE3A4CA8A878CB40923BB14B9D599DA3803A0A9
+// LINT_TAG C0E8B2065C69B7C99BC512B83B1641F6CFE03D9AF053D1EA6591A0762D3C93BC
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -260,34 +260,76 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                 "caption":   lang.MINIMUM_DECIMAL_PRECISION
             },
             {
-                "alignment": 'center',
-                "dataField": 'specMin',
-                "caption":   lang.MINIMUM
+                "alignment":    'center',
+                "dataField":    'specMin',
+                "caption":      lang.MINIMUM,
+                "cellTemplate": function ( container, options ) {
+                    if (options.data.specMin != null && options.data.minimumDecimalPrecision != null) {
+                        container[0].innerText = Number(options.data.specMin).toFixed(options.data.minimumDecimalPrecision);
+                    } else {
+                        container[0].innerText = options.data.specMin;
+                    }
+                }
             },
             {
-                "alignment": 'center',
-                "dataField": 'specMax',
-                "caption":   lang.MAXIMUM
+                "alignment":    'center',
+                "dataField":    'specMax',
+                "caption":      lang.MAXIMUM,
+                "cellTemplate": function ( container, options ) {
+                    if (options.data.specMax != null && options.data.minimumDecimalPrecision != null) {
+                        container[0].innerText = Number(options.data.specMax).toFixed(options.data.minimumDecimalPrecision);
+                    } else {
+                        container[0].innerText = options.data.specMax;
+                    }
+                }
             },
             {
-                "alignment": 'center',
-                "dataField": 'target',
-                "caption":   lang.TARGET
+                "alignment":    'center',
+                "dataField":    'target',
+                "caption":      lang.TARGET,
+                "cellTemplate": function ( container, options ) {
+                    if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
+                        container[0].innerText = Number(options.data.target).toFixed(options.data.minimumDecimalPrecision);
+                    } else {
+                        container[0].innerText = options.data.target;
+                    }
+                }
             },
             {
-                "alignment": 'center',
-                "dataField": 'negativeTolerance',
-                "caption":   lang.NEGATIVE_TOLERANCE
+                "alignment":    'center',
+                "dataField":    'negativeTolerance',
+                "caption":      lang.NEGATIVE_TOLERANCE,
+                "cellTemplate": function ( container, options ) {
+                    if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
+                        container[0].innerText = Number(options.data.negativeTolerance).toFixed(options.data.minimumDecimalPrecision);
+                    } else {
+                        container[0].innerText = options.data.negativeTolerance;
+                    }
+                }
             },
             {
-                "alignment": 'center',
-                "dataField": 'bileteralTolerance',
-                "caption":   lang.BILETERAL_TOLERANCE
+                "alignment":    'center',
+                "dataField":    'bilateralTolerance',
+                "caption":      lang.BILETERAL_TOLERANCE,
+                "cellTemplate": function ( container, options ) {
+                    if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
+                        container[0].innerText = Number(options.data.bilateralTolerance).toFixed(options.data.minimumDecimalPrecision);
+                    } else {
+                        container[0].innerText = options.data.bilateralTolerance;
+                    }
+                }
             },
             {
-                "alignment": 'center',
-                "dataField": 'positiveTolerance',
-                "caption":   lang.POSITIVE_TOLERANCE
+                "alignment":    'center',
+                "dataField":    'positiveTolerance',
+                "caption":      lang.POSITIVE_TOLERANCE,
+                "cellTemplate": function ( container, options ) {
+                    if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
+                        container[0].innerText = Number(options.data.positiveTolerance).toFixed(options.data.minimumDecimalPrecision);
+                    } else {
+                        container[0].innerText = options.data.positiveTolerance;
+                    }
+                }
             },
             {
                 "alignment": 'center',

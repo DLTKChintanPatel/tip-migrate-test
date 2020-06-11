@@ -52,19 +52,19 @@
                     {{vm.vari[0].LIST}}
                 </a>
             </li>
+            <li role="presentation" ui-sref-active="active" ng-hide="!vm.showPartNumberRelation">
+                <a id="nav_tab_warehouse_partnumber" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel"
+                   ui-sref="app.codemaintenance.warehouse.warehousepartnumber" aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].PART_NUMBER_RELATION}}
+                </a>
+            </li>
             <li role="presentation" ui-sref-active="active">
                 <a id="nav_tab_warehouse_form" ng-attr-title="{{vm.vari[0].WAREHOUSE}}" class="inner_tab wrap-lablel"
                     ui-sref="app.codemaintenance.warehouse.warehouseformview" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].WAREHOUSE}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active" ng-hide="!vm.showPartNumberRelation">
-                    <a id="nav_tab_warehouse_partnumber" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel"
-                        ui-sref="app.codemaintenance.warehouse.warehousepartnumber" aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].PART_NUMBER_RELATION}}
-                    </a>
-                </li>
-            </ul>
+        </ul>
         <ui-view></ui-view>
     </div>
 </div>

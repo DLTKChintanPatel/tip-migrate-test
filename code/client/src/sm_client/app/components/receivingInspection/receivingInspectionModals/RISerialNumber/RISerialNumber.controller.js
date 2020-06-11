@@ -1,4 +1,4 @@
-// LINT_TAG 947E70A2486069A4428A48BD5A37444A1FD2D5C8591EF9CA47939A33CD43F914
+// LINT_TAG EC4FF4286AE7FAD1A51A9613393AA7034D7E24CACF5B39EE8F215839512D16BB
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -44,6 +44,12 @@ class RISerialNumberController extends ReceivingInspectionController {
     clickOK() {
         if (this.validateSerialList()) {
             this.parentscope[this.saveevent](angular.copy(this.RISerialData));
+        }
+    }
+
+    clickCancel() {
+        if (this.parentscope.cancelSerialModal) {
+            this.parentscope.cancelSerialModal();
         }
     }
 

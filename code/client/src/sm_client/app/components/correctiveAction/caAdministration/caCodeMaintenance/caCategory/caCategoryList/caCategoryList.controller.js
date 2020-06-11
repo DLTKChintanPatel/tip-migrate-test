@@ -1,4 +1,4 @@
-// LINT_TAG 4C57451D7D8049B8EABE926845C5C433E60F2C34CCC7BA460CD2FBC7740B398D
+// LINT_TAG 6E36B38BD14E061FB4C7F646DEDA18BB446708AF95CF73A8B919BFE74268C582
 'use strict';
 import $log from 'hlog';
 import CACategoryController from './../caCategory.controller';
@@ -64,7 +64,7 @@ class CACategoryListController extends CACategoryController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.caCategoryListService.getListGridColumns(this.vari[0]);
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
@@ -114,6 +114,12 @@ class CACategoryListController extends CACategoryController {
                 }
             }
         };
+
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            superOnRowScroll(e);
+        };
+
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {

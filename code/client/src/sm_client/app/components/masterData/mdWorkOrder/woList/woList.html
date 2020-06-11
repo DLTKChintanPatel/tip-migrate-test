@@ -30,7 +30,7 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-md-8">
-                        <label class="wrap-label equal-margin" ng-attr-title="{{vm.vari[0].SFE_WORK_ORDER_PRIORITY}}">{{vm.vari[0].SFE_WORK_ORDER_PRIORITY}}</label>
+                        <label class="wrap-label equal-margin" ng-attr-title="{{vm.vari[0].SFE_WORK_ORDER_PRIORITY}}" ng-mouseenter="vm.openHelpInfo('Work_Order_Priority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SFE_WORK_ORDER_PRIORITY}}</label>
                         <select id="sfeWoPriorityId" ng-model="vm.sfeWoPriority" ng-change="vm.updatePrioritySeq()" ng-options="sfeWOPriority for sfeWOPriority in vm.domain.sfeWorkOrderPriorityList"    
                                 class="form-control">
                         </select>

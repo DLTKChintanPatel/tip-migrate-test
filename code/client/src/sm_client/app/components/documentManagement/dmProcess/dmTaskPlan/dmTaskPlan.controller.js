@@ -1,4 +1,4 @@
-// LINT_TAG 66C8DD46DCEE2E0B4F8B055069F6D2180E12762E521F0284C49789FBEBE7722
+// LINT_TAG 4E8379C1051EE679F6FE9042089F38F804EC3D2089D8007C32D2278E9FDF2512
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -113,7 +113,7 @@ class DmTaskPlanController extends dmProcessController {
                             this.addDeleteDisable = true;
                             this.reSeqDisable = true;
                         } else {
-                            super.lockDm(this.domain.dmData.dmRecord.dmsn);
+                            // super.lockDm(this.domain.dmData.dmRecord.dmsn);
                         }
                     });
                 }
@@ -315,6 +315,7 @@ class DmTaskPlanController extends dmProcessController {
             dataGrid.saveEditData().then( () => {
                 this.saveTaskPlans( true );
             } );
+            super.lockDm(this.domain.dmData.dmRecord.dmsn);
             // this.isRowUpdated = true;
         };
         gridConfig.onRowUpdating = ( e ) =>{
@@ -882,6 +883,7 @@ class DmTaskPlanController extends dmProcessController {
     }*/
 
     updateTaskPlanText () {
+        super.lockDm(this.domain.dmData.dmRecord.dmsn);
         $log.info( 'updateTaskPlanText ' );
         let row = this.getSelectedRow();
         if ( row != null ) {
@@ -891,6 +893,7 @@ class DmTaskPlanController extends dmProcessController {
     }
 
     updateResultText () {
+        super.lockDm(this.domain.dmData.dmRecord.dmsn);
         $log.info( 'updateResultText ' );
         let row = this.getSelectedRow();
         if ( row != null ) {
@@ -1052,6 +1055,7 @@ class DmTaskPlanController extends dmProcessController {
 
     insertTaskByDmTaskCodes () {
         $log.info( 'insertTask' );
+        super.lockDm(this.domain.dmData.dmRecord.dmsn);
         let dataGrid = getGridInstance( this.dmTaskCodesGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData( 0 );
         // angular.element('#CategoryCodeSelect').modal('hide');
@@ -1072,6 +1076,7 @@ class DmTaskPlanController extends dmProcessController {
 
     insertTasksUsingTemplate () {
         $log.info( 'insertTask Template' );
+        super.lockDm(this.domain.dmData.dmRecord.dmsn);
         angular.element( '#taskPlanTemplateSelect' ).modal( 'hide' );
         let lastSequence = this.findLastSequenceNumber();
         let selectedRowsCopy = angular.copy(this.taskPlanTemplateLower);
@@ -1397,6 +1402,7 @@ class DmTaskPlanController extends dmProcessController {
             } else if (selectedRow[0].loginId) {
                 this.gridKey.assignTo = selectedRow[0].loginId;
             }
+            super.lockDm(this.domain.dmData.dmRecord.dmsn);
         }
     }
 

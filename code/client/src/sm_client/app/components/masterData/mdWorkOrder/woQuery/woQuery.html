@@ -259,7 +259,7 @@
                 <input type="number"  class="form-control input-sm"  ng-model="vm.dataObject.prioritySequence">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
-                <label for="hostWorkOrderPriority" >{{vm.vari[0].HOST_WORK_ORDER_PRIORITY}}</label>
+                <label for="hostWorkOrderPriority" ng-mouseenter="vm.openHelpInfo('Work_Order_Priority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HOST_WORK_ORDER_PRIORITY}}</label>
                 <input type="number"  class="form-control input-sm" ng-model="vm.dataObject.hostWorkOrderPriority">
             </div>
         </div>
