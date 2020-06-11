@@ -158,7 +158,7 @@
 		</div>
  	</div>
 </div>
-<div ng-if="vm.element.elementType == 'spcDataEntry'" ng-show="vm.element.isVisible">
+<div ng-if="vm.element.elementType == 'spcDataEntry' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="col-sm-12">
 		<div class="row">
 			<div class="col-sm-6">
@@ -1092,6 +1092,97 @@
 	</span>
 	<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label>
 	<input id="{{vm.element.id}}" name="{{vm.element.bindValue}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.required}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent(vm.element)" ng-readonly="vm.element.isReadOnly" capitalize="true" ng-focus="vm.element.ngFocusEvent(vm.element)"/>
+</span>
+<span ng-if="vm.element.elementType == 'spcDataEntry' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
+	<span ng-if="vm.element.updateElement" style="position: absolute;font-size: 90%;margin-top: -14px;">
+		<input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="vm.element.isRequired" />
+		<label>{{vm.lang.REQUIRED}}</label>
+	</span>
+	<span style="margin-bottom: 10px; display: block;">
+		<span>
+			<span>
+				<label style="width: 155px;" ng-attr-title="{{vm.lang.SEGMENT_NAME}}">{{vm.lang.SEGMENT_NAME}}</label>
+				<input type="text" style="width: 200px;" ng-model="vm.element.label" ng-disabled="true"  autocomplete="off" name="none">
+			</span>
+		</span>
+		<span>
+			<span>
+				<label style="width: 155px;" ng-attr-title="{{vm.lang.CRITERIA_CODE_SEQUENCE}}">{{vm.lang.CRITERIA_CODE_SEQUENCE}}</label>
+				<input type="text" style="width: 200px;" ng-model="vm.element.spcCritSn" ng-disabled="true"  autocomplete="off" name="none">
+			</span>
+		</span>
+	</span>
+	<span style="margin-bottom: 10px; display: block;">
+		<span>
+			<label style="width: 155px;" ng-attr-title="{{vm.lang.MINIMUM}}">{{vm.lang.MINIMUM}}</label>
+			<input type="text" style="width: 200px;" ng-model="vm.element.minimum" ng-disabled="true" autocomplete="off" name="none">
+		</span>
+	</span>
+	<span style="margin-bottom: 10px; display: block;">
+		<span>
+			<label style="width: 155px;" ng-attr-title="{{vm.lang.TARGET_}}">{{vm.lang.TARGET_}}</label>
+			<input type="text" style="width: 200px;" ng-model="vm.element.target" ng-disabled="true" autocomplete="off" name="none">
+		</span>
+		<span>
+			<label style="width: 155px;" ng-attr-title="{{vm.lang.SAMPLE_METHOD}}">{{vm.lang.SAMPLE_METHOD}}</label>
+			<input type="text" style="width: 200px;" ng-model="vm.element.methodDesc" ng-disabled="true" autocomplete="off" name="none">
+		</span>
+	</span>
+	<span style="margin-bottom: 10px; display: block;">
+		<span>
+			<label style="width: 155px;" ng-attr-title="{{vm.lang.MAXIMUM}}">{{vm.lang.MAXIMUM}}</label>
+			<input type="text" style="width: 200px;" ng-model="vm.element.maximum" ng-disabled="true" autocomplete="off" name="none">
+		</span>
+		<span>
+			<label style="width: 155px;" ng-attr-title="{{vm.lang.SAMPLE_SIZE}}">{{vm.lang.SAMPLE_SIZE}}</label>
+			<input type="text" style="width: 200px;" ng-model="vm.element.sampleQty" ng-disabled="true" autocomplete="off" name="none">
+		</span>
+	</span>
+	<span style="margin-bottom: 10px; display: block;">	
+		<span>
+			<label style="width: 155px;" ng-attr-title="{{vm.lang.SAMPLE_QUANTITY}}">{{vm.lang.SAMPLE_QUANTITY}}</label>
+			<input type="text" style="width: 200px;" ng-model="vm.element.sampleSize" ng-disabled="true" autocomplete="off" name="none">
+		</span>
+	</span>
+	<span style="margin-bottom: 10px; display: block;">
+		<span>
+			<span>
+				<button class="btn btn-primary" ng-attr-title="{{vm.lang.INITIATE_DATA_ENTRY}}" ng-disabled="vm.element.isReadOnly" ng-click="vm.element.startSessionEvent(vm.element)">{{vm.lang.INITIATE_DATA_ENTRY}}</button>
+			</span>
+		</span>
+		<span>
+			<span>
+				<button class="btn btn-primary" ng-attr-title="{{vm.lang.VIEW_PAST_RESULTS}}" ng-click="vm.element.viewPastResultsEvent(vm.element)">{{vm.lang.VIEW_PAST_RESULTS}}</button>
+			</span>
+		</span>
+	</span>
+	<span style="margin-bottom: 10px; display: block;" ng-if="vm.element.isMachineCapable">
+		<span>
+			<span>
+				<button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.element.isMachineCapable || vm.element.isInPollingMode" ng-disabled="vm.element.disableMachineEvent(vm.element)" ng-click="vm.element.machineEvent(vm.element)"> {{ vm.lang.MACHINE }}</button>
+				<button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.element.isMachineCapable || !vm.element.isInPollingMode" ng-click="vm.element.acceptPolingValueEvent(vm.element)"> {{ vm.lang.ACCEPT }}</button>
+			</span>
+		</span>
+	</span>
+	<span style="margin-bottom: 10px; display: block;" ng-show="vm.element.showSpcDataEntryGrid">
+		<span>
+			<span class="equal-margin" style="width: 100%;">
+				<tipgrid 
+					gridcontainer="vm.element.spcDataEntryListContainer" 
+					gridconfig="vm.element.spcDataEntryListConfig" 
+					results="vm.element.spcDataEntryList"
+					gridcanedit="vm.element.spcDataEntryCanEdit" 
+					stategenericname="vm.element.spcDataEntryGenericName"
+					selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.element.spcDataEntryListContainer]"
+					lang="vm.vari[0]"
+					securitygroups= "vm.securityGroups"
+					savestate="vm.saveGridConfigOkClick"
+					deletestate="vm.onGridConfigDeleteClick"
+					pagescope="vm">
+				</tipgrid>
+			</span>
+		</span>
+	</span>
 </span>
 <!-- <div ng-if="vm.element.elementType == 'customDataCalculation' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="scheduler-border"  ng-show="true">

@@ -85,19 +85,19 @@
                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATA_CAPTURE_LEVEL}}">{{vm.vari[0].DATA_CAPTURE_LEVEL}}<span class="required">*</span></legend>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.dataCaptureLevel" value="O"/>
+                                        <input type="radio" ng-disabled="vm.fromEmbeded" ng-model="vm.dataCaptureLevel" value="O"/>
                                         <label>{{vm.vari[0].OPERATION}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.dataCaptureLevel" value="P"/>
+                                        <input type="radio" ng-disabled="vm.fromEmbeded" ng-model="vm.dataCaptureLevel" value="P"/>
                                         <label>{{vm.vari[0].PIECE}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.dataCaptureLevel" value=""/>
+                                        <input type="radio" ng-disabled="vm.fromEmbeded" ng-model="vm.dataCaptureLevel" value=""/>
                                         <label>{{vm.vari[0].EITHER}}</label>
                                     </div>
                                 </div>
