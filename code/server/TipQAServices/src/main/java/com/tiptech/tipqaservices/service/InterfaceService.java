@@ -1,4 +1,4 @@
-// LINT_TAG 583EF77FFF0AE91C730A46AB5D4B7AD5BC42807B549AC0761A80143B6A85C03B
+// LINT_TAG C5FE9BBA4821EF9D1B837E4BDBF397DB911FB687CE0A16D44850C519B8D27338
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2388,9 +2388,15 @@ public class InterfaceService {
                 case "Operation":
                     if ("out".equals(boundType)) {
                         List<GHostTrans> gHostTransData;
-                        gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null ,statuses, boundType, "IP;SN", request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                        String moduleCode = "";
+                        if(EnumTypes.MRP_TYPE.DELTEK.getValue().equals(hostMrpType)) {
+                            moduleCode = "IP;SN";
+                        } else if(EnumTypes.MRP_TYPE.ORACLE.getValue().equals(hostMrpType)) {
+                            moduleCode = "SFE";
+                        }
+                        gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, moduleCode, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
                         if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null ,statuses, boundType, "IP;SN", parentFilterOptions));
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null ,statuses, boundType, moduleCode, parentFilterOptions));
                         }
                         gridResults.setgHostTransData(gHostTransData);
                     } else {
