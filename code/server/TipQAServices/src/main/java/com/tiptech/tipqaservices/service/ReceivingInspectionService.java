@@ -1,4 +1,4 @@
-// LINT_TAG F96B50A7DE5DE1519CFDDB79207B606B5C4D96E69D4D103F0EF0CB2F9DA65D42
+// LINT_TAG 3BBAE454077C3137A553576AEB6E0DBD431108B8D73395A62E6657D9A7843381
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -212,6 +212,7 @@ import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiRecordPriorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.RiResultSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RiResultSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.RiSampleLevelSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSkipLotRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RiSkipLotTmplUpdateResponseDTO;
@@ -442,6 +443,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private GWarehouseToItemRelDAO gWarehouseToItemRelDAO;
+
+    @Autowired
+    private ReceivingInspectionCodeMaintenanceService riCodeMaintenanceService;
 
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -1978,10 +1982,15 @@ public class ReceivingInspectionService {
         receiverResult.setPlanCode(planCode);
         boolean discontinueSampling = false;
 
+        String currentLevel = this.getCurrentLevel(session, planCode, businessUnit, riMaster, riSetup);
+
         if(!isNull(riMaster)) {
             logger.debug(" RiMaster: " + riMaster);
             logger.debug(" getRiSampLevel start");
             RiSampLevel sl = receivingDAO.getRiSampLevel(session, riMaster.getRiMasterPk(), planCode, businessUnit);
+            if(sl == null && isValidPlanCode(planCode)){
+                sl = getNewCreatedRiSampLevel(riMaster.getRiMasterPk(), riMaster.getBusinessUnit(), planCode, currentLevel);
+            }
             discontinueSampling = fromInitiation
                     && sl != null
                     && "T".equals(sl.getDiscontinue())
@@ -1990,8 +1999,6 @@ public class ReceivingInspectionService {
             logger.debug(" getRiSampLevel end");
             logger.debug(" discontinueSampling: "+discontinueSampling);
         }
-
-        String currentLevel = this.getCurrentLevel(session, planCode, businessUnit, riMaster, riSetup);
 
         if(discontinueSampling) {
             currentLevel = "%";
@@ -2400,6 +2407,13 @@ public class ReceivingInspectionService {
             }
 
             RiMaster riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), "A");
+            if(riMaster == null){
+                String riMasterBU = "T".equals(gBusinessUnit.getControlInspectionsAtMbu()) ?
+                        businessUnitService.getValidParentBu(gBusinessUnit) : businessUnit;
+                RiSampleLevelSaveUpdateRequestDTO riMasterCreateRequest = riCodeMaintenanceService.buildRiMasterSampleLevelDTO(riRecord, riSetup, riMasterBU, true, null);
+                RiSampleLevelSaveUpdateRequestDTO riMasterCreateResponse = riCodeMaintenanceService.saveUpdateRiSampleLevel(riMasterCreateRequest);
+                riMaster = riMasterCreateResponse.getRiMaster();
+            }
 
             //
             long ordCnt = 0;
@@ -7393,4 +7407,25 @@ public class ReceivingInspectionService {
         }
         return traceabilityInformation;
     }
+
+    public RiSampLevel getNewCreatedRiSampLevel(long riMasterPk, String businessUnit, String planCode, String currentLevel) throws Exception {
+        List<RiSampLevel> sampleRelations = new ArrayList<>();
+        RiSampLevel newSampRelation = new RiSampLevel();
+        newSampRelation.setBusinessUnit(businessUnit);
+        newSampRelation.setPlanCode(planCode);
+        newSampRelation.setrStatus("A");
+        newSampRelation.setCurrLevel(currentLevel);
+        newSampRelation.setUseAsSamp("T");
+        newSampRelation.setDiscontinue("T");
+
+        sampleRelations.add(newSampRelation);
+        riMasterDAO.saveUpdateRiSmapleLevel(sampleRelations, riMasterPk);
+        newSampRelation = receivingDAO.getRiSampLevel(riMasterPk, planCode, businessUnit);
+        return newSampRelation;
+    }
+
+    public boolean isValidPlanCode(String planCode){
+        return "AUTO".equals(planCode) || "Z14".equals(planCode) || "1916".equals(planCode);
+    }
+
 }

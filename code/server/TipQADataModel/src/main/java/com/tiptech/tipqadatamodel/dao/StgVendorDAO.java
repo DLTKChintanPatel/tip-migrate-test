@@ -1,4 +1,4 @@
-// LINT_TAG DBBD61F5BC53C30E163F0F96595E5EEC6E701BCF7978016C5FD2EEE8645836FE
+// LINT_TAG F692085C38BCC5AD2F4212448BF421A8646F89FD5D1CEB13A158EE7F089780BF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -227,49 +228,15 @@ public class StgVendorDAO {
     private void validateVendor(StgVendor stgVendor, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)
             throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentDBDate();
-        stgVendor.setvNumber(stgVendor.validate("V_NUMBER", stgVendor.getvNumber(),30, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendor.setvName(stgVendor.validate("V_NAME",stgVendor.getvName(),80,false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendor.setParentVNumber(stgVendor.validate("PARENT_V_NUMBER",stgVendor.getParentVNumber(),30,false,logId,agentInfo,agentLog, currentTime, logs));
-        stgVendor.setSubtierType(stgVendor.validate("SUBTIER_TYPE", stgVendor.getSubtierType(),1,false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendor.setvType(stgVendor.validate("V_TYPE", stgVendor.getvType(), 25, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendor.setrStatus(stgVendor.validate("R_STATUS", stgVendor.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendor.setBusinessUnit(stgVendor.validate("BUSINESS_UNIT", stgVendor.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendor.setTransType(stgVendor.validate("TRANS_TYPE", stgVendor.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendor.setHostMrpType(stgVendor.validate("HOST_MRP_TYPE", stgVendor.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendor.setHostOrganization(stgVendor.validate("HOST_ORGANIZATION", stgVendor.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
-    }
+            ClassValidationDTO validationDto = new ClassValidationDTO(stgVendor, logId, agentInfo, currentTime, logs);
+            stgVendor.validateAllStringColumns(validationDto);
+        }
 
     private void validateVendorSites(StgVendorSites stgVendorSites, long logId, AgentInfoDTO agentInfo,
                                      List<AgentLogDTO> logs) throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentDBDate();
-        stgVendorSites.setvNumber(stgVendorSites.validate("V_NUMBER", stgVendorSites.getvNumber(), 30, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setSiteCode(stgVendorSites.validate("SITE_CODE", stgVendorSites.getSiteCode(), 15, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setAdd1(stgVendorSites.validate("ADD1", stgVendorSites.getAdd1(), 80, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setAdd2(stgVendorSites.validate("ADD2", stgVendorSites.getAdd2(), 80, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setAdd3(stgVendorSites.validate("ADD3", stgVendorSites.getAdd3(), 80, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setCity(stgVendorSites.validate("CITY", stgVendorSites.getCity(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setState(stgVendorSites.validate("STATE", stgVendorSites.getState(), 2, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setZip(stgVendorSites.validate("ZIP", stgVendorSites.getZip(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setFax(stgVendorSites.validate("FAX", stgVendorSites.getFax(), 32, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setWww(stgVendorSites.validate("WWW", stgVendorSites.getWww(), 80, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setProvince(stgVendorSites.validate("PROVINCE", stgVendorSites.getProvince(), 25, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setCounty(stgVendorSites.validate("COUNTY", stgVendorSites.getCounty(), 25, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setCountry(stgVendorSites.validate("COUNTRY", stgVendorSites.getCountry(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setPhone(stgVendorSites.validate("PHONE", stgVendorSites.getPhone(), 32, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setContact1(stgVendorSites.validate("CONTACT1", stgVendorSites.getContact1(), 80, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setContact1Phone(stgVendorSites.validate("CONTACT1_PHONE", stgVendorSites.getContact1Phone(), 32, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setContact1Email(stgVendorSites.validate("CONTACT1_EMAIL", stgVendorSites.getContact1Email(), 100, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setContact2(stgVendorSites.validate("CONTACT2", stgVendorSites.getContact2(), 80, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setContact2Phone(stgVendorSites.validate("CONTACT2_PHONE", stgVendorSites.getContact2Phone(), 32, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setContact2Email(stgVendorSites.validate("CONTACT2_EMAIL", stgVendorSites.getContact2Email(), 100, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setUseForReports(stgVendorSites.validate("USE_FOR_REPORTS", stgVendorSites.getUseForReports(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setrStatus(stgVendorSites.validate("R_STATUS", stgVendorSites.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setAdd4(stgVendorSites.validate("ADD4", stgVendorSites.getAdd4(), 35, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setAdd5(stgVendorSites.validate("ADD5", stgVendorSites.getAdd5(), 35, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setAdd6(stgVendorSites.validate("ADD6", stgVendorSites.getAdd6(), 35, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setvName2(stgVendorSites.validate("V_NAME_2", stgVendorSites.getvName2(), 80, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setTransType(stgVendorSites.validate("TRANS_TYPE", stgVendorSites.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendorSites.setBusinessUnit(stgVendorSites.validate("BUSINESS_UNIT", stgVendorSites.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
+        ClassValidationDTO validationDto = new ClassValidationDTO(stgVendorSites, logId, agentInfo, currentTime, logs);
+        stgVendorSites.validateAllStringColumns(validationDto);
     }
     
     public Boolean updateOrSaveObject(Object object) {

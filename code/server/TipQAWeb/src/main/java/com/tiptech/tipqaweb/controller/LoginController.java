@@ -1,4 +1,4 @@
-// LINT_TAG EAEE4F69B77A95720703AB2E136D867CAFC3CE84592F0F1ED823C53B491D575C
+// LINT_TAG 83F1E7610EA20DE69D22D54886070F5AC9783B2826DC4371A800DD0D15236DB7
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
@@ -29,6 +29,7 @@ import com.tiptech.tipqaservices.dto.getBUObjectRequestDTO;
 import com.tiptech.tipqaservices.dto.getLanguageRequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
+import com.tiptech.tipqaservices.service.LanguageService;
 import com.tiptech.tipqaservices.service.TransactionLogService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
@@ -91,6 +92,9 @@ public class LoginController {
     
     @Autowired
     private VersionInfoService versionInfoService;
+
+    @Autowired
+    private LanguageService langService;
 
     public LoginController() {
     }
@@ -412,8 +416,11 @@ public class LoginController {
     }
     
     @RequestMapping(value = "/iframe/getLangProps", method = RequestMethod.PUT)
-    public synchronized Object iframegetLangProps(@RequestBody getLanguageRequestDTO languageDTO) throws FileNotFoundException, IOException {
+    public synchronized Object iframegetLangProps(@RequestBody getLanguageRequestDTO languageDTO) throws FileNotFoundException, IOException, SQLException {
         PropertyUtil.resetLoadedUIStrings();
+        if(!langService.isValidLanguage(languageDTO.getLanguage(), userInfo.getLoginId())){
+            languageDTO.setLanguage(null);
+        }
         return PropertyUtil.getAllPropertyObjectsAsJSON(context.getRealPath(""), languageDTO.getLanguage());
     }
     

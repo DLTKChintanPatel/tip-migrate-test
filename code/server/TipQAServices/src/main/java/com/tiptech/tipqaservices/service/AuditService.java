@@ -1,4 +1,4 @@
-// LINT_TAG 7A42627B24EFA2E194AB8D94E2AA4CCACF55E8653ED077D407F3884818D2C26B
+// LINT_TAG 6DFD0DEE93091940C6C15BBCE6AFED59383588DAE86C8EACCA835ACD58678472
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1193,6 +1193,9 @@ public class AuditService {
         }
         amres.setRevision(1);
         amres.setWhoModified(userInfo.getLoginId());
+        if ("Common".equals(req.getCritType())) {
+            amres.setCritType("Inserted");
+        }
         Date now = utilDAO.getDBCurrentDate(session);
         amres.setRevisionDate(now);
         
@@ -1224,7 +1227,7 @@ public class AuditService {
         for(AmResult amResult : amResultList){
             CriteriaDetailsResponseDTO criteriaDetail = new CriteriaDetailsResponseDTO();
             criteriaDetail.setAmResult(amResult);
-            
+
             CommonCriteriaQueryResponseDTO commonCrit = this.getAmCriteriaDetail(amResult.getCritSn(), amResult.getOrigBusinessUnit(), amResult.getCritRev(), amResult.getCritType());
             PropertyHelper.copyProperties(commonCrit, criteriaDetail);
             if("X".equals(amResult.getCritType())) {

@@ -1,4 +1,4 @@
-// LINT_TAG 28A535CBEF60E050A65B5DFA1484D5B1056D288EFB08D47F7F8EC961E54D6A18
+// LINT_TAG 1D53F1717F9CE5A03E51B41D250C90CE6C43246BD9992D264434577FBC2AC80F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,13 +9,14 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
+import com.tiptech.tipqadatamodel.dto.AmProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaDetailReportDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AmAuditToCommCodeTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartNumTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPgrpTabDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToProcTabDTO;
-import com.tiptech.tipqaservices.dto.AmBaseDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
@@ -106,7 +107,7 @@ public class AuditProcessReportService {
         }
    }
     
-   public ReportResponseDTO generateAuditProcessReport(AmBaseDTO request) throws IllegalArgumentException, IllegalAccessException, Exception{
+   public ReportResponseDTO generateAuditProcessReport(AmProcessReportDTO request) throws IllegalArgumentException, IllegalAccessException, Exception{
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"amProcessReport"+ File.separator + "amProcessReport.jasper";
@@ -114,7 +115,7 @@ public class AuditProcessReportService {
         return response; 
    }
     
-    private ReportResponseDTO fillJasperReport(String compiledReportFilePath, AmBaseDTO request) throws UnsupportedEncodingException, IOException, IllegalArgumentException, IllegalAccessException, Exception{
+    private ReportResponseDTO fillJasperReport(String compiledReportFilePath, AmProcessReportDTO request) throws UnsupportedEncodingException, IOException, IllegalArgumentException, IllegalAccessException, Exception{
         long start = System.currentTimeMillis();
         ReportResponseDTO response = new ReportResponseDTO();
         AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
@@ -281,17 +282,18 @@ public class AuditProcessReportService {
                 memoRequest.setBusinessUnit(criteria.getAmResult().getBusinessUnit());
                 MemoResponseDTO memoResponse = new MemoResponseDTO();
                 memoResponse = auditService.getMemoText(memoRequest);
-                criteriaDetailReportRow.setDescriptionText1(memoResponse.getText().replaceAll("\\<.*?\\>", ""));
+//                criteriaDetailReportRow.setDescriptionText1(memoResponse.getText().replaceAll("\\<.*?\\>", "")); // invalid regex, not all html tags are removing
+                criteriaDetailReportRow.setDescriptionText1(StringHelper.filterMemoTextForPdf(memoResponse.getText())); // only taking the elements inside the body tag
             }
-            if(criteria.getAmResult().getResultMtsn() != 0){
+            if(criteria.getAmResult().getResultMtsn() != null && criteria.getAmResult().getResultMtsn() != 0){
                 MemoRequestDTO memoRequest = new MemoRequestDTO();
                 memoRequest.setMtsn(criteria.getAmResult().getResultMtsn());
                 memoRequest.setBusinessUnit(criteria.getAmResult().getBusinessUnit());
                 MemoResponseDTO memoResponse = new MemoResponseDTO();
                 memoResponse = auditService.getMemoText(memoRequest);
-                criteriaDetailReportRow.setDescriptionText2(memoResponse.getText().replaceAll("\\<.*?\\>", ""));
+                criteriaDetailReportRow.setDescriptionText2(StringHelper.filterMemoTextForPdf(memoResponse.getText()));
             }
-            
+
             List<LabelValuePairDTO> criteriaContents = new ArrayList<>();
             if(!isNullorEmpty(criteria.getAmResult().getCritCode())){
                 criteriaContents.add(new LabelValuePairDTO(languageMap.get("critCode"), criteria.getAmResult().getCritCode()));
@@ -301,7 +303,7 @@ public class AuditProcessReportService {
             }
             if(!isNull(criteria.getAmResult().getCritRev()) && criteria.getAmResult().getCritRev() != null){
                 criteriaContents.add(new LabelValuePairDTO(languageMap.get("critRev"), String.valueOf(criteria.getAmResult().getCritRev())));
-            }  
+            }
             if(!isNullorEmpty(criteria.getAmResult().getCritType())){
                 criteriaContents.add(new LabelValuePairDTO(languageMap.get("critType"), criteria.getAmResult().getCritType()));
             }
@@ -352,7 +354,7 @@ public class AuditProcessReportService {
             memoRequest.setBusinessUnit(amRecord.getBusinessUnit());
             MemoResponseDTO memoResponse = new MemoResponseDTO();
             memoResponse = auditService.getMemoText(memoRequest);
-            criteriaDetailReport.setDescriptionText1(memoResponse.getText());
+            criteriaDetailReport.setDescriptionText1(StringHelper.filterMemoTextForPdf(memoResponse.getText()));
         }
         
         List<LabelValuePairDTO> labelValuePair = new ArrayList<>();

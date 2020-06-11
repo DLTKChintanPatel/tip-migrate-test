@@ -1,4 +1,4 @@
-// LINT_TAG 190692560B180DC5BCD939D542A08A3DFFD716373A41B7AC9783084855D83972
+// LINT_TAG 93F5181AE7D7CD7B70820C3090567B5C7D72E46C8C926DFEBC9E9C819D2E7483
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -91,6 +91,7 @@ import com.tiptech.tipqaservices.dto.UpdateDmEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.DMDocumentService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
+import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaweb.service.PushNotificationService;
 import org.apache.logging.log4j.LogManager;
@@ -141,6 +142,9 @@ public class DMDocumentController {
     
     @Autowired
     private RecordLockingService recordLockingService;
+
+    @Autowired
+    private UserInfo userInfo;
     
     @Autowired
     private UserService userService;
@@ -805,7 +809,19 @@ public class DMDocumentController {
         DmDocumentNextStatusResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
+                RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getDmsn(), "DM", userInfo.getLoginId(), req.getBusinessUnit(), false);
+                if (lockRes.isSuccess() ) {
+                    pushNotificationService.publish(req.getDmsn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                } else {
+                    response = new DmDocumentNextStatusResponseDTO();
+                    response.setMessage("UNABLE_TO_GET_LOCK");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+
                 response = dmDocumentService.documentProcessToNextStatus(req);
+
+                lockRes = recordLockingService.unLockRecord(req.getDmsn(), "DM", userInfo.getLoginId(), req.getBusinessUnit());
             }
 
         } catch (Exception e) {

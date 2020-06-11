@@ -1,4 +1,4 @@
-// LINT_TAG 7306F87E8EF4F5E60441603FD186202F52198B4DDF726BB72C54F118BAA6A604
+// LINT_TAG FA1BC20502345C471CEAC9C23513ADC1EBF21EFBC443698850F0A4172295AAEA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,10 +10,15 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.EmailDAO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceReportsMailDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
+import com.tiptech.tipqadatamodel.domain.TEmailOptions;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
+import com.tiptech.tipqadatamodel.dto.BaseReportDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChSubscriptionInfoDTO;
@@ -24,10 +29,14 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -60,6 +69,12 @@ public class EmailService {
     
     @Autowired
     private SubscriptionDAO subscriptionDAO;
+
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    @Autowired
+    private InterfaceDAO interfaceDAO;
     
     public void createEmailRecord(Session session, String documentNumber, String module, String whoResp, String status, 
                                   String loginId, String businessUnit, String memoText, List<String> ccUsers, 
@@ -234,7 +249,7 @@ public class EmailService {
         if (canSendPrimaryEmail || canSendCCEmail) {
             //  Don't send emails to ourselves, we already know we processed the record
             if (!whoResp.equals(loginId) || "SPC".equalsIgnoreCase(module)) {   //NOPMD
-                writeEmailRecord(session, whoResp, "U", module, messageText, primaryLogins, ccLogins, businessUnit, "", docSn, mtsn, canActivateParallelEmails, "", null, false, null, null);
+                writeEmailRecord(session, whoResp, "U", module, messageText, primaryLogins, ccLogins, businessUnit, "", docSn, mtsn, canActivateParallelEmails, "", null, false, null, null, "");
             }
         }
         
@@ -242,7 +257,7 @@ public class EmailService {
             String subscriptionMessage = this.generateSubscriptionEmailText(module, docSn, docSummary, previousStatus, status, loginId, whoByFormattedName, whoByEmail, whoResp, whoRespFormattedName, whoRespEmail, businessUnit, memoText, notificationType);
             for(String recipient : extraRecipients) {
                 if(!StringHelper.isNullorEmpty(subscriptionMessage)) {
-                    writeEmailRecord(session, recipient, "U", module, subscriptionMessage, recipient, "", businessUnit, "", docSn, mtsn, true, "", null, false, null, null);
+                    writeEmailRecord(session, recipient, "U", module, subscriptionMessage, recipient, "", businessUnit, "", docSn, mtsn, true, "", null, false, null, null, "");
                 }
             } 
         }
@@ -287,27 +302,28 @@ public class EmailService {
     }
     
     public void writeEmailRecord(Session session, String recipient, String recType, String msgType, String msgText, String primaryLogins, String ccLogins,
-                                String businessUnit, String aReportType, long docSn, long mtsn, boolean canActivateParallelEmails, String siteCode, String recipntEmail, boolean hasAttachment, byte[] attachment, String attachmentName) throws Exception {
-    
+                                String businessUnit, String aReportType, long docSn, long mtsn, boolean canActivateParallelEmails, String siteCode, String recipntEmail, boolean hasAttachment, byte[] attachment, String attachmentName, String subject) throws Exception {
+
         if (!canActivateParallelEmails && docSn > 0) {
             emailDAO.updateEmailMsg(session, docSn, msgType, businessUnit);
         }
-        
+
         GEmailMsgWeb emailRecord = new GEmailMsgWeb();
-        
+
         emailRecord.setRecipientCode(recipient);
         emailRecord.setRecipientType(recType);
         emailRecord.setMessageType(msgType);
-        
-        if (msgText.length() > 255) {
-            emailRecord.setMessageText(msgText.substring(0, 255));
-            if (msgText.length() <= 510) {
-                emailRecord.setMessageText2(msgText.substring(255, msgText.length()));
+        if (!StringHelper.isNullorEmpty(msgText)) {
+            if (msgText.length() > 255) {
+                emailRecord.setMessageText(msgText.substring(0, 255));
+                if (msgText.length() <= 510) {
+                    emailRecord.setMessageText2(msgText.substring(255, msgText.length()));
+                } else {
+                    emailRecord.setMessageText2(msgText.substring(255, 490) + " [Message Too Large]");
+                }
             } else {
-                emailRecord.setMessageText2(msgText.substring(255, 490) + " [Message Too Large]");
-            }   
-        } else {
-            emailRecord.setMessageText(msgText);
+                emailRecord.setMessageText(msgText);
+            }
         }
         emailRecord.setRecipntEmailAddr(recipntEmail);
         emailRecord.setPrimaryLogins(primaryLogins);
@@ -319,7 +335,7 @@ public class EmailService {
         
         emailRecord.setrStatus("A");
         emailRecord.setEnteredDate(dateUtils.getCurrentDBDate());
-        
+        emailRecord.setSubject(subject);
         emailRecord.setSiteCode(siteCode);
         
         emailDAO.insertEmailMsg(session, emailRecord);
@@ -610,4 +626,72 @@ public class EmailService {
 
         return sb.toString();
     }
+
+    @Transactional
+    public boolean writeEmailRecordForReports(ReportResponseDTO reportResponse, BaseReportDTO req) throws Exception {
+        boolean res = false;
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            res = writeEmailRecordForReports(session, reportResponse, req);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return res;
+    }
+
+    public boolean writeEmailRecordForReports(Session session, ReportResponseDTO reportResponse, BaseReportDTO req) throws Exception {
+        GEmailMsgWeb emailRecord = new GEmailMsgWeb();
+
+        emailRecord.setRecipientType("U");
+        emailRecord.setRecipientCode(req.getEmailTo());
+        if (!StringHelper.isNullorEmpty(req.getEmailBody())) {
+            if (req.getEmailBody().length() > 255) {
+                emailRecord.setMessageText(req.getEmailBody().substring(0, 255));
+                if (req.getEmailBody().length() <= 510) {
+                    emailRecord.setMessageText2(req.getEmailBody().substring(255, req.getEmailBody().length()));
+                } else {
+                    emailRecord.setMessageText2(req.getEmailBody().substring(255, 490) + " [Message Too Large]");
+                }
+            } else {
+                emailRecord.setMessageText(req.getEmailBody());
+            }
+        }
+        emailRecord.setRecipntEmailAddr(req.getEmailTo());
+        if(!StringHelper.isNullorEmpty(req.getEmailCc())) {
+            emailRecord.setCcEmailAddr(req.getEmailCc());
+        }
+
+        emailRecord.setMessageType(req.getMessageType());
+        emailRecord.setMessageMtsn(0);
+        emailRecord.setBusinessUnit(req.getBusinessUnit());
+
+
+        Date today = dateUtils.getCurrentDBDate();
+        emailRecord.setEnteredDate(today);
+        if(!StringHelper.isNullorEmpty(req.getEmailSubject())) {
+            emailRecord.setSubject(req.getEmailSubject());
+        }
+
+        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, req.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
+        TEmailOptions emailOptions = new TEmailOptions();
+        if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+            emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+        } else {
+            return false;
+        }
+
+        InterfaceReportsMailDAO.sendMail(reportResponse.getAttachment(), reportResponse.getFilename(), req.getEmailTo(), req.getEmailCc(), dateUtils.getCurrentDBDate(), emailOptions, req.getEmailBody(), agentInfo.getBusinessUnit(), req.getEmailSubject());
+        emailRecord.setrStatus("D");
+        emailRecord.setSentDate(today);
+        emailDAO.insertEmailMsg(session, emailRecord);
+        attachmentsDAO.insertEmailAttachment(session, emailRecord.getMsgId(), reportResponse.getAttachment(), reportResponse.getFilename(), emailRecord.getBusinessUnit());
+
+        return true;
+
+    }
+
 }

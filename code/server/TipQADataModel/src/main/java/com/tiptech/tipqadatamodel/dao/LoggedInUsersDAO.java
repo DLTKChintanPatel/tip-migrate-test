@@ -1,4 +1,4 @@
-// LINT_TAG 71CA93FF05521F7DF0B1135A63A7121B25D7E862CBA2172856215CCC42DC2520
+// LINT_TAG F67D009027B5BE93BB8E0A22AC930CE34E9A5075F4CB80A30073A2DCFCE85011
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
@@ -171,6 +171,7 @@ public class LoggedInUsersDAO extends BaseDAO {
             }
 
         }
+        session.close();
         return response;
     }
 
@@ -196,6 +197,7 @@ public class LoggedInUsersDAO extends BaseDAO {
         query.setParameter("date", date);
 
         Object[] queryResponse = (Object[]) query.uniqueResult();
+        session.close();
         return queryResponse;
     }
 
@@ -221,6 +223,7 @@ public class LoggedInUsersDAO extends BaseDAO {
         query.setParameter("date", date);
 
         Object[] queryResponse = (Object[]) query.uniqueResult();
+        session.close();
         return queryResponse;
     }
 
@@ -246,6 +249,7 @@ public class LoggedInUsersDAO extends BaseDAO {
         query.setParameter("date", date);
 
         Object[] queryResponse = (Object[]) query.uniqueResult();
+        session.close();
         return queryResponse;
     }
 }

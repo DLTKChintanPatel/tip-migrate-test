@@ -1,4 +1,4 @@
-// LINT_TAG 697E216BED7DE9CAC9C6553AC6863F5630A7D9EACA90DA79353E3B4E3FA9F16C
+// LINT_TAG 5DF347B65DEC82CD640819D399B3C85A1695D0D0D774504B1DF2A1542A1B46D8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
 import com.tiptech.tipqadatamodel.dto.GRouteOperationStepsDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
@@ -643,36 +644,6 @@ public class ManufacturingPlanService {
                 oldOperation.setPlanRevision(step.getPlanRevision());
                 oldOperation.setRevision(gOp.getRevision());
                 oldOperationList.add(oldOperation);
-                
-//                List<SnSpecInstructions> instructions = gRouteCodeDAO.getSnSpecInstructionsForOperationCode(step.getOperationCode(),
-//                            plan.getPa,
-//                            planToBeCopiedFrom != null ? planToBeCopiedFrom.getPartRevision() : null,
-//                            businessUnitList);
-                List <SnSpecInstructions> instructions = manufacturingPlanDAO.getSpecificInstructionsByOperationCodeAndPlanNumber(step.getOperationCode(),
-                        step.getPlanNumber(),
-                        step.getPlanRevision(),
-                        businessUnitList);
-                    for(SnSpecInstructions instruction:instructions) {
-                        ZNextId zNextIdStepSN = gRouteCodeDAO.getNext("SN_SPEC_INSTRUCTIONS", instruction.getBusinessUnit(), "SPEC_INST_SN");
-                        SnSpecInstructions instCopy = new SnSpecInstructions();
-                        BeanUtils.copyProperties(instruction, instCopy);
-                        instuctionRelList.put(zNextIdStepSN.getNextId(), instCopy);
-                        instruction.setOperationCode(gOp.getOperationCode());
-                        instruction.setSpecInstSn(zNextIdStepSN.getNextId());
-                        instruction.setSnSpecInstructionsPk(0);
-                        instruction.setSpecInstRev(1);
-                        instruction.setPlanNumber(req.getPlanNumber());
-                        instruction.setPlanRevision(req.getPlanRevision());
-                        instruction.setPlanApprovalStatus("NEW");
-                        instruction.setRecordChanged("F");
-                        instruction.setWhoModified(userInfo.getLoginId());
-                        instruction.setDateModified(dateUtils.getCurrentDBDate());
-                        instruction.setPartNumber(plan.getPartNumber());
-                        instruction.setPartRevision(plan.getPartRevision());
-                        instruction.setMrpRouteRev(plan.getMrpRouteRev());
-                        instruction.setAlternate(plan.getAlternate());
-                        instructionList.add(instruction);
-                    }
 
                 step.setOperationCode(gOp.getOperationCode());
                 step.setOpcodeRevision(gOp.getRevision());
@@ -680,6 +651,9 @@ public class ManufacturingPlanService {
                 operationList.add(gOp);
                 captureList.add(customRecords);
             }
+            // TQ-2534, clone specific instruction even if the operation is common.
+            // Note: gOp will be null if the operation is common
+            cloneSpecificInstructionsToPlanForOperationStep(step, plan, instructionList, instuctionRelList, businessUnitList);
             step.setPlanNumber(req.getPlanNumber());
             step.setPlanRevision(req.getPlanRevision());
         }
@@ -2760,15 +2734,17 @@ public class ManufacturingPlanService {
     
     private void updateSnInstructionsDataSegments(SnSpecInstructions inst, SnSpecInstructions origInst) throws Throwable{
         EnableCustomDataCaptureRequestDTO dataCapture = new EnableCustomDataCaptureRequestDTO(inst.getSnSpecInstructionsPk(), inst.getSpecInstRev(), "SN", "specificInstructions", true, inst.getWhoModified(), inst.getBusinessUnit());
-        Map<Long, String> elementIds = new HashMap<Long, String>();
-        Map<Long, String> elementSpcData = new HashMap<>();
+        List<ElementSpecificDataDTO> elementSpecData = new ArrayList<>();
         CustomElementGetResponseDTO allElements = customDataCaptureService.getElementsByCustomRecord(new CustomElementGetRequestDTO(origInst.getSnSpecInstructionsPk(), origInst.getSpecInstRev(), origInst.getBusinessUnit(), "SN", "specificInstructions"));
         for(CustomElementDTO element : allElements.getElements()){
-            elementIds.put(element.getElementId(), element.getIsRequired());
-            elementSpcData.put(element.getElementId(),element.getElementSpecData());
+            ElementSpecificDataDTO spec = new ElementSpecificDataDTO();
+            spec.setElementId(element.getElementId());
+            spec.setIsRequired(element.getIsRequired());
+            spec.setElementSpecInputType(element.getElementSpecInputType());
+            spec.setElementSpecInputValue(element.getElementSpecInputValue());
+            elementSpecData.add(spec);
         }
-        dataCapture.setElementIds(elementIds);
-        dataCapture.setElementSpecData(elementSpcData);
+        dataCapture.setElementSpecData(elementSpecData);
         customDataCaptureService.updateRecordsToElementsRelation(dataCapture);
     }
     
@@ -3174,5 +3150,42 @@ public class ManufacturingPlanService {
         response.setWorkOrder(workOrder);
         response.setWoOperationStepsList(workOrderSerive.getWoOpStepRelText(WoOpStepRelList));
         return response;
+    }
+
+    public void cloneSpecificInstructionsToPlanForOperationStep(GRouteOperationSteps step,
+                                                                GManufacturingPlan toPlan,
+                                                                List<SnSpecInstructions> instructionsList,
+                                                                Map<Long,SnSpecInstructions> instructionRelList,
+                                                                List<String> businessUnitList) {
+        Date currentDBDate = dateUtils.getCurrentDBDate();
+        List <SnSpecInstructions> instructions = manufacturingPlanDAO.getSpecificInstructionsWithNoWorkOrderForPlan(
+                step.getPlanNumber(),
+                step.getPlanRevision(),
+                businessUnitList,
+                step.getOperationCode(),
+                null);
+        for(SnSpecInstructions instruction:instructions) {
+            ZNextId zNextIdStepSN = gRouteCodeDAO.getNext("SN_SPEC_INSTRUCTIONS", instruction.getBusinessUnit(), "SPEC_INST_SN");
+            SnSpecInstructions instCopy = new SnSpecInstructions();
+            BeanUtils.copyProperties(instruction, instCopy);
+            if(instructionRelList != null) {
+                instructionRelList.put(zNextIdStepSN.getNextId(), instCopy);
+            }
+            instruction.setOperationCode(step.getOperationCode());
+            instruction.setSpecInstSn(zNextIdStepSN.getNextId());
+            instruction.setSnSpecInstructionsPk(0);
+            instruction.setSpecInstRev(1);
+            instruction.setPlanNumber(toPlan.getPlanNumber());
+            instruction.setPlanRevision(toPlan.getPlanRevision());
+            instruction.setPlanApprovalStatus("NEW");
+            instruction.setRecordChanged("F");
+            instruction.setWhoModified(userInfo.getLoginId());
+            instruction.setDateModified(currentDBDate);
+            instruction.setPartNumber(toPlan.getPartNumber());
+            instruction.setPartRevision(toPlan.getPartRevision());
+            instruction.setMrpRouteRev(toPlan.getMrpRouteRev());
+            instruction.setAlternate(toPlan.getAlternate());
+            instructionsList.add(instruction);
+        }
     }
 }

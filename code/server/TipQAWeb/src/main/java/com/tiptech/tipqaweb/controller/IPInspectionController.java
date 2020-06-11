@@ -1,4 +1,4 @@
-// LINT_TAG 558695F7A3FA9EDBAD2E0ABCC7824B8E3D71DFB5930073461AD71E5490AEA435
+// LINT_TAG DE99DAB46A1B3F60C52C3B12219C6B185E12A94FF76C21458CAA9F8D48AA46BD
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -86,6 +86,7 @@ import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
+import com.tiptech.tipqaweb.service.PushNotificationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -122,6 +123,9 @@ public class IPInspectionController {
 
     @Autowired
     private ProcessCodeService processCodeService;
+
+    @Autowired
+    private PushNotificationService pushNotificationService;
     
     @Autowired
     private ServletContext context;
@@ -356,7 +360,19 @@ public class IPInspectionController {
         BaseDTO response = null;
         try {
             if (req != null && req.validate()) {
+                RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getIpsn(), "IP", userInfo.getLoginId(), req.getBusinessUnit(), false);
+                if (lockRes.isSuccess() ) {
+                    pushNotificationService.publish(req.getIpsn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                } else {
+                    response = new BaseDTO();
+                    response.setMessage("UNABLE_TO_GET_LOCK");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+
                 response = inspectionService.deleteIpRecord(req);
+
+                lockRes = recordLockingService.unLockRecord(req.getIpsn(), "IP", userInfo.getLoginId(), req.getBusinessUnit());
             } 
         } catch (Throwable e) {
             response = new BaseDTO();
@@ -934,12 +950,23 @@ public class IPInspectionController {
     }
     
     @RequestMapping(value = "/ip/reverseInspectionRecord", method = RequestMethod.PUT)
-    public @ResponseBody BaseDTO reverseInspectionRecord(@RequestBody IpReverseRequestDTO aRequest) {
+    public @ResponseBody BaseDTO reverseInspectionRecord(@RequestBody IpReverseRequestDTO req) {
         BaseDTO response = null;
         try {
-//            if (aRequest != null && aRequest.validate()) {
-                response = inspectionService.reverseInspectionRecord(aRequest);
-//            }
+            RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getIpsn(), "IP", userInfo.getLoginId(), req.getBusinessUnit(), false);
+            if (lockRes.isSuccess() ) {
+                pushNotificationService.publish(req.getIpsn()+req.getBusinessUnit(), lockRes.getLockStatus());
+            } else {
+                response = new BaseDTO();
+                response.setMessage("UNABLE_TO_GET_LOCK");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+
+            response = inspectionService.reverseInspectionRecord(req);
+
+            lockRes = recordLockingService.unLockRecord(req.getIpsn(), "IP", userInfo.getLoginId(), req.getBusinessUnit());
+
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();

@@ -1,4 +1,4 @@
-// LINT_TAG 5491FB4EE17A08DECDF71DD0DCC047C6788CBBF00E3E05B26392F2D2E1C05F9B
+// LINT_TAG B721CB1789F287EF4E2270E575C5C40381D0FA4BA1AF4D80B83199DE8FF33FA6
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -11,6 +11,7 @@ import java.util.List;
  */
 public class CorrectListResponseDTO extends BaseDTO{
     private List<Correct> caList;
+    private List<CaTaskPlanDTO> caTaskPlans;
 
     public List<Correct> getCaList() {
         return caList;
@@ -20,10 +21,19 @@ public class CorrectListResponseDTO extends BaseDTO{
         this.caList = caList;
     }
 
+    public List<CaTaskPlanDTO> getCaTaskPlans() {
+        return caTaskPlans;
+    }
+
+    public void setCaTaskPlans(List<CaTaskPlanDTO> caTaskPlans) {
+        this.caTaskPlans = caTaskPlans;
+    }
+
     @Override
     public String toString() {
-        return "CorrectListResponseDTO{" + "caList=" + caList + '}';
+        return "CorrectListResponseDTO{" +
+                "caList=" + caList +
+                ", caTaskPlans=" + caTaskPlans +
+                '}';
     }
-    
-    
 }

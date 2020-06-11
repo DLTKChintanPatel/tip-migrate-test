@@ -1,4 +1,4 @@
-// LINT_TAG E36497941344C325D1EE417BBC8BDCBE05397568AAAE9BE2BE5FCABB8F755564
+// LINT_TAG D05C3B11AD8663749666201CFF92E5F6DF536EEE53365E85771FC219E58F1637
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,12 +9,6 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.FetchType;
-import javax.persistence.Lob;
-import java.sql.Clob;
-
 
 public class GUiRecordsToElements extends DomainBase {
     
@@ -23,11 +17,8 @@ public class GUiRecordsToElements extends DomainBase {
     private String isRequired;
     private String screenName;
     private Long gUiElementsRevision;
-
-    @Lob
-    @Basic(fetch = FetchType.EAGER)
-    @Column(name="ELEMENT_SPEC_DATA", columnDefinition="CLOB", nullable=true)
-    private Clob elementSpecData;
+    private String elementSpecInputType;
+    private String elementSpecInputValue;
     
     public GUiRecordsToElements() {
     }
@@ -37,6 +28,7 @@ public class GUiRecordsToElements extends DomainBase {
         this.GUiElementsPk = GUiElementsPk;
         this.isRequired = StringHelper.isNullorEmpty(isRequired) ? "F" : isRequired;
         this.screenName = screenName;
+        this.setElementSpecificData(null, null);
     }
     
     public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired, String screenName, Long gUiElementsRevision) {
@@ -45,15 +37,21 @@ public class GUiRecordsToElements extends DomainBase {
         this.isRequired = StringHelper.isNullorEmpty(isRequired) ? "F" : isRequired;
         this.screenName = screenName;
         this.gUiElementsRevision = gUiElementsRevision;
+        this.setElementSpecificData(null, null);
     }
 
-    public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired, String screenName, Long gUiElementsRevision, Clob elementSpecData) {
+    public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired, String screenName, Long gUiElementsRevision, String elementSpecInputType, String elementSpecInputValue) {
         this.GUiCustomRecordsPk = GUiCustomRecordsPk;
         this.GUiElementsPk = GUiElementsPk;
         this.isRequired = StringHelper.isNullorEmpty(isRequired) ? "F" : isRequired;
         this.screenName = screenName;
         this.gUiElementsRevision = gUiElementsRevision;
-        this.elementSpecData = elementSpecData;
+        this.setElementSpecificData(elementSpecInputType, elementSpecInputValue);
+    }
+
+    private void setElementSpecificData(String elementSpecInputType, String elementSpecInputValue) {
+        this.elementSpecInputType = elementSpecInputType != null ? elementSpecInputType : "N/A";
+        this.elementSpecInputValue = elementSpecInputValue != null ? elementSpecInputValue : "N/A";
     }
 
     public long getGUiCustomRecordsPk() {
@@ -96,12 +94,20 @@ public class GUiRecordsToElements extends DomainBase {
         this.gUiElementsRevision = gUiElementsRevision;
     }
 
-    public Clob getElementSpecData() {
-        return elementSpecData;
+    public String getElementSpecInputType() {
+        return elementSpecInputType;
     }
 
-    public void setElementSpecData(Clob elementSpecData) {
-        this.elementSpecData = elementSpecData;
+    public void setElementSpecInputType(String elementSpecInputType) {
+        this.elementSpecInputType = elementSpecInputType;
+    }
+
+    public String getElementSpecInputValue() {
+        return elementSpecInputValue;
+    }
+
+    public void setElementSpecInputValue(String elementSpecInputValue) {
+        this.elementSpecInputValue = elementSpecInputValue;
     }
 
     @Override

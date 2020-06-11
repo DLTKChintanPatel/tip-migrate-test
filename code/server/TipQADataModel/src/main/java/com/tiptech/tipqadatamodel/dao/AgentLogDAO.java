@@ -1,4 +1,4 @@
-// LINT_TAG 1351B7E588D7104D52957D0866DE614863EC6A5B59CC91B98D5F993306D69D71
+// LINT_TAG 3842C0AE901F46A0C88888158C39021586704B1C89A949A7A23C40AA80B68BD4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -277,7 +277,7 @@ public class AgentLogDAO {
     }
 
     public GAgentLogHeader getAgentLogHeader(long logId){
-        Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GAgentLogHeader.class);
         cr.add(Restrictions.eq("logId", logId));
         GAgentLogHeader record = (GAgentLogHeader) cr.uniqueResult();

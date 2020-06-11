@@ -1,4 +1,4 @@
-// LINT_TAG 9587E79C188863AAF9EEF41117804A8D7976A723B31C38B9730C28B93FE3A72
+// LINT_TAG 11421B3854CD17E0A34682779003B6CA2E5AE0484C49B128DA05EDB5A00FD3E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,8 @@ import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcToCaReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTraceableHistoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTraceableHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
@@ -75,7 +77,7 @@ import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
-import com.tiptech.tipqaservices.dto.NcReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcReportRequestDTO;
 import com.tiptech.tipqaservices.dto.NcReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.NcSerialClsListDTO;
 import com.tiptech.tipqaservices.dto.NcSerialCreateListDTO;
@@ -650,7 +652,19 @@ public class NonconformanceController {
         BaseDTO response = null;
         try {
             if (req != null && req.validate()) {
+                RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getNcsn(), "NC", req.getLoginId(), req.getBusinessUnit(), false);
+                if (lockRes.isSuccess() ) {
+                    pushNotificationService.publish(req.getNcsn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                } else {
+                    response = new BaseDTO();
+                    response.setMessage("UNABLE_TO_GET_LOCK");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+
                 response = nonconformanceService.reverseNc(req);
+
+                lockRes = recordLockingService.unLockRecord(req.getNcsn(), "NC", req.getLoginId(), req.getBusinessUnit());
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -1103,12 +1117,16 @@ public class NonconformanceController {
         NcProcessToNextStatusResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
+                recordLockingService.lockRecord(req.getNcsn(), "NC", req.getLoginId(), req.getBusinessUnit(), false);
+
                 response = nonconformanceService.processToNextNcState(req);
+
+                recordLockingService.unLockRecord(req.getNcsn(), "NC", req.getLoginId(), req.getBusinessUnit());
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             response = new NcProcessToNextStatusResponseDTO();
             logger.error(e.getMessage(), e);
-            response.setMessage(((e.getMessage() == null) ? "Exception Occured. Please check server logs." : e.getMessage()));
+            response.setMessage(((e.getMessage() == null) ? e.getClass().getName() : e.getMessage()));
         }
         return response;
     }
@@ -1893,7 +1911,7 @@ public class NonconformanceController {
     public @ResponseBody BaseDTO getNcValidateDispositionCodes(@RequestBody NonconformanceGetRequestDTO req) {
         BaseDTO response = null;
         try {
-            response = nonconformanceService.getNcValidateDispositionCodes(req.getNcsn(),req.getBusinessUnit(), false);
+            response = nonconformanceService.getNcValidateDispositionCodes(req.getNcsn(),req.getBusinessUnit(), false, null);
         } catch (Exception e) {
             response = new BaseDTO();
             logger.error(e.getMessage(), e);
@@ -2164,6 +2182,23 @@ public class NonconformanceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CreateMultiNcDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/nc/getTraceableHistory", method = RequestMethod.PUT)
+    public @ResponseBody
+    NcTraceableHistoryResponseDTO getTraceableHistory(@RequestBody NcTraceableHistoryRequestDTO aRequest) {
+        NcTraceableHistoryResponseDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = nonconformanceService.getTraceableHistory(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NcTraceableHistoryResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 4E367B05932D326715546EEC0B6BD438D028068C982A046563C5CE111C114F10
+// LINT_TAG F5C89F4F3D5A8CAE1B7DB8CA29E8A40FF833EEFDD4E74EC69A9821E14CE8218E
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -23,6 +23,7 @@ public class SaveCaEscalationDataRequestDTO {
     private Date nextEscDate;
     private List<String> selectedNcStatus; //DDD: Need to change name. Do not have time for me to fix everything as nothing was working for April 2019 release.
     private String businessUnit;
+    private List<CaTaskPlanDTO> caTaskPlans;
 
     public Correct getCorrect() {
         return correct;
@@ -71,6 +72,12 @@ public class SaveCaEscalationDataRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
-    
+
+    public List<CaTaskPlanDTO> getCaTaskPlans() {
+        return caTaskPlans;
+    }
+
+    public void setCaTaskPlans(List<CaTaskPlanDTO> caTaskPlans) {
+        this.caTaskPlans = caTaskPlans;
+    }
 }

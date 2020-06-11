@@ -1,8 +1,7 @@
 // LINT_TAG 99F1276D0AE70E6D308F86A6381029673A3D8F18EE6050477664238CB3C0943A
 
-package com.tiptech.tipqaservices.dto;
+package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import java.util.List;
 
 public class GtProcessReportRequestDTO extends BaseRequestDTO{

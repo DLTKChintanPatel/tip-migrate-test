@@ -1,4 +1,4 @@
-// LINT_TAG CD39B247F4363107A8A5904D352D708C2683743DAB0E4C8126CDB6C34C388D25
+// LINT_TAG C2A1C44D1177E45F612F454CEA1708B88AA69C4E463F0BA8ADA3E7CD2B538F3D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,9 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.aspect.LoggableList;
+import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
+import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
@@ -41,6 +44,8 @@ import com.tiptech.tipqadatamodel.dto.CaListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupRequest;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupResponse;
+import com.tiptech.tipqadatamodel.dto.CaReportsActionPendingRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaSupplierRecoveryDataDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanCaCodeTemplateDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanCaCodeTemplateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateNameDeleteRequestDTO;
@@ -62,55 +67,53 @@ import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCaEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCaTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.caSupplierRecoverySaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CASortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.CASortApprovalResponseDTO;
+import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListResponseDTO;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.ResponseBody;
-import com.tiptech.tipqaservices.dto.CaListRequestDTO;
-import com.tiptech.tipqaservices.dto.CaListResponseDTO;
-import com.tiptech.tipqaservices.dto.PartNumberRequestDTO;
-import com.tiptech.tipqaservices.dto.CaProcessRequestDTO;
-import com.tiptech.tipqaservices.dto.CaProcessResponseDTO;
-import com.tiptech.tipqaservices.dto.CaStdLinesRequestDTO;
-import com.tiptech.tipqaservices.dto.CaStdLinesResponseDTO;
-import com.tiptech.tipqaservices.dto.CalineCaCoListDTO;
-import com.tiptech.tipqaservices.dto.CalineClsListDTO;
-import com.tiptech.tipqaservices.dto.CalineDListDTO;
-import com.tiptech.tipqaservices.dto.CorrectiveActionRequestDTO;
-import com.tiptech.tipqaservices.dto.CorrectiveActionResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTaskPlanListDTO;
-import com.tiptech.tipqaservices.dto.CaTaskPlanRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateDTO;
-import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTaskPlanUpdateDTO;
-import com.tiptech.tipqaservices.dto.CaTypesForAmRequestDTO;
-import com.tiptech.tipqaservices.dto.CorrectiveActionCleanupRequestDTO;
-import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
-import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaLetterListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.CaLetterUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaLetterUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CaListRequestDTO;
+import com.tiptech.tipqaservices.dto.CaListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CaProcessRequestDTO;
+import com.tiptech.tipqaservices.dto.CaProcessResponseDTO;
 import com.tiptech.tipqaservices.dto.CaRequestDTO;
 import com.tiptech.tipqaservices.dto.CaReverseRequestDTO;
+import com.tiptech.tipqaservices.dto.CaStdLinesRequestDTO;
+import com.tiptech.tipqaservices.dto.CaStdLinesResponseDTO;
+import com.tiptech.tipqaservices.dto.CaTaskPlanListDTO;
+import com.tiptech.tipqaservices.dto.CaTaskPlanRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateListRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateResponseDTO;
+import com.tiptech.tipqaservices.dto.CaTaskPlanUpdateDTO;
 import com.tiptech.tipqaservices.dto.CaTemplateNameListRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTypesForAmRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.CaVoidDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CaVoidDataResponseDTO;
+import com.tiptech.tipqaservices.dto.CalineCaCoListDTO;
+import com.tiptech.tipqaservices.dto.CalineClsListDTO;
+import com.tiptech.tipqaservices.dto.CalineDListDTO;
+import com.tiptech.tipqaservices.dto.CorrectiveActionCleanupRequestDTO;
+import com.tiptech.tipqaservices.dto.CorrectiveActionRequestDTO;
+import com.tiptech.tipqaservices.dto.CorrectiveActionResponseDTO;
+import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
+import com.tiptech.tipqaservices.dto.PartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
@@ -132,25 +135,31 @@ import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.CaReportsActionPendingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaSupplierRecoveryDataDTO;
 import com.tiptech.tipqadatamodel.dto.caSupplierRecoverySaveRequestDTO;
-import com.tiptech.tipqaservices.dto.CaReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypesForReportResponseDTO;
 import com.tiptech.tipqaweb.service.PushNotificationService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RestController;
-import java.util.List;
-import static java.util.Objects.isNull;
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import javax.servlet.ServletContext;
+import javax.servlet.http.HttpServletRequest;
+import java.util.List;
+
+import static java.util.Objects.isNull;
+import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
 /**
  *
@@ -496,7 +505,19 @@ public class CorrectiveActionController {
         CaProcessResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
+                RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getCasn(), "CA", req.getLoginId(), req.getBusinessUnit(), false);
+                if (lockRes.isSuccess() ) {
+                    pushNotificationService.publish(req.getCasn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                } else {
+                    response = new CaProcessResponseDTO();
+                    response.setMessage("UNABLE_TO_GET_LOCK");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+
                 response = correctiveActionService.processToNextCaState(req);
+
+                lockRes = recordLockingService.unLockRecord(req.getCasn(), "CA", req.getLoginId(), req.getBusinessUnit());
             }
         } catch (Exception e) {
             response = new CaProcessResponseDTO();
@@ -1411,7 +1432,19 @@ public class CorrectiveActionController {
         BaseDTO response = null;
         try {
             if (req != null && req.validate()) {
+                RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getCasn(), "CA", req.getLoginId(), req.getBusinessUnit(), false);
+                if (lockRes.isSuccess() ) {
+                    pushNotificationService.publish(req.getCasn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                } else {
+                    response = new BaseDTO();
+                    response.setMessage("UNABLE_TO_GET_LOCK");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+
                 response = correctiveActionService.reverseCa(req);
+
+                lockRes = recordLockingService.unLockRecord(req.getCasn(), "CA", req.getLoginId(), req.getBusinessUnit());
             }
         } catch (Exception e) {
             response = new BaseDTO();

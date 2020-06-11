@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.QChoice;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QJoin;
@@ -29,6 +30,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOperationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqaservices.dto.QueryDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryDeleteResponseDTO;
@@ -42,6 +44,8 @@ import com.tiptech.tipqaservices.dto.QueryUserSavedResponseDTO;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -148,6 +152,18 @@ public class QueryService {
             secGroupPkList.add(elem.getAcIdSecGrpPk());
         }
         List<QSavedQuery> tlist = queryDAO.getPrivateAndPublicQueries(userInfo.getLoginId(), req.getQueryType(), secGroupPkList);
+
+        Collections.sort(tlist, new Comparator() {
+            @Override
+            public int compare(Object objectFirst, Object objectSecond) {
+                QSavedQuery queryFirst = (QSavedQuery)objectFirst;
+                QSavedQuery querySecond = (QSavedQuery)objectSecond;
+                return (querySecond.getSavePublic().compareTo(queryFirst.getSavePublic()));
+            }
+        });
+
+        tlist = tlist.stream().filter(ListUtils.distinctByKey(QSavedQuery::getName)).collect(Collectors.toList());
+
         QueryUserSavedResponseDTO response = new QueryUserSavedResponseDTO(tlist);
         List<QSavedQueryDTO> queries = response.getQueries();
         for (QSavedQueryDTO q : queries) {

@@ -1,3 +1,4 @@
+// LINT_TAG 465DE9556B79CEDB95427EC53834B1099E8CCB5BE7214D1AD71C7AB8F337A389
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -222,5 +223,17 @@ public class LanguageService {
             response.setLData(s);
         }
         return response;
+    }
+
+    public boolean isValidLanguage(String languageLocale, String loginId) throws IOException, SQLException {
+        GetLanguagePreferanceRequestDTO request = new GetLanguagePreferanceRequestDTO();
+        request.setLoginId(loginId);
+        LanguageResponseDTO validLanguages = getLanguagePreference(request);
+        for(LanguageListDTO language : validLanguages.getLangList()){
+            if(language.getLangLocale().equals(languageLocale)){
+                return true;
+            }
+        }
+        return false;
     }
 }

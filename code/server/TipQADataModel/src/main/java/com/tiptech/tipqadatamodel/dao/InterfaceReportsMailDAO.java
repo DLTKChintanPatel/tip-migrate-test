@@ -1,4 +1,4 @@
-// LINT_TAG 4CE0879153476D5F2370311A14AF7087987EE1A971321D4AD5E863B2EDBAC007
+// LINT_TAG 3A3A122E35ECCAA491C5EE45BE5F34F0A931858F4A5E10F932A9EC27323DE232
 package com.tiptech.tipqadatamodel.dao;
 
 import java.io.ByteArrayOutputStream;
@@ -98,6 +98,64 @@ public class InterfaceReportsMailDAO {
             }
         }
         
+        return true;
+    }
+
+    public static boolean sendMail(byte[] bytearray, String title, String emailRecipients, String ccRecipients, Date currentDate, TEmailOptions emailOptions, String bodyText, String businessUnit, String subject) throws MessagingException, JRException {
+        //byte[] bytearray = exportReportToByteArray(attachment);
+        // Create a multipar message
+        Multipart multipart = new MimeMultipart();
+        //Attach File for mail
+        MimeBodyPart msgBodyPart = new MimeBodyPart();
+        BufferedDataSource bds = new BufferedDataSource(bytearray, title);
+        msgBodyPart.setDataHandler(new DataHandler(bds));
+        msgBodyPart.setFileName(bds.getName());
+        multipart.addBodyPart(msgBodyPart);
+        if(bodyText != null) {
+            MimeBodyPart msgBodyText = new MimeBodyPart();
+            msgBodyText.setText(bodyText);
+            multipart.addBodyPart(msgBodyText);
+        }
+        Session session = createEmailSession(emailOptions.smtpServer,
+                emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(),
+                emailOptions.smtpUserName,
+                emailOptions.decryptPassword(emailOptions.smtpPwd),
+                Boolean.parseBoolean(emailOptions.smtpUserAuth),
+                Boolean.parseBoolean(emailOptions.smtpUseTLS));
+
+        try {
+            MimeMessage msg = new MimeMessage(session);
+            msg.addHeader("format", "flowed");
+            //        msg.addHeader("Content-Transfer-Encoding", "8bit");
+            if (!isNullorEmpty(emailOptions.smtpUserName)) {
+                msg.setFrom(new InternetAddress(emailOptions.smtpUserName));
+            }
+            msg.setSubject(subject, "UTF-8");
+
+            // Set the complete message parts
+            msg.setContent(multipart);
+            msg.setSentDate(currentDate);
+            for (String to : emailRecipients.split("[\\s,;]+")) {
+                msg.addRecipients(Message.RecipientType.TO, InternetAddress.parse(to));
+            }
+            if (!isNullorEmpty(ccRecipients)) {
+                for (String cc : ccRecipients.split("[\\s,;]+")) {
+                    msg.addRecipients(Message.RecipientType.CC, InternetAddress.parse(cc));
+                }
+            }
+            //msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(emailRecipients, false));
+            //msg.setRecipients((Message.RecipientType.CC, emailRecipients);
+            Transport.send(msg);
+        } catch (SendFailedException ex) {
+            if (ex.getClass() == SendFailedException.class) {
+                if (ex.getInvalidAddresses() != null && ex.getInvalidAddresses().length > 0) {
+                    System.out.println(ex.getInvalidAddresses()[0].toString());
+                }
+                return false;
+            }
+        }
+
+
         return true;
     }
 

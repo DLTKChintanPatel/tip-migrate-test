@@ -1,4 +1,4 @@
-// LINT_TAG 89BAD56465A36492B10E80502CF653F3489C54E5E7F0EE776D57767C05EC7D1F
+// LINT_TAG C81CA3F0B1AC5585C7A140FE5532472F3733A397DE3BC204873D39E89C993FE0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,31 +9,12 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
 import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
-import com.tiptech.tipqadatamodel.domain.GCommCode;
-import com.tiptech.tipqadatamodel.domain.GCustomer;
-import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.domain.GHostInfo;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GProject;
-import com.tiptech.tipqadatamodel.domain.GRepairOrders;
-import com.tiptech.tipqadatamodel.domain.GRouteCode;
-import com.tiptech.tipqadatamodel.domain.GVendor;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.GtCalRecord;
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
-import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
-import com.tiptech.tipqadatamodel.domain.RiRecord;
-import com.tiptech.tipqadatamodel.domain.SnBomUpper;
-import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
-import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
-import com.tiptech.tipqadatamodel.domain.StgGageMaster;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
-import com.tiptech.tipqadatamodel.domain.StgSpecificCriteria;
-import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
@@ -101,9 +82,7 @@ public class InterfaceDAO {
 
     @Autowired
     private AgentStatusDAO agentStatusDAO;
-    
-    @Autowired
-    private UtilDAO utilDAO;
+
     
     @Autowired
     private BusinessUnitHelperDAO businessUnitHelperDAO;
@@ -398,7 +377,13 @@ public class InterfaceDAO {
             AgentInfoDTO dto = new AgentInfoDTO(queryResult);
             String tableName = getTableName(dto.getAgentType());
             dto.setLastImportDate(getHostLastImportDateForDTO(dto, tableName, businessUnit));
-            response.add(dto);
+            if (dto.getInterfaceType().equals("ORACLETOQA")) {
+                if (businessUnitHelperDAO.checkDefaultOracleInboundAgents(dto.getAgentType(), dto.getInterfaceType())) {
+                    response.add(dto);
+                }
+            } else {
+                response.add(dto);
+            }
         }
         return response;
     }
@@ -746,30 +731,6 @@ public class InterfaceDAO {
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<GAgentOverwriteSettings> response = session.createQuery(criteria).list();
-        if(response == null || response.isEmpty()) {
-            response = new ArrayList<>();
-            Class className = getStagingDomainClassForAgent(agentType);
-            if(className != null) {
-                List<String> columns = utilDAO.getColumnsForEntity(className);
-                for(String column: columns) {
-                    String colReplace = column.replace("\"", "");   //Remove the quotes, we need PART_NUMBER, not "PART_NUMBER"
-                    colReplace = colReplace.replace("[", "");       //Remove the [, we need PART_NUMBER, not [PART_NUMBER
-                    colReplace = colReplace.replace("]", "");       //Remove the ], we need PART_NUMBER, not PART_NUMBER]
-                    if(ignoreColumnForOverwriteSettings(colReplace, agentType)) {
-                        continue;
-                    }
-                    GAgentOverwriteSettings newRecord = new GAgentOverwriteSettings();
-                    newRecord.setAgent(interfaceType);
-                    newRecord.setAgentObject(agentType);
-                    newRecord.setKeyField(getStagingKeyFieldForAgent(agentType));
-                    newRecord.setKeyValue("<ALL>");
-                    newRecord.setOverwriteField(colReplace);
-                    newRecord.setOverwriteSetting(0);
-                    newRecord.setBusinessUnit(businessUnit);
-                    response.add(newRecord);
-                }
-            }
-        }
         return response;
     }
     
@@ -796,208 +757,6 @@ public class InterfaceDAO {
             session.close();
         }
         return isSuccess;
-    }
-    
-    public Class getStagingDomainClassForAgent(String agent) {
-        switch(agent){
-            case "ASL":
-                return SrPartNumberStatus.class;
-            case "BOM":
-                return SnBomUpper.class;
-            case "Commodity":
-                return GCommCode.class;
-            case "Customer":
-                return GCustomer.class;
-            case "Project":
-
-            case "Contract":
-                return GProject.class;
-            case "ItemMaster":
-                return GItemMaster.class;
-            case "POLine":
-                return RiPoLineItem.class;
-            case "Vendor":
-                return GVendor.class;
-            case "WorkOrder":
-                return GWorkOrders.class;
-            case "Receiver":
-                return RiRecord.class;
-            case "RepairOrder":
-                return GRepairOrders.class;
-            case "Routing":
-                return GRouteCode.class;
-            case "Department":
-                return GDepartments.class;
-            case "Personnel":
-                return TmPersonnel.class;
-            case "NC":
-                return Nonconform.class;
-            case "SpecificCriteria":
-                // Overwrite setting columns are needed to be populated from IpCriteria and RiCriteria tables.
-                // But current implementation doesn't take columns from 2 tables, so we are taking 
-                // columns from StgSpecificCriteria table. Because Stg table contains columns from both base table
-                return StgSpecificCriteria.class; 
-            case "GtCalibration":
-                return GtCalRecord.class;
-            case "SNConfig":
-                return SnUpperLevel.class;
-            case "Gage":
-                return StgGageMaster.class;
-            default:
-                return null;
-        }
-    }
-    
-    public String getStagingKeyFieldForAgent(String agent) {
-        switch(agent){
-            case "ASL":
-                return "SUPPLIER_NUMBER";
-            case "BOM":
-                return "ULSN";
-            case "Commodity":
-                return "COMM_REF_NUM";
-            case "Customer":
-                return "CUSTOMER_NUMBER";
-            case "Contract":
-                return "PROJECT";
-            case "ItemMaster":
-                return "PART_NUMBER";
-            case "POLine":
-                return "PO_NUMBER";
-            case "Vendor":
-                return "V_NUMBER";
-            case "WorkOrder":
-                return "WORK_ORDER";
-            case "Receiver":
-                return "RECEIVER_NUM";
-            case "RepairOrder":
-                return "REPAIR_NUMBER";
-            case "Routing":
-                return "ROUTE_CODE";
-            case "Department":
-                return "DEPT_NUMBER";
-            case "Personnel":
-                return "PERSONNEL_ID";
-            case "NC":
-                return "NCNUMBER";
-            case "SpecificCriteria":
-                return "CRIT_SN";
-            case "GtCalibration":
-                return "TOOL_NUM";
-            case "SNConfig":
-                return "ULSN";
-            case "Gage":
-                return "TOOL_NUM";
-            default:
-                return null;
-        }
-    }
-    
-    public Boolean ignoreColumnForOverwriteSettings(String columnName, String agentType) {
-        Boolean response = false;
-        if(columnName == null) {
-            response = true;
-        } else {
-            List<String> ignoredColumns = new ArrayList<>();
-            ignoredColumns.add("BUSINESS_UNIT");
-            ignoredColumns.add("R_STATUS");
-            ignoredColumns.add("TRANS_TYPE");
-            ignoredColumns.add("HOST_LAST_MODIFIED_DATE");
-            ignoredColumns.add("HOST_LAST_IMPORT_DATE");
-            ignoredColumns.add("HOST_MRP_TYPE");
-            ignoredColumns.add("HOST_ORGANIZATION");
-            ignoredColumns.add("FROM_HOST");
-            ignoredColumns.add("WHO_MODIFIED");
-            ignoredColumns.add("MODIFIED_BY");
-            ignoredColumns.add("DATE_MODIFIED");
-            ignoredColumns.add("MODIFIED_DATE");
-            ignoredColumns.add("DATE_REVISED");
-            ignoredColumns.add("REVISED_BY");
-            switch(agentType){
-                case "Department":
-                    ignoredColumns.add("DEPT_NUMBER");
-                    break;
-                case "NC":
-                    ignoredColumns.add("ASSOC_RECEIVER_ADDED");
-                    ignoredColumns.add("ASSOC_WORK_ORDER_ADDED");
-                    ignoredColumns.add("CHECKED_IN_BY");
-                    ignoredColumns.add("CHECKED_OUT_BY");
-                    ignoredColumns.add("CHECKED_STATUS");
-                    ignoredColumns.add("CUSTOMER_NCNUMBER");
-                    ignoredColumns.add("DATE_CHECKED_IN");
-                    ignoredColumns.add("DATE_CHECKED_OUT");
-                    ignoredColumns.add("DATE_RELEASED");
-                    ignoredColumns.add("DM_DOC_REV");
-                    ignoredColumns.add("DUE_DATE");
-                    ignoredColumns.add("ESCSN");
-                    ignoredColumns.add("FRACAS_IDENTIFIER");
-                    ignoredColumns.add("GT_COMM_REF_NUM");
-                    ignoredColumns.add("HEAT_CODE");
-                    ignoredColumns.add("HOLD_OPERATION_CODE");
-                    ignoredColumns.add("HOLD_STEP_ORDER");
-                    ignoredColumns.add("HOLD_STEP_ORDER_SUB");
-                    ignoredColumns.add("LAST_ESC_LOGINID");
-                    ignoredColumns.add("NC_DATE_APPR");
-                    ignoredColumns.add("NC_DATE_CCA");
-                    ignoredColumns.add("NC_DATE_DIS");
-                    ignoredColumns.add("NC_DATE_PRE");
-                    ignoredColumns.add("NC_DEPT_RESP");
-                    ignoredColumns.add("NC_DOCUMENT_PRIORITY");
-                    ignoredColumns.add("NC_FAIL_CHAIN");
-                    ignoredColumns.add("NC_FAIL_CHAIN_LVL");
-                    ignoredColumns.add("NC_MODEL_NUMBER");
-                    ignoredColumns.add("NCNUMBER");
-                    ignoredColumns.add("NCSN");
-                    ignoredColumns.add("NEXT_ESC_DATE");
-                    ignoredColumns.add("ORIGINATING_WORK_ORDER");
-                    ignoredColumns.add("PART_EXTENDED_COST");
-                    ignoredColumns.add("PATTERN_FORMAT");
-                    ignoredColumns.add("PRODUCT_GROUP");
-                    ignoredColumns.add("PRODUCT_SUBGROUP");
-                    ignoredColumns.add("RELEASE_NUM");
-                    ignoredColumns.add("RELEASED_BY");
-                    ignoredColumns.add("REVISION");
-                    ignoredColumns.add("REWORK_OPERATION_CODE");
-                    ignoredColumns.add("REWORK_STEP_ORDER");
-                    ignoredColumns.add("REWORK_STEP_ORDER_SUB");
-                    ignoredColumns.add("SALES_ORDER_LINE_NUMBER");
-                    ignoredColumns.add("SALES_ORDER_NUMBER");
-                    ignoredColumns.add("SPLIT_FROM_NC");
-                    ignoredColumns.add("STEP_ORDER");
-                    ignoredColumns.add("STEP_ORDER_SUB");
-                    ignoredColumns.add("TYPE_SR_CLASS");
-                    ignoredColumns.add("TRACE_CODE");
-                    ignoredColumns.add("SPLIT_FROM_NC");
-                    break;
-                // We need to ignore these fields for Specific Criteria because
-                // we are using STG table for overwrite settings
-                case "SpecificCriteria":
-                    ignoredColumns.add("APPLIES_TO_IP");
-                    ignoredColumns.add("APPLIES_TO_RI");
-                    ignoredColumns.add("ERROR_CODE");
-                    ignoredColumns.add("ERROR_MSG");
-                    ignoredColumns.add("REQUIRE_REVISION");
-                    ignoredColumns.add("STG_SPECIFIC_CRITERIA_ID");
-                    break;
-                case "GtCalibration":
-                    ignoredColumns.add("GTSN");
-                    ignoredColumns.add("TOOL_NUM");
-                    ignoredColumns.add("CALIBRATION_COST");
-                    ignoredColumns.add("GT_CAL_RECORD_PK");
-                    ignoredColumns.add("COMM_REF_NUM");
-                    break;
-                case "Gage":
-                    ignoredColumns.add("STG_GAGE_MASTER_PK");
-                    ignoredColumns.add("COMM_REF_NUM");
-                    break;
-                default:
-                    break;
-            }
-            response = ignoredColumns.contains(columnName);
-            response = response || columnName.endsWith("_GRP");
-            response = response || columnName.endsWith("_MTSN");
-        }
-        return response;
     }
     
     public <T> List<T> getStgGridDataByBuAndHostMrpType(Class<T> domain, String businessUnit, String hostMrpType, List<String> statuses, String boundType,String moduleCode)  {

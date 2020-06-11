@@ -1,10 +1,11 @@
-// LINT_TAG 2067FCC8216EB60981519EF0C2B63C145CF61DF49B8C4B8A6B1776C3ACA022DA
+// LINT_TAG 249502DEE94D4063A6B4691DBE41E2578F71612E4F4B5279F6CAE96B4DADD646
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -116,16 +117,10 @@ public class StgAslDAO  {
         return response;
     }
 
-    private void validateAsl(StgAsl stgAsl, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
+    private void validateAsl(StgAsl stgAsl, long logId,  AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentDBDate();
-        stgAsl.setSupplierNumber(stgAsl.validate("SUPPLIER_NUMBER", stgAsl.getSupplierNumber(), 30, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgAsl.setSiteCode(stgAsl.validate("SITE_CODE", stgAsl.getSiteCode(), 15, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgAsl.setPartNumber(stgAsl.validate("PART_NUMBER", stgAsl.getPartNumber(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgAsl.setTransType(stgAsl.validate("TRANS_TYPE", stgAsl.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgAsl.setrStatus(stgAsl.validate("R_STATUS", stgAsl.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgAsl.setBusinessUnit(stgAsl.validate("BUSINESS_UNIT", stgAsl.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgAsl.setHostMrpType(stgAsl.validate("HOST_MRP_TYPE", stgAsl.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgAsl.setHostOrganization(stgAsl.validate("HOST_ORGANIZATION", stgAsl.getHostOrganization(), 7, false, logId, agentInfo, agentLog, currentTime, logs));
+        ClassValidationDTO validationDto = new ClassValidationDTO(stgAsl, logId, agentInfo, currentTime, logs);
+        stgAsl.validateAllStringColumns(validationDto);
     }
 
     public List<StgAsl> getAslList(String businessUnit){

@@ -1,9 +1,10 @@
-// LINT_TAG 64DDAFCE570EE3E44FFA40ED6A1B136C79ACB30BD0FA90E581B13E93D0659638
+// LINT_TAG 17E78D8170FCBA1C06306F05EF63D70755067ADB54DBE316BEB3D863B1401E12
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgSnConfig;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
@@ -78,16 +79,14 @@ public class StgSnConfigDAO extends BaseDAO {
         }
         return response;
     }
-    
+    private List<String> addNotNullColumn() {
+        List<String> notNullColumn =  new ArrayList<>();
+        notNullColumn.add("ulWorkOrder");
+        return notNullColumn;
+    }
     void validateStgSnConfig(StgSnConfig snConfig, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentDBDate();
-        snConfig.setHostOrganization(snConfig.validate("HOST_ORGANIZATION", snConfig.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
-        snConfig.setBusinessUnit(snConfig.validate("BUSINESS_UNIT", snConfig.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
-        snConfig.setrStatus(snConfig.validate("R_STATUS", snConfig.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        snConfig.setUlWorkOrder(snConfig.validate("UL_WORK_ORDER", snConfig.getUlWorkOrder(), 50, true, logId, agentInfo, agentLog, currentTime, logs));
-        snConfig.setUlSerialNumber(snConfig.validate("UL_SERIAL_NUMBER", snConfig.getUlSerialNumber(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
-        snConfig.setUlTraceCode(snConfig.validate("UL_TRACE_CODE", snConfig.getUlTraceCode(), 60, false, logId, agentInfo, agentLog, currentTime, logs));
-        snConfig.setUlPartNumber(snConfig.validate("UL_PART_NUMBER", snConfig.getUlPartNumber(), 50, true, logId, agentInfo, agentLog, currentTime, logs));
-        snConfig.setUlLineReplaceableUnit(snConfig.validate("UL_LINE_REPLACEABLE_UNIT", snConfig.getUlLineReplaceableUnit(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        ClassValidationDTO validationDto = new ClassValidationDTO(snConfig, logId, agentInfo, currentTime, logs, null, addNotNullColumn());
+        snConfig.validateAllStringColumns(validationDto);
     }
 }

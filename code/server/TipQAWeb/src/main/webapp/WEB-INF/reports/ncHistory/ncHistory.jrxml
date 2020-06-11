@@ -50,28 +50,28 @@
 		<groupHeader>
 			<band height="32">
 				<rectangle>
-					<reportElement x="11" y="0" width="280" height="24" backcolor="#CCCCCC" uuid="ead205c8-8770-43f4-9d1d-f55c6b546762"/>
+					<reportElement x="11" y="0" width="537" height="24" backcolor="#CCCCCC" uuid="ead205c8-8770-43f4-9d1d-f55c6b546762"/>
 				</rectangle>
 				<textField isBlankWhenNull="false">
-					<reportElement x="11" y="4" width="90" height="15" uuid="7a9ef900-30e8-4df7-a905-251f6c01618e"/>
+					<reportElement x="11" y="2" width="65" height="21" uuid="7a9ef900-30e8-4df7-a905-251f6c01618e"/>
 					<textElement textAlignment="Center">
 						<font isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$P{groupByName}]]></textFieldExpression>
 				</textField>
 				<textField pattern="M/d/yy" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="101" y="4" width="80" height="15" uuid="11783002-ec77-4aa2-b480-ad4df1345b3a"/>
+					<reportElement positionType="Float" x="79" y="2" width="280" height="21" uuid="11783002-ec77-4aa2-b480-ad4df1345b3a"/>
 					<textElement textAlignment="Center">
 						<font size="10" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{groupByValue}]]></textFieldExpression>
 				</textField>
 				<textField pattern="M/d/yy" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="181" y="4" width="110" height="15" uuid="ba10cb28-50c6-4a68-ad1c-209f829013a7"/>
+					<reportElement positionType="Float" x="359" y="2" width="189" height="21" uuid="ba10cb28-50c6-4a68-ad1c-209f829013a7"/>
 					<textElement textAlignment="Left">
 						<font size="10" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$P{groupBy}.equals("ncSupplier") ?  $F{supplierName} : ""]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$P{groupBy}.equals("supplier") ?  $F{supplierName} : ""]]></textFieldExpression>
 				</textField>
 			</band>
 		</groupHeader>
@@ -211,8 +211,8 @@
 	</title>
 	<detail>
 		<band height="31" splitType="Stretch">
-			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="74" y="10" width="88" height="15" uuid="be62a960-b52b-47e5-9110-74221bf952e6"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" isPrintRepeatedValues="false" x="74" y="10" width="88" height="15" uuid="be62a960-b52b-47e5-9110-74221bf952e6"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>

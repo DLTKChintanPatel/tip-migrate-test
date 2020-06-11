@@ -1,4 +1,4 @@
-// LINT_TAG E19E2BA8032B5BC5B5BAE24FCD73D3434BFC63A4B864C38038414051F8A184BD
+// LINT_TAG DE8D7C2533ED3A9DC8D304558B43967B4266BA85862FA3BDDA563633687EBDD2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -88,7 +88,7 @@ import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterReportToolsStatusDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
-import com.tiptech.tipqaservices.dto.GtProcessReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRAnalysisReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRReportTableChartDTO;
 import com.tiptech.tipqaservices.dto.GtRRReportTableDTO;

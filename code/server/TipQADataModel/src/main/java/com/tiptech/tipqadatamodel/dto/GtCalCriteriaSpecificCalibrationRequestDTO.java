@@ -1,4 +1,4 @@
-// LINT_TAG 2EFBEB7446801F3C86A1F6496C30FECD2420D200CBC110F8EDD8FC04AE1BAC59
+// LINT_TAG 9C5ECCBBEEC552CA38A6E82744268DA50747C553F0872A89E61C8CFEEB4507A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,7 @@ public class GtCalCriteriaSpecificCalibrationRequestDTO extends BaseDTO{
      private BigDecimal negativeTolerance;
      private BigDecimal bilateralTolerance;
      private BigDecimal positiveTolerance;
+     private Long minimumDecimalPrecision;
      private String measurementType;
      private String toleranceType;
      private String preloadQtyType;
@@ -545,6 +546,14 @@ public class GtCalCriteriaSpecificCalibrationRequestDTO extends BaseDTO{
      */
     public void setPositiveTolerance(BigDecimal positiveTolerance) {
         this.positiveTolerance = positiveTolerance;
+    }
+
+    public Long getMinimumDecimalPrecision() {
+        return minimumDecimalPrecision;
+    }
+
+    public void setMinimumDecimalPrecision(Long minimumDecimalPrecision) {
+        this.minimumDecimalPrecision = minimumDecimalPrecision;
     }
 
     /**

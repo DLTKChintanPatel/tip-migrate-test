@@ -1,4 +1,4 @@
-// LINT_TAG C244F7378A2FEF994999BB8583A4CF641B87F0E29A68840070DFD4B8B6621971
+// LINT_TAG 938DE5C4234601C5B885C787B4811A24F81C1753921CA17EDD0A5561EF957F65
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,6 +60,7 @@ public class GtCriteriaDTO {
      private String appliesToPmUses;
      private String appliesToPmIntervals;
      private String critType;
+     private Long minimumDecimalPrecision;
 
     public GtCriteriaDTO(long critSn, String critCode, long critRev, Long instMtsn, Long critCodeOrder, String skillLevel, long attachmentGrp, String businessUnit, String critType) {
         this.critSn = critSn;
@@ -445,4 +446,11 @@ public class GtCriteriaDTO {
         this.appliesToPmIntervals = appliesToPmIntervals;
     }
 
+    public Long getMinimumDecimalPrecision() {
+        return minimumDecimalPrecision;
+    }
+
+    public void setMinimumDecimalPrecision(Long minimumDecimalPrecision) {
+        this.minimumDecimalPrecision = minimumDecimalPrecision;
+    }
 }

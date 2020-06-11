@@ -1,4 +1,4 @@
-// LINT_TAG 10124816FA28D04FA15E77224A49F16C25BA22083483D18C7569AABC2D56A329
+// LINT_TAG B9BC3AC4CE7CE977B95C23EC64BE0D51129EC9E405515FA5EDBC29D667FE24C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ public class GtUpdateCaliResultsRequestDTO extends BaseRequestDTO{
     private long gtsn;
     private boolean toolValidWarningAccepted;
     private String recordType;
+    private boolean requireSupplierValidation;
     
     public boolean isIsCompleting() {
         return isCompleting;
@@ -85,7 +86,12 @@ public class GtUpdateCaliResultsRequestDTO extends BaseRequestDTO{
     public void setRecordType(String recordType) {
         this.recordType = recordType;
     }
-    
-    
-    
+
+    public boolean isRequireSupplierValidation() {
+        return requireSupplierValidation;
+    }
+
+    public void setRequireSupplierValidation(boolean requireSupplierValidation) {
+        this.requireSupplierValidation = requireSupplierValidation;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG F6D03E4521078811F0F16B304DE9B5FDCD4186D464844A2339C61FA524C216C1
+// LINT_TAG ACD62F16EFEAA135F9D662E71E502C68D26DC1D530BF1AD050E10C26F24FCBDA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -125,6 +125,9 @@ import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcTracePopupDetailInfoDTO;
+import com.tiptech.tipqadatamodel.dto.NcTraceableHistObj;
+import com.tiptech.tipqadatamodel.dto.NcTraceableHistoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTraceableHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
@@ -144,6 +147,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseNonconformanceDTO;
@@ -2803,12 +2807,13 @@ public class NonconformanceService {
         String businessUnit = req.getBusinessUnit();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         Nonconform fetched = nonconformanceDAO.getNonconformance(req.getNcsn(), businessUnit);
-        NcTypeHistDTO ncType = ncTypeDAO.getNcTypeHistForBu(fetched.getNcType(), fetched.getNcTypeRev(), businessUnit);
         if(fetched == null) {
-            response.setMessage(PropertyUtil.getString("NONCONFORMANCE_NOT_FOUND"));
+            response.setMessage("NONCONFORMANCE_NOT_FOUND");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
         }
+
+        NcTypeHistDTO ncType = ncTypeDAO.getNcTypeHistForBu(fetched.getNcType(), fetched.getNcTypeRev(), businessUnit);
 
         String previousStatus = fetched.getNcStatus();
         String newNcRev = StringHelper.IncRevLetter(fetched.getNcRev());
@@ -3859,7 +3864,7 @@ public class NonconformanceService {
         if("WPD".equals(originalStatus.toString()) && !this.isPopup75valid(nonconformObj, response, ncTypeHistObj)){
             return response;
         }
-        
+        BaseDTO validDispCode = new BaseDTO();
         NonconformanceStatus finalStatus = getNextConfiguredStatus(null, ncTypeHistObj, originalStatus, ncPwadmin);
 //        NonconformanceStatus tempStatus = originalStatus;
         boolean doSave= true;
@@ -3879,7 +3884,13 @@ public class NonconformanceService {
                 break;
             case WA:
                 //do not allow lose if disposition codes prevent it.
-                BaseDTO validDispCode = getNcValidateDispositionCodes(nonconformObj.getNcsn(), nonconformObj.getBusinessUnit(), req.isFromInterface());
+                if (req.getUserAcceptedAllWarnings() == false) {
+                    validDispCode = getNcValidateDispositionCodes(
+                            nonconformObj.getNcsn(),
+                            nonconformObj.getBusinessUnit(),
+                            req.isFromInterface(),
+                            finalStatus);
+                }
                 if(!isNullorEmpty(validDispCode.getMessage())){
                     response.setMessage(validDispCode.getMessage());
                     doSave = false;
@@ -3894,7 +3905,14 @@ public class NonconformanceService {
                 break;
             case WCL:
                 //do not allow lose if disposition codes prevent it.
-                validDispCode = getNcValidateDispositionCodes(nonconformObj.getNcsn(), nonconformObj.getBusinessUnit(), req.isFromInterface());
+                if (req.getUserAcceptedAllWarnings() == false) {
+                    validDispCode = getNcValidateDispositionCodes(
+                            nonconformObj.getNcsn(),
+                            nonconformObj.getBusinessUnit(),
+                            req.isFromInterface(),
+                            finalStatus);
+                }
+
                 if(!isNullorEmpty(validDispCode.getMessage())){
                     response.setMessage(validDispCode.getMessage());
                     doSave = false;
@@ -3905,7 +3923,11 @@ public class NonconformanceService {
                 break;
             case CLS:
                 //do not allow lose if disposition codes prevent it.
-                validDispCode = getNcValidateDispositionCodes(nonconformObj.getNcsn(), nonconformObj.getBusinessUnit(), req.isFromInterface());
+                validDispCode = getNcValidateDispositionCodes(
+                        nonconformObj.getNcsn(),
+                        nonconformObj.getBusinessUnit(),
+                        req.isFromInterface(),
+                        finalStatus);
                 if(!isNullorEmpty(validDispCode.getMessage())){
                     response.setMessage(validDispCode.getMessage());
                 } else {
@@ -4086,6 +4108,7 @@ public class NonconformanceService {
 
         BeanUtils.copyProperties(updates, fetched, ignorePropertiesArr);
 
+        fetched.setNcDeptResp(updates.getNcDeptResp()); // to set null when updates's nc dept resp is null.
         fetched.setRevision(revision);
         fetched.setDateModified(utilDAO.getDBCurrentDate(session));
         fetched.setWhoModified(userInfo.getLoginId());
@@ -5458,6 +5481,13 @@ public class NonconformanceService {
     private void reassign(Session session, Nonconform nonconformance, String assignTo, NcTypeHistDTO ncTypeObj ) throws Exception {
         if (StringUtils.isNotEmpty(assignTo)) {
             nonconformance.setNcWhoResp(assignTo);
+            if(TipUtils.isApprovalGroup(assignTo)) {
+                nonconformance.setNcDeptResp(null); // approval groups don't have a dept num.
+            } else {
+                AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(assignTo, nonconformance.getBusinessUnit());
+                String ncDeptResp = (acIdsBum != null) ? acIdsBum.getDeptNum() : null;
+                nonconformance.setNcDeptResp(ncDeptResp);
+        }
         }
         
         if("T".equals(ncTypeObj.getResetEscIfReassign())){
@@ -6860,7 +6890,7 @@ public class NonconformanceService {
         return response;
     }
     
-    public BaseDTO getNcValidateDispositionCodes(long ncsn, String businessUnit, boolean fromInterface) {
+    public BaseDTO getNcValidateDispositionCodes(long ncsn, String businessUnit, boolean fromInterface, NonconformanceStatus nextStatus) {
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList;
         if(fromInterface) {
@@ -6873,7 +6903,7 @@ public class NonconformanceService {
         List<NcLineDataDTO> ncLines = nonconformanceLineDAO.getOrderedNCLineDispositions(ncsn, businessUnit);
         for(NcLineDataDTO line : ncLines) {
             GDispCodes disp = dispositionCodesDAO.getDisposition(line.getDisposition(), businessUnitList);
-            if(disp != null && ("P").equals(disp.getMrpDisCode())){
+            if(disp != null && ("P").equals(disp.getMrpDisCode()) && NonconformanceStatus.CLS.equals(nextStatus)){
                 if(("WD").equals(nonconform.getNcStatus())){
                     response.setMessage("DISPOSITION_PREVENT_CLOSURE_ON_WD");
                 } else if(("WCL").equals(nonconform.getNcStatus())) {
@@ -7005,6 +7035,21 @@ public class NonconformanceService {
             }
         } 
         response.setNcList(ncList);
+        return response;
+    }
+
+    public NcTraceableHistoryResponseDTO getTraceableHistory(NcTraceableHistoryRequestDTO req) {
+        NcTraceableHistoryResponseDTO response = new NcTraceableHistoryResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        List<NcTraceableHistObj> traceList = new ArrayList<>();
+        traceList = nonconformanceDAO.getTraceableHistoryList(req.getBusinessUnit(), businessUnitList, req.getPartNumber(), req.getSn(), req.getLotCode(), req.getDateCode(), req.getHeatCode(), req.getTraceCode());
+        for(NcTraceableHistObj trace : traceList) {
+            Nonconform nc = nonconformanceDAO.getNonconformance(trace.getNcsn(), req.getBusinessUnit());
+            if(!isNull(nc)){
+                copyProperties(nc, trace);
+            }
+        }
+        response.setTraceList(traceList);
         return response;
     }
 }

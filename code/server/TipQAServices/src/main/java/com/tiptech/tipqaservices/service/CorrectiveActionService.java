@@ -1,4 +1,4 @@
-// LINT_TAG 343D9BBCF4FDB462D0A96C125BE9097236B63480E5A353C830DAFEAF2C3C65A6
+// LINT_TAG 1F194649381F281CF15982A92B3E5428DCDA657123981EDED1A2E28324D24908
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -170,7 +170,7 @@ import com.tiptech.tipqaservices.dto.CaRequestDTO;
 import com.tiptech.tipqaservices.dto.CaReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.CaStdLinesRequestDTO;
 import com.tiptech.tipqaservices.dto.CaStdLinesResponseDTO;
-import com.tiptech.tipqaservices.dto.CaTaskPlanDTO;
+import com.tiptech.tipqadatamodel.dto.CaTaskPlanDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanListDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateListRequestDTO;
@@ -2855,12 +2855,46 @@ public class CorrectiveActionService extends BaseDAO {
     public CorrectListResponseDTO saveCaEscalationData(SaveCaEscalationDataRequestDTO request) throws Exception {
         CorrectListResponseDTO response = new CorrectListResponseDTO();
         CaListEscalationRequestDTO req = new CaListEscalationRequestDTO();
+        List<CaTaskPlanDTO> responseList = new ArrayList<>();
+        List<CaTaskPlanDTO> caTaskPlans = request.getCaTaskPlans();
+        List<CaTaskPlan> caTaskPlansFromDb = caTaskPlanDAO.getCaTaskPlans(request.getBusinessUnit(), request.getCorrect().getCasn(), null);
 
         boolean isSuccess = correctiveActionDAO.updateCaRecord(request.getCorrect());
         if (isSuccess) {
             copyProperties(request, req);
             req.setSelectedCaType(request.getCaType());
             response = getCaListForEsca(req);
+        }
+
+        if (!isNull(caTaskPlansFromDb)) {
+            for (int j = 0; j < caTaskPlansFromDb.size(); j++) {
+                boolean found = false;
+                for (int i = 0; i < caTaskPlans.size() && !found && caTaskPlans.get(i).getTpsn() != 0; i++) {
+                    found = (caTaskPlans.get(i).getTpsn() == caTaskPlansFromDb.get(j).getTpsn());
+                    if (found) {
+                        caTaskPlans.get(i).setIndex(j);
+                    }
+                }
+            }
+        }
+
+        for (CaTaskPlanDTO caTaskPlanDTO : caTaskPlans) {
+            boolean canSave = false;
+            CaTaskPlan caTaskPlan = new CaTaskPlan();
+            CaTaskPlan caTaskPlanOrig = caTaskPlansFromDb.get(caTaskPlanDTO.getIndex());
+            BeanUtils.copyProperties(caTaskPlanOrig, caTaskPlan);
+            String[] excludedProperties = {"caTaskPlanPk", "dateModified", "dateVerified", "isFollowupTextRevised", "isTaskPlanTextRevised", "revision"};
+            BeanUtils.copyProperties(caTaskPlanDTO, caTaskPlan);
+            canSave = (PropertyHelper.isModified(caTaskPlanOrig, caTaskPlan, false, excludedProperties));
+            caTaskPlan.setRevision(canSave ? caTaskPlanOrig.getRevision() + 1 : caTaskPlanOrig.getRevision());
+            if (canSave) {
+                caTaskPlan.setWhoModified(userInfo.getLoginId());
+                caTaskPlan.setDateModified(dateUtils.getCurrentDBDate());
+                caTaskPlanDAO.saveTaskPlan(caTaskPlan);
+            }
+            BeanUtils.copyProperties(caTaskPlan, caTaskPlanDTO);
+            responseList.add(caTaskPlanDTO);
+            response.setCaTaskPlans(responseList);
         }
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 2033751A736EE627F729EDE50003A1D4DC5896AD9A5BF96CDC92CB94434D84A0
+// LINT_TAG 1E2E970E027E0A6EE5C91C6C2EC4612FD00B25AEAE995F5001C9EA8758683A9C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -940,6 +940,10 @@ public class BusinessUnitService {
         ipSetup.setReqNewCritReadyAppr("F");
         ipSetup.setSkipactive("F");
         ipSetup.setEnableIpCriteriaImport("F");
+    }
+
+    public String getValidParentBu(GBusinessUnit gBusinessUnit){
+        return !isNullorEmpty(gBusinessUnit.getParentBu()) ? gBusinessUnit.getParentBu() : gBusinessUnit.getBusinessUnit();
     }
 
 }

@@ -1,10 +1,11 @@
-// LINT_TAG AD67540302E9E703DE44E42BBFA2C7D3FBFFCFE68CFCC723ED222063FFBE82BC
+// LINT_TAG 25E9C71405C8D109F24D7CB865749561147B1010C96716D944A4B2D876118460
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.domain.StgDepartment;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -106,12 +107,7 @@ public class StgDepartmentDAO {
 
     private void validateStgDepartment(StgDepartment stgDepartment, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Date currentTime = dateUtils.getCurrentDBDate();
-        stgDepartment.setDeptCode(stgDepartment.validate("DEPT_CODE", stgDepartment.getDeptCode(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgDepartment.setDeptNumber(stgDepartment.validate("DEPT_NUMBER", stgDepartment.getDeptNumber(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgDepartment.setDeptName(stgDepartment.validate("DEPT_NAME", stgDepartment.getDeptName(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgDepartment.setHostMrpType(stgDepartment.validate("HOST_MRP_TYPE", stgDepartment.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgDepartment.setHostOrganization(stgDepartment.validate("HOST_ORGANIZATION", stgDepartment.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgDepartment.setTransType(stgDepartment.validate("TRANS_TYPE", stgDepartment.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgDepartment.setrStatus(stgDepartment.validate("R_STATUS", stgDepartment.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        ClassValidationDTO validationDto = new ClassValidationDTO(stgDepartment, logId, agentInfo, currentTime, logs);
+        stgDepartment.validateAllStringColumns(validationDto);
     }
 }

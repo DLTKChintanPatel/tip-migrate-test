@@ -1,4 +1,4 @@
-// LINT_TAG 8591B2992A162BAD349B0CF76E9B088008F32C18E510D8EC25EE9A58FAB65CA7
+// LINT_TAG B389B0CA7DD605A977B861BACB6936DFC08251421EB3FFF27DB4F06E66431740
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -112,15 +113,8 @@ public class StgWorkOrderRouteHeaderDAO extends BaseDAO{
     private void validateWoRouteHeader(StgWorkOrderRouteHeader stgWorkOrderRouteHeader, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)
             throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentDBDate();
-        stgWorkOrderRouteHeader.setWorkOrder(stgWorkOrderRouteHeader.validate("WORK_ORDER", stgWorkOrderRouteHeader.getWorkOrder(), 50, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderRouteHeader.setBusinessUnit(stgWorkOrderRouteHeader.validate("BUSINESS_UNIT", stgWorkOrderRouteHeader.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderRouteHeader.setrStatus(stgWorkOrderRouteHeader.validate("R_STATUS", stgWorkOrderRouteHeader.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderRouteHeader.setTransType(stgWorkOrderRouteHeader.validate("TRANS_TYPE", stgWorkOrderRouteHeader.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderRouteHeader.setMrpRouteRev(stgWorkOrderRouteHeader.validate("MRP_ROUTE_REV", stgWorkOrderRouteHeader.getMrpRouteRev(), 6, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderRouteHeader.setHostMrpType(stgWorkOrderRouteHeader.validate("HOST_MRP_TYPE", stgWorkOrderRouteHeader.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderRouteHeader.setHostOrganization(stgWorkOrderRouteHeader.validate("HOST_ORGANIZATION", stgWorkOrderRouteHeader.getHostOrganization(), 12, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderRouteHeader.setTemplateRouteCodeUsed(stgWorkOrderRouteHeader.validate("TEMPLATE_ROUTE_CODE_USED", stgWorkOrderRouteHeader.getTemplateRouteCodeUsed(), 32, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderRouteHeader.setWorkOrderStatus(stgWorkOrderRouteHeader.validate("WORK_ORDER_STATUS", stgWorkOrderRouteHeader.getWorkOrderStatus(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
+        ClassValidationDTO validationDto = new ClassValidationDTO(stgWorkOrderRouteHeader, logId, agentInfo, currentTime, logs);
+        stgWorkOrderRouteHeader.validateAllStringColumns(validationDto);
     }
     
     public List<StgWorkOrderRouteHeader> getWorkOrderRouteHeaderList(String workOrder, String rStatus, List<String> businessUnitList){

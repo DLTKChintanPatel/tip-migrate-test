@@ -1,4 +1,4 @@
-// LINT_TAG E3FE4F2DEC9251E4527234465C65D7052012005342595158A7117C54F9BD4C65
+// LINT_TAG FBE7734AE8C49FE4344CE0A36CA91C24BFB4F6A540422CD6F1ED25CBB951D747
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
@@ -37,7 +37,7 @@ import com.tiptech.tipqaservices.dto.CorrectiveActionResponseDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
 import com.tiptech.tipqaservices.dto.PartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqaservices.dto.CaReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaReportRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingRequestDTO;

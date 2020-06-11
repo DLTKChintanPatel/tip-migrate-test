@@ -1,4 +1,4 @@
-// LINT_TAG 1B8E6B36463223F179661F43ADD310B4FCDD7D1B8F58C49B3F8DDE4814DC3900
+// LINT_TAG FB3CC560B68E1CF7F6B0CF069F0495DCEA9E555C6A6253C2A69221F67F3706C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,6 +63,7 @@ public class gtToolCriteriaDTO extends BaseDTO{
     private BigDecimal specMin;
     private BigDecimal specMax;
     private BigDecimal target;
+    private Long minimumDecimalPrecision;
     private String measurementReq;
     private String componentPartNumber;
     private String toolNumbersRequired;
@@ -572,5 +573,13 @@ public class gtToolCriteriaDTO extends BaseDTO{
 
     public void setAttachmentGrpTemplate(long attachmentGrpTemplate) {
         this.attachmentGrpTemplate = attachmentGrpTemplate;
+    }
+
+    public Long getMinimumDecimalPrecision() {
+        return minimumDecimalPrecision;
+    }
+
+    public void setMinimumDecimalPrecision(Long minimumDecimalPrecision) {
+        this.minimumDecimalPrecision = minimumDecimalPrecision;
     }
 }

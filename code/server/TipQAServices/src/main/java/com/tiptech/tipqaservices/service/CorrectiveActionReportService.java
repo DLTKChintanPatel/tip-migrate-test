@@ -1,4 +1,4 @@
-// LINT_TAG 2E9E507E90E97FB552BA0160424F4651C75C40746ACFBF1066182DEF23A8B866
+// LINT_TAG A738622824AF66789802D50738B381F49FAC4D12B7578AF839D6C895AD5A5A0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -74,7 +74,7 @@ import com.tiptech.tipqaservices.dto.CaProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.CaReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanReportDTO;
 import com.tiptech.tipqaservices.dto.CaTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -952,11 +952,21 @@ public class CorrectiveActionReportService {
             if(!isNull(caTaskPlan.getFollowupMtsn()) && (caTaskPlan.getFollowupMtsn() > 0)){
                 row.setFollowUpAttachmentsNames(reportService.getAttachmentFileNameList(session, caTaskPlan.getFollowupMtsn(), caTaskPlan.getBusinessUnit(), "A", "CA"));
             }
+            if (caTaskPlan.getAttachGrpFollowup() > 0) {
+                row.setFollowUpAttachmentsNames(reportService.getAttachmentFileNameList(session, caTaskPlan.getAttachGrpFollowup(), caTaskPlan.getBusinessUnit(), "A", "CA"));
+            }
             //row.setTaskPlanAttachmentNames(attachments);
             //row.setFollowUpAttachmentsNames(attachments);
             response.add(row);
             if(request.isPrintRelatedAttachments() && !isNull(caTaskPlan.getAttachGrpTaskPlan()) && (caTaskPlan.getAttachGrpTaskPlan() > 0)){
                 List<AttachmentResponseDTO> attachmentList1 = attachmentService.getAttachmentList(new AttachmentRequestDTO("CA", "A", caTaskPlan.getAttachGrpTaskPlan(), caTaskPlan.getBusinessUnit()));
+                for(AttachmentResponseDTO list : attachmentList1) {
+                    AttachmentResponseDTO contents = attachmentService.getAttachment(session, new AttachmentRequestDTO("CA", "A", caTaskPlan.getBusinessUnit(), list.getAtSn(), list.getAtRev()));
+                    attachmentList.put(contents.getFilename(), contents.getAttachment());
+                }
+            }
+            if (request.isPrintRelatedAttachments() && caTaskPlan.getAttachGrpFollowup() > 0) {
+                List<AttachmentResponseDTO> attachmentList1 = attachmentService.getAttachmentList(new AttachmentRequestDTO("CA", "A", caTaskPlan.getAttachGrpFollowup(), caTaskPlan.getBusinessUnit()));
                 for(AttachmentResponseDTO list : attachmentList1) {
                     AttachmentResponseDTO contents = attachmentService.getAttachment(session, new AttachmentRequestDTO("CA", "A", caTaskPlan.getBusinessUnit(), list.getAtSn(), list.getAtRev()));
                     attachmentList.put(contents.getFilename(), contents.getAttachment());

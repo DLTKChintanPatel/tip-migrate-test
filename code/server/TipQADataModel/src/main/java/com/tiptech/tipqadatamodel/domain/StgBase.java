@@ -1,4 +1,4 @@
-// LINT_TAG 1F983F81E7A0A19276D498BFE87F6D129A99B8222904BC6E774952E2C600E134
+// LINT_TAG 28EB52F2347E3E49344D0F63B01EA89EF4FB172AECCF117CBD75E498A163424B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,22 +9,38 @@ package com.tiptech.tipqadatamodel.domain;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.NodeList;
 
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.FetchType;
 import javax.persistence.Lob;
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 /**
  * @author mob
@@ -47,6 +63,8 @@ public class StgBase extends DomainBase {
 
     // Non-DB field
     private String errorMsg;
+    private static Map<String, List<ClassProperties> > savedClassProperties = new HashMap<>();
+    final static Logger logger = LogManager.getLogger(StgBase.class);
 
     public StgBase() {
         setAgentStat(EnumTypes.AGENT_STAT.SUCCESS);
@@ -75,12 +93,137 @@ public class StgBase extends DomainBase {
                         String.format("Trimming value for property '%s' from '%s' to '%s'", propName, value, response),
                         currentTime));
             }
-        } catch (Exception e) {
+        } catch (Exception ex) {
             list.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
-                    "StgBase.validate Exception: " + e.getMessage(), currentTime));
+                    "StgBase.validate Exception: " + ex.getMessage(), currentTime));
+            logger.error("StgBase.Validation Exception ", ex);
         }
 
         return response;
+    }
+
+    public void validateAllStringColumns(ClassValidationDTO classValidationDTO) {
+        try {
+            Object obj = classValidationDTO.getObject();
+            List<ClassProperties> columnProperties = getColumnPropertyForObject(classValidationDTO);
+            Method sourceMethods[] = obj.getClass().getMethods();
+            List<String> sourceObjectProperties = getObjectProperties(obj);
+            Map<String, Method> mapSourcePropToGetterMethod = getPropToMethod(sourceObjectProperties, sourceMethods,
+                    "get");
+            Map<String, Method> mapSourcePropToSetterMethod = getPropToMethod(sourceObjectProperties, sourceMethods,
+                    "set");
+            for (ClassProperties columnProperty : columnProperties) {
+                Object temp = mapSourcePropToGetterMethod.get(columnProperty.getPropertyName()).invoke(obj);
+                if(temp != null) {
+                    mapSourcePropToSetterMethod.get(columnProperty.getPropertyName()).invoke(obj,
+                            validate(columnProperty.getColumnName(), temp.toString(),
+                                    columnProperty.getLength(), columnProperty.getIsRequired(), classValidationDTO.getLogId(), classValidationDTO.getAgentInfo(),
+                                    classValidationDTO.getAgentLog(), classValidationDTO.getCurrentTime(), classValidationDTO.getLogs()
+                            ));
+                } else {
+                    validate(columnProperty.getColumnName(), null,
+                            columnProperty.getLength(), columnProperty.getIsRequired(), classValidationDTO.getLogId(), classValidationDTO.getAgentInfo(),
+                            classValidationDTO.getAgentLog(), classValidationDTO.getCurrentTime(), classValidationDTO.getLogs()
+                    );
+                }
+
+            }
+        } catch (Exception ex) {
+            setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
+            classValidationDTO.getLogs().add(new AgentLogDTO(classValidationDTO.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
+                    "StgBase.validateAllStringColumns Exception: " + ex.getMessage(), classValidationDTO.getCurrentTime()));
+            logger.error("StgBase.validateAllStringColumns Exception ", ex);
+        }
+    }
+
+    public Map<String, Method> getPropToMethod(List<String> properties, Method methods[], String methodType) throws Exception {
+        Map<String, Method> result = new HashMap<>();
+        String methodName;
+        methodType = methodType.substring(0, 3);
+        for (String prop : properties) {
+            for (Method method : methods) {
+                methodName = method.getName();
+                if (Objects.equals((methodType + prop).toLowerCase(), methodName.toLowerCase())) {
+                    result.put(prop, method);
+                    break;
+                }
+            }
+        }
+        return result;
+    }
+
+    public List<String> getObjectProperties(Object obj) throws Exception {
+        List<String> result = new ArrayList<>();
+        Class curClass = obj.getClass();
+        while (!curClass.getSimpleName().equals("Object")) {
+            Field[] fields = curClass.getDeclaredFields();
+            for (Field field : fields) {
+                result.add(field.getName());
+            }
+            curClass = curClass.getSuperclass();
+        }
+        return result;
+    }
+
+
+    private List<ClassProperties> getColumnPropertyForObject(ClassValidationDTO classValidationDTO) throws Exception {
+        Object object = classValidationDTO.getObject();
+        List<ClassProperties> classProperties = new ArrayList<>();
+        String domainBaseName = object.getClass().getSimpleName() + ".hbm.xml";
+        String keyForObject = generateKeyForClassPropertes(classValidationDTO.getAgentInfo(), domainBaseName);
+        if(savedClassProperties.containsKey(keyForObject)) {
+            return savedClassProperties.get(keyForObject);
+        }
+        String domainPath = File.separator + "com" + File.separator + "tiptech" + File.separator + "tipqadatamodel" +
+                File.separator + "domain" + File.separator + domainBaseName;
+        InputStream in = this.getClass().getClassLoader().getResourceAsStream(domainPath);
+
+        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+        DocumentBuilder builder = factory.newDocumentBuilder();
+        Document doc = builder.parse(in);
+        doc.getDocumentElement().normalize();
+        Element classNode = (Element) doc.getElementsByTagName("class").item(0);
+
+        NodeList propertyList = classNode.getElementsByTagName("property");
+
+        for (int i = 0; i < propertyList.getLength(); i++) {
+            Element columnElement = (Element) propertyList.item(i);
+            ClassProperties property = getPropertiesFromElement(columnElement, classValidationDTO);
+            if (property != null) {
+                classProperties.add(property);
+            }
+        }
+        savedClassProperties.put(keyForObject, classProperties);
+        return classProperties;
+    }
+
+    String generateKeyForClassPropertes(AgentInfoDTO agentInfoDTO, String domainBaseName) {
+        String key = "";
+        key = (agentInfoDTO.getMrpType() == null ? "" : agentInfoDTO.getMrpType()) +
+                (agentInfoDTO.getAgentType() == null ? "" : agentInfoDTO.getAgentType()) +
+                    domainBaseName;
+        return key;
+    }
+    private ClassProperties getPropertiesFromElement(Element columnElement,ClassValidationDTO classValidationDTO) throws Exception {
+        String dataType = columnElement.getAttribute("type");
+        String propertyName = columnElement.getAttribute("name");
+        if(!"string".equals(dataType) || (classValidationDTO.getPropertiesToSkip() != null && classValidationDTO.getPropertiesToSkip().contains(propertyName))) {
+            return null;
+        }
+        Element c = (Element) columnElement.getElementsByTagName("column").item(0);
+        String columnName = c.getAttribute("name");
+        String columnSize = null;
+        columnSize = c.getAttribute("length");
+        boolean nullable = true;
+        if(classValidationDTO.getNotNullProperties()!=null){
+           nullable = classValidationDTO.getNotNullProperties().indexOf(propertyName) == -1;
+        }
+        boolean isNullable = nullable && c.getAttribute("not-null").isEmpty();
+
+        if (columnSize.isEmpty()) {
+            columnSize = "255";
+        }
+        return new ClassProperties(propertyName, columnName, Integer.parseInt(columnSize), !isNullable);
     }
 
     public String validate(String propName, String value, int length, boolean required, long logId,

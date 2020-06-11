@@ -1,4 +1,4 @@
-// LINT_TAG 9C24A9E685FFBDCC52A6DD8D065120EED64DDB40594ACC43C97BC1C46B74ED28
+// LINT_TAG 29ABF10EA3673D76F9E8297D1F94EDAA8897C7336BA6C09FDD2CEC129D6141CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
+import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiMaintainLocByInspDTO;
@@ -96,6 +97,9 @@ public class ReceivingDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+
+    @Autowired
+    private GVendorDAO gVendorDAO;
 
     @Transactional
     public List<String> getClauseCodes(List<String> businessUnits, String poNumber, long poLine, Long releaseNum) {
@@ -495,6 +499,21 @@ public class ReceivingDAO extends BaseDAO {
         }
 
         riRecord.setDateModified(dateUtils.getCurrentDBDate());
+
+        if (!isNullorEmpty(riRecord.getSupplier()) && riRecord.getDateRec() != null) {
+            GVendor supplier = gVendorDAO.getGVendor(riRecord.getSupplier(), riRecord.getBusinessUnit());
+            if (supplier != null) {
+                if (supplier.getVLastRec() == null) {
+                    supplier.setVLastRec(riRecord.getDateRec());
+                    gVendorDAO.updateSmRecord(supplier);
+                } else {
+                    if (supplier.getVLastRec().compareTo(riRecord.getDateRec()) < 0) {
+                        supplier.setVLastRec(riRecord.getDateRec());
+                        gVendorDAO.updateSmRecord(supplier);
+                    }
+                }
+            }
+        }
 
         session.saveOrUpdate(riRecord);
 

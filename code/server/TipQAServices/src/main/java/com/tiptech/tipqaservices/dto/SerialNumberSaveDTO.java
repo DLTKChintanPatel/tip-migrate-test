@@ -1,5 +1,7 @@
-// LINT_TAG D12BDE0F76399E2AE04AA8F0A91EF1D03353536966D9C1814BC167EE1026C0A5
+// LINT_TAG 558F55D5A84500CEC8D070D37FA930C315C34AFE672F0C1B16AEA829430861C1
 package com.tiptech.tipqaservices.dto;
+
+import java.util.Date;
 
 public class SerialNumberSaveDTO {
 
@@ -9,6 +11,12 @@ public class SerialNumberSaveDTO {
     private String heatCode;
     private String lotCode;
     private String dateCode;
+    private String storedUid;
+    private String rawUid;
+    private String concatenatedUid;
+    private String uidConfirmed;
+    private String whoConfirmed;
+    private Date dateConfirmed;
 
     public SerialNumberSaveDTO(String serialNum, String mrpStatus, long ipTransactSn) {
         this.serialNum = serialNum;
@@ -65,5 +73,53 @@ public class SerialNumberSaveDTO {
 
     public void setDateCode(String dateCode) {
         this.dateCode = dateCode;
+    }
+
+    public String getStoredUid() {
+        return storedUid;
+    }
+
+    public void setStoredUid(String storedUid) {
+        this.storedUid = storedUid;
+    }
+
+    public String getRawUid() {
+        return rawUid;
+    }
+
+    public void setRawUid(String rawUid) {
+        this.rawUid = rawUid;
+    }
+
+    public String getConcatenatedUid() {
+        return concatenatedUid;
+    }
+
+    public void setConcatenatedUid(String concatenatedUid) {
+        this.concatenatedUid = concatenatedUid;
+    }
+
+    public String getUidConfirmed() {
+        return uidConfirmed;
+    }
+
+    public void setUidConfirmed(String uidConfirmed) {
+        this.uidConfirmed = uidConfirmed;
+    }
+
+    public String getWhoConfirmed() {
+        return whoConfirmed;
+    }
+
+    public void setWhoConfirmed(String whoConfirmed) {
+        this.whoConfirmed = whoConfirmed;
+    }
+
+    public Date getDateConfirmed() {
+        return dateConfirmed;
+    }
+
+    public void setDateConfirmed(Date dateConfirmed) {
+        this.dateConfirmed = dateConfirmed;
     }
 }

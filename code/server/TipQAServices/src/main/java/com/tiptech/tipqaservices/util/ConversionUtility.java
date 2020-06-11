@@ -1,4 +1,4 @@
-// LINT_TAG D9224AB51F0FA3FA1BDB6C01AF671E93198E66D4114C08BEB7588F3D3F03AAE
+// LINT_TAG 6F9D1545E48E39BB8EB403C3D62C441FC1D9E3DDED90F4088B4033A6CAB5A290
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.interfaces.CritAttach;
 import fr.opensagres.poi.xwpf.converter.pdf.PdfConverter;
 import fr.opensagres.poi.xwpf.converter.pdf.PdfOptions;
+import org.apache.commons.codec.binary.Base64;
 import org.apache.fop.apps.FOPException;
 import org.apache.fop.apps.FOUserAgent;
 import org.apache.fop.apps.Fop;
@@ -22,6 +23,8 @@ import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject;
 import org.apache.pdfbox.util.Matrix;
 import org.apache.poi.hwpf.HWPFDocument;
 import org.apache.poi.hwpf.converter.WordToFoConverter;
+import org.apache.poi.hwpf.model.PicturesTable;
+import org.apache.poi.hwpf.usermodel.Picture;
 import org.apache.poi.util.XMLHelper;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
 import org.hibernate.Session;
@@ -30,6 +33,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
 
 import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
@@ -49,7 +56,11 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.sql.Blob;
 import java.sql.SQLException;
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
+import java.util.regex.Pattern;
 
 @Service(value = "ConversionUtility")
 @Scope("singleton")
@@ -118,19 +129,18 @@ public class ConversionUtility {
                         case "docx":
                             outFile = docxToPdf(src, base);
                             break;
+                        case "pdf":
+                            outFile = writeInputToOutput(src, base);
+                            break;
                         case "jpg":
                         case "jpeg":
                         case "gif":
                         case "tif":
                         case "tiff":
                         case "png":
-                            outFile = imageToPdf(src, base);
-                            break;
-                        case "pdf":
-                            outFile = writeInputToOutput(src, base);
-                            break;
                         default:
-                            outFile = writeInputToOutput(src, base);
+                            // try it as an image...
+                            outFile = imageToPdf(src, base);
                             break;
                     }
 
@@ -162,21 +172,96 @@ public class ConversionUtility {
         return newFile;
     }
 
+    private void replaceGraphicCommentsWithInline(Document doc, Node elem, Map<String, Map<String, String>> picSrc) {
+        NodeList nlist = elem.getChildNodes();
+        elem.getAttributes();
+        int len = nlist.getLength();
+        if (len > 0) {
+            for (int i = 0; i < len; i++) {
+                Node item = nlist.item(i);
+                if (item.getNodeType() == Node.COMMENT_NODE) {
+                    String txt = item.getTextContent();
+
+                    if ( Pattern.matches("Image link to '[^']+' can be here", txt) ) {
+                        String[] res = txt.split("'");
+                        Element graph = doc.createElement("fo:external-graphic");
+                        Map<String, String> atts = picSrc.get(res[1]);
+
+                        Iterator it = atts.entrySet().iterator();
+                        while (it.hasNext()) {
+                            Map.Entry pair = (Map.Entry)it.next();
+                            graph.setAttribute((String)pair.getKey(), (String)pair.getValue());
+                        }
+
+                        elem.insertBefore(graph, item);
+                        elem.removeChild(item);
+                    }
+                } else if (item.getNodeType() == Node.ELEMENT_NODE) {
+                    replaceGraphicCommentsWithInline(doc, item, picSrc);
+                }
+            }
+        }
+    }
+
+    private String thousanthsToPercent(int val) {
+        String temp = Integer.toString(val);
+        if (temp.length() < 3) {
+            temp = ("000".substring(temp.length())) + temp;
+        }
+        // split into front and rear
+        int idx = temp.length() - 1;
+        String front = temp.substring(0, idx);
+        String back = temp.substring(idx);
+
+        while ( front.startsWith("0") && front.length() > 1) {
+            front =  front.substring(1);
+        }
+        String result = front + "." + back;
+        return result;
+    }
+
     public File docToPdf(BufferedInputStream src, String path) throws IOException {
         initialize();
 
+        //File foFile = File.createTempFile(path, ".fo");
         File newFile = File.createTempFile(path, ".pdf");
 
         FOUserAgent foUserAgent = fopFactory.newFOUserAgent();
 
         try (
-                BufferedOutputStream out = new BufferedOutputStream(new FileOutputStream(newFile))
+                BufferedOutputStream out = new BufferedOutputStream(new FileOutputStream(newFile));
+                //BufferedOutputStream fout = new BufferedOutputStream(new FileOutputStream(foFile));
                 ){
 
             HWPFDocument hwpfDocument = new HWPFDocument(src);
+            PicturesTable pt = hwpfDocument.getPicturesTable();
+            List<Picture> picList = pt.getAllPictures();
+            Map<String, Map<String,String>> picNameList = new HashMap<>(picList.size());
+
+            for ( Picture pic : picList ) {
+                Map<String, String> attMap = new HashMap<>();
+                String full = pic.suggestFullFileName();
+                int hscale = pic.getHorizontalScalingFactor(); // width
+                int vscale = pic.getVerticalScalingFactor();  // height
+
+                attMap.put("content-width", thousanthsToPercent(hscale) + "%");
+                attMap.put("content-height", thousanthsToPercent(vscale) + "%");
+                String srcTxt = "url('data:" + pic.getMimeType() + ";base64," + Base64.encodeBase64String(pic.getContent()) + "')";
+                attMap.put("src", srcTxt);
+                picNameList.put(full, attMap);
+            }
 
             WordToFoConverter wordToFoConverter = new WordToFoConverter(XMLHelper.newDocumentBuilder().newDocument());
             wordToFoConverter.processDocument(hwpfDocument);
+            Document doc = wordToFoConverter.getDocument();
+
+            // find pics and insert
+            replaceGraphicCommentsWithInline(doc, doc.getDocumentElement(), picNameList);
+
+            DOMSource domSource = new DOMSource( doc );
+//            StreamResult streamResult = new StreamResult(fout);
+//            Transformer serializer = XMLHelper.newTransformer();
+//            serializer.transform( domSource, streamResult );
 
             Fop fop = fopFactory.newFop(MimeConstants.MIME_PDF, foUserAgent, out);
 
@@ -185,7 +270,7 @@ public class ConversionUtility {
 
             Transformer transformer = TransformerFactory.newInstance().newTransformer();
             transformer.setOutputProperty(OutputKeys.INDENT, "yes");
-            transformer.transform(new DOMSource(wordToFoConverter.getDocument()), res);
+            transformer.transform(domSource, res);
 
         } catch (TransformerException | IOException | FOPException e) {
             e.printStackTrace();

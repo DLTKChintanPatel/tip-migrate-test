@@ -255,7 +255,7 @@
                         <distributionFile>
                             <origin>sm_installation_root/TIPEncryptor.class</origin>
                         </distributionFile>
-						<distributionFile>
+                        <distributionFile>
                             <origin>sm_installation_root/SQLViewUtilty.jar</origin>
                         </distributionFile>
                     </distributionFileList>
@@ -519,6 +519,10 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                     <value></value>
                 </compareText>
             </ruleList>
+        </setInstallerVariable>
+        <setInstallerVariable>
+            <name>oracleOperator</name>
+            <value>:</value>
         </setInstallerVariable>
     </readyToInstallActionList>
     <postInstallationActionList>
@@ -1237,6 +1241,53 @@ SMPP_PASSWORD = ${smppPassword}
             <substitution>\&amp;quot;</substitution>
             <text>${dbPassword}</text>
         </setInstallerVariableFromRegEx>
+        <setInstallerVariable>
+            <name>mssqlPort</name>
+            <value>:${mssqlPort}</value>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>${mssqlPort}</value1>
+                    <value2></value2>
+                </compareValues>
+            </ruleList>
+        </setInstallerVariable>
+        <setInstallerVariable>
+            <name>oraclePort</name>
+            <value>:${oraclePort}</value>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>${oraclePort}</value1>
+                    <value2></value2>
+                </compareValues>
+            </ruleList>
+        </setInstallerVariable>
+        <setInstallerVariable>
+            <name>instanceName</name>
+            <value>\${instanceName}</value>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <negate>1</negate>
+                    <value1>${instanceName}</value1>
+                    <value2></value2>
+                </compareValues>
+            </ruleList>
+        </setInstallerVariable>
+        <setInstallerVariable>
+            <name>oracleOperator</name>
+            <value>/</value>
+            <ruleList>
+                <compareValues>
+                    <logic>equals</logic>
+                    <value1>${oracleType}</value1>
+                    <value2>servicename</value2>
+                </compareValues>
+            </ruleList>
+        </setInstallerVariable>
         <addTextToFile>
             <file>${catalinaDir}\TipQAWeb.xml</file>
             <insertAt>beginning</insertAt>
@@ -1247,7 +1298,7 @@ SMPP_PASSWORD = ${smppPassword}
 		factory="com.tiptech.tipqadatamodel.util.EncryptedDataSourceFactory"
 		type="javax.sql.DataSource"
 		driverClassName="com.microsoft.sqlserver.jdbc.SQLServerDriver"
-		url="jdbc:${dbType}://${dbServer}:1433;databaseName=${dbName}"
+		url="jdbc:${dbType}://${dbServer}${instanceName}${mssqlPort};databaseName=${dbName}"
 		username="${dbUsername}"
 		password="${dbPassword}"
 		maxTotal="50"
@@ -1293,7 +1344,7 @@ SMPP_PASSWORD = ${smppPassword}
 		factory="com.tiptech.tipqadatamodel.util.EncryptedDataSourceFactory"
 		type="javax.sql.DataSource"
 		driverClassName="oracle.jdbc.driver.OracleDriver"
-		url="jdbc:${dbType}:thin:@${dbServer}:1521:${dbName}"
+		url="jdbc:${dbType}:thin:@${dbServer}${oraclePort}${oracleOperator}${dbName}"
 		username="${dbUsername}"
 		password="${dbPassword}"
 		maxTotal="50"
@@ -1459,7 +1510,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             <substitutionList>
                 <substitution>
                     <pattern>port="8080" protocol="HTTP/1.1"</pattern>
-                    <value>port="${sslPort}" protocol="org.apache.coyote.http11.Http11NioProtocol" maxThreads="150" SSLEnabled="true" scheme="https" secure="true" clientAuth="false" sslProtocol="TLS" keystoreFile="${sslKeyStorePath}" keystoreType="JKS" keystorePass="${keyStorePassword}"</value>
+                    <value>port="${sslPort}" protocol="org.apache.coyote.http11.Http11NioProtocol" maxThreads="150" SSLEnabled="true" scheme="https" secure="true" clientAuth="false" sslProtocol="TLS" keystoreFile="${sslKeyStorePath}" keystoreType="${keystoreType}" keystorePass="${keyStorePassword}"</value>
                 </substitution>
                 <substitution>
                     <pattern>connectionTimeout="20000"</pattern>
@@ -2046,38 +2097,39 @@ The installer found Java at = ${javaw_executable}</text>
                 </ruleGroup>
             </ruleList>
         </directoryParameter>
+        <choiceParameter>
+            <name>dbType</name>
+            <title>Choose Database Type</title>
+            <description></description>
+            <explanation>Select your TIPQA database type</explanation>
+            <value></value>
+            <default></default>
+            <allowEmptyValue>0</allowEmptyValue>
+            <displayType>radiobuttons</displayType>
+            <ordering>default</ordering>
+            <width>40</width>
+            <optionList>
+                <option>
+                    <description></description>
+                    <image></image>
+                    <text>MSSQL Server</text>
+                    <value>sqlserver</value>
+                </option>
+                <option>
+                    <description></description>
+                    <image></image>
+                    <text>Oracle</text>
+                    <value>oracle</value>
+                </option>
+            </optionList>
+        </choiceParameter>
         <parameterGroup>
             <name>DatabaseSetup</name>
-            <title>Database Options</title>
-            <explanation>Please enter the connection credentials to your TIPQA Database.</explanation>
+            <title>Enter TIPQA database connection details</title>
+            <explanation></explanation>
             <value></value>
             <default></default>
             <parameterList>
-                <choiceParameter>
-                    <name>dbType</name>
-                    <description>Database Type</description>
-                    <explanation></explanation>
-                    <value></value>
-                    <default></default>
-                    <allowEmptyValue>1</allowEmptyValue>
-                    <displayType>combobox</displayType>
-                    <ordering>default</ordering>
-                    <width>40</width>
-                    <optionList>
-                        <option>
-                            <description></description>
-                            <image></image>
-                            <text>SQL Server</text>
-                            <value>sqlserver</value>
-                        </option>
-                        <option>
-                            <description></description>
-                            <image></image>
-                            <text>Oracle</text>
-                            <value>oracle</value>
-                        </option>
-                    </optionList>
-                </choiceParameter>
                 <stringParameter>
                     <name>dbServer</name>
                     <description>Database Server</description>
@@ -2087,6 +2139,86 @@ The installer found Java at = ${javaw_executable}</text>
                     <allowEmptyValue>1</allowEmptyValue>
                     <width>40</width>
                 </stringParameter>
+                <stringParameter>
+                    <name>instanceName</name>
+                    <description>Instance Name</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <width></width>
+                    <ruleList>
+                        <compareText>
+                            <logic>equals</logic>
+                            <text>sqlserver</text>
+                            <value>${dbType}</value>
+                        </compareText>
+                    </ruleList>
+                </stringParameter>
+                <stringParameter>
+                    <name>mssqlPort</name>
+                    <description>MSSQL Port</description>
+                    <explanation></explanation>
+                    <value>1433</value>
+                    <default></default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <width>20</width>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>sqlserver</value1>
+                            <value2>${dbType}</value2>
+                        </compareValues>
+                    </ruleList>
+                </stringParameter>
+                <stringParameter>
+                    <name>oraclePort</name>
+                    <description>Oracle Port</description>
+                    <explanation></explanation>
+                    <value>1521</value>
+                    <default></default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <width>40</width>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>oracle</value1>
+                            <value2>${dbType}</value2>
+                        </compareValues>
+                    </ruleList>
+                </stringParameter>
+                <choiceParameter>
+                    <name>oracleType</name>
+                    <description>Connect Using</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <displayType>combobox</displayType>
+                    <ordering>default</ordering>
+                    <width>38</width>
+                    <optionList>
+                        <option>
+                            <description></description>
+                            <image></image>
+                            <text>SID</text>
+                            <value>sid</value>
+                        </option>
+                        <option>
+                            <description></description>
+                            <image></image>
+                            <text>Service Name</text>
+                            <value>servicename</value>
+                        </option>
+                    </optionList>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>oracle</value1>
+                            <value2>${dbType}</value2>
+                        </compareValues>
+                    </ruleList>
+                </choiceParameter>
                 <stringParameter>
                     <name>dbName</name>
                     <description>Database Name</description>
@@ -2173,6 +2305,37 @@ The installer found Java at = ${javaw_executable}</text>
                     <allowEmptyValue>1</allowEmptyValue>
                     <width>20</width>
                 </stringParameter>
+                <choiceParameter>
+                    <name>keystoreType</name>
+                    <description>Keystore Type</description>
+                    <explanation></explanation>
+                    <value></value>
+                    <default></default>
+                    <allowEmptyValue>1</allowEmptyValue>
+                    <displayType>combobox</displayType>
+                    <ordering>default</ordering>
+                    <width>20</width>
+                    <optionList>
+                        <option>
+                            <description></description>
+                            <image></image>
+                            <text>JKS</text>
+                            <value>JKS</value>
+                        </option>
+                        <option>
+                            <description></description>
+                            <image></image>
+                            <text>PKCS11</text>
+                            <value>PKCS11</value>
+                        </option>
+                        <option>
+                            <description></description>
+                            <image></image>
+                            <text>PKCS12</text>
+                            <value>PKCS12</value>
+                        </option>
+                    </optionList>
+                </choiceParameter>
                 <passwordParameter>
                     <name>keyStorePassword</name>
                     <title>Keystore Password</title>
@@ -2297,7 +2460,7 @@ The installer found Java at = ${javaw_executable}</text>
                 <option>
                     <description></description>
                     <image></image>
-                    <text>Tip Authentication</text>
+                    <text>TIP Authentication</text>
                     <value>tip</value>
                 </option>
                 <option>

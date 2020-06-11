@@ -1,4 +1,4 @@
-// LINT_TAG D5FADFAD9C650DBDB099D39383E60727377C4EA1DA2119D8F0EE97193BF80DDA
+// LINT_TAG A2F93437659E37420B9EDFF7284A610578B2E090E28527CCD17B840EA3F26EF8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,9 +7,9 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.Iterator;
-import java.util.Map;
+import java.util.List;
 
 
 public class EnableCustomDataCaptureRequestDTO {
@@ -20,9 +20,8 @@ public class EnableCustomDataCaptureRequestDTO {
     private String screenName;
     private boolean enableDataCapture;
     private String loginId;
-    private Map<Long, String> elementIds;
     private String businessUnit;
-    private Map<Long, String> elementSpecData;
+    private List<ElementSpecificDataDTO> elementSpecData;
 
     public EnableCustomDataCaptureRequestDTO(long moduleFk, long moduleRev, String moduleName, String screenName, boolean enableDataCapture, String loginId, String businessUnit) {
         this.moduleFk = moduleFk;
@@ -77,14 +76,6 @@ public class EnableCustomDataCaptureRequestDTO {
         this.moduleName = moduleName;
     }
 
-    public Map<Long, String> getElementIds() {
-        return elementIds;
-    }
-
-    public void setElementIds(Map<Long, String> elementIds) {
-        this.elementIds = elementIds;
-    }
-
     public String getBusinessUnit() {
         return businessUnit;
     }
@@ -101,11 +92,11 @@ public class EnableCustomDataCaptureRequestDTO {
         this.screenName = screenName;
     }
 
-    public Map<Long, String> getElementSpecData() {
+    public List<ElementSpecificDataDTO> getElementSpecData() {
         return elementSpecData;
     }
 
-    public void setElementSpecData(Map<Long, String> elementSpecData) {
+    public void setElementSpecData(List<ElementSpecificDataDTO> elementSpecData) {
         this.elementSpecData = elementSpecData;
     }
 
@@ -125,13 +116,11 @@ public class EnableCustomDataCaptureRequestDTO {
     @Override
     public String toString() {
         StringBuilder eltIdsInfo = new StringBuilder("");
-        if(elementIds != null && !elementIds.isEmpty()) {
-           Iterator<Map.Entry<Long, String>> elementIdsEntryIter = elementIds.entrySet().iterator();
-            Map.Entry<Long, String> elementIdsEntry = null;
-           while(elementIdsEntryIter.hasNext()) {
-               elementIdsEntry = elementIdsEntryIter.next();
-               eltIdsInfo.append("[" + elementIdsEntry.getKey() + ", " + elementIdsEntry.getValue() + "]");
-           }
+        if(elementSpecData != null && elementSpecData.size() > 0) {
+            for(ElementSpecificDataDTO specData : elementSpecData) {
+                eltIdsInfo.append("[" + specData.getElementId() + ", " + specData.getIsRequired() + ", "
+                        + specData.getElementSpecInputType() + ", " + specData.getElementSpecInputValue() + "]");
+            }
         }
         StringBuilder objStrBuilder = new StringBuilder(500)
                 .append("\n EnableCustomDataCaptureRequestDTO BEGINS")

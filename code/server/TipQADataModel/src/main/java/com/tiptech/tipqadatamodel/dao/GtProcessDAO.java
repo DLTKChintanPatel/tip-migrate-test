@@ -1,4 +1,4 @@
-// LINT_TAG 30C91D4020EA97F587AB8CF3D756B41C136748FEE42E1D51782F67D9103208F7
+// LINT_TAG 62033780F3CB4AA2472D70084FF5281DAB4DA69CA4B97807BB74DE510B2D2EAE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -457,9 +457,10 @@ public class GtProcessDAO extends BaseDAO {
             query.setParameter("gtsn", gtsn);
         }
         query.setParameter("businessUnit", businessUnit);
-        
+        query.setFirstResult(0);
+        query.setMaxResults(1);
         Object[] item = (Object[]) query.uniqueResult();
-        
+
         GtProcessItemDTO dto = new GtProcessItemDTO();
         int idx = gtMasterDAO.masterLoad(item, 0, dto);
         idx++;

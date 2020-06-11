@@ -1,4 +1,4 @@
-// LINT_TAG 14E714A592EA395A7F04A60CD625C18441C6E0E46E362EACCFE6A9DBDE9FAEDC
+// LINT_TAG 13B45F2122899CD7B7322B55F3C9633ECF5A18509AEC9086B2DE06327FD15D36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,9 +13,14 @@ import com.tiptech.tipqadatamodel.dao.GBusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.StgGtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.StgNonconformDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AgentOptions;
+import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GCommCode;
+import com.tiptech.tipqadatamodel.domain.GCustomer;
+import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -23,8 +28,22 @@ import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GProject;
+import com.tiptech.tipqadatamodel.domain.GRepairOrders;
+import com.tiptech.tipqadatamodel.domain.GRouteCode;
+import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GtCalRecord;
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.InterfaceOptions;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.SnBomLower;
+import com.tiptech.tipqadatamodel.domain.SnBomUpper;
+import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
+import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
@@ -68,6 +87,7 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
+import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
@@ -88,6 +108,7 @@ import com.tiptech.tipqadatamodel.dto.SoapConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqaservices.dto.AgnetMaintenanceGridDynamicColumnDTO;
 import com.tiptech.tipqaservices.dto.ChangeAgentStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAgentMaintenanceGridColumnsRequestDTO;
@@ -171,6 +192,9 @@ public class InterfaceService {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private UtilDAO utilDAO;
 
 
     public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) {
@@ -464,14 +488,32 @@ public class InterfaceService {
 
     public GetAgentOverwriteSettingsResponseDTO getAgentOverwriteSettings(GetAgentOverwriteSettingsRequestDTO req) {
         GetAgentOverwriteSettingsResponseDTO response = new GetAgentOverwriteSettingsResponseDTO();
-        response.setOverwriteSettings(interfaceDAO.getAgentOverwriteSettings(req.getInterfaceType(), req.getAgentType(), req.getBusinessUnit()));
+        response.setOverwriteSettings(this.getAgentOverwriteSettings(req.getInterfaceType(), req.getAgentType(), req.getBusinessUnit(), req.getMrpType()));
         return response;
     }
+
+    public List<GAgentOverwriteSettings> getAgentOverwriteSettings(String interfaceType, String agentType, String businessUnit, String mrpType) {
+        List<GAgentOverwriteSettings> response = interfaceDAO.getAgentOverwriteSettings(interfaceType,
+               agentType, businessUnit);
+        if(response != null && !response.isEmpty()) {
+            return response;
+        }
+        response = new ArrayList<>();
+        response.addAll(getFormattedOverwriteSettings(getStagingDomainClassForAgent(agentType),
+                interfaceType, agentType, businessUnit, mrpType,  getStagingKeyFieldForAgent(agentType)));
+
+        List<Pair<Class, String>> childDomains = getChildAgentClasses(agentType);
+        for(Pair<Class, String> child : childDomains) {
+            response.addAll(getFormattedOverwriteSettings(child.getLeft(), interfaceType, agentType, businessUnit, mrpType, child.getRight()));
+        }
+        return response;
+    }
+
     
     public GetAgentOverwriteSettingsResponseDTO saveAgentOverwriteSettings(GetAgentOverwriteSettingsResponseDTO req) {
         GetAgentOverwriteSettingsResponseDTO response = new GetAgentOverwriteSettingsResponseDTO();
         interfaceDAO.saveOrUpdateObjectList(req.getOverwriteSettings());
-        response.setOverwriteSettings(interfaceDAO.getAgentOverwriteSettings(req.getInterfaceType(), req.getAgentType(), req.getBusinessUnit()));
+        response.setOverwriteSettings(this.getAgentOverwriteSettings(req.getInterfaceType(), req.getAgentType(), req.getBusinessUnit(), req.getMrpType()));
         return response;
     }
     
@@ -2643,5 +2685,532 @@ public class InterfaceService {
         responseObj.setSendCompleteInspectionEnabled(interfaceDAO.getSendCompleteInspectionEnabled(request.getBusinessUnit()));
         responseObj.setBusinessUnitObj(userService.getBUObj(request.getBusinessUnit()));
         return responseObj;
+    }
+
+
+    public Class getStagingDomainClassForAgent(String agent) {
+        switch(agent){
+            case "ASL":
+                return SrPartNumberStatus.class;
+            case "BOM":
+                return SnBomUpper.class;
+            case "Commodity":
+                return GCommCode.class;
+            case "Customer":
+                return GCustomer.class;
+            case "Project":
+
+            case "Contract":
+                return GProject.class;
+            case "ItemMaster":
+                return GItemMaster.class;
+            case "POLine":
+                return RiPoLineItem.class;
+            case "Vendor":
+                return GVendor.class;
+            case "WorkOrder":
+                return GWorkOrders.class;
+            case "Receiver":
+                return RiRecord.class;
+            case "RepairOrder":
+                return GRepairOrders.class;
+            case "Routing":
+                return GRouteCode.class;
+            case "Department":
+                return GDepartments.class;
+            case "Personnel":
+                return TmPersonnel.class;
+            case "NC":
+                return Nonconform.class;
+            case "SpecificCriteria":
+                // Overwrite setting columns are needed to be populated from IpCriteria and RiCriteria tables.
+                // But current implementation doesn't take columns from 2 tables, so we are taking
+                // columns from StgSpecificCriteria table. Because Stg table contains columns from both base table
+                return StgSpecificCriteria.class;
+            case "GtCalibration":
+                return GtCalRecord.class;
+            case "SNConfig":
+                return SnUpperLevel.class;
+            case "Gage":
+                return StgGageMaster.class;
+            default:
+                return null;
+        }
+    }
+
+    public String getStagingKeyFieldForAgent(String agent) {
+        switch(agent){
+            case "ASL":
+                return "SUPPLIER_NUMBER";
+            case "BOM":
+                return "ULSN";
+            case "Commodity":
+                return "COMM_REF_NUM";
+            case "Customer":
+                return "CUSTOMER_NUMBER";
+            case "Contract":
+                return "PROJECT";
+            case "ItemMaster":
+                return "PART_NUMBER";
+            case "POLine":
+                return "PO_NUMBER";
+            case "Vendor":
+                return "V_NUMBER";
+            case "WorkOrder":
+                return "WORK_ORDER";
+            case "Receiver":
+                return "RECEIVER_NUM";
+            case "RepairOrder":
+                return "REPAIR_NUMBER";
+            case "Routing":
+                return "ROUTE_CODE";
+            case "Department":
+                return "DEPT_NUMBER";
+            case "Personnel":
+                return "PERSONNEL_ID";
+            case "NC":
+                return "NCNUMBER";
+            case "SpecificCriteria":
+                return "CRIT_SN";
+            case "GtCalibration":
+                return "TOOL_NUM";
+            case "SNConfig":
+                return "ULSN";
+            case "Gage":
+                return "TOOL_NUM";
+            default:
+                return null;
+        }
+    }
+
+    public Boolean ignoreColumnForOverwriteSettings(String columnName, String agentType) {
+        Boolean response = false;
+        if(columnName == null) {
+            response = true;
+        } else {
+            List<String> ignoredColumns = new ArrayList<>();
+            ignoredColumns.add("BUSINESS_UNIT");
+            ignoredColumns.add("R_STATUS");
+            ignoredColumns.add("TRANS_TYPE");
+            ignoredColumns.add("HOST_LAST_MODIFIED_DATE");
+            ignoredColumns.add("HOST_LAST_IMPORT_DATE");
+            ignoredColumns.add("HOST_MRP_TYPE");
+            ignoredColumns.add("HOST_ORGANIZATION");
+            ignoredColumns.add("FROM_HOST");
+            ignoredColumns.add("WHO_MODIFIED");
+            ignoredColumns.add("MODIFIED_BY");
+            ignoredColumns.add("DATE_MODIFIED");
+            ignoredColumns.add("MODIFIED_DATE");
+            ignoredColumns.add("DATE_REVISED");
+            ignoredColumns.add("REVISED_BY");
+            switch(agentType){
+                case "BOM":
+                    ignoredColumns.add("ATTACHMENT_GRP");
+                    ignoredColumns.add("BUSINESS_UNIT");
+                    ignoredColumns.add("CUSTOMER_REPORTABLE");
+                    ignoredColumns.add("DATE_CODE");
+                    ignoredColumns.add("ECP_NUMBER");
+                    ignoredColumns.add("HEAT_CODE");
+                    ignoredColumns.add("HOST_ITEMID");
+                    ignoredColumns.add("ITEM_TYPE");
+                    ignoredColumns.add("LIFE_CYCLE_DURATION");
+                    ignoredColumns.add("LINE_REPLACEABLE_UNIT");
+                    ignoredColumns.add("LL_COMPONENT_BOM_CONFIG_ID");
+                    ignoredColumns.add("LL_COMPONENT_LN_NUMBER");
+                    ignoredColumns.add("LL_COMPONENT_RELEASE");
+                    ignoredColumns.add("LL_COMPONENT_TYPE");
+                    ignoredColumns.add("LL_CUST_CODE");
+                    ignoredColumns.add("LL_CUST_MTSN");
+                    ignoredColumns.add("LL_MAKE_BUY");
+                    ignoredColumns.add("LL_ORDER");
+                    ignoredColumns.add("LL_PART_PLANNER");
+                    ignoredColumns.add("LL_ULSN");
+                    ignoredColumns.add("LLSN");
+                    ignoredColumns.add("LOT_CODE");
+                    ignoredColumns.add("PHANTOM_NEXT_ASSEMBLY");
+                    ignoredColumns.add("RECEIVER_NUMBER");
+                    ignoredColumns.add("SN_BOM_LOWER_PK");
+                    ignoredColumns.add("SOFTWARE_REQUIRED");
+                    ignoredColumns.add("SOFTWARE_TYPE");
+                    ignoredColumns.add("STEP_ORDER_SUB");
+                    ignoredColumns.add("STORED_UID");
+                    ignoredColumns.add("TIME_CONTROLLED_ITEM");
+                    ignoredColumns.add("TRACE_BY_DATE_CODE");
+                    ignoredColumns.add("TRACE_BY_HEAT_CODE");
+                    ignoredColumns.add("TRACE_BY_LOT_CODE");
+                    ignoredColumns.add("TRACE_BY_RECEIVER_NUMBER");
+                    ignoredColumns.add("TRACE_BY_SERIAL_NUMBER");
+                    ignoredColumns.add("TRACE_BY_SHELF_LIFE");
+                    ignoredColumns.add("TRACE_BY_TRACE_CODE");
+                    ignoredColumns.add("TRACE_BY_UID");
+                    ignoredColumns.add("TRACE_BY_WORK_ORDER");
+                    ignoredColumns.add("TRACE_CODE");
+                    ignoredColumns.add("UL_REV");
+                    ignoredColumns.add("WORK_ORDER");
+                case "Department":
+                    ignoredColumns.add("DEPT_NUMBER");
+                    break;
+                case "NC":
+                    ignoredColumns.add("ASSOC_RECEIVER_ADDED");
+                    ignoredColumns.add("ASSOC_WORK_ORDER_ADDED");
+                    ignoredColumns.add("CHECKED_IN_BY");
+                    ignoredColumns.add("CHECKED_OUT_BY");
+                    ignoredColumns.add("CHECKED_STATUS");
+                    ignoredColumns.add("CUSTOMER_NCNUMBER");
+                    ignoredColumns.add("DATE_CHECKED_IN");
+                    ignoredColumns.add("DATE_CHECKED_OUT");
+                    ignoredColumns.add("DATE_RELEASED");
+                    ignoredColumns.add("DM_DOC_REV");
+                    ignoredColumns.add("DUE_DATE");
+                    ignoredColumns.add("ESCSN");
+                    ignoredColumns.add("FRACAS_IDENTIFIER");
+                    ignoredColumns.add("GT_COMM_REF_NUM");
+                    ignoredColumns.add("HEAT_CODE");
+                    ignoredColumns.add("HOLD_OPERATION_CODE");
+                    ignoredColumns.add("HOLD_STEP_ORDER");
+                    ignoredColumns.add("HOLD_STEP_ORDER_SUB");
+                    ignoredColumns.add("LAST_ESC_LOGINID");
+                    ignoredColumns.add("NC_DATE_APPR");
+                    ignoredColumns.add("NC_DATE_CCA");
+                    ignoredColumns.add("NC_DATE_DIS");
+                    ignoredColumns.add("NC_DATE_PRE");
+                    ignoredColumns.add("NC_DEPT_RESP");
+                    ignoredColumns.add("NC_DOCUMENT_PRIORITY");
+                    ignoredColumns.add("NC_FAIL_CHAIN");
+                    ignoredColumns.add("NC_FAIL_CHAIN_LVL");
+                    ignoredColumns.add("NC_MODEL_NUMBER");
+                    ignoredColumns.add("NCNUMBER");
+                    ignoredColumns.add("NCSN");
+                    ignoredColumns.add("NEXT_ESC_DATE");
+                    ignoredColumns.add("ORIGINATING_WORK_ORDER");
+                    ignoredColumns.add("PART_EXTENDED_COST");
+                    ignoredColumns.add("PATTERN_FORMAT");
+                    ignoredColumns.add("PRODUCT_GROUP");
+                    ignoredColumns.add("PRODUCT_SUBGROUP");
+                    ignoredColumns.add("RELEASE_NUM");
+                    ignoredColumns.add("RELEASED_BY");
+                    ignoredColumns.add("REVISION");
+                    ignoredColumns.add("REWORK_OPERATION_CODE");
+                    ignoredColumns.add("REWORK_STEP_ORDER");
+                    ignoredColumns.add("REWORK_STEP_ORDER_SUB");
+                    ignoredColumns.add("SALES_ORDER_LINE_NUMBER");
+                    ignoredColumns.add("SALES_ORDER_NUMBER");
+                    ignoredColumns.add("SPLIT_FROM_NC");
+                    ignoredColumns.add("STEP_ORDER");
+                    ignoredColumns.add("STEP_ORDER_SUB");
+                    ignoredColumns.add("TYPE_SR_CLASS");
+                    ignoredColumns.add("TRACE_CODE");
+                    ignoredColumns.add("SPLIT_FROM_NC");
+                    break;
+                // We need to ignore these fields for Specific Criteria because
+                // we are using STG table for overwrite settings
+                case "SpecificCriteria":
+                    ignoredColumns.add("APPLIES_TO_IP");
+                    ignoredColumns.add("APPLIES_TO_RI");
+                    ignoredColumns.add("ERROR_CODE");
+                    ignoredColumns.add("ERROR_MSG");
+                    ignoredColumns.add("REQUIRE_REVISION");
+                    ignoredColumns.add("STG_SPECIFIC_CRITERIA_ID");
+                    break;
+                case "GtCalibration":
+                    ignoredColumns.add("GTSN");
+                    ignoredColumns.add("TOOL_NUM");
+                    ignoredColumns.add("CALIBRATION_COST");
+                    ignoredColumns.add("GT_CAL_RECORD_PK");
+                    ignoredColumns.add("COMM_REF_NUM");
+                    break;
+                case "Gage":
+                    ignoredColumns.add("STG_GAGE_MASTER_PK");
+                    ignoredColumns.add("COMM_REF_NUM");
+                    break;
+                default:
+                    break;
+            }
+            response = ignoredColumns.contains(columnName);
+            response = response || columnName.endsWith("_GRP");
+            response = response || columnName.endsWith("_MTSN");
+        }
+        return response;
+    }
+
+    public Map<String, Long> getOverWriteSettings(Class className, String mrpType) {
+        Map<String, Long> overWriteSettingsForColumn = new HashMap<>();
+        List<String> columns = utilDAO.getColumnsForEntity(className);
+        List<String> missingColumnsInERP = new ArrayList<>() ;
+        //For Commodity, Customer, Department, All fields are populates
+
+
+        if(className == SrPartNumberStatus.class) {
+            missingColumnsInERP = getMissingColumnsInERPForAsl(mrpType);
+        } else if(className == SnBomUpper.class) {
+            missingColumnsInERP = getMissingColumnsInERPForBOMUpper(mrpType);
+        } else if(className == SnBomLower.class) {
+            missingColumnsInERP =  getMissingColumnsInERPForBOMLower(mrpType);
+        } else if(className == GProject.class) {
+            missingColumnsInERP = getMissingColumnsInERPForProject(mrpType);
+        } else if(className == GItemMaster.class) {
+            missingColumnsInERP = getMissingColumnsInERPForItemMaster(mrpType);
+        } else if(className == TmPersonnel.class) {
+            missingColumnsInERP = getMissingColumnsInERPForPersonnel(mrpType);
+        } else if(className == RiPoLineItem.class) {
+            missingColumnsInERP = getMissingColumnsInERPForPoLine(mrpType);
+        } else if(className == RiRecord.class) {
+            missingColumnsInERP = getMissingColumnsInERPForReceiver(mrpType);
+        } else if(className == GRouteCode.class) {
+            missingColumnsInERP = getMissingColumnsInERPForRouting(mrpType);
+        } else if(className == GVendor.class) {
+            missingColumnsInERP = getMissingColumnsInERPForVendor(mrpType);
+        } else if(className == GWorkOrders.class) {
+            missingColumnsInERP = getMissingColumnsInERPForWorkOrder(mrpType);
+        }
+        //..so on
+
+        for(String columnName : columns) {
+            String column = columnName.replace("\"", "");   //Remove the quotes, we need PART_NUMBER, not "PART_NUMBER"
+            column = column.replace("[", "");       //Remove the [, we need PART_NUMBER, not [PART_NUMBER
+            column = column.replace("]", "");       //Remove the ], we need PART_NUMBER, not PART_NUMBER]
+
+            if(missingColumnsInERP.contains(column)) {
+                overWriteSettingsForColumn.put(column, 2L); // 2 = Do Not Allow in overwrite setting. These columns are not populating form ERP
+            } else {
+                overWriteSettingsForColumn.put(column, 0L); // 0 = Allow
+            }
+        }
+        return overWriteSettingsForColumn;
+    }
+
+    public List<String> getMissingColumnsInERPForProject(String mrpType) {
+        String[] missingColumns = {};
+        switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
+            case DELTEK:
+                missingColumns = new String[] {"TASK_ID", "TASK_NUMBER", "TASK_NAME", "USE_PROJ_MRB_APPR", "HOST_PROJECT_ID"};
+                break;
+            case ORACLE:
+                //all fields are populated
+                break;
+            default:
+                break;
+        }
+        return Arrays.asList(missingColumns);
+    }
+
+    public List<String> getMissingColumnsInERPForItemMaster(String mrpType) {
+        String[] missingColumns = {};
+        switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
+            case DELTEK:
+                missingColumns = new String[]{"PATTERN_NUMBER", "PART_DESC2", "PART_GROUP","DESIGN_AUTHORITY", "TRACE_BY_HEAT_CODE",
+                        "TRACE_BY_TRACE_CODE", "AUTO_GEN_SERIAL_NUMBER", "STARTING_SERIAL_NUMBER", "LAST_SERIAL_NUMBER_USED", "PART_FAMILY",
+                        "PART_CRITICALITY_CODE", "ITEM_CFE_GFE", "PROPRIETARY", "COUNTRY_CODE", "TRACE_BY_UID", "DRAWING_NUMBER",
+                        "TRACE_BY_WORK_ORDER", "CONFIGURATION_REQUIRED", "PRVNT_WO_CLOSE_OPEN_IP", "PRVNT_WO_CLOSE_OPEN_NC",
+                        "PRVNT_WO_CLOSE_MISSING_CONFIG", "PRVNT_WO_CLOSE_INCOMP_CONFIG", "PRVNT_WO_CLOSE_DEVICE_CONFIG",
+                        "PRVNT_WO_CLOSE_ROUTED_QTY", "ENDING_SERIAL_NUMBER", "TRACE_BY_SHELF_LIFE", "LIFE_CYCLE_DURATION",
+                        "TIME_CONTROLLED_ITEM", "SOFTWARE_REQUIRED", "HAZMAT_CONTROLLED", "MSDS_NUMBER", "NATIONAL_STOCK_NUMBER",
+                        "ITEM_TYPE", "SOFTWARE_TYPE", "LINE_REPLACEABLE_UNIT", "MSL_LEVEL", "PRODUCT_SUBGROUP", "COTS_ITEM", "EXTERNALLY_MANAGED", };
+                break;
+            case ORACLE:
+                missingColumns = new String[]{"PATTERN_NUMBER", "BUSINESS_UNIT", "DESIGN_AUTHORITY", "TRACE_BY_HEAT_CODE",
+                        "TRACE_BY_TRACE_CODE", "AUTO_GEN_SERIAL_NUMBER", "STARTING_SERIAL_NUMBER", "LAST_SERIAL_NUMBER_USED",
+                        "PART_FAMILY", "PART_CRITICALITY_CODE", "ITEM_CFE_GFE", "PROPRIETARY", "COUNTRY_CODE", "TRACE_BY_UID",
+                        "DRAWING_NUMBER", "TRACE_BY_WORK_ORDER", "CONFIGURATION_REQUIRED", "PRVNT_WO_CLOSE_OPEN_IP", "PRVNT_WO_CLOSE_OPEN_NC",
+                        "PRVNT_WO_CLOSE_MISSING_CONFIG", "PRVNT_WO_CLOSE_INCOMP_CONFIG", "PRVNT_WO_CLOSE_DEVICE_CONFIG", "PRVNT_WO_CLOSE_ROUTED_QTY",
+                        "ENDING_SERIAL_NUMBER", "LIFE_CYCLE_DURATION", "TIME_CONTROLLED_ITEM", "SOFTWARE_REQUIRED", "HAZMAT_CONTROLLED",
+                        "MSDS_NUMBER", "NATIONAL_STOCK_NUMBER", "ITEM_TYPE", "SOFTWARE_TYPE", "LINE_REPLACEABLE_UNIT", "MSL_LEVEL",
+                        "PRODUCT_SUBGROUP", "COTS_ITEM", "EXTERNALLY_MANAGED", "PROD_GROUP", "PART_STD_COST", };
+                break;
+            default:
+                break;
+        }
+        return Arrays.asList(missingColumns);
+    }
+
+    public List<String> getMissingColumnsInERPForAsl(String mrpType) {
+        String[] missingColumns = {};
+        switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
+            case ORACLE:
+                missingColumns = new String[]{"SUPPLIER_STATUS"};
+                break;
+            default:
+                break;
+        }
+        return Arrays.asList(missingColumns);
+    }
+
+    public List<String> getMissingColumnsInERPForPersonnel(String mrpType) {
+        String[] missingColumns = {};
+        //personnel agent is not for ORACLE ERP
+        switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
+            case DELTEK:
+                missingColumns = new String[]{"LOGINID_ALIAS", "DATE_ASSIGNED", "INSP_STAMP_ID", "WORK_CENTER",
+                        "DEV_PLAN_CREATED", "SHOW_STATUS", "PART_BUYER", "PART_PLANNER", "DATE_ASSESSED",
+                        "NEXT_ASSESSMENT_DATE", "RECEIVE_AM_EMAIL", "RECEIVE_CA_EMAIL", "RECEIVE_CH_EMAIL", "RECEIVE_DM_EMAIL",
+                        "RECEIVE_GT_EMAIL", "RECEIVE_NC_EMAIL", "RECEIVE_RI_EMAIL", "RECEIVE_SPR_EMAIL", "RECEIVE_TM_EMAIL",
+                        "TM_AC_RECORD", "VALID_DL", "DEV_PLAN_CREATED" };
+                break;
+            default:
+                break;
+        }
+        return Arrays.asList(missingColumns);
+    }
+
+    public List<String> getMissingColumnsInERPForPoLine(String mrpType) {
+        String[] missingColumns = {};
+        switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
+            case DELTEK:
+                missingColumns = new String[]{"MFG_PART_NUMBER", "CONTRACT_HEADER", "CONTRACT_LINE_ITEM", "PRIORITY_RATING",
+                        "PURCHASE_HEADER_TEXT", "PURCHASE_TEXT" };
+                break;
+            case ORACLE:
+                missingColumns = new String[]{"MFG_PART_NUMBER", "CONTRACT_HEADER", "CONTRACT_LINE_ITEM", "PRIORITY_RATING" };
+                break;
+            default:
+                break;
+        }
+        return Arrays.asList(missingColumns);
+    }
+
+    public List<String> getMissingColumnsInERPForReceiver(String mrpType) {
+        String[] missingColumns = {};
+        switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
+            case DELTEK:
+                missingColumns = new String[]{"PURCH_PRICE", "HOST_PO_KEY", "INSP_PRIORITY", "MFG_PART_NUMBER", "SUPPLIER_PART_NUMBER",
+                        "CUSTOMER_NUMBER", "ATTACHMENT_GRP", "PARENT_TRANSACTION_ID", "LOT_NUMBER", "WORK_ORDER",
+                        "STEP_ORDER_DESC", "INSP_ORIGIN", "TRANSACTION_TYPE", "PROJECT_ID", "TASK_ID", "STEP_ORDER",
+                        "ATTACHMENT_GRP", "ATTACHMENT_ONLY_UPDATE" };
+                break;
+            case ORACLE:
+                missingColumns = new String[]{"HOST_PO_KEY", "INSP_PRIORITY", "MFG_PART_NUMBER", "SUPPLIER_PART_NUMBER",
+                        "RECEIPT_LINE", "MANUFACTURER", "DUE_DATE", "FACTORY_CODE", "DATE_COMPLETED", "UNIT_OF_MEASURE",
+                        "INSP_ORIGIN", "STEP_ORDER", "ATTACHMENT_GRP" , "ATTACHMENT_ONLY_UPDATE"};
+                break;
+            default:
+                break;
+        }
+        return Arrays.asList(missingColumns);
+    }
+
+    public List<String> getMissingColumnsInERPForRouting(String mrpType)  {
+        String[] missingColumns = {};
+        switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
+            case DELTEK:
+                missingColumns = new String[]{"WORK_ORDER", "OPERATION_DESC", "OPERATION_REMARKS", "WORK_CENTER", "OPERATION_STATUS",
+                        "DEPT_CODE", "REWORK_TYPE", "PROCESS_CODE", "TOOL_NUM", "PRIORITY_OVERRIDE_TYPE", "SKILL_LEVEL",
+                        "STEP_ORDER_DESC", "OP_CONTROL_INSPECTION", "OP_CONTROL_MANUFACTURING", "OP_CONTROL_OSP", "TYPE_RECORD",
+                        "ROUTING_SEQUENCE_ID", "ALTERNATE", "SUPERSEDE_PREV", "LAUNCH_EXTERNAL_TYPE", "ALT_OPERATION" };
+                break;
+            case ORACLE:
+                missingColumns = new String[]{"WORK_ORDER", "OPERATION_DESC", "OPERATION_REMARKS", "WORK_CENTER", "OPERATION_STATUS",
+                        "REWORK_TYPE", "PROCESS_CODE", "TOOL_NUM", "PRIORITY_OVERRIDE_TYPE", "SKILL_LEVEL", "OP_CONTROL_INSPECTION",
+                        "OP_CONTROL_MANUFACTURING", "OP_CONTROL_OSP", "SUPERSEDE_PREV", "LAUNCH_EXTERNAL_TYPE", "ALT_OPERATION",
+                        "ROUTE_RELEASED", "ROUTE_TYPE", "STEP_ORDER_SUB"};
+                break;
+            default:
+                break;
+        }
+        return Arrays.asList(missingColumns);
+    }
+
+    public List<String> getMissingColumnsInERPForVendor(String mrpType) {
+        String[] missingColumns = {};
+        switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
+            case DELTEK:
+                //missing columns are same for DELTEK and ORACLE ERP
+            case ORACLE:
+                missingColumns = new String[]{"PO_YR_TO_DATE_AMT", "PYMNT_YR_TO_DATE_AMT", "PREVS_YR_PO_TOTAL_AMT", "PARENT_V_NUMBER" ,
+                        "SUBTIER_TYPE"};
+                break;
+            default:
+                break;
+        }
+        return Arrays.asList(missingColumns);
+    }
+
+    public List<String> getMissingColumnsInERPForWorkOrder(String mrpType) {
+        String[] missingColumns = {};
+        switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
+            case DELTEK:
+                missingColumns = new String[]{"PRODUCT_GROUP", "PRODUCT_SUBGROUP", "FRACAS_IDENTIFIER", "ACTUAL_COST",
+                        "ACCT_CLASS_CODE", "REPAIR_NUMBER", "TOTAL_INCURRED_COST", "CONTRACT", "COMPLETION_SUBINVENTORY",
+                        "PROJECT_ID", "TASK_ID", "PLANNING_GROUP", "MRP_ROUTE_REV", "ALTERNATE", "HOST_WORK_ORDER_PRIORITY",
+                        "LOT_CODE" };
+                break;
+            case ORACLE:
+                missingColumns = new String[]{"PART_STD_COST", "CONFIG_EFF_DATE", "BOM_CONFIG_ID", "WORK_SUPERVISOR",
+                        "PRODUCT_GROUP", "PRODUCT_SUBGROUP", "FRACAS_IDENTIFIER", "ACTUAL_COST", "REPAIR_NUMBER", "TOTAL_INCURRED_COST" };
+                break;
+            default:
+                break;
+        }
+        return Arrays.asList(missingColumns);
+    }
+
+    public List<String> getMissingColumnsInERPForBOMUpper(String mrpType) {
+        String[] missingColumns = {};
+        switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
+            case DELTEK:
+                missingColumns = new String[]{"UL_BOM_MTSN", "ALTERNATE", "BOM_CONFIG_ID", "ATTACHMENT_GRP" };
+                break;
+            case ORACLE:
+                missingColumns = new String[]{"UL_BOM_MTSN", "ATTACHMENT_GRP" };
+                break;
+            default:
+                break;
+        }
+        return Arrays.asList(missingColumns);
+    }
+
+    public List<String> getMissingColumnsInERPForBOMLower(String mrpType) {
+        String[] missingColumns = {};
+        switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
+            case DELTEK:
+                missingColumns = new String[]{"LIFE_CYCLE_DURATION", "PHANTOM_NEXT_ASSEMBLY", "ECP_NUMBER", "STEP_ORDER",
+                        "LL_CUST_CODE", "ITEM_TYPE", "SOFTWARE_REQUIRED", "SOFTWARE_TYPE", "TIME_CONTROLLED_ITEM", "TRACE_BY_HEAT_CODE",
+                        "TRACE_BY_SHELF_LIFE", "TRACE_BY_UID", "TRACE_BY_WORK_ORDER", };
+                break;
+            case ORACLE:
+                missingColumns = new String[]{"PHANTOM_NEXT_ASSEMBLY", "ECP_NUMBER", "STEP_ORDER", "LIFE_CYCLE_DURATION",
+                        "LL_COMPONENT_LN_NUMBER", "LL_COMPONENT_TYPE", "LL_COMPONENT_RELEASE_DATE", "LL_MAKE_BUY", "ITEM_TYPE",
+                        "SOFTWARE_REQUIRED", "SOFTWARE_TYPE", "TIME_CONTROLLED_ITEM", "TRACE_BY_HEAT_CODE", "TRACE_BY_SHELF_LIFE",
+                        "TRACE_BY_UID", "TRACE_BY_WORK_ORDER", "TRACE_BY_SERIAL_NUMBER", "TRACE_BY_RECEIVER_NUMBER", "LL_COMPONENT_RELEASE",
+                        "TRACE_BY_LOT_CODE", "TRACE_BY_DATE_CODE", "STEP_ORDER_SUB"};
+                break;
+            default:
+                break;
+        }
+        return Arrays.asList(missingColumns);
+    }
+
+    private List<GAgentOverwriteSettings> getFormattedOverwriteSettings(Class className, String interfaceType, String agentType,
+                                                                        String businessUnit, String mrpType, String defaultKeyField){
+        List<GAgentOverwriteSettings> columnList = new ArrayList<>();
+        if(className != null) {
+            Map<String, Long> overWriteSettings = this.getOverWriteSettings(className, mrpType);
+            for(String column: overWriteSettings.keySet()) {
+                if(ignoreColumnForOverwriteSettings(column, agentType)) {
+                    continue;
+                }
+                GAgentOverwriteSettings newRecord = new GAgentOverwriteSettings();
+                newRecord.setAgent(interfaceType);
+                newRecord.setAgentObject(agentType);
+                newRecord.setKeyField(defaultKeyField);
+                newRecord.setKeyValue("<ALL>");
+                newRecord.setOverwriteField(column);
+                newRecord.setOverwriteSetting(overWriteSettings.get(column));
+                newRecord.setBusinessUnit(businessUnit);
+                columnList.add(newRecord);
+            }
+        }
+        return columnList;
+    }
+
+    private List<Pair<Class, String>> getChildAgentClasses(String agent){
+        List<Pair<Class, String>> childDomains = new ArrayList<>();
+        switch(agent){
+            case "BOM":
+                childDomains.add(new Pair<>(SnBomLower.class, "LLSN"));
+                break;
+            default:
+                break;
+        }
+        return childDomains;
     }
 }

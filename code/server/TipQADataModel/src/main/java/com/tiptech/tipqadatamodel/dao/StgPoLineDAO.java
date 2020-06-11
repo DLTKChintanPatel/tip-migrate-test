@@ -1,4 +1,4 @@
-// LINT_TAG 5FABA4FB8276C81439C7C40C8EB1AB60E32069B63C5A7C3A3C75C53765F4C734
+// LINT_TAG FCA9CD07626C00BBBC2A2C2D6ADF6263A50A03DC1056B83AFAA672AC26B9646A
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -26,6 +27,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
@@ -293,54 +295,34 @@ public class StgPoLineDAO {
         } 
     }
 
+    private List<String> addNotNullColumn(AgentInfoDTO agentInfo) {
+        List<String> notNullColumn = null;
+        if(!"TIPQA".equals(agentInfo.getMrpType())) {
+            notNullColumn = new ArrayList<>();
+            notNullColumn.add("hostOrganization");
+        }
+        return notNullColumn;
+    }
 
     private void validatePoLine(StgPoLineItem poLine, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)
             throws SQLException, IOException {
             Date currentTime = dateUtils.getCurrentDBDate();
-            poLine.setPoNumber(poLine.validate("PO_NUMBER", poLine.getPoNumber(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-            poLine.setBusinessUnit(poLine.validate("BUSINESS_UNIT", poLine.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
-            poLine.setPartNumber(poLine.validate("PART_NUMBER", poLine.getPartNumber(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
-            poLine.setPartRevision(poLine.validate("PART_REVISION", poLine.getPartRevision(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
-            poLine.setSupplier(poLine.validate("SUPPLIER", poLine.getSupplier(), 30, true, logId, agentInfo, agentLog, currentTime, logs));
-            poLine.setSiteCode(poLine.validate("SITE_CODE", poLine.getSiteCode(), 15, false, logId, agentInfo, agentLog, currentTime, logs));
-            poLine.setSupplierPartNumber(poLine.validate("SUPPLIER_PART_NUMBER", poLine.getSupplierPartNumber(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
-            poLine.setPoLineStatus(poLine.validate("PO_LINE_STATUS", poLine.getPoLineStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-            poLine.setInspRequired(poLine.validate("INSP_REQUIRED", poLine.getInspRequired(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
-            poLine.setPurchaseType(poLine.validate("PURCHASE_TYPE", poLine.getPurchaseType(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
-            poLine.setMfgPartNumber(poLine.validate("MFG_PART_NUMBER", poLine.getMfgPartNumber(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
-            poLine.setContractHeader(poLine.validate("CONTRACT_HEADER", poLine.getContractHeader(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
-            poLine.setPriorityRating(poLine.validate("PRIORITY_RATING", poLine.getPriorityRating(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
-            poLine.setrStatus(poLine.validate("R_STATUS", poLine.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-            poLine.setTransType(poLine.validate("TRANS_TYPE", poLine.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-            poLine.setHostMrpType(poLine.validate("HOST_MRP_TYPE", poLine.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-            poLine.setHostOrganization(poLine.validate("HOST_ORGANIZATION", poLine.getHostOrganization(), 10, (!"TIPQA".equals(agentInfo.getMrpType())), logId, agentInfo, agentLog, currentTime, logs));
-
+            ClassValidationDTO validationDto = new ClassValidationDTO(poLine, logId, agentInfo, currentTime, logs, null, addNotNullColumn(agentInfo));
+            poLine.validateAllStringColumns(validationDto);
     }
 
     private void validationClauseCode(StgClauseCode clauseCode,long logId, AgentInfoDTO agentInfo,
                                       List<AgentLogDTO> logs) throws IOException, SQLException {
         Date currentTime = dateUtils.getCurrentDBDate();
-        clauseCode.setBusinessUnit(clauseCode.validate("BUSINESS_UNIT", clauseCode.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
-        clauseCode.setClauseCode(clauseCode.validate("CLAUSE_CODE", clauseCode.getClauseCode(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-        clauseCode.setClauseDesc(clauseCode.validate("CLAUSE_DESC", clauseCode.getClauseDesc(), 100, false, logId, agentInfo, agentLog, currentTime, logs));
-        clauseCode.setrStatus(clauseCode.validate("R_STATUS", clauseCode.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        clauseCode.setTransType(clauseCode.validate("TRANS_TYPE", clauseCode.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        clauseCode.setAttachmentFileName(clauseCode.validate("ATTACHMENT_FILE_NAME", clauseCode.getAttachmentFileName(), 100, false, logId, agentInfo, agentLog, currentTime, logs));
-        clauseCode.setHostMrpType(clauseCode.validate("HOST_MRP_TYPE", clauseCode.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-        clauseCode.setHostOrganization(clauseCode.validate("HOST_ORGANIZATION", clauseCode.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
+        ClassValidationDTO validationDto = new ClassValidationDTO(clauseCode, logId, agentInfo, currentTime, logs);
+        clauseCode.validateAllStringColumns(validationDto);
     }
 
     private void validatePoLineItemClause(StgPoLineItemClause poLineItemClause, long logId, AgentInfoDTO agentInfo,
                                           List<AgentLogDTO> logs) throws IOException, SQLException {
         Date currentTime = dateUtils.getCurrentDBDate();
-        poLineItemClause.setBusinessUnit(poLineItemClause.validate("BUSINESS_UNIT", poLineItemClause.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
-        poLineItemClause.setPoNumber(poLineItemClause.validate("PO_NUMBER", poLineItemClause.getPoNumber(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-        poLineItemClause.setClauseCode(poLineItemClause.validate("CLAUSE_CODE", poLineItemClause.getClauseCode(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
-        poLineItemClause.setClauseDesc(poLineItemClause.validate("CLAUSE_DESC", poLineItemClause.getClauseDesc(), 100, false, logId, agentInfo, agentLog, currentTime, logs));
-        poLineItemClause.setrStatus(poLineItemClause.validate("R_STATUS", poLineItemClause.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        poLineItemClause.setTransType(poLineItemClause.validate("TRANS_TYPE", poLineItemClause.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        poLineItemClause.setHostMrpType(poLineItemClause.validate("HOST_MRP_TYPE", poLineItemClause.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-        poLineItemClause.setHostOrganization(poLineItemClause.validate("HOST_ORGANIZATION", poLineItemClause.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
+        ClassValidationDTO validationDto = new ClassValidationDTO(poLineItemClause, logId, agentInfo, currentTime, logs);
+        poLineItemClause.validateAllStringColumns(validationDto);
     }
 //
 //

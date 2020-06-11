@@ -1,4 +1,4 @@
-// LINT_TAG E21625C09F260E03F703CD79DE8F63C9A6B791FCD16E4997FEAEDFF9CEE4A874
+// LINT_TAG B6A0016524D1BCF7BBBB15B3FF363D8ABF8EB30BB9A7EE8FD1DFB750946A169
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -1376,10 +1376,8 @@ public class AccessControlDAO extends BaseDAO {
             session.delete(gProjectIdRel);
             session.saveOrUpdate(gProjectIdRelAudit);
             tx.commit();
-            session.close();
         } catch (IllegalArgumentException e) {
             tx.rollback();
-            session.close();
             Exception exception = new Exception(e);
             throw exception;
         } finally {
@@ -1415,10 +1413,8 @@ public class AccessControlDAO extends BaseDAO {
             session.saveOrUpdate(gProjectIdRel);
             session.saveOrUpdate(gProjectIdRelAudit);
             tx.commit();
-            session.close();
         } catch (IllegalArgumentException e) {
             tx.rollback();
-            session.close();
             Exception exception = new Exception(e);
             throw exception;
         } finally {
@@ -1472,7 +1468,6 @@ public class AccessControlDAO extends BaseDAO {
                 session.update(record);
             }
             tx.commit();
-            session.close();
         } catch (Exception e) {
             if ( tx != null ) {
                 tx.rollback();
@@ -1516,10 +1511,8 @@ public class AccessControlDAO extends BaseDAO {
                 session.update(acPersonnelTitle);
             }
             tx.commit();
-            session.close();
         } catch (IllegalArgumentException e) {
             tx.rollback();
-            session.close();
             Exception exception = new Exception(e);
             throw exception;
         } finally {
