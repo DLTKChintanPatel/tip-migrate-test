@@ -1,4 +1,4 @@
-// LINT_TAG AF9B0616086B8D34A5B136483E941E65F80C87492610E92D938CB1D91E5EEE0
+// LINT_TAG 3505DBB167AE29CDCAF2BB804BDEE3D62B002FE555F935DE12C5A8E64A3D7EA8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -776,7 +776,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         boolean shouldProcessRecord = populateBomUpperFormView(bomUpper, upperQueryResult, agentInfo, logId, logs);
                         if(shouldProcessRecord) {
                             String workOrder = bomUpper.getWorkOrder();
-                            boolean isWorkOrderExist = isWorkOrderExist(agentInfo.getBusinessUnit(), workOrder);
+                            boolean isWorkOrderExist = isWorkOrderExist(workOrder, agentInfo.getBusinessUnit());
                             if (!isWorkOrderExist) {
     //                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
     //                                    "Work Order BOM record coming to the interface before Work Order", logs);
