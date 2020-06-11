@@ -1,4 +1,4 @@
-// LINT_TAG 6C557B9A7ABA2041EFB3DB064D21C920F4F91537DCD5BDF6E0141CA846DAC74E
+// LINT_TAG 4A8B8DE51470864EDDE8E873F7978EA3CA86C5986E46E9E3639CC7F858F9EFA5
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1027,6 +1027,7 @@ class TcDetailController extends TraceableConfigurationController {
                                             }
                                         }
                                     });
+                                    self.getWorkOrderForPNSN(e.value, options.data.llSerialNumber, options.rowIndex);
                                 }
                             });
                         if (self.gridCanEdit) {
@@ -1053,6 +1054,7 @@ class TcDetailController extends TraceableConfigurationController {
                             "value":          options.value,
                             "onValueChanged": (e) => {
                                 options.setValue(e.value ? e.value.toUpperCase() : '');
+                                self.getWorkOrderForPNSN(options.data.llPartNumber, e.value, options.rowIndex);
                             }
                         }).appendTo(container);
                     };
@@ -3802,7 +3804,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.$state.go(this.domain.stateToReturn);
         this.domain.stateToReturn = null;
     }
-    
+
     openUidForm (upperLevel) {
         this.upperLevelUidForm = upperLevel;
         let rows;
@@ -3893,6 +3895,29 @@ class TcDetailController extends TraceableConfigurationController {
             } else {
                 this.updateRows();
             }
+        }
+    }
+
+    getWorkOrderForPNSN(llPartNumber, llSerialNumber, rowIndex) {
+        let Self = this;
+        if (!Self.isNullOrEmpty(llPartNumber) && !Self.isNullOrEmpty(llSerialNumber)) {
+            let params = {
+                "partNumber": llPartNumber,
+                "serialnum":  llSerialNumber
+            };
+            Self.tcDetailService.getWorkOrderForPNSN(params).then(data => {
+                if (data.message) {
+                    Self.messageDialogBoxService.show(data.message, Self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let woList = data.list;
+                    let dataGrid = getGridInstance(Self.tcLowerLevelGridContainer);
+                    if (woList && woList.length > 0) {
+                        dataGrid.cellValue(rowIndex, "workOrder", woList[0].workOrder);
+                    } else {
+                        dataGrid.cellValue(rowIndex, "workOrder", "");
+                    }
+                }
+            });
         }
     }
 }

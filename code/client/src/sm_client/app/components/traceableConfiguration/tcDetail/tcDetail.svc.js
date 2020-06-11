@@ -1,4 +1,4 @@
-// LINT_TAG 9226547DC0298A6D37944F88DAB8EA17E3FC7DCE9177A1B9E0488BA89C924CE9
+// LINT_TAG 8C3D9CB3355CB0EC97B506144DC374B1B73376AE18670A5F26F6C6A4506DB657
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -2699,6 +2699,10 @@ class tcDetailService {
         rtn.isModified = false;
 
         return rtn;
+    }
+
+    getWorkOrderForPNSN(params) {
+        return this.dataService.findWorkOrderList(params).then(result => result.data);
     }
 
     static factory ( dataService ) {
