@@ -148,9 +148,15 @@ class ItemMasterSnControl extends ItemMasterController {
         if (rowData && rowData[0].partNumber) {
             this.itemMasterRecord.partFamily = rowData[0].partNumber;
             this.itemMasterRecord.patternNumber = rowData[0].patternNumber;
-            this.itemMasterRecord.startingSerialNumber = rowData[0].startingSerialNumber;
-            this.itemMasterRecord.endingSerialNumber = rowData[0].endingSerialNumber;
-            this.itemMasterRecord.lastSerialNumberUsed = rowData[0].lastSerialNumberUsed;
+            if (this.itemMasterRecord.partNumber == this.itemMasterRecord.partFamily) {
+                this.itemMasterRecord.startingSerialNumber = rowData[0].startingSerialNumber;
+                this.itemMasterRecord.endingSerialNumber = rowData[0].endingSerialNumber;
+                this.itemMasterRecord.lastSerialNumberUsed = rowData[0].lastSerialNumberUsed;
+            } else {
+                this.itemMasterRecord.startingSerialNumber = "";
+                this.itemMasterRecord.lastSerialNumberUsed = "";
+                this.itemMasterRecord.endingSerialNumber = "";
+            }
             this.dataChanged();
         }
     }
@@ -224,10 +230,15 @@ class ItemMasterSnControl extends ItemMasterController {
                     };
                 } else {
                     if (this.itemMasterRecord.serialNumberUniqueness == "F" && this.itemMasterRecord.partFamily && (this.itemMasterRecord.partNumber != this.itemMasterRecord.partFamily)) {
-                        // this.itemMasterRecord.startingSerialNumber = "";
-                        // this.itemMasterRecord.lastSerialNumberUsed = "";
-                        // this.itemMasterRecord.endingSerialNumber = "";
+                        this.itemMasterRecord.startingSerialNumber = "";
+                        this.itemMasterRecord.lastSerialNumberUsed = "";
+                        this.itemMasterRecord.endingSerialNumber = "";
                         // 41191 - Populate fields form part number
+                        this.itemMasterRecord.patternNumber = data.data.gItemMaster.patternNumber;
+                        // this.itemMasterRecord.startingSerialNumber = data.data.gItemMaster.startingSerialNumber;
+                        // this.itemMasterRecord.endingSerialNumber = data.data.gItemMaster.endingSerialNumber;
+                        // this.itemMasterRecord.lastSerialNumberUsed = data.data.gItemMaster.lastSerialNumberUsed;
+                    } else if (this.itemMasterRecord.serialNumberUniqueness == "F" && this.itemMasterRecord.partFamily && (this.itemMasterRecord.partNumber == this.itemMasterRecord.partFamily)) {
                         this.itemMasterRecord.patternNumber = data.data.gItemMaster.patternNumber;
                         this.itemMasterRecord.startingSerialNumber = data.data.gItemMaster.startingSerialNumber;
                         this.itemMasterRecord.endingSerialNumber = data.data.gItemMaster.endingSerialNumber;

@@ -1,4 +1,4 @@
-// LINT_TAG E251AEC4DA627BDF070D92EED7977CC73661F48D3D1D23F3BCEACBED7F90767D
+// LINT_TAG 58B04D0839DCE4A82331F431A35588E0BE02AE58EF6366FCE39F01BE886360B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -912,7 +912,7 @@ class NcIdentificationController extends NonconformanceController {
                     }
                     this.setAccess();
                     this.enableDisableFields();
-                    this.disableNcQtyFldIfSerialized();
+                    this.disableNcQtyFld();
 
                     if (this.isNcUpdating) {
                         this.updateViews();
@@ -2400,7 +2400,7 @@ class NcIdentificationController extends NonconformanceController {
 
         this.setElementState("gtCommRefNum", "T", this.ncType.gtCommRefValidate, "F");
 
-        this.disableNcQtyFldIfSerialized();
+        this.disableNcQtyFld();
     }
 
     checkEditiableOnWaWclCls(editAccess, statusList) {
@@ -6157,8 +6157,14 @@ class NcIdentificationController extends NonconformanceController {
         });
     }
 
-    disableNcQtyFldIfSerialized() {
-        if (this.ncRecord && this.ncRecord.ncsn > 0 && this.ncRecord.ncSerials == "T") {
+    disableNcQtyFld() {
+        if (this.ncRecord && this.ncRecord.ncsn > 0 &&
+                (this.ncRecord.ncSerials == "T" ||
+                    (this.ncRecord.ncStatus == "NEW"
+                    && this.ncRecord.modLinkFrom 
+                    && this.ncRecord.modLinkFrom != "INT")
+                )
+        ) {
             this.lookUpUIElementById.ncQtyNc.isReadOnly = true;
         }
     }
