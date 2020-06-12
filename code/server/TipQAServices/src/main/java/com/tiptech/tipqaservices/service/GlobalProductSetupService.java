@@ -1,4 +1,4 @@
-// LINT_TAG 4C607F6B29197BF426DC02C953F7513B4080F0D105D838CF84B1D2E4D1A76034
+// LINT_TAG E632E3096FE5B83B92C25E34B57AF2A436290396C260BAF05470348CAE371603
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,17 +12,14 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.enums.ModuleMask;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.FileUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GSetupDTO;
 import com.tiptech.tipqaservices.dto.GSetupHistDTO;
 import com.tiptech.tipqaservices.dto.GSetupModule;
 import com.tiptech.tipqaservices.dto.LicenseRequestDTO;
 import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
-import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import javax.servlet.ServletContext;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -32,6 +29,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.servlet.ServletContext;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERSION;
 
 @Service(value = "GlobalProductSetupService")
 @Scope("singleton")
@@ -187,6 +191,15 @@ public class GlobalProductSetupService {
         }
         List<GSetupModule> modList = request.getClientModuleList();
         LicenseResponseDTO lic = getLicenseInfo(client);
+        if("T".equals(newSetup.getStoreAttachmentsToFile())) {
+            if(StringHelper.isNullorEmpty(newSetup.getFileStoragePath())) {
+                response.setMessage("FILE_STORAGE_PATH_CANNOT_BE_EMPTY");
+                return response;
+            } else if (!FileUtils.doesDirectoryExist(newSetup.getFileStoragePath())) {
+                response.setMessage("FILE_STORAGE_PATH_NOT_FOUND");
+                return response;
+            }
+        }
         if(!lic.isSfe()) {
             GSetupModule dto = null;
             for(GSetupModule d : modList) {
