@@ -1,4 +1,4 @@
-// LINT_TAG B4D095C23841F7734DE07AD8DC4CDAB1998B2F81637B47DED0C318A49262E839
+// LINT_TAG D30941462FF7A4530EE386DDDBAB3F0E052E5F2A581CED9A3DE7B6F4A14568CF
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -886,9 +886,11 @@ class ncDiscrepancyController extends NonconformanceController {
 
     populateCodes () {
         if ( !super.objectIsEmpty( this.ncLineItem ) ) {
-            this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
-            this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
-
+            this.ncLineItem.ncDefectCodes = [];
+            if ( this.ncData.ncDefectCodes ) {
+                this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
+                this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
+            }
             this.ncLineItem.ncProcessCodes = [];
             if ( this.ncData.processCodes ) {
                 this.ncLineItem.ncProcessCodes = this.ncData.processCodes;
