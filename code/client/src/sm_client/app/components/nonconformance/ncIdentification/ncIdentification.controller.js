@@ -1,4 +1,4 @@
-// LINT_TAG 7929777E2D8AE21FC0C5A0D2AFA9758B04AB096C78DC2016E52839C343EE883F
+// LINT_TAG E251AEC4DA627BDF070D92EED7977CC73661F48D3D1D23F3BCEACBED7F90767D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1102,7 +1102,7 @@ class NcIdentificationController extends NonconformanceController {
                 defer.resolve(false);
             }
         }
-        
+
         if (self.ncRecord.ncSummary && self.ncRecord.ncSummary.length > 255) {
             self.warningMessage = self.vari[0].NC_SUMMARY_IS_TOO_LONG;
             self.focusId = 'ncSummary';
@@ -1730,11 +1730,14 @@ class NcIdentificationController extends NonconformanceController {
                 }
             });
         } else {
-            if (this.traceBySerialGridData.length > this.ncRecord.ncQtyNc) {
-                this.warningMessForSerial = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_NC_QTY;
+            if (this.traceBySerialGridData.length > this.ncRecord.ncLotQty) {
+                this.warningMessForSerial = this.vari[0].SERIAL_NUMS_MUST_LESS_EQUAL_THAN_LOT_QTY;
                 angular.element('#traceBySerial').modal('hide');
                 angular.element('#warningMessForSerial').modal('show');
             } else {
+                if (this.traceBySerialGridData.length > this.ncRecord.ncQtyNc) {
+                    this.ncRecord.ncQtyNc = this.traceBySerialGridData.length;
+                }
                 this.processNextFromSerialModel();
             }
         }
@@ -1967,15 +1970,17 @@ class NcIdentificationController extends NonconformanceController {
                 });
             }
         }
-        if (this.traceBySerialGridData.length < this.ncRecord.ncQtyNc) {
+        if (this.traceBySerialGridData.length <= this.ncRecord.ncLotQty) {
+            if (this.traceBySerialGridData.length > this.ncRecord.ncQtyNc) {
+                this.ncRecord.ncQtyNc = this.traceBySerialGridData.length;
+            }
             return this.$q.resolve(true);
-        } else if (this.traceBySerialGridData.length > this.ncRecord.ncQtyNc) {
-            this.warningMessForSerial = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_NC_QTY;
+        } else {
+            this.warningMessForSerial = this.vari[0].SERIAL_NUMS_MUST_LESS_EQUAL_THAN_LOT_QTY;
             angular.element('#traceBySerial').modal('hide');
             angular.element('#warningMessForSerial').modal('show');
             return this.$q.resolve(false);
         }
-        return this.$q.resolve(true);
     }
 
     miniValidateTraceByLot() {
