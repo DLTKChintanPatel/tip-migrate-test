@@ -661,7 +661,7 @@ class CaListController extends CorrectiveActionController {
                         e.rowElement.removeClass("dx-row-alt");
                     }
                     if (appliesToRow && cf.textColor) {
-                        e.rowElement.css('color', cf.fillColor);
+                        e.rowElement.css('color', cf.textColor);
                     }
                 }
             }
