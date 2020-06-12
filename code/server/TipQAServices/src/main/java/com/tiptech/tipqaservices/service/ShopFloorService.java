@@ -1630,8 +1630,11 @@ public class ShopFloorService {
             GSerialAssignDTO lastDto = null;
             if (serialList.size() > 0) {
                 lastDto = serialList.get(serialList.size() - 1);
-                gItemMaster.setLastSerialNumberUsed(lastDto.getSerialNum());
-                itemDAO.updateItemMaster(gItemMaster);
+                // 41243 - No need to update last Serial Number used of child record
+                if (gItemMaster.getPartNumber().equals(gItemMaster.getPartFamily())){
+                    gItemMaster.setLastSerialNumberUsed(lastDto.getSerialNum());
+                    itemDAO.updateItemMaster(gItemMaster);
+                }
                 if ("F".equals(gItemMaster.getSerialNumberUniqueness()) && !gItemMaster.getPartNumber().equals(gItemMaster.getPartFamily())) {
                     GItemMaster gItemMasterFamily = itemDAO.getItemMaster(gItemMaster.getPartFamily(), buList, session);
                     if (!isNull(gItemMasterFamily)) {
