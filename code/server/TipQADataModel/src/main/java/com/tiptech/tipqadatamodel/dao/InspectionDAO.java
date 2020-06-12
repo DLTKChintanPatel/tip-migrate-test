@@ -1,4 +1,4 @@
-// LINT_TAG BB2336EA6C7391C9FFD44322A6AE52C0CDC89DA7758B60AEA95BAB4059F4E5DD
+// LINT_TAG 5850AD5B9B5E2AAF9A4725716710DFEBD8C7575B02C15D4C554B18E45B7A966E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -3347,5 +3347,14 @@ public class InspectionDAO extends BaseDAO {
         List<IpCriteria> recordList = new ArrayList<>();
         recordList = queryList(IpCriteria.class, conditions);
         return recordList;
+    }
+
+    public void deleteIpProcessCodes(Session session, String businessUnit, long ipsn) throws Exception {
+        StringBuilder sb = new StringBuilder(256);
+        sb.append("DELETE FROM IP_RECORD_TO_PROC WHERE BUSINESS_UNIT = :businessUnit AND IPSN = :ipsn");
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("ipsn", ipsn);
+        query.executeUpdate();
     }
 }

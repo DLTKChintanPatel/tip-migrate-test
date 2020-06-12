@@ -1,4 +1,4 @@
-// LINT_TAG 688E17C70636637F8E1F480DDCCF5319938561D2907B2F75029828718F638129
+// LINT_TAG 15B3871FA1ACEF19ED819277AF48A6D924410F77815C724BAF08B0BD5223139B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4753,6 +4753,7 @@ public class InspectionService {
                 inspectionDAO.deleteIpResults(session, request.getBusinessUnit(), request.getIpsn());
                 inspectionDAO.deleteIpResultsAudit(session, request.getBusinessUnit(), request.getIpsn());
                 inspectionDAO.deleteIpNumResult(session, request.getBusinessUnit(), request.getIpsn());
+                inspectionDAO.deleteIpProcessCodes(session, request.getBusinessUnit(), request.getIpsn());
                 if(ipRecord.getSerializedFrmHst().equals("F")){
                     transactionDAO.deleteIpTraceableElements(session, request.getBusinessUnit(), request.getIpsn());
                 }
