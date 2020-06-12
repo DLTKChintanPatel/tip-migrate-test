@@ -24,7 +24,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository(value = "AcIdsDAO")
 public class AcIdsDAO extends BaseDAO {
-    final static Logger logger = LogManager.getLogger(TmPersonnelDAO.class);
+    final static Logger logger = LogManager.getLogger(AcIdsDAO.class);
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -49,24 +49,25 @@ public class AcIdsDAO extends BaseDAO {
         } 
         return acIds;
     }
-    @Transactional
+    
     public AcIds getAcIds(String personnelId, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs, String loginid, String loginAlias) throws Exception {
         AcIds acIds = new AcIds();
+        Session session = null;
         try{
-            Session session = sessionFactory.getCurrentSession();
+            session = sessionFactory.openSession();
             StringBuilder sql = new StringBuilder(1024);
             sql.append("Select\n" +
-                        " *\n" +
-                        " FROM\n" +
-                        " AC_IDS AC\n" +
-                        " WHERE\n" +
-                        " R_STATUS IN ('A', 'I')\n" +
-                        " AND ( 1=0 \n");
+                    " *\n" +
+                    " FROM\n" +
+                    " AC_IDS AC\n" +
+                    " WHERE\n" +
+                    " R_STATUS IN ('A', 'I')\n" +
+                    " AND ( 1=0 \n");
             if(!StringHelper.isNullorEmpty(personnelId)){
                 sql.append(" OR AC.PERSONNEL_ID = :personnelId");
             }
             if(!StringHelper.isNullorEmpty(loginid)) {
-               sql.append("  OR AC.LOGINID = :loginid");
+                sql.append("  OR AC.LOGINID = :loginid");
             }
             if(!StringHelper.isNullorEmpty(loginAlias)){
                 sql.append(" OR AC.LOGINID_ALIAS = :loginAlias");
@@ -75,13 +76,13 @@ public class AcIdsDAO extends BaseDAO {
 
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
             if(!StringHelper.isNullorEmpty(personnelId)){
-               sqlQuery.setParameter("personnelId", personnelId);
+                sqlQuery.setParameter("personnelId", personnelId);
             }
             if(!StringHelper.isNullorEmpty(loginid)) {
-               sqlQuery.setParameter("loginid", loginid);
+                sqlQuery.setParameter("loginid", loginid);
             }
             if(!StringHelper.isNullorEmpty(loginAlias)){
-               sqlQuery.setParameter("loginAlias", loginAlias);
+                sqlQuery.setParameter("loginAlias", loginAlias);
             }
 
             sqlQuery.addEntity(AcIds.class);
@@ -92,7 +93,11 @@ public class AcIdsDAO extends BaseDAO {
                     "getAcIdsByPersonnelId record: Exception " + e.getMessage(), logs, stackTrace);
             logger.error(e);
             acIds = null;
-        } 
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
 
         return acIds;
     }
