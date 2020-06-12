@@ -1,4 +1,4 @@
-// LINT_TAG C13BC2579D7CC138BCF7C83060405CD8EA3B5B768CD40C09D489AD87D500E8D4
+// LINT_TAG 4E6B59835D355D0BDFE52FE4EF74321C17550FF4003C46AF448D1453A5B97D5A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -59,6 +59,12 @@ class DataSegmentFindFormController {
         this.findForm = {};
         this.appliesToOperation = true;
         self = this;
+        if (embeddedHtml) {
+            this.dataCaptureLevel = "O";
+            this.fromEmbeded = true;
+        } else {
+            this.fromEmbeded = false;
+        }
     }
 
     isNullOrEmpty(field) {
@@ -317,6 +323,11 @@ class DataSegmentFindFormController {
 export function openDataSegmentFindForm( pageScope, selectionModeSingle, params, timedelay, embedded, fromSpecificInstruction, fromOperationCode) {
     angular.element('#dataSegmentQuery').modal('show');
     angular.element('#fdatasegmentQuery').trigger('click');
+    if (embedded && embedded == true) {
+        embeddedHtml = embedded;
+    } else {
+        embeddedHtml = false;
+    }
     if (self) {
         self.isFromSpecificInstruction = fromSpecificInstruction;
         self.isFromOperationCode = fromOperationCode;
@@ -332,11 +343,6 @@ export function openDataSegmentFindForm( pageScope, selectionModeSingle, params,
         }
     } else {
         singleSelect = false;
-    }
-    if (embedded && embedded == true) {
-        embeddedHtml = embedded;
-    } else {
-        embeddedHtml = false;
     }
 }
 

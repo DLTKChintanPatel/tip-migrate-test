@@ -1,4 +1,4 @@
-// LINT_TAG 63D956B1305BBD93DE3307BCD6F7A51A86B00FC775D107DC14BF750B220706F4
+// LINT_TAG 6538FCEFDA0C7EF2DC5D27A5834A7B514F769DBEC18EB5E5E2A6479AD8FA080D
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -1178,6 +1178,41 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                             gridconfig="vm.customDataCalcGridConfig"
                             results="vm.customDataCalcGridData[element.elementId]"
                             lang= "vm.vari[0]"
+                            pagescope= "vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="equal-margin" ng-if="element.elementType == 'timeLapseEvent'">
+            <div class="scheduler-border"  ng-show="true">
+                <div class="row margin-btn-rows" ng-show="true">
+                    <div class='col-xs-6 text-left'>
+                        <div class="col-sm-4 col-xs-4"><label style="font-size: large;">{{vm.vari[0].TIME_LAPSE_EVENT}}</label></div>
+                        <div class="col-sm-8 col-xs-8"><input type="text" class="form-control" ng-model="element.label" readonly/></div>
+                    </div>
+                    <div class='col-xs-6 text-right'>
+                        <button class="btn" title="Save"
+                            ng-click="vm.updateRecordsToElementsRelation()"
+                            ng-disabled="!element.isDataModified">
+                            <span class="glyphicon glyphicon-ok"></span>
+                        </button>
+                        <button class="btn" title="Cancel"
+                            ng-click="vm.cancelTimeLapseEventChanges(element.guiElementsPk)"
+                            ng-disabled="!element.isDataModified">
+                            <span class="glyphicon glyphicon-remove"></span>
+                        </button>
+                    </div>
+                    <div class='col-xs-12 margin-btn-rows'>
+                        <tipgrid
+                            gridcontainer= "element.timeLapseEventListGridConainer" 
+                            gridconfig= "element.timeLapseEventListGridConfig" 
+                            results= "element.attributes" 
+                            gridcanedit= "true"
+                            stategenericname= "element.timeLapseEventListGenericName"
+                            lang= "vm.vari[0]"
+                            savestate= "vm.saveGridConfigOkClick"
+                            deletestate= "vm.onGridConfigDeleteClick"
                             pagescope= "vm">
                         </tipgrid>
                     </div>

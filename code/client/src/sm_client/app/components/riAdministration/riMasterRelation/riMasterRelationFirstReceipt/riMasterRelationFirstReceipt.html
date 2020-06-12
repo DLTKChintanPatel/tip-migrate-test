@@ -134,7 +134,7 @@
                 </div>
                 <div class="row margin-btn-rows">  
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].STATUS}}" ng-mouseenter="vm.openHelpInfo('Status_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STATUS}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
                         <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.rstatus" readonly name="none" autocomplete="off"> 

@@ -12,7 +12,7 @@
             </div>
             <div class="row equal-margin">
                 <div class="col-md-6 col-sm-12">
-                    <label>{{vm.vari[0].SKIP_FREQUENCY}}</label>
+                    <label ng-mouseenter="vm.openHelpInfo('Skip_Lots', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKIP_FREQUENCY}}</label>
                     <input type="number" min="0" step="1" class="form-control" ng-model="vm.domain.query.skipFrequency"/>
                 </div>
             </div>

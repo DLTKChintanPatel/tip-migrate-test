@@ -1,4 +1,4 @@
-// LINT_TAG D3E488ABCF9F9B6DD32EC45099FE82B83FB899D840C32FA46E0CAFC3D094B43A
+// LINT_TAG 6F628A658D9B6D09ECB071C0790A7F98050DCE014B2A3A8EFA2A124C1947D449
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -263,8 +263,18 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                         element[key] = lData[key];
                     }
                 }
+                if (element.attributes && element.elementType != 'timeLapseEvent') {
+                    let lData = JSON.parse(element.attributes);
+                    lData.tempNumMaxValue = angular.copy(lData.numMaxValue);
+                    lData.tempNumMinValue = angular.copy(lData.numMinValue);
+                    lData.numMaxValue = null;
+                    lData.numMinValue = null;
+                    for (let key in lData) {
+                        element[key] = lData[key];
+                    }
+                }
                 if (element.defaultSelectedOption) {
-                    this.customElementData[element.bindValue] = element.defaultSelectedOption;
+                    this.customElementInstData[element.bindValue] = element.defaultSelectedOption;
                 }
                 if (element.maxLimitTc) {
                     element.minLimitTc = element.minLimitTc ? element.minLimitTc : 0;
@@ -274,6 +284,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     element.attachmentSettings = this.getAttachmentSettings();
                 }
                 if (element.elementType === 'spcDataEntry') {
+                    this.customElementInstData[element.bindValue] = true;
                     element.startSessionEventName = 'startSessionEvent';
                     element.viewPastResultsEventName = 'viewPastResultsEvent';
                     if (element.method == '%') {
@@ -283,7 +294,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     }
                     let sampleSize = element.sampleSize > 1 ? element.sampleSize : 1;
                     if (element.method === '%') {
-                        element.sampleQty = Math.ciel((this.domain.selectedWorkOrderData.orderQty * 100) / sampleSize);
+                        element.sampleQty = Math.ceil((this.domain.selectedWorkOrderData.orderQty * 100) / sampleSize);
+                        this.setSpcDataEntrySampleQtyForPercentage(element);
                     } else {
                         element.sampleQty = sampleSize;
                     }
@@ -307,7 +319,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                             this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                             angular.element('#sfeInstWarningMess').modal('show');
                         } else {
-                            var endTime = this.customElementData[element.bindValue];
+                            var endTime = this.customElementInstData[element.bindValue];
                             element.dateTimeRow = data.dateTimeRow;
                             if (data.completionDate) {
                                 element.dateTimeRow.completionDate = this.frmtDateToDate(data.completionDate);
@@ -450,6 +462,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
     customeElementDataInstUpdated() {
         this.domain.customElementsUpdated = true;
+        this.isCustomElementEdited = true;
     }
 
     // toggleImage () {
@@ -838,7 +851,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         if (!this.objectIsEmpty(batchRecord)) {
             batchNumber = batchRecord.batchNumber;
         }
-        this.customElementInstData = {};
+        //this.customElementInstData = {};
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
                 for (let j = 0; j < this.customDataCaptureInstView.length; j++) {
@@ -1637,6 +1650,37 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 this.customDataCalc();
             }
         });
+    }
+
+    getSpcDataEntryGridConfig(element) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.instructionService.getSpcDataEntryGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.editing = {
+            "mode": 'cell'
+        };
+        gridConfig.bindingOptions = {
+            'editing.allowUpdating': 'vm.gridcanedit',
+            'dataSource':            'vm.results'
+        };
+        gridConfig.height = 300;
+        gridConfig.width = "100%";
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            e.component.selectRows(e.key, false);
+        };
+        gridConfig.onRowUpdating = (e) => {
+            e.newData.whoModified = this.userData.loginId;
+            e.newData.dateModified = this.getCurrentDate();
+        };
+        gridConfig.onRowUpdated = (e) => {
+            this.customeElementDataInstUpdated();
+        };
+        gridConfig.stateStoring = initGridStateStoring(this, element.spcDataEntryListContainer, element.spcDataEntryGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, this, element.spcDataEntryListContainer, element.spcDataEntryGenericName, this.gridConfigList, this.vari[0]);
+        };
+        return gridConfig;
     }
 }
 
