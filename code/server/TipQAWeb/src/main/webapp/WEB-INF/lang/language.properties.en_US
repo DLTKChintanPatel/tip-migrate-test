@@ -10029,3 +10029,4 @@ FILE_STORAGE_PATH_NOT_FOUND = File Storage Path not found
 ATTACHMENT_FILE_STORAGE = Attachment File Storage
 STORE_ATTACHMENTS_TO_FILE_STORAGE = Store Attachments to File Storage
 FILE_STORAGE_PATH = File Storage Path
+SERIAL_NUMS_MUST_LESS_EQUAL_THAN_LOT_QTY = Serial Numbers must be less than or equal to the Lot Quantity
