@@ -1,4 +1,4 @@
-// LINT_TAG 9B03C74D2ABB80E925EFEF074667D77D8B75B35D6499A3F99DC2F7508BC81B6A
+// LINT_TAG 7B10EC398A5872A82FB356D627470901ABC8D60962E20F63209B2FEB86B8B8A3
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -78,6 +78,7 @@ class QueryBuildController extends PurchasingDetailController {
 
     getQueryData() {
         this.queryBuildService.opLineIndex = 0;
+        this.queryBuildService.firstLoad = true;
         this.queryBuildService.getPurchaseData();
     }
 
