@@ -1,4 +1,4 @@
-// LINT_TAG BCC0F1119720EF7A2CBE35BDB27D6E0B0B8AE93406350FB59906EB4B835526A1
+// LINT_TAG 155563D8B1B2800E07DFC3E59DD2231B1031786DA93D71F85D8DF8D36244745B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -65,6 +65,8 @@ public class GSetupDTO extends BaseDTO {
     private String enableExternalTransLogging;
     private List<GSetupModule> clientModuleList;
     private LicenseResponseDTO licenseInfo;
+    private String storeAttachmentsToFile;
+    private String fileStoragePath;
 
     //For updateRelation only
     private String loginId;
@@ -480,4 +482,19 @@ public class GSetupDTO extends BaseDTO {
         this.licenseInfo = licenseInfo;
     }
 
+    public String getStoreAttachmentsToFile() {
+        return storeAttachmentsToFile;
+    }
+
+    public void setStoreAttachmentsToFile(String storeAttachmentsToFile) {
+        this.storeAttachmentsToFile = storeAttachmentsToFile;
+    }
+
+    public String getFileStoragePath() {
+        return fileStoragePath;
+    }
+
+    public void setFileStoragePath(String fileStoragePath) {
+        this.fileStoragePath = fileStoragePath;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG A738622824AF66789802D50738B381F49FAC4D12B7578AF839D6C895AD5A5A0E
+// LINT_TAG B279F26FC0AA2003109FE3C474032A8D9A6EE8A7E20BDD52844200B8CDB98A5D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -554,27 +554,33 @@ public class CorrectiveActionReportService {
         parameters.put("introduction", "T".equals(reportType.getShowIntroMtsn()) ? reportType.getIntroText() : "");
         if("N".equals(reportType.getCaRptIntExt()) && !StringHelper.isNullorEmpty(caRecord.getCaSupplier())){
             GVendor supplier = gVendorDAO.getGVendor(caRecord.getCaSupplier(), caRecord.getBusinessUnit());
-            parameters.put("supplierName", supplier.getVName());
+            if (supplier != null) {
+                parameters.put("supplierName", supplier.getVName());
+            }
             if(!StringHelper.isNullorEmpty(caRecord.getSiteCode())){
                 SiteDetailsResultDTO site = supplierMasterDAO.getSiteDetails(session, caRecord.getBusinessUnit(), caRecord.getCaSupplier(), caRecord.getSiteCode());
                 String address = "";
-                if (!StringHelper.isNullorEmpty(site.getAdd1())) {
-                    address = site.getAdd1();
-                }
-                if (!StringHelper.isNullorEmpty(site.getAdd2())) {
-                    if (address.length() > 0) {
-                        address = address.concat("<br>");
+                if (site != null) {
+                    if (!StringHelper.isNullorEmpty(site.getAdd1())) {
+                        address = site.getAdd1();
                     }
-                    address = address.concat(site.getAdd2());
-                }
-                if (!StringHelper.isNullorEmpty(site.getAdd3())) {
-                    if (address.length() > 0) {
-                        address = address.concat("<br>");
+                    if (!StringHelper.isNullorEmpty(site.getAdd2())) {
+                        if (address.length() > 0) {
+                            address = address.concat("<br>");
+                        }
+                        address = address.concat(site.getAdd2());
                     }
-                    address = address.concat(site.getAdd3());
+                    if (!StringHelper.isNullorEmpty(site.getAdd3())) {
+                        if (address.length() > 0) {
+                            address = address.concat("<br>");
+                        }
+                        address = address.concat(site.getAdd3());
+                    }
+                    parameters.put("supplierState", (StringHelper.isNullorEmpty(site.getCity()) ? "" : site.getCity() + ", ") +
+                                                    (StringHelper.isNullorEmpty(site.getState()) ? "" : site.getState() + " ") +
+                                                    (StringHelper.isNullorEmpty(site.getZip()) ? "" : site.getZip()));
                 }
                 parameters.put("supplierAddress", address);
-                parameters.put("supplierState", site.getCity() + ", " + site.getState() + " " + site.getZip()); 
             } 
         }
         //
