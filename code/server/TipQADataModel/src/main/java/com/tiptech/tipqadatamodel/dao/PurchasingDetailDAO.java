@@ -1233,7 +1233,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         query.setParameterList("businessUnits", businessUnits);
         query.setParameter("critObj", criteriaObjectValue);
         if(!StringHelper.isNullorEmpty(request.getWarehouse())){
-            query.setParameter("warehouse", criteriaObjectValue);
+            query.setParameter("warehouse", request.getWarehouse());
         }
         if(!isNull(faiIncomplete)) {
             query.setParameterList("faiIncomplete", faiIncomplete);
