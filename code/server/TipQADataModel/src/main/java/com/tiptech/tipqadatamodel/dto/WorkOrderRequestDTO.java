@@ -1,4 +1,4 @@
-// LINT_TAG 80E7FF954823DA8BA53B51268FE25C35BABD2BBF00637E05F2F86BBEA8E0AE83
+// LINT_TAG 8D6F6B58DC6F041C70A0082263467EE36B8C8FC01CFD51E344876A66124CD731
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,16 +27,22 @@ public class WorkOrderRequestDTO extends BaseDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
-    public boolean validate() throws Exception {
-        if ( StringUtils.isEmpty(workOrder) ) {
-            StringBuffer message;
-            message = new StringBuffer(500)
-                    .append("Expects a value for the following :")
-                    .append("\nReceived the values :")
-                    .append("\nWork Order : ").append(workOrder);
-            throw new IllegalArgumentException(message.toString());
 
+    public boolean validate() throws Exception {
+        StringBuffer message = new StringBuffer(500);
+        if (StringUtils.isEmpty(workOrder)) {
+            message.append("Expects a value for the following :").append("\nReceived the values :").append(
+                    "\nWork Order : ").append(workOrder);
+        }
+        if (StringUtils.isEmpty(businessUnit)) {
+            if (message.length() > 0) {
+                message.append("\n");
+            }
+            message.append("Expects a value for the following :").append("\nReceived the values :").append(
+                    "\nBusiness Unit : ").append(businessUnit);
+        }
+        if (message.length() > 0) {
+            throw new IllegalArgumentException(message.toString());
         }
         return true;
     }
