@@ -1,11 +1,15 @@
-// LINT_TAG 8E8CF5CE031ADCFD6282A43708C44FC1701598EA226D0959A92ED35C737117C7
+// LINT_TAG 48741B4BABA268B7BFF7C2E6B1792FC063BAD782C847050BE584604E7AF218D5
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
+import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.StatelessSession;
@@ -18,8 +22,11 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Order;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 public class BaseDAO {
     
@@ -34,6 +41,8 @@ public class BaseDAO {
     
     @Autowired
     ConnectionStats connectionStats;
+
+    private SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
     
     public ZNextId getNext(String tableName, String businessUnit, String fieldId) {
         return getNext(tableName, businessUnit, fieldId, 1);
@@ -300,6 +309,33 @@ public class BaseDAO {
             session.close();
         }
         return isSuccess;
+    }
+
+    public List<Object[]> getQueryResultFromERP(SQLQuery query, Date lastRan, AgentInfoDTO agentInfo) {
+        InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+        String databaseType = (interfaceProfile == null) ? null : interfaceProfile.getInterfaceDbType();
+        if("MSSQL".equals(databaseType)) {
+            String lastRanString = dateFormatter.format(lastRan);
+            query.setParameter("lastRan", lastRanString);
+        } else {
+            query.setParameter("lastRan", lastRan);
+        }
+        return query.list();
+    }
+
+    public List<Object[]> getQueryResultFromERP(SQLQuery query, Map<String, Object> queryParams, AgentInfoDTO agentInfo) {
+        InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+        String databaseType = (interfaceProfile == null) ? null : interfaceProfile.getInterfaceDbType();
+        for(String queryParamName : queryParams.keySet()) {
+            Object queryParam = queryParams.get(queryParamName);
+            if("MSSQL".equals(databaseType) && (queryParam instanceof Date)) {
+                String dateString = dateFormatter.format((Date)queryParam);
+                query.setParameter(queryParamName, dateString);
+            } else {
+                query.setParameter(queryParamName, queryParam);
+            }
+        }
+        return query.list();
     }
 
 }

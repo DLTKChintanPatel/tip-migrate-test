@@ -1,4 +1,4 @@
-// LINT_TAG 748CA92D1819429B436750F239BB9AC178FECD054A5C6497BBD470112D702C7A
+// LINT_TAG BF03977C38D13BB7EE3B16AB4F3D3103074F6B2A019034F060DEFAB47F5133D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,11 +11,13 @@ import com.tiptech.tipqadatamodel.domain.GProjectTask;
 import com.tiptech.tipqadatamodel.domain.StgProject;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
@@ -93,21 +95,20 @@ public class StgProjectDAO {
         }
         return project;
     }
-    
-    
+
+    private List<String> addNotNullColumn(AgentInfoDTO agentInfo) {
+        List<String> notNullColumn = null;
+        if(!"TIPQA".equals(agentInfo.getMrpType())) {
+            notNullColumn = new ArrayList<>();
+            notNullColumn.add("hostOrganization");
+        }
+        return notNullColumn;
+    }
+
     private void validateProject(StgProject project, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> list) throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentDBDate();
-        project.setrStatus(project.validate("R_STATUS", project.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, list));
-        project.setContract(project.validate("CONTRACT", project.getContract(), 130, false, logId, agentInfo, agentLog, currentTime, list));
-        project.setPriorityRating(project.validate("PRIORITY_RATING", project.getPriorityRating(), 30, false, logId, agentInfo, agentLog, currentTime, list));
-        project.setBusinessUnit(project.validate("BUSINESS_UNIT", project.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, list));
-        project.setTransType(project.validate("TRANS_TYPE", project.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, list));
-        project.setHostMrpType(project.validate("HOST_MRP_TYPE", project.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, list));
-        project.setHostOrganization(project.validate("HOST_ORGANIZATION", project.getHostOrganization(), 10, (!"TIPQA".equals(agentInfo.getMrpType())), logId, agentInfo, agentLog, currentTime, list));
-        project.setProject(project.validate("PROJECT", project.getProject(), 50, true, logId, agentInfo, agentLog, currentTime, list));
-        project.setProjectDesc(project.validate("PROJECT_DESC", project.getProjectDesc(), 60, false, logId, agentInfo, agentLog, currentTime, list));
-        project.setTaskNumber(project.validate("TASK_NUMBER", project.getTaskNumber(), 30, false, logId, agentInfo, agentLog, currentTime, list));
-        project.setTaskName(project.validate("TASK_NAME", project.getTaskName(), 60, false, logId, agentInfo, agentLog, currentTime, list));
+        ClassValidationDTO validationDto = new ClassValidationDTO(project, logId, agentInfo, currentTime, list, null, addNotNullColumn(agentInfo));
+        project.validateAllStringColumns(validationDto);
     }
 
     public Boolean saveProject(StgProject project, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{

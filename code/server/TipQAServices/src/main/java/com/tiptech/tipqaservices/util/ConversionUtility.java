@@ -1,9 +1,10 @@
-// LINT_TAG A8D9705B81963D32BE2C7040D66E36CF229C9298320D1C9A7F03DCFF92BFB432
+// LINT_TAG 3FEDABB6CE1F2EC8ACD753351E5FF4014FB2044165369252D2236C5F65AAF045
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.interfaces.CritAttach;
+import com.tiptech.tipqadatamodel.util.Pair;
 import fr.opensagres.poi.xwpf.converter.pdf.PdfConverter;
 import fr.opensagres.poi.xwpf.converter.pdf.PdfOptions;
 import org.apache.commons.codec.binary.Base64;
@@ -56,8 +57,8 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.sql.Blob;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
@@ -172,7 +173,7 @@ public class ConversionUtility {
         return newFile;
     }
 
-    private void replaceGraphicCommentsWithInline(Document doc, Node elem, Map<String, Map<String, String>> picSrc) {
+    private void replaceGraphicCommentsWithInline(Document doc, Node elem, Map<String, List<Pair<String,String>>> picSrc) {
         NodeList nlist = elem.getChildNodes();
         elem.getAttributes();
         int len = nlist.getLength();
@@ -185,12 +186,10 @@ public class ConversionUtility {
                     if ( Pattern.matches("Image link to '[^']+' can be here", txt) ) {
                         String[] res = txt.split("'");
                         Element graph = doc.createElement("fo:external-graphic");
-                        Map<String, String> atts = picSrc.get(res[1]);
+                        List<Pair<String,String>> atts = picSrc.get(res[1]);
 
-                        Iterator it = atts.entrySet().iterator();
-                        while (it.hasNext()) {
-                            Map.Entry pair = (Map.Entry)it.next();
-                            graph.setAttribute((String)pair.getKey(), (String)pair.getValue());
+                        for (Pair<String,String> pair : atts) {
+                            graph.setAttribute(pair.getLeft(), pair.getRight());
                         }
 
                         elem.insertBefore(graph, item);
@@ -236,19 +235,19 @@ public class ConversionUtility {
             HWPFDocument hwpfDocument = new HWPFDocument(src);
             PicturesTable pt = hwpfDocument.getPicturesTable();
             List<Picture> picList = pt.getAllPictures();
-            Map<String, Map<String,String>> picNameList = new HashMap<>(picList.size());
+            Map<String, List<Pair<String,String>>> picNameList = new HashMap<>(picList.size());
 
             for ( Picture pic : picList ) {
-                Map<String, String> attMap = new HashMap<>();
+                List<Pair<String,String>> attList = new ArrayList<>();
                 String full = pic.suggestFullFileName();
                 int hscale = pic.getHorizontalScalingFactor(); // width
                 int vscale = pic.getVerticalScalingFactor();  // height
 
-                attMap.put("content-width", thousanthsToPercent(hscale) + "%");
-                attMap.put("content-height", thousanthsToPercent(vscale) + "%");
+                attList.add(new Pair("content-width", thousanthsToPercent(hscale) + "%"));
+                attList.add(new Pair("content-height", thousanthsToPercent(vscale) + "%"));
                 String srcTxt = "url('data:" + pic.getMimeType() + ";base64," + Base64.encodeBase64String(pic.getContent()) + "')";
-                attMap.put("src", srcTxt);
-                picNameList.put(full, attMap);
+                attList.add(new Pair("src", srcTxt));
+                picNameList.put(full, attList);
             }
 
             WordToFoConverter wordToFoConverter = new WordToFoConverter(XMLHelper.newDocumentBuilder().newDocument());

@@ -30,7 +30,7 @@ Begin
        select @cnt = count(1) from q_type_fields where q_field_id = 170 and q_type = 'SFE_TI';
        if @cnt < 1
        BEGIN
-         Iinsert into q_type_fields (q_type, q_field_id, q_order, grouping_key, q_op_group_name, mru_name, modal_name) 
+         Insert into q_type_fields (q_type, q_field_id, q_order, grouping_key, q_op_group_name, mru_name, modal_name) 
          values('SFE_TI', 170, 175, 'SFE_WO_GROUP', 'textfind', null, 'projectFindForm');
        End;
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2982B382B35A48087A01CBDCDB96BBC92F32640017B855584FF3F7DE0010BA44
+// LINT_TAG B265637EB2D7D0D62D8DA598BD7551B9D5F4E3AFA1097FDEA9F880AAE2D77CEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -140,26 +141,8 @@ public class StgWorkOrderOperationStepsDAO {
     private void validateWoOperationStep(StgWorkOrderOperationSteps stgWorkOrderOperationSteps, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)
             throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentDBDate();
-        stgWorkOrderOperationSteps.setBusinessUnit(stgWorkOrderOperationSteps.validate("BUSINESS_UNIT", stgWorkOrderOperationSteps.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderOperationSteps.setrStatus(stgWorkOrderOperationSteps.validate("R_STATUS", stgWorkOrderOperationSteps.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderOperationSteps.setTransType(stgWorkOrderOperationSteps.validate("TRANS_TYPE", stgWorkOrderOperationSteps.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderOperationSteps.setStepOrderDesc(stgWorkOrderOperationSteps.validate("STEP_ORDER_DESC", stgWorkOrderOperationSteps.getStepOrderDesc(), 60, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderOperationSteps.setOperationCode(stgWorkOrderOperationSteps.validate("OPERATION_CODE", stgWorkOrderOperationSteps.getOperationCode(), 15, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderOperationSteps.setWorkCenter(stgWorkOrderOperationSteps.validate("WORK_CENTER", stgWorkOrderOperationSteps.getWorkCenter(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderOperationSteps.setOperationStatus(stgWorkOrderOperationSteps.validate("OPERATION_STATUS", stgWorkOrderOperationSteps.getOperationStatus(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderOperationSteps.setDeptCode(stgWorkOrderOperationSteps.validate("DEPT_CODE", stgWorkOrderOperationSteps.getDeptCode(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderOperationSteps.setReworkType(stgWorkOrderOperationSteps.validate("REWORK_TYPE", stgWorkOrderOperationSteps.getReworkType(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderOperationSteps.setProcessCode(stgWorkOrderOperationSteps.validate("PROCESS_CODE", stgWorkOrderOperationSteps.getProcessCode(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderOperationSteps.setToolNum(stgWorkOrderOperationSteps.validate("TOOL_NUM", stgWorkOrderOperationSteps.getToolNum(), 32, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderOperationSteps.setPriorityOverrideType(stgWorkOrderOperationSteps.validate("PRIORITY_OVERRIDE_TYPE", stgWorkOrderOperationSteps.getPriorityOverrideType(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderOperationSteps.setSkillLevel(stgWorkOrderOperationSteps.validate("SKILL_LEVEL", stgWorkOrderOperationSteps.getSkillLevel(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderOperationSteps.setLaunchExternalType(stgWorkOrderOperationSteps.validate("LAUNCH_EXTERNAL_TYPE", stgWorkOrderOperationSteps.getLaunchExternalType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderOperationSteps.setOperationRemarks(stgWorkOrderOperationSteps.validate("OPERATION_REMARKS", stgWorkOrderOperationSteps.getOperationRemarks(), 255, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderOperationSteps.setAltOperation(stgWorkOrderOperationSteps.validate("ALT_OPERATION", stgWorkOrderOperationSteps.getAltOperation(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderOperationSteps.setOperationDesc(stgWorkOrderOperationSteps.validate("OPERATION_DESC", stgWorkOrderOperationSteps.getOperationDesc(), 60, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderOperationSteps.setOpControlInspection(stgWorkOrderOperationSteps.validate("OP_CONTROL_INSPECTION", stgWorkOrderOperationSteps.getOpControlInspection(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderOperationSteps.setOpControlManufacturing(stgWorkOrderOperationSteps.validate("OP_CONTROL_MANUFACTURING", stgWorkOrderOperationSteps.getOpControlManufacturing(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderOperationSteps.setOpControlOsp(stgWorkOrderOperationSteps.validate("OP_CONTROL_OSP", stgWorkOrderOperationSteps.getOpControlOsp(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
+        ClassValidationDTO validationDto = new ClassValidationDTO(stgWorkOrderOperationSteps, logId, agentInfo, currentTime, logs);
+        stgWorkOrderOperationSteps.validateAllStringColumns(validationDto);
     }
 
     public Boolean saveOrUpdateGWOOperationSteps(AgentInfoDTO agentInfo, GWorkOrderOperationSteps gWorkOrderOperationSteps, boolean isNew, long logId, List<AgentLogDTO> logs) {

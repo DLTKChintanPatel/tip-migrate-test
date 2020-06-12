@@ -1,4 +1,4 @@
-// LINT_TAG 436AB6E86873A227B4A4F526A29442F437D78F3B1F5CDD631A7620275E6CEF31
+// LINT_TAG 8C27E134956279E94144C691B83033233D43A6FA8346FCA84E6DAEAF6085473C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.DmGrpToAttach;
 import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.domain.GCritAttach;
 import com.tiptech.tipqadatamodel.domain.GGrpToAttach;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GtCritAttach;
 import com.tiptech.tipqadatamodel.domain.GtGrpToAttach;
 import com.tiptech.tipqadatamodel.domain.IpCritAttach;
@@ -44,6 +45,7 @@ import com.tiptech.tipqadatamodel.interfaces.CritAttach;
 import com.tiptech.tipqadatamodel.interfaces.GrpToAttach;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.FileUtils;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
 import org.apache.logging.log4j.Level;
@@ -62,6 +64,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import java.io.File;
 import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.SQLException;
@@ -89,6 +92,9 @@ public class AttachmentsDAO extends BaseDAO {
 
     @Autowired
     private NextIdGeneratorFactory idFactory;
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
     
 //    @Autowired
 //    private DateUtils dateUtils;
@@ -153,6 +159,21 @@ public class AttachmentsDAO extends BaseDAO {
 
     private long getNextAtSn(String tableName, String businessUnit) {
         return getNextId(tableName, businessUnit, "ATTACHMENT");
+    }
+
+    public static String getCritToAttachTableNameForModule(String moduleType) {
+        return "" + moduleType + "_CRIT_ATTACH";
+    }
+
+    private String getTableNameForCritClass(Class critClass) {
+        String tableName = "";
+        for(String key: attachTableMap.keySet()) {
+            if(attachTableMap.get(key).equals(critClass)) {
+                tableName = key;
+                break;
+            }
+        }
+        return tableName;
     }
 
     // List should not include the actual attachment itself, that could be 
@@ -273,6 +294,13 @@ public class AttachmentsDAO extends BaseDAO {
             responseDTO.setDocViewed((String) attachment[11]);
             responseDTO.setCritAttachPk((BigDecimal) attachment[12]);
             responseDTO.setMessage("Success: ");
+            GSetup gSetup = gSetupDAO.getGSetup(session);
+            if(shouldFetchAttachmentFromFileStorage(gSetup, responseDTO)) {
+                boolean isSuccess = loadAttachmentFromFile(gSetup.getFileStoragePath(), getCritToAttachTableNameForModule(module), responseDTO);
+                if(!isSuccess) {
+                    responseDTO.setMessage("Failure: Attachment not found in file storage");
+                }
+            }
             return responseDTO;
         } else {
             responseDTO.setMessage("Failure: Attachment not found");
@@ -840,6 +868,21 @@ public class AttachmentsDAO extends BaseDAO {
         Object obj = maxQuery.uniqueResult();
         long newAtRev = Integer.parseInt(obj.toString()) + 1;
 
+        AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
+
+        GSetup gSetup = gSetupDAO.getGSetup(session);
+        if(shouldUseFileStorage(gSetup)
+                && aRequest.getAttachment() != null
+        ) {
+            if(!insertAttachmentToFileStorageWithDifferentRevision(gSetup.getFileStoragePath(), critTableName, aRequest, newAtRev)) {
+                responseDTO.setMessage("Failure: Upload in File Storage");
+                responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return responseDTO;
+            } else {
+                aRequest.setAttachment(null);
+            }
+        }
+
         sql.setLength(0);
         sql.append("INSERT INTO ");
         sql.append(critTableName);
@@ -864,7 +907,6 @@ public class AttachmentsDAO extends BaseDAO {
         query.setParameter("DOC_REV", aRequest.getDocRev());
         query.setParameter("DOC_VIEWED", aRequest.getDocViewed());
         int rowCount = query.executeUpdate();
-        AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
         if (rowCount == 1) {
 //            sql = new StringBuilder(200);
 //            sql.append("INSERT INTO ");
@@ -918,6 +960,28 @@ public class AttachmentsDAO extends BaseDAO {
     }
 
     protected AttachmentResponseDTO insertAttachment(Session session, AttachmentUpdateRequestDTO aRequest, String critTableName) throws SQLException {
+
+        AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
+        GSetup gSetup = gSetupDAO.getGSetup(session);
+        Long newAtSn = getNextAtSn(critTableName, aRequest.getBusinessUnit());
+        Long newAtRev = 0L;
+
+        if (shouldUseFileStorage(gSetup)
+                && aRequest.getAttachment() != null
+        ) {
+            if (!FileUtils.saveAttachmentToFile(gSetup.getFileStoragePath(),
+                    aRequest.getBusinessUnit(),
+                    critTableName,
+                    FileUtils.getFileNameInFileStorage(newAtSn, newAtRev, aRequest.getFilename()),
+                    aRequest.getAttachment())) {
+                responseDTO.setMessage("Failure: Upload in File Storage " + gSetup.getFileStoragePath());
+                responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return responseDTO;
+            } else {
+                aRequest.setAttachment(null);
+            }
+        }
+
         StringBuilder sql = new StringBuilder(200);
         sql.append("INSERT INTO ");
         sql.append(critTableName);
@@ -929,8 +993,6 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("   :DMSN_BUSINESS_UNIT, :DOC_REV, :DOC_VIEWED)");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
-        Long newAtSn = getNextAtSn(critTableName, aRequest.getBusinessUnit());
-        Long newAtRev = 0L;
         query.setParameter("AT_SN", newAtSn);
         query.setParameter("AT_REV", newAtRev);
         query.setParameter("FILENAME", aRequest.getFilename());
@@ -944,7 +1006,6 @@ public class AttachmentsDAO extends BaseDAO {
         query.setParameter("DOC_REV", aRequest.getDocRev());
         query.setParameter("DOC_VIEWED", aRequest.getDocViewed());
         int rowCount = query.executeUpdate();
-        AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
         if (rowCount == 1) {
             responseDTO.setMessage("Success: Insert " + critTableName);
             responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -1108,7 +1169,16 @@ public class AttachmentsDAO extends BaseDAO {
         );
         List<CritAttach> critList = session.createQuery(criteria).getResultList();
         if (!critList.isEmpty()) {
-            return critList.get(0);
+            String tableName = getTableNameForCritClass(myClass);
+            CritAttach critAttach = critList.get(0);
+            if(!isNullorEmpty(tableName)) {
+                GSetup gSetup = gSetupDAO.getGSetup(session);
+                if(shouldFetchAttachmentFromFileStorage(gSetup, critAttach.getDmsn(), critAttach.getStoreFile(), critAttach.getAttachment() == null)) {
+                    getAttachmentAsBlobFromFile(gSetup.getFileStoragePath(), tableName, critAttach.getAtSn(), critAttach.getAtRev(), critAttach.getFilename(), critAttach.getBusinessUnit());
+                }
+            }
+            session.detach(critAttach); // to prevent persistence
+            return critAttach;
         }
         return null;
     }
@@ -1143,6 +1213,8 @@ public class AttachmentsDAO extends BaseDAO {
         List<GrpToAttach> grpList = session.createQuery(criteria).getResultList();
         
         long newAtGrp = getNextAttachmentGrp(dstGrpTable, dstBusinessUnit);
+
+        GSetup gSetup= gSetupDAO.getGSetup(session);
         
         for (GrpToAttach item : grpList) {
             if (item.getAtSn() == 0) {
@@ -1162,7 +1234,17 @@ public class AttachmentsDAO extends BaseDAO {
             newCrit.setProprietary(srcCrit.getProprietary());
             newCrit.setStoreDoc(srcCrit.getStoreDoc());
             newCrit.setStoreFile(srcCrit.getStoreFile());
-            newCrit.setAttachment(srcCrit.getAttachment());
+            if(shouldFetchAttachmentFromFileStorage(gSetup, srcCrit.getDmsn(), srcCrit.getStoreFile(), srcCrit.getAttachment() == null)) {
+                byte[] attachment = FileUtils.convertBlobToBytesAndFreeBlob(srcCrit.getAttachment());
+                FileUtils.saveAttachmentToFile(gSetup.getFileStoragePath(),
+                        dstBusinessUnit,
+                        dstCritTable,
+                        FileUtils.getFileNameInFileStorage(newAtSn, newCrit.getAtRev(), newCrit.getFilename()),
+                        attachment);
+                newCrit.setAttachment(null);
+            } else {
+                newCrit.setAttachment(srcCrit.getAttachment());
+            }
             session.save(newCrit);
             
             GrpToAttach newGrp = (GrpToAttach)dstGrpClass.newInstance();
@@ -1180,6 +1262,9 @@ public class AttachmentsDAO extends BaseDAO {
         if(!isSupportedAttachmentModuleType(moduleType)) {
             return 0;
         }
+
+        GSetup gSetup = gSetupDAO.getGSetup(session);
+
         String grpTableName = moduleType + "_GRP_TO_ATTACH";
         String critTableName = moduleType + "_CRIT_ATTACH";
         String grpPkFieldName = moduleType + "_GRP_TO_ATTACH_PK";
@@ -1194,8 +1279,14 @@ public class AttachmentsDAO extends BaseDAO {
         query.setParameter("busUnit", businessUnit);
         query.setParameter("ag", attachGrp);
         List<Object[]> attachments = query.list();
+
+        String critAttachWhereSql = " WHERE BUSINESS_UNIT = :busUnit AND AT_SN = :atsn AND AT_REV = :atrev";
+
+        String critSql = "SELECT FILENAME FROM " + critTableName + critAttachWhereSql;
+        NativeQuery selectCritAttachQuery =  session.createNativeQuery(critSql);
+        selectCritAttachQuery.setParameter("busUnit", businessUnit);
         
-        String sqlBase = "DELETE FROM " + critTableName + " WHERE BUSINESS_UNIT = :busUnit AND AT_SN = :atsn AND AT_REV = :atrev";
+        String sqlBase = "DELETE FROM " + critTableName + critAttachWhereSql;
         logger.debug(sqlBase);
         NativeQuery query2 = session.createNativeQuery(sqlBase);
         query2.setParameter("busUnit", businessUnit);
@@ -1210,7 +1301,27 @@ public class AttachmentsDAO extends BaseDAO {
                 Long at_sn = ((BigDecimal) item[0]).longValue();
                 Long at_rev = ((BigDecimal) item[1]).longValue();
                 Long grpPk = ((BigDecimal) item[2]).longValue();
-                
+
+                selectCritAttachQuery.setParameter("atsn", at_sn);
+                selectCritAttachQuery.setParameter("atrev", at_rev);
+                List<Object> fileNameList = selectCritAttachQuery.list();
+                String filename = "";
+                if(fileNameList != null && !fileNameList.isEmpty()) {
+                    filename = String.valueOf(fileNameList.get(0));
+                }
+                if(shouldUseFileStorage(gSetup)) {
+                    logger.debug("Deleting file from file storage");
+                    boolean deleteSuccess = hardDeleteAttachmentFromFileStorage(gSetup.getFileStoragePath(),
+                            businessUnit,
+                            critTableName,
+                            at_sn,
+                            at_rev,
+                            filename);
+                    if(!deleteSuccess) {
+                        logger.debug("Error occurred while Deleting file from file storage");
+                        continue;
+                    }
+                }
                 query2.setParameter("atsn", at_sn);
                 query2.setParameter("atrev", at_rev);
                 
@@ -1322,5 +1433,97 @@ public class AttachmentsDAO extends BaseDAO {
             retval = true;
         }
         return retval;
+    }
+
+    public boolean insertAttachmentToFileStorage(String fileStoragePath,
+                                                      String tableName,
+                                               AttachmentUpdateRequestDTO aRequest) {
+        return FileUtils.saveAttachmentToFile(fileStoragePath,
+                aRequest.getBusinessUnit(),
+                tableName,
+                FileUtils.getFileNameInFileStorage(aRequest.getAtSn(), aRequest.getAtRev(), aRequest.getFilename()),
+                aRequest.getAttachment());
+    }
+
+    public boolean insertAttachmentToFileStorageWithDifferentRevision(String fileStoragePath,
+                                                      String tableName,
+                                               AttachmentUpdateRequestDTO aRequest,
+                                                 long atRev) {
+        return FileUtils.saveAttachmentToFile(fileStoragePath,
+                aRequest.getBusinessUnit(),
+                tableName,
+                FileUtils.getFileNameInFileStorage(aRequest.getAtSn(), atRev, aRequest.getFilename()),
+                aRequest.getAttachment());
+    }
+
+    public boolean hardDeleteAttachmentFromFileStorage(String fileStoragePath,
+                                                       String businessUnit,
+                                                       String tableName,
+                                                       long atSn,
+                                                       long atRev,
+                                                       String filename) {
+        return FileUtils.deleteAttachmentFromFileStorage(fileStoragePath,
+                businessUnit,
+                tableName,
+                FileUtils.getFileNameInFileStorage(atSn, atRev, filename));
+    }
+
+    public Blob getAttachmentAsBlobFromFile(String fileStoragePath, String tableName, long atSn, long atRev, String fileName, String businessUnit) {
+        Blob response = null;
+        AttachmentResponseDTO attachmentRequestDTO = new AttachmentResponseDTO();
+        attachmentRequestDTO.setBusinessUnit(businessUnit);
+        attachmentRequestDTO.setAtSn(atSn);
+        attachmentRequestDTO.setAtRev(atRev);
+        attachmentRequestDTO.setFilename(fileName);
+        boolean isSuccess = loadAttachmentFromFile(fileStoragePath, tableName, attachmentRequestDTO);
+        if(isSuccess && attachmentRequestDTO.getAttachment() != null) {
+            try {
+                response = FileUtils.convertBytesToBlob(attachmentRequestDTO.getAttachment());
+            } catch (Exception ex) {
+                ex.printStackTrace();
+            }
+        }
+        return response;
+    }
+    /**
+     * will read the file from fileStorage and populate the attachmentDTO.attachment with the byte array
+     *
+     * @param fileStoragePath the root path of the file storage, will come from GSetup
+     * @param tableName XX_CRIT_ATTACH table for the attachment
+     * @param attachmentDTO the attachment record exist in the database
+     * @return true if file fetch is successful
+     */
+    public boolean loadAttachmentFromFile(String fileStoragePath, String tableName, AttachmentResponseDTO attachmentDTO) {
+        boolean isSuccess = true;
+        String relativePath = FileUtils.generateRelativePathForAttachment(attachmentDTO.getBusinessUnit(),
+                tableName);
+        String filename = FileUtils.getFileNameInFileStorage(attachmentDTO.getAtSn(), attachmentDTO.getAtRev(), attachmentDTO.getFilename());
+        try {
+            attachmentDTO.setAttachment(FileUtils.getAllBytesOfFile(fileStoragePath + File.separator + relativePath + File.separator + filename));
+        } catch (Exception ex) {
+            logger.error(ex);
+            isSuccess = false;
+        }
+        return isSuccess;
+    }
+
+    public boolean shouldFetchAttachmentFromFileStorage(GSetup gSetup, AttachmentResponseDTO attachmentDTO) {
+        return shouldFetchAttachmentFromFileStorage(gSetup, attachmentDTO.getDmsn(), attachmentDTO.getStoreFile(), attachmentDTO.getAttachment() == null);
+    }
+    public boolean shouldFetchAttachmentFromFileStorage(GSetup gSetup, Long dmsn, String storeFile, boolean isAttachmentNull) {
+        if(gSetup == null) {
+            gSetup = gSetupDAO.getGSetup();
+        }
+        return (dmsn == null || dmsn.equals(0L)) // if not a dm attachment
+                && "T".equals(storeFile) // if the attachment is a file
+                && isAttachmentNull // if no byte is saved in the database
+                && shouldUseFileStorage(gSetup); // if setup supports file storage
+    }
+
+    public boolean shouldUseFileStorage(GSetup gSetup) {
+        if(gSetup == null) {
+            gSetup = gSetupDAO.getGSetup();
+        }
+        return "T".equals(gSetup.getStoreAttachmentsToFile());
     }
 }

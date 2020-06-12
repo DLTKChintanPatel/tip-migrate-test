@@ -1,4 +1,4 @@
-// LINT_TAG 1E2E6EF7E1BFB58694EB5D1BAFB8D6E7A9F63828698B10F13D7A18D19472896A
+// LINT_TAG C6DD31D64B3F970B86D2FC51FE986875399C99ACADBF08FDC5ED43B86EA38BA9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7523,12 +7523,24 @@ stgSpecificCriteria.getSiteCode() : null,
         return requestDTO;
     }
 
-    private SaveDeleteRiSpecCritRequestDTO prepareSaveDeleteRiSpecCritRequestDTO(boolean isNew, RiCriteria riCriteria) {
+    private SaveDeleteRiSpecCritRequestDTO prepareSaveDeleteRiSpecCritRequestDTO(boolean isNew, RiCriteria riCriteria,
+                                                                                 StgSpecificCriteria stgSpecificCritera) {
         SaveDeleteRiSpecCritRequestDTO requestDTO = new SaveDeleteRiSpecCritRequestDTO();
         requestDTO.setCritRecord(riCriteria);
         requestDTO.setBusinessUnit(riCriteria.getBusinessUnit());
-        requestDTO.setIsCreating(isNew);
-        requestDTO.setIsUpdating(!isNew);
+        if("A".equals(stgSpecificCritera.getTransType()) || "U".equals(stgSpecificCritera.getTransType())) {
+            if(isNew) {
+                requestDTO.setIsCreating(true);
+            } else {
+                requestDTO.setIsUpdating(true);
+            }
+        } else if("D".equals(stgSpecificCritera.getTransType())) {
+            if(isNew) {
+                requestDTO.setIsCreating(true);
+            } else  {
+                requestDTO.setIsDeleting(true);
+            }
+        }
         return requestDTO;
     }
 
@@ -7634,11 +7646,30 @@ stgSpecificCriteria.getSiteCode() : null,
                 riCriteria.setIsInstTextRevised("T");
                 riCriteria.setInstText(instructionText);
             }
-            SaveDeleteRiSpecCritRequestDTO requestDTO = prepareSaveDeleteRiSpecCritRequestDTO(isNew, riCriteria);
+            SaveDeleteRiSpecCritRequestDTO requestDTO = prepareSaveDeleteRiSpecCritRequestDTO(isNew, riCriteria, stgSpecificCriteria);
             try {
-                SaveDeleteRiSpecCritRequestDTO responseDTO =
-                 receivingInspectionCodeMaintenanceService.saveUpdateDeleteRiSpecCriteria(
+                SaveDeleteRiSpecCritRequestDTO responseDTO = null;
+
+                responseDTO = receivingInspectionCodeMaintenanceService.saveUpdateDeleteRiSpecCriteria(
                         requestDTO, true);
+
+                if(!isNullorEmpty(responseDTO.getMessage()) && requestDTO.getMessage().equals("DEACTIVE_RI_SPEC_CRIT_EXIST")) {
+                    requestDTO.setIsCreating(false);
+                    requestDTO.setIsReactivating(true);
+                    requestDTO.setMessage(null);
+                    requestDTO.setMessageType(null);
+                    responseDTO = receivingInspectionCodeMaintenanceService.saveUpdateDeleteRiSpecCriteria(
+                            requestDTO, true);
+                    if(isNullorEmpty(responseDTO.getMessage())) {
+                        requestDTO.setIsReactivating(false);
+                        requestDTO.setIsUpdating(true);
+                        requestDTO.getCritRecord().setRStatus("A");
+                        responseDTO = receivingInspectionCodeMaintenanceService.saveUpdateDeleteRiSpecCriteria(
+                                requestDTO,true);
+                    }
+
+                }
+
                 if (!isNullorEmpty(responseDTO.getMessage())) {
                     response.setMessage(PropertyUtil.getString(responseDTO.getMessage()));
                     response.setData(false);

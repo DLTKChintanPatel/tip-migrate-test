@@ -1,9 +1,10 @@
-// LINT_TAG ABFB3617073547D1FFC037FB7C46C29749BF198E19C6795FB3C5CDEDADCD895A
+// LINT_TAG 15554CDD2D912ED5C9B0B1F8ABE2ACF665872946E4A5C365286344E24EB97E47
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -90,27 +91,8 @@ public class StgSnTransactionsDAO {
     private void validateSnTransactions(StgSnTransactions stgSnTransactions, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)
             throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentDBDate();
-        stgSnTransactions.setHostOrganization(stgSnTransactions.validate("HOST_ORGANIZATION", stgSnTransactions.getHostOrganization(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setBusinessUnit(stgSnTransactions.validate("BUSINESS_UNIT", stgSnTransactions.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setWarehouse(stgSnTransactions.validate("WAREHOUSE", stgSnTransactions.getWarehouse(), 8, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setPartNumber(stgSnTransactions.validate("PART_NUMBER", stgSnTransactions.getPartNumber(), 50, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setPartDesc(stgSnTransactions.validate("PART_DESC", stgSnTransactions.getPartDesc(), 240, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setPartDesc2(stgSnTransactions.validate("PART_DESC_2", stgSnTransactions.getPartDesc2(), 240, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setUnitOfMeasure(stgSnTransactions.validate("UNIT_OF_MEASURE", stgSnTransactions.getUnitOfMeasure(), 3, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setPartRevision(stgSnTransactions.validate("PART_REVISION", stgSnTransactions.getPartRevision(), 3, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setSubinventory(stgSnTransactions.validate("SUBINVENTORY", stgSnTransactions.getSubinventory(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setLocationDescription(stgSnTransactions.validate("LOCATION_DESCRIPTION", stgSnTransactions.getLocationDescription(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setRow(stgSnTransactions.validate("ROW", stgSnTransactions.getRow(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setRack(stgSnTransactions.validate("RACK", stgSnTransactions.getRack(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setBin(stgSnTransactions.validate("BIN", stgSnTransactions.getBin(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setDelimiter(stgSnTransactions.validate("DELIMITER", stgSnTransactions.getDelimiter(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setLocator(stgSnTransactions.validate("LOCATOR", stgSnTransactions.getLocator(), 204, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setSerialnum(stgSnTransactions.validate("SERIALNUM", stgSnTransactions.getSerialnum(), 40, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setLotNumber(stgSnTransactions.validate("LOT_NUMBER", stgSnTransactions.getLotNumber(), 80, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setPlanningGroup(stgSnTransactions.validate("PLANNING_GROUP", stgSnTransactions.getPlanningGroup(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setrStatus(stgSnTransactions.validate("R_STATUS", stgSnTransactions.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setTransType(stgSnTransactions.validate("TRANS_TYPE", stgSnTransactions.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgSnTransactions.setHostMrpType(stgSnTransactions.validate("HOST_MRP_TYPE", stgSnTransactions.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
+        ClassValidationDTO validationDto = new ClassValidationDTO(stgSnTransactions, logId, agentInfo, currentTime, logs);
+        stgSnTransactions.validateAllStringColumns(validationDto);
     }
 
 }

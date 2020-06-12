@@ -1,4 +1,4 @@
-// LINT_TAG 6D05983F9E17D6A0AA5F808928ADBFD96642100B20C9BD9BACFDB42C4667FF38
+// LINT_TAG 13D3D046D90756B4ADAF9A38D944F3FD682E5D7D08638DE99339B4A1EE1BF9BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -523,9 +523,13 @@ public class GSerialAssignDAO {
         
         return false;
     }
-    
-    public GSerialAssign getGSerialAssignRecord(String serialnum,String partNumber, String businessUnit){
+
+    public GSerialAssign getGSerialAssignRecord(String serialnum, String partNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getGSerialAssignRecord(session, serialnum, partNumber, businessUnit);
+    }
+    
+    public GSerialAssign getGSerialAssignRecord(Session session, String serialnum, String partNumber, String businessUnit) {
         Criteria ca = session.createCriteria(GSerialAssign.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));
         ca.add(Restrictions.eq("serialnum", serialnum));

@@ -1,4 +1,4 @@
-// LINT_TAG 2A9D108E47CC47C57529DFFDC6CBCF70CE10A974D36DDF88B33BBD3785F9AAA2
+// LINT_TAG B1949076010D855C259CDEE7F0A430EC9E953E95799C60AB8B38D71CD5E76FAB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2338,5 +2338,58 @@ public class ReceivingInspectionCodeMaintenanceService {
         }
 
         return riRecords;
+    }
+
+    public RiSampleLevelSaveUpdateRequestDTO buildRiMasterSampleLevelDTO(RiRecord riRecord, RiSetup riSetup, String businessUnit, boolean isCreating, List<RiSampLevel> sampleRelations){
+        RiSampleLevelSaveUpdateRequestDTO response = new RiSampleLevelSaveUpdateRequestDTO();
+
+        response.setBusinessUnit(businessUnit);
+        response.setIsCreatingRiMaster(isCreating);
+        response.setRiMaster(getRiMasterDefultBasedOnRiSetup(riSetup, riRecord.getPartNumber(), riRecord.getSupplier(),
+                riRecord.getSiteCode(), riRecord.getManufacturer(), riRecord.getPartFamily(), businessUnit,
+                riRecord.getPartRevision()));
+        response.setRiSampleLevelList(sampleRelations);
+        return response;
+    }
+
+    public RiMaster getRiMasterDefultBasedOnRiSetup(RiSetup riSetup, String partNumber, String supplier, String siteCode,
+                                                    String manufacturer, String partFamily, String businessUnit, String partRevision){
+        RiMaster riMaster = new RiMaster();
+        if("S".equals(riSetup.getAutoSampKeyRel())){
+            riMaster.setPartNumber(partNumber);
+            riMaster.setSupplier(supplier);
+            riMaster.setSiteCode(siteCode);
+        }
+        else if("M".equals(riSetup.getAutoSampKeyRel())){
+            riMaster.setPartNumber(partNumber);
+            riMaster.setManufacturer(manufacturer);
+        }
+        else if("B".equals(riSetup.getAutoSampKeyRel())){
+            riMaster.setPartNumber(partNumber);
+            riMaster.setSupplier(supplier);
+            riMaster.setSiteCode(siteCode);
+            riMaster.setManufacturer(manufacturer);
+        }
+        else if("O".equals(riSetup.getAutoSampKeyRel())){
+            riMaster.setManufacturer(manufacturer);
+        }
+        else if("F".equals(riSetup.getAutoSampKeyRel())){
+            riMaster.setSupplier(supplier);
+            riMaster.setSiteCode(siteCode);
+            riMaster.setPartFamily(partFamily);
+        }
+        if(isNull(riMaster.getSiteCode())){
+            riMaster.setSiteCode("N/A");
+        }
+
+        riMaster.setPartRevision(partRevision);
+        riMaster.setUseAsFirstRcpt("F");
+        riMaster.setUseAsSkipLot("T");
+        riMaster.setForceFOnNextR("F");
+        riMaster.setAllowSkipLotTmpl("T");
+        riMaster.setRStatus("A");
+        riMaster.setBusinessUnit(businessUnit);
+
+        return riMaster;
     }
 }

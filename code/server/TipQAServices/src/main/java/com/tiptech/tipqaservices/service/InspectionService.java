@@ -1,4 +1,4 @@
-// LINT_TAG 5ABFE528780FB59C70F40308D212013F2CEE457C8FEA12D86F70E51F608CA95C
+// LINT_TAG 15B3871FA1ACEF19ED819277AF48A6D924410F77815C724BAF08B0BD5223139B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2882,7 +2882,12 @@ public class InspectionService {
                     ipTransact.setDateCode( serialNumberSaveDTO.getDateCode() );
                     ipTransact.setLotCode( serialNumberSaveDTO.getLotCode() );
                     ipTransact.setWhoResp(req.getInspBy() );
-                    ipTransact.setUidConfirmed( "F" );
+                    ipTransact.setStoredUid(serialNumberSaveDTO.getStoredUid());
+                    ipTransact.setRawUid(serialNumberSaveDTO.getRawUid());
+                    ipTransact.setConcatenatedUid(serialNumberSaveDTO.getConcatenatedUid());
+                    ipTransact.setUidConfirmed( !isNullorEmpty(serialNumberSaveDTO.getUidConfirmed()) ? serialNumberSaveDTO.getUidConfirmed() : "F");
+                    ipTransact.setWhoConfirmed(serialNumberSaveDTO.getWhoConfirmed());
+                    ipTransact.setDateConfirmed(serialNumberSaveDTO.getDateConfirmed());
                     transactionDAO.saveIpTransact( ipTransact );
                     //mwi 4/26/2016 #32380 - added check to see if the MRP Status is N.  If it is, we will write the 
                     //SnTrans record when the NC is completed.
@@ -4748,6 +4753,7 @@ public class InspectionService {
                 inspectionDAO.deleteIpResults(session, request.getBusinessUnit(), request.getIpsn());
                 inspectionDAO.deleteIpResultsAudit(session, request.getBusinessUnit(), request.getIpsn());
                 inspectionDAO.deleteIpNumResult(session, request.getBusinessUnit(), request.getIpsn());
+                inspectionDAO.deleteIpProcessCodes(session, request.getBusinessUnit(), request.getIpsn());
                 if(ipRecord.getSerializedFrmHst().equals("F")){
                     transactionDAO.deleteIpTraceableElements(session, request.getBusinessUnit(), request.getIpsn());
                 }

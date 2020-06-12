@@ -1,4 +1,4 @@
-// LINT_TAG 76DDF3613CEEBD1E7C8292821442BA6154785D37C4D6D9F293C9B50D86F01590
+// LINT_TAG 1373C31B652773A4F6863EB2F2639D1564B126C2FDFAE4EBA4F1F704B97E712B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -1406,6 +1406,12 @@ public class CriteriaDAO extends BaseDAO{
             cr.add(Restrictions.eq("operationCode", request.getOperationCode()));
             cr.add(Restrictions.eq("critCode", request.getCriteriaCode()));
             cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+            if(!isNullorEmpty(request.getWarehouse())){
+                cr.add(Restrictions.eq("warehouse", request.getWarehouse()));
+            }else{
+                cr.add(Restrictions.isNull("warehouse"));
+            }
+
             IpOperationToCrit newOpCrit = (IpOperationToCrit) cr.uniqueResult();
             
             Criteria cr2 = session.createCriteria(IpOperationToCritExt.class);

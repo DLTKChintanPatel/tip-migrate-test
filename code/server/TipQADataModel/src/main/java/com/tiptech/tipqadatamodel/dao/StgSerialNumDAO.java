@@ -1,4 +1,4 @@
-// LINT_TAG 614C8CCC6466600DFD7A1ABB94F5181E559FF1FD95C9A0AB7C0031D8ECAF09E9
+// LINT_TAG 9B854AE1BABAF4F0984C788E528492ADCE6F59476E9DF037089FE7833140A2EE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiSerial;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.StgReceiver;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -126,19 +127,7 @@ public class StgSerialNumDAO {
 
     private void validateSerialNum(StgSerialNum serialNum, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs ) throws IOException, SQLException {
         Date currentTime = dateUtils.getCurrentDBDate();
-        serialNum.setReceiverNum(serialNum.validate("RECEIVER_NUM", serialNum.getReceiverNum(), 50, true, logId, agentInfo, agentLog, currentTime, logs));
-        serialNum.setBusinessUnit(serialNum.validate("BUSINESS_UNIT", serialNum.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
-        serialNum.setSerialNumber(serialNum.validate("SERIAL_NUMBER", serialNum.getSerialNumber(), 40, false, logId, agentInfo, agentLog, currentTime, logs));
-        serialNum.setrStatus(serialNum.validate("R_STATUS", serialNum.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        serialNum.setDateCode(serialNum.validate("DATE_CODE", serialNum.getDateCode(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
-        serialNum.setLotCode(serialNum.validate("LOT_CODE", serialNum.getLotCode(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
-        serialNum.setTransType(serialNum.validate("TRANS_TYPE", serialNum.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        serialNum.setHeatCode(serialNum.validate("HEAT_CODE", serialNum.getHeatCode(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
-        serialNum.setSystemLot(serialNum.validate("SYSTEM_LOT", serialNum.getSystemLot(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
-        serialNum.setManufacturer(serialNum.validate("MANUFACTURER", serialNum.getManufacturer(), 25, false, logId, agentInfo, agentLog, currentTime, logs));
-        serialNum.setHostMrpType(serialNum.validate("HOST_MRP_TYPE", serialNum.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
-        serialNum.setHostOrganization(serialNum.validate("HOST_ORGANIZATION", serialNum.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
-        serialNum.setAction(serialNum.validate("ACTION", serialNum.getAction(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
-        serialNum.setHostOrderNumber(serialNum.validate("HOST_ORDER_NUMBER", serialNum.getHostOrderNumber(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
+        ClassValidationDTO validationDto = new ClassValidationDTO(serialNum, logId, agentInfo, currentTime, logs);
+        serialNum.validateAllStringColumns(validationDto);
     }
 }

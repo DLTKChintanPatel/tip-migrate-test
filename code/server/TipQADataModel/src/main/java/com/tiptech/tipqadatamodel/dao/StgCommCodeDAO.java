@@ -1,4 +1,4 @@
-// LINT_TAG 5BC0A3C6876439DAFF6F0C9CF06CF4C7C41B5836FEBE4B2AE527660C69F66A49
+// LINT_TAG CFC6EA215A4DBC869CC77B233D89CFEDD494CE32AB4DFADC1B5B5EC1A4ECEE9A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.ClassValidationDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -126,11 +127,8 @@ public class StgCommCodeDAO {
 
     private void validateCommodity(StgCommCode commCode, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentDBDate();
-        commCode.setCommRefNum(commCode.validate("COMM_REF_NUM", commCode.getCommRefNum(), 81, true, logId, agentInfo, agentLog, currentTime, logs));
-        commCode.setCommDesc(commCode.validate("COMM_DESC", commCode.getCommDesc(), 120, false, logId, agentInfo, agentLog, currentTime, logs));
-        commCode.setrStatus(commCode.validate("R_STATUS", commCode.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        commCode.setTransType(commCode.validate("TRANS_TYPE", commCode.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        commCode.setHostMrpType(commCode.validate("HOST_MRP_TYPE", commCode.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
+        ClassValidationDTO validationDto = new ClassValidationDTO(commCode, logId, agentInfo, currentTime, logs);
+        commCode.validateAllStringColumns(validationDto);
     }
     
     public GCommCode getCommodityCode(String businessUnit, String commodityCode){

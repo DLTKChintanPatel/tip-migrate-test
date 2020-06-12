@@ -1,4 +1,4 @@
-// LINT_TAG BAA79A21286B0ADA0E7870B2480B25C4B128F9542D05C38DD976B1BD6686C3C2
+// LINT_TAG C603403157568500B81FD546EEF9C7280A45D2F206B57B7E2D46D4D46B6D5AC8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ public class AgentUtil {
 
     private static String DEFAULT_LAST_RUN = "1970-01-01 01:00:00";
     private static SimpleDateFormat simpleDateFormatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
+    public static Integer DB_IN_CLAUSE_LIMIT = 1000; //Maximum limit for in clause query in Oracle is 1000
 
     /**
      * @param lastRunTime Last time it was run or null

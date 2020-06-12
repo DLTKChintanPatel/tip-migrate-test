@@ -1,4 +1,4 @@
-// LINT_TAG 2FD82AE86FF8EB73D8826FBE0E584B8744EC5609E1563ED161E8D9B471460AB9
+// LINT_TAG 105D96DC5F17248B15D62E9389C89F77747E7EFA85602A4BF191C9D08EBA21A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2733,7 +2733,7 @@ public class GageAndToolService {
                         baseDate = gtCalRecordFromReq.getCompleteDate();
                     }
                     // DDD 4/8/2019: After to talking to NJP only update excalation and next calibration due date when completing
-                    if("P".equals(gtCalRecordFromReq.getCalPassFail()) && !isNullorEmpty(gtType.getCalDueConfig())  && !isNullorEmpty(gtMaster.getFrequencyType()) && !"Uses".equalsIgnoreCase(gtMaster.getFrequencyType()) && !isNull(gtMaster.getFrequency()) && gtMaster.getFrequency() > 0){
+                    if(!isNullorEmpty(gtType.getCalDueConfig())  && !isNullorEmpty(gtMaster.getFrequencyType()) && !"Uses".equalsIgnoreCase(gtMaster.getFrequencyType()) && !isNull(gtMaster.getFrequency()) && gtMaster.getFrequency() > 0){
 
                         Date newNextCalDue = null;
                         if(baseDate != null && gtMaster.getFrequencyType() != null){
