@@ -1,4 +1,4 @@
-// LINT_TAG 7EB4D0D759B370B2BB970A9879D643FA2AB3291F8710BC9313371EEE208026A0
+// LINT_TAG D2DB51F60593AE777AAF81CF912F28EA9100047DA16E7A33C21E6DE5200FD210
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -68,7 +68,7 @@ class SerialNumAssignmentsController extends ComponentController {
         return this.domain.saveDataDisable;
     }
 
-    setRecord ( record, scope, doBroadcast ) {
+    setRecord ( record, scope, doBroadcast = true ) {
         this.domain.selectedListRow = record;
         this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
         this.domain.dataChanged = false;

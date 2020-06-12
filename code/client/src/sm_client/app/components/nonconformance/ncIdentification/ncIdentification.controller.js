@@ -1,4 +1,4 @@
-// LINT_TAG 7929777E2D8AE21FC0C5A0D2AFA9758B04AB096C78DC2016E52839C343EE883F
+// LINT_TAG 58B04D0839DCE4A82331F431A35588E0BE02AE58EF6366FCE39F01BE886360B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -912,7 +912,7 @@ class NcIdentificationController extends NonconformanceController {
                     }
                     this.setAccess();
                     this.enableDisableFields();
-                    this.disableNcQtyFldIfSerialized();
+                    this.disableNcQtyFld();
 
                     if (this.isNcUpdating) {
                         this.updateViews();
@@ -1102,7 +1102,7 @@ class NcIdentificationController extends NonconformanceController {
                 defer.resolve(false);
             }
         }
-        
+
         if (self.ncRecord.ncSummary && self.ncRecord.ncSummary.length > 255) {
             self.warningMessage = self.vari[0].NC_SUMMARY_IS_TOO_LONG;
             self.focusId = 'ncSummary';
@@ -1730,11 +1730,14 @@ class NcIdentificationController extends NonconformanceController {
                 }
             });
         } else {
-            if (this.traceBySerialGridData.length > this.ncRecord.ncQtyNc) {
-                this.warningMessForSerial = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_NC_QTY;
+            if (this.traceBySerialGridData.length > this.ncRecord.ncLotQty) {
+                this.warningMessForSerial = this.vari[0].SERIAL_NUMS_MUST_LESS_EQUAL_THAN_LOT_QTY;
                 angular.element('#traceBySerial').modal('hide');
                 angular.element('#warningMessForSerial').modal('show');
             } else {
+                if (this.traceBySerialGridData.length > this.ncRecord.ncQtyNc) {
+                    this.ncRecord.ncQtyNc = this.traceBySerialGridData.length;
+                }
                 this.processNextFromSerialModel();
             }
         }
@@ -1967,15 +1970,17 @@ class NcIdentificationController extends NonconformanceController {
                 });
             }
         }
-        if (this.traceBySerialGridData.length < this.ncRecord.ncQtyNc) {
+        if (this.traceBySerialGridData.length <= this.ncRecord.ncLotQty) {
+            if (this.traceBySerialGridData.length > this.ncRecord.ncQtyNc) {
+                this.ncRecord.ncQtyNc = this.traceBySerialGridData.length;
+            }
             return this.$q.resolve(true);
-        } else if (this.traceBySerialGridData.length > this.ncRecord.ncQtyNc) {
-            this.warningMessForSerial = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_NC_QTY;
+        } else {
+            this.warningMessForSerial = this.vari[0].SERIAL_NUMS_MUST_LESS_EQUAL_THAN_LOT_QTY;
             angular.element('#traceBySerial').modal('hide');
             angular.element('#warningMessForSerial').modal('show');
             return this.$q.resolve(false);
         }
-        return this.$q.resolve(true);
     }
 
     miniValidateTraceByLot() {
@@ -2395,7 +2400,7 @@ class NcIdentificationController extends NonconformanceController {
 
         this.setElementState("gtCommRefNum", "T", this.ncType.gtCommRefValidate, "F");
 
-        this.disableNcQtyFldIfSerialized();
+        this.disableNcQtyFld();
     }
 
     checkEditiableOnWaWclCls(editAccess, statusList) {
@@ -6152,8 +6157,14 @@ class NcIdentificationController extends NonconformanceController {
         });
     }
 
-    disableNcQtyFldIfSerialized() {
-        if (this.ncRecord && this.ncRecord.ncsn > 0 && this.ncRecord.ncSerials == "T") {
+    disableNcQtyFld() {
+        if (this.ncRecord && this.ncRecord.ncsn > 0 &&
+                (this.ncRecord.ncSerials == "T" ||
+                    (this.ncRecord.ncStatus == "NEW"
+                    && this.ncRecord.modLinkFrom 
+                    && this.ncRecord.modLinkFrom != "INT")
+                )
+        ) {
             this.lookUpUIElementById.ncQtyNc.isReadOnly = true;
         }
     }

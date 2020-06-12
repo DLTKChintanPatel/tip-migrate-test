@@ -1,4 +1,4 @@
-// LINT_TAG 3D5BF44DD8468A8CE6DD8EB316FCA8250B0A7CB1C23862B0D755746BCEC936E9
+// LINT_TAG F7DAAF193C62A98306320E5553F3A4BC2AFF6220920325CFEBE02AD5BE236DB
 'use strict';
 import $log from 'hlog';
 
@@ -28,6 +28,11 @@ class OperationToCommonCritService {
                 "sortOrder":    'asc',
                 "visible":      false,
                 "allowEditing": false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'warehouse',
+                "caption":   lang.WAREHOUSE
             },
             {
                 "alignment":    'center',

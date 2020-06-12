@@ -42,7 +42,7 @@
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin form-group-checkbox pl128 active-box">
                 <div id="" dx-check-box="{value: undifined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.record.appliesToDM" ng-change="vm.dataModified()"></div>&nbsp;<label
-                    ng-attr-title="{{vm.vari[0].APPLIES_TO_DM}}">{{vm.vari[0].APPLIES_TO_DM}}</label>
+                    ng-attr-title="{{vm.vari[0].APPLIES_TO_DM}}" ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_DM}}</label>
             </div>
         </div>
         <div class="col-md-4 col-sm-6">
@@ -53,11 +53,11 @@
                         <div class="row" id="radioset">
                             <div class="col-md-6 col-sm-6">
                                 <input type="radio" id="radio1" name="radio" ng-model="vm.record.taskPlanCompletion" ng-disabled="vm.domain.isScreenReadOnly"
-                                    value="P" ng-change="vm.dataModified()"><label for="radio1">{{vm.vari[0].PRE_APPROVAL}}</label>
+                                    value="P" ng-change="vm.dataModified()"><label for="radio1" ng-mouseenter="vm.openHelpInfo('Task_Completion', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRE_APPROVAL}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="radio" id="radio2" name="radio" ng-model="vm.record.taskPlanCompletion" ng-disabled="vm.domain.isScreenReadOnly"
-                                    value="T" ng-change="vm.dataModified()"><label for="radio1">{{vm.vari[0].POST_APPROVAL}}</label>
+                                    value="T" ng-change="vm.dataModified()"><label for="radio1" ng-mouseenter="vm.openHelpInfo('Task_Completion', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].POST_APPROVAL}}</label>
                             </div>
                         </div>
                     </div>
