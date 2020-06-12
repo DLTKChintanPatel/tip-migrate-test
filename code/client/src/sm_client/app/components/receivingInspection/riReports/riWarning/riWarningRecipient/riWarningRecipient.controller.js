@@ -1,4 +1,4 @@
-// LINT_TAG 9386A45B653F9785640A495BD565BD7364978279EF50BC1CBED0357C611C5A91
+// LINT_TAG 75ED8C9DBED85360700AD5ED369330B61A49D9CC6D0711A4BAEE723746C5EEE9
 'use strict';
 import $log from 'hlog';
 import RiWarningController from '../riWarning.controller';
@@ -56,6 +56,7 @@ class RiWarningRecipientController extends RiWarningController {
 
         this.gridData = [];
         this.loadGridData(this);
+        this.isScreenReadOnly = this.domain.accessType != 'E';
     }
 
     dataChanged() {
@@ -158,7 +159,7 @@ class RiWarningRecipientController extends RiWarningController {
                 return;
             }
             $.each(columns, function (index, col) {
-                if (col.dataField === 'loginId') {
+                if (col.dataField === 'loginId' && !self.isScreenReadOnly) {
                     col.cellTemplate = (container, options) => {
                         if (options.data.loginId) {
                             container.append(`${options.data.loginId} `);

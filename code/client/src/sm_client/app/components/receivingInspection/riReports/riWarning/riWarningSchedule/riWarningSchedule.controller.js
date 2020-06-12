@@ -1,4 +1,4 @@
-// LINT_TAG A62A461A6FA68059F3C02D5ABE31952D58077B83ECB476F3B5B7B3BA0BEF73DA
+// LINT_TAG 122DE3E9324650F786477E901F0B11F7DE35CF5DE9C428A59AB42E1533E230FE
 'use strict';
 import $log from 'hlog';
 import RiWarningController from '../riWarning.controller';
@@ -48,6 +48,7 @@ class RiWarningScheduleController extends RiWarningController {
 
         this.interfaceServer = [];
         this.getServerInfo();
+        this.screenIsViewOnly = this.domain.accessType != 'E';
     }
 
     valueChanged() {

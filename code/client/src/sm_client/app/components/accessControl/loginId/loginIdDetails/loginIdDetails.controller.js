@@ -1,4 +1,4 @@
-// LINT_TAG 22692E67D0172DBC430FD0E1D91D2AA71C44A772EF9732CE361B992E4A628737
+// LINT_TAG D61F6FE70E5195089257A5C64A7CA6E88722A43D5DB4B836427D380B1E71FB1F
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -81,7 +81,7 @@ class LoginIdDetailsController extends LoginIdController {
             "maxAttachmentSize":      0,
             "allowProprietary":       false,
             "canShowProprietary":     false,
-            "businessUnit":           "",
+            "businessUnit":           "???",
             "attachmentGrp":          0,
             "viewingDoc":             true,
             "maxNumberOfAttachments": 1,

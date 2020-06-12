@@ -1,4 +1,4 @@
-// LINT_TAG 4D824B99F33CF8A59ABA6EC50F846FA3290ACDFD5D25236C7DA60EA5DACD1DAA
+// LINT_TAG F3E61FA40F0DD7A8181C617FAD6E46BB6497AAA787B0AA35D85ACCF1396834F
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -118,19 +118,18 @@ class maintainenceController extends configurationInterface {
                                 columnJson.headerFilter = {
                                     "dataSource": {
                                         "load": function () {
-                                            var uniquePriorities = [ ...new Set(self.agentMaintenanceGrid[self.agentGrids[i].grid].map(row => row[column.columnName])) ];
-                                            var result = [];
-
-                                            for (var j = 0; j < uniquePriorities.length; j++) {
-                                                let text = uniquePriorities[j] ? columnJson.dataType == "date" ? self.dateToFrmtDate(uniquePriorities[j]) : uniquePriorities[j] : "(Blanks)";
+                                            let uniquePriorities = [ ...new Set(self.agentMaintenanceGrid[self.agentGrids[i].grid].map(row => row[column.columnName])) ];
+                                            let result = [];
+                                            uniquePriorities.forEach(uniquePriority => {
+                                                let text = uniquePriority ? columnJson.dataType == "date" ? self.dateToFrmtDate(uniquePriority) : uniquePriority : "(Blanks)";
                                                 let existIndex = result.findIndex(element => element.text === text);
                                                 if (existIndex == -1) {
                                                     result.push({
                                                         "text":  text,
-                                                        "value": (columnJson.dataType == "date" && text != "(Blanks)") ? new Date(uniquePriorities[j]) : uniquePriorities[j]
+                                                        "value": (columnJson.dataType == "date" && text != "(Blanks)") ? new Date(uniquePriority) : uniquePriority
                                                     });
                                                 }
-                                            }
+                                            });
                                             return result;
                                         }
                                     }
@@ -180,9 +179,6 @@ class maintainenceController extends configurationInterface {
         }
         gridConfig.selection = {
             "mode": 'multiple'
-        };
-        gridConfig.sorting = {
-            "mode": "multiple"
         };
 
         gridConfig.columnAutoWidth = true;
@@ -950,7 +946,7 @@ class maintainenceController extends configurationInterface {
     }
 
     cancelAgentGridMaintenanceEdits() {
-        this.agentMaintenanceGrid = angular.copy(this.agentGridDataBackup);
+        this.refreshGrids();
         this.domain.recordEdited = false;
     }
 
@@ -1303,13 +1299,13 @@ class maintainenceController extends configurationInterface {
                 if (parentGrid == 'poLineItem') {
                     this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgPoLineItemData ? agentGridData.stgPoLineItemData : [];
                     return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-                } else if (parentGrid == 'aslStatus') {
+                } else if (parentGrid == 'poLineItemClause') {
                     this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgPoLineItemClauseData ? agentGridData.stgPoLineItemClauseData : [];
                     return this.agentMaintenanceGrid[this.agentGrids[1].grid];
                 }
                 break;
             case "Inventory":
-                if (parentGrid == 'poLineItemClause') {
+                if (parentGrid == 'snTransactions') {
                     this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgSnTransactionsData ? agentGridData.stgSnTransactionsData : [];
                     return this.agentMaintenanceGrid[this.agentGrids[0].grid];
                 } else if (parentGrid == 'lotTransactions' && this.queryData.mrpType === "ORACLE") {
@@ -1435,7 +1431,6 @@ class maintainenceController extends configurationInterface {
             default:
                 break;
         }
-        this.agentGridDataBackup = angular.copy(this.agentMaintenanceGrid);
         return [];
     }
 

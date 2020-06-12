@@ -1,10 +1,11 @@
-// LINT_TAG AAED48363F79737D18BAA7F253A7877F097AD6B259C8D7891880A62F9126084A
+// LINT_TAG 7AC4D677E3CD800CBABFDB13038423E4A9193BEBBEEFFACCB661315E614B2319
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelation from '../operationToCommonRelation.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
+import { openWarehouseFindForm } from '../../common/warehouseFindForm/warehouseFindForm.controller';
 
 class OperationToCommonCritController extends OperationToCommonRelation {
     constructor(operationToCommonCritService, dataService, $state, operationtocommonrelationdomain, $stateParams, $q, $scope, $compile, messageDialogBoxService) {
@@ -25,7 +26,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
         if (this.domain.accessType == "V") {
             this.screenIsViewOnly = true;
         }
-        
+
         this.originalGridData = [];
         this.operationToCommonCritListGridData = [];
         this.commonCritListGridData = [];
@@ -63,7 +64,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
             this.operationToCommonCritService.getOperationToCommonCriteriaList( params ).then(data =>{
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.operationToCommonCritListGridData = data.criteriaList;
                     this.originalGridData = angular.copy(this.operationToCommonCritListGridData);
@@ -151,6 +152,26 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                             cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
+                } else if (col.dataField === 'warehouse') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.warehouse) {
+                            container.append(`${options.data.warehouse} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                 }
             });
         };
@@ -199,40 +220,32 @@ class OperationToCommonCritController extends OperationToCommonRelation {
     commonCriteriaFindFormGridClickOK (selectedCriterias) {
         angular.element('#commonCriteriaQuery').modal('hide');
 
-        if (selectedCriterias && selectedCriterias.length) {
-            const currentCritCodes = this.operationToCommonCritListGridData.map(crit => crit.criteriaCode);
-            const hasDuplicate = selectedCriterias.some(crit => currentCritCodes.includes(crit.critCode));
-
-            if (hasDuplicate) {
-                this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-            } else if (!this.multiSelectCommonCritFindForm) {
-                this.locationGridKey.criteriaCode = selectedCriterias[0].critCode;
-                this.locationGridKey.critDesc = selectedCriterias[0].critDesc;
-                // this.locationGridKey.critCodeOrder = selectedCriterias[0].critCodeOrder;
-                this.locationGridKey.businessUnit = this.userData.businessUnit;
-                this.locationGridKey.origBusinessUnit = selectedCriterias[0].businessUnit;
-                this.locationGridKey.rStatus = 'A';
-                this.locationGridKey.operationCode = this.domain.currentSelectedOperationRecord.operationCode;
-                this.relationNewRecord = true;
-                this.relationDataEdited = true;
-            } else {
-                const newCriterias = [];
-                const maxCritCodeOrder = this.getMaxCritCodeOrder();
-                for (let i = 0;i < selectedCriterias.length ; i++) {
-                    let criteriaObj = {
-                        "criteriaCode":     selectedCriterias[i].criteriaCode,
-                        "critDesc":         selectedCriterias[i].critDesc,
-                        "critCodeOrder":    maxCritCodeOrder + 1 + i,
-                        "origBusinessUnit": selectedCriterias[i].businessUnit,
-                        "businessUnit":     this.userData.businessUnit,
-                        "operationCode":    this.domain.currentSelectedOperationRecord.operationCode,
-                    };
-                    newCriterias.push(criteriaObj);
-                }
-
-                this.saveOperationToCommonCritList(newCriterias);
+        if (!this.multiSelectCommonCritFindForm) {
+            this.locationGridKey.criteriaCode = selectedCriterias[0].critCode;
+            this.locationGridKey.critDesc = selectedCriterias[0].critDesc;
+            // this.locationGridKey.critCodeOrder = selectedCriterias[0].critCodeOrder;
+            this.locationGridKey.businessUnit = this.userData.businessUnit;
+            this.locationGridKey.origBusinessUnit = selectedCriterias[0].businessUnit;
+            this.locationGridKey.rStatus = 'A';
+            this.locationGridKey.operationCode = this.domain.currentSelectedOperationRecord.operationCode;
+            this.relationNewRecord = true;
+            this.relationDataEdited = true;
+        } else {
+            const newCriterias = [];
+            const maxCritCodeOrder = this.getMaxCritCodeOrder();
+            for (let i = 0;i < selectedCriterias.length ; i++) {
+                let criteriaObj = {
+                    "criteriaCode":     selectedCriterias[i].criteriaCode,
+                    "critDesc":         selectedCriterias[i].critDesc,
+                    "critCodeOrder":    maxCritCodeOrder + 1 + i,
+                    "origBusinessUnit": selectedCriterias[i].businessUnit,
+                    "businessUnit":     this.userData.businessUnit,
+                    "operationCode":    this.domain.currentSelectedOperationRecord.operationCode,
+                };
+                newCriterias.push(criteriaObj);
             }
+
+            this.saveOperationToCommonCritList(newCriterias);
         }
     }
 
@@ -258,11 +271,11 @@ class OperationToCommonCritController extends OperationToCommonRelation {
     }
 
     saveOperationToCommonCritData() {
-        if(this.currentSelectedRecord.criteriaCode){
+        if (this.currentSelectedRecord.criteriaCode) {
             this.saveOperationToCommonCritList(this.currentSelectedRecord);
-        }else{
+        } else {
             this.warningMessage = this.vari[0].INVALID_CRITERIA_CODE;
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -274,12 +287,13 @@ class OperationToCommonCritController extends OperationToCommonRelation {
             "warehouse":           row.warehouse ? row.warehouse : null,
             "businessUnit":        row.businessUnit,
             "loginId":             this.userData.loginId,
-            "ipOperationtoCritPk": row.ipOperationCritToPk ? row.ipOperationtoCritPk : 0
+            "ipOperationtoCritPk": row.ipOperationCritToPk ? row.ipOperationtoCritPk : 0,
+            "isNew":               row.isNew ? row.isNew : false
         };
         this.operationToCommonCritService.saveOperationToCommonCritData(params).then(data =>{
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.relationDataEdited = false;
                 this.loadOpToCritList();
@@ -315,7 +329,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
             this.operationToCommonCritService.deleteOperationToCommonCriteria(params).then(data =>{
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.relationDataEdited = false;
                     this.loadOpToCritList();
@@ -357,6 +371,19 @@ class OperationToCommonCritController extends OperationToCommonRelation {
         if (this.operationToCommonCritListGridData.length) {
             this.currentSelectedRecord = this.operationToCommonCritListGridData[0];
             this.changeSelectedRow();
+        }
+    }
+
+    openWarehouseFindFormModal() {
+        angular.element('#warehouseQuery').modal('show');
+        openWarehouseFindForm(this);
+    }
+
+    warehouseFindFormGridClickOK(rowData) {
+        angular.element('#warehouseQuery').modal('hide');
+        if (rowData) {
+            this.currentSelectedRecord.warehouse = rowData.warehouse;
+            this.relationDataEdited = true;
         }
     }
 }
