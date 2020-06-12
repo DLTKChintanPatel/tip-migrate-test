@@ -1,4 +1,4 @@
-// LINT_TAG C81CA3F0B1AC5585C7A140FE5532472F3733A397DE3BC204873D39E89C993FE0
+// LINT_TAG 9E67209D68D1029CB063ED11C3A0E2A8B7FB3ED757EF672773FA82C8CE78C153
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentMaintenanceGridDataQueryDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.FilterOptionsDTO;
@@ -758,10 +759,6 @@ public class InterfaceDAO {
         }
         return isSuccess;
     }
-    
-    public <T> List<T> getStgGridDataByBuAndHostMrpType(Class<T> domain, String businessUnit, String hostMrpType, List<String> statuses, String boundType,String moduleCode)  {
-        return getStgGridDataByBuAndHostMrpType(domain, businessUnit, hostMrpType, statuses, boundType, moduleCode, null, null, null, null);
-    }
 
     public String getCommonStockPlanningGroup(String businessUnit) {
         try {
@@ -891,22 +888,44 @@ public class InterfaceDAO {
         return lastRan;
     }
 
-    public <T> List<T> getStgGridDataByBuAndHostMrpType(Class<T> domain, String businessUnit, String hostMrpType, List<String> statuses, String boundType, String moduleCode, Long skipRow, Long takeRow, List<FilterOptionsDTO> filterOptions, List<DxDataGridCustomSourceSortDTO> sortOptions)  {
+    public <T> List<T> getStgGridDataByBuAndHostMrpTypeForSubAgents(AgentMaintenanceGridDataQueryDTO<T> agentMaintenanceGridDataQueryDTO) {
+        if (Objects.isNull(agentMaintenanceGridDataQueryDTO.getFilterOptions()) || agentMaintenanceGridDataQueryDTO.getFilterOptions().isEmpty()) {
+            return getStgGridDataByBuAndHostMrpType(agentMaintenanceGridDataQueryDTO);
+        }
+        FilterOptionsDTO filterOption = agentMaintenanceGridDataQueryDTO.getFilterOptions().get(0);
+        int filterValueSize = filterOption.getSize();
+        if (filterValueSize > AgentUtil.DB_IN_CLAUSE_LIMIT) {
+            List<T> result = new ArrayList<>();
+            int startIndex = 0;
+            while(startIndex < filterValueSize) {
+                List<FilterOptionsDTO> chunkedFilterOptionList = new ArrayList<>();
+                FilterOptionsDTO chunkedFilterOption = new FilterOptionsDTO();
+                BeanUtils.copyProperties(filterOption, chunkedFilterOption);
+                chunkedFilterOption.divideIntoChunk(startIndex, Math.min(startIndex + AgentUtil.DB_IN_CLAUSE_LIMIT, filterValueSize));
+                chunkedFilterOptionList.add(chunkedFilterOption);
+                agentMaintenanceGridDataQueryDTO.setFilterOptions(chunkedFilterOptionList);
+                result.addAll(getStgGridDataByBuAndHostMrpType(agentMaintenanceGridDataQueryDTO));
+                startIndex += AgentUtil.DB_IN_CLAUSE_LIMIT;
+            }
+            return result;
+        } else {
+            return getStgGridDataByBuAndHostMrpType(agentMaintenanceGridDataQueryDTO);
+        }
+    }
+
+    public <T> List<T> getStgGridDataByBuAndHostMrpType(AgentMaintenanceGridDataQueryDTO<T> agentMaintenanceGridDataQueryDTO)  {
+        renameClobFieldNames(agentMaintenanceGridDataQueryDTO.getDomain(), agentMaintenanceGridDataQueryDTO.getFilterOptions(),
+                agentMaintenanceGridDataQueryDTO.getSortOptions());
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<T> criteria = builder.createQuery(domain);
-        Root<T> root = criteria.from(domain);
-        List<Predicate> predicates = getPredicatesFroStgGridData(domain, builder, root, businessUnit, hostMrpType, statuses, boundType, moduleCode, filterOptions);
+        CriteriaQuery<T> criteria = builder.createQuery(agentMaintenanceGridDataQueryDTO.getDomain());
+        Root<T> root = criteria.from(agentMaintenanceGridDataQueryDTO.getDomain());
+        List<Predicate> predicates = getPredicatesFroStgGridData(agentMaintenanceGridDataQueryDTO, builder, root);
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<Order> orderList = new ArrayList<>();
-        if(!Objects.isNull(sortOptions) && !sortOptions.isEmpty()) {
-            for(DxDataGridCustomSourceSortDTO sortOption: sortOptions) {
-                if (("errorMsg".equals(sortOption.getSelector()) && checkClassHasField(domain, "errorMsgClob")) ||
-                        ("purchaseText".equals(sortOption.getSelector()) && checkClassHasField(domain, "purchaseTextClob")) ||
-                        ("purchaseHeaderText".equals(sortOption.getSelector()) && checkClassHasField(domain, "purchaseHeaderTextClob"))) {
-                    sortOption.setSelector(sortOption.getSelector() + "Clob");
-                }
-                if (!checkClassHasField(domain, sortOption.getSelector())) {
+        if(!Objects.isNull(agentMaintenanceGridDataQueryDTO.getSortOptions()) && !agentMaintenanceGridDataQueryDTO.getSortOptions().isEmpty()) {
+            for(DxDataGridCustomSourceSortDTO sortOption: agentMaintenanceGridDataQueryDTO.getSortOptions()) {
+                if (!checkClassHasField(agentMaintenanceGridDataQueryDTO.getDomain(), sortOption.getSelector())) {
                     continue;
                 }
                 if(sortOption.isDesc()) {
@@ -916,28 +935,29 @@ public class InterfaceDAO {
                 }
             }
         }
-        if ((Objects.isNull(sortOptions) || sortOptions.stream().noneMatch(record -> "hostLastImportDate".equals(record.getSelector()))) &&
-                checkClassHasField(domain, "hostLastImportDate")) {
+        if ((Objects.isNull(agentMaintenanceGridDataQueryDTO.getSortOptions())
+                || agentMaintenanceGridDataQueryDTO.getSortOptions().stream().noneMatch(record -> "hostLastImportDate".equals(record.getSelector())))
+                && checkClassHasField(agentMaintenanceGridDataQueryDTO.getDomain(), "hostLastImportDate")) {
             orderList.add(builder.desc(root.get("hostLastImportDate")));
         }
         if (!orderList.isEmpty()) {
             criteria.orderBy(orderList);
         }
         List<T> response = null;
-        if (!Objects.isNull(skipRow) && !Objects.isNull(takeRow) ) {
-            response = session.createQuery(criteria).setFirstResult(skipRow.intValue()).setMaxResults(takeRow.intValue()).list();
+        if (!Objects.isNull(agentMaintenanceGridDataQueryDTO.getSkipRow()) && !Objects.isNull(agentMaintenanceGridDataQueryDTO.getTakeRow()) ) {
+            response = session.createQuery(criteria).setFirstResult(agentMaintenanceGridDataQueryDTO.getSkipRow().intValue()).setMaxResults(agentMaintenanceGridDataQueryDTO.getTakeRow().intValue()).list();
         } else {
             response = session.createQuery(criteria).list();
         }
         return response;
     }
 
-    public <T> Long getPaginatedCountForStgGridDataByBuAndHostMrpType(Class<T> domain, String businessUnit, String hostMrpType, List<String> statuses, String boundType, String moduleCode, List<FilterOptionsDTO> filterOptions)  {
+    public <T> Long getPaginatedCountForStgGridDataByBuAndHostMrpType(AgentMaintenanceGridDataQueryDTO<T> agentMaintenanceGridDataQueryDTO)  {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<Long> criteria = builder.createQuery(Long.class);
-        Root<T> root = criteria.from(domain);
-        List<Predicate> predicates = getPredicatesFroStgGridData(domain, builder, root, businessUnit, hostMrpType, statuses, boundType, moduleCode, filterOptions);
+        Root<T> root = criteria.from(agentMaintenanceGridDataQueryDTO.getDomain());
+        List<Predicate> predicates = getPredicatesFroStgGridData(agentMaintenanceGridDataQueryDTO, builder, root);
         criteria.select(builder.count(root)).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         TypedQuery<Long> response = session.createQuery(criteria);
         return response.getSingleResult();
@@ -1063,24 +1083,25 @@ public class InterfaceDAO {
         }
     }
 
-    private <T> List<Predicate> getPredicatesFroStgGridData(Class<T> domain, CriteriaBuilder builder, Root root, String businessUnit, String hostMrpType, List<String> statuses, String boundType,String moduleCode, List<FilterOptionsDTO> filterOptions) {
+    private <T> List<Predicate> getPredicatesFroStgGridData(AgentMaintenanceGridDataQueryDTO<T> agentMaintenanceGridDataQueryDTO,
+                                                            CriteriaBuilder builder, Root<T> root) {
         List<Predicate> predicates = new ArrayList<>();
         String rStatusField = "rStatus";
-        if(domain == IntSnTransTmp.class) {
+        if(agentMaintenanceGridDataQueryDTO.getDomain() == IntSnTransTmp.class) {
             rStatusField = "RStatus";
         }
         String businessUnitField = "businessUnit";
-        if(domain == StgPersonnel.class) {
+        if(agentMaintenanceGridDataQueryDTO.getDomain() == StgPersonnel.class) {
             businessUnitField = "dfltBusinessUnit";
         }
-        if(hostMrpType != null) {
-            predicates.add(builder.in(root.get("hostMrpType")).value(hostMrpType));
+        if(agentMaintenanceGridDataQueryDTO.getHostMrpType() != null) {
+            predicates.add(builder.in(root.get("hostMrpType")).value(agentMaintenanceGridDataQueryDTO.getHostMrpType()));
         }
-        if(statuses != null && statuses.size() > 0){
-            if(boundType.equalsIgnoreCase("in")) {
-                predicates.add(builder.in(root.get(rStatusField)).value(statuses));
-            } else if(boundType.equalsIgnoreCase("out")) {
-                predicates.add(builder.in(root.get("transtat")).value(statuses));
+        if(agentMaintenanceGridDataQueryDTO.getStatuses() != null && agentMaintenanceGridDataQueryDTO.getStatuses().size() > 0){
+            if(agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("in")) {
+                predicates.add(builder.in(root.get(rStatusField)).value(agentMaintenanceGridDataQueryDTO.getStatuses()));
+            } else if(agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("out")) {
+                predicates.add(builder.in(root.get("transtat")).value(agentMaintenanceGridDataQueryDTO.getStatuses()));
             }
         } else {
             List<String> excludedStatuses = new ArrayList(){
@@ -1089,30 +1110,30 @@ public class InterfaceDAO {
                     add("C");
                 }
             };
-            if(boundType.equalsIgnoreCase("in")) {
+            if(agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("in")) {
                 excludedStatuses.add("A");
                 predicates.add(root.get(rStatusField).in(excludedStatuses).not());
-            } else if(boundType.equalsIgnoreCase("out")) {
+            } else if(agentMaintenanceGridDataQueryDTO.getBoundType().equalsIgnoreCase("out")) {
                 excludedStatuses.add("R");
                 predicates.add(root.get("transtat").in(excludedStatuses).not());
             }
         }
 
-        if(moduleCode != null) {
-            if (moduleCode.contains(";")) {
+        if(agentMaintenanceGridDataQueryDTO.getModuleCode() != null) {
+            if (agentMaintenanceGridDataQueryDTO.getModuleCode().contains(";")) {
                 List<String> moduleCodeList = new ArrayList<>();
-                moduleCodeList = Arrays.asList(moduleCode.split(";"));
+                moduleCodeList = Arrays.asList(agentMaintenanceGridDataQueryDTO.getModuleCode().split(";"));
                 predicates.add(builder.in(root.get("moduleCode")).value(moduleCodeList));
             } else {
-                predicates.add(builder.in(root.get("moduleCode")).value(moduleCode));
+                predicates.add(builder.in(root.get("moduleCode")).value(agentMaintenanceGridDataQueryDTO.getModuleCode()));
             }
         }
 
-        if(!Objects.isNull(filterOptions) && !filterOptions.isEmpty()) {
-            applyFilterOptions(domain, builder, predicates, root, filterOptions);
+        if(!Objects.isNull(agentMaintenanceGridDataQueryDTO.getFilterOptions()) && !agentMaintenanceGridDataQueryDTO.getFilterOptions().isEmpty()) {
+            applyFilterOptions(agentMaintenanceGridDataQueryDTO.getDomain(), builder, predicates, root, agentMaintenanceGridDataQueryDTO.getFilterOptions());
         }
 
-        predicates.add(builder.in(root.get(businessUnitField)).value(businessUnit));
+        predicates.add(builder.in(root.get(businessUnitField)).value(agentMaintenanceGridDataQueryDTO.getBusinessUnit()));
         return predicates;
     }
 
@@ -1125,6 +1146,27 @@ public class InterfaceDAO {
             return !Objects.isNull(field);
         } catch (NoSuchFieldException e) {
             return checkClassHasField(domain.getSuperclass(), fieldName);
+        }
+    }
+
+    private <T> void renameClobFieldNames(Class <T> domain, List <FilterOptionsDTO> filterOptions, List <DxDataGridCustomSourceSortDTO> sortOptions) {
+        String[] clobFieldNames = {"errorMsg", "purchaseText", "purchaseHeaderText"};
+        if (!Objects.isNull(filterOptions) && !filterOptions.isEmpty()) {
+            for (FilterOptionsDTO filterOption : filterOptions) {
+                if (Arrays.asList(clobFieldNames).contains(filterOption.getFieldName())
+                        && checkClassHasField(domain, filterOption.getFieldName() + "Clob")) {
+                        filterOption.setFieldName(filterOption.getFieldName() + "Clob");
+                }
+            }
+        }
+
+        if (!Objects.isNull(sortOptions) && !sortOptions.isEmpty()) {
+            for (DxDataGridCustomSourceSortDTO sortOption : sortOptions) {
+                if (Arrays.asList(clobFieldNames).contains(sortOption.getSelector())
+                        && checkClassHasField(domain, sortOption.getSelector() + "Clob")) {
+                        sortOption.setSelector(sortOption.getSelector() + "Clob");
+                }
+            }
         }
     }
 }

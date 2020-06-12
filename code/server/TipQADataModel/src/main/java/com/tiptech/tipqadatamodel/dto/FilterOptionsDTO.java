@@ -1,8 +1,9 @@
-// LINT_TAG 178ACE5745152ED7EB650CCA3378FB4BE54EDFE1BFD8BD05D95AD44D1F9935E2
+// LINT_TAG F454625F497EC84050F0EA5B7335419B6396EFEA3E690BD3AD5132B9D2D97ABE
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 
 public class FilterOptionsDTO {
     String fieldName;
@@ -67,5 +68,41 @@ public class FilterOptionsDTO {
 
     public void setFilterDataType(String filterDataType) {
         this.filterDataType = filterDataType;
+    }
+
+    public int getSize() {
+        switch (this.filterDataType) {
+            case "string":
+                return Objects.isNull(this.stringValues) ? 0 : this.stringValues.size();
+            case "number":
+                return Objects.isNull(this.numberValues) ? 0 : this.numberValues.size();
+            case "date":
+                return Objects.isNull(this.dateValues) ? 0 : this.dateValues.size();
+            default:
+                return 0;
+        }
+    }
+
+    public void divideIntoChunk(int fromIndex, int toIndex) {
+        switch (this.filterDataType) {
+            case "string":
+                if (!Objects.isNull(this.stringValues)) {
+                    this.stringValues = this.stringValues.subList(fromIndex, toIndex);
+                }
+                break;
+            case "number":
+                if (!Objects.isNull(this.numberValues)) {
+                    this.numberValues = this.numberValues.subList(fromIndex, toIndex);
+                }
+                break;
+            case "date":
+                if (!Objects.isNull(this.dateValues)) {
+                    this.dateValues = this.dateValues.subList(fromIndex, toIndex);
+                }
+                break;
+            default:
+                break;
+
+        }
     }
 }
