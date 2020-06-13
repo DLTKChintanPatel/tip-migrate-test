@@ -117,6 +117,18 @@ class AmCommodityCodeListController extends CommodityToCommonRelation {
     changeSelectedRow(){
         let dataGrid = getGridInstance(this.amCommodityCodeListGridContainer);
         dataGrid.selectRows(this.amcommoditytocommonrelationdomain.currentCommodityCodeData, false);
+        this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex );
+    }
+
+    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
+    scrollToSelectedListRow(dataGrid, rowIndex) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
+            }
+        }
     }
 
     isEmpty(obj) {

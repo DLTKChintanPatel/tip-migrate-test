@@ -62,7 +62,7 @@ class AmAuditTypeListController extends AuditTypeToCommonRelationController {
                 this.changeSelectedRow();
             }else{
                 e.component.selectRowsByIndexes(0);
-                this.domain.currentAuditTypeData = e.component.getSelectedRowsData()[0]
+                this.domain.currentAuditTypeData = e.component.getSelectedRowsData()[0];
                 dataGrid.option("focusedRowIndex", this.domain.currentRecordIndex );
             }   
             this.mapSource.filter(filter ? filter: null);
