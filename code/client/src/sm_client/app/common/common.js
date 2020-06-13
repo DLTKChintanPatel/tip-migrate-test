@@ -1,4 +1,4 @@
-// LINT_TAG 429F3AABA03B77FCC19EAAE6DB7EA14083FB8CB59684C51FBB17F58ED81ECE78
+// LINT_TAG 99BF76C01D38983173A43C0B81F8009C7006F40AF439E26DF74787F395763486
 import angular from 'angular';
 import RestServiceProvider from './dataservice/restServiceProvider';
 import DataService from './dataservice/dataService';
@@ -40,7 +40,9 @@ export default angular.module('app.common', [
                     if (valid) {
                         element.removeClass('invalid-number-format');
                     } else {
-                        element.focus();
+                        setTimeout(() => {
+                            element.focus();
+                        }, 0);
                         element.addClass('invalid-number-format');
                     }
                     // if (typeof value == 'number') {
@@ -63,7 +65,9 @@ export default angular.module('app.common', [
                             modelCtrl.$modelValue = value;
                             element.removeClass('invalid-number-range');
                         } else {
-                            element.focus();
+                            setTimeout(() => {
+                                element.focus();
+                            }, 0);
                             element.addClass('invalid-number-range');
                         }
                     } else {

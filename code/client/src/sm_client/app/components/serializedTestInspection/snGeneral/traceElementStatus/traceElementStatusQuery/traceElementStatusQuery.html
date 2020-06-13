@@ -176,13 +176,13 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ITEM_TYPE}}">{{vm.vari[0].ITEM_TYPE}}</legend>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4">
-                                <input type="checkbox" ng-model="vm.domain.queryObject.engineering" ng-true-value="'T'" ng-false-value="'F'"> <label>{{vm.vari[0].ENGINEERING}} </label> 
+                                <input type="checkbox" ng-model="vm.domain.queryObject.engineering" ng-true-value="'T'" ng-false-value="'F'"> <label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENGINEERING}} </label> 
                             </div>
                             <div class="col-md-4">
-                                <input type="checkbox" ng-model="vm.domain.queryObject.manufacturing" ng-true-value="'T'" ng-false-value="'F'"><label>{{vm.vari[0].MANUFACTURING}} </label> 
+                                <input type="checkbox" ng-model="vm.domain.queryObject.manufacturing" ng-true-value="'T'" ng-false-value="'F'"><label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MANUFACTURING}} </label> 
                             </div>
                             <div class="col-md-4">
-                                <input type="checkbox" ng-model="vm.domain.queryObject.phatom" ng-true-value="'T'" ng-false-value="'F'"><label>{{vm.vari[0].PHANTOM}} </label> 
+                                <input type="checkbox" ng-model="vm.domain.queryObject.phatom" ng-true-value="'T'" ng-false-value="'F'"><label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PHANTOM}} </label> 
                             </div>
                         </div>
                     </fieldset>
