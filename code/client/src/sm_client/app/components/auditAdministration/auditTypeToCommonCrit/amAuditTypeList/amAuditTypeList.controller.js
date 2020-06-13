@@ -36,6 +36,8 @@ class AmAuditTypeListController extends AuditTypeToCommonRelationController {
             pageSize: 10
         }
         gridConfig['height'] = 500
+        gridConfig.keyExpr = [ 'amTypePk', 'businessUnit' ];
+        gridConfig.focusedRowEnabled = true;
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
         }
@@ -61,6 +63,7 @@ class AmAuditTypeListController extends AuditTypeToCommonRelationController {
             }else{
                 e.component.selectRowsByIndexes(0);
                 this.domain.currentAuditTypeData = e.component.getSelectedRowsData()[0]
+                dataGrid.option("focusedRowIndex", this.domain.currentRecordIndex );
             }   
             this.mapSource.filter(filter ? filter: null);
             this.mapSource.sort(sortOptions ? sortOptions:null);
@@ -103,6 +106,7 @@ class AmAuditTypeListController extends AuditTypeToCommonRelationController {
     changeSelectedRow(){
         let dataGrid = getGridInstance(this.amAuditTypeListGridContainer);
         dataGrid.selectRows(this.domain.currentAuditTypeData, false);
+        dataGrid.option("focusedRowIndex", this.domain.currentRecordIndex );
     }
 
     isEmpty(obj) {
