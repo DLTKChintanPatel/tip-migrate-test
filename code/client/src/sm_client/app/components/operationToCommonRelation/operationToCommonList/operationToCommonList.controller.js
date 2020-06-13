@@ -19,6 +19,7 @@ class OperationToCommonListController extends OperationToCommonRelationControlle
         this.operationToCommonListGridData = [];
         this.warningMessage = "";
         this.domain.createNewDisable = true;
+        this.firstLoad = true;
         this.loadData();
         let self1 = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
@@ -75,42 +76,46 @@ class OperationToCommonListController extends OperationToCommonRelationControlle
             superOnContentReady( e );
             let dataGrid = getGridInstance( self.operationToCommonListGridContainer );
 
-            if ( this.domain.operationToCommonGridData.length > 0 ) {
-                let filter = dataGrid.getCombinedFilter();
-                $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+            
+            if ( this.firstLoad ) {
+                this.firstLoad = false;
+                if ( this.domain.operationToCommonGridData.length > 0 ) {
+                    let filter = dataGrid.getCombinedFilter();
+                    $log.info( 'filter', filter );
+                    let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
-                let lastSelectedRow = self.domain.currentSelectedOperationRecord;
-                let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && ( lastSelectedRow == null || angular.equals( lastSelectedRow, {} ) ) ) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.operationToCommonRowData = e.component.getSelectedRowsData( 0 )[0];
-                    if ( self.operationToCommonRowData ) {
-                        this.domain.currentSelectedOperationRecord = self.operationToCommonRowData;
+                    let lastSelectedRow = self.domain.currentSelectedOperationRecord;
+                    let keys = dataGrid.getSelectedRowKeys();
+                    if ( keys.length == 0 && ( lastSelectedRow == null || angular.equals( lastSelectedRow, {} ) ) ) {
+                        e.component.selectRowsByIndexes( 0 );
+                        self.operationToCommonRowData = e.component.getSelectedRowsData( 0 )[0];
+                        if ( self.operationToCommonRowData ) {
+                            this.domain.currentSelectedOperationRecord = self.operationToCommonRowData;
+                        }
+                    } else if ( lastSelectedRow ) {
+                        this.changeSelectedRow();
                     }
-                } else if ( lastSelectedRow ) {
-                    this.changeSelectedRow();
-                }
 
-                self.mapSource.filter( filter ? filter : null );
-                self.mapSource.sort( sortOptions ? sortOptions : null );
+                    self.mapSource.filter( filter ? filter : null );
+                    self.mapSource.sort( sortOptions ? sortOptions : null );
 
-                self.domain.currentOperationToCommonGridResults = self.mapSource.store()._array;
+                    self.domain.currentOperationToCommonGridResults = self.mapSource.store()._array;
 
-                let self_ = this;
-                if ( filter || sortOptions ) {
-                    self_.mapSource.load()
-                        .done( function ( items ) {
-                            $log.info( 'My filtered datasource', items );
-                            self_.domain.currentOperationToCommonGridResults = items;
-                            if ( !self_.domain.firstLoad ) {
-                                self_.domain.currentRecordIndex = 0;
-                                self_.setRecord( ( self.domain.currentOperationToCommonGridResults[self_.domain.currentRecordIndex] ), self.parentScope );
-                                self_.changeSelectedRow();
-                            } else {
-                                self_.domain.firstLoad = false;
-                            }
-                        } );
+                    let self_ = this;
+                    if ( filter || sortOptions ) {
+                        self_.mapSource.load()
+                            .done( function ( items ) {
+                                $log.info( 'My filtered datasource', items );
+                                self_.domain.currentOperationToCommonGridResults = items;
+                                if ( !self_.domain.firstLoad ) {
+                                    self_.domain.currentRecordIndex = 0;
+                                    self_.setRecord( ( self.domain.currentOperationToCommonGridResults[self_.domain.currentRecordIndex] ), self.parentScope );
+                                    self_.changeSelectedRow();
+                                } else {
+                                    self_.domain.firstLoad = false;
+                                }
+                            } );
+                    }
                 }
             }
         };
