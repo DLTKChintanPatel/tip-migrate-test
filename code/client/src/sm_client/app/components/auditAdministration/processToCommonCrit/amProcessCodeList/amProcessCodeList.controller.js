@@ -116,7 +116,7 @@ class AmProcessCodeListController extends ProcessToCommonRelation {
 
     changeSelectedRow(){
         let dataGrid = getGridInstance(this.amProcessCodeListGridContainer);
-        dataGrid.selectRows(this.domain.currentProcessData, false);
+        dataGrid.selectRows(this.domain.currentProcessCodeData, false);
     }
 
     isEmpty(obj) {
