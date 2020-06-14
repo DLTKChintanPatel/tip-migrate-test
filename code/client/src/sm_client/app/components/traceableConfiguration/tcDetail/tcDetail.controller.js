@@ -1,4 +1,4 @@
-// LINT_TAG 107237632AC9F96454E19A88A49441845191D90F154C1C98EDE3D89337265DDE
+// LINT_TAG 533586CAA96D986DCBE9B34398697FDC8241DCAF3F673CAAF3F04C5D20A0645D
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -30,6 +30,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.UlCompleteDefer = [];
         this.haveChangesBeenMade = false;
         this.rowConfirmationChanged = false;
+        this.domain.deviceApprovalForCompletion = false;
         // this.hasAddData = false;
         this.lowerLevelPartNumberEditingStart = false;
         this.lowerLevelReceiverNumEditingStart = false;
@@ -1979,9 +1980,11 @@ class TcDetailController extends TraceableConfigurationController {
     deviceApproveClick (completedUpperLevels) {
         if ( !this.snSetupObj.deviceApprSkillLevel || this.userData.empSkillLevel.includes( this.snSetupObj.deviceApprSkillLevel ) ) {
             if (!this.massDataEntry) {
+                this.domain.deviceApprovalForCompletion = false;
                 this.promptForPasswordValidation();
             } else if (completedUpperLevels) {
                 if (completedUpperLevels.length > 0) {
+                    this.domain.deviceApprovalForCompletion = true;
                     this.promptForPasswordValidation(completedUpperLevels);
                 } else {
                     this.domain.upperLevelsToApprove = [];
@@ -1989,6 +1992,7 @@ class TcDetailController extends TraceableConfigurationController {
                 }
             } else {
                 this.getRealSelectedUpperLevels().then(upperLevels => {
+                    this.domain.deviceApprovalForCompletion = false;
                     upperLevels = upperLevels.map(upperLevel => upperLevel.snUpperLevel);
                     this.promptForPasswordValidation(upperLevels);
                 });
