@@ -1,4 +1,4 @@
-// LINT_TAG A2924698D66DB9CE99DDED1AB52B76749FEDEA58D01DE98F6342B0B845A7F283
+// LINT_TAG E965050A9DE3B164D7C499F739DD4B2D77FB16B0FF162E5BB85AC6BEC207C2BD
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -15,15 +15,22 @@ class DeviceApprovalController extends TraceableConfigurationController {
         this.userData = this.dataService.getUser().getUserData();
         this.$scope = $scope;
 
-        this.deviceApproved = this.traceableconfigurationdomain.tcSelectedRow.deviceApproved  == "T" ? true: false;
-        this.isSerialized = this.traceableconfigurationdomain.snUpperLevel.ulSerialNumber ? true: false;
+        if (!this.domain.upperLevelsToApprove) {
+            this.selectedUpperLevel = this.traceableconfigurationdomain.snUpperLevel;
+        } else {
+            this.selectedUpperLevel = this.domain.upperLevelsToApprove[0];
+        }
+
+        this.deviceApproved = this.selectedUpperLevel.deviceApproved  == "T" ? true: false;
+        this.isSerialized = this.selectedUpperLevel.ulSerialNumber ? true: false;
         this.approveDeviceHistoryButtonDisabled = this.deviceApproved ? false : true;
         this.isCheckOpenNC = true;
         this.isCheckClosedNonAcceptedDispoNC = true;
         this.preventMessageDeviceAppr = ""
         this.snSetupObj = null
         this.deviceApprHistGridContainer = "deviceApprHistGridContainer"
-        this.deviceApprHistGridData = []
+        this.deviceApprHistGridData = [];
+        this.upperLevelIndex = 0;
         
         this.setWarningVisitedFlags();
 
@@ -40,7 +47,25 @@ class DeviceApprovalController extends TraceableConfigurationController {
         
         super.activate();  
         this.getSnSetUp();
-        this.setBraodcasts()
+        this.setBraodcasts();
+    }
+
+    nextUpperLevel () {
+        if (this.domain.upperLevelsToApprove && this.upperLevelIndex < this.domain.upperLevelsToApprove.length - 1) {
+            this.upperLevelIndex++;
+            this.deviceApproved = this.domain.upperLevelsToApprove[this.upperLevelIndex].deviceApproved  == "T" ? true : false;
+            this.isSerialized = this.domain.upperLevelsToApprove[this.upperLevelIndex].ulSerialNumber ? true : false;
+            this.approveDeviceHistoryButtonDisabled = this.deviceApproved ? false : true;
+            this.selectedUpperLevel = this.domain.upperLevelsToApprove[this.upperLevelIndex];
+            this.exceptionTxt = null;
+        } else {
+            this.domain.finishedDeviceApproval = true;
+            if (this.$state.current.name.includes("sfetraceableconfiguration")) {
+                this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
+            } else {
+                this.$state.go('app.traceableconfiguration.tcdetail');
+            }
+        }
     }
 
     setBraodcasts(){
@@ -92,14 +117,14 @@ class DeviceApprovalController extends TraceableConfigurationController {
             loginId: this.userData.loginId,
             businessUnit: this.userData.businessUnit,
             masterBusinessUnit: this.userData.masterBusinessUnit, 
-            orderNum: this.traceableconfigurationdomain.snUpperLevel.workOrder,
-            partNumber: this.traceableconfigurationdomain.snUpperLevel.ulPartNumber,     
-            serialNumber: this.traceableconfigurationdomain.snUpperLevel.ulSerialNumber,
-            dateCode: this.traceableconfigurationdomain.snUpperLevel.ulDateCode,
-            heatCode: this.traceableconfigurationdomain.snUpperLevel.ulHeatCode,
-            lotCode: this.traceableconfigurationdomain.snUpperLevel.ulLotCode,
+            orderNum: this.selectedUpperLevel.workOrder,
+            partNumber: this.selectedUpperLevel.ulPartNumber,     
+            serialNumber: this.selectedUpperLevel.ulSerialNumber,
+            dateCode: this.selectedUpperLevel.ulDateCode,
+            heatCode: this.selectedUpperLevel.ulHeatCode,
+            lotCode: this.selectedUpperLevel.ulLotCode,
             // lotCode: this.tcdata.isSerialized? null : this.tcdata.ulLotCode, 
-            traceCode: this.traceableconfigurationdomain.snUpperLevel.ulTraceCode,
+            traceCode: this.selectedUpperLevel.ulTraceCode,
             checkException: true,
             useDeviceHistoryRecordsOnly: this.useDeviceHistoryRecordsOnly,
             // isSerialised : this.tcdata.isSerialized          
@@ -128,20 +153,20 @@ class DeviceApprovalController extends TraceableConfigurationController {
             loginId: this.userData.loginId,
             businessUnit: this.userData.businessUnit,
             masterBusinessUnit: this.userData.masterBusinessUnit, 
-            orderNum: this.traceableconfigurationdomain.snUpperLevel.workOrder,
-            partNumber: this.traceableconfigurationdomain.snUpperLevel.ulPartNumber,     
-            serialNumber: this.traceableconfigurationdomain.snUpperLevel.ulSerialNumber,
-            dateCode: this.traceableconfigurationdomain.snUpperLevel.ulDateCode,
-            heatCode: this.traceableconfigurationdomain.snUpperLevel.ulHeatCode, 
-            lotCode: this.traceableconfigurationdomain.snUpperLevel.ullotCode,
+            orderNum: this.selectedUpperLevel.workOrder,
+            partNumber: this.selectedUpperLevel.ulPartNumber,     
+            serialNumber: this.selectedUpperLevel.ulSerialNumber,
+            dateCode: this.selectedUpperLevel.ulDateCode,
+            heatCode: this.selectedUpperLevel.ulHeatCode, 
+            lotCode: this.selectedUpperLevel.ullotCode,
             // lotCode: this.tcdata.isSerialized? null :  this.tcdata.ulLotCode, 
-            traceCode: this.traceableconfigurationdomain.snUpperLevel.ulTraceCode,
+            traceCode: this.selectedUpperLevel.ulTraceCode,
             approved: !this.deviceApproved            
         };       
         this.deviceapprovalservice.getapproveDeviceApproval(param).then(response => {
             this.deviceApproved = !this.deviceApproved;
             this.exceptionTxt = response.results.join("\n");
-            this.traceableconfigurationdomain.tcSelectedRow.deviceApproved = this.deviceApproved === true ? "T" : "F";
+            this.selectedUpperLevel.deviceApproved = this.deviceApproved === true ? "T" : "F";
             this.setApproveDeviceHistoryButtonLabel(this.deviceApproved);
             if (!this.deviceApproved) {
                 this.approveDeviceHistoryButtonDisabled = true;     
@@ -150,13 +175,7 @@ class DeviceApprovalController extends TraceableConfigurationController {
     }
 
     onclickDone(){
-        // this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
-        if(this.$state.current.name.includes("sfetraceableconfiguration")){
-            this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
-        }
-        else{
-            this.$state.go('app.traceableconfiguration.tcdetail');
-        }
+	this.nextUpperLevel();
     }
 
     onclickClear(){
@@ -340,7 +359,7 @@ class DeviceApprovalController extends TraceableConfigurationController {
 
     openDeviceApprHistoryModal(){
         let params ={
-            ulsn: this.traceableconfigurationdomain.tcSelectedRow.ulsn,
+            ulsn: this.selectedUpperLevel.ulsn,
             businessUnit: this.userData.businessUnit
         }
         this.deviceapprovalservice.getSnUpperLevelHistory(params).then(data =>{
