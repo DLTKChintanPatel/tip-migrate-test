@@ -1,4 +1,4 @@
-// LINT_TAG FBD94B52DE6EA83F4482AF0514286963927169972F5356D9338405314B6814C6
+// LINT_TAG 34B1C9F29C507F813166C770600E3FEACACF4751686A514EA618100ACDFD4239
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -32,8 +32,8 @@ class GtResultsController extends GtProcessController {
             if (gtTypeObj) {
                 lookUpUIElementById["startDate"].isReadOnly = gtTypeObj.lockCalStartdate == "T";
                 lookUpUIElementById["locationCode"].isRequiredIconVisible = gtTypeObj.issuedToValidate == 'V';
-                lookUpUIElementById["supplier"].isRequiredIconVisible = gtTypeObj.supValidate == "V";
-                lookUpUIElementById["siteCode"].isRequiredIconVisible = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && gtTypeObj.supValidate == "V";
+                lookUpUIElementById["supplier"].isRequiredIconVisible = gtTypeObj.supValidate == "V" && gtMasterRec.calIntOrExt == "E";
+                lookUpUIElementById["siteCode"].isRequiredIconVisible = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && gtTypeObj.supValidate == "V" && gtMasterRec.calIntOrExt == "E";
 
                 if (recordType == "C") {
                     //40820 - Removed condition to check for Completed By and Completed Date regardless of internal or external

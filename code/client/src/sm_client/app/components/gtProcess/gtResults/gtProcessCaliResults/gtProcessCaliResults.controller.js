@@ -1,4 +1,4 @@
-// LINT_TAG 44EFD6A4891327E3B72FFC6E51ACF709C47A36662A759DE499F5E10E59A5215E
+// LINT_TAG 5B9A5BCC62D0ED98293F0C6B912D56F61C1A0834099F7660148EBB8D7EDC74EB
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -768,17 +768,17 @@ class GtProcessCaliResultsController extends GtResultController {
     }
 
     validateBeforeSave() {
-        if (this.domain.gtType.supValidate == 'V' && !this.currentCalibRec.supplier) {
+        if (this.domain.gtType.supValidate == 'V' && !this.currentCalibRec.supplier && this.currentCalibRec.gtMasterRec.calIntOrExt == "E") {
             this.warningMessage = this.vari[0].ENTER_VALID_SUPPLIER;
             angular.element("#gtCalibResultsWarningModal").modal("show");
             return false;
         }
-        if (this.currentCalibRec.startDate && this.currentCalibRec.completeDate &&
-            (this.currentCalibRec.startDate > this.currentCalibRec.completeDate)) {
-            this.warningMessage = this.vari[0].COMPLETION_DATE_CANNOT_PRECEDE_START_DATE;
-            angular.element("#gtCalibResultsWarningModal").modal("show");
-            return false;
-        }
+        // if (this.currentCalibRec.startDate && this.currentCalibRec.completeDate &&
+        //     (this.currentCalibRec.startDate > this.currentCalibRec.completeDate)) {
+        //     this.warningMessage = this.vari[0].COMPLETION_DATE_CANNOT_PRECEDE_START_DATE;
+        //     angular.element("#gtCalibResultsWarningModal").modal("show");
+        //     return false;
+        // }
         return true;
     }
 
@@ -806,12 +806,12 @@ class GtProcessCaliResultsController extends GtResultController {
             angular.element("#gtCalibResultsWarningModal").modal("show");
             return;
         }
-        if (this.currentCalibRec.startDate && this.currentCalibRec.completeDate &&
-            (this.currentCalibRec.startDate > this.currentCalibRec.completeDate)) {
-            this.warningMessage = this.vari[0].COMPLETION_DATE_CANNOT_PRECEDE_START_DATE;
-            angular.element("#gtCalibResultsWarningModal").modal("show");
-            return false;
-        }
+        // if (this.currentCalibRec.startDate && this.currentCalibRec.completeDate &&
+        //     (this.currentCalibRec.startDate > this.currentCalibRec.completeDate)) {
+        //     this.warningMessage = this.vari[0].COMPLETION_DATE_CANNOT_PRECEDE_START_DATE;
+        //     angular.element("#gtCalibResultsWarningModal").modal("show");
+        //     return false;
+        // }
         // Criteria validation  gtType.statusRequired == 'T'
 
         if (ignoreReqToolValidation || this.validateRequiredTools()) {
