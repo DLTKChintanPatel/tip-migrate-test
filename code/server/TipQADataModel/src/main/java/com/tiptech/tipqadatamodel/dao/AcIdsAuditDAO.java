@@ -18,7 +18,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository(value = "acIdsAuditDAO")
 public class AcIdsAuditDAO {
-    final static Logger logger = LogManager.getLogger(TmPersonnelDAO.class);
+    final static Logger logger = LogManager.getLogger(AcIdsAuditDAO.class);
 
     @Autowired
     private SessionFactory sessionFactory;
