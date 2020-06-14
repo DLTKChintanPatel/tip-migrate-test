@@ -237,7 +237,7 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].ITEM_STATUS}}</legend>
                         <div class="row margin-btn-rows">   
                             <div class="col-md-4 col-sm-6">
-                                <label style="float:right">{{ vm.vari[0].LAST_OPERATION}}</label>
+                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Last_Operation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LAST_OPERATION}}</label>
                             </div>
                             <div class="col-md-8 col-sm-6">
                                 <input type="text" ng-model="vm.itemStatus.lastOperation" class="form-control"  ng-disabled="true" name="none" autocomplete="off">
@@ -245,7 +245,7 @@
                         </div>
                         <div class="row margin-btn-rows">   
                             <div class="col-md-4 col-sm-6">
-                                <label style="float:right">{{ vm.vari[0].STEP_ORDER}}</label>
+                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].STEP_ORDER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="number" ng-model="vm.itemStatus.stepOrder" class="form-control" ng-disabled="true">
@@ -253,7 +253,7 @@
                         </div>
                         <div class="row margin-btn-rows">   
                             <div class="col-md-4 col-sm-6">
-                                <label style="float:right">{{ vm.vari[0].SUB_STEP_ORDER}}</label>
+                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SUB_STEP_ORDER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="number" ng-model="vm.itemStatus.subStepOrder" class="form-control" ng-disabled="true">
@@ -261,7 +261,7 @@
                         </div>
                         <div class="row margin-btn-rows">   
                             <div class="col-md-4 col-sm-6">
-                                <label style="float:right">{{ vm.vari[0].PART_REVISION}}</label>
+                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_REVISION}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="text" ng-model="vm.itemStatus.partRevision" class="form-control" ng-disabled="true" name="none" autocomplete="off">
@@ -269,7 +269,7 @@
                         </div>
                         <div class="row margin-btn-rows">   
                             <div class="col-md-4 col-sm-6">
-                                <label style="float:right">{{ vm.vari[0].PASS_OR_FAIL}}</label>
+                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Pass_Fail_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PASS_OR_FAIL}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="number" ng-model="vm.itemStatus.passOrFail" class="form-control" ng-disabled="true">
@@ -277,7 +277,7 @@
                         </div>
                         <div class="row margin-btn-rows">   
                             <div class="col-md-4 col-sm-6">
-                                <label style="float:right">{{ vm.vari[0].NEXT_OPERATION}}</label>
+                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Next_Operation_Local', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].NEXT_OPERATION}}</label>
                             </div>
                             <div class="col-md-8 col-sm-6">
                                 <input type="text" ng-model="vm.itemStatus.nextOperation" class="form-control"  ng-disabled="true" name="none" autocomplete="off">
@@ -285,7 +285,7 @@
                         </div>
                         <div class="row margin-btn-rows">   
                             <div class="col-md-4 col-sm-6">
-                                <label style="float:right">{{ vm.vari[0].OPERATOR}}</label>
+                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Operator_Local', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].OPERATOR}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="text" ng-model="vm.itemStatus.operator" class="form-control"  ng-disabled="true" name="none" autocomplete="off">
@@ -293,7 +293,7 @@
                         </div>
                         <div class="row margin-btn-rows">   
                             <div class="col-md-4 col-sm-6">
-                                <label style="float:right">{{ vm.vari[0].DATE_OF_OPERATION}}</label>
+                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Date_of_Operation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_OF_OPERATION}}</label>
                             </div>
                             <div class="col-md-8 col-sm-6">
                                 <input type="text" ng-model="vm.itemStatus.dateoptime" class="form-control"  ng-disabled="true" name="none" autocomplete="off">
@@ -301,7 +301,7 @@
                         </div>
                         <div class="row margin-btn-rows">   
                             <div class="col-md-4 col-sm-6">
-                                <label style="float:right">{{ vm.vari[0].NC_SEQUENCE_NUMBER}}</label>
+                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('NC_Sequence_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].NC_SEQUENCE_NUMBER}}</label>
                             </div>
                             <div class="col-md-8 col-sm-6">
                                 <input type="text" ng-model="vm.itemStatus.ncSeqNum" class="form-control"  ng-disabled="true" name="none" autocomplete="off">
