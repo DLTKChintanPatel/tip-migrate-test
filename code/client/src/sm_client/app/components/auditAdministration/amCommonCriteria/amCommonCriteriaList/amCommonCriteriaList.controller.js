@@ -19,8 +19,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
 
         this.amCommonCriteriaListGridContainer = this.enums.AM_COMMON_CRITERIA_LIST_GRID_CONTAINER;
         this.amCommonCriteriaListGenericName = this.enums.AM_COMMON_CRITERIA_LIST_GENERIC_NAME;
-        this.amCommonCriteriaHistoryListGridContainer = this.enums.AM_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
-        this.amCommonCriteriaHistoryListGenericName = this.enums.AM_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME;
+
         this.amCommonCriteriaList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;

@@ -346,6 +346,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
                     angular.element( "#amCommonCriteriaAuditTrailModal" ).modal( "show" );
                     this.auditMemoText = "";
                     this.amCommonCriteriaHistoryListGridConfig = this.listGetGridConfig( this );
+                    this.amCommonCriteriaHistoryListGenericName = this.enums.AM_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME;
                     this.amCommonCriteriaHistoryList = [];
                     if ( data.auditCommonCriteriaList ) {
                         this.amCommonCriteriaHistoryList = data.auditCommonCriteriaList;
@@ -402,9 +403,9 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         gridConfig.onInitNewRow = ( e ) => {
             $log.info( 'onInitNewRow', e );
         };
-        gridConfig.stateStoring = initGridStateStoring( self, self.amCommonCriteriaListGridContainer, self.amCommonCriteriaListGenericName );
+        gridConfig.stateStoring = initGridStateStoring( self, self.amCommonCriteriaHistoryListGridContainer, self.amCommonCriteriaHistoryListGenericName ); 
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.amCommonCriteriaListGridContainer, self.amCommonCriteriaListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+            getToolBarConfig( e, self, self.amCommonCriteriaHistoryListGridContainer, self.amCommonCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
             //Add pivot grid button
             activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
         };
