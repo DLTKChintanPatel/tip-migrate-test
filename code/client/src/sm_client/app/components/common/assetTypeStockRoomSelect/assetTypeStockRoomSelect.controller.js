@@ -1,4 +1,4 @@
-// LINT_TAG BF45171A783B5D71AE506B52FC8CF67523D811BF30454B638F296D9130741A76
+// LINT_TAG 1E8C7990DD11E370550FB31D38642ECCFC04738DE0FDE747D6CCEB4B5FB6B96A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -14,8 +14,9 @@ class AssetTypeStockRoomSelectController {
         this.dataService = dataService;
         this.timeout = $timeout;
         this.scope = $scope;
-        this.assetTypeStockRoomListGridContainer = 'assetTypeStockRoomListGridContainer';
         this.enums = new Enums();
+        this.assetTypeStockRoomListGridContainer = this.enums.ASSET_TYPE_STOCK_ROOM_LIST_GRID_CONTAINER;
+        this.assetTypeStockRoomListGenericName = this.enums.ASSET_TYPE_STOCK_ROOM_LIST_GENERIC_NAME;
         this.$scope = $scope;
         this.$compile = $compile;
         // this.userData = this.dataService.getUser().getUserData();
@@ -42,7 +43,7 @@ class AssetTypeStockRoomSelectController {
         if (!this.vari) {
             this.vari = this.dataService.returnLanguage();
         }
-        if (!this.assetTypeStockRoomListGridConfig) {
+        if (!this.assetTypeStockRoomListGridConfig && !noSelect) {
             this.assetTypeStockRoomListGridConfig = this.getAssetTypeStockRoomListGridConfig();
         }
         this.gtStockRoomListWithDups = [];
@@ -108,36 +109,37 @@ class AssetTypeStockRoomSelectController {
     }
 
     getAssetTypeStockRoomListGridConfig() {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getAssetTypeStockRoomListGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['bindingOptions'] = {
+        gridConfig.columns = this.getAssetTypeStockRoomListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
-        gridConfig['height'] = 320;
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {
+        gridConfig.height = 320;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
             $log.info('onContentReady');
             let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-                this.selectedRow = e.component.getSelectedRowsData()[0];
-                this.isOKDisabled = this.selectedRow ? false : true;
+                self.selectedRow = e.component.getSelectedRowsData()[0];
+                self.isOKDisabled = self.selectedRow ? false : true;
             }
         };
-        gridConfig['onRowClick'] = (e) => {
+        gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickAssetTypeStockRoomOkFunction();
+                self.timeout(() => {
+                    self.clickAssetTypeStockRoomOkFunction();
                 }, 0);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            this.selectedRow = e.component.getSelectedRowsData()[0];
-            this.isOKDisabled = this.selectedRow ? false : true;
+            self.selectedRow = e.component.getSelectedRowsData()[0];
+            self.isOKDisabled = self.selectedRow ? false : true;
         };
         return gridConfig;
     }
