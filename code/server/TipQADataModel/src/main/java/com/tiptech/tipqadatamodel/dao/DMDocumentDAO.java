@@ -1608,17 +1608,25 @@ public class DMDocumentDAO extends BaseDAO {
     
     public List<DmDocumentHist> getDmDocumentReleasedList ( String businessUnit, long dmsn ,boolean isReleased) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( DmDocumentHist.class );
-        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        ca.add( Restrictions.eq( "dmsn", dmsn ) );
-        if(isReleased){
-        ca.add( Restrictions.isNotNull("dateReleased"));
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( "SELECT hist.* \n" );
+        sb.append( "FROM DM_DOCUMENT_HIST hist \n" );
+        sb.append( "WHERE DMSN = :DMSN \n" );
+        sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
+        if(isReleased) {
+            sb.append( "AND DATE_RELEASED IS NOT NULL \n");
         }
-        List<DmDocumentHist> resList = (List<DmDocumentHist>) ca.list();
-        if ( resList == null ) {
-            resList = new ArrayList<>();
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter( "BUSINESS_UNIT", businessUnit );
+        query.setParameter( "DMSN", dmsn );
+        List<DmDocumentHist> histList = new ArrayList<>();
+        //Execute query and get response:
+        List<Object[]> queryResponseList = query.list();
+        for ( Object[] element : queryResponseList ) {
+            DmDocumentHist record = new DmDocumentHist(element);
+            histList.add( record );
         }
-        return resList;
+        return histList;
     }
     
     public List<DmChildDocsResponseDTO> getDmChildDocsHistList(long dmsn,long childDmsn, String BusinessUnit) {
@@ -2319,15 +2327,23 @@ public class DMDocumentDAO extends BaseDAO {
     
     public List<DmDocumentHist> getDmDocumentHistList ( String businessUnit, long dmsn ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( DmDocumentHist.class );
-        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        ca.add( Restrictions.eq( "dmsn", dmsn ) );
-        ca.addOrder(Order.asc("revision"));
-        List<DmDocumentHist> resList = (List<DmDocumentHist>) ca.list();
-        if ( resList == null ) {
-            resList = new ArrayList<>();
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( "SELECT hist.* \n" );
+        sb.append( "FROM DM_DOCUMENT_HIST hist \n" );
+        sb.append( "WHERE DMSN = :DMSN \n" );
+        sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
+        sb.append( "ORDER BY hist.REVISION ASC \n");
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter( "BUSINESS_UNIT", businessUnit );
+        query.setParameter( "DMSN", dmsn );
+        List<DmDocumentHist> histList = new ArrayList<>();
+        //Execute query and get response:
+        List<Object[]> queryResponseList = query.list();
+        for ( Object[] element : queryResponseList ) {
+            DmDocumentHist record = new DmDocumentHist(element);
+            histList.add( record );
         }
-        return resList;
+        return histList;
     }
     
     public List<DmDocumentToKeyword> getDmDocumentToKeywordList ( String businessUnit, long dmsn) {
@@ -2571,11 +2587,24 @@ public class DMDocumentDAO extends BaseDAO {
     
     public DmDocumentHist getDmDocumentHist(long dmsn, String businessUnit, Long dmDocumentPk) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(DmDocumentHist.class);
-        ca.add(Restrictions.eq("dmsn", dmsn));
-        ca.add(Restrictions.eq("businessUnit", dmsn));
-        ca.add(Restrictions.eq("dmDocumentPk", dmDocumentPk));
-        DmDocumentHist dmDocument = (DmDocumentHist) ca.uniqueResult();
-        return dmDocument;
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( "SELECT hist.* \n" );
+        sb.append( "FROM DM_DOCUMENT_HIST hist \n" );
+        sb.append( "WHERE DMSN = :DMSN \n" );
+        sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
+        sb.append( "AND DM_DOCUMENT_PK = :DM_DOCUMENT_PK \n" );
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter( "BUSINESS_UNIT", businessUnit );
+        query.setParameter( "DMSN", dmsn );
+        query.setParameter( "DM_DOCUMENT_PK", dmDocumentPk );
+        List<DmDocumentHist> histList = new ArrayList<>();
+        //Execute query and get response:
+        Object[] queryResponseList =  (Object[]) query.uniqueResult();
+        if(queryResponseList != null) {
+            DmDocumentHist record = new DmDocumentHist(queryResponseList);
+            return record;
+        } else {
+            return null;
+        }
     }
 }
