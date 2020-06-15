@@ -1,11 +1,11 @@
-// LINT_TAG 5319405982BE5B43736562C018F10A8F9A37835167BA9F6B92EA02159ADAA1EA
+// LINT_TAG 1A2942A50F089E2E708DCC2A6E4ECAA5A05DD4723F2632912039C50A1061DD57
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { openOperationFindForm } from '../../../../common/operationFindForm/operationFindForm.controller';
 import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
 import { openDepartmentFindForm } from '../../../../common/departmentFindForm/departmentFindForm.controller';
-import GridController, { getGridInstance } from '../../../../grid/grid.controller';
+import GridController, { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../../../grid/grid.controller';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 
 class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRoutingController {
@@ -865,6 +865,11 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             if ( e.data.routingSequenceId ) {
                 e.data.routingSequenceId = e.data.routingSequenceId ? e.data.routingSequenceId.toUpperCase() : null;
             }
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.opStepListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.opStepListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
         };
 
         return gridConfig;

@@ -1,5 +1,5 @@
 
-// LINT_TAG 3EACC28E71D9B7BEB4F9443A720754FBB7A307F10913BF50111BD7AC745545E8
+// LINT_TAG E63315B93527AB78E19F0A532A547A58D38C5D5BD45370F4F3029F6B3B6604E7
 'use strict';
 
 class Enums {
@@ -1322,6 +1322,9 @@ class Enums {
 
         this.SPECIFIC_CALIBRATION_HISTORY_LIST_GRID_CONTAINER = 'specificCalibrationHistoryListGridContainer';
         this.SPECIFIC_CALIBRATION_HISTORY_LIST_GENERIC_NAME = 'specificCalibrationHistoryListGenericName';
+
+        this.ASSET_TYPE_STOCK_ROOM_LIST_GRID_CONTAINER = 'assetTypeStockRoomListGridContainer';
+        this.ASSET_TYPE_STOCK_ROOM_LIST_GENERIC_NAME = 'assetTypeStockRoomListGenericName';
     }
 }
 

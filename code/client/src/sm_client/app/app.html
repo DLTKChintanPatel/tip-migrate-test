@@ -600,7 +600,10 @@
             <div class="modal-body">
                 <div class="container-fluid">
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-6" ng-if="!vm.isGtMenu">
+                            <h2> {{vm.megaMenuItem.megaMenu.heading}} </h2>
+                        </div>
+                        <div class="col-md-4" ng-if="vm.isGtMenu">
                             <h2> {{vm.megaMenuItem.megaMenu.heading}} </h2>
                         </div>
                         <div class="col-md-2" ng-if="vm.isGtMenu">
@@ -608,13 +611,23 @@
                                 <button class="btn btn-primary" ng-click="vm.selectAssetTypeStockRoom()">{{vm.vari[0].SELECT_TOOL_TYPE}}</button>
                             </div>
                         </div>
-                        <div class="col-sm-1" ng-if="vm.isGtMenu">
+                        <div class="col-sm-2" ng-if="vm.isGtMenu">
                             <div class="pull-right">
-                                <input type="text" class="form-control" style="width: 60px;" ng-model="vm.userData.gtData.gtype" readonly>
+                                <label ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.vari[0].TOOL_TYPE}}</label>
                             </div>
                         </div>
                         <div class="col-sm-1" ng-if="vm.isGtMenu">
+                            <div class="pull-left">
+                                <input type="text" class="form-control" style="width: 60px;" ng-model="vm.userData.gtData.gtype" readonly>
+                            </div>
+                        </div>
+                        <div class="col-sm-2" ng-if="vm.isGtMenu">
                             <div class="pull-right">
+                                <label ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-1" ng-if="vm.isGtMenu">
+                            <div class="pull-left">
                                 <input type="text" class="form-control" style="width: 60px;" ng-model="vm.userData.gtData.stockRoom" readonly>
                             </div>
                         </div>
@@ -707,7 +720,7 @@
 
 <!-- MOTD -->
 <themotdpopup lang='vm.vari[0]' pagescope='vm' ng-if="vm.motdPopUpLoaded"></themotdpopup>
-
+j
 <!-- Asset Type Stock Room selection -->
 <tipassettypestockroomselect lang="vm.vari[0]" pagescope="vm"></tipassettypestockroomselect>
 

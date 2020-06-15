@@ -1,4 +1,4 @@
-// LINT_TAG 9A6BD1C2866D717445C1BFA3666A93A557ECCB766A7C3A0F1AE88EEFCDAB1DEC
+// LINT_TAG 66C0BB09237832602C4C48AAF871D240BE867CFDEE7B869BEFA1B09B2C34811D
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -387,7 +387,7 @@ class SmCommodityController extends SupplierMasterController {
                 $log.info('Received: ', data);
                 if (data.data.message) {
                     this.warningMessage = self.vari[0][data.data.message];
-                    if (data.data.message == "MANAGE_BY_SITE_ERR") {
+                    if (data.data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
                         this.performClickOk = this.navToAddressTab;
                     }
                     angular.element('#warningMess').modal('show');
