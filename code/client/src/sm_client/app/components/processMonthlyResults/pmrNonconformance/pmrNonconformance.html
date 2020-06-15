@@ -66,7 +66,7 @@ rjw: Hide this for now, DPMO needs to be redesigned per Jim
 -->
                 </div>
                 <div class="col-md-4 col-sm-12">
-                    <label>
+                    <label ng-mouseenter="vm.openHelpInfo('Use_NC_Scales_for_Calculations', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                         <input type="checkbox" id="scaleFacors" disabled ng-checked="vm.domain.settings.useNcScales == 'T'">
                         {{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}
                     </label>
