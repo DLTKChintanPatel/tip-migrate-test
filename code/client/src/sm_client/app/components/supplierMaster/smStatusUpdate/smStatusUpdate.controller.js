@@ -1,4 +1,4 @@
-// LINT_TAG B39B1DFCED75B8BC203739352755C43B806B3FE3396F84DC267540D1E11791C8
+// LINT_TAG 9CF00F6F2DDCC9F1E058791F2813B81CC003E96EADD051A3A02A8C11ACD0C2E
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -117,7 +117,7 @@ class SmStatusUpdateController extends SupplierMasterController {
         gridConfig['onEditorPreparing'] = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.parentType == "dataRow") {
-                e.editorOptions.disabled = !e.row.inserted;
+                e.editorOptions.disabled = !e.row.isNewRow;
             }
             if (e.dataField == "supplierStatus") {
                 e.editorOptions.onValueChanged = function (args) {
