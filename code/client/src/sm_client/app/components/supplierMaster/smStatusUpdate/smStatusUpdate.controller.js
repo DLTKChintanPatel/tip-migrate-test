@@ -1,4 +1,4 @@
-// LINT_TAG 6076AADFA0D6547F761A484C6DA8501FCBC24F1FAF977B5EEBC2B2D9BCD4532D
+// LINT_TAG B39B1DFCED75B8BC203739352755C43B806B3FE3396F84DC267540D1E11791C8
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -187,7 +187,7 @@ class SmStatusUpdateController extends SupplierMasterController {
                     } else {
                         this.warningMessage = this.vari[0][data.message];
                     }
-                    if (data.message == "MANAGE_BY_SITE_ERR") {
+                    if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
                         this.performClickOk = this.navToAddressTab;
                     }
                     //this.$state.go('error', { "data": this.warningMessage });
