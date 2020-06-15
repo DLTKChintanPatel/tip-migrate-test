@@ -1,4 +1,4 @@
-// LINT_TAG 9123B35D0276FBCFD107C882A5469E2054B4D7DDB6E557A9FA9174DFDAAB01C6
+// LINT_TAG 3F705A347C88BA92C4D7FED4AE72E5E22C9E9B7A5D0E3241D840F1E9D0A79CBC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SupplierRatingDAO;
@@ -37,7 +37,7 @@ public class SupplierRatingService {
         SupplierRatingDTO response = new SupplierRatingDTO();
         if ( request.isManageSupplierBySiteCode() && StringUtils.isEmpty(request.getSiteCode()) ) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-            response.setMessage("MANAGE_BY_SITE_ERR");
+            response.setMessage("PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING");
             return response;
         }
         SupplierMonthlyResultRequestDTO monthlyResultRequest = new SupplierMonthlyResultRequestDTO();
@@ -67,7 +67,7 @@ public class SupplierRatingService {
         SupplierRatingListDTO response = new SupplierRatingListDTO();
         if ( request.isManageSupplierBySiteCode() && StringUtils.isEmpty(request.getSiteCode()) ) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-            response.setMessage("MANAGE_BY_SITE_ERR");
+            response.setMessage("PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING");
             return response;
         }
         SupplierMonthlyResultRequestDTO monthlyResultRequest = new SupplierMonthlyResultRequestDTO();

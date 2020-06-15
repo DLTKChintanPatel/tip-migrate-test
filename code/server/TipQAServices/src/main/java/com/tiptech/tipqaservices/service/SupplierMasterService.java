@@ -1,4 +1,4 @@
-// LINT_TAG 4DCBC53764A41D043BD73F3C2C4A6D717D506257C7E6316E0C0F701FE3CB781B
+// LINT_TAG 3F20FF591B382BEADCAB07F490E673358FEC4273BAA5CCB5B2D323DC19074C06
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1013,7 +1013,7 @@ public class SupplierMasterService {
         if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty( req.getSiteCode() ) ) {
             vendorSurveyDTO = new VendorSurveyResponseDTO();
             vendorSurveyDTO.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
-            vendorSurveyDTO.setMessage( "MANAGE_BY_SITE_ERR" );
+            vendorSurveyDTO.setMessage( "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING" );
             return vendorSurveyDTO;
         }
 
@@ -1075,7 +1075,7 @@ public class SupplierMasterService {
         logger.debug( "getSupplierProcessCapabilityList: " + req.isManageSupplierBySiteCode() + ":" + req.getSiteCode() );
         if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty( req.getSiteCode() ) ) {
             response.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
-            response.setMessage( "MANAGE_BY_SITE_ERR" );
+            response.setMessage( "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING" );
             return response;
         }
 
@@ -1337,7 +1337,7 @@ public class SupplierMasterService {
         logger.debug( "getSupplierStatusList: " + req.isManageSupplierBySiteCode() + ":" + req.getSiteCode() );
         if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty( req.getSiteCode() ) ) {
             response.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
-            response.setMessage( "MANAGE_BY_SITE_ERR" );
+            response.setMessage( "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING" );
             return response;
         }
         List<String> businessUnits = new ArrayList<>();
@@ -1472,7 +1472,7 @@ public class SupplierMasterService {
         logger.debug( "getPartStatusList: " + req.isManageSupplierBySiteCode() + ":" + req.getSiteCode() );
         if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty( req.getSiteCode() ) ) {
             response.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
-            response.setMessage( "MANAGE_BY_SITE_ERR" );
+            response.setMessage( "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING" );
             return response;
         }
         List<PartStatusResponseDTO> responseList = null;
@@ -1579,7 +1579,7 @@ public class SupplierMasterService {
         logger.debug( "getCommodityStatusList: " + req.isManageSupplierBySiteCode() + ":" + req.getSiteCode() );
         if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty( req.getSiteCode() ) ) {
             response.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
-            response.setMessage( "MANAGE_BY_SITE_ERR" );
+            response.setMessage( "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING" );
             return response;
         }
         responseList = srCommodityStatusDAO.getCommodityStatusList( req.getBusinessUnit(),
@@ -1639,7 +1639,7 @@ public class SupplierMasterService {
         logger.debug( "getQualitativeAnalysisData: " + req.isManageSupplierBySiteCode() + ":" + req.getSiteCode() );
         if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty( req.getSiteCode() ) ) {
             response.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
-            response.setMessage( "MANAGE_BY_SITE_ERR" );
+            response.setMessage( "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING" );
             return response;
         }
         List<SrQicRanks> qicRanksList = qicRanksDAO.getSrQICRankList( req.getSrCategory(), req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber() );
