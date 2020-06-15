@@ -1,4 +1,4 @@
-// LINT_TAG ED46C0A56D947A1538ECB7166F1A513FBA862FF76FCA1E7EE18603EAF98A332B
+// LINT_TAG 15AACBEB6AA991C17564034E45E0586C80511E007E7CEB7E149BB501717F4453
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -95,52 +95,55 @@ class SmSurveyResultsController extends SupplierMasterController {
         var curSup = this.domain.getCurrentSupplierNumber();
         var curBU = this.domain.getSupplierBusinessUnit();
         $log.info(curSup + ":" + curBU + ":" + curSite);
+        let isCreating = false;
         if (this.domain.smRecords.smResults) {
+            isCreating = true;
             $log.info("supplier:" + this.domain.smRecords.smResults.supplier);
-            let vendorSurveyRequestDTO = {
-                "businessUnit":             curBU,
-                "siteCode":                 curSite,
-                "supplierNumber":           curSup,
-                "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
-            };
-            this.dataService.getSurveyRecord(vendorSurveyRequestDTO)
-                .then(data => {
-                    $log.info("loadSurveyResults: " + data);
-                    if (data.data.message) {
-                        if (data.data.message.indexOf("exception") >= 0) {
-                            this.warningMessage = data.data.message;
-                        } else {
-                            this.warningMessage = this.vari[0][data.data.message];
-                        }
-                        if (data.data.message == "MANAGE_BY_SITE_ERR") {
-                            this.performClickOk = this.navToAddressTab;
-                        }
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.smRecord = data.data;
-                        this.smRecord.isSmUpdating = "T";
-                        this.smRecord.isSmCreating = "F";
-                        this.smRecord.isCommentsRevised = "F";
-                        this.smRecord.isAttachmentRevised = "F";
-                        this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;
-                        this.loadMemoText();
-                        this.formatDateForScreen();
-                        if (data.data.supplier == null) {
-                            this.smRecord.isSmUpdating = "F";
-                            this.smRecord.isSmCreating = "T";
-                            this.emptySiteInfo();
-                        }
-                        if (this.isSmViewOnly) {
-                            this.setScreenViewOnly();
-                        }
-                        this.updateViews();
-                    }
-                });
-        } else {
+        }
+        if (isCreating) {
             this.smRecord.isSmUpdating = "F";
             this.smRecord.isSmCreating = "T";
             this.emptySiteInfo();
         }
+        let vendorSurveyRequestDTO = {
+            "businessUnit":             curBU,
+            "siteCode":                 curSite,
+            "supplierNumber":           curSup,
+            "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
+        };
+        this.dataService.getSurveyRecord(vendorSurveyRequestDTO)
+            .then(data => {
+                $log.info("loadSurveyResults: " + data);
+                if (data.data.message) {
+                    if (data.data.message.indexOf("exception") >= 0) {
+                        this.warningMessage = data.data.message;
+                    } else {
+                        this.warningMessage = this.vari[0][data.data.message];
+                    }
+                    if (data.data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
+                        this.performClickOk = this.navToAddressTab;
+                    }
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.smRecord = data.data;
+                    this.smRecord.isSmUpdating = "T";
+                    this.smRecord.isSmCreating = "F";
+                    this.smRecord.isCommentsRevised = "F";
+                    this.smRecord.isAttachmentRevised = "F";
+                    this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;
+                    this.loadMemoText();
+                    this.formatDateForScreen();
+                    if (data.data.supplier == null) {
+                        this.smRecord.isSmUpdating = "F";
+                        this.smRecord.isSmCreating = "T";
+                        this.emptySiteInfo();
+                    }
+                    if (this.isSmViewOnly) {
+                        this.setScreenViewOnly();
+                    }
+                    this.updateViews();
+                }
+            });
     }
 
     clickedOk() {

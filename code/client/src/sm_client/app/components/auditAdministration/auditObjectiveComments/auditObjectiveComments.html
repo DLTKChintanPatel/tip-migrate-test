@@ -6,6 +6,7 @@
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
                 <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].REACTIVATE}}"
+                    ng-disabled="vm.domain.readOnly"
                     ng-if="vm.domain.currentAOCRecord && vm.domain.currentAOCRecord.rStatus == 'I'"
                     ng-click="vm.reactivateComment()">
                     {{vm.vari[0].REACTIVATE}}
