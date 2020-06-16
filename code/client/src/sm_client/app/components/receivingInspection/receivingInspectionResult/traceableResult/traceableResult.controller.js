@@ -1,4 +1,4 @@
-// LINT_TAG 432154ED65C7EE83641C37D5224922DB0DF32EFD0C976C73DD3B56AD544437A6
+// LINT_TAG CB8B831BFE095DD3A356A96972AC5F5742A1611473EB0AE9ABBDEDD3CCF792C9
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -1392,6 +1392,12 @@ class TraceableResultController extends RIResultController {
             }
         }
         return serials;
+    }
+
+    allowGenerateNc() {
+        return !this.fieldReadOnly && !this.domain.recordIsEdited && this.domain.riSetup.usingNcTrace === 'T'
+            && this.domain.riIdentRec && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.qtyMrb > 0
+            && this.getInspStatus() == 'S' && this.getSelectedMrbSerials().length > 0;
     }
 
     openUidForm () {
