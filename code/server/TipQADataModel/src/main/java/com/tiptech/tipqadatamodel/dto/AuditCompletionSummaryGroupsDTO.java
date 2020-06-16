@@ -1,4 +1,4 @@
-// LINT_TAG 2BC16B462E67AE0F9498CB29B65B84CC93EB1CCC3E786E026EA3062A92A526C
+// LINT_TAG EACA0324C839415EC5E85F771F5E7CD4AD5B62F100E9B40B4128FFCEF6F7D1E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,15 @@ public class AuditCompletionSummaryGroupsDTO {
     private Long nonconformingCount = 0L;
     private double nonconformingPercent;
     private Long totalCriteria;
+    private String groupByType;
+
+    public String getGroupByType() {
+        return groupByType;
+    }
+
+    public void setGroupByType(String groupByType) {
+        this.groupByType = groupByType;
+    }
 
     public String getGroupBy() {
         return groupBy;
