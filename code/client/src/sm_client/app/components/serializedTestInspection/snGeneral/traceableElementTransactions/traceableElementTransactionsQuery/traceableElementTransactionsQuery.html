@@ -70,7 +70,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.workOrder" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openWorkOrderFindFormModal('WO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.workOrder" ng-blur="vm.workOrderUpdated()" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openWorkOrderFindFormModal('WO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -109,8 +109,8 @@
                 <div class="col-md-4 col-sm-6">
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Tool_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOOL_NUMBER}}</label>
                 </div>
-                <div class="col-md-3 col-sm-6">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.toolNumber" capitalize="true" name="none" autocomplete="off">
+                <div class="col-md-3 col-sm-6 has-feedback">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.toolNumber" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -183,6 +183,24 @@
             <div class="row margin-btn-rows">
                 <div class="col-md-12">
                     <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ITEM_TYPE}}">{{vm.vari[0].ITEM_TYPE}}</legend>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4">
+                                <label ng-attr-title="{{vm.vari[0].ENGINEERING}}">{{vm.vari[0].ENGINEERING}} <div id="engineering" dx-check-box='{value: false}' ng-model="vm.domain.queryObject.engineering"></div> </label>
+                            </div>
+                            <div class="col-md-4">
+                                <label ng-attr-title="{{vm.vari[0].MANUFACTURING}}">{{vm.vari[0].MANUFACTURING}} <div id="manufacturing1" dx-check-box='{value: false}' ng-model="vm.domain.queryObject.manufacturing"></div> </label>
+                            </div>
+                            <div class="col-md-4">
+                                <label ng-attr-title="{{vm.vari[0].PHANTOM}}">{{vm.vari[0].PHANTOM}} <div id="phantom" dx-check-box='{value: false}' ng-model="vm.domain.queryObject.phantom"></div> </label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OPERATION_CONTROL}}">{{vm.vari[0].OPERATION_CONTROL}}</legend>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4">
@@ -247,7 +265,7 @@
     
                 <div class="row margin-btn-rows"> 
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].NC_NUMBER}}" ng-mouseenter="vm.openHelpInfo('NC_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_NUMBER}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].BUYOFF_NC_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Buyoff_NC_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUYOFF_NC_NUMBER}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 has-feedback">
                         <input type="text" class="form-control"  ng-model="vm.domain.queryObject.ncNumber" name="none" autocomplete="off"><span ng-click="vm.openNonconformanceFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -265,8 +283,8 @@
                     <div class="col-md-4 col-sm-6">
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DEFECT_CODE}}" ng-mouseenter="vm.openHelpInfo('Defect_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFECT_CODE}}</label>
                     </div>
-                    <div class="col-md-3 col-sm-6">
-                        <input type="text" class="form-control"  ng-model="vm.domain.queryObject.defectCode" capitalize="true" name="none" autocomplete="off">
+                    <div class="col-md-3 col-sm-6 has-feedback">
+                        <input type="text" class="form-control"  ng-model="vm.domain.queryObject.defectCode" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openDefectCodeFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows"> 
@@ -374,7 +392,7 @@
                 </div>
                 <div class="row margin-btn-rows"> 
                     <div class="col-md-5 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_COMP_SCHED_FROM}}" ng-mouseenter="vm.openHelpInfo('Date_Completed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_COMP_SCHED_FROM}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_COMPLETION_SCHEDULED_FROM}}" ng-mouseenter="vm.openHelpInfo('Date_Completed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_COMP_SCHED_FROM}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6">
                         <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateCompletionScheduledFrom">
@@ -382,7 +400,7 @@
                 </div>
                 <div class="row margin-btn-rows"> 
                     <div class="col-md-5 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_COMP_SCHED_TO}}" ng-mouseenter="vm.openHelpInfo('Date_Completed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_COMP_SCHED_TO}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_COMPLETION_SCHEDULED_TO}}" ng-mouseenter="vm.openHelpInfo('Date_Completed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_COMP_SCHED_TO}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6">
                         <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateCompletionScheduledTo">
@@ -423,6 +441,7 @@
 <tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
 <tiproutecodefindform lang='vm.vari[0]' pagescope='vm'></tiproutecodefindform>
 <tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
+<tipassetnumberfindform lang='vm.vari[0]' pagescope='vm'></tipdefectcodefindform>
 <tipdefectcodefindform lang='vm.vari[0]' pagescope='vm'></tipdefectcodefindform>
 <tipnonconformancefindform lang='vm.vari[0]' pagescope='vm'></tipnonconformancefindform>
 <tipworkshiftfindform lang="vm.vari[0]" pagescope="vm"></tipworkshiftfindform>
