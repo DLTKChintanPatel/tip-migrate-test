@@ -1902,7 +1902,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
         // 40756 - If supplier validation type set to "N" and supplier is not null then a site code is required.
         if ( this.userData && (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') && self.caType && ('N' == self.caType.snValidate)) {
-            if ( self.caRecord.caSupplier != "" && self.caRecord.caSupplier != undefined && self.caRecord.siteCode == null ) {
+            if ( self.caRecord.caSupplier != "" && self.caRecord.caSupplier != undefined && (self.caRecord.siteCode == null || self.caRecord.siteCode == "")) {
                 self.warningMessage = self.vari[0].PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING;
                 angular.element('#warningMessCaIdent').modal('show');
                 this.validData = false;
