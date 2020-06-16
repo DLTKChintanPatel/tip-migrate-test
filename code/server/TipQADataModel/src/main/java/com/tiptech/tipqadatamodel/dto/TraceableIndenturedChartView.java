@@ -1,3 +1,4 @@
+// LINT_TAG 70D64EF20DF179A87708C6E8A2291BEE69634A60118369A4B7C6748E30A99006
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +29,7 @@ public class TraceableIndenturedChartView {
     private String ncnumber;
     private String ncStatus;
     private String ncWhoResp;
+    private boolean isTraceableItem;
     private List<TraceableIndenturedChartView> children;
 
     public String getClassName() {
@@ -166,7 +168,12 @@ public class TraceableIndenturedChartView {
     public void setRiRecList(List<RiRecMinimalInfoObj> riRecList) {
         this.riRecList = riRecList;
     }
-    
-    
-    
+
+    public boolean isTraceableItem() {
+        return isTraceableItem;
+    }
+
+    public void setTraceableItem(boolean traceableItem) {
+        isTraceableItem = traceableItem;
+    }
 }
