@@ -1,4 +1,4 @@
-// LINT_TAG 2241C15D6794236033697E7FFF3DD01BFD0D81A71B605D2822D79F1595E8DD4D
+// LINT_TAG 432154ED65C7EE83641C37D5224922DB0DF32EFD0C976C73DD3B56AD544437A6
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -1369,8 +1369,8 @@ class TraceableResultController extends RIResultController {
             "projectDesc":     this.domain.riIdentRec.projectDesc,
             "dateCompleted":   this.domain.modifiedRiIdentRec.riRecord.dateCompleted,
             "uom":             this.domain.modifiedRiIdentRec.riRecord.inventoryUom,
-            "lotCode":         this.domain.currentRITraceableResultRecord ? self.domain.currentRITraceableResultRecord.lotCode : "",
-            "serialNumber":    this.domain.currentRITraceableResultRecord ? self.domain.currentRITraceableResultRecord.beginningSn : "",
+            "lotCode":         this.domain.currentRITraceableResultRecord ? this.domain.currentRITraceableResultRecord.lotCode : "",
+            "serialNumber":    this.domain.currentRITraceableResultRecord ? this.domain.currentRITraceableResultRecord.beginningSn : "",
             "serialList":      this.domain.RITraceableResultData.map( entry => {
                 return {
                     "serialNumber": entry.serialNum,
