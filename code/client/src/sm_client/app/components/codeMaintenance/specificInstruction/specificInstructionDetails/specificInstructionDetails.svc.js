@@ -1,4 +1,4 @@
-// LINT_TAG 5039B0B3C05A88961B1E5B77E1748DDA95E6C49A7C5516CCB3C9A6721935A8A3
+// LINT_TAG 3828801AE55AEC5C884B712397739648756EA3F68793D9DC136AE104D10704B6
 'use strict';
 import $log from 'hlog';
 
@@ -78,6 +78,110 @@ class SpecificInstructionDetailsService {
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
             },
+        ];
+        return columns;
+    }
+
+    getTimeLapseEventListColumns(lang) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'label',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.SEGMENT_NAME,
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'elementType',
+                "allowEditing":       false,
+                "cssClass":           'readonly',
+                "caption":            lang.SEGMENT_TYPE,
+                "calculateCellValue": function (data) {
+                    let cellvalue = null;
+                    if (data.elementType == 'datetime')
+                        cellvalue = lang.DATE_AND_TIME;
+                    else if (data.elementType == 'timeLapseEvent')
+                        cellvalue = lang.TIME_LAPSE_EVENT;
+
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'warnPriorToFailure',
+                "caption":            lang.WARN_PRIOR_TO_FAILURE,
+                "cssClass":           'readonly',
+                "allowEditing":       false,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.warnPriorToFailure == 'T' || data.warnPriorToFailure == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'warnMinutes',
+                "dataType":           'number',
+                "cssClass":           'readonly',
+                "caption":            lang.WARN_MINUTES,
+                "allowEditing":       false,
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.warnMinutes ? data.warnMinutes : null;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'minDuration',
+                "dataType":           'number',
+                "cssClass":           'readonly',
+                "caption":            lang.MINIMUM_DURATION,
+                "allowEditing":       false,
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.minDuration ? data.minDuration : null;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'maxDuration',
+                "dataType":           'number',
+                "cssClass":           'readonly',
+                "caption":            lang.MAXIMUM_DURATION,
+                "allowEditing":       false,
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.maxDuration ? data.maxDuration : null;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'operationCodeCollectionPk',
+                "dataType":     'text',
+                "allowEditing": true,
+                "caption":      lang.OPERATION_CODE_COLLECTION,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "dataType":  'number',
+                "caption":   lang.STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'subStepOrder',
+                "dataType":  'number',
+                "caption":   lang.SUB_STEP_ORDER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'operationCodeEvaluated',
+                "dataType":     'text',
+                "cssClass":     'readonly',
+                "caption":      lang.OPERATION_CODE_EVALUATED,
+                "allowEditing": false
+            }
         ];
         return columns;
     }
