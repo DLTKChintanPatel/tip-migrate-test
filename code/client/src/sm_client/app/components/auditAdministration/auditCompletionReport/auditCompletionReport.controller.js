@@ -1,4 +1,4 @@
-// LINT_TAG D68DFF00CF9DCBF7457BFEAFEBCF19991BCB64CB57E8034EBCE3DD13B34536E3
+// LINT_TAG E2232A5F5826571DD725F389D9F8066394D7FAD47506A802EB190E93CDFC8355
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -155,6 +155,23 @@ class auditCompletionReportController extends auditAdministrationController {
     supplierFindFormGridClickOK ( selectedRow ) {
         angular.element( '#supplierQuery' ).modal( 'hide' );
         this.record.supplier = selectedRow.supplierNumber;
+        this.updatedSupplier();
+    }
+
+    updatedSupplier() {
+        this.record.siteCode = "";
+        this.validateSupplierAndGetSiteCodes();
+    }
+
+    validateSupplierAndGetSiteCodes() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "supplier":     this.record.supplier
+        };
+        this.dataService.getSupplierName(params).then(data => {
+            $log.info("getSupplierName result: ", data);
+            this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+        });
     }
 
     openLocationCodeFindForm() {
