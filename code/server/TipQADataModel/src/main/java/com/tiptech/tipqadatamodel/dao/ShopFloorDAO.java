@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
+import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GSnTransactions;
@@ -115,6 +116,9 @@ public class ShopFloorDAO extends BaseDAO {
     
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private OperationDAO operationDAO;
 
     public List<SFEWorkOrderDTO> getWorkOrderList ( String loginId, List<String> businessUnitList, String customer, QueryOptionsDTO qOptions, String rStatus ) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
@@ -626,6 +630,10 @@ public class ShopFloorDAO extends BaseDAO {
                     item.setPlanningApprovalType(plan.getPlanningApprovalType());
                     break;
                 }
+            }
+            GOperation op = operationDAO.getOperation(item.getOperationCode(), businessUnits);
+            if(op != null) {
+                item.setGoperationPk(op.getGOperationPk());
             }
         }
         

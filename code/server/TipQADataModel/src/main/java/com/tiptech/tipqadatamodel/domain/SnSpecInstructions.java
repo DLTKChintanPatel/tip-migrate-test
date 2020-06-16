@@ -50,6 +50,7 @@ public class SnSpecInstructions extends DomainBase {
 
     //Non DB fields
     private String planningApprovalType;
+    private long goperationPk;
 
     public SnSpecInstructions() {
     }
@@ -320,5 +321,13 @@ public class SnSpecInstructions extends DomainBase {
 
     public void setRecordChanged(String recordChanged) {
         this.recordChanged = recordChanged;
+    }
+
+    public long getGoperationPk() {
+        return goperationPk;
+    }
+
+    public void setGoperationPk(long goperationPk) {
+        this.goperationPk = goperationPk;
     }
 }
