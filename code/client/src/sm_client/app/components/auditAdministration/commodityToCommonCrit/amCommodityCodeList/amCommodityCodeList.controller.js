@@ -22,6 +22,7 @@ class AmCommodityCodeListController extends CommodityToCommonRelation {
             paginate: false
         });  
         this.gridcanedit = false;
+        this.firstLoad = true;
         var self = this
 
         $scope.$on('COMMODITY_CHANGED',function(event,arg){
@@ -52,32 +53,34 @@ class AmCommodityCodeListController extends CommodityToCommonRelation {
             superOnContentReady(e);  
             $log.info('onContentReady', e);
             let dataGrid = getGridInstance(this.amCommodityCodeListGridContainer);
-            let filter =  dataGrid.getCombinedFilter();
-            let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-            if(filter){
-                this.amcommoditytocommonrelationdomain.currentCommodityCodeData = {}
+            if ( this.firstLoad ) {
+                this.firstLoad = false;
+                let filter =  dataGrid.getCombinedFilter();
+                let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                if(filter){
+                    this.amcommoditytocommonrelationdomain.currentCommodityCodeData = {}
+                }
+                if(!this.isEmpty(this.amcommoditytocommonrelationdomain.currentCommodityCodeData)){
+                    this.changeSelectedRow();
+                }else{
+                    e.component.selectRowsByIndexes(0);
+                    this.amcommoditytocommonrelationdomain.currentCommodityCodeData = e.component.getSelectedRowsData()[0]
+                    this.updateHeaderInfo(e.component.getSelectedRowsData()[0])
+                }   
+                this.mapSource.filter(filter ? filter: null);
+                this.mapSource.sort(sortOptions ? sortOptions:null);
+                this.amcommoditytocommonrelationdomain.commodityList = this.mapSource.store()._array;
+                // dataGrid.filter(filter);
+                let self_ = this
+                if (filter || sortOptions){
+                    this.mapSource.load()
+                    .done(function (items) {
+                        $log.info('My filtered datasource', items);
+                        
+                        self_.amcommoditytocommonrelationdomain.commodityList= items;
+                    });
+                }
             }
-            if(!this.isEmpty(this.amcommoditytocommonrelationdomain.currentCommodityCodeData)){
-                this.changeSelectedRow();
-            }else{
-                e.component.selectRowsByIndexes(0);
-                this.amcommoditytocommonrelationdomain.currentCommodityCodeData = e.component.getSelectedRowsData()[0]
-                this.updateHeaderInfo(e.component.getSelectedRowsData()[0])
-            }   
-            this.mapSource.filter(filter ? filter: null);
-            this.mapSource.sort(sortOptions ? sortOptions:null);
-            this.amcommoditytocommonrelationdomain.commodityList = this.mapSource.store()._array;
-            // dataGrid.filter(filter);
-            let self_ = this
-            if (filter || sortOptions){
-                this.mapSource.load()
-                .done(function (items) {
-                    $log.info('My filtered datasource', items);
-                    
-                    self_.amcommoditytocommonrelationdomain.commodityList= items;
-                });
-            }
-
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
@@ -117,6 +120,18 @@ class AmCommodityCodeListController extends CommodityToCommonRelation {
     changeSelectedRow(){
         let dataGrid = getGridInstance(this.amCommodityCodeListGridContainer);
         dataGrid.selectRows(this.amcommoditytocommonrelationdomain.currentCommodityCodeData, false);
+        this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex );
+    }
+
+    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
+    scrollToSelectedListRow(dataGrid, rowIndex) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
+            }
+        }
     }
 
     isEmpty(obj) {

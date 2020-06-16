@@ -1,4 +1,4 @@
-// LINT_TAG 6076AADFA0D6547F761A484C6DA8501FCBC24F1FAF977B5EEBC2B2D9BCD4532D
+// LINT_TAG F7CD56CA9E93D1809925DD92E817B209212EE944BC7BC426A03488B5B0F85A71
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -78,6 +78,7 @@ class SmStatusUpdateController extends SupplierMasterController {
 
         $scope.$on('SR_RECORD_CANCEL', function () {
             $log.info("cancel");
+            self.cancelEditData();
         });
     }
 
@@ -117,7 +118,7 @@ class SmStatusUpdateController extends SupplierMasterController {
         gridConfig['onEditorPreparing'] = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.parentType == "dataRow") {
-                e.editorOptions.disabled = !e.row.inserted;
+                e.editorOptions.disabled = !e.row.isNewRow;
             }
             if (e.dataField == "supplierStatus") {
                 e.editorOptions.onValueChanged = function (args) {
@@ -187,7 +188,7 @@ class SmStatusUpdateController extends SupplierMasterController {
                     } else {
                         this.warningMessage = this.vari[0][data.message];
                     }
-                    if (data.message == "MANAGE_BY_SITE_ERR") {
+                    if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
                         this.performClickOk = this.navToAddressTab;
                     }
                     //this.$state.go('error', { "data": this.warningMessage });
@@ -340,6 +341,11 @@ class SmStatusUpdateController extends SupplierMasterController {
                 this.viewInfoDrilldown(data.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
+    }
+
+    cancelEditData() {
+        let dataGrid = getGridInstance(this.smSupplierStatusGridContainer);
+        dataGrid.cancelEditData();
     }
 }
 

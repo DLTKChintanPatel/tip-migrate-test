@@ -183,6 +183,81 @@ class TraceableElementTransactionsController extends ComponentController {
         this.saveDataToDb(true, false);
     }
 
+    createNewRecord() {
+        this.domain.recordCreationInProcess = true;
+        this.domain.saveDataDisable = this.domain.recordCreationInProcess ? false : true;
+        this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
+
+        this.domain.selectedGridRow = {};
+        this.domain.selectedGridRow.rstatus = "A";
+        this.domain.selectedGridRow.businessUnit = this.userData.businessUnit;
+        this.domain.selectedGridRow.gserialAssignPk = 0;
+        this.domain.selectedGridRow.isTextRevised = "F";
+        this.domain.selectedGridRow.revision = 1;
+        this.domain.selectedGridRow.whoModified = this.userData.loginId;
+        this.domain.selectedGridRow.dateModifiedString = null;
+        this.domain.selectedGridRow.serialnum = "";
+        this.domain.selectedGridRow.snsn = "";
+        this.domain.selectedGridRow.dateCodeQuantity = "";
+        this.domain.selectedGridRow.operator = this.userData.loginId;
+        this.domain.selectedGridRow.dateCode = "";
+        this.domain.selectedGridRow.heatCode = "";
+        this.domain.selectedGridRow.queTimeHrs = "";
+        this.domain.selectedGridRow.lotCode = "";
+        this.domain.selectedGridRow.traceCode = "";
+        this.domain.selectedGridRow.partRev = "";
+        this.domain.selectedGridRow.partNumber = "";
+        this.domain.selectedGridRow.inspectPartRevision = "";
+        this.domain.selectedGridRow.workOrder = "";
+        this.domain.selectedGridRow.operation = "";
+        this.domain.selectedGridRow.opcodeRevision = 1;
+        this.domain.selectedGridRow.prevWorkOrder = "";
+        this.domain.selectedGridRow.opdatetime = "";
+        this.domain.selectedGridRow.stepOrder = "";
+        this.domain.selectedGridRow.stepOrderSub = "";
+        this.domain.selectedGridRow.workShift = "";
+        this.domain.selectedGridRow.workCenter = "";
+        this.domain.selectedGridRow.opControlInspection = "F";
+        this.domain.selectedGridRow.opControlManufacturing = "F";
+        this.domain.selectedGridRow.opControlOsp = "F";
+        this.domain.selectedGridRow.factoryCode = "";
+        this.domain.selectedGridRow.nextOperation = "";
+        this.domain.selectedGridRow.locateCode = "";
+        this.domain.selectedGridRow.nextOperationStepOrder = null;
+        this.domain.selectedGridRow.nextOperationStepOrderSub = null;
+        this.domain.selectedGridRow.lineQty = "";
+        this.domain.selectedGridRow.ncLetter = "";
+        this.domain.selectedGridRow.accepted = "F";
+        this.domain.selectedGridRow.ncnumber = "";
+        this.domain.selectedGridRow.batchNumber = "";
+        this.domain.selectedGridRow.retestInsp = "F";
+        this.domain.selectedGridRow.defectnum = "";
+        this.domain.selectedGridRow.defectQty = null;
+        this.domain.selectedGridRow.component = "";
+        this.domain.selectedGridRow.compvend = "";
+        this.domain.selectedGridRow.siteCode = "";
+        this.domain.selectedGridRow.designate = "";
+        this.domain.selectedGridRow.operresp = "";
+        this.domain.selectedGridRow.genNcNumber = "";
+        this.domain.selectedGridRow.transHistMtsn = 0;  
+        this.domain.selectedGridRow.attachmentGrp = 0;
+        this.domain.selectedGridRow.uidConfirmed = "F";
+        this.domain.selectedGridRow.whoUidConfirmed = "";
+        this.domain.selectedGridRow.dateUidConfirmed = null;
+        this.domain.selectedGridRow.storedUid = "";
+        this.domain.selectedGridRow.concatenatedUid = "";
+        this.domain.selectedGridRow.overrideBy = "";
+        this.domain.selectedGridRow.overrideMtsn = 0;
+        this.domain.selectedGridRow.isCommentRevised = "F";
+        this.domain.selectedGridRow.isAttachmentRevised = "F";
+        this.domain.selectedGridRow.fromHost = "F";
+        this.domain.selectedGridRow.reworkStep = "F"
+        // this.domain.selectedGridRow.isCustSnTextRevised = "F";
+        this.$state.go( "app.traceableelementtransactions.traceableelementtransactionsformview", {},  { "reload": 'app.traceableelementtransactions.traceableelementtransactionsformview' } );
+        this.domain.dataChanged = true;
+    }
+
     saveDataToDb (isDeleting, isReactivating) {
         $log.info( "saveDataToDb" );
         if (this.domain.selectedGridRow) {
@@ -193,6 +268,7 @@ class TraceableElementTransactionsController extends ComponentController {
                 "businessUnit":      this.domain.selectedGridRow.businessUnit,
                 "isReactivating":    isReactivating ? true : false,
                 "isUpdating":        !isDeleting && this.domain.selectedGridRow.snTransHistPk > 0 ? true : false,
+                "isCreating":          ( this.domain.selectedGridRow.snTransHistPk != 0 && this.domain.selectedGridRow.snTransHistPk > 0 ) ? false : true,
                 "isDeleting":        isDeleting ? true : false,
             };
             // if((params.isUpdating) && !this.validateData()){

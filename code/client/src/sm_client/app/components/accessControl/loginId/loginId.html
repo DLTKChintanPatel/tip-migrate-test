@@ -105,33 +105,43 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <div class="col-sm-5" >
-                            <label for="passWord">{{vm.vari[0].ENTER_YOUR_PASSWORD}}</label>
+                        <div class="row">
+                            <div class="col-sm-5" >
+                                <label for="passWord">{{vm.vari[0].ENTER_YOUR_PASSWORD}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="password" id="passWord" ng-model="vm.modifyPassword.password" />
+                            </div>
                         </div>
-                        <div class="col-sm-7">
-                            <input type="password" id="passWord" ng-model="vm.modifyPassword.password" />
+                        <div class="row">
+                            <div class="col-sm-5">
+                                <label for="loginId">{{vm.vari[0].USERNAME}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="text" id="loginId" ng-model="vm.modifyPassword.loginIdToChangePassword" readonly  name="loginId" name="loginId" autocomplete="off"/>
+                            </div>
                         </div>
-                        <div class="col-sm-5">
-                            <label for="loginId">{{vm.vari[0].USERNAME}}</label>
+                        <div class="row">
+                            <div class="col-sm-5" >
+                                <label for="newPassword">{{vm.vari[0].NEW_PASSWORD}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="password" id="newPassword" ng-model="vm.modifyPassword.newpassword" />
+                            </div>
                         </div>
-                        <div class="col-sm-7">
-                            <input type="text" id="loginId" ng-model="vm.modifyPassword.loginIdToChangePassword" readonly  name="loginId" name="loginId" autocomplete="off"/>
+                        <div class="row">
+                            <div class="col-sm-5" >
+                                <label for="confirmPassword">{{vm.vari[0].RE_ENTER_PASSWORD}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="password" id="confirmPassword" ng-model="vm.modifyPassword.confirmpassword" />
+                            </div>
                         </div>
-                        <div class="col-sm-5" >
-                            <label for="newPassword">{{vm.vari[0].NEW_PASSWORD}}</label>
-                        </div>
-                        <div class="col-sm-7">
-                            <input type="password" id="newPassword" ng-model="vm.modifyPassword.newpassword" />
-                        </div>
-                        <div class="col-sm-5" >
-                            <label for="confirmPassword">{{vm.vari[0].RE_ENTER_PASSWORD}}</label>
-                        </div>
-                        <div class="col-sm-7">
-                            <input type="password" id="confirmPassword" ng-model="vm.modifyPassword.confirmpassword" />
-                        </div>
-                        <div class="col-sm-10">
-                            <div dx-check-box="{value: false}" ng-model="vm.modifyPassword.chgPwNextLogin"></div>
-                            <label>{{vm.vari[0].FORCE_CHANGE_NEXT_LOGIN}}</label>
+                        <div class="row">
+                            <div class="col-sm-10">
+                                <div dx-check-box="{value: false}" ng-model="vm.modifyPassword.chgPwNextLogin"></div>
+                                <label>{{vm.vari[0].FORCE_CHANGE_NEXT_LOGIN}}</label>
+                            </div>
                         </div>
                     </div>
                     <div style="margin-top:10px" align="center">

@@ -1,4 +1,4 @@
-// LINT_TAG 92210C0263564CEB8633500245E417B9575E6930DC128C3207C5DD4C8F87C49B
+// LINT_TAG 9DFE154DA727A68208CCD15BCC47258CDF5CD1F34FFE6EA47F237714D5C2950A
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -132,7 +132,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
                 } else {
                     this.warningMessage = this.vari[0][data.message];
                 }
-                if (data.message == "MANAGE_BY_SITE_ERR") {
+                if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
                     this.performClickOk = this.navToAddressTab;
                 }
                 angular.element('#warningMess').modal('show');
@@ -185,7 +185,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
             this.getMemoAndAttachmentAudit();
-        }
+        };
         return gridConfig;
     }
 
@@ -244,7 +244,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
             this.getMemoAndAttachment();
-        }
+        };
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smQAContainer, this.smQAGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smQAContainer, this.smQAGenericName, this.gridConfigList, this.vari[0]);
 
@@ -386,9 +386,9 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         let params = {};
         params.businessUnit = row.businessUnit;
         params.supplierNumber = row.supplierNumber;
-        params.srCategory= row.srCategory;
-        params.siteCode= row.siteCode;
-        params.qicCode= row.qicCode;
+        params.srCategory = row.srCategory;
+        params.siteCode = row.siteCode;
+        params.qicCode = row.qicCode;
 
         this.smQAService.getSrQicRanksAudit(params).then(data => {
             $log.info('getSrQicRanksAudit', data);
@@ -400,7 +400,6 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
                 angular.element( '#auditModal' ).modal( 'show' );
             }
         });
-
     }
 }
 

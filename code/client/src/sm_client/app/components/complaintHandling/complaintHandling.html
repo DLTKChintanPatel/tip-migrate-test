@@ -316,7 +316,7 @@
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row" style="margin-bottom: 15px;">
                     <div class="col-md-1">
-                        <label for="chSubscriptionChsn" ng-attr-title="{{vm.vari[0].CHSN}}">{{vm.vari[0].CHSN}}</label>
+                        <label for="chSubscriptionChsn" ng-attr-title="{{vm.vari[0].CHSN}}" ng-mouseenter="vm.openHelpInfo('CH_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CHSN}}</label>
                     </div>
                     <div class="col-md-2">
                         <input type="text" id="chSubscriptionChsn" class="form-control input-sm" ng-model="vm.chSubscriptionChsn" readonly name="chSubscriptionChsn" name="chSubscriptionChsn" autocomplete="off"/>
@@ -415,25 +415,25 @@
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
                                     <input type="radio" ng-model="vm.processReport.reportOption" value="selectedCh"/>
-                                    <label>{{vm.vari[0].PRINT_CURRENTLY_SELECTED_NONCONFORMANCE}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRINT_CURRENTLY_SELECTED_NONCONFORMANCE}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
                                     <input type="radio" ng-model="vm.processReport.reportOption" value="listOfAllNc"/>
-                                    <label>{{vm.vari[0].PRINT_LIST_OF_ALL_NONCONFORMANCES_IN_CURRENT_QUERY}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRINT_LIST_OF_ALL_NONCONFORMANCES_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
                                     <input type="radio" ng-model="vm.processReport.reportOption" value="I"/>
-                                    <label>{{vm.vari[0].PRINT_ALL_NONCONFORMANCES_IN_CURRENT_QUERY}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRINT_ALL_NONCONFORMANCES_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:5px">
                                 <div class="col-sm-12">
                                     <input type="radio" ng-model="vm.processReport.reportOption" value="I"/>
-                                    <label>{{vm.vari[0].PRINT_SELECTED_NONCONFORMANCES}}</label>
+                                    <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRINT_SELECTED_NONCONFORMANCES}}</label>
                                 </div>
                             </div>
                         </div>
@@ -443,7 +443,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].REPORT_SETUP_TYPE}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Report_Setup_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REPORT_SETUP_TYPE}}</label>
                                         <select class="form-control" ng-model="vm.processReport.reportType" ng-change="vm.domain.recordIsEdited()" ng-options="x for x in ['N','M','P']" style="width:auto; display:inline"></select>
                                     </div>
                                 </div>
@@ -451,7 +451,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].USE_SUPPLIER_EMAIL_DESTINATION}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Use_Supplier_Email_Destination', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_SUPPLIER_EMAIL_DESTINATION}}</label>
                                         <input type="checkbox" ng-model="vm.processReport.useEmail"/>
                                     </div>
                                 </div>
@@ -459,7 +459,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Include_Graphic_Image_on_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
                                         <input type="checkbox" ng-model="vm.processReport.headerImage"/>
                                     </div>
                                 </div>
@@ -467,7 +467,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_SUBASSY_COMPONENT_PART_INFORMATION}}</label>
+                                        <label ng-mouseenter="vm.openHelpInfo('Suppress_the_Subassy', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_SUBASSY_COMPONENT_PART_INFORMATION}}</label>
                                         <input type="checkbox" ng-model="vm.processReport.showSubassy"/>
                                     </div>
                                 </div>
@@ -479,7 +479,7 @@
                                         <div class="row">
                                             <div class="col-sm-12">
                                                 <div class="pull-right">
-                                                    <label>{{vm.vari[0].INCLUDE_SERIAL_NUMBERS_IF_THEY_EXIST}}</label>
+                                                    <label ng-mouseenter="vm.openHelpInfo('Traceability_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INCLUDE_SERIAL_NUMBERS_IF_THEY_EXIST}}</label>
                                                     <input type="checkbox" ng-model="vm.processReport.includeSerials"/>
                                                 </div>
                                             </div>
@@ -487,7 +487,7 @@
                                         <div class="row">
                                             <div class="col-sm-12">
                                                 <div class="pull-right">
-                                                    <label>{{vm.vari[0].INCLUDE_NON_SERIAL_TRACEABLE_ELEMENTS_IF_THEY_EXIST}}</label>
+                                                    <label ng-mouseenter="vm.openHelpInfo('Traceability_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INCLUDE_NON_SERIAL_TRACEABLE_ELEMENTS_IF_THEY_EXIST}}</label>
                                                     <input type="checkbox" ng-model="vm.processReport.includeNonSerials"/>
                                                 </div>
                                             </div>
@@ -501,7 +501,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="pull-right">
-                            <label>{{vm.vari[0].ONLY_PRINT_SELECTED_LINES_ON_REPORT}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Only_Print_Selected_Lines', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ONLY_PRINT_SELECTED_LINES_ON_REPORT}}</label>
                             <input type="checkbox" ng-model="vm.processReport.onlySelectedLines"/>
                         </div>
                     </div>

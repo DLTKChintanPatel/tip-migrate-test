@@ -1,4 +1,4 @@
-// LINT_TAG 4DED06C335654D1B84CA8887EB486B8231862F319C4EF614C5E38BD958AC1073
+// LINT_TAG BF625BA69BF9D480D9430C8C0F49515711B52CCA4CDC461770D2D94D28BAAE47
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -806,12 +806,12 @@ class GtProcessPmResultsController extends GtResultController {
             angular.element("#gtPrevMaintResultsWarningModal").modal("show");
             return;
         }
-        if (this.currentPrevMaintRec.startDate && this.currentPrevMaintRec.completeDate &&
-            (this.currentPrevMaintRec.startDate > this.currentPrevMaintRec.completeDate)) {
-            this.warningMessage = this.vari[0].COMPLETION_DATE_CANNOT_PRECEDE_START_DATE;
-            angular.element("#gtPrevMaintResultsWarningModal").modal("show");
-            return false;
-        }
+        // if (this.currentPrevMaintRec.startDate && this.currentPrevMaintRec.completeDate &&
+        //     (this.currentPrevMaintRec.startDate > this.currentPrevMaintRec.completeDate)) {
+        //     this.warningMessage = this.vari[0].COMPLETION_DATE_CANNOT_PRECEDE_START_DATE;
+        //     angular.element("#gtPrevMaintResultsWarningModal").modal("show");
+        //     return false;
+        // }
         // Criteria validation  gtType.statusRequired == 'T'
 
         this.saveOrCompleteCalibration(true);

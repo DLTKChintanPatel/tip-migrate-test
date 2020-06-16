@@ -1,4 +1,4 @@
-// LINT_TAG F33FA631174BEBDDD2108C07594BBEC748E2589C85F7FF0B714F6EF53B91CD7C
+// LINT_TAG 10F7ADB6F9BBB7D2AAB064DD18C7B9008C1C083B14E10ECA38F6F24C263FDCB3
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -405,7 +405,7 @@ class SmCurrentRatingController extends SupplierMasterController {
                     } else {
                         this.warningMessage = this.vari[0][data.message];
                     }
-                    if (data.message == "MANAGE_BY_SITE_ERR") {
+                    if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
                         this.performClickOk = this.navToAddressTab;
                     }
                     angular.element("#warningMess").modal("show");

@@ -1,4 +1,4 @@
-// LINT_TAG 35532A4B29B428B2CBD4AABDCD373BB770BF06ABA30511B46DA3BB80B8D0F260
+// LINT_TAG 4BE631CBD16536B1A59BE07B20483487A095D1A21FAE8FD4107E3E5A7D293808
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -146,7 +146,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                     } else {
                         this.warningMessage = this.vari[0][data.message];
                     }
-                    if (data.message == "MANAGE_BY_SITE_ERR") {
+                    if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
                         this.performClickOk = this.navToAddressTab;
                     }
                     angular.element('#warningMess').modal('show');

@@ -1,4 +1,4 @@
-// LINT_TAG A430EF5B04DCFE35A0D7F53E8DB125AAE77C67594410DF187C12C47256F67637
+// LINT_TAG D30941462FF7A4530EE386DDDBAB3F0E052E5F2A581CED9A3DE7B6F4A14568CF
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -809,7 +809,9 @@ class ncDiscrepancyController extends NonconformanceController {
                         } else {
                             this.ncData.ncDefectCodes = data.defectCodeList;
                             this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
-                            this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
+                            if (this.ncLineItem && this.ncLineItem.ncDefectCodes) {
+                                this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
+                            }
                             this.dataModified();
                         }
                     } );
@@ -835,7 +837,9 @@ class ncDiscrepancyController extends NonconformanceController {
                         } else {
                             this.ncData.ncDefectCodes = data.defectCodeList;
                             this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
-                            this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
+                            if (this.ncLineItem && this.ncLineItem.ncDefectCodes) {
+                                this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
+                            }
                         }
                     } );
             }
@@ -882,9 +886,11 @@ class ncDiscrepancyController extends NonconformanceController {
 
     populateCodes () {
         if ( !super.objectIsEmpty( this.ncLineItem ) ) {
-            this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
-            this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
-
+            this.ncLineItem.ncDefectCodes = [];
+            if ( this.ncData.ncDefectCodes ) {
+                this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
+                this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
+            }
             this.ncLineItem.ncProcessCodes = [];
             if ( this.ncData.processCodes ) {
                 this.ncLineItem.ncProcessCodes = this.ncData.processCodes;

@@ -1,4 +1,4 @@
-// LINT_TAG 79681B30B3AA304EFE436EB3BCE9CA504521406D416716F1ECD6F1791FDA0F59
+// LINT_TAG 99BF76C01D38983173A43C0B81F8009C7006F40AF439E26DF74787F395763486
 import angular from 'angular';
 import RestServiceProvider from './dataservice/restServiceProvider';
 import DataService from './dataservice/dataService';
@@ -40,7 +40,9 @@ export default angular.module('app.common', [
                     if (valid) {
                         element.removeClass('invalid-number-format');
                     } else {
-                        element.focus();
+                        setTimeout(() => {
+                            element.focus();
+                        }, 0);
                         element.addClass('invalid-number-format');
                     }
                     // if (typeof value == 'number') {
@@ -50,8 +52,6 @@ export default angular.module('app.common', [
                         if (typeof value != 'number') {
                             value = parseFloat(value);
                         }
-                    }
-                    if (valid) {
                         if (value == Number.MIN_VALUE || value == Number.MAX_VALUE || value == Infinity || value == -Infinity || isNaN(value)) {
                             valid = false;
                         }
@@ -65,10 +65,13 @@ export default angular.module('app.common', [
                             modelCtrl.$modelValue = value;
                             element.removeClass('invalid-number-range');
                         } else {
-                            element.focus();
+                            setTimeout(() => {
+                                element.focus();
+                            }, 0);
                             element.addClass('invalid-number-range');
                         }
                     } else {
+                        modelCtrl.$modelValue = null;
                         element.removeClass('invalid-number-range');
                     }
                     scope.$apply();

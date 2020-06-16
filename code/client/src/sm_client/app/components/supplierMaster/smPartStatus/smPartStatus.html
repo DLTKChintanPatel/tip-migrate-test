@@ -48,7 +48,7 @@
 
                 <div class="row">
                     <div class="col-sm-4">
-                        <label for="multiStatus">{{vm.vari[0].STATUS}}</label><span class="required">*</span>
+                        <label for="multiStatus" ng-mouseenter="vm.openHelpInfo('Status_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STATUS}}</label><span class="required">*</span>
                     </div>
                     <div class="col-sm-8">
                         <select class="input-sm" id="multiStatus" ng-model="vm.multiStatus" ng-options="rec.supplierStatus as rec.supplierStatus for rec in vm.supplierStatusList"></select>

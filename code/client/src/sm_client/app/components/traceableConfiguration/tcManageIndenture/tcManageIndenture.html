@@ -61,10 +61,11 @@
                 <div class="white-bk">
                     <div>
                         <button class="btn btn-md btn-sm btn-default" ng-click="vm.toggleCharts()"> <span class="fa fa-arrows-h"></span> </button>
-                        <input type="radio" id="showTreeView" name="switchView" ng-model="vm.showChartView" value="true" checked>
+                        <input type="radio" id="showTreeView" name="switchView" ng-model="vm.showChartView" ng-change='vm.traceableItemsOnlyChanged()' value="true" checked>
                         <label for="showTreeView">{{vm.vari[0].SHOW_TREE_VIEW}}</label>
-                        <input type="radio" id="showNodeView" name="switchView" ng-model="vm.showChartView" value="false">
-                        <label for="showNodeView">{{vm.vari[0].SHOW_NODE_VIEW}}</label> 
+                        <input type="radio" id="showNodeView" name="switchView" ng-model="vm.showChartView" ng-change='vm.traceableItemsOnlyChanged()' value="false">
+                        <label for="showNodeView">{{vm.vari[0].SHOW_NODE_VIEW}}</label>
+                        <input type="checkbox" ng-click="vm.traceableItemsOnlyChanged()" ng-model="vm.traceableItemsOnly" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"/><label>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}</label>
                     </div>
 
                     <div id="showChart" ng-hide="vm.showChartView == 'false'">

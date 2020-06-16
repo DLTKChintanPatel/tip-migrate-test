@@ -1,4 +1,4 @@
-// LINT_TAG C039DE6D93646FDD067E85EF655AA78FC6678ADFE4E51C3E9BBDF3567B2A2FEC
+// LINT_TAG C4B0DF10F16304C3FE5F06B7B02E0AC0A4D5A4F955C493B275DF3D67E147B0A2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -53,7 +53,7 @@ class GlobalProductParametersController extends ComponentController {
         this.dataService.updateGSetup( params )
             .then( result => {
                 if ( result.data.message ) {
-                    this.Scope.$emit("SET_WARNING_MESS", result.data.message);
+                    this.Scope.$emit("SET_WARNING_MESS", this.getVariMessage(result.data.message));
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.setCurrentSelected(result.data);

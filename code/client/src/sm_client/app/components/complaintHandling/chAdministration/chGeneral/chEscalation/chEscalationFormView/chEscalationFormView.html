@@ -7,7 +7,7 @@
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label>{{vm.vari[0].STATUS}}</label>
+            <label ng-mouseenter="vm.openHelpInfo('Status_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STATUS}}</label>
             <input type="text" class="form-control" ng-model="vm.record.chStatus" readonly name="none" autocomplete="off"/>
         </div>
     </div>

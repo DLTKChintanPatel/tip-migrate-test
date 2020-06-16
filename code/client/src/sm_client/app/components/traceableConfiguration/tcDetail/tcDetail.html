@@ -326,7 +326,14 @@
                         <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.confirmRow()" ng-if="vm.showConfirmRow" ng-disabled="!vm.enableConfirmRow || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">{{vm.vari[0].CONFIRM_ROW}}</button>
                         <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.unconfirmRow()" ng-if="vm.showUnconfirmRow" ng-disabled="!vm.enableConfirmRow || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">{{vm.vari[0].UNCONFIRM_ROW}}</button>
                     </div>
-                    <!-- <div>
+                    <div ng-if="vm.massDataEntry">
+                        <button class="btn btn-primary btn-sm btn-inline" type="button"
+                            ng-disabled="vm.snPwadmin.allowDeviceApprConfig == 'F' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly"
+                            ng-click="vm.deviceApproveClick()">{{vm.vari[0].APPROVE}}</button>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button"
+                            ng-disabled="vm.domain.snPwadmin.allowConfigComplete != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly"
+                            ng-click="vm.completeTc()">{{vm.vari[0].COMPLETE}}</button>
+                    </div>                    <!-- <div>
                         <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.saveGridChanges()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].SAVE}}</button>
                     </div>
                     <div>
@@ -1018,6 +1025,33 @@
     </div>
 </div>
 
+<!-- loginId Find Form -->
+<div class="modal" id="devicesNotApproved" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].DEVICES_NOT_APPROVED}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="col-sm-12">
+                            <tipgrid gridcontainer="vm.deviceApprovalListGridContainer" gridconfig="vm.deviceApprovalListGridConfig"
+                                results="vm.deviceApprovalListGridData"></tipgrid>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button class="btn btn-primary pull-right" type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
+                            {{vm.vari[0].OK}}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
     
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
 <tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
