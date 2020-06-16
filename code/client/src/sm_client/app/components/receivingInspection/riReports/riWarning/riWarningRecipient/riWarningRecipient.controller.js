@@ -1,4 +1,4 @@
-// LINT_TAG 75ED8C9DBED85360700AD5ED369330B61A49D9CC6D0711A4BAEE723746C5EEE9
+// LINT_TAG BF55E20CC2922DCA39EE6D81EFC685573E4400A82A0C9C18E3C48FD9A074A53D
 'use strict';
 import $log from 'hlog';
 import RiWarningController from '../riWarning.controller';
@@ -55,8 +55,8 @@ class RiWarningRecipientController extends RiWarningController {
         // this.riWarningRecipientGridConfig = this.riWarningRecipientListGridConfig(this);
 
         this.gridData = [];
-        this.loadGridData(this);
         this.isScreenReadOnly = this.domain.accessType != 'E';
+        this.loadGridData(this);
     }
 
     dataChanged() {
@@ -107,7 +107,7 @@ class RiWarningRecipientController extends RiWarningController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": !this.isScreenReadOnly
         };
 
         gridConfig.bindingOptions = {
