@@ -171,6 +171,9 @@ class auditCompletionReportController extends auditAdministrationController {
         this.dataService.getSupplierName(params).then(data => {
             $log.info("getSupplierName result: ", data);
             this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+            if (this.siteCodeList && this.siteCodeList.length && this.siteCodeList.length == 1) {
+                this.record.siteCode = this.siteCodeList[0];
+            }
         });
     }
 
