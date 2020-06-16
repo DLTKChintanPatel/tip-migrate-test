@@ -1,4 +1,4 @@
-// LINT_TAG 1A2942A50F089E2E708DCC2A6E4ECAA5A05DD4723F2632912039C50A1061DD57
+// LINT_TAG A4FACA58854F469D01F5A530F5D956EA5BE2CFEE23B923486492BD3834E95511
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -621,6 +621,10 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
 
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
+
+            e.editorOptions.onFocusIn = function(args) {
+                args.element.find("input").select();
+            };
 
             // if (e.dataField == "operationCode") {
             //     e.editorOptions.onValueChanged = function ( args ) {
