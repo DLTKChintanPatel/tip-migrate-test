@@ -1,10 +1,10 @@
-// LINT_TAG A1997616EF1ED939359D288FE2FD2258C9E865959BE9FD3F0CBDA28A7A599363
+// LINT_TAG F15AD7B3A74E815C30A2CC3111DDDD1458E4AD60E0A723F9DD336D1DB5BB1D2F
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 import TreeListController from '../../treeList/treeList.controller';
 import NodeViewController from '../../nodeView/nodeView.controller';
-import { treeListDoubleClick, initTreeStateStoring, getTreeToolBarConfig } from '../../treeList/treeList.controller';
+import { treeListDoubleClick, initTreeStateStoring, getTreeToolBarConfig, getTreeListInstance } from '../../treeList/treeList.controller';
 
 class TcManageIndentureController extends TraceableConfigurationController {
     constructor (tcManageIndentureService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, $compile ) {
@@ -79,35 +79,41 @@ class TcManageIndentureController extends TraceableConfigurationController {
     }
 
     ncNodeView(value) {
-        if (value == "show") {
+        if (value == "show" && !this.traceableItemsOnly) {
             this.nodeView.nodeViewConfig(this.tcIndenturedNodeList, this.state, true, this);
             //$(".hasNc").css("background-color", "#ff3333");
-            $(".isNcButOpen").css("background-color", "#ff3333");
-            $(".isNcButClosed").css("background-color", "#33ff33");
-            $(".isNc").addClass("ncOrgchart");
         } else {
             if (this.tcIndenturedNodeList) {
-                this.removeNcNode(this.tcIndenturedNodeList);
+                this.filterChartViewList(this.tcIndenturedNodeList);
             }
             //$(".hasNc").css("background-color", "steelblue");
         }
+        if (value == "show") {
+            $(".isNcButOpen").css("background-color", "#ff3333");
+            $(".isNcButClosed").css("background-color", "#33ff33");
+            $(".isNc").addClass("ncOrgchart");
+        }
     }
 
-    removeNcNode(listData) {
+    filterChartViewList(listData) {
         let temp = angular.copy(listData);
-        let tcIndenturedNodeListWithoutNc = this.removeNcFromChild(temp);
+        this.removeFilteredNodes(temp);
         this.nodeView.nodeViewConfig(temp, this.state, true, this.scope);
     }
 
-    removeNcFromChild(nodes) {
+    removeFilteredNodes(nodes) {
         if (nodes.children) {
-            var filtered = nodes.children.filter(function(value, index, arr) {
-                return value.ncnumber == null;
+            var filtered = nodes.children.filter(record => {
+                if (this.traceableItemsOnly) {
+                    return record.traceableItem || (this.showNc == "show" && record.ncnumber);
+                } else {
+                    return this.showNc == "show" || !record.ncnumber;
+                }
             });
             nodes.children = filtered;
             if (nodes.children) {
                 for (let i = 0; i < nodes.children.length; i++) {
-                    this.removeNcFromChild(nodes.children[i]);
+                    this.removeFilteredNodes(nodes.children[i]);
                 }
             }
         }
@@ -407,6 +413,44 @@ class TcManageIndentureController extends TraceableConfigurationController {
         clipboardLink = clipboardLink.replace("%state%", state);
         clipboardLink = clipboardLink.replace("%query%", encodeURIComponent(JSON.stringify(query)));
         window.open(clipboardLink, "_blank");
+    }
+
+    traceableItemsOnlyChanged() {
+        if (this.showChartView == "true") {
+            this.filterTreeViewForTracebaleItems();
+        } else {
+            this.ncNodeView(this.showNc);
+        }
+    }
+
+    filterTreeViewForTracebaleItems() {
+        let traceableItemsOnlyFilter = null;
+        if ( this.traceableItemsOnly ) {
+            traceableItemsOnlyFilter = [
+                [ "traceByDateCode", true ],
+                "or",
+                [ "traceByHeatCode", true ],
+                "or",
+                [ "traceByLotCode", true ],
+                "or",
+                [ "traceByReceiverNumber", true ],
+                "or",
+                [ "traceBySerialNumber", true ],
+                "or",
+                [ "traceByShelfLife", true ],
+                "or",
+                [ "traceByTraceCode", true ],
+                "or",
+                [ "traceByUid", true ],
+                "or",
+                [ "traceByWorkOrder", true ]
+            ];
+        }
+        let treeList = getTreeListInstance( this.tcManageIndentureContainer );
+        treeList.clearFilter();
+        if (traceableItemsOnlyFilter) {
+            treeList.filter(traceableItemsOnlyFilter);
+        }
     }
 }
 

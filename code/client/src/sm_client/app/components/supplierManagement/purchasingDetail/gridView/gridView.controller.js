@@ -1,4 +1,4 @@
-// LINT_TAG 45C11CFEAF0843717F43BE91B1DA52BF7B24F00F8EF1D031D163F0217553587A
+// LINT_TAG 746B9CE6D4482C8A23341E05B01E5B89A9D1FD0785B30F32A1AE250CC901D09E
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -67,7 +67,7 @@ class GridViewController extends PurchasingDetailController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig.scrolling = {
-            "mode":            "infinite",
+            "mode":            "virtual",
             "showScrollbar":   "always",
             "useNative":       false,
             "scrollByContent": true,

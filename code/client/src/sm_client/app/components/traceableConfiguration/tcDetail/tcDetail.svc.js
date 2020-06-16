@@ -1,4 +1,4 @@
-// LINT_TAG 8C3D9CB3355CB0EC97B506144DC374B1B73376AE18670A5F26F6C6A4506DB657
+// LINT_TAG BC8EDAD4B768C95D1E0923B531B74DED6684DFF81C943A43C0B3E354F0224B97
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -2280,13 +2280,8 @@ class tcDetailService {
                 }
             }, this );
             getGridInstance( thisScope.tcLowerLevelGridContainer ).selectRows( [ rowData.id ], false );
-            if (errorString) {
-                thisScope.warningMessage = message;
-                angular.element( '#warningMessageTcDetail' ).modal( 'show' );
-            } else {
-                thisScope.warningMessageYesNo = message;
-                angular.element( '#warningMessageYesNoModal' ).modal( 'show' );
-            }
+            thisScope.warningMessage = message;
+            angular.element( '#warningMessageTcDetail' ).modal( 'show' );
         } else if ( errorString ) {
             Object.keys( errorString ).some( function ( key, index, _arr ) {
                 switch ( key ) {
