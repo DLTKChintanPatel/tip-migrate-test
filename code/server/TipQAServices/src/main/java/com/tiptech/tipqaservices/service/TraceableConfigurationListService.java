@@ -1,4 +1,4 @@
-// LINT_TAG 79342ECEF00624B1ADC1846B55293517142B3C2A5DFA5272E6BEAEB375E7B549
+// LINT_TAG 96F4A25A7462539F3E984BAD47BB9F2FEA3BED8F385BE1EAC86D5546FCA2E7F1
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1465,7 +1465,7 @@ public class TraceableConfigurationListService {
             }
 
             tempChart.setDescription(traceableConfigurationChartStgGen(lowerList1.getLlSerialNumber(), lowerList1.getLlPartNumber(), lowerList1.getPartDesc(), null, tempChart.getNcCount(), tempChart.getIpCount(), tempChart.getRiCount(), tempChart.getTiCount(), null, lowerList1.getLotCode(), lowerList1.getDateCode(), lowerList1.getHeatCode(), lowerList1.getTraceCode(), null, null, null, isNcOpen, isIpOpen, isRiOpen));
-
+            tempChart.setTraceableItem(isTraceableItem(lowerList1));
             boolean isSerialized = isNull(lowerList1.getLlSerialNumber()) ? false : true;
             SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(lowerList1.getBusinessUnit(), lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getTraceBySerialNumber(), lowerList1.getWorkOrder(), null, isSerialized, lowerList1.getLotCode());
             if(upperLevel != null) {
@@ -1473,6 +1473,7 @@ public class TraceableConfigurationListService {
 
                 responseTemp = traceableConfigurationViews(upperLevel);
                 childChart = responseTemp.getTraceableIndenturedChartView();
+                childChart.setTraceableItem(tempChart.isTraceableItem());
                 chartChildren.add(childChart);
                 BeanUtils.copyProperties(tempTree, upperLevel);
                 tempTree.setKeyId(upperLevel.getUlsn());
@@ -3657,5 +3658,17 @@ public class TraceableConfigurationListService {
         }
 
         return snBomUpper;
+    }
+
+    private boolean isTraceableItem(LowerLevelResponseDTO lowerLevelRecord) {
+        return (!isNullorEmpty(lowerLevelRecord.getTraceBySerialNumber()) && "T".equals(lowerLevelRecord.getTraceBySerialNumber()))
+                ||  (!isNullorEmpty(lowerLevelRecord.getTraceByLotCode()) && "T".equals(lowerLevelRecord.getTraceByLotCode()))
+                ||  (!isNullorEmpty(lowerLevelRecord.getTraceByDateCode()) && "T".equals(lowerLevelRecord.getTraceByDateCode()))
+                ||  (!isNullorEmpty(lowerLevelRecord.getTraceByHeatCode()) && "T".equals(lowerLevelRecord.getTraceByHeatCode()))
+                ||  (!isNullorEmpty(lowerLevelRecord.getTraceByInventoryItemNumber()) && "T".equals(lowerLevelRecord.getTraceByInventoryItemNumber()))
+                ||  (!isNullorEmpty(lowerLevelRecord.getTraceByReceiverNumber()) && "T".equals(lowerLevelRecord.getTraceByReceiverNumber()))
+                ||  (!isNullorEmpty(lowerLevelRecord.getTraceByShelfLife()) && "T".equals(lowerLevelRecord.getTraceByShelfLife()))
+                ||  (!isNullorEmpty(lowerLevelRecord.getTraceByUid()) && "T".equals(lowerLevelRecord.getTraceByUid()))
+                ||  (!isNullorEmpty(lowerLevelRecord.getTraceByWorkOrder()) && "T".equals(lowerLevelRecord.getTraceByWorkOrder()));
     }
 }

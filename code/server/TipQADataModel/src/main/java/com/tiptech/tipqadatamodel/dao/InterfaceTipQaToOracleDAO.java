@@ -1,4 +1,4 @@
-// LINT_TAG E20C48964297E6DA9912C7068B80CA8ABC2465A03100B90364195D330C12F56B
+// LINT_TAG 163E0CC88E549C3B64464655C03E4D42532F659FC23B3F8FEA8559E530960C48
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2870,7 +2870,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             addSqlValue(sql, gHostTrans.getHostOrderNumber(), true);
             sql.append(" 'CORRECT', 'CORRECT', SYSDATE, -1, SYSDATE, -1, -1, SYSDATE, 'PENDING', 'BATCH', 'PENDING', ");
             sql.append(" 'RCV', 'RECEIVE', 'VENDOR', ");
-            addSqlValue(sql, locationId, true);
+            addSqlValue(sql, orgId, true);
             sql.append(" 'PO', ");
             addSqlValue(sql, headerId, true);
             addSqlValue(sql, lineId, true);

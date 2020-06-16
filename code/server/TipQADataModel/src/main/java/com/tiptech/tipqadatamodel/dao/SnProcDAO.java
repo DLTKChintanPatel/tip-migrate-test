@@ -1679,9 +1679,14 @@ public class SnProcDAO extends BaseDAO {
         return record;
     }
     
-    public void updateSnTransHistRecord ( SnTransHist snTransHist, boolean isDelete, String whoModified ) throws Exception {
+    public void updateSnTransHistRecord ( SnTransHist snTransHist, boolean isDelete, String whoModified, boolean isCreate ) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
+        ZNextId zNextIdNonconform = null;
+        if(snTransHist.getSnsn()== 0) {
+            zNextIdNonconform = getNext("SN_TRANS_HIST", snTransHist.getBusinessUnit(), "SNSN");
+            snTransHist.setSnsn(zNextIdNonconform.getNextId());
+        }
         try {
             SnTransHistAudit snTransHistAudit = new SnTransHistAudit();
             tx = session.beginTransaction();
@@ -1690,10 +1695,12 @@ public class SnProcDAO extends BaseDAO {
                 snTransHist.setRStatus("I");
             }
             snTransHist.setWhoModified(whoModified);
-            snTransHist.setRevision(snTransHist.getRevision() + 1);
+            if (!isCreate) {
+                snTransHist.setRevision(snTransHist.getRevision() + 1);
+            }
             snTransHist.setDateModified(dateUtils.getCurrentDBDate());
             PropertyHelper.copyProperties( snTransHist, snTransHistAudit );
-            session.update(snTransHist);
+            session.saveOrUpdate(snTransHist);
             session.save(snTransHistAudit);
             tx.commit();
             session.close();

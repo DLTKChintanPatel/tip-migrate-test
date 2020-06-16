@@ -10,7 +10,7 @@
 	</queryString>
 	<field name="canumber" class="java.lang.String"/>
 	<field name="caPo" class="java.lang.String"/>
-	<field name="caLn" class="java.lang.String"/>
+	<field name="caLn" class="java.lang.Long"/>
 	<field name="caPn" class="java.lang.String"/>
 	<field name="caDateCreat" class="java.util.Date"/>
 	<field name="businessUnit" class="java.lang.String"/>

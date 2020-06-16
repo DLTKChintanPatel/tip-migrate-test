@@ -1,4 +1,4 @@
-// LINT_TAG 1292FF2D1A2FEA4090B1D01D9E9561F204FBE03BB3A7A682FF61CFD4D05F60F0
+// LINT_TAG A85382E7A9DDE218C09A7EF85E7A3BB7B8CBD5254E04A4BD88F8A22B346AD0D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -96,7 +96,7 @@ public class SupplierPartCertificationsService {
         SrPnCertListDTO response = new SrPnCertListDTO();
         if ( aRequest.isManageSupplierBySiteCode() && StringUtils.isEmpty(aRequest.getSiteCode()) ) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-            response.setMessage("MANAGE_BY_SITE_ERR");
+            response.setMessage("PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING");
             return response;
         }
         List<String> businessUnitList = new ArrayList<>();

@@ -919,9 +919,9 @@ public class TestInspectService {
                 snTransHistRec = snProcDAO.getSnTransHistRecord(requestData.getSnsn(), request.getBusinessUnit());
                 if(request.isIsReactivating()) {
                     snTransHistRec.setRStatus("A");
-                    snProcDAO.updateSnTransHistRecord(snTransHistRec, false, userInfo.getLoginId());
+                    snProcDAO.updateSnTransHistRecord(snTransHistRec, false, userInfo.getLoginId(), false);
                 } else {
-                    snProcDAO.updateSnTransHistRecord(snTransHistRec, true, userInfo.getLoginId());
+                    snProcDAO.updateSnTransHistRecord(snTransHistRec, true, userInfo.getLoginId(), false);
                 }
             } else if(request.isIsUpdating()) {
                 snTransHistRec = snProcDAO.getSnTransHistRecord(requestData.getSnsn(), request.getBusinessUnit());
@@ -950,7 +950,7 @@ public class TestInspectService {
                             snTransHistRec.setIsTextRevised("T");
                             snTransHistRec.setTransHistMtsn(memoService.saveMemoHtml("SN", snTransHistRec.getBusinessUnit(), requestData.getCommentText(), snTransHistRec.getTransHistMtsn()));
                         }
-                        snProcDAO.updateSnTransHistRecord(snTransHistRec, false, userInfo.getLoginId());
+                        snProcDAO.updateSnTransHistRecord(snTransHistRec, false, userInfo.getLoginId(), false);
                     } else {
                         response.setMessage("NO_CHANGES_MADE");
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -959,6 +959,25 @@ public class TestInspectService {
                 requestData.setIsCommentRevised("F");
                 response.setSnTransHistRecord(snTransHistRec);
             }
+            if(isNullorEmpty(request.getMessage()) && ( request.isIsCreating() && !request.isIsDeleting() && !request.isIsReactivating())) {
+                if(SnTransHistPk != 0) {
+                    snTransHistRec.setSnTransHistPk(SnTransHistPk);
+                }
+
+                String[] excluded = {"snTransHistPk", "commentText", "dateModified", "isCommentRevised"};
+                if(request.isIsCreating()) {
+                    snTransHistRec = new SnTransHist();
+                    BeanUtils.copyProperties(requestData, snTransHistRec, excluded);
+                    if("T".equalsIgnoreCase(requestData.getIsCommentRevised())) {
+                        snTransHistRec.setIsTextRevised("T");
+                        snTransHistRec.setTransHistMtsn(memoService.saveMemoHtml("SN", snTransHistRec.getBusinessUnit(), requestData.getCommentText(), snTransHistRec.getTransHistMtsn()));
+                    }
+                    snProcDAO.updateSnTransHistRecord(snTransHistRec, false, userInfo.getLoginId(), true);
+                }
+                requestData.setIsCommentRevised("F");
+                response.setSnTransHistRecord(snTransHistRec);
+            }
+
         } else {
             response.setMessage("NO_SN_TRANS_HIST_RECORD_RECEIVED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

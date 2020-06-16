@@ -1,4 +1,4 @@
-// LINT_TAG 1D53F1717F9CE5A03E51B41D250C90CE6C43246BD9992D264434577FBC2AC80F
+// LINT_TAG B29463A2E3019785149DDCD10CEC26BA996D916461A097A7F7AF428A0BDEAA47
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,7 +27,6 @@ import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.apache.commons.codec.binary.Base64;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -161,15 +160,15 @@ public class AuditProcessReportService {
 //        
         Map parameters = new HashMap();
         byte[] companyLogo = userInfo.getReportHeaderImage();
-        byte dearr[] = Base64.decodeBase64(companyLogo);
-        if(dearr != null){
-            InputStream companyLogoStream = new ByteArrayInputStream(dearr);
+//        byte dearr[] = Base64.decodeBase64(companyLogo); //getting java.lang.IllegalArgumentException exception and also not populating image in report header.
+        if(companyLogo != null){
+            InputStream companyLogoStream = new ByteArrayInputStream(companyLogo);
             BufferedImage image = ImageIO.read(companyLogoStream);
             parameters.put("companyLogo", image);
         }
         parameters.put("reportHeader", "Audit Process Report");
         parameters.put("printedBy", userInfo.getLoginId());
-//        
+
         parameters.put("auditType", amRecord.getAuditType());
         parameters.put("businessUnit", amRecord.getBusinessUnit());
         parameters.put("status", amRecord.getAuditStatus());

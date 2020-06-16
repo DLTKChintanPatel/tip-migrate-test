@@ -1,4 +1,4 @@
-// LINT_TAG C5FE9BBA4821EF9D1B837E4BDBF397DB911FB687CE0A16D44850C519B8D27338
+// LINT_TAG CFA8705DB949262C8146F3C0177AB942A7C91F698C26BBAEF3F2F289D20AE5CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -90,6 +90,7 @@ import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AgentMaintenanceGridDataQueryDTO;
 import com.tiptech.tipqadatamodel.dto.AgentServersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AgentTEmailOptions;
 import com.tiptech.tipqadatamodel.dto.AgentTRIRoutingsOptions;
@@ -2032,50 +2033,58 @@ public class InterfaceService {
         GetAgentMaintenanceGridDataResponseDTO response = new GetAgentMaintenanceGridDataResponseDTO();
         if(request.getAgentType() != null && request.getBoundType() != null) {
             String agentType = request.getAgentType();
-            String businessUnit = request.getBusinessUnit();
-            List<String> statuses = request.getFilteredStatuses();
             String hostMrpType = request.getHostMrpType();
-            String boundType = request.getBoundType();
             GetAgentMaintenanceGridGenericDataDTO gridResults = new GetAgentMaintenanceGridGenericDataDTO();
-            List<FilterOptionsDTO> parentFilterOptions = Objects.isNull(request.getFilterOptions()) ? new ArrayList<>() : request.getFilterOptions();
             switch(agentType) {
                 case "ASL":
                     if (!StringHelper.isNullorEmpty(request.getParentTable()) && "asl".equals(request.getParentTable())) {
                         List<StgAsl> stgAslData;
-                        stgAslData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgAsl.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                        AgentMaintenanceGridDataQueryDTO<StgAsl> aslGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgAsl.class, request, true);
+                        stgAslData = interfaceDAO.getStgGridDataByBuAndHostMrpType(aslGridDataQueryDTO);
                         if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgAsl.class, businessUnit, hostMrpType ,statuses, boundType, null, null));
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(aslGridDataQueryDTO));
                         }
                         gridResults.setStgAslData(stgAslData);
                     } else if(EnumTypes.MRP_TYPE.ORACLE.getValue().equals(hostMrpType) &&
                             !StringHelper.isNullorEmpty(request.getParentTable()) && "aslStatus".equals(request.getParentTable())) {
                         List<StgAslStatus> stgAslStatusData;
-                        stgAslStatusData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgAslStatus.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                        AgentMaintenanceGridDataQueryDTO<StgAslStatus> aslStatusGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgAslStatus.class, request, true);
+                        stgAslStatusData = interfaceDAO.getStgGridDataByBuAndHostMrpType(aslStatusGridDataQueryDTO);
                         if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgAslStatus.class, businessUnit, hostMrpType ,statuses, boundType, null, null));
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(aslStatusGridDataQueryDTO));
                         }
                         gridResults.setStgAslStatusData(stgAslStatusData);
                     }
                     break;
                 case "BOM":
+                    List<StgBomUpper> stgBomUpperData;
+                    AgentMaintenanceGridDataQueryDTO<StgBomUpper> bomUpperGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgBomUpper.class, request, true);
                     FilterOptionsDTO bomUpperFilter = new FilterOptionsDTO("workOrder", "=", "string");
                     List<String> filterValues = new ArrayList<>();
                     filterValues.add("N/A");
                     bomUpperFilter.setStringValues(filterValues);
-                    parentFilterOptions.add(bomUpperFilter);
-                    List<StgBomUpper> stgBomUpperData;
-                    stgBomUpperData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgBomUpper.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                    if (Objects.isNull(bomUpperGridDataQueryDTO.getFilterOptions())) {
+                        List<FilterOptionsDTO> bomUpperFilterOptions = new ArrayList<>();
+                        bomUpperFilterOptions.add(bomUpperFilter);
+                        bomUpperGridDataQueryDTO.setFilterOptions(bomUpperFilterOptions);
+                    } else {
+                        bomUpperGridDataQueryDTO.getFilterOptions().add(bomUpperFilter);
+                    }
+                    stgBomUpperData = interfaceDAO.getStgGridDataByBuAndHostMrpType(bomUpperGridDataQueryDTO);
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgBomUpper.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(bomUpperGridDataQueryDTO));
                     }
                     gridResults.setStgBomUpperData(stgBomUpperData);
-                    List<FilterOptionsDTO> bomLowerFilterOptions = new ArrayList<>();
                     if(!stgBomUpperData.isEmpty()) {
+                        List <FilterOptionsDTO> bomChildTableFilterOptions = new ArrayList<>();
                         FilterOptionsDTO childFilter = new FilterOptionsDTO("bomUpperId", "=", "number");
                         List<Long> filterChildValues = stgBomUpperData.stream().map(StgBomUpper::getBomUpperId).collect(Collectors.toList());
                         childFilter.setNumberValues(filterChildValues);
-                        bomLowerFilterOptions.add(childFilter);
-                        List<StgBomLower> stgBomLowerData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgBomLower.class, businessUnit, null, statuses, boundType, null, null, null, bomLowerFilterOptions, null);
+                        AgentMaintenanceGridDataQueryDTO<StgBomLower> bomLowerGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgBomLower.class, request, false);
+                        bomLowerGridDataQueryDTO.setHostMrpType(null);
+                        bomChildTableFilterOptions.add(childFilter);
+                        bomLowerGridDataQueryDTO.setFilterOptions(bomChildTableFilterOptions);
+                        List<StgBomLower> stgBomLowerData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(bomLowerGridDataQueryDTO);
                         gridResults.setStgBomLowerData(stgBomLowerData);
                     } else {
                         gridResults.setStgBomLowerData(new ArrayList<>());
@@ -2083,45 +2092,55 @@ public class InterfaceService {
                     break;
                 case "Department":
                     List<StgDepartment> departmentsData;
-                    departmentsData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgDepartment.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                    AgentMaintenanceGridDataQueryDTO<StgDepartment> departmentGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgDepartment.class, request, true);
+                    departmentsData = interfaceDAO.getStgGridDataByBuAndHostMrpType(departmentGridDataQueryDTO);
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgDepartment.class, businessUnit, hostMrpType ,statuses, boundType, null, null));
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(departmentGridDataQueryDTO));
                     }
                     gridResults.setStgDepartmentsData(departmentsData);
                     break;
                 case "Commodity":
                     List<StgCommCode> stgCommCodeData;
-                    stgCommCodeData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgCommCode.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                    AgentMaintenanceGridDataQueryDTO<StgCommCode> commCodeGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgCommCode.class, request, true);
+                    stgCommCodeData = interfaceDAO.getStgGridDataByBuAndHostMrpType(commCodeGridDataQueryDTO);
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgCommCode.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(commCodeGridDataQueryDTO));
                     }
                     gridResults.setStgCommCodeData(stgCommCodeData);
                     break;
                 case "Contract":
                     List<StgProject> stgProjectData;
-                    stgProjectData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgProject.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                    AgentMaintenanceGridDataQueryDTO<StgProject> contractGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgProject.class, request, true);
+                    stgProjectData = interfaceDAO.getStgGridDataByBuAndHostMrpType(contractGridDataQueryDTO);
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgProject.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(contractGridDataQueryDTO));
                     }
                     gridResults.setStgProjectData(stgProjectData);
                     break;
                 case "Customer":
                     List<StgCustomer> stgCustomerData;
-                    stgCustomerData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgCustomer.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                    AgentMaintenanceGridDataQueryDTO<StgCustomer> customerGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgCustomer.class, request, true);
+                    stgCustomerData = interfaceDAO.getStgGridDataByBuAndHostMrpType(customerGridDataQueryDTO);
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgCustomer.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(customerGridDataQueryDTO));
                     }
                     gridResults.setStgCustomerData(stgCustomerData);
-                    List<FilterOptionsDTO> customerSitesFilterOptions = new ArrayList<>();
                     if(!stgCustomerData.isEmpty()) {
+                        List <FilterOptionsDTO> customerChildTableFilterOptions = new ArrayList<>();
                         FilterOptionsDTO childFilter = new FilterOptionsDTO("customerNumber", "=", "string");
                         List<String> filterChildValues = stgCustomerData.stream().map(StgCustomer::getCustomerNumber).collect(Collectors.toList());
                         childFilter.setStringValues(filterChildValues);
-                        customerSitesFilterOptions.add(childFilter);
-                        List<StgCustomerSites> stgCustomerSitesData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgCustomerSites.class, businessUnit, null, statuses, boundType, null, null, null, customerSitesFilterOptions, null);
+                        AgentMaintenanceGridDataQueryDTO<StgCustomerSites> customerSitesGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgCustomerSites.class, request, false);
+                        customerSitesGridDataQueryDTO.setHostMrpType(null);
+                        customerChildTableFilterOptions.add(childFilter);
+                        customerSitesGridDataQueryDTO.setFilterOptions(customerChildTableFilterOptions);
+                        List<StgCustomerSites> stgCustomerSitesData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(customerSitesGridDataQueryDTO);
                         gridResults.setStgCustomerSitesData(stgCustomerSitesData);
                         if (EnumTypes.MRP_TYPE.ORACLE.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
-                            List<StgCustomerSiteContacts> stgCustomerSiteContactsData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgCustomerSiteContacts.class, businessUnit, null, statuses, boundType, null, null, null, customerSitesFilterOptions, null);
+                            AgentMaintenanceGridDataQueryDTO<StgCustomerSiteContacts> customerSitesContactsGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgCustomerSiteContacts.class, request, false);
+                            customerSitesContactsGridDataQueryDTO.setHostMrpType(null);
+                            customerSitesContactsGridDataQueryDTO.setFilterOptions(customerChildTableFilterOptions);
+                            List<StgCustomerSiteContacts> stgCustomerSiteContactsData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(customerSitesContactsGridDataQueryDTO);
                             gridResults.setStgCustomerSiteContactsData(stgCustomerSiteContactsData);
                         }
                     }  else {
@@ -2131,46 +2150,56 @@ public class InterfaceService {
                     break;
                 case "ItemMaster":
                     List<StgItemMaster> stgItemMasterData;
-                    stgItemMasterData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgItemMaster.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                    AgentMaintenanceGridDataQueryDTO<StgItemMaster> itemMasterGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgItemMaster.class, request, true);
+                    stgItemMasterData = interfaceDAO.getStgGridDataByBuAndHostMrpType(itemMasterGridDataQueryDTO);
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgItemMaster.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(itemMasterGridDataQueryDTO));
                     }
                     gridResults.setStgItemMasterData(stgItemMasterData);
                     break;
                 case "Inventory":
                     if (!StringHelper.isNullorEmpty(request.getParentTable()) && "snTransactions".equals(request.getParentTable())) {
                         List<StgSnTransactions> stgSnTransactionsData;
-                        stgSnTransactionsData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgSnTransactions.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                        AgentMaintenanceGridDataQueryDTO<StgSnTransactions> snTransactionGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgSnTransactions.class, request, true);
+                        stgSnTransactionsData = interfaceDAO.getStgGridDataByBuAndHostMrpType(snTransactionGridDataQueryDTO);
                         if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgSnTransactions.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(snTransactionGridDataQueryDTO));
                         }
                         gridResults.setStgSnTransactionsData(stgSnTransactionsData);
                     } else if(!StringHelper.isNullorEmpty(request.getParentTable()) && "lotTransactions".equals(request.getParentTable())) {
                         List<StgLotTransactions> stgLotTransactionsData;
-                        stgLotTransactionsData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgLotTransactions.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                        AgentMaintenanceGridDataQueryDTO<StgLotTransactions> lotTransactionGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgLotTransactions.class, request, true);
+                        stgLotTransactionsData = interfaceDAO.getStgGridDataByBuAndHostMrpType(lotTransactionGridDataQueryDTO);
                         if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgLotTransactions.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(lotTransactionGridDataQueryDTO));
                         }
                         gridResults.setStgLotTransactionsData(stgLotTransactionsData);
                     }
                     break;
                 case "Personnel":
                     List<StgPersonnel> stgPersonnelData;
-                    stgPersonnelData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgPersonnel.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                    AgentMaintenanceGridDataQueryDTO<StgPersonnel> personnelGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgPersonnel.class, request, true);
+                    stgPersonnelData = interfaceDAO.getStgGridDataByBuAndHostMrpType(personnelGridDataQueryDTO);
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgPersonnel.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(personnelGridDataQueryDTO));
                     }
                     gridResults.setStgPersonnelData(stgPersonnelData);
-                    List<FilterOptionsDTO> personnelBumFilterOptions = new ArrayList<>();
                     if(!stgPersonnelData.isEmpty()) {
+                        List <FilterOptionsDTO> personnelChildTableFilterOptions = new ArrayList<>();
                         FilterOptionsDTO childFilter = new FilterOptionsDTO("personnelId", "=", "string");
                         List<String> filterChildValues = stgPersonnelData.stream().map(StgPersonnel::getPersonnelId).collect(Collectors.toList());
                         childFilter.setStringValues(filterChildValues);
-                        personnelBumFilterOptions.add(childFilter);
-                        List<StgPersonnelBum> stgPersonnelBumData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgPersonnelBum.class, businessUnit, null, statuses, boundType, null, null, null, personnelBumFilterOptions, null);
+                        AgentMaintenanceGridDataQueryDTO<StgPersonnelBum> personnelBumGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgPersonnelBum.class, request, false);
+                        personnelBumGridDataQueryDTO.setHostMrpType(null);
+                        personnelChildTableFilterOptions.add(childFilter);
+                        personnelBumGridDataQueryDTO.setFilterOptions(personnelChildTableFilterOptions);
+                        List<StgPersonnelBum> stgPersonnelBumData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(personnelBumGridDataQueryDTO);
                         gridResults.setStgPersonnelBumData(stgPersonnelBumData);
                         if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
-                            List<StgPersonnelBumJob> stgPersonnelBumJobData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgPersonnelBumJob.class, businessUnit, null, statuses, boundType, null, null, null, personnelBumFilterOptions, null);
+                            AgentMaintenanceGridDataQueryDTO<StgPersonnelBumJob> personnelBumJobGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgPersonnelBumJob.class, request, false);
+                            personnelBumJobGridDataQueryDTO.setHostMrpType(null);
+                            personnelBumJobGridDataQueryDTO.setFilterOptions(personnelChildTableFilterOptions);
+                            List<StgPersonnelBumJob> stgPersonnelBumJobData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(personnelBumJobGridDataQueryDTO);
                             gridResults.setStgPersonnelBumJobData(stgPersonnelBumJobData);
                         }
                     }  else {
@@ -2181,37 +2210,46 @@ public class InterfaceService {
                 case "POLine":
                     if (!StringHelper.isNullorEmpty(request.getParentTable()) && "poLineItem".equals(request.getParentTable())) {
                         List<StgPoLineItem> stgPoLineItemData;
-                        stgPoLineItemData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgPoLineItem.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                        AgentMaintenanceGridDataQueryDTO<StgPoLineItem> poLineGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgPoLineItem.class, request, true);
+                        stgPoLineItemData = interfaceDAO.getStgGridDataByBuAndHostMrpType(poLineGridDataQueryDTO);
                         if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgPoLineItem.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(poLineGridDataQueryDTO));
                         }
                         gridResults.setStgPoLineItemData(stgPoLineItemData);
                     } else if(!StringHelper.isNullorEmpty(request.getParentTable()) && "poLineItemClause".equals(request.getParentTable())) {
                         List<StgPoLineItemClause> stgPoLineItemClauseData;
-                        stgPoLineItemClauseData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgPoLineItemClause.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                        AgentMaintenanceGridDataQueryDTO<StgPoLineItemClause> poLineItemGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgPoLineItemClause.class, request, true);
+                        stgPoLineItemClauseData = interfaceDAO.getStgGridDataByBuAndHostMrpType(poLineItemGridDataQueryDTO);
                         if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgPoLineItemClause.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(poLineItemGridDataQueryDTO));
                         }
                         gridResults.setStgPoLineItemClauseData(stgPoLineItemClauseData);
                     }
                     break;
                 case "Receiver":
                     List<StgReceiver> stgReceiverData;
-                    stgReceiverData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgReceiver.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                    AgentMaintenanceGridDataQueryDTO<StgReceiver> receiverGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgReceiver.class, request, true);
+                    stgReceiverData = interfaceDAO.getStgGridDataByBuAndHostMrpType(receiverGridDataQueryDTO);
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgReceiver.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(receiverGridDataQueryDTO));
                     }
                     gridResults.setStgReceiverData(stgReceiverData);
-                    List<FilterOptionsDTO> serialNumFilterOptions = new ArrayList<>();
                     if(!stgReceiverData.isEmpty()) {
+                        List<FilterOptionsDTO> receiverChildTablesFilterOptions = new ArrayList<>();
                         FilterOptionsDTO childFilter = new FilterOptionsDTO("receiverNum", "=", "string");
                         List<String> filterChildValues = stgReceiverData.stream().map(StgReceiver::getReceiverNum).collect(Collectors.toList());
                         childFilter.setStringValues(filterChildValues);
-                        serialNumFilterOptions.add(childFilter);
-                        List<StgSerialNum> stgSerialNumData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgSerialNum.class, businessUnit, null, statuses, boundType, null, null, null, serialNumFilterOptions, null);
+                        AgentMaintenanceGridDataQueryDTO<StgSerialNum> serialNumGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgSerialNum.class, request, false);
+                        serialNumGridDataQueryDTO.setHostMrpType(null);
+                        receiverChildTablesFilterOptions.add(childFilter);
+                        serialNumGridDataQueryDTO.setFilterOptions(receiverChildTablesFilterOptions);
+                        List<StgSerialNum> stgSerialNumData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(serialNumGridDataQueryDTO);
                         gridResults.setStgSerialNumData(stgSerialNumData);
                         if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
-                            List<StgReceiverDates> stgReceiverDatesData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgReceiverDates.class, businessUnit, null, statuses, boundType, null, null, null, serialNumFilterOptions, null);
+                            AgentMaintenanceGridDataQueryDTO<StgReceiverDates> receiverDatesGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgReceiverDates.class, request, false);
+                            receiverDatesGridDataQueryDTO.setHostMrpType(null);
+                            receiverDatesGridDataQueryDTO.setFilterOptions(receiverChildTablesFilterOptions);
+                            List<StgReceiverDates> stgReceiverDatesData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(receiverDatesGridDataQueryDTO);
                             gridResults.setStgReceiverDatesData(stgReceiverDatesData);
                         }
                     }  else {
@@ -2221,51 +2259,59 @@ public class InterfaceService {
                     break;
                 case "RepairOrder":
                     List<StgRepairOrder> stgRepairOrderData;
-                    stgRepairOrderData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgRepairOrder.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                    AgentMaintenanceGridDataQueryDTO<StgRepairOrder> repairOrderGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgRepairOrder.class, request, true);
+                    stgRepairOrderData = interfaceDAO.getStgGridDataByBuAndHostMrpType(repairOrderGridDataQueryDTO);
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgRepairOrder.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(repairOrderGridDataQueryDTO));
                     }
                     gridResults.setStgRepairOrderData(stgRepairOrderData);
                     break;
                 case "Routing":
                     if (!StringHelper.isNullorEmpty(request.getParentTable()) && "operation".equals(request.getParentTable())) {
                         List<StgOperation> stgOperationData;
-                        stgOperationData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgOperation.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                        AgentMaintenanceGridDataQueryDTO<StgOperation> operationGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgOperation.class, request, true);
+                        stgOperationData = interfaceDAO.getStgGridDataByBuAndHostMrpType(operationGridDataQueryDTO);
                         if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgOperation.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(operationGridDataQueryDTO));
                         }
                         gridResults.setStgOperationData(stgOperationData);
                     } else if(!StringHelper.isNullorEmpty(request.getParentTable()) && "routing".equals(request.getParentTable())) {
                         List<StgRouting> stgRouteCodeData;
-                        stgRouteCodeData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgRouting.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                        AgentMaintenanceGridDataQueryDTO<StgRouting> routingGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgRouting.class, request, true);
+                        stgRouteCodeData = interfaceDAO.getStgGridDataByBuAndHostMrpType(routingGridDataQueryDTO);
                         if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgRouting.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(routingGridDataQueryDTO));
                         }
                         gridResults.setStgRouteCodeData(stgRouteCodeData);
                     }
                     break;
                 case "SNAssign":
                     List<IntSnTransTmp> snTransStampData;
-                    snTransStampData = interfaceDAO.getStgGridDataByBuAndHostMrpType(IntSnTransTmp.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                    AgentMaintenanceGridDataQueryDTO<IntSnTransTmp> snAssignGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(IntSnTransTmp.class, request, true);
+                    snTransStampData = interfaceDAO.getStgGridDataByBuAndHostMrpType(snAssignGridDataQueryDTO);
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(IntSnTransTmp.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(snAssignGridDataQueryDTO));
                     }
                     gridResults.setIntSnTransStampData(snTransStampData);
                     break;
                 case "Vendor":
                     List<StgVendor> stgVendorData;
-                    stgVendorData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgVendor.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                    AgentMaintenanceGridDataQueryDTO<StgVendor> vendorGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgVendor.class, request, true);
+                    stgVendorData = interfaceDAO.getStgGridDataByBuAndHostMrpType(vendorGridDataQueryDTO);
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgVendor.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(vendorGridDataQueryDTO));
                     }
                     gridResults.setStgVendorData(stgVendorData);
-                    List<FilterOptionsDTO> vendorSitesFilterOptions = new ArrayList<>();
                     if(!stgVendorData.isEmpty()) {
+                        List<FilterOptionsDTO> vendorChildTablesFilterOptions = new ArrayList<>();
                         FilterOptionsDTO childFilter = new FilterOptionsDTO("vNumber", "=", "string");
                         List<String> filterChildValues = stgVendorData.stream().map(StgVendor::getvNumber).collect(Collectors.toList());
                         childFilter.setStringValues(filterChildValues);
-                        vendorSitesFilterOptions.add(childFilter);
-                        List<StgVendorSites> stgVendorSitesData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgVendorSites.class, businessUnit, null, statuses, boundType, null, null, null, vendorSitesFilterOptions, null);
+                        AgentMaintenanceGridDataQueryDTO<StgVendorSites> vendorSitesGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgVendorSites.class, request, false);
+                        vendorSitesGridDataQueryDTO.setHostMrpType(null);
+                        vendorChildTablesFilterOptions.add(childFilter);
+                        vendorSitesGridDataQueryDTO.setFilterOptions(vendorChildTablesFilterOptions);
+                        List<StgVendorSites> stgVendorSitesData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(vendorSitesGridDataQueryDTO);
                         gridResults.setStgVendorSitesData(stgVendorSitesData);
                     }  else {
                         gridResults.setStgVendorSitesData(new ArrayList<>());
@@ -2273,50 +2319,64 @@ public class InterfaceService {
                     break;
                 case "WorkCenter":
                     List<StgWorkCenter> stgWorkCenterdata;
-                    stgWorkCenterdata = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgWorkCenter.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                    AgentMaintenanceGridDataQueryDTO<StgWorkCenter> workCenterGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgWorkCenter.class, request, true);
+                    stgWorkCenterdata = interfaceDAO.getStgGridDataByBuAndHostMrpType(workCenterGridDataQueryDTO);
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgWorkCenter.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(workCenterGridDataQueryDTO));
                     }
                     gridResults.setStgWorkCenterData(stgWorkCenterdata);
                     break;
                 case "WorkOrder":
                     if (!StringHelper.isNullorEmpty(request.getParentTable()) && "workOrder".equals(request.getParentTable())) {
                         List<StgWorkOrder> stgWorkOrderData;
-                        stgWorkOrderData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgWorkOrder.class, businessUnit, hostMrpType, statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                        AgentMaintenanceGridDataQueryDTO<StgWorkOrder> workOrderGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgWorkOrder.class, request, true);
+                        stgWorkOrderData = interfaceDAO.getStgGridDataByBuAndHostMrpType(workOrderGridDataQueryDTO);
                         if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgWorkOrder.class, businessUnit, hostMrpType, statuses, boundType, null, parentFilterOptions));
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(workOrderGridDataQueryDTO));
                         }
                         gridResults.setStgWorkOrderData(stgWorkOrderData);
-                        List<FilterOptionsDTO> workOrderRouterFilterOptions = new ArrayList<>();
                         if (!stgWorkOrderData.isEmpty()) {
+                            List<FilterOptionsDTO> workOrderChildTablesFilterOptions = new ArrayList<>();
                             FilterOptionsDTO childFilter = new FilterOptionsDTO("workOrder", "=", "string");
                             List<String> filterChildValues = stgWorkOrderData.stream().map(StgWorkOrder::getWorkOrder).collect(Collectors.toList());
                             childFilter.setStringValues(filterChildValues);
-                            workOrderRouterFilterOptions.add(childFilter);
-                            List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaderData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgWorkOrderRouteHeader.class, businessUnit, null, statuses, boundType, null, null, null, workOrderRouterFilterOptions, null);
+                            AgentMaintenanceGridDataQueryDTO<StgWorkOrderRouteHeader> workOrderRouterHeaderGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgWorkOrderRouteHeader.class, request, false);
+                            workOrderChildTablesFilterOptions.add(childFilter);
+                            workOrderRouterHeaderGridDataQueryDTO.setFilterOptions(workOrderChildTablesFilterOptions);
+                            List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaderData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(workOrderRouterHeaderGridDataQueryDTO);
                             gridResults.setStgWorkOrderRouteHeaderData(stgWorkOrderRouteHeaderData);
-                            List<FilterOptionsDTO> workOrderOperationStepFilterOptions = new ArrayList<>();
+                            AgentMaintenanceGridDataQueryDTO<StgWoPickList> workOrderPickListGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgWoPickList.class, request, false);
+                            workOrderPickListGridDataQueryDTO.setFilterOptions(workOrderChildTablesFilterOptions);
+                            List<StgWoPickList> stgWoPickListData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(workOrderPickListGridDataQueryDTO);
+                            gridResults.setStgWoPickListData(stgWoPickListData);
+                            AgentMaintenanceGridDataQueryDTO<StgBomUpper> workOrderBomUpperGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgBomUpper.class, request, false);
+                            workOrderBomUpperGridDataQueryDTO.setFilterOptions(workOrderChildTablesFilterOptions);
+                            List<StgBomUpper> stgWoBomUpperData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(workOrderBomUpperGridDataQueryDTO);
+                            gridResults.setStgBomUpperData(stgWoBomUpperData);
                             if (!stgWorkOrderRouteHeaderData.isEmpty()) {
-                                childFilter = new FilterOptionsDTO("workOrderRouteHeaderId", "=", "number");
+                                List<FilterOptionsDTO> routerHeaderChildTableFilterOptions = new ArrayList<>();
+                                FilterOptionsDTO childFilterForOperationStep = new FilterOptionsDTO("workOrderRouteHeaderId", "=", "number");
                                 List<Long> filterChildValuesOperationStep = stgWorkOrderRouteHeaderData.stream().map(StgWorkOrderRouteHeader::getWorkOrderRouteHeaderId).collect(Collectors.toList());
-                                childFilter.setNumberValues(filterChildValuesOperationStep);
-                                workOrderOperationStepFilterOptions.add(childFilter);
-                                List<StgWorkOrderOperationSteps> stgWorkOrderOperationStepData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgWorkOrderOperationSteps.class, businessUnit, null, statuses, boundType, null, null, null, workOrderOperationStepFilterOptions, null);
+                                childFilterForOperationStep.setNumberValues(filterChildValuesOperationStep);
+                                AgentMaintenanceGridDataQueryDTO<StgWorkOrderOperationSteps> workOrderOperationStepsGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgWorkOrderOperationSteps.class, request, false);
+                                routerHeaderChildTableFilterOptions.add(childFilterForOperationStep);
+                                workOrderOperationStepsGridDataQueryDTO.setFilterOptions(routerHeaderChildTableFilterOptions);
+                                workOrderOperationStepsGridDataQueryDTO.setHostMrpType(null);
+                                List<StgWorkOrderOperationSteps> stgWorkOrderOperationStepData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(workOrderOperationStepsGridDataQueryDTO);
                                 gridResults.setStgWorkOrderOperationSteps(stgWorkOrderOperationStepData);
                             } else {
                                 gridResults.setStgWorkOrderOperationSteps(new ArrayList<>());
                             }
-                            List<StgWoPickList> stgWoPickListData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgWoPickList.class, businessUnit, hostMrpType, statuses, boundType, null, null, null, workOrderRouterFilterOptions, null);
-                            gridResults.setStgWoPickListData(stgWoPickListData);
-                            List<StgBomUpper> stgWoBomUpperData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgBomUpper.class, businessUnit, hostMrpType, statuses, boundType, null, null, null, workOrderRouterFilterOptions, null);
-                            gridResults.setStgBomUpperData(stgWoBomUpperData);
-                            bomLowerFilterOptions = new ArrayList<>();
                             if (!stgWoBomUpperData.isEmpty()) {
-                                childFilter = new FilterOptionsDTO("bomUpperId", "=", "number");
+                                List<FilterOptionsDTO> bomChildTableFilterOptions = new ArrayList<>();
+                                FilterOptionsDTO childFilterForBomLower = new FilterOptionsDTO("bomUpperId", "=", "number");
                                 List<Long> filterChildValuesBom = stgWoBomUpperData.stream().map(StgBomUpper::getBomUpperId).collect(Collectors.toList());
-                                childFilter.setNumberValues(filterChildValuesBom);
-                                bomLowerFilterOptions.add(childFilter);
-                                List<StgBomLower> stgWorBomLowerData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgBomLower.class, businessUnit, null, statuses, boundType, null, null, null, bomLowerFilterOptions, null);
+                                childFilterForBomLower.setNumberValues(filterChildValuesBom);
+                                AgentMaintenanceGridDataQueryDTO<StgBomLower> workOrderBomLowerGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgBomLower.class, request, false);
+                                bomChildTableFilterOptions.add(childFilterForBomLower);
+                                workOrderBomLowerGridDataQueryDTO.setFilterOptions(bomChildTableFilterOptions);
+                                workOrderBomLowerGridDataQueryDTO.setHostMrpType(null);
+                                List<StgBomLower> stgWorBomLowerData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(workOrderBomLowerGridDataQueryDTO);
                                 gridResults.setStgBomLowerData(stgWorBomLowerData);
                             } else {
                                 gridResults.setStgBomLowerData(new ArrayList<>());
@@ -2331,37 +2391,46 @@ public class InterfaceService {
                     }
                     else if (!StringHelper.isNullorEmpty(request.getParentTable()) && "operation".equals(request.getParentTable())) {
                         List<StgOperation> stgOperationData;
-                        stgOperationData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgOperation.class, businessUnit, hostMrpType, statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                        AgentMaintenanceGridDataQueryDTO<StgOperation> operationGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgOperation.class, request, true);
+                        stgOperationData = interfaceDAO.getStgGridDataByBuAndHostMrpType(operationGridDataQueryDTO);
                         if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgOperation.class, businessUnit, hostMrpType, statuses, boundType, null, parentFilterOptions));
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(operationGridDataQueryDTO));
                         }
                         gridResults.setStgOperationData(stgOperationData);
                     }
                     break;
                 case "ASLOut":
                     List<GHostVendorPartStatus> gHostVendorPartStatusData;
-                    gHostVendorPartStatusData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostVendorPartStatus.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                    AgentMaintenanceGridDataQueryDTO<GHostVendorPartStatus> aslOutGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(GHostVendorPartStatus.class, request, true);
+                    gHostVendorPartStatusData = interfaceDAO.getStgGridDataByBuAndHostMrpType(aslOutGridDataQueryDTO);
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(GHostVendorPartStatus.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(aslOutGridDataQueryDTO));
                     }
                     gridResults.setgHostVendorPartStatusData(gHostVendorPartStatusData);
                     break;
                 case "ReceiverOut":
                     if (!StringHelper.isNullorEmpty(request.getParentTable()) && "gHostTrans".equals(request.getParentTable())) {
                         List<GHostTrans> gHostTransData;
-                        gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null ,statuses, boundType, "RI", request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                        AgentMaintenanceGridDataQueryDTO<GHostTrans> receiverOutHostTransGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(GHostTrans.class, request, true);
+                        receiverOutHostTransGridDataQueryDTO.setModuleCode("RI");
+                        receiverOutHostTransGridDataQueryDTO.setHostMrpType(null);
+                        gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(receiverOutHostTransGridDataQueryDTO);
                         if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null ,statuses, boundType, "RI", parentFilterOptions));
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(receiverOutHostTransGridDataQueryDTO));
                         }
                         gridResults.setgHostTransData(gHostTransData);
                         if (EnumTypes.MRP_TYPE.DELTEK.getValue().equals(hostMrpType)) {
-                            List<FilterOptionsDTO> receiverOutFilterOptions = new ArrayList<>();
                             if(!gHostTransData.isEmpty()) {
+                                List<FilterOptionsDTO> receiverOutChildTableFilterOptions = new ArrayList<>();
                                 FilterOptionsDTO childFilter = new FilterOptionsDTO("qaOrderNumber", "=", "string");
                                 List<String> filterChildValues = gHostTransData.stream().map(GHostTrans::getQaOrderNumber).collect(Collectors.toList());
                                 childFilter.setStringValues(filterChildValues);
-                                receiverOutFilterOptions.add(childFilter);
-                                List<GHostTransDisp> gHostTransDispData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTransDisp.class, businessUnit, null, statuses, boundType, "RI", null, null, receiverOutFilterOptions, null);
+                                AgentMaintenanceGridDataQueryDTO<GHostTransDisp> receiverOutHostTransDispGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(GHostTransDisp.class, request, false);
+                                receiverOutChildTableFilterOptions.add(childFilter);
+                                receiverOutHostTransDispGridDataQueryDTO.setFilterOptions(receiverOutChildTableFilterOptions);
+                                receiverOutHostTransDispGridDataQueryDTO.setModuleCode("RI");
+                                receiverOutHostTransDispGridDataQueryDTO.setHostMrpType(null);
+                                List<GHostTransDisp> gHostTransDispData = interfaceDAO.getStgGridDataByBuAndHostMrpTypeForSubAgents(receiverOutHostTransDispGridDataQueryDTO);
                                 gridResults.setgHostTransDispData(gHostTransDispData);
                             }  else {
                                 gridResults.setgHostTransDispData(new ArrayList<>());
@@ -2370,23 +2439,28 @@ public class InterfaceService {
                     } else if(!EnumTypes.MRP_TYPE.DELTEK.getValue().equals(hostMrpType) && !StringHelper.isNullorEmpty(request.getParentTable())
                             && "gHostTransDisp".equals(request.getParentTable())) {
                         List<GHostTransDisp> gHostTransDispData;
-                        gHostTransDispData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTransDisp.class, businessUnit, null ,statuses, boundType, "RI", request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                        AgentMaintenanceGridDataQueryDTO<GHostTransDisp> receiverOutHostTransDispGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(GHostTransDisp.class, request, true);
+                        receiverOutHostTransDispGridDataQueryDTO.setModuleCode("RI");
+                        receiverOutHostTransDispGridDataQueryDTO.setHostMrpType(null);
+                        gHostTransDispData = interfaceDAO.getStgGridDataByBuAndHostMrpType(receiverOutHostTransDispGridDataQueryDTO);
                         if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(GHostTransDisp.class, businessUnit, null ,statuses, boundType, "RI", parentFilterOptions));
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(receiverOutHostTransDispGridDataQueryDTO));
                         }
                         gridResults.setgHostTransDispData(gHostTransDispData);
                     }
                     break;
                 case "VendorApproval":
                     List<GHostVendorStatus> gHostVendorStatusData;
-                    gHostVendorStatusData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostVendorStatus.class, businessUnit, null ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                    AgentMaintenanceGridDataQueryDTO<GHostVendorStatus> vendorApprovalGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(GHostVendorStatus.class, request, true);
+                    vendorApprovalGridDataQueryDTO.setHostMrpType(null);
+                    gHostVendorStatusData = interfaceDAO.getStgGridDataByBuAndHostMrpType(vendorApprovalGridDataQueryDTO);
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(GHostVendorStatus.class, businessUnit, null ,statuses, boundType, null, parentFilterOptions));
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(vendorApprovalGridDataQueryDTO));
                     }
                     gridResults.setgHostVendorStatusData(gHostVendorStatusData);
                     break;
                 case "Operation":
-                    if ("out".equals(boundType)) {
+                    if ("out".equals(request.getBoundType())) {
                         List<GHostTrans> gHostTransData;
                         String moduleCode = "";
                         if(EnumTypes.MRP_TYPE.DELTEK.getValue().equals(hostMrpType)) {
@@ -2394,16 +2468,20 @@ public class InterfaceService {
                         } else if(EnumTypes.MRP_TYPE.ORACLE.getValue().equals(hostMrpType)) {
                             moduleCode = "SFE";
                         }
-                        gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, moduleCode, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                        AgentMaintenanceGridDataQueryDTO<GHostTrans> operationHostTransDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(GHostTrans.class, request, true);
+                        operationHostTransDataQueryDTO.setModuleCode(moduleCode);
+                        operationHostTransDataQueryDTO.setHostMrpType(null);
+			            gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(operationHostTransDataQueryDTO);
                         if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null ,statuses, boundType, moduleCode, parentFilterOptions));
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(operationHostTransDataQueryDTO));
                         }
                         gridResults.setgHostTransData(gHostTransData);
                     } else {
                         List<StgOperation> stgOperationData;
-                        stgOperationData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgOperation.class, businessUnit, hostMrpType, statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                        AgentMaintenanceGridDataQueryDTO<StgOperation> operationGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgOperation.class, request, true);
+                        stgOperationData = interfaceDAO.getStgGridDataByBuAndHostMrpType(operationGridDataQueryDTO);
                         if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgOperation.class, businessUnit, hostMrpType, statuses, boundType, null, parentFilterOptions));
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(operationGridDataQueryDTO));
                         }
                         gridResults.setStgOperationData(stgOperationData);
                     }
@@ -2411,41 +2489,50 @@ public class InterfaceService {
                 case "MaterialTransactions":
                     if (!StringHelper.isNullorEmpty(request.getParentTable()) && "gHostTrans".equals(request.getParentTable())) {
                         List<GHostTrans> gHostTransData;
-                        gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null ,statuses, boundType, "TCM", request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                        AgentMaintenanceGridDataQueryDTO<GHostTrans> materialTransactionHostTransGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(GHostTrans.class, request, true);
+                        materialTransactionHostTransGridDataQueryDTO.setModuleCode("TCM");
+                        materialTransactionHostTransGridDataQueryDTO.setHostMrpType(null);
+                        gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(materialTransactionHostTransGridDataQueryDTO);
                         if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null ,statuses, boundType, "TCM", parentFilterOptions));
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(materialTransactionHostTransGridDataQueryDTO));
                         }
                         gridResults.setgHostTransData(gHostTransData);
                     } else if(!StringHelper.isNullorEmpty(request.getParentTable()) && "gHostTransDisp".equals(request.getParentTable())) {
                         List<GHostTransDisp> gHostTransDispData;
-                        gHostTransDispData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTransDisp.class, businessUnit, null ,statuses, boundType, "TCM", request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                        AgentMaintenanceGridDataQueryDTO<GHostTransDisp> materialTransactionHostTransDispGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(GHostTransDisp.class, request, true);
+                        materialTransactionHostTransDispGridDataQueryDTO.setModuleCode("TCM");
+                        materialTransactionHostTransDispGridDataQueryDTO.setHostMrpType(null);
+                        gHostTransDispData = interfaceDAO.getStgGridDataByBuAndHostMrpType(materialTransactionHostTransDispGridDataQueryDTO);
                         if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(GHostTransDisp.class, businessUnit, null ,statuses, boundType, "TCM", parentFilterOptions));
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(materialTransactionHostTransDispGridDataQueryDTO));
                         }
                         gridResults.setgHostTransDispData(gHostTransDispData);
                     }
                     break;
                 case "ReceiverStock":
                     List<StgReceiverStock> stgReceiverStockData;
-                    stgReceiverStockData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgReceiverStock.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                    AgentMaintenanceGridDataQueryDTO<StgReceiverStock> receiverStockGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgReceiverStock.class, request, true);
+                    stgReceiverStockData = interfaceDAO.getStgGridDataByBuAndHostMrpType(receiverStockGridDataQueryDTO);
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgReceiverStock.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(receiverStockGridDataQueryDTO));
                     }
                     gridResults.setStgReceiverStockData(stgReceiverStockData);
                     break;
                 case "SpecificCriteria":
                     List<StgSpecificCriteria> stgSpecificCriteriaData;
-                    stgSpecificCriteriaData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgSpecificCriteria.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                    AgentMaintenanceGridDataQueryDTO<StgSpecificCriteria> specificCriteriaGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgSpecificCriteria.class, request, true);
+                    stgSpecificCriteriaData = interfaceDAO.getStgGridDataByBuAndHostMrpType(specificCriteriaGridDataQueryDTO);
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgSpecificCriteria.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(specificCriteriaGridDataQueryDTO));
                     }
                     gridResults.setStgSpecificCriteriaData(stgSpecificCriteriaData);
                     break;
                 case "GtCalibration":
                     List<StgGtCalRecord> stgGtCalRecordData;
-                    stgGtCalRecordData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgGtCalRecord.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                    AgentMaintenanceGridDataQueryDTO<StgGtCalRecord> stgGtCalRecordGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgGtCalRecord.class, request, true);
+                    stgGtCalRecordData = interfaceDAO.getStgGridDataByBuAndHostMrpType(stgGtCalRecordGridDataQueryDTO);
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgGtCalRecord.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(stgGtCalRecordGridDataQueryDTO));
                     }
                     List<Long> calRecordIds = stgGtCalRecordData.stream().map(StgGtCalRecord::getStgGtCalRecordId).collect(Collectors.toList());
                     List<StgGtCalResult> stgGtCalResultData = calRecordIds.size() > 0 ? stgGtCalRecordDAO.getCalResultChildrenData(calRecordIds) : new ArrayList<>();
@@ -2456,17 +2543,19 @@ public class InterfaceService {
                     break;
                 case "SNConfig":
                      List<StgSnConfig> stgSnConfigData;
-                     stgSnConfigData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgSnConfig.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                    AgentMaintenanceGridDataQueryDTO<StgSnConfig> snConfigGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgSnConfig.class, request, true);
+                     stgSnConfigData = interfaceDAO.getStgGridDataByBuAndHostMrpType(snConfigGridDataQueryDTO);
                      if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                         response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgSnConfig.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                         response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(snConfigGridDataQueryDTO));
                      }
                      gridResults.setStgSnConfigData(stgSnConfigData);
                      break;
                 case "NC":
                     List<StgNcHeader> stgNcHeaderData;
-                    stgNcHeaderData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgNcHeader.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                    AgentMaintenanceGridDataQueryDTO<StgNcHeader> ncHeaderGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgNcHeader.class, request, true);
+                    stgNcHeaderData = interfaceDAO.getStgGridDataByBuAndHostMrpType(ncHeaderGridDataQueryDTO);
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgNcHeader.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(ncHeaderGridDataQueryDTO));
                     }
                     List<Long> headerIds = stgNcHeaderData.stream().map(StgNcHeader::getHeaderId).collect(Collectors.toList());
                     List<StgNcDetail> stgNcDetailData = headerIds.size() > 0 ? stgNonconformDAO.getStgDetails(headerIds) : new ArrayList<>();
@@ -2478,33 +2567,40 @@ public class InterfaceService {
                 case "Gage":
                     if (!StringHelper.isNullorEmpty(request.getParentTable()) && "gage".equals(request.getParentTable())) {
                         List<StgGageMaster> stgGageMasterData;
-                        stgGageMasterData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgGageMaster.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                        AgentMaintenanceGridDataQueryDTO<StgGageMaster> gageMasterGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgGageMaster.class, request, true);
+                        stgGageMasterData = interfaceDAO.getStgGridDataByBuAndHostMrpType(gageMasterGridDataQueryDTO);
                         if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgGageMaster.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(gageMasterGridDataQueryDTO));
                         }
                         gridResults.setStgGageMasterData(stgGageMasterData);
                     } else if(!StringHelper.isNullorEmpty(request.getParentTable()) && "gtTstStation".equals(request.getParentTable())) {
                         List<StgGtTstStation> stgGtTstStationData;
-                        stgGtTstStationData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgGtTstStation.class, businessUnit, hostMrpType ,statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                        AgentMaintenanceGridDataQueryDTO<StgGtTstStation> gtTstStationGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgGtTstStation.class, request, true);
+                        stgGtTstStationData = interfaceDAO.getStgGridDataByBuAndHostMrpType(gtTstStationGridDataQueryDTO);
                         if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(StgGtTstStation.class, businessUnit, hostMrpType ,statuses, boundType, null, parentFilterOptions));
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(gtTstStationGridDataQueryDTO));
                         }
                         gridResults.setStgGtTstStationData(stgGtTstStationData);
                     }
                     break;
                 case "Manufacturing":
                     List<GHostTrans> gHostTransData;
-                    gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "SFE", request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                    AgentMaintenanceGridDataQueryDTO<GHostTrans> manufacturingGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(GHostTrans.class, request, true);
+                    manufacturingGridDataQueryDTO.setModuleCode("SFE");
+                    manufacturingGridDataQueryDTO.setHostMrpType(null);
+                    gHostTransData = interfaceDAO.getStgGridDataByBuAndHostMrpType(manufacturingGridDataQueryDTO);
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(GHostTrans.class, businessUnit, null, statuses, boundType, "SFE", parentFilterOptions));
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(manufacturingGridDataQueryDTO));
                     }
                     gridResults.setgHostTransData(gHostTransData);
                     break;
                 case "SNAssignOut":
                     List<GHostSerialAssignments> gHostSerialAssignments;
-                    gHostSerialAssignments = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostSerialAssignments.class, businessUnit, null, statuses, boundType, null, request.getSkipRows(), request.getTakeRows(), parentFilterOptions, request.getSortOptions());
+                    AgentMaintenanceGridDataQueryDTO<GHostSerialAssignments> snAssignOutGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(GHostSerialAssignments.class, request, true);
+                    snAssignOutGridDataQueryDTO.setHostMrpType(null);
+                    gHostSerialAssignments = interfaceDAO.getStgGridDataByBuAndHostMrpType(snAssignOutGridDataQueryDTO);
                     if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(GHostSerialAssignments.class, businessUnit, null, statuses, boundType, null, parentFilterOptions));
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(snAssignOutGridDataQueryDTO));
                     }
                     gridResults.setgHostSerialAssignments(gHostSerialAssignments);
                     break;
@@ -3220,5 +3316,22 @@ public class InterfaceService {
                 break;
         }
         return childDomains;
+    }
+
+    private <T> AgentMaintenanceGridDataQueryDTO<T> prepareAgentMaintenanceGridDataQueryDTO(Class<T> domain,
+                                                GetAgentMaintenanceGridDataRequestDTO request, boolean isParentTable) {
+        AgentMaintenanceGridDataQueryDTO<T> agentMaintenanceGridDataQueryDTO = new AgentMaintenanceGridDataQueryDTO<>();
+        agentMaintenanceGridDataQueryDTO.setDomain(domain);
+        agentMaintenanceGridDataQueryDTO.setBusinessUnit(request.getBusinessUnit());
+        agentMaintenanceGridDataQueryDTO.setStatuses(request.getFilteredStatuses());
+        agentMaintenanceGridDataQueryDTO.setHostMrpType(request.getHostMrpType());
+        agentMaintenanceGridDataQueryDTO.setBoundType(request.getBoundType());
+        if (isParentTable) {
+            agentMaintenanceGridDataQueryDTO.setSkipRow(request.getSkipRows());
+            agentMaintenanceGridDataQueryDTO.setTakeRow(request.getTakeRows());
+            agentMaintenanceGridDataQueryDTO.setSortOptions(request.getSortOptions());
+            agentMaintenanceGridDataQueryDTO.setFilterOptions(request.getFilterOptions());
+        }
+        return agentMaintenanceGridDataQueryDTO;
     }
 }
