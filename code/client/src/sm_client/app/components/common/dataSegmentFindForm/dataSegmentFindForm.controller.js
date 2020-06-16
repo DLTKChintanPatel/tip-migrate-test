@@ -1,4 +1,4 @@
-// LINT_TAG 4E6B59835D355D0BDFE52FE4EF74321C17550FF4003C46AF448D1453A5B97D5A
+// LINT_TAG 669CEF4B168E07F101C5BBAA1567F8E2B3EB4123C71D5375DBE65326650169AB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -291,7 +291,7 @@ class DataSegmentFindFormController {
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.dataSegmentFindFormGridClickOK(selectedRows);
         angular.element('#dataSegmentQuery').modal('hide');
-        this.dataSegmentGridClickCancel();
+        this.clearFields();
     }
 
     dataSegmentGridClickCancel() {

@@ -1,4 +1,4 @@
-// LINT_TAG 656B917EDBDC9CC1F59F58F049FCAA34E2961E8FFD896F4372D1F4636963A59E
+// LINT_TAG B08E7BD35EABFD9F7A9A5BFECF1C531E68D7139C9EF4B197779BEBCD03BABFF8
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -15,6 +15,7 @@ import { openDefectCodeFindForm } from '../../../../common/defectCodeFindForm/de
 import { openNonconformanceFindForm } from '../../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
 import { openProjectFindForm } from '../../../../common/projectFindForm/projectFindForm.controller';
 import { openWorkShiftFindForm } from '../../../../common/workShiftFindForm/workShiftFindForm.controller';
+import { openAssetNumberFindForm } from '../../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class traceableElementTransactionsQueryController extends traceableElementTransactionsController {
     constructor(traceableElementTransactionsQueryService, dataService, $state, traceableelementtransactionsdomain, $stateParams, $q, $scope, $timeout, $compile, shopfloorexecutiondomain) {
@@ -164,6 +165,9 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
             "operationCode":               this.domain.queryObject.operationCode,
             "stepOrder":                   this.domain.queryObject.stepOrder,
             "subStepOrder":                this.domain.queryObject.subStepOrder,
+            "engineering":                 this.domain.queryObject.engineering == true ? "T" : (this.domain.queryObject.engineering == false) ? "F" : undefined,
+            "manufacturing":               this.domain.queryObject.manufacturing == true ? "T" : (this.domain.queryObject.manufacturing == false) ? "F" : undefined,
+            "phantom":                     this.domain.queryObject.phantom == true ? "T" : (this.domain.queryObject.phantom == false) ? "F" : undefined,
             "inspection":                  this.domain.queryObject.inspection == true ? "T" : (this.domain.queryObject.inspection == false) ? "F" : undefined,
             "manuf":                       this.domain.queryObject.manuf == true ? "T" : (this.domain.queryObject.manuf == false) ? "F" : undefined,
             "osp":                         this.domain.queryObject.osp == true ? "T" : (this.domain.queryObject.osp == false) ? "F" : undefined,
@@ -244,10 +248,25 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
             if (this.fldName == "WO") {
                 this.domain.queryObject.workOrder = selectedListRow.workOrder;
                 this.fldName = "";
+                this.workOrderUpdated();
             } else if ( this.fldName == "PWO") {
                 this.domain.queryObject.prevWorkOrder = selectedListRow.workOrder;
                 this.fldName = "";
             }
+        }
+    }
+
+    workOrderUpdated () {
+        if (this.domain.queryObject.workOrder) {
+            let params = {
+                "workOrder":    this.domain.queryObject.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getWorkOrder(params).then(result => result.data).then(data => {
+                if (!data.message) {
+                    this.domain.queryObject.partNumber = data.workOrder.partNumber;
+                }
+            });
         }
     }
 
@@ -372,6 +391,16 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.defectCode = selectedRows[0].defectCode;
         }
+    }
+
+    openAssetNumberFindForm() {
+        angular.element('#assetNumberQuery').modal('show');
+        openAssetNumberFindForm(this);
+    }
+
+    assetNumberFindFormGridClickOK(rows) {
+        angular.element('#assetNumberQuery').modal('hide');
+        this.domain.queryObject.toolNumber = rows[0].toolNum;
     }
 
     openNonconformanceFindFormModal() {

@@ -1,4 +1,4 @@
-// LINT_TAG 5D01A10F08B3AF7A4B3888C7B04A59C3A731F0825B9A0716B5D5CF81E2990BB
+// LINT_TAG 5BA3054B80281AC8B708720185C2494D329EA063788A51D5AA400BAA8748B38E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8085,7 +8085,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     setTimeLapseAttributeValuesToGridRows(list, eventAttribute) {
         var eventGridRows = JSON.parse(eventAttribute);
-        if (eventGridRows.length > 1) {
+        if (eventGridRows.length > 1 && list != null) {
             for (var i = 0; i < list.length; i++) {
                 var item = list[i];
                 item.minDuration = eventGridRows[i + 1].minDuration || null;
