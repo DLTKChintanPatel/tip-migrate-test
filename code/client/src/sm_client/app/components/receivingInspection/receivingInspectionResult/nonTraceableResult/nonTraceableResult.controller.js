@@ -1,4 +1,4 @@
-// LINT_TAG 71C9C5A417FD057CEA4FED681981BD4D68D1D466CF06C98EB02BD7AB7C5B6616
+// LINT_TAG F8708742D982DDA32284A92ABF31778E21D2AD77877DA7122A8EBC9F171977C1
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -689,6 +689,12 @@ class NonTraceableResultController extends RIResultController {
 
     disableAddToSupplier() {
         return (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
+    }
+
+    allowGenerateNc() {
+        return !this.fieldReadOnly && !this.domain.recordIsEdited && this.domain.riSetup.usingNcTrace === 'T'
+            && this.domain.riIdentRec && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.qtyMrb > 0
+            && this.getInspStatus() == 'S';
     }
 
     getEditorConfigForLotRes() {
