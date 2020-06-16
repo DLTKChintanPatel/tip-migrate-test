@@ -1189,7 +1189,8 @@ public class PurchasingDetailDAO extends BaseDAO {
 //        }
         sql.append(String.format("INNER JOIN %s CRT ON CRT.CRIT_CODE = COMM.CRIT_CODE AND CRT.BUSINESS_UNIT IN (:businessUnits) ", criteriaRelationTable));
         if(!StringHelper.isNullorEmpty(request.getWarehouse())){
-            sql.append("AND CRT.WAREHOUSE = :warehouse ");
+            sql.append("AND (CRT.WAREHOUSE = :warehouse ");
+            sql.append("OR CRT.WAREHOUSE IS NULL) ");   //TODO - temporory code which needs to be fixed properly
         }
         sql.append("WHERE (COMM.BUSINESS_UNIT in (:businessUnits)) \n");
         sql.append(String.format(" AND (CRT.%s = :critObj) \n", criteriaFieldName));
