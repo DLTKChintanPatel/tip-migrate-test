@@ -1,4 +1,4 @@
-// LINT_TAG 29DBDA14DFFE73EB064A0D56CC75185555A37C40DEA91A67C21FFBEED9827FA3
+// LINT_TAG E565EE0A98C7A32D2103F710521986DAA320E52C6C12973C6F23BA72C256CBAB
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -34,7 +34,7 @@ class WorkInstructionQueryController extends WorkInstructionController {
         }
 
         if (!this.domain.workInstructions || !this.domain.workInstructions.queryType) {
-            this.domain.workInstructions.queryType = "routing";
+            this.domain.workInstructions.queryType = "workOrder";
         }
 
         if ($stateParams && $stateParams.data) {
