@@ -1836,82 +1836,94 @@
             <div class="modal-body">
                 <div class="margin-btn-rows">
                     <div class="col-sm-3">
-                        <form class="form-inline">
-                            <div class="row">
-                                <div class="form-group">
-                                    <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}} : </label>
-                                    <span>{{vm.currentLowerRecord.llPartNumber}}</span>
-                                </div>
+                        <div class="row">
+                            <div class="col-sm-4 text-right">
+                                <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
                             </div>
-                            <div class="row">
-                                <div class="form-group" style="margin-top:5px;">
-                                    <label>{{vm.vari[0].PART_DESCRIPTION}} : </label>
-                                    <span>{{vm.currentLowerRecord.partDesc}}  </span>
-                                </div>
+                            <div class="col-sm-8">
+                                {{vm.currentLowerRecord.llPartNumber}}
                             </div>
-                            <div class="row">
-                                <div class="form-group" style="margin-top:5px;">
-                                    <label ng-mouseenter="vm.openHelpInfo('Transaction_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRANSACTION_TYPE}} : </label>
-                                    <select ng-model="vm.lowerLevelTransactionType" ng-options="allocationStatus.allocStatus as (allocationStatus.allocStatus | uppercase) for allocationStatus in vm.lowerLevelTransactionTypeList | orderBy: 'allocStatus'"     
-                                            ng-change="vm.transactionTypeDropDownChange()" class="form-control">
-                                    </select>
-                                </div>
+                        </div>
+                        <div class="row" style="margin-top:5px;">
+                            <div class="col-sm-4 text-right">
+                                <label>{{vm.vari[0].PART_DESCRIPTION}}</label>
                             </div>
-                        </form>
+                            <div class="col-sm-8">
+                                {{vm.currentLowerRecord.partDesc}}
+                            </div>
+                        </div>
+                        <div class="row" style="margin-top:5px;">
+                            <div class="col-sm-4 text-right">
+                                <label ng-mouseenter="vm.openHelpInfo('Transaction_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRANSACTION_TYPE}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <select ng-model="vm.lowerLevelTransactionType" ng-options="allocationStatus.allocStatus as (allocationStatus.allocStatus | uppercase) for allocationStatus in vm.lowerLevelTransactionTypeList | orderBy: 'allocStatus'"     
+                                        ng-change="vm.transactionTypeDropDownChange()" class="form-control">
+                                </select>
+                            </div>
+                        </div>
                     </div>
                     <div class="col-sm-3">
-                        <form class="form-inline">
-                            <div class="row">
-                                <div class="form-group">
-                                    <label ng-mouseenter="vm.openHelpInfo('Project_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROJECT}} : </label>
-                                    <span>{{vm.domain.selectedWorkOrderData.project}}</span>
-                                </div>
+                        <div class="row">
+                            <div class="col-sm-4 text-right">
+                                <label ng-mouseenter="vm.openHelpInfo('Project_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROJECT}}</label>
                             </div>
-                            <div class="row">
-                                <div class="form-group" style="margin-top:5px;">
-                                    <label>{{vm.vari[0].TASK}} : </label>
-                                    <span>{{vm.domain.selectedWorkOrderData.task}}</span>
-                                </div>
+                            <div class="col-sm-8">
+                                {{vm.domain.selectedWorkOrderData.project}}
                             </div>
-                            <div class="row">
-                                <div class="form-group" style="margin-top:5px;">
-                                    <label ng-hide="vm.hideAvailableQuantity">{{vm.vari[0].TOTAL_QTY_AVAILABLE}}</label>
-                                    <input type="number" class="form-control no-spin" step="any" ng-hide="vm.hideAvailableQuantity" ng-model="vm.currentLowerRecord.availableQuantity" readonly />
-                                </div>
+                        </div>
+                        <div class="row" style="margin-top:5px;">
+                            <div class="col-sm-4 text-right">
+                                <label>{{vm.vari[0].TASK}}</label>
                             </div>
-                        </form>
+                            <div class="col-sm-8">
+                                {{vm.domain.selectedWorkOrderData.task}}
+                            </div>
+                        </div>
                     </div>
                     <div class="col-sm-3">
-                        <form class="form-inline">
-                            <div class="row">
-                                <div class="form-group">
-                                    <label>{{vm.vari[0].TOTAL_WO_QTY_REQUIRED}}</label>
-                                    <input type="number" class="form-control no-spin" step="any" ng-model="vm.totalQtyRequired" readonly />
-                                </div>
+                        <div class="row">
+                            <div class="col-sm-8 text-right">
+                                <label>{{vm.vari[0].TOTAL_WO_QTY_REQUIRED}}</label>
                             </div>
-                            <div class="row">
-                                <div class="form-group" style="margin-top:5px;">
-                                    <label>{{vm.vari[0].WORKING_QUANTITY}}</label>
-                                    <input id="workingQty" type="number" min="0" step="any" class="form-control no-spin" ng-disabled="vm.isSerialized" ng-blur="vm.validateWorkingQty()" ng-model="vm.workingQty" />
-                                </div>
+                            <div class="col-sm-4">
+                                <input type="number" class="form-control no-spin" step="any" ng-model="vm.totalQtyRequired" readonly />
                             </div>
-                        </form>
+                        </div>
+                        <div class="row" style="margin-top:5px;">
+                            <div class="col-sm-8 text-right">
+                                <label>{{vm.vari[0].WORKING_QUANTITY}}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input id="workingQty" type="number" min="0" step="any" class="form-control no-spin" ng-disabled="vm.isSerialized" ng-blur="vm.validateWorkingQty()" ng-model="vm.workingQty" />
+                            </div>
+                        </div>
+                        <div class="row" style="margin-top:5px;">
+                            <div class="col-sm-8 text-right">
+                                <label ng-hide="vm.hideAvailableQuantity">{{vm.vari[0].TOTAL_QTY_AVAILABLE}}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="number" class="form-control no-spin" step="any" ng-hide="vm.hideAvailableQuantity" ng-model="vm.currentLowerRecord.availableQuantity" readonly />
+                            </div>
+                        </div>
                     </div>
                     <div class="col-sm-3">
-                        <form class="form-inline">
-                            <div class="row">
-                                <div class="form-group">
-                                    <label>{{vm.vari[0].QTY_PER_ASSEMBLY}}</label>
-                                    <input type="number" class="form-control no-spin" step="any" ng-model="vm.llQuantity" readonly />
-                                </div>
+                        <div class="row">
+                            <div class="col-sm-8 text-right">
+                                <label>{{vm.vari[0].QTY_PER_ASSEMBLY}}</label>
                             </div>
-                            <div class="row">
-                                <div class="form-group" style="margin-top:5px;">
-                                    <label>{{vm.vari[0].TOTAL_QTY_TO_ALLOCATE}}</label>
-                                    <input type="number" class="form-control no-spin" step="any" ng-model="vm.transactMaterialModalTransactionQuantity" autocomplete="off"/>
-                                </div>
+                            <div class="col-sm-4">
+                                <input type="number" class="form-control no-spin" step="any" ng-model="vm.llQuantity" readonly />
                             </div>
-                        </form>
+                        </div>
+                        <div class="row" style="margin-top:5px;">
+                            <div class="col-sm-8 text-right">
+                                <label>{{vm.vari[0].TOTAL_QTY_TO_ALLOCATE}}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="number" class="form-control no-spin" step="any" ng-model="vm.transactMaterialModalTransactionQuantity" autocomplete="off"/>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 
