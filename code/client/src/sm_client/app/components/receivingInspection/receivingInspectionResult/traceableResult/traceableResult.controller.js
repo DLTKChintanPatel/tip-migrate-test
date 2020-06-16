@@ -1369,8 +1369,8 @@ class TraceableResultController extends RIResultController {
             "projectDesc":     this.domain.riIdentRec.projectDesc,
             "dateCompleted":   this.domain.modifiedRiIdentRec.riRecord.dateCompleted,
             "uom":             this.domain.modifiedRiIdentRec.riRecord.inventoryUom,
-            "lotCode":         this.domain.currentRITraceableResultRecord ? self.domain.currentRITraceableResultRecord.lotCode : "",
-            "serialNumber":    this.domain.currentRITraceableResultRecord ? self.domain.currentRITraceableResultRecord.beginningSn : "",
+            "lotCode":         this.domain.currentRITraceableResultRecord ? this.domain.currentRITraceableResultRecord.lotCode : "",
+            "serialNumber":    this.domain.currentRITraceableResultRecord ? this.domain.currentRITraceableResultRecord.beginningSn : "",
             "serialList":      this.domain.RITraceableResultData.map( entry => {
                 return {
                     "serialNumber": entry.serialNum,

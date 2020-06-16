@@ -1,4 +1,4 @@
-// LINT_TAG 9CF00F6F2DDCC9F1E058791F2813B81CC003E96EADD051A3A02A8C11ACD0C2E
+// LINT_TAG F7CD56CA9E93D1809925DD92E817B209212EE944BC7BC426A03488B5B0F85A71
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -78,6 +78,7 @@ class SmStatusUpdateController extends SupplierMasterController {
 
         $scope.$on('SR_RECORD_CANCEL', function () {
             $log.info("cancel");
+            self.cancelEditData();
         });
     }
 
@@ -340,6 +341,11 @@ class SmStatusUpdateController extends SupplierMasterController {
                 this.viewInfoDrilldown(data.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
+    }
+
+    cancelEditData() {
+        let dataGrid = getGridInstance(this.smSupplierStatusGridContainer);
+        dataGrid.cancelEditData();
     }
 }
 

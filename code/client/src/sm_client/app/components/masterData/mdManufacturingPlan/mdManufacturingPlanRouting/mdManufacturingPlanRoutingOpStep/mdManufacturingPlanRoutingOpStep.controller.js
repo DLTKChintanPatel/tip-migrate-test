@@ -1,11 +1,11 @@
-// LINT_TAG 5319405982BE5B43736562C018F10A8F9A37835167BA9F6B92EA02159ADAA1EA
+// LINT_TAG A4FACA58854F469D01F5A530F5D956EA5BE2CFEE23B923486492BD3834E95511
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { openOperationFindForm } from '../../../../common/operationFindForm/operationFindForm.controller';
 import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
 import { openDepartmentFindForm } from '../../../../common/departmentFindForm/departmentFindForm.controller';
-import GridController, { getGridInstance } from '../../../../grid/grid.controller';
+import GridController, { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../../../grid/grid.controller';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 
 class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRoutingController {
@@ -622,6 +622,10 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
 
+            e.editorOptions.onFocusIn = function(args) {
+                args.element.find("input").select();
+            };
+
             // if (e.dataField == "operationCode") {
             //     e.editorOptions.onValueChanged = function ( args ) {
             //         $log.info( 'onValueChanged', args );
@@ -865,6 +869,11 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             if ( e.data.routingSequenceId ) {
                 e.data.routingSequenceId = e.data.routingSequenceId ? e.data.routingSequenceId.toUpperCase() : null;
             }
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.opStepListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.opStepListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
         };
 
         return gridConfig;

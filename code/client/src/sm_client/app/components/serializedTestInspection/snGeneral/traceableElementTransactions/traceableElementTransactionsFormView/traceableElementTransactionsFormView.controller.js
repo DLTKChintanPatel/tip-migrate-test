@@ -428,11 +428,11 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
     selectOperationFind(selectedListRows) {
         if (selectedListRows && selectedListRows.length > 0) {
             if (this.fldName == "OC") {
-                this.record.operationCode = selectedListRows[0].operationCode;
+                this.record.operation = selectedListRows[0].operationCode;
                 this.fldName = "";
                 this.dataModified();
             } else if ( this.fldName == "NOC") {
-                this.record.nextOperationCode = selectedListRows[0].operationCode;
+                this.record.operation = selectedListRows[0].operationCode;
                 this.fldName = "";
                 this.dataModified();
             }

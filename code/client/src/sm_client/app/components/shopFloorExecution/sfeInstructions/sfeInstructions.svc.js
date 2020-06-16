@@ -1,4 +1,4 @@
-// LINT_TAG 259FBCE180034045C462D515AA7F12760AB8CE8DDBE345CA5CDB78CC54D554EA
+// LINT_TAG 1D091D4122C075D53D5396B42448C05188EEE1E783B056A5ACE23C400D23F232
 'use strict';
 import $log from 'hlog';
 
@@ -52,6 +52,10 @@ class sfeInstructionsService {
         return this.dataService.listCriteria(request).then(result => result.data);
     }
 
+    getTimeLapseInfoGridData(params) {
+        return this.dataService.getTimeLapseOperationData(params).then(result => result.data);
+    }
+
     getSpcDataEntryGridColumns(lang) {
         let columns = [
             {
@@ -89,6 +93,187 @@ class sfeInstructionsService {
             },
         ];
         return columns;
+    }
+
+    getTimeLapseInfoGridColumns(lang) {
+        var columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "dataType":  'number',
+                "caption":   lang.STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'subStepOrder',
+                "dataType":  'number',
+                "caption":   lang.SUB_DASH_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'segmentName',
+                "caption":   lang.SEGMENT_NAME
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'duration',
+                "dataType":     'number',
+                "caption":      lang.DURATION_IN_MINUTES,
+                "cellTemplate": (container, options) => {
+                    container.addClass(this.getTimeLapseCellBackgroundColor(options.data.duration,
+                        options.data.minDuration, options.data.maxDuration, options.data.warnMinutes));
+                    container[0].innerText = options.data.duration || "";
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'warnMinutes',
+                "dataType":  'number',
+                "caption":   lang.WARN_MINUTES
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'minDuration',
+                "dataType":  'number',
+                "caption":   lang.MIN_DURATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'maxDuration',
+                "dataType":  'number',
+                "caption":   lang.MAX_DURATION
+            }
+        ];
+
+        return columns;
+    }
+
+    getTimeLapseCellBackgroundColor(value, minValue, maxValue, warnValue) {
+        if (value) {
+            if (!minValue) {
+                if (!maxValue) {
+                    return 'tip-green-background';
+                } else if (value > warnValue && value < maxValue) {
+                    return 'tip-yellow-background';
+                } else if (value < maxValue) {
+                    return 'tip-green-background';
+                } else if (value > maxValue) {
+                    return 'tip-red-background';
+                }
+            } else if (value < minValue) {
+                return 'tip-red-background';
+            } else if (value > warnValue && value < maxValue) {
+                return 'tip-yellow-background';
+            } else if (value < maxValue) {
+                return 'tip-green-background';
+            } else if (value > maxValue) {
+                return 'tip-red-background';
+            }
+        }
+
+        return "";
+    }
+
+    getTimeLapseCompletionGridColumns(lang) {
+        var columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "dataType":  'number',
+                "caption":   lang.STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'subStepOrder',
+                "dataType":  'number',
+                "caption":   lang.SUB_DASH_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'segmentName',
+                "caption":   lang.SEGMENT_NAME
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'elapsedTime',
+                "dataType":     'number',
+                "caption":      lang.ELAPSED_TIME,
+                "cellTemplate": (container, options) => {
+                    container.addClass(this.getTimeLapseCellBackgroundColor(options.data.elapsedTime,
+                        options.data.minDuration, options.data.maxDuration, options.data.warnMinutes));
+                    container[0].innerText = options.data.elapsedTime || "";
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'warnMinutes',
+                "dataType":  'number',
+                "caption":   lang.WARN_MINUTES
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'minDuration',
+                "dataType":  'number',
+                "caption":   lang.MIN_DURATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'maxDuration',
+                "dataType":  'number',
+                "caption":   lang.MAX_DURATION
+            }
+        ];
+
+        return columns;
+    }
+
+    getTimeLapseCommencementGridColumns(lang) {
+        var columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'segmentName',
+                "caption":   lang.SEGMENT_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "dataType":  'number',
+                "caption":   lang.STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'subStepOrder',
+                "dataType":  'number',
+                "caption":   lang.SUB_STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'completionDate',
+                "dataType":  'datetime',
+                "caption":   lang.COMPLETION_DATE_TIME
+            }
+        ];
+
+        return columns;
+    }
+
+    checkForTimeLapseWarning(params) {
+        return this.dataService.getTimeLapseWarningData(params).then(result => result.data);
     }
 
     static factory(dataService) {

@@ -3,7 +3,7 @@
         <fieldset class="scheduler-border">
             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend>
             <div class="col-md-2 col-sm-6">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-disabled ="vm.isSfeReadOnly" ng-click="vm.openAuditTrail()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-disabled ="vm.isSfeReadOnly || vm.domain.createNewDisable == 'true'" ng-click="vm.openAuditTrail()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vm.vari[0].AUDIT_TRAIL}}</button>
             </div>
             <div class="col-md-2 col-sm-6">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
@@ -226,8 +226,8 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ACCEPTED}}" ng-mouseenter="vm.openHelpInfo('Accepted', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ACCEPTED}}</label>
-                            <div id="acceptedReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, disabled: vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()}"
-                                ng-model="vm.record.accepted" ng-change="vm.dataModified()"></div>
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()"
+                                ng-model="vm.record.accepted">
                         </div>
                     </div>
                     <div class="row">
@@ -252,8 +252,8 @@
                     <div class="row">
                         <div class="col-md-12 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RETEST_INSPECTION}}" ng-mouseenter="vm.openHelpInfo('Retest_Inspection', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RETEST_INSPECTION}}</label>
-                            <div id="retestInspectionReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, disabled: vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()}"
-                                ng-model="vm.record.retestInsp"></div>
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()"
+                                ng-model="vm.record.retestInsp">
                         </div>
                     </div>
                     <div class="row">
