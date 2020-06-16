@@ -1,4 +1,4 @@
-// LINT_TAG 5C85402A89751B67C3DEC32E72B27CF8D0935715840A57FE0588A2C11E603713
+// LINT_TAG 3F4FD4916EAAD12468FBA6AC76992865CA43CCE806969ED3C5B2884DF69F80C2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -14,7 +14,7 @@ class RiWarningController extends ComponentController {
         this.riWarningService = riWarningService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-
+        this.domain.accessType = this.dataService.getUser().getUserData().menuAccessMap.RIfrmRiWarning36.accessType;
         if (!this.vari) {
             this.initLanguage($timeout);
         }

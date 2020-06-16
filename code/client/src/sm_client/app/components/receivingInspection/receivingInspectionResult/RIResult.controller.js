@@ -1,4 +1,4 @@
-// LINT_TAG 3927EB7B235A7DD561AB65F8D377FDF4A6C9634C280C5C7A81FE38087C14D50C
+// LINT_TAG F09064DC15E3586388C002C1AE8B03EFEFF325C5B94E3F2E5A6923CC462A67E8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1044,12 +1044,6 @@ class RIResultController extends ReceivingInspectionController {
         this.timeout(() => {
             openStandaloneSpcPastResultsDetails(params);
         }, 0);
-    }
-
-    allowGenerateNc() {
-        return !this.fieldReadOnly && !this.domain.recordIsEdited && this.domain.riSetup.usingNcTrace === 'T'
-            && this.domain.riIdentRec && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.qtyMrb > 0
-            && this.getInspStatus() == 'S' && this.getSelectedMrbSerials().length > 0;
     }
 
     saveMultiRow(rowData) {

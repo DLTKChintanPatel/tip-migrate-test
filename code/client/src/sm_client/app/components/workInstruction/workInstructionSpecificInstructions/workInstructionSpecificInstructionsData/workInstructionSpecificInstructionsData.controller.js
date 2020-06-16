@@ -1,4 +1,4 @@
-// LINT_TAG 819F173DDF94D161A18828705FBA67F5BB75D388AA82ACE74F3B225353862D25
+// LINT_TAG BE76B93988B2E71421AA56FF8F3E754CA0A4E15D661E743BA35A7C2AA28D85B4
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -7,6 +7,7 @@ import {  gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConf
 import $log from 'hlog';
 import { openAssetFamilyFindForm } from "../../../common/assetFamilyFindForm/assetFamilyFindForm.controller";
 import { openAssetNumberFindForm } from "../../../common/assetNumberFindForm/assetNumberFindForm.controller";
+import { openOperationUpdateForm } from '../../../common/operationUpdateForm/operationUpdateForm.controller';
 
 class WorkInstructionSpecificInstructionsDataController extends WorkInstructionSpecificInstructionsController {
     constructor ( dataService, workinstructiondomain, workInstructionSpecificInstructionsDataservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
@@ -239,7 +240,69 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         );
     }
 
+    saveTimeLapseEventChanges (operationTimeLapseDataList) {
+        let params = {
+            "timeLapseEventData": operationTimeLapseDataList
+        };
+
+        return this.dataService.saveOperationTimeLapseData(params).then(data => {
+            $log.info('routingList: ', data);
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element('#generalRoutingOpWarningModal').modal('show');
+            } else {
+                return data;
+            }
+        });
+    }
+
+    updateOperationRevisionForTemplates(operationRecord) {
+        if (this.isFromMfgPlan && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber == operationRecord.planNumber
+            && this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision == operationRecord.planRevision) {
+            if (this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode) {
+                let params = {
+                    "routeCodeTemplateList": [ this.mdManufacturingPlanDomain.currentSelectedRecord ],
+                    "operationRecord":       operationRecord
+                };
+                this.dataService.updateRouteCodeTemplateList( params ).then( data =>{
+                    if ( data.data.message ) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                } );
+            }
+        } else if (!operationRecord.planNumber && !operationRecord.planRevision) { // checking both null and 0
+            let formParams = {
+                "isFromMfgPlan":   this.isFromMfgPlan,
+                "operationRecord": operationRecord
+            };
+            openOperationUpdateForm(this, formParams);
+        }
+    }
+
+    getOperationTimeLapseDataList (customDataCaptureView) {
+        if ( customDataCaptureView.isDataModified ) {
+            this.isDataModified = true;
+        }
+        let operationTimeLapseDataList = [];
+        let attributes = customDataCaptureView.attributes;
+        for (let i = 0; i < attributes.length; i++) {
+            let operationTimeLapseObj = {
+                "gOperationPk":              this.domain.workInstructions.selectedOperationStep.goperationPk,
+                "gUiElementPk":              customDataCaptureView.guiElementsPk,
+                "dataSegmentPk":             attributes[i].guiElementsPk,
+                "operationCodeCollectionPk": attributes[i].operationCodeCollectionPk,
+                "stepOrder":                 attributes[i].stepOrder,
+                "subStepOrder":              attributes[i].subStepOrder,
+                "opCodeRevision":            this.customRecordRev,
+            };
+            operationTimeLapseDataList.push(operationTimeLapseObj);
+        }
+        return operationTimeLapseDataList;
+    }
+
     loadElements () {
+        this.originalTimeLapseEvents = [];
+        this.customRecordRev = null;
         let params = {
             "moduleFk":   this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk,
             "moduleRev":  this.domain.workInstructions.specificInstructionsHeader.specInstRev,
@@ -256,6 +319,13 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     angular.element('#generalWorkInstructionDataWarningModal').modal('show');
                 } else {
+                    if (data.customRecordDetail) {
+                        this.enableCustomDataCaptureOriginal = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
+                        this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
+                        this.dateModified = data.customRecordDetail.dateModified;
+                        this.whoModified = data.customRecordDetail.whoModified;
+                        this.customRecordRev = data.customRecordDetail.revision;
+                    }
                     if (data.elements && data.elements.length > 0) {
                         data.elements.forEach(element => {
                             element.embeddedHtml = true;
@@ -263,6 +333,11 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                             element.isReadOnly = true;
                             element.id = element.elementId;
                         });
+                        for (var i = 0; i < data.elements.length; i++) {
+                            if (data.elements[i].elementType === 'timeLapseEvent') {
+                                this.prepareTimeLapseEvent(data.elements[i], false, i);
+                            }
+                        }
                         data.elements.forEach(item => this.setAssetRecordTypeElementLabel(item));
                         this.customDataCaptureView = data.elements;
                         this.assignUILayoutDataSources(this.customDataCaptureView);
@@ -330,6 +405,29 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                     </div>
                 </div>
             </div>
+        </div>
+        <div class="equal-margin" ng-if="element.elementType == 'timeLapseEvent'">
+            <div class="scheduler-border"  ng-show="true">
+                <div class="row margin-btn-rows" ng-show="true">
+                    <div class='col-xs-6 text-left'>
+                        <div class="col-sm-4 col-xs-4"><label style="font-size: large;">{{vm.vari[0].TIME_LAPSE_EVENT}}</label></div>
+                        <div class="col-sm-8 col-xs-8"><input type="text" class="form-control" ng-model="element.label" readonly/></div>
+                    </div>
+                    <div class='col-xs-12 margin-btn-rows'>
+                        <tipgrid
+                            gridcontainer= "element.timeLapseEventListGridConainer" 
+                            gridconfig= "element.timeLapseEventListGridConfig" 
+                            results= "element.attributes" 
+                            gridcanedit= "true"
+                            stategenericname= "element.timeLapseEventListGenericName"
+                            lang= "vm.vari[0]"
+                            savestate= "vm.saveGridConfigOkClick"
+                            deletestate= "vm.onGridConfigDeleteClick"
+                            pagescope= "vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
         </div>`;
         return string;
     }
@@ -369,6 +467,28 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             this.assetTypeLabel = '';
             this.assetTypePromtHeader = '';
         }
+    }
+
+    cancelTimeLapseEventChanges (timeLapseDataSegmentPK) {
+        let originalTimeLapseDataSegment = this.originalTimeLapseEvents.find(x => x.guiElementsPk === timeLapseDataSegmentPK);
+
+        for ( var i = 0;i < this.customDataCaptureView.length;i++ ) {
+            if (this.customDataCaptureView[i].guiElementsPk === timeLapseDataSegmentPK) {
+                this.customDataCaptureView[i].attributes = angular.copy(originalTimeLapseDataSegment.attributes);
+                this.customDataCaptureView[i].isDataModified = false;
+            }
+        }
+
+        var isModified = false;
+        this.originalTimeLapseEvents.forEach(event => {
+            for ( var i = 0;i < this.customDataCaptureView.length;i++ ) {
+                if (this.customDataCaptureView[i].guiElementsPk === event.guiElementsPk && this.customDataCaptureView[i].isDataModified) {
+                    isModified = true;
+                }
+            }
+        });
+
+        this.isDataModified = isModified || this.isDataModified;
     }
 
     // saveAssetDataSegment(newElementToAdd) {
@@ -411,6 +531,263 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             }
             elementToView.label = label;
         }
+    }
+
+    getDataSegments() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+        };
+
+        return this.dataService.findCustomElement(params).then(data =>{
+            let dataSegmentListGridData = [];
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#specificInstructionDetailsWarningModal').modal('show');
+            } else {
+                dataSegmentListGridData = data.data.customElements;
+            }
+            return dataSegmentListGridData;
+        });
+    }
+
+    getOperationCodes() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+
+        // get plan related op codes
+        if (!this.objectIsEmpty(this.mdManufacturingPlanDomain)
+            && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+            params.planNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
+            params.planRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
+        }
+
+        return this.dataService.getRoutingOpCodes(params).then(data => {
+            $log.info('routingList: ', data);
+            let temp = [];
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element('#specificInstructionDetailsWarningModal').modal('show');
+            } else {
+                temp = data.data.operationList.map(item => {
+                    item.operationCodeCollectionPk = item.goperationPk;
+                    delete item.goperationPk;
+                    return item;
+                });
+            }
+            return temp;
+        });
+    }
+
+    prepareTimeLapseEvent (timeLapseEvent, isNew, index) {
+        timeLapseEvent.attributes = JSON.parse(timeLapseEvent.attributes);
+        let dataSegments = [];
+        this.timeLapseEventListData = [];
+        this.operationCodes = [];
+
+        this.getDataSegments().then( data => {
+            //find segments by matching element Id
+            for (var i = 0; i < timeLapseEvent.attributes.length; i++) {
+                let element = timeLapseEvent.attributes[i];
+                let segment = data.find(x => x.guiElementsPk === element.elementsPk);
+                if ( segment ) {
+                    segment = angular.copy(segment);
+                    if ( element.warnMinutes )
+                        segment.warnMinutes = element.warnMinutes;
+                    if ( element.warnPriorToFailure )
+                        segment.warnPriorToFailure = element.warnPriorToFailure;
+                    if ( element.minDuration )
+                        segment.minDuration = element.minDuration;
+                    if ( element.maxDuration )
+                        segment.maxDuration = element.maxDuration;
+
+                    segment.stepOrder = null;
+                    segment.subStepOrder = null;
+                    segment.operationCodeEvaluated = null;
+                    segment.operationCodeCollectionPk = i > 0 ? this.domain.workInstructions.selectedOperationStep.goperationPk : null;
+                    segment.attributes = typeof segment.attributes == 'string' ? JSON.parse(segment.attributes) : segment.attributes;
+                    dataSegments.push(segment);
+                }
+            }
+
+            if (dataSegments.length) {
+                this.getOperationCodes().then( data => {
+                    this.operationCodeCollections = data;
+                    if (this.objectIsEmpty(this.mdManufacturingPlanDomain)
+                    || this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+                        this.operationCodeCollections.push({
+                            "operationCodeCollectionPk": this.domain.workInstructions.selectedOperationStep.goperationPk,
+                            "operationCode":             this.domain.workInstructions.selectedOperationStep.operationCode
+                        });
+                    }
+                    timeLapseEvent.attributes = dataSegments;
+
+                    if ( isNew ) {
+                        this.prepareElementToDisplay( timeLapseEvent );
+                        this.createHtml(timeLapseEvent);
+                        this.isDataModified = true;
+                        //this.customDataCaptureView.push( timeLapseEvent );
+                        this.prepareTimeLapseGridConfig(timeLapseEvent);
+                    } else {
+                        this.getOperationTimeLapseData(this.domain.workInstructions.selectedOperationStep.goperationPk, timeLapseEvent.guiElementsPk).then(data=>{
+                            let attributes = timeLapseEvent.attributes;
+
+                            for (let i = 0; i < attributes.length; i++) {
+                                let segment = data.find(x => x.dataSegmentPk === attributes[i].guiElementsPk);
+                                if (segment) {
+                                    attributes[i].stepOrder = segment.stepOrder;
+                                    attributes[i].subStepOrder = segment.subStepOrder;
+                                    attributes[i].operationCodeCollectionPk = segment.operationCodeCollectionPk;
+
+                                    if ( i > 0 ) {
+                                        attributes[i].operationCodeEvaluated = attributes[0].operationCodeCollectionPk;
+                                    }
+                                }
+                            }
+
+                            for ( let i = 0; i < this.customDataCaptureView.length ;i++) {
+                                if (this.customDataCaptureView[i].guiElementsPk == timeLapseEvent.guiElementsPk) {
+                                    this.customDataCaptureView[i] = timeLapseEvent;
+                                    break;
+                                }
+                            }
+                            this.prepareTimeLapseGridConfig(timeLapseEvent);
+                        });
+                    }
+                });
+            }
+        });
+    }
+
+    getOperationTimeLapseData(gOperationPk, gUiElementPk) {
+        let params = {
+            "gOperationPk": gOperationPk,
+            "gUiElementPk": gUiElementPk
+        };
+
+        return this.dataService.getOperationTimeLapseData(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element('#generalRoutingOpWarningModal').modal('show');
+            } else {
+                return data.data.timeLapseEventData;
+            }
+        });
+    }
+
+    prepareTimeLapseGridConfig(timeLapseEvent) {
+        this.originalTimeLapseEvents.push( angular.copy(timeLapseEvent) );
+        timeLapseEvent.timeLapseEventListGridConainer = this.enums.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER;
+        timeLapseEvent.timeLapseEventListGenericName = this.enums.TIME_LAPSE_EVENT_LIST_GENERIC_NAME;
+        timeLapseEvent.timeLapseEventListGridConfig = this.getTimeLapseEventListGridConfig(timeLapseEvent);
+    }
+
+    getTimeLapseEventListGridConfig(selectedRow) {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.specificInstructionDetailsService.getTimeLapseEventListColumns(this.vari[0]);
+        gridConfig['filterRow'] = {
+            "visible": false
+        };
+        gridConfig['groupPanel'] = {
+            "visible": false
+        };
+        gridConfig.editing = {
+            "mode":          'cell',
+            'allowUpdating': true,
+        };
+        gridConfig.sorting = {
+            "mode": "none"
+        };
+        gridConfig.headerFilter =  {
+            "visible":     false,
+            "allowSearch": false
+        };
+        gridConfig.allowColumnReordering = false;
+
+        let self = this;
+        let superCustomizeColumns = gridConfig.customizeColumns;
+
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns( columns );
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'operationCodeCollectionPk') {
+                    col.lookup = {
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                "store": self.operationCodeCollections
+                            };
+                            return dataSourceConfiguration;
+                        },
+                        "valueExpr":   'operationCodeCollectionPk',
+                        "displayExpr": 'operationCode'
+                    };
+                } else if (col.dataField === 'operationCodeEvaluated') {
+                    col.lookup = {
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                "store": self.operationCodeCollections
+                            };
+                            return dataSourceConfiguration;
+                        },
+                        "valueExpr":   'operationCodeCollectionPk',
+                        "displayExpr": 'operationCode'
+                    };
+                }
+            });
+        };
+
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+
+            if (e.parentType === "dataRow" && e.dataField === "operationCodeCollectionPk") {
+                if (e.row.data.elementType == 'timeLapseEvent') {
+                    e.editorOptions.readOnly = true;
+                } else if (e.row.data.elementType === "datetime") {
+                    var valueChangedSuper = e.editorOptions.onValueChanged;
+                    e.editorOptions.onValueChanged = (args) => {
+                        selectedRow.attributes.forEach(element => {
+                            if (element.elementType === 'timeLapseEvent') {
+                                element.operationCodeEvaluated = args.value;
+                            }
+                        });
+                        valueChangedSuper(args);
+                    };
+                }
+            }
+            // if (e.parentType === "dataRow" && (e.dataField === "subStepOrder" || e.dataField === "stepOrder")) {
+            //     if (e.row.data.elementType == 'timeLapseEvent') {
+            //         if (e.dataField === "subStepOrder") {
+            //             e.editorOptions.onValueChanged = (args) => {
+            //                 e.row.data.subStepOrder = args.value;
+            //                 $('summernote').summernote('insertText', 'aaa');
+            //             };
+            //         }
+            //         if (e.dataField === "stepOrder") {
+            //             e.editorOptions.onValueChanged = (args) => {
+            //                 e.row.data.stepOrder = args.value;
+            //                 $('summernote').summernote('insertText', 'aaa');
+            //             };
+            //         }
+            //     }
+            // }
+        };
+
+        gridConfig.onCellPrepared = (e) => {
+            if (e.row && e.column.dataField == 'label' && e.data.elementType == 'timeLapseEvent') {
+                e.cellElement.addClass('readonly');
+                let fieldHtml = "<div>" + (e.displayValue || "") + "</div>";
+                e.cellElement.html(fieldHtml);
+            }
+        };
+
+        gridConfig.onRowUpdating = e => {
+            console.log(e);
+            selectedRow.isDataModified = true;
+            this.isDataModified = true;
+        };
+
+        gridConfig['height'] = 400;
+        return gridConfig;
     }
 
     setAssetRecordSpecData(elementToView) {
@@ -483,8 +860,12 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 return;
             }
         }
-        this.prepareElementToDisplay(newElementToAdd);
-        self.createHtml(newElementToAdd);
+        if (newElementToAdd.elementType === 'timeLapseEvent') {
+            this.prepareTimeLapseEvent(newElementToAdd, true);
+        } else {
+            this.prepareElementToDisplay(newElementToAdd);
+            self.createHtml(newElementToAdd);
+        }
     }
 
     dataSegmentFindFormClickCancel() {
@@ -562,6 +943,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
     }
 
     saveUpdateElementsRelation() {
+        let operationTimeLapseDataList = [];
         let elementSpecs = this.updateRecordsToElementsRelation();
         let params = {
             "enableDataCapture": true,
@@ -580,7 +962,32 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 angular.element( '#generalWorkInstructionDataWarningModal' ).modal( 'show' );
             } else {
-                console.log("saved elements");
+                for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
+                    if ( this.customDataCaptureView[i].elementType === 'timeLapseEvent' ) {
+                        let operationTimeLapseData = [];
+                        operationTimeLapseData = this.getOperationTimeLapseDataList(this.customDataCaptureView[i]);
+                        if ( operationTimeLapseData && operationTimeLapseData.length > 0 ) {
+                            operationTimeLapseDataList = operationTimeLapseDataList.concat(operationTimeLapseData);
+                        }
+                    }
+                }
+                if ( operationTimeLapseDataList && operationTimeLapseDataList.length > 0 ) {
+                    this.saveTimeLapseEventChanges(operationTimeLapseDataList).then( timLapseData => {
+                        this.domain.saveDataDisable = true;
+                        if (data.operationUpdated) {
+                            this.updateOperationRevisionForTemplates(this.domain.workInstructions.selectedOperationStep);
+                            // let formParams = {
+                            //     "operationRecord": this.operationRecord
+                            // };
+                            // openOperationUpdateForm(this, formParams);
+                        }
+                        //this.loadElements();
+                    });
+                } else {
+                    if (data.operationUpdated) {
+                        this.updateOperationRevisionForTemplates(this.domain.workInstructions.selectedOperationStep);
+                    }
+                }
             }
         } );
     }

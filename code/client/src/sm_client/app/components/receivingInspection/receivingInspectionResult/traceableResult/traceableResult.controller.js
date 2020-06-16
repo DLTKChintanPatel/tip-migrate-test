@@ -1,4 +1,4 @@
-// LINT_TAG 2241C15D6794236033697E7FFF3DD01BFD0D81A71B605D2822D79F1595E8DD4D
+// LINT_TAG CB8B831BFE095DD3A356A96972AC5F5742A1611473EB0AE9ABBDEDD3CCF792C9
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -1369,8 +1369,8 @@ class TraceableResultController extends RIResultController {
             "projectDesc":     this.domain.riIdentRec.projectDesc,
             "dateCompleted":   this.domain.modifiedRiIdentRec.riRecord.dateCompleted,
             "uom":             this.domain.modifiedRiIdentRec.riRecord.inventoryUom,
-            "lotCode":         this.domain.currentRITraceableResultRecord ? self.domain.currentRITraceableResultRecord.lotCode : "",
-            "serialNumber":    this.domain.currentRITraceableResultRecord ? self.domain.currentRITraceableResultRecord.beginningSn : "",
+            "lotCode":         this.domain.currentRITraceableResultRecord ? this.domain.currentRITraceableResultRecord.lotCode : "",
+            "serialNumber":    this.domain.currentRITraceableResultRecord ? this.domain.currentRITraceableResultRecord.beginningSn : "",
             "serialList":      this.domain.RITraceableResultData.map( entry => {
                 return {
                     "serialNumber": entry.serialNum,
@@ -1392,6 +1392,12 @@ class TraceableResultController extends RIResultController {
             }
         }
         return serials;
+    }
+
+    allowGenerateNc() {
+        return !this.fieldReadOnly && !this.domain.recordIsEdited && this.domain.riSetup.usingNcTrace === 'T'
+            && this.domain.riIdentRec && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.qtyMrb > 0
+            && this.getInspStatus() == 'S' && this.getSelectedMrbSerials().length > 0;
     }
 
     openUidForm () {
