@@ -13,13 +13,13 @@
     <h3 class="page-title"><i class="fa fa-bullhorn"></i> {{vm.vari[0].COMMUNICATIONS}}</h3>
     <div class="col-sm-12">
         <div class="col-sm-2">
-            <label for="letterSetupType">{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
+            <label for="letterSetupType" ng-mouseenter="vm.openHelpInfo('Letter_Setup_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
         </div>
         <div class="col-sm-2">
             <input type="text" class="form-control input-sm uppercase" id="letterSetupType" ng-readonly="vm.supplierCommAdminService.isLetterReadOnly || !vm.supplierCommAdminService.addLetter" ng-change="vm.updateField()" ng-model="vm.supplierCommAdminService.commAdminData.configName" name="letterSetupType" autocomplete="off" maxlength="10">    
         </div>
         <div class="col-sm-2" style="margin: 0; padding: 0px">
-            <label for="businessUnit">{{vm.vari[0].BUSINESS_UNIT}}</label>
+            <label for="businessUnit" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
         </div>
         <div class="col-sm-1" style="margin: 0; padding: 0px">
             <input type="text" style="width:100%" class="form-control input-sm" id="businessUnit" readonly ng-model="vm.supplierCommAdminService.commAdminData.businessUnit" name="businessUnit" name="businessUnit" autocomplete="off">

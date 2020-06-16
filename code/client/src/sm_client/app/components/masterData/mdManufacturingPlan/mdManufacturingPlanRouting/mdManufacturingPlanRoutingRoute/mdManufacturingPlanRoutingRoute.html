@@ -10,13 +10,13 @@
                     </div>    
                     <div class="row">
                         <div class="col-md-12">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_CODE}}">{{vm.vari[0].ROUTE_CODE}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_CODE}}" ng-mouseenter="vm.openHelpInfo('Route_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTE_CODE}}</label>
                             <input id="routeCode" capitalize="true" type="text" class="form-control" maxlength="32" ng-disabled="vm.domain.routeScreenReadOnly || !vm.domain.newRouteRecord" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.routeCode">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                             <input type="text" class="form-control"  ng-disabled="!vm.allowUpdatingRoute()" maxlength="60" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.routeDesc" >
                         </div>
                     </div>
@@ -32,55 +32,55 @@
                     </div>
                     <div class="row" ng-if="vm.domain.displayDetail">
                         <div class="col-md-6">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}">{{vm.vari[0].ROUTING_NUMBER}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Routing_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTING_NUMBER}}</label>
                             <input id="routeNumber" type="number" class="form-control" ng-disabled="vm.domain.routeScreenReadOnly || !vm.domain.newRouteRecord" max="9999999999" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.routeNumber">
                         </div>
                         <div class="col-md-6" style="padding-top: 20px" ng-hide="vm.isBUOracleERPIntegrated">
-                            <label> <input type="checkbox" ng-change="vm.startedEditing()"
+                            <label ng-mouseenter="vm.openHelpInfo('Routing_Released_CB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> <input type="checkbox" ng-change="vm.startedEditing()"
                                     ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeReleased"
                                     ng-true-value="'T'" ng-false-value="'F'">{{vm.vari[0].ROUTING_RELEASED}}</label>
                         </div>
                     </div>
                     <div class="row" ng-if="vm.domain.displayDetail">
                         <div class="col-md-6">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}">{{vm.vari[0].NC_NUMBER}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}" ng-mouseenter="vm.openHelpInfo('NC_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_NUMBER}}</label>
                             <input type="text" class="form-control"  ng-disabled="vm.domain.routeScreenReadOnly || !vm.domain.newRouteRecord" maxlength="10" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.ncnumber">
                         </div>
                         <div class="col-md-6">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
                             <input type="text" class="form-control" ng-model="vm.gRouteCode.businessUnit" readonly>
                         </div>
                     </div>
-                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING_TYPE}}" ng-if="vm.domain.displayDetail">{{vm.vari[0].ROUTING_TYPE}}</label>
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING_TYPE}}" ng-if="vm.domain.displayDetail" ng-mouseenter="vm.openHelpInfo('Routing_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTING_TYPE}}</label>
                     <div class="row" ng-if="vm.domain.displayDetail">
                         <div class="col-md-6">
-                            <label> <input type="radio" ng-change="vm.startedEditing()" ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeType" value="P">{{vm.vari[0].PRIMARY}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Routing_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> <input type="radio" ng-change="vm.startedEditing()" ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeType" value="P">{{vm.vari[0].PRIMARY}}</label>
                         </div>
                         <div class="col-md-6">
-                            <label> <input type="radio" ng-change="vm.startedEditing()" ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeType" value="S">{{vm.vari[0].STANDARD}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Routing_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> <input type="radio" ng-change="vm.startedEditing()" ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeType" value="S">{{vm.vari[0].STANDARD}}</label>
                         </div>
                     </div>
                     <div class="row" ng-if="vm.domain.displayDetail">
                         <div class="col-md-6">
-                            <label> <input type="radio" ng-change="vm.startedEditing()" ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeType" value="R">{{vm.vari[0].REWORK}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Routing_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> <input type="radio" ng-change="vm.startedEditing()" ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeType" value="R">{{vm.vari[0].REWORK}}</label>
                         </div>
                         <div class="col-md-6">
-                            <label> <input type="radio" ng-change="vm.startedEditing()" ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeType" value="O">{{vm.vari[0].OTHER}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Routing_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> <input type="radio" ng-change="vm.startedEditing()" ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeType" value="O">{{vm.vari[0].OTHER}}</label>
                         </div>
                     </div>
                     <div class="row" ng-if="vm.domain.displayDetail">
                         <div class="col-md-6">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
                             <input type="text" class="form-control" ng-model="vm.gRouteCode.dateModified"  readonly>
                         </div>
                         <div class="col-md-6">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
                             <input type="text" class="form-control" ng-model="vm.gRouteCode.whoModified"  readonly>
                         </div>
                     </div>
                     <div class="row" ng-if="vm.domain.displayDetail">
                         <div class="col-md-6">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
                             <input type="text" class="form-control" ng-model="vm.gRouteCode.routeRev"  readonly>
                         </div>
                         <div class="col-md-6">

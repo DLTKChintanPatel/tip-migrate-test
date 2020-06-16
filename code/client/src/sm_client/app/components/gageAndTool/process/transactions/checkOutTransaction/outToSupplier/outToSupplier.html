@@ -92,7 +92,7 @@
             <div class="col-sm-6">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vm.vari[0].SUPPLIER_NAME}}</label>
+                        <label ng-mouseenter="vm.openHelpInfo('Supplier_Name', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER_NAME}}</label>
                     </div>
                     <div class="col-sm-8">
                         <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.supplierName">
