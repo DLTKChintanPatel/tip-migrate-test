@@ -1,5 +1,5 @@
 
-// LINT_TAG E63315B93527AB78E19F0A532A547A58D38C5D5BD45370F4F3029F6B3B6604E7
+// LINT_TAG 655B0BD04B84A53D1E6B636AD68D0915B8E708C4878ECB5FCC8D4FF90EE2A305
 'use strict';
 
 class Enums {
@@ -546,6 +546,7 @@ class Enums {
         this.AM_SPECIFIC_CRITERIA_LIST_GRID_CONTAINER = "amSpecificCriteriaListGridContainer";
         this.AM_SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "amSpecificCriteriaList";
         this.AM_SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "amSpecificCriteriaHistoryListGridContainer";
+        this.AM_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "amSpecificCriteriaHistoryListGenericname";
         this.AM_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "amSpecificCriteriaHistoryList";
 
         //NC Type

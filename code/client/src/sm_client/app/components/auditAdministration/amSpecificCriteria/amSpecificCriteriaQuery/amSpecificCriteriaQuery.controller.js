@@ -1,4 +1,4 @@
-// LINT_TAG DA624725EE6AFE7C6C97DD807FCAFE0BC59551B8979C03BBA4F6CA58802FE6C1
+// LINT_TAG 530941BCCB8BE4CDBAD5EDA623B0E104C447D65281EAFC67BBDC31ED38087401
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -14,22 +14,21 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
         this.amSpecificCriteriaService = amSpecificCriteriaService;
         this.userData = this.dataService.getUser().getUserData();
         this.scope = $scope;
-        
+
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         this.siteCodeMRUValues = this.dataService.getMRUList('siteCodeMRU');
 
         this.locationCodeMRUValues = [];
         this.domain.deleteDisable = true;
-        if(this.domain.accessType != "E"){
+        if (this.domain.accessType != "E") {
             this.domain.createNewDisable = true;
-        }
-        else{
+        } else {
             this.domain.createNewDisable = false;
         }
         this.domain.saveDataDisable = true;
 
-        if(this.domain.query.active !== false) {
+        if (this.domain.query.active !== false) {
             this.domain.query.active = true;
         }
 
@@ -61,14 +60,14 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
         }
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "critCode": this.domain.query.critCode,
-            "partNumber": this.domain.query.partNumber,
-            "supplier": this.domain.query.supplierNumber,
-            "siteCode": this.domain.query.siteCode,
-            "location": this.domain.query.locationCode,
-            "auditType": this.domain.query.auditType,
-            "orderBy": this.domain.query.orderBy,
-            "rStatus": this.domain.query.active ? 'A' : 'I'
+            "critCode":     this.domain.query.critCode,
+            "partNumber":   this.domain.query.partNumber,
+            "supplier":     this.domain.query.supplierNumber,
+            "siteCode":     this.domain.query.siteCode,
+            "location":     this.domain.query.locationCode,
+            "auditType":    this.domain.query.auditType,
+            "orderBy":      this.domain.query.orderBy,
+            "rStatus":      this.domain.query.active ? 'A' : 'I'
         };
         this.amSpecificCriteriaService.queryAmSpecificCriteria( params ).then( data => {
             $log.info("queryAmSpecificCriteria result: ", data);
@@ -81,7 +80,7 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
                 for ( let row of this.domain.criteriaGridData ) {
                     row.isInstTextRevised = 'F';
                 }
-                if(this.domain.criteriaGridData && this.domain.criteriaGridData.length) {
+                if (this.domain.criteriaGridData && this.domain.criteriaGridData.length) {
                     this.domain.currentCritRecordIndex = 0;
                 }
                 this.domain.newQueryExecuted = true;
@@ -93,16 +92,17 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
 
     queryClear () {
         this.domain.query = {
-            "businessUnit": '',
-            "critCode": '',
-            "partNumber": '',
+            "businessUnit":   '',
+            "critCode":       '',
+            "partNumber":     '',
             "supplierNumber": '',
-            "siteCode": '',
-            "locationCode": '',
-            "auditType": '',
-            "orderBy": '',
-            "active" : true,
+            "siteCode":       '',
+            "locationCode":   '',
+            "auditType":      '',
+            "orderBy":        '',
+            "active":         true,
         };
+        this.updatedSupplier();
         // this.domain.clear();
     }
 
@@ -112,7 +112,7 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
 
     partNumberFindFormGridClickOK ( row ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(row && row[0].partNumber){
+        if (row && row[0].partNumber) {
             this.domain.query.partNumber = row[0].partNumber;
         }
     }
@@ -126,15 +126,12 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
         angular.element('#supplierQuery').modal('hide');
         if (row) {
             this.domain.query.supplierNumber = row.supplierNumber;
+            this.updatedSupplier();
         }
     }
 
-    validateSupplierAndGetSiteCodes() {
-        // No action needed.
-    }
-
     openLocationFind() {
-        openLocationFindForm(this, {moduleType: 'AM'}, false);
+        openLocationFindForm(this, { "moduleType": 'AM' }, false);
         angular.element('#locationQuery').modal('show');
     }
 
@@ -154,6 +151,25 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
     }
 
     clickWarningOk () {
+    }
+
+    updatedSupplier() {
+        this.domain.query.siteCode = "";
+        this.validateSupplierAndGetSiteCodes();
+    }
+
+    validateSupplierAndGetSiteCodes() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "supplier":     this.domain.query.supplierNumber
+        };
+        this.dataService.getSupplierName(params).then(data => {
+            $log.info("getSupplierName result: ", data);
+            this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+            if (this.siteCodeList && this.siteCodeList.length && this.siteCodeList.length == 1) {
+                this.domain.query.siteCode = this.siteCodeList[0];
+            }
+        });
     }
 }
 

@@ -36,7 +36,7 @@
                 <div class="row">
                     <div class="col-sm-6 equal-margin has-feedback">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER}}" ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.query.supplierNumber" name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-blur="vm.updatedSupplier()" ng-model="vm.domain.query.supplierNumber" name="none" autocomplete="off">
                             <span ng-click="vm.openSupplierFind()" list="supplierMRUList" style="pointer-events: auto;cursor:pointer;padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                                 <datalist id="supplierMRUList">
@@ -50,10 +50,13 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6 equal-margin has-feedback">
                         <label style="width:170px;" ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE_CODE}}</label>
-                        <input type="text" class="form-control input-sm " list="siteCodeMRUList" ng-model="vm.domain.query.siteCode"  name="none" autocomplete="off"/>
+                        <select class="form-control" ng-model="vm.domain.query.siteCode"
+                            ng-options="item for item in vm.siteCodeList">
+                        </select>
+                        <!-- <input type="text" class="form-control input-sm " list="siteCodeMRUList" ng-model="vm.domain.query.siteCode"  name="none" autocomplete="off"/>
                         <datalist id="siteCodeMRUList">
                             <option ng-repeat="mruData in vm.siteCodeMRUValues" value="{{mruData}}"></option>
-                        </datalist>
+                        </datalist> -->
                     </div>
                 </div> 
             </div>
