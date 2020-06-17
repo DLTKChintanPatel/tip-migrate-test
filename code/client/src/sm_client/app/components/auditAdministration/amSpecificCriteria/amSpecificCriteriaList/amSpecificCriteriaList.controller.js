@@ -1,4 +1,4 @@
-// LINT_TAG C6EADE61C1D9919C0630E655ACEED1F9FFDB1EA106BA16223CD60B54BBC21121
+// LINT_TAG A89DF38950D9166B23BC166144B5E566C81D7224E9BB4639F6D1B1085831E50F
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -27,11 +27,10 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         this.repaintGrid = false;
         this.firstLoad = true;
         this.domain.deleteDisable = true;
-        if(this.domain.accessType != "E"){
+        if (this.domain.accessType != "E") {
             this.domain.createNewDisable = true;
             this.domain.deleteDisable = true;
-        }
-        else{
+        } else {
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = false;
         }
@@ -85,7 +84,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             this.domain.newQueryExecuted = false;
             this.domain.currentRecordIndex = 0;
         }
-        if(!this.amSpecificCriteriaList || this.amSpecificCriteriaList.length == 0){
+        if (!this.amSpecificCriteriaList || this.amSpecificCriteriaList.length == 0) {
             this.domain.deleteDisable = true;
         }
     }
@@ -100,8 +99,10 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": "virtual"
+            "mode": 'virtual'
         };
+        gridConfig.keyExpr = [ 'critSn', 'businessUnit' ];
+        gridConfig.focusedRowEnabled = true;
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
@@ -185,7 +186,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             $log.info( 'onInitNewRow', e );
         };
         gridConfig.onRowPrepared = (e) => {
-            $(e.rowElement).attr({'data-row-index': e.rowIndex + 1});
+            $(e.rowElement).attr({ 'data-row-index': e.rowIndex + 1 });
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.amSpecificCriteriaListGridContainer, this.amSpecificCriteriaListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -198,8 +199,12 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
 
     changeSelectedRow (self) {
         let dataGrid = getGridInstance( self.amSpecificCriteriaListGridContainer );
-        dataGrid.selectRows( self.domain.selectedListRow, false );
-        self.updateHeaderInfo( self.domain.selectedListRow );
+        // dataGrid.selectRows( self.domain.selectedListRow, false );
+        // self.updateHeaderInfo( self.domain.selectedListRow );
+
+        let key = [ self.domain.selectedListRow.critSn, self.domain.selectedListRow.businessUnit ];
+        dataGrid.selectRows([ key ], false);
+        dataGrid.option("focusedRowIndex", self.domain.currentCritRecordIndex);
     }
 
     getListGridColumns ( lang ) {
