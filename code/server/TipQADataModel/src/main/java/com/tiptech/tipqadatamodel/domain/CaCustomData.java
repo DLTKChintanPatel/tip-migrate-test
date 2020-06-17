@@ -1,4 +1,4 @@
-// LINT_TAG 4190DCD238823252EDD09ED56916434AE3DD58144D97670A3EFA4232E5EA0A2
+// LINT_TAG 918A4E622F89E6B8866B7B6D68F3C0271A9B20870123D51C7A7CC18CF9BA88BA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,15 +9,17 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.interfaces.CustomData;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
 
-public class CaCustomData extends DomainBase {
+public class CaCustomData extends DomainBase implements CustomData {
     
     private long CaCustomDataPk;
     private String textValue;
@@ -64,6 +66,18 @@ public class CaCustomData extends DomainBase {
         this.GUiElementsFk = GUiElementsFk;
         this.elementId = elementId;
         this.businessUnit = businessUnit;
+    }
+
+    public long getPk()  {
+        return CaCustomDataPk;
+    }
+
+    public long getCaCustomDataPk() {
+        return CaCustomDataPk;
+    }
+
+    public void setCaCustomDataPk(long CaCustomDataPk) {
+        this.CaCustomDataPk = CaCustomDataPk;
     }
 
     public String getTextValue() {
@@ -186,15 +200,11 @@ public class CaCustomData extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
-    public long getCaCustomDataPk() {
-        return CaCustomDataPk;
-    }
-
-    public void setCaCustomDataPk(long CaCustomDataPk) {
-        this.CaCustomDataPk = CaCustomDataPk;
-    }
-
     public long getCasn() {
+        return casn;
+    }
+
+    public long getSn() {
         return casn;
     }
 
@@ -202,7 +212,15 @@ public class CaCustomData extends DomainBase {
         this.casn = casn;
     }
 
+    public void setSn(long sn) {
+        this.casn = sn;
+    }
+
     public String getCaLetter() {
+        return caLetter;
+    }
+
+    public String getLetter() {
         return caLetter;
     }
 
@@ -210,11 +228,23 @@ public class CaCustomData extends DomainBase {
         this.caLetter = caLetter;
     }
 
+    public void setLetter(String letter) {
+        this.caLetter = letter;
+    }
+
     public Long getCaLine() {
+        return caLine;
+    }
+
+    public Long getLine() {
         return caLine;
     }
 
     public void setCaLine(Long caLine) {
         this.caLine = caLine;
+    }
+
+    public void setLine(Long line) {
+        this.caLine = line;
     }
 }

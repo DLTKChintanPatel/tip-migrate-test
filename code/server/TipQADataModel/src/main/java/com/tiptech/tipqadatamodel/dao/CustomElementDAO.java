@@ -1,4 +1,4 @@
-// LINT_TAG B21ADDE4B21570545D8840AA347883DB8E0939BBD761E25A5286713BE0E2BB15
+// LINT_TAG D1AEF343A7C542A053928CAF6A7ED14943C43CBD289B4F94DADCE54E871C44D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.dto.OperationTimeLapseBatchDataDTO;
 import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
+import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -43,6 +44,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.ArrayList;
 import java.util.Date;
@@ -592,6 +594,29 @@ public class CustomElementDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("elementIdList", elementIdList);
         List<RiCustomData> result = query.list();
+        return result;
+    }
+
+    public List<CaCustomData> getCaCustomElementsData(long casn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT A.* \n");
+        sql.append("FROM CA_CUSTOM_DATA A \n");
+        sql.append("LEFT JOIN CA_CUSTOM_DATA B ON A.G_UI_ELEMENTS_FK = B.G_UI_ELEMENTS_FK AND A.CASN = B.CASN AND A.REVISION < B.REVISION \n");
+        sql.append("WHERE B.REVISION IS NULL \n");
+        sql.append("AND A.CASN = :caSn \n");
+        sql.append("AND A.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("ORDER BY SCREEN_NAME, ELEMENT_ID ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(CaCustomData.class);
+        query.setParameter("caSn", casn);
+        query.setParameter("businessUnit", businessUnit);
+
+        List<CaCustomData> result = query.list();
+        if (result == null) {
+            result = new ArrayList<>();
+        }
         return result;
     }
     
@@ -1314,5 +1339,62 @@ public class CustomElementDAO extends BaseDAO {
         }
         
         return result;
+    }
+
+    public List<UiElemRecDTO> getCaCustomeElementsByType(String typeCode, long typeRev, String businessUnit) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT UE.G_UI_ELEMENTS_PK, \n");
+        sql.append("UE.LABEL, \n");
+        sql.append("UE.ELEMENT_TYPE, \n");
+        sql.append("UE.ELEMENT_ID, \n");
+        sql.append("UE.REVISION, \n");
+        sql.append("URTO.SCREEN_NAME, \n");
+        sql.append("URTO.IS_REQUIRED, \n");
+        sql.append("UCR.MODULE_REV, \n");
+        sql.append("CT.TYPE, \n");
+        sql.append("CT.TYPE_REV, \n");
+        sql.append("CT.TYPE_DESC \n");
+        sql.append("FROM G_UI_ELEMENTS UE \n");
+        sql.append("INNER JOIN G_UI_RECORDS_TO_ELEMENTS URTO ON URTO.G_UI_ELEMENTS_PK = UE.G_UI_ELEMENTS_PK \n");
+        sql.append("INNER JOIN G_UI_CUSTOM_RECORDS UCR ON UCR.G_UI_CUSTOM_RECORDS_PK = URTO.G_UI_CUSTOM_RECORDS_PK \n");
+        sql.append("    AND UCR.R_STATUS = 'A' AND UCR.ENABLE_CUSTOM_DATA_CAPTURE = 'T' \n");
+        sql.append("INNER JOIN CA_TYPE_HIST CT ON CT.CA_TYPE_PK = UCR.MODULE_FK AND CT.TYPE_REV >= UCR.MODULE_REV \n");
+        sql.append("WHERE UE.BUSINESS_UNIT = :busUnit \n");
+        sql.append("AND UCR.MODULE_NAME = 'CA' \n");
+        sql.append("AND UCR.REVISION = (SELECT MAX(REVISION) FROM G_UI_CUSTOM_RECORDS UCR2 \n");
+        sql.append("    WHERE UCR2.MODULE_FK = UCR.MODULE_FK AND UCR2.MODULE_REV = UCR.MODULE_REV \n");
+        sql.append("    AND UCR2.MODULE_NAME = UCR.MODULE_NAME) \n");
+        sql.append("AND CT.TYPE = :typeCode \n");
+        sql.append("AND CT.TYPE_REV = :typeRev \n");
+        sql.append("ORDER BY URTO.SCREEN_NAME, UE.ELEMENT_ID, UE.REVISION");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("busUnit", businessUnit);
+        query.setParameter("typeCode", typeCode);
+        query.setParameter("typeRev", typeRev);
+
+        List<Object[]> queryResponse = query.list();
+
+        List<UiElemRecDTO> response = new ArrayList<>();
+        for (Object[] item : queryResponse) {
+            UiElemRecDTO dto = new UiElemRecDTO();
+
+            dto.setgUiElementsPk(((BigDecimal)item[0]).longValue());
+            dto.setLabel((String)item[1]);
+            dto.setElementType((String)item[2]);
+            dto.setElementId(((BigDecimal)item[3]).longValue());
+            dto.setRevision(((BigDecimal)item[4]).longValue());
+            dto.setScreenName((String)item[5]);
+            dto.setIsRequired((String)item[6]);
+            dto.setModuleRev(((BigDecimal)item[7]).longValue());
+            dto.setType((String)item[8]);
+            dto.setTypeRev(((BigDecimal)item[9]).longValue());
+            dto.setTypeDesc((String)item[10]);
+
+            response.add(dto);
+        }
+
+        return response;
     }
 }
