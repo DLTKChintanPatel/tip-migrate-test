@@ -1,4 +1,4 @@
-// LINT_TAG 8977DEE2A76109530EC5788FC1CE793BFDAB0B19005AA331484FBA2945E6CDDC
+// LINT_TAG 1F591AA02A27097DAB1CF7F3F44F781E2F085203164131ED322496F37A6AA920
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1717,7 +1717,7 @@ class ncClosureController extends NonconformanceController {
                     ekey = errors[key][1];
                     str = self.vari[0][ekey];
                     dkey = self.domain.displayLabelID[key];
-                    if (ekey == "CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS" || ekey == "CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT") {
+                    if (ekey == "CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS" || ekey == "CANNOT_COMPLETE_THE_INSPECTION_WITH_A_CRIT_STATUS_NOT_COMPLETE" || ekey == "CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT") {
                         errorMsg += (str.replace("%1%", key) + '\n');
                     } else {
                         errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
