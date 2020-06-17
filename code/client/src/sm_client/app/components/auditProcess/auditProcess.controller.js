@@ -629,7 +629,7 @@ class AuditProcessController extends ComponentController {
 
     viewOfflineButton() {
         let canView = false;
-        if (this.$state.current.name == 'app.auditprocess.auditresult' && !this.domain.isFromUIConfiguration) {
+        if (this.$state.current.name == 'app.auditprocess.auditresult' && !this.domain.isFromUIConfiguration && !this.domain.isAuditReadOnly) {
             canView = true;
         }
         return canView;
@@ -669,7 +669,7 @@ class AuditProcessController extends ComponentController {
         if (this.$state.current.name == 'app.auditprocess.auditresult') {
             return canView;
         }
-        if (!this.domain.isAuditReadOnly && this.domain.getAuditList().length > 0 && this.domain.getSelectedListRow() 
+        if (!this.domain.isAuditReadOnly && this.domain.getAuditList().length > 0 && this.domain.getSelectedListRow()
                 && this.domain.getSelectedListRow().businessUnit == this.userData.businessUnit && !this.domain.lockedByOther) {
             if (this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().auditStatus == "C") {
                 canView = true;
