@@ -163,7 +163,7 @@ public class GtCalCriteria  extends DomainBase {
             String passFailRequired, String appliesToPmNewArticle, String appliesToPmMonthly, String appliesToPmQuarterly, String appliesToPmSemiAnnual, 
             String appliesToPmAnnual, long attachmentGrpTemplate, String appliesToPmWeekly, String measurementType, String toleranceType, String preloadQtyType, 
             long attachmentGrpViewable, String toolNumbersRequired, Long minimumNumberToolsRequired, String allowAttributeSpecs, String appliesToPmUses, 
-            String appliesToPmIntervals) {
+            String appliesToPmIntervals, String appliesToPmDays) {
         this.gtCalCriteriaPk = gtCalCriteriaPk;
         this.critSn = critSn;
         this.toolNum = toolNum;
@@ -197,6 +197,7 @@ public class GtCalCriteria  extends DomainBase {
         this.allowAttributeSpecs = allowAttributeSpecs;
         this.appliesToPmUses = appliesToPmUses;
         this.appliesToPmIntervals = appliesToPmIntervals;
+        this.appliesToPmDays = appliesToPmDays;
     }
     
     
