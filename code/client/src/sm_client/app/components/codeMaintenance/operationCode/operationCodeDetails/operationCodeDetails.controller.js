@@ -1,4 +1,4 @@
-// LINT_TAG A76D747A29009F4EBE796095259B62AC1833536133FACE62DB5650F203BE43C4
+// LINT_TAG 6E256CCD97E6AB2F4FE8B6A2EDE114B6711A51693A3EB19980C52FF8E9053276
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -146,6 +146,27 @@ class OperationCodeDetailsController extends OperationCodeController {
         if (!this.objectIsEmpty(this.domain.currentSelectedOperationRecord) && !!this.domain.currentSelectedOperationRecord.businessUnit) {
             this.getOpRequiredToolsGridList(this.domain.currentSelectedOperationRecord);
         }
+
+        this.customDataCapture = [];
+
+        if (this.operationRecord.goperationPk && this.operationRecord.goperationPk != 0
+            && this.operationRecord.revision && this.operationRecord.revision != 0) {
+            let params = {
+                "moduleFk":   this.operationRecord.goperationPk,
+                "moduleRev":  this.operationRecord.revision,
+                "moduleName": "SN",
+            };
+            this.dataService.getAllCustomElements( params ).then(data => {
+                let message = data.data.message;
+                if (message) {
+                    this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.data.elements && data.data.elements.length > 0) {
+                        this.customDataCapture = data.data.elements;
+                    }
+                }
+            });
+        }
     }
 
     getOpRequiredToolsGridList(record) {
@@ -226,6 +247,8 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.operationRecord.planningApprovalType = this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
         && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
         && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord) ? this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType : "";
+
+        this.operationRecord.allowBatchOpCompletion = "F";
 
         this.dateModified = "";
 
@@ -758,6 +781,17 @@ class OperationCodeDetailsController extends OperationCodeController {
             this.isPlanApproved = true;
         } else {
             this.isPlanApproved = false;
+        }
+    }
+
+    disableBatchOpCompletion() {
+        return this.screenIsViewOnly || this.operationRecord.launchExternalType != 'N'
+        || (this.customDataCapture && this.customDataCapture.length > 0 && !this.isNew);
+    }
+
+    allowBatchOpCompToggled() {
+        if (this.operationRecord.allowBatchOpCompletion === 'T') {
+            this.operationRecord.reqSfeWitness = 'N';
         }
     }
 }

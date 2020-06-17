@@ -1,4 +1,4 @@
-// LINT_TAG 515EB24BBB4F312C5F1D055553D3A68CD0CF46D566BD43C6A08C474952DE7118
+// LINT_TAG E28BCEFC38AA8787B05524DCFD6F410189EBD9B76046B3125143A91DF26FBF43
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -503,6 +503,8 @@ class SfeListController extends ShopFloorExecutionController {
                 self.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
             } else {
+                self.domain.current.woBatches = data.data.workOrderBatchs;
+                self.populateWoToBatchData();
                 self.domain.current.gridData = data.data.list;
                 self.domain.current.mapSource = new DevExpress.data.DataSource({
                     "store":    self.domain.current.gridData,
@@ -1122,6 +1124,23 @@ class SfeListController extends ShopFloorExecutionController {
             this.navigateToInstructionTab(this.sfeRowData);
         }
         this.setQuickQueryEntry(false);
+    }
+
+    populateWoToBatchData() {
+        this.workOrderHasBatch = {};
+        this.domain.completeBatchListingData = [];
+        this.domain.current.workOrderBatchs.forEach(workOrderBatch => {
+            let showBatchPrompt = false;
+            if (!this.isNullOrEmpty(workOrderBatch.batchesUnderWo) && this.workOrderBatch.batchesUnderWo.length > 0) {
+                workOrderBatch.batchesUnderWo.forEach(record => {
+                    if (record.status === 'O' && record.operationStatus != 'C') {
+                        showBatchPrompt = true;
+                    }
+                });
+                this.domain.completeBatchListingData.push.apply(this.domain.completeBatchListingData, workOrderBatch.batchesUnderWo);
+            }
+            this.workOrderHasBatch[workOrderBatch.workOrder] = showBatchPrompt;
+        });
     }
 }
 

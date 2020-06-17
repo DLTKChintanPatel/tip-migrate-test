@@ -378,8 +378,8 @@
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SFE_SHOP_FLOOR_CONTROL}}">{{vm.vari[0].SFE_SHOP_FLOOR_CONTROL}}</legend>
-                <div class="col-md-4 col-sm-12"></div>
-                <div class="col-md-4 col-sm-12">
+                <div class="col-md-3 col-sm-12"></div>
+                <div class="col-md-3 col-sm-12">
                     <div class="row">
                         <div class="col-sm-12">
                             <div class="row">
@@ -394,7 +394,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4 col-sm-12">
+                <div class="col-md-3 col-sm-12">
                     <div class="row">
                         <div class="col-sm-12">
                             <div class="row">
@@ -404,6 +404,36 @@
                                 <div class="col-md-1 col-sm-2">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.allowMultiTime" ng-true-value="'T'" ng-false-value="'F'"
                                         ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateTimeCharging != 'T'" ng-change="vm.dataModified()">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-12">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <div class="col-md-6 col-sm-10">
+                                    <label style="float:right">{{vm.vari[0].ACTIVATE_WORK_ORDER_BATCH_PROCESSING}}</label>
+                                </div>
+                                <div class="col-md-1 col-sm-2">
+                                    <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateWoBatchProcessing" ng-true-value="'T'" ng-false-value="'F'"
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-12">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <div class="col-md-6 col-sm-10">
+                                    <label style="float:right">{{vm.vari[0].ACTIVATE_OPERATION_WITNESS}}</label>
+                                </div>
+                                <div class="col-md-1 col-sm-2">
+                                    <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateOpWitness" ng-true-value="'T'" ng-false-value="'F'"
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
                                 </div>
                             </div>
                         </div>

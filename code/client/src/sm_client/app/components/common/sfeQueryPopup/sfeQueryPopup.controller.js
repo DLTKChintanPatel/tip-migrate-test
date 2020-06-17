@@ -1,4 +1,4 @@
-// LINT_TAG 38D2EF0002E45CE16E56CA37FE979834C6D695CA0C54DAA7D7D97CE46AE4D64B
+// LINT_TAG D815FC911863F2D64BA6BE9BB51983783DA57CF9AB197D08BC381AE20DA935B1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -862,6 +862,7 @@ class SFEQueryPopupController extends ComponentController {
                 "conditions": crit
             };
             //Add other modules with Active status here &&
+            params.showBatchOp = this.showBatchOp;
             params.rStatus = this.isStatusActive;
             params.conditions = JSON.stringify(q);
             this.loadData(params);
