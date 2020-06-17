@@ -661,7 +661,7 @@ public class BusinessUnitService {
             GtStatus gtStatus11 = new GtStatus(0, "TO", "Transferred Out", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate, "F");
             String businessUnit = businessUnitObj.getBusinessUnit();
             ZNextId zNextIdForGtCrit = new ZNextId(0, "GT_CRITERIA", "CRIT_SN", 1, businessUnit);
-            GtCalCriteria gtCrit = new GtCalCriteria(0, 1, "DFLT", "DFLT", 1, "Default", "F", "F", dateUtils.getCurrentDBDate(), businessUnitObj.getRevisedBy(), "T", "T", Long.valueOf(0), Long.valueOf(1), Long.valueOf(0), businessUnit, "F", "F", "F", "F", "F", "F", 0, "F", "A", "T", "1", 0, "F", Long.valueOf(0), "F", "F", "F");
+            GtCalCriteria gtCrit = new GtCalCriteria(0, 1, "DFLT", "DFLT", 1, "Default", "F", "F", dateUtils.getCurrentDBDate(), businessUnitObj.getRevisedBy(), "T", "T", Long.valueOf(0), Long.valueOf(1), Long.valueOf(0), businessUnit, "F", "F", "F", "F", "F", "F", 0, "F", "A", "T", "1", 0, "F", Long.valueOf(0), "F", "F", "F", "F");
     //        GtCalCriteriahist gtCritHist =  new GtCalCriteriahist
             businessUnitHelperDao.saveOrUpdateObjectInDb(zNextIdForGtCrit, session);
             businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus1, session);
