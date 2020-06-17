@@ -1,4 +1,4 @@
-// LINT_TAG 533586CAA96D986DCBE9B34398697FDC8241DCAF3F673CAAF3F04C5D20A0645D
+// LINT_TAG 2F6F6A18F4E9A3F20485714BBF30557683CB5E173B4D5D1FFF60A4B721D982AA
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1098,6 +1098,15 @@ class TcDetailController extends TraceableConfigurationController {
                         container.append(options.data.traceCode ? options.data.traceCode : '');
                         // container.append('</span>');
                         if (options.data.traceByTraceCode != 'F') {
+                            container.css('background-color', '#3693F8');
+                        }
+                    };
+                } else if (col.dataField == 'inventoryItemNumber') {
+                    col.cellTemplate = (container, options) => {
+                        // container.append('<span style="color: white">');
+                        container.append(options.data.inventoryItemNumber ? options.data.inventoryItemNumber : '');
+                        // container.append('</span>');
+                        if (options.data.traceByInventoryItemNumber != 'F') {
                             container.css('background-color', '#3693F8');
                         }
                     };
