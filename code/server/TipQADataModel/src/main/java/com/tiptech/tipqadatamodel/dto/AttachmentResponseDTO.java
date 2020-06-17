@@ -1,4 +1,4 @@
-// LINT_TAG B2D7FC3806B1FD38E6FEE911BCFF8E5F72FA8BB510A716DB9059E4A47F29D028
+// LINT_TAG 1B2DA6CD1E4FF00535AE563EA6A66901E463F17658D7117018E1CC5ED759759C
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -23,6 +23,7 @@ public class AttachmentResponseDTO extends BaseDTO {
     private String dmsnBusinessUnit;
     private String docRev;
     private String docViewed;
+    private int index;
 
     public long getAttachmentGrp() {
         return this.attachmentGrp;
@@ -164,10 +165,16 @@ public class AttachmentResponseDTO extends BaseDTO {
         this.docViewed = docViewed;
     }
 
+    public int getIndex() {
+        return index;
+    }
+
+    public void setIndex(int index) {
+        this.index = index;
+    }
+
     @Override
     public String toString() {
         return "AttachmentResponseDTO{" + "attachmentGrp=" + attachmentGrp + ", critAttachPk=" + critAttachPk + ", atSn=" + atSn + ", atRev=" + atRev + ", filename=" + filename + ", storeFile=" + storeFile + ", attachment=" + attachment + ", businessUnit=" + businessUnit + ", storeDoc=" + storeDoc + ", dmsn=" + dmsn + ", proprietary=" + proprietary + ", dmsnBusinessUnit=" + dmsnBusinessUnit + ", docRev=" + docRev + ", docViewed=" + docViewed + '}';
     }
-
-
 }
