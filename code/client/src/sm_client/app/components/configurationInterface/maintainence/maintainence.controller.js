@@ -1,4 +1,4 @@
-// LINT_TAG F3E61FA40F0DD7A8181C617FAD6E46BB6497AAA787B0AA35D85ACCF1396834F
+// LINT_TAG 35698A29B22F0B8F0763559813AB4DE19DEE1A21BA5CAB1D932BD7D8B40586F2
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -21,6 +21,7 @@ class maintainenceController extends configurationInterface {
         this.queryData = {};
         this.gridLabel = [];
         this.totalCountList = {};
+        this.allSelected = false;
         this.getActiveRecords();
         if ($stateParams) {
             this.queryData = $stateParams.agentData;
@@ -1172,6 +1173,19 @@ class maintainenceController extends configurationInterface {
                     if (loadOptions.requireTotalCount) {  // force load
                         params.requireTotalCount = true;
                         return self.getPaginatedAgentMaintenanceGridData(params);
+                    } else {
+                        if ("select" in loadOptions) {
+                            let dataGrid = getGridInstance(self.gridAgentMaintenanceContainer[self.agentParentGrids[i].grid]);
+
+                            if (this.allSelected) {
+                                let keys = dataGrid.getSelectedRowKeys();
+                                dataGrid.deselectRows(keys);
+                            } else {
+                                dataGrid.selectRows(self.agentMaintenanceGrid[self.agentParentGrids[i].grid]);
+                            }
+
+                            self.allSelected = !self.allSelected;
+                        }
                     }
                 },
                 "update": function (key, values) {

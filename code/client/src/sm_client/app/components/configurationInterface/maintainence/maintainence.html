@@ -1,7 +1,7 @@
 <div class="white-bk">
     <div class = "row"> 
         <div class="col-md-2">
-            <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly" ng-click="vm.getAgentMaintenanceGridData()">{{vm.vari[0].REFRESH}}</button>
+            <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly" ng-click="vm.refreshGrids()">{{vm.vari[0].REFRESH}}</button>
         </div>
         <div class="col-md-2">
             <button class="btn btn-default" ng-disabled="vm.disableResendSelected() || vm.screenIsViewOnly" ng-click="vm.saveAgentGridMaintenanceData(true,false)">{{vm.vari[0].RESEND_SELECTED}}</button>
