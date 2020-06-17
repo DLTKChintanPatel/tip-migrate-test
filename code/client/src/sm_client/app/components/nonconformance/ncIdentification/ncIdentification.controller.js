@@ -1,4 +1,4 @@
-// LINT_TAG 309B7C411DB09E4659080EC45A500679B39525A875459DA67309DE2D3DD520EE
+// LINT_TAG BD8135489863B38597EA9C496FB329F089623A5FCE4D36B967DEEE48B9C4F8C1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -352,12 +352,19 @@ class NcIdentificationController extends NonconformanceController {
                 }
             } else if (this.dataService.childNcCreating) {
                 // Creating new Child NC from Disposition and Discrepancy
+                this.ncRecord.revision = 1;
+                this.ncRecord.ncStatus = 'NEW';
+                this.ncRecord.whoModified = 'NA';
+                this.ncRecord.ncNumber = this.domain.getNcType().typeCode + '-NEW';
+                this.ncRecord.ncType = this.domain.getNcType().typeCode;
                 this.ncRecord.modLinkFrom = 'NC';
                 this.ncRecord.modLinkTransactSn = 0;
                 this.ncRecord.modLinkSn = this.dataService.tempNcData.ncRecord.ncsn;
-                this.ncRecord.ncLotQty = this.dataService.tempNcData.lineQty;
-                this.ncRecord.ncQtyInsp = this.dataService.tempNcData.lineQty;
-                this.ncRecord.ncQtyNc = this.dataService.tempNcData.lineQty;
+                if (this.dataService.tempNcData.lineQty) {
+                    this.ncRecord.ncLotQty = this.dataService.tempNcData.lineQty;
+                    this.ncRecord.ncQtyInsp = this.dataService.tempNcData.lineQty;
+                    this.ncRecord.ncQtyNc = this.dataService.tempNcData.lineQty;
+                }
                 /**
                  * Clearing this value is necessary or
                  * else we will be saving the child NC with the parent's NCSN and corrupt the data.
@@ -6199,7 +6206,7 @@ class NcIdentificationController extends NonconformanceController {
         if (this.ncRecord && this.ncRecord.ncsn > 0 &&
                 (this.ncRecord.ncSerials == "T" ||
                     (this.ncRecord.ncStatus == "NEW"
-                    && this.ncRecord.modLinkFrom 
+                    && this.ncRecord.modLinkFrom
                     && this.ncRecord.modLinkFrom != "INT")
                 )
         ) {
