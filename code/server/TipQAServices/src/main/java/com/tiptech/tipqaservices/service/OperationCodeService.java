@@ -1,4 +1,4 @@
-// LINT_TAG 1B3B877BCAA9AAA11F1C81BCD5484B9C878422C53BCB194E86778DCF3379F719
+// LINT_TAG BEE1830E1906E87A77B2CEBDCD79D525EC395F5296E55E8DAF18518DF2AD87E6
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -685,7 +685,7 @@ public class OperationCodeService {
                 response.setMessage("No Active Criteria Exists");
                 return response;
             }
-            }
+        }
 
         IpOperationToCrit ipOpToCrit = new IpOperationToCrit();
         IpOperationToCritExt ipOpToCritExt = new IpOperationToCritExt();
@@ -694,7 +694,7 @@ public class OperationCodeService {
         ipOpToCrit.setCritCode(request.getCriteriaCode());
 
         long ipOpToCritPk = 0L;
-        if(!request.isIsNew()){
+        if(!request.isIsNew() && existingCriteria.size() > 0){
             ipOpToCritPk = existingCriteria.get(0).getIpOperationToCritPk();
             ipOpToCrit.setIpOperationToCritPk(ipOpToCritPk);
         }

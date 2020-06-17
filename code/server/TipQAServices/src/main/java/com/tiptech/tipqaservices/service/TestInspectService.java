@@ -1,4 +1,4 @@
-// LINT_TAG 95257A8AF4C12CE37721C4000B61210FE0D3AD37FA004AECD171BC4C5E5F1C06
+// LINT_TAG 7266547ED60C0DCADC225F764CBD106FB19FAABEC5F67C30AABE86FDC30C7DE8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -894,7 +894,7 @@ public class TestInspectService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GBusinessUnit gBuObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         response = gSerialAssignDAO.getTraceElemTransactionsQueryResult(request.getBusinessUnit(), businessUnitList, request.getSerialNumber(), request.getDateCode(), request.getLotCode(), request.getHeatCode(), request.getTraceCode(), request.getPartNumber(), request.getOperator(), request.getOperationCode(), request.getStepOrder(), request.getSubStepOrder(), request.getInspection(), request.getManuf(), request.getOsp(), request.getNextOperationCode(), request.getNextOperationStepOrder(), request.getNextOperationSubStepOrder(), request.getSequenceNumber(), request.getDateOfOperationFrom(), request.getDateOfOperationTo(), request.getDefectQuantity(), request.getReferenceDesignator(), request.getComponent(), request.getSupplier(), request.getSiteCode(), request.getWorkOrder(), request.getPrevWorkOrder(),
-                request.getPartRevision(), request.getInspectionPartRevision(), request.getWorkCenter(), request.getFactoryCode(), request.getLocationCode(), request.getPriority(), request.getWorkOrderStatus(), request.getProject(), request.getRoutingTempUsed(), request.getRoutingTempRev(), request.getPlanner(), request.getDateReleasedFrom(), request.getDateReleasedTo(), request.getDateCompletionScheduledFrom(), request.getDateCompletionScheduledTo(), request.getrStatus(), request.getToolNumber(), request.getNcNumber(), request.getOperatorResponsible(), request.getQueueHours(), userInfo.getLoginId(), gBuObj.getActivateProjAccs(), request.getWorkShift() );
+                request.getPartRevision(), request.getInspectionPartRevision(), request.getWorkCenter(), request.getFactoryCode(), request.getLocationCode(), request.getPriority(), request.getWorkOrderStatus(), request.getProject(), request.getRoutingTempUsed(), request.getRoutingTempRev(), request.getPlanner(), request.getDateReleasedFrom(), request.getDateReleasedTo(), request.getDateCompletionScheduledFrom(), request.getDateCompletionScheduledTo(), request.getrStatus(), request.getToolNumber(), request.getNcNumber(), request.getOperatorResponsible(), request.getQueueHours(), userInfo.getLoginId(), gBuObj.getActivateProjAccs(), request.getWorkShift(), request.getEngineering(), request.getManufacturing(), request.getPhantom() );
 
         if(response != null && response.getTraceElementTransactionsList() != null) {
             List<TraceElemTransactionsQueryResponseObj> traceElementTransListTemp = response.getTraceElementTransactionsList();

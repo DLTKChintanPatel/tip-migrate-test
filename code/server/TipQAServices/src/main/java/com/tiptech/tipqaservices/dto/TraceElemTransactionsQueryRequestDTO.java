@@ -1,4 +1,4 @@
-// LINT_TAG BD76F0B34A13F9D000FAAC74E7B5A9C6CEE9606948EE25F460284FE6AAE02815
+// LINT_TAG 86972D673FFFDAB77B9C216C55AE5B7EE6D8BFEE2E44649CCF04BDF7E9936E4D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -77,6 +77,9 @@ public class TraceElemTransactionsQueryRequestDTO extends BaseRequestDTO{
     private String priority ;
     private String component;
     private String workShift ;
+    private String engineering;
+    private String manufacturing;
+    private String phantom;
 
     public String getSerialNumber() {
         return serialNumber;
@@ -452,5 +455,29 @@ public class TraceElemTransactionsQueryRequestDTO extends BaseRequestDTO{
 
     public void setWorkShift(String workShift) {
         this.workShift = workShift;
+    }
+
+    public String getEngineering() {
+        return engineering;
+    }
+
+    public void setEngineering(String engineering) {
+        this.engineering = engineering;
+    }
+
+    public String getManufacturing() {
+        return manufacturing;
+    }
+
+    public void setManufacturing(String manufacturing) {
+        this.manufacturing = manufacturing;
+    }
+
+    public String getPhantom() {
+        return phantom;
+    }
+
+    public void setPhantom(String phantom) {
+        this.phantom = phantom;
     }
 }
