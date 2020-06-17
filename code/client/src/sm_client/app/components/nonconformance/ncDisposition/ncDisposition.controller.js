@@ -1,4 +1,4 @@
-// LINT_TAG 1000B9B8784CCE0903D2F2CB6A191370502FA442BB3ADBC8442F00DCDC807441
+// LINT_TAG 31B65E5130B5A4B1D1660A3A3B37D9420C5F94617BB227B808C8702988C67C97
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -4978,7 +4978,7 @@ class ncDispositionController extends NonconformanceController {
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.ncTraceableHistoryData = data.data.traceList || [];
-                if (data.data.traceList.length == 0) {
+                if (!data.data.traceList || data.data.traceList.length == 0) {
                     let warningMessage = this.vari[0].NO_NC_TRACEABLE_HISTORY_FOR_ITEM;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
