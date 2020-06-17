@@ -21,6 +21,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  multi_column_constraint EXCEPTION;
+  PRAGMA EXCEPTION_INIT(multi_column_constraint, -12991);
 BEGIN
   filename := 'o200519a';
   res := update_begin_step(filename, '10.0.0.12');
@@ -48,12 +50,16 @@ BEGIN
         EXCEPTION
           WHEN column_not_exists THEN
             NULL;
+          WHEN multi_column_constraint THEN
+            NULL;
         END;
 		
 		BEGIN
           Execute Immediate 'ALTER TABLE G_UI_RECORDS_TO_ELEMENTS DROP COLUMN ELEMENT_SPEC_INPUT_VALUE';
         EXCEPTION
           WHEN column_not_exists THEN
+            NULL;
+          WHEN multi_column_constraint THEN
             NULL;
         END;
 		

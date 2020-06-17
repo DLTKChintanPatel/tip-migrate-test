@@ -1,4 +1,4 @@
-// LINT_TAG D104B78A1D5F4536720856B9C26A3EB539AD042B8D7D263B534A9A9DF9CEC635
+// LINT_TAG A7C16C541312715951750679EED60207278C16562884F7FF17F956CF0DBA2D7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -241,16 +241,7 @@ public class AuditReportService {
         String dateRange = dateFrom + " TO " + dateTo;
         request.setDateFrom(dateFrom);
         request.setDateTo(dateTo);
-        
-        
-        List<AuditCompletionSummaryGroupsDTO> completionData = new ArrayList<>();
-        completionData = fillCompletionSummaryData(request);
-        JRBeanCollectionDataSource completionDetailedData = new JRBeanCollectionDataSource(completionData);
-        
-        Map parameters = new HashMap();
-        
-        parameters.put("reportHeader", "Audit Completion");
-        
+
         String groupBy = new String();
         switch(request.getGroupBy())
         {
@@ -269,6 +260,16 @@ public class AuditReportService {
             default:
                 break;
         }
+        
+        
+        List<AuditCompletionSummaryGroupsDTO> completionData = new ArrayList<>();
+        completionData = fillCompletionSummaryData(request, groupBy);
+        JRBeanCollectionDataSource completionDetailedData = new JRBeanCollectionDataSource(completionData);
+        
+        Map parameters = new HashMap();
+        
+        parameters.put("reportHeader", "Audit Completion");
+
         parameters.put("groupBy", groupBy);
         parameters.put("dateRange", dateRange);
         parameters.put("completionDetailedData", completionDetailedData);
@@ -283,7 +284,7 @@ public class AuditReportService {
    
     }
     
-    private List<AuditCompletionSummaryGroupsDTO>  fillCompletionSummaryData(AuditCompletionReportDTO request){
+    private List<AuditCompletionSummaryGroupsDTO>  fillCompletionSummaryData(AuditCompletionReportDTO request, String groupByType){
         List<AuditCompletionSummaryGroupsDTO>  response = new ArrayList<>();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<AuditCompletionDetailGroupsDTO> groupResults = auditDAO.auditCompletionAuditsReport(request, businessUnits, userInfo.getLoginId());
@@ -303,6 +304,7 @@ public class AuditReportService {
             summaryGroup.setTotalCriteria(Long.valueOf(auditList.size()));
             summaryGroup.setConformingPercent(((double)summaryGroup.getConformingCount() / summaryGroup.getTotalCriteria()) * 100);
             summaryGroup.setNonconformingPercent(((double)summaryGroup.getNonconformingCount() / summaryGroup.getTotalCriteria()) * 100);
+            summaryGroup.setGroupByType(groupByType);
             response.add(summaryGroup);
             
         }

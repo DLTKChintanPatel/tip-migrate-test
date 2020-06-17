@@ -1,4 +1,4 @@
-// LINT_TAG 8C27E134956279E94144C691B83033233D43A6FA8346FCA84E6DAEAF6085473C
+// LINT_TAG C5ED35BBAAAB4524F681EF4818DF846B5DE8FBB7846CE5203AFE286442425A5B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -231,6 +231,66 @@ public class AttachmentsDAO extends BaseDAO {
         }).forEach((responseDTO) -> {
             responseList.add(responseDTO);
         });
+        return responseList;
+    }
+
+    @Transactional
+    public List<AttachmentResponseDTO> getFatAttachmentList(AttachmentRequestDTO aRequest) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        return getFatAttachmentList(session, aRequest);
+    }
+
+    public List<AttachmentResponseDTO> getFatAttachmentList(Session session, AttachmentRequestDTO aRequest) throws SQLException {
+        if(!isSupportedAttachmentModuleType(aRequest.getModuleType())) {
+            throw new IllegalArgumentException("Attachments are not supported for this module type :"+ aRequest.getModuleType());
+        }
+        StringBuilder sql = new StringBuilder(200);
+        String grpTableName = aRequest.getModuleType() + "_GRP_TO_ATTACH";
+        String critTableName = aRequest.getModuleType() + "_CRIT_ATTACH";
+        String critPkFieldName = aRequest.getModuleType() + "_CRIT_ATTACH_PK";
+
+        sql.append("SELECT att.AT_SN, att.AT_REV, att.FILENAME, att.STORE_FILE, \n");
+        sql.append("att.BUSINESS_UNIT, att.STORE_DOC, att.DMSN, att.PROPRIETARY, att.ATTACHMENT, \n");
+        sql.append("att.DMSN_BUSINESS_UNIT, att.DOC_REV, att.DOC_VIEWED, att.").append(critPkFieldName).append(" \n");
+        sql.append("FROM ").append(grpTableName).append(" rel \n");
+        sql.append("INNER JOIN ").append(critTableName).append(" att ");
+        sql.append("ON att.AT_SN = rel.AT_SN AND att.AT_REV = rel.AT_REV and rel.BUSINESS_UNIT = att.BUSINESS_UNIT \n");
+        sql.append("WHERE (rel.ATTACHMENT_GRP = :ATTACHMENT_GRP) \n");
+        sql.append("  AND (rel.R_STATUS = :R_STATUS) \n");
+        sql.append("  AND (rel.BUSINESS_UNIT = :BUSINESS_UNIT) \n");
+
+        logger.debug(sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
+        query.setParameter("ATTACHMENT_GRP", aRequest.getAttachmentGrp());
+        query.setParameter("R_STATUS", aRequest.getrStatus());
+
+        List<Object[]> resultList = query.list();
+        List<AttachmentResponseDTO> responseList = new ArrayList(resultList.size());
+        for (Object[] attachment : resultList) {
+            AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();
+            responseDTO.setAttachmentGrp(aRequest.getAttachmentGrp());
+            responseDTO.setAtSn((BigDecimal) attachment[0]);
+            responseDTO.setAtRev((BigDecimal) attachment[1]);
+            responseDTO.setFilename((String) attachment[2]);
+            responseDTO.setStoreFile((String) attachment[3]);
+            responseDTO.setBusinessUnit((String) attachment[4]);
+            responseDTO.setStoreDoc((String) attachment[5]);
+            responseDTO.setDmsn((BigDecimal) attachment[6]);
+            responseDTO.setProprietary((String) attachment[7]);
+            Object obj = attachment[8];
+            if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+                responseDTO.setAttachment((Blob) obj);
+            }else{
+                responseDTO.setAttachment((byte[]) obj);
+            }
+            responseDTO.setDmsnBusinessUnit((String) attachment[9]);
+            responseDTO.setDocRev((String) attachment[10]);
+            responseDTO.setDocViewed((String) attachment[11]);
+            responseDTO.setCritAttachPk((BigDecimal) attachment[12]);
+            responseList.add( responseDTO );
+        }
         return responseList;
     }
     

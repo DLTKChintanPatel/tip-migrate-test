@@ -18,6 +18,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.Enumeration;
 import java.util.Iterator;
+import java.util.Map;
 import java.util.Properties;
 
 public final class PropertyUtil {
@@ -89,6 +90,15 @@ public final class PropertyUtil {
                 systemProperties.load(fileInput);
                 fileInput.close();
                 fileInput = null;
+
+                /** Setting the system properties -- starts */
+                Iterator sysPropIter = systemProperties.entrySet().iterator();
+                while (sysPropIter.hasNext()) {
+                    Map.Entry<String, String> pair = (Map.Entry<String, String>) sysPropIter.next();
+                    System.setProperty(pair.getKey(), pair.getValue());
+                }
+                /** Setting the system properties -- ends */
+
             } else {
                 logger.error("We DO NOT have the permission to read the system property file OR it does NOT exist");
             }
