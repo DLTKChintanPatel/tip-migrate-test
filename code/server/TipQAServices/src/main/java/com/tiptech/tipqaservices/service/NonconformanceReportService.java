@@ -2559,8 +2559,8 @@ public class NonconformanceReportService {
         if(!isNullorEmpty(ncRecord.getNcnumber())){
             headerContent.setNcNumber(ncRecord.getNcnumber());
         }
-        if(!isNull(ncRecord.getRevision())){
-            headerContent.setRevision(ncRecord.getRevision());
+        if(!isNull(ncRecord.getNcRev())){
+            headerContent.setRevision(ncRecord.getNcRev());
         }
         if(!isNull(ncRecord.getNcQtyNc())){
             headerContent.setNcQtyNc(ncRecord.getNcQtyNc());
