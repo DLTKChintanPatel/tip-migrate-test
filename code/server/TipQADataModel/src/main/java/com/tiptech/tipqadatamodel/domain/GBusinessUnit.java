@@ -1,4 +1,4 @@
-// LINT_TAG 3564A52974BEE6BC97746B754AA18933263083FF455A4BCE0B10EE8A93023FFE
+// LINT_TAG ED3F5940C4D73E1AECDD4C8DD7B9D6B56C963772474357F8F6593B8F0FBA98B4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -189,6 +189,8 @@ public class GBusinessUnit  extends DomainBase {
      private String allowMultiTime;
      private String serialNum;
      private String portalHelpFile;
+     private String activateWoBatchProcessing;
+     private String activateOpWitness;
      
      //Non DB
      private String isCommentRevised;
@@ -1365,5 +1367,21 @@ public class GBusinessUnit  extends DomainBase {
 
     public void setAllowMultiTime(String allowMultiTime) {
         this.allowMultiTime = allowMultiTime;
+    }
+
+    public String getActivateWoBatchProcessing() {
+        return activateWoBatchProcessing;
+    }
+
+    public void setActivateWoBatchProcessing(String activateWoBatchProcessing) {
+        this.activateWoBatchProcessing = activateWoBatchProcessing;
+    }
+
+    public String getActivateOpWitness() {
+        return activateOpWitness;
+    }
+
+    public void setActivateOpWitness(String activateOpWitness) {
+        this.activateOpWitness = activateOpWitness;
     }
 }

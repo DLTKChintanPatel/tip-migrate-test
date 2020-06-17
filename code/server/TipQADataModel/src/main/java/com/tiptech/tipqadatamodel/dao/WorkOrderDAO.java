@@ -1,4 +1,4 @@
-// LINT_TAG 177CB4343B1F3C4F47E17D69B3DAE3D3D5F837C6601D670E833AFB5877FEFEA3
+// LINT_TAG 875C1221307D21E0E0E188DA9D8C065E1C4A7F3D085CF4F33DE832153A216189
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -939,7 +939,7 @@ public class WorkOrderDAO extends BaseDAO {
         List<String> workOrders = query.list();
         return workOrders;
     }
- public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems(WorkOrderOperationRequestDTO request, String businessUnit, List<String> businessUnitList) {
+ public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems(WorkOrderOperationRequestDTO request, String businessUnit, List<String> businessUnitList, String showBatchOp) {
      return getWorkOrderOperationsItems(
              request.getWorkOrder(), 
              businessUnit, 
@@ -948,7 +948,7 @@ public class WorkOrderDAO extends BaseDAO {
              request.getAllowQueryLbu().equals("T"),
              request.getPlanNumber(),
              request.getPlanRevision(),
-             0);
+             0, showBatchOp);
  }
     public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems(
             String workOrder, 
@@ -958,7 +958,8 @@ public class WorkOrderDAO extends BaseDAO {
             boolean allowQueryLbu,
             long planNumber,
             long planRevision,
-            long stepOrder) {
+            long stepOrder,
+            String showBatchOp) {
     
         StringBuffer sb = new StringBuffer(11000);
         sb.append("SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, \n");  //0
@@ -1094,7 +1095,13 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE, \n" );
         sb.append("          G_OPERATION_HIST.REQ_TOOL_USAGE, \n" );
         sb.append("          G_OPERATION_HIST.MIN_TOOLS_REQUIRED, \n" );         // 54
-        sb.append("          G_OPERATION_EXT.ALLOW_PROCESS_PRERELEASE_TCM \n" ); 
+        sb.append("          G_OPERATION_EXT.ALLOW_PROCESS_PRERELEASE_TCM, \n" );
+        sb.append("          (SELECT MIN(STEP_SN)");
+        sb.append("          FROM G_WORK_ORDER_OPERATION_STEPS A \n");
+        sb.append("          WHERE A.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
+        sb.append("          AND A.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n");
+        sb.append("          AND A.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n");
+        sb.append("          AND A.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT) MIN_STEP_SN \n"); //56
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS \n");
         sb.append(" LEFT JOIN G_WORK_ORDERS WO ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = WO.WORK_ORDER AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = WO.BUSINESS_UNIT ");
         sb.append("LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST ON (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE \n");
@@ -1124,6 +1131,10 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit))) \n");
         } else {
             sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n");
+        }
+        if("T".equals(showBatchOp)) {
+            sb.append("AND (G_OPERATION_EXT.ALLOW_BATCH_OP_COMPLETION = 'T') \n");
+            sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS in ('W', 'S', 'A')\n");
         }
         sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n");
         if(stepOrder != 0) {
@@ -1165,7 +1176,7 @@ public class WorkOrderDAO extends BaseDAO {
 
     public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(String workOrder, String businessUnit, List<String> businessUnitList, long routeRev, boolean allowQueryLbu) {
         WorkOrderOperationsListResponseDTO response = new WorkOrderOperationsListResponseDTO();
-        List<WorkOrderOperationsResponseDTO> resultList = getWorkOrderOperationsItems(workOrder, businessUnit, businessUnitList, routeRev, allowQueryLbu, 0, 0, 0);
+        List<WorkOrderOperationsResponseDTO> resultList = getWorkOrderOperationsItems(workOrder, businessUnit, businessUnitList, routeRev, allowQueryLbu, 0, 0, 0, "F");
         response.setWorkOrderOperationsList(resultList);
         return response;
     }

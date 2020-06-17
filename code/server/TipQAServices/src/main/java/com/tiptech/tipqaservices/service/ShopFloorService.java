@@ -1,4 +1,4 @@
-// LINT_TAG 5A1D9E5138133D7A39BB8B35E4B20FEBCCB14FA08747D8A42498740455FD14DC
+// LINT_TAG 87B47ECD08335AE673C92A944F5645BD3606F42AE7B7A6EF4AA4E61D28624D8D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -100,6 +100,7 @@ import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRout
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCustomElement;
+import com.tiptech.tipqadatamodel.dto.OperationStepBatchDTO;
 import com.tiptech.tipqadatamodel.dto.OperationTimeLapseBatchDataDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -144,6 +145,7 @@ import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepBatchDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
@@ -448,31 +450,76 @@ public class ShopFloorService {
         
         SFEWorkOrderListResponseDTO response = new SFEWorkOrderListResponseDTO();
         
-        if(req.isShowRouteOperations()) {
-            this.updateRouteOperation(pass, response);
+        if(req.isShowRouteOperations() || "T".equals(req.getShowBatchOp())) {
+            this.updateRouteOperation(pass, response, req.getShowBatchOp());
         } else {
             // Done, send the result
             response.setList( pass );
+            //Populating batch information
+            List<WorkOrderOperationStepBatchDTO> woBatchRecords = new ArrayList<>();
+            for(SFEWorkOrderDTO workOrderData : pass) {
+                List<WorkOrderOperationsResponseDTO> operationListByWo = workOrderDAO.getWorkOrderOperationsItems(
+                        workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), buList, workOrderData.getRouteRev(), false, 0,0, 0, req.getShowBatchOp());
+                WorkOrderOperationStepBatchDTO woBatchDto = new WorkOrderOperationStepBatchDTO();
+                woBatchDto.setWorkOrder(workOrderData.getWorkOrder());
+                woBatchDto.setBusinessUnit(workOrderData.getBusinessUnit());
+                List<OperationStepBatchDTO> operationBatches = new ArrayList<>();
+                for(WorkOrderOperationsResponseDTO operationData : operationListByWo) {
+                    List<SfeBatchRecords> opBatchRecords = shopFloorDAO.getBatchRecordsBySnsn(operationData.getMinStepSn(), buList);
+                    if(opBatchRecords != null && opBatchRecords.size() > 0)  {
+                        for(SfeBatchRecords batch : opBatchRecords) {
+                            OperationStepBatchDTO opBatch = new OperationStepBatchDTO();
+                            BeanUtils.copyProperties(operationData, opBatch);
+                            BeanUtils.copyProperties(batch, opBatch);
+                            operationBatches.add(opBatch);
+                        }
+                    }
+                }
+                woBatchDto.setBatchesUnderWo(operationBatches);
+                //Populating all the batches associated with this work order
+                woBatchRecords.add(woBatchDto);
+            }
+            response.setWorkOrderBatchs(woBatchRecords);
         }
+
+
         return response;
     }
     
-    private void updateRouteOperation (List<SFEWorkOrderDTO> pass, SFEWorkOrderListResponseDTO response) throws SQLException, IOException, ParseException {
+    private void updateRouteOperation (List<SFEWorkOrderDTO> pass, SFEWorkOrderListResponseDTO response, String showBatchOp) throws SQLException, IOException, ParseException {
         List<SFEWorkOrderDTO> newResponse = new ArrayList<>();
         Map<String, CustomDataFieldDTO> customDataFields = new LinkedHashMap<>();
         List<Long> timeControlledElements = new ArrayList<>();
         List<Long> timeLapseElements = new ArrayList<>();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());        
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<WorkOrderOperationStepBatchDTO> woBatchRecords = new ArrayList<>();
         for(SFEWorkOrderDTO workOrderData : pass) {
             List<WorkOrderOperationsResponseDTO> operationListByWo = workOrderDAO.getWorkOrderOperationsItems(
-                    workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, workOrderData.getRouteRev(), false, 0,0, 0);
+                    workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, workOrderData.getRouteRev(), false, 0,0, 0, showBatchOp);
+            WorkOrderOperationStepBatchDTO woBatchDto = new WorkOrderOperationStepBatchDTO();
+            woBatchDto.setWorkOrder(workOrderData.getWorkOrder());
+            woBatchDto.setBusinessUnit(workOrderData.getBusinessUnit());
+            List<OperationStepBatchDTO> operationBatches = new ArrayList<>();
             for(WorkOrderOperationsResponseDTO operationData : operationListByWo) {
                 SFEWorkOrderDTO woListDto = new SFEWorkOrderDTO();
                 BeanUtils.copyProperties(workOrderData, woListDto);
                 BeanUtils.copyProperties(operationData, woListDto);
                 newResponse.add(woListDto);
+                List<SfeBatchRecords> opBatchRecords = shopFloorDAO.getBatchRecordsBySnsn(operationData.getMinStepSn(), businessUnitList);
+                if(opBatchRecords != null && opBatchRecords.size() > 0)  {
+                    for(SfeBatchRecords batch : opBatchRecords) {
+                        OperationStepBatchDTO opBatch = new OperationStepBatchDTO();
+                        BeanUtils.copyProperties(operationData, opBatch);
+                        BeanUtils.copyProperties(batch, opBatch);
+                        operationBatches.add(opBatch);
+                    }
+                }
             }
+            woBatchDto.setBatchesUnderWo(operationBatches);
+            //Populating all the batches associated with this work order
+            woBatchRecords.add(woBatchDto);
         }
+        response.setWorkOrderBatchs(woBatchRecords);
         Date currentTime = dateUtils.getCurrentDBDate();
         //Get custom elements
         for(SFEWorkOrderDTO row : newResponse) {
@@ -2809,7 +2856,7 @@ public class ShopFloorService {
 
     private void checkUpdateParentOperation(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrderOperationStep().getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev(), false, 0,0,request.getCurrentWoOperationStep().getStepOrder());
+        List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrderOperationStep().getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getRouteRev(), false, 0,0,request.getCurrentWoOperationStep().getStepOrder(), "F");
         boolean stepComplete = true;
         boolean parentOperation = false;
         UpdateWorkOrderOperationStepsRequestDTO parentOperationObject = new UpdateWorkOrderOperationStepsRequestDTO();
@@ -3901,7 +3948,7 @@ public class ShopFloorService {
     public TimeLapseWarningDataResponseDTO getTimeLapseWarningData(TimeLapseWarningDataRequestDTO request) throws SQLException{
         TimeLapseWarningDataResponseDTO response = new TimeLapseWarningDataResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrder(), request.getBusinessUnit(), businessUnitList, request.getRouteRev(), "T".equals(request.getAllowQueryLbu()), 0,0, 0);
+        List<WorkOrderOperationsResponseDTO> operationList = workOrderDAO.getWorkOrderOperationsItems(request.getWorkOrder(), request.getBusinessUnit(), businessUnitList, request.getRouteRev(), "T".equals(request.getAllowQueryLbu()), 0,0, 0, "F");
         List<TimeLapseOperationDataForAllBatchesResponseDTO> eventList = new ArrayList<>();
         List<NonCompletableOpStepBatchDTO> nonCompletableTimeLapseOpStepKeys = new ArrayList<>();
         for(WorkOrderOperationsResponseDTO operation : operationList){

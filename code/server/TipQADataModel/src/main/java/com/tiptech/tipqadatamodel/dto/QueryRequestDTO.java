@@ -1,4 +1,4 @@
-// LINT_TAG 7F8F7510AAC1ACCB93E040E63980F5E6DF9023A02FC7343B73891B4557BBFD1F
+// LINT_TAG 3C897A09B0F918167B814E8E0EA91B56B895607829A0CBC6463D8EF609F993DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,6 +39,7 @@ public class QueryRequestDTO extends RequestDTO {
     private String toolType;
     private String businessUnit;
     private String containerOpened;
+    private String showBatchOp;
         
     public QueryRequestDTO() {
         this.ignoreSupplierRestriction = false;
@@ -240,6 +241,15 @@ public class QueryRequestDTO extends RequestDTO {
     public void setContainerOpened(String containerOpened) {
         this.containerOpened = containerOpened;
     }
+
+    public String getShowBatchOp() {
+        return showBatchOp;
+    }
+
+    public void setShowBatchOp(String showBatchOp) {
+        this.showBatchOp = showBatchOp;
+    }
+
 
     @Override
     protected StringBuffer validateMsg() {

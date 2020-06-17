@@ -666,6 +666,16 @@
         <property name="portalHelpFile" type="string">
             <column length="255" name="PORTAL_HELP_FILE"></column>
         </property>
+        <property name="activateWoBatchProcessing" type="string">
+            <column length="1" name="ACTIVATE_WO_BATCH_PROCESSING" default="'F'">
+                <comment>Activate work order batch processing in shop floor execution</comment>
+            </column>
+        </property>
+        <property name="activateOpWitness" type="string">
+            <column length="1" name="ACTIVATE_OP_WITNESS" default="'F'">
+                <comment>TODO: Need to add an appropriate comment</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

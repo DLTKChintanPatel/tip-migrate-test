@@ -1,4 +1,4 @@
-// LINT_TAG 5B7772FB94B970F30A93F229E91D4DA882ACE53DC9E09BF35FB2FAB15D71C063
+// LINT_TAG 46705E92EA79FA9C8F98DA2F8A9571EA97469A9D21B65A035B2A658ECF75368
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -146,6 +146,7 @@ public class WorkOrderOperationsResponseDTO {
         this.reqToolUsage = ((element[53] != null) ? ((String)element[53]) : "F");
         this.minToolsRequired = ( element[54] != null ) ? ( (BigDecimal) element[54] ).longValue() : 0;
         this.allowProcessPreReleaseTcm = (String) element[55];
+        this.minStepSn = ( element[56] != null ) ? ( (BigDecimal) element[56] ).longValue() : 0;
     }
 
     public long getGWorkOrderOperStepsPk () {
