@@ -537,6 +537,10 @@ class NonTraceableResultController extends RIResultController {
         return [];
     }
 
+    getSelectedMrbSerials() {
+        return [];
+    }
+
     updateNewQuantity(current, change, newQty) {
         if (this.warningModalOpened) {
             return;
