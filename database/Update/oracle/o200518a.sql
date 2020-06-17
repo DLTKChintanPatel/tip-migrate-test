@@ -18,6 +18,8 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  index_set_exist EXCEPTION;
+  PRAGMA EXCEPTION_INIT(index_set_exist, -1408);
 BEGIN
   filename := 'o200518a';
   res := update_begin_step(filename, '10.0.0.12');
@@ -63,6 +65,8 @@ BEGIN
 	    Execute Immediate 'CREATE UNIQUE INDEX G_UI_RECORDS_TO_ELEMENTS001 ON G_UI_RECORDS_TO_ELEMENTS (G_UI_CUSTOM_RECORDS_PK, G_UI_ELEMENTS_PK, SCREEN_NAME, ELEMENT_SPEC_INPUT_TYPE, ELEMENT_SPEC_INPUT_VALUE)';
 	  EXCEPTION
 	    WHEN object_exists THEN
+		  NULL;
+		  WHEN index_set_exist THEN
 		  NULL;
 	  END;
 	    
