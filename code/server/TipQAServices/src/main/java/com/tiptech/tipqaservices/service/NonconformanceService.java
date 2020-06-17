@@ -5635,9 +5635,9 @@ public class NonconformanceService {
         for(TaskPlanDataDTO taskPlanData : taskplanList){
             if(taskPlanData.getTaskPlanType().equalsIgnoreCase("B") && (isNull(taskPlanData.getDateCompleted()) || isNull(taskPlanData.getDateInspected()))){
                 return false;
-            } else if(taskPlanData.getTaskPlanType().equalsIgnoreCase("T") && isNull(taskPlanData.getDateCompleted())) {
+            } else if(taskPlanData.getTaskPlanType().equalsIgnoreCase("T") && !("T".equalsIgnoreCase(taskPlanData.getTaskComplete()))) {
                 return false;
-            } else if(taskPlanData.getTaskPlanType().equalsIgnoreCase("I") && isNull(taskPlanData.getDateInspected())) {
+            } else if(taskPlanData.getTaskPlanType().equalsIgnoreCase("I") && !("T".equalsIgnoreCase(taskPlanData.getInspectComplete()))) {
                 return false;
             }
         }
