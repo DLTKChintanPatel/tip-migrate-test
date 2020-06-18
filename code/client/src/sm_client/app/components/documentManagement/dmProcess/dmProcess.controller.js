@@ -1,4 +1,4 @@
-// LINT_TAG 2FF8721B071DEE10E19E07774B3B4F1BFE2C3D1773A9D69D6BBDBAC0BE35973E
+// LINT_TAG AFAB94D52937E316ED88A461CD7DD4B65DCB6AF5583E4A08D4FE1E3C61E1FC49
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -858,7 +858,7 @@ class dmProcessController extends ComponentController {
         }
     }
 
-    processDm() {
+    processDm(loginId) {
         let params = {
             "businessUnit":            this.userData.businessUnit,
             "dmsn":                    this.domain.dmData.dmRecord.dmsn,
@@ -867,7 +867,8 @@ class dmProcessController extends ComponentController {
             "byPassParent":            this.dmProcessValid.byPassParent,
             "byPassUpdateChild":       this.dmProcessValid.byPassUpdateChild,
             "useSystemCalculatedDate": this.dmProcessValid.useSystemCalculatedDate,
-            "childCheckConfirmed":     this.dmProcessValid.childCheckConfirmed
+            "childCheckConfirmed":     this.dmProcessValid.childCheckConfirmed,
+            "assignTo":                loginId
         };
         this.dataService.documentProcessToNextStatus(params).then(data => {
             if (data.data.message) {
@@ -941,6 +942,10 @@ class dmProcessController extends ComponentController {
                 } else if (data.data.message == "DATE_PERIODIC_DOCUMENT_REVIEW_ERROR") {
                     this.warningMessage = this.vari[0].DATE_PERIODIC_DOCUMENT_REVIEW_ERROR;
                     angular.element("#warningMessDm").modal("show");
+                } else if (data.data.message == "ASSIGN_LOGIN") {
+                    this.forceLoginIdOpen(data.data.loginIdList).then(loginId => {
+                        this.processDm(loginId);
+                    });
                 } else {
                     this.warningMessage = data.data.message;
                     angular.element("#warningMessDm").modal("show");
@@ -988,6 +993,116 @@ class dmProcessController extends ComponentController {
                 }
             }
         });
+    }
+
+    forceLoginIdOpen(loginList) {
+        this.defer = this.$q.defer();
+        this.loginIdContainer = 'dmProcessLoginIdContainer';
+        if (!this.loginIdGridConfig) {
+            this.loginIdGridConfig = this.getLoginIdGridConfig();
+        }
+        this.loginIdGridData = loginList;
+        angular.element( '#forceLoginIdModal' ).modal( 'show' );
+        return this.defer.promise;
+    }
+
+    getLoginIdGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getLoginIdGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            if (this.loginIdGridData.length > 0) {
+                $log.info( 'onContentReady', e );
+                superOnContentReady(e);
+                let dataGrid = getGridInstance( this.loginIdContainer );
+                let keys = dataGrid.getSelectedRowKeys();
+                if ( keys.length == 0 ) {
+                    e.component.selectRowsByIndexes( 0 );
+                    this.setData( e.component.getSelectedRowsData( 0 )[0] );
+                } else {
+                    this.setData( e.component.getSelectedRowsData( 0 ) );
+                }
+            }
+        };
+        gridConfig.paging = {
+            "pageSize": 10
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick getLoginIdGridConfig', e );
+            this.setData( e.data );
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
+        return gridConfig;
+    }
+
+    getLoginIdGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "caption":   lang.APPROVAL_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption":   lang.FIRST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption":   lang.LAST_NAME
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_MODIFIED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.WHO_MODIFIED
+            }
+
+        ];
+        return columns;
+    }
+
+    setData ( data ) {
+        if ( data ) {
+            this.assignToTemp = data.loginid;
+        }
+    }
+
+    forceLoginIdModalClickCancel() {
+        //do nothing else for now this might be disabled in the future - rjs
+        angular.element( '#forceLoginIdModal' ).modal( 'hide' );
+    }
+
+    forceLoginIdModalClickOk() {
+        let dataGrid = getGridInstance( this.loginIdContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        this.assignToTemp = selectedRows[0].loginid;
+        angular.element( '#forceLoginIdModal' ).modal( 'hide' );
+        console.log("parent", this.assignToTemp);
+        this.defer.resolve(this.assignToTemp);
     }
 
     processDisable() {
