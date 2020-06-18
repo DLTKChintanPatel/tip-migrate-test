@@ -10035,3 +10035,5 @@ CANNOT_COMPLETE_THE_INSPECTION_WITH_A_CRIT_STATUS_NOT_COMPLETE=Cannot complete t
 STORE_ATTACHMENTS_TO_FILE_STORAGE = Store Attachments to File Storage
 FILE_STORAGE_PATH = File Storage Path
 SERIAL_NUMS_MUST_LESS_EQUAL_THAN_LOT_QTY = Serial Numbers must be less than or equal to the Lot Quantity
+POINTS_TO_PLOT = Points to Plot
+CIRCLE_GAUGE = Circle Gauge

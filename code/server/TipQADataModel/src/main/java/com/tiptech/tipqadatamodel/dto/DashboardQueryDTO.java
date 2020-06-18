@@ -1,4 +1,4 @@
-// LINT_TAG 85CCC2E5A85621A427D2DD1FCCBD31CF22AE83912007A6D2185E910E1A2E39E6
+// LINT_TAG DF6C3E2D3424B4AC292EB98854758627D8AEBD8208A05A698181D6425E68E8F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,6 +40,7 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     Long itemId;
     String chartType;
     Long yAxisColumn;
+    Long chartPointsToPlot;
 
     private long gDashboardConfigWebPk;
     private String userType;
@@ -334,6 +335,14 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
 
     public void setAggregateColumn(String aggregateColumn) {
         this.aggregateColumn = aggregateColumn;
+    }
+
+    public Long getChartPointsToPlot() {
+        return chartPointsToPlot;
+    }
+
+    public void setChartPointsToPlot(Long chartPointsToPlot) {
+        this.chartPointsToPlot = chartPointsToPlot;
     }
 
     @Override

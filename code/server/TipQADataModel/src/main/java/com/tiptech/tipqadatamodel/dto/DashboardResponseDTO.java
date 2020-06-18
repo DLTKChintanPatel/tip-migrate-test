@@ -1,4 +1,4 @@
-// LINT_TAG 7F6F77459295975716B0C8267485418A09D39A21318ADE61BCC703834D0055C8
+// LINT_TAG 6C10FAAFD818B8E65CDD87C21449503959D11A4A987889E8094EC75814089DD8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
+
 import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
@@ -47,6 +48,9 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private String whoModified;
     private String aggregateFunction;
     private String aggregateColumn;
+
+    private Long pointsToPlot;
+    private Long chartPointsToPlot;
 
     public String getQuery() {
         return query;
@@ -280,4 +284,19 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
         this.executeBusinessUnit = executeBusinessUnit;
     }
 
+    public Long getPointsToPlot() {
+        return pointsToPlot;
+    }
+
+    public void setPointsToPlot(Long pointsToPlot) {
+        this.pointsToPlot = pointsToPlot;
+    }
+
+    public Long getChartPointsToPlot() {
+        return chartPointsToPlot;
+    }
+
+    public void setChartPointsToPlot(Long chartPointsToPlot) {
+        this.chartPointsToPlot = chartPointsToPlot;
+    }
 }

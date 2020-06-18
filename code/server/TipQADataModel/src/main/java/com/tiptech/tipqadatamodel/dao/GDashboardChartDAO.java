@@ -1,4 +1,4 @@
-// LINT_TAG F04030134D9C8C413C8588C607A1B52BBB52BD1B2EB9B00A4AFDC0570E1C4913
+// LINT_TAG 37CDB46CA9C7119EB8DD52B0D8BBE1B3F75787BB35036B4E298CCBF39908D5E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,17 +9,12 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.domain.GDashboardChart;
+import com.tiptech.tipqadatamodel.domain.GDashboardUserWeb;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QTypeFields;
-import com.tiptech.tipqadatamodel.domain.GDashboardUserWeb;
 import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Objects;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -33,6 +28,12 @@ import org.hibernate.transform.Transformers;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Objects;
 
 /**
  *
@@ -157,6 +158,7 @@ public class GDashboardChartDAO extends BaseDAO {
         dashboardChart.setQueryId(!Objects.isNull(request.getQueryId()) ? request.getQueryId() : 0 );
         dashboardChart.setInternalDashboard("T");
         dashboardChart.setSupplierDashboard("F");
+        dashboardChart.setPointsToPlot(request.getChartPointsToPlot());
 
         HashMap<String, Object> dataMap = new HashMap();
         dataMap.put("chartType", request.getChartType());

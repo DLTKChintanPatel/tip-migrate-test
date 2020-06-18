@@ -1,4 +1,4 @@
-// LINT_TAG 848217E681CF996582D197E1EF39E0CF1DA0D88ED5E6570D739E041FADE44B89
+// LINT_TAG 3962D8394DEB1D74EFC780313F19044ABE3CE672442CF9DC0D8FF65B65891D11
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -295,6 +295,7 @@ public class DashboardService {
         response.setWhoModified(query.getWhoModified());
         response.setAggregateColumn(query.getAggregateColumn());
         response.setAggregateFunction(query.getAggregateFunction());
+        response.setPointsToPlot(query.getPointsToPlot());
 
         if (query.getQuery() != null) {
             try {
@@ -325,6 +326,7 @@ public class DashboardService {
         response.setLastModified(chart.getDateModified().toString());
         response.setxAxisLabel("Time");
         response.setWhoModified(chart.getWhoModified());
+        response.setChartPointsToPlot(chart.getPointsToPlot());
 
         try {
             String chartClob = chart.getChart().getSubString(1, (int)chart.getChart().length());
@@ -389,6 +391,7 @@ public class DashboardService {
         dashboardResponseDTO.setScheduleInterval(gDashBoardConfigWeb.getScheduleInterval());
         dashboardResponseDTO.setScheduleIntervalTime(gDashBoardConfigWeb.getScheduleIntervalTime()); //?
         dashboardResponseDTO.setScheduleType(gDashBoardConfigWeb.getScheduleType());
+        dashboardResponseDTO.setPointsToPlot(gDashBoardConfigWeb.getPointsToPlot());
 
         if (gDashBoardConfigWeb.getQuery() != null) {
             try {
