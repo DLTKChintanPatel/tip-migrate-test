@@ -1,4 +1,4 @@
-// LINT_TAG 7A09684DE35E46CA89E2D333C222926266A4C0BDFDA80635251B6CB57E4748C1
+// LINT_TAG 26DE8F248D042449437F0000A7C2D10EC478952C5F4F4E87215B617F425F9D6C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -163,7 +163,7 @@ public class GtCalCriteria  extends DomainBase {
             String passFailRequired, String appliesToPmNewArticle, String appliesToPmMonthly, String appliesToPmQuarterly, String appliesToPmSemiAnnual, 
             String appliesToPmAnnual, long attachmentGrpTemplate, String appliesToPmWeekly, String measurementType, String toleranceType, String preloadQtyType, 
             long attachmentGrpViewable, String toolNumbersRequired, Long minimumNumberToolsRequired, String allowAttributeSpecs, String appliesToPmUses, 
-            String appliesToPmIntervals) {
+            String appliesToPmIntervals, String appliesToPmDays) {
         this.gtCalCriteriaPk = gtCalCriteriaPk;
         this.critSn = critSn;
         this.toolNum = toolNum;
@@ -197,6 +197,7 @@ public class GtCalCriteria  extends DomainBase {
         this.allowAttributeSpecs = allowAttributeSpecs;
         this.appliesToPmUses = appliesToPmUses;
         this.appliesToPmIntervals = appliesToPmIntervals;
+        this.appliesToPmDays = appliesToPmDays;
     }
     
     

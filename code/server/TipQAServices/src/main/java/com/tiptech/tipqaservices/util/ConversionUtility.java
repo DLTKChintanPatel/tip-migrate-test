@@ -1,4 +1,4 @@
-// LINT_TAG 3FEDABB6CE1F2EC8ACD753351E5FF4014FB2044165369252D2236C5F65AAF045
+// LINT_TAG 30BE6542906BE34490CA64DA359017ADAC7A687D9E43288F477C01EE78F979BC
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -28,6 +28,7 @@ import org.apache.poi.hwpf.model.PicturesTable;
 import org.apache.poi.hwpf.usermodel.Picture;
 import org.apache.poi.util.XMLHelper;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
+import org.fit.cssbox.swingbox.BrowserPane;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,19 +49,31 @@ import javax.xml.transform.TransformerException;
 import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.sax.SAXResult;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.GraphicsConfiguration;
+import java.awt.GraphicsDevice;
+import java.awt.GraphicsEnvironment;
+import java.awt.Image;
 import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.net.URI;
+import java.net.URL;
+import java.nio.channels.FileChannel;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 @Service(value = "ConversionUtility")
@@ -395,5 +408,116 @@ public class ConversionUtility {
         return newFile;
     }
 
+    public String replaceSrc(String baseName, String input, List<File> temp_files) {
+        Pattern pat = Pattern.compile("src=\"data:image/([^;]+);base64,([^\"]+)\"");
+        Matcher m = pat.matcher(input);
+        StringBuffer sb = new StringBuffer();
+        try {
+            java.util.Base64.Decoder decoder = java.util.Base64.getDecoder();
+            while (m.find()) {
+                String b64 = m.group(2);
+                String newSrc = "src=\"\"";
+                if (b64 != null && b64.length() > 0) {
+                    File newFile = File.createTempFile(baseName, "." + m.group(1));
+                    byte[] decoded = decoder.decode(b64);
+                    FileOutputStream out = new FileOutputStream(newFile);
+                    FileChannel c = out.getChannel();
+                    logger.debug("start write: " + System.currentTimeMillis());
+                    out.write(decoded);
+                    out.flush();
+                    c.force(true);
+                    out.getFD().sync();
+                    out.close();
+                    logger.debug( "close: " + System.currentTimeMillis());
+                    URI uri = newFile.toURI();
+                    URL url = uri.toURL();
+                    newSrc = "src=\"" + url.toExternalForm() + "\"";
+                    temp_files.add(newFile);
 
+                    Object obj = null;
+                    while (obj == null) {
+                        try {
+                            obj = url.getContent();
+                            logger.debug("obj: " + obj.getClass());
+                        } catch (Exception e) {
+                            logger.debug(e.getMessage());
+                        }
+                        wait(300);
+                    }
+                    logger.debug("newFile: " + newFile.getName() + ", " + newFile.length() + ", " + System.currentTimeMillis());
+                }
+                m.appendReplacement(sb, newSrc);
+            }
+            m.appendTail(sb);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return input;
+        }
+        logger.debug("replaceSrc: " + sb.toString());
+        return sb.toString();
+    }
+
+    public String replaceBase64withFile(String baseName, String input, List<File> temp_files) {
+        Pattern pat = Pattern.compile("(<img [^>]*>)");
+        Matcher m = pat.matcher(input);
+        StringBuffer sb = new StringBuffer();
+        int cnt = 0;
+        while (m.find()) {
+            String newBase = baseName + "-" + Integer.toString(cnt);
+            String newSrc = replaceSrc(newBase, m.group(1), temp_files);
+            m.appendReplacement(sb, newSrc);
+            cnt++;
+        }
+        m.appendTail(sb);
+        logger.debug(sb.toString());
+        return sb.toString();
+    }
+
+    public Image htmlToPng(String html, int width, int height) throws IOException {
+        logger.debug("htmlToPng: " + System.currentTimeMillis());
+        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+        GraphicsDevice gd = ge.getDefaultScreenDevice();
+        GraphicsConfiguration gc = gd.getDefaultConfiguration();
+
+        BufferedImage image = gc.createCompatibleImage(width, height);
+
+        Graphics graphics = image.createGraphics();
+
+        BrowserPane swingbox = new BrowserPane();
+        swingbox.setText(html);
+        //JEditorPane jep = new JEditorPane("text/html", html);
+        //jep.setContentType();
+        swingbox.setSize(width, height);
+        swingbox.print(graphics);
+
+        image.flush();
+
+//        ByteArrayOutputStream os = new ByteArrayOutputStream();
+//        ImageIO.write(image, "png", os);
+//        byte[] result = os.toByteArray();
+        return image;
+    }
+
+    public File htmlToSvg(String html, int width, int height) throws IOException {
+        logger.debug("htmlToSvg: " + System.currentTimeMillis());
+
+        File newFile = File.createTempFile("temp", ".svg");
+
+        try (
+                BufferedOutputStream out = new BufferedOutputStream(new FileOutputStream(newFile));
+                ) {
+            InputStream in = new ByteArrayInputStream(html.getBytes());
+            HtmlImageRenderer htmlImageRenderer = new HtmlImageRenderer();
+            htmlImageRenderer.setWindowSize(new Dimension(width, height), false);
+            htmlImageRenderer.setLoadImages(true, false);
+            htmlImageRenderer.setMediaType("Print");
+
+            htmlImageRenderer.renderStream(in, out, "SVG", "A4");
+            out.flush();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return newFile;
+    }
 }

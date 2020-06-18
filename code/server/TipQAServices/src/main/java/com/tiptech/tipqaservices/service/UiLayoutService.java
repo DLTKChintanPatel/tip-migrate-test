@@ -1,4 +1,4 @@
-// LINT_TAG 82E90285988C4C38B97CECF1115CB9A0411FD11932BC2DE55220C75A0A40BA21
+// LINT_TAG FE23B7D2241C8D73B357ADF0B88A106BA81AEEA7F5B7E0EB4A38B5C56770D8DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,14 +8,16 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
 import com.tiptech.tipqadatamodel.domain.GUiLayout;
+import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
 import com.tiptech.tipqaservices.dto.LoadLayoutRequestDTO;
 import com.tiptech.tipqaservices.dto.LoadLayoutResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveLayoutRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLayoutResponseDTO;
-import java.sql.Clob;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.sql.Clob;
 
 /**
  *
@@ -44,6 +46,26 @@ public class UiLayoutService {
         }
         return response;
      
+     }
+
+     public LayoutObjectDTO loadLayoutObject(String screenName,  String typeCode, long typeRev, String businessUnit) {
+         LayoutObjectDTO layoutObject = null;
+         try {
+             GUiLayout temp = uiLayoutDAO.loadUILayout(null, screenName, typeCode, typeRev, businessUnit);// change Object to hibernate name
+             if (temp != null) {
+                 Clob layoutClobObject = temp.getLayout(); // Get the data from the temp
+                 String layoutString = layoutClobObject.getSubString(1, (int) layoutClobObject.length());
+                 layoutObject = new LayoutObjectDTO();
+                 layoutObject.setBusinessUnit(businessUnit);
+                 layoutObject.setScreenName(screenName);
+                 layoutObject.setTypeCode(typeCode);
+                 layoutObject.setTypeRev(typeRev);
+                 layoutObject.buildViews(layoutString);
+             }
+         } catch (Throwable throwables) {
+             throwables.printStackTrace();
+         }
+         return layoutObject;
      }
      
      public SaveLayoutResponseDTO saveUILayout(SaveLayoutRequestDTO request) throws Exception{

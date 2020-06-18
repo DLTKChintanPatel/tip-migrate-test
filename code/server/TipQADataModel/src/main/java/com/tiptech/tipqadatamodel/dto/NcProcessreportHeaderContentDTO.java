@@ -1,4 +1,4 @@
-// LINT_TAG A029E4669D1C92755C0CFB8DD2F097729F31D260871083318523DB3520281FA1
+// LINT_TAG 594514E06A9972C7708B4240603EF934A39765769A451A71A8C39517893CF0E1
 package com.tiptech.tipqadatamodel.dto;
 
 
@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 
 public class NcProcessreportHeaderContentDTO {
     private String ncNumber;
-    private long revision;
+    private String revision;
     private BigDecimal ncQtyNc;
     private String ncStatus;
     private String ncWhoResp;
@@ -20,11 +20,11 @@ public class NcProcessreportHeaderContentDTO {
         this.ncNumber = ncNumber;
     }
 
-    public long getRevision() {
+    public String getRevision() {
         return revision;
     }
 
-    public void setRevision(long revision) {
+    public void setRevision(String revision) {
         this.revision = revision;
     }
 

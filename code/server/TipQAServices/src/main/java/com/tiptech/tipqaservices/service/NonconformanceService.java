@@ -1,4 +1,4 @@
-// LINT_TAG ACD62F16EFEAA135F9D662E71E502C68D26DC1D530BF1AD050E10C26F24FCBDA
+// LINT_TAG 93640D65289C459DBECF222C544B976B75266DCCD64502763F77B131480DA972
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5635,9 +5635,9 @@ public class NonconformanceService {
         for(TaskPlanDataDTO taskPlanData : taskplanList){
             if(taskPlanData.getTaskPlanType().equalsIgnoreCase("B") && (isNull(taskPlanData.getDateCompleted()) || isNull(taskPlanData.getDateInspected()))){
                 return false;
-            } else if(taskPlanData.getTaskPlanType().equalsIgnoreCase("T") && isNull(taskPlanData.getDateCompleted())) {
+            } else if(taskPlanData.getTaskPlanType().equalsIgnoreCase("T") && !("T".equalsIgnoreCase(taskPlanData.getTaskComplete()))) {
                 return false;
-            } else if(taskPlanData.getTaskPlanType().equalsIgnoreCase("I") && isNull(taskPlanData.getDateInspected())) {
+            } else if(taskPlanData.getTaskPlanType().equalsIgnoreCase("I") && !("T".equalsIgnoreCase(taskPlanData.getInspectComplete()))) {
                 return false;
             }
         }

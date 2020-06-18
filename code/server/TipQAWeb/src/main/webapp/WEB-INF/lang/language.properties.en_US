@@ -10031,6 +10031,7 @@ DATE_COMPLETION_SCHEDULED_FROM = Date Completion Scheduled From
 DATE_COMPLETION_SCHEDULED_TO = Date Completion Scheduled To
 DEVICES NOT APPROVED = Devices not Approved
 ALL_PASS_DEVICE_APPROVAL = All pass Device Approval
+CANNOT_COMPLETE_THE_INSPECTION_WITH_A_CRIT_STATUS_NOT_COMPLETE=Cannot complete the inspection on criteria (%1%) with a Criteria Status that does not signify completion
 STORE_ATTACHMENTS_TO_FILE_STORAGE = Store Attachments to File Storage
 FILE_STORAGE_PATH = File Storage Path
 SERIAL_NUMS_MUST_LESS_EQUAL_THAN_LOT_QTY = Serial Numbers must be less than or equal to the Lot Quantity

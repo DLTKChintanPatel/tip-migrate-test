@@ -1,4 +1,4 @@
-// LINT_TAG 5B477ACC4BF166134D7ED0BA25DAAC84FBC6A6F38A3A05ABBCBF538358A774AB
+// LINT_TAG E867D8AA4CED49E52896FF87FB81C5A41E2AFDA793E0407D3F76560222147B33
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5673,35 +5673,35 @@ public class NonconformanceDAO extends BaseDAO {
             record.setPartDesc(((String) queryObj[6]));
             record.setCountryCode(((String) queryObj[7]));
             record.setProprietary(((String) queryObj[8]));
-            record.setPartStdCost(((Number) queryObj[9]).longValue());
+            record.setPartStdCost(queryObj[9] != null ? ((Number) queryObj[9]).longValue() : null);
             record.setPurchPrice(((String) queryObj[10]));
             record.setWdsProject(((String) queryObj[11]));
             record.setvName(((String) queryObj[12]));
             record.setCustomerName(((String) queryObj[13]));
-            record.setWoPartStdCost(((Number) queryObj[14]).longValue());
+            record.setWoPartStdCost(queryObj[14] != null ? ((Number) queryObj[14]).longValue() : null);
             record.setAssignToFullName(((String) queryObj[15]));
             record.setAuthorFullName(((String) queryObj[16]));
             record.setNewNcLetter(((String) queryObj[17]));
-            record.setNewLineQty(((Number) queryObj[18]).longValue());
-            record.setNewDefectQty(((Number) queryObj[19]).longValue());
+            record.setNewLineQty( queryObj[18] != null ?  ((Number) queryObj[18]).longValue() : null);
+            record.setNewDefectQty( queryObj[19] != null ? ((Number) queryObj[19]).longValue() : null);
             record.setNewCauseCode(((String) queryObj[20]));
             record.setNewDisposition(((String) queryObj[21]));
             record.setNewDefectCode(((String) queryObj[22]));
             record.setNewProcessCode(((String) queryObj[23]));
             record.setNewDispPn(((String) queryObj[24]));
             record.setNewDispPnSn(((String) queryObj[25]));
-            record.setNewChildDocNcsn(((Number) queryObj[26]).longValue());
+            record.setNewChildDocNcsn(queryObj[26] != null ?  ((Number) queryObj[26]).longValue() : null);
             record.setNewDefectLocation(((String) queryObj[27]));
             record.setNewComplaintCode(((String) queryObj[28]));
             record.setNewCaNumber(((String) queryObj[29]));
             record.setNewDefectDesc(((String) queryObj[30]));
             record.setNewProcessDesc(((String) queryObj[31]));
             record.setWdNcLetter(((String) queryObj[32]));
-            record.setWdLineNumber(((Number) queryObj[33]).longValue());
-            record.setWdLineQty(((Number) queryObj[34]).longValue());
+            record.setWdLineNumber(queryObj[33] != null ? ((Number) queryObj[33]).longValue() : null);
+            record.setWdLineQty(queryObj[34] != null ? ((Number) queryObj[34]).longValue() : null);
             record.setWdDisposition(((String) queryObj[35]));
             record.setWdCauseCode(((String) queryObj[36]));
-            record.setWdCostOfQuality(((Number) queryObj[37]).longValue());
+            record.setWdCostOfQuality( queryObj[37] != null ? ((Number) queryObj[37]).longValue() : null);
             record.setWdRouteCode(((String) queryObj[38]));
             record.setWdDispPn(((String) queryObj[39]));
             record.setWdDispPnSn(((String) queryObj[40]));

@@ -1,4 +1,4 @@
-// LINT_TAG B29463A2E3019785149DDCD10CEC26BA996D916461A097A7F7AF428A0BDEAA47
+// LINT_TAG 1103EBED9CA3629121ED3A8E828DAAB481FE291C05354204B19175E0DDCFD947
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,7 @@ import java.io.InputStream;
 import java.io.UnsupportedEncodingException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.HashMap;
@@ -201,6 +202,7 @@ public class AuditProcessReportService {
     private void fillIdentificationData(List<LabelValuePairDTO> headerContents, AmRecord amRecord, Map<String, String> languageMap) throws IllegalArgumentException, IllegalAccessException {
 //        Field[] fields = AmRecord.class.getDeclaredFields();
 //        System.out.println(fields[0].getName()+" : " + fields[0].get(amRecord));
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 
         if(!isNullorEmpty(amRecord.getSummary())){
             headerContents.add(new LabelValuePairDTO(languageMap.get("summary"), amRecord.getSummary()));
@@ -215,13 +217,13 @@ public class AuditProcessReportService {
             headerContents.add(new LabelValuePairDTO(languageMap.get("auditType"), amRecord.getAuditType()));
         }
         if(!isNull(amRecord.getScheduledDate())){
-            headerContents.add(new LabelValuePairDTO(languageMap.get("scheduledDate"), amRecord.getScheduledDate().toString()));
+            headerContents.add(new LabelValuePairDTO(languageMap.get("scheduledDate"), sdf.format(amRecord.getScheduledDate())));
         }
         if(!isNull(amRecord.getDateStarted())){
-            headerContents.add(new LabelValuePairDTO(languageMap.get("dateStarted"), amRecord.getDateStarted().toString()));
+            headerContents.add(new LabelValuePairDTO(languageMap.get("dateStarted"), sdf.format(amRecord.getDateStarted())));
         }        
         if(!isNull(amRecord.getDateCompleted())){
-            headerContents.add(new LabelValuePairDTO(languageMap.get("dateCompleted"), amRecord.getDateCompleted().toString()));
+            headerContents.add(new LabelValuePairDTO(languageMap.get("dateCompleted"), sdf.format(amRecord.getDateCompleted())));
         }  
         if(!isNullorEmpty(amRecord.getAuditStatus())){
             headerContents.add(new LabelValuePairDTO(languageMap.get("auditStatus"), amRecord.getAuditStatus()));
@@ -233,13 +235,13 @@ public class AuditProcessReportService {
             headerContents.add(new LabelValuePairDTO(languageMap.get("whoModified"), amRecord.getWhoModified()));
         }   
         if(!isNull(amRecord.getDateModified())){
-            headerContents.add(new LabelValuePairDTO(languageMap.get("dateModified"), amRecord.getDateModified().toString()));
+            headerContents.add(new LabelValuePairDTO(languageMap.get("dateModified"), sdf.format(amRecord.getDateModified())));
         }   
         if(!isNull(amRecord.getRevision()) && amRecord.getRevision() != 0){
             headerContents.add(new LabelValuePairDTO(languageMap.get("revision"), String.valueOf(amRecord.getRevision())));
         }
         if(!isNull(amRecord.getDateApproved())){
-            headerContents.add(new LabelValuePairDTO(languageMap.get("dateApproved"), amRecord.getDateApproved().toString()));
+            headerContents.add(new LabelValuePairDTO(languageMap.get("dateApproved"), sdf.format(amRecord.getDateApproved())));
         } 
         if(!isNullorEmpty(amRecord.getWhoApproved())){
             headerContents.add(new LabelValuePairDTO(languageMap.get("whoApproved"), amRecord.getWhoApproved()));
@@ -293,6 +295,8 @@ public class AuditProcessReportService {
                 criteriaDetailReportRow.setDescriptionText2(StringHelper.filterMemoTextForPdf(memoResponse.getText()));
             }
 
+            SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+
             List<LabelValuePairDTO> criteriaContents = new ArrayList<>();
             if(!isNullorEmpty(criteria.getAmResult().getCritCode())){
                 criteriaContents.add(new LabelValuePairDTO(languageMap.get("critCode"), criteria.getAmResult().getCritCode()));
@@ -331,7 +335,7 @@ public class AuditProcessReportService {
                 criteriaContents.add(new LabelValuePairDTO(languageMap.get("whoModified"), criteria.getAmResult().getWhoModified()));
             }
             if(!isNull(criteria.getAmResult().getRevisionDate())){
-                criteriaContents.add(new LabelValuePairDTO(languageMap.get("revisionDate"), criteria.getAmResult().getRevisionDate().toString()));
+                criteriaContents.add(new LabelValuePairDTO(languageMap.get("revisionDate"), sdf.format(criteria.getAmResult().getRevisionDate())));
             }
             criteriaDetailReportRow.setCriteriaDetail(criteriaContents);
             if(!isNull(criteria.getAmResult().getInstAttachmentGrp()) && (criteria.getAmResult().getInstAttachmentGrp() > 0)){
@@ -355,6 +359,8 @@ public class AuditProcessReportService {
             memoResponse = auditService.getMemoText(memoRequest);
             criteriaDetailReport.setDescriptionText1(StringHelper.filterMemoTextForPdf(memoResponse.getText()));
         }
+
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
         
         List<LabelValuePairDTO> labelValuePair = new ArrayList<>();
         
@@ -377,13 +383,13 @@ public class AuditProcessReportService {
             labelValuePair.add(new LabelValuePairDTO(languageMap.get("totalFailed"), amRecord.getTotalFailed().toString()));
         }
         if(!isNull(amRecord.getDateStarted())){
-            labelValuePair.add(new LabelValuePairDTO(languageMap.get("dateStarted"), amRecord.getDateStarted().toString()));
+            labelValuePair.add(new LabelValuePairDTO(languageMap.get("dateStarted"), sdf.format(amRecord.getDateStarted())));
         }
         if(!isNullorEmpty(amRecord.getAuditPerformedBy())){
             labelValuePair.add(new LabelValuePairDTO(languageMap.get("auditPerformedBy"), amRecord.getAuditPerformedBy()));
         }
         if(!isNull(amRecord.getDateCompleted())){
-            labelValuePair.add(new LabelValuePairDTO(languageMap.get("dateCompleted"), amRecord.getDateCompleted().toString()));
+            labelValuePair.add(new LabelValuePairDTO(languageMap.get("dateCompleted"), sdf.format(amRecord.getDateCompleted())));
         }
         if(!isNullorEmpty(amRecord.getInspBy())){
             labelValuePair.add(new LabelValuePairDTO(languageMap.get("inspBy"), amRecord.getInspBy()));
@@ -395,7 +401,7 @@ public class AuditProcessReportService {
             labelValuePair.add(new LabelValuePairDTO(languageMap.get("whoApproved"), amRecord.getWhoApproved()));
         }
         if(!isNull(amRecord.getDateApproved())){
-            labelValuePair.add(new LabelValuePairDTO(languageMap.get("dateApproved"), amRecord.getDateApproved().toString()));
+            labelValuePair.add(new LabelValuePairDTO(languageMap.get("dateApproved"), sdf.format(amRecord.getDateApproved())));
         }
         criteriaDetailReport.setCriteriaDetail(labelValuePair);
         if(!isNull(amRecord.getAttachmentGrp()) && (amRecord.getAttachmentGrp() > 0)){

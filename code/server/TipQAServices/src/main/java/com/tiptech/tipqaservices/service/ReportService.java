@@ -1,4 +1,4 @@
-// LINT_TAG DDBA07C6F3368EE07B744EED786AA5A7754E6C7B44F488F905CF67C09FE2A0CE
+// LINT_TAG 886E88C2E50B3668E04CC41FDB507D876528744BD28A9F4CB75D89CE4071F0E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,31 +10,14 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomResultsDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
+import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.CustomReportFieldDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.OutputStream;
-import java.lang.reflect.Field;
-import java.nio.file.Files;
-import java.sql.SQLException;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.*;
-
-import static java.util.Objects.isNull;
-
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipOutputStream;
-import javax.servlet.ServletContext;
+import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -53,6 +36,34 @@ import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import javax.servlet.ServletContext;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.lang.reflect.Field;
+import java.nio.file.Files;
+import java.sql.SQLException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.Enumeration;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Properties;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
+
+import static java.util.Objects.isNull;
 
 
 @Service(value = "ReportService")
@@ -135,7 +146,7 @@ public class ReportService {
         return success;
     }
     
-    public void createLableValuePairForReport(List<LabelValuePairDTO> objectToFill, Object objectToPrint, Map<String,String> lablesToPrint, String screenPrefix) throws IllegalArgumentException, IllegalAccessException{
+    public void createLableValuePairForReport(List<LabelValuePairDTO> objectToFill, Object objectToPrint, Map<String,String> lablesToPrint, String screenPrefix) throws IllegalAccessException {
         Object fieldValueObject;
 //        DateFormat dateFormat = new SimpleDateFormat("M/d/yyyy hh:mm:ss a");
         DateFormat dateFormat = new SimpleDateFormat("M/d/yyyy");
@@ -392,5 +403,92 @@ public class ReportService {
             fileName = fileName.replace(specialCharecter, "-");
         }
         return fileName;
+    }
+
+    public List<String> getAttachmentList(AttachmentManager attachMgr, AttachmentRequestDTO req,
+                                           boolean getAttachments) throws SQLException {
+        List<String> list = new ArrayList<>();
+        List<AttachmentResponseDTO> attachmentList;
+        if (getAttachments) {
+            attachmentList = attachmentsDAO.getFatAttachmentList(req);
+        } else {
+            attachmentList = attachmentsDAO.getAttachmentList(req);
+        }
+        for (AttachmentResponseDTO item : attachmentList) {
+            attachMgr.addAttachment(item);
+            list.add(attachMgr.getNewName(item.getIndex()));
+        }
+        return list;
+    }
+
+    private void buildCustomResults(UiElemRecDTO rec, CustomReportFieldDTO dto, String module) {
+        CustomResultsDTO cres = rec.getData();
+        SimpleDateFormat dateTime = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
+        SimpleDateFormat dateOnly = new SimpleDateFormat("yyyy-MM-dd");
+        String svg;
+        switch ( rec.getElementType() ) {
+            case "attachmentbarWithTextarea":
+            case "spcDataEntry":
+            case "textarea":
+                logger.debug(module);
+                break;
+            case "date":
+                svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
+                        "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + (cres != null ? dateOnly.format(cres.getDateValue()) : "") + "</text></svg>";
+                dto.setSvg(svg);
+                break;
+            case "timeLapseEvent":
+            case "datetime":
+                svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
+                        "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + (cres != null ? dateTime.format(cres.getDateValue()) : "") + "</text></svg>";
+                dto.setSvg(svg);
+                break;
+            case "checkbox":
+                // TODO, create svg check box for this
+            case "recordAsset":
+            case "dropdown":
+            case "radiogroup":
+            case "sectionHeader":
+            case "input":
+                svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
+                        "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + (cres != null ? cres.getTextValue() : "") + "</text></svg>";
+                dto.setSvg(svg);
+                break;
+            case "customDataCalculation":
+            case "number":
+                svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
+                        "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + (cres != null ? cres.getNumberValue().toString() : "") + "</text></svg>";
+                dto.setSvg(svg);
+                break;
+            case "timeControlled":
+                svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">\n" + "<text x=\"5\" y=\"17\" font-size = \"12\" font-family=\"Sans,Arial,sans-serif\" >"
+                        + (cres != null ? dateTime.format(cres.getStartTime()) : "")
+                        + "</text>\n" + "<text x=\"5\" y=\"29\" font-size = \"12\" font-family=\"Sans,Arial,sans-serif\" >"
+                        + (cres != null ? dateTime.format(cres.getEndTime()) : "")
+                        + "</text>\n" + "<text x=\"5\" y=\"41\" font-size = \"12\" font-family=\"Sans,Arial,sans-serif\" >"
+                        + (cres != null ? cres.getElapsedTime().toString() : "") + "</text>\n" + "</svg>";
+                dto.setSvg(svg);
+                break;
+            default:
+                break;
+        }
+    }
+
+    public void buildCustFields(List<UiElemRecDTO> custRec, List<CustomReportFieldDTO> customData, AttachmentManager attachMgr, String module, boolean getFat) throws SQLException {
+        if (custRec != null && !custRec.isEmpty()) {
+            for (UiElemRecDTO rec : custRec) {
+                CustomReportFieldDTO dto = new CustomReportFieldDTO();
+                dto.setLabel(rec.getLabel());
+                if (rec.getData() != null) {
+                    if (rec.getData().getAttachmentGrp() > 0) {
+                        List<String> attachments = getAttachmentList(attachMgr,
+                                new AttachmentRequestDTO(module, "A", rec.getData().getAttachmentGrp(), rec.getData().getBusinessUnit()), getFat);
+                        dto.setAttachments(attachments);
+                    }
+                    buildCustomResults(rec, dto, module);
+                }
+
+            }
+        }
     }
 }

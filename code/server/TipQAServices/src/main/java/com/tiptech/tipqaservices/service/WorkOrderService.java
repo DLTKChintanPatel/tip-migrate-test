@@ -1,4 +1,4 @@
-// LINT_TAG 818C1587BC054103245C8EA981D79C9C8FE274A239191916ED66F7191E68BC41
+// LINT_TAG 83129F93ADF4CCC0BA777DC49A255AB682E36DBAA849B40A271642E4AF68A173
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -120,6 +120,7 @@ import com.tiptech.tipqaservices.dto.WorkOrderHasRepairResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderInstDetailReportDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
+import com.tiptech.tipqaservices.util.ConversionUtility;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -128,30 +129,19 @@ import org.apache.commons.lang.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.fit.cssbox.swingbox.BrowserPane;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import javax.servlet.ServletContext;
-import java.awt.Graphics;
-import java.awt.GraphicsConfiguration;
-import java.awt.GraphicsDevice;
-import java.awt.GraphicsEnvironment;
 import java.awt.Image;
-import java.awt.image.BufferedImage;
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.net.URI;
-import java.net.URL;
-import java.nio.channels.FileChannel;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Base64;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
@@ -159,8 +149,6 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -172,6 +160,9 @@ public class WorkOrderService {
 
     @Autowired
     private BusinessUnitService businessUnitService;
+
+    @Autowired
+    private ConversionUtility conversionUtility;
 
     @Autowired
     private GSerialAssignDAO gSerialAssignDAO;
@@ -1137,106 +1128,16 @@ public class WorkOrderService {
         return reportList;
     }
 
-    private static void wait(int ms){
-        try
-        {
-            Thread.sleep(ms);
-        }
-        catch(InterruptedException ex)
-        {
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    private String replaceSrc(String baseName, String input, List<File> temp_files) {
-        Pattern pat = Pattern.compile("src=\"data:image/([^;]+);base64,([^\"]+)\"");
-        Matcher m = pat.matcher(input);
-        StringBuffer sb = new StringBuffer();
-        try {
-            Base64.Decoder decoder = Base64.getDecoder();
-            while (m.find()) {
-                String b64 = m.group(2);
-                String newSrc = "src=\"\"";
-                if (b64 != null && b64.length() > 0) {
-                    File newFile = File.createTempFile(baseName, "." + m.group(1));
-                    byte[] decoded = decoder.decode(b64);
-                    FileOutputStream out = new FileOutputStream(newFile);
-                    FileChannel c = out.getChannel();
-                    logger.debug("start write: " + System.currentTimeMillis());
-                    out.write(decoded);
-                    out.flush();
-                    c.force(true);
-                    out.getFD().sync();
-                    out.close();
-                    logger.debug( "close: " + System.currentTimeMillis());
-                    URI uri = newFile.toURI();
-                    URL url = uri.toURL();
-                    newSrc = "src=\"" + url.toExternalForm() + "\"";
-                    temp_files.add(newFile);
-
-                    Object obj = null;
-                    while (obj == null) {
-                        try {
-                            obj = url.getContent();
-                            logger.debug("obj: " + obj.getClass());
-                        } catch (Exception e) {
-                            logger.debug(e.getMessage());
-                        }
-                        wait(300);
-                    }
-                    logger.debug("newFile: " + newFile.getName() + ", " + newFile.length() + ", " + System.currentTimeMillis());
-                }
-                m.appendReplacement(sb, newSrc);
-            }
-            m.appendTail(sb);
-        } catch (Exception e) {
-            e.printStackTrace();
-            return input;
-        }
-        logger.debug("replaceSrc: " + sb.toString());
-        return sb.toString();
-    }
-
-    private String replaceBase64withFile(String baseName, String input, List<File> temp_files) {
-        Pattern pat = Pattern.compile("(<img [^>]*>)");
-        Matcher m = pat.matcher(input);
-        StringBuffer sb = new StringBuffer();
-        int cnt = 0;
-        while (m.find()) {
-            String newBase = baseName + "-" + Integer.toString(cnt);
-            String newSrc = replaceSrc(newBase, m.group(1), temp_files);
-            m.appendReplacement(sb, newSrc);
-            cnt++;
-        }
-        m.appendTail(sb);
-        logger.debug(sb.toString());
-        return sb.toString();
-    }
-
-    private Image htmlToPng(String html, int width, int height) throws IOException {
-        logger.debug("htmlToPng: " + System.currentTimeMillis());
-        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
-        GraphicsDevice gd = ge.getDefaultScreenDevice();
-        GraphicsConfiguration gc = gd.getDefaultConfiguration();
-
-        BufferedImage image = gc.createCompatibleImage(width, height);
-
-        Graphics graphics = image.createGraphics();
-
-        BrowserPane swingbox = new BrowserPane();
-        swingbox.setText(html);
-        //JEditorPane jep = new JEditorPane("text/html", html);
-        //jep.setContentType();
-        swingbox.setSize(width, height);
-        swingbox.print(graphics);
-
-        image.flush();
-
-//        ByteArrayOutputStream os = new ByteArrayOutputStream();
-//        ImageIO.write(image, "png", os);
-//        byte[] result = os.toByteArray();
-        return image;
-    }
+//    private static void wait(int ms){
+//        try
+//        {
+//            Thread.sleep(ms);
+//        }
+//        catch(InterruptedException ex)
+//        {
+//            Thread.currentThread().interrupt();
+//        }
+//    }
 
     public List<JasperPrint> getWorkInstructionReport(WorkOrderQueryRequestDTO req, String compiledReportFilePath) throws IOException, JRException {
         List<JasperPrint> reportList = new ArrayList();
@@ -1312,8 +1213,8 @@ public class WorkOrderService {
                         if ( StringUtils.isNotEmpty(memoText) ) {
                             //memoText = "<html><body>" + memoText + "</body></html>";
                             String baseName = "SN" + Long.toString(mtsn);
-                            memoText = "<html><body>" + replaceBase64withFile(baseName, memoText, cleanupList) + "</body></html>";
-                            Image image = htmlToPng(memoText, 900, 600);
+                            memoText = "<html><body>" + conversionUtility.replaceBase64withFile(baseName, memoText, cleanupList) + "</body></html>";
+                            Image image = conversionUtility.htmlToPng(memoText, 900, 600);
                             iDto.setInstImage(image);
                         }
                     }

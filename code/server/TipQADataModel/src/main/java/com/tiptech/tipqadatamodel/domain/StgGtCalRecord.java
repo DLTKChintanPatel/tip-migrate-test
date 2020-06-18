@@ -1,4 +1,4 @@
-// LINT_TAG AD8EFA4612FC4ECDE7DCDF446D7429489D78BEE33F3A3C69267310051C52A98E
+// LINT_TAG 5CCCE0902755FFF46437B900D74777186C898A2793116E37A5AB259C2F26DE40
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -171,8 +171,10 @@ public class StgGtCalRecord extends StgMasterBase {
     }
 
     public void setFileAttachment(byte[] fileAttachment) throws SQLException {
-        this.fileAttachment = fileAttachment;
-        this.fileAttachmentBlob = new SerialBlob(fileAttachment);
+        if (fileAttachment != null) {
+            this.fileAttachment = fileAttachment;
+            this.fileAttachmentBlob = new SerialBlob(fileAttachment);
+        }
     }
 
     public String getvNumber() {

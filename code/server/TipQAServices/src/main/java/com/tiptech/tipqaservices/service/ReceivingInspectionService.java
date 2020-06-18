@@ -1,4 +1,4 @@
-// LINT_TAG 3BBAE454077C3137A553576AEB6E0DBD431108B8D73395A62E6657D9A7843381
+// LINT_TAG 8102CA00FB8A3338CF74CE5F42C6E3CEA5A02007BF08EC414BF6EBDAA70268D9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4852,7 +4852,7 @@ public class ReceivingInspectionService {
 						if(!"T".equals(gOpStat.getRiComplete())) {
 							resultPair = new ResultAndMessage();
 							resultPair.setIsSuccessful(false);
-							resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS");
+							resultPair.setMessage("CANNOT_COMPLETE_THE_INSPECTION_WITH_A_CRIT_STATUS_NOT_COMPLETE");
 							addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
 						}
 					} else {

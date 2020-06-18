@@ -1,4 +1,4 @@
-// LINT_TAG 5D46C13F60CCE06F93FA6F39C333621DDE95A4B57FEA740F8F1F47671320B77D
+// LINT_TAG 7A047D693FDA5D78CBE2CA75F245B40EED46B119DCD8EDB9FB3171FBDDEDA1FB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ public class CriteriaDetailsResponseDTO extends BaseDTO {
     private String passFailRequired;
     private String processCode;
     private long rowOrder;
+    private String rStatus;
 
     public AmResult getAmResult() {
         return amResult;
@@ -106,6 +107,14 @@ public class CriteriaDetailsResponseDTO extends BaseDTO {
 
     public void setRowOrder(long rowOrder) {
         this.rowOrder = rowOrder;
+    }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
 
     @Override

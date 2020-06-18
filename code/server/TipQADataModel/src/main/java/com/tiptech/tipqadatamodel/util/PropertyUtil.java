@@ -1,4 +1,4 @@
-// LINT_TAG B12C61FF6108EB372A9F3106F3179F556150D958094D3EE2D93999AE66933452
+// LINT_TAG 956A152BB01BC84FE058AE1C62295155F604B6C42ECDF1EB9ED07A7B25C90D59
 package com.tiptech.tipqadatamodel.util;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -18,6 +18,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.Enumeration;
 import java.util.Iterator;
+import java.util.Map;
 import java.util.Properties;
 
 public final class PropertyUtil {
@@ -89,6 +90,15 @@ public final class PropertyUtil {
                 systemProperties.load(fileInput);
                 fileInput.close();
                 fileInput = null;
+
+                /** Setting the system properties -- starts */
+                Iterator sysPropIter = systemProperties.entrySet().iterator();
+                while (sysPropIter.hasNext()) {
+                    Map.Entry<String, String> pair = (Map.Entry<String, String>) sysPropIter.next();
+                    System.setProperty(pair.getKey(), pair.getValue());
+                }
+                /** Setting the system properties -- ends */
+
             } else {
                 logger.error("We DO NOT have the permission to read the system property file OR it does NOT exist");
             }
