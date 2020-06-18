@@ -1,4 +1,4 @@
-// LINT_TAG 875C1221307D21E0E0E188DA9D8C065E1C4A7F3D085CF4F33DE832153A216189
+// LINT_TAG 7E95615B73EF8F5C6D4AF03DB0288F895BDBA0FC956ACB8F3BC97323D617495E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1134,7 +1134,7 @@ public class WorkOrderDAO extends BaseDAO {
         }
         if("T".equals(showBatchOp)) {
             sb.append("AND (G_OPERATION_EXT.ALLOW_BATCH_OP_COMPLETION = 'T') \n");
-            sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS in ('W', 'S', 'A')\n");
+            sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS in ('W', 'S', 'A'))\n");
         }
         sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n");
         if(stepOrder != 0) {
