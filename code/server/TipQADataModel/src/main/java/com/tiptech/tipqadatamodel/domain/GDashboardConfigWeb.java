@@ -1,4 +1,4 @@
-// LINT_TAG 521DA818698D56D7A6D16CD8F9AEF7702D8DBCAD558FD684E58C17B1A39462E5
+// LINT_TAG 46192D107763209B4A737EC1577C3E456CB3310ABBA8278F2348781C1A8577BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,10 +36,10 @@ public class GDashboardConfigWeb extends DomainBase {
     private Date nextStartTime;
     private String aggregateFunction;
     private String aggregateColumn;
-    private long trendLow;
-    private long trendHigh;
-    private BigDecimal pointsToPlot;
-    private BigDecimal pointsToSave;
+    private BigDecimal trendLow;
+    private BigDecimal trendHigh;
+    private long pointsToPlot;
+    private long pointsToSave;
 
     public GDashboardConfigWeb() {
         super();
@@ -197,35 +197,43 @@ public class GDashboardConfigWeb extends DomainBase {
         this.aggregateColumn = aggregateColumn;
     }
 
-    public long getTrendLow() {
+    public String getDrillDownTable() {
+        return drillDownTable;
+    }
+
+    public void setDrillDownTable(String drillDownTable) {
+        this.drillDownTable = drillDownTable;
+    }
+
+    public BigDecimal getTrendLow() {
         return trendLow;
     }
 
-    public void setTrendLow(long trendLow) {
+    public void setTrendLow(BigDecimal trendLow) {
         this.trendLow = trendLow;
     }
 
-    public long getTrendHigh() {
+    public BigDecimal getTrendHigh() {
         return trendHigh;
     }
 
-    public void setTrendHigh(long trendHigh) {
+    public void setTrendHigh(BigDecimal trendHigh) {
         this.trendHigh = trendHigh;
     }
 
-    public BigDecimal getPointsToPlot() {
+    public long getPointsToPlot() {
         return pointsToPlot;
     }
 
-    public void setPointsToPlot(BigDecimal pointsToPlot) {
+    public void setPointsToPlot(long pointsToPlot) {
         this.pointsToPlot = pointsToPlot;
     }
 
-    public BigDecimal getPointsToSave() {
+    public long getPointsToSave() {
         return pointsToSave;
     }
 
-    public void setPointsToSave(BigDecimal pointsToSave) {
+    public void setPointsToSave(long pointsToSave) {
         this.pointsToSave = pointsToSave;
     }
 }

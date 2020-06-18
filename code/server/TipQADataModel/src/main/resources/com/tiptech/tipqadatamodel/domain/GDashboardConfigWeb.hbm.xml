@@ -71,23 +71,23 @@
     <property name="nextStartTime" type="timestamp">
       <column length="7" name="NEXT_START_TIME"/>
     </property>
-    <property name="trendLow" type="java.lang.Long">
-      <column name="TREND_LOW" precision="10" scale="0">
+    <property name="trendLow" type="big_decimal">
+      <column name="TREND_LOW" precision="14" scale="4">
         <comment>Lower bound of trend</comment>
       </column>
     </property>
-    <property name="trendHigh" type="java.lang.Long">
-      <column name="TREND_HIGH" precision="10" scale="0">
+    <property name="trendHigh" type="big_decimal">
+      <column name="TREND_HIGH" precision="14" scale="4">
         <comment>Higher bound of trend</comment>
       </column>
     </property>
-    <property name="pointsToPlot" type="big_decimal">
-      <column name="POINTS_TO_PLOT" precision="14" scale="4">
+    <property name="pointsToPlot" type="long">
+      <column name="POINTS_TO_PLOT" precision="10" scale="0" default="'100'">
         <comment>Maximum number of points that will be displayed on chart</comment>
       </column>
     </property>
-    <property name="pointsToSave" type="big_decimal">
-      <column name="POINTS_TO_SAVE" precision="14" scale="4">
+    <property name="pointsToSave" type="long">
+      <column name="POINTS_TO_SAVE" precision="10" scale="0" default="'9999'">
         <comment>Maximum number of points that can stored in the database at any particular time</comment>
       </column>
     </property>
