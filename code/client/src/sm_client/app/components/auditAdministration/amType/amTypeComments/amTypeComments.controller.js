@@ -1,18 +1,18 @@
-// LINT_TAG B5AA17211102A0FAE9580822E2A0BB986C9AD51683F05C38F25CE40A9A48789D
+// LINT_TAG 81F0406525E1519F2D14A1E1338C244CE4F0527AC74AF43DA8629E213C05B729
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller';
 
 class AmTypeCommentsController extends AmTypeController {
-	constructor(dataService, $state, amTypeDomain, $stateParams, $q, $scope, $location, $timeout, amTypeService) {
+    constructor(dataService, $state, amTypeDomain, $stateParams, $q, $scope, $location, $timeout, amTypeService) {
         super("amTypeComments", amTypeService, dataService, $state, amTypeDomain, $stateParams, $q, $scope, $timeout);
-		let self = this;
+        let self = this;
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.domain = amTypeDomain;
         this.parentScope = $scope.$parent.$parent;
-		this.amTypeService = amTypeService;
+        this.amTypeService = amTypeService;
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "amTypeComments tip:logout" );
@@ -30,11 +30,11 @@ class AmTypeCommentsController extends AmTypeController {
 
         this.initAttachmentBars();
         this.loadCommentsMemoText();
-	}
+    }
 
-	initAttachmentBars () {
+    initAttachmentBars () {
         this.commentsAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.isScreenReadOnly,
             "moduleType":          "AM",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
@@ -47,7 +47,7 @@ class AmTypeCommentsController extends AmTypeController {
 
         this.setupAttachBars( this.commentsAttachSettings );
     }
-    
+
     /**
      * This method is used to configure and setup attachment bars
      */
@@ -110,15 +110,14 @@ class AmTypeCommentsController extends AmTypeController {
                 }
             });
         };
-        editorConfig.readOnly = 'false';
+        editorConfig.readOnly = this.isScreenReadOnly;
         editorConfig.bindingOptions = {
             "value":    'vm.domain.memoText',
-            "readOnly": 'false',
-            "disabled": 'false'
+            "readOnly": 'vm.isScreenReadOnly',
+            "disabled": 'vm.isScreenReadOnly'
         };
         return editorConfig;
     }
 }
-
 
 export default AmTypeCommentsController;
