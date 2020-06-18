@@ -1,4 +1,4 @@
-// LINT_TAG F7B27CBA9359D4F93AF6D3838F4162ACE9A3973D0E4573201F95B14DC89F802B
+// LINT_TAG 521DA818698D56D7A6D16CD8F9AEF7702D8DBCAD558FD684E58C17B1A39462E5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.domain;
 
 
+import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
 
@@ -35,6 +36,10 @@ public class GDashboardConfigWeb extends DomainBase {
     private Date nextStartTime;
     private String aggregateFunction;
     private String aggregateColumn;
+    private long trendLow;
+    private long trendHigh;
+    private BigDecimal pointsToPlot;
+    private BigDecimal pointsToSave;
 
     public GDashboardConfigWeb() {
         super();
@@ -192,4 +197,35 @@ public class GDashboardConfigWeb extends DomainBase {
         this.aggregateColumn = aggregateColumn;
     }
 
+    public long getTrendLow() {
+        return trendLow;
+    }
+
+    public void setTrendLow(long trendLow) {
+        this.trendLow = trendLow;
+    }
+
+    public long getTrendHigh() {
+        return trendHigh;
+    }
+
+    public void setTrendHigh(long trendHigh) {
+        this.trendHigh = trendHigh;
+    }
+
+    public BigDecimal getPointsToPlot() {
+        return pointsToPlot;
+    }
+
+    public void setPointsToPlot(BigDecimal pointsToPlot) {
+        this.pointsToPlot = pointsToPlot;
+    }
+
+    public BigDecimal getPointsToSave() {
+        return pointsToSave;
+    }
+
+    public void setPointsToSave(BigDecimal pointsToSave) {
+        this.pointsToSave = pointsToSave;
+    }
 }
