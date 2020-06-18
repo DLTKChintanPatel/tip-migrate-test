@@ -41,8 +41,8 @@ class AuditProcessController extends ComponentController {
             }
         }
 
-        if (this.userData.menuAccessMap.AMfrmAMAudit384) {
-            this.domain.userHasViewAccessAmType = this.userData.menuAccessMap.AMfrmAmType472 == 'E' ? true : false;
+        if (this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType) {
+            this.domain.userHasViewAccessAmType = this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? true : false;
         } else {
             this.domain.userHasViewAccessAmType = true;
         }

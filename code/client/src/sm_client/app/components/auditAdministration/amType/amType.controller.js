@@ -17,8 +17,8 @@ class AmTypeController extends ComponentController {
             this.initLanguage($timeout);
         }
 
-        if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.AMfrmAmType472) {
-            this.isScreenReadOnly = this.userData.menuAccessMap.AMfrmAmType472 == 'E' ? false : true;
+        if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType) {
+            this.isScreenReadOnly = this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? false : true;
         } else {
             this.isScreenReadOnly = true;
         }
