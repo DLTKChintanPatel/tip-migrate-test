@@ -1,3 +1,4 @@
+// LINT_TAG D85C34F7C8F96FF6783AB0229163256412341381CF505B567F3663DA672C8A10
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -9,7 +10,7 @@ import lodash from 'lodash';
 const REST = new WeakMap();
 
 class ChartWizardController extends ComponentController {
-    constructor (dataService, ChartWizardService, $state, $stateParams, $q,$scope, $localStorage, domain, $sessionStorage,$timeout,$element){
+    constructor (dataService, ChartWizardService, $state, $stateParams, $q, $scope, $localStorage, domain, $sessionStorage, $timeout, $element) {
         super('chartWizard', dataService, $state, $q, $scope);
         this.ChartWizardService = ChartWizardService;
         this.domain = domain;
@@ -29,11 +30,11 @@ class ChartWizardController extends ComponentController {
 
         var self = this;
 
-        if (!this.vari){
+        if (!this.vari) {
             this.initLanguage($timeout);
         }
 
-        $scope.$on('UPDATE_LANG',function(event,arg){
+        $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
 
@@ -51,21 +52,20 @@ class ChartWizardController extends ComponentController {
             }
         });
 
-
         Globalize.addCultureInfo("en", {
-            messages: {
-                "dxList-selectAll": "Select all",
-                "dxDataGrid-headerFilterOK": "Ok",
+            "messages": {
+                "dxList-selectAll":              "Select all",
+                "dxDataGrid-headerFilterOK":     "Ok",
                 "dxDataGrid-headerFilterCancel": "Cancel",
-                "dxDataGrid-noDataText": "No data"
+                "dxDataGrid-noDataText":         "No data"
             }
         });
 
-        if (this.vari){
+        if (this.vari) {
             this.chartWizardGridConfig = this.getChartWizardGridConfig(this.vari);
             this.lang = this.vari[0];
         } else {
-            $scope.$on('LANGUAGE_READY',function(event,arg){
+            $scope.$on('LANGUAGE_READY', function(event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.chartWizardGridConfig = self.getChartWizardGridConfig(self.vari);
             });
@@ -74,7 +74,7 @@ class ChartWizardController extends ComponentController {
         this.chartWizardGridContainer = 'chartWizardGridContainer';
         this.chartWizardGridData = [];
         this.chartWizardConfigGenericName = this.enums.CHARTWIZARD_GRID_GENERIC_NAME;
-        
+
         this.isRstatus = false;
         this.addChart = {};
         this.loadChartWizardGrid();
@@ -96,16 +96,16 @@ class ChartWizardController extends ComponentController {
         gridConfig['columnAutoWidth'] = true;
 
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results',
+            "dataSource":            'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': true,
-            'editing.allowAdding': false,
+            'editing.allowAdding':   false,
         };
-        gridConfig['filterRow']= {
-            visible: true
+        gridConfig['filterRow'] = {
+            "visible": true
         };
-        gridConfig['paging']= {
-            pageSize: 15
+        gridConfig['paging'] = {
+            "pageSize": 15
         };
         gridConfig['toolbarOptions'] = {};
         gridConfig['onCellClick'] = function (clickedCell) {
@@ -121,13 +121,13 @@ class ChartWizardController extends ComponentController {
             }
         };
         gridConfig['headerFilter'] = {
-            visible: false
+            "visible": false
         };
         gridConfig["export"] = {
-            enabled: false
+            "enabled": false
         };
         gridConfig["columnChooser"] = {
-            enabled: false
+            "enabled": false
         };
         // gridConfig['stateStoring'] = initGridStateStoring(this, this.caListGridContainer, this.caListConfigGenericName);
         // gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caListGridContainer, this.caListConfigGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
@@ -138,12 +138,12 @@ class ChartWizardController extends ComponentController {
         this
             .dataService
             .deactivateChart({
-                chartId: this.lastClickedCell.data.chartId
+                "chartId": this.lastClickedCell.data.chartId
             })
             .then(data => {
                 if (data.data && data.data.message) {
-                    this.$state.go('error', { data: data.data.message });
-                } else{
+                    this.$state.go('error', { "data": data.data.message });
+                } else {
                     this.loadChartWizardGrid();
                 }
             }, err => {
@@ -192,7 +192,6 @@ class ChartWizardController extends ComponentController {
                                     //     return queryDetails.columnList.indexOf(item.id) !== -1;
                                     // });
                                     angular.element('#AddChartWizardModal').modal('show');
-
                                 });
                         });
                 }
@@ -204,15 +203,15 @@ class ChartWizardController extends ComponentController {
             .then(data => {
                 $log.info('loadChartWizardGrid Received: ', data);
                 if (data.data && data.data.message) {
-                    this.$state.go('error', { data: data.data.message });
-                }else{
+                    this.$state.go('error', { "data": data.data.message });
+                } else {
                     this.chartWizardGridData = data.data;
                     // this.gridData = data.data;
                     // this.filterRstatus(this.gridData);
                 }
             });
     }
-/* This code is for toggling Active/Inactive rstatus*/
+    /* This code is for toggling Active/Inactive rstatus*/
 
     // filterRstatus(result){
     //     var activeStatus = [];
@@ -259,7 +258,7 @@ class ChartWizardController extends ComponentController {
     onChangeOfDataset(selQuery) {
         var self = this;
         var selectedQuery = this.queries.filter(function (rec) {
-            return rec.itemId === self.addChart.queryId
+            return rec.itemId === self.addChart.queryId;
         })[0];
         this
             .dataService
@@ -284,16 +283,16 @@ class ChartWizardController extends ComponentController {
     loadChartTypes() {
         this.chartTypes = [
             {
-                displayLabel: 'Bar',
-                value: 'bar'
+                "displayLabel": 'Bar',
+                "value":        'bar'
             },
             {
-                displayLabel: 'Line',
-                value: 'line'
+                "displayLabel": 'Line',
+                "value":        'line'
             },
             {
-                displayLabel: this.getVariMessage('CIRCLE_GAUGE'),
-                value: 'circleGauge'
+                "displayLabel": this.getVariMessage('CIRCLE_GAUGE'),
+                "value":        'circleGauge'
             }
         ];
     }
@@ -301,8 +300,8 @@ class ChartWizardController extends ComponentController {
     loadXAxisDropdownValues() {
         this.xAxisData = [
             {
-                value: 'time',
-                displayLabel: 'Time'
+                "value":        'time',
+                "displayLabel": 'Time'
             }
         ];
     }
@@ -310,8 +309,8 @@ class ChartWizardController extends ComponentController {
     loadYAxisDropdownValues() {
         this.yAxisData = [
             {
-                value: 'value',
-                displayLabel: 'Value'
+                "value":        'value',
+                "displayLabel": 'Value'
             }
         ];
     }
@@ -320,7 +319,7 @@ class ChartWizardController extends ComponentController {
         return this
             .dataService
             .getFieldsForQueryType({
-                queryType: queryType
+                "queryType": queryType
             });
     }
 
@@ -331,11 +330,11 @@ class ChartWizardController extends ComponentController {
 
     saveUpdateChart() {
         var dataToBeSaved = {
-            chartName: this.addChart.chartName,
-            chartType: this.addChart.chartType,
-            queryId: this.addChart.queryId,
-            yAxisColumn: this.yAxisColumn,
-            chartPointsToPlot: this.addChart.chartPointsToPlot,
+            "chartName":         this.addChart.chartName,
+            "chartType":         this.addChart.chartType,
+            "queryId":           this.addChart.queryId,
+            "yAxisColumn":       this.yAxisColumn,
+            "chartPointsToPlot": this.addChart.chartPointsToPlot,
             // yAxisColumn: this.addChart.yAxis,
         };
 
@@ -350,10 +349,11 @@ class ChartWizardController extends ComponentController {
             .then(data => {
                 this.lastClickedCell = null;
                 this.loadChartWizardGrid();
-            }/* , err => {
+            });
+        /* , err => {
                 this.lastClickedCell = null;
                 this.loadChartWizardGrid();
-            } */);
+            } */
     }
 
     initAddChart() {
@@ -371,6 +371,5 @@ class ChartWizardController extends ComponentController {
         this.canSaveChart = (this.addChart.chartName != "" && this.addChart.queryId > 0);
         // this.canSaveChart = (this.addChart.chartName != "" && this.addChart.queryId > 0 && this.addChart.yAxis != "");
     }
-
 }
 export default ChartWizardController;
