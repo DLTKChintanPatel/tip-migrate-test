@@ -17,17 +17,16 @@ class AmEscalationListController extends AmEscalationController {
         this.amEscGridConfig = this.getGridConfig();
 
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.amEscalationGridData,
-            paginate: false
+            "store":    this.domain.amEscalationGridData,
+            "paginate": false
         });
         this.gridcanedit = false;
 
-        var self = this
+        var self = this;
 
         $scope.$on('AM_ESC_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
         });
-
     }
 
     getGridConfig() {
@@ -38,12 +37,14 @@ class AmEscalationListController extends AmEscalationController {
             "enabled": false
         };
         gridConfig.scrolling = {
-            "mode": "virtual"
+            "mode": 'virtual'
         };
-        gridConfig.height = 500
+        gridConfig.keyExpr = [ 'amsn', 'businessUnit' ];
+        gridConfig.focusedRowEnabled = true;
+        gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
-        }
+            "dataSource": 'vm.results',
+        };
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -53,13 +54,13 @@ class AmEscalationListController extends AmEscalationController {
             let filter = dataGrid.getCombinedFilter();
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             if (filter) {
-                self.domain.currentEscRecord = {}
+                self.domain.currentEscRecord = {};
             }
             if (!self.isEmpty(self.domain.currentEscRecord)) {
                 self.changeSelectedRow();
             } else {
                 e.component.selectRowsByIndexes(0);
-                self.domain.setCurrentEsc(e.component.getSelectedRowsData()[0], self.userData.businessUnit)
+                self.domain.setCurrentEsc(e.component.getSelectedRowsData()[0], self.userData.businessUnit);
             }
             self.mapSource.filter(filter ? filter : null);
             self.mapSource.sort(sortOptions ? sortOptions : null);
@@ -73,13 +74,12 @@ class AmEscalationListController extends AmEscalationController {
                         self.domain.amEscMapList = items;
                     });
             }
-
-        }
+        };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             self.domain.setCurrentEsc(e.selectedRowsData[0], self.userData.businessUnit);
             self.changeSelectedRow();
-        }
+        };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             self.domain.currentRecordIndex = e.rowIndex;
@@ -87,13 +87,17 @@ class AmEscalationListController extends AmEscalationController {
                 self.domain.setCurrentEsc(self.domain.amEscalationGridData[self.domain.currentRecordIndex], self.userData.businessUnit);
                 self.$state.go('app.amescalation.amescalationform', {}, { "reload": 'app.amescalation.amescalationform' });
             }
-        }
+        };
         return gridConfig;
     }
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.amEscGridContainer);
-        dataGrid.selectRows(this.domain.origEscRecord, false);
+        //dataGrid.selectRows(this.domain.origEscRecord, false);
+
+        let key = [ this.domain.origEscRecord.amsn, this.domain.origEscRecord.businessUnit ];
+        dataGrid.selectRows([ key ], false);
+        dataGrid.option("focusedRowIndex", this.domain.currentRecordIndex);
     }
 
     isEmpty(obj) {
@@ -131,7 +135,7 @@ class AmEscalationListController extends AmEscalationController {
                     self.domain.setCurrentEsc(self.domain.amEscalationGridData[self.domain.currentRecordIndex]);
                 } else {
                     self.domain.currentRecordIndex = -1;
-                    self.domain.clearCurrent()
+                    self.domain.clearCurrent();
                 }
                 if (data.maxExceeded) {
                     let warningMessage = self.vari[0].RESULT_EXCEEDED_MAX_RECORD_COUNT;
@@ -157,7 +161,6 @@ class AmEscalationListController extends AmEscalationController {
         angular.element('#auditTypeQuery').modal('hide');
         this.domain.auditTypeQuery = row.auditTypeCode;
     }
-
 }
 
 export default AmEscalationListController;
