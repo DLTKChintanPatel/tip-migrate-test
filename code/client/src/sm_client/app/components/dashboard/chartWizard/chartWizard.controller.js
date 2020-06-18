@@ -174,6 +174,7 @@ class ChartWizardController extends ComponentController {
                     self.addChart.xAxis = "time";
                     self.addChart.yAxis = 'value';
                     //self.addChart.yAxis = chartDetails.yAxisField;
+                    self.addChart.chartPointsToPlot = chartDetails.chartPointsToPlot;
                     self.chartModified();
 
                     this
@@ -267,6 +268,7 @@ class ChartWizardController extends ComponentController {
             })
             .then(data => {
                 var queryDetails = data.data;
+                this.addChart.chartPointsToPlot = data.data.pointsToPlot;
                 this
                     .fetchFieldsForQueryType(queryDetails.queryType)
                     .then(function (res) {
@@ -288,6 +290,10 @@ class ChartWizardController extends ComponentController {
             {
                 displayLabel: 'Line',
                 value: 'line'
+            },
+            {
+                displayLabel: this.getVariMessage('CIRCLE_GAUGE'),
+                value: 'circleGauge'
             }
         ];
     }
@@ -329,6 +335,7 @@ class ChartWizardController extends ComponentController {
             chartType: this.addChart.chartType,
             queryId: this.addChart.queryId,
             yAxisColumn: this.yAxisColumn,
+            chartPointsToPlot: this.addChart.chartPointsToPlot,
             // yAxisColumn: this.addChart.yAxis,
         };
 
@@ -357,6 +364,7 @@ class ChartWizardController extends ComponentController {
         this.addChart.xAxis = 'time';
         this.addChart.yAxis = 'value';
         this.addChart.queryId = 0;
+        this.addChart.chartPointsToPlot = 1;
     }
 
     chartModified() {
