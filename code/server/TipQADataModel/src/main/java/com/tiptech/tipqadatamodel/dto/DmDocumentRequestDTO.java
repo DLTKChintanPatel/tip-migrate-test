@@ -1,4 +1,4 @@
-// LINT_TAG 79D6B35E0B8B9848A293AF5A881733B4B745166B4C58F334D55E24859EFABFE6
+// LINT_TAG CBCA60754535F570018092DF8299DE56DDD6CF933FB68D9004D69A5958447FE2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ public class DmDocumentRequestDTO {
     private String businessUnit;
     private Long dmsn;
     private String dmStatus; // This is used for dm processToNextStatus
+    private String assignTo;
 
     private boolean byPassSecondary = false;
     private boolean byPassParent = false;
@@ -135,5 +136,13 @@ public class DmDocumentRequestDTO {
 
     public void setChildCheckConfirmed(boolean childCheckConfirmed) {
         this.childCheckConfirmed = childCheckConfirmed;
+    }
+
+    public String getAssignTo() {
+        return assignTo;
+    }
+
+    public void setAssignTo(String assignTo) {
+        this.assignTo = assignTo;
     }
 }
