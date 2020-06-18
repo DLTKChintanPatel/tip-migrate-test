@@ -1,4 +1,4 @@
-// LINT_TAG F67D009027B5BE93BB8E0A22AC930CE34E9A5075F4CB80A30073A2DCFCE85011
+// LINT_TAG 501A60BFD71BEA95A79EBD299CCB8A047B164E5876140AE8EF120AD21078571A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dto.LoggedInUserHistObjDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,9 +44,10 @@ public class LoggedInUsersDAO extends BaseDAO {
         Date cutoff = new Date(t - (minute * ONE_MINUTE_IN_MILLIS));
 
         Criteria cr = session.createCriteria(GLoggedInUsers.class);
-        if(showAllBu) {
+        if(!showAllBu) {
             cr.add(Restrictions.eq("businessUnit", businessUnit));
         }
+        cr.addOrder(Order.asc("connectTime"));
         List<GLoggedInUsers> gLoggedInUsers = cr.list();
 
         for (GLoggedInUsers items: gLoggedInUsers) {

@@ -1,4 +1,4 @@
-// LINT_TAG ACD62F16EFEAA135F9D662E71E502C68D26DC1D530BF1AD050E10C26F24FCBDA
+// LINT_TAG 7030548BE76EC3A6213A94C133DBB87707E0616D5E1A93250FCAB9065853F315
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6903,7 +6903,7 @@ public class NonconformanceService {
         List<NcLineDataDTO> ncLines = nonconformanceLineDAO.getOrderedNCLineDispositions(ncsn, businessUnit);
         for(NcLineDataDTO line : ncLines) {
             GDispCodes disp = dispositionCodesDAO.getDisposition(line.getDisposition(), businessUnitList);
-            if(disp != null && ("P").equals(disp.getMrpDisCode()) && NonconformanceStatus.CLS.equals(nextStatus)){
+            if(disp != null && ("P").equals(disp.getMrpDisCode())) {
                 if(("WD").equals(nonconform.getNcStatus())){
                     response.setMessage("DISPOSITION_PREVENT_CLOSURE_ON_WD");
                 } else if(("WCL").equals(nonconform.getNcStatus())) {
