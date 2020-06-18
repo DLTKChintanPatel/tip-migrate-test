@@ -1234,23 +1234,23 @@ public class AuditService {
                 criteriaDetail.setCritDesc(amResult.getBlankCritDesc());
             }
 
-            if(!amResult.getCritType().equals("Specific")) {
-                List<CriteriaRowOrderResponseDTO> criteriaRowOrderByProcessCodes =  this.getProcessByCriteria(amResult.getCritCode(), amResult.getAmsn(), businessUnits);
-                CriteriaDetailsResponseDTO criteriaDetailByProcessCode = null;
-                for(int i=0; i<criteriaRowOrderByProcessCodes.size(); i++) {
-                    criteriaDetailByProcessCode = criteriaDetail;
-                    if(i>0) {
-                        criteriaDetailByProcessCode = new CriteriaDetailsResponseDTO();
-                        PropertyHelper.copyProperties(criteriaDetail, criteriaDetailByProcessCode);
-                    }
-                    CriteriaRowOrderResponseDTO criteriaRowOrder = criteriaRowOrderByProcessCodes.get(i);
-                    PropertyHelper.copyProperties(criteriaRowOrder, criteriaDetailByProcessCode);
-                    criteriaList.add(criteriaDetailByProcessCode);
-                }
-            } else {
-                criteriaList.add(criteriaDetail);
-            }
-
+//            if(!amResult.getCritType().equals("Specific")) {
+//                List<CriteriaRowOrderResponseDTO> criteriaRowOrderByProcessCodes =  this.getProcessByCriteria(amResult.getCritCode(), amResult.getAmsn(), businessUnits);
+//                CriteriaDetailsResponseDTO criteriaDetailByProcessCode = null;
+//                for(int i=0; i<criteriaRowOrderByProcessCodes.size(); i++) {
+//                    criteriaDetailByProcessCode = criteriaDetail;
+//                    if(i>0) {
+//                        criteriaDetailByProcessCode = new CriteriaDetailsResponseDTO();
+//                        PropertyHelper.copyProperties(criteriaDetail, criteriaDetailByProcessCode);
+//                    }
+//                    CriteriaRowOrderResponseDTO criteriaRowOrder = criteriaRowOrderByProcessCodes.get(i);
+//                    PropertyHelper.copyProperties(criteriaRowOrder, criteriaDetailByProcessCode);
+//                    criteriaList.add(criteriaDetailByProcessCode);
+//                }
+//            } else {
+//                criteriaList.add(criteriaDetail);
+//            }
+            criteriaList.add(criteriaDetail);
         }
         //Eliminate duplicates in the list.
         HashSet<CriteriaDetailsResponseDTO> criteriaSet = new HashSet<>(criteriaList);
@@ -2934,22 +2934,23 @@ public class AuditService {
             if("X".equals(amResult.getCritType())) {
                 criteriaDetail.setCritDesc(amResult.getBlankCritDesc());
             }
-            if(!amResult.getCritType().equals("Specific")) {
-                List<CriteriaRowOrderResponseDTO> criteriaRowOrderByProcessCodes =  this.getProcessByCriteria(amResult.getCritCode(), amResult.getAmsn(), businessUnits);
-                CriteriaDetailsResponseDTO criteriaDetailByProcessCode = null;
-                for(int i=0; i<criteriaRowOrderByProcessCodes.size(); i++) {
-                    criteriaDetailByProcessCode = criteriaDetail;
-                    if(i>0) {
-                        criteriaDetailByProcessCode = new CriteriaDetailsResponseDTO();
-                        PropertyHelper.copyProperties(criteriaDetail, criteriaDetailByProcessCode);
-                    }
-                    CriteriaRowOrderResponseDTO criteriaRowOrder = criteriaRowOrderByProcessCodes.get(i);
-                    PropertyHelper.copyProperties(criteriaRowOrder, criteriaDetailByProcessCode);
-                    criteriaList.add(criteriaDetailByProcessCode);
-                }
-            } else {
-                criteriaList.add(criteriaDetail);
-            }
+//            if(!amResult.getCritType().equals("Specific")) {
+//                List<CriteriaRowOrderResponseDTO> criteriaRowOrderByProcessCodes =  this.getProcessByCriteria(amResult.getCritCode(), amResult.getAmsn(), businessUnits);
+//                CriteriaDetailsResponseDTO criteriaDetailByProcessCode = null;
+//                for(int i=0; i<criteriaRowOrderByProcessCodes.size(); i++) {
+//                    criteriaDetailByProcessCode = criteriaDetail;
+//                    if(i>0) {
+//                        criteriaDetailByProcessCode = new CriteriaDetailsResponseDTO();
+//                        PropertyHelper.copyProperties(criteriaDetail, criteriaDetailByProcessCode);
+//                    }
+//                    CriteriaRowOrderResponseDTO criteriaRowOrder = criteriaRowOrderByProcessCodes.get(i);
+//                    PropertyHelper.copyProperties(criteriaRowOrder, criteriaDetailByProcessCode);
+//                    criteriaList.add(criteriaDetailByProcessCode);
+//                }
+//            } else {
+//                criteriaList.add(criteriaDetail);
+//            }
+            criteriaList.add(criteriaDetail);
         }
         
         criteriaList = sortCriteria(criteriaList);
