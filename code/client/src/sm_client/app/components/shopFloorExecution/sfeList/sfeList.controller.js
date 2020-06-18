@@ -1,4 +1,4 @@
-// LINT_TAG E28BCEFC38AA8787B05524DCFD6F410189EBD9B76046B3125143A91DF26FBF43
+// LINT_TAG C056FA9C7D0EB7E2B521778C8AECBDCACC554DE407556D416DE343B12F519126
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1129,9 +1129,9 @@ class SfeListController extends ShopFloorExecutionController {
     populateWoToBatchData() {
         this.workOrderHasBatch = {};
         this.domain.completeBatchListingData = [];
-        this.domain.current.workOrderBatchs.forEach(workOrderBatch => {
+        this.domain.current.woBatches.forEach(workOrderBatch => {
             let showBatchPrompt = false;
-            if (!this.isNullOrEmpty(workOrderBatch.batchesUnderWo) && this.workOrderBatch.batchesUnderWo.length > 0) {
+            if (!this.isNullOrEmpty(workOrderBatch.batchesUnderWo) && workOrderBatch.batchesUnderWo.length > 0) {
                 workOrderBatch.batchesUnderWo.forEach(record => {
                     if (record.status === 'O' && record.operationStatus != 'C') {
                         showBatchPrompt = true;
