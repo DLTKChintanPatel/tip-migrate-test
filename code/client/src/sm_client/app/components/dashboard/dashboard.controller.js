@@ -1,4 +1,4 @@
-// LINT_TAG DA59C4010EF913ED7E8666157F57B673CD7917AF269D1488A2E8A487B6624CEA
+// LINT_TAG DCF9F16E52321A2F574283B84106E839EF7CF5BC24E79CBF07EDE429D5B812B4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -331,9 +331,10 @@ class DashboardController extends ComponentController {
             return;
         }
         var chartDetails = {
-            "chartId":   selectedChart.chartId,
-            "chartName": selectedChart.chartName,
-            "chartType": selectedChart.chartType
+            "chartId":           selectedChart.chartId,
+            "chartName":         selectedChart.chartName,
+            "chartType":         selectedChart.chartType,
+            "chartPointsToPlot": selectedChart.chartPointsToPlot
         };
         this.dashboardLayout.push(chartDetails);
         this.assignChartToDashboard();
@@ -508,13 +509,26 @@ class DashboardController extends ComponentController {
         });
     }
 
+    getChartDataWithRespectToChartSettings(chartData, chartDetails) {
+        let chartDataRespectingPointsToPlot = chartData;
+        if (chartDataRespectingPointsToPlot &&
+            chartDataRespectingPointsToPlot.length &&
+            chartDetails.chartPointsToPlot &&
+            chartDataRespectingPointsToPlot.length > chartDetails.chartPointsToPlot) {
+            const fromIndex = chartDataRespectingPointsToPlot.length - chartDetails.chartPointsToPlot;
+            chartDataRespectingPointsToPlot = chartDataRespectingPointsToPlot.slice(fromIndex);
+        }
+        return chartDataRespectingPointsToPlot;
+    }
+
     refreshChart(chartDetailsArg, dataArg) {
         var self = this;
         this.formatTimeData(dataArg);
         setTimeout((function (data, chartDetails) {
             return function () {
                 self.scope.$apply(function () {
-                    self.allChartsData['chart' + chartDetails.chartId] = data;
+                    self.allChartsData['chart' + chartDetails.chartId] = self.getChartDataWithRespectToChartSettings(data, chartDetails);
+
                     var chart = $("#dashboardChart-" + chartDetails.chartId).dxChart("instance");
                     if (chart) {
                         var selectedChartOptions = self.allChartsAvailable.filter(function (item) {
