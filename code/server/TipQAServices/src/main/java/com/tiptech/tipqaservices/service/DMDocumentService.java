@@ -1,4 +1,4 @@
-// LINT_TAG 1DB981DB0769015E98D4F21F4E73CF8AD5F925082D0BD1FE2EB611CB938E5945
+// LINT_TAG 7D9F5ABC9880C9422F12877F1CB2118469E4B997BFBFA709048D83EB32515D2E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -121,6 +121,10 @@ import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.ApprGroupsListResponseDTO;
+import com.tiptech.tipqaservices.dto.ApprGroupsRequestDTO;
+import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
+import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.DMVoidDocumentRequestDTO;
 import com.tiptech.tipqaservices.dto.DmApprResponseListDTO;
 import com.tiptech.tipqaservices.dto.DmApprovalCommentsRequestDTO;
@@ -319,6 +323,9 @@ public class DMDocumentService {
 
     @Autowired
     private AccessControlDAO accessControlDAO;
+
+    @Autowired
+    private ApprovalGroupService approvalGroupService;
         
 //    @Autowired
 //    private GDepartmentToAprovalsDAO gDepartmentToAprovalsDAO;
@@ -1731,6 +1738,27 @@ public class DMDocumentService {
                     //updateRelation approvals
                     List<DmAppr> approvalList = getDmWaApprovalList(dmDocument.getDmTypeCode(), dmDocument.getDmsn(),
                             dmDocument.getDocRev(), req.getBusinessUnit(), dmDocument.getDeptNumber());
+
+                    if(approvalList.get(0).getPresp().equals(approvalList.get(0).getPresp().toUpperCase())) {
+                        ApprGroupsRequestDTO apprReq = new ApprGroupsRequestDTO();
+                        apprReq.setBusinessUnit(req.getBusinessUnit());
+                        apprReq.setApprovalGroup(approvalList.get(0).getPresp());
+                        apprReq.setForceLoginidUse("T");
+                        ApprGroupsListResponseDTO apprGroups = approvalGroupService.getApprovalGroupsList(apprReq);
+                        if (apprGroups.getGroupList().size() > 0) {
+                            ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(apprGroups.getGroupList().get(0).getApprovalGroup(),"CA", req.getBusinessUnit()));
+                            if (isNull(apprGrpResponse.getLoginIdList()) && isNullorEmpty(req.getAssignTo())) {
+                                dmDocument.setWhoResp(approvalList.get(0).getPresp());
+                            } else if (!isNull(apprGrpResponse.getLoginIdList()) && !isNullorEmpty(req.getAssignTo())) {
+                                dmDocument.setWhoResp(req.getAssignTo());
+                            } else {
+                                response.setMessage("ASSIGN_LOGIN");
+                                response.setLoginIdList(apprGrpResponse.getLoginIdList());
+                                return response;
+                            }
+                        }
+                    }
+
                     for(DmAppr tempGrp : approvalList){
                         DmAppr existAppr = dmApprDAO.getDmAppr(tempGrp.getDmsn(), tempGrp.getPresp(),
                                 tempGrp.getDocRev(), businessUnits);
@@ -1740,7 +1768,6 @@ public class DMDocumentService {
                           
                     }
                     List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(businessUnits, dmDocument.getDmsn());
-                    dmDocument.setWhoResp(approvalResponse.get(0).getPresp());
 
                     //updates current and saves current into hist
                     dmDocumentDAO.saveDmDocument(dmDocument);
