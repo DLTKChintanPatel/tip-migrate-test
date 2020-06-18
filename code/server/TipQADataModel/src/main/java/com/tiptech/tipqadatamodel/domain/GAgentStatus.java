@@ -98,9 +98,19 @@ public class GAgentStatus  extends DomainBase {
         this.lastRunTime = lastRunTime;
     }
 
-
-
-
+    @Override
+    public String toString() {
+        return "GAgentStatus{" +
+                "agentStatusPk=" + agentStatusPk +
+                ", GAgentOptionsByInterfaceOptionsPk=" + GAgentOptionsByInterfaceOptionsPk +
+                ", GAgentOptionsByAgentOptionsPk=" + GAgentOptionsByAgentOptionsPk +
+                ", GAgentServers=" + GAgentServers +
+                ", GAgents=" + GAgents +
+                ", agentStatus='" + agentStatus + '\'' +
+                ", nextStartTime=" + nextStartTime +
+                ", lastRunTime=" + lastRunTime +
+                '}';
+    }
 }
 
 
