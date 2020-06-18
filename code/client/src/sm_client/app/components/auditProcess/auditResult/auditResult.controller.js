@@ -1,4 +1,4 @@
-// LINT_TAG 9D34B2D867CF46BE2D64655418C232765234C90F36C3514161A91CB0CD8990BD
+// LINT_TAG AB309C8969B669C07F57A053CFAC3D1418A8D6B2C182725802CC0EA42B326074
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1232,16 +1232,24 @@ class AuditResultController extends AuditProcessController {
     getCriteriaSectionMemoText(rowData) {
         let instMemoReqDto = {
             "mtsn":         rowData.instMtsn,
-            "businessUnit": rowData.amResult.businessUnit
+            "businessUnit": rowData.amResult.origBusinessUnit
         };
         if ( rowData.amResult.critType == 'X') {
             instMemoReqDto.mtsn = rowData.amResult.blankInstMtsn;
         }
-        if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0) {
+        if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0 && rowData.rStatus == 'A') {
             this.auditResultService.getMemoText(instMemoReqDto)
                 .then(data => {
                     this.uiDataSource.instructionText = data.text;
                     rowData.instructionText = data.text;
+                });
+        } else if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0 && rowData.rStatus == 'I') {
+            instMemoReqDto.moduleType = "AM";
+            instMemoReqDto.rStatus = "A";
+            this.dataService.getMemoHistText(instMemoReqDto)
+                .then(data => {
+                    this.uiDataSource.instructionText = data.data.text;
+                    rowData.instructionText = data.data.text;
                 });
         } else {
             this.uiDataSource.instructionText = '';

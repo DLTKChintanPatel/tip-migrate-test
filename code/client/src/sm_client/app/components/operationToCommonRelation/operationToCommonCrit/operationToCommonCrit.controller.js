@@ -1,4 +1,4 @@
-// LINT_TAG 7AC4D677E3CD800CBABFDB13038423E4A9193BEBBEEFFACCB661315E614B2319
+// LINT_TAG 65F2AD819981B4DCF42C9C938AD1F90341D7057546A78793ABE85D4B8E48142D
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelation from '../operationToCommonRelation.controller';
@@ -287,7 +287,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
             "warehouse":           row.warehouse ? row.warehouse : null,
             "businessUnit":        row.businessUnit,
             "loginId":             this.userData.loginId,
-            "ipOperationtoCritPk": row.ipOperationCritToPk ? row.ipOperationtoCritPk : 0,
+            "ipOperationToCritPk": row.ipOperationToCritPk ? row.ipOperationToCritPk : 0,
             "isNew":               row.isNew ? row.isNew : false
         };
         this.operationToCommonCritService.saveOperationToCommonCritData(params).then(data =>{
@@ -324,6 +324,7 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                 "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
                 "criteriaCode":  selectedCriteriaRelationToBeDeactivated[0].criteriaCode,
                 "businessUnit":  selectedCriteriaRelationToBeDeactivated[0].businessUnit,
+                "warehouse":     selectedCriteriaRelationToBeDeactivated[0].warehouse,
                 "loginId":       this.userData.loginId
             };
             this.operationToCommonCritService.deleteOperationToCommonCriteria(params).then(data =>{

@@ -1,4 +1,4 @@
-// LINT_TAG FA822211DF33D6451122691BE3F8972FCC62D245B32E7474C432DDF8E44A4C96
+// LINT_TAG BD0BDF6C8F0EB41F6BD7596647B1E71E0A735105EB364B4B96C4EDAD3A5811C6
 'use strict';
 
 class amSpecificCriteriaDetailService {
@@ -6,7 +6,7 @@ class amSpecificCriteriaDetailService {
         this.dataService = dataService;
     }
 
-    getDescriptionListsData(){
+    getDescriptionListsData() {
         return this.dataService.getAmCriteriaDropDownInfo().then(result => result.data);
     }
 
