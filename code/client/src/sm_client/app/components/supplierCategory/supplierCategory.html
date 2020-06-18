@@ -638,7 +638,7 @@
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:265px;" ng-attr-title="{{vm.vari[0].DEFAULT_RATING_ALERT_NOTIFICATION}}">{{vm.vari[0].DEFAULT_RATING_ALERT_NOTIFICATION}}</label>
                     <hr class="sqm-hr">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}">{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}</label>
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}" ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}</label>
                         <div class="row">
                             <div class="col-xs-12">
                                 <input type="text" class="form-control" ng-model="vm.ratingAlertUser" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" maxlength="8" name="none" autocomplete="off"/>
@@ -767,7 +767,7 @@
                             <div class="col-sm-1 col-md-3"> </div>
                             <div class="col-sm-11 col-md-9">
                                 <div class="equal-margin">
-                                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}">{{vm.vari[0].SCALE_FACTOR}}</label>
+                                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}" ng-mouseenter="vm.openHelpInfo('Scale_Factors', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SCALE_FACTOR}}</label>
                                     <hr class="sqm-hr">
                                 </div>
                             <tipgrid gridcontainer="vm.poDeliveryGridContainer" gridconfig="vm.poDeliveryGridConfig" results="vm.poDeliveryScaleData" gridcanedit="vm.poScaleGridCanEdit"></tipgrid>

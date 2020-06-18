@@ -1,4 +1,4 @@
-// LINT_TAG 1B01EC6974658E0354FE3C5CCCA49C95BFAF8CC39D709C51ADA02CA119D577F
+// LINT_TAG 69B6E02AEB0535E532640FC4075AE1DF53B1B605287497066A9ABE29F9F416CA
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -686,6 +686,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         this.domain.isCreatingNewSpecificInstruction = false;
                         this.domain.isDataModified = false;
                         this.domain.saveDataDisable = true;
+                        this.domain.auditTrailDisable = false;
                         this.domain.isCopyHeaderDisable = true;
                         data.snSpecificInstruction.specificInstruction = angular.copy(this.specificInstructionRecord.specificInstruction);
                         this.specificInstructionRecord = data.snSpecificInstruction;

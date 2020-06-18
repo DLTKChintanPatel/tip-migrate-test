@@ -1,4 +1,4 @@
-// LINT_TAG CFF8A7D5BD3FA69E3B1D95BAFFDC4AD2D372F333B2B5EBAD8A06249FBC6066BD
+// LINT_TAG FDD4B78C2099C9E82BEA09B7D196D7E05533A18DA533F0AABF2EC233B192C5EC
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -251,6 +251,16 @@ class auditScheduleReportController extends auditAdministrationController {
 
     clearFields() {
         this.record = {};
+        this.record.waitingAudit = true;
+        this.record.startedAudit = false;
+        this.record.completedAudit = false;
+        this.record.groupBy = "A";
+        this.record.showInactive = false;
+        this.record.dateCreatedTo = new Date();
+        let fromDate = new Date();
+        fromDate.setDate(fromDate.getDate() - 180);
+        this.record.dateCreatedFrom = fromDate;
+        this.record.auditType = this.auditTypes;
     }
 }
 

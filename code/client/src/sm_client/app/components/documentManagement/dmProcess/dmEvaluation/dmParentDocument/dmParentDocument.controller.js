@@ -1,4 +1,4 @@
-// LINT_TAG 196F6F328A4D969210BCECA49691A06E6DFF5B283972A3F95520648C2824385D
+// LINT_TAG AC4C27F99606A0D5AA4E6BCA547E923F481109FD4BF89174356408CED84BF700
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -812,8 +812,8 @@ class DmParentDocumentController extends dmEvaluationController {
 
     loadCommentData(dmType) {
         this.commentsForType = undefined;
+        this.commentAttachmentSetting.attachmentGrp = dmType ? dmType.attachGrpEval : 0;
         if (dmType && dmType.evalMtsn > 0) {
-            this.commentAttachmentSetting.attachmentGrp = dmType.attachGrpEval;
             let memoRequestDto = {
                 "moduleType":   "DM",
                 "rStatus":      "A",

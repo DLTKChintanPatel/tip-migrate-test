@@ -1,4 +1,4 @@
-// LINT_TAG 1000B9B8784CCE0903D2F2CB6A191370502FA442BB3ADBC8442F00DCDC807441
+// LINT_TAG 486CAD0FF98BDDB2AB240E3B3BF945EAA654118442F3F06AB2F7FA072F3F5CC2
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1878,9 +1878,7 @@ class ncDispositionController extends NonconformanceController {
                         let ncsn = this.ncData.ncRecord.ncsn;
                         let parentSerials = this.ncRecord.ncSerials;
                         this.ncData = {};
-                        this.ncData.ncRecord = {};
-                        this.ncData.ncRecord.ncsn = ncsn;
-                        this.ncData.ncRecord.ncSerials = parentSerials;
+                        this.ncData.ncRecord = this.ncRecord;
                         if (this.ncLineItem.dispPn) {
                             this.ncData.ncPn = this.ncLineItem.dispPn;
                             this.ncData.ncRecord.ncPn = this.ncLineItem.dispPn;
@@ -1901,6 +1899,7 @@ class ncDispositionController extends NonconformanceController {
                         this.domain.parentNcData = angular.copy(this.ncRecord);
                         this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
                         this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
+                        this.dataService.tempNcData.lineQty = this.ncLineItem.lineQty;
                         this.dataService.childNcCreating = true;
                         this.dataService.priviousState = this.$state.current.name;
                         this.navigateToIdentification( null, true);
@@ -2024,6 +2023,16 @@ class ncDispositionController extends NonconformanceController {
             if ( pass ) {
                 this.domain.setNcType( ncType );
                 this.domain.ncTypeObject = ncType;
+                this.ncData.ncRecord = this.ncRecord;
+                if (this.ncLineItem.dispPn) {
+                    this.ncData.ncPn = this.ncLineItem.dispPn;
+                    this.ncData.ncRecord.ncPn = this.ncLineItem.dispPn;
+                }
+                if (this.ncLineItem.dispPnSn) {
+                    this.ncData.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
+                    this.ncData.ncRecord.ncLineDCompSerialNum = this.ncLineItem.dispPnSn;
+                }
+                this.domain.setNcData(this.ncData);
                 this.dataService.tempNcType = this.ncType;
                 this.dataService.tempNcData = this.ncData;
                 this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
@@ -4978,7 +4987,7 @@ class ncDispositionController extends NonconformanceController {
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.ncTraceableHistoryData = data.data.traceList || [];
-                if (data.data.traceList.length == 0) {
+                if (!data.data.traceList || data.data.traceList.length == 0) {
                     let warningMessage = this.vari[0].NO_NC_TRACEABLE_HISTORY_FOR_ITEM;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

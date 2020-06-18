@@ -1,4 +1,4 @@
-// LINT_TAG E82818E4CCE9AEA9D4AE04C180ABAC290981550EE832E7BB0275660CFD3CDA3B
+// LINT_TAG 8E2E7EEE17E21A697010DEEFDB69981DE960C91EB3974A113FB5C4A489CD3DD3
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -21,6 +21,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         var self = this;
 
         this.amSpecificCriteriaHistoryListGridContainer = this.enums.AM_SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
+        this.amSpecificCriteriaHistoryListGenericName = this.enums.AM_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME;
         $scope.$on( 'tip:logout', () => {
             $log.info( "amSpecificCriteriaDetail tip:logout" );
             self.removeOrAddListeners( false );
@@ -353,7 +354,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             "enabled": false
         };
         gridConfig.scrolling = {
-            "mode": "virtual"
+            "mode": 'virtual'
         };
         gridConfig.height = 300;
         gridConfig.pageSize = 10;
@@ -388,9 +389,9 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         gridConfig.onInitNewRow = ( e ) => {
             $log.info( 'onInitNewRow', e );
         };
-        gridConfig.stateStoring = initGridStateStoring( self, self.amSpecificCriteriaListGridContainer, self.amSpecificCriteriaListGenericName );
+        gridConfig.stateStoring = initGridStateStoring(self, self.amSpecificCriteriaHistoryListGridContainer, self.amSpecificCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.amSpecificCriteriaListGridContainer, self.amSpecificCriteriaListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+            getToolBarConfig( e, self, self.amSpecificCriteriaHistoryListGridContainer, self.amSpecificCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
             //Add pivot grid button
             activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
         };

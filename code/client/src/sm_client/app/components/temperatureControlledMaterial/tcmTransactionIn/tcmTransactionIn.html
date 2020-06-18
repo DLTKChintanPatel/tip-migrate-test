@@ -31,7 +31,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-model="vm.currentRecord.transactionType" value="WorkOrder"
+                                <label><input type="radio" ng-model="vm.currentRecord.transactionType" value="WorkOrder"
                                     ng-disabled="vm.transactionGridData.length"
                                     ng-change="vm.valueChanged($event,'transactionType')" />
                                 {{vm.vari[0].WORK_ORDER}}</label>

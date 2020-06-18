@@ -1,4 +1,4 @@
-// LINT_TAG D7E24A094809B23A0E47993CD8C53B55373A9CAE80E86F28DD07C2A3CD78E478
+// LINT_TAG 7356B8895DC7C65BBE98A3E8BA08E7D22F3F261246C77176B17042E287D5C90C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -26,6 +26,7 @@ class AmSpecificCriteriaController extends ComponentController {
         }
 
         this.domain.accessType = this.userData.menuAccessMap.AMfrmAmCriteria389.accessType;
+        this.domain.isScreenReadOnly =  this.domain.accessType == 'E' ? false : true;
     }
 
     isReviewApprovalEnabled () {
