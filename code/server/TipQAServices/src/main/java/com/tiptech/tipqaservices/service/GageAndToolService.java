@@ -974,6 +974,8 @@ public class GageAndToolService {
                 GtMaster newGtMaster = new GtMaster();
                 copyProperties(req, newGtMaster);     
                 this.initializeGtMaster(newGtMaster);
+				newGtMaster.setGtStatusCode("NEW");
+                newGtMaster.setLastCalDate(null);
                 newGtMaster.setWhoModified(loginid);
                 newGtMaster.setDateModified(now);
                 newGtMaster.setToolNumRev(new Long(1));
