@@ -153,7 +153,7 @@ class ItemMasterSnControl extends ItemMasterController {
             this.itemMasterRecord.lastSerialNumberUsed = rowData[0].lastSerialNumberUsed;
             this.dataChanged();
         } else {
-            if (rowData && rowData[0].partNumber && rowData[0].lastSerialNumberUsed != "") {
+            if (rowData && rowData[0].partNumber && rowData[0].startingSerialNumber != "") {
                 this.itemMasterRecord.partFamily = rowData[0].partNumber;
                 this.itemMasterRecord.patternNumber = rowData[0].patternNumber;
                 this.itemMasterRecord.startingSerialNumber = "";
@@ -241,7 +241,7 @@ class ItemMasterSnControl extends ItemMasterController {
                     };
                 } else {
                     if (this.itemMasterRecord.serialNumberUniqueness == "F" && this.itemMasterRecord.partFamily && (this.itemMasterRecord.partNumber != this.itemMasterRecord.partFamily)) {
-                        if(data.data.gItemMaster.lastSerialNumberUsed != "") {
+                        if(data.data.gItemMaster.startingSerialNumber != "") {
                             this.itemMasterRecord.startingSerialNumber = "";
                             this.itemMasterRecord.lastSerialNumberUsed = "";
                             this.itemMasterRecord.endingSerialNumber = "";

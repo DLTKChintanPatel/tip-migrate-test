@@ -1,16 +1,16 @@
 <div role="tabpanel" class="tab-pane active" id="am_esc_list">
     <div id="" class="white-bk">
         <div class="row">
-            <div class="col-md-9 col-sm-12">
-                <div class="col-xs-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Audit_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUDIT_TYPE}}</label>&nbsp;
-                    <input id="desc" type="text" ng-model="vm.domain.auditTypeQuery" name="desc" autocomplete="off">
-                    <button class="btn btn-sm btn-default" style="margin-left: -4px;margin-top: -2px;line-height: 1.3;" ng-click="vm.openAuditTypeFind()">
-                        <i class="fa fa-ellipsis-v noMargin"></i>
-                    </button>
-                </div>
+            <div class="col-md-6">
+                <label ng-mouseenter="vm.openHelpInfo('Audit_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUDIT_TYPE}}</label>&nbsp;
+                <input id="desc" type="text" class="form-control" ng-model="vm.domain.auditTypeQuery" name="desc" autocomplete="off">
+                <span ng-click="vm.openAuditTypeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px; margin-top: 6px;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <!-- <button class="btn btn-sm btn-default" style="margin-left: -4px;margin-top: -2px;line-height: 1.3;" ng-click="vm.openAuditTypeFind()">
+                    <i class="fa fa-ellipsis-v noMargin"></i>
+                </button> -->
             </div>
-            <div class="col-md-3 col-sm-12">
+            <div class="col-md-3"></div>
+            <div class="col-md-3">
                 <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].CLEAR}}"
                     ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].QUERY}}"
@@ -18,15 +18,19 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-md-9 col-sm-12">
+            <div class="col-md-6">
                 <label ng-mouseenter="vm.openHelpInfo('Sequence_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SEQUENCE_NUMBER}}</label>&nbsp;
-                <input type="number" ng-model="vm.domain.sequenceQuery">
+                <input type="number" class="form-control" ng-model="vm.domain.sequenceQuery">
             </div>
         </div>
         <div class="row">
-            <div class="col-md-9 col-sm-12">
+            <div class="col-md-3">
                 <label ng-mouseenter="vm.openHelpInfo('Date_Next_Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}</label>&nbsp;
-                <input type="date" ng-model="vm.domain.fromQuery">&nbsp;&mdash;&nbsp;<input type="date" ng-model="vm.domain.toQuery">
+                <input type="date" class="form-control" ng-model="vm.domain.fromQuery">
+            </div>
+            <div class="col-md-3">
+                <label>&nbsp;</label>
+                <input type="date" class="form-control" ng-model="vm.domain.toQuery">
             </div>
         </div>
     </div>
