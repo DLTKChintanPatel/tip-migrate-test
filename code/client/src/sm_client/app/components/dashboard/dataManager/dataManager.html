@@ -71,6 +71,86 @@
                         </div>
                     </div>
                 </div>
+                <div class="row margin-btn-rows" ng-show="vm.addDataSet.dataSource">
+                    <div class="col-md-12 col-sm-12">
+                        <div class="col-md-8 col-sm-8 col-xs-8">
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].LIMITS}}">{{vm.vari[0].LIMITS}}</legend>
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-2 col-sm-2 col-xs-2"></div>
+                                        <div class="col-md-2 col-sm-2 col-xs-2">
+                                            <label> {{vm.vari[0].HIGH_ALARM }}</label>
+                                        </div>
+                                        <div class="col-md-2 col-sm-2 col-xs-2">
+                                            <label> {{vm.vari[0].HIGH_ALERT }} </label>
+                                        </div>
+                                        <div class="col-md-2 col-sm-2 col-xs-2">
+                                            <label> {{vm.vari[0].LOW_ALERT }}</label>
+                                        </div>
+                                        <div class="col-md-2 col-sm-2 col-xs-2">
+                                            <label> {{vm.vari[0].LOW_ALERM }} </label>
+                                        </div>
+                                    </div>
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-2 col-sm-2 col-xs-2">
+                                            <label> {{vm.vari[0].VALUES }}</label>
+                                        </div>
+                                        <div class="col-md-2 col-sm-2 col-xs-2">
+                                            <span><input size="8px" type="text" ng-disabled="vm.screenIsViewOnly" ng-change="" ng-model="vm.addDataSet.alarmHigh"> </span>
+                                        </div>
+                                        <div class="col-md-2 col-sm-2 col-xs-2">
+                                            <span><input size="8px" type="text" ng-disabled="vm.screenIsViewOnly" ng-change="" ng-model="vm.addDataSet.alertHigh"> </span>
+                                        </div>
+                                        <div class="col-md-2 col-sm-2 col-xs-2">
+                                            <span><input size="8px" type="text" ng-disabled="vm.screenIsViewOnly" ng-change="" ng-model="vm.addDataSet.alertLow"> </span>
+                                        </div>
+                                        <div class="col-md-2 col-sm-2 col-xs-2">
+                                            <span><input size="8px" type="text" ng-disabled="vm.screenIsViewOnly" ng-change="" ng-model="vm.addDataSet.alarmLow"> </span>
+                                        </div>
+                                    </div>
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-2 col-sm-2 col-xs-2">
+                                            <label> {{vm.vari[0].TRENDS }}</label>
+                                        </div>
+                                        <div class="col-md-2 col-sm-2 col-xs-2">
+                                            <span><input size="8px" type="text" ng-disabled="vm.screenIsViewOnly" ng-change="" ng-model="vm.addDataSet.trendHigh"> </span>
+                                        </div>
+                                        <div class="col-md-2 col-sm-2 col-xs-2"></div>
+                                        <div class="col-md-2 col-sm-2 col-xs-2">
+                                            <span><input size="8px" type="text" ng-disabled="vm.screenIsViewOnly" ng-change="" ng-model="vm.addDataSet.trendLow"> </span>
+                                        </div>
+                                        <div class="col-md-2 col-sm-2 col-xs-2"></div>
+                                    </div>
+                            </fieldset>
+                        </div>
+                        
+                        <div class="col-md-4 col-sm-4 col-xs-4">
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATA_POINTS}}">{{vm.vari[0].DATA_POINTS}}</legend>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-12 col-sm-12">
+                                        <div class="col-md-6 col-sm-6">
+                                            <label> {{vm.vari[0].POINTS_TO_PLOT }} </label>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <span><input size="8px" type="text" ng-disabled="vm.screenIsViewOnly" ng-change="" ng-model="vm.addDataSet.pointsToPlot"> </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-12 col-sm-12">
+                                        <div class="col-md-6 col-sm-6">
+                                            <label> {{vm.vari[0].POINTS_TO_STORE }} </label>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <span><input size="8px" type="text" ng-disabled="vm.screenIsViewOnly" ng-change="" ng-model="vm.addDataSet.pointsToSave"> </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
                 <div class="panel panel-default column-builder">
                     <div class="panel-heading" style="background-color:white;color:black;"> {{ vm.vari[0].COLUMN_BUILDER }} </div>
                     <div class="panel-body" style="background-color:white;color:black;">
@@ -109,6 +189,19 @@
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-12 col-sm-12">
+                    <div class="col-md-5 col-sm-5 col-xs-5">
+                        <label> {{vm.vari[0].DATE_REVISED }} </label>
+                        <span><input size="25px" type="text" ng-disabled="true" ng-change="" ng-model="vm.addDataSet.dateModified"> </span>
+                    </div>
+                    <div class="col-md-4 col-sm-4 col-xs-4">
+                        <label> {{vm.vari[0].REVISED_BY }} </label>
+                        <span><input type="text" ng-disabled="true" ng-change="" ng-model="vm.addDataSet.whoModified"> </span>
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-3"></div>
                 </div>
             </div>
             <div class="modal-footer">

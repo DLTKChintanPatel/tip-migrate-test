@@ -1,4 +1,4 @@
-// LINT_TAG D85A6303091CCDC99738E56D72D9F8C60CAB5FEB9965E0F560140B940602725D
+// LINT_TAG C32A20C71F0D61EC162639FEC6634DD2B04536937AB5233B7166AA81D6392B0D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -185,7 +185,12 @@ class DataManagerController extends ComponentController {
         this.addDataSet.aggregateColumns = [];
         this.addDataSet.aggregateColumn = 0;
         this.addDataSet.aggregateFunction = '';
+        this.addDataSet.pointsToPlot = 100;
+        this.addDataSet.pointsToSave = 9999;
         this.queryView = [];
+        let currentDate = this.dateToFrmtDateDetailed(new Date());
+        this.addDataSet.dateModified = currentDate;
+        this.addDataSet.whoModified = this.userData.loginId;
     }
 
     loadAddDataSetModalWithRecordData() {
@@ -225,6 +230,17 @@ class DataManagerController extends ComponentController {
                         self.addDataSet.columnsToSelect = recordDetails.columnList;
                         self.addToSelectedColumns();
                         self.loadExistingQuery();
+
+                        self.addDataSet.pointsToPlot = recordDetails.pointsToPlot;
+                        self.addDataSet.pointsToSave = recordDetails.pointsToSave;
+                        self.addDataSet.alertHigh = recordDetails.alertHigh;
+                        self.addDataSet.alertLow = recordDetails.alertLow;
+                        self.addDataSet.alarmHigh = recordDetails.alarmHigh;
+                        self.addDataSet.alarmLow = recordDetails.alarmLow;
+                        self.addDataSet.trendHigh = recordDetails.trendHigh;
+                        self.addDataSet.trendLow = recordDetails.trendLow;
+                        self.addDataSet.dateModified = self.dateToFrmtDateDetailed(recordDetails.dateModified);
+                        self.addDataSet.whoModified = recordDetails.whoModified;
                     });
                     // var promise1 = this.fetchFieldsForQueryType(recordDetails.queryType).then(function (ret) {
                     //     self.fieldsForQueryType = ret.data;
@@ -556,6 +572,15 @@ class DataManagerController extends ComponentController {
         } else {
             dataToBeSaved["businessUnit"] = this.userData.businessUnit;
         }
+        
+        dataToBeSaved.highAlert = this.addDataSet.alertHigh;
+        dataToBeSaved.lowAlert = this.addDataSet.alertLow;
+        dataToBeSaved.highAlarm = this.addDataSet.alarmHigh;
+        dataToBeSaved.lowAlarm = this.addDataSet.alarmLow;
+        dataToBeSaved.trendLow = this.addDataSet.trendLow;
+        dataToBeSaved.trendHigh = this.addDataSet.trendHigh;
+        dataToBeSaved.pointsToSave = this.addDataSet.pointsToPlot;
+        dataToBeSaved.pointsToPlot = this.addDataSet.pointsToSave;
 
         this
             .dataService[methodToBeCalled](dataToBeSaved)
