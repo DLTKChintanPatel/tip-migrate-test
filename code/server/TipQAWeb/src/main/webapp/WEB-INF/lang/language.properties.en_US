@@ -10038,3 +10038,6 @@ SERIAL_NUMS_MUST_LESS_EQUAL_THAN_LOT_QTY = Serial Numbers must be less than or e
 POINTS_TO_PLOT = Points to Plot
 CIRCLE_GAUGE = Circle Gauge
 CHARTING = Charting
+ALLOW_FREEFORM_DATASETS = Allow Freeform Data Manager Query Builder Datasets on the Dashboard
+ALLOW_FREEFORM_DATASETS_WARNING = Allowing freeform dataset can make the system vulnerable to SQL-INJECTION attack
+ALLOW_USER_MANAGE_FREEFORM_DATASET = Allow user to  manage Freeform Datasets within the Data Manager
