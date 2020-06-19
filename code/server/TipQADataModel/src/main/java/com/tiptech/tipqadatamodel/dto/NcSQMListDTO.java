@@ -1,4 +1,4 @@
-// LINT_TAG BA80AA5CF45A0AA0C9392149A5D2D5DAB8B943DF9789E029919F835A0057DD4C
+// LINT_TAG 980971C297A7039F72D0CC859F1FB9536A9D148085666A6F262B45B69413EE5A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -123,6 +123,8 @@ public class NcSQMListDTO {
     private String countryCode;
     private String binLocationCode;
     private String lotNumber;
+    private String productGroup;
+    private String productSubgroup;
 
     public void setNcFailChain(String ncFailChain) {
         this.ncFailChain = ncFailChain;
@@ -744,5 +746,21 @@ public class NcSQMListDTO {
 
     public void setNcDateDis(Date ncDateDis) {
         this.ncDateDis = ncDateDis;
+    }
+
+    public String getProductGroup() {
+        return productGroup;
+    }
+
+    public void setProductGroup(String productGroup) {
+        this.productGroup = productGroup;
+    }
+
+    public String getProductSubgroup() {
+        return productSubgroup;
+    }
+
+    public void setProductSubgroup(String productSubgroup) {
+        this.productSubgroup = productSubgroup;
     }
 }
