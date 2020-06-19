@@ -1237,7 +1237,7 @@ class AuditResultController extends AuditProcessController {
         if ( rowData.amResult.critType == 'X') {
             instMemoReqDto.mtsn = rowData.amResult.blankInstMtsn;
         }
-        if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0 && rowData.rStatus == 'A') {
+        if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0 && (rowData.rStatus == 'A' || rowData.amResult.critType == 'X')) {
             this.auditResultService.getMemoText(instMemoReqDto)
                 .then(data => {
                     this.uiDataSource.instructionText = data.text;
