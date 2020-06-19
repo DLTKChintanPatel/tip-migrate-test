@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang.StringUtils;
+import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.util.Strings;
@@ -438,6 +439,7 @@ public class InterfaceDAO {
 
             Session session = sessionFactory.getCurrentSession();
 
+            logger.log(Level.DEBUG, "MRAS : The query to update the agent status is : "+sql.toString());
             SQLQuery query = session.createSQLQuery(sql.toString());
 
             query.setParameter("RunOnce", EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue());
@@ -492,6 +494,7 @@ public class InterfaceDAO {
 		sql.append("order by INTERFACE_TYPE, AGENT_TYPE ");
 
         Session session = sessionFactory.getCurrentSession();
+        logger.log(Level.DEBUG, "MRAS : The getAgentsInfoByServer query is : "+sql.toString());
         SQLQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameter("agentServer", agentServer);
@@ -505,17 +508,20 @@ public class InterfaceDAO {
         }
 
         List<Object[]> agentsInfo = query.list();
-        for (Object[] queryResult : agentsInfo) {
+        if(agentsInfo != null && agentsInfo.size() > 0) {
+            logger.log(Level.DEBUG, "MRAS : The number of agents to run are : "+agentsInfo.size());
+            for (Object[] queryResult : agentsInfo) {
 
-            try {
-                AgentInfoDTO dto = new AgentInfoDTO(queryResult);
-                response.add(dto);
-            } catch (IOException ioe) {
-                //Ignore unrecognized property exception. We don't need to log these error
+                try {
+                    AgentInfoDTO dto = new AgentInfoDTO(queryResult);
+                    response.add(dto);
+                } catch (IOException ioe) {
+                    //Ignore unrecognized property exception. We don't need to log these error
 //                logger.error(ioe);
-                //ioe.printStackTrace();
-            } catch (Exception ex) {
-                logger.error(ex);
+                    //ioe.printStackTrace();
+                } catch (Exception ex) {
+                    logger.error(ex);
+                }
             }
         }
 
