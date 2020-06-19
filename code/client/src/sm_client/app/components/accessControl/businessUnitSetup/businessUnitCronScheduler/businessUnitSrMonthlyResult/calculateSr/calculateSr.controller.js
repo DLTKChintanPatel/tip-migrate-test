@@ -1,4 +1,4 @@
-// LINT_TAG CEC1C9EE5C8CEF6F0622024665D14464A0790A7DB7014CD64DB376D658FB4C7A
+// LINT_TAG B4D828A41121CF887D63E0509BA4F5F89E7DFCEF9143EC0A9F79F24D4CF6F905
 'use strict';
 import businessUnitSrMonthlyResult from '../businessUnitSrMonthlyResult.controller';
 import lodash from 'lodash';
@@ -59,10 +59,10 @@ class calculateSrController extends businessUnitSrMonthlyResult {
             }
         }
         if (this.TSrMonthlyResultOptions.MonthBtns == "trbRange") {
-            this.startYYYY = parseInt(this.TSrMonthlyResultOptions.DateGreater.substring(0, 4));
-            this.startMM = parseInt(this.TSrMonthlyResultOptions.DateGreater.substring(5, 7));
-            this.endYYYY = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(0, 4));
-            this.endMM = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(5, 7));
+            this.endYYYY = parseInt(this.TSrMonthlyResultOptions.DateGreater.substring(0, 4));
+            this.endMM = parseInt(this.TSrMonthlyResultOptions.DateGreater.substring(5, 7));
+            this.startYYYY = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(0, 4));
+            this.startMM = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(5, 7));
         }
     }
 
@@ -76,10 +76,10 @@ class calculateSrController extends businessUnitSrMonthlyResult {
             }
         }
         if (this.TSrMonthlyResultOptions.MonthBtns == "trbRange") {
-            this.startYYYY = parseInt(this.TSrMonthlyResultOptions.DateGreater.substring(0, 4));
-            this.startMM = parseInt(this.TSrMonthlyResultOptions.DateGreater.substring(5, 7));
-            this.endYYYY = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(0, 4));
-            this.endMM = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(5, 7));
+            this.endYYYY = parseInt(this.TSrMonthlyResultOptions.DateGreater.substring(0, 4));
+            this.endMM = parseInt(this.TSrMonthlyResultOptions.DateGreater.substring(5, 7));
+            this.startYYYY = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(0, 4));
+            this.startMM = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(5, 7));
         }
         this.valueChanged();
     }
