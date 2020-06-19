@@ -1,4 +1,4 @@
-// LINT_TAG C0309DE59F1E3813D61C1430940CE08F6C6C536B142C0DDE5CBE3DEAE4AEDAB8
+// LINT_TAG 54A75B5CDDB208BCD9DCDAB5C7131A85198E7B0EA2C9B0E9E9A9C50496DA33A7
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -207,11 +207,18 @@ class AuditListController extends AuditProcessController {
         this.gridConfig.columnAutoWidth = true;
         this.gridConfig.wordWrapEnabled = true;
         this.gridConfig.paging = {
-            "pageSize": 10
+            "enabled":  false,
+            "pageSize": 16
         };
         this.gridConfig.height = 500;
-        this.gridConfig.scrolling.columnRenderingMode = 'virtual';
-        this.gridConfig.scrolling.rowRenderingMode = 'virtual';
+        this.gridConfig.scrolling = {
+            "mode": 'standard'
+        };
+        let superOnRowScroll = this.gridConfig.onRowScroll;
+        this.gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
+        };
         this.gridConfig.onRowClick = (e) => {
             $log.info('onRowClick');
 
@@ -348,6 +355,7 @@ class AuditListController extends AuditProcessController {
                     if (self.auditListGridData.length > 0) {
                         self.domain.setSelectedListRow(null);
                         self.domain.currentAuditRecordIndex = 0;
+                        this.domain.setSelectedListRow(self.auditListGridData[0]);
                     } else {
                         self.clearHeaderInfo(self.parentScope);
                     }
