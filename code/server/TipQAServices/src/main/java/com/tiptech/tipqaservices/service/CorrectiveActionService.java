@@ -1175,7 +1175,7 @@ public class CorrectiveActionService extends BaseDAO {
                     }
                 }
 
-                if("WCA".equals(caRecord.getCaStatus()) && ((caRecord.getCaDateReq() != null && !caRecord.getCaDateReq().equals(originalCaRecord.getCaDateReq())) || (caRecord.getCaDateReq() == null && originalCaRecord.getCaDateReq() != null) || (caRecord.getCaExtension() != null && caRecord.getCaExtension().equals(originalCaRecord.getCaExtension())))) {
+                if("WCA".equals(caRecord.getCaStatus()) && ((caRecord.getCaDateReq() != null && !caRecord.getCaDateReq().equals(originalCaRecord.getCaDateReq())) || (caRecord.getCaDateReq() == null && originalCaRecord.getCaDateReq() != null) || (caRecord.getCaExtension() != null && !caRecord.getCaExtension().equals(originalCaRecord.getCaExtension())) || (caRecord.getCaExtension() == null && originalCaRecord.getCaExtension() != null))) {
                     Date date = null;
                     if (caRecord.getCaExtension() != null) {
                         date = caRecord.getCaExtension();
