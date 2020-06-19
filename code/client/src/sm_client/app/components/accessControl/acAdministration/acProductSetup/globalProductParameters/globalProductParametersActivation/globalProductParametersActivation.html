@@ -131,6 +131,22 @@
                         </div>
                     </div>
                 </fieldset>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DASHBOARD}}">{{vm.vari[0].DASHBOARD}}</legend>
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6 text-right">
+                            <label class="wrap-lablel" style="width:170px;color:red;" ng-attr-title="{{vm.vari[0].ALLOW_FREEFORM_DATASETS}}">{{vm.vari[0].ALLOW_FREEFORM_DATASETS}}</label>
+                        </div>
+                        <div class="col-sm-6 col-md-6" style="padding-left: 0;">
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowFreeFormDataset">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6 text-right">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ALLOW_FREEFORM_DATASETS_WARNING}}">{{vm.vari[0].ALLOW_FREEFORM_DATASETS_WARNING}}</label>
+                        </div>
+                    </div>
+                </fieldset>
             </div>
         </div>
     </div>
