@@ -1,4 +1,4 @@
-// LINT_TAG 6C10FAAFD818B8E65CDD87C21449503959D11A4A987889E8094EC75814089DD8
+// LINT_TAG FEF7665C6A52CB6B553B2E42C824C4111351AEEAADE0F047B4B4F84A52634D34
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,8 @@ package com.tiptech.tipqadatamodel.dto;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -46,10 +48,20 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
 
     private String queryType;
     private String whoModified;
+    private Date dateModified;
     private String aggregateFunction;
     private String aggregateColumn;
 
-    private Long pointsToPlot;
+
+    private BigDecimal trendLow;
+    private BigDecimal trendHigh;
+    private long pointsToPlot;
+    private long pointsToSave;
+    private long alertHigh;
+    private long alertLow;
+    private long alarmHigh;
+    private long alarmLow;
+    private String drillDownTable;
     private Long chartPointsToPlot;
 
     public String getQuery() {
@@ -284,12 +296,84 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
         this.executeBusinessUnit = executeBusinessUnit;
     }
 
-    public Long getPointsToPlot() {
+    public BigDecimal getTrendLow() {
+        return trendLow;
+    }
+
+    public void setTrendLow(BigDecimal trendLow) {
+        this.trendLow = trendLow;
+    }
+
+    public BigDecimal getTrendHigh() {
+        return trendHigh;
+    }
+
+    public void setTrendHigh(BigDecimal trendHigh) {
+        this.trendHigh = trendHigh;
+    }
+
+    public long getPointsToPlot() {
         return pointsToPlot;
     }
 
-    public void setPointsToPlot(Long pointsToPlot) {
+    public void setPointsToPlot(long pointsToPlot) {
         this.pointsToPlot = pointsToPlot;
+    }
+
+    public long getPointsToSave() {
+        return pointsToSave;
+    }
+
+    public void setPointsToSave(long pointsToSave) {
+        this.pointsToSave = pointsToSave;
+    }
+
+    public long getAlertHigh() {
+        return alertHigh;
+    }
+
+    public void setAlertHigh(long alertHigh) {
+        this.alertHigh = alertHigh;
+    }
+
+    public long getAlertLow() {
+        return alertLow;
+    }
+
+    public void setAlertLow(long alertLow) {
+        this.alertLow = alertLow;
+    }
+
+    public long getAlarmHigh() {
+        return alarmHigh;
+    }
+
+    public void setAlarmHigh(long alarmHigh) {
+        this.alarmHigh = alarmHigh;
+    }
+
+    public long getAlarmLow() {
+        return alarmLow;
+    }
+
+    public void setAlarmLow(long alarmLow) {
+        this.alarmLow = alarmLow;
+    }
+
+    public String getDrillDownTable() {
+        return drillDownTable;
+    }
+
+    public void setDrillDownTable(String drillDownTable) {
+        this.drillDownTable = drillDownTable;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
     }
 
     public Long getChartPointsToPlot() {

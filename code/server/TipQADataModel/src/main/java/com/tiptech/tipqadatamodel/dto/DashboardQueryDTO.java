@@ -1,4 +1,4 @@
-// LINT_TAG DF6C3E2D3424B4AC292EB98854758627D8AEBD8208A05A698181D6425E68E8F2
+// LINT_TAG 7599AAEA5AB1EED87B4572CBA5CC61BAA61ACB0F204E657D457164FA9746CB23
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -56,6 +57,11 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     List<Integer> columnList;
     String description;
     List<Map<String, Object>> conditions;
+
+    private BigDecimal trendLow;
+    private BigDecimal trendHigh;
+    private long pointsToSave;
+    private long pointsToPlot;
 
 
     public Long getgDashboardChartPK() {
@@ -343,6 +349,38 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
 
     public void setChartPointsToPlot(Long chartPointsToPlot) {
         this.chartPointsToPlot = chartPointsToPlot;
+    }
+
+    public BigDecimal getTrendLow() {
+        return trendLow;
+    }
+
+    public void setTrendLow(BigDecimal trendLow) {
+        this.trendLow = trendLow;
+    }
+
+    public BigDecimal getTrendHigh() {
+        return trendHigh;
+    }
+
+    public void setTrendHigh(BigDecimal trendHigh) {
+        this.trendHigh = trendHigh;
+    }
+
+    public long getPointsToSave() {
+        return pointsToSave;
+    }
+
+    public void setPointsToSave(long pointsToSave) {
+        this.pointsToSave = pointsToSave;
+    }
+
+    public long getPointsToPlot() {
+        return pointsToPlot;
+    }
+
+    public void setPointsToPlot(long pointsToPlot) {
+        this.pointsToPlot = pointsToPlot;
     }
 
     @Override

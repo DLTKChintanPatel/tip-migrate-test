@@ -1,4 +1,4 @@
-// LINT_TAG DB4CBEE6AF8313020BB74DB16216A132B7D571F569151645945331B3487C3939
+// LINT_TAG BD8901E743DF45C90EAE1A96B60CF7583687928037C37319348ECD6691FF6F11
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -206,6 +206,8 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         gDashboardConfigWeb.setAggregateFunction(query.getAggregateFunction());
         gDashboardConfigWeb.setAggregateColumn(query.getAggregateColumn());
 
+        setLimitValues(gDashboardConfigWeb, query);
+
         Map<String, Object> queryMap = Maps.newHashMap();
         if (query.getConditions() != null) {
             try {
@@ -241,10 +243,6 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             isScheduleTypeChange = true;
         }
         gDashboardConfigWeb.setItemId(query.getQueryId());
-//		gDashboardConfigWeb.setAlarmHigh(query.getHighAlarm());
-//		gDashboardConfigWeb.setAlarmLow(query.getLowAlarm());
-//		gDashboardConfigWeb.setAlertHigh(query.getHighAlert());
-//		gDashboardConfigWeb.setAlertLow(query.getLowAlert());
 //		gDashboardConfigWeb.setNextStartTime(query.getNextStartTime());
 //		gDashboardConfigWeb.setLastRunTime(query.getLastRunTime());
         gDashboardConfigWeb.setrStatus("A");
@@ -256,6 +254,8 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         gDashboardConfigWeb.setDateModified(utilDAO.getDBCurrentDate());
         gDashboardConfigWeb.setAggregateFunction(query.getAggregateFunction());
         gDashboardConfigWeb.setAggregateColumn(query.getAggregateColumn());
+
+        setLimitValues(gDashboardConfigWeb, query);
 
         Map<String, Object> queryMap = Maps.newHashMap();
         if (query.getConditions() != null) {
@@ -324,6 +324,17 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             LOGGER.error("Error fetching scheduled jobs", e);
         }
         return Lists.newArrayList();
+    }
+
+    private void setLimitValues(GDashboardConfigWeb gDashboardConfigWeb, DashboardQueryDTO query){
+        gDashboardConfigWeb.setAlarmHigh(query.getHighAlarm());
+        gDashboardConfigWeb.setAlarmLow(query.getLowAlarm());
+        gDashboardConfigWeb.setAlertHigh(query.getHighAlert());
+        gDashboardConfigWeb.setAlertLow(query.getLowAlert());
+        gDashboardConfigWeb.setTrendHigh(query.getTrendHigh());
+        gDashboardConfigWeb.setTrendLow(query.getTrendLow());
+        gDashboardConfigWeb.setPointsToPlot(query.getPointsToPlot());
+        gDashboardConfigWeb.setPointsToSave(query.getPointsToSave());
     }
 
 }
