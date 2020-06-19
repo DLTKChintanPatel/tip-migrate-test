@@ -1,4 +1,4 @@
-// LINT_TAG DB6ECD16BD91ACC29E8AF59E2E54B489DEED1AD758EA3FBAC9B01C708CBC903F
+// LINT_TAG DEF8A22CE2EAE6C878AE18693B9F4365A2B43AAE160D319EF73FBC8441D9A36B
 'use strict';
 import $log from 'hlog';
 
@@ -506,6 +506,18 @@ class ncListService {
                 "dataField": 'lotNumber',
                 "dataType":  'string',
                 "caption":   lang.LOT_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'productGroup',
+                "dataType":  'string',
+                "caption":   lang.PRODUCT_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'productSubgroup',
+                "dataType":  'string',
+                "caption":   lang.PRODUCT_SUB_GROUP
             }
         ];
         return columns;

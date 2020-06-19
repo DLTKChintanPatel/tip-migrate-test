@@ -88,7 +88,7 @@
                     <div class="col-sm-12">
                         <label ng-mouseenter="vm.openHelpInfo('Process_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -100,7 +100,7 @@
                     <div class="col-sm-12">
                         <label ng-mouseenter="vm.openHelpInfo('Commodity_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -112,7 +112,7 @@
                     <div class="col-sm-12">
                         <label ng-mouseenter="vm.openHelpInfo('Part_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -124,7 +124,7 @@
                     <div class="col-sm-12">
                         <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -175,7 +175,7 @@
                     <div class="col-sm-3">
                         <label ng-mouseenter="vm.openHelpInfo('Activate_Scheduled_Comments', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -197,7 +197,7 @@
                     <div class="col-sm-12">
                         <label ng-mouseenter="vm.openHelpInfo('Scheduled_Fields_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -209,7 +209,7 @@
                     <div class="col-sm-12">
                         <label ng-mouseenter="vm.openHelpInfo('Scheduled_Fields_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -221,7 +221,7 @@
                     <div class="col-sm-12">
                         <label ng-mouseenter="vm.openHelpInfo('Scheduled_Fields_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -233,7 +233,7 @@
                     <div class="col-sm-12">
                         <label ng-mouseenter="vm.openHelpInfo('Scheduled_Fields_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -245,7 +245,7 @@
                     <div class="col-sm-12">
                         <label ng-mouseenter="vm.openHelpInfo('Scheduled_Fields_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -264,9 +264,9 @@
                 <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
                 <input type="text" class="form-control"
                     ng-model="vm.domain.currentSelectedRecord.amTypeExt.notiTempltAssigned" ng-change="vm.dataModified()"
-                    ng-disabled="vm.screenIsViewOnly" />
+                    ng-disabled="vm.isScreenReadOnly" />
                 <span ng-click="vm.openNotificationTemplateFindForm('notiTempltAssigned')"
-                    ng-hide="vm.screenIsViewOnly"
+                    ng-hide="vm.isScreenReadOnly"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>

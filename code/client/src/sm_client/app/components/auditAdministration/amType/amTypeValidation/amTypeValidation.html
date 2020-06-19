@@ -6,7 +6,7 @@
                     <div class="col-sm-12">
                         <label ng-mouseenter="vm.openHelpInfo('Allow_Entry_of_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-model="vm.domain.currentSelectedRecord.forceSummary"
@@ -20,7 +20,7 @@
                     <div class="col-sm-12">
                         <label ng-mouseenter="vm.openHelpInfo('Allow_Entry_of_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-model="vm.domain.currentSelectedRecord.alwDateInspEdit"
@@ -34,7 +34,7 @@
                     <div class="col-sm-12">
                         <label ng-mouseenter="vm.openHelpInfo('Allow_Entry_of_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-model="vm.domain.currentSelectedRecord.alwDateCompleteEdit"
@@ -47,14 +47,14 @@
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED}}</label>
-                        <select class="form-control" ng-model="vm.domain.currentSelectedRecord.reqPassFail" ng-change="vm.dataChanged()" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
+                        <select ng-disabled="vm.isScreenReadOnly"  class="form-control" ng-model="vm.domain.currentSelectedRecord.reqPassFail" ng-change="vm.dataChanged()" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
                     </div>
                 </div> 
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label ng-mouseenter="vm.openHelpInfo('Require_Supplier_Site_Code_when', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-model="vm.domain.currentSelectedRecord.reqSupSiteCode"
@@ -68,7 +68,7 @@
                     <div class="col-sm-12">
                         <label ng-mouseenter="vm.openHelpInfo('Require_Approval_of_an_Audit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-model="vm.domain.currentSelectedRecord.reqApprovalBeforeComplete"

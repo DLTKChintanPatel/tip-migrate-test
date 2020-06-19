@@ -21,7 +21,18 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <tipgrid gridcontainer="vm.riIdentAuditGridContainer" savestate= "vm.saveGridConfigOkClick" deletestate= "vm.onGridConfigDeleteClick" selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.riIdentAuditGridContainer]"  gridconfig="vm.riIdentAuditGridConfig" results="vm.riIdentAuditGridData" lang="vm.vari[0]" pagescope="vm"></tipgrid>
+                        <tipgrid 
+                            gridcontainer="vm.riIdentAuditGridContainer" 
+                            savestate= "vm.saveGridConfigOkClick" 
+                            deletestate= "vm.onGridConfigDeleteClick" 
+                            stategenericname= "vm.riIdentAuditGenericName"
+                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.riIdentAuditGridContainer]"  
+                            gridconfig="vm.riIdentAuditGridConfig" 
+                            results="vm.riIdentAuditGridData" 
+                            securitygroups= "vm.securityGroups"
+                            lang="vm.vari[0]" 
+                            pagescope="vm">
+                        </tipgrid>
                     </div>
                 </div>
                 <div class="row">
@@ -31,7 +42,18 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <tipgrid gridcontainer="vm.riTransactAuditGridContainer" savestate= "vm.saveGridConfigOkClick" deletestate= "vm.onGridConfigDeleteClick" selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.riTransactAuditGridContainer]" gridconfig="vm.riTransactAuditGridConfig" results="vm.riTransactAuditGridData" lang="vm.vari[0]" pagescope="vm"></tipgrid>
+                        <tipgrid 
+                            gridcontainer="vm.riTransactAuditGridContainer" 
+                            savestate= "vm.saveGridConfigOkClick"
+                            deletestate= "vm.onGridConfigDeleteClick"
+                            stategenericname= "vm.riTransactAuditGenericName"
+                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.riTransactAuditGridContainer]" 
+                            gridconfig="vm.riTransactAuditGridConfig" 
+                            results="vm.riTransactAuditGridData" 
+                            securitygroups= "vm.securityGroups"
+                            lang="vm.vari[0]" 
+                            pagescope="vm">
+                        </tipgrid>
                     </div>
                 </div>
             </div>

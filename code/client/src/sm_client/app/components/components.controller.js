@@ -1,4 +1,4 @@
-// LINT_TAG 32EAF20DD119E8CA5BE8FD2E8B9549DC6E98E830D8EF3E23D91295F17FE9F815
+// LINT_TAG F65801F4506AD06FB2AF12B999FD953D44676C6F595A6BF91007E23B474A976
 /**
  * Base controller class
  */
@@ -1559,9 +1559,10 @@ class ComponentController {
 
     getAuditTrailCaptions(columnNames) {
         columnNames = columnNames.map(nameObj => nameObj.dataField === 'rStatus' ? {
-            "dataField": nameObj.dataField, "caption":   "R Status"
-        } : nameObj);
-
+            "dataField": nameObj.dataField, "caption":   "R Status", "alignment": 'center'
+        } : {
+            "dataField": nameObj.dataField, "alignment": 'center'
+        });
         return columnNames;
     }
 

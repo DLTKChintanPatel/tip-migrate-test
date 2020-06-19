@@ -1,4 +1,4 @@
-// LINT_TAG 11BD8F0B0166230F53748588A28B2DC961F0D36ADD7D29CBDEC784D529F5AD12
+// LINT_TAG 6BE9DCEDA705C565F4489D2366EDAA0B4C7E0CA3C80FD58E0950C6A83712022
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller';
@@ -84,8 +84,10 @@ class AmTypeListController extends AmTypeController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'virtual'
         };
+        gridConfig.keyExpr = [ 'auditTypeCode', 'businessUnit' ];
+        gridConfig.focusedRowEnabled = true;
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
@@ -157,7 +159,11 @@ class AmTypeListController extends AmTypeController {
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.amTypeListGridContainer);
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        // dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+
+        let key = [ this.domain.currentSelectedRecord.auditTypeCode, this.domain.currentSelectedRecord.businessUnit ];
+        dataGrid.selectRows([ key ], false);
+        dataGrid.option("focusedRowIndex", this.domain.currentRecordIndex);
     }
 }
 

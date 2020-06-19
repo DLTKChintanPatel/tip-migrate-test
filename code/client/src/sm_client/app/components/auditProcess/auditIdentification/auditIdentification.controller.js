@@ -1,4 +1,4 @@
-// LINT_TAG C0A093A4B2A623F4A0B3C95C8CD9F53422407CEEA07788DD3F493B1B43265E5A
+// LINT_TAG 50E3807CC92F6E376A64F52CE8D236DD642B523D18855C71D28947467873390C
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -2581,7 +2581,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
         this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
-
+        this.lookUpUIElementById[element].isViewOnlyUser = !this.domain.userHasViewAccessAmType;
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;

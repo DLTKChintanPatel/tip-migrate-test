@@ -1,4 +1,4 @@
-// LINT_TAG 74208F9C2EC2477C9AFDA6514F816FDC313FEB1F2FC46068CD2696459D665429
+// LINT_TAG 56ADB7EE2846E3ED845AE816CE07072D2D003DC0F59042FC7049F041779ADC62
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -39,6 +39,12 @@ class AuditProcessController extends ComponentController {
                 this.domain.isAuditReadOnly = false;
                 this.domain.hasEdit = true;
             }
+        }
+
+        if (this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType) {
+            this.domain.userHasViewAccessAmType = this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? true : false;
+        } else {
+            this.domain.userHasViewAccessAmType = true;
         }
         this.loadAndPopulateCodesInDomain();
         this.setPwadmin(self);
@@ -101,6 +107,9 @@ class AuditProcessController extends ComponentController {
     }
 
     canDeleteAudit() {
+        if ((this.domain.isAuditReadOnly)) {
+            return true;
+        }
         let disableDelete = true;
         if (!this.userData.restrictSupplier && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
             let params = this.domain.getAmPwadmin();
