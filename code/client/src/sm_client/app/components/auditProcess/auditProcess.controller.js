@@ -1,4 +1,4 @@
-// LINT_TAG AC84C6F56B421ADBEC708429D089D70D88939FBAA9A2F8E38514AD5873B7F089
+// LINT_TAG 56ADB7EE2846E3ED845AE816CE07072D2D003DC0F59042FC7049F041779ADC62
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -107,6 +107,9 @@ class AuditProcessController extends ComponentController {
     }
 
     canDeleteAudit() {
+        if ((this.domain.isAuditReadOnly)) {
+            return true;
+        }
         let disableDelete = true;
         if (!this.userData.restrictSupplier && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == 'T') {
             let params = this.domain.getAmPwadmin();
