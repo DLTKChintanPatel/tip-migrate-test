@@ -10037,3 +10037,4 @@ FILE_STORAGE_PATH = File Storage Path
 SERIAL_NUMS_MUST_LESS_EQUAL_THAN_LOT_QTY = Serial Numbers must be less than or equal to the Lot Quantity
 POINTS_TO_PLOT = Points to Plot
 CIRCLE_GAUGE = Circle Gauge
+CHARTING = Charting
