@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqaservices.dto.LicenseRequestDTO;
 import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqaservices.util.AgentUtil;
+import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -109,7 +110,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         try {
             agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
                     request.getMrpType(), request.getAgentType(), request.getInterfaceType());
-
+            logger.log(Level.DEBUG, "MRAS : The AGENT INFORMATION is : "+agentInfo);
             response = processAgent(request, agentInfo);
 
         } catch (Exception ex) {
@@ -277,6 +278,7 @@ public class InterfaceERPService extends BaseBackgroundService {
 
             boolean canOpenHostConnection = tryToConnectHost(agentInfo);
             if (!canOpenHostConnection) {
+                logger.log(Level.DEBUG, "MRAS : UNABLE TO OPEN HOST CONNECTION. Returning");
                 return false;
             }
 
@@ -286,13 +288,16 @@ public class InterfaceERPService extends BaseBackgroundService {
                 String message = AgentUtil.getAgentStatusMessage(status,agentInfo);
                 agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     message);
+                logger.log(Level.DEBUG, "MRAS :THE AGENT STATUS IS RUNNING OR STOPPED.");
                 return false;
             }
             if (!licenseVerification(agentInfo)) {
+                logger.log(Level.DEBUG, "MRAS : LICENSE VERIFICATION FAILED");
                 return false;
             }
 
             if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(status.getAgentStatus())) {
+                logger.log(Level.DEBUG, "MRAS :THE AGENT STATUS IS ACTIVE.");
                 status.setNextStartTime(null);
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
                 agentStatusDAO.update(status);
@@ -300,11 +305,15 @@ public class InterfaceERPService extends BaseBackgroundService {
 
             // purge record only for Inbound Agents
             if(agentInfo.getInterfaceType().contains("TOQA")) {
+                logger.log(Level.DEBUG, "MRAS : ABOUT TO PURGE INTERFACE RECORDS");
                 purgeInterfaceRecords(agentInfo);
+                logger.log(Level.DEBUG, "MRAS : DONE PURGING INTERFACE RECORDS");
             }
+            logger.log(Level.DEBUG, "MRAS :ABOUT TO PROCESS AGENT. :"+agentInfo);
             response = processSpecificAgent(agentInfo);
 
             if (shouldRunInterfaceToTipQA(agentProcessRequest.getInterfaceType())) {
+                logger.log(Level.DEBUG, "MRAS :CALLING INTERFACE TO QA SERVICe. :"+agentInfo);
                 response = (interfaceToTipQaService.processSpecificAgent(agentInfo) && ((response != null) ? response:Boolean.FALSE));
             }
 
@@ -316,6 +325,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                     "Failed to process Agent " + agentInfo.getAgentType(), stackTraceMessage);
         } finally {
             status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
+            logger.log(Level.DEBUG, "MRAS :GAGENT Status is :"+status);
             if (status != null &&
                     ( EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus()) 
                             || EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(status.getAgentStatus()))
@@ -325,6 +335,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                 status.setNextStartTime(AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval, dateUtils.getCurrentDBDate()));
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
                 status.setLastRunTime(dateUtils.getCurrentDBDate());
+                logger.log(Level.DEBUG, "MRAS :UPDATED GAGENT Status is :"+status);
                 agentStatusDAO.update(status);
             }
         }
@@ -361,6 +372,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         interfaceToTipQAList.add(EnumTypes.INTERFACE_TYPE.INFORTOQA.getValue());
 
         if (interfaceToTipQAList.contains(interfaceType)) {
+            logger.log(Level.DEBUG, "MRAS :INTERFACE TO QA LIST CONTAINS interface type :"+interfaceType);
             return true;
         }
         return false;

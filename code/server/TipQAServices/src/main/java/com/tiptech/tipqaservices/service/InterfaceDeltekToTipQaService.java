@@ -2687,7 +2687,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgReceiver.setCommRefNum((String) queryResult[21]);
         stgReceiver.setHostOrderNumber(queryResult[22].toString());
         stgReceiver.setInspRequired(queryResult[23].toString());
-        BigDecimal lotQty = (BigDecimal) queryResult[24];
+        BigDecimal lotQty = (BigDecimal) queryResult[18];
+        lotQty = ((lotQty == null) ? (BigDecimal) queryResult[24] : lotQty);
         BigDecimal lotQtyUom = (BigDecimal) queryResult[25];
         stgReceiver.setDateRec((Date) queryResult[27]);
         stgReceiver.setDueDate((Date) queryResult[28]);

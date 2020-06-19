@@ -59,5 +59,12 @@ public class AgentETLScheduler implements Runnable {
         }
     }
 
-
+    @Override
+    public String toString() {
+        return "AgentETLScheduler{" +
+                "erpToTipQaService=" + erpToTipQaService +
+                ", agentInfo=" + agentInfo +
+                ", agentRequest=" + agentRequest +
+                '}';
+    }
 }

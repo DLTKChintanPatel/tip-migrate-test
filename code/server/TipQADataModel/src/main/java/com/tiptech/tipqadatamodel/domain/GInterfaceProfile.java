@@ -143,5 +143,18 @@ public class GInterfaceProfile extends DomainBase {
         return true;
     }
 
-    
+    @Override
+    public String toString() {
+        return "GInterfaceProfile{" +
+                "profileName='" + profileName + '\'' +
+                ", mrpType='" + mrpType + '\'' +
+                ", mrpVersion='" + mrpVersion + '\'' +
+                ", interfaceDbType='" + interfaceDbType + '\'' +
+                ", dbConnUrl='" + dbConnUrl + '\'' +
+                ", schemaName='" + schemaName + '\'' +
+                ", schemaPassword='" + schemaPassword + '\'' +
+                ", revisedBy='" + revisedBy + '\'' +
+                ", dateRevised=" + dateRevised +
+                '}';
+    }
 }

@@ -73,7 +73,11 @@ public class InterfaceProfileToBuDTO extends GInterfaceProfile {
         }
         return super.equals(obj);
     }
-    
-    
 
+    @Override
+    public String toString() {
+        return (super.toString() + "InterfaceProfileToBuDTO{" +
+                "businessUnit='" + businessUnit + '\'' +
+                '}');
+    }
 }
