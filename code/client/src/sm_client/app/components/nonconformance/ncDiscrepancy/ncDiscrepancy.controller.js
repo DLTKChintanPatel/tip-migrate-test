@@ -4480,13 +4480,13 @@ class ncDiscrepancyController extends NonconformanceController {
                 "alignment": 'center',
                 "dataField": 'productGroup',
                 "dataType":  'string',
-                "caption":   lang.PRODUCTION_GROUP
+                "caption":   lang.PRODUCT_GROUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'productSubgroup',
                 "dataType":  'string',
-                "caption":   lang.PRODUCTION_SUB_GROUP
+                "caption":   lang.PRODUCT_SUBGROUP
             },
             {
                 "alignment": 'center',
