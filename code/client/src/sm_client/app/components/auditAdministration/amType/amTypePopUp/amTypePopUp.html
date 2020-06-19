@@ -5,15 +5,15 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].POP_UP_USED}}">{{vm.vari[0].POP_UP_USED}}</legend>
                 <div class="row">
                     <div class="col-md-4">
-                        <input type="radio" ng-model="vm.domain.currentSelectedRecord.typeCostPopup" value="N" ng-change="vm.dataChanged()"/>
+                        <input ng-disabled="vm.isScreenReadOnly" type="radio" ng-model="vm.domain.currentSelectedRecord.typeCostPopup" value="N" ng-change="vm.dataChanged()"/>
                         <label>{{vm.vari[0].NONE}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input type="radio" ng-model="vm.domain.currentSelectedRecord.typeCostPopup" value="A" ng-change="vm.dataChanged()"/>
+                        <input ng-disabled="vm.isScreenReadOnly" type="radio" ng-model="vm.domain.currentSelectedRecord.typeCostPopup" value="A" ng-change="vm.dataChanged()"/>
                         <label>{{vm.vari[0].AUDIT_COST}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input type="radio" ng-model="vm.domain.currentSelectedRecord.typeCostPopup" value="M" ng-change="vm.dataChanged()"/>
+                        <input ng-disabled="vm.isScreenReadOnly" type="radio" ng-model="vm.domain.currentSelectedRecord.typeCostPopup" value="M" ng-change="vm.dataChanged()"/>
                         <label>{{vm.vari[0].MARINE_INDUSTRY_LOCATION}}</label>
                     </div>
                 </div>
@@ -29,7 +29,7 @@
                     </label>
                     <div class="col-sm-2">
                         <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                            ng-disabled="vm.screenIsViewOnly" 
+                            ng-disabled="vm.isScreenReadOnly" 
                             ng-true-value="'T'" 
                             ng-false-value="'F'"
                             ng-change="vm.dataChanged()"

@@ -9,11 +9,11 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].UPDATE_SUPPLIER_SURVEY_RESULTS}}">{{vm.vari[0].UPDATE_SUPPLIER_SURVEY_RESULTS}}</legend>
                             <div class="row">
                                 <div class="col-md-6">
-                                    <input type="radio" ng-model="vm.domain.currentSelectedRecord.vupdateResults" ng-change="vm.dataChanged()" value="M"/>
-                                    <label ng-mouseenter="vm.openHelpInfo('Update_Supplier_Survey_Results', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MANUAL}}</label>
+                                    <input type="radio" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.vupdateResults" ng-change="vm.dataChanged()" value="M"/>
+                                    <label  ng-mouseenter="vm.openHelpInfo('Update_Supplier_Survey_Results', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MANUAL}}</label>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="radio" ng-model="vm.domain.currentSelectedRecord.vupdateResults" ng-change="vm.dataChanged()" value="A"/>
+                                    <input ng-disabled="vm.isScreenReadOnly" type="radio" ng-model="vm.domain.currentSelectedRecord.vupdateResults" ng-change="vm.dataChanged()" value="A"/>
                                     <label ng-mouseenter="vm.openHelpInfo('Update_Supplier_Survey_Results', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTOMATIC}}</label>
                                 </div>
                             </div>
@@ -77,7 +77,7 @@
                     <div class="col-sm-12">
                         <label ng-mouseenter="vm.openHelpInfo('Require_Linked_CA_Closure', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -99,7 +99,7 @@
                     <div class="col-sm-12">
                         <label ng-mouseenter="vm.openHelpInfo('Transfer_Crit_Instr_when_gen_CA', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
@@ -111,7 +111,7 @@
                     <div class="col-sm-12">
                         <label ng-mouseenter="vm.openHelpInfo('Use_AM_to_CA_Type_Rel', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                                ng-disabled="vm.screenIsViewOnly" 
+                                ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
