@@ -12,7 +12,7 @@
             <label ng-mouseenter="vm.openHelpInfo('Display_Order_global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DISPLAY_ORDER}}</label>
         </div>
         <div class="col-md-4 col-sm-6">
-            <input type="number" ng-model="vm.domain.selectedListRow.snRptTypeOrder" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()">
+            <input type="text" validate-number ng-model="vm.domain.selectedListRow.snRptTypeOrder" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()">
         </div>
     </div>
     <div class="row margin-btn-rows">   

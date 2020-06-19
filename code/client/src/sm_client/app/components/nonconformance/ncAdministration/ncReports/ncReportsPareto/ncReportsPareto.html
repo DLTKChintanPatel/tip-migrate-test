@@ -91,7 +91,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_LINE_NUMBER}}" ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
-                                <input type="number" min="0" class="form-control" ng-model="vm.record.ncLn">
+                                <input type="text" validate-number min="0" class="form-control" ng-model="vm.record.ncLn">
                             </div>
                         </div>
                         <div class="row">
@@ -121,7 +121,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MINIMUM_PARETO_QUANTITY_TO_PRINT}}" ng-mouseenter="vm.openHelpInfo('Minimum_Defect_Pareto', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MINIMUM_PARETO_QUANTITY_TO_PRINT}}</label>
-                                <input type="number" class="form-control"  min="0" ng-change='vm.minQuantity()' ng-model="vm.record.minPareto">
+                                <input type="text" validate-number class="form-control"  min="0" ng-change='vm.minQuantity()' ng-model="vm.record.minPareto">
                             </div>
                         </div>
                     </div>

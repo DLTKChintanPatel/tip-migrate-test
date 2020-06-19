@@ -22,7 +22,7 @@
             <div class="col-md-2 col-sm-2">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}" ng-mouseenter="vm.openHelpInfo('Display_Order_global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER}}</label>
-                    <input type="number" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.dataModified()" ng-model="vm.specificInstructionRecord.specInstOrder" class="form-control">
+                    <input type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.dataModified()" ng-model="vm.specificInstructionRecord.specInstOrder" class="form-control">
                 </div>
             </div>
         </div>
@@ -30,7 +30,7 @@
             <div class="col-md-4 col-sm-4">
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
-                    <input type="number" class="form-control" ng-model="vm.specificInstructionRecord.planNumber" readonly name="none" autocomplete="off">    
+                    <input type="text" validate-number class="form-control" ng-model="vm.specificInstructionRecord.planNumber" readonly name="none" autocomplete="off">    
                 </div>
             </div>
             <div class="col-md-4 col-sm-4">

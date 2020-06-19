@@ -19,14 +19,14 @@
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label class="wrap-lablel" ng-mouseenter="vm.openHelpInfo('Work_Order_Priority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HOST_WORK_ORDER_PRIORITY}}</label>
-            <input type="number" readonly class="form-control input-sm"  ng-model="vm.workOrderData.hostWorkOrderPriority">
+            <input type="text" validate-number readonly class="form-control input-sm"  ng-model="vm.workOrderData.hostWorkOrderPriority">
         </div>
     </div>
     <div class="row">
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIORITY_SEQ}}" >{{vm.vari[0].PRIORITY_SEQ}}</label>
-                <input type="number" readonly class="form-control" ng-value="vm.sfePriority.prioritySequence" >
+                <input type="text" validate-number readonly class="form-control" ng-value="vm.sfePriority.prioritySequence" >
             </div>
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">

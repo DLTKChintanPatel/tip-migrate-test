@@ -11,7 +11,7 @@
         <div class="col-md-1 col-lg-4">
             <div class="form-group">
                 <label class="control-label" ng-mouseenter="vm.openHelpInfo('Report_Setup_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REPORT_SETUP_ORDER}}</label>
-                <input type="number" class="form-control" ng-model="vm.domain.currentSelectedRecord.rptOrder" ng-disabled="vm.domain.isScreenReadOnly"
+                <input type="text" validate-number class="form-control" ng-model="vm.domain.currentSelectedRecord.rptOrder" ng-disabled="vm.domain.isScreenReadOnly"
                        ng-change="vm.dataModified()" max="9999999999"
                        onkeypress="if(this.value.length == 10){return false;
 }">
@@ -35,7 +35,7 @@
                         <label ng-mouseenter="vm.openHelpInfo('In_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IN_HEADER}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="number" class="form-control"
+                        <input type="text" validate-number class="form-control"
                                ng-model="vm.domain.currentSelectedRecord.dfltLinesHeader" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                                max="9" onkeypress="if(this.value.length == 1){return false;
 }">
@@ -44,7 +44,7 @@
                         <label ng-mouseenter="vm.openHelpInfo('In_Body', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IN_BODY}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="number" class="form-control"
+                        <input type="text" validate-number class="form-control"
                                ng-model="vm.domain.currentSelectedRecord.dfltLinesBody" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                                max="9" onkeypress="if(this.value.length == 1){return false;
 }">
@@ -53,7 +53,7 @@
                         <label ng-mouseenter="vm.openHelpInfo('In_Footer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IN_FOOTER}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="number" class="form-control"
+                        <input type="text" validate-number class="form-control"
                                ng-model="vm.domain.currentSelectedRecord.dfltLinesFooter" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                                max="9" onkeypress="if(this.value.length == 1){return false;
 }">

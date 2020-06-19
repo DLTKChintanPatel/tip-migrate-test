@@ -11,7 +11,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REVISION}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}} </label>  
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="number" class="form-control" ng-model="vm.domain.selectedListRow.revision" readonly>
+                        <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.revision" readonly>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -118,7 +118,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DURATION_ONLY}}" ng-mouseenter="vm.openHelpInfo('Training_Requirements_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DURATION_ONLY}} </label>  
                             </div>
                             <div class="col-md-6">
-                                <input type="number" class="form-control" ng-model="vm.domain.selectedListRow.initTrainingFreq" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()">
+                                <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.initTrainingFreq" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -148,7 +148,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].GRACE_DAYS}}" ng-mouseenter="vm.openHelpInfo('Training_Requirements_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GRACE_DAYS}} </label>  
                             </div>
                             <div class="col-md-6">
-                                <input type="number" class="form-control" ng-model="vm.domain.selectedListRow.refreshGrace" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()">
+                                <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.refreshGrace" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -156,7 +156,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DURATION_ONLY}}" ng-mouseenter="vm.openHelpInfo('Training_Requirements_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DURATION_ONLY}} </label>  
                             </div>
                             <div class="col-md-6">
-                                <input type="number" class="form-control" ng-model="vm.domain.selectedListRow.refreshFreq" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()">
+                                <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.refreshFreq" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -172,7 +172,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].FREQUENCY}}" ng-mouseenter="vm.openHelpInfo('Training_Requirements_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FREQUENCY}} </label>  
                             </div>
                             <div class="col-md-6">
-                                <input type="number" class="form-control" ng-model="vm.domain.selectedListRow.refreshTrainDurFreq" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()">
+                                <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.refreshTrainDurFreq" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">

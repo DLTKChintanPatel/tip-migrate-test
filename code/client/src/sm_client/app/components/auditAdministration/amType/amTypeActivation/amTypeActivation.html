@@ -24,7 +24,7 @@
                     </div>
                     <div class="col-md-3">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}" ng-mouseenter="vm.openHelpInfo('Display_Order_Criteria', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER }}</label>
-                        <input type="number" class="form-control"
+                        <input type="text" validate-number class="form-control"
                             ng-model="vm.domain.currentSelectedRecord.typeOrder"
                             ng-disabled="vm.isScreenReadOnly"
                             ng-change="vm.dataChanged()"
@@ -144,7 +144,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].AUDIT_FREQUENCY}}" ng-mouseenter="vm.openHelpInfo('Audit_Frequency', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUDIT_FREQUENCY }}</label>
-                        <input type="number" class="form-control" 
+                        <input type="text" validate-number class="form-control" 
                             ng-model="vm.domain.currentSelectedRecord.freqNumber"
                             ng-change="vm.dataChanged()"
                             ng-disabled="vm.isScreenReadOnly"

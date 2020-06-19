@@ -77,9 +77,9 @@
         <div class="col-sm-10">
             <div class="col-sm-5">
                 <label for="ratingMonth" ng-mouseenter="vm.openHelpInfo('Month', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MONTH}}</label>
-                <input type="number" size="2" min="1" max="12" class="form-control input-sm" ng-change="vm.dateChange()" id="ratingMonth" ng-model="vm.ratingMonth">
+                <input type="text" validate-number size="2" min="1" max="12" class="form-control input-sm" ng-change="vm.dateChange()" id="ratingMonth" ng-model="vm.ratingMonth">
                 <label for="ratingYear" ng-mouseenter="vm.openHelpInfo('Year', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].YEAR}}</label>
-                <input type="number" size="2" min="1" max="2100" class="form-control input-sm" ng-change="vm.dateChange()" id="ratingYear" ng-model="vm.ratingYear">
+                <input type="text" validate-number size="2" min="1" max="2100" class="form-control input-sm" ng-change="vm.dateChange()" id="ratingYear" ng-model="vm.ratingYear">
             </div>
             <div class="col-sm-7">
                 <label for="">{{vm.vari[0].DATE}}</label>

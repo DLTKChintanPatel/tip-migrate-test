@@ -44,7 +44,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_HOURS}}" ng-mouseenter="vm.openHelpInfo('Repair_Hours', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REPAIR_HOURS}}</label>
-                <input type="number"  maxlength="4" class="form-control" ng-model="vm.record.repairHrs" id="repairHrs">
+                <input type="text" validate-number  maxlength="4" class="form-control" ng-model="vm.record.repairHrs" id="repairHrs">
             </div>
         </div>
     </div>
@@ -60,7 +60,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_COST}}" ng-mouseenter="vm.openHelpInfo('Repair_Cost', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REPAIR_COST}}</label>
-                <input type="number" class="form-control" ng-model="vm.record.repairCost" id="repairCost">
+                <input type="text" validate-number class="form-control" ng-model="vm.record.repairCost" id="repairCost">
             </div>
         </div>
     </div>
@@ -68,7 +68,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_CODE}}" ng-mouseenter="vm.openHelpInfo('Repair_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REPAIR_CODE}}</label>
-                <input type="number" class="form-control" ng-model="vm.record.repairCode" id="repairCode">
+                <input type="text" validate-number class="form-control" ng-model="vm.record.repairCode" id="repairCode">
             </div>
         </div>
     </div>
@@ -92,7 +92,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}" ng-mouseenter="vm.openHelpInfo('NC_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_NUMBER}}</label>
-                <input type="number" class="form-control" ng-model="vm.record.ncsn" >
+                <input type="text" validate-number class="form-control" ng-model="vm.record.ncsn" >
             </div>
         </div>
     </div>

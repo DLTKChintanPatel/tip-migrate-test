@@ -1,4 +1,4 @@
-// LINT_TAG 9B14D91C0D6414A73D7FCCE624AB04B2A78C5B1FF6C252BD3A8C0BE9EE3F799D
+// LINT_TAG 465C2302CE97E9ED88728333BAAE33F89862CD9136C8ADDC060DF1E26D870617
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -315,13 +315,13 @@ class AppController extends ComponentController {
                         if (target.hasClass('invalid-number-format')) {
                             this.warningMessage = this.vari[0].INVALID_NUMERIC_FORMAT;
                         } else {
-                            if (target.attr('min') !== undefined && target.attr('min') !== null) {
-                                if (target.attr('max') !== undefined && target.attr('max') !== null) {
+                            if (target.attr('min') !== undefined && target.attr('min') !== null && target.attr('min') !== '') {
+                                if (target.attr('max') !== undefined && target.attr('max') !== null && target.attr('max') !== '') {
                                     this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN_MAX.replace('%1%', target.attr('min')).replace('%2%', target.attr('max'));
                                 } else {
                                     this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN.replace('%1%', target.attr('min'));
                                 }
-                            } else if (target.attr('max') !== undefined && target.attr('max') !== null) {
+                            } else if (target.attr('max') !== undefined && target.attr('max') !== null && target.attr('max') !== '') {
                                 this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MAX.replace('%1%', target.attr('max'));
                             } else {
                                 this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE;
@@ -335,6 +335,7 @@ class AppController extends ComponentController {
                                 target.focus();
                             }, 0);
                         };
+
                         $scope.$apply();
                     }
                 }

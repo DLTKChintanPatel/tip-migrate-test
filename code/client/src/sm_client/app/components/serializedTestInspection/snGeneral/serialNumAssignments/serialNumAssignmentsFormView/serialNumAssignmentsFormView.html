@@ -146,7 +146,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CONTRACT_LINE}}" ng-mouseenter="vm.openHelpInfo('Contract_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONTRACT_LINE}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 ">
-                                <input type="number" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" class="form-control"  ng-model="vm.domain.selectedListRow.contractLine" ng-change="vm.dataModified()" ng-disabled="vm.isSerialNumAssignmentsViewOnly()">
+                                <input type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" class="form-control"  ng-model="vm.domain.selectedListRow.contractLine" ng-change="vm.dataModified()" ng-disabled="vm.isSerialNumAssignmentsViewOnly()">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -248,7 +248,7 @@
                                 <label style="float:right" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].STEP_ORDER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="number" ng-model="vm.itemStatus.stepOrder" class="form-control" ng-disabled="true">
+                                <input type="text" validate-number ng-model="vm.itemStatus.stepOrder" class="form-control" ng-disabled="true">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">   
@@ -256,7 +256,7 @@
                                 <label style="float:right" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SUB_STEP_ORDER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="number" ng-model="vm.itemStatus.subStepOrder" class="form-control" ng-disabled="true">
+                                <input type="text" validate-number ng-model="vm.itemStatus.subStepOrder" class="form-control" ng-disabled="true">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">   
@@ -272,7 +272,7 @@
                                 <label style="float:right" ng-mouseenter="vm.openHelpInfo('Pass_Fail_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PASS_OR_FAIL}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="number" ng-model="vm.itemStatus.passOrFail" class="form-control" ng-disabled="true">
+                                <input type="text" validate-number ng-model="vm.itemStatus.passOrFail" class="form-control" ng-disabled="true">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">   

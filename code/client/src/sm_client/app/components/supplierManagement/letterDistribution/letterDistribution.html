@@ -28,7 +28,7 @@
             </div>
             <div class="col-sm-4">
                 <label for='year' ng-mouseenter="vm.openHelpInfo('Year', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].YEAR}}</label>
-                <input type="number" class="form-control input-sm" id="year" placeholder="" ng-model="vm.year"  ng-disabled="vm.isLetterDisViewOnly">
+                <input type="text" validate-number class="form-control input-sm" id="year" placeholder="" ng-model="vm.year"  ng-disabled="vm.isLetterDisViewOnly">
             </div>
             <div class="col-sm-4">
                 <label for='month' ng-mouseenter="vm.openHelpInfo('Month', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MONTH}}</label>

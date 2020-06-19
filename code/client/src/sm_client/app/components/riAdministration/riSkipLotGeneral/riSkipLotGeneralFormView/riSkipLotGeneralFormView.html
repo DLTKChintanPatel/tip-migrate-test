@@ -10,19 +10,19 @@
     <div class="row equal-margin">
         <div class="col-md-3 col-sm-6">
             <label ng-mouseenter="vm.openHelpInfo('Skip_Lots', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKIP_FREQUENCY}}</label>
-            <input type="number" min="0" step="1" class="form-control" ng-model="vm.record.skipFrequency" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()"/>
+            <input type="text" validate-number min="0" step="1" class="form-control" ng-model="vm.record.skipFrequency" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-3 col-sm-6">
             <label ng-mouseenter="vm.openHelpInfo('Override_Num_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OVERRIDE_DAYS}}</label>
-            <input type="number" min="0" step="1" class="form-control" ng-model="vm.record.overrideDays" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()"/>
+            <input type="text" validate-number min="0" step="1" class="form-control" ng-model="vm.record.overrideDays" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-3 col-sm-6">
             <label ng-mouseenter="vm.openHelpInfo('Qualifying_Lots_Rqstd', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
-            <input type="number" min="0" step="1" class="form-control" ng-model="vm.record.qualLotsReq" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()"/>
+            <input type="text" validate-number min="0" step="1" class="form-control" ng-model="vm.record.qualLotsReq" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()"/>
         </div>
     </div>
     <div class="row equal-margin">

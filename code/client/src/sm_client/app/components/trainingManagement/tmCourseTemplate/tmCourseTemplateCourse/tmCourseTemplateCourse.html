@@ -106,7 +106,7 @@
                     </div>
                     <div class="col-md-4">
                         <label ng-mouseenter="vm.openHelpInfo('Min_Attendees', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MIN_ATTENDEES}}</label>
-                        <input type="number" class="form-control" ng-model="vm.domain.currentSelectedRecord.minAttendees"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()"/>
+                        <input type="text" validate-number class="form-control" ng-model="vm.domain.currentSelectedRecord.minAttendees"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'"  ng-change="vm.dataChanged()"/>
                     </div>
                 </div>
                 <div class="row">
@@ -116,7 +116,7 @@
                     </div>
                     <div class="col-md-4">
                         <label ng-mouseenter="vm.openHelpInfo('Max_Attendees', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MAX_ATTENDEES}}</label>
-                        <input type="number" class="form-control" ng-model="vm.domain.currentSelectedRecord.maxAttendees"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'" ng-change="vm.dataChanged()"/>
+                        <input type="text" validate-number class="form-control" ng-model="vm.domain.currentSelectedRecord.maxAttendees"  ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I'" ng-change="vm.dataChanged()"/>
                     </div>
                 </div>
                 <div class="row">

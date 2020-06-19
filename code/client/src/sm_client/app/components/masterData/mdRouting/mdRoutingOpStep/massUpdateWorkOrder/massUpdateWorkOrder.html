@@ -10,7 +10,7 @@
                     </div>
                     <div class="col-md-3">
                         <label ng-mouseenter="vm.openHelpInfo('Routing_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTING_NUMBER}}</label>
-                        <input type="number" class="form-control" ng-model="vm.routeCode.routeNumber" ng-disabled="true"/>
+                        <input type="text" validate-number class="form-control" ng-model="vm.routeCode.routeNumber" ng-disabled="true"/>
                     </div>
                     <div class="col-md-2">
                         <button type="button" class="btn btn-primary pull-right" ng-click="vm.done()">{{vm.vari[0].DONE}}</button>

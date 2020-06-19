@@ -14,7 +14,7 @@
                 <div class="equal-margin-forms">
                     <label class="wrap-lablel"
                         ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Sequence_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SEQUENCE_NUMBER}}</label>&nbsp;
-                    <input type="number" ng-change="vm.domain.markChanged();" ng-disabled="vm.domain.readOnly"
+                    <input type="text" validate-number ng-change="vm.domain.markChanged();" ng-disabled="vm.domain.readOnly"
                            ng-model="vm.domain.currentEscRecord.amsn">
                 </div>
             </div>
