@@ -40,6 +40,13 @@ BEGIN
 	  EXCEPTION
 	    WHEN column_exists THEN
 		  NULL;
+	  END;
+	  
+	  BEGIN
+		Execute Immediate 'ALTER TABLE G_DASHBOARD_CONFIG_WEB ADD IS_DEFINED VARCHAR2(1 CHAR) DEFAULT ''T'' NOT NULL';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
 	  END;  
 
 	  -- ----------------------------------------------------------------------

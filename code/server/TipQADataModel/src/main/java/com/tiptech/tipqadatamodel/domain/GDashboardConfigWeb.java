@@ -1,4 +1,4 @@
-// LINT_TAG 94BCEA8DE7E5D610DD49A53FB4AC564BF5F38AD464EA9650F5A88AEBADED1450
+// LINT_TAG 7ABCCAA8B31845B41F323EDCDE94CE2AB2C3C2ADADE2B0C341676693DCFC8956
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,6 +40,7 @@ public class GDashboardConfigWeb extends DomainBase {
     private BigDecimal trendHigh;
     private long pointsToPlot;
     private long pointsToSave;
+    private String isDefined;
 
     public GDashboardConfigWeb() {
         super();
@@ -235,5 +236,13 @@ public class GDashboardConfigWeb extends DomainBase {
 
     public void setPointsToSave(long pointsToSave) {
         this.pointsToSave = pointsToSave;
+    }
+
+    public String getIsDefined() {
+        return isDefined;
+    }
+
+    public void setIsDefined(String isDefined) {
+        this.isDefined = isDefined;
     }
 }

@@ -91,6 +91,9 @@
         <comment>Maximum number of points that can stored in the database at any particular time</comment>
       </column>
     </property>
+    <property name="isDefined" type="string">
+      <column length="1" name="IS_DEFINED" not-null="true" default="'F'"/>
+    </property>
   </class>
 
   <database-object>

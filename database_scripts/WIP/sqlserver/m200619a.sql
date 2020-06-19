@@ -38,6 +38,12 @@ Begin
 		ALTER TABLE AC_SECURITY_GROUP_EXT ADD ALW_USR_TO_USE_FREEFORM_DATASET NVARCHAR(1) NOT NULL DEFAULT ('F');
 	end;
 
+	set @ex = dbo.columnExists('G_DASHBOARD_CONFIG_WEB', 'IS_DEFINED');
+	if @ex < 1
+	begin
+		ALTER TABLE G_DASHBOARD_CONFIG_WEB ADD IS_DEFINED NVARCHAR(1) NOT NULL DEFAULT ('T');
+	end;
+
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
