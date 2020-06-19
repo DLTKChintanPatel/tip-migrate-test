@@ -41,35 +41,35 @@
                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO}}">{{vm.vari[0].APPLIES_TO}}</legend>
                                 <div class="row">
                                     <div class="col-sm-3 col-md-3">
-                                        <div id="appliesToAM" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToAM"></div>
+                                        <div id="appliesToAM" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromAM'}}" ng-model="vm.appliesToAM"></div>
                                         <label>AM</label>
                                     </div>
                                     <div class="col-sm-3 col-md-3">
-                                        <div id="appliesToCA" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToCA"></div>
+                                        <div id="appliesToCA" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromCA'}}" ng-model="vm.appliesToCA"></div>
                                         <label>CA</label>
                                     </div>
                                     <div class="col-sm-3 col-md-3">
-                                        <div id="appliesToCH" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToCH"></div>
+                                        <div id="appliesToCH" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromCH'}}" ng-model="vm.appliesToCH"></div>
                                         <label>CH</label>
                                     </div>
                                     <div class="col-sm-3 col-md-3">
-                                        <div id="appliesToDM" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToDM"></div>
+                                        <div id="appliesToDM" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromDM'}}" ng-model="vm.appliesToDM"></div>
                                         <label>DM</label>
                                     </div>
                                     <div class="col-sm-3 col-md-3">
-                                        <div id="appliesToGT" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToGT"></div>
+                                        <div id="appliesToGT" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromGT'}}" ng-model="vm.appliesToGT"></div>
                                         <label>GT</label>
                                     </div>
                                     <div class="col-sm-3 col-md-3">
-                                        <div id="dataSegmentAppliesToIP" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToIP"></div>
+                                        <div id="dataSegmentAppliesToIP" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromIP'}}" ng-model="vm.appliesToIP"></div>
                                         <label>IP</label>
                                     </div>
                                     <div class="col-sm-3 col-md-3">
-                                        <div id="dataSegmentAppliesToNC" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToNC"></div>
+                                        <div id="dataSegmentAppliesToNC" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromNC'}}" ng-model="vm.appliesToNC"></div>
                                         <label>NC</label>
                                     </div>
                                     <div class="col-sm-3 col-md-3">
-                                        <div id="appliesToRI" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToRI"></div>
+                                        <div id="appliesToRI" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.isFromRI'}}" ng-model="vm.appliesToRI"></div>
                                         <label>RI</label>
                                     </div>
                                 </div>
