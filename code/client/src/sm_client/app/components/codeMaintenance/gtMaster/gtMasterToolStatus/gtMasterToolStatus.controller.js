@@ -495,7 +495,7 @@ class GTMasterToolStatusController extends GTMasterController {
         let gtPwadmin = this.userData.gtData.gtPwadmin || {};
         let gtType =  this.isFromGtMasterUIConfig ? this.gttypedomain.gtType : this.gtType;
         this.setElementState("gtStatusCode", "F", gtType.statusValidate, "F");
-        this.setElementState("locationCode", "F", gtType.issuedToValidate, "F");
+        // this.setElementState("locationCode", "F", gtType.issuedToValidate, "F");
         this.setElementState("dueDate", gtPwadmin.allowEditDueDate == 'T' ? 'F' : 'T', "O", "F");
         //according to Jim and req on issue 37808 recalcCaldue should always be read only
         //this.setElementState("recalcCalDue", gtPwadmin.allowMaintainRecalcStatus == 'T' ? 'F' : 'T', "O", "F");
