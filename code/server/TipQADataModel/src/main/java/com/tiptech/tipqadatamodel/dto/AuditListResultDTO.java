@@ -1,4 +1,4 @@
-// LINT_TAG 93E398EDF72F1CEE577B1060F0399CF78CC863F922F284DDFBC902CBDDB3FFD0
+// LINT_TAG EA481695194473FCE81F10F99844BEA4A11454EAA3DF6090E4E1194BF13E9023
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
@@ -63,6 +65,19 @@ public class AuditListResultDTO {
     private String priorityRating;
     private Boolean isAuditViewOnly;
     private List<CustomDataDTO> additionalFields;
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date dateModified;
+    private  String whoModified;
+    private BigDecimal pcntPassed;
+    private Long totalPassed;
+    private Long totalFailed;
+    private BigDecimal pcntMaxWeighted;
+    private BigDecimal totalScore;
+    private BigDecimal totalPossible;
+    private BigDecimal totalWeighted;
+    private BigDecimal totalPosWeighted;
+
 
     public AuditListResultDTO() {
     }
@@ -353,6 +368,86 @@ public class AuditListResultDTO {
 
     public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
         this.additionalFields = additionalFields;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public BigDecimal getPcntPassed() {
+        return pcntPassed;
+    }
+
+    public void setPcntPassed(BigDecimal pcntPassed) {
+        this.pcntPassed = pcntPassed;
+    }
+
+    public Long getTotalPassed() {
+        return totalPassed;
+    }
+
+    public void setTotalPassed(Long totalPassed) {
+        this.totalPassed = totalPassed;
+    }
+
+    public Long getTotalFailed() {
+        return totalFailed;
+    }
+
+    public void setTotalFailed(Long totalFailed) {
+        this.totalFailed = totalFailed;
+    }
+
+    public BigDecimal getPcntMaxWeighted() {
+        return pcntMaxWeighted;
+    }
+
+    public void setPcntMaxWeighted(BigDecimal pcntMaxWeighted) {
+        this.pcntMaxWeighted = pcntMaxWeighted;
+    }
+
+    public BigDecimal getTotalScore() {
+        return totalScore;
+    }
+
+    public void setTotalScore(BigDecimal totalScore) {
+        this.totalScore = totalScore;
+    }
+
+    public BigDecimal getTotalPossible() {
+        return totalPossible;
+    }
+
+    public void setTotalPossible(BigDecimal totalPossible) {
+        this.totalPossible = totalPossible;
+    }
+
+    public BigDecimal getTotalWeighted() {
+        return totalWeighted;
+    }
+
+    public void setTotalWeighted(BigDecimal totalWeighted) {
+        this.totalWeighted = totalWeighted;
+    }
+
+    public BigDecimal getTotalPosWeighted() {
+        return totalPosWeighted;
+    }
+
+    public void setTotalPosWeighted(BigDecimal totalPosWeighted) {
+        this.totalPosWeighted = totalPosWeighted;
     }
 
     @Override
