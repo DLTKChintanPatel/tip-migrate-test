@@ -1,4 +1,4 @@
-// LINT_TAG 99BF76C01D38983173A43C0B81F8009C7006F40AF439E26DF74787F395763486
+// LINT_TAG CF43062C893AD5C1B51E02F417B101DA47ADA54BA3D2F087FE664A5C6C464CE8
 import angular from 'angular';
 import RestServiceProvider from './dataservice/restServiceProvider';
 import DataService from './dataservice/dataService';
@@ -55,10 +55,10 @@ export default angular.module('app.common', [
                         if (value == Number.MIN_VALUE || value == Number.MAX_VALUE || value == Infinity || value == -Infinity || isNaN(value)) {
                             valid = false;
                         }
-                        if ((attrs.min !== undefined && attrs.min !== null) && value < parseFloat(attrs.min)) {
+                        if ((attrs.min !== undefined && attrs.min !== null && attrs.min !== '') && value < parseFloat(attrs.min)) {
                             valid = false;
                         }
-                        if ((attrs.max !== undefined && attrs.max !== null) && value > parseFloat(attrs.max)) {
+                        if ((attrs.max !== undefined && attrs.max !== null && attrs.max !== '') && value > parseFloat(attrs.max)) {
                             valid = false;
                         }
                         if (valid) {

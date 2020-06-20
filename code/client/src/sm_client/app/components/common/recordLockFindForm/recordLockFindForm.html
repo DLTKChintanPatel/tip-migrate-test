@@ -32,7 +32,7 @@
                             <label >{{ vm.vari[0].SEQUENCE_NUMBER }}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="number" maxlength="10" class="form-control input-sm " ng-model="vm.findForm.lockSn"/>
+                            <input type="text" validate-number maxlength="10" class="form-control input-sm " ng-model="vm.findForm.lockSn"/>
                         </div>
                     </div>
                     <div class="row">
@@ -40,7 +40,7 @@
                             <label >{{ vm.vari[0].LOCK_VALUE }}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="number" maxlength="50" class="form-control input-sm " ng-model="vm.findForm.lockValue"/>
+                            <input type="text" validate-number maxlength="50" class="form-control input-sm " ng-model="vm.findForm.lockValue"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

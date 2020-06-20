@@ -154,8 +154,8 @@
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Configuration_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONFIGURATION_REVISION}}</label>
-                        <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulRev" type="number" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" /> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulRev" type="number" ng-disabled="true"  name="none" autocomplete="off"/>
+                        <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulRev" type="text" validate-number ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" /> -->
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulRev" type="text" validate-number ng-disabled="true"  name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
@@ -175,8 +175,8 @@
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('BOM_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BOM_REVISION}}</label>
-                        <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulBomRev" type="number" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" /> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulBomRev" type="number" ng-disabled="true" name="none" autocomplete="off"/>
+                        <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulBomRev" type="text" validate-number ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" /> -->
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulBomRev" type="text" validate-number ng-disabled="true" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
@@ -912,7 +912,7 @@
                                     <label ng-mouseenter="vm.openHelpInfo('Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].QUANTITY}}</label>
                                 </div>
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <input class="form-control no-spin" ng-model="vm.newTcRecord.quantity" type="number" min="1">
+                                    <input class="form-control no-spin" ng-model="vm.newTcRecord.quantity" type="text" validate-number min="1">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">

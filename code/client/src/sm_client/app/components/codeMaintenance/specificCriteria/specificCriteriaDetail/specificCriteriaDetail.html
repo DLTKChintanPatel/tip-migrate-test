@@ -78,7 +78,7 @@
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FORCE_COMPONENT_REPLACEMENT_VALUE}}" ng-mouseenter="vm.openHelpInfo('Force_Component_Replacement', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FORCE_COMPONENT_REPLACEMENT_VALUE }}</label>
-            <input type="number" ng-model="vm.critRecord.forceCompReplacementCount" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>
+            <input type="text" validate-number ng-model="vm.critRecord.forceCompReplacementCount" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT }}</label>
@@ -169,7 +169,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].QUANTITY_OR_PERCENTAGE}}" ng-mouseenter="vm.openHelpInfo('Quantity_Percent', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY_OR_PERCENTAGE }}</label>
-                        <input max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="number" ng-model="vm.critRecord.percentQty" ng-disabled="vm.isScreenReadOnly || vm.percentQtyDisable" ng-change="vm.dataChanged()" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
+                        <input max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="text" validate-number ng-model="vm.critRecord.percentQty" ng-disabled="vm.isScreenReadOnly || vm.percentQtyDisable" ng-change="vm.dataChanged()" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -300,7 +300,7 @@
                         </label> 
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <input type="number" id="numberRowsPerPiece" max="9999999999" min="1" step="1" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.preloadQtyType != 'S'" ng-model="vm.critRecord.numberRowsPerPiece" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"/>
+                        <input type="text" validate-number id="numberRowsPerPiece" max="9999999999" min="1" step="1" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.preloadQtyType != 'S'" ng-model="vm.critRecord.numberRowsPerPiece" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"/>
                     </div>
                 </div>          
             </div>
@@ -316,7 +316,7 @@
                         </div>
                         <div class="col-sm-12" >
                             <label class="fixed-length" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}" ng-mouseenter="vm.openHelpInfo('Tool_Usage_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
-                            <input max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="number" ng-model="vm.critRecord.minimumNumberToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isToolNumberDisable" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>                     
+                            <input max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="text" validate-number ng-model="vm.critRecord.minimumNumberToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isToolNumberDisable" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>                     
                         </div>
                     </div>
                 </div>
@@ -421,7 +421,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM_DECIMAL_PRECISION}}" ng-mouseenter="vm.openHelpInfo('Minimum_Decimal_Precision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MINIMUM_DECIMAL_PRECISION }}</label>
-                        <input max="6" min="0" step="1" onkeypress="if(this.value.length == 1) return false;" type="number" ng-change="vm.precisionChanged()" id="minDecimalPrecision" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.minimumDecimalPrecision" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                      
+                        <input max="6" min="0" step="1" onkeypress="if(this.value.length == 1) return false;" type="text" validate-number ng-change="vm.precisionChanged()" id="minDecimalPrecision" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.minimumDecimalPrecision" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                      
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -486,7 +486,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].SPC_CRITERIA_SN}}" ng-mouseenter="vm.openHelpInfo('SPC_Criteria_SN', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPC_CRITERIA_SN }}</label>
-                        <input type="number" ng-model="vm.critRecord.spcCritSn" class="form-control" ng-disabled="true" ng-class="{'required-field': vm.drawRedBorder}" />   
+                        <input type="text" validate-number ng-model="vm.critRecord.spcCritSn" class="form-control" ng-disabled="true" ng-class="{'required-field': vm.drawRedBorder}" />   
                         <span 
                                 ng-click="vm.showInfoDrilldownFrom(vm.critRecord.spcCritSn, vm.vari[0].SPC_CRITERIA, vm.enums.INFO_DRILLDOWN_TYPE.SPCCRITERIA)" 
                                 ng-show="((vm.critRecord.spcCritSn != null) && (vm.critRecord.spcCritSn > 0))" 
@@ -532,7 +532,7 @@
                             <div class="row">
                                 <div class="col-md-4">
                                     <label>{{vm.vari[0].LOWER_LIMIT}}</label>
-                                    <input type="number" capitalize="true" class="form-control"
+                                    <input type="text" validate-number capitalize="true" class="form-control"
                                         ng-class="{'required-field': vm.element.drawRedBorder}"
                                         ng-disabled="vm.isScreenReadOnly" 
                                         ng-model="" 
@@ -541,7 +541,7 @@
                                 </div>
                                 <div class="col-md-4">
                                     <label>{{vm.vari[0].UPPER_LIMIT}}</label>
-                                    <input type="number" capitalize="true" class="form-control"
+                                    <input type="text" validate-number capitalize="true" class="form-control"
                                         ng-class="{'required-field': vm.element.drawRedBorder}"
                                         ng-disabled="vm.isScreenReadOnly" 
                                         ng-model="" 
@@ -559,7 +559,7 @@
                             <div class="row">
                                 <div class="col-md-4">
                                     <label>{{vm.vari[0].LOWER_LIMIT}}</label>
-                                    <input type="number" capitalize="true" class="form-control"
+                                    <input type="text" validate-number capitalize="true" class="form-control"
                                         ng-class="{'required-field': vm.element.drawRedBorder}"
                                         ng-disabled="vm.isScreenReadOnly" 
                                         ng-model="" 
@@ -568,7 +568,7 @@
                                 </div>
                                 <div class="col-md-4">
                                     <label>{{vm.vari[0].UPPER_LIMIT}}</label>
-                                    <input type="number" capitalize="true" class="form-control"
+                                    <input type="text" validate-number capitalize="true" class="form-control"
                                         ng-class="{'required-field': vm.element.drawRedBorder}"
                                         ng-disabled="vm.isScreenReadOnly" 
                                         ng-model="" 
@@ -622,7 +622,7 @@
                     </div> 
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].FREQUENCY}}" ng-mouseenter="vm.openHelpInfo('Frequency', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FREQUENCY }}</label>
-                        <input type="number" id="frequency" ng-model="vm.critRecord.frequency" min="0" max="9999"  ng-disabled="vm.isScreenReadOnly || vm.frequencyDisable" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
+                        <input type="text" validate-number id="frequency" ng-model="vm.critRecord.frequency" min="0" max="9999"  ng-disabled="vm.isScreenReadOnly || vm.frequencyDisable" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
                     </div>
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].PEICES_AND_LOTS}}" ng-mouseenter="vm.openHelpInfo('Pieces_Lots', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PEICES_AND_LOTS }}</label>
@@ -632,7 +632,7 @@
                     </div>
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].QUANTITY}}" ng-mouseenter="vm.openHelpInfo('Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY }}</label>
-                        <input type="number" id="quantity" step='0.0001' ng-model="vm.critRecord.quantity" ng-disabled="vm.isScreenReadOnly || vm.quantityDisable" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
+                        <input type="text" validate-number id="quantity" step='0.0001' ng-model="vm.critRecord.quantity" ng-disabled="vm.isScreenReadOnly || vm.quantityDisable" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
                     </div>
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_EXPIRES}}" ng-mouseenter="vm.openHelpInfo('Date_Expires', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_EXPIRES }}</label>

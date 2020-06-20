@@ -134,7 +134,7 @@
                         </div>
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].STEP_ORDER}}" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STEP_ORDER}}</label>
-                            <input type="number" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" class="form-control" ng-model="vm.domain.query.stepOrder" name="none" autocomplete="off">
+                            <input type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" class="form-control" ng-model="vm.domain.query.stepOrder" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
@@ -144,7 +144,7 @@
                         </div>
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].CURE_STEP_ORDER}}">{{vm.vari[0].CURE_STEP_ORDER}}</label>
-                            <input type="number" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" class="form-control" ng-model="vm.domain.query.cureStepOrder" name="none" autocomplete="off">
+                            <input type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" class="form-control" ng-model="vm.domain.query.cureStepOrder" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">

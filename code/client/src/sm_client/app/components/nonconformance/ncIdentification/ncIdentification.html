@@ -662,7 +662,7 @@
             <div class="modal-body">
                 <span ng-hide="!vm.recQtyWarningShow" style="color: red">{{
                     vm.vari[0].RECEIVER_QTY_MUST_BE_GREATER_THAN_ZERO_AND_LESS_THAN_OR_EQUAL_TO_RECEIVER_LOT_QTY }}</span>
-                <label>{{ vm.addRecQtyToNcMessage }} </label> <input type="number" class="form-control" ng-model="vm.recQty">
+                <label>{{ vm.addRecQtyToNcMessage }} </label> <input type="text" validate-number class="form-control" ng-model="vm.recQty">
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.addReceiverQtyToNcClickOk()">
@@ -922,7 +922,7 @@
                         <label>{{vm.vari[0].WO_QTY_TO_ADD}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="number" class="form-control" ng-model="vm.woQtyToAdd" min="1" max="{{vm.woQtyMax}}" />
+                        <input type="text" validate-number class="form-control" ng-model="vm.woQtyToAdd" min="1" max="{{vm.woQtyMax}}" />
                     </div>
                 </div>
             </div>

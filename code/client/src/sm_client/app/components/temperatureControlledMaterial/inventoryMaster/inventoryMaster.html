@@ -158,13 +158,13 @@
                         <div class="col-md-3">
                             <label class="formText">{{vm.vari[0].NEW_REMAINING_ROOM_MINUTES}}</label>
                             <span class="required">*</span>
-                            <input id="newRoomMinutes" type="number" class="form-control" ng-disabled="!vm.canEdit()" 
+                            <input id="newRoomMinutes" type="text" validate-number class="form-control" ng-disabled="!vm.canEdit()" 
                                     ng-model="vm.domain.newRemainingRoomMinutes"
                                     style="width:80%">
                         </div>
                         <div class="col-md-3">
                             <label class="formText">{{vm.vari[0].CURRENT_REMAINING_ROOM_MINUTES}}</label>
-                            <input type="number" ng-model="vm.domain.currentSelectedIM.remainingRoomMinutes"
+                            <input type="text" validate-number ng-model="vm.domain.currentSelectedIM.remainingRoomMinutes"
                                     ng-disabled="true" class="form-control" style="width:80%">
                         </div>
                         <div class="col-md-3">

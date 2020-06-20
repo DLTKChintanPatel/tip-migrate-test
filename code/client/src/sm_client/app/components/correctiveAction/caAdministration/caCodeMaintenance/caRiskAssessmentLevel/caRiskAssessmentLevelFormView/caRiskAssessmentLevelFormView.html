@@ -15,7 +15,7 @@
             <div class="row">
                 <div class="col-md-6 col-sm-6">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}" ng-mouseenter="vm.openHelpInfo('Display_Order_global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER}}</label>
-                    <input type="number" oninput="this.value=this.value.slice(0,10)" min="0" max="9999999999" class="form-control" ng-readonly="vm.screenIsViewOnly" ng-model="vm.segmentRecord.displayOrder" ng-change="vm.dataModified();">
+                    <input type="text" validate-number oninput="this.value=this.value.slice(0,10)" min="0" max="9999999999" class="form-control" ng-readonly="vm.screenIsViewOnly" ng-model="vm.segmentRecord.displayOrder" ng-change="vm.dataModified();">
                 </div>
             </div>
             <div class="row">

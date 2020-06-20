@@ -30,11 +30,11 @@
                 <div class="col-md-4 col-sm-12">
                     <div class="col-md-6 col-sm-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Sequence_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
-                        <input type="number"  class="form-control" ng-disabled ="true" ng-model="vm.record.snsn">
+                        <input type="text" validate-number  class="form-control" ng-disabled ="true" ng-model="vm.record.snsn">
                     </div>
                     <div class="col-md-6 col-sm-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY}}" ng-mouseenter="vm.openHelpInfo('Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY}}</label>
-                        <input type="number"  class="form-control" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-model="vm.record.dateCodeQuantity"
+                        <input type="text" validate-number  class="form-control" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-model="vm.record.dateCodeQuantity"
                             ng-change="vm.dataModified()">
                     </div>
                 </div>
@@ -54,7 +54,7 @@
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUEUE_HOURS }}" ng-mouseenter="vm.openHelpInfo('Queue_Hours', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUEUE_HOURS }}</label>
-                    <input type="number"  class="form-control" ng-model="vm.record.queTimeHrs" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
+                    <input type="text" validate-number  class="form-control" ng-model="vm.record.queTimeHrs" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row">
@@ -94,7 +94,7 @@
                 <div class="col-md-2 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE_REVISION }}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE_REVISION
                         }}</label>
-                    <input type="number"  class="form-control" ng-model="vm.record.opcodeRevision" ng-disabled ="true">
+                    <input type="text" validate-number  class="form-control" ng-model="vm.record.opcodeRevision" ng-disabled ="true">
                 </div>
             </div>
             <div class="row">
@@ -127,12 +127,12 @@
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STEP_ORDER}}" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STEP_ORDER}}</label>
-                    <input type="number"  class="form-control" ng-model="vm.record.stepOrder" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()">
+                    <input type="text" validate-number  class="form-control" ng-model="vm.record.stepOrder" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()">
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER }}" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUB_STEP_ORDER
                         }}</label>
-                    <input type="number"  class="form-control" ng-model="vm.record.stepOrderSub" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()">
+                    <input type="text" validate-number  class="form-control" ng-model="vm.record.stepOrderSub" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()">
                 </div>
                 <div class="col-md-4 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_SHIFT }}" ng-mouseenter="vm.openHelpInfo('Work_Shift', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_SHIFT}}</label>
@@ -182,11 +182,11 @@
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NEXT_OPERATION_STEP_ORDER}}" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NEXT_OPERATION_STEP_ORDER}}</label>
-                    <input type="number"  class="form-control" ng-model="vm.record.nextOperationStepOrder" ng-disabled ="true" >
+                    <input type="text" validate-number  class="form-control" ng-model="vm.record.nextOperationStepOrder" ng-disabled ="true" >
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}</label>
-                    <input type="number"  class="form-control" ng-model="vm.record.nextOperationStepOrderSub" ng-disabled ="true">
+                    <input type="text" validate-number  class="form-control" ng-model="vm.record.nextOperationStepOrderSub" ng-disabled ="true">
                 </div>
             </div>
             <div class="row">
@@ -212,7 +212,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUYOFF_NC_QTY}}" ng-mouseenter="vm.openHelpInfo('Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUYOFF_NC_QTY}}</label>
-                            <input type="number"  class="form-control" ng-model="vm.record.lineQty" ng-disabled ="true">
+                            <input type="text" validate-number  class="form-control" ng-model="vm.record.lineQty" ng-disabled ="true">
                         </div>
                     </div>
                     <div class="row">
@@ -266,7 +266,7 @@
                     <div class="row">
                         <div class="col-md-12 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_QTY}}" ng-mouseenter="vm.openHelpInfo('Defect_Qty', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFECT_QTY}}</label>
-                            <input type="number"  class="form-control" ng-model="vm.record.defectQty" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
+                            <input type="text" validate-number  class="form-control" ng-model="vm.record.defectQty" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
                                 ng-change="vm.dataModified()">
                         </div>
                     </div>

@@ -29,7 +29,7 @@
             <div class="row">
                 <div class="col-md-4">
                     <label ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
-                    <input type="number" min="0" step="1" class="form-control" ng-model="vm.domain.query.lineNumber">
+                    <input type="text" validate-number min="0" step="1" class="form-control" ng-model="vm.domain.query.lineNumber">
                 </div>
             </div>
             <div class="row">

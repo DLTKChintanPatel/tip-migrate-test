@@ -357,7 +357,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM_DECIMAL_PRECISION}}" ng-mouseenter="vm.openHelpInfo('Minimum_Decimal_Precision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MINIMUM_DECIMAL_PRECISION}}</label>
-                        <input type="number" ng-change="vm.dataChanged()" id="minimumDecimalPrecision" ng-disabled="vm.isScreenReadOnly || vm.minimumDecimalDisable"
+                        <input type="text" validate-number ng-change="vm.dataChanged()" id="minimumDecimalPrecision" ng-disabled="vm.isScreenReadOnly || vm.minimumDecimalDisable"
                             ng-model="vm.critRecord.minimumDecimalPrecision" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" />
                     </div>
                 </div>
@@ -371,7 +371,7 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].NEGATIVE_TOLERANCE}}" ng-mouseenter="vm.openHelpInfo('Tolerance', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NEGATIVE_TOLERANCE
                                 }}</label>
-                            <input type="number" pattern = "[0-9]" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()"
+                            <input type="text" validate-number pattern = "[0-9]" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()"
                             ng-disabled="vm.isScreenReadOnly || vm.negativeToleranceDisable"
                                 ng-model="vm.critRecord.negativeTolerance" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" />
                         </div>
@@ -458,7 +458,7 @@
                                 <div class="col-sm-12">
                                     <label class="fixed-length" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}" ng-mouseenter="vm.openHelpInfo('Tool_Usage_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED
                                         }}</label>
-                                    <input type="number" ng-model="vm.critRecord.minimumNumberToolsRequired" ng-disabled="vm.isScreenReadOnly"
+                                    <input type="text" validate-number ng-model="vm.critRecord.minimumNumberToolsRequired" ng-disabled="vm.isScreenReadOnly"
                                         class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}" />
                                 </div>
                             </div>

@@ -74,7 +74,7 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FAILED_LOGIN_COUNT}}" ng-mouseenter="vm.openHelpInfo('User_Access_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FAILED_LOGIN_COUNT}}</label>
-                <input type="number" class="form-control" ng-model="vm.domain.loginIdQuery.failedLogins">
+                <input type="text" validate-number class="form-control" ng-model="vm.domain.loginIdQuery.failedLogins">
             </div>
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].RESTRICT_ACCESS_TO_SUPPLIER_AND_SITE}}">{{vm.vari[0].RESTRICT_ACCESS_TO_SUPPLIER_AND_SITE}}</label>

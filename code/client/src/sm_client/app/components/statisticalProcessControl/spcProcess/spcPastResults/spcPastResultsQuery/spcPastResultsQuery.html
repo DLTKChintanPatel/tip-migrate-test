@@ -6,7 +6,7 @@
                     <label ng-mouseenter="vm.openHelpInfo('SPC_Session', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPC_SESSION}}</label>
                 </div>
                 <div class="col-sm-2 input-group add-on has-feedback">
-                    <input type="number" class="form-control input" step="1" min="1" ng-model="vm.domain.query.sessionSn" max="9999999999" onkeypress="if(this.value.length == 10) return false;">
+                    <input type="text" validate-number class="form-control input" step="1" min="1" ng-model="vm.domain.query.sessionSn" max="9999999999" onkeypress="if(this.value.length == 10) return false;">
                 </div>
             </div>
             <div class="row equal-margin">
@@ -84,7 +84,7 @@
                     <label ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STEP_ORDER}}</label>
                 </div>
                 <div class="col-sm-3 input-group add-on has-feedback">
-                    <input type="number" step="1" min="0" class="form-control input" ng-model="vm.domain.query.stepOrder">
+                    <input type="text" validate-number step="1" min="0" class="form-control input" ng-model="vm.domain.query.stepOrder">
                 </div>
             </div>
             <div class="row equal-margin">
@@ -92,7 +92,7 @@
                     <label ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUB_STEP_ORDER}}</label>
                 </div>
                 <div class="col-sm-3 input-group add-on has-feedback">
-                    <input type="number" step="1" min="0" class="form-control input" ng-model="vm.domain.query.stepOrderSub">
+                    <input type="text" validate-number step="1" min="0" class="form-control input" ng-model="vm.domain.query.stepOrderSub">
                 </div>
             </div>
         </div>
