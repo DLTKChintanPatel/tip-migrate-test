@@ -1,4 +1,4 @@
-// LINT_TAG 1F0ADFE6D9B2D84AF59CB6976D9573E647C7EF5AEDA208BEA933452C35DF8DE7
+// LINT_TAG 70BE5D2C95C0BBECB2CF36BF667757B9FD06FEFFF11DC0446BBB58D9270E2A1C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3616,7 +3616,7 @@ public class CommonCodeMaintService {
         if(StringUtils.isNotEmpty(req.getrStatus())) {
             active = req.getrStatus();
         }
-        List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active, req.getStockRoom(), req.getToolType(), securityGroups);
+        List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active, req.getStockRoom(), req.getToolType(), securityGroups, userInfo.getConsolidatedSecurityGroup().getAllowCombAccessToTooltypes());
 
         List<GtMasterResponseDTO> reslist = new ArrayList<>();
 
@@ -3989,11 +3989,28 @@ public class CommonCodeMaintService {
 
             }
         }
-        if(StringUtils.isNotEmpty(req.getToolType())) {
-            sb.append("AND (GT_MASTER.GTYPE = ").append(StringHelper.stringToSQLString(req.getToolType())).append(") \n");
+
+        boolean stockRoomSpecified = false;
+        boolean toolTypeSpecified = false;
+
+        for (String crit : qOptions.getCriteria()) {
+            if (crit.contains("GT_MASTER.STOCK_ROOM")) {
+                stockRoomSpecified = true;
+                break;
+            }
         }
-        if(StringUtils.isNotEmpty(req.getStockRoom())) {
+        for (String crit : qOptions.getCriteria()) {
+            if (crit.contains("GT_MASTER.GTYPE")) {
+                toolTypeSpecified = true;
+                break;
+            }
+        }
+
+        if(!isNullorEmpty(req.getStockRoom()) && (!stockRoomSpecified || !"T".equals(userInfo.getConsolidatedSecurityGroup().getAllowCombAccessToTooltypes()))) {
             sb.append("AND (GT_MASTER.STOCK_ROOM = ").append(StringHelper.stringToSQLString(req.getStockRoom())).append(") \n");
+        }
+        if(!isNullorEmpty(req.getToolType()) && (!toolTypeSpecified || !"T".equals(userInfo.getConsolidatedSecurityGroup().getAllowCombAccessToTooltypes()))) {
+            sb.append("AND (GT_MASTER.GTYPE = ").append(StringHelper.stringToSQLString(req.getToolType())).append(") \n");
         }
         String temp = gageAndToolService.buildGtTypeRoomLimits(pairs);
         if(StringUtils.isNotEmpty(temp)) {
