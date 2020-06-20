@@ -1,4 +1,4 @@
-// LINT_TAG CF43062C893AD5C1B51E02F417B101DA47ADA54BA3D2F087FE664A5C6C464CE8
+// LINT_TAG 1E45E532E970C0444F6B0AB93A6792AE657CCD29C7FE05F809B5781FFA9C5BC0
 import angular from 'angular';
 import RestServiceProvider from './dataservice/restServiceProvider';
 import DataService from './dataservice/dataService';
@@ -17,6 +17,44 @@ export default angular.module('app.common', [
             "restrict": 'A',
             "require":  'ngModel',
             "link":     (scope, element, attrs, modelCtrl) => {
+                modelCtrl.$parsers.unshift((value) => {
+                    let valid = true;
+                    if (value !== null && value !== undefined && value.length > 0) {
+                        let firstRegex = /^-?[0-9]+$/g;
+                        let secondRegex = /^\.[0-9]+$/g;
+                        let decimalIndex = value.indexOf('.');
+                        if (decimalIndex == -1) {
+                            if (!value.match(firstRegex)) {
+                                valid = false;
+                            }
+                        } else {
+                            if (!value.substring(0, decimalIndex).match(firstRegex) || !value.substring(decimalIndex).match(secondRegex)) {
+                                valid = false;
+                            }
+                        }
+                    }
+                    if (value !== null && value !== undefined && value.length > 0 && valid) {
+                        if (typeof value != 'number') {
+                            value = parseFloat(value);
+                        }
+                        if (value == Number.MIN_VALUE || value == Number.MAX_VALUE || value == Infinity || value == -Infinity || isNaN(value)) {
+                            valid = false;
+                        }
+                        if ((attrs.min !== undefined && attrs.min !== null && attrs.min !== '') && value < parseFloat(attrs.min)) {
+                            valid = false;
+                        }
+                        if ((attrs.max !== undefined && attrs.max !== null && attrs.max !== '') && value > parseFloat(attrs.max)) {
+                            valid = false;
+                        }
+                        if (valid) {
+                            return value;
+                        } else {
+                            return null;
+                        }
+                    } else {
+                        return null;
+                    }
+                });
                 scope.$on('$destroy', () => {
                     element.off('blur');
                 });
@@ -45,9 +83,6 @@ export default angular.module('app.common', [
                         }, 0);
                         element.addClass('invalid-number-format');
                     }
-                    // if (typeof value == 'number') {
-                    //     return true;
-                    // }
                     if (value !== null && value !== undefined && value.length > 0 && valid) {
                         if (typeof value != 'number') {
                             value = parseFloat(value);
@@ -62,7 +97,6 @@ export default angular.module('app.common', [
                             valid = false;
                         }
                         if (valid) {
-                            modelCtrl.$modelValue = value;
                             element.removeClass('invalid-number-range');
                         } else {
                             setTimeout(() => {
@@ -71,7 +105,6 @@ export default angular.module('app.common', [
                             element.addClass('invalid-number-range');
                         }
                     } else {
-                        modelCtrl.$modelValue = null;
                         element.removeClass('invalid-number-range');
                     }
                     scope.$apply();
