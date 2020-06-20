@@ -66,7 +66,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_STANDARD_COST}}" ng-mouseenter="vm.openHelpInfo('Part_Standard_Cost', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_STANDARD_COST}}</label>
-                                <input type="number" min="0" step="1" class="form-control" ng-model="vm.record.caPnCost">
+                                <input type="text" validate-number min="0" step="1" class="form-control" ng-model="vm.record.caPnCost">
                             </div>
                         </div>
                         <div class="row">
@@ -99,7 +99,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_LINE_NUMBER}}" ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
-                                <input type="number" min="0" step="1" class="form-control" ng-model="vm.record.caLn">
+                                <input type="text" validate-number min="0" step="1" class="form-control" ng-model="vm.record.caLn">
                             </div>
                         </div>
                         <div class="row">

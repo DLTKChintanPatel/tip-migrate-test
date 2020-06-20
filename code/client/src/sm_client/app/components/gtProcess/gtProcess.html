@@ -183,7 +183,7 @@
                                 <label ng-attr-title="{{vm.vari[0].TEMPERATURE}}" ng-mouseenter="vm.openHelpInfo('Temperature', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TEMPERATURE}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="number" class="form-control input-width" ng-model="vm.temperature">
+                                <input type="text" validate-number class="form-control input-width" ng-model="vm.temperature">
                             </div>
                         </div>
                         <div class="row">
@@ -191,7 +191,7 @@
                                 <label ng-attr-title="{{vm.vari[0].HUMIDITY}}" ng-mouseenter="vm.openHelpInfo('Humidity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HUMIDITY}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="number" class="form-control input-width" ng-model="vm.humidity">
+                                <input type="text" validate-number class="form-control input-width" ng-model="vm.humidity">
                             </div>
                         </div>
                     </div>
@@ -231,7 +231,7 @@
                                 <label ng-attr-title="{{vm.vari[0].TEMPERATURE}}" ng-mouseenter="vm.openHelpInfo('Temperature', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TEMPERATURE}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="number" class="form-control input-width" ng-model="vm.temperature">
+                                <input type="text" validate-number class="form-control input-width" ng-model="vm.temperature">
                             </div>
                         </div>
                         <div class="row">
@@ -239,7 +239,7 @@
                                 <label ng-attr-title="{{vm.vari[0].DYNAMIC_PREFIX_TYPE}}" ng-mouseenter="vm.openHelpInfo('Humidity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HUMIDITY}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="number" class="form-control input-width" ng-model="vm.humidity">
+                                <input type="text" validate-number class="form-control input-width" ng-model="vm.humidity">
                             </div>
                         </div>
                         <div>

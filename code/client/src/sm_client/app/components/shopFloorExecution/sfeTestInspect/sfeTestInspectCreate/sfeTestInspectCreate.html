@@ -154,7 +154,7 @@
                     </div>
                     <div>
                         <label for="">{{vm.vari[0].INSPECTION_QTY}}</label>
-                        <input type="number" id="inspQty" class="form-control input-sm" min="0" ng-readonly="vm.recordIsViewOnly || vm.dataObject.isTraceBySerialNumber"
+                        <input type="text" validate-number id="inspQty" class="form-control input-sm" min="0" ng-readonly="vm.recordIsViewOnly || vm.dataObject.isTraceBySerialNumber"
                             ng-model="vm.dataObject.inspQty" ng-blur="vm.validateInspQty()" ng-disabled="vm.inspectionViewOnly">
                     </div>
                 </div>
@@ -193,7 +193,7 @@
                     <div class="col-sm-12">
                         <label class="control-label col-sm-6 text-right"> {{nums.label}} </label>
                         <div class="col-sm-6">
-                            <input type="number" class="form-control" ng-class="{'required-field': nums.enableStatus === 'R'}" max="9999.999999" ng-model="nums.value"
+                            <input type="text" validate-number class="form-control" ng-class="{'required-field': nums.enableStatus === 'R'}" max="9999.999999" ng-model="nums.value"
                                 ng-readonly="vm.recordIsViewOnly">
                         </div>
                     </div>
@@ -232,7 +232,7 @@
                     </div>
                     <label for="temp" class="control-label col-sm-1 text-right">{{vm.vari[0].TEMP}}</label>
                     <div class="col-sm-1">
-                        <input type="number" id="temp" class="form-control input-sm" ng-model="vm.dataObject.tIPopup.temp">
+                        <input type="text" validate-number id="temp" class="form-control input-sm" ng-model="vm.dataObject.tIPopup.temp">
                     </div>
                     <label for="testset" class="control-label col-sm-1 text-right">{{vm.vari[0].TEST_SET}}</label>
                     <div class="col-sm-1">
@@ -252,7 +252,7 @@
                     </div>
                     <label for="system" class="control-label col-sm-1 text-right">{{vm.vari[0].SYSTEM}}</label>
                     <div class="col-sm-1">
-                        <input type="number" id="system" class="form-control input-sm" ng-model="vm.dataObject.tIPopup.system">
+                        <input type="text" validate-number id="system" class="form-control input-sm" ng-model="vm.dataObject.tIPopup.system">
                     </div>
                     <label for="cycle" class="control-label col-sm-1 text-right">{{vm.vari[0].CYCLE}}</label>
                     <div class="col-sm-1">
@@ -278,7 +278,7 @@
                     <div class="form-group">
                         <label for="defQty" class="control-label col-sm-2 text-right">{{vm.vari[0].DEFECTQTY}}</label>
                         <div class="col-sm-1 form-group">
-                            <input type="number" ng-disabled="vm.dataObject.isPass || vm.isMultiple || vm.inspectionViewOnly" class="form-control input-sm" id="defQty" ng-model="vm.dataObject.defectQty">
+                            <input type="text" validate-number ng-disabled="vm.dataObject.isPass || vm.isMultiple || vm.inspectionViewOnly" class="form-control input-sm" id="defQty" ng-model="vm.dataObject.defectQty">
                         </div>
                         <label for="defCode" class="control-label col-sm-2 text-right">{{vm.vari[0].DEFECT_CODE}}</label>
                         <div class="col-sm-2">

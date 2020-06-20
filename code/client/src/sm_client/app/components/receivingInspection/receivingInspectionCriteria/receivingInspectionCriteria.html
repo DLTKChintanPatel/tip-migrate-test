@@ -177,7 +177,7 @@
                                 <label ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input readonly type="number" class="form-control" ng-model="vm.domain.riFirstArticle.poLine" maxlength="20">
+                                <input readonly type="text" validate-number class="form-control" ng-model="vm.domain.riFirstArticle.poLine" maxlength="20">
                             </div>
                         </div>
                         <br />

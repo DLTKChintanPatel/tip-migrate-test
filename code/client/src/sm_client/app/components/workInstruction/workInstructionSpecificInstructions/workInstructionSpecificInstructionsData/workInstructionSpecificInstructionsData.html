@@ -14,7 +14,7 @@
         </div>
         <div class="col-md-2">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}" ng-mouseenter="vm.openHelpInfo('Display_Order_global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER}}</label>
-            <input type="number" ng-disabled="!vm.canEditOrDeleteSpecificInstruction()" ng-change="vm.editRecord()" ng-model="vm.domain.workInstructions.specificInstructionsHeader.specInstOrder" class="form-control">
+            <input type="text" validate-number ng-disabled="!vm.canEditOrDeleteSpecificInstruction()" ng-change="vm.editRecord()" ng-model="vm.domain.workInstructions.specificInstructionsHeader.specInstOrder" class="form-control">
         </div>
     </div>
     <div class="row">

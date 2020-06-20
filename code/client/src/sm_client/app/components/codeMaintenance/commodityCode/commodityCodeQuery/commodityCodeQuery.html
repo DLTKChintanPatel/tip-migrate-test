@@ -49,7 +49,7 @@
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPPORTUNITY_COUNT}}" ng-mouseenter="vm.openHelpInfo('Opportunity_Count', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPPORTUNITY_COUNT}}</label>
-                <input type="number" class="form-control" ng-model="vm.domain.queryData.opportunityCount">
+                <input type="text" validate-number class="form-control" ng-model="vm.domain.queryData.opportunityCount">
             </div>
         </div>
     </div>

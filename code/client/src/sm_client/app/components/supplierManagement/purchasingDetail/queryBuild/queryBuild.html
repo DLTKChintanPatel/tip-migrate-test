@@ -28,7 +28,7 @@
                         <label for="releaseNumSearch" style="float:right" ng-mouseenter="vm.openHelpInfo('Release_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RELEASE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="number" step="1" class="form-control input-sm" id="releaseNumSearch" ng-model="vm.purchaseData.releaseNumSearch">
+                        <input type="text" validate-number step="1" class="form-control input-sm" id="releaseNumSearch" ng-model="vm.purchaseData.releaseNumSearch">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -36,7 +36,7 @@
                         <label for="poLineNumSearch" style="float:right" ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="number" step="1" class="form-control input-sm" id="poLineNumSearch" ng-model="vm.purchaseData.poLineNumSearch">
+                        <input type="text" validate-number step="1" class="form-control input-sm" id="poLineNumSearch" ng-model="vm.purchaseData.poLineNumSearch">
                     </div>
                 </div>
                 <!-- <div class="col-sm-12">
@@ -180,7 +180,7 @@
                         <label for="contractLineItem" style="float:right" ng-mouseenter="vm.openHelpInfo('Contract_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONTRACT_LINE_ITEM}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="number" step="1" class="form-control input-sm" id="contractLineItem" ng-model="vm.purchaseData.contractLineItem">
+                        <input type="text" validate-number step="1" class="form-control input-sm" id="contractLineItem" ng-model="vm.purchaseData.contractLineItem">
                     </div>
                 </div>
                 <div class="col-sm-12">

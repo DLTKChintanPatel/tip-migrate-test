@@ -8,7 +8,7 @@
                         <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Number_of_Good_Insps', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NUMBER_OF_GOOD_INSP_REQUIRED_FOR_GREATER_CONFIDENCE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipGoodRcpts" ng-disabled="!vm.domain.setScreenAccess()"/>
+                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipGoodRcpts" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -16,7 +16,7 @@
                         <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Time_Frame_in_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TIME_FRAME_IN_WHICH_INSPECTIONS_MUST_OCCUR}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipGoodDays" ng-disabled="!vm.domain.setScreenAccess()"/>
+                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipGoodDays" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -24,7 +24,7 @@
                         <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Number_of_NCs', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NUMBER_OF_NONCONFORMANCES_REQUIRED_FOR_REDUCED_CONFIDENCE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ncBadQty" ng-disabled="!vm.domain.setScreenAccess()"/>
+                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ncBadQty" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -32,7 +32,7 @@
                         <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Time_Frame_in_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TIME_FRAME_IN_WHICH_NCS_MUST_OCCUR}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ncBadDays" ng-disabled="!vm.domain.setScreenAccess()"/>
+                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ncBadDays" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -40,7 +40,7 @@
                         <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Number_of_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NUMBER_OF_DAYS_AFTER_DAYS_REDUCED_CONFIDENCE_BEFORE_A_CHANGE_TO_GREATER_CONFIDENCE_IS_ALLOWED}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.dayOverrideTight" ng-disabled="!vm.domain.setScreenAccess()"/>
+                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.dayOverrideTight" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -48,7 +48,7 @@
                         <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Number_of_Scraps', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NUMBER_OF_SCRAPS_REQRUIED_FOR_REDUCED_CONFIDENCE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipScrapRcpts" ng-disabled="!vm.domain.setScreenAccess()"/>
+                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipScrapRcpts" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -56,7 +56,7 @@
                         <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Time_Frame_in_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TIME_FRAME_IN_WHICH_SCRAPS_MUST_OCCUR}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipScrapDays" ng-disabled="!vm.domain.setScreenAccess()"/>
+                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipScrapDays" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -111,7 +111,7 @@
                         <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Number_of_Consecutive_Insp', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NUMBER_OF_CONSECUTIVE_INSPECTIONS_UNDER_Z1_4T_BEFORE_DISCONTINUATION_OF_SAMPLING}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.z14NumStopSamp" ng-disabled="!vm.domain.setScreenAccess()"/>
+                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.z14NumStopSamp" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -178,7 +178,7 @@
                         <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Time_Frame_in_NtR', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TIME_FRAME_NORMAL_TO_REDUCED_STEADY_PRODUCTION}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipGoodDays1916" ng-disabled="!vm.domain.setScreenAccess()"/>
+                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipGoodDays1916" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -186,7 +186,7 @@
                         <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Time_Frame_in_RtN', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TIME_FRAME_REDUCED_TO_NORMAL_IRREGULAR_PRODUCTION}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
-                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipBadDays1916" ng-disabled="!vm.domain.setScreenAccess()"/>
+                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipBadDays1916" ng-disabled="!vm.domain.setScreenAccess()"/>
                     </div>
                 </div>
             </fieldset>

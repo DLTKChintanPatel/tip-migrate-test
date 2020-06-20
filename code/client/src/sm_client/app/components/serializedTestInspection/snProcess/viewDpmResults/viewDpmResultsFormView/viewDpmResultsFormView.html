@@ -31,7 +31,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].OPPORTUNITIES}}" ng-mouseenter="vm.openHelpInfo('Opportunities', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPPORTUNITIES}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="number" class="form-control"  ng-model="vm.domain.selectedListRow.opportunityQty" readonly>
+                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.selectedListRow.opportunityQty" readonly>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -39,7 +39,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DEFECTS}}" ng-mouseenter="vm.openHelpInfo('Defects', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFECTS}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="number" class="form-control"  ng-model="vm.domain.selectedListRow.defectQty" readonly>
+                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.selectedListRow.defectQty" readonly>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -47,7 +47,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ONE_POINT_DPM}}" ng-mouseenter="vm.openHelpInfo('One_Point_DPM', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ONE_POINT_DPM}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="number" class="form-control"  ng-model="vm.domain.selectedListRow.dpm1" capitalize="true" readonly>
+                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.selectedListRow.dpm1" capitalize="true" readonly>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -55,7 +55,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].THRE_POINT_DPM}}" ng-mouseenter="vm.openHelpInfo('Three_Point_DPM', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].THREE_POINT_DPM}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="number" class="form-control"  ng-model="vm.domain.selectedListRow.dpm3" capitalize="true" readonly>
+                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.selectedListRow.dpm3" capitalize="true" readonly>
                 </div>
             </div>
             <div class="row margin-btn-rows">
