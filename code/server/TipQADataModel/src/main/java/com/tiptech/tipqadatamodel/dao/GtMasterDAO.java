@@ -1,4 +1,4 @@
-// LINT_TAG B479ED57719028568D897D0E42B6E35DF1D6EE8705627E64B7B9B6D391465CED
+// LINT_TAG B8A990C19E40F813EC2024B24137E1CA6214CB082B0C362F50304224A3243188
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,12 +27,6 @@ import com.tiptech.tipqadatamodel.dto.TcmValidateToolNumberDTO;
 import com.tiptech.tipqadatamodel.interfaces.GtMasterIF;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-import static java.util.Objects.isNull;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -44,6 +38,14 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -820,7 +822,7 @@ public class GtMasterDAO extends BaseDAO {
         return newRec;
     }
     
-    public List<GtMasterDTO> queryGtMaster(List<String> buList, QueryOptionsDTO qOptions, String active, String stockRoom, String toolType, List<String> securityGroups) {
+    public List<GtMasterDTO> queryGtMaster(List<String> buList, QueryOptionsDTO qOptions, String active, String stockRoom, String toolType, List<String> securityGroups, String allowCombAccessToTooltypes) {
         Session session = sessionFactory.getCurrentSession();
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -872,10 +874,10 @@ public class GtMasterDAO extends BaseDAO {
             }
         }
         
-        if(!StringHelper.isNullorEmpty(stockRoom) && !stockRoomSpecified) {
+        if(!StringHelper.isNullorEmpty(stockRoom) && (!stockRoomSpecified || !"T".equals(allowCombAccessToTooltypes))) {
             sql.append( "AND GT_MASTER.STOCK_ROOM = :stockRoom \n" );
         }
-        if(!StringHelper.isNullorEmpty(toolType) && !toolTypeSpecified) {
+        if(!StringHelper.isNullorEmpty(toolType) && (!toolTypeSpecified || !"T".equals(allowCombAccessToTooltypes))) {
             sql.append( "AND GT_MASTER.GTYPE = :toolType \n" );
         }
         for(String crit : qOptions.getCriteria()) {
