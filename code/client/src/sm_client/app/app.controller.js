@@ -3699,6 +3699,20 @@ class AppController extends ComponentController {
                     {
                         "li": [
                             {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGtCurrInUseRpt245'),
+                                "name":       lang.ASSETS_CURRENTLY_IN_USE,
+                                "url":        "app.codemaintenance.gtassetscurrentlyinuse",
+                                "parentName": "app.codemaintenance.gtassetscurrentlyinuse",
+                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtCurrInUseRpt245 ? this.userData.gtData.gtAccessMap.GTfrmGtCurrInUseRpt245.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGtHistInUseRpt245'),
+                                "name":       lang.ASSET_HISTORY,
+                                "url":        "app.codemaintenance.gtassethistory", // app.gageandtool.gtprocess
+                                "parentName": "app.codemaintenance.gtassethistory",
+                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtHistInUseRpt245 ? this.userData.gtData.gtAccessMap.GTfrmGtHistInUseRpt245.accessType : "N"
+                            },
+                            {
                                 "isVisible":  this.userCanViewPageForGt('GTfrmGTCalibCertLetter239'),
                                 "name":       lang.CALIBRATION_CERTIFICATION_LETTER,
                                 "url":        "app.codemaintenance.gtcertificationletter", // app.gageandtool.gtprocess
@@ -3706,18 +3720,18 @@ class AppController extends ComponentController {
                                 "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGTCalibCertLetter239 ? this.userData.gtData.gtAccessMap.GTfrmGTCalibCertLetter239.accessType : "N"
                             },
                             {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGtCalibHistRpt239'),
+                                "name":       lang.CALIBRATION_HISTORY,
+                                "url":        "app.codemaintenance.gtcalibrationhistory",
+                                "parentName": "app.codemaintenance.gtcalibrationhistory",
+                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtCalibHistRpt239 ? this.userData.gtData.gtAccessMap.GTfrmGtCalibHistRpt239.accessType : "N"
+                            },
+                            {
                                 "isVisible":  this.userCanViewPageForGt('GTfrmGtCalibSchedRpt239'),
                                 "name":       lang.CALIBRATION_SCHEDULE,
                                 "url":        "app.codemaintenance.gtcalibrationschedule", // app.gageandtool.gtprocess
                                 "parentName": "app.codemaintenance.gtcalibrationschedule",
                                 "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtCalibSchedRpt239 ? this.userData.gtData.gtAccessMap.GTfrmGtCalibSchedRpt239.accessType : "N"
-                            },
-                            {
-                                "isVisible":  this.userCanViewPageForGt('GTfrmGtPmSchedRpt239'),
-                                "name":       lang.PM_SCHEDULE,
-                                "url":        "app.codemaintenance.gtpmschedule", // app.gageandtool.gtprocess
-                                "parentName": "app.codemaintenance.gtpmschedule",
-                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtPmSchedRpt239 ? this.userData.gtData.gtAccessMap.GTfrmGtPmSchedRpt239.accessType : "N"
                             },
                             {
                                 "isVisible":  this.userCanViewPageForGt('GTfrmGtInactiveToolsRpt245'),
@@ -3734,21 +3748,6 @@ class AppController extends ComponentController {
                                 "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtOverdueToolsRpt245 ? this.userData.gtData.gtAccessMap.GTfrmGtOverdueToolsRpt245.accessType : "N"
                             },
                             {
-                                "isVisible":  this.userCanViewPageForGt('GTfrmGtCalibHistRpt239'),
-                                "name":       lang.CALIBRATION_HISTORY,
-                                "url":        "app.codemaintenance.gtcalibrationhistory",
-                                "parentName": "app.codemaintenance.gtcalibrationhistory",
-                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtCalibHistRpt239 ? this.userData.gtData.gtAccessMap.GTfrmGtCalibHistRpt239.accessType : "N"
-
-                            },
-                            {
-                                "isVisible":  this.userCanViewPageForGt('GTfrmReprintRpt245'),
-                                "name":       lang.REPRINT_RECEIPTS,
-                                "url":        "app.codemaintenance.gtreprintreceipts",
-                                "parentName": "app.codemaintenance.gtpmschedule",
-                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmReprintRpt245 ? this.userData.gtData.gtAccessMap.GTfrmReprintRpt245.accessType : "N"
-                            },
-                            {
                                 "isVisible":  this.userCanViewPageForGt('GTfrmGtPmHistRpt239'),
                                 "name":       lang.PM_HISTORY,
                                 "url":        "app.codemaintenance.gtpmhistory", // app.gageandtool.gtprocess
@@ -3756,18 +3755,18 @@ class AppController extends ComponentController {
                                 "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtPmHistRpt239 ? this.userData.gtData.gtAccessMap.GTfrmGtPmHistRpt239.accessType : "N"
                             },
                             {
-                                "isVisible":  this.userCanViewPageForGt('GTfrmGtCurrInUseRpt245'),
-                                "name":       lang.ASSETS_CURRENTLY_IN_USE,
-                                "url":        "app.codemaintenance.gtassetscurrentlyinuse",
-                                "parentName": "app.codemaintenance.gtassetscurrentlyinuse",
-                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtCurrInUseRpt245 ? this.userData.gtData.gtAccessMap.GTfrmGtCurrInUseRpt245.accessType : "N"
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGtPmSchedRpt239'),
+                                "name":       lang.PM_SCHEDULE,
+                                "url":        "app.codemaintenance.gtpmschedule", // app.gageandtool.gtprocess
+                                "parentName": "app.codemaintenance.gtpmschedule",
+                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtPmSchedRpt239 ? this.userData.gtData.gtAccessMap.GTfrmGtPmSchedRpt239.accessType : "N"
                             },
                             {
-                                "isVisible":  this.userCanViewPageForGt('GTfrmGtHistInUseRpt245'),
-                                "name":       lang.ASSET_HISTORY,
-                                "url":        "app.codemaintenance.gtassethistory", // app.gageandtool.gtprocess
-                                "parentName": "app.codemaintenance.gtassethistory",
-                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtHistInUseRpt245 ? this.userData.gtData.gtAccessMap.GTfrmGtHistInUseRpt245.accessType : "N"
+                                "isVisible":  this.userCanViewPageForGt('GTfrmReprintRpt245'),
+                                "name":       lang.REPRINT_RECEIPTS,
+                                "url":        "app.codemaintenance.gtreprintreceipts",
+                                "parentName": "app.codemaintenance.gtpmschedule",
+                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmReprintRpt245 ? this.userData.gtData.gtAccessMap.GTfrmReprintRpt245.accessType : "N"
                             }
                         ]
                     }
