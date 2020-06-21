@@ -1,9 +1,8 @@
-// LINT_TAG C72591BC419935AA922249BAF0AE664D27C66E288B73C679B8A79373AFA158CF
+// LINT_TAG 516297EFD40129FE43EF5BBBE6FA8B5238CC16490C5F4074F058183D389D29FC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
-import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.domain.IpNumResult;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -23,7 +22,6 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
-import com.tiptech.tipqaservices.util.ConversionUtility;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -68,16 +66,10 @@ public class IpInspectionReportService {
     private AttachmentsDAO attachmentsDAO;
 
     @Autowired
-    private ConversionUtility conversionUtility;
-
-    @Autowired
     private InspectionDAO inspectionDAO;
 
     @Autowired
     private InspectionService inspectionService;
-
-    @Autowired
-    private MemosDAO memosDAO;
 
     @Autowired
     private MemoService memoService;
@@ -268,7 +260,6 @@ public class IpInspectionReportService {
                         request.isPrintAttachment());
                 attachmentFileNamesForInstructions.addAll(temp);
                 ipCriteriaRecord.setInstAttachmentList(attachmentFileNamesForInstructions);
-                MemoResponseDTO memo;
                 String memoTxt = null;
                 if ("X".equalsIgnoreCase(ipCriteria.getCritType())) {
                     memoTxt = ipCriteria.getBlankInstructions();
@@ -278,12 +269,6 @@ public class IpInspectionReportService {
                 if ( StringUtils.isNotBlank(memoTxt)) {
                     memoTxt = "<html><body>" + memoTxt + "</body></html>";
                     ipCriteriaRecord.setInstructions(memoTxt);
-//                    String baseName = "SN";
-//                    memoTxt = conversionUtility.replaceBase64withFile(baseName, memoTxt, cleanupList);
-//                    Image img = conversionUtility.htmlToPng(memoTxt, 494, 200);
-//                    ipCriteriaRecord.setInstImage(img);
-//                    String svg = conversionUtility.htmlToSvg(memoTxt, 494, 200);
-//                    logger.debug(svg);
                 }
                 // Results
                 List<String> attachmentFileNamesForCriteriaSubReport = reportService.getAttachmentList(attachMgr,
@@ -294,12 +279,6 @@ public class IpInspectionReportService {
                 if ( StringUtils.isNotBlank(memoTxt)) {
                     memoTxt = "<html><body>" + memoTxt + "</body></html>";
                     ipCriteriaRecord.setResult(memoTxt);
-//                    String baseName = "SN";
-//                    memoTxt = conversionUtility.replaceBase64withFile(baseName, memoTxt, cleanupList);
-//                    Image img = conversionUtility.htmlToPng(memoTxt, 494, 200);
-//                    ipCriteriaRecord.setResultImage(img);
-//                    String svg = conversionUtility.htmlToSvg(memoTxt, 494, 200);
-//                    logger.debug(svg);
                 }
                 // num results
                 List<IpNumResult> ipNumResultRecords = inspectionDAO.getIpNumResultByCrit(ipRecord.getIpsn(),
