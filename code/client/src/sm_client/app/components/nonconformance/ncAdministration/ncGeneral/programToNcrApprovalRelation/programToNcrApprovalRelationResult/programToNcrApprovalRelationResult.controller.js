@@ -23,9 +23,11 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.programCodeNcrApprovalData && this.domain.programCodeNcrApprovalData.length > 0) {
-            this.programToNcrApprovalRelationGridData = this.domain.programCodeNcrApprovalData;
-        } else if ( this.domain.selectedProgram ) {
+        // TWJ- 360
+        // if (this.domain.programCodeNcrApprovalData && this.domain.programCodeNcrApprovalData.length > 0) {
+        //     this.programToNcrApprovalRelationGridData = this.domain.programCodeNcrApprovalData;
+        // } 
+        if ( this.domain.selectedProgram ) {
             this.loadProgramToNcrApprovalData();
         }
 

@@ -86,7 +86,8 @@ class programToNcrApprovalRelationListController extends programToNcrApprovalRel
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
-                self.getProgramData(self.domain.selectedProgram, true);
+                self.navigateToResultRelTab();
+                // self.getProgramData(self.domain.selectedProgram, true);
             } else {
                 self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(e.data);
                 self.domain.selectedProgram = e.data;
