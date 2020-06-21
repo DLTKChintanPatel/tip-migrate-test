@@ -2608,6 +2608,16 @@ class AuditResultController extends AuditProcessController {
             this.insertCriteriaObj.editBlank = true;
         } else {
             this.insertCriteriaObj.editInstructions = true;
+             let instMemoReqDto = {
+                "mtsn":         this.selRowData.amResult.blankInstMtsn,
+                "businessUnit": this.selRowData.amResult.origBusinessUnit
+            };
+            if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0 && this.selRowData.amResult.critType == 'X') {
+                this.auditResultService.getMemoText(instMemoReqDto)
+                    .then(data => {
+                        this.insertCriteriaObj.blankInstructions = data.text;
+                    });
+            }
         }
     }
 
