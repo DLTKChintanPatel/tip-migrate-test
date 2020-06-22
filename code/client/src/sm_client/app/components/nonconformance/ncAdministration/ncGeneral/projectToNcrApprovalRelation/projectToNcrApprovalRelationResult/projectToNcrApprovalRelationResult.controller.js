@@ -23,9 +23,11 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.projectNcrApprovalData && this.domain.projectNcrApprovalData.length > 0) {
-            this.projectToNcrApprovalRelationGridData = this.domain.projectNcrApprovalData;
-        } else if (this.domain.selectedProject) {
+        // TWJ- 360
+        // if (this.domain.projectNcrApprovalData && this.domain.projectNcrApprovalData.length > 0) {
+        //     this.projectToNcrApprovalRelationGridData = this.domain.projectNcrApprovalData;
+        // } else 
+        if (this.domain.selectedProject) {
             this.loadProjectToNcrApprovalData();
         }
 
