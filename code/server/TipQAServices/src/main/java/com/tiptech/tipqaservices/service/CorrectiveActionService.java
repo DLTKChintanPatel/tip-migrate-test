@@ -1,4 +1,4 @@
-// LINT_TAG 1F194649381F281CF15982A92B3E5428DCDA657123981EDED1A2E28324D24908
+// LINT_TAG 3E06AFDA23A85D0CAABED315AC1B6AB63EF5E6E74ED558B8F13F213215A4902
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -204,7 +204,7 @@ import com.tiptech.tipqaservices.enums.CorrectiveActionStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
-import org.apache.commons.lang.ArrayUtils;
+import org.apache.commons.lang3.ArrayUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
@@ -1175,7 +1175,7 @@ public class CorrectiveActionService extends BaseDAO {
                     }
                 }
 
-                if("WCA".equals(caRecord.getCaStatus()) && ((caRecord.getCaDateReq() != null && !caRecord.getCaDateReq().equals(originalCaRecord.getCaDateReq())) || (caRecord.getCaDateReq() == null && originalCaRecord.getCaDateReq() != null) || (caRecord.getCaExtension() != null && caRecord.getCaExtension().equals(originalCaRecord.getCaExtension())))) {
+                if("WCA".equals(caRecord.getCaStatus()) && ((caRecord.getCaDateReq() != null && !caRecord.getCaDateReq().equals(originalCaRecord.getCaDateReq())) || (caRecord.getCaDateReq() == null && originalCaRecord.getCaDateReq() != null) || (caRecord.getCaExtension() != null && !caRecord.getCaExtension().equals(originalCaRecord.getCaExtension())) || (caRecord.getCaExtension() == null && originalCaRecord.getCaExtension() != null))) {
                     Date date = null;
                     if (caRecord.getCaExtension() != null) {
                         date = caRecord.getCaExtension();

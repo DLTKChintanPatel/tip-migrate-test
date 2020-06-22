@@ -43,8 +43,8 @@
         <property name="revision" type="long">
             <column name="REVISION" precision="10" scale="0" not-null="true" />
         </property>
-        <property name="toolnum" type="long">
-            <column name="TOOL_NUM" precision="10" scale="0" not-null="true" />
+        <property name="toolNum" type="string">
+            <column name="TOOL_NUM" length="32" />
         </property>
         <property name="screenName" type="string">
             <column name="SCREEN_NAME" length="80" not-null="true" />
