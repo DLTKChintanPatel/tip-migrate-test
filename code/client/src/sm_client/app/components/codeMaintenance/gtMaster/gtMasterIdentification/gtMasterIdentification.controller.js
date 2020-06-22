@@ -1,4 +1,4 @@
-// LINT_TAG 133952650C3BF4CA548977DF6D1242E73B7DA8FA493AA360BC7B0AE27FFB928D
+// LINT_TAG 8E99C945186CFBA14F8B1C48F2E5B296A53350AC55E0AAFB742B370FC2A6BEF1
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -2188,6 +2188,7 @@ class GTMasterIdentificationController extends GTMasterController {
     manufacturerFindFormGridClickOK(selectedRow) {
         angular.element('#manufacturerQuery').modal('hide');
         this.domain.gtMaster.manufacturer = selectedRow[0].manufacturer;
+        this.dataModified();
     }
 
     openContractFindForm() {
@@ -2198,6 +2199,7 @@ class GTMasterIdentificationController extends GTMasterController {
     contractFindFormGridClickOK(selectedRow) {
         angular.element('#contractQuery').modal('hide');
         this.domain.gtMaster.owningContract = selectedRow[0].contract;
+        this.dataModified();
     }
 
     openCustomerFindForm() {
@@ -2219,6 +2221,7 @@ class GTMasterIdentificationController extends GTMasterController {
     departmentFindFormGridClickOK(selectedRows) {
         if (selectedRows != null && selectedRows[0] != null) {
             this.domain.gtMaster.owningDepartment = selectedRows[0].deptNumber;
+            this.dataModified();
         }
         angular.element('#departmentQuery').modal('hide');
     }
