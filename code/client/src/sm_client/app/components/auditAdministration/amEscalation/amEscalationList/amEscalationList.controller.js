@@ -1,4 +1,4 @@
-// LINT_TAG 8FB0C9A769D28C260F1303547B685C4AF3528D19ADCF3856FE35C81D9D5C65EE
+// LINT_TAG F7F8586C54A074AAC07750CDBA46180EB6595ADDAD6C737C46693AB2A8438824
 'use strict';
 import $log from 'hlog';
 import AmEscalationController from '../amEscalation.controller';
@@ -50,37 +50,41 @@ class AmEscalationListController extends AmEscalationController {
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
             $log.info('onContentReady', e);
-            let dataGrid = getGridInstance(self.amEscGridContainer);
-            let filter = dataGrid.getCombinedFilter();
-            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-            if (filter) {
-                self.domain.currentEscRecord = {};
-            }
-            if (!self.isEmpty(self.domain.currentEscRecord)) {
-                self.changeSelectedRow();
-            } else {
-                e.component.selectRowsByIndexes(0);
-                self.domain.setCurrentEsc(e.component.getSelectedRowsData()[0], self.userData.businessUnit);
-                this.domain.currentRecordIndex = 0;
-                dataGrid.option("focusedRowIndex", this.domain.currentRecordIndex);
-            }
-            self.mapSource.filter(filter ? filter : null);
-            self.mapSource.sort(sortOptions ? sortOptions : null);
-            self.domain.amEscMapList = self.mapSource.store()._array;
-            // dataGrid.filter(filter);
-            if (filter || sortOptions) {
-                this.mapSource.load()
-                    .done(function (items) {
-                        $log.info('My filtered datasource', items);
+            if (this.domain.amEscalationGridData && this.domain.amEscalationGridData.length > 0) {
+                let dataGrid = getGridInstance(self.amEscGridContainer);
+                let filter = dataGrid.getCombinedFilter();
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+                if (filter) {
+                    self.domain.currentEscRecord = {};
+                }
+                if (!self.isEmpty(self.domain.currentEscRecord)) {
+                    self.changeSelectedRow();
+                } else {
+                    e.component.selectRowsByIndexes(0);
+                    self.domain.setCurrentEsc(e.component.getSelectedRowsData()[0], self.userData.businessUnit);
+                    this.domain.currentRecordIndex = 0;
+                    dataGrid.option("focusedRowIndex", this.domain.currentRecordIndex);
+                }
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+                self.domain.amEscMapList = self.mapSource.store()._array;
+                // dataGrid.filter(filter);
+                if (filter || sortOptions) {
+                    this.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
 
-                        self.domain.amEscMapList = items;
-                    });
+                            self.domain.amEscMapList = items;
+                        });
+                }
             }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            self.domain.setCurrentEsc(e.selectedRowsData[0], self.userData.businessUnit);
-            self.changeSelectedRow();
+            if (e.selectedRowsData[0]) {
+                self.domain.setCurrentEsc(e.selectedRowsData[0], self.userData.businessUnit);
+            }
+            // self.changeSelectedRow();
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
