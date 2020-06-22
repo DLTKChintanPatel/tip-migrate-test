@@ -18,6 +18,12 @@
         </ul>
         <div id="dashboardSummary" class="tabcontent white-bk"  style="display: block;">
             <br>
+            <div class="form-horizontal">
+                <button type="button" class="btn btn-primary ng-binding" ng-click="vm.showDataForCurrentUser();">{{vm.vari[0].CURRENTLY_LOGGED_IN_USER}}</button>
+                <button type="button" class="btn btn-primary ng-binding" ng-click="vm.showDataForCurrentSupervisor();">{{vm.userSupervisedBy}}</button>
+                <button type="button" class="btn btn-primary ng-binding" ng-click="vm.openAddChartModal();">{{vm.vari[0].CHANGE_LOGIN_ID}}</button>
+                <button type="button" class="btn btn-primary ng-binding" ng-click="vm.openAddChartModal();">{{vm.vari[0].REFRESH_QUERIES}}</button>
+            </div>
             <div class="white-bk"
                 ng-show="vm.vari[0].DEMO_ENVIRONMENT == 'TRUE' && !vm.userData.isSupplier && vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
                 <div class="row">
@@ -69,7 +75,6 @@
                     </div>
                 </div>
             </div>
-            </br>
             <div class="col-md-6 dashboard-chart-{{$index+1}}" style="margin-top:20px;" ng-repeat="item in vm.dashboardLayout"
                 ng-show="!vm.userData.isSupplier && vm.userData.moduleId != vm.enums.MODULE_NAME.SFE"
                 ng-if="vm.vari && vm.vari.length">
@@ -310,3 +315,5 @@
         </div>
     </div>
 </div>
+
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>

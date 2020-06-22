@@ -1,4 +1,4 @@
-// LINT_TAG DCF9F16E52321A2F574283B84106E839EF7CF5BC24E79CBF07EDE429D5B812B4
+// LINT_TAG 961C9ACAB18325CB11056396957E58D6D5D3CC64A1402CF3712FE8CB3BAA0E75
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7,6 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetRowInde
 import controller from '../../app.controller';
 import lodash from 'lodash';
 import moment from 'moment';
+import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 
 class DashboardController extends ComponentController {
     constructor (dataService, DashboardService, $state, $stateParams, $q, $scope, $localStorage, DashboardDomain, $sessionStorage, $timeout, $element) {
@@ -40,6 +41,7 @@ class DashboardController extends ComponentController {
         this.sfeDashboardGridGenericName = 'sfeDashboardGrid';
         this.sfeDashboardGridCanEdit = false;
         this.sfeDashboardGridCanDelete = true;
+        this.userSupervisedBy = 'SOMEONE';
         $scope.$on('LANGUAGE_READY', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
             self.sfeDashboardGridConfig = self.opListGetGridConfig();
@@ -1102,6 +1104,24 @@ class DashboardController extends ComponentController {
     navToChartWizard() {
         let params = { };
         this.$state.go('app.dashboardchartWizard', params);
+    }
+
+    showDataForCurrentUser() {
+        this.refreshGridsForUser(this.userData.loginId);
+    }
+
+    showDataForCurrentSupervisor() {
+        let superVisorLoginId = ''; // TODO: get the supervisor
+        this.refreshGridsForUser(superVisorLoginId);
+    }
+
+    refreshGridsForUser(loginId) {
+        let ActionCountGridParams = {
+            "loginid": loginId
+        };
+        this.loadActionCountGrid(ActionCountGridParams);
+
+        // TODO: same action for Approval Count Grid
     }
 }
 export default DashboardController;
