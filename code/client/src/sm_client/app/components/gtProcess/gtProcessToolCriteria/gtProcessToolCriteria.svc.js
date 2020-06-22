@@ -1,4 +1,4 @@
-// LINT_TAG 53CFA91851490A676BD149F0AD92727F704AAE8865794B6E6DFD3AE6271A7621
+// LINT_TAG E7C6D30D6469FC5F58426518CD21EC9DF667F184EB384BB20D6C3A589082A593
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -131,7 +131,7 @@ class GtProcessToolCriteriaService {
                     if (options.data.measure != null && options.data.minimumDecimalPrecision != null) {
                         container[0].innerText = Number(options.data.measure).toFixed(options.data.minimumDecimalPrecision);
                     } else {
-                        container[0].innerText = options.data.measure;
+                        container[0].innerText = `${options.data.measure}`;
                     }
                     if (options.data.measurementType == "A") {
                         container.addClass('readonly');
