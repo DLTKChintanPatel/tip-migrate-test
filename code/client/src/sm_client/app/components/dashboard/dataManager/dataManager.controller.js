@@ -1,4 +1,4 @@
-// LINT_TAG E8AD8B3DB90DF1A9E97C29AE0726BF9F42C4A3C18CD389FF3E4B856012260DE5
+// LINT_TAG FDEFFA531A43B22D2EAC45DDD8B69D87BA9F8EC3802187250938334676D7DE0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1324,6 +1324,28 @@ class DataManagerController extends ComponentController {
             res.selectClause = tokens[0];
         }
         return res;
+    }
+
+    testQuery() {
+        let querySQL = this.getFreeFormQuery().toUpperCase();
+        if (!querySQL.startsWith("SELECT")) {
+            let warningMessage = this.vari[0].QUERY_MISSING_STARTING_SELECT;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        let params = {
+            "querySQL":     this.getFreeFormQuery(),
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataManagerService.testQuery(params).then(result => {
+            if (result.data.message) {
+                let warningMessage = this.getVariMessage(result.data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let successMessage = this.vari[0].SUCCESSFUL_QUERY_TEST.replace('%d%', result.data.queryResult);
+                this.messageDialogBoxService.show(successMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
     }
 }
 export default DataManagerController;
