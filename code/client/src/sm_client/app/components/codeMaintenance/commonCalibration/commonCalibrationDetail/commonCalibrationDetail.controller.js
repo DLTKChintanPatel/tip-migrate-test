@@ -1,4 +1,4 @@
-// LINT_TAG CED5DAEABADA284F473AD11C446C6413BF6883391810114C3D24576B73CD0DC1
+// LINT_TAG DAAD164C5C73F3E9E120FA3487476BB168946845730DFCB529E85431207C123D
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -470,6 +470,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
 
     enableDisableMeasurmentReq(updateMeasurement = false) {
         if (this.critRecord.measurementType == "A") {
+            this.minimumDecimalDisable = true;
             this.toleranceControlDisable = true;
             this.measurementReqDisable = true;
             this.critRecord.allowAttributeSpecs = "F";
@@ -480,6 +481,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
             // this.critRecord.allowAttributeSpecs = "F"
             this.emptyCharecteristicFields();
         } else {
+            this.minimumDecimalDisable = false;
             this.toleranceControlDisable = false;
             //this.critRecord.minimumDecimalPrecision = "F";
             this.measurementReqDisable = false;
@@ -898,7 +900,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
     }
 
     convertToDecimalPlaces(fieldValue) {
-        if (fieldValue && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0) {
+        if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0) {
             return parseFloat(fieldValue).toFixed(this.critRecord.minimumDecimalPrecision);
         }
         return fieldValue;
