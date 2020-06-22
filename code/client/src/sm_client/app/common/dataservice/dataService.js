@@ -1,5 +1,5 @@
 
-// LINT_TAG 5B3FE812573552CC842513952DD40D07C6EC5D9F8A08669CC8B26214D6DE7252
+// LINT_TAG C99BA3C5EF3F81F89E0C8AD05F9C2ED5719EC3CA131DC4683C6618A9C744566E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8773,6 +8773,14 @@ class DataService {
 
     emailReport(params) {
         return this.doPut('emailReport', params);
+    }
+
+    getSavedCustomElementDataForGt(params) {
+        return this.doPut('gt/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForGt(params) {
+        return this.doPut('gt/dataCapture/saveData', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,5 +1,10 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="GTMasterIdentificationParentId" class="white-bk">
+        <div class="row">
+            <div class="col-md-12 text-right">
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromGtMasterUIConfig" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+            </div>
+        </div>
         <tipadminuidrawer ng-show="vm.isFromGtMasterUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsGTDrawer"
             elements-array="vm.GTDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         <div>
@@ -22,6 +27,8 @@
 <tipassetFamilyfindform lang="vm.vari[0]" pagescope="vm"></tipassetFamilyfindform>
 <tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.dataSegment"></tipdatasegmentfindform>
+
 <div class="modal" id="warningMessGTMasterIdentification" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
