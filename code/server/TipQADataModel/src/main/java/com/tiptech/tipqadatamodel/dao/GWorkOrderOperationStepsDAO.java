@@ -1,4 +1,4 @@
-// LINT_TAG F5C719F0470EA52CE61326F9E0DF996543C16F46DABF6EB97CF38DD508EA3FA1
+// LINT_TAG F78ACFE1BE02042C24894998EFDA2F2E6844B94EC35B9AA3019AD7EE3C5B4797
 
 package com.tiptech.tipqadatamodel.dao;
 
@@ -22,7 +22,7 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
     private SessionFactory sessionFactory;
     
     public List<FindFormGWorkOrderOperationStepsDTO> getWorkOrderOperationStepsList(String workOrder, String operationCode, 
-            String operationDesc, List<String> businessUnitList){
+            String operationDesc, List<String> businessUnitList, String appliesToIp){
         StringBuilder sql = new StringBuilder(3000);
         sql.append(" SELECT G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, ");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, ");
@@ -45,6 +45,14 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         if(!isNullorEmpty(operationDesc)){
             sql.append(" AND G_OPERATION.OPERATION_DESC LIKE (:operationDesc) ");
         }
+
+        if (!isNullorEmpty(appliesToIp) && "T".equals(appliesToIp)) {
+            sql.append(" AND G_OPERATION.R_STATUS = 'A' ");
+            sql.append(" AND G_WORK_ORDERS.R_STATUS = 'A' ");
+            sql.append(" AND G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A' ");
+            sql.append(" AND G_OPERATION.APPLIES_TO_IP = 'T' ");
+        }
+
         if(!isNullorEmpty(workOrder)){
             sql.append(" AND G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = (:workOrder) ");
         }

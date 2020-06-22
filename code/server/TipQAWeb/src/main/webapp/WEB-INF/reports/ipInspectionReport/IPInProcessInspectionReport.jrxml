@@ -90,6 +90,7 @@
 	<field name="typeRev" class="java.lang.Long"/>
 	<field name="typeCode" class="java.lang.String"/>
 	<field name="attachFileNames" class="java.util.ArrayList"/>
+	<field name="lotResultText" class="java.lang.String"/>
 	<group name="ReportContents" isReprintHeaderOnEachPage="true">
 		<groupFooter>
 			<band/>
@@ -235,9 +236,11 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="589">
+		<band height="574">
 			<rectangle>
-				<reportElement x="3" y="5" width="550" height="584" uuid="9de1ee47-5233-41fe-8afa-0142965fba5e"/>
+				<reportElement stretchType="RelativeToBandHeight" x="3" y="5" width="551" height="565" uuid="9de1ee47-5233-41fe-8afa-0142965fba5e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 			</rectangle>
 			<staticText>
 				<reportElement x="309" y="354" width="71" height="20" uuid="a916bcd0-ad23-4db9-8cc1-e1a87240b2d0"/>
@@ -911,13 +914,6 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
 			</textField>
-			<subreport isUsingCache="true">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="20" y="560" width="208" height="22" uuid="a288aafb-5048-4392-a8e0-b3886dfb63b9">
-					<printWhenExpression><![CDATA[($F{attachFileNames} != null) && ($F{attachFileNames}.size() > 0)]]></printWhenExpression>
-				</reportElement>
-				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{attachFileNames})]]></dataSourceExpression>
-				<subreportExpression><![CDATA["IPAttachmentSubReport.jasper"]]></subreportExpression>
-			</subreport>
 		</band>
 		<band height="73">
 			<printWhenExpression><![CDATA[$P{includeCriteria}]]></printWhenExpression>
@@ -1251,7 +1247,7 @@
 		<band height="56">
 			<printWhenExpression><![CDATA[$P{measurementDetailsWithCriteria}.equals( false ) && $P{includeMeasurement}]]></printWhenExpression>
 			<rectangle>
-				<reportElement stretchType="RelativeToBandHeight" x="3" y="0" width="554" height="56" isPrintWhenDetailOverflows="true" uuid="6ddf665d-2f9b-4ddf-9f75-9e54f48428c4"/>
+				<reportElement stretchType="RelativeToBandHeight" x="3" y="0" width="554" height="53" isPrintWhenDetailOverflows="true" uuid="6ddf665d-2f9b-4ddf-9f75-9e54f48428c4"/>
 			</rectangle>
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="202" y="5" width="160" height="16" backcolor="#A1A1A1" uuid="65fd0d88-2ebc-4a73-8fb3-46de7478718a"/>
@@ -1264,6 +1260,35 @@
 				<reportElement positionType="Float" x="5" y="23" width="540" height="30" isRemoveLineWhenBlank="true" uuid="ae69b9c6-bc30-4dfa-9517-0431c414652e"/>
 				<dataSourceExpression><![CDATA[$P{ipMeasurementDetails}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["IPMeasurementDetailSubReportWithoutHeader.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="84">
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="16" y="14" width="113" height="16" backcolor="#A1A1A1" uuid="ff360769-dee2-4d7f-9009-d963d37e392c"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Inspector Remarks"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement stretchType="ElementGroupHeight" x="20" y="30" width="494" height="18" uuid="5c6fc3b1-53b3-4699-9a54-7c566e296aa8"/>
+				<box padding="4">
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" markup="html">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{lotResultText}]]></textFieldExpression>
+			</textField>
+			<subreport isUsingCache="true">
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" isPrintRepeatedValues="false" x="25" y="55" width="208" height="22" uuid="d8e43247-56c0-453d-9172-9747715a3dc4">
+					<printWhenExpression><![CDATA[($F{attachFileNames} != null) && ($F{attachFileNames}.size() > 0)]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{attachFileNames})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["IPAttachmentSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>

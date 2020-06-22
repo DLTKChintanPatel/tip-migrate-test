@@ -23,7 +23,6 @@
 	<field name="defectLocation" class="java.lang.String"/>
 	<field name="referenceLocation" class="java.lang.String"/>
 	<field name="skillLevel" class="java.lang.String"/>
-	<field name="resultImage" class="java.awt.Image"/>
 	<field name="planCode" class="java.lang.String"/>
 	<field name="rejectQty" class="java.math.BigDecimal"/>
 	<field name="sampleSize" class="java.lang.Long"/>
@@ -40,7 +39,6 @@
 	<field name="ipMeasurementDetailRecords" class="java.util.ArrayList"/>
 	<field name="instAttachmentList" class="java.util.ArrayList"/>
 	<field name="attachmentList" class="java.util.ArrayList"/>
-	<field name="instImage" class="java.awt.Image"/>
 	<detail>
 		<band height="156" splitType="Stretch">
 			<frame>
@@ -385,7 +383,6 @@
 			</subreport>
 		</band>
 		<band height="69" splitType="Stretch">
-			<printWhenExpression><![CDATA[$P{includeMeasurement} && $P{measurementDetailsWithCriteria}]]></printWhenExpression>
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="27" y="0" width="113" height="16" backcolor="#A1A1A1" uuid="98defc4a-c8a5-4474-b7a2-0da9780e10db"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -425,7 +422,7 @@
 			</textField>
 			<subreport>
 				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="32" y="16" width="494" height="36" isRemoveLineWhenBlank="true" uuid="8b5ff73d-6305-4c72-b3e4-67f45aaa4ff1">
-					<printWhenExpression><![CDATA[$P{includeMeasurement} && $P{measurementDetailsWithCriteria}]]></printWhenExpression>
+					<printWhenExpression><![CDATA[$P{includeMeasurement} && $P{measurementDetailsWithCriteria} != null]]></printWhenExpression>
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ipMeasurementDetailRecords})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["IPMeasurementDetailSubReportWithoutHeader.jasper"]]></subreportExpression>
