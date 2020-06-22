@@ -1,4 +1,4 @@
-// LINT_TAG BD8135489863B38597EA9C496FB329F089623A5FCE4D36B967DEEE48B9C4F8C1
+// LINT_TAG DDF393A46C634A85D77A0A2F893E65E749AD1A826C02BF9596D5FA9D19F1499F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4800,7 +4800,15 @@ class NcIdentificationController extends NonconformanceController {
             this.domain.isNcUpdating = false;
             this.domain.isNcCreating = false;
             this.domain.isNcCreateInit = false;
-            this.$state.go(this.goingToStateWithoutSaving, {});
+            if (this.ncRecord.ncsn) {
+                super.unlockNc(this.ncRecord.ncsn, true);
+                if (this.ncRecord) {
+                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                }
+            }
+            this.timeout(() => {
+                this.$state.go(this.goingToStateWithoutSaving, {});
+            }, 100);
             this.ncRecord = this.ncData.ncRecord = angular.copy(this.ncRecordOrig);
         }
     }
