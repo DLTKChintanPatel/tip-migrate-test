@@ -1,3 +1,4 @@
+// LINT_TAG A42E499032722C0291A1EF6AC9C1D23BEE2A1AE614CF2F39A966D09A0E6B899C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
@@ -7,8 +8,6 @@ import com.tiptech.tipqadatamodel.dto.SRVendorRateQmDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMonthlyResultRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -19,6 +18,9 @@ import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -201,8 +203,8 @@ public class SupplierRatingDAO {
         sql.append(" SELECT DISTINCT V.V_NUMBER, V.V_NAME, V.V_STATUS, V.PARENT_V_NUMBER, S.APP_CLASS, S.SITE_CODE ");
         sql.append(" FROM G_VENDOR V, G_VENDOR_REPORT_SETUP R, G_VENDOR_SURVEY S ");
         sql.append(" WHERE ");
-        //sql.append(" (V.V_NUMBER = R.SUPPLIER) AND (V.BUSINESS_UNIT = R.BUSINESS_UNIT) AND (R.R_STATUS = 'A') ");
-        //sql.append("  AND (V.V_NUMBER = S.SUPPLIER) AND (V.BUSINESS_UNIT = S.BUSINESS_UNIT) ");
+        sql.append(" (V.V_NUMBER = R.SUPPLIER) AND (V.BUSINESS_UNIT = R.BUSINESS_UNIT) AND (R.R_STATUS = 'A') ");
+        sql.append("  AND (V.V_NUMBER = S.SUPPLIER) AND (V.BUSINESS_UNIT = S.BUSINESS_UNIT) ");
         sql.append("  AND (V.BUSINESS_UNIT IN (:BU_LIST)) ");
         sql.append("  AND (V.R_STATUS = 'A') ");
         List<String> supList = request.getSupplier();

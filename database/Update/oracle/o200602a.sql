@@ -17,6 +17,13 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  object_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
+  already_not_null EXCEPTION;
+  PRAGMA EXCEPTION_INIT(already_not_null, -1442);
+  index_set_exist EXCEPTION;
+  PRAGMA EXCEPTION_INIT(index_set_exist, -1408);
+
 BEGIN
   filename := 'o200602a';
   res := update_begin_step(filename, '10.0.0.13');
@@ -31,9 +38,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  
-		Execute Immediate		
-			'DROP INDEX G_UI_RECORDS_TO_ELEMENTS001';
+	  BEGIN
+			Execute Immediate 'DROP INDEX G_UI_RECORDS_TO_ELEMENTS001';
+			EXCEPTION
+	      WHEN object_not_exists THEN
+	        NULL;
+    END;	
+			
 	  
 		BEGIN
           Execute Immediate 'ALTER TABLE G_UI_RECORDS_TO_ELEMENTS DROP COLUMN ELEMENT_SPEC_DATA';
@@ -62,17 +73,28 @@ BEGIN
 		Execute Immediate
 			'update G_UI_RECORDS_TO_ELEMENTS set ELEMENT_SPEC_INPUT_VALUE = ''N/A'' where ELEMENT_SPEC_INPUT_VALUE IS NULL';
 		
-		Execute Immediate
-			'alter table G_UI_RECORDS_TO_ELEMENTS modify (ELEMENT_SPEC_INPUT_TYPE not null)';
-		
-		Execute Immediate
-			'alter table G_UI_RECORDS_TO_ELEMENTS modify (ELEMENT_SPEC_INPUT_VALUE not null)';
+		BEGIN
+	      Execute Immediate 'alter table G_UI_RECORDS_TO_ELEMENTS modify (ELEMENT_SPEC_INPUT_TYPE not null)';
+	    EXCEPTION
+	      WHEN already_not_null THEN
+	      	NULL;
+	  END;
+
+	  BEGIN
+	      Execute Immediate 'alter table G_UI_RECORDS_TO_ELEMENTS modify (ELEMENT_SPEC_INPUT_VALUE not null)';
+	    EXCEPTION
+	      WHEN already_not_null THEN
+	      	NULL;
+	  END;
+			
 		
 	  BEGIN
 	    Execute Immediate 'CREATE UNIQUE INDEX G_UI_RECORDS_TO_ELEMENTS001 ON G_UI_RECORDS_TO_ELEMENTS (G_UI_CUSTOM_RECORDS_PK, G_UI_ELEMENTS_PK, SCREEN_NAME, ELEMENT_SPEC_INPUT_TYPE, ELEMENT_SPEC_INPUT_VALUE)';
 	  EXCEPTION
 	    WHEN object_exists THEN
 		  NULL;
+      WHEN index_set_exist THEN
+      NULL;
 	  END;
 	    
 		-- ----------------------------------------------------------------------
@@ -85,3 +107,5 @@ BEGIN
   End If;	 
 END;
 /
+
+Exit;

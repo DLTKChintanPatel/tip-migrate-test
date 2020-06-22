@@ -1,4 +1,4 @@
-// LINT_TAG D1AEF343A7C542A053928CAF6A7ED14943C43CBD289B4F94DADCE54E871C44D7
+// LINT_TAG B60FE79E48942CB9809DF5ACAA3E1B978C0A537AE4B75B9053B1090CB67A98A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -211,12 +211,13 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-    public GtCustomData getAlreadyGtSavedDataForElement(long elementId, long toolNum, String businessUnit) {
+    public GtCustomData getAlreadyGtSavedDataForElement(long elementId, String toolNum, String businessUnit, String screenName) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GtCustomData.class);
         Projection proj = Projections.max("revision");
         maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
         maxRevisionQuery.add(Restrictions.eq("toolNum", toolNum));
+        maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
         maxRevisionQuery.setProjection(proj);
 
         Criteria cr = session.createCriteria(GtCustomData.class);
@@ -224,6 +225,7 @@ public class CustomElementDAO extends BaseDAO {
         cr.add(Restrictions.eq("toolNum", toolNum));
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("screenName", screenName));
         GtCustomData result = (GtCustomData) cr.uniqueResult();
         return result;
     }
@@ -525,25 +527,28 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-    public List<GtCustomData> getGtCustomElementsData(long toolNum, List<Long> elementIdList, String businessUnit) {
+    public List<GtCustomData> getGtCustomElementsData(String toolNum, List<Long> elementIdList, String businessUnit, String screenName) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT A.*\n" +
-                        "FROM GT_CUSTOM_DATA A\n" +
-                        "LEFT JOIN GT_CUSTOM_DATA B\n" +
-                        "ON A.ELEMENT_ID   = B.ELEMENT_ID\n" +
-                        "AND A.TOOL_NUM        = B.TOOL_NUM\n" );
-        sql.append("AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n" +
-                        "AND A.REVISION    < B.REVISION\n" +
-                        "WHERE B.REVISION  IS NULL\n" +
-                        "AND A.ELEMENT_ID IN (:elementIdList)\n" +
-                        "AND A.TOOL_NUM = :toolNum \n" +
-                        "AND A.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" SELECT A.*\n");
+        sql.append(" FROM GT_CUSTOM_DATA A\n");
+        sql.append(" LEFT JOIN GT_CUSTOM_DATA B\n");
+        sql.append(" ON A.ELEMENT_ID   = B.ELEMENT_ID\n");
+        sql.append(" AND A.TOOL_NUM    = B.TOOL_NUM\n");
+        sql.append(" AND A.SCREEN_NAME = b.SCREEN_NAME\n");
+        sql.append(" AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n");
+        sql.append(" AND A.REVISION < B.REVISION\n");
+        sql.append(" WHERE B.REVISION  IS NULL\n");
+        sql.append(" AND A.ELEMENT_ID IN (:elementIdList)\n");
+        sql.append(" AND A.TOOL_NUM = :toolNum \n");
+        sql.append(" AND A.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" AND A.SCREEN_NAME = :screenName\n");
             
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GtCustomData.class);
         query.setParameter("toolNum", toolNum);
         query.setParameter("businessUnit", businessUnit);
+        query.setParameter("screenName", screenName);
         query.setParameterList("elementIdList", elementIdList);
         List<GtCustomData> result = query.list();
         return result;
