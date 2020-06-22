@@ -1,5 +1,5 @@
 
-// LINT_TAG 5C8F8EC66514DB0B8963C63E6091238EF241A43F73271D76DEFA88E2DF9BA6B2
+// LINT_TAG 26BF159C5102B07F74A9ED4DA66A1F23CDF77543D0C8AFF3383E1610B5B40505
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8773,6 +8773,14 @@ class DataService {
 
     emailReport(params) {
         return this.doPut('emailReport', params);
+    }
+
+    getSavedCustomElementDataForGt(params) {
+        return this.doPut('gt/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForGt(params) {
+        return this.doPut('gt/dataCapture/saveData', params);
     }
 
     getDashboardTrendData(params) {

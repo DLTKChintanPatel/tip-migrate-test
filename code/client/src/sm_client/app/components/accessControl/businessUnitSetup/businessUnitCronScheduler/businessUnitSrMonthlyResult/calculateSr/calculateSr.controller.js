@@ -1,4 +1,4 @@
-// LINT_TAG CEC1C9EE5C8CEF6F0622024665D14464A0790A7DB7014CD64DB376D658FB4C7A
+// LINT_TAG B4D828A41121CF887D63E0509BA4F5F89E7DFCEF9143EC0A9F79F24D4CF6F905
 'use strict';
 import businessUnitSrMonthlyResult from '../businessUnitSrMonthlyResult.controller';
 import lodash from 'lodash';
@@ -59,10 +59,10 @@ class calculateSrController extends businessUnitSrMonthlyResult {
             }
         }
         if (this.TSrMonthlyResultOptions.MonthBtns == "trbRange") {
-            this.startYYYY = parseInt(this.TSrMonthlyResultOptions.DateGreater.substring(0, 4));
-            this.startMM = parseInt(this.TSrMonthlyResultOptions.DateGreater.substring(5, 7));
-            this.endYYYY = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(0, 4));
-            this.endMM = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(5, 7));
+            this.endYYYY = parseInt(this.TSrMonthlyResultOptions.DateGreater.substring(0, 4));
+            this.endMM = parseInt(this.TSrMonthlyResultOptions.DateGreater.substring(5, 7));
+            this.startYYYY = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(0, 4));
+            this.startMM = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(5, 7));
         }
     }
 
@@ -76,10 +76,10 @@ class calculateSrController extends businessUnitSrMonthlyResult {
             }
         }
         if (this.TSrMonthlyResultOptions.MonthBtns == "trbRange") {
-            this.startYYYY = parseInt(this.TSrMonthlyResultOptions.DateGreater.substring(0, 4));
-            this.startMM = parseInt(this.TSrMonthlyResultOptions.DateGreater.substring(5, 7));
-            this.endYYYY = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(0, 4));
-            this.endMM = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(5, 7));
+            this.endYYYY = parseInt(this.TSrMonthlyResultOptions.DateGreater.substring(0, 4));
+            this.endMM = parseInt(this.TSrMonthlyResultOptions.DateGreater.substring(5, 7));
+            this.startYYYY = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(0, 4));
+            this.startMM = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(5, 7));
         }
         this.valueChanged();
     }
@@ -88,7 +88,7 @@ class calculateSrController extends businessUnitSrMonthlyResult {
         //validate range
         if (this.TSrMonthlyResultOptions.MonthBtns == "trbRange" &&
              ((this.startYYYY == null || this.startYYYY == undefined || this.startYYYY < 1900) || (this.endYYYY == null || this.endYYYY == undefined || this.endYYYY < 1900) || (this.startMM == null || this.startMM == undefined || this.startMM < 1 || this.startMM > 12) || (this.endMM == null || this.endMM == undefined || this.endMM < 1 || this.endMM > 12)
-             || ((this.startYYYY - this.endYYYY) * 12 + (this.startMM - this.endMM) + 1) <= 0)) {
+             || ((this.endYYYY - this.startYYYY) * 12 + (this.endMM - this.startMM) + 1) <= 0)) {
             this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_DATE_RANGE, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
@@ -121,8 +121,8 @@ class calculateSrController extends businessUnitSrMonthlyResult {
             let endMM = ("0" + this.endMM).slice(-2);
             //this.endMM = ("0" + this.endMM).slice(-2);
 
-            agentOptionsJson["TSRMnthRsltOptions.Data"].DateGreater = this.startYYYY.toString() + "-" + startMM + "-30";
-            agentOptionsJson["TSRMnthRsltOptions.Data"].DateLess = this.endYYYY.toString() + "-" + endMM + "-30";
+            agentOptionsJson["TSRMnthRsltOptions.Data"].DateGreater = this.endYYYY.toString() + "-" + endMM + "-30";
+            agentOptionsJson["TSRMnthRsltOptions.Data"].DateLess = this.startYYYY.toString() + "-" + startMM + "-30";
         }
         let agentOptionsString = JSON.stringify(agentOptionsJson);
 

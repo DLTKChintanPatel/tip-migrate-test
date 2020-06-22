@@ -75,7 +75,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_OR_PERCENT}}" ng-mouseenter="vm.openHelpInfo('Quantity_Percent', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY_OR_PERCENT}}</label><span ng-show="vm.hasQtyPerc()" class="required">*</span>
-                <input id="percentQty" type="number" ng-disabled="vm.qtyViewOnly()" step="1" onkeypress="return event.charCode >= 48 && event.charCode <= 57" class="form-control" ng-model="vm.currentRecord.percentQty">
+                <input id="percentQty" type="text" validate-number ng-disabled="vm.qtyViewOnly()" step="1" onkeypress="return event.charCode >= 48 && event.charCode <= 57" class="form-control" ng-model="vm.currentRecord.percentQty">
             </div>
         </div>
     </div>
@@ -83,7 +83,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}" ng-mouseenter="vm.openHelpInfo('Display_Order_global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER}}</label><span ng-show="!vm.recordViewOnly()" class="required">*</span>
-                <input id="autoLevelOrder" type="number" ng-disabled="vm.recordViewOnly()" step="1" onkeypress="return event.charCode >= 48 && event.charCode <= 57" class="form-control" ng-model="vm.currentRecord.autoLevelOrder">
+                <input id="autoLevelOrder" type="text" validate-number ng-disabled="vm.recordViewOnly()" step="1" onkeypress="return event.charCode >= 48 && event.charCode <= 57" class="form-control" ng-model="vm.currentRecord.autoLevelOrder">
             </div>
         </div>
     </div>

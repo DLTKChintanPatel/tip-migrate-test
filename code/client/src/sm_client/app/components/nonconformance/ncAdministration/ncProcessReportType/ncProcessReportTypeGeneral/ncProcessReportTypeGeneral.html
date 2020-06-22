@@ -14,7 +14,7 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPORT_SETUP_ORDER}}" ng-mouseenter="vm.openHelpInfo('Report_Setup_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REPORT_SETUP_ORDER}}</label>
-                            <input type="number" maxlength="10" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57" class="form-control" ng-model="vm.domain.currentSelectedRecord.ncRptTypeOrder" ng-change="vm.domain.recordIsEdited()">
+                            <input type="text" validate-number maxlength="10" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57" class="form-control" ng-model="vm.domain.currentSelectedRecord.ncRptTypeOrder" ng-change="vm.domain.recordIsEdited()">
                         </div>
                     </div>
                 </div>
@@ -54,19 +54,19 @@
                         <div class="col-md-4"> 
                             <div style="text-align:center">
                                 <label>{{vm.vari[0].IN_HEADER}}</label>
-                                <input type="number" maxlength="10" class="form-control" ng-model="vm.record.dfltLinesHeader" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57" ng-change="vm.domain.recordIsEdited()">
+                                <input type="text" validate-number maxlength="10" class="form-control" ng-model="vm.record.dfltLinesHeader" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57" ng-change="vm.domain.recordIsEdited()">
                             </div>
                         </div>
                         <div class="col-md-4"> 
                             <div style="text-align:center">
                                 <label>{{vm.vari[0].IN_BODY}}</label>
-                                <input type="number" maxlength="10" class="form-control" ng-model="vm.record.dfltLinesBody"  min="0" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57" ng-change="vm.domain.recordIsEdited()">
+                                <input type="text" validate-number maxlength="10" class="form-control" ng-model="vm.record.dfltLinesBody"  min="0" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57" ng-change="vm.domain.recordIsEdited()">
                             </div>
                         </div>
                         <div class="col-md-4"> 
                             <div style="text-align:center">
                                 <label>{{vm.vari[0].IN_FOOTER}}</label>
-                                <input type="number" maxlength="10" class="form-control" ng-model="vm.record.dfltLinesFooter" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57" ng-change="vm.domain.recordIsEdited()">
+                                <input type="text" validate-number maxlength="10" class="form-control" ng-model="vm.record.dfltLinesFooter" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57" ng-change="vm.domain.recordIsEdited()">
                             </div>
                         </div>
                     </div>

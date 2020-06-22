@@ -1,4 +1,4 @@
-// LINT_TAG A3AF5168474EA687EE4C215908539CE5B7E5248970A48BF38402F0F3F9B0854F
+// LINT_TAG 1C33A39941F80602543F55CA407A746A913E5040D056D09CA88A866A9AE02801
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -793,6 +793,19 @@ class ncDiscrepancyController extends NonconformanceController {
         }
     }
 
+    loadDefectCodes () {
+        let ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+        if ( ncType ) {
+            if ( ncType.useDefectLocRel == "T" ) {
+                this.loadDefectCodeBasedOnDefLocation();
+            } else if ( ncType.useProcessToDefect == "T" ) {
+                this.loadDefectCodeBasedOnProc();
+            } else if ( ncType.useDefToTypeRel == "T" ) {
+                this.loadDefectCodeBasedOnNcType();
+            }
+        }
+    }
+
     loadDefectCodeBasedOnDefLocation () {
         let ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
         if ( ncType ) {
@@ -812,11 +825,11 @@ class ncDiscrepancyController extends NonconformanceController {
                             if (this.ncLineItem && this.ncLineItem.ncDefectCodes) {
                                 this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
                             }
-                            this.dataModified();
+                            // this.dataModified();
                         }
                     } );
             } else {
-                this.dataModified();
+                // this.dataModified();
             }
         }
     }
@@ -843,7 +856,35 @@ class ncDiscrepancyController extends NonconformanceController {
                         }
                     } );
             }
-            this.dataModified();
+            // this.dataModified();
+        }
+    }
+
+    loadDefectCodeBasedOnNcType() {
+        let ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+        if ( ncType ) {
+            if ( ncType.useDefToTypeRel == "T" ) {
+                let req = {
+                    "loginid":      this.userData.loginId,
+                    "typeCode":     this.ncType.typeCode,
+                    "businessUnit": this.userData.businessUnit,
+                    "useRerlation": ncType.useDefToTypeRel
+                };
+                this.dataService.getDefectCodeBasedOnType( req ).then(result => result.data)
+                    .then( data =>{
+                        if ( data.message ) {
+                            this.warningMessage = data.message;
+                            angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                        } else {
+                            this.ncData.ncDefectCodes = data.defectCodeList;
+                            this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
+                            if (this.ncLineItem && this.ncLineItem.ncDefectCodes) {
+                                this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
+                            }
+                        }
+                    } );
+            }
+            // this.dataModified();
         }
     }
 
@@ -2349,7 +2390,7 @@ class ncDiscrepancyController extends NonconformanceController {
         // this.formatDate();
         this.enableDisableTaskPlanButton();
         this.populateCodes();
-        this.loadDefectCodeBasedOnDefLocation();
+        this.loadDefectCodes();
         this.discrepancyAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
         this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
         let promise1 = this.loadMemosForLine( this.scope.currentNumber );
@@ -4143,7 +4184,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "cellTemplate": (container, options) => {
                     if (options.data.ncnumber) {
                         container.append(`${options.data.ncnumber} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.openNonconformance(${options.rowIndex})"></i>`)(this.ncScope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-hide="'${options.data.ncnumber}' == vm.ncRecord.ncnumber" ng-click="vm.openNonconformance(${options.rowIndex})"></i>`)(this.ncScope));
                     }
                 }
             },
@@ -4480,13 +4521,13 @@ class ncDiscrepancyController extends NonconformanceController {
                 "alignment": 'center',
                 "dataField": 'productGroup',
                 "dataType":  'string',
-                "caption":   lang.PRODUCTION_GROUP
+                "caption":   lang.PRODUCT_GROUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'productSubgroup',
                 "dataType":  'string',
-                "caption":   lang.PRODUCTION_SUB_GROUP
+                "caption":   lang.PRODUCT_SUBGROUP
             },
             {
                 "alignment": 'center',
@@ -4691,7 +4732,6 @@ class ncDiscrepancyController extends NonconformanceController {
         let dataGrid = getGridInstance( this.ncTraceableHistoryGridContainer );
         if (this.ncTraceableHistoryFilterDisp) {
             dataGrid.columnOption("wdDisposition", {
-                "sortIndex": 2,
                 "sortOrder": "desc"
             });
         } else {
@@ -4701,7 +4741,8 @@ class ncDiscrepancyController extends NonconformanceController {
     openNonconformance(rowIndex) {
         let row = this.getFilteredLinkedDocumentData()[rowIndex];
         let ncsn = this.getSnFromNumber(row.ncnumber);
-        if (ncsn) {
+        if (ncsn && ncsn != this.ncRecord.ncsn) {
+            angular.element('#NcTraceableHistory').modal('hide');
             this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.$state.current.name });
         }
     }

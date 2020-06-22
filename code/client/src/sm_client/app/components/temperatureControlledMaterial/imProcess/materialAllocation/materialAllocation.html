@@ -59,13 +59,13 @@
         <div class="col-md-2">
             <div class="row no-gutters has-feedback">
                 <label ng-mouseenter="vm.openHelpInfo('Work_Order_Qty', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WO_QTY}}</label>
-                <input type="number" ng-model="vm.domain.currentUpperSelectedRecord.orderQty" class="form-control" readonly/>
+                <input type="text" validate-number ng-model="vm.domain.currentUpperSelectedRecord.orderQty" class="form-control" readonly/>
             </div>
         </div>
         <div class="col-md-2">
             <div class="row no-gutters has-feedback">
                 <label>{{vm.vari[0].WORKING_QUANTITY}}</label>
-                <input id="workingQty" type="number" min="0" ng-disabled="vm.domain.currentUpperSelectedRecord.serialized" ng-model="vm.workingQty" ng-blur="vm.validateWorkingQty()" class="form-control"/>
+                <input id="workingQty" type="text" validate-number min="0" ng-disabled="vm.domain.currentUpperSelectedRecord.serialized" ng-model="vm.workingQty" ng-blur="vm.validateWorkingQty()" class="form-control"/>
             </div>
         </div>
     </div>
@@ -156,7 +156,7 @@
 		
 		<div class="col-md-offset-1 col-md-2">
             <label class="ng-binding">{{vm.vari[0].QTY_PER_ASSEMBLY}}</label>
-            <input type="number" ng-model="vm.domain.currentLowerSelectedRecord.snBomLower.llQuantity" class="form-control" readonly/>
+            <input type="text" validate-number ng-model="vm.domain.currentLowerSelectedRecord.snBomLower.llQuantity" class="form-control" readonly/>
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -171,11 +171,11 @@
         </div>
 		<div class="col-md-2">
             <label class="ng-binding">{{vm.vari[0].TOTAL_WO_QTY_REQUIRED}}</label>
-            <input type="number" ng-model="vm.domain.currentLowerSelectedRecord.totalWoQtyRequired" class="form-control" readonly/>
+            <input type="text" validate-number ng-model="vm.domain.currentLowerSelectedRecord.totalWoQtyRequired" class="form-control" readonly/>
         </div>
         <div class="col-md-2">
             <label class="ng-binding">{{vm.vari[0].TOTAL_QTY_TO_ALLOCATE}}</label>
-            <input type="number" ng-model="vm.domain.currentLowerSelectedRecord.totalQtyToAllocate" class="form-control" readonly/>
+            <input type="text" validate-number ng-model="vm.domain.currentLowerSelectedRecord.totalQtyToAllocate" class="form-control" readonly/>
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -408,7 +408,7 @@
                         <label>{{ vm.vari[0].ISSUED_QUANTITY }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="number" ng-model="vm.issuedQuantityFromModal" class="form-control">
+                        <input type="text" validate-number ng-model="vm.issuedQuantityFromModal" class="form-control">
                     </div>
                 </div>
             </div>

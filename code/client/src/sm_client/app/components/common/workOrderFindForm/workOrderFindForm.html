@@ -87,7 +87,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].ORDER_QUANTITY}}</label>
-                                <input type="number" class="form-control" ng-model="vm.findForm.orderQty" />
+                                <input type="text" validate-number class="form-control" ng-model="vm.findForm.orderQty" />
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].ROUTE_RELEASED}}</label>
@@ -125,11 +125,11 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].WORKORDER_PRIORITY}}</label>
-                                <input type="number" class="form-control" ng-model="vm.findForm.woPriority" />
+                                <input type="text" validate-number class="form-control" ng-model="vm.findForm.woPriority" />
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].WORKORDER_OFFSET}}</label>
-                                <input type="number" class="form-control" ng-model="vm.findForm.woOffset" />
+                                <input type="text" validate-number class="form-control" ng-model="vm.findForm.woOffset" />
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].WORK_SUPERVISOR}}</label>
@@ -162,7 +162,7 @@
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].ROUTE_TEMPLATE_REV}}</label>
-                                <input type="number" class="form-control" ng-model="vm.findForm.templateRouteRevUsed" />
+                                <input type="text" validate-number class="form-control" ng-model="vm.findForm.templateRouteRevUsed" />
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].ROUTING_TYPE}}</label>

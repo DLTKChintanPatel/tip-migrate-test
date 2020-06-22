@@ -23,17 +23,17 @@
                     <div class="row" ng-if="vm.domain.displayDetail">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
-                            <input type="number" class="form-control"  ng-disabled="true" ng-model="vm.gRouteCode.planNumber" >
+                            <input type="text" validate-number class="form-control"  ng-disabled="true" ng-model="vm.gRouteCode.planNumber" >
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_REVISION}}">{{vm.vari[0].PLAN_REVISION}}</label>
-                            <input type="number" class="form-control"  ng-disabled="true" ng-model="vm.gRouteCode.planRevision" >
+                            <input type="text" validate-number class="form-control"  ng-disabled="true" ng-model="vm.gRouteCode.planRevision" >
                         </div>
                     </div>
                     <div class="row" ng-if="vm.domain.displayDetail">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Routing_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTING_NUMBER}}</label>
-                            <input id="routeNumber" type="number" class="form-control" ng-disabled="vm.domain.routeScreenReadOnly || !vm.domain.newRouteRecord" max="9999999999" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.routeNumber">
+                            <input id="routeNumber" type="text" validate-number class="form-control" ng-disabled="vm.domain.routeScreenReadOnly || !vm.domain.newRouteRecord" max="9999999999" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.routeNumber">
                         </div>
                         <div class="col-md-6" style="padding-top: 20px" ng-hide="vm.isBUOracleERPIntegrated">
                             <label ng-mouseenter="vm.openHelpInfo('Routing_Released_CB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> <input type="checkbox" ng-change="vm.startedEditing()"

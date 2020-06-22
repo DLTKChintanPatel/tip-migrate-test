@@ -13,7 +13,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vm.vari[0].PRIORITY_SEQ}}</label>
-                <input type="number" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'" class="form-control"
+                <input type="text" validate-number ng-disabled="vm.readOnly || vm.record.rstatus == 'I'" class="form-control"
                     ng-model="vm.record.prioritySequence" ng-change="vm.valueChanged()" name="none"
                     autocomplete="off" />
             </div>

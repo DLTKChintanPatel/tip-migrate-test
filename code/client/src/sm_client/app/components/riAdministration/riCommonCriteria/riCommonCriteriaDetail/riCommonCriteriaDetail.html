@@ -135,7 +135,7 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].QUANTITY_OR_PERCENTAGE}}" ng-mouseenter="vm.openHelpInfo('Quantity_Percent', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY_OR_PERCENTAGE }}</label>
-                            <input max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="number" ng-model="vm.domain.selectedListRow.percentQty" ng-disabled="vm.isScreenReadOnly || vm.percentQtyDisable" ng-change="vm.dataChanged()" class="form-control" />    
+                            <input max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="text" validate-number ng-model="vm.domain.selectedListRow.percentQty" ng-disabled="vm.isScreenReadOnly || vm.percentQtyDisable" ng-change="vm.dataChanged()" class="form-control" />    
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -165,7 +165,7 @@
                                 </div>
                                 <div class="col-sm-12" >
                                     <label class="fixed-length" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}" ng-mouseenter="vm.openHelpInfo('Unit_of_Measure', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
-                                    <input max="9999999999" min="0" maxlength="10" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode >= 48 && event.charCode <= 57 && this.value.length < 10" type="number" ng-model="vm.domain.selectedListRow.minimumNumberToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isToolNumberDisable" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>                     
+                                    <input max="9999999999" min="0" maxlength="10" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode >= 48 && event.charCode <= 57 && this.value.length < 10" type="text" validate-number ng-model="vm.domain.selectedListRow.minimumNumberToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isToolNumberDisable" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>                     
                                 </div>
                             </div>
                         </div>
@@ -312,7 +312,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-6">
                                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('SPC_Criteria_SN', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPC_CRITERIA_SN }}</label>
-                                <input type="number" ng-model="vm.domain.selectedListRow.spcCritSn" class="form-control" ng-disabled="true"  ng-change="vm.dataChanged()" />            
+                                <input type="text" validate-number ng-model="vm.domain.selectedListRow.spcCritSn" class="form-control" ng-disabled="true"  ng-change="vm.dataChanged()" />            
                                 <span 
                                     ng-click="vm.showInfoDrilldownFrom(vm.domain.selectedListRow.spcCritSn, vm.vari[0].SPC_CRITERIA, vm.enums.INFO_DRILLDOWN_TYPE.SPCCRITERIA)" 
                                     ng-show="vm.domain.selectedListRow.spcCritSn != null && vm.domain.selectedListRow.spcCritSn > 0" 
@@ -359,7 +359,7 @@
                                     <div class="row">
                                         <div class="col-md-4">
                                             <label>{{vm.vari[0].LOWER_LIMIT}}</label>
-                                            <input type="number" capitalize="true" class="form-control"
+                                            <input type="text" validate-number capitalize="true" class="form-control"
                                                 ng-class="{'required-field': vm.element.drawRedBorder}"
                                                 ng-disabled="vm.isScreenReadOnly" 
                                                 ng-model="" 
@@ -368,7 +368,7 @@
                                         </div>
                                         <div class="col-md-4">
                                             <label>{{vm.vari[0].UPPER_LIMIT}}</label>
-                                            <input type="number" capitalize="true" class="form-control"
+                                            <input type="text" validate-number capitalize="true" class="form-control"
                                                 ng-class="{'required-field': vm.element.drawRedBorder}"
                                                 ng-disabled="vm.isScreenReadOnly" 
                                                 ng-model="" 
@@ -386,7 +386,7 @@
                                     <div class="row">
                                         <div class="col-md-4">
                                             <label>{{vm.vari[0].LOWER_LIMIT}}</label>
-                                            <input type="number" capitalize="true" class="form-control"
+                                            <input type="text" validate-number capitalize="true" class="form-control"
                                                 ng-class="{'required-field': vm.element.drawRedBorder}"
                                                 ng-disabled="vm.isScreenReadOnly" 
                                                 ng-model="" 
@@ -395,7 +395,7 @@
                                         </div>
                                         <div class="col-md-4">
                                             <label>{{vm.vari[0].UPPER_LIMIT}}</label>
-                                            <input type="number" capitalize="true" class="form-control"
+                                            <input type="text" validate-number capitalize="true" class="form-control"
                                                 ng-class="{'required-field': vm.element.drawRedBorder}"
                                                 ng-disabled="vm.isScreenReadOnly" 
                                                 ng-model="" 
@@ -432,7 +432,7 @@
                             </label> 
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <input type="number" id="numberRowsPerPiece" max="9999999999" min="1" step="1" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.preloadQtyType != 'S'" ng-model="vm.domain.selectedListRow.numberRowsPerPiece" class="form-control"  name="none" autocomplete="off" maxlength="10"/>
+                            <input type="text" validate-number id="numberRowsPerPiece" max="9999999999" min="1" step="1" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.preloadQtyType != 'S'" ng-model="vm.domain.selectedListRow.numberRowsPerPiece" class="form-control"  name="none" autocomplete="off" maxlength="10"/>
                         </div>
                     </div>          
                 </div>
@@ -503,7 +503,7 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}" ng-mouseenter="vm.openHelpInfo('Minimum_Decimal_Precision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MINIMUM_DECIMAL_PRECISION }}</label>
-                            <input type="number" ng-change="vm.dataChanged()" id="minDecimalPrecision" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementReq != 'T'" ng-model="vm.domain.selectedListRow.minimumDecimalPrecision" class="form-control" />                      
+                            <input type="text" validate-number ng-change="vm.dataChanged()" id="minDecimalPrecision" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementReq != 'T'" ng-model="vm.domain.selectedListRow.minimumDecimalPrecision" class="form-control" />                      
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

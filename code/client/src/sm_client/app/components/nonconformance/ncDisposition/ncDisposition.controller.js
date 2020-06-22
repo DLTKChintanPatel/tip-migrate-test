@@ -1,4 +1,4 @@
-// LINT_TAG 486CAD0FF98BDDB2AB240E3B3BF945EAA654118442F3F06AB2F7FA072F3F5CC2
+// LINT_TAG B53A820F174C89CC88613A01BE06DACDFC466F73436D2D7633DAF16339D0C437
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -5043,7 +5043,7 @@ class ncDispositionController extends NonconformanceController {
                 "cellTemplate": (container, options) => {
                     if (options.data.ncnumber) {
                         container.append(`${options.data.ncnumber} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.openNonconformance(${options.rowIndex})"></i>`)(this.ncScope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-hide="'${options.data.ncnumber}' == vm.ncRecord.ncnumber" ng-click="vm.openNonconformance(${options.rowIndex})"></i>`)(this.ncScope));
                     }
                 }
             },
@@ -5380,13 +5380,13 @@ class ncDispositionController extends NonconformanceController {
                 "alignment": 'center',
                 "dataField": 'productGroup',
                 "dataType":  'string',
-                "caption":   lang.PRODUCTION_GROUP
+                "caption":   lang.PRODUCT_GROUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'productSubgroup',
                 "dataType":  'string',
-                "caption":   lang.PRODUCTION_SUB_GROUP
+                "caption":   lang.PRODUCT_SUBGROUP
             },
             {
                 "alignment": 'center',
@@ -5591,7 +5591,6 @@ class ncDispositionController extends NonconformanceController {
         let dataGrid = getGridInstance( this.ncTraceableHistoryGridContainer );
         if (this.ncTraceableHistoryFilterDisp) {
             dataGrid.columnOption("wdDisposition", {
-                "sortIndex": 2,
                 "sortOrder": "desc"
             });
         } else {
@@ -5601,7 +5600,8 @@ class ncDispositionController extends NonconformanceController {
     openNonconformance(rowIndex) {
         let row = this.getFilteredLinkedDocumentData()[rowIndex];
         let ncsn = this.getSnFromNumber(row.ncnumber);
-        if (ncsn) {
+        if (ncsn && ncsn != this.ncRecord.ncsn) {
+            angular.element('#NcTraceableHistory').modal('hide');
             this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.$state.current.name });
         }
     }

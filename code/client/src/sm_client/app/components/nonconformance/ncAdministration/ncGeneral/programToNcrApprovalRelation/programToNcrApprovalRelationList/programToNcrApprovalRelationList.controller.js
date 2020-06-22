@@ -1,4 +1,4 @@
-// LINT_TAG 3FDDC5E865A7B2F4E2A326F4950E3998773738A19BDE2F5069B02D9F85B76228
+// LINT_TAG AF82B17B1076619876873FFF31781AB81E51A405D958E3FDDC5E22D1C1D3F4FB
 'use strict';
 import $log from 'hlog';
 import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
@@ -41,7 +41,6 @@ class programToNcrApprovalRelationListController extends programToNcrApprovalRel
         this.activate();
     }
 
-
     activate() {
         if (this.domain.programCodeList) {
             this.programCodeListGridData = this.domain.programCodeList;
@@ -70,12 +69,11 @@ class programToNcrApprovalRelationListController extends programToNcrApprovalRel
                 self.domain.selectedProgram = (self.domain.programCodeList && self.domain.programCodeList.length > 0) ? self.domain.programCodeList[0] : {};
                 self.getProgramData(self.domain.selectedProgram, false);
             } else {
-               // if (self.domain.programCodeList.length > 0) {
-                    e.component.selectRowsByIndexes(self.domain.programCodeList.indexOf(self.domain.selectedProgram));
-                    self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(self.domain.selectedProgram);
-                    self.domain.selectedProgram = self.domain.programCodeList[self.domain.programCodeList.indexOf(self.domain.selectedProgram)];
+                // if (self.domain.programCodeList.length > 0) {
+                e.component.selectRowsByIndexes(self.domain.programCodeList.indexOf(self.domain.selectedProgram));
+                self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(self.domain.selectedProgram);
+                self.domain.selectedProgram = self.domain.programCodeList[self.domain.programCodeList.indexOf(self.domain.selectedProgram)];
                 //}
-
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -86,7 +84,8 @@ class programToNcrApprovalRelationListController extends programToNcrApprovalRel
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
-                self.getProgramData(self.domain.selectedProgram, true);
+                self.navigateToResultRelTab();
+                // self.getProgramData(self.domain.selectedProgram, true);
             } else {
                 self.domain.selectedProgramIndex = self.domain.programCodeList.indexOf(e.data);
                 self.domain.selectedProgram = e.data;
@@ -98,29 +97,29 @@ class programToNcrApprovalRelationListController extends programToNcrApprovalRel
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'programCode',
-                caption: lang.PROGRAM_CODE
+                "alignment": 'center',
+                "dataField": 'programCode',
+                "caption":   lang.PROGRAM_CODE
             },
-			{
-                alignment: 'center',
-                dataField: 'programDesc',
-                caption: lang.DESCRIPTION
+            {
+                "alignment": 'center',
+                "dataField": 'programDesc',
+                "caption":   lang.DESCRIPTION
             },
-			{
-                alignment: 'center',
-				dataType: "boolean",
-                dataField: 'useProgramMrbAppr',
-                caption: lang.NCR_REL_APPROVING_PROGRAM,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.useProgramMrbAppr == 'T' || data.useProgramMrbAppr == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataType":           "boolean",
+                "dataField":          'useProgramMrbAppr',
+                "caption":            lang.NCR_REL_APPROVING_PROGRAM,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.useProgramMrbAppr == 'T' || data.useProgramMrbAppr == true) ? true : false;
                     return cellvalue;
                 },
-            }, 
+            },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;

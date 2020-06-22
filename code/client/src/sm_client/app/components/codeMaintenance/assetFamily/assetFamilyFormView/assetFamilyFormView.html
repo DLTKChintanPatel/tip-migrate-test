@@ -40,7 +40,7 @@
         <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label ng-mouseenter="vm.openHelpInfo('Number_of_In_Tolerance', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IN_TOL_CAL}}</label>
-                <input type="number" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.gtGoodCal" ng-change="vm.valueChanged()" autocomplete="off">
+                <input type="text" validate-number class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.gtGoodCal" ng-change="vm.valueChanged()" autocomplete="off">
             </div>
         </div>
     </div>
@@ -49,7 +49,7 @@
         <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label ng-mouseenter="vm.openHelpInfo('Number_of_Out_Tolerance', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OUT_TOL_CAL}}</label>
-                <input type="number" class="form-control" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.gtBadCal" ng-change="vm.valueChanged()" autocomplete="off">
+                <input type="text" validate-number class="form-control" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.gtBadCal" ng-change="vm.valueChanged()" autocomplete="off">
             </div>
         </div>
     </div>
@@ -58,7 +58,7 @@
         <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label ng-mouseenter="vm.openHelpInfo('Percentage_reduce_current_freq', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PERCENTAGE_TO_REDUCE}}</label>
-                <input type="number" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.prcntGoodFreq" ng-change="vm.valueChanged()" autocomplete="off">
+                <input type="text" validate-number class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.prcntGoodFreq" ng-change="vm.valueChanged()" autocomplete="off">
             </div>
         </div>
     </div>
@@ -67,7 +67,7 @@
         <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label ng-mouseenter="vm.openHelpInfo('Percentage_tighten_current_freq', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PERCENTAGE_TO_TIGHTEN}}</label>
-                <input type="number" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.prcntBadFreq" ng-change="vm.valueChanged()" autocomplete="off">
+                <input type="text" validate-number class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.prcntBadFreq" ng-change="vm.valueChanged()" autocomplete="off">
             </div>
         </div>
     </div>
@@ -76,7 +76,7 @@
         <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label ng-mouseenter="vm.openHelpInfo('Max_freq_tool_can_have', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MAX_FREQUENCY_TOOL_ALLOWED}}</label>
-                <input type="number" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.maxFreq" ng-change="vm.valueChanged()" autocomplete="off">
+                <input type="text" validate-number class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.maxFreq" ng-change="vm.valueChanged()" autocomplete="off">
             </div>
         </div>
     </div>
@@ -85,7 +85,7 @@
         <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label ng-mouseenter="vm.openHelpInfo('Min_freq_tool_can_have', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MIN_FREQUENCY_TOOL_ALLOWED}}</label>
-                <input type="number" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.minFreq" ng-change="vm.valueChanged()" autocomplete="off">
+                <input type="text" validate-number class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.minFreq" ng-change="vm.valueChanged()" autocomplete="off">
             </div>
         </div>
     </div>

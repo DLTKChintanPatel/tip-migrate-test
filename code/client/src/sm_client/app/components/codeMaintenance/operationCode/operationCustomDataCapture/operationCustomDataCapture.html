@@ -24,7 +24,7 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].revision}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
-                        <input type="number" class="form-control" ng-model="vm.customRecordRev" readonly>    
+                        <input type="text" validate-number class="form-control" ng-model="vm.customRecordRev" readonly>    
                     </div>
                     <!--<div class="col-md-6" style="padding-top: 20px">
                         <button class="btn btn-md btn-primary" ng-disabled="true" ng-click="vm.saveUiConfig()">{{ vm.vari[0].AUDIT_TRAIL}}</button>
@@ -247,7 +247,7 @@
                         </div>
                         <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'input'">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIELD_SIZE}}">{{vm.vari[0].FIELD_SIZE}}</label>
-                            <input type="number" class="form-control" ng-model="vm.maxlength">    
+                            <input type="text" validate-number class="form-control" ng-model="vm.maxlength">    
                         </div>
                         <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'radiogroup'">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEFAULT_RADIO_GROUP_OPTION}}">{{vm.vari[0].DEFAULT_RADIO_GROUP_OPTION}}</label>
@@ -271,11 +271,11 @@
                         </div>
                         <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'timeControlled'">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].MIN}}">{{vm.vari[0].MIN}}</label><span class="required">*</span>
-                            <input type="number" class="form-control" ng-model="vm.minLimitTc">    
+                            <input type="text" validate-number class="form-control" ng-model="vm.minLimitTc">    
                         </div>
                         <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'timeControlled'">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].MAX}}">{{vm.vari[0].MAX}}</label><span class="required">*</span>
-                            <input type="number" class="form-control" ng-model="vm.maxLimitTc">    
+                            <input type="text" validate-number class="form-control" ng-model="vm.maxLimitTc">    
                         </div>
                     </div>
                 </div>

@@ -43,7 +43,7 @@
                             <label >{{vm.vari[0].RELEASE_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="number" step="1" class="form-control input-sm " list="releaseNumberMRUList" ng-model="vm.findForm.releaseNumber" />
+                            <input type="text" validate-number step="1" class="form-control input-sm " list="releaseNumberMRUList" ng-model="vm.findForm.releaseNumber" />
                             <datalist id="releaseNumberMRUList">
                                 <option ng-repeat="mruData in vm.releaseNumberMRUValues" value="{{mruData}}"></option>
                             </datalist>
@@ -54,7 +54,7 @@
                             <label >{{vm.vari[0].PO_LINE_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="number" step="1" class="form-control input-sm " list="poLineNumberMRUList" ng-model="vm.findForm.poLineNumber" />
+                            <input type="text" validate-number step="1" class="form-control input-sm " list="poLineNumberMRUList" ng-model="vm.findForm.poLineNumber" />
                             <datalist id="poLineNumberMRUList">
                                 <option ng-repeat="mruData in vm.poLineNumberMRUValues" value="{{mruData}}"></option>
                             </datalist>

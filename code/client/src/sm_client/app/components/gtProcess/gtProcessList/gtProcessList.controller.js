@@ -1,4 +1,4 @@
-// LINT_TAG D05E469205117B1137366E1CA11FBFCAD3742BAD9FFFF962CD934463AB54BA5A
+// LINT_TAG B06EBE49659A3E1DD2CC45B7F21CC2CE15243DD9CE9EA9EE6B4412E23416C268
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -394,7 +394,10 @@ class GtProcessListController extends GtProcessController {
             params.strList = this.domain.pmTypes;
         }
         this.domain.lastQuery = params;
-
+        if (qsource == 'QB' && this.userData && this.userData.gtData) {
+            params.stockRoom = this.userData.gtData.stockRoom;
+            params.toolType = this.userData.gtData.gtype;
+        }
         let self = this;
         this.gtProcessListService.queryGtProcessList(params).then( data => {
             $log.info("queryGtProcess", data);

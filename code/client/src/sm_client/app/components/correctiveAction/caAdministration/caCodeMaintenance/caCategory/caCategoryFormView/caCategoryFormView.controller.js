@@ -175,6 +175,8 @@ class CACategoryFormViewController extends CACategoryController {
     dataModified() {
         this.dataChanged = true;
         this.domain.saveDataDisable = false;
+        this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
     }
 
     cancelChanges () {

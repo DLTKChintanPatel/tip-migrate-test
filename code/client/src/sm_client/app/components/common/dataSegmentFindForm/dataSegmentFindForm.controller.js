@@ -19,7 +19,8 @@ class DataSegmentFindFormController {
         this.dataSegmentListGridContainer = 'dataSegmentListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.initialize();
+        this.findformscope = $scope;
+        this.setup();
         $scope.checkBoxToggled = this.checkBoxToggle;
     }
 
@@ -52,7 +53,7 @@ class DataSegmentFindFormController {
         }
     }
 
-    initialize() {
+    setup() {
         this.dataSegmentListGridData = [];
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.dataCaptureLevel = "";
@@ -65,6 +66,11 @@ class DataSegmentFindFormController {
         } else {
             this.fromEmbeded = false;
         }
+        this.setDefaultValues();
+        setTimeout( () => {
+            //Without this default value does not reflect on modal
+            this.findformscope.$apply();
+        });
     }
 
     isNullOrEmpty(field) {
@@ -301,20 +307,27 @@ class DataSegmentFindFormController {
         }
     }
 
+    setDefaultValues() {
+        this.appliesToAM = self.isFromAM ? true : undefined;
+        this.appliesToDM = self.isFromDM ? true : undefined;
+        this.appliesToGT = self.isFromGT ? true : undefined;
+        this.appliesToSN = self.isFromSN ? true : undefined;
+        this.appliesToCA = self.isFromCA ? true : undefined;
+        this.appliesToNC = self.isFromNC ? true : undefined;
+        this.appliesToCH = self.isFromCH ? true : undefined;
+        this.appliesToRI = self.isFromRI ? true : undefined;
+        this.appliesToIP = self.isFromIP ? true : undefined;
+        if (this.appliesToAM || this.appliesToDM || this.appliesToGT || this.appliesToSN || this.appliesToCA || this.appliesToNC || this.appliesToCH || this.appliesToRI || this.appliesToIP) {
+            this.appliesToOperation = undefined;
+        }
+    }
+
     clearFields() {
         this.findForm = {} ;
         this.segmentName = "";
         this.segmentType = "";
         this.appliesToOperation = true;
-        this.appliesToAM = undefined;
-        this.appliesToDM = undefined;
-        this.appliesToGT = undefined;
-        this.appliesToSN = undefined;
-        this.appliesToCA = undefined;
-        this.appliesToNC = undefined;
-        this.appliesToCH = undefined;
-        this.appliesToRI = undefined;
-        this.appliesToIP = undefined;
+        this.setDefaultValues();
         this.dataCaptureLevel = "";
         this.dataSegmentRowData = {};
     }
@@ -331,7 +344,16 @@ export function openDataSegmentFindForm( pageScope, selectionModeSingle, params,
     if (self) {
         self.isFromSpecificInstruction = fromSpecificInstruction;
         self.isFromOperationCode = fromOperationCode;
-        self.initialize();
+        self.isFromNC = params && params.appliesTo == 'NC';
+        self.isFromCA = params && params.appliesTo == 'CA';
+        self.isFromAM = params && params.appliesTo == 'AM';
+        self.isFromCH = params && params.appliesTo == 'CH';
+        self.isFromDM = params && params.appliesTo == 'DM';
+        self.isFromIP = params && params.appliesTo == 'IP';
+        self.isFromRI = params && params.appliesTo == 'RI';
+        self.isFromSN = params && params.appliesTo == 'SN';
+        self.isFromGT = params && params.appliesTo == 'GT';
+        self.setup();
     }
     parentScope = pageScope;
     lookupParams = params;

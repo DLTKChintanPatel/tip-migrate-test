@@ -1,4 +1,4 @@
-// LINT_TAG AB309C8969B669C07F57A053CFAC3D1418A8D6B2C182725802CC0EA42B326074
+// LINT_TAG C81CA6055DD82F10AD0B14EE31C09B128E9D2BEECE54E128E036243F662F561A
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1237,7 +1237,7 @@ class AuditResultController extends AuditProcessController {
         if ( rowData.amResult.critType == 'X') {
             instMemoReqDto.mtsn = rowData.amResult.blankInstMtsn;
         }
-        if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0 && rowData.rStatus == 'A') {
+        if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0 && (rowData.rStatus == 'A' || rowData.amResult.critType == 'X')) {
             this.auditResultService.getMemoText(instMemoReqDto)
                 .then(data => {
                     this.uiDataSource.instructionText = data.text;
@@ -2608,6 +2608,16 @@ class AuditResultController extends AuditProcessController {
             this.insertCriteriaObj.editBlank = true;
         } else {
             this.insertCriteriaObj.editInstructions = true;
+            let instMemoReqDto = {
+                "mtsn":         this.selRowData.amResult.blankInstMtsn,
+                "businessUnit": this.selRowData.amResult.origBusinessUnit
+            };
+            if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0 && this.selRowData.amResult.critType == 'X') {
+                this.auditResultService.getMemoText(instMemoReqDto)
+                    .then(data => {
+                        this.insertCriteriaObj.blankInstructions = data.text;
+                    });
+            }
         }
     }
 

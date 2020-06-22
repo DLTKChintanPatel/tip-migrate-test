@@ -30,7 +30,7 @@
                     <label class="pull-right" ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PO_LINE_NUMBER }}</label>
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
-                    <input type="number" class="form-control" ng-model="vm.domain.currentSelectedRecord.lineNumber" readonly/>
+                    <input type="text" validate-number class="form-control" ng-model="vm.domain.currentSelectedRecord.lineNumber" readonly/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
