@@ -279,7 +279,7 @@
                     </div>
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED}}" class="wrap-lablel" style="width:405px" ng-mouseenter="vm.openHelpInfo('Points_Subtracted_for_CAs_Gen', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED}}</label>
-                        <input type ="number" class="form-control" ng-model="vm.caPoints" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number class="form-control" ng-model="vm.caPoints" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION}}" class="wrap-lablel" style="width:465px" ng-mouseenter="vm.openHelpInfo('Points_Subtracted_for_Late_Response', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION}}</label>
