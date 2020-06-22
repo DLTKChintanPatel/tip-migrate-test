@@ -1,4 +1,4 @@
-// LINT_TAG EF874EA0277F36E2CBAFC73D82401F1740CF8C584E9BB2149E6FF4283612138A
+// LINT_TAG D42A25ECE3212E20232A9E4D8519594C8C0053C39179A6CBA8EAD28C4EEB25B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -298,6 +298,7 @@ public class DashboardService {
         response.setAggregateColumn(query.getAggregateColumn());
         response.setAggregateFunction(query.getAggregateFunction());
         response.setPointsToPlot(query.getPointsToPlot());
+        response.setIsDefined(query.getIsDefined());
 
         if (query.getQuery() != null) {
             try {
@@ -407,17 +408,22 @@ public class DashboardService {
         dashboardResponseDTO.setTrendLow(gDashBoardConfigWeb.getTrendLow());
         dashboardResponseDTO.setWhoModified(gDashBoardConfigWeb.getWhoModified());
         dashboardResponseDTO.setDateModified(gDashBoardConfigWeb.getDateModified());
+        dashboardResponseDTO.setIsDefined(gDashBoardConfigWeb.getIsDefined());
 
         if (gDashBoardConfigWeb.getQuery() != null) {
             try {
                 String query = gDashBoardConfigWeb.getQuery().getSubString(1, (int) gDashBoardConfigWeb.getQuery().length());
                 GDashboardConfigWebQuery queryObj = new ObjectMapper().readValue(query, GDashboardConfigWebQuery.class);
-                dashboardResponseDTO.setColumnList(queryObj.getColumnList());
                 dashboardResponseDTO.setQueryType(queryObj.getQueryType());
+                dashboardResponseDTO.setExecuteBusinessUnit(queryObj.getExecuteBusinessUnit());
+                if("T".equals(dashboardResponseDTO.getIsDefined())) {
+                    dashboardResponseDTO.setColumnList(queryObj.getColumnList());
                 dashboardResponseDTO.setConditions(queryObj.getConditions());
                 dashboardResponseDTO.setAggregateColumn(queryObj.getAggregateColumn());
                 dashboardResponseDTO.setAggregateFunction(queryObj.getAggregateFunction());
-                dashboardResponseDTO.setExecuteBusinessUnit(queryObj.getExecuteBusinessUnit());
+                }else{
+                    dashboardResponseDTO.setFreeFormQuery(queryObj.getFreeFormQuery());
+                }
             } catch (Exception e) {
                 LOGGER.info("Error reading query", e);
             }

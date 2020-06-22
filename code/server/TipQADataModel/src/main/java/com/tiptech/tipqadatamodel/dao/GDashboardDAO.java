@@ -1,4 +1,4 @@
-// LINT_TAG 4AE183803CA57F8C2963617D7010FFB4B735D9425EBA58F7BE40DDE7656976A5
+// LINT_TAG 5D05AB088ED90FB754CF7FDC54A0AB4F847FF074B03E3CBAD89D9A95578470D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -310,5 +310,11 @@ public class GDashboardDAO {
         List<Object[]> queryResult = query.list();
         Map<String,Map<String,Integer>> result = objListToMap(queryResult);
         return result;
+    }
+
+    public int executeQuery(String sql, Session session){
+        NativeQuery query = session.createNativeQuery(sql);
+        int res = (int) query.uniqueResult();
+        return res;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG BD8901E743DF45C90EAE1A96B60CF7583687928037C37319348ECD6691FF6F11
+// LINT_TAG 5DBD5711246185296ED2B1936CE75B51B6CBA7DB08AE260D6F1584ACA2EFAB44
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -205,6 +206,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         gDashboardConfigWeb.setWhoModified(loginId);
         gDashboardConfigWeb.setAggregateFunction(query.getAggregateFunction());
         gDashboardConfigWeb.setAggregateColumn(query.getAggregateColumn());
+        gDashboardConfigWeb.setIsDefined(query.getIsDefined());
 
         setLimitValues(gDashboardConfigWeb, query);
 
@@ -213,13 +215,20 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             try {
                 queryMap.put("conditions", query.getConditions());
             } catch (Exception e) {
-                LOGGER.info("Error writeing 'conditions' as clob/string ", e);
+                LOGGER.info("Error writing 'conditions' as clob/string ", e);
             }
         }
-        queryMap.put("queryType", query.getQueryType());
-        queryMap.put("columnList", query.getColumnList());
-        queryMap.put("aggregateFunction", query.getAggregateFunction());
-        queryMap.put("aggregateColumn", query.getAggregateColumn());
+        if(!StringHelper.isNullorEmpty(query.getQueryType())){
+            queryMap.put("queryType", query.getQueryType());
+        }
+        if("T".equals(query.getIsDefined())){
+            queryMap.put("columnList", query.getColumnList());
+            queryMap.put("aggregateFunction", query.getAggregateFunction());
+            queryMap.put("aggregateColumn", query.getAggregateColumn());
+        }else{
+            queryMap.put("freeFormQuery", query.getAggregateFunction());
+        }
+
         queryMap.put("executeBusinessUnit", query.getBusinessUnit());
         try {
             gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
@@ -252,8 +261,6 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         gDashboardConfigWeb.setDescription(query.getDescription());
         gDashboardConfigWeb.setWhoModified(loginId);
         gDashboardConfigWeb.setDateModified(utilDAO.getDBCurrentDate());
-        gDashboardConfigWeb.setAggregateFunction(query.getAggregateFunction());
-        gDashboardConfigWeb.setAggregateColumn(query.getAggregateColumn());
 
         setLimitValues(gDashboardConfigWeb, query);
 
@@ -265,11 +272,19 @@ public class GDashboardConfigWebDAO extends BaseDAO {
                 LOGGER.error("Error writeing 'conditions' as clob/string ", e);
             }
         }
+        if(!StringHelper.isNullorEmpty(query.getQueryType())){
+            queryMap.put("queryType", query.getQueryType());
+        }
+        if("T".equals(query.getIsDefined())){
+            gDashboardConfigWeb.setAggregateFunction(query.getAggregateFunction());
+            gDashboardConfigWeb.setAggregateColumn(query.getAggregateColumn());
+            queryMap.put("columnList", query.getColumnList());
+            queryMap.put("aggregateFunction", query.getAggregateFunction());
+            queryMap.put("aggregateColumn", query.getAggregateColumn());
+        }else{
+            queryMap.put("freeFormQuery", query.getAggregateFunction());
+        }
 
-        queryMap.put("queryType", query.getQueryType());
-        queryMap.put("columnList", query.getColumnList());
-        queryMap.put("aggregateFunction", query.getAggregateFunction());
-        queryMap.put("aggregateColumn", query.getAggregateColumn());
         queryMap.put("executeBusinessUnit", query.getBusinessUnit());
         try {
             gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())

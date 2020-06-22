@@ -1,4 +1,4 @@
-// LINT_TAG 7599AAEA5AB1EED87B4572CBA5CC61BAA61ACB0F204E657D457164FA9746CB23
+// LINT_TAG 294870B24C32D71C2D34C127DE48025E3691374258C5D6A10F07D62D985C9043
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,6 +62,7 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     private BigDecimal trendHigh;
     private long pointsToSave;
     private long pointsToPlot;
+    private String isDefined;
 
 
     public Long getgDashboardChartPK() {
@@ -381,6 +382,14 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
 
     public void setPointsToPlot(long pointsToPlot) {
         this.pointsToPlot = pointsToPlot;
+    }
+
+    public String getIsDefined() {
+        return isDefined;
+    }
+
+    public void setIsDefined(String isDefined) {
+        this.isDefined = isDefined;
     }
 
     @Override

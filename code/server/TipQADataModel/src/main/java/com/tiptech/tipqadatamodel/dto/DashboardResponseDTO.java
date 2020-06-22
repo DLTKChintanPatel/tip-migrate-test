@@ -1,4 +1,4 @@
-// LINT_TAG FEF7665C6A52CB6B553B2E42C824C4111351AEEAADE0F047B4B4F84A52634D34
+// LINT_TAG 5C32BCABB1609E76B0F056CF7F04DE46BF0E5ED070A24DDB33F7F0FF96116C64
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,6 +63,8 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private long alarmLow;
     private String drillDownTable;
     private Long chartPointsToPlot;
+    private String isDefined;
+    private String freeFormQuery;
 
     public String getQuery() {
         return query;
@@ -382,5 +384,21 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
 
     public void setChartPointsToPlot(Long chartPointsToPlot) {
         this.chartPointsToPlot = chartPointsToPlot;
+    }
+
+    public String getIsDefined() {
+        return isDefined;
+    }
+
+    public void setIsDefined(String isDefined) {
+        this.isDefined = isDefined;
+    }
+
+    public String getFreeFormQuery() {
+        return freeFormQuery;
+    }
+
+    public void setFreeFormQuery(String freeFormQuery) {
+        this.freeFormQuery = freeFormQuery;
     }
 }
