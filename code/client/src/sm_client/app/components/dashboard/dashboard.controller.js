@@ -1,4 +1,4 @@
-// LINT_TAG DCF9F16E52321A2F574283B84106E839EF7CF5BC24E79CBF07EDE429D5B812B4
+// LINT_TAG EFE18F0D19AACA52608EC8AEAC59AC23E68ED506EE5C412C802D403C64C4D790
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -37,6 +37,9 @@ class DashboardController extends ComponentController {
         this.actionCountGridGenericName = this.enums.DASHBOARD_CNT_GRID_GENERIC_NAME;
         this.actionCountGridCanEdit = false;
 
+        this.trendGridContainter = this.enums.DASHBOARD_TREND_GRID_CONTAINER;
+        this.trendGridGenericName = this.enums.DASHBOARD_TREND_GRID_GENERIC_NAME;
+
         this.sfeDashboardGridContainer = 'sfeDashboardGridContainer';
         this.sfeDashboardGridGenericName = 'sfeDashboardGrid';
         this.sfeDashboardGridCanEdit = false;
@@ -46,11 +49,13 @@ class DashboardController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
             self.sfeDashboardGridConfig = self.opListGetGridConfig();
             self.actionCountGridConfig = self.actionCountGetGridConfig();
+            self.trendGridConfig = self.trendGetGridConfig();
         });
 
         if (self.vari) {
             self.sfeDashboardGridConfig = self.opListGetGridConfig();
             self.actionCountGridConfig = self.actionCountGetGridConfig();
+            self.trendGridConfig = self.trendGetGridConfig();
         }
 
         $scope.$on('UPDATE_LANG', function(event, arg) {
@@ -113,6 +118,7 @@ class DashboardController extends ComponentController {
             "loginid": this.userData.loginId
         };
         this.loadActionCountGrid(params);
+        this.loadTrendGrid(params);
     }
 
     // stopTheOperation() {
@@ -1188,6 +1194,69 @@ class DashboardController extends ComponentController {
         this.loadActionCountGrid(ActionCountGridParams);
 
         // TODO: same action for Approval Count Grid
+    }
+
+    loadTrendGrid(params) {
+        let self = this;
+        this.dashboardService.getDashboardTrendData(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element("#warningMessTraceEleTransactQueryModal").modal("show");
+            } else if (data.trendDataList && data.trendDataList.length > 0) {
+                self.trendGridData = data.trendDataList;
+                let order = 1;
+                self.trendGridData.forEach(record => {
+                    record.displayOrder = order;
+                    order += 1;
+                });
+            }
+        });
+    }
+
+    trendGetGridConfig() {
+        var self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.dashboardService.getTrendGridColumns(self);
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+        };
+        gridConfig.height = 200;
+        gridConfig.stateStoring = initGridStateStoring(self, self.trendGridContainter, self.trendGridGenericName);
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.trendGridContainter, self.trendGridGenericName, self.gridConfigList, self.vari[0] );
+        };
+        return gridConfig;
+    }
+
+    trendDeleteDisabled() {
+        let dataGrid = getGridInstance(this.trendGridContainter);
+        return !dataGrid || !dataGrid.getSelectedRowsData() || dataGrid.getSelectedRowsData().length == 0;
+    }
+
+    removeTrendRow() {
+        let self = this;
+        let dataGrid = getGridInstance(this.trendGridContainter);
+        let selectedRow = dataGrid.getSelectedRowsData()[0];
+        let params = {
+            "loginId":             selectedRow.loginid,
+            "gDashboardUserWebPk": selectedRow.gDashboardUserWebPk
+        };
+
+        this.dashboardService.deleteDashboardTrendRow(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element("#warningMessTraceEleTransactQueryModal").modal("show");
+            } else if (data.trendDataList && data.trendDataList.length > 0) {
+                self.trendGridData = data.trendDataList;
+                let order = 1;
+                self.trendGridData.forEach(record => {
+                    record.displayOrder = order;
+                    order += 1;
+                });
+            }
+        });
     }
 }
 export default DashboardController;

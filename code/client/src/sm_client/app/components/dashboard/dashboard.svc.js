@@ -1,4 +1,4 @@
-// LINT_TAG 3537997757257BE90E59285A3FA1EDD591D8A9E0D3E15566E4A0E2961A71BA82
+// LINT_TAG EFBF823CACEB310B0CD951DB4E0D770A392A5E8E41217B0A2022CC85827283E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1304,6 +1304,115 @@ class DashboardService {
 
         ];
         return data;
+    }
+
+    getTrendGridColumns(self) {
+        var lang = self.vari[0];
+        let thisSvc = this;
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'displayOrder',
+                "caption":   lang.DISPLAY_ORDER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'description',
+                "caption":      lang.DESCRIPTION,
+                "cellTemplate": (container, options) => {
+                    if (options.data.description) {
+                        container.append(`${options.data.description} `);
+                    } else {
+                        container.append(`${""} `);
+                    }
+                    container.append('<i class="glyphicon glyphicon-info-sign  pull-right"></i>');
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'value',
+                "caption":      lang.VALUE_ELEMENT,
+                "cellTemplate": function (container, options) {
+                    // container[0].innerText = Number(options.data.measure).toFixed(options.data.minimumDecimalPrecision == null ? 2 : options.data.minimumDecimalPrecision);
+                    container[0].innerText = options.data.value;
+                    if ((options.data.alertLow != null && options.data.value < options.data.alertLow)
+                        || (options.data.alertHigh != null && options.data.value > options.data.alertHigh)) {
+                        container.css('background-color', 'red');
+                    } else if ((options.data.alarmLow != null && options.data.value < options.data.alarmLow)
+                    || (options.data.alarmHigh != null && options.data.value > options.data.alarmHigh))  {
+                        container.css('background-color', 'yellow');
+                    }
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'alertHigh',
+                "caption":   lang.HIGH_ALERT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'alertLow',
+                "caption":   lang.LOW_ALERT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'alarmHigh',
+                "caption":   lang.HIGH_ALARM
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'alarmLow',
+                "caption":   lang.LOW_ALERM
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'slope',
+                "caption":   lang.SLOPE
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'trend',
+                "caption":      lang.TREND,
+                "cellTemplate": (container, options) => {
+                    if (options.data.trendHigh != null && options.data.slope > options.data.trendHigh) {
+                        container.append('<i class="glyphicon glyphicon-arrow-up"></i>');
+                    } else if (options.data.trendLow != null && options.data.slope < options.data.trendLow) {
+                        container.append('<i class="glyphicon glyphicon-arrow-down"></i>');
+                    } else if (options.data.trendLow != null && options.data.trendHigh != null) {
+                        container.append('<i style="font-size: 18px" class="glyphicon glyphicon-resize-horizontal"></i>');
+                    }
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'itemId',
+                "caption":   lang.ITEM_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'trendHigh',
+                "caption":   lang.TREND_HIGH
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'trendLow',
+                "caption":   lang.TREND_LOW
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'drillDownTable',
+                "caption":   lang.DRILL_DOWN_TABLE
+            }
+        ];
+        return columns;
+    }
+
+    getDashboardTrendData(params) {
+        return this.dataservice.getDashboardTrendData(params).then(result => result.data);
+    }
+
+    deleteDashboardTrendRow(params) {
+        return this.dataservice.deleteDashboardTrendRow(params).then(result => result.data);
     }
     //
     static factory(dataService) {

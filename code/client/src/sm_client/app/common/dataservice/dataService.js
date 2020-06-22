@@ -1,5 +1,5 @@
 
-// LINT_TAG 5B3FE812573552CC842513952DD40D07C6EC5D9F8A08669CC8B26214D6DE7252
+// LINT_TAG 31921AC84C6DC6129908D562196C7FD8D2DE9459A1082133C0BEE7A3A6B11448
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8773,6 +8773,14 @@ class DataService {
 
     emailReport(params) {
         return this.doPut('emailReport', params);
+    }
+
+    getDashboardTrendData(params) {
+        return this.doPut('dashboard/getDashboardTrendData', params);
+    }
+
+    deleteDashboardTrendRow(params) {
+        return this.doPut('dashboard/deleteDashboardTrendRow', params);
     }
 
     static factory($q, $http, restService) {
