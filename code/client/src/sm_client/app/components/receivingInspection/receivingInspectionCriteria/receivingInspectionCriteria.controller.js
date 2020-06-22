@@ -1,4 +1,4 @@
-// LINT_TAG 8512CF8B4EFDA9F2107D573446EAE5296D7A5B82126B5E410117447571CD50FF
+// LINT_TAG 265B3CAA3DCD0785E93128A025896C746EE7588A479FDEDE5354338E6E420793
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -397,6 +397,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         this.riToolUsageData = this.inspectionData.toolList;
                         this.RICriteriaGridConfig = this.getListGridConfig(this);
                         this.loadInspectionData();
+                        this.timeout(() => {
+                            let dataGrid = getGridContainer(this.RICriteriaGridContainer);
+                            dataGrid.columnOption('faiComplete', 'visible', (this.domain.riSetup.activateFirstArticle == 'T') && (this.inspectionData.iiType == 'F'));
+                        }, 100);
                         resolve1([]);
                     }
                 });
