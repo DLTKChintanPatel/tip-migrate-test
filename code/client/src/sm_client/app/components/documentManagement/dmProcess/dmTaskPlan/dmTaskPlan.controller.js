@@ -1,9 +1,9 @@
-// LINT_TAG 4E8379C1051EE679F6FE9042089F38F804EC3D2089D8007C32D2278E9FDF2512
+// LINT_TAG 4E8379C1051EE679F6FE9042081F38F804EC3D2089D8007C32D2278E9FDF2512
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
+import { getGridInstance, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, initGridStateStoring, getToolBarConfig } from '../../../grid/grid.controller';
 import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
@@ -18,6 +18,7 @@ class DmTaskPlanController extends dmProcessController {
         this.dmTaskCodesGridContainer = 'dmTaskCodesGridContainer';
         this.taskPlanTemplateUpperGridContainer = 'taskPlanTemplateUpperGridContainer';
         this.taskPlanTemplateLowerGridContainer = 'taskPlanTemplateLowerGridContainer';
+        this.dmTaskPlanGridGenericName = 'dmtaskplan';
         this.filter = $filter;
         this.parentScope = $scope.$parent.$parent.vm;
         this.canCompleteReopen = true;
@@ -497,6 +498,10 @@ class DmTaskPlanController extends dmProcessController {
                 return;
             }
             e.rowElement.addClass( 'myRow' ).data( 'keyValue', e.key );
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.dmTaskPlanGridContainer, self.dmTaskPlanGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.dmTaskPlanGridContainer, self.dmTaskPlanGridGenericName, self.gridConfigList, self.vari[0]);
         };
         gridConfig.hoverStateEnabled = true;
         return gridConfig;
