@@ -1,4 +1,4 @@
-// LINT_TAG AA4FD4B3B1A9F67CA2682FFFA44861D739F2237B703EAF2B6BEB597B4DC450CC
+// LINT_TAG EF874EA0277F36E2CBAFC73D82401F1740CF8C584E9BB2149E6FF4283612138A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,8 @@ import com.tiptech.tipqaservices.dto.DashBoardSummaryDTO;
 import com.tiptech.tipqaservices.dto.DashboardCountRequestDTO;
 import com.tiptech.tipqaservices.dto.DashboardCountResponseDTO;
 import com.tiptech.tipqaservices.dto.DashboardSummaryBySupplierDTO;
+import com.tiptech.tipqaservices.dto.DashboardTrendDataListResponseDTO;
+import com.tiptech.tipqaservices.dto.DashboardUserTrendDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardReponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardRequestDTO;
 import static com.tiptech.tipqaservices.service.QueryService.logger;
@@ -923,5 +925,18 @@ public class DashboardService {
         
         response.setRecords(result);
         return response;
+    }
+
+    public DashboardTrendDataListResponseDTO getDashboardTrendData(DashboardCountRequestDTO request) {
+        DashboardTrendDataListResponseDTO response = new DashboardTrendDataListResponseDTO();
+        response.setTrendDataList(gDashboardUserWebDAO.getDashBoardTrendValueListForUser(request.getLoginid()));
+        return response;
+    }
+
+    public DashboardTrendDataListResponseDTO deleteDashboardUserTrendData(DashboardUserTrendDeleteRequestDTO request) throws Exception {
+        gDashboardUserWebDAO.deleteDashboardUserWeb(request.getgDashboardUserWebPk(), request.getLoginId());
+        DashboardCountRequestDTO dashboardCountRequest = new DashboardCountRequestDTO();
+        dashboardCountRequest.setLoginid(request.getLoginId());
+        return getDashboardTrendData(dashboardCountRequest);
     }
 }

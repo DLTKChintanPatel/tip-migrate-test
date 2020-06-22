@@ -1,4 +1,4 @@
-// LINT_TAG DC54E9A3ECE1BB385E5D3B8D800D6E9EB55EFD3140CB3C56E9DEF01538A0FC18
+// LINT_TAG 480978F7E4C37099FDE66B1D0FB93C1EF5E2ED8743098788F35C0C8C3CB5E53D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,8 +7,12 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import java.util.List;
+
+import com.tiptech.tipqadatamodel.domain.GDashboardUserWeb;
+import com.tiptech.tipqadatamodel.dto.DashboardTrendDataDTO;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -61,6 +65,60 @@ public class GDashboardUserWebDAO extends BaseDAO {
             response.add(dashboardValueWeb);
         }
         return response;
+    }
+
+
+
+    public List<DashboardTrendDataDTO> getDashBoardTrendValueListForUser(String loginId) {
+        List<DashboardTrendDataDTO> result = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT G_DASHBOARD_USER_WEB.DISPLAY_ORDER, \n" +
+                "       G_DASHBOARD_USER_WEB.ITEM_ID, \n" +
+                "       G_DASHBOARD_USER_WEB.LOGINID, \n" +
+                "       G_DASHBOARD_CONFIG_WEB.DESCRIPTION, \n" +
+                "       G_DASHBOARD_CONFIG_WEB.ALERT_HIGH, \n" +
+                "       G_DASHBOARD_CONFIG_WEB.ALERT_LOW, \n" +
+                "       G_DASHBOARD_CONFIG_WEB.ALARM_HIGH, \n" +
+                "       G_DASHBOARD_CONFIG_WEB.ALARM_LOW, \n" +
+                "       G_DASHBOARD_CONFIG_WEB.TREND_HIGH, \n" +
+                "       G_DASHBOARD_CONFIG_WEB.TREND_LOW, \n" +
+                "       G_DASHBOARD_CONFIG_WEB.DRILLDOWN_TABLE, \n" +
+                "       G_DASHBOARD_VALUE_WEB.SLOPE, \n" +
+                "       G_DASHBOARD_VALUE_WEB.VALUE, \n" +
+                "       G_DASHBOARD_VALUE_WEB.G_DASHBOARD_VALUE_WEB_PK, \n" +
+                "       G_DASHBOARD_USER_WEB.G_DASHBOARD_USER_WEB_PK \n" +
+                "   FROM G_DASHBOARD_USER_WEB G_DASHBOARD_USER_WEB\n" +
+                "       INNER JOIN G_DASHBOARD_CONFIG_WEB G_DASHBOARD_CONFIG_WEB\n" +
+                "           ON G_DASHBOARD_USER_WEB.ITEM_ID = G_DASHBOARD_CONFIG_WEB.ITEM_ID \n" +
+                "       INNER JOIN G_DASHBOARD_VALUE_WEB G_DASHBOARD_VALUE_WEB\n" +
+                "           ON G_DASHBOARD_USER_WEB.ITEM_ID = G_DASHBOARD_VALUE_WEB.ITEM_ID \n" +
+                "       INNER JOIN (SELECT ITEM_ID, MAX(SNAPSHOT_DATETIME) MAX_DATE \n" +
+                "                       FROM G_DASHBOARD_VALUE_WEB \n" +
+                "                           GROUP BY ITEM_ID)  G_DASHBOARD_VALUE_WEB_2 \n" +
+                "           ON G_DASHBOARD_VALUE_WEB.ITEM_ID = G_DASHBOARD_VALUE_WEB_2.ITEM_ID \n" +
+                "              AND G_DASHBOARD_VALUE_WEB.SNAPSHOT_DATETIME = G_DASHBOARD_VALUE_WEB_2.MAX_DATE\n" +
+                "       WHERE G_DASHBOARD_USER_WEB.LOGINID = :loginId");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        List<Object[]> queryResult = query.list();
+        for (Object item[] : queryResult) {
+            result.add(new DashboardTrendDataDTO(item));
+        }
+        return result;
+    }
+
+    public void deleteDashboardUserWeb(long gDashboardUserWebPk, String loginId) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "gDBUserWebPk", gDashboardUserWebPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        List<GDashboardUserWeb> gDashboardUserWebList = queryList(GDashboardUserWeb.class, conditions, session);
+
+        for (GDashboardUserWeb gDashboardUserWeb : gDashboardUserWebList) {
+            session.delete(gDashboardUserWeb);
+        }
     }
 
 }

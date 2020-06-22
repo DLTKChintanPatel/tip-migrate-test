@@ -1,4 +1,4 @@
-// LINT_TAG A329D16BA08650C9DB5774A587A99738EC6B6C26888DAC2806CAB0410A7C5364
+// LINT_TAG 1D7637CF7513E4A8A62D3DDEA786F00F621DBB4FB8834AA80A9424DA2B8A898C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.QueryProcess;
 import com.tiptech.tipqaservices.dto.DashboardCountRequestDTO;
 import com.tiptech.tipqaservices.dto.DashboardCountResponseDTO;
+import com.tiptech.tipqaservices.dto.DashboardTrendDataListResponseDTO;
+import com.tiptech.tipqaservices.dto.DashboardUserTrendDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardReponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardRequestDTO;
 import com.tiptech.tipqaservices.service.DashboardService;
@@ -279,5 +281,43 @@ public class DashboardController {
         return response;
     }
 
+    @RequestMapping(value = "dashboard/getDashboardTrendData", method = RequestMethod.PUT)
+    public @ResponseBody
+    DashboardTrendDataListResponseDTO getDashboardTrendData(@RequestBody DashboardCountRequestDTO request) {
+        DashboardTrendDataListResponseDTO response = null;
+        try{
+            if (request != null && request.validate()) {
+                response = dashboardService.getDashboardTrendData(request);
+                return response;
+            } else if (request == null) {
+                response = new DashboardTrendDataListResponseDTO();
+                response.setMessage("No request information received.");
+            }
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response = new DashboardTrendDataListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 
+    @RequestMapping(value = "dashboard/deleteDashboardTrendRow", method = RequestMethod.PUT)
+    public @ResponseBody
+    DashboardTrendDataListResponseDTO deleteDashboardTrendRow(@RequestBody DashboardUserTrendDeleteRequestDTO request) {
+        DashboardTrendDataListResponseDTO response = null;
+        try{
+            if (request != null && request.validate()) {
+                response = dashboardService.deleteDashboardUserTrendData(request);
+                return response;
+            } else if (request == null) {
+                response = new DashboardTrendDataListResponseDTO();
+                response.setMessage("No request information received.");
+            }
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response = new DashboardTrendDataListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }
