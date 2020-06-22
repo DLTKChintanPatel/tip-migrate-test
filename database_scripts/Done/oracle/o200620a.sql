@@ -13,7 +13,7 @@ DECLARE
   res NUMBER;
   column_not_exists EXCEPTION;
 BEGIN
-  filename := 'o200619a';
+  filename := 'o200620a';
   res := update_begin_step(filename, '10.0.0.13');
   if res = 1 then
     Begin
