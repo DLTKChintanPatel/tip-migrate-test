@@ -10050,3 +10050,7 @@ LOW_ALERM = Low Alarm
 VALUES = Values
 TRENDS = Trends
 POINTS_TO_STORE = Points to Store
+CURRENTLY_LOGGED_IN_USER = Currently Logged In User
+CHANGE_LOGIN_ID = Change Login ID
+REFRESH_QUERIES = Refresh Queries
+USERS_SUPERVISED_BY = Users Supervised By %1%
