@@ -1,4 +1,4 @@
-// LINT_TAG 7030548BE76EC3A6213A94C133DBB87707E0616D5E1A93250FCAB9065853F315
+// LINT_TAG 14FA1C3230AB13204F2938FC46DA507747F9DA5825BA05B2E69E85FB39F75124
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -236,7 +236,7 @@ import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.NcLetterLineNumberComparator;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
-import org.apache.commons.lang.ArrayUtils;
+import org.apache.commons.lang3.ArrayUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;

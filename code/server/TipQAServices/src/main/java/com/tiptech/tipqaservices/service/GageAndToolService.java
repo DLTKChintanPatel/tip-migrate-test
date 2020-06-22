@@ -1,4 +1,4 @@
-// LINT_TAG 105D96DC5F17248B15D62E9389C89F77747E7EFA85602A4BF191C9D08EBA21A5
+// LINT_TAG 73A87E9BF52FC947B0D47311A20ACD37F0A2FC9A5D7C04600E9CB967A7B11CB7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -204,7 +204,6 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.olap4j.impl.ArrayMap;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -2367,7 +2366,7 @@ public class GageAndToolService {
     private Map<String, String> validateIssuedToUpdate(GtType gtType, List<String> warningAccepted,
             String businessUnit, GtIssuedToUpdateDTO itemSepecificData){
         
-        Map<String, String> fails = new ArrayMap<>();
+        Map<String, String> fails = new HashMap<>();
         ResultAndMessage resultPair;
         ValidationType validation;
         

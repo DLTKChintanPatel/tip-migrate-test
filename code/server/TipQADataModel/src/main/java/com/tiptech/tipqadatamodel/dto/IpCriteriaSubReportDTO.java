@@ -1,10 +1,11 @@
-// LINT_TAG 502C6190598D4415B7E0E5A3930635C7698467AF766395C89FB9945B7D789783
+// LINT_TAG AE9C9C547FDC658EF419EE54E7EA8199CF01706EB1D923C2648FA269F0CA26D
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -39,6 +40,7 @@ public class IpCriteriaSubReportDTO {
     private String result;
     private String instructions;
     private List<String> attachmentList;
+    private List<String> instAttachmentList;
     private List<IpMeasurementDetailSubReportDTO> ipMeasurementDetailRecords;
 
     public String getCritCode() {
@@ -264,5 +266,12 @@ public class IpCriteriaSubReportDTO {
     public void setIpMeasurementDetailRecords(List<IpMeasurementDetailSubReportDTO> ipMeasurementDetailRecords) {
         this.ipMeasurementDetailRecords = ipMeasurementDetailRecords;
     }
-    
+
+    public List<String> getInstAttachmentList() {
+        return instAttachmentList;
+    }
+
+    public void setInstAttachmentList(List<String> instAttachmentList) {
+        this.instAttachmentList = instAttachmentList;
+    }
 }

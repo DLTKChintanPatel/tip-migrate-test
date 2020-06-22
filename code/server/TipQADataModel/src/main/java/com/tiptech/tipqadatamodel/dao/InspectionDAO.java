@@ -1,4 +1,4 @@
-// LINT_TAG 5850AD5B9B5E2AAF9A4725716710DFEBD8C7575B02C15D4C554B18E45B7A966E
+// LINT_TAG 1BAE061CE9B09910536153F810D3DB6B6D5BB8D494E1039F5AF591621F53AF72
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -51,7 +51,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
@@ -772,7 +771,7 @@ public class InspectionDAO extends BaseDAO {
         sb.append( " ORDER BY DEFECT_CODE " );
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery( sb.toString() );
+        NativeQuery query = session.createNativeQuery( sb.toString() );
         query.addEntity( GDefectCodes.class );
 
         query.setParameterList( "BUSINESS_UNITS", businessUnits );
@@ -797,7 +796,7 @@ public class InspectionDAO extends BaseDAO {
         sb.append( " ORDER BY DEFECT_CODE " );
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery( sb.toString() );
+        NativeQuery query = session.createNativeQuery( sb.toString() );
         query.addEntity( GDefectCodes.class );
         query.setParameterList( "BUSINESS_UNITS", businessUnits );
 
@@ -841,7 +840,7 @@ public class InspectionDAO extends BaseDAO {
             sql.append( "AND IP.R_STATUS = 'A'" );
             sql.append( "ORDER BY IP.IPSN" );
             Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery( sql.toString() );
+            NativeQuery query = session.createNativeQuery( sql.toString() );
 
             query.setParameterList( "BUSINESS_UNITS", businessUnits );
             query.setParameter( "BUSINESS_UNIT", businessUnits.get( 0 ) );
@@ -1299,7 +1298,7 @@ public class InspectionDAO extends BaseDAO {
         sql.append( "						and (NC_STATUS <> 'CLS') " );
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery( sql.toString() );
+        NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter( "WORK_ORDER", workOrder );
         query.setParameter( "BUSINESS_UNIT", businessUnit );
 //        BigDecimal count = (BigDecimal) query.uniqueResult();
@@ -1453,7 +1452,7 @@ public class InspectionDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
 
-        SQLQuery query = session.createSQLQuery( sql.toString() );
+        NativeQuery query = session.createNativeQuery( sql.toString() );
         query.addEntity( IpType.class );
         query.setParameter( "BUSINESS_UNIT", businessUnit );
         query.setParameter( "TYPE_CODE", typeCode );
@@ -1499,7 +1498,7 @@ public class InspectionDAO extends BaseDAO {
                         subStepOrder,
                         inspectionType ) );
 
-        SQLQuery query = session.createSQLQuery( sql.toString() );
+        NativeQuery query = session.createNativeQuery( sql.toString() );
 
         if ( "T".equals( reqCritApproval ) ) {
             query.addEntity( IpCriteriaHist.class );
@@ -1582,8 +1581,8 @@ public class InspectionDAO extends BaseDAO {
         return sb.toString();
     }
 
-    private SQLQuery bindParametersForSpecificCriteria (
-            SQLQuery query,
+    private NativeQuery bindParametersForSpecificCriteria (
+            NativeQuery query,
             String[] processCodes,
             List<String> businessUnits,
             String partNumber,
@@ -1666,7 +1665,7 @@ public class InspectionDAO extends BaseDAO {
                 reqCritApproval,
                 inspectionType );
 
-        SQLQuery query = session.createSQLQuery( sql );
+        NativeQuery query = session.createNativeQuery( sql );
 
         if ( "T".equals( reqCritApproval ) ) {
             query.addEntity( IpCommCritHist.class );
@@ -1782,8 +1781,8 @@ public class InspectionDAO extends BaseDAO {
         return sb.toString();
     }
 
-    private SQLQuery bindParametersForCommonCriteria (
-            SQLQuery query,
+    private NativeQuery bindParametersForCommonCriteria (
+            NativeQuery query,
             String[] processCodes,
             List<String> businessUnits,
             String operation,
@@ -3010,7 +3009,7 @@ public class InspectionDAO extends BaseDAO {
         sb.append("SELECT * FROM SN_SETUP WHERE SNSETUP_SN = ");
         sb.append(" (SELECT MAX(SNSETUP_SN) FROM SN_SETUP WHERE (BUSINESS_UNIT = :businessUnit )) AND (BUSINESS_UNIT =  :businessUnit )");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.addEntity(SnSetup.class);
         query.setParameter("businessUnit", businessUnit);
         SnSetup response = (SnSetup) query.uniqueResult();
@@ -3261,16 +3260,18 @@ public class InspectionDAO extends BaseDAO {
 
     public List<IpResultToolUsageDTO> getIpResultToolUsageList(long ipsn, String businessUnit) {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT  " +
-                "IPT.CRIT_SN, " +
-                "IPT.CRIT_CODE, " +
-                "IC.CRIT_DESC ," +
-                "IPT.TOOL_NUM, " +
-                "AI.FIRSTNAME, " +
-                "AI.LASTNAME, " +
-                "GM.TOOL_NUM_DESC, " +
-                "GM.LAST_CAL_DATE, " +
-                "GTC.GTSN, GM.CAL_DUE_DATE ");
+        sql.append("SELECT  ");
+        sql.append("IPT.CRIT_SN, ");
+        sql.append("IPT.CRIT_CODE, ");
+        sql.append("IPT.DATE_USED, ");
+        sql.append("IC.CRIT_DESC ,");
+        sql.append("IPT.TOOL_NUM, ");
+        sql.append("AI.FIRSTNAME, ");
+        sql.append("AI.LASTNAME, ");
+        sql.append("GM.TOOL_NUM_DESC, ");
+        sql.append("GM.LAST_CAL_DATE, ");
+        sql.append("GM.CAL_DUE_DATE, ");
+        sql.append("GTC.GTSN ");
         sql.append(" FROM IP_RESULT_TOOL_USAGE IPT ");
         sql.append(" LEFT JOIN GT_MASTER GM ON IPT.TOOL_NUM = GM.TOOL_NUM AND IPT.BUSINESS_UNIT = GM.BUSINESS_UNIT ");
         sql.append(" LEFT JOIN AC_IDS AI ON AI.LOGINID = IPT.LOGINID ");
@@ -3280,25 +3281,53 @@ public class InspectionDAO extends BaseDAO {
         sql.append(" AND IPT.IPSN = :ipsn ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
         query.setParameter("ipsn", ipsn);
         query.setParameter("businessUnit", businessUnit);
+
         List<Object[]> queryResult = query.list();
+
         List<IpResultToolUsageDTO> toolUsageList = new ArrayList<>();
         for(Object[] result : queryResult) {
+
             IpResultToolUsageDTO dto = new IpResultToolUsageDTO();
+
             int index = 0 ;
-            dto.setCritsn(((BigDecimal) result[index++]).longValue());
+
+            if (result[index] != null) {
+                dto.setCritsn(((BigDecimal) result[index]).longValue());
+            }
+            index++;
+
             dto.setCritCode((String)result[index++]);
+
+            if ( result[index] != null ) {
+                dto.setDateRecorded((Date)result[index]);
+            }
+            index++;
+
             dto.setCritDesc((String)result[index++]);
             dto.setAssetNum((String) result[index++]);
             dto.setFirstName((String) result[index++]);
             dto.setLastName((String) result[index++]);
             dto.setAssetDesc((String) result[index++]);
-            dto.setDateLastCalibrated((Date) result[index++] );
-            BigDecimal sequnceNo = (BigDecimal) result[index++];
-            dto.setCalSeqNum(sequnceNo == null ? null : sequnceNo.longValue());
-            dto.setCalDueDate((Date) result[index++] );
+
+            if ( result[index] != null) {
+                dto.setDateLastCalibrated((Date) result[index]);
+            }
+            index++;
+
+            if ( result[index] != null) {
+                dto.setCalDueDate((Date) result[index]);
+            }
+            index++;
+
+            if ( result[index] != null) {
+                dto.setCalSeqNum(((BigDecimal) result[index]).longValue());
+            }
+            index++;
+
             toolUsageList.add(dto);
         }
         return toolUsageList;

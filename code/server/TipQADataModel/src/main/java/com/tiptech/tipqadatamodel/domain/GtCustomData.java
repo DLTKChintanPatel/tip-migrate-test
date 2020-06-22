@@ -1,3 +1,4 @@
+// LINT_TAG 10D96DF3056912471A01E85E9D4ABBD6DEA1E70E945349AABF7A62D46B5E765C
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -35,7 +36,7 @@ public class GtCustomData {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private long revision;
-    private long toolnum;
+    private String toolNum;
     private String screenName;
     private long GUiElementsFk;
     private long elementId;
@@ -137,12 +138,12 @@ public class GtCustomData {
         this.revision = revision;
     }
 
-    public long getToolnum() {
-        return toolnum;
+    public String getToolNum() {
+        return toolNum;
     }
 
-    public void setToolnum(long toolnum) {
-        this.toolnum = toolnum;
+    public void setToolNum(String toolNum) {
+        this.toolNum = toolNum;
     }
 
     public String getScreenName() {

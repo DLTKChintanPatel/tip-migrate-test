@@ -1,4 +1,4 @@
-// LINT_TAG BD78496AC5E32C7647B681987CD921FCA4DF8F92EE1E66A730E2A49A7E578C4D
+// LINT_TAG 50338C65DA37AD06E58571DA243C212FB37CC140C30C3A7BCEEECAE239AE879B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,44 +14,45 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.google.gson.Gson;
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
-import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
+import com.tiptech.tipqadatamodel.domain.AmCustomData;
 import com.tiptech.tipqadatamodel.domain.CaCustomData;
 import com.tiptech.tipqadatamodel.domain.ChCustomData;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
+import com.tiptech.tipqadatamodel.domain.DmCustomData;
 import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
+import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
+import com.tiptech.tipqadatamodel.domain.GtCustomData;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
+import com.tiptech.tipqadatamodel.domain.IpCustomData;
 import com.tiptech.tipqadatamodel.domain.NcCustomData;
+import com.tiptech.tipqadatamodel.domain.OpTimeLapseBatchRel;
+import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
 import com.tiptech.tipqadatamodel.domain.QChoice;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QOpGroup;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QTypeFields;
-import com.tiptech.tipqadatamodel.domain.SnCustomData;
-import com.tiptech.tipqadatamodel.domain.AmCustomData;
-import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AmCustomDataGetResponseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.ChoicePairDTO;
-import com.tiptech.tipqadatamodel.domain.DmCustomData;
-import com.tiptech.tipqadatamodel.domain.GtCustomData;
-import com.tiptech.tipqadatamodel.domain.IpCustomData;
-import com.tiptech.tipqadatamodel.domain.OpTimeLapseBatchRel;
-import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
 import com.tiptech.tipqadatamodel.domain.RiCustomData;
 import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
 import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
 import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
+import com.tiptech.tipqadatamodel.domain.SnCustomData;
+import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AmCustomDataGetResponseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.ChoicePairDTO;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.DmCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
@@ -64,6 +65,7 @@ import com.tiptech.tipqadatamodel.dto.IpCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCustomDataGetResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
@@ -83,10 +85,8 @@ import com.tiptech.tipqaservices.dto.CustomElementActivationResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
-import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDataDTO;
-import com.tiptech.tipqaservices.dto.SnCustomElementDataDTO;
+import com.tiptech.tipqaservices.dto.GtCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetByPkDTO;
@@ -119,10 +119,25 @@ import com.tiptech.tipqaservices.dto.SaveCustomDataCalcRunTimeForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SnCustDataCalcHistDTO;
+import com.tiptech.tipqaservices.dto.SnCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.SpcSfeCommCritUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSfeCommCritUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSfeCommCritValidationDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseEventAttributesDTO;
+import org.antlr.stringtemplate.StringTemplate;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.util.Strings;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.io.IOException;
 import java.sql.Clob;
 import java.sql.SQLException;
@@ -137,22 +152,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import java.util.stream.Collectors;
-import org.antlr.stringtemplate.StringTemplate;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.apache.commons.lang.StringUtils;
-import org.apache.logging.log4j.util.Strings;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
-import org.springframework.beans.BeanUtils;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import static java.util.Objects.isNull;
 import java.util.logging.Level;
+import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
 
 
 @Service(value = "CustomDataCaptureService")
@@ -970,7 +973,7 @@ public class CustomDataCaptureService {
         GtCustomDataGetResponseDTO response = new GtCustomDataGetResponseDTO();
         if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
             List<Long> elementIdList = request.getElementId();
-            List<GtCustomData> savedData = customElementDao.getGtCustomElementsData(request.getToolNum(), elementIdList, request.getBusinessUnit());
+            List<GtCustomData> savedData = customElementDao.getGtCustomElementsData(request.getToolNum(), elementIdList, request.getBusinessUnit(), request.getScreenName());
             response.setCustomElementsData(savedData);
         }
         return response;
@@ -1164,7 +1167,7 @@ public class CustomDataCaptureService {
         CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
         boolean success = true;
         if(req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty()) {
-            success = this.saveGtCustomElementData(req.getCustomElementsData(), req.getLoginId(), req.getToolNum(), req.getBusinessUnit());
+            success = this.saveGtCustomElementData(req.getCustomElementsData(), req.getLoginId(), req.getToolNum(), req.getBusinessUnit(), req.getScreenName());
         }
         response.setSuccess(success);
         return response;
@@ -1899,10 +1902,11 @@ public class CustomDataCaptureService {
         return success;
     }
     
-    public boolean saveGtCustomElementData(List<NcCustomElementDataDTO> elementDataList, String whoModified, long toolNum, String businessUnit) throws Exception {
+    public boolean saveGtCustomElementData(List<GtCustomElementDataDTO> elementDataList, String whoModified, String toolNum, String businessUnit, String screenName) throws Exception {
         boolean success = true;
-        for(NcCustomElementDataDTO elementData : elementDataList){
-            GtCustomData customDataOld = customElementDao.getAlreadyGtSavedDataForElement(elementData.getElementId(), toolNum, businessUnit);
+        List<GtCustomData> customDataList = new ArrayList<>();
+        for(GtCustomElementDataDTO elementData : elementDataList){
+            GtCustomData customDataOld = customElementDao.getAlreadyGtSavedDataForElement(elementData.getElementId(), toolNum, businessUnit, screenName);
             GtCustomData customData = new GtCustomData();
             if(customDataOld != null) {
                 if((StringHelper.isNullorEmpty(customDataOld.getTextValue())? StringHelper.isNullorEmpty(elementData.getTextValue()) : customDataOld.getTextValue().equals(elementData.getTextValue()))
@@ -1925,7 +1929,8 @@ public class CustomDataCaptureService {
                 customData.setElementId(elementData.getElementId());
                 customData.setGUiElementsFk(elementData.getGUiElementsFk());
                 customData.setBusinessUnit(businessUnit);
-                customData.setToolnum(toolNum);
+                customData.setToolNum(toolNum);
+                customData.setScreenName(screenName);
             }
             //Starts--------actual data attributes
             if(elementData.isIsMemoTextChanged()) {
@@ -1942,9 +1947,10 @@ public class CustomDataCaptureService {
             //End-----------actual data attributes
             
             customData.setWhoModified(whoModified);
-            customData.setDateModified(dateUtils.getCurrentDBDate()); 
-            success = customElementDao.saveOrUpdateCustomData(customData);
+            customData.setDateModified(dateUtils.getCurrentDBDate());
+            customDataList.add(customData);
         }
+        success = customElementDao.saveOrUpdateObjects(customDataList);
         return success;
     }
            

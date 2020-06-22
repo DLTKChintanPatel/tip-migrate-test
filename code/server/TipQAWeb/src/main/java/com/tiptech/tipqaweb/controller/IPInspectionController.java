@@ -1,4 +1,4 @@
-// LINT_TAG DE99DAB46A1B3F60C52C3B12219C6B185E12A94FF76C21458CAA9F8D48AA46BD
+// LINT_TAG B79960915E385AFD079E48B940FD8359C5BB9AC182866CD63892BA44B610A984
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -1192,7 +1192,8 @@ public class IPInspectionController {
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
+            logger.error("Exception Occurred : " + e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
