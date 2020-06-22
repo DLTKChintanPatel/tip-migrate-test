@@ -1,4 +1,4 @@
-// LINT_TAG 265B3CAA3DCD0785E93128A025896C746EE7588A479FDEDE5354338E6E420793
+// LINT_TAG 872B7CCD79310F255A49D3028C68A4BACB7E07DFE6CE998CF795A16663057F96
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -680,7 +680,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 } else if (e.dataField == "measure") {
                     e.editorOptions.onKeyDown = (args) => {
                         if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
-                            e.row.data.measure = args.event.target.value;
+                            e.row.data.measure = parseFloat(args.event.target.value);
+                            if (isNaN(e.row.data.measure)) {
+                                e.row.data.measure = null;
+                            }
                             self.dataModified();
                             self.calculatePassFailQty(e.row.data);
                             self.handleKeys(e, args);

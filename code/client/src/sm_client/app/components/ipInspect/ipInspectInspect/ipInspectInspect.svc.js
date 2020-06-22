@@ -1,4 +1,4 @@
-// LINT_TAG 2B8A8C04F9EDB44D8D9BAC44FF56C786392562669FB71DCF2B9D98EFE8F0EEF9
+// LINT_TAG 52B480D65F8FE032D3C7AC2D19BAA096F29C36D89C7D8EA7BE6C9789DB5D37AB
 'use strict';
 import $log from 'hlog';
 
@@ -382,10 +382,11 @@ class ipInspectInspectService {
             {
                 "alignment":    "center",
                 "dataField":    'measure',
+                "dataType":     'string',
                 "caption":      lang.VARIABLE_ACTUAL,
                 "cellTemplate": function (container, options) {
                     // container[0].innerText = Number(options.data.measure).toFixed(options.data.minimumDecimalPrecision == null ? 2 : options.data.minimumDecimalPrecision);
-                    container[0].innerText = `${options.data.measure}`;
+                    container[0].innerText = options.data.measure;
                     if (options.data.measurementType == 'A') {
                         container.addClass('readonly');
                     } else if (options.data.measurementType == 'V') {

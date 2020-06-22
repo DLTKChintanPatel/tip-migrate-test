@@ -1,4 +1,4 @@
-// LINT_TAG F83000958431922413EF21F731D80C97DBFBD91A805130FF3F9B6F354B22FDC4
+// LINT_TAG 1C1379D92678C96BA9FCB3D362FF51BEFF1DB0140BD05620F8BA463BCF367D3B
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -427,7 +427,10 @@ class IpInspectInspectController extends IpInspectController {
             } else if (e.dataField == "measure") {
                 e.editorOptions.onKeyDown = (args) => {
                     if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
-                        e.row.data.measure = args.event.target.value;
+                        e.row.data.measure = parseFloat(args.event.target.value);
+                        if (isNaN(e.row.data.measure)) {
+                            e.row.data.measure = null;
+                        }
                         self.dataModified();
                         self.calculatePassFailQty(e.row.data);
                         self.handleKeys(e, args);
