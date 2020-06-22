@@ -1,4 +1,4 @@
-// LINT_TAG 82D53190914E0E8008CABC44C8DA16753E57428A926BAB49016AF7AEF3A115DE
+// LINT_TAG B0E8473484849AA5FA4A383B92224D89B495CD4F632142E333131F0F5F981C3E
 'use strict';
 
 class IpInspectService {
@@ -45,6 +45,10 @@ class IpInspectService {
             }
         }
         ];
+    }
+
+    findWorkOrderOperationStepsList(params) {
+        return this.dataService.findWorkOrderOperationStepsList(params).then( result => result.data );
     }
 
     static factory(dataService) {
