@@ -10043,3 +10043,5 @@ SUBASSY_COMPONENT_PART = Subassy / Component Part
 SUBASSY_SERIAL_NUMBER = Subassy Serial Number
 NC_CHILD_NUMBER = NC Child Number
 DISPOSITION_DESCRIPTION = Disposition Description
+PLEASE_SAVE_OR_CANCEL_ROW_CHANGES_FOR_HOST_RECORD = Please Save or Cancel changes to host integration record
+YOU_HAVE_EDITED_A_HOST_INTEGRATION_RECORD = You have edited a Host Integration Record. Do you wish to Continue?
