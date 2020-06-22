@@ -1,4 +1,4 @@
-// LINT_TAG 516297EFD40129FE43EF5BBBE6FA8B5238CC16490C5F4074F058183D389D29FC
+// LINT_TAG 2207647966B54819CCA2C1367EDB5BACEE648022033F5FFA0F3F54B67D7A8A3F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -242,6 +242,7 @@ public class IpInspectionReportService {
                         false);
                 if (!isNull(memoResponseDTO) && !isNullorEmpty(memoResponseDTO.getText())) {
                     inspectorRemarks = memoResponseDTO.getText();
+                    ipRecord.setLotResultText(inspectorRemarks);
                 }
             }
 

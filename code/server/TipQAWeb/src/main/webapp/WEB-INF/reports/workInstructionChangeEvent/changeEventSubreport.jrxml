@@ -17,7 +17,7 @@
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="378" splitType="Immediate">
+		<band height="374" splitType="Immediate">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
 				<reportElement x="0" y="0" width="60" height="12" uuid="7f4a1723-650d-477e-bf52-9fc2adcfa285"/>
@@ -62,7 +62,7 @@
 				<textFieldExpression><![CDATA[$F{dateModified}]]></textFieldExpression>
 			</textField>
 			<image hAlign="Center" vAlign="Middle">
-				<reportElement x="0" y="12" width="555" height="370" isRemoveLineWhenBlank="true" uuid="e1f14669-d988-4fd7-9d00-9daf99f2d250">
+				<reportElement x="10" y="12" width="535" height="358" isRemoveLineWhenBlank="true" uuid="e1f14669-d988-4fd7-9d00-9daf99f2d250">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<imageExpression><![CDATA[$F{instImage}]]></imageExpression>
