@@ -1,4 +1,4 @@
-// LINT_TAG AB309C8969B669C07F57A053CFAC3D1418A8D6B2C182725802CC0EA42B326074
+// LINT_TAG C81CA6055DD82F10AD0B14EE31C09B128E9D2BEECE54E128E036243F662F561A
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -2608,7 +2608,7 @@ class AuditResultController extends AuditProcessController {
             this.insertCriteriaObj.editBlank = true;
         } else {
             this.insertCriteriaObj.editInstructions = true;
-             let instMemoReqDto = {
+            let instMemoReqDto = {
                 "mtsn":         this.selRowData.amResult.blankInstMtsn,
                 "businessUnit": this.selRowData.amResult.origBusinessUnit
             };
