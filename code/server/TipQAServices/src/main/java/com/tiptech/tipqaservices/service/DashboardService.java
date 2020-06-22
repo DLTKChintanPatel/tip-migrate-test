@@ -1,4 +1,4 @@
-// LINT_TAG D42A25ECE3212E20232A9E4D8519594C8C0053C39179A6CBA8EAD28C4EEB25B9
+// LINT_TAG 3CE8F9C61B2C0DB1C509901FFE5BEA14DE05063E1FA196C2C96E2F1F53F37A94
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,9 +39,12 @@ import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.TestQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TestQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.DrillDownData;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.GDashboardConfigWebQuery;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.DashBoardSummaryDTO;
@@ -73,6 +76,7 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.NonUniqueResultException;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -944,5 +948,25 @@ public class DashboardService {
         DashboardCountRequestDTO dashboardCountRequest = new DashboardCountRequestDTO();
         dashboardCountRequest.setLoginid(request.getLoginId());
         return getDashboardTrendData(dashboardCountRequest);
+    }
+
+    @Transactional
+    public TestQueryResponseDTO testFreeFormQuery(TestQueryRequestDTO request){
+        TestQueryResponseDTO response = new TestQueryResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        try{
+            int res = gDashboardDAO.executeQuery(request.getQuerySQL(), session);
+            response.setQueryResult(res);
+        }catch(Exception e){
+            if(e instanceof NonUniqueResultException){
+                response.setMessage(PropertyUtil.getString("MULTIPLE_RESULTS_RETURNED"));
+            }else if(e instanceof ClassCastException){
+                response.setMessage(PropertyUtil.getString("NON_INTEGER_ERROR"));
+            }else{
+                response.setMessage(PropertyUtil.getString("SQL_ERROR"));
+            }
+            LOGGER.error(e.getMessage(), e);
+        }
+        return response;
     }
 }

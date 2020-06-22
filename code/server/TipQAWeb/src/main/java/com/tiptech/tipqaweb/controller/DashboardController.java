@@ -1,4 +1,4 @@
-// LINT_TAG 1D7637CF7513E4A8A62D3DDEA786F00F621DBB4FB8834AA80A9424DA2B8A898C
+// LINT_TAG ACFF1DCACEFACCE90DCE0E4B1633E3F587B22B92A58863564373149529303AFE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +14,10 @@ import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
 import com.tiptech.tipqadatamodel.dto.QFieldDTO;
+import com.tiptech.tipqadatamodel.dto.TestQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TestQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.QueryProcess;
 import com.tiptech.tipqaservices.dto.DashboardCountRequestDTO;
 import com.tiptech.tipqaservices.dto.DashboardCountResponseDTO;
@@ -317,6 +320,21 @@ public class DashboardController {
             LOGGER.error(e.getMessage(), e);
             response = new DashboardTrendDataListResponseDTO();
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dashboard/testQuery", method = RequestMethod.PUT)
+    public @ResponseBody TestQueryResponseDTO testQuery(@RequestBody TestQueryRequestDTO request) {
+        TestQueryResponseDTO response = new TestQueryResponseDTO();;
+        try{
+            if (request != null && request.validate()) {
+                response = dashboardService.testFreeFormQuery(request);
+                return response;
+            }
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response.setMessage(PropertyUtil.getString("SQL_ERROR"));
         }
         return response;
     }
