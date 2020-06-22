@@ -1,4 +1,4 @@
-// LINT_TAG 3012D59F395F1E6BE63E487F85546975E40511F41D51C117D3DB7395BEAB4A99
+// LINT_TAG AA4FD4B3B1A9F67CA2682FFFA44861D739F2237B703EAF2B6BEB597B4DC450CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -316,17 +316,21 @@ public class DashboardService {
 
     private DashboardResponseDTO generateResponseDTO(GDashboardChart chart) {
         DashboardResponseDTO response = new DashboardResponseDTO();
-
+        GDashboardConfigWeb gDashboardConfigWeb = gDashboardConfigWebDAO.getDashboardQuery(chart.getQueryId());
         response.setChartId(chart.getgDashboardChartPK());
         response.setgDashboardChartPK(chart.getgDashboardChartPK());
         response.setrStatus(chart.getrStatus());
         response.setChartName(chart.getChartName());
         response.setItemId(chart.getQueryId());
-        response.setQueryName(gDashboardConfigWebDAO.getDashboardQuery(chart.getQueryId()).getDescription());
+        response.setQueryName(gDashboardConfigWeb.getDescription());
         response.setLastModified(chart.getDateModified().toString());
         response.setxAxisLabel("Time");
         response.setWhoModified(chart.getWhoModified());
         response.setChartPointsToPlot(chart.getPointsToPlot());
+        response.setAlarmHigh(gDashboardConfigWeb.getAlarmHigh());
+        response.setAlertHigh(gDashboardConfigWeb.getAlertHigh());
+        response.setAlarmLow(gDashboardConfigWeb.getAlarmLow());
+        response.setAlertLow(gDashboardConfigWeb.getAlertLow());
 
         try {
             String chartClob = chart.getChart().getSubString(1, (int)chart.getChart().length());
