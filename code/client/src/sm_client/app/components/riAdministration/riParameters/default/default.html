@@ -54,7 +54,7 @@
                 <div class="row has-feedback" style="">
                     <div class="col-md-12">
                         <label ng-mouseenter="vm.openHelpInfo('Quantity_Percent', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY_OR_PERCENTAGE}}</label>
-                        <input type="number" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
+                        <input type="text" validate-number ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
                             ng-model="vm.domain.currentSelectedRevision.asPrcntQtyDflt" ng-change="vm.valueChanged()" />
                     </div>
                 </div>
@@ -108,7 +108,7 @@
                 <div class="row has-feedback" style="">
                     <div class="col-md-12">
                         <label ng-mouseenter="vm.openHelpInfo('Default_Days_Priority_Cleared', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_NUMBER_OF_DAYS_PRIORITY_DATA_CAN_BE_CLEANED}}</label>
-                        <input type="number" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
+                        <input type="text" validate-number ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
                             ng-model="vm.domain.currentSelectedRevision.dfltClearDay" ng-change="vm.valueChanged()" style="width: 33%;"/>
                     </div>
                 </div>

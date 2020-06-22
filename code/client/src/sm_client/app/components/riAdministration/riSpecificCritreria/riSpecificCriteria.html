@@ -91,7 +91,7 @@
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PO_LINE_NUMBER}}</label>
-            <input id="poLine" type="number" ng-model="vm.domain.headerData.poLine" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" >
+            <input id="poLine" type="text" validate-number ng-model="vm.domain.headerData.poLine" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" >
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label ng-mouseenter="vm.openHelpInfo('Customer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].CUSTOMER}}</label>
@@ -281,7 +281,7 @@
                             <label ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
                         </div>
                         <div class="col-sm-2">
-                            <input type="number" class="form-control input-sm " ng-model="vm.copyWizQuery.poLine" />
+                            <input type="text" validate-number class="form-control input-sm " ng-model="vm.copyWizQuery.poLine" />
                         </div>
                     </div>
                 </div>
@@ -380,7 +380,7 @@
                             <label ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
                         </div>
                         <div class="col-sm-2">
-                            <input type="number" class="form-control input-sm " ng-model="vm.newHeaderObj.poLine" />
+                            <input type="text" validate-number class="form-control input-sm " ng-model="vm.newHeaderObj.poLine" />
                         </div>
                     </div>
                 </div>

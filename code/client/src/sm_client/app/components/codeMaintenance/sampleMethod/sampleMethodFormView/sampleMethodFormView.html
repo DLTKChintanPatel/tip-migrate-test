@@ -21,7 +21,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label ng-mouseenter="vm.openHelpInfo('Display_Order_global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER}}</label>
-                <input type="number" class="form-control" ng-model="vm.record.planOrder" ng-disabled="vm.isFieldReadOnly()"
+                <input type="text" validate-number class="form-control" ng-model="vm.record.planOrder" ng-disabled="vm.isFieldReadOnly()"
                     ng-change="vm.valueChanged()" maxlength='22' />
             </div>
         </div>

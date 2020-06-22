@@ -35,7 +35,7 @@
                                     <label class="wrap-lablel pull-right" ng-attr-title="{{vm.vari[0].LOTS_SKIPPED}}" ng-mouseenter="vm.openHelpInfo('Lot_Skipped', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOTS_SKIPPED}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
-                                    <input type="number" class="form-control" ng-model="vm.domain.selectedListRow.lotsSkipped" min="0" ng-blur="vm.verifyNumber('lotsSkipped')"  ng-disabled="vm.isRiMasterViewOnly()">
+                                    <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.lotsSkipped" min="0" ng-blur="vm.verifyNumber('lotsSkipped')"  ng-disabled="vm.isRiMasterViewOnly()">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -43,7 +43,7 @@
                                     <label class="wrap-lablel pull-right" ng-attr-title="{{vm.vari[0].QUALIFICATION_LOTS}}" ng-mouseenter="vm.openHelpInfo('Qualification_Lots', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUALIFICATION_LOTS}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
-                                    <input type="number" class="form-control" ng-model="vm.domain.selectedListRow.qualLotsCompl" min="0" ng-blur="vm.verifyNumber('qualLotsCompl')"  ng-disabled="vm.isRiMasterViewOnly()">
+                                    <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.qualLotsCompl" min="0" ng-blur="vm.verifyNumber('qualLotsCompl')"  ng-disabled="vm.isRiMasterViewOnly()">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -59,7 +59,7 @@
                                     <label class="wrap-lablel pull-right" ng-attr-title="{{vm.vari[0].LAST_SEQUENCE_NUMBER_SKIPPED}}" ng-mouseenter="vm.openHelpInfo('Last_Skip_SN', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LAST_SEQUENCE_NUMBER_SKIPPED}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
-                                    <input type="number" class="form-control" ng-model="vm.domain.selectedListRow.lastSkipSn"  ng-disabled="true">
+                                    <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.lastSkipSn"  ng-disabled="true">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -84,7 +84,7 @@
                                     <label class="wrap-lablel pull-right" ng-attr-title="{{vm.vari[0].SKIP}}" ng-mouseenter="vm.openHelpInfo('Skip_Lots', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKIP}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
-                                    <input type="number" class="form-control" ng-model="vm.domain.selectedListRow.skipFrequency" min="0" ng-blur="vm.verifyNumber('skipFrequency')"  ng-disabled="vm.isRiMasterViewOnly()">
+                                    <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.skipFrequency" min="0" ng-blur="vm.verifyNumber('skipFrequency')"  ng-disabled="vm.isRiMasterViewOnly()">
                                 </div>
                                 <div class="col-md-2 col-sm-2">
                                     <label class="wrap-lablel pull-left" ng-attr-title="{{vm.vari[0].LOTS}}" ng-mouseenter="vm.openHelpInfo('Skip_Lots', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOTS}}</label>
@@ -95,7 +95,7 @@
                                     <label class="wrap-lablel pull-right" ng-attr-title="{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}" ng-mouseenter="vm.openHelpInfo('Qualifying_Lots_Rqstd', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6 ">
-                                    <input type="number" class="form-control" ng-model="vm.domain.selectedListRow.qualLotsReq" min="0" ng-blur="vm.verifyNumber('qualLotsReq')"  ng-disabled="vm.isRiMasterViewOnly()">
+                                    <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.qualLotsReq" min="0" ng-blur="vm.verifyNumber('qualLotsReq')"  ng-disabled="vm.isRiMasterViewOnly()">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -103,7 +103,7 @@
                                     <label class="wrap-lablel pull-right" ng-attr-title="{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}" ng-mouseenter="vm.openHelpInfo('Override_Num_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6 ">
-                                        <input type="number" class="form-control" ng-model="vm.domain.selectedListRow.overrideDays" min="0" ng-blur="vm.verifyNumber('overrideDays')"  ng-disabled="vm.isRiMasterViewOnly()">
+                                        <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.overrideDays" min="0" ng-blur="vm.verifyNumber('overrideDays')"  ng-disabled="vm.isRiMasterViewOnly()">
                                     </div>
                             </div>
                             </fieldset>
@@ -118,7 +118,7 @@
                                     <label class="wrap-lablel pull-right" ng-attr-title="{{vm.vari[0].REVISION}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
-                                    <input type="number" class="form-control" ng-model="vm.domain.selectedListRow.skipRev" ng-disabled="true">
+                                    <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.skipRev" ng-disabled="true">
                                 </div>
                                 <div class="col-md-2 col-sm-6">
                                     <button class="btn btn-md btn-default" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.getSkipLotAuditList()">{{ vm.vari[0].AUDIT_TRAIL }}</button>
@@ -232,7 +232,7 @@
                         <label class="wrap-lablel pull-right" ng-attr-title="{{vm.vari[0].REVISION}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REVISION }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="number" class="form-control" ng-model="vm.domain.selectedListRow.revision" readonly>
+                        <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.revision" readonly>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">  

@@ -38,7 +38,7 @@
             </div>
             <div class=" equal-margin ">
                 <label class="wrap-lablel" style="width:170px;" ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER }}</label>
-                <input type="number" ng-model="vm.domain.queryObject.poLine" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                <input type="text" validate-number ng-model="vm.domain.queryObject.poLine" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
             </div>
             <div class=" equal-margin ">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].DEVICE_ID }}</label>

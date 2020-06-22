@@ -12,7 +12,7 @@
                     <div class="col-md-4">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WARN_USER_SUPERVISOR}}" ng-mouseenter="vm.openHelpInfo('Warn_User_local_TM', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WARN_USER_SUPERVISOR}}</label>
-                            <input type="number" ng-disabled="!vm.domain.setScreenAccess()" class="form-control" ng-model="vm.domain.currentSelectedRecord.escNotify" ng-change="vm.dataChanged()">
+                            <input type="text" validate-number ng-disabled="!vm.domain.setScreenAccess()" class="form-control" ng-model="vm.domain.currentSelectedRecord.escNotify" ng-change="vm.dataChanged()">
                         </div>
                     </div>
                 </div>
@@ -25,7 +25,7 @@
                     <div class="col-md-4">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ESCALATION}}" ng-mouseenter="vm.openHelpInfo('Escalation_local_TM', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ESCALATION}}</label>
-                            <input type="number" ng-disabled="!vm.domain.setScreenAccess()" class="form-control" ng-keydown="($event.keyCode >= 96 && $event.keyCode <=105) || $event.keyCode == 189" ng-model="vm.domain.currentSelectedRecord.escOverdue" ng-change="vm.validateNumberLen('Escalation')">
+                            <input type="text" validate-number ng-disabled="!vm.domain.setScreenAccess()" class="form-control" ng-keydown="($event.keyCode >= 96 && $event.keyCode <=105) || $event.keyCode == 189" ng-model="vm.domain.currentSelectedRecord.escOverdue" ng-change="vm.validateNumberLen('Escalation')">
                         </div>
                     </div>
                 </div>
@@ -97,7 +97,7 @@
             <div class="col-md-3">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFAULT_LOOK_AHEAD_PERIOD_IN_DAYS_FOR_ALL_EXPIRED_SKILLS_WHEN_SCHEDULING_A_CLASS}}" ng-mouseenter="vm.openHelpInfo('Number_of_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_LOOK_AHEAD_PERIOD_IN_DAYS_FOR_ALL_EXPIRED_SKILLS_WHEN_SCHEDULING_A_CLASS}}</label>
-                    <input type="number" ng-disabled="vm.domain.viewOnly" class="form-control" ng-model="vm.domain.currentSelectedRecord.daysToSkillExpire" ng-change="vm.dataChanged()">
+                    <input type="text" validate-number ng-disabled="vm.domain.viewOnly" class="form-control" ng-model="vm.domain.currentSelectedRecord.daysToSkillExpire" ng-change="vm.dataChanged()">
                 </div>
             </div>
         </div>

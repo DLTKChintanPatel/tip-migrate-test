@@ -24,7 +24,7 @@
                         <label ng-mouseenter="vm.openHelpInfo('Display_Order_global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="number" maxlength="10" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.typeOrder">
+                        <input type="text" validate-number maxlength="10" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.typeOrder">
                     </div>
                 </div>
             </fieldset>
@@ -222,19 +222,19 @@
                         <label ng-mouseenter="vm.openHelpInfo('Default_Containment_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_CONTAINMENT_DAYS}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="number" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.defaultContainDays">
+                        <input type="text" validate-number ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.defaultContainDays">
                     </div>
                     <div class="col-sm-2 text-right">
                         <label ng-mouseenter="vm.openHelpInfo('Default_Follow_Up_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_FOLLOW_UP_DAYS}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="number" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.dfltFollowupDays">
+                        <input type="text" validate-number ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.dfltFollowupDays">
                     </div>
                     <div class="col-sm-2 text-right">
                         <label ng-mouseenter="vm.openHelpInfo('Default_Response_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_RESPONSE_DAYS}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="number" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.dfltRespDays">
+                        <input type="text" validate-number ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.dfltRespDays">
                     </div>
                 </div>
                 <div class="row">

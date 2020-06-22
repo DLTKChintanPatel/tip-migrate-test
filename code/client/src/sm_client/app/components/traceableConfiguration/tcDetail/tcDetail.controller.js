@@ -1,4 +1,4 @@
-// LINT_TAG 2F6F6A18F4E9A3F20485714BBF30557683CB5E173B4D5D1FFF60A4B721D982AA
+// LINT_TAG 17504A8DCAD63C495E93B3C307E24119250B0CDBEEBDE24382AF2B6EF5F2AAC
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1932,6 +1932,108 @@ class TcDetailController extends TraceableConfigurationController {
         }
     }
 
+    triggerDeviceApprovalAfterTcComplete() {
+        if (this.snPwadmin && this.snPwadmin.allowDeviceApprConfig == "T") {
+            this.messageDialogBoxService.show(this.getVariMessage("THE_CONFIGURATION_IS_COMPLETE_DO_YOU_WISH_TO_PERFORM_DEVICE_APPROVAL"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(clickedButton => {
+                    if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        if (this.isAllowedToExecuteDeviceApproval()) {
+                            let selectedUpperLevel;
+                            if (!this.domain.upperLevelsToApprove) {
+                                selectedUpperLevel = this.domain.snUpperLevel;
+                            } else {
+                                selectedUpperLevel = this.domain.upperLevelsToApprove[0];
+                            }
+                            this.checkDeviceApprovalForUpperLevel(selectedUpperLevel)
+                                .then(canApprove => {
+                                    if (canApprove) {
+                                        this.executeDeviceApprovalForUpperLevel(selectedUpperLevel)
+                                            .then(response => {
+                                                if (!response.message) {
+                                                    selectedUpperLevel.deviceApproved = "T";
+                                                    this.domain.tcSelectedRow.deviceApproved = "T";
+                                                    this.showWarningMessage("THE_TRACEABLE_CONFIGURATION_IS_APPROVED");
+                                                }
+                                            });
+                                    } else {
+                                        this.showWarningMessage("DEVICE_APPROVAL_EXCEPTIONS_ARE_FOUND_AND_DEVICE_APPROVAL_CANNOT_BE_COMPLETED")
+                                            .then(clickedKeyExceptionFound => {
+                                                if (clickedKeyExceptionFound == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                                                    this.deviceApproveClick();
+                                                }
+                                            });
+                                    }
+                                });
+                        } else {
+                            const warningMessage = this.vari[0].SKILL_LEVEL_REQUIRED_TO_PERFORM_DEVICE_APPROVAL.replace( "%1%", this.snSetupObj.deviceApprSkillLevel );
+                            this.showWarningMessage(warningMessage);
+                        }
+                    }
+                });
+        }
+    }
+
+    executeDeviceApprovalForUpperLevel(selectedUpperLevel) {
+        let param = {
+            "loginId":            this.userData.loginId,
+            "businessUnit":       this.userData.businessUnit,
+            "masterBusinessUnit": this.userData.masterBusinessUnit,
+            "orderNum":           selectedUpperLevel.workOrder,
+            "partNumber":         selectedUpperLevel.ulPartNumber,
+            "serialNumber":       selectedUpperLevel.ulSerialNumber,
+            "dateCode":           selectedUpperLevel.ulDateCode,
+            "heatCode":           selectedUpperLevel.ulHeatCode,
+            "lotCode":            selectedUpperLevel.ullotCode,
+            "traceCode":          selectedUpperLevel.ulTraceCode,
+            "approved":           selectedUpperLevel.deviceApproved  != "T"
+        };
+        return this.dataService.getapproveDeviceApproval(param)
+            .then(result => result.data)
+            .then(response => {
+                if (response.message) {
+                    this.showWarningMessage(response.message);
+                }
+                return response;
+            });
+    }
+
+    isAllowedToExecuteDeviceApproval() {
+        return ( !this.snSetupObj.deviceApprSkillLevel || this.userData.empSkillLevel.includes( this.snSetupObj.deviceApprSkillLevel ) );
+    }
+
+    checkDeviceApprovalForUpperLevel(selectedUpperLevel) {
+        $log.info('onclickExceptions Onclick');
+        let param = {
+            "loginId":            this.userData.loginId,
+            "businessUnit":       this.userData.businessUnit,
+            "masterBusinessUnit": this.userData.masterBusinessUnit,
+            "orderNum":           selectedUpperLevel.workOrder,
+            "partNumber":         selectedUpperLevel.ulPartNumber,
+            "serialNumber":       selectedUpperLevel.ulSerialNumber,
+            "dateCode":           selectedUpperLevel.ulDateCode,
+            "heatCode":           selectedUpperLevel.ulHeatCode,
+            "lotCode":            selectedUpperLevel.ulLotCode,
+            "traceCode":          selectedUpperLevel.ulTraceCode,
+            "checkException":     true,
+            "isSerialised":       this.isSerialized, // the spelling is incorrect in the endpoint request dto too
+        };
+        return this.dataService.getCheckDeviceApproval(param)
+            .then(result => result.data)
+            .then(response => {
+                if (response.message) {
+                    this.showWarningMessage(response.message);
+                    return false;
+                }
+                // let exceptionResponse = response.results;
+                // let exceptionTxt = response.results.join("\n");
+                return response.canApprove;
+            });
+    }
+
+    showWarningMessage(messageKey) {
+        return this.messageDialogBoxService.show(this.getVariMessage(messageKey), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
     getDeviceApprovalListGridColumns (lang) {
         let columns = [
             {
@@ -2373,7 +2475,8 @@ class TcDetailController extends TraceableConfigurationController {
                             self.isScreenViewOnly = true;
                             // wait to apply filter so all is prepped before we do
                             self.$timeout( self.filterChange, 1000, true, self );
-                            this.deviceApproveClick();
+                            // this.deviceApproveClick();
+                            this.triggerDeviceApprovalAfterTcComplete();
                         }
                     } );
                 }, reason => {

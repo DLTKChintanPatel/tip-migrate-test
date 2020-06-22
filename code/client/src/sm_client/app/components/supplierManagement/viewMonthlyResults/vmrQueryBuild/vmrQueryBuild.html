@@ -74,7 +74,7 @@
                                 <label for="ratingMonth" ng-mouseenter="vm.openHelpInfo('Month', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RATE_MONTH}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="number" class="form-control input-sm" id="ratingMonth" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.ratingMonth">
+                                <input type="text" validate-number class="form-control input-sm" id="ratingMonth" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.ratingMonth">
                             </div>   
                         </div>
                         <div class="col-sm-12 margin-btn-rows">
@@ -82,7 +82,7 @@
                                 <label for="ratingYear" ng-mouseenter="vm.openHelpInfo('Year', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RATE_YEAR}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="number" class="form-control input-sm" id="ratingYear" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.ratingYear">
+                                <input type="text" validate-number class="form-control input-sm" id="ratingYear" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.ratingYear">
                             </div>  
                         </div>
                         <div class="col-sm-12 margin-btn-rows">

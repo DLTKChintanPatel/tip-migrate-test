@@ -84,7 +84,7 @@
                     <div class="row" style="">
                         <div class="col-md-12">
                             <label ng-mouseenter="vm.openHelpInfo('Set_Criteria_Size_to_0', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SET_THE_CRITERIA_SAMPLE_SIZE_TO_0_WHEN_THE_NUMBER_OF_GOOD_RI_RECEIPTS_IS_REACHED_FOR_EACH_CRITERIA_CODE_BASED_ON_THE_SAMPLING_RELATION}}</label>
-                            <input type="number" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateSamplingOverride == 'F'" ng-readonly="vm.isFieldReadOnly()"
+                            <input type="text" validate-number ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateSamplingOverride == 'F'" ng-readonly="vm.isFieldReadOnly()"
                                 class="form-control" max-length="3" ng-model="vm.domain.currentSelectedRevision.numGoodRiSampOverride"
                                 ng-change="vm.valueChanged()" style="width: 10%;" />
                         </div>
@@ -92,7 +92,7 @@
                     <div class="row" style="">
                         <div class="col-md-12">
                             <label ng-mouseenter="vm.openHelpInfo('Number_of_NCs_Set', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NUMBER_OF_NONCONFORMANCES_SET_TO_AFFECT_SAMPLING_REQUIRED_TO_RESET_THE_GOOD_RECEIPTS_COUNT_BACK_TO_0}}</label>
-                            <input type="number" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateSamplingOverride == 'F'" ng-readonly="vm.isFieldReadOnly()"
+                            <input type="text" validate-number ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateSamplingOverride == 'F'" ng-readonly="vm.isFieldReadOnly()"
                                 class="form-control" max-length="1" ng-model="vm.domain.currentSelectedRevision.numNcStopSampOverride"
                                 ng-change="vm.valueChanged()" style="width: 10%;" />
                         </div>
@@ -100,7 +100,7 @@
                     <div class="row" style="">
                         <div class="col-md-12">
                             <label ng-mouseenter="vm.openHelpInfo('Number_of_Failed_Crit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NUMBER_OF_FAILED_CRITERIA_REQUIRED_TO_RESET_THE_GOOD_RECEIPTS_COUNT_BACK_TO_0}}</label>
-                            <input type="number" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateSamplingOverride == 'F'" ng-readonly="vm.isFieldReadOnly()"
+                            <input type="text" validate-number ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateSamplingOverride == 'F'" ng-readonly="vm.isFieldReadOnly()"
                                 class="form-control" max-length="2" ng-model="vm.domain.currentSelectedRevision.numBadRiStopSampOverride"
                                 ng-change="vm.valueChanged()" style="width: 10%;" />
                         </div>

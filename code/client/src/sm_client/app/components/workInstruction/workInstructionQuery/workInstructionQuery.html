@@ -27,7 +27,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Routing_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTING_NUMBER}}</label>
-                                <input type="number" class="form-control" ng-model="vm.domain.queryData.routingNumber">
+                                <input type="text" validate-number class="form-control" ng-model="vm.domain.queryData.routingNumber">
                             </div>
                             <div class="col-md-6" style="padding-top: 20px">
                                 <div id="routingReleased" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.routingReleased" ></div><label> {{vm.vari[0].ROUTING_RELEASED}}</label>
@@ -36,7 +36,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_REVISION}}" ng-mouseenter="vm.openHelpInfo('Route_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTE_REVISION}}</label>
-                                <input type="number" class="form-control" ng-model="vm.domain.queryData.routeRev">
+                                <input type="text" validate-number class="form-control" ng-model="vm.domain.queryData.routeRev">
                             </div>
                             <div class="col-md-6">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_REVISION}}" ng-mouseenter="vm.openHelpInfo('MRP_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MRP_REVISION}}</label>
@@ -222,7 +222,7 @@
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdOrderQty" ng-mouseenter="vm.openHelpInfo('Order_Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ORDER_QUANTITY}}</label>
-                        <input type="number" class="form-control   input-sm" ng-model="vm.domain.dataObject.mdOrderQty" >
+                        <input type="text" validate-number class="form-control   input-sm" ng-model="vm.domain.dataObject.mdOrderQty" >
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdSubJobNumber" ng-mouseenter="vm.openHelpInfo('Subjob_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUB_JOB_NUMBER}}</label>
@@ -293,11 +293,11 @@
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdWOPriority" ng-mouseenter="vm.openHelpInfo('Work_Order_Priority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER_PRIORITY}}</label>
-                        <input type="number" class="form-control   input-sm" ng-model="vm.domain.dataObject.mdWOPriority" >
+                        <input type="text" validate-number class="form-control   input-sm" ng-model="vm.domain.dataObject.mdWOPriority" >
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdWOOffset" ng-mouseenter="vm.openHelpInfo('Work_Order_Offset', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORKORDER_OFFSET}}</label>
-                        <input type="number" class="form-control   input-sm" ng-model="vm.domain.dataObject.mdWOOffset" >
+                        <input type="text" validate-number class="form-control   input-sm" ng-model="vm.domain.dataObject.mdWOOffset" >
                     </div>
                 </div>
         
@@ -380,15 +380,15 @@
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdPartStandardCost" ng-mouseenter="vm.openHelpInfo('Part_Standard_Cost', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_STANDARD_COST}}</label>
-                        <input type="number" class="form-control   input-sm" ng-model="vm.domain.dataObject.mdPartStandardCost" >
+                        <input type="text" validate-number class="form-control   input-sm" ng-model="vm.domain.dataObject.mdPartStandardCost" >
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdActualCost" ng-mouseenter="vm.openHelpInfo('Actual_Cost', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ACTUAL_COST}}</label>
-                        <input type="number" class="form-control   input-sm" ng-model="vm.domain.dataObject.mdActualCost" >
+                        <input type="text" validate-number class="form-control   input-sm" ng-model="vm.domain.dataObject.mdActualCost" >
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdTotalIncurCost" ng-mouseenter="vm.openHelpInfo('Total_Incurred_Cost', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL_INCUR_COST}}</label>
-                        <input type="number" class="form-control   input-sm" ng-model="vm.domain.dataObject.mdTotalIncurCost">
+                        <input type="text" validate-number class="form-control   input-sm" ng-model="vm.domain.dataObject.mdTotalIncurCost">
                     </div>
                 </div>
                 <div class="grooveBorder row" style="margin-top: 10px;">
@@ -402,7 +402,7 @@
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <label for="mdRoutingTemplateRev">{{vm.vari[0].ROUTE_TEMPLATE_REV}}</label>
-                            <input type="number" class="form-control   input-sm" ng-model="vm.domain.dataObject.mdRoutingTemplateRev" >
+                            <input type="text" validate-number class="form-control   input-sm" ng-model="vm.domain.dataObject.mdRoutingTemplateRev" >
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                         </div>
@@ -445,7 +445,7 @@
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <label for="mdWOTemplateRev" ng-mouseenter="vm.openHelpInfo('Work_Order_Template_Rev', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WO_TEMPLATE_REV}}</label>
-                            <input type="number" class="form-control   input-sm" ng-model="vm.domain.dataObject.mdWOTemplateRev" >
+                            <input type="text" validate-number class="form-control   input-sm" ng-model="vm.domain.dataObject.mdWOTemplateRev" >
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                         </div>

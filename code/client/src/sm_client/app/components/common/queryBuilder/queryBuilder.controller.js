@@ -1,4 +1,4 @@
-// LINT_TAG 6FFF0341B1CA2AB142CB24457D5F9FCA921D4AB766434F1BCAB3AF889EDD65E2
+// LINT_TAG 60577F1DCD83BA319326A38C869C5DE712CA00E5C15B34B638F3A26E69B43A2B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -221,7 +221,7 @@ class QueryBuilderController extends ComponentController {
         this.valsrc["criteria-1"] = "";
         this.buildFindElements();
         this.selectQueryId = "";
-        if (this.qbContext && this.qbContext.addCol && this.qbContext.addCol.gtTypeStockroom) {
+        if (this.qbContext && this.qbContext.addCol && this.qbContext.addCol.gtTypeStockroom && this.userData.consolidatedSecurityGroup.allowCombAccessToTooltypes == 'T') {
             this.qbContext.addCol.gtTypeStockroom.gtType = '';
             this.qbContext.addCol.gtTypeStockroom.stockroom = '';
         }

@@ -33,7 +33,7 @@
                     <label class="pull-right" ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
                 </div>
                 <div class="col-md-2 col-sm-4">
-                    <input type="number" step="1" class="form-control" ng-model="vm.record.lineNumber" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord'
+                    <input type="text" validate-number step="1" class="form-control" ng-model="vm.record.lineNumber" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord'
                         ng-change="vm.dataModified()" max="9999999999" onkeypress="if(this.value.length == 10) return false;" />
                 </div>
             </div>

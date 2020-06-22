@@ -14,7 +14,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CALIBRATION_SEQ_NUM}}" ng-mouseenter="vm.openHelpInfo('Sequence_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CALIBRATION_SEQ_NUM}}</label>
-                    <input type="number" min="0" class="form-control" ng-model="vm.record.gtsn">
+                    <input type="text" validate-number min="0" class="form-control" ng-model="vm.record.gtsn">
                 </div>
             </div>
             <div class="row">

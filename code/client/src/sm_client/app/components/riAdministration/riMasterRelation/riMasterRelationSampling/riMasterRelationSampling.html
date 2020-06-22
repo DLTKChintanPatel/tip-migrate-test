@@ -91,7 +91,7 @@
                         <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].REVISION}}" ng-mouseenter="vm.openHelpInfo('replace', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REVISION }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="number" class="form-control" ng-model="vm.domain.selectedListRow.revision" readonly>
+                        <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.revision" readonly>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">  
@@ -105,7 +105,7 @@
                         <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}" ng-mouseenter="vm.openHelpInfo('Assigned_To', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].ASSIGNED_TO }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="number" class="form-control" ng-model="vm.domain.selectedListRow.frstRcptWhoMod" readonly>
+                        <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.frstRcptWhoMod" readonly>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">   

@@ -117,7 +117,7 @@
                         <label class="pull-right" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Sequence_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="number" maxlength="10" class="form-control" ng-model="vm.domain.queryData.risn">
+                        <input type="text" validate-number maxlength="10" class="form-control" ng-model="vm.domain.queryData.risn">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

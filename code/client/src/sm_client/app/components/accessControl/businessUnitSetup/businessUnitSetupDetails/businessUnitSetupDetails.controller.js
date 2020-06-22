@@ -1,4 +1,4 @@
-// LINT_TAG 5B7B3E1BFDB9F933095E0EB818C8B72408B78AE0112B82686D6DEC684341B836
+// LINT_TAG DA7A869C3ADCB706EC4B15108970EEACE7FD2F98EADEC4B664270936834E2AB9
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -22,7 +22,7 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
         super('businessUnitSetupDetails', dataService, businessUnitSetupDomain, businessUnitSetupDetailsService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         super.activate();
         this.dataService = dataService;
-        this.allowedFileTypes = [ "png", "jpg", "BMP", "JPEG", "GIF" ];
+        this.allowedFileTypes = [ "PNG", "JPG", "BMP", "JPEG", "GIF" ];
         this.$scope = $scope;
         this.domain = businessUnitSetupDomain;
         this.businessUnitSetupDetailsService = businessUnitSetupDetailsService;
@@ -186,7 +186,7 @@ class BusinessUnitSetupDetailsController extends BusinessUnitSetupController {
 
         let filenameSplit = file.name.split(".");
         let fileExtention = filenameSplit[filenameSplit.length - 1];
-        if (this.allowedFileTypes.indexOf(fileExtention) == -1) {
+        if (this.allowedFileTypes.indexOf(fileExtention.toUpperCase()) == -1) {
             // self.warningMessage = self.vari[0].INVALID_FILE_TYPE;
             // angular.element('#businessSetupWarningModal1').modal('show');
             this.messageDialogBoxService.show(self.vari[0].INVALID_FILE_TYPE, this.enums.MESSAGE_DIALOG_BOX.OK);

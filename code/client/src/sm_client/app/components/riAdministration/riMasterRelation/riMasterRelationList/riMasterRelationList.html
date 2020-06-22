@@ -84,7 +84,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SKIP_LOTS}}" ng-mouseenter="vm.openHelpInfo('Skip_Lots', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKIP_LOTS}}</label>
                             </div>
                             <div class="col-md-4 col-sm-6">
-                                <input type="number" id="skipLotsFld" class="form-control" ng-model="vm.massUpdateParams.skipFrequency"   ng-disabled="vm.isRiMasterViewOnly()">
+                                <input type="text" validate-number id="skipLotsFld" class="form-control" ng-model="vm.massUpdateParams.skipFrequency"   ng-disabled="vm.isRiMasterViewOnly()">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -92,7 +92,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}" ng-mouseenter="vm.openHelpInfo('Qualifying_Lots_Rqstd', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
                             </div>
                             <div class="col-md-4 col-sm-6 ">
-                                <input type="number" class="form-control" ng-model="vm.massUpdateParams.qualLotsReq"   ng-disabled="vm.isRiMasterViewOnly()">
+                                <input type="text" validate-number class="form-control" ng-model="vm.massUpdateParams.qualLotsReq"   ng-disabled="vm.isRiMasterViewOnly()">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -100,7 +100,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}" ng-mouseenter="vm.openHelpInfo('Override_Num_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>
                             </div>
                             <div class="col-md-4 col-sm-6 ">
-                                    <input type="number" class="form-control" ng-model="vm.massUpdateParams.overrideDays"   ng-disabled="vm.isRiMasterViewOnly()">
+                                    <input type="text" validate-number class="form-control" ng-model="vm.massUpdateParams.overrideDays"   ng-disabled="vm.isRiMasterViewOnly()">
                                 </div>
                         </div>
                         </fieldset>
@@ -115,7 +115,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].LOTS_SKIPPED}}" ng-mouseenter="vm.openHelpInfo('Lot_Skipped', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOTS_SKIPPED}}</label>
                             </div>
                             <div class="col-md-4 col-sm-6">
-                                <input type="number" class="form-control" ng-model="vm.massUpdateParams.lotsSkipped"   ng-disabled="vm.isRiMasterViewOnly()">
+                                <input type="text" validate-number class="form-control" ng-model="vm.massUpdateParams.lotsSkipped"   ng-disabled="vm.isRiMasterViewOnly()">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -123,7 +123,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].QUALIFICATION_LOTS}}" ng-mouseenter="vm.openHelpInfo('Qualification_Lots', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUALIFICATION_LOTS}}</label>
                             </div>
                             <div class="col-md-4 col-sm-6">
-                                <input type="number" class="form-control" ng-model="vm.massUpdateParams.qualLotsCompl"  ng-disabled="vm.isRiMasterViewOnly()">
+                                <input type="text" validate-number class="form-control" ng-model="vm.massUpdateParams.qualLotsCompl"  ng-disabled="vm.isRiMasterViewOnly()">
                             </div>
                         </div>
                         </fieldset>

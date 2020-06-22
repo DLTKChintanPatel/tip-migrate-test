@@ -75,7 +75,7 @@
                     <label style="float:right" ng-mouseenter="vm.openHelpInfo('Nominal', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].NOMINAL}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6" ng-disabled="vm.domain.viewOnly">
-                    <input type="number" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.nominal" class="form-control" ng-change="vm.markChanged()">
+                    <input type="text" validate-number ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.nominal" class="form-control" ng-change="vm.markChanged()">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -83,13 +83,13 @@
                     <label style="float:right" ng-mouseenter="vm.openHelpInfo('Tolerance', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].TOL_PLUS}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6 has-feedback" ng-disabled="vm.domain.viewOnly">
-                    <input type="number" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.tolerancePlus" class="form-control" ng-change="vm.markChanged()">
+                    <input type="text" validate-number ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.tolerancePlus" class="form-control" ng-change="vm.markChanged()">
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <label style="float:right" ng-mouseenter="vm.openHelpInfo('Tolerance', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].TOL_MINUS}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6" ng-disabled="vm.domain.viewOnly">
-                    <input type="number" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.toleranceMinus" class="form-control" ng-change="vm.markChanged()">
+                    <input type="text" validate-number ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.toleranceMinus" class="form-control" ng-change="vm.markChanged()">
                 </div>
             </div>
         </div>
