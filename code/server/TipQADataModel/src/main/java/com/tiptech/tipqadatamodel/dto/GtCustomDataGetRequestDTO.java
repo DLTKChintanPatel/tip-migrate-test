@@ -1,3 +1,4 @@
+// LINT_TAG FA22A85FCA017EB347E76F1937679B8ABEA50E4972F058D4EB68D82E3BCEE13C
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -10,7 +11,7 @@ import java.util.List;
  */
 public class GtCustomDataGetRequestDTO {
     private List<Long> elementId;
-    private long toolNum;
+    private String toolNum;
     private String screenName;
     private String businessUnit;
 
@@ -22,20 +23,20 @@ public class GtCustomDataGetRequestDTO {
         this.elementId = elementId;
     }
 
-    public long getToolNum() {
-        return toolNum;
-    }
-
-    public void setToolNum(long toolNum) {
-        this.toolNum = toolNum;
-    }
-
     public String getScreenName() {
         return screenName;
     }
 
     public void setScreenName(String screenName) {
         this.screenName = screenName;
+    }
+
+    public String getToolNum() {
+        return toolNum;
+    }
+
+    public void setToolNum(String toolNum) {
+        this.toolNum = toolNum;
     }
 
     public String getBusinessUnit() {
@@ -48,7 +49,7 @@ public class GtCustomDataGetRequestDTO {
     
     public boolean validate() throws Exception {
         boolean result;
-        if (this.getToolNum() == 0 && StringHelper.isNullorEmpty(this.getScreenName()) && StringHelper.isNullorEmpty(this.getBusinessUnit())) {
+        if (StringHelper.isNullorEmpty(this.getToolNum()) && StringHelper.isNullorEmpty(this.getScreenName()) && StringHelper.isNullorEmpty(this.getBusinessUnit())) {
             String message = "DM custom element get saved data request expects a value for the following : \nReceived the values :"
                     +"\nToolNum : " + this.getToolNum()
                     +"\nbusinessUnit : " + this.getBusinessUnit()

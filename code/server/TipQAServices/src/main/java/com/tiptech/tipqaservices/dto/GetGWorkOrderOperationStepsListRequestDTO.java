@@ -1,4 +1,4 @@
-// LINT_TAG 2219D95399E77EC836765EFE85F79E43D41985DB722066D0123EECE2E2FB2632
+// LINT_TAG 90CD80440CFC61C763A1BEB6817124BDE202507D07D07A7F08BEC3EEBC53C924
 
 package com.tiptech.tipqaservices.dto;
 
@@ -11,6 +11,7 @@ public class GetGWorkOrderOperationStepsListRequestDTO extends BaseRequestDTO{
     private long stepOrder;
     private long stepOrderSub;
     private String operationDesc;
+    private String appliesToIp;
     
     public String getWorkOrder() {
         return workOrder;
@@ -52,4 +53,11 @@ public class GetGWorkOrderOperationStepsListRequestDTO extends BaseRequestDTO{
         this.stepOrderSub = stepOrderSub;
     }
 
+    public String getAppliesToIp() {
+        return appliesToIp;
+    }
+
+    public void setAppliesToIp(String appliesToIp) {
+        this.appliesToIp = appliesToIp;
+    }
 }
