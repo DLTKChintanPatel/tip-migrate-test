@@ -178,6 +178,9 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         } else {
             this.overrideAttachSettings.attachmentGrp = 0;
         }
+        if (this.record.partNumber) {
+            this.getItemType(this.record.partNumber);
+        }
         this.loadCommentsData();
         this.loadOverrideTextData();
         this.loadSpecInsData();
@@ -829,6 +832,20 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                         this.updateInstView(data.customElementsData);
                         //this.updateInstView(this.instructionData.instructionData[this.currentIndex].customElementsData);
                     }
+                }
+            });
+        }
+    }
+
+    getItemType (partNumber) {
+        if (partNumber) {
+            let params = {
+                "partNumber":   partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getItemMaster(params).then(data => {
+                if (data.data.itemMaster) {
+                    this.record.itemType = data.data.itemMaster.itemType;
                 }
             });
         }
