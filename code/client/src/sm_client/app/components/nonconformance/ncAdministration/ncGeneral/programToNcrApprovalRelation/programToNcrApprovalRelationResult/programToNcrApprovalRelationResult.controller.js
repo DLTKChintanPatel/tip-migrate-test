@@ -1,4 +1,4 @@
-// LINT_TAG D922DAAA7565868722030EA53AF2DA1317EC1E35A058BB51D7083168B3AB5354
+// LINT_TAG 4D804264F94E761B39C733665D1ECD337C0D862C397F21994870324009525CF2
 'use strict';
 import $log from 'hlog';
 import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
@@ -23,9 +23,11 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.programCodeNcrApprovalData && this.domain.programCodeNcrApprovalData.length > 0) {
-            this.programToNcrApprovalRelationGridData = this.domain.programCodeNcrApprovalData;
-        } else if ( this.domain.selectedProgram ) {
+        // TWJ- 360
+        // if (this.domain.programCodeNcrApprovalData && this.domain.programCodeNcrApprovalData.length > 0) {
+        //     this.programToNcrApprovalRelationGridData = this.domain.programCodeNcrApprovalData;
+        // }
+        if ( this.domain.selectedProgram ) {
             this.loadProgramToNcrApprovalData();
         }
 
