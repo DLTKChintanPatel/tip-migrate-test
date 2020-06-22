@@ -1184,7 +1184,7 @@ class AuditIdentificationController extends AuditProcessController {
             this.dataChanged = true;
             this.markRecordChanged();
             //Lock the record
-            if (this.auditIdentificationData.amRecord && this.domain.lockedSn != this.auditIdentificationData.amRecord.amsn) {
+            if (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.amsn && this.domain.lockedSn != this.auditIdentificationData.amRecord.amsn) {
                 super.lockAudit(this.auditIdentificationData.amRecord.amsn);
             }
         }
