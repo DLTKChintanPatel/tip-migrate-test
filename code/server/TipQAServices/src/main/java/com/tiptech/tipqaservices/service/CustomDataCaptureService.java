@@ -1,4 +1,4 @@
-// LINT_TAG 25B68C8982A4F7964F99C2C3975B1CA1113D1EE46033C65D17B78E3D86ED0AB
+// LINT_TAG 50338C65DA37AD06E58571DA243C212FB37CC140C30C3A7BCEEECAE239AE879B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,6 +86,7 @@ import com.tiptech.tipqaservices.dto.CustomElementAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDataDTO;
+import com.tiptech.tipqaservices.dto.GtCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetByPkDTO;
@@ -972,7 +973,7 @@ public class CustomDataCaptureService {
         GtCustomDataGetResponseDTO response = new GtCustomDataGetResponseDTO();
         if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
             List<Long> elementIdList = request.getElementId();
-            List<GtCustomData> savedData = customElementDao.getGtCustomElementsData(request.getToolNum(), elementIdList, request.getBusinessUnit());
+            List<GtCustomData> savedData = customElementDao.getGtCustomElementsData(request.getToolNum(), elementIdList, request.getBusinessUnit(), request.getScreenName());
             response.setCustomElementsData(savedData);
         }
         return response;
@@ -1166,7 +1167,7 @@ public class CustomDataCaptureService {
         CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
         boolean success = true;
         if(req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty()) {
-            success = this.saveGtCustomElementData(req.getCustomElementsData(), req.getLoginId(), req.getToolNum(), req.getBusinessUnit());
+            success = this.saveGtCustomElementData(req.getCustomElementsData(), req.getLoginId(), req.getToolNum(), req.getBusinessUnit(), req.getScreenName());
         }
         response.setSuccess(success);
         return response;
@@ -1901,10 +1902,11 @@ public class CustomDataCaptureService {
         return success;
     }
     
-    public boolean saveGtCustomElementData(List<NcCustomElementDataDTO> elementDataList, String whoModified, long toolNum, String businessUnit) throws Exception {
+    public boolean saveGtCustomElementData(List<GtCustomElementDataDTO> elementDataList, String whoModified, String toolNum, String businessUnit, String screenName) throws Exception {
         boolean success = true;
-        for(NcCustomElementDataDTO elementData : elementDataList){
-            GtCustomData customDataOld = customElementDao.getAlreadyGtSavedDataForElement(elementData.getElementId(), toolNum, businessUnit);
+        List<GtCustomData> customDataList = new ArrayList<>();
+        for(GtCustomElementDataDTO elementData : elementDataList){
+            GtCustomData customDataOld = customElementDao.getAlreadyGtSavedDataForElement(elementData.getElementId(), toolNum, businessUnit, screenName);
             GtCustomData customData = new GtCustomData();
             if(customDataOld != null) {
                 if((StringHelper.isNullorEmpty(customDataOld.getTextValue())? StringHelper.isNullorEmpty(elementData.getTextValue()) : customDataOld.getTextValue().equals(elementData.getTextValue()))
@@ -1927,7 +1929,8 @@ public class CustomDataCaptureService {
                 customData.setElementId(elementData.getElementId());
                 customData.setGUiElementsFk(elementData.getGUiElementsFk());
                 customData.setBusinessUnit(businessUnit);
-                customData.setToolnum(toolNum);
+                customData.setToolNum(toolNum);
+                customData.setScreenName(screenName);
             }
             //Starts--------actual data attributes
             if(elementData.isIsMemoTextChanged()) {
@@ -1944,9 +1947,10 @@ public class CustomDataCaptureService {
             //End-----------actual data attributes
             
             customData.setWhoModified(whoModified);
-            customData.setDateModified(dateUtils.getCurrentDBDate()); 
-            success = customElementDao.saveOrUpdateCustomData(customData);
+            customData.setDateModified(dateUtils.getCurrentDBDate());
+            customDataList.add(customData);
         }
+        success = customElementDao.saveOrUpdateObjects(customDataList);
         return success;
     }
            
