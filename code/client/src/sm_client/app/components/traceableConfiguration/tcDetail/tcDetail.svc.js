@@ -1,4 +1,4 @@
-// LINT_TAG BC8EDAD4B768C95D1E0923B531B74DED6684DFF81C943A43C0B3E354F0224B97
+// LINT_TAG D96CC2365071555D4C03F2436B5074FE086E49ACFE30D76205B2DAEA4FCE5644
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -1997,7 +1997,7 @@ class tcDetailService {
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
             }
-            e.newData.validateWorkOrder = true;
+            e.newData.validateWorkOrder = e.oldData.traceByWorkOrder == 'T';
             thisScope.skipLowerLevelValidation = false;
         } else {
             e.newData.validateWorkOrder = false;
