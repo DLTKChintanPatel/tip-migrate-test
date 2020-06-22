@@ -28,6 +28,27 @@
                 <h5 class="modal-title">{{ vm.vari[0].EDIT_DATASET }}</h5>
             </div>
             <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <div class="col-md-6 col-sm-12">
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATASET_TYPE}}">{{vm.vari[0].DATASET_TYPE}}</legend>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <input type="radio" ng-model="vm.addDataSet.isDefined" value="T" ng-change="vm.onDatasetTypeChange();" ng-disabled="vm.screenIsViewOnly || !vm.isFreeFormDataSetAllowed"/>
+                                        <label>{{vm.vari[0].DEFINED_DATASET}}</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <input type="radio" ng-model="vm.addDataSet.isDefined" value="F" ng-change="vm.onDatasetTypeChange();" ng-disabled="vm.screenIsViewOnly || !vm.isFreeFormDataSetAllowed"/>
+                                        <label>{{vm.vari[0].FREEFORM_DATASET}}</label>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
                 <form class="datasetDetails">
                     <div class="form-group col-md-3">
                         <label for="datasetName" class="label-block"> {{ vm.vari[0].DATASET_NAME }} </label>
@@ -48,7 +69,7 @@
                     </div>
                 </form>
                 <br/>
-                <div class="panel panel-default column-builder">
+                <div class="panel panel-default column-builder" ng-hide="vm.isFreeFormDataset">
                     <div class="panel-heading" style="background-color:white;color:black;"> {{ vm.vari[0].QUERY_BUILDER }} </div>
                     <div class="panel-body" style="background-color:white;color:black;">
                         <div class="row" ng-hide="vm.addDataSet.dataSource">
@@ -68,6 +89,90 @@
                             <div class="query-builder-buttons-bottom pull-right">
                                 <button class="btn" type="button" name="button" ng-click="vm.clearFilters()">{{vm.lang.CLEAR_FILTERS}}</button>
                             </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12" ng-show="vm.isFreeFormDataset">
+                    <div class="row" ng-hide="vm.addDataSet.dataSource">
+                        {{ vm.vari[0].SELECT_DATASOURCE_TO_CONFIGURE_SECTION }}
+                    </div>
+                    <div ng-show="vm.addDataSet.dataSource">
+                        <div class="row margin-btn-rows">
+                            <b  ng-hide="vm.plusButtonClicked">{{vm.lang.NEW_QUERY}}</b>
+                            <button style="margin-left: 5px;" class="btn btn-default" ng-click="vm.addFreeformQuery()" ng-hide="vm.plusButtonClicked">
+                                <span class="glyphicon glyphicon-plus"></span>
+                            <button type="button" style="margin-left: 5px;" class="btn" ng-disabled="!vm.plusButtonClicked"
+                             ng-click="vm.refreshData();">{{ vm.vari[0].REFRESH_DATA }}</button>
+                            <button type="button" style="margin-left: 5px;" class="btn" ng-disabled="!vm.plusButtonClicked"
+                             ng-click="vm.testQuery();">{{ vm.vari[0].TEST_QUERY }}</button>
+                        </div>
+                        <div class="col-md-12 col-sm-12" ng-show="vm.isDrillDown == 'T'">
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12 col-sm-12">
+                                    <div class="col-md-7 col-sm-7 col-xs-7">
+                                        <div class="col-md-2 col-sm-2 col-xs-2">
+                                            <label> {{ vm.vari[0].DESCRIPTION}} </label>
+                                        </div>
+                                        <div class="col-md-10 col-sm-10 col-xs-10">
+                                            <span><input size="50px" type="text" ng-disabled="vm.screenIsViewOnly" ng-model="vm.addDataSet.description"> </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-5 col-sm-5 col-xs-5">
+                                        <div class="col-md-8 col-sm-8 col-xs-8">
+                                            <label for="cronBusinessUnit" class="label-block"> {{ vm.vari[0].BUSINESS_UNIT_FOR_CRON_EXECUTE}} </label>
+                                        </div>
+                                        <div class="col-md-4 col-sm-4 col-xs-4">
+                                            <select class="form-control" class="form-control inline-form-control frequency-selection-select-box"
+                                            ng-model="vm.addDataSet.cronBusinessUnit" 
+                                            ng-options="option.value as option.value for option in vm.avaliableBusinessUnitList">
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12 col-sm-12">
+                                    <fieldset class="scheduler-border">
+                                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DRILLDOWN}}">{{vm.vari[0].DRILLDOWN}}</legend>
+                                        <div class="row margin-btn-rows">
+                                            <div class="col-md-12 col-sm-12">
+                                                <div class="col-md-6 col-sm-6 col-xs-6">
+                                                    <label class="label-block"> {{ vm.vari[0].SELECT}} </label>
+                                                    <span><input size="30px" type="text" ng-model="vm.addDataSet.selectClause"> </span>
+                                                </div>
+                                                <div class="col-md-6 col-sm-6 col-xs-6">
+                                                    <label class="label-block"> {{ vm.vari[0].FROM}} </label>
+                                                    <span><input type="text" ng-disabled="true" ng-model="vm.addDataSet.fromClause"> </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12 col-xs-12">
+                                            <label class="label-block"> {{ vm.vari[0].WHERE}} </label>
+                                            <textarea id="whereClause" class="form-control" rows="6"
+                                            ng-model="vm.addDataSet.whereClause"></textarea>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                            </div>
+                        </div>
+                        <div ng-show="vm.isDrillDown == 'F'">
+                            <div class="col-md-12 col-sm-12">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].FREEFORM}}">{{vm.vari[0].FREEFORM}}</legend>
+                                    <div>
+                                        <div class="col-md-12 col-sm-12 col-xs-12">
+                                            <div class="row margin-btn-rows">
+                                                <label class="label-block"> {{ vm.vari[0].QUERY}} </label>
+                                                <textarea id="whereClause" class="form-control" rows="6"
+                                                ng-model="vm.addDataSet.query"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-12" ng-show="vm.plusButtonClicked" style="color:red;">
+                            {{vm.vari[0].RETURN_MUST_BE_INTEGER_WARNING}}
                         </div>
                     </div>
                 </div>
@@ -151,7 +256,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="panel panel-default column-builder">
+                <div class="panel panel-default column-builder" ng-hide="vm.isFreeFormDataset">
                     <div class="panel-heading" style="background-color:white;color:black;"> {{ vm.vari[0].COLUMN_BUILDER }} </div>
                     <div class="panel-body" style="background-color:white;color:black;">
                         <div class="row" ng-hide="vm.addDataSet.dataSource">

@@ -1,3 +1,4 @@
+// LINT_TAG A46899E0882D06A09DE1D3E1333E57656A860372D8B5B134807B040C0A2F42CD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -70,6 +71,10 @@ class DataManagerService {
            }
        ];
        return columns;
+   }
+
+   getAllowedbusinessUnitList(params){
+        this.dataservice.getAllowedbusinessUnitList(params).then(result => result.data);
    }
 
     static factory(dataService) {

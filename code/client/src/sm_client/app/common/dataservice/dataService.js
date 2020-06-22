@@ -1,5 +1,5 @@
 
-// LINT_TAG 31921AC84C6DC6129908D562196C7FD8D2DE9459A1082133C0BEE7A3A6B11448
+// LINT_TAG 9726F1565375A38AEEB4E817550CDA3E5C550B2D92CE7743DC23941A102374C5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8781,6 +8781,10 @@ class DataService {
 
     deleteDashboardTrendRow(params) {
         return this.doPut('dashboard/deleteDashboardTrendRow', params);
+    }
+
+    getAllowedbusinessUnitList(params){
+        return this.doPut('bu/getBusinessUnitHistory', params);
     }
 
     static factory($q, $http, restService) {
