@@ -1,4 +1,4 @@
-// LINT_TAG BC8E839415600983B432817E3A4572C994E6E3F1BEE41073DAFC872E2391C329
+// LINT_TAG 8FB0C9A769D28C260F1303547B685C4AF3528D19ADCF3856FE35C81D9D5C65EE
 'use strict';
 import $log from 'hlog';
 import AmEscalationController from '../amEscalation.controller';
@@ -61,6 +61,8 @@ class AmEscalationListController extends AmEscalationController {
             } else {
                 e.component.selectRowsByIndexes(0);
                 self.domain.setCurrentEsc(e.component.getSelectedRowsData()[0], self.userData.businessUnit);
+                this.domain.currentRecordIndex = 0;
+                dataGrid.option("focusedRowIndex", this.domain.currentRecordIndex);
             }
             self.mapSource.filter(filter ? filter : null);
             self.mapSource.sort(sortOptions ? sortOptions : null);
