@@ -201,8 +201,8 @@ public class SupplierRatingDAO {
         sql.append(" SELECT DISTINCT V.V_NUMBER, V.V_NAME, V.V_STATUS, V.PARENT_V_NUMBER, S.APP_CLASS, S.SITE_CODE ");
         sql.append(" FROM G_VENDOR V, G_VENDOR_REPORT_SETUP R, G_VENDOR_SURVEY S ");
         sql.append(" WHERE ");
-        //sql.append(" (V.V_NUMBER = R.SUPPLIER) AND (V.BUSINESS_UNIT = R.BUSINESS_UNIT) AND (R.R_STATUS = 'A') ");
-        //sql.append("  AND (V.V_NUMBER = S.SUPPLIER) AND (V.BUSINESS_UNIT = S.BUSINESS_UNIT) ");
+        sql.append(" (V.V_NUMBER = R.SUPPLIER) AND (V.BUSINESS_UNIT = R.BUSINESS_UNIT) AND (R.R_STATUS = 'A') ");
+        sql.append("  AND (V.V_NUMBER = S.SUPPLIER) AND (V.BUSINESS_UNIT = S.BUSINESS_UNIT) ");
         sql.append("  AND (V.BUSINESS_UNIT IN (:BU_LIST)) ");
         sql.append("  AND (V.R_STATUS = 'A') ");
         List<String> supList = request.getSupplier();
