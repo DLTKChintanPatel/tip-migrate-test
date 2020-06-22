@@ -86,9 +86,14 @@
                     ng-show="vm.domain.allowDashboardConfig || !vm.userData.isSupplier">
                     <icon class="fa fa-times"></icon>
                 </a>
-                <div class="widget widget-chart white-bg padding-0 red-border-top">
+                <div class="widget widget-chart white-bg padding-0 red-border-top" ng-if="item.chartType != 'circleGauge'">
                     <div id="chart" ng-attr-id="{{ 'dashboardChart-' + item.chartId }}" class="pointer-on-bars"
                         dx-chart="vm.getBarChartOptions(item);"></div>
+                </div>
+                <div class="widget widget-chart white-bg padding-0 red-border-top" ng-if="item.chartType == 'circleGauge'">
+                    <div ng-attr-id="{{ 'dashboardChart-' + item.chartId }}"
+                        dx-circular-gauge="vm.getGaugeOptions(item)">
+                    </div>
                 </div>
             </div>
 

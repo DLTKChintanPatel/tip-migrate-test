@@ -1,4 +1,4 @@
-// LINT_TAG 961C9ACAB18325CB11056396957E58D6D5D3CC64A1402CF3712FE8CB3BAA0E75
+// LINT_TAG DCF9F16E52321A2F574283B84106E839EF7CF5BC24E79CBF07EDE429D5B812B4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -523,6 +523,30 @@ class DashboardController extends ComponentController {
         return chartDataRespectingPointsToPlot;
     }
 
+    renderBarChartOptions(self, chartDetails) {
+        let chart = $("#dashboardChart-" + chartDetails.chartId).dxChart("instance");
+        if (chart) {
+            let selectedChartOptions = self.allChartsAvailable.filter(function (item) {
+                return item.chartId === chartDetails.chartId;
+            });
+            chart.option(self.getBarChartOptions(selectedChartOptions[0]));
+            let renderOptions = { "force": true };
+            chart.render(renderOptions);
+        }
+    }
+
+    renderCircularGauge(self, chartDetails) {
+        let chart = $("#dashboardChart-" + chartDetails.chartId).dxCircularGauge("instance");
+        if (chart) {
+            let selectedChartOptions = self.allChartsAvailable.filter(function (item) {
+                return item.chartId === chartDetails.chartId;
+            });
+            chart.option(self.getGaugeOptions(selectedChartOptions[0]));
+            let renderOptions = { "force": true };
+            chart.render(renderOptions);
+        }
+    }
+
     refreshChart(chartDetailsArg, dataArg) {
         var self = this;
         this.formatTimeData(dataArg);
@@ -531,14 +555,10 @@ class DashboardController extends ComponentController {
                 self.scope.$apply(function () {
                     self.allChartsData['chart' + chartDetails.chartId] = self.getChartDataWithRespectToChartSettings(data, chartDetails);
 
-                    var chart = $("#dashboardChart-" + chartDetails.chartId).dxChart("instance");
-                    if (chart) {
-                        var selectedChartOptions = self.allChartsAvailable.filter(function (item) {
-                            return item.chartId === chartDetails.chartId;
-                        });
-                        chart.option(self.getBarChartOptions(selectedChartOptions[0]));
-                        var renderOptions = { "force": true };
-                        chart.render(renderOptions);
+                    if (chartDetails.chartType != 'circleGauge') {
+                        self.renderBarChartOptions(self, chartDetails);
+                    } else {
+                        self.renderCircularGauge(self, chartDetails);
                     }
                 });
             };
@@ -573,6 +593,52 @@ class DashboardController extends ComponentController {
 
         this.currChartToBeRemoved = null;
         // this.saveNewLayoutPreference();
+    }
+
+    getGaugeOptions(chartDetails) {
+        if (!chartDetails) {
+            return;
+        }
+        let chartDataList = this.allChartsData['chart' + chartDetails.chartId];
+        let indicatorValue = 0, startValue = 0, endValue = 100;
+        if (chartDataList) {
+            chartDataList = chartDataList.sort((a, b) => {
+                return (b.Time - a.Time);
+            });
+            let gaugeChartData = chartDataList[0];
+            indicatorValue = gaugeChartData.xAxisField;
+            startValue = (gaugeChartData.xAxisField < chartDetails.alarmLow) ? (gaugeChartData.xAxisField - 10) : (chartDetails.alarmLow - 10);
+            endValue = (gaugeChartData.xAxisField > chartDetails.alarmHigh) ? (gaugeChartData.xAxisField + 10) : (chartDetails.alarmHigh + 10);
+            startValue = (startValue < 0) ? 0 : startValue;
+        }
+        let gaugeOptions = {
+            "scale": {
+                "startValue":   startValue,
+                "endValue":     endValue,
+                "tickInterval": 10,
+                "label":        {
+                    "useRangeColors": true
+                }
+            },
+            "rangeContainer": {
+                "palette": "pastel",
+                "ranges":  [
+                    { "startValue": startValue, "endValue": chartDetails.alarmLow, "color": 'rgb(187, 98, 106)' }, //red
+                    { "startValue": chartDetails.alarmLow, "endValue": chartDetails.alertLow, "color": 'rgb(218, 197, 153)' }, //yellow
+                    { "startValue": chartDetails.alertLow, "endValue": chartDetails.alarmHigh, "color": 'rgb(112, 179, 161)' }, //green
+                    { "startValue": chartDetails.alarmHigh, "endValue": chartDetails.alertHigh, "color": 'rgb(218, 197, 153)' },
+                    { "startValue": chartDetails.alarmHigh, "endValue": endValue, "color": 'rgb(187, 98, 106)' }
+                ]
+            },
+            "title": {
+                "text": chartDetails.chartName || "CHART",
+            },
+            "export": {
+                "enabled": false
+            },
+            "value": indicatorValue
+        };
+        return gaugeOptions;
     }
 
     getBarChartOptions(chartDetails) {
