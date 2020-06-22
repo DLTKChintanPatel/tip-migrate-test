@@ -1,4 +1,4 @@
-// LINT_TAG 310DDA1D9F5E67CC4AFCF37DD4370DB9ABB07DFFF462D5E25071F96AE019A949
+// LINT_TAG 4B08F85D606665C77E433A66DF802BAE57D7B16695E2B5F48BFA2822D60CDAF2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -31,12 +31,13 @@ class StepOrderFindFormController {
         return false;
     }
 
-    findStepOrder(workOrder, operationCode) {
+    findStepOrder(workOrder, operationCode, apliesToFilter) {
         this.stepOrderListGridData = [];
         let params = {
             "workOrder":     workOrder,
             "operationCode": operationCode,
-            "businessUnit":  this.userData.businessUnit
+            "businessUnit":  this.userData.businessUnit,
+            ...apliesToFilter
         };
 
         this.dataService.findWorkOrderOperationStepsList(params).then(data =>{
@@ -141,10 +142,10 @@ class StepOrderFindFormController {
     }
 }
 
-export function openStepOrderFindForm(pageScope, workOrder, operationCode) {
+export function openStepOrderFindForm(pageScope, workOrder, operationCode, apliesToFilter) {
     parentScope = pageScope;
     if (workOrder) {
-        self.findStepOrder(workOrder, operationCode);
+        self.findStepOrder(workOrder, operationCode, apliesToFilter);
     } else {
         self.warningMessage = self.vari[0].PLEASE_ENTER_VALID_WORK_ORDER_BEFORE_CONTINUING;
         angular.element('#stepOrderWarning').modal('show');
