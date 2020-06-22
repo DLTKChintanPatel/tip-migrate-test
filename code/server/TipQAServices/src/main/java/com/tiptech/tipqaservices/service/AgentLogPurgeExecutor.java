@@ -18,6 +18,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ScheduledExecutorService;
+
+import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -50,6 +52,7 @@ public class AgentLogPurgeExecutor implements Runnable {
     @Override
     @Scheduled(fixedDelay = DAY_IN_MS)
     public void run() {
+        logger.log(Level.DEBUG, "MRAS : AgentLogPurgeExecutor heartbeat");
         String serverName;
         List<AgentInfoDTO> agents = null;
         ScheduledExecutorService scheduler = ScheduledTaskExecutorService.getInstance();

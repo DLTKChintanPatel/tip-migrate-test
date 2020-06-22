@@ -4,6 +4,9 @@ package com.tiptech.tipqaweb.service;
 import com.tiptech.tipqadatamodel.dao.MessageJobDAO;
 import com.tiptech.tipqadatamodel.domain.MessageJob;
 import com.tiptech.tipqadatamodel.util.NodeStatus;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -17,6 +20,7 @@ import java.util.List;
 @Service(value = "MessageJobLookupService")
 @EnableScheduling
 public class MessageJobLookupService implements Runnable {
+    private final static Logger logger = LogManager.getLogger(MessageJobLookupService.class);
     private final MessageJobDAO messageJobDAO;
     private final PushNotificationService pushNotificationService;
 
@@ -33,6 +37,7 @@ public class MessageJobLookupService implements Runnable {
     @Override
     @Scheduled(cron = "10 * * * * *")
     public void run() {
+        logger.log(Level.DEBUG, "MRAS : MessageJobLookupService heartbeat");
         List<MessageJob> jobs;
 
         jobs = messageJobDAO.getPendingJobs(NodeStatus.getNodeId());
