@@ -1,4 +1,4 @@
-// LINT_TAG 9ED490D7D77D26AAB265E4F1C0BB551067B2C23F6E121D52C66BAC0278A3CB0
+// LINT_TAG 6EFF808290A482777F8C40813E10871411D8904F34DED277B6C52A62665B2852
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -414,8 +414,9 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             this.critDate = this.frmtDateToDate( this.critRecord.critDate );
             this.critRecord.specMin = this.convertToDecimalPlaces( this.critRecord.specMin );
             this.critRecord.specMax = this.convertToDecimalPlaces( this.critRecord.specMax );
+            this.critRecord.negativeTolerance = this.convertToDecimalPlaces( this.critRecord.negativeTolerance );
             this.critRecord.bilateralTolerance = this.convertToDecimalPlaces( this.critRecord.bilateralTolerance );
-            this.critRecord.bilateralTolerance = this.convertToDecimalPlaces( this.critRecord.bilateralTolerance );
+            this.critRecord.positiveTolerance = this.convertToDecimalPlaces( this.critRecord.positiveTolerance );
             this.critRecord.target = this.convertToDecimalPlaces( this.critRecord.target );
             this.dmTemplateAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
             this.instructionAttachSettings.attachmentGrp = this.critRecord.attachmentGrp;
@@ -846,8 +847,9 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                 this.critRecord.specMax = parseFloat( this.critRecord.target ) + parseFloat( this.critRecord.bilateralTolerance );
                 this.critRecord.specMin = this.convertToDecimalPlaces( this.critRecord.specMin );
                 this.critRecord.specMax = this.convertToDecimalPlaces( this.critRecord.specMax );
+                this.critRecord.negativeTolerance = this.convertToDecimalPlaces( this.critRecord.negativeTolerance );
                 this.critRecord.bilateralTolerance = this.convertToDecimalPlaces( this.critRecord.bilateralTolerance );
-                this.critRecord.bilateralTolerance = this.convertToDecimalPlaces( this.critRecord.bilateralTolerance );
+                this.critRecord.positiveTolerance = this.convertToDecimalPlaces( this.critRecord.positiveTolerance );
                 this.critRecord.target = this.convertToDecimalPlaces( this.critRecord.target );
             }
             if ( this.critRecord.toleranceType == "U" && this.critRecord.target != null ) {
@@ -856,6 +858,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                 this.critRecord.specMin = this.convertToDecimalPlaces( this.critRecord.specMin );
                 this.critRecord.specMax = this.convertToDecimalPlaces( this.critRecord.specMax );
                 this.critRecord.negativeTolerance = this.convertToDecimalPlaces( this.critRecord.negativeTolerance );
+                this.critRecord.bilateralTolerance = this.convertToDecimalPlaces( this.critRecord.bilateralTolerance );
+                this.critRecord.positiveTolerance = this.convertToDecimalPlaces( this.critRecord.positiveTolerance );
                 this.critRecord.target = this.convertToDecimalPlaces( this.critRecord.target );
             }
             this.dataChanged();
@@ -874,7 +878,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
     }
 
     convertToDecimalPlaces ( fieldValue ) {
-        if ( fieldValue && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0 ) {
+        if ( fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0 ) {
             return parseFloat( fieldValue ).toFixed( this.critRecord.minimumDecimalPrecision );
         }
         return fieldValue;

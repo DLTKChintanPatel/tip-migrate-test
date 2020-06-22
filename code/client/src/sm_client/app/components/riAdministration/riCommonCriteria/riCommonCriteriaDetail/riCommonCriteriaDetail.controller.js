@@ -1,4 +1,4 @@
-// LINT_TAG ACBE05AF1070104905A6AFD581EBE3E56FF74525041CA71414BFD8542E3AE3CD
+// LINT_TAG 43A680B5AEE34064866B24877BF0F706A54A4CB3F789D8C87ED2F60078E08911
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -915,7 +915,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     }
 
     convertToDecimalPlaces(fieldValue) {
-        if (fieldValue && this.domain.selectedListRow.minimumDecimalPrecision != null && this.domain.selectedListRow.minimumDecimalPrecision > 0) {
+        if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && this.domain.selectedListRow.minimumDecimalPrecision != null && this.domain.selectedListRow.minimumDecimalPrecision > 0) {
             return parseFloat(fieldValue).toFixed(this.domain.selectedListRow.minimumDecimalPrecision);
         }
         return fieldValue;
