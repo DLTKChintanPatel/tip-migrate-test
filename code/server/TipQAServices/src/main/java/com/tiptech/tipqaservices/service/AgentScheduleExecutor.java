@@ -32,7 +32,6 @@ import java.util.concurrent.Future;
  * @author mob
  * @author touhid
  */
-@Lazy(false)
 @Service(value = "AgentScheduleExecutor")
 public class AgentScheduleExecutor implements Runnable {
     private final static Logger logger = LogManager.getLogger(AgentScheduleExecutor.class);
