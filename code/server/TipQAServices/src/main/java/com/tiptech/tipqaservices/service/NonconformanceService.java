@@ -1,4 +1,4 @@
-// LINT_TAG F76EAF5722962B53F7D067D51C614C5F17B3AFE1EB04547E2F8A382B58BA51E0
+// LINT_TAG 179A2B275DB631EEC77469A3802BCC6BCE8024E4D76751640E88C3121995E343
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3923,7 +3923,6 @@ public class NonconformanceService {
                 break;
             case CLS:
                 //do not allow lose if disposition codes prevent it.
-                // TODO add check for warning message pass
                 if (req.getUserAcceptedAllWarnings() == false) {
                     validDispCode = getNcValidateDispositionCodes(
                             nonconformObj.getNcsn(),
