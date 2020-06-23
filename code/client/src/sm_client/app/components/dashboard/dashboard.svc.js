@@ -1,4 +1,4 @@
-// LINT_TAG EFBF823CACEB310B0CD951DB4E0D770A392A5E8E41217B0A2022CC85827283E
+// LINT_TAG 394C87E5ADC9D8C14A2CCAA9B225275BDF56B76F79BC4567AA880E9B44AC595E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -105,6 +105,23 @@ class DashboardService {
     checkNavigatePermissionToState(self, menuAccessMap, menuItem) {
         return (!self.isNullOrEmpty(menuAccessMap) && !self.isNullOrEmpty(menuItem)
             && menuAccessMap[menuItem] && menuAccessMap[menuItem].accessType !== 'N');
+    }
+
+    getApprovalGroupAndApprovalDescColumns(self) {
+        let lang = self.vari[0];
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "caption":   lang.APPROVAL_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'groupName',
+                "caption":   lang.DESCRIPTION
+            }
+        ];
+        return columns;
     }
 
     getActionCountGridColumns(self) {

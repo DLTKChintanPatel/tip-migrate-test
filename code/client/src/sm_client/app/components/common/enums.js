@@ -1,5 +1,5 @@
 
-// LINT_TAG B661FD43AA3F3A53FCA75AA0A10233F3FC4F69249D13917885D3C0D0C1ED3E0E
+// LINT_TAG D1FBF721854F49B3AB2C7C961819C7AA5105E2F3C3AB92463F008AE1B25052F4
 'use strict';
 
 class Enums {
@@ -228,6 +228,8 @@ class Enums {
         this.DASHBOARD_CNT_GRID_GENERIC_NAME = 'dashboardActionCount';
         this.DASHBOARD_TREND_GRID_CONTAINER = 'dashboardTrendContainter';
         this.DASHBOARD_TREND_GRID_GENERIC_NAME = 'dashboardTrend';
+        this.DASHBOARD_APPROVAL_GROUP_ASSIGNED_GRID_CONTAINER = 'dashboardApprovalGroupAssignedGridContainer';
+        this.DASHBOARD_APPROVAL_GROUP_ASSIGNED_GRID_GENERIC_NAME = 'dashboardApprovalGroupAssignedGridGenericName';
 
         this.QEBase = [
             {

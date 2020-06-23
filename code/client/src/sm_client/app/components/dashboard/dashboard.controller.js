@@ -1,4 +1,4 @@
-// LINT_TAG EFE18F0D19AACA52608EC8AEAC59AC23E68ED506EE5C412C802D403C64C4D790
+// LINT_TAG 1A20ACF42DFEE0855231C73923A126C9143D8BFDA744F4C60F3BE5C3F2EBC3C8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -37,6 +37,9 @@ class DashboardController extends ComponentController {
         this.actionCountGridGenericName = this.enums.DASHBOARD_CNT_GRID_GENERIC_NAME;
         this.actionCountGridCanEdit = false;
 
+        this.approvalGroupAssginedGridContainter = this.enums.DASHBOARD_APPROVAL_GROUP_ASSIGNED_GRID_CONTAINER;
+        this.approvalGroupAssginedGridGenericName = this.enums.DASHBOARD_APPROVAL_GROUP_ASSIGNED_GRID_GENERIC_NAME;
+
         this.trendGridContainter = this.enums.DASHBOARD_TREND_GRID_CONTAINER;
         this.trendGridGenericName = this.enums.DASHBOARD_TREND_GRID_GENERIC_NAME;
 
@@ -44,17 +47,22 @@ class DashboardController extends ComponentController {
         this.sfeDashboardGridGenericName = 'sfeDashboardGrid';
         this.sfeDashboardGridCanEdit = false;
         this.sfeDashboardGridCanDelete = true;
-        this.userSupervisedBy = 'SOMEONE';
+        this.changeLabelOfuserSupervisedBy(this.userData.loginId);
+        this.currentSelectedActionCountGridRow = null;
+        this.reqLoginId = this.userData.loginId;
+        this.viewSupervised = false;
         $scope.$on('LANGUAGE_READY', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
             self.sfeDashboardGridConfig = self.opListGetGridConfig();
             self.actionCountGridConfig = self.actionCountGetGridConfig();
+            self.approvalGroupAssginedGridConfig = self.getApprovalGroupAssginedGridConfig();
             self.trendGridConfig = self.trendGetGridConfig();
         });
 
         if (self.vari) {
             self.sfeDashboardGridConfig = self.opListGetGridConfig();
             self.actionCountGridConfig = self.actionCountGetGridConfig();
+            self.approvalGroupAssginedGridConfig = self.getApprovalGroupAssginedGridConfig();
             self.trendGridConfig = self.trendGetGridConfig();
         }
 
@@ -169,10 +177,20 @@ class DashboardController extends ComponentController {
             if (columnChooserView._popupContainer) {
                 columnChooserView._popupContainer.option("position", { "my": 'right bottom', "at": 'right bottom', "of": window });
             }
+
+            if (self.actionCountGridData && self.actionCountGridData.length > 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                self.currentSelectedActionCountGridRow = e.component.getSelectedRowsData(0)[0];
+            }
         };
         gridConfig.editing = {
             'texts': {
                 "confirmDeleteMessage": "Are you sure you want to stop?"
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            if ( e.data ) {
+                self.currentSelectedActionCountGridRow = e.data;
             }
         };
         gridConfig.height = 200;
@@ -1179,21 +1197,86 @@ class DashboardController extends ComponentController {
     }
 
     showDataForCurrentUser() {
-        this.refreshGridsForUser(this.userData.loginId);
+        this.reqLoginId = this.userData.loginId;
+        this.viewSupervised = false;
+        this.refreshGridsForUser();
+        this.changeLabelOfuserSupervisedBy(this.userData.loginId);
     }
 
     showDataForCurrentSupervisor() {
-        let superVisorLoginId = ''; // TODO: get the supervisor
-        this.refreshGridsForUser(superVisorLoginId);
+        this.reqLoginId = this.currentSelectedActionCountGridRow.loginid;
+        this.viewSupervised = true;
+        this.refreshGridsForUser();
     }
 
-    refreshGridsForUser(loginId) {
-        let ActionCountGridParams = {
-            "loginid": loginId
+    refreshQueries() {
+        this.refreshGridsForUser();
+    }
+
+    refreshGridsForUser() {
+        let actionCountGridParams = {
+            "loginid":        this.reqLoginId,
+            "viewSupervised": this.viewSupervised
         };
-        this.loadActionCountGrid(ActionCountGridParams);
+        this.loadActionCountGrid(actionCountGridParams);
 
         // TODO: same action for Approval Count Grid
+    }
+
+    showLoginFindFormModal() {
+        angular.element("#loginIdQuery").modal('show');
+        openLoginIdFindForm(this, false);
+    }
+
+    loginIdFindFormGridClickOK(selectedRows) {
+        if (selectedRows) {
+            this.reqLoginId = selectedRows[0].loginId;
+            this.viewSupervised = false;
+            this.refreshGridsForUser();
+            this.changeLabelOfuserSupervisedBy(selectedRows[0].loginId);
+        }
+        angular.element("#loginIdQuery").modal('hide');
+    }
+
+    changeLabelOfuserSupervisedBy(loginId) {
+        this.userSupervisedBy = this.vari[0].USERS_SUPERVISED_BY;
+        this.userSupervisedBy = this.userSupervisedBy.replace('%1%', loginId);
+    }
+
+    getApprovalGroupAssginedGridConfig() {
+        var self = this;
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.dashboardService.getActionCountGridColumns(self);
+        let firstTwoColumns = this.dashboardService.getApprovalGroupAndApprovalDescColumns(self);
+        gridConfig.columns.splice(0, 2);
+        firstTwoColumns.forEach(item => {
+            gridConfig.columns.unshift(item);
+        });
+        gridConfig.height = 200;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+        };
+        gridConfig.onRowClick = ( e ) => {
+
+        };
+        gridConfig.onCellPrepared = (e) => {
+            // if (e.rowType === "data" && e.column.command === "edit") {
+            //     let editLink = e.cellElement.find(".dx-link:contains(Delete)");
+            //     if (editLink) {
+            //         editLink.text("Stop");
+            //     }
+            // }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.approvalGroupAssginedGridContainter, self.approvalGroupAssginedGridGenericName);
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.approvalGroupAssginedGridContainter, self.approvalGroupAssginedGridGenericName, self.gridConfigList, self.vari[0] );
+        };
+        return gridConfig;
     }
 
     loadTrendGrid(params) {
