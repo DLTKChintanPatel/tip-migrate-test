@@ -1,4 +1,4 @@
-// LINT_TAG 3CE8F9C61B2C0DB1C509901FFE5BEA14DE05063E1FA196C2C96E2F1F53F37A94
+// LINT_TAG 901BD66797D8A72EA5AAE5D1CFDC1D550C5C2B6EF131A86522A15BB9DD3015EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -403,6 +403,7 @@ public class DashboardService {
         dashboardResponseDTO.setScheduleIntervalTime(gDashBoardConfigWeb.getScheduleIntervalTime()); //?
         dashboardResponseDTO.setScheduleType(gDashBoardConfigWeb.getScheduleType());
         dashboardResponseDTO.setPointsToPlot(gDashBoardConfigWeb.getPointsToPlot());
+        dashboardResponseDTO.setPointsToSave(gDashBoardConfigWeb.getPointsToSave());
 
         dashboardResponseDTO.setAlarmHigh(gDashBoardConfigWeb.getAlarmHigh());
         dashboardResponseDTO.setAlarmLow(gDashBoardConfigWeb.getAlarmLow());
@@ -413,6 +414,7 @@ public class DashboardService {
         dashboardResponseDTO.setWhoModified(gDashBoardConfigWeb.getWhoModified());
         dashboardResponseDTO.setDateModified(gDashBoardConfigWeb.getDateModified());
         dashboardResponseDTO.setIsDefined(gDashBoardConfigWeb.getIsDefined());
+        dashboardResponseDTO.setDrillDownTable(gDashBoardConfigWeb.getDrillDownTable());
 
         if (gDashBoardConfigWeb.getQuery() != null) {
             try {

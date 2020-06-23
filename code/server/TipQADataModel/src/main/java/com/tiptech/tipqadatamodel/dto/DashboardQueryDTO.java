@@ -1,4 +1,4 @@
-// LINT_TAG 294870B24C32D71C2D34C127DE48025E3691374258C5D6A10F07D62D985C9043
+// LINT_TAG 309CDD7AC8241628F9A608AC5C785C320D1C5FEF760AD5D7487C90A6F2B0C502
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,6 +63,7 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     private long pointsToSave;
     private long pointsToPlot;
     private String isDefined;
+    public String drillDownTable;
 
 
     public Long getgDashboardChartPK() {
@@ -390,6 +391,14 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
 
     public void setIsDefined(String isDefined) {
         this.isDefined = isDefined;
+    }
+
+    public String getDrillDownTable() {
+        return drillDownTable;
+    }
+
+    public void setDrillDownTable(String drillDownTable) {
+        this.drillDownTable = drillDownTable;
     }
 
     @Override
