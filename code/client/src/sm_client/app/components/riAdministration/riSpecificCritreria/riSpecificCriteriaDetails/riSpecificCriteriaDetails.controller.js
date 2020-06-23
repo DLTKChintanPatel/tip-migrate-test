@@ -1029,10 +1029,16 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     convertToDecimalPlaces(fieldValue) {
-        if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0) {
-            return parseFloat(fieldValue).toFixed(this.critRecord.minimumDecimalPrecision);
+        let precision = this.critRecord.minimumDecimalPrecision ? this.critRecord.minimumDecimalPrecision : 0;
+        let newValue = fieldValue;
+        if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision > 0) {
+            let power = Math.pow(10, precision);
+            newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(precision);
+        } else if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision == 0){
+            let power = Math.pow(10, 6);
+            newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(6);
         }
-        return fieldValue;
+        return Number(newValue);
     }
 
     openRiCriteriaHistory() {

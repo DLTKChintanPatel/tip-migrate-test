@@ -1112,10 +1112,24 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     }
 
     convertToDecimalPlaces ( fieldValue ) {
-        if ( fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0 ) {
-            return parseFloat( fieldValue ).toFixed( this.critRecord.minimumDecimalPrecision );
+        // if ( fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0 ) {
+        //     return parseFloat( fieldValue ).toFixed( this.critRecord.minimumDecimalPrecision );
+        // } else if ( fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && (this.critRecord.minimumDecimalPrecision == undefined || this.critRecord.minimumDecimalPrecision == null)) {
+        //     return parseFloat( fieldValue ).toFixed(6);
+        // }
+        // return Number(fieldValue);
+
+        let precision = this.critRecord.minimumDecimalPrecision ? this.critRecord.minimumDecimalPrecision : 0;
+        let newValue = fieldValue;
+        if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision > 0) {
+            let power = Math.pow(10, precision);
+            //fieldValue = parseFloat(fieldValue).toFixed(this.critRecord.minimumDecimalPrecision);
+            newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(precision);
+        } else if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision == 0){
+            let power = Math.pow(10, 6);
+            newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(6);
         }
-        return fieldValue;
+        return Number(newValue);
     }
 
     isPlanCodeSpecial () {
