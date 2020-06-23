@@ -1,4 +1,4 @@
-// LINT_TAG 764D7F5B2C17781B70B78D53E619F3BBABA0C4DFFA19B48E645C2714B1FA6C9A
+// LINT_TAG 8C17B0AF65B9F4670AE02924A750326F4A6AAF2191A73A197B9D03E1AF26206D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -10,13 +10,15 @@ import moment from 'moment';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 
 class DashboardController extends ComponentController {
-    constructor (dataService, DashboardService, $state, $stateParams, $q, $scope, $localStorage, DashboardDomain, $sessionStorage, $timeout, $element) {
+    constructor (dataService, DashboardService, $state, $stateParams, $q, $scope, $localStorage, DashboardDomain, $sessionStorage, $timeout, $element, $compile) {
         super('dashboard', dataService, $state, $q, $scope);
         $log.info("DashboardController");
         this.dashboardService = DashboardService;
         this.domain = DashboardDomain;
         this.$localStorage = $localStorage;
         this.dataService = dataService;
+        this.$compile = $compile;
+        this.$scope = $scope;
         super.activate();
         $("#dashboard").addClass("active");
         $('#woStatus,#nonconformance,#tc,#ipInspection').removeClass("active");
@@ -32,7 +34,7 @@ class DashboardController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-
+        this.timeout = $timeout;
         this.actionCountGridContainter = this.enums.DASHBOARD_CNT_GRID_CONTAINER;
         this.actionCountGridGenericName = this.enums.DASHBOARD_CNT_GRID_GENERIC_NAME;
         this.actionCountGridCanEdit = false;
@@ -42,6 +44,12 @@ class DashboardController extends ComponentController {
 
         this.trendGridContainter = this.enums.DASHBOARD_TREND_GRID_CONTAINER;
         this.trendGridGenericName = this.enums.DASHBOARD_TREND_GRID_GENERIC_NAME;
+
+        this.selectDashboardConfigGridContainer = this.enums.DASHBOARD_SELECT_CONFIG_GRID_CONTAINER;
+        this.selectDashboardConfigGridGenericName = this.enums.DASHBOARD_SELECT_CONFIG_GRID_GENERIC_NAME;
+
+        this.trendDrillDownGridContainer = this.enums.DASHBOARD_SELECT_CONFIG_GRID_CONTAINER;
+        this.trendDrillDownGridGenericName = this.enums.DASHBOARD_SELECT_CONFIG_GRID_GENERIC_NAME;
 
         this.sfeDashboardGridContainer = 'sfeDashboardGridContainer';
         this.sfeDashboardGridGenericName = 'sfeDashboardGrid';
@@ -1286,14 +1294,9 @@ class DashboardController extends ComponentController {
         this.dashboardService.getDashboardTrendData(params).then(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                angular.element("#warningMessTraceEleTransactQueryModal").modal("show");
+                angular.element("#warningMess").modal("show");
             } else if (data.trendDataList && data.trendDataList.length > 0) {
                 self.trendGridData = data.trendDataList;
-                let order = 1;
-                self.trendGridData.forEach(record => {
-                    record.displayOrder = order;
-                    order += 1;
-                });
             }
         });
     }
@@ -1302,6 +1305,13 @@ class DashboardController extends ComponentController {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.dashboardService.getTrendGridColumns(self);
+
+        gridConfig.rowDragging = {
+            "allowReordering": true,
+            "onReorder":       function(e) {
+                self.reorderTrendGrid(e.toIndex, e.fromIndex, self);
+            }
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -1332,16 +1342,136 @@ class DashboardController extends ComponentController {
         this.dashboardService.deleteDashboardTrendRow(params).then(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                angular.element("#warningMessTraceEleTransactQueryModal").modal("show");
+                angular.element("#warningMess").modal("show");
             } else if (data.trendDataList && data.trendDataList.length > 0) {
                 self.trendGridData = data.trendDataList;
-                let order = 1;
-                self.trendGridData.forEach(record => {
-                    record.displayOrder = order;
-                    order += 1;
-                });
             }
         });
+    }
+
+    selectConfigGetGridConfig() {
+        var self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.dashboardService.getSelectConfigGridColumns(self);
+        gridConfig.height = 400;
+        return gridConfig;
+    }
+
+    addTrendRow() {
+        let self = this;
+        self.selectDashboardConfigGridConfig = this.selectConfigGetGridConfig();
+        this.dashboardService.getDashboardConfigListForCreate().then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element("#warningMess").modal("show");
+            } else if (data.gDashboardConfigList && data.gDashboardConfigList.length > 0) {
+                self.selectDashboardConfigGridData = data.gDashboardConfigList;
+                angular.element('#selectDashboardConfigModal').modal('show');
+            }
+        });
+    }
+
+    selectDashboardConfigModalOkDisabled() {
+        let dataGrid = getGridInstance(this.selectDashboardConfigGridContainer);
+        return !dataGrid || !dataGrid.getSelectedRowsData() || dataGrid.getSelectedRowsData().length == 0;
+    }
+
+    selectDashboardConfigModalOkClicked() {
+        let self = this;
+        let dataGrid = getGridInstance(this.selectDashboardConfigGridContainer);
+        let selectedRow = dataGrid.getSelectedRowsData()[0];
+        let findRow = this.trendGridData ? this.trendGridData.find(row => row.itemId === selectedRow.itemId) : null;
+        if (findRow) {
+            dataGrid = getGridInstance(this.trendGridContainter);
+            dataGrid.selectRows(findRow);
+        } else {
+            let params = {
+                "loginid":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
+                "displayOrder": this.trendGridData.length + 1,
+                "itemId":       selectedRow.itemId
+            };
+
+            this.dashboardService.insertDashboardTrendRow(params).then(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element("#warningMess").modal("show");
+                } else if (data.trendDataList && data.trendDataList.length > 0) {
+                    self.trendGridData = data.trendDataList;
+                }
+            });
+        }
+    }
+
+    reorderTrendGrid(toIndex, fromIndex, self) {
+        let params = {
+            "loginId":   self.userData.loginId,
+            "toIndex":   toIndex + 1,
+            "fromIndex": fromIndex + 1
+        };
+        self.dashboardService.reorderDashboardTrendRows(params).then(data => {
+            if (data.message) {
+                self.warningMessage = data.message;
+                angular.element("#warningMess").modal("show");
+            } else if (data.trendDataList && data.trendDataList.length > 0) {
+                self.trendGridData = data.trendDataList;
+            }
+        });
+    }
+
+    trendDrillDownGetGridConfig(columns) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = columns;
+        gridConfig.height = 400;
+        return gridConfig;
+    }
+
+    drillDownClicked(index) {
+        let self = this;
+        let datagrid = getGridInstance(this.trendGridContainter);
+        let gridKey = datagrid.getKeyByRowIndex(index);
+        this.trendDrillDownHeader = this.vari[0].DRILLDOWN + ": " + gridKey.description;
+        let params = {
+            "gDashboardConfigWebPk": gridKey.gDashboardValueWebPk
+        };
+        this.dashboardService.getDrillDownData(params).then(data => {
+            if (data.message) {
+                self.warningMessage = data.message;
+                angular.element("#warningMess").modal("show");
+            } else {
+                if (data.headers && data.headers.length > 0) {
+                    let columns = [];
+                    data.headers.forEach(header => {
+                        let column = {
+                            "alignment": 'center',
+                            "dataField": header,
+                            "caption":   self.vari[0][header]
+                        };
+                        if (data.dataTypes && data.dataTypes[header] && data.dataTypes[header] == "date") {
+                            column.dataType = "date";
+                        }
+                        columns.push(column);
+                    });
+
+                    self.trendDrillDownGridConfig = self.trendDrillDownGetGridConfig(columns);
+                }
+                if (data.data && data.data.length > 0) {
+                    self.trendDrillDownGridData = data.data;
+                } else {
+                    self.trendDrillDownGridData = [];
+                }
+                this.timeout(() => {
+                    let dataGrid = getGridInstance(self.trendDrillDownGridContainer);
+                    angular.element("#trendDrillDownModal").modal("show");
+                    dataGrid.refresh();
+                    dataGrid.repaint();
+                }, 0);
+            }
+        });
+    }
+
+    trendDrilldownModalOkClicked() {
+        angular.element("#trendDrillDownModal").modal("hide");
     }
 }
 export default DashboardController;

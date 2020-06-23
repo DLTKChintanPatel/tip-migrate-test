@@ -366,4 +366,54 @@
     </div>
 </div>
 
+<!-- SELECT CONFIG TO ADD TO TREND ROW MODAL -->
+<div class="modal" id="selectDashboardConfigModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].SELECT_RECORD}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.selectDashboardConfigGridContainer" 
+                            gridconfig="vm.selectDashboardConfigGridConfig" 
+                            results="vm.selectDashboardConfigGridData">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-disabled="vm.selectDashboardConfigModalOkDisabled()" 
+                    ng-click="vm.selectDashboardConfigModalOkClicked()" >{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" >{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SELECT CONFIG TO ADD TO TREND ROW MODAL -->
+<div class="modal" id="trendDrillDownModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.trendDrillDownHeader}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.trendDrillDownGridContainer" 
+                            gridconfig="vm.trendDrillDownGridConfig" 
+                            results="vm.trendDrillDownGridData">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.trendDrilldownModalOkClicked()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>

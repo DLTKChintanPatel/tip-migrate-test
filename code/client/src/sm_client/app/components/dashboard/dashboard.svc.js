@@ -1,4 +1,4 @@
-// LINT_TAG 928560E6DBAB62B7A86474D50EDC500A7730FE8113C54F49C21AFA5502F8B107
+// LINT_TAG 9CA6CECD721A81E022FA63817B3F5719828E426F6F460189380370B587A4539D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1307,7 +1307,6 @@ class DashboardService {
 
     getTrendGridColumns(self) {
         var lang = self.vari[0];
-        let thisSvc = this;
         let columns = [
             {
                 "alignment": 'center',
@@ -1324,7 +1323,9 @@ class DashboardService {
                     } else {
                         container.append(`${""} `);
                     }
-                    container.append('<i class="glyphicon glyphicon-info-sign  pull-right"></i>');
+                    if (options.data.isDefined == "T" || options.data.drillDownTable != null) {
+                        container.append(self.$compile(`<i class="glyphicon glyphicon-info-sign pull-right show-pointer" ng-click="vm.drillDownClicked(${options.rowIndex})"></i>`)(self.$scope));
+                    }
                 }
             },
             {
@@ -1412,6 +1413,30 @@ class DashboardService {
 
     deleteDashboardTrendRow(params) {
         return this.dataservice.deleteDashboardTrendRow(params).then(result => result.data);
+    }
+
+    getDashboardConfigListForCreate() {
+        return this.dataservice.getDashboardConfigListForCreate().then(result => result.data);
+    }
+
+    getSelectConfigGridColumns(self) {
+        var lang = self.vari[0];
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'description',
+                "caption":   lang.DESCRIPTION
+            }
+        ];
+        return columns;
+    }
+
+    insertDashboardTrendRow(params) {
+        return this.dataservice.insertDashboardTrendRow(params).then(result => result.data);
+    }
+
+    reorderDashboardTrendRows(params) {
+        return this.dataservice.reorderDashboardTrendRows(params).then(result => result.data);
     }
     //
     static factory(dataService) {

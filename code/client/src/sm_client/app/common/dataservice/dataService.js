@@ -1,5 +1,5 @@
 
-// LINT_TAG 26BF159C5102B07F74A9ED4DA66A1F23CDF77543D0C8AFF3383E1610B5B40505
+// LINT_TAG 5B7B955613B893075F8014364B2414ABA357886F97D2E42E13F6D2D9D549E614
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8797,6 +8797,18 @@ class DataService {
 
     testQuery(params) {
         return this.doPut('dashboard/testQuery', params);
+    }
+
+    getDashboardConfigListForCreate() {
+        return this.doPut('dashboard/getDashboardConfigListForCreate');
+    }
+
+    insertDashboardTrendRow(params) {
+        return this.doPut('dashboard/insertDashboardTrendRow', params);
+    }
+
+    reorderDashboardTrendRows(params) {
+        return this.doPut('dashboard/reorderDashboardTrendRows', params);
     }
 
     static factory($q, $http, restService) {
