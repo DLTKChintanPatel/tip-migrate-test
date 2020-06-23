@@ -888,9 +888,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 this.domain.selectedListRow.bilateralTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.bilateralTolerance);
                 this.domain.selectedListRow.target = this.convertToDecimalPlaces(this.domain.selectedListRow.target);
             }
-            if (this.domain.selectedListRow.toleranceType == "U" && !this.isNullOrEmpty(this.domain.selectedListRow.target)
-                    && !this.isNullOrEmpty(this.domain.selectedListRow.negativeTolerance)
-                    && !this.isNullOrEmpty(this.domain.selectedListRow.positiveTolerance)) {
+            if (this.domain.selectedListRow.toleranceType == "U" && !this.isNullOrEmpty(this.domain.selectedListRow.target)) {
                 this.domain.selectedListRow.specMin = parseFloat(this.domain.selectedListRow.target) - parseFloat(this.domain.selectedListRow.negativeTolerance);
                 this.domain.selectedListRow.specMax = parseFloat(this.domain.selectedListRow.target) + parseFloat(this.domain.selectedListRow.positiveTolerance);
                 this.domain.selectedListRow.specMin = this.convertToDecimalPlaces(this.domain.selectedListRow.specMin);
@@ -915,10 +913,16 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
     }
 
     convertToDecimalPlaces(fieldValue) {
-        if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && this.domain.selectedListRow.minimumDecimalPrecision != null && this.domain.selectedListRow.minimumDecimalPrecision > 0) {
-            return parseFloat(fieldValue).toFixed(this.domain.selectedListRow.minimumDecimalPrecision);
+        let precision = this.domain.selectedListRow.minimumDecimalPrecision ? this.domain.selectedListRow.minimumDecimalPrecision : 0;
+        let newValue = fieldValue;
+        if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision > 0) {
+            let power = Math.pow(10, precision);
+            newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(precision);
+        } else if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision == 0){
+            let power = Math.pow(10, 6);
+            newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(6);
         }
-        return fieldValue;
+        return Number(newValue);
     }
 
     listGetHistoryGridConfig ( self ) {
