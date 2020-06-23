@@ -1,4 +1,4 @@
-// LINT_TAG 465C2302CE97E9ED88728333BAAE33F89862CD9136C8ADDC060DF1E26D870617
+// LINT_TAG 5F4758DF5A508A85BC983FF81D6AF5FDAF2AB931A6AD311DF92FEFBD7D388BAE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -491,8 +491,9 @@ class AppController extends ComponentController {
         };
 
         this.newBUSubmit = (toBusinessUnit, navigateToState, navigateWithStateParams) => {
+            this.newBU = toBusinessUnit ? toBusinessUnit : this.newBU;
             if (this.newBU !== this.userData.businessUnit) {
-                let buObj = { "businessUnit": toBusinessUnit ? toBusinessUnit : this.newBU };
+                let buObj = { "businessUnit": this.newBU };
                 this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).then(result => {
                     console.log("NEW User Data", result.data);
                     if (result.data.message) {

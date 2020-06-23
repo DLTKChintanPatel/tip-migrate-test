@@ -1,4 +1,4 @@
-// LINT_TAG 394C87E5ADC9D8C14A2CCAA9B225275BDF56B76F79BC4567AA880E9B44AC595E
+// LINT_TAG 928560E6DBAB62B7A86474D50EDC500A7730FE8113C54F49C21AFA5502F8B107
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -143,19 +143,17 @@ class DashboardService {
                 "dataField":    'workOrder',
                 "caption":      lang.WORK_ORDER,
                 "cellTemplate": (container, options) => {
+                    container.append(options.data.workOrderCount);
                     if (options.data.workOrderCount > 0) {
-                        $('<a/>').addClass('dx-link')
-                            .text(options.data.workOrderCount)
-                            .append(`<i class="glyphicon glyphicon-info-sign"></i>`)
-                            .on('dxclick', function () {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .click(function () {
                                 let navigateToState = 'app.workinstruction.workinstructionquery';
                                 options.data.menuAccessMap = 'SFEfrmSfeWorkInstructions822';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, options.data);
                                 // self.onWorkOrderClick(options.data);
                             })
                             .appendTo(container);
-                    } else {
-                        container.append(options.data.workOrderCount);
                     }
                 }
             },
@@ -164,11 +162,11 @@ class DashboardService {
                 "dataField":    'ncCount',
                 "caption":      lang.NC_ABBR,
                 "cellTemplate": (container, options) => {
+                    container.append(options.data.ncCount);
                     if (options.data.ncCount > 0) {
-                        $('<a/>').addClass('dx-link')
-                            .text(options.data.ncCount)
-                            .append(`<i class="glyphicon glyphicon-info-sign"></i>`)
-                            .on('dxclick', function () {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .click(function () {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "NC"
@@ -199,8 +197,6 @@ class DashboardService {
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
-                    } else {
-                        container.append(options.data.ncCount);
                     }
                 }
             },
@@ -209,11 +205,11 @@ class DashboardService {
                 "dataField":    'ncTaskCount',
                 "caption":      lang.NC_TASKS,
                 "cellTemplate": (container, options) => {
+                    container.append(options.data.ncTaskCount);
                     if (options.data.ncTaskCount > 0) {
-                        $('<a/>').addClass('dx-link')
-                            .text(options.data.ncTaskCount)
-                            .append(`<i class="glyphicon glyphicon-info-sign"></i>`)
-                            .on('dxclick', function () {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .click(function () {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "NC"
@@ -244,8 +240,6 @@ class DashboardService {
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
-                    } else {
-                        container.append(options.data.ncTaskCount);
                     }
                 }
             },
@@ -254,11 +248,11 @@ class DashboardService {
                 "dataField":    'caCount',
                 "caption":      lang.CA_ABBR,
                 "cellTemplate": (container, options) => {
+                    container.append(options.data.caCount);
                     if (options.data.caCount > 0) {
-                        $('<a/>').addClass('dx-link')
-                            .text(options.data.caCount)
-                            .append(`<i class="glyphicon glyphicon-info-sign"></i>`)
-                            .on('dxclick', function () {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .click(function () {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CA"
@@ -289,8 +283,6 @@ class DashboardService {
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
-                    } else {
-                        container.append(options.data.caCount);
                     }
                 }
             },
@@ -299,11 +291,11 @@ class DashboardService {
                 "dataField":    'caTaskCount',
                 "caption":      lang.CA_TASKS,
                 "cellTemplate": (container, options) => {
+                    container.append(options.data.caTaskCount);
                     if (options.data.caTaskCount > 0) {
-                        $('<a/>').addClass('dx-link')
-                            .text(options.data.caTaskCount)
-                            .append(`<i class="glyphicon glyphicon-info-sign"></i>`)
-                            .on('dxclick', function () {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .click(function () {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CA"
@@ -334,8 +326,6 @@ class DashboardService {
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
-                    } else {
-                        container.append(options.data.caTaskCount);
                     }
                 }
             },
@@ -344,11 +334,11 @@ class DashboardService {
                 "dataField":    'chCount',
                 "caption":      lang.CH_ABBR,
                 "cellTemplate": (container, options) => {
+                    container.append(options.data.chCount);
                     if (options.data.chCount > 0) {
-                        $('<a/>').addClass('dx-link')
-                            .text(options.data.chCount)
-                            .append(`<i class="glyphicon glyphicon-info-sign"></i>`)
-                            .on('dxclick', function () {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .click(function () {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CH"
@@ -379,8 +369,6 @@ class DashboardService {
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
-                    } else {
-                        container.append(options.data.chCount);
                     }
                 }
             },
@@ -389,11 +377,11 @@ class DashboardService {
                 "dataField":    'amCount',
                 "caption":      lang.AM_ABBR,
                 "cellTemplate": (container, options) => {
+                    container.append(options.data.amCount);
                     if (options.data.amCount > 0) {
-                        $('<a/>').addClass('dx-link')
-                            .text(options.data.amCount)
-                            .append(`<i class="glyphicon glyphicon-info-sign"></i>`)
-                            .on('dxclick', function () {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .click(function () {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "AM"
@@ -419,8 +407,6 @@ class DashboardService {
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
-                    } else {
-                        container.append(options.data.amCount);
                     }
                 }
             },
@@ -429,11 +415,11 @@ class DashboardService {
                 "dataField":    'dmCount',
                 "caption":      lang.DM_ABBR,
                 "cellTemplate": (container, options) => {
+                    container.append(options.data.dmCount);
                     if (options.data.dmCount > 0) {
-                        $('<a/>').addClass('dx-link')
-                            .text(options.data.dmCount)
-                            .append(`<i class="glyphicon glyphicon-info-sign"></i>`)
-                            .on('dxclick', function () {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .click(function () {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "DM"
@@ -459,8 +445,6 @@ class DashboardService {
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
-                    } else {
-                        container.append(options.data.dmCount);
                     }
                 }
             },
@@ -489,11 +473,11 @@ class DashboardService {
                 "dataField":    'manufacturingPlanCount',
                 "caption":      lang.MANUFACTURING_PLAN,
                 "cellTemplate": (container, options) => {
+                    container.append(options.data.manufacturingPlanCount);
                     if (options.data.manufacturingPlanCount > 0) {
-                        $('<a/>').addClass('dx-link')
-                            .text(options.data.manufacturingPlanCount)
-                            .append(`<i class="glyphicon glyphicon-info-sign"></i>`)
-                            .on('dxclick', function () {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .click(function () {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "dashboard"
@@ -503,8 +487,6 @@ class DashboardService {
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
-                    } else {
-                        container.append(options.data.manufacturingPlanCount);
                     }
                 }
             },

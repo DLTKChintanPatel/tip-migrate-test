@@ -1,4 +1,4 @@
-// LINT_TAG 1A20ACF42DFEE0855231C73923A126C9143D8BFDA744F4C60F3BE5C3F2EBC3C8
+// LINT_TAG 764D7F5B2C17781B70B78D53E619F3BBABA0C4DFFA19B48E645C2714B1FA6C9A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1239,8 +1239,10 @@ class DashboardController extends ComponentController {
     }
 
     changeLabelOfuserSupervisedBy(loginId) {
-        this.userSupervisedBy = this.vari[0].USERS_SUPERVISED_BY;
-        this.userSupervisedBy = this.userSupervisedBy.replace('%1%', loginId);
+        if (this.vari) {
+            this.userSupervisedBy = this.vari[0].USERS_SUPERVISED_BY;
+            this.userSupervisedBy = this.userSupervisedBy.replace('%1%', loginId);
+        }
     }
 
     getApprovalGroupAssginedGridConfig() {
