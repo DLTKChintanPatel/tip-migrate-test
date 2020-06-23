@@ -1,4 +1,4 @@
-// LINT_TAG 868818778E6D5C8CB5B25D17DCC7B05C6E0538B90128755F446B2C7979C23047
+// LINT_TAG 27DC06617544FAAD7540318690A3F4821DC33C0F6852CF15CB9206DDDA89B497
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -227,9 +227,11 @@ class QueryBuilderController extends ComponentController {
 
         this.selectQueryId = "";
         if (this.qbContext && this.qbContext.addCol && this.qbContext.addCol.gtTypeStockroom && this.userData.consolidatedSecurityGroup.allowCombAccessToTooltypes == 'T') {
-            this.qbContext.addCol.gtTypeStockroom.gtType = this.qbContext.ctx.userData.gtData.gtype;
+            // clear type/stockroom fields
+            this.qbContext.addCol.gtTypeStockroom.gtType = '';
             this.qbContext.addCol.gtTypeStockroom.stockroom = '';
         } else if (this.qbContext && this.qbContext.addCol && this.qbContext.addCol.gtTypeStockroom) {
+            // reset to initial choice
             this.qbContext.addCol.gtTypeStockroom.gtType = this.qbContext.ctx.userData.gtData.gtype;
             this.qbContext.addCol.gtTypeStockroom.stockroom = this.qbContext.ctx.userData.gtData.stockRoom;
         }
