@@ -10040,6 +10040,7 @@ DEFECT_DESCRIPTION = Defect Description
 PROCESS_DESCRIPTION = Process Description
 DATE_CAUSE = Date Cause / CA
 SUBASSY_COMPONENT_PART = Subassy / Component Part
+DELETE_LL_RECORDS_CONFIRM=Are you sure you wish to delete the selected lower level records?
 SUBASSY_SERIAL_NUMBER = Subassy Serial Number
 NC_CHILD_NUMBER = NC Child Number
 DISPOSITION_DESCRIPTION = Disposition Description
