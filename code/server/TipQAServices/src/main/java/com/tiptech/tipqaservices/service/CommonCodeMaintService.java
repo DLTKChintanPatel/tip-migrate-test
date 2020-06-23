@@ -1,4 +1,4 @@
-// LINT_TAG 1F0ADFE6D9B2D84AF59CB6976D9573E647C7EF5AEDA208BEA933452C35DF8DE7
+// LINT_TAG 1502DC88B7241D5EE6DF230AAAB6C9BEF457AC16EE3302D0908A06A2354B6D4B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3430,12 +3430,12 @@ public class CommonCodeMaintService {
 
         newgtType.setRevDate(dateUtils.getCurrentDBDate());
         newgtType.setWhoModified(userInfo.getLoginId());
-        if(req.isCommentsTextEdited() && !req.isUseHistory()) {
+        if(req.isCommentsTextEdited() && (req.isUseHistory() == null || !req.isUseHistory())) {
             newgtType.setCommentsMtsn(memoService.saveMemo("GT",
                 newgtType.getBusinessUnit(), req.getCommentsText(),
                 newgtType.getCommentsMtsn()));
         }
-        if(req.isCertReportTextEdited() && !req.isUseHistory()) {
+        if(req.isCertReportTextEdited() && (req.isUseHistory() == null || !req.isUseHistory())) {
             newgtType.setCertReportMtsn(memoService.saveMemo("GT",
                 newgtType.getBusinessUnit(), req.getCertReportText(),
                 newgtType.getCertReportMtsn()));
@@ -3616,7 +3616,7 @@ public class CommonCodeMaintService {
         if(StringUtils.isNotEmpty(req.getrStatus())) {
             active = req.getrStatus();
         }
-        List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active, req.getStockRoom(), req.getToolType(), securityGroups);
+        List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active, req.getStockRoom(), req.getToolType(), securityGroups, userInfo.getConsolidatedSecurityGroup().getAllowCombAccessToTooltypes());
 
         List<GtMasterResponseDTO> reslist = new ArrayList<>();
 
@@ -3989,11 +3989,28 @@ public class CommonCodeMaintService {
 
             }
         }
-        if(StringUtils.isNotEmpty(req.getToolType())) {
-            sb.append("AND (GT_MASTER.GTYPE = ").append(StringHelper.stringToSQLString(req.getToolType())).append(") \n");
+
+        boolean stockRoomSpecified = false;
+        boolean toolTypeSpecified = false;
+
+        for (String crit : qOptions.getCriteria()) {
+            if (crit.contains("GT_MASTER.STOCK_ROOM")) {
+                stockRoomSpecified = true;
+                break;
         }
-        if(StringUtils.isNotEmpty(req.getStockRoom())) {
+        }
+        for (String crit : qOptions.getCriteria()) {
+            if (crit.contains("GT_MASTER.GTYPE")) {
+                toolTypeSpecified = true;
+                break;
+            }
+        }
+
+        if(!isNullorEmpty(req.getStockRoom()) && (!stockRoomSpecified || !"T".equals(userInfo.getConsolidatedSecurityGroup().getAllowCombAccessToTooltypes()))) {
             sb.append("AND (GT_MASTER.STOCK_ROOM = ").append(StringHelper.stringToSQLString(req.getStockRoom())).append(") \n");
+        }
+        if(!isNullorEmpty(req.getToolType()) && (!toolTypeSpecified || !"T".equals(userInfo.getConsolidatedSecurityGroup().getAllowCombAccessToTooltypes()))) {
+            sb.append("AND (GT_MASTER.GTYPE = ").append(StringHelper.stringToSQLString(req.getToolType())).append(") \n");
         }
         String temp = gageAndToolService.buildGtTypeRoomLimits(pairs);
         if(StringUtils.isNotEmpty(temp)) {
