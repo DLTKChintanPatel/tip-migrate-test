@@ -1,4 +1,4 @@
-// LINT_TAG C6DD31D64B3F970B86D2FC51FE986875399C99ACADBF08FDC5ED43B86EA38BA9
+// LINT_TAG 1D13105820E3F60962E4A93FBF1D2448BD4EF93ED4E4283C1C189EA616259908
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -909,10 +909,14 @@ public class InterfaceToTipQaDataService {
         }
         String agentRecordType = isWOSubAgent ? "Work Order Bom" : "Bom";
         String agentLogExceptionPrefix = isWOSubAgent ? "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " : "InterfaceToTipQaDAO.processAgentBom Exception: ";
+        int agentRecordProcessCount = 0;
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started " + agentRecordType, logs);
 
             List<StgBomUpper> stgBomUppers = stgBomDAO.getBomUppers(businessUnit);
+            if(stgBomUppers != null) {
+                agentRecordProcessCount = stgBomUppers.size();
+            }
                 OracleToQAOptions oracleAgentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
                 boolean shouldExplodeBom = !isNull(oracleAgentOptions) && oracleAgentOptions.explodeBOM && agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue());
                 for (StgBomUpper stgBomUpper : stgBomUppers) {
@@ -1053,8 +1057,10 @@ public class InterfaceToTipQaDataService {
             if(!isWOSubAgent) {
                 agentLog.pushAgentLog(logs, true);
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + agentRecordType);
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,  agentRecordProcessCount + " Records have been processed by the " + agentRecordType);
             } else {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + agentRecordType, logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the " + agentRecordType, logs);
             }
         }
         return response;
@@ -2098,13 +2104,16 @@ public class InterfaceToTipQaDataService {
     public Boolean processAgentCommodity(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
-
+        int agentRecordProcessCount = 0;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Commodity");
             //OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
             List<StgCommCode> stgCommodities = stgCommCodeDAO.getCommodities(businessUnit);
+            if(stgCommodities != null) {
+                agentRecordProcessCount = stgCommodities.size();
+            }
             for (StgCommCode stgCommodity : stgCommodities) {
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -2157,6 +2166,8 @@ public class InterfaceToTipQaDataService {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed Commodity");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the Commodity Agent");
         }
         return response;
     }
@@ -2165,12 +2176,15 @@ public class InterfaceToTipQaDataService {
     public Boolean processAgentProject(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
+        int agentRecordProcessCount = 0;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Project");
             //OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-
             List<StgProject> stgProjects = stgProjectDAO.getProjects(businessUnit);
+            if(stgProjects != null) {
+                agentRecordProcessCount = stgProjects.size();
+            }
             List<String> projectList = new ArrayList<>();
             for (StgProject stgProject : stgProjects) {
                 String errorMessage = null;
@@ -2282,6 +2296,8 @@ public class InterfaceToTipQaDataService {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed Project");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the Project Agent");
         }
         return response;
     }
@@ -2289,11 +2305,15 @@ public class InterfaceToTipQaDataService {
     public Boolean processAgentRepairOrder(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
+        int agentRecordProcessCount = 0;
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started RepairOrder", logs);
 
             List<StgRepairOrder> stgRepairOrders = stgRepairOrderDAO.getRepairOrders(businessUnit);
+            if(stgRepairOrders != null) {
+                agentRecordProcessCount = stgRepairOrders.size();
+            }
             for (StgRepairOrder stgRepairOrder : stgRepairOrders) {
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -2345,6 +2365,8 @@ public class InterfaceToTipQaDataService {
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed RepairOrder", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the Repair Order Agent", logs);
             agentLog.pushAgentLog(logs, true);
         }
         return response;
@@ -2368,11 +2390,15 @@ public class InterfaceToTipQaDataService {
         GBusinessUnit businessUnitObject = businessUnitDAO.getGBusinessUnit(businessUnit);
         String warehouseItemRelationEnabled = businessUnitObject.getEnableWarehouseItemRel();
         List<AgentLogDTO> logs = new ArrayList<>();
+        int agentRecordProcessCount = 0;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started ItemMaster");
 
             List<StgItemMaster> stgItemMasters = stgItemMasterDAO.getItemMasters(businessUnit);
+            if(stgItemMasters != null) {
+                agentRecordProcessCount = stgItemMasters.size();
+            }
             for (StgItemMaster stgItemMaster : stgItemMasters) {
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -2495,6 +2521,8 @@ public class InterfaceToTipQaDataService {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed ItemMaster");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the ItemMaster Agent");
         }
         return response;
     }
@@ -2561,6 +2589,7 @@ public class InterfaceToTipQaDataService {
         Boolean routingExists = false;
         GBusinessUnit businessUnitObject = businessUnitDAO.getGBusinessUnit(businessUnit);
         List<AgentLogDTO> logs = new ArrayList<>();
+        int agentRecordProcessCount = 0;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Work Order");
@@ -2571,7 +2600,9 @@ public class InterfaceToTipQaDataService {
 
             List<StgWorkOrder> stgWorkOrders = stgWorkOrderDAO.getWorkOrders(businessUnit);
             List<StgWorkOrder> stgWorkOrdersForSn = new ArrayList<>();
-
+            if(stgWorkOrders != null) {
+                agentRecordProcessCount = stgWorkOrders.size();
+            }
             for (StgWorkOrder stgWorkOrder : stgWorkOrders) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Work Order record: " + stgWorkOrder.getWorkOrder(), logs);
@@ -2660,6 +2691,8 @@ public class InterfaceToTipQaDataService {
             response = true;
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed Work Orders", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the Work Orders Agent", logs);
 
             // WO Pick List
             boolean shouldProcessPickList = shouldRunPickList(agentInfo, oracleAgentOptions, deltekToQAOptions,
@@ -2732,12 +2765,16 @@ public class InterfaceToTipQaDataService {
     private Boolean processSubAgentWoOrderRouting(String businessUnit, AgentInfoDTO agentInfo, long logId,
                                                   List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
+        int agentRecordProcessCount = 0;
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Work Order Routing", logs);
 
             List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaders = stgWorkOrderRouteHeaderDAO.getWorkOrderRouteHeader(
                     businessUnit);
+            if(stgWorkOrderRouteHeaders != null) {
+                agentRecordProcessCount = stgWorkOrderRouteHeaders.size();
+            }
             for (StgWorkOrderRouteHeader stgWorkOrderRouteHeader : stgWorkOrderRouteHeaders) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Work Order Routing record: " + stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), logs);
@@ -2820,6 +2857,8 @@ public class InterfaceToTipQaDataService {
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed Work Orders Routing", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the Work Orders Routing Agent", logs);
         }
 
         return response;
@@ -3005,6 +3044,7 @@ public class InterfaceToTipQaDataService {
                                               List<AgentLogDTO> logs) throws Exception {
 
         Boolean response = false;
+        int agentRecordProcessCount = 0;
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Work Order Picklist", logs);
@@ -3012,6 +3052,9 @@ public class InterfaceToTipQaDataService {
             boolean createConfig = "T".equals(gBusinessUnit.getUsePickListCreateConfig());
             boolean referentialTraceability = "T".equals(gBusinessUnit.getReferentialTraceability());
             List<StgWoPickList> stgWoPickLists = stgWoPickListDAO.getWoPickList(businessUnit);
+            if(stgWoPickLists != null){
+                agentRecordProcessCount = stgWoPickLists.size();
+            }
             for (StgWoPickList stgWoPickList : stgWoPickLists) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Work Order Picklist record: " + stgWoPickList.getWoPickListId(), logs);
@@ -3131,6 +3174,8 @@ public class InterfaceToTipQaDataService {
                     "InterfaceToTipQaDAO.processAgentPicList Exception: " + e.getMessage(), logs, stackTrace);
             logger.error(e);
         }
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                agentRecordProcessCount + " Records have been processed by the Work Order Picklist Agent", logs);
         return response;
     }
 
@@ -4073,6 +4118,7 @@ public class InterfaceToTipQaDataService {
     private Boolean processSubAgentWoProcessSn(String businessUnit, AgentInfoDTO agentInfo, long logId,
                                                StgWorkOrder stgWorkOrder, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
+        int agentRecordProcessCount = 0;
         try {
             GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(businessUnit);
             List<String> buList = new ArrayList<>();
@@ -4088,7 +4134,9 @@ public class InterfaceToTipQaDataService {
             // process serial/lot assignment;
             List<IntSnTransTmp> intSnList = stgWorkOrderDAO.getOrderedIntSnTransForWorkOrder(
                     stgWorkOrder == null ? null : stgWorkOrder.getWorkOrder(), businessUnit, "A");
-
+            if(intSnList != null) {
+                agentRecordProcessCount = intSnList.size();
+            }
             for (IntSnTransTmp intSn : intSnList) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Started Serial/Lot assignments: " + intSn.getLotCode(), logs);
@@ -4280,7 +4328,8 @@ public class InterfaceToTipQaDataService {
             logger.error(e);
             return false;
         }
-
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                agentRecordProcessCount + " Records have been processed by the Work Order SN Agent");
         return response;
     }
 
@@ -4375,6 +4424,7 @@ public class InterfaceToTipQaDataService {
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
         String ASBSC = gBusinessUnit.getActivateSupplierBySiteCode();
         List<AgentLogDTO> logs = new ArrayList<>();
+        int agentRecordProcessCount = 0;
         try {
             if (gBusinessUnit == null || isNullorEmpty(gBusinessUnit.getSrCategoryDefault())) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -4387,6 +4437,9 @@ public class InterfaceToTipQaDataService {
                 try {
                     List<StgVendor> stgVendors = stgVendorDAO.getVendors(businessUnit);
                     List<String> vendorTypeList = supplierTypeDAO.getSupplierTypes(businessUnit);
+                    if(vendorTypeList != null) {
+                        agentRecordProcessCount = vendorTypeList.size();
+                    }
                     for (StgVendor stgVendor : stgVendors) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Vendor record: " + stgVendor.getvNumber(), logs);
@@ -4590,6 +4643,8 @@ public class InterfaceToTipQaDataService {
                 response = true;
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Completed Vendor");
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        agentRecordProcessCount + " Records have been processed by the Vendor Agent");
             }
         } catch (Exception e) {
             String stackTrace = AgentUtil.getStackTraceMessage(e);
@@ -4649,9 +4704,13 @@ public class InterfaceToTipQaDataService {
     }
 
     public void processAgentASL(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+        int agentRecordProcessCount = 0;
         List<StgAsl> stgASL = stgAslDAO.getAslList(businessUnit);
         List<AgentLogDTO> logs = new ArrayList<>();
         Boolean saveResult = false;
+        if(stgASL != null) {
+            agentRecordProcessCount = stgASL.size();
+        }
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Agent ASL", logs);
@@ -4752,6 +4811,8 @@ public class InterfaceToTipQaDataService {
 
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL",
                     logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the ASL Agent",
+                    logs);
             agentLog.pushAgentLog(logs, true);
         }
     }
@@ -4836,10 +4897,14 @@ public class InterfaceToTipQaDataService {
         Boolean response = false;
         String[] propertiesToSkip = null;
         List<AgentLogDTO> logs = new ArrayList<>();
+        int agentRecordProcessCount = 0;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Customer");
             List<StgCustomer> stgCustomers = stgCustomerDAO.getCustomers(businessUnit);
+            if(stgCustomers != null) {
+                agentRecordProcessCount = stgCustomers.size();
+            }
             for (StgCustomer stgCustomer : stgCustomers) {
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -4987,6 +5052,8 @@ public class InterfaceToTipQaDataService {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed Customer");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the Customer Agent");
         }
         return response;
     }
@@ -4994,10 +5061,14 @@ public class InterfaceToTipQaDataService {
     public Boolean processAgentPoLine(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
+        int agentRecordProcessCount = 0;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Po Line");
             List<StgClauseCode> stgClauseCodes = stgPoLineDAO.getClauseCodes(businessUnit);
+            if(stgClauseCodes != null) {
+                agentRecordProcessCount = stgClauseCodes.size();
+            }
             try {
                 for (StgClauseCode stgClauseCode : stgClauseCodes) {
                     String errorMessage = null;
@@ -5077,6 +5148,9 @@ public class InterfaceToTipQaDataService {
             }
             logs.clear();
             List<StgPoLineItem> stgPoLineItems = stgPoLineDAO.getPoLines(businessUnit);
+            if(stgPoLineItems != null) {
+                agentRecordProcessCount = agentRecordProcessCount + stgPoLineItems.size();
+            }
             try {
                 for (StgPoLineItem stgPoLineItem : stgPoLineItems) {
                     String errorMessage = null;
@@ -5167,6 +5241,9 @@ public class InterfaceToTipQaDataService {
             logs.clear();
 
             List<StgPoLineItemClause> stgPoLineItemClauses = stgPoLineDAO.getPolineItemClauses(businessUnit);
+            if(stgPoLineItemClauses != null) {
+                agentRecordProcessCount = agentRecordProcessCount + stgPoLineItemClauses.size();
+            }
             try {
                 for (StgPoLineItemClause stgPoLineItemClause : stgPoLineItemClauses) {
                     String errorMessage = null;
@@ -5220,6 +5297,8 @@ public class InterfaceToTipQaDataService {
                     "InterfaceToTipQaDAO.processAgentPoLine Exception: " + e.getMessage(), stackTrace);
             logger.error(e);
         }
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                agentRecordProcessCount + " Records have been processed by the Po Line Agent");
         return response;
     }
 
@@ -5246,10 +5325,14 @@ public class InterfaceToTipQaDataService {
 
         String[] propertiesToSkip;
         List<AgentLogDTO> logs = new ArrayList<>();
+        int agentRecordProcessCount = 0;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Routing");
             List<StgRouting> stgRoutingList = stgRoutingDAO.getRoutingList(businessUnit);
+            if(stgRoutingList != null) {
+                agentRecordProcessCount = stgRoutingList.size();
+            }
             SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
             for (StgRouting stgRouting : stgRoutingList) {
                 String errorMessage = null;
@@ -5483,6 +5566,8 @@ public class InterfaceToTipQaDataService {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed Routing");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the Routing Agent");
         }
         return response;
     }
@@ -5511,10 +5596,14 @@ public class InterfaceToTipQaDataService {
                                               List<AgentLogDTO> logs) throws SQLException, IOException {
         String[] propertiesToSkip = null;
         boolean response = false;
+        int agentRecordProcessCount = 0;
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Operation Subagent", logs);
             List<StgOperation> stgOperationList = stgOperationDAO.getOperationList(businessUnit);
+            if(stgOperationList != null) {
+                agentRecordProcessCount = stgOperationList.size();
+            }
             for (StgOperation stgOperation : stgOperationList) {
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -5615,17 +5704,23 @@ public class InterfaceToTipQaDataService {
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed Operation Subagent", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the Work Order Operation Agent", logs);
         }
         return response;
     }
 
     private boolean processWorkOrderCustomerAgent(String businessUnit, AgentInfoDTO agentInfo, long logId,
                                                   List<AgentLogDTO> logs) throws Exception {
+        int agentRecordProcessCount = 0;
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Work Order Customer", logs);
 
             List<StgWoCustomer> stgWoCustomers = stgWoCustomerDAO.getWoCustomer(businessUnit);
+            if(stgWoCustomers != null) {
+                agentRecordProcessCount = stgWoCustomers.size();
+            }
             for (StgWoCustomer stgWoCustomer : stgWoCustomers) {
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -5677,6 +5772,8 @@ public class InterfaceToTipQaDataService {
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed Work Order Customer", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the Work Order Customer Agent", logs);
         }
     }
 
@@ -5773,8 +5870,12 @@ public class InterfaceToTipQaDataService {
 
     private void processSubAgentReceiver(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         List<AgentLogDTO> logs = new ArrayList<>();
+        int agentRecordProcessCount = 0;
         try {
             List<StgReceiver> stgReceivers = stgReceiverDAO.getReceiverList(businessUnit);
+            if(stgReceivers != null) {
+                agentRecordProcessCount = stgReceivers.size();
+            }
             for (StgReceiver stgReceiver : stgReceivers) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Receiver record: Receiver Num : " + stgReceiver.getReceiverNum() + "Transaction Type : " + stgReceiver.getTransactionType(),
@@ -5810,6 +5911,9 @@ public class InterfaceToTipQaDataService {
             }
         } finally {
             agentLog.pushAgentLog(logs, true);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the Receiver Agent",
+                    logs);
         }
     }
 
