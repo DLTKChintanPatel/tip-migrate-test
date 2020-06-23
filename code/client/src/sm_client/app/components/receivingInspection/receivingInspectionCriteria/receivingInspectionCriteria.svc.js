@@ -1,4 +1,4 @@
-// LINT_TAG 4A9EC4BBD6AED19DBEC61EEB8BAB9B942F6246B4AFAC9566D9823BD74965D2CE
+// LINT_TAG A48320F84FC78638B472806506177A3F7D0E29F06271F97345E8840EE3AA80CB
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -332,7 +332,7 @@ class ReceivingInspectionCriteriaService {
             "minWidth":           '100',
             "dataField":          'faiComplete',
             "caption":            lang.FAI_COMPLETE,
-            "visible":            (riSetup.activateFirstArticle == 'T') ? true : false,
+            // "visible":            (riSetup.activateFirstArticle == 'T') && (inspectionData.iitype == 'F') ? true : false,
             "calculateCellValue": (data) => {
                 let cellValue = (data.faiComplete == 'T') ? true : false;
                 return cellValue;
