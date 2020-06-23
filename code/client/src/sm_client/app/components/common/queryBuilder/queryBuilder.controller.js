@@ -1,4 +1,4 @@
-// LINT_TAG 60577F1DCD83BA319326A38C869C5DE712CA00E5C15B34B638F3A26E69B43A2B
+// LINT_TAG 86AD8F9226F5940E2F1FDFBC57FB6832967E69C6275EB4FE0F65C5C0DD6186E7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -216,7 +216,8 @@ class QueryBuilderController extends ComponentController {
 
     clearQuickFind() {
         $log.info("clearQuickFind");
-        this.colsrc["column-1"] = "";
+        this.qbContext.ctx.domain.qfQuery = null;
+        this.colsrc["column-1"] = this.firstQuick;
         this.opsrc["operation-1"] = "";
         this.valsrc["criteria-1"] = "";
         this.buildFindElements();
@@ -411,7 +412,7 @@ class QueryBuilderController extends ComponentController {
                     this.columns.push(newc);
                 }
 
-                let firstQuick = null;
+                this.firstQuick = null;
                 for ( let item of this.setup.quickFields ) {
                     let newc = {
                         "id":         item.id,
@@ -422,14 +423,14 @@ class QueryBuilderController extends ComponentController {
                         "forceUpper": item.forceUpper
                     };
                     this.quickFields.push(newc);
-                    if ( !firstQuick ) {
-                        firstQuick = item.id;
+                    if ( !this.firstQuick ) {
+                        this.firstQuick = item.id;
                     }
                 }
                 if (this.qfDetails && this.qfDetails.conditions && this.qfDetails.conditions.length > 0) {
                     this.colsrc["column-1"] = this.qfDetails.conditions[0].columnValue;
                 } else {
-                    this.colsrc["column-1"] = firstQuick;
+                    this.colsrc["column-1"] = this.firstQuick;
                 }
 
                 for ( let item2 of this.setup.operations ) {
@@ -1104,6 +1105,7 @@ class QueryBuilderController extends ComponentController {
                 element.elementType = "QBinput";
             } else {
                 element.isReadOnly = false;
+                element.dataSource[element.bindValue] = "";
                 switch ( op.valType ) {
                     case "date":
                         element.elementType = "QBinputDate";
