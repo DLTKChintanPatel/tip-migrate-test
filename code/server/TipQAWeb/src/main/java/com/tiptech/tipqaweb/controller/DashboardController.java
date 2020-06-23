@@ -1,4 +1,4 @@
-// LINT_TAG ACFF1DCACEFACCE90DCE0E4B1633E3F587B22B92A58863564373149529303AFE
+// LINT_TAG 3BB59C7D2F311370D71F575B24C15E56F8F1D9C4374CE826EDA2B358CCDCD1E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,9 @@ import com.tiptech.tipqaservices.dto.DashboardCountRequestDTO;
 import com.tiptech.tipqaservices.dto.DashboardCountResponseDTO;
 import com.tiptech.tipqaservices.dto.DashboardTrendDataListResponseDTO;
 import com.tiptech.tipqaservices.dto.DashboardUserTrendDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.DashboardUserTrendInsertRequestDTO;
+import com.tiptech.tipqaservices.dto.GDashboardConfigListForCreateResponseDTO;
+import com.tiptech.tipqaservices.dto.ReorderDashboardTrendRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardReponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardRequestDTO;
 import com.tiptech.tipqaservices.service.DashboardService;
@@ -335,6 +338,61 @@ public class DashboardController {
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response.setMessage(PropertyUtil.getString("SQL_ERROR"));
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dashboard/getDashboardConfigListForCreate", method = RequestMethod.PUT)
+    public @ResponseBody
+    GDashboardConfigListForCreateResponseDTO getDashboardConfigListForCreate() {
+        GDashboardConfigListForCreateResponseDTO response = null;
+        try{
+           response = dashboardService.getGDashboardConfigListForCreate();
+           return response;
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response = new GDashboardConfigListForCreateResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dashboard/insertDashboardTrendRow", method = RequestMethod.PUT)
+    public @ResponseBody
+    DashboardTrendDataListResponseDTO insertDashboardTrendRow(@RequestBody DashboardUserTrendInsertRequestDTO request) {
+        DashboardTrendDataListResponseDTO response = null;
+        try{
+            if (request != null && request.validate()) {
+                response = dashboardService.insertDashboardUserTrendData(request);
+                return response;
+            } else if (request == null) {
+                response = new DashboardTrendDataListResponseDTO();
+                response.setMessage("No request information received.");
+            }
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response = new DashboardTrendDataListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dashboard/reorderDashboardTrendRows", method = RequestMethod.PUT)
+    public @ResponseBody
+    DashboardTrendDataListResponseDTO reorderDashboardTrendRows(@RequestBody ReorderDashboardTrendRequestDTO request) {
+        DashboardTrendDataListResponseDTO response = null;
+        try{
+            if (request != null && request.validate()) {
+                response = dashboardService.reorderDashboardTrendDataForUser(request);
+                return response;
+            } else if (request == null) {
+                response = new DashboardTrendDataListResponseDTO();
+                response.setMessage("No request information received.");
+            }
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response = new DashboardTrendDataListResponseDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }

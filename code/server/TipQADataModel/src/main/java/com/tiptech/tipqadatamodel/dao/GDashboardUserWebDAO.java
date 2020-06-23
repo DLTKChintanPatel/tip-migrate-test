@@ -1,4 +1,4 @@
-// LINT_TAG 480978F7E4C37099FDE66B1D0FB93C1EF5E2ED8743098788F35C0C8C3CB5E53D
+// LINT_TAG 66A3E216EFB53D93B525ABCAE83475DE923B50712A68227383DAC5056B7F9F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -73,9 +73,10 @@ public class GDashboardUserWebDAO extends BaseDAO {
         List<DashboardTrendDataDTO> result = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT G_DASHBOARD_USER_WEB.DISPLAY_ORDER, \n" +
+        sql.append("SELECT G_DASHBOARD_USER_WEB.G_DASHBOARD_USER_WEB_PK, \n" +
                 "       G_DASHBOARD_USER_WEB.ITEM_ID, \n" +
                 "       G_DASHBOARD_USER_WEB.LOGINID, \n" +
+                "       G_DASHBOARD_USER_WEB.DISPLAY_ORDER, \n" +
                 "       G_DASHBOARD_CONFIG_WEB.DESCRIPTION, \n" +
                 "       G_DASHBOARD_CONFIG_WEB.ALERT_HIGH, \n" +
                 "       G_DASHBOARD_CONFIG_WEB.ALERT_LOW, \n" +
@@ -84,21 +85,23 @@ public class GDashboardUserWebDAO extends BaseDAO {
                 "       G_DASHBOARD_CONFIG_WEB.TREND_HIGH, \n" +
                 "       G_DASHBOARD_CONFIG_WEB.TREND_LOW, \n" +
                 "       G_DASHBOARD_CONFIG_WEB.DRILLDOWN_TABLE, \n" +
+                "       G_DASHBOARD_CONFIG_WEB.IS_DEFINED, \n" +
                 "       G_DASHBOARD_VALUE_WEB.SLOPE, \n" +
                 "       G_DASHBOARD_VALUE_WEB.VALUE, \n" +
-                "       G_DASHBOARD_VALUE_WEB.G_DASHBOARD_VALUE_WEB_PK, \n" +
-                "       G_DASHBOARD_USER_WEB.G_DASHBOARD_USER_WEB_PK \n" +
+                "       G_DASHBOARD_VALUE_WEB.G_DASHBOARD_VALUE_WEB_PK \n" +
                 "   FROM G_DASHBOARD_USER_WEB G_DASHBOARD_USER_WEB\n" +
                 "       INNER JOIN G_DASHBOARD_CONFIG_WEB G_DASHBOARD_CONFIG_WEB\n" +
                 "           ON G_DASHBOARD_USER_WEB.ITEM_ID = G_DASHBOARD_CONFIG_WEB.ITEM_ID \n" +
-                "       INNER JOIN G_DASHBOARD_VALUE_WEB G_DASHBOARD_VALUE_WEB\n" +
-                "           ON G_DASHBOARD_USER_WEB.ITEM_ID = G_DASHBOARD_VALUE_WEB.ITEM_ID \n" +
-                "       INNER JOIN (SELECT ITEM_ID, MAX(SNAPSHOT_DATETIME) MAX_DATE \n" +
+                "       LEFT JOIN (SELECT GDVW.ITEM_ID, GDVW.SLOPE, GDVW.VALUE, GDVW.G_DASHBOARD_VALUE_WEB_PK  \n" +
+                "               FROM G_DASHBOARD_VALUE_WEB GDVW \n" +
+                "                   INNER JOIN (SELECT ITEM_ID, MAX(SNAPSHOT_DATETIME) MAX_DATE \n" +
                 "                       FROM G_DASHBOARD_VALUE_WEB \n" +
-                "                           GROUP BY ITEM_ID)  G_DASHBOARD_VALUE_WEB_2 \n" +
-                "           ON G_DASHBOARD_VALUE_WEB.ITEM_ID = G_DASHBOARD_VALUE_WEB_2.ITEM_ID \n" +
-                "              AND G_DASHBOARD_VALUE_WEB.SNAPSHOT_DATETIME = G_DASHBOARD_VALUE_WEB_2.MAX_DATE\n" +
-                "       WHERE G_DASHBOARD_USER_WEB.LOGINID = :loginId");
+                "                           GROUP BY ITEM_ID)  GDVW_2 \n" +
+                "                     ON GDVW.ITEM_ID = GDVW_2.ITEM_ID \n" +
+                "                       AND GDVW.SNAPSHOT_DATETIME = GDVW_2.MAX_DATE) G_DASHBOARD_VALUE_WEB \n" +
+                "            ON G_DASHBOARD_USER_WEB.ITEM_ID = G_DASHBOARD_VALUE_WEB.ITEM_ID \n" +
+                "       WHERE G_DASHBOARD_USER_WEB.LOGINID = :loginId \n" +
+                "           ORDER BY G_DASHBOARD_USER_WEB.DISPLAY_ORDER");
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("loginId", loginId);
         List<Object[]> queryResult = query.list();
@@ -108,7 +111,7 @@ public class GDashboardUserWebDAO extends BaseDAO {
         return result;
     }
 
-    public void deleteDashboardUserWeb(long gDashboardUserWebPk, String loginId) throws Exception {
+    public void deleteDashboardUserWebForUser(long gDashboardUserWebPk, String loginId) throws Exception {
         Session session = sessionFactory.getCurrentSession();
 
         List<QueryCondition> conditions = new ArrayList<>();
@@ -119,6 +122,16 @@ public class GDashboardUserWebDAO extends BaseDAO {
         for (GDashboardUserWeb gDashboardUserWeb : gDashboardUserWebList) {
             session.delete(gDashboardUserWeb);
         }
+    }
+
+    public List<GDashboardUserWeb> getGDashboardValueWebForUser(String loginId ) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        List<OrderCondition> orders = new ArrayList<>();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "displayOrder"));
+        List<GDashboardUserWeb> gDashboardUserWebList = queryList(GDashboardUserWeb.class, conditions, orders, session);
+        return gDashboardUserWebList;
     }
 
 }

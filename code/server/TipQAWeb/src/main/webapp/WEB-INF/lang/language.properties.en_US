@@ -10088,4 +10088,4 @@ QUERY_MISSING_STARTING_SELECT = Queries must begin with the keywords SELECT
 SQL_ERROR = Error(s): SQL Error Message
 MULTIPLE_RESULTS_RETURNED = Test Query Result: Multiple rows returned; invalid query
 NON_INTEGER_ERROR = Query result is not an integer
-
+SELECT_RECORD = Select Record

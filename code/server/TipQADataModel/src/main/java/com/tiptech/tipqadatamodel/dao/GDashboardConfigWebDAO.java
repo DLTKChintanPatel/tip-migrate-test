@@ -1,4 +1,4 @@
-// LINT_TAG DEE38A070175618918F80D899657A81F4C500913064939310467C357F2EA739
+// LINT_TAG C2035A68966581314291F144A1275BF47795A4C90D53DFCA6BB5EE5E13F32A8F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,7 +13,10 @@ import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
+import com.tiptech.tipqadatamodel.dto.GDashboardConfigListForCreateDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -354,4 +357,20 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         gDashboardConfigWeb.setPointsToSave(query.getPointsToSave());
     }
 
+    public List<GDashboardConfigListForCreateDTO> getActiveGDashboardConfigWebList() {
+        List<GDashboardConfigListForCreateDTO> result = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT G_DASHBOARD_CONFIG_WEB.ITEM_ID, \n" +
+                "       G_DASHBOARD_CONFIG_WEB.DESCRIPTION \n" +
+                "   FROM G_DASHBOARD_CONFIG_WEB G_DASHBOARD_CONFIG_WEB\n" +
+                "       WHERE G_DASHBOARD_CONFIG_WEB.R_STATUS = :rStatus");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("rStatus", "A");
+        List<Object[]> queryResult = query.list();
+        for (Object item[] : queryResult) {
+            result.add(new GDashboardConfigListForCreateDTO(item));
+        }
+        return result;
+    }
 }

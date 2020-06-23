@@ -1,4 +1,4 @@
-// LINT_TAG 5AC0A8A27F4750022E2AC9E99E5C0618913DC27C86E83C5FF9797D64BFF8F115
+// LINT_TAG BAD94509746D3B48D635AC8CACEB69F1D13E3E13CD88F2526AE8B2FEDC1E1383
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -19,14 +19,17 @@ public class DashboardTrendDataDTO {
     private Long value;
     private long gDashboardValueWebPk;
     private long gDashboardUserWebPk;
+    private String isDefined;
 
     public DashboardTrendDataDTO ( Object[] element ) {
         int index = 0;
-        this.displayOrder = ( element[index] != null ) ? ( (BigDecimal) element[index] ).longValue() : null;
+        this.gDashboardUserWebPk = ( element[index] != null ) ? ( (BigDecimal) element[index] ).longValue() : 0;
         index++;
         this.itemId = ( element[index] != null ) ? ( (BigDecimal) element[index] ).longValue() : null;
         index++;
         this.loginid = (String) element[index++];
+        this.displayOrder = ( element[index] != null ) ? ( (BigDecimal) element[index] ).longValue() : null;
+        index++;
         this.description = (String) element[index++];
         this.alertHigh = ( element[index] != null ) ? ( (BigDecimal) element[index] ).longValue() : null;
         index++;
@@ -41,13 +44,12 @@ public class DashboardTrendDataDTO {
         this.trendLow = ( element[index] != null ) ? ( (BigDecimal) element[index] ).longValue() : null;
         index++;
         this.drillDownTable = (String) element[index++];
+        this.isDefined = (String) element[index++];
         this.slope = ( element[index] != null ) ? ( (BigDecimal) element[index] ).longValue() : null;
         index++;
         this.value = ( element[index] != null ) ? ( (BigDecimal) element[index] ).longValue() : null;
         index++;
         this.gDashboardValueWebPk = ( element[index] != null ) ? ( (BigDecimal) element[index] ).longValue() : 0;
-        index++;
-        this.gDashboardUserWebPk = ( element[index] != null ) ? ( (BigDecimal) element[index] ).longValue() : 0;
         index++;
     }
 
@@ -169,5 +171,13 @@ public class DashboardTrendDataDTO {
 
     public void setgDashboardUserWebPk(long gDashboardUserWebPk) {
         this.gDashboardUserWebPk = gDashboardUserWebPk;
+    }
+
+    public String getIsDefined() {
+        return isDefined;
+    }
+
+    public void setIsDefined(String isDefined) {
+        this.isDefined = isDefined;
     }
 }

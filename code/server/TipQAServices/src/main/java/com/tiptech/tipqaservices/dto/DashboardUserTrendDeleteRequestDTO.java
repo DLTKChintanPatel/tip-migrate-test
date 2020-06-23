@@ -1,9 +1,10 @@
-// LINT_TAG 179CC99C5F2DC54CBC25FD53FFDDCAB8F102802B7D8DDCC094A0F6A4A043C6CE
+// LINT_TAG 2F225D3AF459C70316D31D702E37A3D8C10A31FE014761D8FDE315E38D5C953
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RequestDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 
-public class DashboardUserTrendDeleteRequestDTO extends BaseRequestDTO {
+public class DashboardUserTrendDeleteRequestDTO extends RequestDTO {
     private String loginId;
     private long gDashboardUserWebPk;
 
@@ -21,5 +22,14 @@ public class DashboardUserTrendDeleteRequestDTO extends BaseRequestDTO {
 
     public void setgDashboardUserWebPk(long gDashboardUserWebPk) {
         this.gDashboardUserWebPk = gDashboardUserWebPk;
+    }
+
+    @Override
+    protected StringBuffer validateMsg() {
+        StringBuffer message = null;
+        if(StringHelper.isNullorEmpty(this.loginId) || this.gDashboardUserWebPk == 0) {
+            message = addMessage(message, "\n Invalid request.\n");
+        }
+        return message;
     }
 }

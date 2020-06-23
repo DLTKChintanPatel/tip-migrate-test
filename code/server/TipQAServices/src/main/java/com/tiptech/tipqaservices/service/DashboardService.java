@@ -1,4 +1,4 @@
-// LINT_TAG 901BD66797D8A72EA5AAE5D1CFDC1D550C5C2B6EF131A86522A15BB9DD3015EA
+// LINT_TAG 6D0C3681A4DA39A9432B7DFFBCBC63D6BFCED995C215C10C192FE78EB5589056
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,6 +39,7 @@ import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqaservices.dto.ReorderDashboardTrendRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TestQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TestQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.DrillDownData;
@@ -53,6 +54,8 @@ import com.tiptech.tipqaservices.dto.DashboardCountResponseDTO;
 import com.tiptech.tipqaservices.dto.DashboardSummaryBySupplierDTO;
 import com.tiptech.tipqaservices.dto.DashboardTrendDataListResponseDTO;
 import com.tiptech.tipqaservices.dto.DashboardUserTrendDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.DashboardUserTrendInsertRequestDTO;
+import com.tiptech.tipqaservices.dto.GDashboardConfigListForCreateResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardReponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardRequestDTO;
 import static com.tiptech.tipqaservices.service.QueryService.logger;
@@ -79,6 +82,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.NonUniqueResultException;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -466,9 +470,11 @@ public class DashboardService {
             
             //Build map to get field name by id
             LinkedHashMap<String, String> columNames = new LinkedHashMap<>();
+            Map<String, String> dataTypes = Maps.newHashMap();
             for(int i = 0; i< drillDownDataInfo.getColumnList().size(); i++ ){
                 QField fieldObj = queryDAO.getFieldById(Long.parseLong(drillDownDataInfo.getColumnList().get(i)));
                 columNames.put(String.valueOf(fieldObj.getId()) , fieldObj.getDisplayKey());
+                dataTypes.put(fieldObj.getDisplayKey(), fieldObj.getqOpGroupName());
             }
             List<String> displayKeys = new ArrayList<>();
             for(List<Object> entry : data) {
@@ -492,6 +498,7 @@ public class DashboardService {
             response.setData(entries);
             response.setHeaders(displayKeys);
             response.setDisplayKeys(drillDownDataInfo.getColumnList());
+            response.setDataTypes(dataTypes);
         } catch (Exception e) {
             LOGGER.error("Error parsing chart clob ", e);
         }
@@ -946,7 +953,7 @@ public class DashboardService {
     }
 
     public DashboardTrendDataListResponseDTO deleteDashboardUserTrendData(DashboardUserTrendDeleteRequestDTO request) throws Exception {
-        gDashboardUserWebDAO.deleteDashboardUserWeb(request.getgDashboardUserWebPk(), request.getLoginId());
+        gDashboardUserWebDAO.deleteDashboardUserWebForUser(request.getgDashboardUserWebPk(), request.getLoginId());
         DashboardCountRequestDTO dashboardCountRequest = new DashboardCountRequestDTO();
         dashboardCountRequest.setLoginid(request.getLoginId());
         return getDashboardTrendData(dashboardCountRequest);
@@ -970,5 +977,53 @@ public class DashboardService {
             LOGGER.error(e.getMessage(), e);
         }
         return response;
+    }
+
+    public GDashboardConfigListForCreateResponseDTO getGDashboardConfigListForCreate() {
+        GDashboardConfigListForCreateResponseDTO response = new GDashboardConfigListForCreateResponseDTO();
+        response.setgDashboardConfigList(gDashboardConfigWebDAO.getActiveGDashboardConfigWebList());
+        return response;
+    }
+
+    public DashboardTrendDataListResponseDTO insertDashboardUserTrendData(DashboardUserTrendInsertRequestDTO request) {
+        GDashboardUserWeb gDashboardUserWeb = new GDashboardUserWeb();
+        BeanUtils.copyProperties(request, gDashboardUserWeb);
+        gDashboardUserWeb.setEmailOnAlertHigh("F");
+        gDashboardUserWeb.setEmailOnAlertLow("F");
+        gDashboardUserWeb.setEmailSent("F");
+        gDashboardUserWebDAO.saveObject(gDashboardUserWeb);
+        DashboardCountRequestDTO dashboardCountRequest = new DashboardCountRequestDTO();
+        dashboardCountRequest.setLoginid(request.getLoginid());
+        return getDashboardTrendData(dashboardCountRequest);
+    }
+
+    public DashboardTrendDataListResponseDTO reorderDashboardTrendDataForUser(ReorderDashboardTrendRequestDTO request) {
+        List<GDashboardUserWeb> gDashboardUserWebList = gDashboardUserWebDAO.getGDashboardValueWebForUser(request.getLoginId());
+        List<GDashboardUserWeb> recordsToUpdate = new ArrayList<>();
+        int toIndex = request.getToIndex();
+        int fromIndex = request.getFromIndex();
+        boolean isFromLower = fromIndex < toIndex;
+        for (GDashboardUserWeb gDashboardUserWeb : gDashboardUserWebList) {
+            if (gDashboardUserWeb.getDisplayOrder() == fromIndex ) {
+                gDashboardUserWeb.setDisplayOrder(toIndex);
+                recordsToUpdate.add(gDashboardUserWeb);
+                continue;
+            }
+            if (isFromLower) {
+                if (gDashboardUserWeb.getDisplayOrder() > fromIndex && gDashboardUserWeb.getDisplayOrder() <= toIndex ) {
+                    gDashboardUserWeb.setDisplayOrder(gDashboardUserWeb.getDisplayOrder() - 1);
+                    recordsToUpdate.add(gDashboardUserWeb);
+                }
+            } else {
+                if (gDashboardUserWeb.getDisplayOrder() < fromIndex && gDashboardUserWeb.getDisplayOrder() >= toIndex ) {
+                    gDashboardUserWeb.setDisplayOrder(gDashboardUserWeb.getDisplayOrder() + 1);
+                    recordsToUpdate.add(gDashboardUserWeb);
+                }
+            }
+        }
+        gDashboardUserWebDAO.saveOrUpdateObjects(recordsToUpdate);
+        DashboardCountRequestDTO dashboardCountRequest = new DashboardCountRequestDTO();
+        dashboardCountRequest.setLoginid(request.getLoginId());
+        return getDashboardTrendData(dashboardCountRequest);
     }
 }
