@@ -1,4 +1,4 @@
-// LINT_TAG 86AD8F9226F5940E2F1FDFBC57FB6832967E69C6275EB4FE0F65C5C0DD6186E7
+// LINT_TAG 868818778E6D5C8CB5B25D17DCC7B05C6E0538B90128755F446B2C7979C23047
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -216,17 +216,23 @@ class QueryBuilderController extends ComponentController {
 
     clearQuickFind() {
         $log.info("clearQuickFind");
+        // This is a reset to initial state, not really a clear.
+
         this.qbContext.ctx.domain.qfQuery = null;
         this.colsrc["column-1"] = this.firstQuick;
         this.opsrc["operation-1"] = "";
         this.valsrc["criteria-1"] = "";
-        this.buildFindElements();
+
+        this.onColumnChange("column-1", -3);
+
         this.selectQueryId = "";
         if (this.qbContext && this.qbContext.addCol && this.qbContext.addCol.gtTypeStockroom && this.userData.consolidatedSecurityGroup.allowCombAccessToTooltypes == 'T') {
-            this.qbContext.addCol.gtTypeStockroom.gtType = '';
+            this.qbContext.addCol.gtTypeStockroom.gtType = this.qbContext.ctx.userData.gtData.gtype;
             this.qbContext.addCol.gtTypeStockroom.stockroom = '';
+        } else if (this.qbContext && this.qbContext.addCol && this.qbContext.addCol.gtTypeStockroom) {
+            this.qbContext.addCol.gtTypeStockroom.gtType = this.qbContext.ctx.userData.gtData.gtype;
+            this.qbContext.addCol.gtTypeStockroom.stockroom = this.qbContext.ctx.userData.gtData.stockRoom;
         }
-        this.getSetup();
     }
 
     cloneQuery(query) {
