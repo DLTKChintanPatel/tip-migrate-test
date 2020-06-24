@@ -1,4 +1,4 @@
-// LINT_TAG 12830130C6B4F81ACC8640BDDD7A4297D17A0AB82A42A2D75BCFF0A9E897F625
+// LINT_TAG 97DDD4E4318EDE51CB85039B3EDEEE75703640D111AC1331CD1E06550369CB65
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1308,7 +1308,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
     private void populatePickListRecordFromView(StgWoPickList stgWoPickList, Object[] queryResult) {
         stgWoPickList.setWorkOrder(StringHelper.getStringValueFromQueryResult(queryResult[0]));
-        stgWoPickList.setPicklistSeqNo(((Integer) queryResult[1]).longValue());
+        //stgWoPickList.setPicklistSeqNo(((Integer) queryResult[1]).longValue());
         stgWoPickList.setComponent(StringHelper.getStringValueFromQueryResult(queryResult[2]));
         stgWoPickList.setComponentDesc(StringHelper.getStringValueFromQueryResult(queryResult[3]));
         stgWoPickList.setComponentRev(StringHelper.getStringValueFromQueryResult(queryResult[4]));
