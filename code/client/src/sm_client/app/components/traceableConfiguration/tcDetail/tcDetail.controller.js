@@ -1,9 +1,9 @@
-// LINT_TAG 17504A8DCAD63C495E93B3C307E24119250B0CDBEEBDE24382AF2B6EF5F2AAC
+// LINT_TAG F7BB95DC9DF5DFA594038FFE036130E35A436FBE629B84BE112D5977E585CD9B
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, gridClearFilter, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsDataAll, gridSaveEditData } from '../../grid/grid.controller';
+import { getGridInstance, gridClearFilter, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsDataAll, gridSaveEditData, gridGetSelectedRowKeys } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
@@ -47,6 +47,8 @@ class TcDetailController extends TraceableConfigurationController {
         this.tcUpperLevelAuditGridContainer = this.enums.TC_UPPER_LEVEL_GRID_CONTAINER;
         this.tcUpperLevelAuditGridGenericName = this.enums.TC_UPPER_LEVEL_GRID_GENERIC_NAME;
         this.tcUpperLevelAuditList = [];
+
+        this.deletedLowerLevelList = [];
 
         // this.tcSelectPartRevisionGridContainer = this.enums.TC_SELECT_PART_REVISION_GRID_CONTAINER;
         // this.tcSelectPartRevisionGridGenericName = this.enums.TC_SELECT_PART_REVISION_GRID_GENERIC_NAME;
@@ -1034,7 +1036,7 @@ class TcDetailController extends TraceableConfigurationController {
                                             }
                                         }
                                     });
-                                    self.getWorkOrderForPNSN(e.value, options.data.llSerialNumber, options.rowIndex);
+                                    self.getWorkOrderForPNSN(e.value, options.row.data.llSerialNumber, options.rowIndex);
                                 }
                             });
                         if (self.gridCanEdit) {
@@ -1061,7 +1063,8 @@ class TcDetailController extends TraceableConfigurationController {
                             "value":          options.value,
                             "onValueChanged": (e) => {
                                 options.setValue(e.value ? e.value.toUpperCase() : '');
-                                self.getWorkOrderForPNSN(options.data.llPartNumber, e.value, options.rowIndex);
+                                self.currentLowerRecord.llSerialNumber = (e.value ? e.value.toUpperCase() : '');
+                                self.getWorkOrderForPNSN(options.row.data.llPartNumber, e.value, options.rowIndex);
                             }
                         }).appendTo(container);
                     };
@@ -1569,6 +1572,7 @@ class TcDetailController extends TraceableConfigurationController {
             // this.toggleMassUpdateGridConfig( false );
             // this.tcLowerAuditGridConfig = this.getLowerAuditGridConfig( this.vari[0], false );
             this.massDataEntry = false;
+            this.deletedLowerLevelList = [];
             $( "#massDataEntry" ).removeClass( "btn-info" );
             this.getTcLowerLevelList();
         }
@@ -1893,6 +1897,7 @@ class TcDetailController extends TraceableConfigurationController {
         gridInstance.columnOption( "traceCode", "caption", !activateMassUpdate ? this.vari[0].TRACE_CODE : this.vari[0].LOWER_LEVEL_TRACE_CODE );
         gridInstance.endUpdate();
         this.massDataEntry = true;
+        this.deletedLowerLevelList = [];
         if ( activateMassUpdate ) {
             this.tcLowerLevelList = [];
         }
@@ -2363,6 +2368,12 @@ class TcDetailController extends TraceableConfigurationController {
                         rows.push(row);
                     }
                 }
+                for (let row of this.deletedLowerLevelList) {
+                    if (row.isConfigComplete !== 'T') {
+                        rows.push(row);
+                    }
+                }
+                this.deletedLowerLevelList = [];
                 let upperLevels = [];
                 for (let row of rows) {
                     // row.ulRev = this.snUpperLevel.ulRev;
@@ -2380,6 +2391,7 @@ class TcDetailController extends TraceableConfigurationController {
                 for (let upperLevel of upperLevels) {
                     for (let lowerLevel of upperLevel.lowerConfigurationList) {
                         if (lowerLevel.isDeleted || lowerLevel.isModified || lowerLevel.isInserted) {
+                            upperLevel.lowerConfiguationList = upperLevel.lowerConfigurationList.filter(item => !item.isDeleted);
                             filteredUpperLevels.push(upperLevel);
                             break;
                         }
@@ -2413,7 +2425,6 @@ class TcDetailController extends TraceableConfigurationController {
             this.haveChangesBeenMade = false;
             // this.hasAddData = false;
             this.getTcLowerLevelList().then(() => {
-                resolve([]);
             });
         }
         this.lowerEditingStart = false;
@@ -3272,6 +3283,12 @@ class TcDetailController extends TraceableConfigurationController {
                 if (this.lowerLevelPartNumberEditingStart === false) {
                     this.originalCurrentLowerRecord = angular.copy(this.currentLowerRecord);
                 }
+
+                let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+                let keys = gridGetSelectedRowKeys(this.tcLowerLevelGridContainer);
+                let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+                dataGrid.cellValue(rowIndex, "llPartNumber", selectedRows[0].partNumber);
+
                 this.currentLowerRecord.llPartNumber = selectedRows[0].partNumber;
                 this.currentLowerRecord.partDesc = selectedRows[0].partDesc;
                 this.currentLowerRecord.traceByTraceCode = selectedRows[0].traceByTraceCode;
@@ -3287,6 +3304,8 @@ class TcDetailController extends TraceableConfigurationController {
                 this.lowerEditingStart = true;
                 this.enableApplyChanges = true;
                 this.lowerLevelPartNumberEditingStart = true;
+
+                this.getWorkOrderForPNSN(this.currentLowerRecord.llPartNumber, this.currentLowerRecord.llSerialNumber, rowIndex);
             } else if (!this.forModifyKeyData) {
                 this.newTcRecord.ulPartNumber = selectedRows[0].partNumber;
                 this.newTcRecord.ulPartRevision = selectedRows[0].partRevision;
@@ -3884,6 +3903,7 @@ class TcDetailController extends TraceableConfigurationController {
         // this.stopNav = true;
         let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
         let theKey = null;
+        let rows = dataGrid.getSelectedRowsData();
         let indices = dataGrid.getSelectedRowKeys().map(function(key) {
             theKey = key;
             return dataGrid.getRowIndexByKey(key);
@@ -3896,19 +3916,26 @@ class TcDetailController extends TraceableConfigurationController {
         // }
         // //angular.merge(this.rowDelta, theKey);
         dataGrid.saveEditData().then(() => {
-            // if (rows.length > 1 && this.massDataEntry) {
-            //     for (var i = 0; i < rows.length; i++) {
-            //         for (var j = 0; j < this.tcLowerLevelList.length; j++) {
-            //             if (rows[i].llsn == this.tcLowerLevelList[j].llsn) {
-            //                 this.tcLowerLevelList.splice(j, 1);
-            //                 break;
-            //             }
-            //         }
-            //     }
-            //     this.haveChangesBeenMade = true;
-            //     this.massDataEntryDelete = true;
-            dataGrid.deleteRow(indices[0]);
-            // this.massDataEntryDelete = true;
+            if (rows.length > 1 && this.massDataEntry) {
+                this.messageDialogBoxService.show(this.getVariMessage('DELETE_LL_RECORDS_CONFIRM'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        for (var i = 0; i < rows.length; i++) {
+                            for (var j = 0; j < this.tcLowerLevelList.length; j++) {
+                                if (rows[i].llsn == this.tcLowerLevelList[j].llsn) {
+                                    rows[i].isDeleted = true;
+                                    this.deletedLowerLevelList.push(rows[i]);
+                                    this.tcLowerLevelList.splice(j, 1);
+                                    break;
+                                }
+                            }
+                        }
+                        this.haveChangesBeenMade = true;
+                        // this.massDataEntryDelete = true;
+                    }
+                });
+            } else if (!this.massDataEntry) {
+                dataGrid.deleteRow(indices[0]);
+            }
         });
 
         //  dataGrid.refresh();

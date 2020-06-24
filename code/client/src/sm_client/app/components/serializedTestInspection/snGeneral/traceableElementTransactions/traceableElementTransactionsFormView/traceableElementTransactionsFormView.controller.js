@@ -528,22 +528,30 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
     supplierFindFormGridClickOK(supplierRowData) {
         if (supplierRowData) {
             this.record.compvend = supplierRowData.supplierNumber;
+            this.updateSiteCode();
             this.dataModified();
         }
     }
 
+    updateSiteCode () {
+        if (this.record.compvend) {
+            this.siteCodeList = [];
+            this.validateSupplierAndGetSiteCodes();
+        }
+    }
+
     validateSupplierAndGetSiteCodes() {
-        if (this.record && this.record.supplier) {
+        if (this.record && this.record.compvend) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.record.supplier
+                "supplier":     this.record.compvend
             };
-            this.traceableElementTransactionsFormViewService.validateSupplier(params).then(data => {
-                this.domain.siteCodeList = data.siteCodeList || [];
-                this.record.siteCode = "";
-                if (this.domain.siteCodeList && this.record.siteCode && this.domain.siteCodeList.indexOf(this.record.siteCode) < 0) {
+            this.dataService.getSupplierName(params).then(data => {
+                this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+                if (this.siteCodeList && this.record.siteCode && this.siteCodeList.indexOf(this.record.siteCode) < 0) {
                     this.record.siteCode = "";
                 }
+                this.siteCodeList.sort();
             });
         }
     }
