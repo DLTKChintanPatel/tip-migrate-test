@@ -1,4 +1,4 @@
-// LINT_TAG D86EEAFC6A5492E3DAD0492A76FA7867B854C9ED6FCF2F211A5ADA1FD72B8172
+// LINT_TAG 52BC79ECB49174931FD04D79DDDC57CB98C64776B933AAF6835F919676C61019
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -147,6 +147,7 @@ class DashboardService {
                     if (options.data.workOrderCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
                             .click(function () {
                                 let navigateToState = 'app.workinstruction.workinstructionquery';
                                 options.data.menuAccessMap = 'SFEfrmSfeWorkInstructions822';
@@ -166,6 +167,7 @@ class DashboardService {
                     if (options.data.ncCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
                             .click(function () {
                                 //Do something with options.data;
                                 let params = {
@@ -209,6 +211,7 @@ class DashboardService {
                     if (options.data.ncTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
                             .click(function () {
                                 //Do something with options.data;
                                 let params = {
@@ -252,6 +255,7 @@ class DashboardService {
                     if (options.data.caCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
                             .click(function () {
                                 //Do something with options.data;
                                 let params = {
@@ -295,6 +299,7 @@ class DashboardService {
                     if (options.data.caTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
                             .click(function () {
                                 //Do something with options.data;
                                 let params = {
@@ -338,6 +343,7 @@ class DashboardService {
                     if (options.data.chCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
                             .click(function () {
                                 //Do something with options.data;
                                 let params = {
@@ -381,6 +387,7 @@ class DashboardService {
                     if (options.data.amCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
                             .click(function () {
                                 //Do something with options.data;
                                 let params = {
@@ -419,6 +426,7 @@ class DashboardService {
                     if (options.data.dmCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
                             .click(function () {
                                 //Do something with options.data;
                                 let params = {
@@ -477,6 +485,7 @@ class DashboardService {
                     if (options.data.manufacturingPlanCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
                             .click(function () {
                                 //Do something with options.data;
                                 let params = {
