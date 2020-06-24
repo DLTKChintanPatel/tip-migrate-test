@@ -5,24 +5,24 @@
                 <div class="col-sm-3">
                     <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Show_Complimentary_Close', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             {{vm.vari[0].SHOW_COMPLIMENTARY_CLOSE}}
-                            <input type="checkbox" id="showCompClose" ng-disabled="vm.closingService.isLetterReadOnly" ng-model="vm.closingService.commAdminData.showCompClose" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                            <input type="checkbox" id="showCompClose" ng-disabled="vm.closingService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.closingService.commAdminData.showCompClose" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
                     </label>
                 </div>
     
                 <div class="col-sm-5">
-                    <input type="text" size="30" ng-disabled="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showCompClose == 'F'" class="form-control input-sm" id="compClose" ng-model="vm.closingService.commAdminData.compClose" ng-change="vm.updateField()" name="compClose" autocomplete="off">
+                    <input type="text" size="30" ng-disabled="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showCompClose == 'F' || vm.domain.isScreenReadOnlyForAdmin" class="form-control input-sm" id="compClose" ng-model="vm.closingService.commAdminData.compClose" ng-change="vm.updateField()" name="compClose" autocomplete="off">
                 </div>
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-3">
                     <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Show_Author', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             {{vm.vari[0].SHOW_AUTHOR}}
-                            <input type="checkbox" id="showAuthor" ng-disabled="vm.closingService.isLetterReadOnly" ng-model="vm.closingService.commAdminData.showAuthor" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                            <input type="checkbox" id="showAuthor" ng-disabled="vm.closingService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.closingService.commAdminData.showAuthor" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
                         </label>
                 </div>
     
                 <div class="col-sm-5">
-                    <input type="text" size="40" ng-disabled="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showAuthor == 'F'" class="form-control input-sm" id="author" ng-model="vm.closingService.commAdminData.author" ng-change="vm.updateField()" name="author" autocomplete="off">
+                    <input type="text" size="40" ng-disabled="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showAuthor == 'F' || vm.domain.isScreenReadOnlyForAdmin" class="form-control input-sm" id="author" ng-model="vm.closingService.commAdminData.author" ng-change="vm.updateField()" name="author" autocomplete="off">
                 </div>
             </div>
     
@@ -30,17 +30,17 @@
                 <div class="col-sm-3">
                     <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Show_Aut_Title', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
                             {{vm.vari[0].SHOW_AUTHORS_TITLE}}
-                            <input type="checkbox" id="showAuthorTitle" ng-disabled="vm.closingService.isLetterReadOnly" ng-model="vm.closingService.commAdminData.showAuthTitle" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                            <input type="checkbox" id="showAuthorTitle" ng-disabled="vm.closingService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.closingService.commAdminData.showAuthTitle" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
                     </label>
                 </div>
     
                 <div class="col-sm-5">
-                    <input type="text" size="60" ng-disabled="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showAuthTitle == 'F'" class="form-control input-sm" id="authorTitle" ng-model="vm.closingService.commAdminData.authTitle" ng-change="vm.updateField()" name="authorTitle" autocomplete="off">
+                    <input type="text" size="60" ng-disabled="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showAuthTitle == 'F' || vm.domain.isScreenReadOnlyForAdmin" class="form-control input-sm" id="authorTitle" ng-model="vm.closingService.commAdminData.authTitle" ng-change="vm.updateField()" name="authorTitle" autocomplete="off">
                 </div>
             </div>
             <div class="col-sm-12">
                 <label ng-mouseenter="vm.openHelpInfo('Show_Closing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                    <input type="checkbox" id="showClosing" ng-disabled="vm.closingService.isLetterReadOnly" ng-model="vm.closingService.commAdminData.showCloseMtsn" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                    <input type="checkbox" id="showClosing" ng-disabled="vm.closingService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.closingService.commAdminData.showCloseMtsn" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
                         {{vm.vari[0].SHOW_CLOSING}}
                     </label>
             </div>
@@ -52,7 +52,7 @@
                     <label for="footerLines" ng-mouseenter="vm.openHelpInfo('In_Footer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BLANK_LINES_IN_FOOTER}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" validate-number class="form-control input-sm" id="footerLines" ng-disabled="vm.closingService.isLetterReadOnly" ng-model="vm.closingService.commAdminData.dfltLinesFooter" ng-change="vm.updateField()">
+                    <input type="text" validate-number class="form-control input-sm" id="footerLines" ng-disabled="vm.closingService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.closingService.commAdminData.dfltLinesFooter" ng-change="vm.updateField()">
                 </div>
             </div>
         </div>
