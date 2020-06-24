@@ -1,4 +1,4 @@
-// LINT_TAG B14B257941092F7500F82FE5D6DF01FF0D1F4B0BE918BC5C05AC89DF89D2D03B
+// LINT_TAG D6CD12DC127EB02D63A06D59637DF2403435734FD383A5DC75268A46C8CBF8D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import com.tiptech.tipqaservices.dto.DashboardUserTrendDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.DashboardUserTrendInsertRequestDTO;
 import com.tiptech.tipqaservices.dto.GDashboardConfigListForCreateResponseDTO;
 import com.tiptech.tipqaservices.dto.ReorderDashboardTrendRequestDTO;
+import com.tiptech.tipqaservices.dto.RefreshDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardReponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardRequestDTO;
 import com.tiptech.tipqaservices.service.DashboardService;
@@ -423,6 +424,22 @@ public class DashboardController {
         try{
             if (request != null && request.validate()) {
                 response.setTrendDataList(dashboardService.getQueryFields(request.getDrillDownTable()));
+            } else if (request == null) {
+                response.setMessage("No request information received.");
+            }
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dashboard/refreshTrendData", method = RequestMethod.PUT)
+    public @ResponseBody DashboardTrendDataListResponseDTO refreshTrendDataforDataset(@RequestBody RefreshDataRequestDTO request) {
+        DashboardTrendDataListResponseDTO response =  new DashboardTrendDataListResponseDTO();
+        try{
+            if (request != null && request.validate()) {
+                response.setTrendDataList(dashboardService.refreshDashboardUserTrendDataForDataset(request));
             } else if (request == null) {
                 response.setMessage("No request information received.");
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 85B87A9534331D560D1395F97FF7FB4173395420D2A909C86D4854C65BD278D7
+// LINT_TAG EB26CE3887B8312B3461AAE33C03F90EC23EC8B0FE7DAF1FAD3D31052DA23704
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,6 +40,7 @@ import com.tiptech.tipqadatamodel.dto.DashboardDrillDownDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DashboardTrendDataDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QFieldWithDBInfo;
@@ -62,6 +63,7 @@ import com.tiptech.tipqaservices.dto.DashboardTrendDataListResponseDTO;
 import com.tiptech.tipqaservices.dto.DashboardUserTrendDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.DashboardUserTrendInsertRequestDTO;
 import com.tiptech.tipqaservices.dto.GDashboardConfigListForCreateResponseDTO;
+import com.tiptech.tipqaservices.dto.RefreshDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardReponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardRequestDTO;
 import static com.tiptech.tipqaservices.service.QueryService.logger;
@@ -439,13 +441,13 @@ public class DashboardService {
             try {
                 String query = gDashBoardConfigWeb.getQuery().getSubString(1, (int) gDashBoardConfigWeb.getQuery().length());
                 if("T".equals(dashboardResponseDTO.getIsDefined())) {
-                GDashboardConfigWebQuery queryObj = new ObjectMapper().readValue(query, GDashboardConfigWebQuery.class);
-                dashboardResponseDTO.setQueryType(queryObj.getQueryType());
-                dashboardResponseDTO.setExecuteBusinessUnit(queryObj.getExecuteBusinessUnit());
+                    GDashboardConfigWebQuery queryObj = new ObjectMapper().readValue(query, GDashboardConfigWebQuery.class);
+                    dashboardResponseDTO.setQueryType(queryObj.getQueryType());
+                    dashboardResponseDTO.setExecuteBusinessUnit(queryObj.getExecuteBusinessUnit());
                     dashboardResponseDTO.setColumnList(queryObj.getColumnList());
-                dashboardResponseDTO.setConditions(queryObj.getConditions());
-                dashboardResponseDTO.setAggregateColumn(queryObj.getAggregateColumn());
-                dashboardResponseDTO.setAggregateFunction(queryObj.getAggregateFunction());
+                    dashboardResponseDTO.setConditions(queryObj.getConditions());
+                    dashboardResponseDTO.setAggregateColumn(queryObj.getAggregateColumn());
+                    dashboardResponseDTO.setAggregateFunction(queryObj.getAggregateFunction());
                 }else{
                     dashboardResponseDTO.setFreeFormQuery(query);
                     dashboardResponseDTO.setExecuteBusinessUnit(gDashBoardConfigWeb.getExecuteBusinessUnit());
@@ -1207,7 +1209,7 @@ public class DashboardService {
             }else if(e instanceof ClassCastException){
                 response.setMessage(PropertyUtil.getString("NON_INTEGER_ERROR"));
             }else{
-                response.setMessage(PropertyUtil.getString("SQL_ERROR"));
+                response.setMessage(PropertyUtil.getString("SQL_ERROR").replace("%s", e.getMessage()));
             }
             LOGGER.error(e.getMessage(), e);
         }
@@ -1293,5 +1295,11 @@ public class DashboardService {
             default:
                 return "";
         }
+    }
+
+    public List<DashboardTrendDataDTO> refreshDashboardUserTrendDataForDataset(RefreshDataRequestDTO request){
+        List<DashboardTrendDataDTO> response = new ArrayList<>();
+        response.add(gDashboardUserWebDAO.getDashboardTrenInfoForParticularDataset(request.getLoginid(), request.getItemId()));
+        return response;
     }
 }
