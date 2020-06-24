@@ -1,4 +1,4 @@
-// LINT_TAG B3EBD371075ED94EF6BD8B1F95B59C2EAB58C13B764F755442D3494BAA86B265
+// LINT_TAG 1C403DD58BABC13082E980D386DD6312A88BB4514995D500961CC2D59C339961
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -59,6 +59,7 @@ class DashboardController extends ComponentController {
         this.currentSelectedActionCountGridRow = null;
         this.reqLoginId = this.userData.loginId;
         this.viewSupervised = false;
+        this.approvalGroupAssginedGridData = [];
         $scope.$on('LANGUAGE_READY', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
             self.sfeDashboardGridConfig = self.opListGetGridConfig();
@@ -189,6 +190,12 @@ class DashboardController extends ComponentController {
             if (self.actionCountGridData && self.actionCountGridData.length > 0 ) {
                 e.component.selectRowsByIndexes( 0 );
                 self.currentSelectedActionCountGridRow = e.component.getSelectedRowsData(0)[0];
+                if (self.currentSelectedActionCountGridRow) {
+                    self.changeLabelOfuserSupervisedBy(self.currentSelectedActionCountGridRow.loginid);
+                }
+                self.loadApprovalGroupGirdData(self.currentSelectedActionCountGridRow);
+            } else {
+                self.approvalGroupAssginedGridData = [];
             }
         };
         gridConfig.editing = {
@@ -199,6 +206,8 @@ class DashboardController extends ComponentController {
         gridConfig.onRowClick = ( e ) => {
             if ( e.data ) {
                 self.currentSelectedActionCountGridRow = e.data;
+                self.changeLabelOfuserSupervisedBy(self.currentSelectedActionCountGridRow.loginid);
+                self.loadApprovalGroupGirdData(self.currentSelectedActionCountGridRow);
             }
         };
         gridConfig.height = 200;
@@ -1292,6 +1301,26 @@ class DashboardController extends ComponentController {
             getToolBarConfig( e, self, self.approvalGroupAssginedGridContainter, self.approvalGroupAssginedGridGenericName, self.gridConfigList, self.vari[0] );
         };
         return gridConfig;
+    }
+
+    loadApprovalGroupGirdData(rowData) {
+        if (this.isNullOrEmpty(rowData)) {
+            return;
+        }
+        let params = {
+            "loginid":        rowData.loginid,
+            "businessUnit":   rowData.businessUnit,
+            "viewSupervised": false
+        };
+        this.dashboardService.getApprovalGroupGridData(params).then(data => {
+            this.approvalGroupAssginedGridData = [];
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.approvalGroupAssginedGridData = data.records;
+            }
+        });
     }
 
     loadTrendGrid(params) {

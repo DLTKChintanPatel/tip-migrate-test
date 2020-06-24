@@ -1,5 +1,5 @@
 
-// LINT_TAG 9B742EBBFC16456CADD8B97DDB9659C2326A7AC324CA4AB999D6349AFEF2D56F
+// LINT_TAG EC4FE235A0CEE0A5AD6B3530013AB689362444BEA5F3C8AD0F1CFF9711E630C5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8813,6 +8813,10 @@ class DataService {
 
     getColumnListForFreeForm(params) {
         return this.doPut('dashboard/getColumnList', params);
+    }
+
+    getActionCountsForApporvalGroup(params) {
+        return this.doPut('dashboard/getActionCountsForApprovalGroup', params);
     }
 
     static factory($q, $http, restService) {

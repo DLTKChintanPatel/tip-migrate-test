@@ -1,4 +1,4 @@
-// LINT_TAG 52BC79ECB49174931FD04D79DDDC57CB98C64776B933AAF6835F919676C61019
+// LINT_TAG C07F30ACE734530672303CF86FF717C027DBB7AD5D6551250FD6E485BBE8FE44
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1446,6 +1446,10 @@ class DashboardService {
 
     reorderDashboardTrendRows(params) {
         return this.dataservice.reorderDashboardTrendRows(params).then(result => result.data);
+    }
+
+    getApprovalGroupGridData(params) {
+        return this.dataservice.getActionCountsForApporvalGroup(params).then(result => result.data);
     }
     //
     static factory(dataService) {
