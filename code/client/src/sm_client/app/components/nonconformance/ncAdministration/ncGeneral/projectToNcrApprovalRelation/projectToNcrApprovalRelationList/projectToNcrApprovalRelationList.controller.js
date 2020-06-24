@@ -86,7 +86,8 @@ class projectToNcrApprovalRelationListController extends projectToNcrApprovalRel
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
-                self.getProjectData(self.domain.selectedProject, true);
+                self.navigateToResultRelTab();
+                // self.getProjectData(self.domain.selectedProject, true);
             } else {
                 self.domain.selectedProjectIndex = self.domain.projectList.indexOf(e.data);
                 self.domain.selectedProject = e.data;

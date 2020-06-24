@@ -1,4 +1,4 @@
-// LINT_TAG 43D6D9308FEC27AC6D82DFD247BFF6096F5C1234F8FD51DA84589A5EC8BC6DDD
+// LINT_TAG A48320F84FC78638B472806506177A3F7D0E29F06271F97345E8840EE3AA80CB
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -185,6 +185,7 @@ class ReceivingInspectionCriteriaService {
             "alignment":    'center',
             "minWidth":     '100',
             "dataField":    'measure',
+            "dataType":     'string',
             "caption":      lang.VARIABLE_ACTUAL,
             "cellTemplate": function ( container, options ) {
                 if (options.data.measure != null && options.data.minDecimalPrecision != null) {
@@ -331,7 +332,7 @@ class ReceivingInspectionCriteriaService {
             "minWidth":           '100',
             "dataField":          'faiComplete',
             "caption":            lang.FAI_COMPLETE,
-            "visible":            (riSetup.activateFirstArticle == 'T') ? true : false,
+            // "visible":            (riSetup.activateFirstArticle == 'T') && (inspectionData.iitype == 'F') ? true : false,
             "calculateCellValue": (data) => {
                 let cellValue = (data.faiComplete == 'T') ? true : false;
                 return cellValue;

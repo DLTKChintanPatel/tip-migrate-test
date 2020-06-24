@@ -1,4 +1,4 @@
-// LINT_TAG 9BF1C80C8631FAC366D9EF31D9B0C80C278731EB6888AC131A14F3C4C62A6F53
+// LINT_TAG 6C2FF6995AA53CECBBF8C22CA3E4C69C54B819F5BDB70E016ECFC1204D579FC1
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -624,7 +624,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
     }
 
     convertToDecimalPlaces ( fieldValue ) {
-        if ( fieldValue && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0 ) {
+        if ( fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0 ) {
             return parseFloat( fieldValue ).toFixed( this.critRecord.minimumDecimalPrecision );
         }
         return fieldValue;

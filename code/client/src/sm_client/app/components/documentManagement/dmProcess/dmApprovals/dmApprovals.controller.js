@@ -265,6 +265,9 @@ class DmApprovalsController extends dmProcessController {
                 }
             } else {
                 this.domain.dmData.approvals = data.data.dmApprGroup;
+                if (data.data.dmDocument) {
+                    this.domain.dmData.dmRecord = angular.copy(data.data.dmDocument);
+                }
                 //reset domain copy
                 this.domain.makeDmCopy();
                 let gridInstance = getGridInstance(this.dmApprovalsGridContainer);

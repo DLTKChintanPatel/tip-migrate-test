@@ -1,4 +1,4 @@
-// LINT_TAG B53A820F174C89CC88613A01BE06DACDFC466F73436D2D7633DAF16339D0C437
+// LINT_TAG 2174DC96CF0E792D4AAEC18906294C64D66AD711CFCFCFD1C443655932C70CD7
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -4447,7 +4447,15 @@ class ncDispositionController extends NonconformanceController {
             this.domain.isNcCreating = false;
             this.domain.isNcCreateInit = false;
             this.ncLineItem = this.ncData.nclinesD[this.scope.currentNumber] = jQuery.extend( true, {}, this.ncLineItemOrig );
-            this.$state.go(this.goingToStateWithoutSaving, {});
+            if (this.ncRecord.ncsn) {
+                super.unlockNc(this.ncRecord.ncsn, true);
+                if (this.ncRecord) {
+                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                }
+            }
+            this.timeout(() => {
+                this.$state.go(this.goingToStateWithoutSaving, {});
+            }, 100);
         }
     }
 

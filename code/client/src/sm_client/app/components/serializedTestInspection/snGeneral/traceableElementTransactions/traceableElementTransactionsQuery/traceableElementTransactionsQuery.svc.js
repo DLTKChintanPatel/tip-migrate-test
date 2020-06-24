@@ -1,4 +1,4 @@
-// LINT_TAG ECD4B8357146FC7F5C6A7337AC9F5D201A9461BC8B8EE26588B9EEDE77444348
+// LINT_TAG 5351D03B80D0E46E2249EBD489544CBDDAD38C410DD236EA181EC03E4F1D1F64
 'use strict';
 import $log from 'hlog';
 
@@ -7,7 +7,7 @@ class traceableElementTransactionsQueryService {
         this.dataService = dataService;
     }
 
-    getTraceElemTransactionsQueryResult(request){
+    getTraceElemTransactionsQueryResult(request) {
         return this.dataService.getTraceElemTransactionsQueryResult(request).then(result => result.data);
     }
 
@@ -20,6 +20,5 @@ class traceableElementTransactionsQueryService {
     }
 }
 
-
-traceableElementTransactionsQueryService.factory.$inject = ['dataService'];
+traceableElementTransactionsQueryService.factory.$inject = [ 'dataService' ];
 export default traceableElementTransactionsQueryService;
