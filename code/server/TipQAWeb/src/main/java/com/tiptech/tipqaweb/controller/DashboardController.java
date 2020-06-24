@@ -1,4 +1,4 @@
-// LINT_TAG 63B634019DC0C9510F3267D51574B0EF423676BB10F1F7E91A968F85516DDC17
+// LINT_TAG B7E02192EF4459C7F80A637726BB3A00A4413E449FFCDD81CCEF528683348743
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -403,7 +403,7 @@ public class DashboardController {
         ColumnListResponseDTO response =  new ColumnListResponseDTO();
         try{
             if (request != null && request.validate()) {
-                response.setTrendDataList(dashboardService.getQueryFields(request.getQueryType()));
+                response.setTrendDataList(dashboardService.getQueryFields(request.getDrillDownTable()));
             } else if (request == null) {
                 response.setMessage("No request information received.");
             }

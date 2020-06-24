@@ -24,7 +24,7 @@
        <property name="fieldName" type="string">
       <column name="FIELDNAME" length="64"/>
     </property>
-    <property name="slope" type="big_decimal">
+    <property name="slope" type="java.lang.Long">
       <column name="SLOPE" precision="15" scale="4">
         <comment>The computed slope of data points over time.</comment>
       </column>

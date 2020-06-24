@@ -1,4 +1,4 @@
-// LINT_TAG D2716B96F30A8C0986480ABB684332BF9AB34FD79B22E7D17CE03A1EDABB8E1F
+// LINT_TAG 710B50B6C6215FEAD94DF13CBC3A6D56E64CB4CDEEC7D012C1A6F08284579395
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -956,9 +956,11 @@ public class DashboardService {
 
     public DashboardTrendDataListResponseDTO deleteDashboardUserTrendData(DashboardUserTrendDeleteRequestDTO request) throws Exception {
         gDashboardUserWebDAO.deleteDashboardUserWebForUser(request.getgDashboardUserWebPk(), request.getLoginId());
-        DashboardCountRequestDTO dashboardCountRequest = new DashboardCountRequestDTO();
-        dashboardCountRequest.setLoginid(request.getLoginId());
-        return getDashboardTrendData(dashboardCountRequest);
+        ReorderDashboardTrendRequestDTO reorderDashboardTrendRequest = new ReorderDashboardTrendRequestDTO();
+        reorderDashboardTrendRequest.setLoginId(request.getLoginId());
+        reorderDashboardTrendRequest.setFromIndex(request.getDisplayOrder().intValue());
+        reorderDashboardTrendRequest.setToIndex(request.getLength().intValue());
+        return reorderDashboardTrendDataForUser(reorderDashboardTrendRequest);
     }
 
     @Transactional
@@ -1029,26 +1031,36 @@ public class DashboardService {
         return getDashboardTrendData(dashboardCountRequest);
     }
 
-    public List<QFieldWithDBInfo> getQueryFields(String queryType) throws Exception {
+    public List<QFieldWithDBInfo> getQueryFields(String tableName) throws Exception {
         List<QFieldWithDBInfo> response = new ArrayList<>();
         List<QFieldWithDBInfo> columnList;
-        columnList = queryDAO.getQueryFieldsWithDbInfo(queryType);
 
-        Map<String,String> tempInfo = new HashMap();
-        tempInfo.put("NC", "NONCONFORM");
-        tempInfo.put("AM", "AM_RECORD");
-        tempInfo.put("CA", "CORRECT");
-        tempInfo.put("SI", "IP_RECORD");
-        tempInfo.put("SM", "RI_RECORD");
-
-        String dbEntity = tempInfo.get(queryType);
-
-
-        for(QFieldWithDBInfo column : columnList){
-            if(column.getDbField().toUpperCase().startsWith(dbEntity)){
-                response.add(column);
+        String queryType = getQueryTypeFromTableName(tableName);
+        if (!StringHelper.isNullorEmpty(queryType)) {
+            columnList = queryDAO.getQueryFieldsWithDbInfo(queryType);
+            for(QFieldWithDBInfo column : columnList){
+                if(column.getDbField().toUpperCase().startsWith(tableName)){
+                    response.add(column);
+                }
             }
         }
         return response;
+    }
+
+    private String getQueryTypeFromTableName( String tableName) {
+        switch (tableName) {
+            case "NONCONFORM":
+                return "NC";
+            case "AM_RECORD":
+                return "AM";
+            case "CORRECT":
+                return "CA";
+            case "IP_RECORD":
+                return "SI";
+            case "RI_RECORD":
+                return "SM";
+            default:
+                return "";
+        }
     }
 }

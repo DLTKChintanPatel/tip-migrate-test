@@ -1,4 +1,4 @@
-// LINT_TAG 142E264E7FB30859CF52C9EFADB282E6C50F647446F1342F6EB4D0530C926328
+// LINT_TAG D54E229924F7914D47189F9C3F3F8F68947100D8BD6880914E3BEDA569971636
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -135,13 +136,15 @@ public class GDashboardConfigWebDAO extends BaseDAO {
     public List<Object[]> executeQuery(String queryStr, QueryOptionsDTO qOptions) {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(queryStr);
-        Map<String, List> vars = qOptions.getLists();
-        for (String key : vars.keySet()) {
-            query.setParameterList(key, vars.get(key));
-        }
-        Map<String, Date> dates = qOptions.getDates();
-        for (String key : dates.keySet()) {
-            query.setParameter(key, dates.get(key));
+        if (!isNull(qOptions)) {
+            Map<String, List> vars = qOptions.getLists();
+            for (String key : vars.keySet()) {
+                query.setParameterList(key, vars.get(key));
+            }
+            Map<String, Date> dates = qOptions.getDates();
+            for (String key : dates.keySet()) {
+                query.setParameter(key, dates.get(key));
+            }
         }
         return query.list();
     }
@@ -149,13 +152,15 @@ public class GDashboardConfigWebDAO extends BaseDAO {
     public Long getAggregateValue(String queryStr, QueryOptionsDTO qOptions) {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(queryStr);
-        Map<String, List> vars = qOptions.getLists();
-        for (String key : vars.keySet()) {
-            query.setParameterList(key, vars.get(key));
-        }
-        Map<String, Date> dates = qOptions.getDates();
-        for (String key : dates.keySet()) {
-            query.setParameter(key, dates.get(key));
+        if(!isNull(qOptions)) {
+            Map<String, List> vars = qOptions.getLists();
+            for (String key : vars.keySet()) {
+                query.setParameterList(key, vars.get(key));
+            }
+            Map<String, Date> dates = qOptions.getDates();
+            for (String key : dates.keySet()) {
+                query.setParameter(key, dates.get(key));
+            }
         }
         LOGGER.debug("Attempting to execute query to get aggregate value :" +query);        
         Object aggregateValue = query.uniqueResult();
@@ -164,7 +169,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         return value;
     }
     
-    public void saveDashboardValue(long itemId, String fieldName, List<Long> columnList, List<Object[]> records, Long value) {
+    public void saveDashboardValue(long itemId, String fieldName, List<Long> columnList, List<Object[]> records, Long value, Long slope) {
                 
         Session session = sessionFactory.getCurrentSession();
         GDashboardValueWeb valueWeb = new GDashboardValueWeb();
@@ -173,8 +178,12 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         valueWeb.setValue(value);        
         
         Map<String, Object> valueMap = Maps.newHashMap();
-        valueMap.put("columnList", columnList);
-        valueMap.put("values", records);
+        if (!isNull(columnList)) {
+            valueMap.put("columnList", columnList);
+        }
+        if (!isNull(records)) {
+            valueMap.put("values", records);
+        }
 
         try {
             valueWeb.setDrilldownValue(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
@@ -184,6 +193,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         }
 
         valueWeb.setFieldName(fieldName);
+        valueWeb.setSlope(slope);
 
         session.save(valueWeb);
     }
@@ -375,5 +385,15 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             result.add(new GDashboardConfigListForCreateDTO(item));
         }
         return result;
+    }
+
+    public List<GDashboardValueWeb> getAllGDashboardValueRecordForItem(long itemId) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "itemId", itemId));
+        List<OrderCondition> orders = new ArrayList<>();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "snapshotDatetime"));
+        List<GDashboardValueWeb> gDashboardValueWebList = queryList(GDashboardValueWeb.class, conditions, orders, session);
+        return gDashboardValueWebList;
     }
 }

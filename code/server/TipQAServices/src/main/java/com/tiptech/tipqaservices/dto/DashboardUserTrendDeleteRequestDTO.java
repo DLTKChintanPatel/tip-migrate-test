@@ -1,4 +1,4 @@
-// LINT_TAG 2F225D3AF459C70316D31D702E37A3D8C10A31FE014761D8FDE315E38D5C953
+// LINT_TAG E40C02A1BED982612BB83FDD17B7272EADE5F5A1AE5A5D6D2A349F1376B267AD
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
@@ -7,6 +7,8 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 public class DashboardUserTrendDeleteRequestDTO extends RequestDTO {
     private String loginId;
     private long gDashboardUserWebPk;
+    private Long length;
+    private Long displayOrder;
 
     public String getLoginId() {
         return loginId;
@@ -22,6 +24,22 @@ public class DashboardUserTrendDeleteRequestDTO extends RequestDTO {
 
     public void setgDashboardUserWebPk(long gDashboardUserWebPk) {
         this.gDashboardUserWebPk = gDashboardUserWebPk;
+    }
+
+    public Long getLength() {
+        return length;
+    }
+
+    public void setLength(Long length) {
+        this.length = length;
+    }
+
+    public Long getDisplayOrder() {
+        return displayOrder;
+    }
+
+    public void setDisplayOrder(Long displayOrder) {
+        this.displayOrder = displayOrder;
     }
 
     @Override
