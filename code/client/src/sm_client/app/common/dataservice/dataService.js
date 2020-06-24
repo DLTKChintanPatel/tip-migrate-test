@@ -1,5 +1,5 @@
 
-// LINT_TAG 5B7B955613B893075F8014364B2414ABA357886F97D2E42E13F6D2D9D549E614
+// LINT_TAG 9B742EBBFC16456CADD8B97DDB9659C2326A7AC324CA4AB999D6349AFEF2D56F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8809,6 +8809,10 @@ class DataService {
 
     reorderDashboardTrendRows(params) {
         return this.doPut('dashboard/reorderDashboardTrendRows', params);
+    }
+
+    getColumnListForFreeForm(params) {
+        return this.doPut('dashboard/getColumnList', params);
     }
 
     static factory($q, $http, restService) {

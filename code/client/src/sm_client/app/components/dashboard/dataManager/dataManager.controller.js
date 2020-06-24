@@ -1,4 +1,4 @@
-// LINT_TAG F688F4C7C1FC7EF004B7003896CD851DA9306F92737AD37A1374120A215E935
+// LINT_TAG 4509A2E4766CEE89932AA88F03E24B5C73B673AAA23C76C241E3EC0137B2D377
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -663,9 +663,13 @@ class DataManagerController extends ComponentController {
             if (this.isDrillDown) {
                 dataToBeSaved.drillDownTable = this.addDataSet.fromClause;
                 dataToBeSaved.queryType = this.getKeyByValue(this.entityMapping, this.addDataSet.fromClause);
-                this.fetchFieldsForQueryType(dataToBeSaved.queryType)
+                let params = {
+                    "queryType":    dataToBeSaved.queryType,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.dataManagerService.getColumnListForFreeForm(params)
                     .then(res => {
-                        let columnInformation = res.data;
+                        let columnInformation = res.data.columnList;
                         dataToBeSaved.columnList = [];
                         columnInformation.forEach(column => {
                             dataToBeSaved.columnList.push(column.id);
