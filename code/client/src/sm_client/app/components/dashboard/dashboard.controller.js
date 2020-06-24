@@ -1,4 +1,4 @@
-// LINT_TAG 1C403DD58BABC13082E980D386DD6312A88BB4514995D500961CC2D59C339961
+// LINT_TAG 4050A456BF2C9BE0CED2BC59D4B1EC343B88C326CAF9207B7ACCFEA7E1937246
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -10,7 +10,7 @@ import moment from 'moment';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 
 class DashboardController extends ComponentController {
-    constructor (dataService, DashboardService, $state, $stateParams, $q, $scope, $localStorage, DashboardDomain, $sessionStorage, $timeout, $element, $compile) {
+    constructor (dataService, DashboardService, $state, $stateParams, $q, $scope, $localStorage, DashboardDomain, $sessionStorage, $timeout, $element, $compile, messageDialogBoxService) {
         super('dashboard', dataService, $state, $q, $scope);
         $log.info("DashboardController");
         this.dashboardService = DashboardService;
@@ -28,6 +28,7 @@ class DashboardController extends ComponentController {
         $log.info("LoggedIn UserId", this.userData.loginId);
 
         this.setLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
 
         var self = this;
 
@@ -136,6 +137,7 @@ class DashboardController extends ComponentController {
         };
         this.loadActionCountGrid(params);
         this.loadTrendGrid(params);
+        this.refreshTrendData();
     }
 
     // stopTheOperation() {
@@ -1508,6 +1510,39 @@ class DashboardController extends ComponentController {
 
     trendDrilldownModalOkClicked() {
         angular.element("#trendDrillDownModal").modal("hide");
+    }
+
+    refreshTrendData() {
+        let refreshedList = JSON.parse(localStorage.getItem('refreshData'));
+        if(!refreshedList){
+            return;
+        }
+        refreshedList.forEach(itemId => {
+            let params = {
+                "loginid": this.userData.loginId,
+                "itemId":  itemId
+            };
+            let self = this;
+            this.dashboardService.refreshParticularTrendData(params).then(result => {
+                if (result.message) {
+                    let warningMessage = self.getVariMessage(result.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let updatedTrendData = result.trendDataList[0];
+                    let updatedIdx = -1;
+                    for (let i = 0; i < self.trendGridData.length; i++) {
+                        if (self.trendGridData[i].itemId === updatedTrendData.itemId) {
+                            self.trendGridData[i] = updatedTrendData;
+                            updatedIdx = i;
+                        }
+                    }
+                    if (updatedIdx === -1) {
+                        self.trendGridData.push(updatedTrendData);
+                    }
+                }
+            });
+        });
+        localStorage.removeItem('refreshData');
     }
 }
 export default DashboardController;

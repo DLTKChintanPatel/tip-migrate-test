@@ -1,4 +1,4 @@
-// LINT_TAG AF96EC41844D71E8852DDE19EF8FB4A99B245A46B3E470F7F8387FA504963476
+// LINT_TAG 223834746C34C271BCFECE2FCECEA595012515B71552DD59D90B8E210F7AF5B3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -102,6 +102,8 @@ class DataManagerController extends ComponentController {
         this.dataSourceForFreeForm = [ { "value": "AM_RECORD" }, { "value": "CORRECT" }, { "value": "IP_RECORD" }, { "value": "NONCONFORM" }, { "value": "RI_RECORD" } ];
 
         this.avaliableBusinessUnitList = this.getAllowedBusinessunits();
+
+        this.refreshedDataset = [];
     }
 
     setLanguage() {
@@ -1365,6 +1367,13 @@ class DataManagerController extends ComponentController {
 
     getKeyByValue(object, value) {
         return Object.keys(object).find(key => object[key] === value);
+    }
+
+    refreshData(self) {
+        if (self.lastClickedCell && self.lastClickedCell.data && self.lastClickedCell.data.gDashboardConfigWebPk) {
+            self.refreshedDataset.push(self.lastClickedCell.data.itemId);
+            localStorage.setItem('refreshData', JSON.stringify(self.refreshedDataset));
+        }
     }
 }
 export default DataManagerController;

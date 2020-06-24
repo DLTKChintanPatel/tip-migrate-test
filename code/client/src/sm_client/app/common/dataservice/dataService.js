@@ -1,5 +1,5 @@
 
-// LINT_TAG EC4FE235A0CEE0A5AD6B3530013AB689362444BEA5F3C8AD0F1CFF9711E630C5
+// LINT_TAG 688F96A43F17703009D735EDAD9567018B28836CFEBE0ECEFDE38974D02D438
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8819,6 +8819,9 @@ class DataService {
         return this.doPut('dashboard/getActionCountsForApprovalGroup', params);
     }
 
+    refreshTrendData(params) {
+        return this.doPut('dashboard/refreshTrendData', params);
+    }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
