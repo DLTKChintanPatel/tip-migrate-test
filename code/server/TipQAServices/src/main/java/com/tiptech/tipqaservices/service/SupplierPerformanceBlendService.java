@@ -412,14 +412,14 @@ public class SupplierPerformanceBlendService {
             ncRate.setWtlots(new BigDecimal(srSetup.getNcWeightLots()));
 
             BigDecimal trueRating = BigDecimal.ZERO;
-            BigDecimal finalRating = BigDecimal.ZERO;  
+            BigDecimal finalRating = BigDecimal.ZERO;
             if (!(ncRate.getTotalPieces().compareTo(BigDecimal.ZERO) == 0)){
                 trueRating = ((ncRate.getTotalPieces().subtract(ncRate.getNcPcsEval()))
-                        .divide(ncRate.getTotalPieces(), 2, BigDecimal.ROUND_HALF_UP)).multiply(ncRate.getWtPcs());
+                        .divide(ncRate.getTotalPieces(), 4, BigDecimal.ROUND_HALF_UP)).multiply(ncRate.getWtPcs()).setScale(2, BigDecimal.ROUND_HALF_UP);
             }
             if (!(ncRate.getTotalLots().compareTo(BigDecimal.ZERO) == 0)){
                 trueRating = trueRating.add(((ncRate.getTotalLots().subtract(ncRate.getNcLotsEval())).
-                        divide(ncRate.getTotalLots(), 2, BigDecimal.ROUND_HALF_UP)).multiply(ncRate.getWtlots()));
+                        divide(ncRate.getTotalLots(), 4, BigDecimal.ROUND_HALF_UP)).multiply(ncRate.getWtlots()).setScale(2, BigDecimal.ROUND_HALF_UP));
             }
             if (!(trueRating.compareTo(BigDecimal.ZERO) < 0)){
                 finalRating = trueRating;
