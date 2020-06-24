@@ -1,4 +1,4 @@
-// LINT_TAG BA98588E54FA2CA1D0FEEACC54C2519A6557D04AB6366B45B46EDAB2C248291
+// LINT_TAG AF96EC41844D71E8852DDE19EF8FB4A99B245A46B3E470F7F8387FA504963476
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -94,9 +94,9 @@ class DataManagerController extends ComponentController {
         this.entityMapping = {
             "AM": "AM_RECORD",
             "CA": "CORRECT",
-            "SI": "IP_RECORD",
+            "IP": "IP_RECORD",
             "NC": "NONCONFORM",
-            "SM": "RI_RECORD"
+            "RI": "RI_RECORD"
         };
 
         this.dataSourceForFreeForm = [ { "value": "AM_RECORD" }, { "value": "CORRECT" }, { "value": "IP_RECORD" }, { "value": "NONCONFORM" }, { "value": "RI_RECORD" } ];
@@ -663,15 +663,15 @@ class DataManagerController extends ComponentController {
             if (this.isDrillDown) {
                 dataToBeSaved.drillDownTable = this.addDataSet.fromClause;
             }
-        } 
-
-            this
-                .dataService[methodToBeCalled](dataToBeSaved)
-                .then(data => {
-                    this.lastClickedCell = null;
-                    this.loadDataManagerGrid();
-                });
         }
+
+        this
+            .dataService[methodToBeCalled](dataToBeSaved)
+            .then(data => {
+                this.lastClickedCell = null;
+                this.loadDataManagerGrid();
+            });
+    }
 
     deactivateDataSet() {
         this
