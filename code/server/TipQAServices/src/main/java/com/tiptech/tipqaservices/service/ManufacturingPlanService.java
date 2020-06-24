@@ -1,4 +1,4 @@
-// LINT_TAG 5DF347B65DEC82CD640819D399B3C85A1695D0D0D774504B1DF2A1542A1B46D8
+// LINT_TAG 1F255060AA1A045D52D9E70343673B95E9E34A8C114BFF4F4A72B37CBB8888A6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -582,7 +582,9 @@ public class ManufacturingPlanService {
         
         GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, null);
         plan.setAlternate(routeCode.getAlternate());
-        plan.setMrpRouteRev(routeCode.getMrpRouteRev());
+        if(!isNullorEmpty(routeCode.getMrpRouteRev())) {
+            plan.setMrpRouteRev(routeCode.getMrpRouteRev());
+        }
         
 //        SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
 //        savePlanReq.setManufacturingPlan(plan);
@@ -3152,6 +3154,10 @@ public class ManufacturingPlanService {
         return response;
     }
 
+    public boolean isGenericSpecificInstruction(SnSpecInstructions instruction) {
+        return (instruction.getPartNumber() != null) && (!instruction.getPartNumber().equals("N/A"));
+    }
+
     public void cloneSpecificInstructionsToPlanForOperationStep(GRouteOperationSteps step,
                                                                 GManufacturingPlan toPlan,
                                                                 List<SnSpecInstructions> instructionsList,
@@ -3164,7 +3170,28 @@ public class ManufacturingPlanService {
                 businessUnitList,
                 step.getOperationCode(),
                 null);
+        boolean cloneOnlyGenericInstructions = false; // instructions with PN = N/A or NULL
+        boolean cloneOnyInstructionsMatchedWithTargetPlan = false;
+        if(step.getPlanNumber() == null || step.getPlanNumber().equals(0L)) { // if plan 0 operation code, ref: TQ-2534
+            for(SnSpecInstructions inst : instructions) {
+                if(inst.getPartNumber() != null
+                        && toPlan.getPartNumber() != null // should not be a case; might happen if the toPlan is a mock object
+                        && inst.getPartNumber().equals(toPlan.getPartNumber())) {
+                    cloneOnyInstructionsMatchedWithTargetPlan = true;
+                    break;
+                }
+            }
+            cloneOnlyGenericInstructions = !cloneOnyInstructionsMatchedWithTargetPlan;
+        }
         for(SnSpecInstructions instruction:instructions) {
+            if (cloneOnlyGenericInstructions && isGenericSpecificInstruction(instruction)) {
+                continue;
+            }
+            if (cloneOnyInstructionsMatchedWithTargetPlan
+                    && (instruction.getPartNumber() == null || (!instruction.getPartNumber().equals(toPlan.getPartNumber())))
+            ) {
+                continue;
+            }
             ZNextId zNextIdStepSN = gRouteCodeDAO.getNext("SN_SPEC_INSTRUCTIONS", instruction.getBusinessUnit(), "SPEC_INST_SN");
             SnSpecInstructions instCopy = new SnSpecInstructions();
             BeanUtils.copyProperties(instruction, instCopy);
