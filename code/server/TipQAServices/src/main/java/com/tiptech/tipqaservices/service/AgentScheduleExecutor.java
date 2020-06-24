@@ -22,6 +22,7 @@ import java.util.concurrent.ScheduledFuture;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import java.util.*;
@@ -81,6 +82,7 @@ public class AgentScheduleExecutor implements Runnable {
     @Override
     @Scheduled(fixedDelay = 60000)
     public void run() {
+        logger.log(Level.DEBUG, "MRAS : AgentScheduleExecutor heartbeat");
         String serverName;
         List<AgentInfoDTO> agents = null;
         ScheduledExecutorService scheduler = ScheduledTaskExecutorService.getInstance();
