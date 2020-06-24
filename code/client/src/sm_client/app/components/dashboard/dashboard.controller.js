@@ -1,4 +1,4 @@
-// LINT_TAG BBA12051C9171C43435047338B488F153980DBFA8CD67D3F92F39A50645FDF1B
+// LINT_TAG 9CA4E1910AFA3ECBD5867621ED465B98D63BAD127BC51333237CE16DFECD67ED
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1336,7 +1336,9 @@ class DashboardController extends ComponentController {
         let selectedRow = dataGrid.getSelectedRowsData()[0];
         let params = {
             "loginId":             selectedRow.loginid,
-            "gDashboardUserWebPk": selectedRow.gDashboardUserWebPk
+            "gDashboardUserWebPk": selectedRow.gDashboardUserWebPk,
+            "length":              this.trendGridData.length,
+            "displayOrder":        selectedRow.displayOrder
         };
 
         this.dashboardService.deleteDashboardTrendRow(params).then(data => {
