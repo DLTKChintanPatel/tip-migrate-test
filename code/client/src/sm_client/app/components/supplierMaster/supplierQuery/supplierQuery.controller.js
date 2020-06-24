@@ -1,4 +1,4 @@
-// LINT_TAG 11569AD48E4E4B8C4395036C52D3A4B5D1CBCD0EBBA1DC25298E045B1511D24
+// LINT_TAG CFC563095BEEAE34D71AD4CEEF22C9A9F89F081E38F4770144F22AF3F4B03D31
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -80,6 +80,7 @@ class SupplierQueryController extends SupplierMasterController {
             self.loadGVendor();
             let dataGrid = getGridInstance(self.smListGridContainer);
             dataGrid.selectRows(self.domain.getCurrentSupplier(), false);
+            self.clearDone();
         });
 
         $scope.$on('SEND_QB_PREP', function(event, arg) {
@@ -154,6 +155,7 @@ class SupplierQueryController extends SupplierMasterController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             self.domain.dataEdited = false;
+            self.clearDone();
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);

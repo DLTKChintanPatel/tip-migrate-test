@@ -1,4 +1,4 @@
-// LINT_TAG 40EBBED9473C51C6A7AA34837FED354D764A2DDEE214DBEB1E088E036534D2E5
+// LINT_TAG DD253F9783A1EDD3F3F2B355360CC6B3CADE822D893BA6784883235B6F5FBB53
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -43,6 +43,18 @@ class SupplierMasterController extends ComponentController {
         this.getSuppliers();
 
         this.getPwadmin();
+    }
+
+    goDone() {
+        let sn = this.domain.fromSn;
+        let to = this.domain.doneReturn;
+        this.clearDone();
+        this.$state.go(to, { "sn": sn });
+    }
+
+    clearDone() {
+        this.domain.fromSn = null;
+        this.domain.doneReturn = null;
     }
 
     buildAccessMap() {
