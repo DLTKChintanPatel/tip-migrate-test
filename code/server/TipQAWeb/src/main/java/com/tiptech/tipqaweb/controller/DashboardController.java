@@ -1,4 +1,4 @@
-// LINT_TAG 3BB59C7D2F311370D71F575B24C15E56F8F1D9C4374CE826EDA2B358CCDCD1E0
+// LINT_TAG ACE06737771F59DD92A1D16235B242C1CF184640F25AF00B478A34A275415A7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,8 +17,8 @@ import com.tiptech.tipqadatamodel.dto.QFieldDTO;
 import com.tiptech.tipqadatamodel.dto.TestQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TestQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.QueryProcess;
+import com.tiptech.tipqaservices.dto.ColumnListResponseDTO;
 import com.tiptech.tipqaservices.dto.DashboardCountRequestDTO;
 import com.tiptech.tipqaservices.dto.DashboardCountResponseDTO;
 import com.tiptech.tipqaservices.dto.DashboardTrendDataListResponseDTO;
@@ -337,7 +337,7 @@ public class DashboardController {
             }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
-            response.setMessage(PropertyUtil.getString("SQL_ERROR"));
+            response.setMessage(e.getMessage());
         }
         return response;
     }
@@ -392,6 +392,22 @@ public class DashboardController {
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response = new DashboardTrendDataListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dashboard/getColumnList", method = RequestMethod.PUT)
+    public @ResponseBody ColumnListResponseDTO getColumnList(@RequestBody DashboardQueryDTO request) {
+        ColumnListResponseDTO response =  new ColumnListResponseDTO();
+        try{
+            if (request != null && request.validate()) {
+                response.setTrendDataList(dashboardService.getQueryFields(request.getQueryType()));
+            } else if (request == null) {
+                response.setMessage("No request information received.");
+            }
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
         return response;

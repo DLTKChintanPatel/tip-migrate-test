@@ -1,4 +1,4 @@
-// LINT_TAG 6D0C3681A4DA39A9432B7DFFBCBC63D6BFCED995C215C10C192FE78EB5589056
+// LINT_TAG 549A4E1254BD8F5B1698E7934D5427E54D455FFE2C61C1643FA6BE4937218A75
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
+import com.tiptech.tipqadatamodel.dto.QFieldWithDBInfo;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqaservices.dto.ReorderDashboardTrendRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TestQueryRequestDTO;
@@ -1025,5 +1026,28 @@ public class DashboardService {
         DashboardCountRequestDTO dashboardCountRequest = new DashboardCountRequestDTO();
         dashboardCountRequest.setLoginid(request.getLoginId());
         return getDashboardTrendData(dashboardCountRequest);
+    }
+
+    public List<QFieldWithDBInfo> getQueryFields(String queryType) throws Exception {
+        List<QFieldWithDBInfo> response = new ArrayList<>();
+        List<QFieldWithDBInfo> columnList;
+        columnList = queryDAO.getQueryFieldsWithDbInfo(queryType);
+
+        Map<String,String> tempInfo = new HashMap();
+        tempInfo.put("NC", "NONCONFORM");
+        tempInfo.put("AM", "AM_RECORD");
+        tempInfo.put("CA", "CORRECT");
+        tempInfo.put("SI", "IP_RECORD");
+        tempInfo.put("SM", "RI_RECORD");
+
+        String dbEntity = tempInfo.get(queryType);
+
+
+        for(QFieldWithDBInfo column : columnList){
+            if(column.getDbField().toUpperCase().startsWith(dbEntity)){
+                response.add(column);
+            }
+        }
+        return response;
     }
 }
