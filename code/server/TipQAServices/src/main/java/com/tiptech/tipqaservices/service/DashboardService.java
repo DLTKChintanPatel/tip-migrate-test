@@ -1,4 +1,4 @@
-// LINT_TAG 710B50B6C6215FEAD94DF13CBC3A6D56E64CB4CDEEC7D012C1A6F08284579395
+// LINT_TAG 85B87A9534331D560D1395F97FF7FB4173395420D2A909C86D4854C65BD278D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,17 +11,21 @@ import com.beust.jcommander.internal.Maps;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardChartDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardConfigWebDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardUserWebDAO;
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
+import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
+import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceBlendDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GDashboardChart;
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
@@ -49,6 +53,7 @@ import com.tiptech.tipqadatamodel.util.GDashboardConfigWebQuery;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.DashBoardSummaryDTO;
 import com.tiptech.tipqaservices.dto.DashboardCountRequestDTO;
 import com.tiptech.tipqaservices.dto.DashboardCountResponseDTO;
@@ -146,6 +151,15 @@ public class DashboardService {
     
     @Autowired
     private ManufacturingPlanDAO manufacturingPlanDAO;
+
+    @Autowired
+    private GApprovalGroupsDAO gApprovalGroupsDAO;
+
+    @Autowired
+    private RiSetupDAO riSetupDAO;
+
+    @Autowired
+    private InspectionDAO inspectionDAO;
 
     public List<DashboardResponseDTO> getQueries(String loginId, String businessUnit) throws SQLException {
         return gDashboardConfigWebDAO.getQueries()
@@ -749,7 +763,224 @@ public class DashboardService {
         }
         return "";
     }
-    
+    @Transactional
+    public DashboardCountResponseDTO getActionCountsForApporvalGroup(DashboardCountRequestDTO req) {
+        DashboardCountResponseDTO response = new DashboardCountResponseDTO();
+
+        Session session = sessionFactory.getCurrentSession();
+
+        List<String> logins = new ArrayList<>();
+        logins.add(req.getLoginid());
+        String businessUnit = req.getBusinessUnit();
+        AcIdsBum user = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(session, req.getLoginid(), businessUnit);
+
+        List<DashboardActionCountDTO> result = new ArrayList<>();
+
+        Map<String,Map<String,Integer>> mapMap;
+        Map<String,Integer> userMap;
+
+        List<String> allowedApprovalGroupsList = null;
+        if(user != null) {
+            allowedApprovalGroupsList = manufacturingPlanService.getApprovalGroupsBySecurityGroup(user.getLoginid(), user.getBusinessUnit(), true);
+            List<String> businessUnitList = new ArrayList();
+            businessUnitList.add(user.getBusinessUnit());
+
+            if(allowedApprovalGroupsList != null && allowedApprovalGroupsList.size() > 0) {
+                for(String allowedApprovalGroup : allowedApprovalGroupsList) {
+                    //For Plan
+                    List <String> approvalGroups = new ArrayList<>();
+                    approvalGroups.add(allowedApprovalGroup);
+                    List<ManufacturingPlanDTO> approvalListForPlan = manufacturingPlanDAO.getManufacturingPlanForDashBoard(approvalGroups,
+                            user.getBusinessUnit(),
+                            businessUnitList);
+
+                    if (approvalListForPlan.size() > 0) {
+                        DashboardActionCountDTO dto = getDACDTO(user.getBusinessUnit(), allowedApprovalGroup, result);
+                        dto.setManufacturingPlanCount(approvalListForPlan.size());
+                    }
+
+                    //For Work Order
+                    List<GPlanAppr> approvalListForWorkOrder = manufacturingPlanDAO.getGPlanApprovalList("WORK ORDER",
+                            null, null, businessUnitList, false, null, null,
+                             approvalGroups)
+                            .stream()
+                            .filter(item -> item.getPlanApprovalStatus() == null)
+                            .collect(Collectors.toList());
+                    if (approvalListForWorkOrder.size() > 0) {
+                        DashboardActionCountDTO dto = getDACDTO(user.getBusinessUnit(), allowedApprovalGroup, result);
+                        dto.setWorkOrderCount(approvalListForWorkOrder.size());
+                    }
+                }
+
+                mapMap = gDashboardDAO.getNcCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), true);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        // ...
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                            dto.setNcCount(userMap.get(log));
+                        }
+                    }
+                }
+
+                mapMap = gDashboardDAO.getNcTaskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), true);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        // ...
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                            dto.setNcTaskCount(userMap.get(log));
+                        }
+                    }
+                }
+
+                mapMap = gDashboardDAO.getCaCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), true);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        // ...
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                            dto.setCaCount(userMap.get(log));
+                        }
+                    }
+                }
+
+                mapMap = gDashboardDAO.getCaTaskCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), true);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        // ...
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                            dto.setCaTaskCount(userMap.get(log));
+                        }
+                    }
+                }
+
+                mapMap = gDashboardDAO.getChCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), true);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        // ...
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                            dto.setChCount(userMap.get(log));
+                        }
+                    }
+                }
+
+                mapMap = gDashboardDAO.getAmCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), true);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        // ...
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                            dto.setAmCount(userMap.get(log));
+                        }
+                    }
+                }
+
+                mapMap = gDashboardDAO.getDmCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), true);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        // ...
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            DashboardActionCountDTO dto = getDACDTO(bu, log, result);
+                            dto.setDmCount(userMap.get(log));
+                        }
+                    }
+                }
+
+                mapMap = gDashboardDAO.getRiCriteriaCounts(session, logins, user.getBusinessUnit(), true);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        String riApprovalGrp = riSetupDAO.getSiConfig(session, bu).getApprovalGroup();
+                        int cnt = 0;
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            cnt += userMap.get(log);
+                        }
+                        if( allowedApprovalGroupsList.contains(riApprovalGrp) ) {
+                            DashboardActionCountDTO dto = getDACDTO(bu, riApprovalGrp, result);
+                            dto.setRiCriteriaCount(cnt);
+                        }
+                    }
+                }
+
+                mapMap = gDashboardDAO.getRiCommCritCounts(session, logins, user.getBusinessUnit(), true);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        String riApprovalGrp = riSetupDAO.getSiConfig(session, bu).getApprovalGroup();
+                        int cnt = 0;
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            cnt += userMap.get(log);
+                        }
+                        if( allowedApprovalGroupsList.contains(riApprovalGrp) ) {
+                            DashboardActionCountDTO dto = getDACDTO(bu, riApprovalGrp, result);
+                            dto.setRiCommCritCount(cnt);
+                        }
+                    }
+                }
+
+                mapMap = gDashboardDAO.getIpCriteriaCounts(session, logins, user.getBusinessUnit(), true);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        String ipApprovalGrp = inspectionDAO.getIpSetup(session, user.getBusinessUnit()).getApprovalGroup();
+                        int cnt = 0;
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            cnt += userMap.get(log);
+                        }
+                        if( allowedApprovalGroupsList.contains(ipApprovalGrp) ) {
+                            DashboardActionCountDTO dto = getDACDTO(bu, ipApprovalGrp, result);
+                            dto.setIpCriteriaCount(cnt);
+                        }
+                    }
+                }
+
+                mapMap = gDashboardDAO.getIpCommCritCounts(session, allowedApprovalGroupsList, user.getBusinessUnit(), true);
+                if (!mapMap.isEmpty()) {
+                    for (String bu : mapMap.keySet()) {
+                        String ipApprovalGrp = inspectionDAO.getIpSetup(session, user.getBusinessUnit()).getApprovalGroup();
+                        int cnt = 0;
+                        userMap = mapMap.get(bu);
+                        for (String log : userMap.keySet()) {
+                            cnt += userMap.get(log);
+                        }
+                        if( allowedApprovalGroupsList.contains(ipApprovalGrp) ) {
+                            DashboardActionCountDTO dto = getDACDTO(bu, ipApprovalGrp, result);
+                            dto.setIpCommCritCount(cnt);
+                        }
+                    }
+                }
+            }
+        }
+
+        result.removeIf(item -> !TipUtils.isApprovalGroup(item.getLoginid()));
+        for (DashboardActionCountDTO item : result) {
+            // fill in Group Name info
+            List<String> buList = new ArrayList<>();
+            buList.add(item.getBusinessUnit());
+            String approvalGroup = item.getLoginid();
+            String groupName = null;
+            GApprGroups gApprGroups = gApprovalGroupsDAO.getGApprovalGroups(buList, approvalGroup);
+            if(gApprGroups != null) {
+                groupName = gApprGroups.getGroupName();
+            }
+            item.setApprovalGroup(approvalGroup);
+            item.setGroupName(groupName);
+        }
+
+        response.setRecords(result);
+        return response;
+    }
+
     @Transactional
     public DashboardCountResponseDTO getActionCounts(DashboardCountRequestDTO req) {
         DashboardCountResponseDTO response = new DashboardCountResponseDTO();

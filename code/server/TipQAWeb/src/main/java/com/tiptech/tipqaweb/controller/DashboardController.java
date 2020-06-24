@@ -1,4 +1,4 @@
-// LINT_TAG B7E02192EF4459C7F80A637726BB3A00A4413E449FFCDD81CCEF528683348743
+// LINT_TAG B14B257941092F7500F82FE5D6DF01FF0D1F4B0BE918BC5C05AC89DF89D2D03B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -275,6 +275,25 @@ public class DashboardController {
         try{
             if (req != null && req.validate()) {
                 response = dashboardService.getActionCounts(req);
+                return response;
+            } else if (req == null) {
+                response = new DashboardCountResponseDTO();
+                response.setMessage("No request information received.");
+            }
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response = new DashboardCountResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dashboard/getActionCountsForApprovalGroup", method = RequestMethod.PUT)
+    public @ResponseBody DashboardCountResponseDTO getActionCountsForApporvalGroup(@RequestBody DashboardCountRequestDTO req) {
+        DashboardCountResponseDTO response = null;
+        try{
+            if (req != null && req.validate()) {
+                response = dashboardService.getActionCountsForApporvalGroup(req);
                 return response;
             } else if (req == null) {
                 response = new DashboardCountResponseDTO();

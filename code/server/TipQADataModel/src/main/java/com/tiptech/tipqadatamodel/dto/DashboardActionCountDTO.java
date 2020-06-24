@@ -1,4 +1,4 @@
-// LINT_TAG F166B0912EF839D6EB7A12EE7394974FEAA536D036ADFB1823331077CA641F61
+// LINT_TAG 5AD1B99A5EEFCAD922A5DE23C969969D3987929D013ED665C18CD87EEF6171FC
 package com.tiptech.tipqadatamodel.dto;
 
 /**
@@ -23,6 +23,8 @@ public class DashboardActionCountDTO {
     private int riCommCritCount;
     private int manufacturingPlanCount;
     private int workOrderCount;
+    private String approvalGroup;
+    private String groupName;
 
     public DashboardActionCountDTO() {
     }
@@ -155,4 +157,19 @@ public class DashboardActionCountDTO {
         this.manufacturingPlanCount = manufacturingPlanCount;
     }
 
+    public String getApprovalGroup() {
+        return approvalGroup;
+    }
+
+    public void setApprovalGroup(String approvalGroup) {
+        this.approvalGroup = approvalGroup;
+    }
+
+    public String getGroupName() {
+        return groupName;
+    }
+
+    public void setGroupName(String groupName) {
+        this.groupName = groupName;
+    }
 }

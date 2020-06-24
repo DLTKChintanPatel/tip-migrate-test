@@ -1,4 +1,4 @@
-// LINT_TAG CA07772136D987A333EC5335143029561ACCDCB3F5E06BAF9E27C8C01591D079
+// LINT_TAG 508E3F1C5A2F7F464A3614D5916399229115BC390DF5B3B84BA7BA993BEC2721
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
@@ -12,6 +12,7 @@ public class DashboardCountRequestDTO extends RequestDTO {
 
     private String loginid;
     private boolean viewSupervised;
+    private String businessUnit;
 
     public DashboardCountRequestDTO() {
     }
@@ -30,6 +31,14 @@ public class DashboardCountRequestDTO extends RequestDTO {
 
     public void setViewSupervised(boolean viewSupervised) {
         this.viewSupervised = viewSupervised;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 
     @Override
