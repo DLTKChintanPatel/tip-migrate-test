@@ -1,4 +1,4 @@
-// LINT_TAG 125733B99AEB7C476E554B3EF61D9D5909BAE89DBED8226F129AB478C6A70DD
+// LINT_TAG B3EBD371075ED94EF6BD8B1F95B59C2EAB58C13B764F755442D3494BAA86B265
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -634,10 +634,7 @@ class DashboardController extends ComponentController {
         let chartDataList = this.allChartsData['chart' + chartDetails.chartId];
         let indicatorValue = 0, startValue = 0, endValue = 100;
         if (chartDataList) {
-            chartDataList = chartDataList.sort((a, b) => {
-                return (b.Time - a.Time);
-            });
-            let gaugeChartData = chartDataList[0];
+            let gaugeChartData = chartDataList[chartDataList.length - 1]; //record of last schedual run
             indicatorValue = gaugeChartData.xAxisField;
             startValue = (gaugeChartData.xAxisField < chartDetails.alarmLow) ? (gaugeChartData.xAxisField - 10) : (chartDetails.alarmLow - 10);
             endValue = (gaugeChartData.xAxisField > chartDetails.alarmHigh) ? (gaugeChartData.xAxisField + 10) : (chartDetails.alarmHigh + 10);
@@ -657,8 +654,8 @@ class DashboardController extends ComponentController {
                 "ranges":  [
                     { "startValue": startValue, "endValue": chartDetails.alarmLow, "color": 'rgb(187, 98, 106)' }, //red
                     { "startValue": chartDetails.alarmLow, "endValue": chartDetails.alertLow, "color": 'rgb(218, 197, 153)' }, //yellow
-                    { "startValue": chartDetails.alertLow, "endValue": chartDetails.alarmHigh, "color": 'rgb(112, 179, 161)' }, //green
-                    { "startValue": chartDetails.alarmHigh, "endValue": chartDetails.alertHigh, "color": 'rgb(218, 197, 153)' },
+                    { "startValue": chartDetails.alertLow, "endValue": chartDetails.alertHigh, "color": 'rgb(112, 179, 161)' }, //green
+                    { "startValue": chartDetails.alertHigh, "endValue": chartDetails.alarmHigh, "color": 'rgb(218, 197, 153)' },
                     { "startValue": chartDetails.alarmHigh, "endValue": endValue, "color": 'rgb(187, 98, 106)' }
                 ]
             },
