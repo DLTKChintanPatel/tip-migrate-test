@@ -1,4 +1,4 @@
-// LINT_TAG C7CE5D86E05ADB422DA87536E75DA4E70C930EA56982CE860DD4729EC1B3D6DB
+// LINT_TAG 26AB685E56B67C1DD369533A72DFDE222F73DDDF6F1B0A06A9A9EC1B5BDFAFEC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -67,6 +67,32 @@ public class SnSpecInstDAO extends BaseDAO {
         query.setParameter("snsn", snsn);
         List<SnSpecInstructions> qlist = query.list();
         return qlist;
+    }
+
+    public SnSpecInstructions getSnSpecInstructionForChangeEvent(String workOrder, String businessUnit,
+                                                                        String operationCode, long stepOrder,
+                                                                        long stepOrderSub, long changeEventNum) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(
+                " SELECT * FROM SN_SPEC_INSTRUCTIONS sn1  " +
+                " WHERE WORK_ORDER = :workOrder  \n" +
+                " AND sn1.BUSINESS_UNIT = :businessUnit \n" +
+                " AND sn1.STEP_ORDER = :stepOrder \n" +
+                " AND sn1.STEP_ORDER_SUB = :stepOrderSub \n" +
+                " AND sn1.OPERATION_CODE = :operationCode \n" +
+                " AND sn1.SPEC_INST_REV = (SELECT max(SPEC_INST_REV) from SN_SPEC_INSTRUCTIONS sn2 WHERE sn1.SPEC_INST_SN = sn2.SPEC_INST_SN AND sn1.BUSINESS_UNIT = sn2.BUSINESS_UNIT and sn2.CHANGE_EVENT_NUM <= :changeEventNum) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(SnSpecInstructions.class);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("operationCode", operationCode);
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("stepOrderSub", stepOrderSub);
+        query.setParameter("changeEventNum", changeEventNum);
+        SnSpecInstructions q = (SnSpecInstructions) query.uniqueResult();
+        return q;
     }
 
     public SnSpecInstructionsExt getSpecificInstructionExt(long specInstSn, long specInstRev, String businessUnit,
