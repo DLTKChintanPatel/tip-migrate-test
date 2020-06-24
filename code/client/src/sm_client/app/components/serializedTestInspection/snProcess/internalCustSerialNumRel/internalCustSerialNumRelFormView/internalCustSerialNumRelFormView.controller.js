@@ -1,4 +1,4 @@
-// LINT_TAG 5230E8B7ED592A27AF4FB99F6BE1E94D234198D1C24EE169D8FA8D79758D8F39
+// LINT_TAG 4BF1CD6669E7CDADECF381399258E8C4D37C6811969D90B2C1550E1ABCB015DA
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRel from '../internalCustSerialNumRel.controller';
@@ -8,7 +8,7 @@ import { openContractFindForm } from '../../../../common/contractFindForm/contra
 import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
 import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../../grid/grid.controller';
-
+import { openZoomMemoForm } from '../../../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRel {
     constructor(internalCustSerialNumRelFormViewService, dataService, $state, internalcustserialnumreldomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -22,14 +22,21 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
         this.internalCustSerialNumRelFormViewService = internalCustSerialNumRelFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
         this.historyListGridContainer = this.enums.INTERNAL_CUST_SN_REL_HISTORY_LIST_GRID_CONTAINER;
         this.historyListGenericName = this.enums.INTERNAL_CUST_SN_REL_HISTORY_LIST_GENERIC_NAME;
         this.historyList = [];
 
         var self = this;
-        
+
+        this.stdTextElement = {
+            "id":            "tastdtext",
+            "isReadOnly":    false,
+            "ngChangeEvent": this.commentChanged,
+            "dataSource":    this,
+            "bindValue":     "snComments"
+        };
 
         $scope.$on( 'tip:logout', () => {
             $log.info("internalCustSerialNumRelFormView tip:logout");
@@ -45,17 +52,16 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
             }
         });
 
-
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
 
-        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.loadCommentData();
-         });
+        });
 
-         this.initAttachmentBars();
-         this.loadCommentData();
+        this.initAttachmentBars();
+        this.loadCommentData();
     }
 
     initAttachmentBars () {
@@ -74,23 +80,22 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
         this.setupAttachBars( this.snAttachmentSettings );
     }
 
-    
-    loadCommentData(){
-        if(this.domain.selectedListRow){
+    loadCommentData() {
+        if (this.domain.selectedListRow) {
             this.domain.selectedListRow.dateModifiedString = this.domain.selectedListRow ? this.frmtDateToDate(this.domain.selectedListRow.dateModified) : "";
         }
         this.loadCommentsTextData();
     }
 
-    loadCommentsTextData(){
+    loadCommentsTextData() {
         this.snAttachmentSettings.attachmentGrp = 0;
-        if(this.domain.selectedListRow){
+        if (this.domain.selectedListRow) {
             this.snAttachmentSettings.attachmentGrp = this.domain.selectedListRow.custSnAttachmentGrp;
             this.snAttachmentSettings.isViewOnly = this.isInternalCustSerialNumRelViewOnly();
             let memoTextReqDto = {
-                "moduleType": "G",
-                "rStatus": "A",
-                "mtsn": this.domain.selectedListRow.custSnMtsn,
+                "moduleType":   "G",
+                "rStatus":      "A",
+                "mtsn":         this.domain.selectedListRow.custSnMtsn,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
 
@@ -99,98 +104,101 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
                     .then(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snComments = data.memoHtml;
-                            this.domain.selectedListRow.commentsText = this.snComments
-                        }
-                        else{
+                            this.domain.selectedListRow.commentsText = this.snComments;
+                        } else {
                             this.snComments = "";
                         }
                     });
+            } else {
+                this.snComments = "";
             }
-            else{
-                this.snComments = "";                
-            }
-        }
-        else{
+        } else {
             this.snComments = "";
         }
     }
 
-    snAttachmentSaveEvent(attachmentGrp){
+    snAttachmentSaveEvent(attachmentGrp) {
         this.domain.selectedListRow.custSnAttachmentGrp = attachmentGrp;
         this.domain.selectedListRow.isCustSnAttachmentRevised = "T";
         this.dataModified();
     }
 
-    commentChanged(){
-        this.domain.selectedListRow.commentsText = this.snComments;
-        this.domain.selectedListRow.isCustSnTextRevised = "T";
-        this.dataModified();
+    openZoomMemoForm ( element ) {
+        $log.info( 'this.openZoomMemoForm' );
+        this.zoomElement = element;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
     }
 
-    openLocationFindFormModal(){
+    commentChanged(self) {
+        self.domain.selectedListRow.commentsText = self.snComments;
+        self.domain.selectedListRow.isCustSnTextRevised = "T";
+        self.dataModified();
+    }
+
+    openLocationFindFormModal() {
         angular.element("#locationQuery").modal("show");
-        openLocationFindForm(this, {"moduleType" : "SN"}, false);
+        openLocationFindForm(this, { "moduleType": "SN" }, false);
     }
 
-    locationFindFormGridClickOK(selectedRows){
-        angular.element('#locationQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
+    locationFindFormGridClickOK(selectedRows) {
+        angular.element('#locationQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.selectedListRow.locateCode = selectedRows[0].locateCode;
             this.dataModified();
         }
     }
 
-    openProjectFindFormModal(){
-        angular.element("#projectQuery").modal("show")
+    openProjectFindFormModal() {
+        angular.element("#projectQuery").modal("show");
         openProjectFindForm(this, {}, false, false);
     }
 
-    projectFindFormGridClickOK(selectedRows){
-        angular.element('#projectQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
+    projectFindFormGridClickOK(selectedRows) {
+        angular.element('#projectQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.selectedListRow.project = selectedRows[0].project;
             this.dataModified();
         }
     }
 
-    openContractFindFormModal(){
-        angular.element("#contractQuery").modal("show")
+    openContractFindFormModal() {
+        angular.element("#contractQuery").modal("show");
         openContractFindForm(this, false);
     }
 
-    contractFindFormGridClickOK(selectedRows){
-        angular.element('#contractQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
+    contractFindFormGridClickOK(selectedRows) {
+        angular.element('#contractQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.selectedListRow.contract = selectedRows[0].contract;
             this.dataModified();
         }
     }
 
-    openCustomerFindFormModal(){
-        angular.element("#customerQuery").modal("show")
+    openCustomerFindFormModal() {
+        angular.element("#customerQuery").modal("show");
         openCustomerFindForm(this);
     }
 
-    customerFindFormGridClickOK(selectedRows){
-        angular.element('#customerQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
+    customerFindFormGridClickOK(selectedRows) {
+        angular.element('#customerQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.selectedListRow.customerNumber = selectedRows[0].customer;
             this.dataModified();
         }
     }
 
-    openAuditTrail(){
-        let params ={
-            partNumber: this.domain.selectedListRow.partNumber,
-            serialnum: this.domain.selectedListRow.serialnum,
-            businessUnit: this.domain.selectedListRow.businessUnit
-        }
+    openAuditTrail() {
+        let params = {
+            "partNumber":   this.domain.selectedListRow.partNumber,
+            "serialnum":    this.domain.selectedListRow.serialnum,
+            "businessUnit": this.domain.selectedListRow.businessUnit
+        };
         this.internalcustserialnumrelservice.getGSerialAssignHistList(params).then(data =>{
-            if(data.message){
-                this.warningMessage = data.message
+            if (data.message) {
+                this.warningMessage = data.message;
                 angular.element("#warningMessTraceElementStatusQueryModal").modal("show");
-            }
-            else{
+            } else {
                 angular.element("#internalCustSnRelAuditModal").modal("show");
                 this.internalCustSnRelHistoryListGridConfig = this.getHistoryListGridConfig(this);
                 this.historyList = data.gSerialAssignAuditList;
@@ -224,7 +232,7 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.historyListGridContainer, this.historyListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -234,7 +242,6 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
         };
         return gridConfig;
     }
-   
 
     cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
@@ -260,9 +267,9 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
                 break;
         }
         return doLogout;
-     }
+    }
 
-     getEditorConfig() {
+    getEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
@@ -272,7 +279,7 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
-                    self.commentChanged();
+                    self.commentChanged(self);
                 }
             });
         };
@@ -284,7 +291,6 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
         };
         return editorConfig;
     }
-  
 }
 
 export default InternalCustSerialNumRelFormViewController;
