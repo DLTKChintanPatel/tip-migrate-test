@@ -1,4 +1,4 @@
-// LINT_TAG 9CA4E1910AFA3ECBD5867621ED465B98D63BAD127BC51333237CE16DFECD67ED
+// LINT_TAG 125733B99AEB7C476E554B3EF61D9D5909BAE89DBED8226F129AB478C6A70DD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1231,9 +1231,17 @@ class DashboardController extends ComponentController {
         // TODO: same action for Approval Count Grid
     }
 
+    hideSubModalEvent(div) {
+        angular.element("#" + div).on('hide.bs.modal', () => {
+            angular.element('#dashboardSummaryLink').trigger('click');
+            angular.element("#" + div).on('hide.bs.modal', () => {});
+        });
+    }
+
     showLoginFindFormModal() {
-        angular.element("#loginIdQuery").modal('show');
         openLoginIdFindForm(this, false);
+        angular.element("#loginIdQuery").modal('show');
+        this.hideSubModalEvent('loginIdQuery');
     }
 
     loginIdFindFormGridClickOK(selectedRows) {
