@@ -1,4 +1,4 @@
-// LINT_TAG 9CA6CECD721A81E022FA63817B3F5719828E426F6F460189380370B587A4539D
+// LINT_TAG D86EEAFC6A5492E3DAD0492A76FA7867B854C9ED6FCF2F211A5ADA1FD72B8172
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1323,7 +1323,7 @@ class DashboardService {
                     } else {
                         container.append(`${""} `);
                     }
-                    if (options.data.isDefined == "T" || options.data.drillDownTable != null) {
+                    if (options.data.isDefined == "T" || (options.data.drillDownTable != null && options.data.drillDownTable != "")) {
                         container.append(self.$compile(`<i class="glyphicon glyphicon-info-sign pull-right show-pointer" ng-click="vm.drillDownClicked(${options.rowIndex})"></i>`)(self.$scope));
                     }
                 }
