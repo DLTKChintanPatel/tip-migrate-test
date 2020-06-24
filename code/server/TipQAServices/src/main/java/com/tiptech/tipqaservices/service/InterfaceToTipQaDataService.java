@@ -1,4 +1,4 @@
-// LINT_TAG 1D13105820E3F60962E4A93FBF1D2448BD4EF93ED4E4283C1C189EA616259908
+// LINT_TAG 854F8F14FD49D7FDDE1E219884B5D763B0BD1495C608B44BC52E73EE4657D54C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2408,79 +2408,78 @@ public class InterfaceToTipQaDataService {
 
                 String[] propertiesToSkip = null;
 
-                if ("F".equals(warehouseItemRelationEnabled)) {
-                    GItemMaster itemMaster = stgItemMasterDAO.getItemMaster(businessUnit,
-                            stgItemMaster.getPartNumber());
-                    SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
-                    Boolean newRecord = !(itemMaster.getGItemMasterPk() > 0L);
-                        itemMaster.setRStatus("A");
-                        if ("D".equals(stgItemMaster.getTransType()) && !newRecord) {
-                            itemMaster.setRStatus("I");  //Inactivate the itemMaster in main table
-                        }
+                GItemMaster itemMaster = stgItemMasterDAO.getItemMaster(businessUnit,
+                        stgItemMaster.getPartNumber());
+                SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
+                Boolean newRecord = !(itemMaster.getGItemMasterPk() > 0L);
+                itemMaster.setRStatus("A");
+                if ("D".equals(stgItemMaster.getTransType()) && !newRecord) {
+                    itemMaster.setRStatus("I");  //Inactivate the itemMaster in main table
+                }
 
-                        String[] nullPropertyNames = getNullPropertyNames(stgItemMaster);
-                        String[] skipPropertyNames;
+                String[] nullPropertyNames = getNullPropertyNames(stgItemMaster);
+                String[] skipPropertyNames;
 
-
-                        if (newRecord) {
-                            itemMaster.setAppliesToFracas("F");
-                            itemMaster.setClassKDefectLimit(0L);
-                            itemMaster.setExcessiveReworkLimit(0L);
-                            itemMaster.setExcessiveDeliddingLimit(1L);
-                            itemMaster.setAllowSnSpecialChars("F");
-                            itemMaster.setAllowDupLlForAQty("F");
-                            itemMaster.setAllowQtyGreaterThanOne("F");
-                            itemMaster.setSerialNumberUniqueness("P"); // based on snsetup
-                            if (!isNull(snSetup) && !isNullorEmpty(snSetup.getSnUniqueOrSnPn()) && "S".equals(
-                                    snSetup.getSnUniqueOrSnPn())) {
-                                itemMaster.setSerialNumberUniqueness("S");
-                            }
-                            itemMaster.setPartIsOnHold("F");
-                            itemMaster.setLineReplaceableUnit("F");
-                            itemMaster.setReleased("F");
-                            itemMaster.setPromptCustSnInfo("F");
-                            itemMaster.setManageByAssetNumber("F");
-                            itemMaster.setCustomerReportable("F");
-                        } else {
-                            String[] defaultProperties = {"traceByHeatCode", "traceByTraceCode", "autoGenSerialNumber"
-                            , "itemCfeGfe", "proprietary", "traceByUid", "traceByWorkOrder", "configurationRequired",
-                             "prvntWoCloseOpenIp", "prvntWoCloseOpenNc", "prvntWoCloseMissingConfig",
-                             "prvntWoCloseIncompConfig", "prvntWoCloseDeviceConfig", "prvntWoCloseRoutedQty",
-                             "traceByShelfLife", "timeControlledItem", "softwareRequired", "hazmatControlled",
-                             "itemType", "softwareType", "setLineReplaceableUnit", "mslLevel", "cotsItem",
-                             "externallyManaged"};
-
-                            propertiesToSkip = defaultProperties;
-                        }
-
-                        applyOverwriteSettings(logId, agentInfo, stgItemMaster, itemMaster, newRecord, new HashMap<>(),
-                                propertiesToSkip);
-
-                        itemMaster.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                        itemMaster.setDateModified(dateUtils.getCurrentDBDate());
-                        itemMaster.setDesignAuthority("F");
-                        itemMaster.setReceivingOpportunityCount(1L);
-
-                        try {
-                            itemDAO.saveOrUpdateItemMaster(itemMaster, newRecord);
-                            GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExtByPk(itemMaster.getGItemMasterPk());
-                            if (gItemMasterExt == null) {
-                                gItemMasterExt = getDefaultItemMasterExt();
-                                gItemMasterExt.setPartNumber(itemMaster.getPartNumber());
-                                gItemMasterExt.setBusinessUnit(businessUnit);
-                                gItemMasterExt.setgItemMasterPk(itemMaster.getGItemMasterPk());
-                                itemDAO.saveOrUpdate(gItemMasterExt);
-                            }
-                        } catch (Exception e) {
-                            saveResult = false;
-                            errorMessage = e.getMessage();
-                            logger.error(e);
-                        }
+                if (newRecord) {
+                    itemMaster.setAppliesToFracas("F");
+                    itemMaster.setClassKDefectLimit(0L);
+                    itemMaster.setExcessiveReworkLimit(0L);
+                    itemMaster.setExcessiveDeliddingLimit(1L);
+                    itemMaster.setAllowSnSpecialChars("F");
+                    itemMaster.setAllowDupLlForAQty("F");
+                    itemMaster.setAllowQtyGreaterThanOne("F");
+                    itemMaster.setSerialNumberUniqueness("P"); // based on snsetup
+                    if (!isNull(snSetup) && !isNullorEmpty(snSetup.getSnUniqueOrSnPn()) && "S".equals(
+                            snSetup.getSnUniqueOrSnPn())) {
+                        itemMaster.setSerialNumberUniqueness("S");
+                    }
+                    itemMaster.setPartIsOnHold("F");
+                    itemMaster.setLineReplaceableUnit("F");
+                    itemMaster.setReleased("F");
+                    itemMaster.setPromptCustSnInfo("F");
+                    itemMaster.setManageByAssetNumber("F");
+                    itemMaster.setCustomerReportable("F");
                 } else {
+                    String[] defaultProperties = {"traceByHeatCode", "traceByTraceCode", "autoGenSerialNumber"
+                    , "itemCfeGfe", "proprietary", "traceByUid", "traceByWorkOrder", "configurationRequired",
+                     "prvntWoCloseOpenIp", "prvntWoCloseOpenNc", "prvntWoCloseMissingConfig",
+                     "prvntWoCloseIncompConfig", "prvntWoCloseDeviceConfig", "prvntWoCloseRoutedQty",
+                     "traceByShelfLife", "timeControlledItem", "softwareRequired", "hazmatControlled",
+                     "itemType", "softwareType", "setLineReplaceableUnit", "mslLevel", "cotsItem",
+                     "externallyManaged"};
+
+                    propertiesToSkip = defaultProperties;
+                }
+
+                applyOverwriteSettings(logId, agentInfo, stgItemMaster, itemMaster, newRecord, new HashMap<>(),
+                        propertiesToSkip);
+
+                itemMaster.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                itemMaster.setDateModified(dateUtils.getCurrentDBDate());
+                itemMaster.setDesignAuthority("F");
+                itemMaster.setReceivingOpportunityCount(1L);
+
+                try {
+                    itemDAO.saveOrUpdateItemMaster(itemMaster, newRecord);
+                    GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExtByPk(itemMaster.getGItemMasterPk());
+                    if (gItemMasterExt == null) {
+                        gItemMasterExt = getDefaultItemMasterExt();
+                        gItemMasterExt.setPartNumber(itemMaster.getPartNumber());
+                        gItemMasterExt.setBusinessUnit(businessUnit);
+                        gItemMasterExt.setgItemMasterPk(itemMaster.getGItemMasterPk());
+                        itemDAO.saveOrUpdate(gItemMasterExt);
+                    }
+                } catch (Exception e) {
+                    saveResult = false;
+                    errorMessage = e.getMessage();
+                    logger.error(e);
+                }
+
+                if ("T".equals(warehouseItemRelationEnabled)) {
                     GWarehouseToItemRel warehouseToItemRel = warehouseToItemRelDAO.getWarehouseToItemRel(businessUnit,
                             stgItemMaster.getPartNumber(), stgItemMaster.getWarehouse());
 
-                    Boolean newRecord = warehouseToItemRel.getWarehouse() == null ? true : false;
+                    newRecord = warehouseToItemRel.getWarehouse() == null ? true : false;
 
 
                     /* transType -
@@ -2489,23 +2488,20 @@ public class InterfaceToTipQaDataService {
                      D=Delete
                      */
                     warehouseToItemRel.setrStatus("A");
-                        if ("D".equals(stgItemMaster.getTransType()) && !newRecord) {
-                            warehouseToItemRel.setrStatus("I");  //Inactivate the itemMaster in main table
-                        }
-                        copyProperties(stgItemMaster, warehouseToItemRel, getNullPropertyNames(stgItemMaster));
-                        warehouseToItemRel.setDateModified(dateUtils.getDateTime());
-                        warehouseToItemRel.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                    if ("D".equals(stgItemMaster.getTransType()) && !newRecord) {
+                        warehouseToItemRel.setrStatus("I");  //Inactivate the itemMaster in main table
+                    }
+                    copyProperties(stgItemMaster, warehouseToItemRel, getNullPropertyNames(stgItemMaster));
+                    warehouseToItemRel.setDateModified(dateUtils.getDateTime());
+                    warehouseToItemRel.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
 
-                        try {
-                            saveResult = warehouseToItemRelDAO.saveOrUpdateWarehouseItemRel(warehouseToItemRel);
-                        } catch (Exception ex) {
-                            saveResult = false;
-                            errorMessage = ex.getMessage();
-                            logger.error(ex);
-                        }
-
-
-
+                    try {
+                        saveResult = warehouseToItemRelDAO.saveOrUpdateWarehouseItemRel(warehouseToItemRel);
+                    } catch (Exception ex) {
+                        saveResult = false;
+                        errorMessage = ex.getMessage();
+                        logger.error(ex);
+                    }
                 }
                 stgItemMaster.setrStatus(saveResult ? "C" : "E");
                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgItemMaster);
