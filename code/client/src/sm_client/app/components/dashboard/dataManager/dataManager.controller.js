@@ -1,4 +1,4 @@
-// LINT_TAG 4509A2E4766CEE89932AA88F03E24B5C73B673AAA23C76C241E3EC0137B2D377
+// LINT_TAG BA98588E54FA2CA1D0FEEACC54C2519A6557D04AB6366B45B46EDAB2C248291
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -235,8 +235,8 @@ class DataManagerController extends ComponentController {
             .then(data => {
                 var recordDetails = data.data;
                 var self = this;
-                if (recordDetails && recordDetails.queryType) {
-                    if (recordDetails.isDefined === "T") {
+                if (recordDetails) {
+                    if (recordDetails.isDefined === "T" && recordDetails.queryType) {
                         this.fetchOperatorsForQueryType(recordDetails.queryType).then( res => {
                             self.fieldsForQueryType = res.data.fields;
                             self.addDataSet.remainingColumns = angular.copy(self.fieldsForQueryType);
@@ -657,32 +657,14 @@ class DataManagerController extends ComponentController {
         dataToBeSaved.pointsToPlot = this.addDataSet.pointsToPlot;
 
         if (this.isFreeFormDataset) {
-            dataToBeSaved.aggregateFunction = this.getFreeFormQuery();
+            dataToBeSaved.sqlQuery = this.getFreeFormQuery();
             dataToBeSaved.businessUnit = this.addDataSet.cronBusinessUnit;
             dataToBeSaved.description = this.addDataSet.description;
             if (this.isDrillDown) {
                 dataToBeSaved.drillDownTable = this.addDataSet.fromClause;
-                dataToBeSaved.queryType = this.getKeyByValue(this.entityMapping, this.addDataSet.fromClause);
-                let params = {
-                    "queryType":    dataToBeSaved.queryType,
-                    "businessUnit": this.userData.businessUnit
-                };
-                this.dataManagerService.getColumnListForFreeForm(params)
-                    .then(res => {
-                        let columnInformation = res.data.columnList;
-                        dataToBeSaved.columnList = [];
-                        columnInformation.forEach(column => {
-                            dataToBeSaved.columnList.push(column.id);
-                        });
-                        this.dataService[methodToBeCalled](dataToBeSaved)
-                            .then(data => {
-                                this.lastClickedCell = null;
-                                this.loadDataManagerGrid();
-                            });
-                    });
             }
-        } else {
-            dataToBeSaved.drillDownTable = this.entityMapping[this.addDataSet.dataSource];
+        } 
+
             this
                 .dataService[methodToBeCalled](dataToBeSaved)
                 .then(data => {
@@ -690,7 +672,6 @@ class DataManagerController extends ComponentController {
                     this.loadDataManagerGrid();
                 });
         }
-    }
 
     deactivateDataSet() {
         this
