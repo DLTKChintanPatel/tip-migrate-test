@@ -1,4 +1,4 @@
-// LINT_TAG ACE06737771F59DD92A1D16235B242C1CF184640F25AF00B478A34A275415A7
+// LINT_TAG 63B634019DC0C9510F3267D51574B0EF423676BB10F1F7E91A968F85516DDC17
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dto.QFieldDTO;
 import com.tiptech.tipqadatamodel.dto.TestQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TestQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.QueryProcess;
 import com.tiptech.tipqaservices.dto.ColumnListResponseDTO;
 import com.tiptech.tipqaservices.dto.DashboardCountRequestDTO;
@@ -337,7 +338,7 @@ public class DashboardController {
             }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            response.setMessage(PropertyUtil.getString("SQL_ERROR"));
         }
         return response;
     }

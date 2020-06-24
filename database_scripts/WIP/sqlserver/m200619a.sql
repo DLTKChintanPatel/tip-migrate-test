@@ -5,7 +5,7 @@
        date: 06/18/2020
    versions: WEB
       issue: TWJ-10
-       desc: Add new columns in G_SETUP and AC_SECURITY_GROUP
+       desc: Add new columns in G_SETUP, AC_SECURITY_GROUP, G_DASHBOARD_CONFIG_WEB to acommodate dashboard freeform dataset and scheduling functionality
 */
 
 DECLARE @filename varchar(10)
@@ -42,6 +42,12 @@ Begin
 	if @ex < 1
 	begin
 		ALTER TABLE G_DASHBOARD_CONFIG_WEB ADD IS_DEFINED NVARCHAR(1) NOT NULL DEFAULT ('T');
+	end;
+
+	set @ex = dbo.columnExists('G_DASHBOARD_CONFIG_WEB', 'EXECUTE_BUSINESS_UNIT');
+	if @ex < 1
+	begin
+		ALTER TABLE G_DASHBOARD_CONFIG_WEB ADD EXECUTE_BUSINESS_UNIT NVARCHAR(3);
 	end;
 
 	-- ----------------------------------------------------------------------

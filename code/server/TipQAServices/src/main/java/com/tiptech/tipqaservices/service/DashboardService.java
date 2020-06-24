@@ -1,4 +1,4 @@
-// LINT_TAG 549A4E1254BD8F5B1698E7934D5427E54D455FFE2C61C1643FA6BE4937218A75
+// LINT_TAG D2716B96F30A8C0986480ABB684332BF9AB34FD79B22E7D17CE03A1EDABB8E1F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -424,16 +424,17 @@ public class DashboardService {
         if (gDashBoardConfigWeb.getQuery() != null) {
             try {
                 String query = gDashBoardConfigWeb.getQuery().getSubString(1, (int) gDashBoardConfigWeb.getQuery().length());
+                if("T".equals(dashboardResponseDTO.getIsDefined())) {
                 GDashboardConfigWebQuery queryObj = new ObjectMapper().readValue(query, GDashboardConfigWebQuery.class);
                 dashboardResponseDTO.setQueryType(queryObj.getQueryType());
                 dashboardResponseDTO.setExecuteBusinessUnit(queryObj.getExecuteBusinessUnit());
-                if("T".equals(dashboardResponseDTO.getIsDefined())) {
                     dashboardResponseDTO.setColumnList(queryObj.getColumnList());
                 dashboardResponseDTO.setConditions(queryObj.getConditions());
                 dashboardResponseDTO.setAggregateColumn(queryObj.getAggregateColumn());
                 dashboardResponseDTO.setAggregateFunction(queryObj.getAggregateFunction());
                 }else{
-                    dashboardResponseDTO.setFreeFormQuery(queryObj.getFreeFormQuery());
+                    dashboardResponseDTO.setFreeFormQuery(query);
+                    dashboardResponseDTO.setExecuteBusinessUnit(gDashBoardConfigWeb.getExecuteBusinessUnit());
                 }
             } catch (Exception e) {
                 LOGGER.info("Error reading query", e);

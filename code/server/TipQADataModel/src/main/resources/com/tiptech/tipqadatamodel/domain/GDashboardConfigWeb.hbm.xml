@@ -94,6 +94,9 @@
     <property name="isDefined" type="string">
       <column length="1" name="IS_DEFINED" not-null="true" default="'F'"/>
     </property>
+    <property name="executeBusinessUnit" type="string">
+      <column length="3" name="EXECUTE_BUSINESS_UNIT"/>
+    </property>
   </class>
 
   <database-object>

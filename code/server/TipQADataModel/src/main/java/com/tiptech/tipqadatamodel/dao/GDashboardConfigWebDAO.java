@@ -1,4 +1,4 @@
-// LINT_TAG C2035A68966581314291F144A1275BF47795A4C90D53DFCA6BB5EE5E13F32A8F
+// LINT_TAG 142E264E7FB30859CF52C9EFADB282E6C50F647446F1342F6EB4D0530C926328
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -212,6 +212,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
 
         setLimitValues(gDashboardConfigWeb, query);
 
+        if("T".equals(query.getIsDefined())){
         Map<String, Object> queryMap = Maps.newHashMap();
         if (query.getConditions() != null) {
             try {
@@ -223,15 +224,10 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(query.getQueryType())){
             queryMap.put("queryType", query.getQueryType());
         }
-        if("T".equals(query.getIsDefined())){
             gDashboardConfigWeb.setAggregateFunction(query.getAggregateFunction());
             gDashboardConfigWeb.setAggregateColumn(query.getAggregateColumn());
             queryMap.put("aggregateFunction", query.getAggregateFunction());
             queryMap.put("aggregateColumn", query.getAggregateColumn());
-        }else{
-            queryMap.put("freeFormQuery", query.getAggregateFunction());
-        }
-
         queryMap.put("columnList", query.getColumnList());
         queryMap.put("executeBusinessUnit", query.getBusinessUnit());
         try {
@@ -239,6 +235,11 @@ public class GDashboardConfigWebDAO extends BaseDAO {
                     .createClob( new ObjectMapper().writeValueAsString(queryMap)));
         } catch (Exception e) {
             LOGGER.error("Error creating json for query clob", e);
+        }
+        }else{
+            gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
+                    .createClob( query.getSqlQuery()));
+            gDashboardConfigWeb.setExecuteBusinessUnit(query.getBusinessUnit());
         }
         try {
             return (Long)sessionFactory.getCurrentSession().save(gDashboardConfigWeb);
@@ -269,6 +270,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
 
         setLimitValues(gDashboardConfigWeb, query);
 
+        if("T".equals(query.getIsDefined())){
         Map<String, Object> queryMap = Maps.newHashMap();
         if (query.getConditions() != null) {
             try {
@@ -280,15 +282,10 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(query.getQueryType())){
             queryMap.put("queryType", query.getQueryType());
         }
-        if("T".equals(query.getIsDefined())){
             gDashboardConfigWeb.setAggregateFunction(query.getAggregateFunction());
             gDashboardConfigWeb.setAggregateColumn(query.getAggregateColumn());
             queryMap.put("aggregateFunction", query.getAggregateFunction());
             queryMap.put("aggregateColumn", query.getAggregateColumn());
-        }else{
-            queryMap.put("freeFormQuery", query.getAggregateFunction());
-        }
-
         queryMap.put("columnList", query.getColumnList());
         queryMap.put("executeBusinessUnit", query.getBusinessUnit());
         try {
@@ -302,6 +299,12 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             LOGGER.error("Error creating json for query clob", e);
 
         }
+        }else{
+            gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
+                    .createClob( query.getSqlQuery()));
+            gDashboardConfigWeb.setExecuteBusinessUnit(query.getBusinessUnit());
+        }
+
 
         return saveOrUpdate(gDashboardConfigWeb);
     }

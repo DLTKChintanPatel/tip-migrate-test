@@ -5,7 +5,7 @@
        date: 06/18/2020
    versions: WEB
       issue: TWJ-10
-       desc: Add new columns in G_SETUP and AC_SECURITY_GROUP
+       desc: Add new columns in G_SETUP, AC_SECURITY_GROUP, G_DASHBOARD_CONFIG_WEB to acommodate dashboard freeform dataset and scheduling functionality
 */
 
 DECLARE 
@@ -47,7 +47,14 @@ BEGIN
 	  EXCEPTION
 	    WHEN column_exists THEN
 		  NULL;
-	  END;  
+	  END;
+	  
+	  BEGIN
+		Execute Immediate 'ALTER TABLE G_DASHBOARD_CONFIG_WEB ADD EXECUTE_BUSINESS_UNIT VARCHAR2(3 CHAR)';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;    
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

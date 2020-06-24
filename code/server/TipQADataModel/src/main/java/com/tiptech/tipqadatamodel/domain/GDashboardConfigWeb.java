@@ -1,4 +1,4 @@
-// LINT_TAG 7ABCCAA8B31845B41F323EDCDE94CE2AB2C3C2ADADE2B0C341676693DCFC8956
+// LINT_TAG CDCF87D8DACCF18BA3BF80D687B1B481257DFDF614346FD196763984B946F40B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +41,7 @@ public class GDashboardConfigWeb extends DomainBase {
     private long pointsToPlot;
     private long pointsToSave;
     private String isDefined;
+    private String executeBusinessUnit;
 
     public GDashboardConfigWeb() {
         super();
@@ -244,5 +245,13 @@ public class GDashboardConfigWeb extends DomainBase {
 
     public void setIsDefined(String isDefined) {
         this.isDefined = isDefined;
+    }
+
+    public String getExecuteBusinessUnit() {
+        return executeBusinessUnit;
+    }
+
+    public void setExecuteBusinessUnit(String executeBusinessUnit) {
+        this.executeBusinessUnit = executeBusinessUnit;
     }
 }
