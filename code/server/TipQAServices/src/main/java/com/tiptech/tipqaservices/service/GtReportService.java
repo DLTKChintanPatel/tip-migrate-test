@@ -853,14 +853,12 @@ public class GtReportService {
         
         Map parameters = new HashMap();
         parameters.put("toolType", ((gtMaster.getGtype() != null) ? gtMaster.getGtype() : ""));
-        parameters.put("toolTypeDesc", "");
-        if(gtType != null) {
-            parameters.put("toolTypeDesc", gtType.getGtypeDesc());
-        }
+        parameters.put("toolTypeDesc", ((gtType != null && gtType.getGtypeDesc() != null) ? gtType.getGtypeDesc() : ""));
+
         
         GtStockRoom stockRoom = gtStockRoomDAO.duplicateStockRoom(gtMaster.getStockRoom(), buList);
         parameters.put("stockRoom", ((gtMaster.getStockRoom() != null) ? gtMaster.getStockRoom() : ""));
-        parameters.put("StockRoomDesc", "");
+        parameters.put("StockRoomDesc", ((stockRoom != null && stockRoom.getStockRoomDesc() != null) ? stockRoom.getStockRoomDesc() : ""));
         if(stockRoom != null) {
             parameters.put("StockRoomDesc", stockRoom.getStockRoomDesc());
         }
