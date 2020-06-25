@@ -20,6 +20,8 @@ public class SnSpecInstructionsDTO {
     private Date dateModified;
     private String whoModified;
     private Image instImage;
+    private String instText;
+    private boolean editedSn = false;
 
     public SnSpecInstructionsDTO() {
     }
@@ -78,5 +80,21 @@ public class SnSpecInstructionsDTO {
 
     public void setInstImage(Image instImage) {
         this.instImage = instImage;
+    }
+
+    public String getInstText() {
+        return instText;
+    }
+
+    public void setInstText(String instText) {
+        this.instText = instText;
+    }
+
+    public boolean isEditedSn() {
+        return editedSn;
+    }
+
+    public void setEditedSn(boolean editedSn) {
+        this.editedSn = editedSn;
     }
 }
