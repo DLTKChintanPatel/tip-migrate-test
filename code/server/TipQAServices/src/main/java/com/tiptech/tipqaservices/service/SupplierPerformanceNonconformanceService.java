@@ -205,12 +205,12 @@ public class SupplierPerformanceNonconformanceService {
             ncPcsEval = ncPcsEval.add(ncRecord.getPiecesRated().multiply(scaleFactor));
             ncLotsEval = ncLotsEval.add(ncRecord.getLotsRated().multiply(scaleFactor));                    
         }
-
+            
         if (!(totalPieces.compareTo(BigDecimal.ZERO) == 0)){
-            trueRating = ((totalPieces.subtract(ncPcsEval)).divide(totalPieces, 4, BigDecimal.ROUND_HALF_UP)).multiply(wtPcs).setScale(2, BigDecimal.ROUND_HALF_UP);
+            trueRating = ((totalPieces.subtract(ncPcsEval)).divide(totalPieces, 2, BigDecimal.ROUND_HALF_UP)).multiply(wtPcs);
         }
         if (!(totalLots.compareTo(BigDecimal.ZERO) == 0)){
-            trueRating = trueRating.add(((totalLots.subtract(ncLotsEval)).divide(totalLots, 4, BigDecimal.ROUND_HALF_UP)).multiply(wtLots).setScale(2, BigDecimal.ROUND_HALF_UP));
+            trueRating = trueRating.add(((totalLots.subtract(ncLotsEval)).divide(totalLots, 2, BigDecimal.ROUND_HALF_UP)).multiply(wtLots));
         }
             
         if (!(trueRating.compareTo(BigDecimal.ZERO) < 0)){

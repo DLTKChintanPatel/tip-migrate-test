@@ -1,4 +1,4 @@
-// LINT_TAG 1BAE061CE9B09910536153F810D3DB6B6D5BB8D494E1039F5AF591621F53AF72
+// LINT_TAG B697CF74ED02B43442BCF3A607B81D4FF6E149B79DE536F7899647A2ADF4DAC8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -486,7 +486,7 @@ public class InspectionDAO extends BaseDAO {
             gHostTrans.setDateModified( dateUtils.getCurrentDBDate() );
             session.saveOrUpdate( gHostTrans );
             tx.commit();
-        } catch ( IllegalArgumentException e ) {
+        } catch ( Exception e ) {
             if ( tx != null ) {
                 tx.rollback();
             }
@@ -1344,6 +1344,10 @@ public class InspectionDAO extends BaseDAO {
 
     public IpSetup getIpSetup ( String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
+        return getIpSetup(session, businessUnit);
+    }
+
+    public IpSetup getIpSetup ( Session session, String businessUnit ) {
         StringBuilder sb = new StringBuilder( 200 );
         sb.append( " SELECT * " );
         sb.append( " FROM IP_SETUP A" );

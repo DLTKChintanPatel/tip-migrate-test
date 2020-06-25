@@ -1,4 +1,4 @@
-// LINT_TAG 5DD2612B8AD02AB9BC988BE3450D6B9D75E46289C1287282029A7ABC414AC99D
+// LINT_TAG 1E7C008B48673092F3589135AABD2B06274C0F8D7BB0DA74B6C4634B1B4689F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.QSavedQuery;
 import com.tiptech.tipqadatamodel.domain.QSavedQuerySecGrpRel;
 import com.tiptech.tipqadatamodel.domain.QTypeFields;
 import com.tiptech.tipqadatamodel.dto.QFieldDTO;
+import com.tiptech.tipqadatamodel.dto.QFieldWithDBInfo;
 import com.tiptech.tipqadatamodel.dto.QueryChoiceDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOperationDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -965,6 +966,46 @@ public class QueryDAO extends BaseDAO {
             }
             dto.setSavePublic((String) item[6]);
             response.add(dto);
+        }
+        return response;
+    }
+
+    public List<QFieldWithDBInfo> getQueryFieldsWithDbInfo (String queryType ) throws Exception {
+        List<QFieldWithDBInfo> response = null;
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 1024 );
+        sb.append( "SELECT Q_FIELD.ID, \n" );
+        sb.append( "Q_FIELD.DISPLAY_KEY, \n" );
+        sb.append( "COALESCE(Q_TYPE_FIELDS.GROUPING_KEY, Q_FIELD.GROUPING_KEY) GROUPING_KEY, \n" );
+        sb.append( "COALESCE(Q_TYPE_FIELDS.Q_OP_GROUP_NAME, Q_FIELD.Q_OP_GROUP_NAME) Q_OP_GROUP_NAME, \n" );
+        sb.append( "Q_TYPE_FIELDS.MRU_NAME, \n" );
+        sb.append( "Q_TYPE_FIELDS.MODAL_NAME, \n" );
+        sb.append( "Q_FIELD.FORCE_UPPER, \n" );
+        sb.append( "Q_FIELD.DB_FIELD \n" );
+        sb.append( "FROM Q_FIELD \n" );
+        sb.append( "INNER JOIN Q_TYPE_FIELDS ON Q_TYPE_FIELDS.Q_FIELD_ID = Q_FIELD.ID \n" );
+        sb.append( "WHERE Q_TYPE_FIELDS.Q_TYPE = :qtype \n" );
+        sb.append( "ORDER BY Q_TYPE_FIELDS.Q_ORDER" );
+
+        //logger.debug( sb.toString() );
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter( "qtype", queryType );
+
+        List<Object[]> qlist = query.list();
+        response = new ArrayList<>();
+
+        for ( Object item[] : qlist ) {
+            QFieldWithDBInfo dto = new QFieldWithDBInfo();
+            dto.setId( ( (BigDecimal) item[0] ).longValue() );
+            dto.setDisplayKey( (String) item[1] );
+            dto.setGroupingKey( (String) item[2] );
+            dto.setqOpGroupName( (String) item[3] );
+            dto.setMruName( (String) item[4] );
+            dto.setModalName( (String) item[5] );
+            dto.setForceUpper( "T".equals((String) item[6]) );
+            dto.setDbField( (String) item[7] );
+
+            response.add( dto );
         }
         return response;
     }

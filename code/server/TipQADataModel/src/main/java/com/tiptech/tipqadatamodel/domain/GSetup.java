@@ -1,4 +1,4 @@
-// LINT_TAG BB5308B5B91863772309161FA3BECAA07A548E71D3003EC69F7CBF6F6B578F97
+// LINT_TAG 820C6BACA9BA9E51F85D0D7E5A4098751A1EFFAC5585579AE49E93581870698D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -66,6 +66,7 @@ public class GSetup extends DomainBase {
      private String enableExternalTransLogging;
      private String storeAttachmentsToFile;
      private String fileStoragePath;
+     private String allowFreeFormDataset;
 
      //nonDb Field
      private String dbVersionInfo;
@@ -421,6 +422,14 @@ public class GSetup extends DomainBase {
 
     public void setFileStoragePath(String fileStoragePath) {
         this.fileStoragePath = fileStoragePath;
+    }
+
+    public String getAllowFreeFormDataset() {
+        return allowFreeFormDataset;
+    }
+
+    public void setAllowFreeFormDataset(String allowFreeFormDataset) {
+        this.allowFreeFormDataset = allowFreeFormDataset;
     }
 
     @Override

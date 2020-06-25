@@ -1,4 +1,4 @@
-// LINT_TAG DB4CBEE6AF8313020BB74DB16216A132B7D571F569151645945331B3487C3939
+// LINT_TAG D84216189EC645B587E3584D5569BF84982A6E4BDE985D823CD49828B33BDBC1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,12 +13,18 @@ import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
+import com.tiptech.tipqadatamodel.dto.GDashboardConfigListForCreateDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -55,8 +61,8 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         userQuery.setrStatus("A");
-        userQuery.setAlarmHigh(request.getHighAlarm());
-        userQuery.setAlarmLow(request.getLowAlarm());
+        userQuery.setAlarmHigh(new Long(request.getHighAlarm()));
+        userQuery.setAlarmLow(new Long(request.getLowAlarm()));
         userQuery.setDateModified(dateUtils.getCurrentDBDate());
         userQuery.setDescription("");
         userQuery.setDrilldownTable("");
@@ -131,13 +137,15 @@ public class GDashboardConfigWebDAO extends BaseDAO {
     public List<Object[]> executeQuery(String queryStr, QueryOptionsDTO qOptions) {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(queryStr);
-        Map<String, List> vars = qOptions.getLists();
-        for (String key : vars.keySet()) {
-            query.setParameterList(key, vars.get(key));
-        }
-        Map<String, Date> dates = qOptions.getDates();
-        for (String key : dates.keySet()) {
-            query.setParameter(key, dates.get(key));
+        if (!isNull(qOptions)) {
+            Map<String, List> vars = qOptions.getLists();
+            for (String key : vars.keySet()) {
+                query.setParameterList(key, vars.get(key));
+            }
+            Map<String, Date> dates = qOptions.getDates();
+            for (String key : dates.keySet()) {
+                query.setParameter(key, dates.get(key));
+            }
         }
         return query.list();
     }
@@ -145,13 +153,15 @@ public class GDashboardConfigWebDAO extends BaseDAO {
     public Long getAggregateValue(String queryStr, QueryOptionsDTO qOptions) {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(queryStr);
-        Map<String, List> vars = qOptions.getLists();
-        for (String key : vars.keySet()) {
-            query.setParameterList(key, vars.get(key));
-        }
-        Map<String, Date> dates = qOptions.getDates();
-        for (String key : dates.keySet()) {
-            query.setParameter(key, dates.get(key));
+        if(!isNull(qOptions)) {
+            Map<String, List> vars = qOptions.getLists();
+            for (String key : vars.keySet()) {
+                query.setParameterList(key, vars.get(key));
+            }
+            Map<String, Date> dates = qOptions.getDates();
+            for (String key : dates.keySet()) {
+                query.setParameter(key, dates.get(key));
+            }
         }
         LOGGER.debug("Attempting to execute query to get aggregate value :" +query);        
         Object aggregateValue = query.uniqueResult();
@@ -160,12 +170,12 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         return value;
     }
     
-    public void saveDashboardValue(long itemId, String fieldName, List<Long> columnList, List<Object[]> records, Long value) {
+    public void saveDashboardValue(long itemId, String fieldName, List<Long> columnList, List<Object[]> records, Long value, BigDecimal slope, Date curDate) {
                 
         Session session = sessionFactory.getCurrentSession();
         GDashboardValueWeb valueWeb = new GDashboardValueWeb();
         valueWeb.setItemId(itemId);
-        valueWeb.setSnapshotDatetime(utilDAO.getDBCurrentDate());
+        valueWeb.setSnapshotDatetime(curDate);
         valueWeb.setValue(value);        
         
         Map<String, Object> valueMap = Maps.newHashMap();
@@ -180,6 +190,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         }
 
         valueWeb.setFieldName(fieldName);
+        valueWeb.setSlope(slope);
 
         session.save(valueWeb);
     }
@@ -203,27 +214,39 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         gDashboardConfigWeb.setrStatus("A");
         gDashboardConfigWeb.setDateModified(utilDAO.getDBCurrentDate());
         gDashboardConfigWeb.setWhoModified(loginId);
-        gDashboardConfigWeb.setAggregateFunction(query.getAggregateFunction());
-        gDashboardConfigWeb.setAggregateColumn(query.getAggregateColumn());
+        gDashboardConfigWeb.setIsDefined(query.getIsDefined());
+        gDashboardConfigWeb.setDrilldownTable(query.getDrillDownTable());
 
+        setLimitValues(gDashboardConfigWeb, query);
+
+        if("T".equals(query.getIsDefined())){
         Map<String, Object> queryMap = Maps.newHashMap();
         if (query.getConditions() != null) {
             try {
                 queryMap.put("conditions", query.getConditions());
             } catch (Exception e) {
-                LOGGER.info("Error writeing 'conditions' as clob/string ", e);
+                LOGGER.info("Error writing 'conditions' as clob/string ", e);
             }
         }
-        queryMap.put("queryType", query.getQueryType());
+        if(!StringHelper.isNullorEmpty(query.getQueryType())){
+            queryMap.put("queryType", query.getQueryType());
+        }
+            gDashboardConfigWeb.setAggregateFunction(query.getAggregateFunction());
+            gDashboardConfigWeb.setAggregateColumn(query.getAggregateColumn());
+            queryMap.put("aggregateFunction", query.getAggregateFunction());
+            queryMap.put("aggregateColumn", query.getAggregateColumn());
         queryMap.put("columnList", query.getColumnList());
-        queryMap.put("aggregateFunction", query.getAggregateFunction());
-        queryMap.put("aggregateColumn", query.getAggregateColumn());
         queryMap.put("executeBusinessUnit", query.getBusinessUnit());
         try {
             gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
                     .createClob( new ObjectMapper().writeValueAsString(queryMap)));
         } catch (Exception e) {
             LOGGER.error("Error creating json for query clob", e);
+        }
+        }else{
+            gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
+                    .createClob( query.getSqlQuery()));
+            gDashboardConfigWeb.setExecuteBusinessUnit(query.getBusinessUnit());
         }
         try {
             return (Long)sessionFactory.getCurrentSession().save(gDashboardConfigWeb);
@@ -241,10 +264,6 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             isScheduleTypeChange = true;
         }
         gDashboardConfigWeb.setItemId(query.getQueryId());
-//		gDashboardConfigWeb.setAlarmHigh(query.getHighAlarm());
-//		gDashboardConfigWeb.setAlarmLow(query.getLowAlarm());
-//		gDashboardConfigWeb.setAlertHigh(query.getHighAlert());
-//		gDashboardConfigWeb.setAlertLow(query.getLowAlert());
 //		gDashboardConfigWeb.setNextStartTime(query.getNextStartTime());
 //		gDashboardConfigWeb.setLastRunTime(query.getLastRunTime());
         gDashboardConfigWeb.setrStatus("A");
@@ -254,22 +273,27 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         gDashboardConfigWeb.setDescription(query.getDescription());
         gDashboardConfigWeb.setWhoModified(loginId);
         gDashboardConfigWeb.setDateModified(utilDAO.getDBCurrentDate());
-        gDashboardConfigWeb.setAggregateFunction(query.getAggregateFunction());
-        gDashboardConfigWeb.setAggregateColumn(query.getAggregateColumn());
+        gDashboardConfigWeb.setDrilldownTable(query.getDrillDownTable());
 
+        setLimitValues(gDashboardConfigWeb, query);
+
+        if("T".equals(query.getIsDefined())){
         Map<String, Object> queryMap = Maps.newHashMap();
         if (query.getConditions() != null) {
             try {
                 queryMap.put("conditions", query.getConditions());
             } catch (Exception e) {
-                LOGGER.error("Error writeing 'conditions' as clob/string ", e);
+                LOGGER.error("Error writing 'conditions' as clob/string ", e);
             }
         }
-
-        queryMap.put("queryType", query.getQueryType());
+        if(!StringHelper.isNullorEmpty(query.getQueryType())){
+            queryMap.put("queryType", query.getQueryType());
+        }
+            gDashboardConfigWeb.setAggregateFunction(query.getAggregateFunction());
+            gDashboardConfigWeb.setAggregateColumn(query.getAggregateColumn());
+            queryMap.put("aggregateFunction", query.getAggregateFunction());
+            queryMap.put("aggregateColumn", query.getAggregateColumn());
         queryMap.put("columnList", query.getColumnList());
-        queryMap.put("aggregateFunction", query.getAggregateFunction());
-        queryMap.put("aggregateColumn", query.getAggregateColumn());
         queryMap.put("executeBusinessUnit", query.getBusinessUnit());
         try {
             gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
@@ -282,6 +306,12 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             LOGGER.error("Error creating json for query clob", e);
 
         }
+        }else{
+            gDashboardConfigWeb.setQuery(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
+                    .createClob( query.getSqlQuery()));
+            gDashboardConfigWeb.setExecuteBusinessUnit(query.getBusinessUnit());
+        }
+
 
         return saveOrUpdate(gDashboardConfigWeb);
     }
@@ -326,4 +356,41 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         return Lists.newArrayList();
     }
 
+    private void setLimitValues(GDashboardConfigWeb gDashboardConfigWeb, DashboardQueryDTO query){
+        gDashboardConfigWeb.setAlarmHigh(new Long(query.getHighAlarm()));
+        gDashboardConfigWeb.setAlarmLow(new Long(query.getLowAlarm()));
+        gDashboardConfigWeb.setAlertHigh(new Long(query.getHighAlert()));
+        gDashboardConfigWeb.setAlertLow(new Long(query.getLowAlert()));
+        gDashboardConfigWeb.setTrendHigh(query.getTrendHigh());
+        gDashboardConfigWeb.setTrendLow(query.getTrendLow());
+        gDashboardConfigWeb.setPointsToPlot(query.getPointsToPlot());
+        gDashboardConfigWeb.setPointsToSave(query.getPointsToSave());
+    }
+
+    public List<GDashboardConfigListForCreateDTO> getActiveGDashboardConfigWebList() {
+        List<GDashboardConfigListForCreateDTO> result = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT G_DASHBOARD_CONFIG_WEB.ITEM_ID, \n" +
+                "       G_DASHBOARD_CONFIG_WEB.DESCRIPTION \n" +
+                "   FROM G_DASHBOARD_CONFIG_WEB G_DASHBOARD_CONFIG_WEB\n" +
+                "       WHERE G_DASHBOARD_CONFIG_WEB.R_STATUS = :rStatus");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("rStatus", "A");
+        List<Object[]> queryResult = query.list();
+        for (Object item[] : queryResult) {
+            result.add(new GDashboardConfigListForCreateDTO(item));
+        }
+        return result;
+    }
+
+    public List<GDashboardValueWeb> getAllGDashboardValueRecordForItem(long itemId) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "itemId", itemId));
+        List<OrderCondition> orders = new ArrayList<>();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "gDashboardValueWebPk"));
+        List<GDashboardValueWeb> gDashboardValueWebList = queryList(GDashboardValueWeb.class, conditions, orders, session);
+        return gDashboardValueWebList;
+    }
 }

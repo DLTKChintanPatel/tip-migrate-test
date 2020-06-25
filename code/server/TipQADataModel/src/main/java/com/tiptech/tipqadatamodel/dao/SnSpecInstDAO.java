@@ -69,6 +69,32 @@ public class SnSpecInstDAO extends BaseDAO {
         return qlist;
     }
 
+    public SnSpecInstructions getSnSpecInstructionForChangeEvent(String workOrder, String businessUnit,
+                                                                 String operationCode, long stepOrder,
+                                                                 long stepOrderSub, long changeEventNum) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(
+                " SELECT * FROM SN_SPEC_INSTRUCTIONS sn1  " +
+                        " WHERE WORK_ORDER = :workOrder  \n" +
+                        " AND sn1.BUSINESS_UNIT = :businessUnit \n" +
+                        " AND sn1.STEP_ORDER = :stepOrder \n" +
+                        " AND sn1.STEP_ORDER_SUB = :stepOrderSub \n" +
+                        " AND sn1.OPERATION_CODE = :operationCode \n" +
+                        " AND sn1.SPEC_INST_REV = (SELECT max(SPEC_INST_REV) from SN_SPEC_INSTRUCTIONS sn2 WHERE sn1.SPEC_INST_SN = sn2.SPEC_INST_SN AND sn1.BUSINESS_UNIT = sn2.BUSINESS_UNIT and sn2.CHANGE_EVENT_NUM <= :changeEventNum) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(SnSpecInstructions.class);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("operationCode", operationCode);
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("stepOrderSub", stepOrderSub);
+        query.setParameter("changeEventNum", changeEventNum);
+        SnSpecInstructions q = (SnSpecInstructions) query.uniqueResult();
+        return q;
+    }
+
     public SnSpecInstructionsExt getSpecificInstructionExt(long specInstSn, long specInstRev, String businessUnit,
                                                            Session session) {
         if (session == null) {

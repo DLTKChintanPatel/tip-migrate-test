@@ -1,4 +1,4 @@
-// LINT_TAG 1D72991CE5242CF4C9B49DB7E62696AA8FA7DD56BFD35474DAD1C47DD4C81C41
+// LINT_TAG F82D800C58C61E5BEAC69AFC7AC7A00998DD551FF45D01112AB91350CC6EF1E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1578,20 +1578,8 @@ public class InterfaceCronsService extends InterfaceERPService {
             Calendar c = Calendar.getInstance();
             int month = c.get(Calendar.MONTH) == 0 ? 12 : c.get(Calendar.MONTH); //month is zero indexed
             int year = c.get(Calendar.MONTH) == 0 ? c.get(Calendar.YEAR) - 1 :  c.get(Calendar.YEAR);
-            if(tSrMonthlyResultOptions.periodPerRun != null){
-                for(Long i = tSrMonthlyResultOptions.periodPerRun; i > 0; i--) {
-                    reqList.add(new SupplierPerformanceDateListDTO(Integer.toString(month), Integer.toString(year)));
-                    if(month > 1){
-                        month--;
-                    } else {
-                        month = 12;
-                        year--;
-                    }
-                }
-            } else {
-                reqList.add(new SupplierPerformanceDateListDTO(tSrMonthlyResultOptions.MM, tSrMonthlyResultOptions.YYYY));
-            }
-            //reqList.add(new SupplierPerformanceDateListDTO(Integer.toString(month), Integer.toString(year)));
+
+            reqList.add(new SupplierPerformanceDateListDTO(Integer.toString(month), Integer.toString(year)));
 
 //            req.setRatingMonth(Integer.toString(month));
 //            req.setRatingYear(Integer.toString(year));

@@ -1,4 +1,4 @@
-// LINT_TAG 136822E056CEE03273E1A8DE327E2BBCD344ED819306C0FA70CAC5CB9E04F573
+// LINT_TAG 12830130C6B4F81ACC8640BDDD7A4297D17A0AB82A42A2D75BCFF0A9E897F625
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1028,50 +1028,43 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
     private boolean commonValidationForAutoAssignSnToWo(AgentInfoDTO agentInfo, StgWorkOrder workOrder, GItemMaster itemMaster, GItemMaster partFamily, long logId) throws SQLException, IOException {
-        if ("F".equals(itemMaster.getSerialNumberUniqueness()) && partFamily == null) {
+        if (partFamily == null) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The PartFamily %s from Work Order Part not found in the Item Master",
-                            workOrder.getWorkOrder(), itemMaster.getPartFamily()));
+                            workOrder.getWorkOrder(), workOrder.getPartNumber()));
             return false;
         }
-
-        GItemMaster itemMasterForGeneration = itemMaster;
-
-        if("F".equals(itemMaster.getSerialNumberUniqueness())) {
-            itemMasterForGeneration = partFamily;
-        }
-
         if (!"T".equals(itemMaster.getTraceBySerialNumber())) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Part %s is not Traced By Serial Number",
                             workOrder.getWorkOrder(), workOrder.getPartNumber()));
             return false;
         }
-        if (!"I".equals(itemMasterForGeneration.getAutoGenSerialNumber())) {
+        if (!"I".equals(partFamily.getAutoGenSerialNumber())) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Auto Generate Serial Numbers is not set \"From Interface\" for Part %s",
                             workOrder.getWorkOrder(), workOrder.getPartNumber()));
             return false;
         }
-        if (StringHelper.isNullorEmpty(itemMasterForGeneration.getStartingSerialNumber())) {
+        if (StringHelper.isNullorEmpty(partFamily.getStartingSerialNumber())) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Starting Serial Number is empty for Part %s",
                             workOrder.getWorkOrder(), workOrder.getPartNumber()));
             return false;
         }
-        if (StringHelper.isNullorEmpty(itemMasterForGeneration.getSerialNumberUniqueness())) {
+        if (StringHelper.isNullorEmpty(partFamily.getSerialNumberUniqueness())) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Uniqueness Control is not set for Part %s",
                             workOrder.getWorkOrder(), workOrder.getPartNumber()));
             return false;
         }
-        if ("F".equals(itemMasterForGeneration.getSerialNumberUniqueness()) && StringHelper.isNullorEmpty(itemMasterForGeneration.getPartFamily())) {
+        if ("F".equals(partFamily.getSerialNumberUniqueness()) && StringHelper.isNullorEmpty(partFamily.getPartFamily())) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Uniqueness Control is set to Part Family but Part Family is empty for Part %s",
                             workOrder.getWorkOrder(), workOrder.getPartNumber()));
             return false;
         }
-        if (StringHelper.isNullorEmpty(itemMasterForGeneration.getPatternNumber())) {
+        if (StringHelper.isNullorEmpty(partFamily.getPatternNumber())) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Pattern Format is empty for Part %s",
                             workOrder.getWorkOrder(), workOrder.getPartNumber()));
@@ -1086,8 +1079,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         GItemMaster itemFamily = null;
         if(itemMaster != null) {
             itemFamily = itemDAO.getPartFamily(itemMaster.getPartFamily(), buList);
-            if(itemFamily != null && itemFamily.getPartNumber().equals(workOrder.getPartNumber())) {
-                itemFamily= itemMaster;
+            if(itemFamily != null && itemMaster.getPartNumber().equals(workOrder.getPartNumber())) {
+                itemFamily= null;
             }
         }
         if (!commonValidationForAutoAssignSnToWo(agentInfo, workOrder, itemMaster, itemFamily, logId)) {
@@ -1104,41 +1097,28 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             return false;
         }
 
-        GItemMaster itemMasterForGeneration = itemMaster;
-        if("F".equals(itemMaster.getSerialNumberUniqueness())) {
-            itemMasterForGeneration = itemFamily;
-        }
-
         String startingSn = null;
-        if (!StringHelper.isNullorEmpty(itemMasterForGeneration.getLastSerialNumberUsed())) {
-            List<String> serials = getSerialWithPattern(itemMasterForGeneration.getPatternNumber(),
-                    itemMasterForGeneration.getLastSerialNumberUsed(),
-                    "",
-                    2);
-            if (serials.size() >= 2) {
-                startingSn = serials.get(1); // we will use the next serial number of the last serial number used, otherwise constraint violation might occur
-            } else {
-                startingSn = itemMasterForGeneration.getLastSerialNumberUsed();
-            }
+        if (!StringHelper.isNullorEmpty(itemFamily.getLastSerialNumberUsed())) {
+            startingSn = itemFamily.getLastSerialNumberUsed();
         } else {
-            startingSn = itemMasterForGeneration.getStartingSerialNumber();
+            startingSn = itemFamily.getStartingSerialNumber();
         }
 
-        String endingSn = StringHelper.isNullorEmpty(itemMaster.getEndingSerialNumber()) ? "" : itemMasterForGeneration.getEndingSerialNumber();
+        String endingSn = StringHelper.isNullorEmpty(itemMaster.getEndingSerialNumber()) ? "" : itemFamily.getEndingSerialNumber();
 
         Integer quantity = orderQty - totalSn;
 
-        List<String> autoAssignSerials = getSerialWithPattern(itemMasterForGeneration.getPatternNumber(), startingSn, endingSn, quantity);
+        List<String> autoAssignSerials = getSerialWithPattern(itemFamily.getPatternNumber(), startingSn, endingSn, quantity);
 
         List<IntSnTransTmp> newSnList = new ArrayList<>();
-        String lastSn = itemMasterForGeneration.getLastSerialNumberUsed();
+        String lastSn = itemFamily.getLastSerialNumberUsed();
         for (String serialSn : autoAssignSerials) {
             IntSnTransTmp newSn = new IntSnTransTmp();
             newSn.setSerialnum(serialSn);
-            newSn.setPartNumber(itemMasterForGeneration.getPartNumber());
+            newSn.setPartNumber(itemFamily.getPartNumber());
             newSn.setWorkOrder(workOrder.getWorkOrder());
             newSn.setHostOrganization(workOrder.getHostOrganization());
-            newSn.setComponent(itemMasterForGeneration.getPartNumber());
+            newSn.setComponent(itemFamily.getPartNumber());
             newSn.setPartRev(workOrder.getPartRevision());
             newSn.setLotCode("T".equals(buObject.getWorkOrderAsLotCode()) ? workOrder.getWorkOrder():workOrder.getLotCode());
             newSn.setRStatus("A");
@@ -1146,7 +1126,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setOperator("system");
             newSn.setFromHost("T");
-            newSn.setBusinessUnit(workOrder.getBusinessUnit());
             String autoCreateConfig = "F";
             if ("T".equals(buObject.getAutoCreateConfiguration())
                     && "T".equals(itemMaster.getConfigurationRequired())
@@ -1162,8 +1141,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         }
         businessUnitDAO.saveOrUpdateObjects(newSnList);
 
-        itemMasterForGeneration.setLastSerialNumberUsed(lastSn);
-        businessUnitDAO.saveOrUpdateObject(itemMasterForGeneration);
+        itemFamily.setLastSerialNumberUsed(lastSn);
+        businessUnitDAO.saveOrUpdateObject(itemFamily);
         return true;
     }
 
@@ -1329,7 +1308,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
     private void populatePickListRecordFromView(StgWoPickList stgWoPickList, Object[] queryResult) {
         stgWoPickList.setWorkOrder(StringHelper.getStringValueFromQueryResult(queryResult[0]));
-        //stgWoPickList.setPicklistSeqNo(((Integer) queryResult[1]).longValue());
+        stgWoPickList.setPicklistSeqNo(((Integer) queryResult[1]).longValue());
         stgWoPickList.setComponent(StringHelper.getStringValueFromQueryResult(queryResult[2]));
         stgWoPickList.setComponentDesc(StringHelper.getStringValueFromQueryResult(queryResult[3]));
         stgWoPickList.setComponentRev(StringHelper.getStringValueFromQueryResult(queryResult[4]));
