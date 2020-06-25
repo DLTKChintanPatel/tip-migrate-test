@@ -1,4 +1,4 @@
-// LINT_TAG 87CD394C409E50D06862492E0AB48E85D476DAA5A0BDC1A532D55160811502E0
+// LINT_TAG DA73CA835B8ABCAEB8BF971807E5885DBDE7DC4C6353C20E1E17FAE20E37C225
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -168,7 +168,7 @@ private void scheduleOverdueJobs() {
             List<GDashboardValueWeb> gDashboardValueWebList = gDashboardConfigWebDAO.getAllGDashboardValueRecordForItem(request.getItemId());
 
             if (isNull(gDashboardValueWebList) || gDashboardValueWebList.isEmpty()) {
-                slope = new BigDecimal(0);
+                slope = BigDecimal.ZERO;
             } else {
                 slope = calculateSlope(gDashboardValueWebList.subList(0, Math.min(99, gDashboardValueWebList.size())), value, currDate); //Using 99 as current data is used as one record
             }
@@ -427,7 +427,13 @@ private void scheduleOverdueJobs() {
             regressionData[index] = new double[]{date/1000000000, value};
         }
         simpleRegression.addData(regressionData);
-        BigDecimal slope =  new BigDecimal(simpleRegression.getSlope());
-        return slope.setScale(4, BigDecimal.ROUND_HALF_UP);
+        BigDecimal slope = null;
+        try {
+            slope = BigDecimal.valueOf(simpleRegression.getSlope());
+            slope = slope.setScale(4, BigDecimal.ROUND_HALF_UP);
+        } catch (Exception e) {
+            LOGGER.error("Exception calculating and formatting Slope value.", e);
+        }
+        return slope;
     }
 }
