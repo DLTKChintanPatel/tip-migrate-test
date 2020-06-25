@@ -743,7 +743,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     updateHtml5ToSave() {
         let saveHtml = "";
-        saveHtml = angular.copy(this.specificInstructionRecord.specificInstruction);
+        //saveHtml = angular.copy(this.specificInstructionRecord.specificInstruction);
+        saveHtml = $('#summernote').summernote('code');
         var elements = document.getElementsByClassName("customElement");
         for (var i = 0; i < elements.length; i++) {
             if (this.getElementIdFromID(elements[i].id) != 0) {
