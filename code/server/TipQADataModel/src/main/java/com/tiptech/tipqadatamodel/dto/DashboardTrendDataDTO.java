@@ -1,4 +1,4 @@
-// LINT_TAG 13B9ABC508256D75FE16FA3606218471DFC6D0E9682813E149AE3714FC4A043F
+// LINT_TAG 4DC9EEABB0D2EBC6C5648AAB8ED96BB0D47BBD3FCE4E6182CE403DF36C6EEAB7
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -20,6 +20,8 @@ public class DashboardTrendDataDTO {
     private long gDashboardValueWebPk;
     private long gDashboardUserWebPk;
     private String isDefined;
+
+    public DashboardTrendDataDTO(){}
 
     public DashboardTrendDataDTO ( Object[] element ) {
         int index = 0;

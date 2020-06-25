@@ -1,4 +1,4 @@
-// LINT_TAG 4E590EAD29681E2C9805C885F734D83B46270E8948BF760F96D109780DE02C53
+// LINT_TAG A943F58D9C9461DC1E0798DCCA55FF53CECE508B88C9B7884637A8AF0C8585ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.Objects;
 
 /**
  *
@@ -69,37 +70,11 @@ public class GDashboardUserWebDAO extends BaseDAO {
 
 
 
-    public List<DashboardTrendDataDTO> getDashBoardTrendValueListForUser(String loginId) {
+    public List<DashboardTrendDataDTO> getDashBoardTrendValueListForUser(String loginId, Long itemId) {
         List<DashboardTrendDataDTO> result = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(getSQLForDashboardTrendGridData());
-        sql.append(addOrderByDisplayOrderClause());
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("loginId", loginId);
-        List<Object[]> queryResult = query.list();
-        for (Object item[] : queryResult) {
-            result.add(new DashboardTrendDataDTO(item));
-        }
-        return result;
-    }
-
-    public DashboardTrendDataDTO getDashboardTrenInfoForParticularDataset(String loginId, Long itemId){
-        DashboardTrendDataDTO result;
-        Session session = sessionFactory.getCurrentSession();
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append(getSQLForDashboardTrendGridData());
-        sql.append(" AND G_DASHBOARD_USER_WEB.ITEM_ID = :itemId");
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("loginId", loginId);
-        query.setParameter("itemId", itemId);
-        List<Object[]> item = query.list();
-        result = new DashboardTrendDataDTO(item.get(0));
-        return result;
-    }
-
-    public String getSQLForDashboardTrendGridData(){
-        return "SELECT G_DASHBOARD_USER_WEB.G_DASHBOARD_USER_WEB_PK, \n" +
+        sql.append("SELECT G_DASHBOARD_USER_WEB.G_DASHBOARD_USER_WEB_PK, \n" +
                 "   G_DASHBOARD_USER_WEB.ITEM_ID, \n" +
                 "   G_DASHBOARD_USER_WEB.LOGINID, \n" +
                 "   G_DASHBOARD_USER_WEB.DISPLAY_ORDER, \n" +
@@ -130,7 +105,21 @@ public class GDashboardUserWebDAO extends BaseDAO {
                 "                   AND GDVW.SNAPSHOT_DATETIME = GDVW_2.MAX_DATE \n" +
                 "                   AND GDVW.G_DASHBOARD_VALUE_WEB_PK = GDVW_2.MAX_PK) G_DASHBOARD_VALUE_WEB \n" +
                 "       ON G_DASHBOARD_USER_WEB.ITEM_ID = G_DASHBOARD_VALUE_WEB.ITEM_ID \n" +
-                " WHERE G_DASHBOARD_USER_WEB.LOGINID = :loginId \n";
+                " WHERE G_DASHBOARD_USER_WEB.LOGINID = :loginId \n");
+        if(!Objects.isNull(itemId)){
+            sql.append(" AND G_DASHBOARD_USER_WEB.ITEM_ID = :itemId");
+        }
+        sql.append(addOrderByDisplayOrderClause());
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("loginId", loginId);
+        if(!Objects.isNull(itemId)){
+            query.setParameter("itemId", itemId);
+        }
+        List<Object[]> queryResult = query.list();
+        for (Object item[] : queryResult) {
+            result.add(new DashboardTrendDataDTO(item));
+        }
+        return result;
     }
 
     public void deleteDashboardUserWebForUser(long gDashboardUserWebPk, String loginId) throws Exception {

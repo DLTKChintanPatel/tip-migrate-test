@@ -1,4 +1,4 @@
-// LINT_TAG 9ECFD793E45E3C7BCF0ADB72B5932B2892FA88EF8E18162C1981CD40E9B9A702
+// LINT_TAG 31ED73855380A6946DA70DB1BC1E15AB45F813CD29C91F8DE434A928CA31A8ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1183,7 +1183,7 @@ public class DashboardService {
 
     public DashboardTrendDataListResponseDTO getDashboardTrendData(DashboardCountRequestDTO request) {
         DashboardTrendDataListResponseDTO response = new DashboardTrendDataListResponseDTO();
-        response.setTrendDataList(gDashboardUserWebDAO.getDashBoardTrendValueListForUser(request.getLoginid()));
+        response.setTrendDataList(gDashboardUserWebDAO.getDashBoardTrendValueListForUser(request.getLoginid(), null));
         return response;
     }
 
@@ -1203,15 +1203,13 @@ public class DashboardService {
         try{
             int res = gDashboardDAO.executeQuery(request.getQuerySQL(), session);
             response.setQueryResult(res);
+        }catch(NonUniqueResultException e){
+            response.setMessage(PropertyUtil.getString("MULTIPLE_RESULTS_RETURNED"));
+        }
+        catch(ClassCastException e){
+            response.setMessage(PropertyUtil.getString("NON_INTEGER_ERROR"));
         }catch(Exception e){
-            if(e instanceof NonUniqueResultException){
-                response.setMessage(PropertyUtil.getString("MULTIPLE_RESULTS_RETURNED"));
-            }else if(e instanceof ClassCastException){
-                response.setMessage(PropertyUtil.getString("NON_INTEGER_ERROR"));
-            }else{
-                response.setMessage(PropertyUtil.getString("SQL_ERROR").replace("%s", e.getMessage()));
-            }
-            LOGGER.error(e.getMessage(), e);
+            response.setMessage(PropertyUtil.getString("SQL_ERROR").replace("%s%", e.getMessage()));
         }
         return response;
     }
@@ -1298,8 +1296,8 @@ public class DashboardService {
     }
 
     public List<DashboardTrendDataDTO> refreshDashboardUserTrendDataForDataset(RefreshDataRequestDTO request){
-        List<DashboardTrendDataDTO> response = new ArrayList<>();
-        response.add(gDashboardUserWebDAO.getDashboardTrenInfoForParticularDataset(request.getLoginid(), request.getItemId()));
+        List<DashboardTrendDataDTO> response;
+        response = gDashboardUserWebDAO.getDashBoardTrendValueListForUser(request.getLoginid(), request.getItemId());
         return response;
     }
 }

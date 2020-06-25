@@ -1,4 +1,4 @@
-// LINT_TAG 35551A8EA2CB3382B9824C9C82BD91B39F40D2008A0FFA2E6067A60ABE0E198D
+// LINT_TAG 8D4FA712421DB940C50253E78CB4D4D4687CFAD349CDE2EC550F44C1FB275A22
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -425,7 +425,6 @@ public class GDashboardDAO {
 
     public int executeQuery(String sql, Session session){
         NativeQuery query = session.createNativeQuery(sql);
-        int res = (int) query.uniqueResult();
-        return res;
+        return (int) query.uniqueResult();
     }
 }

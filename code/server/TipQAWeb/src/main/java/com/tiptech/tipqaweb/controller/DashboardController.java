@@ -1,4 +1,4 @@
-// LINT_TAG D6CD12DC127EB02D63A06D59637DF2403435734FD383A5DC75268A46C8CBF8D1
+// LINT_TAG EDA99D91516BD42B6C55B59AF6C67210E42CF761E011F6E72EF7B6D1EC7CA500
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -358,7 +358,7 @@ public class DashboardController {
             }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
-            response.setMessage(PropertyUtil.getString("SQL_ERROR"));
+            response.setMessage(PropertyUtil.getString("SQL_ERROR").replace("%s%", e.getMessage()));
         }
         return response;
     }

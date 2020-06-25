@@ -81,6 +81,7 @@ Begin
 	    DATE_MODIFIED, SCHEDULE_TYPE, SCHEDULE_INTERVAL, POINTS_TO_PLOT, POINTS_TO_SAVE,
 	    LAST_RUN_TIME, NEXT_START_TIME, EXECUTE_BUSINESS_UNIT
 	    FROM G_DASHBOARD_CONFIG
+	    WHERE ITEM_ID = '206'
 	
 	 OPEN CurName
 	
@@ -160,13 +161,13 @@ Begin
 	        /*G_DASHBOARD_CONFIG_WEB population ends*/
 	        
 	        /*Updating zNextId AND cursor*/
-	       
-	        Set @zNextId = @zNextId + 1
 	
 	        FETCH NEXT FROM CurName INTO @itemId, @description, @alertHigh, @alertLow,
 			 @alarmHigh, @alarmLow, @trendHigh, @trendLow, @period, @periodType, @trendAvg,
 			 @trendSum, @rStatus, @drilldown, @pk, @query, @whoModified, @dateModified, @scheduleType,
 			 @scheduleInterval, @pointsToPlot, @pointsToSave, @lastRunTime, @nextStartTime, @executeBusinessUnit
+	       
+	        Set @zNextId = @zNextId + 1
 	
 	    END
 	

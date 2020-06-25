@@ -2,10 +2,10 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2019
     mods by: Enosis
-       date: 06/18/2020
+       date: 06/19/2020
    versions: WEB
       issue: TWJ-10
-       desc: Add new columns in G_SETUP, AC_SECURITY_GROUP, G_DASHBOARD_CONFIG_WEB to acommodate dashboard freeform dataset and scheduling functionality
+       desc: Add new columns in G_SETUP, AC_SECURITY_GROUP, G_DASHBOARD_CONFIG_WEB to accommodate dashboard freeform dataset and scheduling functionality
 */
 
 DECLARE @filename varchar(10)
