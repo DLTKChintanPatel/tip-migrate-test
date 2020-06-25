@@ -10096,3 +10096,7 @@ LOGIN_ID_ASSIGNED_RECORDS = Login ID Assigned Records
 APPROVAL_GROUP_ASSIGNED_RECORDS = Approval Group Assigned Records
 SERIAL_ONLY = Serial Only
 WORK_ORDER_ONLY = Work Order Only
+ACTIVATE_WAREHOUSE_ITEM_RELATION = You have selected to Activate Warehouse Item Relation. Once this parameter is checked, it cannot be unchecked.
+SUPPLIER_NOT_FOUND = Supplier not found.
+USE_THESE_QUERY_CRITERIA_TO_SELECT_A_GROUP_OF_SPECIFIC_CRITERIA_RECORDS_TO_COPY_AS_A_NEW_SET = Use these query criteria to select a group of Specific Criteria records to copy as a new set.
+ENTER_VALUES_IN_THESE_FIELDS_TO_BE_ASSIGNED_TO_ALL_RECORDS_IN_THE_NEW_SET = Enter values in these fields to be assigned to all records in the new set.
