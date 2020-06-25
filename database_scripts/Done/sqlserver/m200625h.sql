@@ -5,7 +5,7 @@
        date: 06/25/2020
    versions: WEB
       issue: TWJ-10
-       desc: Updating ALW_USR_TO_USE_FREEFORM_DATASET to match ALLOW_DASHBOARD_CONFIG field
+       desc: Updating ALW_USR_USE_FREEFORM_DATASET to match ALLOW_DASHBOARD_CONFIG field
 */
 
 DECLARE @filename varchar(10)
@@ -26,11 +26,11 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	set @ex = dbo.columnExists('AC_SECURITY_GROUP_EXT', 'ALW_USR_TO_USE_FREEFORM_DATASET');
+	set @ex = dbo.columnExists('AC_SECURITY_GROUP_EXT', 'ALW_USR_USE_FREEFORM_DATASET');
 	if @ex =1
 	begin
 		UPDATE AC_SECURITY_GROUP_EXT
-		SET AC_SECURITY_GROUP_EXT.ALW_USR_TO_USE_FREEFORM_DATASET = AC_SECURITY_GROUP.ALLOW_DASHBOARD_CONFIG 
+		SET AC_SECURITY_GROUP_EXT.ALW_USR_USE_FREEFORM_DATASET = AC_SECURITY_GROUP.ALLOW_DASHBOARD_CONFIG 
 		FROM AC_SECURITY_GROUP
 		WHERE AC_SECURITY_GROUP_EXT.AC_SECURITY_GROUP_PK = AC_SECURITY_GROUP.AC_SECURITY_GROUP_PK
 	end;

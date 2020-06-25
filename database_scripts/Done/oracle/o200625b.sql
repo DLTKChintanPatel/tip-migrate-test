@@ -2,10 +2,10 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2019
     mods by: Enosis
-       date: 06/22/2020
+       date: 06/18/2020
    versions: WEB
       issue: TWJ-10
-       desc: Add new columns SLOPE in G_DASHBOARD_VALUE_WEB
+       desc: Add new columns in G_DASHBOARD_CHART entity
 */
 
 DECLARE 
@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o200622a';
+  filename := 'o200625b';
   res := update_begin_step(filename, '10.0.0.13');
   if res = 1 then
     Begin
@@ -27,12 +27,16 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
+	  
 	  BEGIN
-		Execute Immediate 'ALTER TABLE G_DASHBOARD_VALUE_WEB ADD SLOPE NUMBER(15, 4)';
-	  EXCEPTION
-	    WHEN column_exists THEN
-		  NULL;
+			Execute Immediate 'ALTER TABLE G_DASHBOARD_CHART ADD POINTS_TO_PLOT NUMERIC(10,0)';
+			Execute Immediate '	UPDATE G_DASHBOARD_CHART 
+			SET G_DASHBOARD_CHART.POINTS_TO_PLOT = (SELECT GDCW.POINTS_TO_PLOT FROM G_DASHBOARD_CONFIG_WEB GDCW WHERE GDCW.ITEM_ID = G_DASHBOARD_CHART.QUERY_ID )
+			WHERE G_DASHBOARD_CHART.POINTS_TO_PLOT IS NULL';
+			
+			EXCEPTION
+				WHEN column_exists THEN
+				NULL;
 	  END;
 
 	  -- ----------------------------------------------------------------------
