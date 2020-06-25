@@ -1,4 +1,4 @@
-// LINT_TAG FC8BD6574036B61A98DAB8FB222B6074DEC299196BD9376AD4BF57C717783775
+// LINT_TAG 61BBE57714E514EB3D745F14315DAD1CC5DC211AF9CA671D8CE0AC627D013CA7
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -432,7 +432,7 @@ class WorkInstructionController extends ComponentController {
 
     massUpdateAllowed() {
         let flag = false;
-        if (this.$state.current.name.includes('app.workinstruction.workinstructionspecificinstructions')) {
+        if (this.$state.current.name.includes('app.workinstruction.workinstructionspecificinstructions') || this.$state.current.name.includes('app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions' )) {
             if (!this.objectIsEmpty(this.domain.workInstructions.specificInstructionsHeader) &&
                 !this.domain.workInstructions.recordEdited &&
                 this.domain.accessType == 'E'

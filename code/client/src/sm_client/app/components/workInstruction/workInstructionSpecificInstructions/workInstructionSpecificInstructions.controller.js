@@ -1,4 +1,4 @@
-// LINT_TAG 9AD99EAC400CB933E5E41C6D36C5F8A0389BAFE5BB45CC62A18AD4357BD1E005
+// LINT_TAG 5D3F489AB20587EDA085410F185605EF41B0BA53EFFD29EBA6833CE0769DEAF7
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -186,6 +186,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         }
         this.domain.workInstructions.specificInstructionsHeader = params;
         this.domain.workInstructions.recordEdited = true;
+        this.domain.workInstructions.textEdited = true;
 
         this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
         this.navToSpecificInstructions();
