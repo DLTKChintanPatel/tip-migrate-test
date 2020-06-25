@@ -1,4 +1,4 @@
-// LINT_TAG 4050A456BF2C9BE0CED2BC59D4B1EC343B88C326CAF9207B7ACCFEA7E1937246
+// LINT_TAG 68EB1A7049281489F0210B4F229D83D266ED49C64EBB4130D2ECD50200DCA840
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -644,7 +644,7 @@ class DashboardController extends ComponentController {
         }
         let chartDataList = this.allChartsData['chart' + chartDetails.chartId];
         let indicatorValue = 0, startValue = 0, endValue = 100;
-        if (chartDataList) {
+        if (chartDataList && chartDataList.length > 0) {
             let gaugeChartData = chartDataList[chartDataList.length - 1]; //record of last schedual run
             indicatorValue = gaugeChartData.xAxisField;
             startValue = (gaugeChartData.xAxisField < chartDetails.alarmLow) ? (gaugeChartData.xAxisField - 10) : (chartDetails.alarmLow - 10);
