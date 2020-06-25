@@ -1788,7 +1788,9 @@ public class DMDocumentService {
                           
                     }
                     List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(businessUnits, dmDocument.getDmsn());
-
+                    if(!approvalList.get(0).getPresp().equals(approvalList.get(0).getPresp().toUpperCase())) {//Not approval group
+                        dmDocument.setWhoResp(approvalResponse.get(0).getPresp());
+                    }
                     //updates current and saves current into hist
                     dmDocumentDAO.saveDmDocument(dmDocument);
 
