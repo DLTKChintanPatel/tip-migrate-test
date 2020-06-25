@@ -1,4 +1,4 @@
-// LINT_TAG 35D7E71CD82CF9C39F0D5525D6D053B79492EC0DFF268C87695DD46AC569FE1C
+// LINT_TAG 3D349A3AB1A7D2F8EB0086A5055A6DC4C866AF5DFC227D5D9A61383FC24498D7
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -137,7 +137,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             "receive": () => {
                 this.receiving = true;
             },
-            "update": () => {
+            "update": (e, ui) => {
+                this.checkUiSortable(ui);
                 super.checkValidationType(this.adminDrawerView, this.receiving, this.updateCaType, this);
             }
         };
@@ -149,6 +150,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     return i.id;
                 } ).join( ', ' );
                 self.updateCaType(self);
+            },
+            "update": (e, ui) => {
+                this.checkUiSortable(ui);
             }
         };
         this.sortableOptionsSubTierSupplierView = {
@@ -159,6 +163,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     return i.id;
                 } ).join( ', ' );
                 self.updateCaType(self);
+            },
+            "update": (e, ui) => {
+                this.checkUiSortable(ui);
             }
         };
         this.sortableOptionsCauseDescriptionView = {
@@ -169,6 +176,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     return i.id;
                 } ).join( ', ' );
                 self.updateCaType(self);
+            },
+            "update": (e, ui) => {
+                this.checkUiSortable(ui);
             }
         };
         this.sortableOptionsCorrectiveActionDescView = {
@@ -179,6 +189,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     return i.id;
                 } ).join( ', ' );
                 self.updateCaType(self);
+            },
+            "update": (e, ui) => {
+                this.checkUiSortable(ui);
             }
         };
         this.sortableOptionsPreventiveActionDescView = {
@@ -189,6 +202,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     return i.id;
                 } ).join( ', ' );
                 self.updateCaType(self);
+            },
+            "update": (e, ui) => {
+                this.checkUiSortable(ui);
             }
         };
         this.sortableOptionsRootCauseView = {
@@ -199,6 +215,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     return i.id;
                 } ).join( ', ' );
                 self.updateCaType(self);
+            },
+            "update": (e, ui) => {
+                this.checkUiSortable(ui);
             }
         };
         this.sortableOptionsHumanFactorView = {
@@ -209,6 +228,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     return i.id;
                 } ).join( ', ' );
                 self.updateCaType(self);
+            },
+            "update": (e, ui) => {
+                this.checkUiSortable(ui);
             }
         };
         this.sortableOptionsFirstPassYieldView = {
@@ -219,6 +241,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     return i.id;
                 } ).join( ', ' );
                 self.updateCaType(self);
+            },
+            "update": (e, ui) => {
+                this.checkUiSortable(ui);
             }
         };
         this.sortableOptionsPermanentView = {
@@ -229,6 +254,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     return i.id;
                 } ).join( ', ' );
                 self.updateCaType(self);
+            },
+            "update": (e, ui) => {
+                this.checkUiSortable(ui);
             }
         };
         this.sortableOptionsPopupView = {
@@ -239,6 +267,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     return i.id;
                 } ).join( ', ' );
                 self.updateCaType(self);
+            },
+            "update": (e, ui) => {
+                this.checkUiSortable(ui);
             }
         };
         /*this.sortableOptionsSubTierSupplierView = {
@@ -253,18 +284,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.sortableOptionsPreventiveActionDescView = {
             "disabled": true
         };*/
-        this.sortableOptionsRootCauseView = {
-            "disabled": true
-        };
-        this.sortableOptionsFirstPassYieldView = {
-            "disabled": true
-        };
-        this.sortableOptionsHumanFactorView = {
-            "disabled": true
-        };
-        this.sortableOptionsPermanentView = {
-            "disabled": true
-        };
 
         //Disable drag and drop when accessType is 'N' or 'V'
         if ( !this.userData.isWebAdmin  || !this.isFromCaUIConfig || this.isViewOnlyUIConfig()) {
@@ -289,9 +308,29 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.sortableOptionsPreventiveActionDescView = {
                 "disabled": true
             };
+            this.sortableOptionsRootCauseView = {
+                "disabled": true
+            };
+            this.sortableOptionsFirstPassYieldView = {
+                "disabled": true
+            };
+            this.sortableOptionsHumanFactorView = {
+                "disabled": true
+            };
+            this.sortableOptionsPermanentView = {
+                "disabled": true
+            };
             this.sortableOptionsPopupView = {
                 "disabled": true
             };
+        }
+    }
+
+    checkUiSortable (ui) {
+        if (!ui.item.sortable.received &&
+            ui.item.sortable.source[0] !== ui.item.sortable.droptarget[0] &&
+            ui.item.sortable.model.immovable) {
+            ui.item.sortable.cancel();
         }
     }
 
@@ -633,7 +672,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "immovable":               true
             },
             {
                 "id":                      "firstPassApprovalDate",
@@ -649,7 +689,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "immovable":               true
             }
         ];
 
@@ -739,7 +780,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "immovable":               true
             },
             {
                 "id":                      "rcaPerformedBy",
@@ -755,7 +797,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "immovable":               true
             },
             {
                 "id":                      "dateRcaDefined",
@@ -769,7 +812,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "immovable":               true
             }
         ];
 
@@ -787,7 +831,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "immovable":               true
             },
             {
                 "id":                      "humanFactorCategory",
@@ -805,7 +850,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false, // true,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "immovable":               true
             }
         ];
 
@@ -823,7 +869,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "immovable":               true
             },
             {
                 "id":                      "pcaPerformedBy",
@@ -839,7 +886,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "immovable":               true
             },
             {
                 "id":                      "datePcaDefined",
@@ -853,7 +901,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "immovable":               true
             },
 
         ];

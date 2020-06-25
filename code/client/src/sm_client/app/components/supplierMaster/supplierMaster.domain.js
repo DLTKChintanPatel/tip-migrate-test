@@ -1,4 +1,4 @@
-// LINT_TAG B105916A45C10672143B268B964C73294AE3862A0B431B30FF3F591BAF985B19
+// LINT_TAG E218A6982F057D81B7CCA2FC1F43F0C2E266BF0492333698455F2CEDA9B4E976
 'use strict';
 import $log from 'hlog';
 
@@ -145,8 +145,11 @@ class SupplierMasterDomain {
 
     setCurrentSupplier(currentSupplier) {
         this.currentSupplier = currentSupplier;
-        this.setCurrentSupplierNumber(this.currentSupplier.supplier);
-        this.setSupplierBusinessUnit(this.currentSupplier.businessUnit);
+        if (this.currentSupplier) {
+            this.setCurrentSupplierNumber(this.currentSupplier.supplier);
+            this.setSupplierBusinessUnit(this.currentSupplier.businessUnit);
+            this.setCurrentSiteCode(this.currentSupplier.siteCode);
+        }
     }
 
     setCurrentSupplierNumber(supplierNumber) {

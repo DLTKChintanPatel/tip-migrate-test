@@ -1,4 +1,4 @@
-// LINT_TAG A51165C191BA4A203BA14DE34A6079ADAD2129E1301713951EBD5C10D69766F1
+// LINT_TAG 67808F798F1028FDEE11757FD8DD48774EC5524752E46B891EB8D4B5D5ED3B01
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -1009,10 +1009,11 @@ class GTMasterPropertyRecordController extends GTMasterController {
             switch (eventType) {
                 case "stateChange":
                     if (event) {
-                        if (this.domain.recordEdited && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum &&
+                        if ((this.domain.recordEdited && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum &&
                                 (this.getGoingToState() != "app.gtmaster.gtmasterpropertyrecord") &&
                                 (this.getGoingToState() != "app.gtmaster.gtmastercalibration") &&
-                                (this.getGoingToState() != "app.gtmaster.gtmasteridentification")) {
+                                (this.getGoingToState() != "app.gtmaster.gtmasteridentification")) ||
+                                (this.gttypedomain && !this.gttypedomain.saveDataDisable)) {
                             this.goingToStateWithoutSaving = super.getGoingToState();
                             event.preventDefault();
                             doLogout = false;

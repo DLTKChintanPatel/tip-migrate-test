@@ -1,4 +1,4 @@
-// LINT_TAG 2174DC96CF0E792D4AAEC18906294C64D66AD711CFCFCFD1C443655932C70CD7
+// LINT_TAG CCCB4D789CC09030BF3AA487A2746DC442E8145314A4011AD05B1DDCC1B28C9D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1877,7 +1877,7 @@ class ncDispositionController extends NonconformanceController {
                     } else {
                         let ncsn = this.ncData.ncRecord.ncsn;
                         let parentSerials = this.ncRecord.ncSerials;
-                        this.ncData = {};
+                        this.ncData = this.domain.getNcData();
                         this.ncData.ncRecord = this.ncRecord;
                         if (this.ncLineItem.dispPn) {
                             this.ncData.ncPn = this.ncLineItem.dispPn;

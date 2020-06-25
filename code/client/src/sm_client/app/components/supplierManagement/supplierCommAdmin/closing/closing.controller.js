@@ -1,4 +1,4 @@
-// LINT_TAG 50416D9F59D64477AA0BCFB8265615F4C8C157570A781327A1AA44DDDE21B6EE
+// LINT_TAG 29C419CED9C647CBFB878F857DE28BD7BBD2DB8A11EDFA302F068F181329F3CA
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
@@ -38,7 +38,7 @@ class ClosingController extends SupplierCommAdminController {
         editorConfig.readOnly = '(vm.closingService.isLetterReadOnly || "F" == vm.closingService.commAdminData.showCloseMtsn)'; // function we want to call or variable to decide read only or not. ex “vm.isScreenReadOnly” or “vm.isScreenReadOnly()” or “false” or “true” (false or true        I                                                        //incase editing is always readonly or always editable
         editorConfig.bindingOptions = {
             "value":    'vm.closingService.commAdminMemoData.closeText', //  This is a model element that we want to tie
-            "readOnly": '(vm.closingService.isLetterReadOnly || "F" == vm.closingService.commAdminData.showCloseMtsn)', // function we want to call or variable to decide read only or not. ex “vm.isScreenReadOnly” or “vm.isScreenReadOnly()” or “false” or “true” (false or true        I                                                                                                                     //  incase editing is always readonly or always editable
+            "readOnly": '(vm.closingService.isLetterReadOnly || "F" == vm.closingService.commAdminData.showCloseMtsn) || vm.domain.isScreenReadOnlyForAdmin', // function we want to call or variable to decide read only or not. ex “vm.isScreenReadOnly” or “vm.isScreenReadOnly()” or “false” or “true” (false or true        I                                                                                                                     //  incase editing is always readonly or always editable
             "disabled": '(vm.closingService.isLetterReadOnly || "F" == vm.closingService.commAdminData.showCloseMtsn)'
         };
         return editorConfig;

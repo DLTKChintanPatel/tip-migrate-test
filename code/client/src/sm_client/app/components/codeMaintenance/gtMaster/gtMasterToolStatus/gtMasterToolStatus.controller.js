@@ -1,4 +1,4 @@
-// LINT_TAG 54C62A920710CBE8F628EB5D46045B70362FA7A83ADE7E227595AF5609BC8C81
+// LINT_TAG 4B83EA8F53CBDA1919917A6CBD24DE6E1A518F696E301BB344085A912D49C5AC
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -886,7 +886,8 @@ class GTMasterToolStatusController extends GTMasterController {
             switch (eventType) {
                 case "stateChange":
                     if (event) {
-                        if (this.domain.recordEdited && this.domain.gtMaster.toolNum) {
+                        if ((this.domain.recordEdited && this.domain.gtMaster.toolNum) ||
+                            (this.gttypedomain && !this.gttypedomain.saveDataDisable)) {
                             this.goingToStateWithoutSaving = super.getGoingToState();
                             event.preventDefault();
                             doLogout = false;
