@@ -1,3 +1,4 @@
+// LINT_TAG B3BD5F416E19C3862DAE8999DE1A865932A14A6F05F95EEEF2662675B9DC9DFF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +27,7 @@ public class GDashboardConfigWebQuery {
     private String aggregateColumn;
     private String aggregate;
     private String executeBusinessUnit;
+    private String freeFormQuery;
     
     public GDashboardConfigWebQuery() {}
     
@@ -96,5 +98,12 @@ public class GDashboardConfigWebQuery {
     public void setExecuteBusinessUnit(String executeBusinessUnit) {
         this.executeBusinessUnit = executeBusinessUnit;
     }
-    
+
+    public String getFreeFormQuery() {
+        return freeFormQuery;
+    }
+
+    public void setFreeFormQuery(String freeFormQuery) {
+        this.freeFormQuery = freeFormQuery;
+    }
 }

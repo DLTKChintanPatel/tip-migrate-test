@@ -1,4 +1,4 @@
-// LINT_TAG E5E5090EE78608CB5681A84CCF5BDD5E24DFACC3974E24149CD563FE38C79A58
+// LINT_TAG 1E34F00588B4699B72143F91DDBD49AE0E5E4EE64FA804723A5B795793FD0856
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -120,7 +120,7 @@ import com.tiptech.tipqaservices.dto.WorkOrderHasRepairResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderInstDetailReportDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
-//import com.tiptech.tipqaservices.util.ConversionUtility;
+import com.tiptech.tipqaservices.util.ConversionUtility;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -135,7 +135,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import javax.servlet.ServletContext;
-//import java.awt.Image;
+import java.awt.Image;
 import java.io.File;
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -161,8 +161,8 @@ public class WorkOrderService {
     @Autowired
     private BusinessUnitService businessUnitService;
 
-//    @Autowired
-//    private ConversionUtility conversionUtility;
+    @Autowired
+    private ConversionUtility conversionUtility;
 
     @Autowired
     private GSerialAssignDAO gSerialAssignDAO;
@@ -1186,52 +1186,41 @@ public class WorkOrderService {
         for (GWorkOrderOperationStepsDTO item : stepList ) {
             WorkOrderInstDetailReportDTO dto = new WorkOrderInstDetailReportDTO();
             PropertyHelper.copyProperties(item, dto);
-            dto.setChangeEventNum(item.getChangeEventNum());
+            dto.setChangeEventNum(item.getInsertEvent());
             GOperation op = operationDAO.getOperation(dto.getOperationCode(), buList);
             if (op != null) {
                 dto.setOperationDesc(op.getOperationDesc());
             }
 
-//            List<SnSpecInstructions> iList = snSpecInstDAO.getSpecificInstructionDetails(req.getWorkOrder(),
-//                    req.getBusinessUnit(), dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub());
-            SnSpecInstructions instruction = snSpecInstDAO.getSnSpecInstructionForChangeEvent(req.getWorkOrder(),
-                    req.getBusinessUnit(), dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub(), dto.getChangeEventNum());
+            List<SnSpecInstructions> iList = snSpecInstDAO.getSpecificInstructionDetails(req.getWorkOrder(),
+                    req.getBusinessUnit(), dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub());
+
             MemoRequestDTO memoReq = new MemoRequestDTO();
             memoReq.setModuleType("SN");
             memoReq.setBusinessUnit(req.getBusinessUnit());
             memoReq.setrStatus("A");
-            SnSpecInstructionsDTO iDto = new SnSpecInstructionsDTO();
-            if(instruction != null){
-                PropertyHelper.copyProperties(instruction, iDto);
-                if(instruction.getSpecInstMtsn() != null) {
-                    memoReq.setMtsn(instruction.getSpecInstMtsn());
-                    MemoResponseDTO memo = memoService.getMemoText(memoReq, req.getBusinessUnit());
-                    iDto.setInstText(memo.getMemoHtml());
-                }
-            }
+
             List<SnSpecInstructionsDTO> specialList = new ArrayList<>();
-            specialList.add(iDto);
-//            for (SnSpecInstructions inst : iList) {
-//                SnSpecInstructionsDTO iDto = new SnSpecInstructionsDTO();
-//                PropertyHelper.copyProperties(inst, iDto);
-//                Long mtsn = inst.getSpecInstMtsn();
-//                if ( mtsn != null && mtsn > 0) {
-//                    memoReq.setMtsn(mtsn);
-//                    MemoResponseDTO memo = memoService.getMemoText(memoReq, req.getBusinessUnit());
-//                    iDto.setInstText(memo.getMemoHtml());
-//                    if ( memo != null ) {
-//                        String memoText = memo.getMemoHtml();
-//                        if ( StringUtils.isNotEmpty(memoText) ) {
-//                            //memoText = "<html><body>" + memoText + "</body></html>";
-//                            String baseName = "SN" + Long.toString(mtsn);
-//                            memoText = "<html><body>" + conversionUtility.replaceBase64withFile(baseName, memoText, cleanupList) + "</body></html>";
-//                            Image image = conversionUtility.htmlToPng(memoText, 900, 600);
-//                            iDto.setInstImage(image);
-//                        }
-//                    }
-//                }
-//                specialList.add(iDto);
-//            }
+            for (SnSpecInstructions inst : iList) {
+                SnSpecInstructionsDTO iDto = new SnSpecInstructionsDTO();
+                PropertyHelper.copyProperties(inst, iDto);
+                Long mtsn = inst.getSpecInstMtsn();
+                if ( mtsn != null && mtsn > 0) {
+                    memoReq.setMtsn(mtsn);
+                    MemoResponseDTO memo = memoService.getMemoText(memoReq, req.getBusinessUnit());
+                    if ( memo != null ) {
+                        String memoText = memo.getMemoHtml();
+                        if ( StringUtils.isNotEmpty(memoText) ) {
+                            //memoText = "<html><body>" + memoText + "</body></html>";
+                            String baseName = "SN" + Long.toString(mtsn);
+                            memoText = "<html><body>" + conversionUtility.replaceBase64withFile(baseName, memoText, cleanupList) + "</body></html>";
+                            Image image = conversionUtility.htmlToPng(memoText, 900, 600);
+                            iDto.setInstImage(image);
+                        }
+                    }
+                }
+                specialList.add(iDto);
+            }
             dto.setInstList(specialList);
             workOrderInstDetailList.add(dto);
         }

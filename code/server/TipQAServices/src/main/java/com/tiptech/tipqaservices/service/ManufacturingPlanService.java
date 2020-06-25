@@ -1,4 +1,4 @@
-// LINT_TAG 1F255060AA1A045D52D9E70343673B95E9E34A8C114BFF4F4A72B37CBB8888A6
+// LINT_TAG C86B93EE2519B694E8CB678AE12592875455A49D8A515BE1371CE85D8E300449
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -582,9 +582,7 @@ public class ManufacturingPlanService {
         
         GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, null);
         plan.setAlternate(routeCode.getAlternate());
-        if(!isNullorEmpty(routeCode.getMrpRouteRev())) {
-            plan.setMrpRouteRev(routeCode.getMrpRouteRev());
-        }
+        plan.setMrpRouteRev(routeCode.getMrpRouteRev());
         
 //        SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
 //        savePlanReq.setManufacturingPlan(plan);
@@ -1613,9 +1611,12 @@ public class ManufacturingPlanService {
         }
         return response;
     }
-    
-    
+
     public List<String> getApprovalGroupsBySecurityGroup ( String loginId, String businessUnit ) {
+        return getApprovalGroupsBySecurityGroup(loginId, businessUnit, false);
+    }
+
+    public List<String> getApprovalGroupsBySecurityGroup ( String loginId, String businessUnit, boolean ignoreLoginId ) {
         List<AcIdSecgrpRel> loginIdToSecurityGrpList = userDAO.getSecurityGrp( loginId, businessUnit );
         List<String> allowedSecurityGroupList = new ArrayList<>();
         Set<String> allowedApprovalGroupsSet = new HashSet<>();
@@ -1636,7 +1637,9 @@ public class ManufacturingPlanService {
         allowedApprovalGroupsSet.forEach(row -> {
             response.add(row);
         });
-        response.add(loginId);
+        if(!ignoreLoginId) {
+            response.add(loginId);
+        }
         return response;
     }
     
@@ -3154,10 +3157,6 @@ public class ManufacturingPlanService {
         return response;
     }
 
-    public boolean isGenericSpecificInstruction(SnSpecInstructions instruction) {
-        return (instruction.getPartNumber() != null) && (!instruction.getPartNumber().equals("N/A"));
-    }
-
     public void cloneSpecificInstructionsToPlanForOperationStep(GRouteOperationSteps step,
                                                                 GManufacturingPlan toPlan,
                                                                 List<SnSpecInstructions> instructionsList,
@@ -3170,28 +3169,7 @@ public class ManufacturingPlanService {
                 businessUnitList,
                 step.getOperationCode(),
                 null);
-        boolean cloneOnlyGenericInstructions = false; // instructions with PN = N/A or NULL
-        boolean cloneOnyInstructionsMatchedWithTargetPlan = false;
-        if(step.getPlanNumber() == null || step.getPlanNumber().equals(0L)) { // if plan 0 operation code, ref: TQ-2534
-            for(SnSpecInstructions inst : instructions) {
-                if(inst.getPartNumber() != null
-                        && toPlan.getPartNumber() != null // should not be a case; might happen if the toPlan is a mock object
-                        && inst.getPartNumber().equals(toPlan.getPartNumber())) {
-                    cloneOnyInstructionsMatchedWithTargetPlan = true;
-                    break;
-                }
-            }
-            cloneOnlyGenericInstructions = !cloneOnyInstructionsMatchedWithTargetPlan;
-        }
         for(SnSpecInstructions instruction:instructions) {
-            if (cloneOnlyGenericInstructions && isGenericSpecificInstruction(instruction)) {
-                continue;
-            }
-            if (cloneOnyInstructionsMatchedWithTargetPlan
-                    && (instruction.getPartNumber() == null || (!instruction.getPartNumber().equals(toPlan.getPartNumber())))
-            ) {
-                continue;
-            }
             ZNextId zNextIdStepSN = gRouteCodeDAO.getNext("SN_SPEC_INSTRUCTIONS", instruction.getBusinessUnit(), "SPEC_INST_SN");
             SnSpecInstructions instCopy = new SnSpecInstructions();
             BeanUtils.copyProperties(instruction, instCopy);

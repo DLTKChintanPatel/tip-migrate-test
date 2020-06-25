@@ -1,4 +1,4 @@
-// LINT_TAG 1BAE061CE9B09910536153F810D3DB6B6D5BB8D494E1039F5AF591621F53AF72
+// LINT_TAG 81CC99DD7EA72A74AA3DB891114EFDE8D2CFF381D6B57C25EE6BE42E925B681D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -1344,6 +1344,10 @@ public class InspectionDAO extends BaseDAO {
 
     public IpSetup getIpSetup ( String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
+        return getIpSetup(session, businessUnit);
+    }
+
+    public IpSetup getIpSetup ( Session session, String businessUnit ) {
         StringBuilder sb = new StringBuilder( 200 );
         sb.append( " SELECT * " );
         sb.append( " FROM IP_SETUP A" );

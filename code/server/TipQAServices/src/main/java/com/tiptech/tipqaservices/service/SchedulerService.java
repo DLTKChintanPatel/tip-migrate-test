@@ -1,4 +1,4 @@
-// LINT_TAG E8E3AAE985063B71639C54BFD2CED689A843240E8AD0C894974A6DEA39343D09
+// LINT_TAG 87CD394C409E50D06862492E0AB48E85D476DAA5A0BDC1A532D55160811502E0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -10,16 +10,22 @@ import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
+import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.domain.QField;
+import com.tiptech.tipqadatamodel.dto.QFieldWithDBInfo;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.util.GDashboardConfigWebQuery;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.io.StringReader;
+import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
-import java.util.List;
 import static java.util.Objects.isNull;
+import java.util.List;
+
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -31,6 +37,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
 import org.springframework.stereotype.Service;
+import org.apache.commons.math3.stat.regression.SimpleRegression;
 
 /**
  *
@@ -143,42 +150,37 @@ private void scheduleOverdueJobs() {
         StringReader sr = new StringReader(queryClob);
         ObjectMapper objectMapper = new ObjectMapper();
         try {
-            GDashboardConfigWebQuery q = objectMapper.readValue(sr, GDashboardConfigWebQuery.class);
+            Long value;
+            String aggregate = null;
+            List <Long> columnList = new ArrayList<>();
+            List<Object[]> response = new ArrayList<>();
 
-            try {
-                QueryOptionsDTO qOptions = dashboardService.processQuery(q.getQueryType(), queryClob);
-                
-                if (!StringHelper.isNullorEmpty(q.getQueryType()) && q.getColumnList().size() > 0 && q.getConditions().size() > 0) {
-                    String query = formatValueQuery(q, qOptions);
-                    LOGGER.debug("Value Query formed :: \n" + query);
-                    Long value = gDashboardConfigWebDAO.getAggregateValue(query, qOptions);
+            if ("T".equals(request.getIsDefined())) {
+                GDashboardConfigWebQuery q = objectMapper.readValue(sr, GDashboardConfigWebQuery.class);
+                value = getValueForDefinedConfig(q, queryClob, response);
+                columnList = q.getColumnList();
+                aggregate = q.getAggregate();
+            } else {
+                value = getValueForFreeformConfig(request, response, columnList);
+            }
+            BigDecimal slope;
+            Date currDate = utilDAO.getDBCurrentDate();
+            List<GDashboardValueWeb> gDashboardValueWebList = gDashboardConfigWebDAO.getAllGDashboardValueRecordForItem(request.getItemId());
 
-                    query = formatQuery(q, qOptions);
-                    LOGGER.debug("Query formed :: \n" + query);
-                    List<Object[]> response = gDashboardConfigWebDAO.executeQuery(query, qOptions);
-
-                    gDashboardConfigWebDAO.saveDashboardValue(request.getItemId(), q.getAggregate(), q.getColumnList(), response, value);
-                }
-            } catch (Exception e) {
-                LOGGER.warn("Exception parsing and executing query", e);
+            if (isNull(gDashboardValueWebList) || gDashboardValueWebList.isEmpty()) {
+                slope = new BigDecimal(0);
+            } else {
+                slope = calculateSlope(gDashboardValueWebList.subList(0, Math.min(99, gDashboardValueWebList.size())), value, currDate); //Using 99 as current data is used as one record
             }
 
-//            q.setColumns(q.getColumnList());
-//
-//            for (Long columnId : q.getColumns()) {
-//                String column = queryDAO.getFieldById(columnId).getDbField();
-//                try {
-//                    String query = formatQuery(q, column);
-//                    LOGGER.debug("Query formed :: \n" + query);
-//                    List<Object[]> response = gDashboardConfigWebDAO.executeQuery(query);
-//                    gDashboardConfigWebDAO.saveDashboardValue(request.getItemId(), column, response);
-//                    request.setLastRunTime(utilDAO.getDBCurrentDate());
-//                } catch (Exception e) {
-//                    LOGGER.warn("Exception parsing and executing query", e);
-//                }
-//            }
+            gDashboardConfigWebDAO.saveDashboardValue(request.getItemId(), aggregate, columnList, response, value, slope, currDate);
+
+            if(!isNull(gDashboardValueWebList) && gDashboardValueWebList.size() > request.getPointsToSave() - 1) {
+                gDashboardConfigWebDAO.deleteObjects(gDashboardValueWebList.subList((int) request.getPointsToSave() - 1, gDashboardValueWebList.size()));
+            }
+
         } catch (Throwable e) {
-            LOGGER.warn("Exception parsing and executing query", e);
+            LOGGER.error("Exception parsing and executing query", e);
         }
     }
 
@@ -354,5 +356,78 @@ private void scheduleOverdueJobs() {
             }
         }
         return delay;
+    }
+
+    private Long getValueForDefinedConfig(GDashboardConfigWebQuery q, String queryClob, List<Object[]> response) {
+        try {
+            QueryOptionsDTO qOptions = dashboardService.processQuery(q.getQueryType(), queryClob);
+
+            if (!StringHelper.isNullorEmpty(q.getQueryType()) && q.getColumnList().size() > 0 && q.getConditions().size() > 0) {
+                String query = formatValueQuery(q, qOptions);
+                LOGGER.debug("Value Query formed :: \n" + query);
+                Long value = gDashboardConfigWebDAO.getAggregateValue(query, qOptions);
+                query = formatQuery(q, qOptions);
+                LOGGER.debug("Query formed :: \n" + query);
+                response.addAll(gDashboardConfigWebDAO.executeQuery(query, qOptions));
+                return value;
+            }
+        } catch (Exception e) {
+            LOGGER.warn("Exception parsing and executing query", e);
+        }
+        return 0L;
+    }
+
+    private Long getValueForFreeformConfig(GDashboardConfigWeb request, List<Object[]> response, List<Long> columnList) {
+        Long value = null;
+        try {
+            value = gDashboardConfigWebDAO.getAggregateValue(TipUtils.clobToString(request.getQuery()), null);
+
+            if (StringHelper.isNullorEmpty(request.getDrillDownTable())) {
+                response = null;
+            } else {
+                try {
+                    String formattedQuery = formatFreeFormQuery(request, columnList);
+                    response.addAll(gDashboardConfigWebDAO.executeQuery(formattedQuery, null));
+                } catch (Exception e) {
+                    LOGGER.error("Exception getting data for freeform drilldown query", e);
+                }
+            }
+        } catch (Exception e) {
+            LOGGER.error("Exception getting data for freeform drilldown query", e);
+        }
+        return value;
+    }
+
+    private String formatFreeFormQuery(GDashboardConfigWeb request, List<Long> columnList) throws Exception {
+        String query = TipUtils.clobToString(request.getQuery()).toUpperCase();
+        int indexOfFrom = query.indexOf("FROM");
+        String postFixString = " " + query.substring(indexOfFrom);
+        String prefixString = "SELECT ";
+        StringBuilder middleStringBuilder = new StringBuilder();
+        List<QFieldWithDBInfo> queryFields = dashboardService.getQueryFields(request.getDrillDownTable());
+
+        if (!isNull(queryFields) && !query.isEmpty()) {
+            for(QFieldWithDBInfo queryField : queryFields){
+                columnList.add(queryField.getId());
+                middleStringBuilder.append(queryField.getDbField()).append(", ");
+            }
+        }
+
+        String middleString = middleStringBuilder.substring(0, middleStringBuilder.length() - 2);
+        return prefixString + middleString + postFixString;
+    }
+
+    private BigDecimal calculateSlope(List<GDashboardValueWeb> gDashboardValueWebList, Long curValue, Date curDate) {
+        SimpleRegression simpleRegression = new SimpleRegression(true);
+        double[][] regressionData = new double[ gDashboardValueWebList.size()][];
+        regressionData[0] = new double[]{(double) curDate.getTime()/1000000000, (double) curValue};
+        for (int index = 1; index < gDashboardValueWebList.size(); index++) {
+            double value = (double) gDashboardValueWebList.get(index).getValue();
+            double date = (double) gDashboardValueWebList.get(index).getSnapshotDatetime().getTime();
+            regressionData[index] = new double[]{date/1000000000, value};
+        }
+        simpleRegression.addData(regressionData);
+        BigDecimal slope =  new BigDecimal(simpleRegression.getSlope());
+        return slope.setScale(4, BigDecimal.ROUND_HALF_UP);
     }
 }

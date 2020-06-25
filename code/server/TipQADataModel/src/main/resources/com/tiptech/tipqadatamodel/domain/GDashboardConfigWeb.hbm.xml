@@ -71,6 +71,32 @@
     <property name="nextStartTime" type="timestamp">
       <column length="7" name="NEXT_START_TIME"/>
     </property>
+    <property name="trendLow" type="big_decimal">
+      <column name="TREND_LOW" precision="14" scale="4">
+        <comment>Lower bound of trend</comment>
+      </column>
+    </property>
+    <property name="trendHigh" type="big_decimal">
+      <column name="TREND_HIGH" precision="14" scale="4">
+        <comment>Higher bound of trend</comment>
+      </column>
+    </property>
+    <property name="pointsToPlot" type="long">
+      <column name="POINTS_TO_PLOT" precision="10" scale="0" default="'100'">
+        <comment>Maximum number of points that will be displayed on chart</comment>
+      </column>
+    </property>
+    <property name="pointsToSave" type="long">
+      <column name="POINTS_TO_SAVE" precision="10" scale="0" default="'9999'">
+        <comment>Maximum number of points that can stored in the database at any particular time</comment>
+      </column>
+    </property>
+    <property name="isDefined" type="string">
+      <column length="1" name="IS_DEFINED" not-null="true" default="'F'"/>
+    </property>
+    <property name="executeBusinessUnit" type="string">
+      <column length="3" name="EXECUTE_BUSINESS_UNIT"/>
+    </property>
   </class>
 
   <database-object>

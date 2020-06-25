@@ -1,4 +1,4 @@
-// LINT_TAG 821B37721644C6AF32FF85452BC823B82ED9AA584D76DC6F54D6CFF6A4FAF0E0
+// LINT_TAG 5A1D9E5138133D7A39BB8B35E4B20FEBCCB14FA08747D8A42498740455FD14DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -232,7 +232,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.util.Strings;
 import org.apache.maven.shared.utils.StringUtils;
-//import org.apache.xpath.operations.Operation;
+import org.apache.xpath.operations.Operation;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -908,9 +908,6 @@ public class ShopFloorService {
                 workOrderDAO.saveGWorkOrders(workOrder);
                 response.setPlanApprovalStatus("NEW");
             }
-            if(workOrder != null && workOrder.getChangeEventNum() != 0) {
-                specificInstructionToSave.setChangeEventNum(workOrder.getChangeEventNum());
-            }
             
             shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true, changeEvent);
             if (!isNull(specificInstructionToSave.getOperationCode()) && !isNull(specificInstructionToSave.getStepOrder()) && !isNull(specificInstructionToSave.getStepOrderSub())) {
@@ -941,7 +938,6 @@ public class ShopFloorService {
                 specificInstructionResponse.setPlanApprovalStatus(specificInstructionToSave.getPlanApprovalStatus());
                 specificInstructionResponse.setPlanningApprovalType(specificInstructionToSave.getPlanningApprovalType());
                 specificInstructionResponse.setRecordChanged(specificInstructionToSave.getRecordChanged());
-                specificInstructionResponse.setChangeEventNum(specificInstructionToSave.getChangeEventNum());
                 GOperation op = operationDAO.getOperation(specificInstructionResponse.getOperationCode(), businessUnits);
                 if(op != null){
                     specificInstructionResponse.setGoperationPk(op.getGOperationPk());

@@ -1,4 +1,4 @@
-// LINT_TAG E4670DDE8E9C4EEA7AEBB4B5B41BBD3F45E2C955E3C33597DE4DBE20959456B
+// LINT_TAG 67DE0AD05528DC5A9D806964570223883D3D28A37622C623FA4F73E695093DA9
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -34,6 +34,8 @@ public class SecurityGroupFindFormRequestDTO {
     private String allowQueryLbuCodeMaint;
     private String allowModifyAltOperation;
     private String limitUserToCurrOp;
+    private String allowFreeformToUser;
+
 
     public String getSecurityGroup() {
         return securityGroup;
@@ -242,7 +244,15 @@ public class SecurityGroupFindFormRequestDTO {
     public void setLimitUserToCurrOp(String limitUserToCurrOp) {
         this.limitUserToCurrOp = limitUserToCurrOp;
     }
-    
+
+    public String getAllowFreeformToUser() {
+        return allowFreeformToUser;
+    }
+
+    public void setAllowFreeformToUser(String allowFreeformToUser) {
+        this.allowFreeformToUser = allowFreeformToUser;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (StringHelper.isNullorEmpty(this.getBusinessUnit())) {

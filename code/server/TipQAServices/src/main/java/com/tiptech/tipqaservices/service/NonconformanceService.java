@@ -1,4 +1,4 @@
-// LINT_TAG ECEF1E97F958E2F8069F9C26294764CCE9061EDB9629341F3806459F5C1C6075
+// LINT_TAG 179A2B275DB631EEC77469A3802BCC6BCE8024E4D76751640E88C3121995E343
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3857,8 +3857,8 @@ public class NonconformanceService {
         List<GCauseCodes> ncCauseCodes = gCauseCodesDAO.getCauseCodesForNc(businessUnitList, ncTypeHistObj.getTypeCode(), ncTypeHistObj.getUseCcToTypeRel());
         
         NonconformanceStatus originalStatus = NonconformanceStatus.valueOf(nonconformObj.getNcStatus().toUpperCase());
-        if (NonconformanceStatus.CLS.equals(originalStatus)) {
-            // this.performClosingRitualsForLinkedRecords(req, nonconformObj, response, businessUnitList);
+        if (NonconformanceStatus.CLS.equals(originalStatus)) { 
+            this.performClosingRitualsForLinkedRecords(req, nonconformObj, response, businessUnitList);
             return response; // always return if status is closed
         }
         if("WPD".equals(originalStatus.toString()) && !this.isPopup75valid(nonconformObj, response, ncTypeHistObj)){
@@ -3922,27 +3922,21 @@ public class NonconformanceService {
                 }
                 break;
             case CLS:
-                performRiClosingRituals(req, nonconformObj, response, businessUnitList);
-
-                if(isNullorEmpty(response.getMessage())) {
-                    //do not allow lose if disposition codes prevent it.
-                    if (req.getUserAcceptedAllWarnings() == false) {
-                        validDispCode = getNcValidateDispositionCodes(
-                                nonconformObj.getNcsn(),
-                                nonconformObj.getBusinessUnit(),
-                                req.isFromInterface(),
-                                finalStatus);
-                    }
-                    if (!isNullorEmpty(validDispCode.getMessage())) {
-                        response.setMessage(validDispCode.getMessage());
-                    } else {
-                        nonconformObj = processNcToCLS(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req, ncCauseCodes);
-                        this.resetRiMasterRelSkipLot(ncCauseCodes, nonconformObj, originalStatus.toString(), req.isFromInterface());
-                    }
-                    break;
-                } else {
-                    return response;
+                //do not allow lose if disposition codes prevent it.
+                if (req.getUserAcceptedAllWarnings() == false) {
+                    validDispCode = getNcValidateDispositionCodes(
+                            nonconformObj.getNcsn(),
+                            nonconformObj.getBusinessUnit(),
+                            req.isFromInterface(),
+                            finalStatus);
                 }
+                if(!isNullorEmpty(validDispCode.getMessage())){
+                    response.setMessage(validDispCode.getMessage());
+                } else {
+                    nonconformObj = processNcToCLS(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req, ncCauseCodes);
+                    this.resetRiMasterRelSkipLot(ncCauseCodes, nonconformObj, originalStatus.toString(), req.isFromInterface());
+                }
+                break;
             default:
                 doSave = false;
                 response.setMessage("Could not process to next status!");
@@ -3988,17 +3982,11 @@ public class NonconformanceService {
     }
     
     private void performClosingRitualsForLinkedRecords(NcProcessToNextStatusRequestDTO req, Nonconform ncRec, NcProcessToNextStatusResponseDTO response, List<String> businessUnitList) throws Exception{
-        if(req != null) {}
-        if(businessUnitList != null) {}
         //Close ip if ModLink is ip
         if(("IP").equals(ncRec.getModLinkFrom())){
             String canCompleteIP = doIpModLinkClose(ncRec);
             response.setMessage(canCompleteIP);
-        }
-    }
-
-    private void performRiClosingRituals(NcProcessToNextStatusRequestDTO req, Nonconform ncRec, NcProcessToNextStatusResponseDTO response, List<String> businessUnitList) throws Exception {
-        if(isNullorEmpty(response.getMessage()) && ("RI").equals(ncRec.getModLinkFrom())) {
+        } else if(("RI").equals(ncRec.getModLinkFrom())) {
             String canCompleteRI = doRiModLinkClose(ncRec, businessUnitList, req.getUserAcceptedAllWarnings());
             response.setMessage(canCompleteRI);
         }
@@ -6715,34 +6703,8 @@ public class NonconformanceService {
         
         String response = new String();
         RiRecord riRecord = receivingDAO.getRiRecord(nonconformRec.getBusinessUnit(), nonconformRec.getModLinkSn(), null);
-        RiSetup riSetup = riSetupDAO.getSiConfig(nonconformRec.getBusinessUnit());
         RiFirstArticle faInsp = riFirstArticleDAO.getRiFirstArticle(nonconformRec.getModLinkSn(), nonconformRec.getBusinessUnit());
         List<RiTransact> riTransact = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
-        RiResultSaveRequestDTO riRequest = new RiResultSaveRequestDTO();
-        riRequest.setRisn(nonconformRec.getModLinkSn());
-        riRequest.setBusinessUnit(nonconformRec.getBusinessUnit());
-        // updated what closes ri
-        if(riRecord.getQtyOpen() != null && riRecord.getQtyMrb() != null && riRecord.getQtyOpen().compareTo(BigDecimal.ZERO) == 0 && riRecord.getQtyMrb().compareTo(BigDecimal.ZERO) == 0) {
-            riRequest.setCompleteInspection(true);
-        }
-        riRequest.setRiRecord(riRecord);
-        riRequest.setRiFirstArticle(faInsp);
-        riRequest.setUserAcceptedWarnings(new ArrayList<>());
-        riRequest.setTransactList(riTransact);
-        riRequest.setUpdatedQtyFromNc(true);
-        riRequest.setUserAcceptedAllWarnings(userAcceptedAllWarnings);
-
-        try {
-            Map<String, String[]> fails = receivingInspectionService.validateRiResult(riSetup, riRecord, businessUnitList, riRequest);
-            if(fails.size() > 0) {
-                String tempMessage = new ObjectMapper().writeValueAsString(fails);
-                return tempMessage.trim();
-            }
-        } catch (Throwable ex) {
-            java.util.logging.Logger.getLogger(NonconformanceService.class.getName()).log(Level.SEVERE, null, ex);
-            throw new Exception(ex);
-        }
-
         //update Ri Record Quantitys
         if(riRecord != null) {
             BigDecimal ncrQty = riRecord.getQtyMrb();
@@ -6790,7 +6752,7 @@ public class NonconformanceService {
         if(riTransact != null && riTransact.size() > 0){
             riTransact = doRiModLinkTraceableClose(nonconformRec, riRecord, businessUnitList);
         }
-        riRequest = new RiResultSaveRequestDTO();
+        RiResultSaveRequestDTO riRequest = new RiResultSaveRequestDTO();
         riRequest.setRisn(nonconformRec.getModLinkSn());
         riRequest.setBusinessUnit(nonconformRec.getBusinessUnit());
         // updated what closes ri 
