@@ -63,7 +63,11 @@
                         <label for="xAxis" class="label-block"> {{ vm.vari[0].X_AXIS }} </label>
                         <select class="form-control" ng-disabled="true" ng-model="vm.addChart.xAxis" ng-options="option.value as option.displayLabel for option in vm.xAxisData"></select>
                     </div>
-                    <div class="form-group col-md-offset-8"></div>
+                    <div class="form-group col-md-offset-4"></div>
+                    <div class="form-group col-md-4">
+                        <label for="xAxis" class="label-block"> {{ vm.vari[0].POINTS_TO_PLOT }} </label>
+                        <input type="number" class="form-control" ng-model="vm.addChart.chartPointsToPlot" ng-change="vm.chartModified()" name="none" autocomplete="off"></select>
+                    </div>
                 </form>
                 <hr/>
                 <form class="chartDetails">

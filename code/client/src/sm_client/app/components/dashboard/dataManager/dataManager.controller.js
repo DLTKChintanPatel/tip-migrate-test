@@ -1,4 +1,4 @@
-// LINT_TAG D85A6303091CCDC99738E56D72D9F8C60CAB5FEB9965E0F560140B940602725D
+// LINT_TAG 223834746C34C271BCFECE2FCECEA595012515B71552DD59D90B8E210F7AF5B3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -10,7 +10,7 @@ import queryBuild from '../../supplierManagement/purchasingDetail/queryBuild/que
 const REST = new WeakMap();
 
 class DataManagerController extends ComponentController {
-    constructor (dataService, DataManagerService, $state, $stateParams, $q, $scope, $localStorage, domain, $sessionStorage, $timeout, $element) {
+    constructor (dataService, DataManagerService, $state, $stateParams, $q, $scope, $localStorage, domain, $sessionStorage, $timeout, $element, messageDialogBoxService) {
         super('dataManager', dataService, $state, $q, $scope);
         this.dataManagerService = DataManagerService;
         this.domain = domain;
@@ -18,6 +18,7 @@ class DataManagerController extends ComponentController {
         this.dataService = dataService;
         REST.set(this, dataService);
         this.$q = $q;
+        this.messageDialogBoxService = messageDialogBoxService;
         // this.vari;
 
         super.activate();
@@ -80,6 +81,8 @@ class DataManagerController extends ComponentController {
 
         this.isRstatus = false;
         this.addDataSet = {};
+        this.isFreeFormDataset = false;
+        this.isFreeFormDataSetAllowed = this.userData.consolidatedSecurityGroup.allowFreeformToUser === "T";
         this.loadDataManagerGrid();
         this.loadDataSources();
         this.loadAllFrequencies();
@@ -88,6 +91,19 @@ class DataManagerController extends ComponentController {
         if (this.vari) {
             this.loadAggregateFunctions();
         }
+        this.entityMapping = {
+            "AM": "AM_RECORD",
+            "CA": "CORRECT",
+            "IP": "IP_RECORD",
+            "NC": "NONCONFORM",
+            "RI": "RI_RECORD"
+        };
+
+        this.dataSourceForFreeForm = [ { "value": "AM_RECORD" }, { "value": "CORRECT" }, { "value": "IP_RECORD" }, { "value": "NONCONFORM" }, { "value": "RI_RECORD" } ];
+
+        this.avaliableBusinessUnitList = this.getAllowedBusinessunits();
+
+        this.refreshedDataset = [];
     }
 
     setLanguage() {
@@ -99,29 +115,36 @@ class DataManagerController extends ComponentController {
 
     isAddDataSetModalSubmitBtnDisabled() {
         // return !!this.addDataSet.title && !!this.addChart.chartType ? false : true;
-        var isDisabled = !!this.addDataSet.dataSetName &&
+        if (!this.isFreeFormDataset) {
+            var isDisabled = !!this.addDataSet.dataSetName &&
                 !!this.addDataSet.dataSource &&
                 !!this.addDataSet.updateFrequency &&
                 !!this.addDataSet.aggregateFunction &&
                 (this.addDataSet.selectedColumns && this.addDataSet.selectedColumns.length) ? false : true;
 
-        if (!isDisabled && (this.addDataSet.aggregateFunction != "count")) {
-            isDisabled =  (this.addDataSet.aggregateColumn == 0);
-        }
+            if (!isDisabled && (this.addDataSet.aggregateFunction != "count")) {
+                isDisabled =  (this.addDataSet.aggregateColumn == 0);
+            }
 
-        if (!isDisabled && this.addDataSet.updateFrequency === 'custom') {
-            isDisabled = !!this.addDataSet.customFrequencyType &&
-                !!this.addDataSet.customFrequencyNumber ? false : true;
-            try {
-                var n = parseInt(this.addDataSet.customFrequencyNumber);
-                if (n > 0) {
-                    isDisabled = false;
-                } else {
+            if (!isDisabled && this.addDataSet.updateFrequency === 'custom') {
+                isDisabled = !!this.addDataSet.customFrequencyType &&
+                    !!this.addDataSet.customFrequencyNumber ? false : true;
+                try {
+                    var n = parseInt(this.addDataSet.customFrequencyNumber);
+                    if (n > 0) {
+                        isDisabled = false;
+                    } else {
+                        isDisabled = true;
+                    }
+                } catch (e) {
                     isDisabled = true;
                 }
-            } catch (e) {
-                isDisabled = true;
             }
+        } else {
+            isDisabled = !this.addDataSet.description
+            || this.addDataSet.description === ""
+            || ((this.isDrillDown === "T" && this.addDataSet.fromClause === "")
+            || (this.isDrillDown === "F" && this.addDataSet.query === "select count(*) from"));
         }
 
         return isDisabled;
@@ -185,7 +208,22 @@ class DataManagerController extends ComponentController {
         this.addDataSet.aggregateColumns = [];
         this.addDataSet.aggregateColumn = 0;
         this.addDataSet.aggregateFunction = '';
+        this.addDataSet.pointsToPlot = 100;
+        this.addDataSet.pointsToSave = 9999;
         this.queryView = [];
+        let currentDate = this.dateToFrmtDateDetailed(new Date());
+        this.addDataSet.dateModified = currentDate;
+        this.addDataSet.whoModified = this.userData.loginId;
+        this.addDataSet.isDefined = "T";
+        this.addDataSet.query = "";
+        this.addDataSet.selectClause = "";
+        this.addDataSet.whereClause = "";
+        this.addDataSet.fromClause = "";
+        this.addDataSet.cronBusinessUnit = this.userData.businessUnit;
+
+        this.isFreeFormDataset = false;
+        this.isDrillDown = "";
+        this.plusButtonClicked = false;
     }
 
     loadAddDataSetModalWithRecordData() {
@@ -199,33 +237,82 @@ class DataManagerController extends ComponentController {
             .then(data => {
                 var recordDetails = data.data;
                 var self = this;
-                if (recordDetails && recordDetails.queryType) {
-                    this.fetchOperatorsForQueryType(recordDetails.queryType).then( res => {
-                        self.fieldsForQueryType = res.data.fields;
-                        self.addDataSet.remainingColumns = angular.copy(self.fieldsForQueryType);
-                        self.addDataSet.selectedColumns = [];
+                if (recordDetails) {
+                    if (recordDetails.isDefined === "T" && recordDetails.queryType) {
+                        this.fetchOperatorsForQueryType(recordDetails.queryType).then( res => {
+                            self.fieldsForQueryType = res.data.fields;
+                            self.addDataSet.remainingColumns = angular.copy(self.fieldsForQueryType);
+                            self.addDataSet.selectedColumns = [];
 
-                        self.fieldOperators = res.data && res.data.operations && res.data.operations.length ? res.data.operations : [];
+                            self.fieldOperators = res.data && res.data.operations && res.data.operations.length ? res.data.operations : [];
 
-                        angular.element('#AddDataSetModal').modal('show');
-                        self.initQueryBuilder();
+                            angular.element('#AddDataSetModal').modal('show');
+                            self.initQueryBuilder();
+                            self.addDataSet.dataSetName = recordDetails.description;
+                            self.addDataSet.dataSource = recordDetails.queryType;
+                            self.addDataSet.updateFrequency = recordDetails.scheduleType;
+                            self.addDataSet.customFrequencyNumber = recordDetails.scheduleIntervalTime ? parseInt(recordDetails.scheduleIntervalTime) : 2;
+                            self.addDataSet.customFrequencyType = recordDetails.scheduleInterval;
+                            // var selectedColumns = recordDetails.columnList;
+                            self.addDataSet.aggregateFunction = recordDetails.aggregateFunction;
+                            self.addDataSet.executeBusinessUnit = recordDetails.executeBusinessUnit;
+                            self.addDataSet.aggregateColumn = parseInt(recordDetails.aggregateColumn);
+                            self.addAggregateColumns();
+                            self.onChangeOfAggregateFunction();
+                            self.queryConditions = recordDetails.conditions || [];
+                            self.normalizeQueryConditionsData();
+                            self.addDataSet.columnsToSelect = recordDetails.columnList;
+                            self.addToSelectedColumns();
+                            self.loadExistingQuery();
+
+                            self.addDataSet.pointsToPlot = recordDetails.pointsToPlot;
+                            self.addDataSet.pointsToSave = recordDetails.pointsToSave;
+                            self.addDataSet.alertHigh = recordDetails.alertHigh;
+                            self.addDataSet.alertLow = recordDetails.alertLow;
+                            self.addDataSet.alarmHigh = recordDetails.alarmHigh;
+                            self.addDataSet.alarmLow = recordDetails.alarmLow;
+                            self.addDataSet.trendHigh = recordDetails.trendHigh;
+                            self.addDataSet.trendLow = recordDetails.trendLow;
+                            self.addDataSet.dateModified = self.dateToFrmtDateDetailed(recordDetails.dateModified);
+                            self.addDataSet.whoModified = recordDetails.whoModified;
+                            self.addDataSet.isDefined = recordDetails.isDefined;
+                        });
+                    } else if (recordDetails.isDefined === "F") {
+                        self.isFreeFormDataset = true;
                         self.addDataSet.dataSetName = recordDetails.description;
+                        self.addDataSet.description = recordDetails.description;
                         self.addDataSet.dataSource = recordDetails.queryType;
                         self.addDataSet.updateFrequency = recordDetails.scheduleType;
                         self.addDataSet.customFrequencyNumber = recordDetails.scheduleIntervalTime ? parseInt(recordDetails.scheduleIntervalTime) : 2;
                         self.addDataSet.customFrequencyType = recordDetails.scheduleInterval;
-                        // var selectedColumns = recordDetails.columnList;
-                        self.addDataSet.aggregateFunction = recordDetails.aggregateFunction;
                         self.addDataSet.executeBusinessUnit = recordDetails.executeBusinessUnit;
-                        self.addDataSet.aggregateColumn = parseInt(recordDetails.aggregateColumn);
-                        self.addAggregateColumns();
-                        self.onChangeOfAggregateFunction();
-                        self.queryConditions = recordDetails.conditions || [];
-                        self.normalizeQueryConditionsData();
-                        self.addDataSet.columnsToSelect = recordDetails.columnList;
-                        self.addToSelectedColumns();
-                        self.loadExistingQuery();
-                    });
+                        self.addDataSet.cronBusinessUnit = recordDetails.executeBusinessUnit;
+                        if (recordDetails.drillDownTable && recordDetails.drillDownTable !== "") {
+                            let queryClauses = self.parseQuery(recordDetails.freeFormQuery);
+                            self.addDataSet.selectClause = queryClauses.selectClause;
+                            self.addDataSet.fromClause = queryClauses.fromClause;
+                            self.addDataSet.whereClause = queryClauses.whereClause;
+                            self.isDrillDown = "T";
+                        } else {
+                            self.addDataSet.query = recordDetails.freeFormQuery;
+                            self.isDrillDown = "F";
+                        }
+
+                        self.addDataSet.pointsToPlot = recordDetails.pointsToPlot;
+                        self.addDataSet.pointsToSave = recordDetails.pointsToSave;
+                        self.addDataSet.alertHigh = recordDetails.alertHigh;
+                        self.addDataSet.alertLow = recordDetails.alertLow;
+                        self.addDataSet.alarmHigh = recordDetails.alarmHigh;
+                        self.addDataSet.alarmLow = recordDetails.alarmLow;
+                        self.addDataSet.trendHigh = recordDetails.trendHigh;
+                        self.addDataSet.trendLow = recordDetails.trendLow;
+                        self.addDataSet.dateModified = self.dateToFrmtDateDetailed(recordDetails.dateModified);
+                        self.addDataSet.whoModified = recordDetails.whoModified;
+                        self.addDataSet.isDefined = recordDetails.isDefined;
+
+                        self.plusButtonClicked = true;
+                        angular.element('#AddDataSetModal').modal('show');
+                    }
                     // var promise1 = this.fetchFieldsForQueryType(recordDetails.queryType).then(function (ret) {
                     //     self.fieldsForQueryType = ret.data;
                     //     self.addDataSet.remainingColumns = angular.copy(self.fieldsForQueryType);
@@ -399,20 +486,23 @@ class DataManagerController extends ComponentController {
 
     onChangeOfDataSource() {
         var self = this;
-        this.fetchOperatorsForQueryType(this.addDataSet.dataSource).then( data => {
-            $log.info("fetchOperatorsForQueryType result: ", data);
-            self.fieldsForQueryType = data.data.fields;
-            self.addDataSet.remainingColumns = angular.copy(self.fieldsForQueryType);
-            self.addDataSet.selectedColumns = [];
-            self.updateSelectedColumns(self, self.addDataSet.remainingColumns);
-            self.addDataSet.aggregateColumn = 0;
-            self.addDataSet.aggregateFunction = '';
-            self.addAggregateColumns();
+        if (!this.isFreeFormDataset) {
+            this.fetchOperatorsForQueryType(this.addDataSet.dataSource).then( data => {
+                $log.info("fetchOperatorsForQueryType result: ", data);
+                self.fieldsForQueryType = data.data.fields;
+                self.addDataSet.remainingColumns = angular.copy(self.fieldsForQueryType);
+                self.addDataSet.selectedColumns = [];
+                self.updateSelectedColumns(self, self.addDataSet.remainingColumns);
+                self.addDataSet.aggregateColumn = 0;
+                self.addDataSet.aggregateFunction = '';
+                self.addAggregateColumns();
 
-            self.fieldOperators = (data.data && data.data.operations && data.data.operations.length) ? data.data.operations : [];
+                self.fieldOperators = (data.data && data.data.operations && data.data.operations.length) ? data.data.operations : [];
 
-            self.initQueryBuilder();
-        });
+                self.initQueryBuilder();
+            });
+        }
+
         // var promise1 = this.fetchFieldsForQueryType(this.addDataSet.dataSource).then(function (data) {
         //     self.fieldsForQueryType = data.data;
         //     self.addDataSet.remainingColumns = angular.copy(self.fieldsForQueryType);
@@ -536,7 +626,9 @@ class DataManagerController extends ComponentController {
             "queryType":         this.addDataSet.dataSource,
             "scheduleType":      this.addDataSet.updateFrequency,
             "aggregateFunction": this.addDataSet.aggregateFunction,
-            "aggregateColumn":   this.addDataSet.aggregateColumn
+            "aggregateColumn":   this.addDataSet.aggregateColumn,
+            "isDefined":         this.addDataSet.isDefined,
+
         };
         if (dataToBeSaved.scheduleType === 'custom') {
             dataToBeSaved['scheduleInterval'] = this.addDataSet.customFrequencyType;
@@ -555,6 +647,24 @@ class DataManagerController extends ComponentController {
             dataToBeSaved["businessUnit"] = this.addDataSet.executeBusinessUnit;
         } else {
             dataToBeSaved["businessUnit"] = this.userData.businessUnit;
+        }
+
+        dataToBeSaved.highAlert = this.addDataSet.alertHigh;
+        dataToBeSaved.lowAlert = this.addDataSet.alertLow;
+        dataToBeSaved.highAlarm = this.addDataSet.alarmHigh;
+        dataToBeSaved.lowAlarm = this.addDataSet.alarmLow;
+        dataToBeSaved.trendLow = this.addDataSet.trendLow;
+        dataToBeSaved.trendHigh = this.addDataSet.trendHigh;
+        dataToBeSaved.pointsToSave = this.addDataSet.pointsToSave;
+        dataToBeSaved.pointsToPlot = this.addDataSet.pointsToPlot;
+
+        if (this.isFreeFormDataset) {
+            dataToBeSaved.sqlQuery = this.getFreeFormQuery();
+            dataToBeSaved.businessUnit = this.addDataSet.cronBusinessUnit;
+            dataToBeSaved.description = this.addDataSet.description;
+            if (this.isDrillDown) {
+                dataToBeSaved.drillDownTable = this.addDataSet.fromClause;
+            }
         }
 
         this
@@ -1151,6 +1261,119 @@ class DataManagerController extends ComponentController {
                 "value":        'avg'
             }
         ];
+    }
+
+    onDatasetTypeChange() {
+        if (this.addDataSet) {
+            this.isFreeFormDataset = this.addDataSet.isDefined == "F" ? true : false;
+        }
+        if (this.addDataSet && this.addDataSet.dataSource) {
+            this.onChangeOfDataSource();
+        }
+    }
+
+    addFreeformQuery() {
+        let warningMessage = this.vari[0].FREEFORM_QUERY_MODAL_TYPE_QUESTION;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.isDrillDown = "T";
+                    this.addDataSet.selectClause = "count(*)";
+                } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                    this.isDrillDown = "F";
+                    this.addDataSet.query = "select count(*) from";
+                }
+                this.plusButtonClicked = true;
+            });
+    }
+
+    getAllowedBusinessunits() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getAllowedbusinessUnitList(params).then(result => {
+            if (result.data.message) {
+                this.messageDialogBoxService.show(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.avaliableBusinessUnitList = [];
+                let idx = 1;
+                result.data.businessUnitList.forEach(element => {
+                    this.avaliableBusinessUnitList.push({
+                        "id":    idx,
+                        "value": element
+                    });
+                    idx++;
+                });
+                result.data.businessUnitList;
+            }
+        });
+    }
+
+    getFreeFormQuery() {
+        let freeFormQuery = "";
+        if (this.isDrillDown == "T") {
+            freeFormQuery =  "SELECT " + this.addDataSet.selectClause
+            + " FROM " + this.addDataSet.fromClause;
+            if (this.addDataSet.whereClause && this.addDataSet.whereClause !== "") {
+                freeFormQuery += " WHERE " + this.addDataSet.whereClause;
+            }
+        } else if (this.isDrillDown == "F") {
+            freeFormQuery =  this.addDataSet.query;
+        }
+        return freeFormQuery;
+    }
+
+    parseQuery(sqlQuery) {
+        sqlQuery = sqlQuery.toUpperCase();
+        let res = {};
+        if (sqlQuery.indexOf("WHERE") > -1) {
+            let tokens = sqlQuery.split("WHERE");
+            res.whereClause = tokens[1].trim();
+            sqlQuery = tokens[0];
+        }
+        if (sqlQuery.indexOf("FROM") > -1) {
+            let tokens = sqlQuery.split("FROM");
+            res.fromClause = tokens[1].trim();
+            sqlQuery = tokens[0];
+        }
+        if (sqlQuery.indexOf("SELECT") > -1) {
+            let tokens = sqlQuery.split("SELECT");
+            res.selectClause = tokens[1].trim();
+        }
+        return res;
+    }
+
+    testQuery() {
+        let querySQL = this.getFreeFormQuery().toUpperCase();
+        if (!querySQL.startsWith("SELECT")) {
+            let warningMessage = this.vari[0].QUERY_MISSING_STARTING_SELECT;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        let params = {
+            "querySQL":     this.getFreeFormQuery(),
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataManagerService.testQuery(params).then(result => {
+            if (result.data.message) {
+                let warningMessage = this.getVariMessage(result.data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let successMessage = this.vari[0].SUCCESSFUL_QUERY_TEST.replace('%d%', result.data.queryResult);
+                this.messageDialogBoxService.show(successMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    getKeyByValue(object, value) {
+        return Object.keys(object).find(key => object[key] === value);
+    }
+
+    refreshData(self) {
+        if (self.lastClickedCell && self.lastClickedCell.data && self.lastClickedCell.data.gDashboardConfigWebPk) {
+            self.refreshedDataset.push(self.lastClickedCell.data.itemId);
+            localStorage.setItem('refreshData', JSON.stringify(self.refreshedDataset));
+        }
     }
 }
 export default DataManagerController;

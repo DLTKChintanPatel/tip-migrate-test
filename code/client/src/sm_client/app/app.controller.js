@@ -1,4 +1,4 @@
-// LINT_TAG 465C2302CE97E9ED88728333BAAE33F89862CD9136C8ADDC060DF1E26D870617
+// LINT_TAG 5F4758DF5A508A85BC983FF81D6AF5FDAF2AB931A6AD311DF92FEFBD7D388BAE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -305,6 +305,10 @@ class AppController extends ComponentController {
             self.modifyOpenItemsArray(toState);
         });
 
+        $scope.$on('CHANGE_BUSINESS_UNIT_TO', function (event, data) {
+            self.newBUSubmit(data.toBusinessUnit, data.navigateToState, data.navigateWithStateParams);
+        });
+
         Layout.init();
 
         this.mutationObserver = new MutationObserver((mutations) => {
@@ -486,7 +490,8 @@ class AppController extends ComponentController {
             angular.element("#selectLang").modal("hide");
         };
 
-        this.newBUSubmit = () => {
+        this.newBUSubmit = (toBusinessUnit, navigateToState, navigateWithStateParams) => {
+            this.newBU = toBusinessUnit ? toBusinessUnit : this.newBU;
             if (this.newBU !== this.userData.businessUnit) {
                 let buObj = { "businessUnit": this.newBU };
                 this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).then(result => {
@@ -508,7 +513,11 @@ class AppController extends ComponentController {
                         self.loadGtAllAccessItem = true;
                         // self.getUserFavorites();
                         self.updateAssetTypeStockRoom();
-                        this.$state.go("app.dashboard", {}, { "reload": 'app.dashboard' });
+                        let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
+                        let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
+                        if (navigateToState && this.checkNavigatePermissionToState(menuAccessMap, menuItem)) {
+                            this.$state.go(navigateToState, navigateWithStateParams);
+                        } else this.$state.go("app.dashboard", {}, { "reload": 'app.dashboard' });
                     }
                 });
                 $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
@@ -1105,6 +1114,16 @@ class AppController extends ComponentController {
 
     activate() {
         $log.info("Activate");
+    }
+
+    checkNavigatePermissionToState(menuAccessMap, menuItem) {
+        if (!this.isNullOrEmpty(menuAccessMap) && !this.isNullOrEmpty(menuItem)
+            && menuAccessMap[menuItem] && menuAccessMap[menuItem].accessType !== 'N') {
+            return true;
+        }
+        this.warningMessage = this.vari[0].NO_ACCESS;
+        angular.element('#warningMessageAMIAccess').modal('show');
+        return false;
     }
 
     openAboutModal() {

@@ -1,5 +1,5 @@
 
-// LINT_TAG 26BF159C5102B07F74A9ED4DA66A1F23CDF77543D0C8AFF3383E1610B5B40505
+// LINT_TAG 688F96A43F17703009D735EDAD9567018B28836CFEBE0ECEFDE38974D02D438
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8783,6 +8783,45 @@ class DataService {
         return this.doPut('gt/dataCapture/saveData', params);
     }
 
+    getDashboardTrendData(params) {
+        return this.doPut('dashboard/getDashboardTrendData', params);
+    }
+
+    deleteDashboardTrendRow(params) {
+        return this.doPut('dashboard/deleteDashboardTrendRow', params);
+    }
+
+    getAllowedbusinessUnitList(params) {
+        return this.doPut('bu/getBusinessUnitHistory', params);
+    }
+
+    testQuery(params) {
+        return this.doPut('dashboard/testQuery', params);
+    }
+
+    getDashboardConfigListForCreate() {
+        return this.doPut('dashboard/getDashboardConfigListForCreate');
+    }
+
+    insertDashboardTrendRow(params) {
+        return this.doPut('dashboard/insertDashboardTrendRow', params);
+    }
+
+    reorderDashboardTrendRows(params) {
+        return this.doPut('dashboard/reorderDashboardTrendRows', params);
+    }
+
+    getColumnListForFreeForm(params) {
+        return this.doPut('dashboard/getColumnList', params);
+    }
+
+    getActionCountsForApporvalGroup(params) {
+        return this.doPut('dashboard/getActionCountsForApprovalGroup', params);
+    }
+
+    refreshTrendData(params) {
+        return this.doPut('dashboard/refreshTrendData', params);
+    }
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
