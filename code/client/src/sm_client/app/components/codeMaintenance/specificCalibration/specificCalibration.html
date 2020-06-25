@@ -1,20 +1,23 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div class="white-bk">
         <div class="row margin-btn-rows">
-            <div class="col-md-3 col-sm-3">
+            <div class="col-md-2 col-sm-2">
                 <h4>{{vm.vari[0].SPECIFIC_CALIBRATION}}</h4>
             </div>
-            <div class="col-md-2">
-                <div class="pull-right">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Asset_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSET_NUMBER}}</label>
-                </div>
-            </div>
-            <div class="col-md-4 col-sm-4">
+            <div class="col-md-4 col-sm-4 has-feedback">
+                <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Asset_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSET_NUMBER}}</label>
                 <input type="text" ng-disabled="!vm.domain.recordCreationInProcess" ng-model="vm.domain.toolNum" class="form-control" capitalize="true"   name="none" autocomplete="off"/><span
                     ng-click="vm.openAssetFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                     class="form-control-feedback">
-                <i class="fa fa-ellipsis-v"></i>
-            </span>
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+            </div>
+            <div class="col-md-3">
+                <div class="pull-right">
+                    <button class="btn btn-default" id="copyGtCriteriaHeader" title="{{vm.vari[0].COPY_HEADER}}" ng-click="vm.copyHeader()" ng-disabled="vm.domain.createNewDisable || !vm.domain.allowCopyHeader">
+                        {{vm.vari[0].COPY_HEADER}}
+                    </button>
+                </div>
             </div>
             <div id="buttonbar" class="col-md-3 col-sm-3">
                 <button class="btn" title="Beginning" ng-click="vm.firstRecord()" ng-disabled="vm.domain.currentGridResults ? vm.domain.currentCritRecordIndex === 0 : true">

@@ -1,4 +1,4 @@
-// LINT_TAG BD3D2643A005D4DD5DDE5B1514B2784674D772CF49F2A01E15320026935274F2
+// LINT_TAG 4AD67F41C949C22FCFA5C4B942731958188ACAAB1CCD5484B8D786D8B8F3D0C4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -19,13 +19,13 @@ class SpecificCalibrationController extends ComponentController {
         this.domain.requiredToolChanged = false;
         this.domain.saveDisable = false;
         this.vari = this.dataService.returnLanguage();
+        this.domain.allowCopyHeader = false;
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-
     }
 
     showWarningMessage(msg, decision) {
@@ -132,6 +132,11 @@ class SpecificCalibrationController extends ComponentController {
                 this.setRecord( this.domain.currentGridResults[this.domain.currentCritRecordIndex], this.Scope );
             }
         }
+    }
+
+    copyHeader() {
+        this.domain.doCopyHeader = true;
+        this.createNewCrit();
     }
 
     createNewCrit () {

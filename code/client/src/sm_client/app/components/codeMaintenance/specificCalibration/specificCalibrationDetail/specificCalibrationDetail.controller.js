@@ -1,4 +1,4 @@
-// LINT_TAG 6EFF808290A482777F8C40813E10871411D8904F34DED277B6C52A62665B2852
+// LINT_TAG F02A114A85C99BA8DAFEC08A5F49D3FA9AB20710E834CD99B694119D5912F7AE
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -432,8 +432,10 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             this.updateHeaderInfo( this.critRecord );
             this.getRequiredToolsGridList(this.critRecord);
             this.toolNumberBtnDisable.add = !this.critRecord || this.critRecord.toolNumbersRequired === 'F';
+            this.specificcalibrationdomain.allowCopyHeader = true;
         } else {
             this.specificcalibrationdomain.deleteDisable = true;
+            this.specificcalibrationdomain.allowCopyHeader = false;
             this.updateHeaderInfo();
             this.specificcalibrationdomain.toolNum = "";
         }
@@ -725,7 +727,10 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.specificcalibrationdomain.saveDataDisable = false;
         this.specificcalibrationdomain.deleteDisable = true;
         this.specificcalibrationdomain.createNewDisable = true;
-        this.specificcalibrationdomain.toolNum = "";
+        if (!this.specificcalibrationdomain.doCopyHeader) {
+            this.specificcalibrationdomain.toolNum = "";
+        }
+        this.specificcalibrationdomain.doCopyHeader = false;
         this.critRecord = {};
         this.critRecord.measurementType = "A";
         this.critRecord.units2 = "";
