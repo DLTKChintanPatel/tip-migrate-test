@@ -1186,41 +1186,55 @@ public class WorkOrderService {
         for (GWorkOrderOperationStepsDTO item : stepList ) {
             WorkOrderInstDetailReportDTO dto = new WorkOrderInstDetailReportDTO();
             PropertyHelper.copyProperties(item, dto);
-            dto.setChangeEventNum(item.getInsertEvent());
+            dto.setChangeEventNum(item.getChangeEventNum());
             GOperation op = operationDAO.getOperation(dto.getOperationCode(), buList);
             if (op != null) {
                 dto.setOperationDesc(op.getOperationDesc());
             }
 
-            List<SnSpecInstructions> iList = snSpecInstDAO.getSpecificInstructionDetails(req.getWorkOrder(),
-                    req.getBusinessUnit(), dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub());
-
+//            List<SnSpecInstructions> iList = snSpecInstDAO.getSpecificInstructionDetails(req.getWorkOrder(),
+//                    req.getBusinessUnit(), dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub());
+            SnSpecInstructions instruction = snSpecInstDAO.getSnSpecInstructionForChangeEvent(req.getWorkOrder(),
+                    req.getBusinessUnit(), dto.getOperationCode(), dto.getStepOrder(), dto.getStepOrderSub(), dto.getChangeEventNum());
             MemoRequestDTO memoReq = new MemoRequestDTO();
             memoReq.setModuleType("SN");
             memoReq.setBusinessUnit(req.getBusinessUnit());
             memoReq.setrStatus("A");
-
-            List<SnSpecInstructionsDTO> specialList = new ArrayList<>();
-            for (SnSpecInstructions inst : iList) {
-                SnSpecInstructionsDTO iDto = new SnSpecInstructionsDTO();
-                PropertyHelper.copyProperties(inst, iDto);
-                Long mtsn = inst.getSpecInstMtsn();
-                if ( mtsn != null && mtsn > 0) {
-                    memoReq.setMtsn(mtsn);
-                    MemoResponseDTO memo = memoService.getMemoText(memoReq, req.getBusinessUnit());
-                    if ( memo != null ) {
-                        String memoText = memo.getMemoHtml();
-                        if ( StringUtils.isNotEmpty(memoText) ) {
-                            //memoText = "<html><body>" + memoText + "</body></html>";
-                            String baseName = "SN" + Long.toString(mtsn);
-                            memoText = "<html><body>" + conversionUtility.replaceBase64withFile(baseName, memoText, cleanupList) + "</body></html>";
-                            Image image = conversionUtility.htmlToPng(memoText, 900, 600);
-                            iDto.setInstImage(image);
-                        }
-                    }
+            SnSpecInstructionsDTO iDto = new SnSpecInstructionsDTO();
+            if(instruction != null){
+                PropertyHelper.copyProperties(instruction, iDto);
+                if(dto.getChangeEventNum() != null) {
+                    iDto.setEditedSn(dto.getChangeEventNum() != instruction.getChangeEventNum());
                 }
-                specialList.add(iDto);
+                if(instruction.getSpecInstMtsn() != null) {
+                    memoReq.setMtsn(instruction.getSpecInstMtsn());
+                    MemoResponseDTO memo = memoService.getMemoText(memoReq, req.getBusinessUnit());
+                    iDto.setInstText(memo.getMemoHtml());
+                }
             }
+            List<SnSpecInstructionsDTO> specialList = new ArrayList<>();
+            specialList.add(iDto);
+//            for (SnSpecInstructions inst : iList) {
+//                SnSpecInstructionsDTO iDto = new SnSpecInstructionsDTO();
+//                PropertyHelper.copyProperties(inst, iDto);
+//                Long mtsn = inst.getSpecInstMtsn();
+//                if ( mtsn != null && mtsn > 0) {
+//                    memoReq.setMtsn(mtsn);
+//                    MemoResponseDTO memo = memoService.getMemoText(memoReq, req.getBusinessUnit());
+//                    iDto.setInstText(memo.getMemoHtml());
+//                    if ( memo != null ) {
+//                        String memoText = memo.getMemoHtml();
+//                        if ( StringUtils.isNotEmpty(memoText) ) {
+//                            //memoText = "<html><body>" + memoText + "</body></html>";
+//                            String baseName = "SN" + Long.toString(mtsn);
+//                            memoText = "<html><body>" + conversionUtility.replaceBase64withFile(baseName, memoText, cleanupList) + "</body></html>";
+//                            Image image = conversionUtility.htmlToPng(memoText, 900, 600);
+//                            iDto.setInstImage(image);
+//                        }
+//                    }
+//                }
+//                specialList.add(iDto);
+//            }
             dto.setInstList(specialList);
             workOrderInstDetailList.add(dto);
         }
