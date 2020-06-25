@@ -1,4 +1,4 @@
-// LINT_TAG 3AD8BF5AC8E957BCC9AA30D801F9A576305BE73EC1E0D40BBD3E084C0E50EFFC
+// LINT_TAG CAC19A6C087D46AAED0FD1179E0F8B5084BAE677EE9E38354B19C36888AB3F77
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -79,8 +79,54 @@ class DashboardService {
         return this.dataservice.getDrillDownData(params).then(result => result.data);
     }
 
+    navigateToScreen(self, businessUnit, navigateToState, params) {
+        let menuAccessMap = lodash.get(self.userData, 'menuAccessMap');
+        let menuItem = lodash.get(params, 'menuAccessMap');
+        let haveAccessPermission = this.checkNavigatePermissionToState(self, menuAccessMap, menuItem);
+        if (businessUnit === self.userData.businessUnit && haveAccessPermission) {
+            self.$state.go(navigateToState, { "data": { "params": params } } );
+        } else if (businessUnit === self.userData.businessUnit && !haveAccessPermission) {
+            self.warningMessage = self.vari[0].NO_ACCESS;
+            angular.element('#warningMess').modal('show');
+            return;
+        } else {
+            this.emitChangeBusinessUnitTo(self, businessUnit, navigateToState, params);
+        }
+    }
+
+    emitChangeBusinessUnitTo(self, toBusinessUnit, navigateToState, params) {
+        self.scope.$emit("CHANGE_BUSINESS_UNIT_TO", {
+            "toBusinessUnit":          toBusinessUnit,
+            "navigateToState":         navigateToState,
+            "navigateWithStateParams": { "data": { "params": params } }
+        });
+    }
+
+    checkNavigatePermissionToState(self, menuAccessMap, menuItem) {
+        return (!self.isNullOrEmpty(menuAccessMap) && !self.isNullOrEmpty(menuItem)
+            && menuAccessMap[menuItem] && menuAccessMap[menuItem].accessType !== 'N');
+    }
+
+    getApprovalGroupAndApprovalDescColumns(self) {
+        let lang = self.vari[0];
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "caption":   lang.APPROVAL_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'groupName',
+                "caption":   lang.DESCRIPTION
+            }
+        ];
+        return columns;
+    }
+
     getActionCountGridColumns(self) {
         var lang = self.vari[0];
+        let thisSvc = this;
         let columns = [
             {
                 "alignment": 'center',
@@ -97,15 +143,18 @@ class DashboardService {
                 "dataField":    'workOrder',
                 "caption":      lang.WORK_ORDER,
                 "cellTemplate": (container, options) => {
-                    if (options.data.workOrderCount >= 0 && options.data.businessUnit === self.userData.businessUnit) {
-                        $('<a/>').addClass('dx-link')
-                            .text(options.data.workOrderCount)
-                            .on('dxclick', function () {
-                                self.onWorkOrderClick(options.data);
+                    container.append(options.data.workOrderCount);
+                    if (options.data.workOrderCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
+                                let navigateToState = 'app.workinstruction.workinstructionquery';
+                                options.data.menuAccessMap = 'SFEfrmSfeWorkInstructions822';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, options.data);
+                                // self.onWorkOrderClick(options.data);
                             })
                             .appendTo(container);
-                    } else {
-                        container.append(options.data.workOrderCount);
                     }
                 }
             },
@@ -114,10 +163,12 @@ class DashboardService {
                 "dataField":    'ncCount',
                 "caption":      lang.NC_ABBR,
                 "cellTemplate": (container, options) => {
-                    if (options.data.ncCount > 0 && options.data.businessUnit === self.userData.businessUnit) {
-                        $('<a/>').addClass('dx-link')
-                            .text(options.data.ncCount)
-                            .on('dxclick', function () {
+                    container.append(options.data.ncCount);
+                    if (options.data.ncCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "NC"
@@ -143,11 +194,11 @@ class DashboardService {
                                     ]
                                 };
                                 params.conditions = JSON.stringify(cond);
-                                self.$state.go('app.nonconformance.nclist', { "data": { "params": params } } );
+                                let navigateToState = 'app.nonconformance.nclist';
+                                params.menuAccessMap = 'NCfrmNcProcess65';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
-                    } else {
-                        container.append(options.data.ncCount);
                     }
                 }
             },
@@ -156,10 +207,12 @@ class DashboardService {
                 "dataField":    'ncTaskCount',
                 "caption":      lang.NC_TASKS,
                 "cellTemplate": (container, options) => {
-                    if (options.data.ncTaskCount > 0 && options.data.businessUnit === self.userData.businessUnit) {
-                        $('<a/>').addClass('dx-link')
-                            .text(options.data.ncTaskCount)
-                            .on('dxclick', function () {
+                    container.append(options.data.ncTaskCount);
+                    if (options.data.ncTaskCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "NC"
@@ -185,11 +238,11 @@ class DashboardService {
                                     ]
                                 };
                                 params.conditions = JSON.stringify(cond);
-                                self.$state.go('app.nonconformance.nclist', { "data": { "params": params } } );
+                                let navigateToState = 'app.nonconformance.nclist';
+                                params.menuAccessMap = 'NCfrmNcProcess65';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
-                    } else {
-                        container.append(options.data.ncTaskCount);
                     }
                 }
             },
@@ -198,10 +251,12 @@ class DashboardService {
                 "dataField":    'caCount',
                 "caption":      lang.CA_ABBR,
                 "cellTemplate": (container, options) => {
-                    if (options.data.caCount > 0 && options.data.businessUnit === self.userData.businessUnit) {
-                        $('<a/>').addClass('dx-link')
-                            .text(options.data.caCount)
-                            .on('dxclick', function () {
+                    container.append(options.data.caCount);
+                    if (options.data.caCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CA"
@@ -227,11 +282,11 @@ class DashboardService {
                                     ]
                                 };
                                 params.conditions = JSON.stringify(cond);
-                                self.$state.go('app.correctiveaction.calist', { "data": { "params": params } } );
+                                let navigateToState = 'app.correctiveaction.calist';
+                                params.menuAccessMap = 'CAfrmCaProcess1';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
-                    } else {
-                        container.append(options.data.caCount);
                     }
                 }
             },
@@ -240,10 +295,12 @@ class DashboardService {
                 "dataField":    'caTaskCount',
                 "caption":      lang.CA_TASKS,
                 "cellTemplate": (container, options) => {
-                    if (options.data.caTaskCount > 0 && options.data.businessUnit === self.userData.businessUnit) {
-                        $('<a/>').addClass('dx-link')
-                            .text(options.data.caTaskCount)
-                            .on('dxclick', function () {
+                    container.append(options.data.caTaskCount);
+                    if (options.data.caTaskCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CA"
@@ -269,11 +326,11 @@ class DashboardService {
                                     ]
                                 };
                                 params.conditions = JSON.stringify(cond);
-                                self.$state.go('app.correctiveaction.calist', { "data": { "params": params } } );
+                                let navigateToState = 'app.correctiveaction.calist';
+                                params.menuAccessMap = 'CAfrmCaProcess1';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
-                    } else {
-                        container.append(options.data.caTaskCount);
                     }
                 }
             },
@@ -282,10 +339,12 @@ class DashboardService {
                 "dataField":    'chCount',
                 "caption":      lang.CH_ABBR,
                 "cellTemplate": (container, options) => {
-                    if (options.data.chCount > 0 && options.data.businessUnit === self.userData.businessUnit) {
-                        $('<a/>').addClass('dx-link')
-                            .text(options.data.chCount)
-                            .on('dxclick', function () {
+                    container.append(options.data.chCount);
+                    if (options.data.chCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CH"
@@ -311,11 +370,11 @@ class DashboardService {
                                     ]
                                 };
                                 params.conditions = JSON.stringify(cond);
-                                self.$state.go('app.complainthandling.chlist', { "data": { "params": params } } );
+                                let navigateToState = 'app.complainthandling.chlist';
+                                params.menuAccessMap = 'CHfrmChProcess502';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
-                    } else {
-                        container.append(options.data.chCount);
                     }
                 }
             },
@@ -324,10 +383,12 @@ class DashboardService {
                 "dataField":    'amCount',
                 "caption":      lang.AM_ABBR,
                 "cellTemplate": (container, options) => {
-                    if (options.data.amCount > 0 && options.data.businessUnit === self.userData.businessUnit) {
-                        $('<a/>').addClass('dx-link')
-                            .text(options.data.amCount)
-                            .on('dxclick', function () {
+                    container.append(options.data.amCount);
+                    if (options.data.amCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "AM"
@@ -348,11 +409,11 @@ class DashboardService {
                                     ]
                                 };
                                 params.conditions = JSON.stringify(cond);
-                                self.$state.go('app.auditprocess.auditlist', { "data": { "params": params } } );
+                                let navigateToState = 'app.auditprocess.auditlist';
+                                params.menuAccessMap = 'AMfrmAMAudit384';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
-                    } else {
-                        container.append(options.data.amCount);
                     }
                 }
             },
@@ -361,10 +422,12 @@ class DashboardService {
                 "dataField":    'dmCount',
                 "caption":      lang.DM_ABBR,
                 "cellTemplate": (container, options) => {
-                    if (options.data.dmCount > 0 && options.data.businessUnit === self.userData.businessUnit) {
-                        $('<a/>').addClass('dx-link')
-                            .text(options.data.dmCount)
-                            .on('dxclick', function () {
+                    container.append(options.data.dmCount);
+                    if (options.data.dmCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "DM"
@@ -385,11 +448,11 @@ class DashboardService {
                                     ]
                                 };
                                 params.conditions = JSON.stringify(cond);
-                                self.$state.go('app.documentmanagement.dmprocess.dmlist', { "data": { "params": params } } );
+                                let navigateToState = 'app.documentmanagement.dmprocess.dmlist';
+                                params.menuAccessMap = 'DMfrmDmProcess646';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
-                    } else {
-                        container.append(options.data.dmCount);
                     }
                 }
             },
@@ -418,19 +481,21 @@ class DashboardService {
                 "dataField":    'manufacturingPlanCount',
                 "caption":      lang.MANUFACTURING_PLAN,
                 "cellTemplate": (container, options) => {
-                    if (options.data.manufacturingPlanCount > 0 && options.data.businessUnit === self.userData.businessUnit && (self.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != "N")) {
-                        $('<a/>').addClass('dx-link')
-                            .text(options.data.manufacturingPlanCount)
-                            .on('dxclick', function () {
+                    container.append(options.data.manufacturingPlanCount);
+                    if (options.data.manufacturingPlanCount > 0) {
+                        $('<i/>')
+                            .addClass('glyphicon glyphicon-info-sign pull-right')
+                            .attr('style', 'cursor: pointer')
+                            .click(function () {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "dashboard"
                                 };
-                                self.$state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist', { "data": { "params": params } } );
+                                let navigateToState = 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist';
+                                params.menuAccessMap = 'SFEfrmManufacturingPlan822';
+                                thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
-                    } else {
-                        container.append(options.data.manufacturingPlanCount);
                     }
                 }
             },
@@ -1247,6 +1312,148 @@ class DashboardService {
 
         ];
         return data;
+    }
+
+    getTrendGridColumns(self) {
+        var lang = self.vari[0];
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'displayOrder',
+                "caption":   lang.DISPLAY_ORDER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'description',
+                "caption":      lang.DESCRIPTION,
+                "cellTemplate": (container, options) => {
+                    if (options.data.description) {
+                        container.append(`${options.data.description} `);
+                    } else {
+                        container.append(`${""} `);
+                    }
+                    if (options.data.isDefined == "T" || (options.data.drillDownTable != null && options.data.drillDownTable != "")) {
+                        container.append(self.$compile(`<i class="glyphicon glyphicon-info-sign pull-right show-pointer" ng-click="vm.drillDownClicked(${options.rowIndex})"></i>`)(self.$scope));
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'value',
+                "caption":      lang.VALUE_ELEMENT,
+                "cellTemplate": function (container, options) {
+                    // container[0].innerText = Number(options.data.measure).toFixed(options.data.minimumDecimalPrecision == null ? 2 : options.data.minimumDecimalPrecision);
+                    container[0].innerText = options.data.value;
+                    if ((options.data.alertLow != null && options.data.value < options.data.alertLow)
+                        || (options.data.alertHigh != null && options.data.value > options.data.alertHigh)) {
+                        container.css('background-color', 'red');
+                    } else if ((options.data.alarmLow != null && options.data.value < options.data.alarmLow)
+                    || (options.data.alarmHigh != null && options.data.value > options.data.alarmHigh))  {
+                        container.css('background-color', 'yellow');
+                    }
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'alertHigh',
+                "caption":   lang.HIGH_ALERT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'alertLow',
+                "caption":   lang.LOW_ALERT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'alarmHigh',
+                "caption":   lang.HIGH_ALARM
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'alarmLow',
+                "caption":   lang.LOW_ALERM
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'slope',
+                "caption":   lang.SLOPE
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'trend',
+                "caption":      lang.TREND,
+                "cellTemplate": (container, options) => {
+                    if (options.data.trendHigh != null && options.data.slope > options.data.trendHigh) {
+                        container.append('<i class="glyphicon glyphicon-arrow-up"></i>');
+                    } else if (options.data.trendLow != null && options.data.slope < options.data.trendLow) {
+                        container.append('<i class="glyphicon glyphicon-arrow-down"></i>');
+                    } else if (options.data.trendLow != null && options.data.trendHigh != null) {
+                        container.append('<i style="font-size: 18px" class="glyphicon glyphicon-resize-horizontal"></i>');
+                    }
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'itemId',
+                "caption":   lang.ITEM_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'trendHigh',
+                "caption":   lang.TREND_HIGH
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'trendLow',
+                "caption":   lang.TREND_LOW
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'drillDownTable',
+                "caption":   lang.DRILL_DOWN_TABLE
+            }
+        ];
+        return columns;
+    }
+
+    getDashboardTrendData(params) {
+        return this.dataservice.getDashboardTrendData(params).then(result => result.data);
+    }
+
+    deleteDashboardTrendRow(params) {
+        return this.dataservice.deleteDashboardTrendRow(params).then(result => result.data);
+    }
+
+    getDashboardConfigListForCreate() {
+        return this.dataservice.getDashboardConfigListForCreate().then(result => result.data);
+    }
+
+    getSelectConfigGridColumns(self) {
+        var lang = self.vari[0];
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'description',
+                "caption":   lang.DESCRIPTION
+            }
+        ];
+        return columns;
+    }
+
+    insertDashboardTrendRow(params) {
+        return this.dataservice.insertDashboardTrendRow(params).then(result => result.data);
+    }
+
+    reorderDashboardTrendRows(params) {
+        return this.dataservice.reorderDashboardTrendRows(params).then(result => result.data);
+    }
+
+    getApprovalGroupGridData(params) {
+        return this.dataservice.getActionCountsForApporvalGroup(params).then(result => result.data);
+    }
+
+    refreshParticularTrendData(params) {
+        return this.dataservice.refreshTrendData(params).then(result => result.data);
     }
     //
     static factory(dataService) {

@@ -75,6 +75,12 @@
                             <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_Maintain_Dashboard', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_USER_TO_MAINTAIN_DASHBOARD_CONFIGURATION}}</label>
                         </div>
                     </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowFreeformToUser"/>
+                            <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_Maintain_Dashboard', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_USER_MANAGE_FREEFORM_DATASET}}</label>
+                        </div>
+                    </div>
                 </fieldset>
             </div>
         </div>

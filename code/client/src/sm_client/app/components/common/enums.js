@@ -1,5 +1,5 @@
 
-// LINT_TAG 655B0BD04B84A53D1E6B636AD68D0915B8E708C4878ECB5FCC8D4FF90EE2A305
+// LINT_TAG D26F99694C329E5A3B6A3B785DBEA4B3B30B32F7C8D4698B8AAFF243A54CE654
 'use strict';
 
 class Enums {
@@ -226,6 +226,14 @@ class Enums {
         this.CHARTWIZARD_GRID_GENERIC_NAME = 'chartwizardgrid';
         this.DASHBOARD_CNT_GRID_CONTAINER = 'dashboardActionCountContainter';
         this.DASHBOARD_CNT_GRID_GENERIC_NAME = 'dashboardActionCount';
+        this.DASHBOARD_TREND_GRID_CONTAINER = 'dashboardTrendContainter';
+        this.DASHBOARD_TREND_GRID_GENERIC_NAME = 'dashboardTrend';
+        this.DASHBOARD_APPROVAL_GROUP_ASSIGNED_GRID_CONTAINER = 'dashboardApprovalGroupAssignedGridContainer';
+        this.DASHBOARD_APPROVAL_GROUP_ASSIGNED_GRID_GENERIC_NAME = 'dashboardApprovalGroupAssignedGridGenericName';
+        this.DASHBOARD_SELECT_CONFIG_GRID_CONTAINER = 'dashboardSelectConfigContainter';
+        this.DASHBOARD_SELECT_CONFIG_GRID_GENERIC_NAME = 'dashboardSelectConfig';
+        this.DASHBOARD_TREND_DRILLDOWN_GRID_CONTAINER = 'dashboardTrendDrillDownContainter';
+        this.DASHBOARD_TREND_DRILLDOWN_GRID_GENERIC_NAME = 'dashboardTrendDrillDown';
 
         this.QEBase = [
             {

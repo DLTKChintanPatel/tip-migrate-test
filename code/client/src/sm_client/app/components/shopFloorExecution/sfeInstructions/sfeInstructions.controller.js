@@ -1,4 +1,4 @@
-// LINT_TAG 197FFD4461DFD7063C781278D66EE173E0D98EE6BB9D222398DAFB6FB3D8D207
+// LINT_TAG F92AF4A771936F9D4B9319562E36C27DBF50AE9F61539BA4DFF828344F05319B
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -378,18 +378,23 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     element.maxlength = 32;
                     element.hasValidInput = true;
                     element.labelOrig = element.label;
-                    let elementSpecData = element.elementSpecData ? JSON.parse(element.elementSpecData) : {};
                     let label = "";
+                    let spec = '';
                     if (element.assetInputType === "assetNumber" ) {
-                        element.assetNumber = element.assetNumber || elementSpecData.assetNumber || '';
+                        element.assetNumber = element.assetNumber || element.elementSpecInputValue || '';
                         label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', element.assetNumber || '');
+                        spec = '-an-' + element.assetNumber;
                     } else if (element.assetInputType === 'assetFamily') {
-                        element.assetFamily = element.assetFamily || elementSpecData.assetFamily || '';
+                        element.assetFamily = element.assetFamily || element.elementSpecInputValue || '';
                         label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', element.assetFamily || '');
+                        spec = '-af-' + element.assetFamily;
                     } else {
                         label = '""';
                     }
                     element.label = label;
+                    if (!isNaN(element.id)) {
+                        element.id = element.id + spec;
+                    }
                 }
             });
             //this.assignUILayoutDataSources(this.customDataCaptureInstView);
@@ -398,6 +403,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             for (var n = 0; n < fillElements.length; n++) {
                 if (fillElements[n].id != 0) {
                     let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureInstView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
+                    if (isNaN(fillElements[n].id)) {
+                        html = angular.element(`<span ng-repeat="element in vm.customDataCaptureInstView | filter:{id:'${fillElements[n].id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
+                    }
                     let element = document.getElementById(fillElements[n].id);
                     element = angular.element(element);
                     element.append(html);
