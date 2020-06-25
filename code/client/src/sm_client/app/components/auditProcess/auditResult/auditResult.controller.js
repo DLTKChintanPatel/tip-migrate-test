@@ -637,12 +637,13 @@ class AuditResultController extends AuditProcessController {
                 "ngChangeEventName": "recChanged",
             }, {
                 "id":             8,
-                "elementType":    "input",
+                "elementType":    "datetime",
                 "displayLabelID": "DATE_COMPLETED",
                 "isVisible":      true,
-                "isReadOnly":     true,
+                "isReadOnly":     this.domain.amType.alwDateCompleteEdit =="T" ? false : true,
                 "dataSourceName": "uiDataSource",
                 "bindValue":      "dateAuditCompleted",
+                "ngChangeEventName": "recChanged"
             }, {
                 "id":                      9,
                 "elementType":             "mixedcaseinput",
@@ -666,12 +667,13 @@ class AuditResultController extends AuditProcessController {
             },
             {
                 "id":             11,
-                "elementType":    "input",
+                "elementType":    "datetime",
                 "displayLabelID": "DATE_STARTED",
                 "isVisible":      true,
-                "isReadOnly":     true,
+                "isReadOnly":      this.domain.amType.alwDateInspEdit =="T" ? false : true,
                 "dataSourceName": "uiDataSource",
                 "bindValue":      "dateStarted",
+                "ngChangeEventName": "recChanged"
             },
             {
                 "id":                      12,
@@ -819,6 +821,12 @@ class AuditResultController extends AuditProcessController {
         };
         params1.amRecord.attachmentGrp = this.auditorsRemarksAttachSettings.attachmentGrp || 0;
         params1.amRecord.isAuditRemarkTextRevised = "F";
+        if (this.uiDataSource.dateAuditCompleted) {
+            params1.amRecord.dateCompleted = this.frmtDateDetailedToDate(this.uiDataSource.dateAuditCompleted, true);
+        }
+        if (this.uiDataSource.dateStarted) {
+            params1.amRecord.dateStarted = this.frmtDateDetailedToDate(this.uiDataSource.dateStarted, true);
+        }
         if (this.auditorsRemarksText != this.uiDataSource.auditorsRemarks) {
             params1.amRecord.auditRemarksText = this.uiDataSource.auditorsRemarks;
             params1.amRecord.isAuditRemarkTextRevised = "T";
@@ -1239,9 +1247,9 @@ class AuditResultController extends AuditProcessController {
         this.uiDataSource.passFail = auditRecord.passFail;
         this.uiDataSource.qtyPassedPercent = auditRecord.pcntPassed;
         this.uiDataSource.completedByName = auditRecord.inspBy;
-        this.uiDataSource.dateAuditCompleted = auditRecord.dateCompleted;
+        this.uiDataSource.dateAuditCompleted = auditRecord.dateCompleted ? ((typeof auditRecord.dateCompleted) == "string" ? this.frmtDateToDate(auditRecord.dateCompleted) : this.dateToFrmtDate(auditRecord.dateCompleted)) : auditRecord.dateCompleted;
         this.uiDataSource.auditPerformedBy = auditRecord.auditPerformedBy;
-        this.uiDataSource.dateStarted = auditRecord.dateStarted;
+        this.uiDataSource.dateStarted = auditRecord.dateStarted ? ((typeof auditRecord.dateStarted) == "string" ? this.frmtDateToDate(auditRecord.dateStarted) : this.dateToFrmtDate(auditRecord.dateStarted)) : auditRecord.dateStarted;
         this.uiDataSource.revisedBy = auditRecord.whoModified;
         this.uiDataSource.totalPossible = auditRecord.totalPossible;
         this.uiDataSource.totalScore = auditRecord.totalScore;
@@ -1470,7 +1478,9 @@ class AuditResultController extends AuditProcessController {
         amRecord.auditStatus = 'C';
         amRecord.lastEscLoginid = null;
         amRecord.nextEscDate = null;
-        amRecord.dateCompleted = this.frmtDateDetailedToDate(new Date(), true);
+        if (amRecord.dateCompleted == null) {
+            amRecord.dateCompleted = this.frmtDateDetailedToDate(new Date(), true);
+        }
         amRecord.inspBy = this.userData.loginId;
         amRecord.auditPerformedBy = this.uiDataSource.auditPerformedBy || this.userData.loginId;
         amRecord.inspBy = this.userData.loginId;
@@ -1548,7 +1558,7 @@ class AuditResultController extends AuditProcessController {
         if (this.auditCriteriaAndDetails.amType.clearFactory != 'T') {
             factoryCode = amRecord.factoryCode;
         }
-        let scheduledDate = new Date(currentDate);
+        let scheduledDate = new Date(amRecord.dateCompleted);
         if (this.auditCriteriaAndDetails.amType.schedDateRelTo == 'C' && amRecord.scheduledDate) {
             scheduledDate = new Date(amRecord.scheduledDate);
         }
