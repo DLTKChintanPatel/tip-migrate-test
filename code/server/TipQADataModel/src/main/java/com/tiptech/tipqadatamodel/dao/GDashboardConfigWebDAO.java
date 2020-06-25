@@ -1,4 +1,4 @@
-// LINT_TAG F7119921D87E3266B90DB88EEC5456AE50D4E5C3F9746E4497EEA00A685681F
+// LINT_TAG D05FDAE935A2BA76C22F773AFCA1F4AF44877C8E38612214C1CEB2482DE45EBD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,8 +61,8 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         userQuery.setrStatus("A");
-        userQuery.setAlarmHigh(request.getHighAlarm());
-        userQuery.setAlarmLow(request.getLowAlarm());
+        userQuery.setAlarmHigh(new Long(request.getHighAlarm()));
+        userQuery.setAlarmLow(new Long(request.getLowAlarm()));
         userQuery.setDateModified(dateUtils.getCurrentDBDate());
         userQuery.setDescription("");
         userQuery.setDrilldownTable("");
@@ -361,10 +361,10 @@ public class GDashboardConfigWebDAO extends BaseDAO {
     }
 
     private void setLimitValues(GDashboardConfigWeb gDashboardConfigWeb, DashboardQueryDTO query){
-        gDashboardConfigWeb.setAlarmHigh(query.getHighAlarm());
-        gDashboardConfigWeb.setAlarmLow(query.getLowAlarm());
-        gDashboardConfigWeb.setAlertHigh(query.getHighAlert());
-        gDashboardConfigWeb.setAlertLow(query.getLowAlert());
+        gDashboardConfigWeb.setAlarmHigh(new Long(query.getHighAlarm()));
+        gDashboardConfigWeb.setAlarmLow(new Long(query.getLowAlarm()));
+        gDashboardConfigWeb.setAlertHigh(new Long(query.getHighAlert()));
+        gDashboardConfigWeb.setAlertLow(new Long(query.getLowAlert()));
         gDashboardConfigWeb.setTrendHigh(query.getTrendHigh());
         gDashboardConfigWeb.setTrendLow(query.getTrendLow());
         gDashboardConfigWeb.setPointsToPlot(query.getPointsToPlot());

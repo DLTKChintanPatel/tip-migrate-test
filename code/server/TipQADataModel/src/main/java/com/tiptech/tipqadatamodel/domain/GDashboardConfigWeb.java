@@ -1,4 +1,4 @@
-// LINT_TAG CDCF87D8DACCF18BA3BF80D687B1B481257DFDF614346FD196763984B946F40B
+// LINT_TAG 4DB519B9F517A36AED4A4C2BE130DF59E72B8D762A46FA06F2F2D77455625180
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,10 +19,10 @@ public class GDashboardConfigWeb extends DomainBase {
 
     private long itemId;
     private String description;
-    private long alertHigh;
-    private long alertLow;
-    private long alarmHigh;
-    private long alarmLow;
+    private Long alertHigh;
+    private Long alertLow;
+    private Long alarmHigh;
+    private Long alarmLow;
     private String drillDownTable;
     private long gDashboardConfigWebPk;
     private Clob query;
@@ -63,35 +63,35 @@ public class GDashboardConfigWeb extends DomainBase {
         this.description = description;
     }
 
-    public long getAlertHigh() {
+    public Long getAlertHigh() {
         return alertHigh;
     }
 
-    public void setAlertHigh(long alertHigh) {
+    public void setAlertHigh(Long alertHigh) {
         this.alertHigh = alertHigh;
     }
 
-    public long getAlertLow() {
+    public Long getAlertLow() {
         return alertLow;
     }
 
-    public void setAlertLow(long alertLow) {
+    public void setAlertLow(Long alertLow) {
         this.alertLow = alertLow;
     }
 
-    public long getAlarmHigh() {
+    public Long getAlarmHigh() {
         return alarmHigh;
     }
 
-    public void setAlarmHigh(long alarmHigh) {
+    public void setAlarmHigh(Long alarmHigh) {
         this.alarmHigh = alarmHigh;
     }
 
-    public long getAlarmLow() {
+    public Long getAlarmLow() {
         return alarmLow;
     }
 
-    public void setAlarmLow(long alarmLow) {
+    public void setAlarmLow(Long alarmLow) {
         this.alarmLow = alarmLow;
     }
 

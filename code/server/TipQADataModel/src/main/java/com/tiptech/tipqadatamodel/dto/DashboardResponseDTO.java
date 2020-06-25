@@ -1,4 +1,4 @@
-// LINT_TAG 5C32BCABB1609E76B0F056CF7F04DE46BF0E5ED070A24DDB33F7F0FF96116C64
+// LINT_TAG F030FDCAAB47DCC748B44290F6398D023F02619C4199535DA033A097E6600461
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,10 +57,10 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private BigDecimal trendHigh;
     private long pointsToPlot;
     private long pointsToSave;
-    private long alertHigh;
-    private long alertLow;
-    private long alarmHigh;
-    private long alarmLow;
+    private Long alertHigh;
+    private Long alertLow;
+    private Long alarmHigh;
+    private Long alarmLow;
     private String drillDownTable;
     private Long chartPointsToPlot;
     private String isDefined;
@@ -330,35 +330,35 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
         this.pointsToSave = pointsToSave;
     }
 
-    public long getAlertHigh() {
+    public Long getAlertHigh() {
         return alertHigh;
     }
 
-    public void setAlertHigh(long alertHigh) {
+    public void setAlertHigh(Long alertHigh) {
         this.alertHigh = alertHigh;
     }
 
-    public long getAlertLow() {
+    public Long getAlertLow() {
         return alertLow;
     }
 
-    public void setAlertLow(long alertLow) {
+    public void setAlertLow(Long alertLow) {
         this.alertLow = alertLow;
     }
 
-    public long getAlarmHigh() {
+    public Long getAlarmHigh() {
         return alarmHigh;
     }
 
-    public void setAlarmHigh(long alarmHigh) {
+    public void setAlarmHigh(Long alarmHigh) {
         this.alarmHigh = alarmHigh;
     }
 
-    public long getAlarmLow() {
+    public Long getAlarmLow() {
         return alarmLow;
     }
 
-    public void setAlarmLow(long alarmLow) {
+    public void setAlarmLow(Long alarmLow) {
         this.alarmLow = alarmLow;
     }
 
