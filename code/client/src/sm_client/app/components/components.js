@@ -1,4 +1,4 @@
-// LINT_TAG 6FC25344949A14803F1EE4E3B378425256649A62CBBB98C6896BF0C8B9FAB615
+// LINT_TAG FEA98E85E3ABE1FC0B39D30DBF7C7A4363B326EDB329484EABB9BA11C62574ED
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -21,6 +21,7 @@ import './nonconformance/ncadministration/ncGeneral/ncEscalation/ncEscalation';
 import './correctiveAction/caAdministration/caGeneral/caEscalation/caEscalation';
 import './correctiveAction/caAdministration/caGeneral/caTaskPlanTemplate/caTaskPlanTemplate';
 import './serializedTestInspection/snGeneral/traceableelementtransactions/traceableelementtransactions';
+import testInspection  from './serializedTestInspection/TestInspect/testInspect';
 import './serializedTestInspection/snGeneral/traceelementstatus/traceelementstatus';
 import './serializedTestInspection/snGeneral/serialnumassignments/serialnumassignments';
 import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
@@ -360,6 +361,7 @@ export default angular.module('app.components', [
     dmNotificationTemplate.name,
     caNotificationTemplate.name,
     amNotificationTemplate.name,
-    "app.motd"
+    "app.motd",
+    testInspection.name
 ])
     .controller('ComponentController', ComponentController);

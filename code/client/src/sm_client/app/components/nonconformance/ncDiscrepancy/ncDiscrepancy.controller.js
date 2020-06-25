@@ -1,4 +1,4 @@
-// LINT_TAG 88C8B19AEB81750DDB4F628E893CE8422D4B5013CD1C9332D72F0D8B08B112A0
+// LINT_TAG 9D4DB60648152A9D2B92859D538310A59DA5E8645EF089F37B953542A6E095FB
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -23,6 +23,8 @@ class ncDiscrepancyController extends NonconformanceController {
             this.siState = this.$state.previousState.name;
             if ( this.$state.previousState.name.includes("sfetestinspectnccreate")) {
                 this.domain.stateToReturn = "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate";
+            } else if (this.$state.previousState.name.includes("testinspectnccreate")) {
+                this.domain.stateToReturn = "app.testinspect.testinspectcreate";
             }
         }
 
@@ -76,7 +78,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.hasDependency = true;
         this.divIdIndex = 1;
         this.initAttachmentBars();
-        if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" || this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
+        if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" || this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ||  this.siState == "app.testinspect.testinspectnccreate") {
             this.domain.setNcData( this.dataService.getNcData() );
             this.domain.setSiStateData( this.siState );
             this.domain.setSelectedListRow( this.dataService.getNcData().ncRecord );

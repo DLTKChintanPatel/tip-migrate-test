@@ -1,5 +1,5 @@
 
-// LINT_TAG 688F96A43F17703009D735EDAD9567018B28836CFEBE0ECEFDE38974D02D438
+// LINT_TAG 6CD657903BFA54FE69AB104C1653FC652F371610FC5D3CE1FDFC6B16A09DBC53
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -797,6 +797,19 @@ class DataService {
     getTestInspectList(qryParms) {
         return this.doPut('testinspect/gettestinspectlist', qryParms);
     }
+
+    getTestInspectionSetup(params) {
+        return this.doPut('/testInspect/getTestInspectSetup', params);
+    }
+
+    getDefectCodeListByOperation(params) {
+        return this.doPut('/testInspect/getDefectCodeListByOperation', params);
+    }
+
+    getTestInspectSerialAssign(params) {
+        return this.doPut('/testInspect/getTestInspectSerialAssign', params);
+    }
+
     checkTcLlDups(qryParms) {
         return this.doPut('traceableConfiguration/checkDupSNPNinLL', qryParms);
     }

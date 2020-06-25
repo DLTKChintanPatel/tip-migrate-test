@@ -1,4 +1,4 @@
-// LINT_TAG 5F4758DF5A508A85BC983FF81D6AF5FDAF2AB931A6AD311DF92FEFBD7D388BAE
+// LINT_TAG B4A5F65FFFC5E195329FF0583FA3FBEBBC4AB32A3F09C1CF57B39E9F9BC0E38D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2157,6 +2157,13 @@ class AppController extends ComponentController {
                                         "url":        "app.tcsessionvariables",
                                         "parentName": "app.tcsessionvariables",
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnSessionVars5 ? this.userData.menuAccessMap.SNfrmSnSessionVars5.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('SNfrmSnTestInsp5'),
+                                        "name":       lang.TEST_INSPECTION,
+                                        "url":        "app.testinspect.testinspectcreate",
+                                        "parentName": "app.testinspection",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnTestInsp5 ? this.userData.menuAccessMap.SNfrmSnTestInsp5.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('SNfrmSnBOM5'),
