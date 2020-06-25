@@ -664,7 +664,7 @@ public class SupplierPerformanceDAO {
 
         cr.setProjection(Projections.rowCount());
         Long rowCount = (Long) cr.uniqueResult();
-        return (rowCount > 0L);
+        return (!(rowCount > 0L));
     }
     
 //    public void saveSrVendorRateQm(SrVendorRateQm srVendorRateQm) throws Exception {

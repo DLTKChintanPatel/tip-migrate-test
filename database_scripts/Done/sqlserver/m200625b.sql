@@ -2,10 +2,10 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2019
     mods by: Enosis
-       date: 06/25/2020
+       date: 06/18/2020
    versions: WEB
       issue: TWJ-10
-       desc: Updating ALW_USR_TO_USE_FREEFORM_DATASET to match ALLOW_DASHBOARD_CONFIG field
+       desc: Add new columns in G_DASHBOARD_CHART entity
 */
 
 DECLARE @filename varchar(10)
@@ -26,14 +26,30 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	set @ex = dbo.columnExists('AC_SECURITY_GROUP_EXT', 'ALW_USR_TO_USE_FREEFORM_DATASET');
-	if @ex =1
+	set @ex = dbo.columnExists('G_DASHBOARD_CHART', 'POINTS_TO_PLOT');
+	if @ex < 1
 	begin
-		UPDATE AC_SECURITY_GROUP_EXT
-		SET AC_SECURITY_GROUP_EXT.ALW_USR_TO_USE_FREEFORM_DATASET = AC_SECURITY_GROUP.ALLOW_DASHBOARD_CONFIG 
-		FROM AC_SECURITY_GROUP
-		WHERE AC_SECURITY_GROUP_EXT.AC_SECURITY_GROUP_PK = AC_SECURITY_GROUP.AC_SECURITY_GROUP_PK
+		ALTER TABLE G_DASHBOARD_CHART ADD POINTS_TO_PLOT NUMERIC(10,0);
+
 	end;
+	
+end
+go
+
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm200625b'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.13';
+if @res = 0
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	UPDATE G_DASHBOARD_CHART 
+			SET G_DASHBOARD_CHART.POINTS_TO_PLOT = (SELECT GDCW.POINTS_TO_PLOT FROM G_DASHBOARD_CONFIG_WEB GDCW WHERE GDCW.ITEM_ID = G_DASHBOARD_CHART.QUERY_ID )
+			WHERE G_DASHBOARD_CHART.POINTS_TO_PLOT IS NULL;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

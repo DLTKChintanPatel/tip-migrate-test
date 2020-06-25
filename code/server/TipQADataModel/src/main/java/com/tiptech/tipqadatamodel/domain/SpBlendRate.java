@@ -6,6 +6,8 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
+
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -102,7 +104,7 @@ public class SpBlendRate {
                 result = rate.multiply(weight);
             }
             if (result.compareTo(BigDecimal.ZERO) > 0) {
-                result = result.divide(BigDecimal.valueOf(100L), 2, BigDecimal.ROUND_HALF_UP);
+                result = result.divide(BigDecimal.valueOf(100L), 2, RoundingMode.HALF_UP);
             }
         }
         catch (ArithmeticException e) {
