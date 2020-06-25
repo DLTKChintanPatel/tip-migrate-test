@@ -1,4 +1,4 @@
-// LINT_TAG 5D7B56C4BEAC44B86ED78E74F1C579349B7833E5E3F504A448CF62C8FF3D1FCE
+// LINT_TAG 5C33E66C603A9A0A037914A391B0D4EE677B770A4436DBE7017462791959E60A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1438,6 +1438,8 @@ class DashboardController extends ComponentController {
                     angular.element("#warningMess").modal("show");
                 } else if (data.trendDataList && data.trendDataList.length > 0) {
                     self.trendGridData = data.trendDataList;
+                    dataGrid = getGridInstance(self.trendGridContainter);
+                    dataGrid.selectRowsByIndexes(self.trendGridData.length - 1);
                 }
             });
         }
