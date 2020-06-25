@@ -1,4 +1,4 @@
-// LINT_TAG 2A4E0D03D094FC42C57C5100929A2D0A73E7960AB1FCBC7C33C6A2D4FD1F9DF8
+// LINT_TAG D87B10DE283B05DDA1B9798FCFFF4C40A07331EBC2E7C369847775CD2877F90B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.domain;
 
 
+import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
 
@@ -23,7 +24,7 @@ public class GDashboardValueWeb extends DomainBase {
      private Date snapshotDatetime;
      private Long value;
      private String fieldName;
-     private Long slope;
+     private BigDecimal slope;
 
     public long getgDashboardValueWebPk() {
         return gDashboardValueWebPk;
@@ -73,11 +74,11 @@ public class GDashboardValueWeb extends DomainBase {
         this.fieldName = fieldName;
     }
 
-    public Long getSlope() {
+    public BigDecimal getSlope() {
         return slope;
     }
 
-    public void setSlope(Long slope) {
+    public void setSlope(BigDecimal slope) {
         this.slope = slope;
     }
 }

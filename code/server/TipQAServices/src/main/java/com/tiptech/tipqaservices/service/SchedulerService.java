@@ -18,11 +18,14 @@ import com.tiptech.tipqadatamodel.util.GDashboardConfigWebQuery;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.io.StringReader;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import static java.util.Objects.isNull;
 import java.util.List;
+
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -160,18 +163,24 @@ private void scheduleOverdueJobs() {
             } else {
                 value = getValueForFreeformConfig(request, response, columnList);
             }
-
+            BigDecimal slope;
+            Date currDate = utilDAO.getDBCurrentDate();
             List<GDashboardValueWeb> gDashboardValueWebList = gDashboardConfigWebDAO.getAllGDashboardValueRecordForItem(request.getItemId());
-            Long slope = calculateSlope(gDashboardValueWebList.subList(0, 100)); //TODO calulate slope
 
-            gDashboardConfigWebDAO.saveDashboardValue(request.getItemId(), aggregate, columnList, response, value, slope);
+            if (isNull(gDashboardValueWebList) || gDashboardValueWebList.isEmpty()) {
+                slope = new BigDecimal(0);
+            } else {
+                slope = calculateSlope(gDashboardValueWebList.subList(0, Math.min(99, gDashboardValueWebList.size())), value, currDate); //Using 99 as current data is used as one record
+            }
+
+            gDashboardConfigWebDAO.saveDashboardValue(request.getItemId(), aggregate, columnList, response, value, slope, currDate);
 
             if(!isNull(gDashboardValueWebList) && gDashboardValueWebList.size() > request.getPointsToSave() - 1) {
                 gDashboardConfigWebDAO.deleteObjects(gDashboardValueWebList.subList((int) request.getPointsToSave() - 1, gDashboardValueWebList.size()));
             }
 
         } catch (Throwable e) {
-            LOGGER.warn("Exception parsing and executing query", e);
+            LOGGER.error("Exception parsing and executing query", e);
         }
     }
 
@@ -369,23 +378,28 @@ private void scheduleOverdueJobs() {
     }
 
     private Long getValueForFreeformConfig(GDashboardConfigWeb request, List<Object[]> response, List<Long> columnList) {
-        Long value = gDashboardConfigWebDAO.getAggregateValue(request.getQuery().toString(), null);
+        Long value = null;
+        try {
+            value = gDashboardConfigWebDAO.getAggregateValue(TipUtils.clobToString(request.getQuery()), null);
 
-        if (StringHelper.isNullorEmpty(request.getDrillDownTable())) {
-            response = null;
-        } else {
-            try {
-                String formattedQuery = formatFreeFormQuery(request, columnList);
-                response.addAll(gDashboardConfigWebDAO.executeQuery(formattedQuery, null));
-            } catch (Exception e) {
-                LOGGER.warn("Exception getting data for freeform drilldown query", e);
+            if (StringHelper.isNullorEmpty(request.getDrillDownTable())) {
+                response = null;
+            } else {
+                try {
+                    String formattedQuery = formatFreeFormQuery(request, columnList);
+                    response.addAll(gDashboardConfigWebDAO.executeQuery(formattedQuery, null));
+                } catch (Exception e) {
+                    LOGGER.error("Exception getting data for freeform drilldown query", e);
+                }
             }
+        } catch (Exception e) {
+            LOGGER.error("Exception getting data for freeform drilldown query", e);
         }
         return value;
     }
 
     private String formatFreeFormQuery(GDashboardConfigWeb request, List<Long> columnList) throws Exception {
-        String query = request.getQuery().toString().toUpperCase();
+        String query = TipUtils.clobToString(request.getQuery()).toUpperCase();
         int indexOfFrom = query.indexOf("FROM");
         String postFixString = " " + query.substring(indexOfFrom);
         String prefixString = "SELECT ";
@@ -403,15 +417,17 @@ private void scheduleOverdueJobs() {
         return prefixString + middleString + postFixString;
     }
 
-    private long calculateSlope(List<GDashboardValueWeb> gDashboardValueWebList) {
+    private BigDecimal calculateSlope(List<GDashboardValueWeb> gDashboardValueWebList, Long curValue, Date curDate) {
         SimpleRegression simpleRegression = new SimpleRegression(true);
-        double[][] regressionData = new double[100][];
-        for (int index = 0; index < 100; index++) {
-            Double value = (double) gDashboardValueWebList.get(index).getValue().longValue();
-            Double date = (double) gDashboardValueWebList.get(index).getSnapshotDatetime().getTime();
-            regressionData[index] = new double[]{date, value};
+        double[][] regressionData = new double[ gDashboardValueWebList.size()][];
+        regressionData[0] = new double[]{(double) curDate.getTime()/1000000000, (double) curValue};
+        for (int index = 1; index < gDashboardValueWebList.size(); index++) {
+            double value = (double) gDashboardValueWebList.get(index).getValue();
+            double date = (double) gDashboardValueWebList.get(index).getSnapshotDatetime().getTime();
+            regressionData[index] = new double[]{date/1000000000, value};
         }
         simpleRegression.addData(regressionData);
-        return (long) simpleRegression.getSlope();
+        BigDecimal slope =  new BigDecimal(simpleRegression.getSlope());
+        return slope.setScale(4, BigDecimal.ROUND_HALF_UP);
     }
 }

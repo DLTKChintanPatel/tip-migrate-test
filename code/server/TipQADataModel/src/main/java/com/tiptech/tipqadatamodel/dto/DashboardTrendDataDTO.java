@@ -1,4 +1,4 @@
-// LINT_TAG BAD94509746D3B48D635AC8CACEB69F1D13E3E13CD88F2526AE8B2FEDC1E1383
+// LINT_TAG 13B9ABC508256D75FE16FA3606218471DFC6D0E9682813E149AE3714FC4A043F
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -10,7 +10,7 @@ public class DashboardTrendDataDTO {
     private Long alertLow;
     private Long alarmHigh;
     private Long alarmLow;
-    private Long slope;
+    private BigDecimal slope;
     private Long trendHigh;
     private Long trendLow;
     private String drillDownTable;
@@ -45,7 +45,7 @@ public class DashboardTrendDataDTO {
         index++;
         this.drillDownTable = (String) element[index++];
         this.isDefined = (String) element[index++];
-        this.slope = ( element[index] != null ) ? ( (BigDecimal) element[index] ).longValue() : null;
+        this.slope = ( element[index] != null ) ? ( (BigDecimal) element[index] ) : null;
         index++;
         this.value = ( element[index] != null ) ? ( (BigDecimal) element[index] ).longValue() : null;
         index++;
@@ -101,11 +101,11 @@ public class DashboardTrendDataDTO {
         this.alarmLow = alarmLow;
     }
 
-    public Long getSlope() {
+    public BigDecimal getSlope() {
         return slope;
     }
 
-    public void setSlope(Long slope) {
+    public void setSlope(BigDecimal slope) {
         this.slope = slope;
     }
 

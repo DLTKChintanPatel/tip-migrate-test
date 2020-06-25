@@ -1,4 +1,4 @@
-// LINT_TAG D54E229924F7914D47189F9C3F3F8F68947100D8BD6880914E3BEDA569971636
+// LINT_TAG F7119921D87E3266B90DB88EEC5456AE50D4E5C3F9746E4497EEA00A685681F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.GDashboardConfigListForCreateDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -169,12 +170,12 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         return value;
     }
     
-    public void saveDashboardValue(long itemId, String fieldName, List<Long> columnList, List<Object[]> records, Long value, Long slope) {
+    public void saveDashboardValue(long itemId, String fieldName, List<Long> columnList, List<Object[]> records, Long value, BigDecimal slope, Date curDate) {
                 
         Session session = sessionFactory.getCurrentSession();
         GDashboardValueWeb valueWeb = new GDashboardValueWeb();
         valueWeb.setItemId(itemId);
-        valueWeb.setSnapshotDatetime(utilDAO.getDBCurrentDate());
+        valueWeb.setSnapshotDatetime(curDate);
         valueWeb.setValue(value);        
         
         Map<String, Object> valueMap = Maps.newHashMap();

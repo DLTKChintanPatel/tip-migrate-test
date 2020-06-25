@@ -1,4 +1,4 @@
-// LINT_TAG EB26CE3887B8312B3461AAE33C03F90EC23EC8B0FE7DAF1FAD3D31052DA23704
+// LINT_TAG 9ECFD793E45E3C7BCF0ADB72B5932B2892FA88EF8E18162C1981CD40E9B9A702
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1289,9 +1289,9 @@ public class DashboardService {
             case "CORRECT":
                 return "CA";
             case "IP_RECORD":
-                return "SI";
+                return "IP";
             case "RI_RECORD":
-                return "SM";
+                return "RI";
             default:
                 return "";
         }
