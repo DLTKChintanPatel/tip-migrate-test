@@ -1,4 +1,4 @@
-// LINT_TAG 81CC99DD7EA72A74AA3DB891114EFDE8D2CFF381D6B57C25EE6BE42E925B681D
+// LINT_TAG B697CF74ED02B43442BCF3A607B81D4FF6E149B79DE536F7899647A2ADF4DAC8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -486,7 +486,7 @@ public class InspectionDAO extends BaseDAO {
             gHostTrans.setDateModified( dateUtils.getCurrentDBDate() );
             session.saveOrUpdate( gHostTrans );
             tx.commit();
-        } catch ( IllegalArgumentException e ) {
+        } catch ( Exception e ) {
             if ( tx != null ) {
                 tx.rollback();
             }
