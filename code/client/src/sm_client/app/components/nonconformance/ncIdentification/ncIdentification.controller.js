@@ -1,4 +1,4 @@
-// LINT_TAG DDF393A46C634A85D77A0A2F893E65E749AD1A826C02BF9596D5FA9D19F1499F
+// LINT_TAG D1B03C3A0C28A5BC3B58FC450482EA82ADBF7B983E5E7ABC96A9C45DB0EAD96
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -370,9 +370,6 @@ class NcIdentificationController extends NonconformanceController {
                  * else we will be saving the child NC with the parent's NCSN and corrupt the data.
                  */
                 this.ncRecord.ncsn = 0;
-                if (this.ncRecord.ncPn) {
-                    this.loadPartNumberDetails(this.ncRecord.ncPn);
-                }
                 super.setHeaderInfo(this.ncRecord, this.parentScope);
                 //this.domain.isNcUpdating = true;
                 this.domain.isNcCreating = true;
