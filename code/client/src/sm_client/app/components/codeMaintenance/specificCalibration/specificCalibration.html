@@ -14,8 +14,11 @@
             </div>
             <div class="col-md-3">
                 <div class="pull-right">
-                    <button class="btn btn-default" id="copyGtCriteriaHeader" title="{{vm.vari[0].COPY_HEADER}}" ng-click="vm.copyHeader()" ng-disabled="vm.domain.createNewDisable || !vm.domain.allowCopyHeader">
+                    <button class="btn btn-default" id="copyGtCriteriaHeader" title="{{vm.vari[0].COPY_HEADER}}" ng-click="vm.copyHeader()" ng-disabled="vm.domain.createNewDisable || !vm.domain.allowCopyHeader || vm.domain.accessType != 'E' ">
                         {{vm.vari[0].COPY_HEADER}}
+                    </button>
+                    <button class="btn btn-default" id="copyGtCriteriaHeader" title="{{vm.vari[0].COPY_WIZARD}}" ng-click="vm.openCopyWizard()" ng-disabled="!vm.canOpenCopyWizard()">
+                        {{vm.vari[0].COPY_WIZARD}}
                     </button>
                 </div>
             </div>
@@ -105,3 +108,5 @@
 </div>
 
 <tipassetnumberfindform lang='vm.vari[0]' pagescope='vm'></tipassetnumberfindform>
+
+<specificcalibrationcopywizardmodal />

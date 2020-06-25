@@ -1,4 +1,4 @@
-// LINT_TAG EFF1AA3F76A00C914833CF577BA6CB397C3EDD600AD0A6EC086DBDC6212C7B39
+// LINT_TAG C905C25CF30EE3C81D4E6DFB0B1B80ACA419B000219DDF773E540330B156CBEF
 'use strict';
 import $log from 'hlog';
 
@@ -51,6 +51,7 @@ class SpecificCalibrationDomain {
         this.headerData = {};
         this.allowCopyHeader = false;
         this.doCopyHeader = false;
+        this.allowCopyWizardInCurrentScreen = false;
     }
 
     getSelectedListRow () {

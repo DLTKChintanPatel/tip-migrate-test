@@ -1,4 +1,4 @@
-// LINT_TAG 24AF95B9606C2678C9D7760BC6E669D830E5FE53F5929B413058FF91F8E0BDF6
+// LINT_TAG 657C816C70F01398FC812B7E2D7480F46F4498C49B24593BFBB7AF7537489E83
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -16,6 +16,7 @@ import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import specificCalibrationQuery from './specificCalibrationQuery/specificCalibrationQuery';
 import specificCalibrationList from './specificCalibrationList/specificCalibrationList';
 import specificCalibrationDetail from './specificCalibrationDetail/specificCalibrationDetail';
+import specificCalibrationCopyWizardModal from './specificCalibrationCopyWizardModal/specificCalibrationCopyWizardModal';
 import AssetNumberFindForm  from '../../common/assetNumberFindForm/assetNumberFindForm';
 
 let SpecificCalibration = angular.module( 'app.specificcalibration', [
@@ -27,7 +28,8 @@ let SpecificCalibration = angular.module( 'app.specificcalibration', [
     specificCalibrationQuery.name,
     specificCalibrationList.name,
     specificCalibrationDetail.name,
-    AssetNumberFindForm.name
+    AssetNumberFindForm.name,
+    specificCalibrationCopyWizardModal.name
 
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

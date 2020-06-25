@@ -1,8 +1,9 @@
-// LINT_TAG 4AD67F41C949C22FCFA5C4B942731958188ACAAB1CCD5484B8D786D8B8F3D0C4
+// LINT_TAG F8E4D60AC7E7D51F165267C98C93DF617EFB24B0E4C322016298E3CD0AE3BFE7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openSpecificCalibrationCopyWizard } from './specificCalibrationCopyWizardModal/specificCalibrationCopyWizardModal.controller';
 
 class SpecificCalibrationController extends ComponentController {
     constructor ( name, dataService, specificcalibrationdomain, specificCalibrationService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -20,6 +21,7 @@ class SpecificCalibrationController extends ComponentController {
         this.domain.saveDisable = false;
         this.vari = this.dataService.returnLanguage();
         this.domain.allowCopyHeader = false;
+        this.domain.allowCopyWizardInCurrentScreen = true;
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
@@ -492,6 +494,18 @@ class SpecificCalibrationController extends ComponentController {
         if (dataList.length > 0) {
             this.domain.toolNum = dataList[0].toolNum;
         }
+    }
+
+    canOpenCopyWizard() {
+        return this.domain.accessType == 'E' &&
+            this.domain.allowCopyWizardInCurrentScreen &&
+            this.domain.criteriaGridData &&
+            this.domain.criteriaGridData.length &&
+            !this.objectIsEmpty(this.domain.selectedListRow);
+    }
+
+    openCopyWizard() {
+        openSpecificCalibrationCopyWizard(this);
     }
 }
 
