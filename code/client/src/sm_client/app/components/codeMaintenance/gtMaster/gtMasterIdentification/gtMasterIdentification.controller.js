@@ -1,4 +1,4 @@
-// LINT_TAG 4A9E7F3289A311C760D18DD5FDA70D6E480B2ECA2B9481D706E327E8F5E8FEAA
+// LINT_TAG 8A6DE0A811E4142C4A861A9C9A818123C824F6E69C5F42BBDF95983912D94587
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -2306,7 +2306,7 @@ class GTMasterIdentificationController extends GTMasterController {
             switch (eventType) {
                 case "stateChange":
                     if (event) {
-                        if (this.domain.recordEdited && this.domain.gtMaster.toolNum) {
+                        if ((this.domain.recordEdited && this.domain.gtMaster.toolNum) || (this.gttypedomain && !this.gttypedomain.saveDataDisable)) {
                             if ((this.getGoingToState() != "app.gtmaster.gtmasterpropertyrecord") &&
                                     (this.getGoingToState() != "app.gtmaster.gtmastercalibration") &&
                                     (this.getGoingToState() != "app.gtmaster.gtmasteridentification")) {
