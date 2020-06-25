@@ -1,4 +1,4 @@
-// LINT_TAG F7CD56CA9E93D1809925DD92E817B209212EE944BC7BC426A03488B5B0F85A71
+// LINT_TAG 88C2A3C6CFB7E3795FDAEDCAE3547842DE971EBB6C942185AF4BE5921EE32535
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -6,10 +6,11 @@ import GridController from '../../grid/grid.controller';
 import { gridAddRow, gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSelectRows, gridSaveEditData, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
 
 class SmStatusUpdateController extends SupplierMasterController {
-    constructor(smStatusUpdateService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
+    constructor(smStatusUpdateService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
         super('smStatusUpdate', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
 
         this.fromState = $stateParams.fromState;
+        this.stateParams = $stateParams;
         this.stateName = $state.current.name;
         this.smStatusUpdateService = smStatusUpdateService;
         this.smSupplierStatusGridContainer = this.enums.SUPPLIER_STATUS_GRID_CONTAINER;
@@ -18,6 +19,8 @@ class SmStatusUpdateController extends SupplierMasterController {
         this.smSupplierStatusGridData = [];
         this.$scope = $scope;
         this.$compile = $compile;
+        this.messageDialogBoxService = messageDialogBoxService;
+
         if (this.vari) {
             this.smSupplierStatusGridConfig = this.getListGridConfig(this.vari);
         } else {
@@ -37,17 +40,60 @@ class SmStatusUpdateController extends SupplierMasterController {
         } else {
             this.userCanEdit = false;
         }
-        this.isSmStatusUpdateViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
-        this.gridCanEdit = !this.isSmStatusUpdateViewOnly;
-        this.loadStatusCodeList();
-
-        this.suppliermasterSelectedRow = this.domain.getCurrentSupplier();
-        if (this.suppliermasterSelectedRow) {
-            this.loadSupplierStatus();
-        }
-        this.applyMenuItemAccess();
 
         let self = this;
+        let promise;
+
+        $log.info("stateParams: ", this.stateParams);
+        if ( this.stateParams.params.amsn ) {
+            // get main record
+            let supCond = { "columnValue": 2, "operationValue": "1", "criteriaValue": [ this.stateParams.params.supplier ] };
+            let siteCond = { "columnValue": 18, "operationValue": "31", "criteriaValue": [ this.stateParams.params.siteCode ] };
+            let crit = { "relation": "AND", "conditions": [ supCond, siteCond ] };
+            let params = {};
+            params.queryType = "SM";
+            params.conditions = JSON.stringify(crit);
+            this.userCanEdit = this.userCanEdit && !this.stateParams.params.readOnly;
+            this.domain.fromSn = this.stateParams.params.amsn;
+            this.domain.doneReturn = this.stateParams.params.returnDest;
+
+            promise = this.dataService.getSupplierListData(params).then( result => {
+                $log.info("from stateParams result: ", result);
+                let data = result.data;
+                if (data.message) {
+                    self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                        self.goDone();
+                    });
+                } else {
+                    if (data.supplierListResponseDTO && data.supplierListResponseDTO.length > 0) {
+                        self.domain.setSupplierList(data.supplierListResponseDTO);
+                        self.domain.setCurrentSupplier(self.domain.supplierList[0]);
+                        self.domain.setSupplierSelected(true);
+                    } else {
+                        self.messageDialogBoxService.show("SUPPLIER_NOT_FOUND", self.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            self.goDone();
+                        });
+                    }
+                }
+            });
+        } else {
+            promise = new Promise(function(resolve, reject) {
+                resolve();
+            });
+        }
+
+        promise.then( () => {
+            this.isSmStatusUpdateViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
+            this.gridCanEdit = !this.isSmStatusUpdateViewOnly;
+            this.loadStatusCodeList();
+
+            this.suppliermasterSelectedRow = this.domain.getCurrentSupplier();
+            if (this.suppliermasterSelectedRow) {
+                this.loadSupplierStatus();
+            }
+            this.applyMenuItemAccess();
+        });
+
         $scope.$on('SUPPLIER_CHANGED', function(event, arg) {
             self.suppliermasterSelectedRow = self.domain.getCurrentSupplier();
             //self variable is a workaround to access scope variable in events

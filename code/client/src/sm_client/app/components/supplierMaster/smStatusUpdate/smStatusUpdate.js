@@ -1,3 +1,4 @@
+// LINT_TAG 111BE670A5E4752599B5F72CD0F3E0D6210D86A6BC4CE1F0426AB7EF25F2678
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -11,18 +12,19 @@ import smStatusUpdateService from './smStatusUpdate.svc';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let smStatusUpdate = angular.module('smStatusUpdate', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'infodrilldownform'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.suppliermaster.smstatusupdate', {
-                url: '/smstatusupdate',
-                template: '<smstatusupdate></smstatusupdate>'
+                "url":      '/smstatusupdate',
+                "template": '<smstatusupdate></smstatusupdate>',
+                "params":   { "params": {} }
             });
     })
-.directive('smstatusupdate', smStatusUpdateComponent)
-.factory('smStatusUpdateService', smStatusUpdateService.factory);
+    .directive('smstatusupdate', smStatusUpdateComponent)
+    .factory('smStatusUpdateService', smStatusUpdateService.factory);
 
 export default smStatusUpdate;

@@ -1,4 +1,4 @@
-// LINT_TAG B4D828A41121CF887D63E0509BA4F5F89E7DFCEF9143EC0A9F79F24D4CF6F905
+// LINT_TAG B3B52CEAB97C9E0BCA8C06911AC0BE10CCA8D1417B1E1007E08888A68738A5F6
 'use strict';
 import businessUnitSrMonthlyResult from '../businessUnitSrMonthlyResult.controller';
 import lodash from 'lodash';
@@ -64,6 +64,12 @@ class calculateSrController extends businessUnitSrMonthlyResult {
             this.startYYYY = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(0, 4));
             this.startMM = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(5, 7));
         }
+        if (this.TSrMonthlyResultOptions.MonthBtns == "trbPrevious") {
+            this.periodPerRun = this.TSrMonthlyResultOptions.PeriodPerRun;
+            if (this.periodPerRun == null || this.periodPerRun == undefined) {
+                this.periodPerRun = 1;
+            }
+        }
     }
 
     valueCalcChanged() {
@@ -80,6 +86,12 @@ class calculateSrController extends businessUnitSrMonthlyResult {
             this.endMM = parseInt(this.TSrMonthlyResultOptions.DateGreater.substring(5, 7));
             this.startYYYY = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(0, 4));
             this.startMM = parseInt(this.TSrMonthlyResultOptions.DateLess.substring(5, 7));
+        }
+        if (this.TSrMonthlyResultOptions.MonthBtns == "trbPrevious") {
+            this.periodPerRun = this.TSrMonthlyResultOptions.PeriodPerRun;
+            if (this.periodPerRun == null || this.periodPerRun == undefined) {
+                this.periodPerRun = 1;
+            }
         }
         this.valueChanged();
     }
@@ -113,6 +125,9 @@ class calculateSrController extends businessUnitSrMonthlyResult {
         if (this.TSrMonthlyResultOptions.MonthBtns == "trbSpecific") {
             agentOptionsJson["TSRMnthRsltOptions.Data"].MM = this.startMM.toString();
             agentOptionsJson["TSRMnthRsltOptions.Data"].YYYY = this.startYYYY.toString();
+            agentOptionsJson["TSRMnthRsltOptions.Data"].PeriodPerRun = this.periodPerRun;
+        }
+        if (this.TSrMonthlyResultOptions.MonthBtns == "trbPrevious") {
             agentOptionsJson["TSRMnthRsltOptions.Data"].PeriodPerRun = this.periodPerRun;
         }
         if (this.TSrMonthlyResultOptions.MonthBtns == "trbRange") {

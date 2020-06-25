@@ -1,4 +1,4 @@
-// LINT_TAG 1D7EDFEDDDA713A205AF7B8D8E7A49869BB999770D08BEB11BD8B427F0A3CBA3
+// LINT_TAG 2CCB7199A542DC95249E1EC793B1669AA66E156DD41D69C2D87B242FA40490E2
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -12,11 +12,14 @@ class SupplierCommAdminController extends SupplierManagementController {
         this.parent = SupplierManagementController;
         this.supplierCommAdminService = supplierCommAdminService;
         this.vari = this.dataService.returnLanguage();
-
+        this.domain.isScreenReadOnlyForAdmin = this.getIsScreenReadOnly();
         let self = this;
         $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
+    }
+    getIsScreenReadOnly() {
+        return this.dataService.getUser().getUserData().menuAccessMap.SRfrmSrLetterText468.accessType != 'E';
     }
 
     updateField() {

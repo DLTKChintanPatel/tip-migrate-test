@@ -1,9 +1,9 @@
-// LINT_TAG 19178A9461019793A75CA7BECDF51E58EAEE2E9368CD7877323767A9270C1531
+// LINT_TAG F7BB95DC9DF5DFA594038FFE036130E35A436FBE629B84BE112D5977E585CD9B
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, gridClearFilter, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsDataAll, gridSaveEditData } from '../../grid/grid.controller';
+import { getGridInstance, gridClearFilter, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsDataAll, gridSaveEditData, gridGetSelectedRowKeys } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
@@ -1036,7 +1036,7 @@ class TcDetailController extends TraceableConfigurationController {
                                             }
                                         }
                                     });
-                                    self.getWorkOrderForPNSN(e.value, options.data.llSerialNumber, options.rowIndex);
+                                    self.getWorkOrderForPNSN(e.value, options.row.data.llSerialNumber, options.rowIndex);
                                 }
                             });
                         if (self.gridCanEdit) {
@@ -1063,7 +1063,8 @@ class TcDetailController extends TraceableConfigurationController {
                             "value":          options.value,
                             "onValueChanged": (e) => {
                                 options.setValue(e.value ? e.value.toUpperCase() : '');
-                                self.getWorkOrderForPNSN(options.data.llPartNumber, e.value, options.rowIndex);
+                                self.currentLowerRecord.llSerialNumber = (e.value ? e.value.toUpperCase() : '');
+                                self.getWorkOrderForPNSN(options.row.data.llPartNumber, e.value, options.rowIndex);
                             }
                         }).appendTo(container);
                     };
@@ -3282,6 +3283,12 @@ class TcDetailController extends TraceableConfigurationController {
                 if (this.lowerLevelPartNumberEditingStart === false) {
                     this.originalCurrentLowerRecord = angular.copy(this.currentLowerRecord);
                 }
+
+                let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+                let keys = gridGetSelectedRowKeys(this.tcLowerLevelGridContainer);
+                let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+                dataGrid.cellValue(rowIndex, "llPartNumber", selectedRows[0].partNumber);
+
                 this.currentLowerRecord.llPartNumber = selectedRows[0].partNumber;
                 this.currentLowerRecord.partDesc = selectedRows[0].partDesc;
                 this.currentLowerRecord.traceByTraceCode = selectedRows[0].traceByTraceCode;
@@ -3297,6 +3304,8 @@ class TcDetailController extends TraceableConfigurationController {
                 this.lowerEditingStart = true;
                 this.enableApplyChanges = true;
                 this.lowerLevelPartNumberEditingStart = true;
+
+                this.getWorkOrderForPNSN(this.currentLowerRecord.llPartNumber, this.currentLowerRecord.llSerialNumber, rowIndex);
             } else if (!this.forModifyKeyData) {
                 this.newTcRecord.ulPartNumber = selectedRows[0].partNumber;
                 this.newTcRecord.ulPartRevision = selectedRows[0].partRevision;

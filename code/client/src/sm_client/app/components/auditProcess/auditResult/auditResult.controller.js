@@ -1,4 +1,4 @@
-// LINT_TAG C81CA6055DD82F10AD0B14EE31C09B128E9D2BEECE54E128E036243F662F561A
+// LINT_TAG C60A3922BED139EADAA56EDA19003101273933907F196CB38F5BCCFD526FDCA0
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -771,6 +771,31 @@ class AuditResultController extends AuditProcessController {
         //     contin = true;
         // }
         return contin;
+    }
+
+    canGoSupplier() {
+        let result = true;
+        if (this.domain.getAmPwadmin().allowViewSupplierStatus != 'T' && this.domain.getAmPwadmin().allowEditSupplierStatus != 'T' ) {
+            result = false;
+        }
+        if ( !this.domain.getSelectedListRow().supplier ) {
+            result = false;
+        }
+        if ( this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && !this.domain.getSelectedListRow().siteCode ) {
+            result = false;
+        }
+        return result;
+    }
+
+    gotoSupplierStatus() {
+        let params = {};
+        params.supplier = this.domain.getSelectedListRow().supplier;
+        params.siteCode = this.domain.getSelectedListRow().siteCode ? this.domain.getSelectedListRow().siteCode : this.userData.businessUnitObj.defaultSiteCode;
+        params.amsn = this.domain.getSelectedListRow().amsn;
+        params.readOnly = this.domain.getAmPwadmin().allowEditSupplierStatus != 'T' || this.domain.getSelectedListRow().auditStatus == 'C' || false;
+        params.returnDest = "app.auditprocess.auditresult";
+
+        this.$state.go('app.suppliermaster.smstatusupdate', { "params": params });
     }
 
     passFailWarnNo() {
