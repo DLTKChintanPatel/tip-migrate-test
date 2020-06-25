@@ -1,4 +1,4 @@
-// LINT_TAG D05FDAE935A2BA76C22F773AFCA1F4AF44877C8E38612214C1CEB2482DE45EBD
+// LINT_TAG D84216189EC645B587E3584D5569BF84982A6E4BDE985D823CD49828B33BDBC1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -179,12 +179,8 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         valueWeb.setValue(value);        
         
         Map<String, Object> valueMap = Maps.newHashMap();
-        if (!isNull(columnList)) {
-            valueMap.put("columnList", columnList);
-        }
-        if (!isNull(records)) {
-            valueMap.put("values", records);
-        }
+        valueMap.put("columnList", columnList);
+        valueMap.put("values", records);
 
         try {
             valueWeb.setDrilldownValue(Hibernate.getLobCreator(sessionFactory.getCurrentSession())
@@ -393,7 +389,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "itemId", itemId));
         List<OrderCondition> orders = new ArrayList<>();
-        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "snapshotDatetime"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "gDashboardValueWebPk"));
         List<GDashboardValueWeb> gDashboardValueWebList = queryList(GDashboardValueWeb.class, conditions, orders, session);
         return gDashboardValueWebList;
     }
