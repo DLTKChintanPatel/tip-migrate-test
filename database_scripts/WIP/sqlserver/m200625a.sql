@@ -2,22 +2,15 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2019
     mods by: Enosis
-       date: 06/25/2020
+       date: 06/18/2020
    versions: WEB
       issue: TWJ-10
-       desc: Update display orders for existing records in G_DASHBOARD_USER_WEB table
+       desc: Add new columns in G_DASHBOARD_CONFIG_WEB entity
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-DECLARE @userCursor CURSOR;
-DECLARE @rowCursor CURSOR;
-DECLARE @loginid NVARCHAR(12);
-DECLARE @counter    INT = 1
-DECLARE @dashBoardUserpk NUMERIC(8);
-DECLARE @displayOrder NUMERIC(4);
-
 select @filename = 'm200625a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.13';
@@ -32,50 +25,30 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-		  
-	BEGIN
-		SET @userCursor = CURSOR FOR
-			select DISTINCT LOGINID FROM  G_DASHBOARD_USER_WEB
-		OPEN @userCursor 
-			FETCH NEXT FROM @userCursor 
-			INTO @loginid
-			
-			WHILE @@FETCH_STATUS = 0
-			BEGIN
-			  SET @rowCursor = CURSOR FOR
-					SELECT G_DASHBOARD_USER_WEB_PK, DISPLAY_ORDER 
-					  from G_DASHBOARD_USER_WEB
-					  WHERE LOGINID = @loginid ORDER BY DISPLAY_ORDER
-					  
-					  SET @counter = 1
-					  OPEN @rowCursor
-					  
-					 FETCH NEXT FROM @rowCursor INTO 
-						@dashBoardUserpk,
-						@displayOrder
-					  WHILE @@FETCH_STATUS = 0
-						BEGIN
-							if @displayOrder <> @counter
-							BEGIN
-								UPDATE G_DASHBOARD_USER_WEB
-									SET DISPLAY_ORDER = @counter
-									WHERE G_DASHBOARD_USER_WEB_PK = @dashBoardUserpk;
-							END
-							SET @counter = @counter + 1
-							FETCH NEXT FROM @rowCursor INTO 
-								@dashBoardUserpk,
-								@displayOrder
-						END
-					CLOSE @rowCursor ;
-					DEALLOCATE @rowCursor;
-					  
-					  
-				FETCH NEXT FROM @userCursor 
-					INTO @loginid
-			END
-		CLOSE @userCursor ;
-		DEALLOCATE @userCursor;
-	END
+
+	set @ex = dbo.columnExists('G_DASHBOARD_CONFIG_WEB', 'TREND_HIGH');
+	if @ex < 1
+	begin
+		ALTER TABLE G_DASHBOARD_CONFIG_WEB ADD TREND_HIGH NUMERIC(14,4);
+	end;
+
+	set @ex = dbo.columnExists('G_DASHBOARD_CONFIG_WEB', 'TREND_LOW');
+	if @ex < 1
+	begin
+		ALTER TABLE G_DASHBOARD_CONFIG_WEB ADD TREND_LOW NUMERIC(14,4);
+	end;
+
+	set @ex = dbo.columnExists('G_DASHBOARD_CONFIG_WEB', 'POINTS_TO_PLOT');
+	if @ex < 1
+	begin
+		ALTER TABLE G_DASHBOARD_CONFIG_WEB ADD POINTS_TO_PLOT NUMERIC(10,0) NOT NULL DEFAULT (100);
+	end;
+
+	set @ex = dbo.columnExists('G_DASHBOARD_CONFIG_WEB', 'POINTS_TO_SAVE');
+	if @ex < 1
+	begin
+		ALTER TABLE G_DASHBOARD_CONFIG_WEB ADD POINTS_TO_SAVE NUMERIC(10,0) NOT NULL DEFAULT (9999);
+	end;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
