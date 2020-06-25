@@ -1,4 +1,4 @@
-// LINT_TAG 223834746C34C271BCFECE2FCECEA595012515B71552DD59D90B8E210F7AF5B3
+// LINT_TAG DAA9ED4B12E2598CF70A5D51013D9DB21EF4F0E31D35C30D19FC8A7990AC36C0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -82,7 +82,8 @@ class DataManagerController extends ComponentController {
         this.isRstatus = false;
         this.addDataSet = {};
         this.isFreeFormDataset = false;
-        this.isFreeFormDataSetAllowed = this.userData.consolidatedSecurityGroup.allowFreeformToUser === "T";
+        this.isFreeFormDataSetAllowed = this.userData.consolidatedSecurityGroup.allowFreeformToUser === "T"
+        && this.userData.setupObj.allowFreeFormDataset === "T";
         this.loadDataManagerGrid();
         this.loadDataSources();
         this.loadAllFrequencies();
@@ -665,14 +666,14 @@ class DataManagerController extends ComponentController {
             if (this.isDrillDown) {
                 dataToBeSaved.drillDownTable = this.addDataSet.fromClause;
             }
+        } else {
+            dataToBeSaved.drillDownTable = this.entityMapping[this.addDataSet.dataSource];
         }
 
-        this
-            .dataService[methodToBeCalled](dataToBeSaved)
-            .then(data => {
-                this.lastClickedCell = null;
-                this.loadDataManagerGrid();
-            });
+        this.dataService[methodToBeCalled](dataToBeSaved).then(data => {
+            this.lastClickedCell = null;
+            this.loadDataManagerGrid();
+        });
     }
 
     deactivateDataSet() {
@@ -1344,14 +1345,14 @@ class DataManagerController extends ComponentController {
     }
 
     testQuery() {
-        let querySQL = this.getFreeFormQuery().toUpperCase();
-        if (!querySQL.startsWith("SELECT")) {
+        let querySQL = this.getFreeFormQuery();
+        if (!querySQL.toUpperCase().startsWith("SELECT")) {
             let warningMessage = this.vari[0].QUERY_MISSING_STARTING_SELECT;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
         let params = {
-            "querySQL":     this.getFreeFormQuery(),
+            "querySQL":     querySQL,
             "businessUnit": this.userData.businessUnit
         };
         this.dataManagerService.testQuery(params).then(result => {
