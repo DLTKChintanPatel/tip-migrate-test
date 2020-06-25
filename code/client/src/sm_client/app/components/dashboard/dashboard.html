@@ -397,7 +397,7 @@
     </div>
 </div>
 
-<!-- SELECT CONFIG TO ADD TO TREND ROW MODAL -->
+<!-- TREND ROW DRILL DOWN MODAL -->
 <div class="modal" id="trendDrillDownModal" tabindex="-1" role="dialog">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
@@ -406,10 +406,11 @@
             </div>
             <div class="modal-body">
                 <div class="row">
-                    <div class="col-sm-12">
+                    <div class="col-sm-12" ng-if="vm.showTrendDrillDownGrid">
                         <tipgrid gridcontainer="vm.trendDrillDownGridContainer" 
                             gridconfig="vm.trendDrillDownGridConfig" 
-                            results="vm.trendDrillDownGridData">
+                            results="vm.trendDrillDownGridData"
+                            pagescope="vm">
                         </tipgrid>
                     </div>
                 </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 68EB1A7049281489F0210B4F229D83D266ED49C64EBB4130D2ECD50200DCA840
+// LINT_TAG 5D7B56C4BEAC44B86ED78E74F1C579349B7833E5E3F504A448CF62C8FF3D1FCE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -49,8 +49,10 @@ class DashboardController extends ComponentController {
         this.selectDashboardConfigGridContainer = this.enums.DASHBOARD_SELECT_CONFIG_GRID_CONTAINER;
         this.selectDashboardConfigGridGenericName = this.enums.DASHBOARD_SELECT_CONFIG_GRID_GENERIC_NAME;
 
-        this.trendDrillDownGridContainer = this.enums.DASHBOARD_SELECT_CONFIG_GRID_CONTAINER;
+        this.trendDrillDownGridContainer  = this.enums.DASHBOARD_SELECT_CONFIG_GRID_CONTAINER;
         this.trendDrillDownGridGenericName = this.enums.DASHBOARD_SELECT_CONFIG_GRID_GENERIC_NAME;
+        this.trendDrillDownGridData = [];
+        this.showTrendDrillDownGrid = false;
 
         this.sfeDashboardGridContainer = 'sfeDashboardGridContainer';
         this.sfeDashboardGridGenericName = 'sfeDashboardGrid';
@@ -1461,6 +1463,9 @@ class DashboardController extends ComponentController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = columns;
         gridConfig.height = 400;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+        };
         return gridConfig;
     }
 
@@ -1499,22 +1504,21 @@ class DashboardController extends ComponentController {
                     self.trendDrillDownGridData = [];
                 }
                 this.timeout(() => {
-                    let dataGrid = getGridInstance(self.trendDrillDownGridContainer);
                     angular.element("#trendDrillDownModal").modal("show");
-                    dataGrid.refresh();
-                    dataGrid.repaint();
+                    self.showTrendDrillDownGrid = true;
                 }, 0);
             }
         });
     }
 
     trendDrilldownModalOkClicked() {
+        this.showTrendDrillDownGrid = false;
         angular.element("#trendDrillDownModal").modal("hide");
     }
 
     refreshTrendData() {
         let refreshedList = JSON.parse(localStorage.getItem('refreshData'));
-        if(!refreshedList){
+        if (!refreshedList) {
             return;
         }
         refreshedList.forEach(itemId => {
