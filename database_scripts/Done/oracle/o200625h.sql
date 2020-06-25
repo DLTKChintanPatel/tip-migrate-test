@@ -2,19 +2,19 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2019
     mods by: Enosis
-       date: 06/22/2020
+       date: 06/25/2020
    versions: WEB
       issue: TWJ-10
-       desc: Add new columns SLOPE in G_DASHBOARD_VALUE_WEB
+       desc: Updating ALW_USR_TO_USE_FREEFORM_DATASET to match ALLOW_DASHBOARD_CONFIG field
 */
 
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  column_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -1499);
 BEGIN
-  filename := 'o200622a';
+  filename := 'o200625h';
   res := update_begin_step(filename, '10.0.0.13');
   if res = 1 then
     Begin
@@ -29,11 +29,14 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 	  BEGIN
-		Execute Immediate 'ALTER TABLE G_DASHBOARD_VALUE_WEB ADD SLOPE NUMBER(15, 4)';
+		Execute Immediate 'UPDATE AC_SECURITY_GROUP_EXT 
+		SET AC_SECURITY_GROUP_EXT.ALW_USR_TO_USE_FREEFORM_DATASET =  (SELECT AC_SECURITY_GROUP.ALLOW_DASHBOARD_CONFIG 
+		FROM AC_SECURITY_GROUP
+		WHERE AC_SECURITY_GROUP_EXT.AC_SECURITY_GROUP_PK = AC_SECURITY_GROUP.AC_SECURITY_GROUP_PK)';
 	  EXCEPTION
-	    WHEN column_exists THEN
+	    WHEN column_not_exists THEN
 		  NULL;
-	  END;
+	  END;	  
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
