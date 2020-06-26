@@ -1,4 +1,4 @@
-// LINT_TAG D1B03C3A0C28A5BC3B58FC450482EA82ADBF7B983E5E7ABC96A9C45DB0EAD96
+// LINT_TAG DE440CA0025BB8023FF705ED5C411AB4E486A1B255C9F49546126FB309B65C5F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3881,7 +3881,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     serialTracebilityBtn() {
-        if (this.domain && this.domain.ncData && this.domain.ncData.ncStatus == "NEW" && !this.ncRecord.modLinkFrom) {
+        if (this.domain && this.domain.ncData && this.domain.ncData.ncStatus == "NEW") {
             if ( this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncLotControlled == "T" && this.domain.ncData.ncRecord.ncSerials == "T" ) {
                 this.disTraceability = false;
                 this.disSerial = false;
