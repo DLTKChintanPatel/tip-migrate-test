@@ -308,6 +308,9 @@
     <property name="enableIpCriteriaImport" type="string">
       <column length="1" name="ENABLE_IP_CRITERIA_IMPORT" default="'F'"/>
     </property>
+    <property name="autoExpCritInstr" type="string">
+      <column length="1" name="AUTO_EXP_CRIT_INSTR" not-null="true" default="'F'"/>
+    </property>
   </class>
 
   <database-object>
