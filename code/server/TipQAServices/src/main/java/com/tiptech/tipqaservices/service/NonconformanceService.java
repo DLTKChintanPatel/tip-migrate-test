@@ -1,4 +1,4 @@
-// LINT_TAG ECEF1E97F958E2F8069F9C26294764CCE9061EDB9629341F3806459F5C1C6075
+// LINT_TAG 50F8428F6FE40B68C433E55CF066993D2F03E6B5193C93249FA274D4D41039D8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5171,7 +5171,7 @@ public class NonconformanceService {
             }
             nclineCUpdate.setNdate(dateUtils.getCurrentDBDate());
             nclineCUpdate.setLoginid(req.getLoginId());
-            String[] excludedProperties_ = {"ndate", "nclinePk"};
+            String[] excludedProperties_ = {"ndate", "nclinePk", "loginid"};
             BeanUtils.copyProperties(updatesNclineC, nclineCUpdate, excludedProperties_);
             nclineCUpdate.setRevision(nclineCUpdate.getRevision() + 1);
             updateNclineCMemoText(nclineCUpdate);
@@ -5277,7 +5277,7 @@ public class NonconformanceService {
                 }
                 nonconformanceDAO.saveNcLineD(nclineDUpdate);
             } else {
-                String[] excludedProperties = {"ndate", "nclineDPk"};
+                String[] excludedProperties = {"ndate", "nclineDPk", "loginid"};
                 BeanUtils.copyProperties(updatesNclineD, nclineDUpdate, excludedProperties);
                 nclineDUpdate.setRevision(nclineDUpdate.getRevision() + 1);
                 if(!isNullorEmpty(nclineDUpdate.getReferenceDesignator())){
@@ -5452,7 +5452,7 @@ public class NonconformanceService {
             }
             nclineClsUpdate.setNdate(dateUtils.getCurrentDBDate());
             nclineClsUpdate.setLoginid(req.getLoginId());
-            String[] excludedProperties_ = {"ndate"};
+            String[] excludedProperties_ = {"ndate", "loginid"};
             BeanUtils.copyProperties(updatesNclineCls, nclineClsUpdate, excludedProperties_);
             nclineClsUpdate.setRevision(nclineClsUpdate.getRevision() + 1);
             updateNclineClsMemoText(nclineClsUpdate);
