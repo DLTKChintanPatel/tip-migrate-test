@@ -22,7 +22,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Sequence_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="number" class="form-control"  ng-model="vm.domain.queryObject.sequenceNumber" >
+                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.queryObject.sequenceNumber" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -137,7 +137,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].QUEUE_HOURS}}" ng-mouseenter="vm.openHelpInfo('Queue_Hours', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUEUE_HOURS}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <input type="number" class="form-control"  ng-model="vm.domain.queryObject.queueHours">
+                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.queryObject.queueHours">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -169,7 +169,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].STEP_ORDER}}" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STEP_ORDER}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <input type="number" class="form-control"  ng-model="vm.domain.queryObject.stepOrder">
+                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.queryObject.stepOrder">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -177,7 +177,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER}}" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUB_STEP_ORDER}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <input type="number" class="form-control"  ng-model="vm.domain.queryObject.subStepOrder">
+                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.queryObject.subStepOrder">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -229,7 +229,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].NEXT_OPERATION_STEP_ORDER}}" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NEXT_OPERATION_STEP_ORDER}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <input type="number" class="form-control"  ng-model="vm.domain.queryObject.nextOperationStepOrder">
+                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.queryObject.nextOperationStepOrder">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -237,7 +237,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <input type="number" class="form-control"  ng-model="vm.domain.queryObject.nextOperationSubStepOrder">
+                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.queryObject.nextOperationSubStepOrder">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -292,7 +292,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DEFECT_QUALITY}}" ng-mouseenter="vm.openHelpInfo('Defect_Qty', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFECT_QUANTITY}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6">
-                        <input type="number" class="form-control"  ng-model="vm.domain.queryObject.defectQuantity">
+                        <input type="text" validate-number class="form-control"  ng-model="vm.domain.queryObject.defectQuantity">
                     </div>
                 </div>
                 <div class="row margin-btn-rows"> 
@@ -363,7 +363,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ROUTING_TEMPLATE_REVISION}}">{{vm.vari[0].ROUTING_TEMPLATE_REVISION}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6">
-                        <input type="number" class="form-control"  ng-model="vm.domain.queryObject.routingTempRev">
+                        <input type="text" validate-number class="form-control"  ng-model="vm.domain.queryObject.routingTempRev">
                     </div>
                 </div>
                 <div class="row margin-btn-rows"> 
@@ -441,7 +441,7 @@
 <tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
 <tiproutecodefindform lang='vm.vari[0]' pagescope='vm'></tiproutecodefindform>
 <tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
-<tipassetnumberfindform lang='vm.vari[0]' pagescope='vm'></tipdefectcodefindform>
+<tipassetnumberfindform lang='vm.vari[0]' pagescope='vm'></tipassetnumberfindform>
 <tipdefectcodefindform lang='vm.vari[0]' pagescope='vm'></tipdefectcodefindform>
 <tipnonconformancefindform lang='vm.vari[0]' pagescope='vm'></tipnonconformancefindform>
 <tipworkshiftfindform lang="vm.vari[0]" pagescope="vm"></tipworkshiftfindform>

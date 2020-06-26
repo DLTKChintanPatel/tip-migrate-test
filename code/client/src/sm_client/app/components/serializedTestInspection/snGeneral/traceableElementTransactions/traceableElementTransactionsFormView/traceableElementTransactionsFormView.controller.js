@@ -178,6 +178,9 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         } else {
             this.overrideAttachSettings.attachmentGrp = 0;
         }
+        if (this.record.partNumber) {
+            this.getItemType(this.record.partNumber);
+        }
         this.loadCommentsData();
         this.loadOverrideTextData();
         this.loadSpecInsData();
@@ -384,6 +387,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         if (selectedRows && selectedRows.length > 0) {
             if (this.fldName == "PN") {
                 this.record.partNumber = selectedRows[0].partNumber;
+                this.record.itemType = selectedRows[0].itemType;
                 this.fldName = "";
                 this.dataModified();
             } else if ( this.fldName == "COMP") {
@@ -429,6 +433,9 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         if (selectedListRows && selectedListRows.length > 0) {
             if (this.fldName == "OC") {
                 this.record.operation = selectedListRows[0].operationCode;
+                this.record.opControlInspection = selectedListRows[0].opControlInspection;
+                this.record.opControlManufacturing = selectedListRows[0].opControlManufacturing;
+                this.record.opControlOsp = selectedListRows[0].opControlOsp;
                 this.fldName = "";
                 this.dataModified();
             } else if ( this.fldName == "NOC") {
@@ -521,22 +528,30 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
     supplierFindFormGridClickOK(supplierRowData) {
         if (supplierRowData) {
             this.record.compvend = supplierRowData.supplierNumber;
+            this.updateSiteCode();
             this.dataModified();
         }
     }
 
+    updateSiteCode () {
+        if (this.record.compvend) {
+            this.siteCodeList = [];
+            this.validateSupplierAndGetSiteCodes();
+        }
+    }
+
     validateSupplierAndGetSiteCodes() {
-        if (this.record && this.record.supplier) {
+        if (this.record && this.record.compvend) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.record.supplier
+                "supplier":     this.record.compvend
             };
-            this.traceableElementTransactionsFormViewService.validateSupplier(params).then(data => {
-                this.domain.siteCodeList = data.siteCodeList || [];
-                this.record.siteCode = "";
-                if (this.domain.siteCodeList && this.record.siteCode && this.domain.siteCodeList.indexOf(this.record.siteCode) < 0) {
+            this.dataService.getSupplierName(params).then(data => {
+                this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+                if (this.siteCodeList && this.record.siteCode && this.siteCodeList.indexOf(this.record.siteCode) < 0) {
                     this.record.siteCode = "";
                 }
+                this.siteCodeList.sort();
             });
         }
     }
@@ -825,6 +840,20 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                         this.updateInstView(data.customElementsData);
                         //this.updateInstView(this.instructionData.instructionData[this.currentIndex].customElementsData);
                     }
+                }
+            });
+        }
+    }
+
+    getItemType (partNumber) {
+        if (partNumber) {
+            let params = {
+                "partNumber":   partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getItemMaster(params).then(data => {
+                if (data.data.itemMaster) {
+                    this.record.itemType = data.data.itemMaster.itemType;
                 }
             });
         }

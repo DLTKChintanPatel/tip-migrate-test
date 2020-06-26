@@ -1,4 +1,4 @@
-// LINT_TAG DA59C4010EF913ED7E8666157F57B673CD7917AF269D1488A2E8A487B6624CEA
+// LINT_TAG 5C33E66C603A9A0A037914A391B0D4EE677B770A4436DBE7017462791959E60A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7,15 +7,18 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetRowInde
 import controller from '../../app.controller';
 import lodash from 'lodash';
 import moment from 'moment';
+import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 
 class DashboardController extends ComponentController {
-    constructor (dataService, DashboardService, $state, $stateParams, $q, $scope, $localStorage, DashboardDomain, $sessionStorage, $timeout, $element) {
+    constructor (dataService, DashboardService, $state, $stateParams, $q, $scope, $localStorage, DashboardDomain, $sessionStorage, $timeout, $element, $compile, messageDialogBoxService) {
         super('dashboard', dataService, $state, $q, $scope);
         $log.info("DashboardController");
         this.dashboardService = DashboardService;
         this.domain = DashboardDomain;
         this.$localStorage = $localStorage;
         this.dataService = dataService;
+        this.$compile = $compile;
+        this.$scope = $scope;
         super.activate();
         $("#dashboard").addClass("active");
         $('#woStatus,#nonconformance,#tc,#ipInspection').removeClass("active");
@@ -25,30 +28,54 @@ class DashboardController extends ComponentController {
         $log.info("LoggedIn UserId", this.userData.loginId);
 
         this.setLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
 
         var self = this;
 
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-
+        this.timeout = $timeout;
         this.actionCountGridContainter = this.enums.DASHBOARD_CNT_GRID_CONTAINER;
         this.actionCountGridGenericName = this.enums.DASHBOARD_CNT_GRID_GENERIC_NAME;
         this.actionCountGridCanEdit = false;
+
+        this.approvalGroupAssginedGridContainter = this.enums.DASHBOARD_APPROVAL_GROUP_ASSIGNED_GRID_CONTAINER;
+        this.approvalGroupAssginedGridGenericName = this.enums.DASHBOARD_APPROVAL_GROUP_ASSIGNED_GRID_GENERIC_NAME;
+
+        this.trendGridContainter = this.enums.DASHBOARD_TREND_GRID_CONTAINER;
+        this.trendGridGenericName = this.enums.DASHBOARD_TREND_GRID_GENERIC_NAME;
+
+        this.selectDashboardConfigGridContainer = this.enums.DASHBOARD_SELECT_CONFIG_GRID_CONTAINER;
+        this.selectDashboardConfigGridGenericName = this.enums.DASHBOARD_SELECT_CONFIG_GRID_GENERIC_NAME;
+
+        this.trendDrillDownGridContainer  = this.enums.DASHBOARD_SELECT_CONFIG_GRID_CONTAINER;
+        this.trendDrillDownGridGenericName = this.enums.DASHBOARD_SELECT_CONFIG_GRID_GENERIC_NAME;
+        this.trendDrillDownGridData = [];
+        this.showTrendDrillDownGrid = false;
 
         this.sfeDashboardGridContainer = 'sfeDashboardGridContainer';
         this.sfeDashboardGridGenericName = 'sfeDashboardGrid';
         this.sfeDashboardGridCanEdit = false;
         this.sfeDashboardGridCanDelete = true;
+        this.changeLabelOfuserSupervisedBy(this.userData.loginId);
+        this.currentSelectedActionCountGridRow = null;
+        this.reqLoginId = this.userData.loginId;
+        this.viewSupervised = false;
+        this.approvalGroupAssginedGridData = [];
         $scope.$on('LANGUAGE_READY', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
             self.sfeDashboardGridConfig = self.opListGetGridConfig();
             self.actionCountGridConfig = self.actionCountGetGridConfig();
+            self.approvalGroupAssginedGridConfig = self.getApprovalGroupAssginedGridConfig();
+            self.trendGridConfig = self.trendGetGridConfig();
         });
 
         if (self.vari) {
             self.sfeDashboardGridConfig = self.opListGetGridConfig();
             self.actionCountGridConfig = self.actionCountGetGridConfig();
+            self.approvalGroupAssginedGridConfig = self.getApprovalGroupAssginedGridConfig();
+            self.trendGridConfig = self.trendGetGridConfig();
         }
 
         $scope.$on('UPDATE_LANG', function(event, arg) {
@@ -111,6 +138,8 @@ class DashboardController extends ComponentController {
             "loginid": this.userData.loginId
         };
         this.loadActionCountGrid(params);
+        this.loadTrendGrid(params);
+        this.refreshTrendData();
     }
 
     // stopTheOperation() {
@@ -161,10 +190,28 @@ class DashboardController extends ComponentController {
             if (columnChooserView._popupContainer) {
                 columnChooserView._popupContainer.option("position", { "my": 'right bottom', "at": 'right bottom', "of": window });
             }
+
+            if (self.actionCountGridData && self.actionCountGridData.length > 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                self.currentSelectedActionCountGridRow = e.component.getSelectedRowsData(0)[0];
+                if (self.currentSelectedActionCountGridRow) {
+                    self.changeLabelOfuserSupervisedBy(self.currentSelectedActionCountGridRow.loginid);
+                }
+                self.loadApprovalGroupGirdData(self.currentSelectedActionCountGridRow);
+            } else {
+                self.approvalGroupAssginedGridData = [];
+            }
         };
         gridConfig.editing = {
             'texts': {
                 "confirmDeleteMessage": "Are you sure you want to stop?"
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            if ( e.data ) {
+                self.currentSelectedActionCountGridRow = e.data;
+                self.changeLabelOfuserSupervisedBy(self.currentSelectedActionCountGridRow.loginid);
+                self.loadApprovalGroupGirdData(self.currentSelectedActionCountGridRow);
             }
         };
         gridConfig.height = 200;
@@ -331,9 +378,10 @@ class DashboardController extends ComponentController {
             return;
         }
         var chartDetails = {
-            "chartId":   selectedChart.chartId,
-            "chartName": selectedChart.chartName,
-            "chartType": selectedChart.chartType
+            "chartId":           selectedChart.chartId,
+            "chartName":         selectedChart.chartName,
+            "chartType":         selectedChart.chartType,
+            "chartPointsToPlot": selectedChart.chartPointsToPlot
         };
         this.dashboardLayout.push(chartDetails);
         this.assignChartToDashboard();
@@ -508,21 +556,54 @@ class DashboardController extends ComponentController {
         });
     }
 
+    getChartDataWithRespectToChartSettings(chartData, chartDetails) {
+        let chartDataRespectingPointsToPlot = chartData;
+        if (chartDataRespectingPointsToPlot &&
+            chartDataRespectingPointsToPlot.length &&
+            chartDetails.chartPointsToPlot &&
+            chartDataRespectingPointsToPlot.length > chartDetails.chartPointsToPlot) {
+            const fromIndex = chartDataRespectingPointsToPlot.length - chartDetails.chartPointsToPlot;
+            chartDataRespectingPointsToPlot = chartDataRespectingPointsToPlot.slice(fromIndex);
+        }
+        return chartDataRespectingPointsToPlot;
+    }
+
+    renderBarChartOptions(self, chartDetails) {
+        let chart = $("#dashboardChart-" + chartDetails.chartId).dxChart("instance");
+        if (chart) {
+            let selectedChartOptions = self.allChartsAvailable.filter(function (item) {
+                return item.chartId === chartDetails.chartId;
+            });
+            chart.option(self.getBarChartOptions(selectedChartOptions[0]));
+            let renderOptions = { "force": true };
+            chart.render(renderOptions);
+        }
+    }
+
+    renderCircularGauge(self, chartDetails) {
+        let chart = $("#dashboardChart-" + chartDetails.chartId).dxCircularGauge("instance");
+        if (chart) {
+            let selectedChartOptions = self.allChartsAvailable.filter(function (item) {
+                return item.chartId === chartDetails.chartId;
+            });
+            chart.option(self.getGaugeOptions(selectedChartOptions[0]));
+            let renderOptions = { "force": true };
+            chart.render(renderOptions);
+        }
+    }
+
     refreshChart(chartDetailsArg, dataArg) {
         var self = this;
         this.formatTimeData(dataArg);
         setTimeout((function (data, chartDetails) {
             return function () {
                 self.scope.$apply(function () {
-                    self.allChartsData['chart' + chartDetails.chartId] = data;
-                    var chart = $("#dashboardChart-" + chartDetails.chartId).dxChart("instance");
-                    if (chart) {
-                        var selectedChartOptions = self.allChartsAvailable.filter(function (item) {
-                            return item.chartId === chartDetails.chartId;
-                        });
-                        chart.option(self.getBarChartOptions(selectedChartOptions[0]));
-                        var renderOptions = { "force": true };
-                        chart.render(renderOptions);
+                    self.allChartsData['chart' + chartDetails.chartId] = self.getChartDataWithRespectToChartSettings(data, chartDetails);
+
+                    if (chartDetails.chartType != 'circleGauge') {
+                        self.renderBarChartOptions(self, chartDetails);
+                    } else {
+                        self.renderCircularGauge(self, chartDetails);
                     }
                 });
             };
@@ -557,6 +638,49 @@ class DashboardController extends ComponentController {
 
         this.currChartToBeRemoved = null;
         // this.saveNewLayoutPreference();
+    }
+
+    getGaugeOptions(chartDetails) {
+        if (!chartDetails) {
+            return;
+        }
+        let chartDataList = this.allChartsData['chart' + chartDetails.chartId];
+        let indicatorValue = 0, startValue = 0, endValue = 100;
+        if (chartDataList && chartDataList.length > 0) {
+            let gaugeChartData = chartDataList[chartDataList.length - 1]; //record of last schedual run
+            indicatorValue = gaugeChartData.xAxisField;
+            startValue = (gaugeChartData.xAxisField < chartDetails.alarmLow) ? (gaugeChartData.xAxisField - 10) : (chartDetails.alarmLow - 10);
+            endValue = (gaugeChartData.xAxisField > chartDetails.alarmHigh) ? (gaugeChartData.xAxisField + 10) : (chartDetails.alarmHigh + 10);
+            startValue = (startValue < 0) ? 0 : startValue;
+        }
+        let gaugeOptions = {
+            "scale": {
+                "startValue":   startValue,
+                "endValue":     endValue,
+                "tickInterval": 10,
+                "label":        {
+                    "useRangeColors": true
+                }
+            },
+            "rangeContainer": {
+                "palette": "pastel",
+                "ranges":  [
+                    { "startValue": startValue, "endValue": chartDetails.alarmLow, "color": 'rgb(187, 98, 106)' }, //red
+                    { "startValue": chartDetails.alarmLow, "endValue": chartDetails.alertLow, "color": 'rgb(218, 197, 153)' }, //yellow
+                    { "startValue": chartDetails.alertLow, "endValue": chartDetails.alertHigh, "color": 'rgb(112, 179, 161)' }, //green
+                    { "startValue": chartDetails.alertHigh, "endValue": chartDetails.alarmHigh, "color": 'rgb(218, 197, 153)' },
+                    { "startValue": chartDetails.alarmHigh, "endValue": endValue, "color": 'rgb(187, 98, 106)' }
+                ]
+            },
+            "title": {
+                "text": chartDetails.chartName || "CHART",
+            },
+            "export": {
+                "enabled": false
+            },
+            "value": indicatorValue
+        };
+        return gaugeOptions;
     }
 
     getBarChartOptions(chartDetails) {
@@ -1088,6 +1212,343 @@ class DashboardController extends ComponentController {
     navToChartWizard() {
         let params = { };
         this.$state.go('app.dashboardchartWizard', params);
+    }
+
+    showDataForCurrentUser() {
+        this.reqLoginId = this.userData.loginId;
+        this.viewSupervised = false;
+        this.refreshGridsForUser();
+        this.changeLabelOfuserSupervisedBy(this.userData.loginId);
+    }
+
+    showDataForCurrentSupervisor() {
+        this.reqLoginId = this.currentSelectedActionCountGridRow.loginid;
+        this.viewSupervised = true;
+        this.refreshGridsForUser();
+    }
+
+    refreshQueries() {
+        this.refreshGridsForUser();
+    }
+
+    refreshGridsForUser() {
+        let actionCountGridParams = {
+            "loginid":        this.reqLoginId,
+            "viewSupervised": this.viewSupervised
+        };
+        this.loadActionCountGrid(actionCountGridParams);
+
+        // TODO: same action for Approval Count Grid
+    }
+
+    hideSubModalEvent(div) {
+        angular.element("#" + div).on('hide.bs.modal', () => {
+            angular.element('#dashboardSummaryLink').trigger('click');
+            angular.element("#" + div).on('hide.bs.modal', () => {});
+        });
+    }
+
+    showLoginFindFormModal() {
+        openLoginIdFindForm(this, false);
+        angular.element("#loginIdQuery").modal('show');
+        this.hideSubModalEvent('loginIdQuery');
+    }
+
+    loginIdFindFormGridClickOK(selectedRows) {
+        if (selectedRows) {
+            this.reqLoginId = selectedRows[0].loginId;
+            this.viewSupervised = false;
+            this.refreshGridsForUser();
+            this.changeLabelOfuserSupervisedBy(selectedRows[0].loginId);
+        }
+        angular.element("#loginIdQuery").modal('hide');
+    }
+
+    changeLabelOfuserSupervisedBy(loginId) {
+        if (this.vari) {
+            this.userSupervisedBy = this.vari[0].USERS_SUPERVISED_BY;
+            this.userSupervisedBy = this.userSupervisedBy.replace('%1%', loginId);
+        }
+    }
+
+    getApprovalGroupAssginedGridConfig() {
+        var self = this;
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.dashboardService.getActionCountGridColumns(self);
+        let firstTwoColumns = this.dashboardService.getApprovalGroupAndApprovalDescColumns(self);
+        gridConfig.columns.splice(0, 2);
+        firstTwoColumns.forEach(item => {
+            gridConfig.columns.unshift(item);
+        });
+        gridConfig.height = 200;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+        };
+        gridConfig.onRowClick = ( e ) => {
+
+        };
+        gridConfig.onCellPrepared = (e) => {
+            // if (e.rowType === "data" && e.column.command === "edit") {
+            //     let editLink = e.cellElement.find(".dx-link:contains(Delete)");
+            //     if (editLink) {
+            //         editLink.text("Stop");
+            //     }
+            // }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.approvalGroupAssginedGridContainter, self.approvalGroupAssginedGridGenericName);
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.approvalGroupAssginedGridContainter, self.approvalGroupAssginedGridGenericName, self.gridConfigList, self.vari[0] );
+        };
+        return gridConfig;
+    }
+
+    loadApprovalGroupGirdData(rowData) {
+        if (this.isNullOrEmpty(rowData)) {
+            return;
+        }
+        let params = {
+            "loginid":        rowData.loginid,
+            "businessUnit":   rowData.businessUnit,
+            "viewSupervised": false
+        };
+        this.dashboardService.getApprovalGroupGridData(params).then(data => {
+            this.approvalGroupAssginedGridData = [];
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.approvalGroupAssginedGridData = data.records;
+            }
+        });
+    }
+
+    loadTrendGrid(params) {
+        let self = this;
+        this.dashboardService.getDashboardTrendData(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element("#warningMess").modal("show");
+            } else if (data.trendDataList && data.trendDataList.length > 0) {
+                self.trendGridData = data.trendDataList;
+            }
+        });
+    }
+
+    trendGetGridConfig() {
+        var self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.dashboardService.getTrendGridColumns(self);
+
+        gridConfig.rowDragging = {
+            "allowReordering": true,
+            "onReorder":       function(e) {
+                self.reorderTrendGrid(e.toIndex, e.fromIndex, self);
+            }
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+        };
+        gridConfig.height = 200;
+        gridConfig.stateStoring = initGridStateStoring(self, self.trendGridContainter, self.trendGridGenericName);
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.trendGridContainter, self.trendGridGenericName, self.gridConfigList, self.vari[0] );
+        };
+        return gridConfig;
+    }
+
+    trendDeleteDisabled() {
+        let dataGrid = getGridInstance(this.trendGridContainter);
+        return !dataGrid || !dataGrid.getSelectedRowsData() || dataGrid.getSelectedRowsData().length == 0;
+    }
+
+    removeTrendRow() {
+        let self = this;
+        let dataGrid = getGridInstance(this.trendGridContainter);
+        let selectedRow = dataGrid.getSelectedRowsData()[0];
+        let params = {
+            "loginId":             selectedRow.loginid,
+            "gDashboardUserWebPk": selectedRow.gDashboardUserWebPk,
+            "length":              this.trendGridData.length,
+            "displayOrder":        selectedRow.displayOrder
+        };
+
+        this.dashboardService.deleteDashboardTrendRow(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element("#warningMess").modal("show");
+            } else if (data.trendDataList && data.trendDataList.length > 0) {
+                self.trendGridData = data.trendDataList;
+            }
+        });
+    }
+
+    selectConfigGetGridConfig() {
+        var self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.dashboardService.getSelectConfigGridColumns(self);
+        gridConfig.height = 400;
+        return gridConfig;
+    }
+
+    addTrendRow() {
+        let self = this;
+        self.selectDashboardConfigGridConfig = this.selectConfigGetGridConfig();
+        this.dashboardService.getDashboardConfigListForCreate().then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                angular.element("#warningMess").modal("show");
+            } else if (data.gDashboardConfigList && data.gDashboardConfigList.length > 0) {
+                self.selectDashboardConfigGridData = data.gDashboardConfigList;
+                angular.element('#selectDashboardConfigModal').modal('show');
+            }
+        });
+    }
+
+    selectDashboardConfigModalOkDisabled() {
+        let dataGrid = getGridInstance(this.selectDashboardConfigGridContainer);
+        return !dataGrid || !dataGrid.getSelectedRowsData() || dataGrid.getSelectedRowsData().length == 0;
+    }
+
+    selectDashboardConfigModalOkClicked() {
+        let self = this;
+        let dataGrid = getGridInstance(this.selectDashboardConfigGridContainer);
+        let selectedRow = dataGrid.getSelectedRowsData()[0];
+        let findRow = this.trendGridData ? this.trendGridData.find(row => row.itemId === selectedRow.itemId) : null;
+        if (findRow) {
+            dataGrid = getGridInstance(this.trendGridContainter);
+            dataGrid.selectRows(findRow);
+        } else {
+            let params = {
+                "loginid":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
+                "displayOrder": this.trendGridData.length + 1,
+                "itemId":       selectedRow.itemId
+            };
+
+            this.dashboardService.insertDashboardTrendRow(params).then(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element("#warningMess").modal("show");
+                } else if (data.trendDataList && data.trendDataList.length > 0) {
+                    self.trendGridData = data.trendDataList;
+                    dataGrid = getGridInstance(self.trendGridContainter);
+                    dataGrid.selectRowsByIndexes(self.trendGridData.length - 1);
+                }
+            });
+        }
+    }
+
+    reorderTrendGrid(toIndex, fromIndex, self) {
+        let params = {
+            "loginId":   self.userData.loginId,
+            "toIndex":   toIndex + 1,
+            "fromIndex": fromIndex + 1
+        };
+        self.dashboardService.reorderDashboardTrendRows(params).then(data => {
+            if (data.message) {
+                self.warningMessage = data.message;
+                angular.element("#warningMess").modal("show");
+            } else if (data.trendDataList && data.trendDataList.length > 0) {
+                self.trendGridData = data.trendDataList;
+            }
+        });
+    }
+
+    trendDrillDownGetGridConfig(columns) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = columns;
+        gridConfig.height = 400;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+        };
+        return gridConfig;
+    }
+
+    drillDownClicked(index) {
+        let self = this;
+        let datagrid = getGridInstance(this.trendGridContainter);
+        let gridKey = datagrid.getKeyByRowIndex(index);
+        this.trendDrillDownHeader = this.vari[0].DRILLDOWN + ": " + gridKey.description;
+        let params = {
+            "gDashboardConfigWebPk": gridKey.gDashboardValueWebPk
+        };
+        this.dashboardService.getDrillDownData(params).then(data => {
+            if (data.message) {
+                self.warningMessage = data.message;
+                angular.element("#warningMess").modal("show");
+            } else {
+                if (data.headers && data.headers.length > 0) {
+                    let columns = [];
+                    data.headers.forEach(header => {
+                        let column = {
+                            "alignment": 'center',
+                            "dataField": header,
+                            "caption":   self.vari[0][header]
+                        };
+                        if (data.dataTypes && data.dataTypes[header] && data.dataTypes[header] == "date") {
+                            column.dataType = "date";
+                        }
+                        columns.push(column);
+                    });
+
+                    self.trendDrillDownGridConfig = self.trendDrillDownGetGridConfig(columns);
+                }
+                if (data.data && data.data.length > 0) {
+                    self.trendDrillDownGridData = data.data;
+                } else {
+                    self.trendDrillDownGridData = [];
+                }
+                this.timeout(() => {
+                    angular.element("#trendDrillDownModal").modal("show");
+                    self.showTrendDrillDownGrid = true;
+                }, 0);
+            }
+        });
+    }
+
+    trendDrilldownModalOkClicked() {
+        this.showTrendDrillDownGrid = false;
+        angular.element("#trendDrillDownModal").modal("hide");
+    }
+
+    refreshTrendData() {
+        let refreshedList = JSON.parse(localStorage.getItem('refreshData'));
+        if (!refreshedList) {
+            return;
+        }
+        refreshedList.forEach(itemId => {
+            let params = {
+                "loginid": this.userData.loginId,
+                "itemId":  itemId
+            };
+            let self = this;
+            this.dashboardService.refreshParticularTrendData(params).then(result => {
+                if (result.message) {
+                    let warningMessage = self.getVariMessage(result.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let updatedTrendData = result.trendDataList[0];
+                    let updatedIdx = -1;
+                    for (let i = 0; i < self.trendGridData.length; i++) {
+                        if (self.trendGridData[i].itemId === updatedTrendData.itemId) {
+                            self.trendGridData[i] = updatedTrendData;
+                            updatedIdx = i;
+                        }
+                    }
+                    if (updatedIdx === -1) {
+                        self.trendGridData.push(updatedTrendData);
+                    }
+                }
+            });
+        });
+        localStorage.removeItem('refreshData');
     }
 }
 export default DashboardController;

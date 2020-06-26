@@ -1,4 +1,4 @@
-// LINT_TAG C056FA9C7D0EB7E2B521778C8AECBDCACC554DE407556D416DE343B12F519126
+// LINT_TAG 65589104FE464F82B13210A066AC2618E810202AD4ACBA1B64A9217360A48796
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -277,7 +277,7 @@ class SfeListController extends ShopFloorExecutionController {
         gridConfig.summary = {
             "groupItems": [ {
                 "column":        "orderQty",
-                "summaryType":   "sum",
+                "summaryType":   "count",
                 "displayFormat": "Number of Orders : {0}",
             }, {
                 "column":            "orderQty",

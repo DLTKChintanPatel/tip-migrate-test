@@ -1,4 +1,4 @@
-// LINT_TAG 69B6E02AEB0535E532640FC4075AE1DF53B1B605287497066A9ABE29F9F416CA
+// LINT_TAG 58AEFF2407562ABA3D95F9F927485126F6DE4AD77195E405BB99D2779140EB22
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -743,7 +743,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     updateHtml5ToSave() {
         let saveHtml = "";
-        saveHtml = angular.copy(this.specificInstructionRecord.specificInstruction);
+        //saveHtml = angular.copy(this.specificInstructionRecord.specificInstruction);
+        saveHtml = $('#summernote').summernote('code');
         var elements = document.getElementsByClassName("customElement");
         for (var i = 0; i < elements.length; i++) {
             if (this.getElementIdFromID(elements[i].id) != 0) {
@@ -926,7 +927,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             let elemId = this.getElementIdFromID(fillElements[n].id);
             if (elemId != 0) {
                 let html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
-                //let html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElements[n].id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
+                if (isNaN(fillElements[n].id)) {
+                    html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElements[n].id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
+                }
                 let element = document.getElementById(fillElements[n].id);
                 element = angular.element(element);
                 element.append(html);
@@ -1062,32 +1065,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         }
     }
 
-    // saveAssetDataSegment(newElementToAdd) {
-    //     let params = {
-    //         ...newElementToAdd,
-    //         "loginId": this.userData.loginId,
-    //     };
-    //     if (this.segmentRecord.assetInputType === "assetNumber") {
-    //         params.assetNumber = this.segmentRecord.assetNumber;
-    //     } else if (this.segmentRecord.assetInputType === "assetFamily") {
-    //         params.assetFamily = this.segmentRecord.assetFamily;
-    //     }
-    //     this.dataService.createOrUpdateCustomElement(params).then(data => {
-    //         let message = data.data.message;
-    //         if (message) {
-    //             this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-    //             angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
-    //         } else {
-    //             angular.element('#assetTypeDataSegmentModal').modal('hide');
-    //             this.prepareElementToDisplay(newElementToAdd);
-    //             this.timeout(()=> {
-    //                 this.createHtml(newElementToAdd);
-    //                 this.dataSegmentFindFormClickCancel();
-    //             }, 100);
-    //         }
-    //     });
-    // }
-
     assetPromptClickOk() {
         let params = {
             "businessUnit": this.userData.businessUnit,
@@ -1106,14 +1083,11 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
                 return;
             }
-            let htmlCode = '<span style="display:none">%&@&%</span>';
-            $('#summernote').summernote('pasteHTML', htmlCode);
             let newElementToAdd = angular.copy(this.assetSegmentRecordToAdd);
             newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
             this.prepareElementToDisplay(newElementToAdd);
             this.timeout(()=> {
                 this.createHtml(newElementToAdd);
-                this.dataSegmentFindFormClickCancel();
             }, 100);
         });
     }
@@ -1145,7 +1119,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 elementToView.assetFamily = elementAttributes.assetFamily || elementToView.elementSpecInputValue || '';
                 spec = '-af-' + elementToView.assetFamily;
             }
-            elementToView.id = elementToView.id + spec;
+            if (!isNaN(elementToView.id)) {
+                elementToView.id = elementToView.id + spec;
+            }
         }
     }
 
@@ -1240,7 +1216,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( '<span style="display:none">%&amp;@&amp;%</span>', '&nbsp<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp' );
             this.timeout(() => {
                 let html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
-                let element = document.getElementById(elementToView.elementId);
+                if (elementToView.elementType === 'recordAsset') {
+                    html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElements[n].id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
+                }
+                let element = document.getElementById(elementToView.id);
                 element = angular.element(element);
                 element.append(html);
                 html = self.$compile(html)(self.$scope);

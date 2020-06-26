@@ -1,4 +1,4 @@
-// LINT_TAG 4E23B43CA1A6C20497252FAB0AFC24FEE949E5CDAB905EAB3FE689D4E93FB68F
+// LINT_TAG 64ECBDAD115902058DA9E4A7FC8D29EB537A61422FD585C07FACCC4BD2522EFA
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -57,10 +57,10 @@ class RiAuditTrailController extends ReceivingInspectionController {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.riTransactAuditGridData = data1.histList;
-                        getGridInstance(this.riIdentAuditGridContainer).refresh();
-                        getGridInstance(this.riTransactAuditGridContainer).refresh();
-                        getGridInstance(this.riIdentAuditGridContainer).repaint();
-                        getGridInstance(this.riTransactAuditGridContainer).repaint();
+                        // getGridInstance(this.riIdentAuditGridContainer).refresh();
+                        // getGridInstance(this.riTransactAuditGridContainer).refresh();
+                        // getGridInstance(this.riIdentAuditGridContainer).repaint();
+                        // getGridInstance(this.riTransactAuditGridContainer).repaint();
                         angular.element('#riAuditTrailModal').modal('show');
                     }
                 });

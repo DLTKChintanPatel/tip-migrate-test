@@ -112,11 +112,11 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
-                <input type="number" class="form-control" ng-model="vm.operationRecord.planNumber" readonly>
+                <input type="text" validate-number class="form-control" ng-model="vm.operationRecord.planNumber" readonly>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PLAN_REVISION}}">{{vm.vari[0].PLAN_REVISION}}</label>
-                <input type="number" class="form-control" ng-model="vm.operationRecord.planRevision" readonly>
+                <input type="text" validate-number class="form-control" ng-model="vm.operationRecord.planRevision" readonly>
             </div>
             <div>
                 <!-- <input type="checkbox" ng-model="vm.operationRecord.commonOperation" ng-disabled="vm.disableCommonOperation()" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].COMMON_OPERATION}}</label> -->
@@ -130,7 +130,7 @@
                 <div class="row">
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].revision}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
-                        <input type="number" class="form-control" ng-model="vm.operationRecord.revision" readonly>    
+                        <input type="text" validate-number class="form-control" ng-model="vm.operationRecord.revision" readonly>    
                     </div>
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
@@ -169,7 +169,7 @@
                 </div>
                 <div>
                     <label ng-mouseenter="vm.openHelpInfo('Display_Order_global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER}}</label>
-                    <input type="number" class="form-control" ng-model="vm.operationRecord.operationOrder" ng-disabled="vm.screenIsViewOnly|| vm.isPlanApproved" ng-change="vm.dataModified()"/>
+                    <input type="text" validate-number class="form-control" ng-model="vm.operationRecord.operationOrder" ng-disabled="vm.screenIsViewOnly|| vm.isPlanApproved" ng-change="vm.dataModified()"/>
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.passFail" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label ng-mouseenter="vm.openHelpInfo('Pass_Fail_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PASS_OR_FAILED_STATUS_USED}}</label>
@@ -188,7 +188,7 @@
                         </div>
                         <div class="col-sm-12" >
                             <label class="fixed-length" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}" ng-mouseenter="vm.openHelpInfo('Tool_Usage_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
-                            <input type="number" ng-model="vm.operationRecord.minToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isPlanApproved || vm.isToolNumberDisable" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>                     
+                            <input type="text" validate-number ng-model="vm.operationRecord.minToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isPlanApproved || vm.isToolNumberDisable" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>                     
                         </div>
                     </div>
                 </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 76A417D89A7F67B2CB51C6FA12789F92FBBF7AD6E9F29123610DC177EBB3BFCE
+// LINT_TAG EE3BA8592917C43CD275D3914533D326EA14BA5BA78730C80088245AEE6535B8
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
@@ -20,6 +20,10 @@ class businessUnitOracleInterfaceController extends BusinessUnitSetupController 
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.loadData();
         } );
+
+        $scope.$on('RECORD_SAVED', function (event, arg) {
+            self.enableWarehouseItemRelModified = false;
+        } );
     }
 
     loadData() {
@@ -29,6 +33,7 @@ class businessUnitOracleInterfaceController extends BusinessUnitSetupController 
         } else {
             this.screenIsViewOnly = true;
         }
+        this.enableWarehouseItemRelModified = false;
     }
 
     setScreenAcess() {
@@ -38,6 +43,21 @@ class businessUnitOracleInterfaceController extends BusinessUnitSetupController 
             this.screenIsViewOnly = false;
         }
         this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
+    }
+
+    enableWarehouseItemRelChanged() {
+        if (this.domain.currentBuRecord.enableWarehouseItemRel === 'T') {
+            this.messageDialogBoxService.show(this.vari[0].ACTIVATE_WAREHOUSE_ITEM_RELATION, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                    this.enableWarehouseItemRelModified = true;
+                    this.dataModified();
+                } else {
+                    this.domain.currentBuRecord.enableWarehouseItemRel = 'F';
+                }
+            });
+        } else {
+            this.dataModified();
+        }
     }
 }
 

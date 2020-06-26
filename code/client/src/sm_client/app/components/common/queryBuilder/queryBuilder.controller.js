@@ -1,4 +1,4 @@
-// LINT_TAG 6FFF0341B1CA2AB142CB24457D5F9FCA921D4AB766434F1BCAB3AF889EDD65E2
+// LINT_TAG 27DC06617544FAAD7540318690A3F4821DC33C0F6852CF15CB9206DDDA89B497
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -216,16 +216,25 @@ class QueryBuilderController extends ComponentController {
 
     clearQuickFind() {
         $log.info("clearQuickFind");
-        this.colsrc["column-1"] = "";
+        // This is a reset to initial state, not really a clear.
+
+        this.qbContext.ctx.domain.qfQuery = null;
+        this.colsrc["column-1"] = this.firstQuick;
         this.opsrc["operation-1"] = "";
         this.valsrc["criteria-1"] = "";
-        this.buildFindElements();
+
+        this.onColumnChange("column-1", -3);
+
         this.selectQueryId = "";
-        if (this.qbContext && this.qbContext.addCol && this.qbContext.addCol.gtTypeStockroom) {
+        if (this.qbContext && this.qbContext.addCol && this.qbContext.addCol.gtTypeStockroom && this.userData.consolidatedSecurityGroup.allowCombAccessToTooltypes == 'T') {
+            // clear type/stockroom fields
             this.qbContext.addCol.gtTypeStockroom.gtType = '';
             this.qbContext.addCol.gtTypeStockroom.stockroom = '';
+        } else if (this.qbContext && this.qbContext.addCol && this.qbContext.addCol.gtTypeStockroom) {
+            // reset to initial choice
+            this.qbContext.addCol.gtTypeStockroom.gtType = this.qbContext.ctx.userData.gtData.gtype;
+            this.qbContext.addCol.gtTypeStockroom.stockroom = this.qbContext.ctx.userData.gtData.stockRoom;
         }
-        this.getSetup();
     }
 
     cloneQuery(query) {
@@ -411,7 +420,7 @@ class QueryBuilderController extends ComponentController {
                     this.columns.push(newc);
                 }
 
-                let firstQuick = null;
+                this.firstQuick = null;
                 for ( let item of this.setup.quickFields ) {
                     let newc = {
                         "id":         item.id,
@@ -422,14 +431,14 @@ class QueryBuilderController extends ComponentController {
                         "forceUpper": item.forceUpper
                     };
                     this.quickFields.push(newc);
-                    if ( !firstQuick ) {
-                        firstQuick = item.id;
+                    if ( !this.firstQuick ) {
+                        this.firstQuick = item.id;
                     }
                 }
                 if (this.qfDetails && this.qfDetails.conditions && this.qfDetails.conditions.length > 0) {
                     this.colsrc["column-1"] = this.qfDetails.conditions[0].columnValue;
                 } else {
-                    this.colsrc["column-1"] = firstQuick;
+                    this.colsrc["column-1"] = this.firstQuick;
                 }
 
                 for ( let item2 of this.setup.operations ) {
@@ -1104,6 +1113,7 @@ class QueryBuilderController extends ComponentController {
                 element.elementType = "QBinput";
             } else {
                 element.isReadOnly = false;
+                element.dataSource[element.bindValue] = "";
                 switch ( op.valType ) {
                     case "date":
                         element.elementType = "QBinputDate";

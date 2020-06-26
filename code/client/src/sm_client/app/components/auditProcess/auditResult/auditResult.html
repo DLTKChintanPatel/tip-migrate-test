@@ -60,6 +60,9 @@
                                 <!--Directive for sourtable goes here-->
                                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                             </div>
+                            <div class="col-xs-12">
+                                <button class="btn btn-md btn-sm btn-primary pull-right" ng-disabled="!vm.canGoSupplier()" ng-click="vm.gotoSupplierStatus()"> {{ vm.vari[0].SUPPLIER_STATUS }}</button>
+                            </div>
                             <div style="clear: both;"></div>
                         </div>
                     </div>
@@ -345,11 +348,11 @@
                             <textarea id="instructionsMemo" ng-readonly='false' ng-model="vm.insertCriteriaObj.blankInstructions" class="form-control textarea-smaller" rows="5"></textarea>
                         </div>
                     </div>
-                    <div class="row">
+                    <!-- <div class="row">
                         <div class="col-sm-12">
                             <attachmentbar  settings="vm.instructionEditAttachSettings"></attachmentbar>
                         </div>
-                    </div>
+                    </div> -->
                 </div>
             </div>
             <div class="modal-footer">

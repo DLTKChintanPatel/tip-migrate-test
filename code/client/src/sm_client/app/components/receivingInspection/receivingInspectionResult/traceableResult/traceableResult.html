@@ -154,7 +154,7 @@
                                 <label ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="number" class="form-control" ng-model="vm.riFirstArticle.poLine" maxlength="20">
+                                <input type="text" validate-number class="form-control" ng-model="vm.riFirstArticle.poLine" maxlength="20">
                             </div>
                         </div>
                         <br />
@@ -261,7 +261,7 @@
                         <label>{{vm.vari[0].CURRENT_QUANTITY}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <input readonly type="number" class="form-control" ng-model="vm.domain.currentRITraceableResultRecord.qtySn">
+                        <input readonly type="text" validate-number class="form-control" ng-model="vm.domain.currentRITraceableResultRecord.qtySn">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -269,7 +269,7 @@
                         <label>{{vm.vari[0].SPLIT_QUANTITY}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <input type="number" class="form-control" ng-model="vm.splitQty" min="0.0000" max="9999999999.9999">
+                        <input type="text" validate-number class="form-control" ng-model="vm.splitQty" min="0.0000" max="9999999999.9999">
                     </div>
                 </div>
             </div>
@@ -364,15 +364,15 @@
                 <div class='col-sm-12'>
                     <div class="equal-margins">
                         <label ng-mouseenter="vm.openHelpInfo('Lot_Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOT}}</label>
-                        <input type="number" class="form-control" ng-disabled="true" ng-model="vm.domain.riIdentRec.riRecord.lotQty">
+                        <input type="text" validate-number class="form-control" ng-disabled="true" ng-model="vm.domain.riIdentRec.riRecord.lotQty">
                     </div>
                     <div class="equal-margins">
                         <label ng-mouseenter="vm.openHelpInfo('Quantity_Inspected', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSPECTED}}</label>
-                        <input type="number" class="form-control" min="0" step="1" ng-model="vm.failedCriteriaQtyInsp">
+                        <input type="text" validate-number class="form-control" min="0" step="1" ng-model="vm.failedCriteriaQtyInsp">
                     </div>
                     <div class="equal-margins">
                         <label ng-mouseenter="vm.openHelpInfo('Quantity_NCR', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NCR}}</label>
-                        <input type="number" class="form-control" min="0" step="1" ng-model="vm.failedCriteriaQtyMrb">
+                        <input type="text" validate-number class="form-control" min="0" step="1" ng-model="vm.failedCriteriaQtyMrb">
                     </div>
                 </div>
                 <div style="clear: both;"></div>

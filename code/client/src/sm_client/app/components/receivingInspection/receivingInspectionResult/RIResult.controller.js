@@ -703,6 +703,19 @@ class RIResultController extends ReceivingInspectionController {
             this.riFirstArticle.poLine = this.domain.modifiedRiIdentRec.riRecord.lineNumber;
         }
 
+        if (this.domain.RICriteriaListData) {
+            let faiCompleteStatus = true;  
+            for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
+                if (this.domain.RICriteriaListData[i].faiComplete == "F") {
+                    faiCompleteStatus = false;
+                    break;
+                }
+            }
+            if (faiCompleteStatus == true) {
+                this.riFirstArticle.faiComplete = "T";
+            }
+        }
+
         //this.riFirstArticle.faiType = this.riFirstArticle.faiType ? this.riFirstArticle.faiType : 'P';
         this.updateSiteCode();
         angular.element('#faiCompletionModal').modal('show');

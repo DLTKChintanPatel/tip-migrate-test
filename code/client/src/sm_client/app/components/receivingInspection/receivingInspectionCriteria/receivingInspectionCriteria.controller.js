@@ -1,4 +1,4 @@
-// LINT_TAG 8512CF8B4EFDA9F2107D573446EAE5296D7A5B82126B5E410117447571CD50FF
+// LINT_TAG 65AF4E9C306EBE362198ACEE9A506B03DF4DFB22ED8F93664AD80787685C2646
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -54,8 +54,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         }; //Tool entered on record tools dialog
         this.criteriaToolUsageData = []; //Dataset used by the record tools grid.
         let self = this;
+        this.firstLoad = true;
 
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', (event, arg) => {
+            this.firstLoad = true;
             self.setEditingStatus();
             self.loadData();
         });
@@ -100,11 +102,13 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         } ];
 
         $scope.$on('RELOAD_CRITERIA_TAB', () => {
+            this.firstLoad = true;
             self.setEditingStatus();
             self.loadData();
         });
 
         $scope.$on('RELOAD_PREVIEW_CRITERIA_TAB', () => {
+            this.firstLoad = true;
             self.loadCriteriaFromDomain();
         });
 
@@ -395,7 +399,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             "statusCode": ''
                         });
                         this.riToolUsageData = this.inspectionData.toolList;
-                        this.RICriteriaGridConfig = this.getListGridConfig(this);
+                        if (!this.RICriteriaGridConfig) {
+                            this.RICriteriaGridConfig = this.getListGridConfig(this);
+                        }
                         this.loadInspectionData();
                         resolve1([]);
                     }
@@ -633,6 +639,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 }
                 this.loadInspectionData();
             }
+            if (!this.loading && this.firstLoad && this.domain && this.domain.riSetup && this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+                e.component.columnOption('faiComplete', 'visible', (this.domain.riSetup.activateFirstArticle == 'T') && (this.domain.modifiedRiIdentRec.riRecord.iitype == 'F') ? true : false);
+                e.component.refresh();
+                this.firstLoad = false;
+            }
             //  else {
             //     this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex];
             //     e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
@@ -676,7 +687,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 } else if (e.dataField == "measure") {
                     e.editorOptions.onKeyDown = (args) => {
                         if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
-                            e.row.data.measure = args.event.target.value;
+                            e.row.data.measure = parseFloat(args.event.target.value);
+                            if (isNaN(e.row.data.measure)) {
+                                e.row.data.measure = null;
+                            }
                             self.dataModified();
                             self.calculatePassFailQty(e.row.data);
                             self.handleKeys(e, args);
@@ -864,7 +878,27 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             // }
         };
 
-        gridConfig.stateStoring = initGridStateStoring( this, this.RICriteriaGridContainer, this.RICriteriaGenericName );
+        gridConfig.stateStoring = {
+            "enabled":       true,
+            "savingTimeout": 5000,
+            "type":          'custom',
+            "customLoad":    () => {
+                return this.dataService.getGridLayout( this.getUser(), this.RICriteriaGenericName, null ).then(gridLayout => {
+                    gridLayout.columns = gridLayout.columns.map(column => {
+                        if (column.dataField == 'faiComplete') {
+                            if (this.domain && this.domain.riSetup && this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+                                column.visible = (this.domain.riSetup.activateFirstArticle == 'T') && (this.domain.modifiedRiIdentRec.riRecord.iitype == 'F') ? true : false;
+                            }
+                        }
+                        return column;
+                    });
+                    return gridLayout;
+                });
+            },
+            "customSave": ( e ) => {
+                return this.dataService.setGridLayout( this.getUser(), this.RICriteriaGenericName, null, e );
+            }
+        };
         gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e,
             this,
             this.RICriteriaGridContainer,

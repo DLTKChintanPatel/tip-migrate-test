@@ -1,4 +1,4 @@
-// LINT_TAG 904486F35C26E387DFEA6A0F1F01C134D11C5F2A6878E94C60B6621FB0B79187
+// LINT_TAG D197306408A6C9D3479C1C0937A1EB5A7E0DEA208FC210D604B043497378D779
 'use strict';
 //import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -43,7 +43,8 @@ class acSecurityGroupQueryController extends acSecurityGroupController {
             "allowModifyAltOperation":     this.domain.queryData.allowModifyAltOperation == true ? "T" : this.domain.queryData.allowModifyAltOperation == false ? "F" : null,
             "limitUserToCurrOp":           this.domain.queryData.limitUserToCurrOp == true ? "T" : this.domain.queryData.limitUserToCurrOp == false ? "F" : null,
             "RStatus":                     this.domain.active == true ? "A" : "I",
-            "businessUnit":                this.userData.businessUnit
+            "businessUnit":                this.userData.businessUnit,
+            "allowFreeformToUser":         this.domain.queryData.allowDashboardConfig == true ? "T" : this.domain.queryData.allowDashboardConfig == false ? "F" : null
         };
         this.acSecurityGroupQueryService.getSecurityGroupQueryResult(params).then(data => {
             if (data.securityGroupList) {

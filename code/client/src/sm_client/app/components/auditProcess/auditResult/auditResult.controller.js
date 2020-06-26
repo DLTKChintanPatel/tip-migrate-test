@@ -1,4 +1,4 @@
-// LINT_TAG AB309C8969B669C07F57A053CFAC3D1418A8D6B2C182725802CC0EA42B326074
+// LINT_TAG C60A3922BED139EADAA56EDA19003101273933907F196CB38F5BCCFD526FDCA0
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -637,12 +637,13 @@ class AuditResultController extends AuditProcessController {
                 "ngChangeEventName": "recChanged",
             }, {
                 "id":             8,
-                "elementType":    "input",
+                "elementType":    "datetime",
                 "displayLabelID": "DATE_COMPLETED",
                 "isVisible":      true,
-                "isReadOnly":     true,
+                "isReadOnly":     this.domain.amType.alwDateCompleteEdit =="T" ? false : true,
                 "dataSourceName": "uiDataSource",
                 "bindValue":      "dateAuditCompleted",
+                "ngChangeEventName": "recChanged"
             }, {
                 "id":                      9,
                 "elementType":             "mixedcaseinput",
@@ -666,12 +667,13 @@ class AuditResultController extends AuditProcessController {
             },
             {
                 "id":             11,
-                "elementType":    "input",
+                "elementType":    "datetime",
                 "displayLabelID": "DATE_STARTED",
                 "isVisible":      true,
-                "isReadOnly":     true,
+                "isReadOnly":      this.domain.amType.alwDateInspEdit =="T" ? false : true,
                 "dataSourceName": "uiDataSource",
                 "bindValue":      "dateStarted",
+                "ngChangeEventName": "recChanged"
             },
             {
                 "id":                      12,
@@ -773,6 +775,31 @@ class AuditResultController extends AuditProcessController {
         return contin;
     }
 
+    canGoSupplier() {
+        let result = true;
+        if (this.domain.getAmPwadmin().allowViewSupplierStatus != 'T' && this.domain.getAmPwadmin().allowEditSupplierStatus != 'T' ) {
+            result = false;
+        }
+        if ( !this.domain.getSelectedListRow().supplier ) {
+            result = false;
+        }
+        if ( this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' && !this.domain.getSelectedListRow().siteCode ) {
+            result = false;
+        }
+        return result;
+    }
+
+    gotoSupplierStatus() {
+        let params = {};
+        params.supplier = this.domain.getSelectedListRow().supplier;
+        params.siteCode = this.domain.getSelectedListRow().siteCode ? this.domain.getSelectedListRow().siteCode : this.userData.businessUnitObj.defaultSiteCode;
+        params.amsn = this.domain.getSelectedListRow().amsn;
+        params.readOnly = this.domain.getAmPwadmin().allowEditSupplierStatus != 'T' || this.domain.getSelectedListRow().auditStatus == 'C' || false;
+        params.returnDest = "app.auditprocess.auditresult";
+
+        this.$state.go('app.suppliermaster.smstatusupdate', { "params": params });
+    }
+
     passFailWarnNo() {
         let gridInstance = getGridInstance(this.gridContainer);
         gridInstance.selectRowsByIndexes([ gridInstance.getRowIndexByKey(this.updatedRow) ]);
@@ -794,6 +821,12 @@ class AuditResultController extends AuditProcessController {
         };
         params1.amRecord.attachmentGrp = this.auditorsRemarksAttachSettings.attachmentGrp || 0;
         params1.amRecord.isAuditRemarkTextRevised = "F";
+        if (this.uiDataSource.dateAuditCompleted) {
+            params1.amRecord.dateCompleted = this.frmtDateDetailedToDate(this.uiDataSource.dateAuditCompleted, true);
+        }
+        if (this.uiDataSource.dateStarted) {
+            params1.amRecord.dateStarted = this.frmtDateDetailedToDate(this.uiDataSource.dateStarted, true);
+        }
         if (this.auditorsRemarksText != this.uiDataSource.auditorsRemarks) {
             params1.amRecord.auditRemarksText = this.uiDataSource.auditorsRemarks;
             params1.amRecord.isAuditRemarkTextRevised = "T";
@@ -1214,9 +1247,9 @@ class AuditResultController extends AuditProcessController {
         this.uiDataSource.passFail = auditRecord.passFail;
         this.uiDataSource.qtyPassedPercent = auditRecord.pcntPassed;
         this.uiDataSource.completedByName = auditRecord.inspBy;
-        this.uiDataSource.dateAuditCompleted = auditRecord.dateCompleted;
+        this.uiDataSource.dateAuditCompleted = auditRecord.dateCompleted ? ((typeof auditRecord.dateCompleted) == "string" ? this.frmtDateToDate(auditRecord.dateCompleted) : this.dateToFrmtDate(auditRecord.dateCompleted)) : auditRecord.dateCompleted;
         this.uiDataSource.auditPerformedBy = auditRecord.auditPerformedBy;
-        this.uiDataSource.dateStarted = auditRecord.dateStarted;
+        this.uiDataSource.dateStarted = auditRecord.dateStarted ? ((typeof auditRecord.dateStarted) == "string" ? this.frmtDateToDate(auditRecord.dateStarted) : this.dateToFrmtDate(auditRecord.dateStarted)) : auditRecord.dateStarted;
         this.uiDataSource.revisedBy = auditRecord.whoModified;
         this.uiDataSource.totalPossible = auditRecord.totalPossible;
         this.uiDataSource.totalScore = auditRecord.totalScore;
@@ -1237,7 +1270,7 @@ class AuditResultController extends AuditProcessController {
         if ( rowData.amResult.critType == 'X') {
             instMemoReqDto.mtsn = rowData.amResult.blankInstMtsn;
         }
-        if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0 && rowData.rStatus == 'A') {
+        if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0 && (rowData.rStatus == 'A' || rowData.amResult.critType == 'X')) {
             this.auditResultService.getMemoText(instMemoReqDto)
                 .then(data => {
                     this.uiDataSource.instructionText = data.text;
@@ -1445,7 +1478,9 @@ class AuditResultController extends AuditProcessController {
         amRecord.auditStatus = 'C';
         amRecord.lastEscLoginid = null;
         amRecord.nextEscDate = null;
-        amRecord.dateCompleted = this.frmtDateDetailedToDate(new Date(), true);
+        if (amRecord.dateCompleted == null) {
+            amRecord.dateCompleted = this.frmtDateDetailedToDate(new Date(), true);
+        }
         amRecord.inspBy = this.userData.loginId;
         amRecord.auditPerformedBy = this.uiDataSource.auditPerformedBy || this.userData.loginId;
         amRecord.inspBy = this.userData.loginId;
@@ -1523,7 +1558,7 @@ class AuditResultController extends AuditProcessController {
         if (this.auditCriteriaAndDetails.amType.clearFactory != 'T') {
             factoryCode = amRecord.factoryCode;
         }
-        let scheduledDate = new Date(currentDate);
+        let scheduledDate = new Date(amRecord.dateCompleted);
         if (this.auditCriteriaAndDetails.amType.schedDateRelTo == 'C' && amRecord.scheduledDate) {
             scheduledDate = new Date(amRecord.scheduledDate);
         }
@@ -2608,6 +2643,16 @@ class AuditResultController extends AuditProcessController {
             this.insertCriteriaObj.editBlank = true;
         } else {
             this.insertCriteriaObj.editInstructions = true;
+            let instMemoReqDto = {
+                "mtsn":         this.selRowData.amResult.blankInstMtsn,
+                "businessUnit": this.selRowData.amResult.origBusinessUnit
+            };
+            if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0 && this.selRowData.amResult.critType == 'X') {
+                this.auditResultService.getMemoText(instMemoReqDto)
+                    .then(data => {
+                        this.insertCriteriaObj.blankInstructions = data.text;
+                    });
+            }
         }
     }
 

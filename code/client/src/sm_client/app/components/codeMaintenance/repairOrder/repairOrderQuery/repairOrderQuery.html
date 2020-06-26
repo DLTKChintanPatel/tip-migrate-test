@@ -127,7 +127,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY}}" ng-mouseenter="vm.openHelpInfo('Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY}}</label>
-                    <input type="number" class="form-control" ng-model="vm.domain.queryData.quantity">
+                    <input type="text" validate-number class="form-control" ng-model="vm.domain.queryData.quantity">
                 </div>
             </div>
         </div>
@@ -135,7 +135,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_RECEIVED}}" ng-mouseenter="vm.openHelpInfo('Quantity_Received', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY_RECEIVED}}</label>
-                    <input type="number" class="form-control" ng-model="vm.domain.queryData.qtyReceived">
+                    <input type="text" validate-number class="form-control" ng-model="vm.domain.queryData.qtyReceived">
                 </div>
             </div>
         </div>
@@ -143,7 +143,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_SHIPPED}}" ng-mouseenter="vm.openHelpInfo('Quantity_Shipped', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY_SHIPPED}}</label>
-                    <input type="number" class="form-control" ng-model="vm.domain.queryData.qtyShipped">
+                    <input type="text" validate-number class="form-control" ng-model="vm.domain.queryData.qtyShipped">
                 </div>
             </div>
         </div>
@@ -151,7 +151,7 @@
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_IN_WIP}}" ng-mouseenter="vm.openHelpInfo('Quantity_WIP', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY_IN_WIP}}</label>
-                    <input type="number" class="form-control" ng-model="vm.domain.queryData.qtyInWip">
+                    <input type="text" validate-number class="form-control" ng-model="vm.domain.queryData.qtyInWip">
                 </div>
             </div>
         </div>

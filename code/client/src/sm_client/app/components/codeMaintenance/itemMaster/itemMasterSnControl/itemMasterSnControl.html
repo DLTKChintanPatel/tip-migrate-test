@@ -90,7 +90,7 @@
                 <div class="col-md-5 col-sm-5">
                     <label ng-mouseenter="vm.openHelpInfo('Max_Num_Allowed_Per_SN', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MAXIMUM_NUMBER_ALLOWED_PER_SERIAL_NUMBER }} 
                         <span>
-                        <div dx-number-box="{min:-9999999999, max:9999999999, bindingOptions: { disabled: 'vm.isScreenReadOnly || vm.itemMasterRecord.allowDupLlForAQty ==\'F\''}}" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.allowDupLlForQty" class="form-control margin-btn-rows"></div>
+                        <input type="text" validate-number class="form-control" min="-9999999999" max="9999999999" ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.allowDupLlForAQty == 'F'" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.allowDupLlForQty" class="form-control margin-btn-rows"></div>
                     </span>
                     </label>
                 </div>

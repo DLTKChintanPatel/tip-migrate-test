@@ -22,7 +22,7 @@
                         <label ng-mouseenter="vm.openHelpInfo('Display_Order_global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6 ">
-                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.typeOrder"/>
+                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.typeOrder"/>
                     </div>
                     <div class="col-md-2 col-sm-3 col-xs-6 ">
                         <label ng-mouseenter="vm.openHelpInfo('Administrator', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ADMINISTRATOR}}</label>
@@ -43,7 +43,7 @@
                         <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6  ">
-                        <input type="number" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.domain.selectedListRow.typeRev"/>
+                        <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.domain.selectedListRow.typeRev"/>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
                         <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>

@@ -1,4 +1,4 @@
-// LINT_TAG 5BA3054B80281AC8B708720185C2494D329EA063788A51D5AA400BAA8748B38E
+// LINT_TAG 36C69C7CD8FBE9DBF8C0382231795974554A7116A218FE9C94D68309D7FC15FE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10343,7 +10343,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     getParamsForAssetNumberValidation(element) {
         let params = {
-            'elementId':      element.id,
+            'elementId':      element.elementId,
             'assetInputType': element.assetInputType,
             'assetNumber':    element.dataSource[element.bindValue],
             'businessUnit':   this.userData.businessUnit

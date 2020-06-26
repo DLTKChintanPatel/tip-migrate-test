@@ -1,4 +1,4 @@
-// LINT_TAG 87E5F9CC253915B440E7080AFC63A763FAAD41B81AE2B68C10F9796557FF6682
+// LINT_TAG 7308932FC535C3B8365126E17DB20920103EC09FF729441702514D035C5994DB
 'use strict';
 import $log from 'hlog';
 import TraceElementStatusController from '../traceElementStatus.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class TraceElementStatusListController extends TraceElementStatusController {
     constructor(traceElementStatusListService, dataService, $state, traceelementstatusdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('traceElementStatusList', dataService, traceelementstatusdomain,traceElementStatusListService, $state, $stateParams, $q, $scope, $timeout);
+        super('traceElementStatusList', dataService, traceelementstatusdomain, traceElementStatusListService, $state, $stateParams, $q, $scope, $timeout);
 
         this.scope = $scope;
         this.location =  $location;
@@ -17,11 +17,11 @@ class TraceElementStatusListController extends TraceElementStatusController {
         this.traceElementStatusListService = traceElementStatusListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
         this.traceElementStatusListGridContainer = this.enums.VIEW_DPM_RESULTS_LIST_GRID_CONTAINER;
         this.traceElementStatusListGenericName = this.enums.VIEW_DPM_RESULTS_LIST_GENERIC_NAME;
-        this.traceElementStatusList = []
+        this.traceElementStatusList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
@@ -53,22 +53,22 @@ class TraceElementStatusListController extends TraceElementStatusController {
             } );
         }
 
-        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.changeSelectedRow();
-         });
+        });
 
-        this.loadListData()
+        this.loadListData();
     }
 
-    loadListData(){
-        this.traceElementStatusList = this.domain.traceElementStatusGridData? this.domain.traceElementStatusGridData: [];
+    loadListData() {
+        this.traceElementStatusList = this.domain.traceElementStatusGridData ? this.domain.traceElementStatusGridData : [];
         this.pivotGridConfig = updatePivotGridConfig( this.traceElementStatusList );
-        let self_ = this
+        let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.traceElementStatusList,
             "paginate": false
         } );
-        if(this.domain.newQueryExecuted){
+        if (this.domain.newQueryExecuted) {
             this.firstLoad = true;
             this.repaintGrid = true;
             this.domain.newQueryExecuted = false;
@@ -81,7 +81,7 @@ class TraceElementStatusListController extends TraceElementStatusController {
         gridConfig.columns = this.traceElementStatusListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.selection = { mode: 'single' };
+        gridConfig.selection = { "mode": 'single' };
         gridConfig.export = {
             "enabled": true
         };
@@ -102,7 +102,7 @@ class TraceElementStatusListController extends TraceElementStatusController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
 
             if ( this.domain.traceElementStatusGridData && this.domain.traceElementStatusGridData.length > 0 && this.firstLoad ) {
                 this.firstLoad = false;
@@ -138,7 +138,7 @@ class TraceElementStatusListController extends TraceElementStatusController {
                                 self_.domain.currentRecordIndex = 0;
                                 self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex] ), self.parentScope );
                                 self_.changeSelectedRow();
-                                self_.domain.createNewDisable = true
+                                self_.domain.createNewDisable = true;
                             // } else {
                             //     self_.firstLoad = false;
                             }
@@ -162,15 +162,14 @@ class TraceElementStatusListController extends TraceElementStatusController {
             // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
-                if (gridDoubleClick(e)) {
-                    this.navigateToDetailPage();
-                } else {
-                    this.domain.currentTraceElementStatusRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                    this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentTraceElementStatusRecordIndex];
-                    this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                    this.changeSelectedRow()
-                }
-
+            if (gridDoubleClick(e)) {
+                this.navigateToDetailPage();
+            } else {
+                this.domain.currentTraceElementStatusRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+                this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentTraceElementStatusRecordIndex];
+                this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+                this.changeSelectedRow();
+            }
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -203,9 +202,9 @@ class TraceElementStatusListController extends TraceElementStatusController {
             }
         }
     }
-    
-    navigateToDetailPage(){
-        this.$state.go( 'app.traceelementstatus.traceelementstatusformview' ); 
+
+    navigateToDetailPage() {
+        this.$state.go( 'app.traceelementstatus.traceelementstatusformview' );
     }
 
     cleanup ( eventType, event ) {
@@ -232,8 +231,7 @@ class TraceElementStatusListController extends TraceElementStatusController {
                 break;
         }
         return doLogout;
-     }
-  
+    }
 }
 
 export default TraceElementStatusListController;

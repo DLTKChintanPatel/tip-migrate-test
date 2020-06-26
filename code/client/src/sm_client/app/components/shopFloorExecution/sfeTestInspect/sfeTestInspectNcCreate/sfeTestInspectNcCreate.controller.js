@@ -1,4 +1,4 @@
-// LINT_TAG D77EDBA38D509469447C5C03D862833B29820CCAA882E7C762B64676A2502272
+// LINT_TAG 3741558BE478354FBE27714093D8CE1F955C0FB47E10A0997894C6D8367E006F
 /* global critCode */
 'use strict';
 import $log from 'hlog';
@@ -160,7 +160,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
     }
 
     onclickCancel() {
-        this.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate', { "data": this.entryStateParams.nonconformanceListDto });
+        this.$state.go(this.entryStateParams.fromState, { "data": this.entryStateParams.nonconformanceListDto });
     }
     createNc() {
         //Clear domain data
@@ -331,7 +331,11 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
                             } else {
                                 this.dataService.setNcData(ncData);
                                 this.ncRecord = ncData.ncRecord;
-                                this.$state.go('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy');
+                                if (this.entryStateParams.fromState === "app.testinspect.testinspectcreate") {
+                                    this.$state.go('app.nonconformance.ncdiscrepancy');
+                                } else {
+                                    this.$state.go('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy');
+                                }
                             }
                         });
                 }

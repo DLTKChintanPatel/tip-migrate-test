@@ -1,4 +1,4 @@
-// LINT_TAG 3B928FC991EF081869B1C7EBE6A71C95ADF3AAF203AE059710D41CDB281D1AE1
+// LINT_TAG 58FB53A6EAD6353BCF8A472689C85DDA832ECEC5B5E76869AAB0166D22FEFC4D
 'use strict';
 import $log from 'hlog';
 import ProgramToNotificationRelationController from '../programToNotificationRelation.controller';
@@ -818,7 +818,7 @@ class ProgramToNotificationRelationListController extends ProgramToNotificationR
     }
 
     convertToDecimalPlaces ( fieldValue ) {
-        if ( fieldValue && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0 ) {
+        if ( fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0 ) {
             return parseFloat( fieldValue ).toFixed( this.critRecord.minimumDecimalPrecision );
         }
         return fieldValue;

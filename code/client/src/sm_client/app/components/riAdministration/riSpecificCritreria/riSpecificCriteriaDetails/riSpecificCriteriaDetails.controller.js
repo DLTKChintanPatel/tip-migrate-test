@@ -1,4 +1,4 @@
-// LINT_TAG 573DEED58270D54C72464FCA454D0085A8E1EE5CC13742303FB4B97712CEBBB6
+// LINT_TAG 51C1FE94D65717F84EB17D6B455931034850D0EA824608393816CF68D778B2F8
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -1029,10 +1029,16 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     convertToDecimalPlaces(fieldValue) {
-        if (fieldValue && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0) {
-            return parseFloat(fieldValue).toFixed(this.critRecord.minimumDecimalPrecision);
+        let precision = this.critRecord.minimumDecimalPrecision ? this.critRecord.minimumDecimalPrecision : 0;
+        let newValue = fieldValue;
+        if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision > 0) {
+            let power = Math.pow(10, precision);
+            newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(precision);
+        } else if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision == 0){
+            let power = Math.pow(10, 6);
+            newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(6);
         }
-        return fieldValue;
+        return Number(newValue);
     }
 
     openRiCriteriaHistory() {

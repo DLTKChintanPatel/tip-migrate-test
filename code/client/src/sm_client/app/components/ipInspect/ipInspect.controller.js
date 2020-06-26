@@ -1,4 +1,4 @@
-// LINT_TAG BE9B9943768080718E07718A75C387A400D2E9A9A376DCDCB01F58CDE6E2CB9D
+// LINT_TAG EA8D684C06F685A323A0AA2AE8C45E179DD406054EDA8C89BAA41DFC8C3E2BC1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -759,18 +759,19 @@ class IpInspectController extends ComponentController {
                 "maxlength":      "10"
             },
             {
-                "id":               "operationCode",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "OPERATION_CODE",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       true,
-                "drawRedBorder":    false,
-                "dataSourceName":   "newRec",
-                "bindValue":        "operationCode",
-                "ngBlurEventName":  "getOperationCodeData",
-                "ngClickEventName": "openOperationFind",
-                "maxlength":        "15"
+                "id":                "operationCode",
+                "elementType":       "searchableinput",
+                "displayLabelID":    "OPERATION_CODE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        true,
+                "drawRedBorder":     false,
+                "dataSourceName":    "newRec",
+                "bindValue":         "operationCode",
+                "ngBlurEventName":   "getOperationCodeData",
+                "ngClickEventName":  "openOperationCodeFindForm",
+                "ngChangeEventName": "operationCodeChanged",
+                "maxlength":         "15"
             },
             {
                 "id":               "stepOrder",
@@ -782,7 +783,7 @@ class IpInspectController extends ComponentController {
                 "drawRedBorder":    false,
                 "dataSourceName":   "newRec",
                 "bindValue":        "stepOrder",
-                "ngClickEventName": "openStepOrderFindForm",
+                "ngClickEventName": "openStepSubStepFindForm",
                 "maxlength":        "10"
             },
             {
@@ -795,7 +796,7 @@ class IpInspectController extends ComponentController {
                 "drawRedBorder":    false,
                 "dataSourceName":   "newRec",
                 "bindValue":        "stepOrderSub",
-                "ngClickEventName": "openStepOrderFindForm",
+                "ngClickEventName": "openStepSubStepFindForm",
                 "maxlength":        "10"
             },
             {
@@ -1858,6 +1859,7 @@ class IpInspectController extends ComponentController {
         if (this.domain.locus != "SFE") {
             this.workOrderModified = true;
         }
+        this.populateStepSubStep();
     }
 
     getWorkOrderData() {
@@ -3682,10 +3684,15 @@ class IpInspectController extends ComponentController {
         //this.segmentScope.$broadcast('RI_MAINTENANCE_RECORD_CHANGED');
     }
 
-    openStepOrderFindForm() {
+    openStepOrderFindForm(stepOrderFromOpCodeField) {
         this.findFormLoaded.stepOrder = true;
+        let apliesToFilter =  {
+            "appliesToIp": stepOrderFromOpCodeField && this.myType && this.myType.filterOpcodeFindForm === 'T' ? 'T' : 'F'
+        };
+        let workOrder = this.newRec.workOrder;
+        let operationCode = stepOrderFromOpCodeField ? null :  this.newRec.operationCode;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            openStepOrderFindForm(this, this.newRec.workOrder, this.newRec.operationCode);
+            openStepOrderFindForm(this, workOrder, operationCode, apliesToFilter);
         }, 0);
     }
 
@@ -4149,17 +4156,17 @@ class IpInspectController extends ComponentController {
         if ( this.keyDataList && this.keyDataList.length > 0) {
             this.lockRecord(this.domain.inspectDetails.ipRec.ipsn).then( () => {
                 if (this.domain.lockedSn == this.domain.inspectDetails.ipRec.ipsn) {
-            this.keyDataMapSource = new DevExpress.data.DataSource( {
-                "store":    this.keyDataList,
-                "paginate": false
-            } );
-            this.keyDataGridConfig = this.getKeyDataGridConfig();
-            angular.element( '#modifyKeyDataModal' ).modal( 'show' );
+                    this.keyDataMapSource = new DevExpress.data.DataSource( {
+                        "store":    this.keyDataList,
+                        "paginate": false
+                    } );
+                    this.keyDataGridConfig = this.getKeyDataGridConfig();
+                    angular.element( '#modifyKeyDataModal' ).modal( 'show' );
                 } else {
                     this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
-        }
+                }
             });
-    }
+        }
     }
 
     modifyKeyDataCancel() {
@@ -4224,6 +4231,54 @@ class IpInspectController extends ComponentController {
                 });
             }
         }
+    }
+
+    openOperationCodeFindForm() {
+        if ((this.myType && this.myType.filterOpcodeFindForm === 'T') || !this.isNullOrEmpty(this.newRec.workOrder)) {
+            this.openStepOrderFindForm(true);
+        } else {
+            this.openOperationFind();
+        }
+    }
+
+    openStepSubStepFindForm() {
+        if (this.isNullOrEmpty(this.newRec) || this.isNullOrEmpty(this.newRec.workOrder)) {
+            let warningMessage = this.getVariMessage('INVALID_OPERATION_ROUTING_COMBINATION');
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.openStepOrderFindForm();
+        }
+    }
+
+    operationCodeChanged() {
+        this.populateStepSubStep();
+    }
+
+    populateStepSubStep() {
+        if (this.newRec && !this.isNullOrEmpty(this.newRec.workOrder) && !this.isNullOrEmpty(this.newRec.operationCode)) {
+            this.getStepSubStep().then(data => {
+                if (data && data.length > 0) {
+                    this.newRec.stepOrder = data[0].stepOrder;
+                    this.newRec.stepOrderSub = data[0].stepOrderSub;
+                }
+            });
+        }
+    }
+
+    getStepSubStep() {
+        let params = {
+            "workOrder":     this.newRec.workOrder,
+            "operationCode": this.newRec.operationCode,
+            "businessUnit":  this.userData.businessUnit,
+        };
+        return this.ipInspectService.findWorkOrderOperationStepsList(params).then(data =>{
+            if (data.message) {
+                let warningMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                return data.operationCodeList;
+            }
+        });
     }
 }
 

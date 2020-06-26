@@ -1,4 +1,4 @@
-// LINT_TAG BD8135489863B38597EA9C496FB329F089623A5FCE4D36B967DEEE48B9C4F8C1
+// LINT_TAG D1B03C3A0C28A5BC3B58FC450482EA82ADBF7B983E5E7ABC96A9C45DB0EAD96
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -370,9 +370,6 @@ class NcIdentificationController extends NonconformanceController {
                  * else we will be saving the child NC with the parent's NCSN and corrupt the data.
                  */
                 this.ncRecord.ncsn = 0;
-                if (this.ncRecord.ncPn) {
-                    this.loadPartNumberDetails(this.ncRecord.ncPn);
-                }
                 super.setHeaderInfo(this.ncRecord, this.parentScope);
                 //this.domain.isNcUpdating = true;
                 this.domain.isNcCreating = true;
@@ -4800,7 +4797,15 @@ class NcIdentificationController extends NonconformanceController {
             this.domain.isNcUpdating = false;
             this.domain.isNcCreating = false;
             this.domain.isNcCreateInit = false;
-            this.$state.go(this.goingToStateWithoutSaving, {});
+            if (this.ncRecord.ncsn) {
+                super.unlockNc(this.ncRecord.ncsn, true);
+                if (this.ncRecord) {
+                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                }
+            }
+            this.timeout(() => {
+                this.$state.go(this.goingToStateWithoutSaving, {});
+            }, 100);
             this.ncRecord = this.ncData.ncRecord = angular.copy(this.ncRecordOrig);
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG C9C2570008ECEBA51506946D074593A2F9500022E49E7E7A76B7304B8EAA314
+// LINT_TAG 5D3F489AB20587EDA085410F185605EF41B0BA53EFFD29EBA6833CE0769DEAF7
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -173,7 +173,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             "RStatus":               "A",
             "planNumber":            this.domain.workInstructions.header.planNumber ? this.domain.workInstructions.header.planNumber : null,
             "planRevision":          this.domain.workInstructions.header.planRevision ? this.domain.workInstructions.header.planRevision : null,
-            "changeEventNum":        this.domain.workInstructions.selectedWo.changeEventNum
+            "changeEventNum":        this.domain.workInstructions.selectedWo ? this.domain.workInstructions.selectedWo.changeEventNum : 0,
         };
         this.domain.workInstructions.specificInstructionsHeaderText = this.domain.workInstructions.specificInstructionsHeaderText ? this.domain.workInstructions.specificInstructionsHeaderText : "";
         if (this.domain.workInstructions.queryType == 'routing') {
@@ -186,6 +186,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         }
         this.domain.workInstructions.specificInstructionsHeader = params;
         this.domain.workInstructions.recordEdited = true;
+        this.domain.workInstructions.textEdited = true;
 
         this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
         this.navToSpecificInstructions();

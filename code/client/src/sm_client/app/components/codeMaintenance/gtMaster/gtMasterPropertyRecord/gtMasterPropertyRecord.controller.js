@@ -1,4 +1,4 @@
-// LINT_TAG 83161ABF248E9D42FC92D7DA3FDE6CF8CD1E40AB0936ED45B831DDEF767C4E40
+// LINT_TAG 67808F798F1028FDEE11757FD8DD48774EC5524752E46B891EB8D4B5D5ED3B01
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -22,6 +22,8 @@ class GTMasterPropertyRecordController extends GTMasterController {
         this.domain = gtmasterdomain;
         this.validationTypes = [ 'O', 'L', 'V', 'N', 'D' ];
         this.warningMessOkClickAction = null;
+        this.findFormLoaded = {};
+        this.currentScreenName = 'gtMasterPropertyRecord';
 
         if (this.$state.current.name.includes('gttypeuiconfig')) {
             this.isFromGtMasterUIConfig = true;
@@ -271,7 +273,7 @@ class GTMasterPropertyRecordController extends GTMasterController {
                 } else {
                     this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
                 }
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID] || element.label);
                 this.focusId = element.id;
             }
         } else {
@@ -314,80 +316,78 @@ class GTMasterPropertyRecordController extends GTMasterController {
     loadUILayout() {
         let self = this;
         this.defaultUiFields();
-        //TODO - Implement custom elements if needed
-        // let loadCustomElementPromise = this.loadCustomElements();
-        // Promise.all([loadCustomElementPromise]).then(() => {
-        let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   "gtMasterPropertyRecord",
-            "typeCode":     this.$state.current.name.includes('gttypeuiconfig') ? this.gttypedomain.gtType.gtype : this.gtType.gtype,
-            "typeRev":      1,   //GT Master record is not tied to GT type hence use static value for saving UI layout
-            "businessUnit": this.userData.businessUnit
-        };
-        super.loadUILayout(params, true).then(result => {
-            if (result && angular.isString(result.layoutObject)) {
-                let uiLayoutObj = angular.fromJson(result.layoutObject);
-                if (uiLayoutObj) {
-                    $log.info("Loading custom layout from server");
-                    let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.contractView, uiLayoutObj.inventoryView, uiLayoutObj.adminDrawerView ]);
-                    let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.contractView, this.inventoryView, this.GTDrawerView ]);
-                    if (uiLayoutObj.criticalView) {
-                        this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
-                    }
-                    if (uiLayoutObj.contractView) {
-                        this.contractView = this.mergeUiLayout(uiLayoutObj.contractView, this.contractView, allSavedElements, allDefaultElements);
-                    }
-                    if (uiLayoutObj.inventoryView) {
-                        this.inventoryView = this.mergeUiLayout(uiLayoutObj.inventoryView, this.inventoryView, allSavedElements, allDefaultElements);
-                    }
-                    if (uiLayoutObj.adminDrawerView) {
-                        this.GTDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.GTDrawerView, allSavedElements, allDefaultElements);
-                    }
-                }
-            } else {
-                $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.gtType.gtype);
-                if (result && result.message) {
-                    $log.warn("Error from server on uiLoad: ", result.message);
-                }
-            }
-            this.assignViewDataSources(this.criticalView, this.contractView, this.inventoryView, this.GTDrawerView);
-            let combinedArrayOfAllSection = [ this.criticalView, this.contractView, this.inventoryView, this.GTDrawerView ];
-            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            this.setAccess();
-
-            if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
-                if (!this.getIsStatusViewOnly()) {
-                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                    this.checkRecordLockStatus(this.domain.gtMaster.toolNum).then(data => {
-                        if (data.message) {
-                            this.warningMessage = this.getVariMessage(data.message);
-                            angular.element('#warningMessGTMasterIdentification').modal('show');
-                        } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
-                            this.warningMessage = this.generateRecordLockInfoMessage(data);
-                            angular.element('#warningMessGTMasterIdentification').modal('show');
-                            this.setScreenViewOnly(false);
-                        } else {
-                            if (this.notificationService) {
-                                this.notificationService.subscribe("GT" + this.domain.gtMaster.toolNum + this.userData.businessUnit, this);
-                            }
+        let loadCustomElementPromise = this.loadCustomElements();
+        Promise.all([ loadCustomElementPromise ]).then(() => {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "screenName":   this.currentScreenName,
+                "typeCode":     this.$state.current.name.includes('gttypeuiconfig') ? this.gttypedomain.gtType.gtype : this.gtType.gtype,
+                "typeRev":      1,   //GT Master record is not tied to GT type hence use static value for saving UI layout
+                "businessUnit": this.userData.businessUnit
+            };
+            super.loadUILayout(params, true).then(result => {
+                if (result && angular.isString(result.layoutObject)) {
+                    let uiLayoutObj = angular.fromJson(result.layoutObject);
+                    if (uiLayoutObj) {
+                        $log.info("Loading custom layout from server");
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.contractView, uiLayoutObj.inventoryView, uiLayoutObj.adminDrawerView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.contractView, this.inventoryView, this.GTDrawerView ]);
+                        if (uiLayoutObj.criticalView) {
+                            this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                         }
-                    });
+                        if (uiLayoutObj.contractView) {
+                            this.contractView = this.mergeUiLayout(uiLayoutObj.contractView, this.contractView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.inventoryView) {
+                            this.inventoryView = this.mergeUiLayout(uiLayoutObj.inventoryView, this.inventoryView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.adminDrawerView) {
+                            this.GTDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.GTDrawerView, allSavedElements, allDefaultElements);
+                        }
+                    }
+                } else {
+                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.gtType.gtype);
+                    if (result && result.message) {
+                        $log.warn("Error from server on uiLoad: ", result.message);
+                    }
                 }
-            }
-            this.enableDisableFields();
-            if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
-                if (!this.getIsStatusViewOnly()) {
-                    super.lockGtMaster(this.domain.gtMaster.toolNum);
+                this.assignViewDataSources(this.criticalView, this.contractView, this.inventoryView, this.GTDrawerView);
+                let combinedArrayOfAllSection = [ this.criticalView, this.contractView, this.inventoryView, this.GTDrawerView ];
+                this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                this.setAccess();
+
+                if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
+                    if (!this.getIsStatusViewOnly()) {
+                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                        this.checkRecordLockStatus(this.domain.gtMaster.toolNum).then(data => {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessGTMasterIdentification').modal('show');
+                            } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMessGTMasterIdentification').modal('show');
+                                this.setScreenViewOnly(false);
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe("GT" + this.domain.gtMaster.toolNum + this.userData.businessUnit, this);
+                                }
+                            }
+                        });
+                    }
                 }
-            }
-            if (this.isFromGtMasterUIConfig) {
-                this.uiConfigSetup(); //Only for GtType maintenance
-            }
-            //TODO - Implement custom element data
-            // this.loadCustomElementsData();
-            this.updateViews();
+                this.enableDisableFields();
+                if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
+                    if (!this.getIsStatusViewOnly()) {
+                        super.lockGtMaster(this.domain.gtMaster.toolNum);
+                    }
+                }
+                if (this.isFromGtMasterUIConfig) {
+                    this.uiConfigSetup(); //Only for GtType maintenance
+                }
+                this.loadCustomElementsData();
+                this.updateViews();
+            });
         });
-        // });
     }
 
     setAccess() {
@@ -477,6 +477,7 @@ class GTMasterPropertyRecordController extends GTMasterController {
     /**When user click on validation icons for GtType setup, it doesn't update the actual value in GtType object. So we have to manualy update the GtType in domain object */
     updateGtType(scope) {
         let self = scope;
+        self.updateCustomElementValidations(self);
         self.gttypedomain.gtType.toolClassValidate = self.lookUpUIElementById.toolClass.validationType;
         self.gttypedomain.gtType.fedSupplyCodeValidate = self.lookUpUIElementById.fedSupplyCode.validationType;
         self.gttypedomain.gtType.fedSupplyClassValidate = self.lookUpUIElementById.fedSupplyClass.validationType;
@@ -955,7 +956,7 @@ class GTMasterPropertyRecordController extends GTMasterController {
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
         // this.saveGtType().then(success => {
         //     if (success) {
-        //this.updateRecordsToElementsRelation();
+        this.updateRecordsToElementsRelation();
         let gtType = this.gttypedomain.gtType.gtype;
         let criticalView = this.getViewWithoutDataSources(this.criticalView);
         let contractView = this.getViewWithoutDataSources(this.contractView);
@@ -967,7 +968,7 @@ class GTMasterPropertyRecordController extends GTMasterController {
 
         let params = {
             "loginId":      this.userData.loginId,
-            "screenName":   "gtMasterPropertyRecord",
+            "screenName":   this.currentScreenName,
             "typeCode":     gtType,
             "typeRev":      1,
             "businessUnit": this.userData.businessUnit,
@@ -1008,10 +1009,11 @@ class GTMasterPropertyRecordController extends GTMasterController {
             switch (eventType) {
                 case "stateChange":
                     if (event) {
-                        if (this.domain.recordEdited && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum &&
+                        if ((this.domain.recordEdited && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum &&
                                 (this.getGoingToState() != "app.gtmaster.gtmasterpropertyrecord") &&
                                 (this.getGoingToState() != "app.gtmaster.gtmastercalibration") &&
-                                (this.getGoingToState() != "app.gtmaster.gtmasteridentification")) {
+                                (this.getGoingToState() != "app.gtmaster.gtmasteridentification")) ||
+                                (this.gttypedomain && !this.gttypedomain.saveDataDisable)) {
                             this.goingToStateWithoutSaving = super.getGoingToState();
                             event.preventDefault();
                             doLogout = false;

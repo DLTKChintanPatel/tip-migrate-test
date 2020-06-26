@@ -1,4 +1,4 @@
-// LINT_TAG 3B612648877B0EDD84F7555985302E7A8B2E9255221FE678C15ADE576B76BDCA
+// LINT_TAG 89240837C19A9C7B257A57A07C5393843DFE11B26302E4FE0E81169DCEC97400
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -101,7 +101,7 @@ class traceableElementTransactionsListController extends traceableElementTransac
             .then( data => {
                 $log.info( 'Received: ', data );
                 if ( data.message && data.messageType == 'ERROR' ) {
-
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.transGridData = data.snTransHist;
                     this.mapSource = new DevExpress.data.DataSource( {
@@ -185,7 +185,7 @@ class traceableElementTransactionsListController extends traceableElementTransac
                 this.selectedGridRow = e.data;
                 this.setSelectedGridRow( this.domain.transDataGridResults[this.domain.currentRecordIndex]);
                 this.domain.originalRecord = angular.copy(this.domain.selectedGridRow);
-                this.changeSelectedRow()
+                this.changeSelectedRow();
             }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.transGridContainer, self.transGenericName );

@@ -66,7 +66,7 @@
                 </div>
                 <div ng-hide="vm.domain.hideField.planNumber" class="equal-margin has-feedback" >
                     <label>{{ vm.vari[0].PLAN_NUMBER}}</label>
-                    <input type="number" max="999999999" min="0" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planNumber" readonly>
+                    <input type="text" validate-number max="999999999" min="0" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planNumber" readonly>
                 </div>
                 <div class="equal-margin margin-btn-rows" >
                     <label>{{ vm.vari[0].RECORD_CHANGED}}</label>
@@ -79,7 +79,7 @@
             <div class="col-md-4 col-sm-4">
                 <div class="equal-margin has-feedback">
                     <label ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].STEP_ORDER}}</label>
-                    <input type="number" max="999999999" min="0" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.stepOrder" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
+                    <input type="text" validate-number max="999999999" min="0" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.stepOrder" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
                 </div>
                 <div class="equal-margin has-feedback">
                     <label ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_REVISION}}</label>
@@ -87,7 +87,7 @@
                 </div>
                 <div ng-hide="vm.domain.hideField.routingNumber" class="equal-margin has-feedback">
                     <label ng-mouseenter="vm.openHelpInfo('Routing_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTING_NUMBER}}</label>
-                    <input type="number" max="999999999" min="0" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.routeNumber" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
+                    <input type="text" validate-number max="999999999" min="0" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.routeNumber" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
                 </div>
                 <div ng-hide="vm.domain.hideField.approvalStatus" class="equal-margin has-feedback" >
                     <label>{{ vm.vari[0].APPROVAL_STATUS}}</label>
@@ -102,7 +102,7 @@
             <div class="col-md-4 col-sm-4">
                 <div class="equal-margin has-feedback">
                     <label ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SUB_STEP_ORDER}}</label>
-                    <input type="number" max="999999999" min="0" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.stepOrderSub" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
+                    <input type="text" validate-number max="999999999" min="0" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.stepOrderSub" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
                 </div>
                 <div class="equal-margin has-feedback" >
                     <label ng-mouseenter="vm.openHelpInfo('Route_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].ROUTE_CODE}}</label>

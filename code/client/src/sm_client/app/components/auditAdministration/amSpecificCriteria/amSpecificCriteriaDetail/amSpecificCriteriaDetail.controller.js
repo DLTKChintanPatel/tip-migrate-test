@@ -1,4 +1,4 @@
-// LINT_TAG 8E2E7EEE17E21A697010DEEFDB69981DE960C91EB3974A113FB5C4A489CD3DD3
+// LINT_TAG E0E846E7A08C23FF4EB821B743A48346FC6F42A1ED62C17E8B34D5FD963F0BC7
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -313,7 +313,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
     }
 
     convertToDecimalPlaces ( fieldValue ) {
-        if ( fieldValue && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0 ) {
+        if ( fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0 ) {
             return parseFloat( fieldValue ).toFixed( this.critRecord.minimumDecimalPrecision );
         }
         return fieldValue;

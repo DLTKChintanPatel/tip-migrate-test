@@ -1,4 +1,4 @@
-// LINT_TAG E634701D35610F934A168D6C05A8518DB9A92BE6259AE97110158CFDDC5DC0BB
+// LINT_TAG F5D8A903FE1A7B32A8C04AE3310A5D6ADC209D1D3CC79207AFA084E72F38DAAB
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -1112,10 +1112,24 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     }
 
     convertToDecimalPlaces ( fieldValue ) {
-        if ( fieldValue && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0 ) {
-            return parseFloat( fieldValue ).toFixed( this.critRecord.minimumDecimalPrecision );
+        // if ( fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0 ) {
+        //     return parseFloat( fieldValue ).toFixed( this.critRecord.minimumDecimalPrecision );
+        // } else if ( fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && (this.critRecord.minimumDecimalPrecision == undefined || this.critRecord.minimumDecimalPrecision == null)) {
+        //     return parseFloat( fieldValue ).toFixed(6);
+        // }
+        // return Number(fieldValue);
+
+        let precision = this.critRecord.minimumDecimalPrecision ? this.critRecord.minimumDecimalPrecision : 0;
+        let newValue = fieldValue;
+        if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision > 0) {
+            let power = Math.pow(10, precision);
+            //fieldValue = parseFloat(fieldValue).toFixed(this.critRecord.minimumDecimalPrecision);
+            newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(precision);
+        } else if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision == 0){
+            let power = Math.pow(10, 6);
+            newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(6);
         }
-        return fieldValue;
+        return Number(newValue);
     }
 
     isPlanCodeSpecial () {

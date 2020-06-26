@@ -222,7 +222,7 @@
                         </div>
                         <div class="equal-margin">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_TYPE}}" ng-mouseenter="vm.openHelpInfo('Part_Cost_Evaluation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSOCIATED_PART_COST}}</label>
-                            <input type="number" step=".01" class="form-control" style="max-width:10em"                     
+                            <input type="text" validate-number step=".01" class="form-control" style="max-width:10em"                     
                             ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.enablePartCostEvaluation != 'T'"
                             ng-model="vm.domain.ncType.partCost" ng-change="vm.domain.setEditedNcType('partCost', vm.domain.ncType.partCost)">
                         </div>

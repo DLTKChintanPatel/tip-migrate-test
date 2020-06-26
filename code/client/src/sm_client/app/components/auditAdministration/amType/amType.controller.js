@@ -1,4 +1,4 @@
-// LINT_TAG F306AA35DDF006D7E5A9F0963125DBDE174B3D1FE587317A617E1411506B7FB9
+// LINT_TAG 5FC7A3C31F22C42B92ED371503014AAE202BC5FFAA0FBE1B24CC7FEB70515702
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -16,6 +16,13 @@ class AmTypeController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+
+        if (this.userData && this.userData.menuAccessMap && this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType) {
+            this.isScreenReadOnly = this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? false : true;
+        } else {
+            this.isScreenReadOnly = true;
+        }
+        this.domain.isScreenReadOnly = this.isScreenReadOnly;
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {

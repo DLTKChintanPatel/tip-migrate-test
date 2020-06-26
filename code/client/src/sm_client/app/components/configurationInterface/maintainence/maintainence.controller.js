@@ -1,4 +1,4 @@
-// LINT_TAG 35698A29B22F0B8F0763559813AB4DE19DEE1A21BA5CAB1D932BD7D8B40586F2
+// LINT_TAG A12C88479A0195B8D056021E7F53E02AA2F9543C99DCC59B57A96D9F36C6230F
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -22,7 +22,9 @@ class maintainenceController extends configurationInterface {
         this.gridLabel = [];
         this.totalCountList = {};
         this.allSelected = false;
+        this.editedGridRows = [];
         this.getActiveRecords();
+        let self = this;
         if ($stateParams) {
             this.queryData = $stateParams.agentData;
             console.log(JSON.stringify(this.queryData));
@@ -32,19 +34,24 @@ class maintainenceController extends configurationInterface {
         });
 
         $scope.$on('SAVE_CONFIGURATION_INTERFACE_CHANGES', () => {
-            let promises = [];
-            for (let i = 0; i < this.agentGrids.length; i++) {
-                let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[this.agentGrids[i].grid]);
-                let promise = dataGrid.saveEditData();
-                promises.push(promise);
-            }
-            Promise.all(promises).then(data => {
-                this.saveAgentGridMaintenanceData(false, false);
-            });
+            self.messageDialogBoxService.show(self.vari[0].YOU_HAVE_EDITED_A_HOST_INTEGRATION_RECORD, self.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                        let promises = [];
+                        for (let i = 0; i < self.agentGrids.length; i++) {
+                            let dataGrid = getGridInstance(self.gridAgentMaintenanceContainer[self.agentGrids[i].grid]);
+                            let promise = dataGrid.saveEditData();
+                            promises.push(promise);
+                        }
+                        Promise.all(promises).then(data => {
+                            self.saveAgentGridMaintenanceData(false, false);
+                        });
+                    }
+                });
         });
 
         $scope.$on('CANCEL_CONFIGURATION_INTERFACE_CHANGES', () => {
-            this.cancelAgentGridMaintenanceEdits();
+            self.cancelAgentGridMaintenanceEdits();
         });
         this.agentStatFilter = [];
         this.agentStatSort = null;
@@ -146,6 +153,7 @@ class maintainenceController extends configurationInterface {
     }
 
     getGridMaintenanceConfig(columns, agent) {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = columns;
         let parentGridIndex = this.agentParentGrids.findIndex(row => row.grid == agent);
@@ -182,9 +190,30 @@ class maintainenceController extends configurationInterface {
             "mode": 'multiple'
         };
 
+        gridConfig.onCellClick = ( e ) => {
+            if (self.editedGridRows[agent] == null) {
+                e.component.selectRowsByIndexes( e.rowIndex );
+            } else {
+                e.cancel = true;
+                if (self.editedGridRows[agent] != e.rowIndex) {
+                    e.component.selectRowsByIndexes( self.editedGridRows[agent] );
+                    let message = this.vari[0].PLEASE_SAVE_OR_CANCEL_ROW_CHANGES_FOR_HOST_RECORD;
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }
+        };
+
+        gridConfig.onEditingStart = ( e ) => {
+            $log.info( 'onEditingStart', e );
+            let index = self.agentMaintenanceGrid[agent].indexOf(e.data);
+            if (self.editedGridRows[agent] != null && self.editedGridRows[agent] != index) {
+                e.cancel = true;
+                e.component.selectRowsByIndexes( self.editedGridRows[agent] );
+            }
+        };
+
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        let self = this;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             if (agent === this.agentGrids[0].grid) {
@@ -942,6 +971,7 @@ class maintainenceController extends configurationInterface {
             } else {
                 this.refreshGrids();
                 this.domain.recordEdited = false;
+                this.editedGridRows = [];
             }
         });
     }
@@ -949,6 +979,7 @@ class maintainenceController extends configurationInterface {
     cancelAgentGridMaintenanceEdits() {
         this.refreshGrids();
         this.domain.recordEdited = false;
+        this.editedGridRows = [];
     }
 
     disableResendSelected() {
@@ -1138,10 +1169,11 @@ class maintainenceController extends configurationInterface {
                     if (self.domain.recordEdited) {
                         if (self.editedNow) {
                             self.editedNow = false;
-                        } else {
-                            let message = self.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
-                            self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.OK);
                         }
+                        // else {
+                        //     let message = self.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
+                        //     self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                        // }
                         return Promise.resolve({
                             "data":       self.agentMaintenanceGrid[self.agentParentGrids[i].grid],
                             "totalCount": self.totalCountList[self.agentParentGrids[i].grid]
@@ -1195,6 +1227,11 @@ class maintainenceController extends configurationInterface {
                     let dataGrid = getGridInstance(self.gridAgentMaintenanceContainer[self.agentParentGrids[i].grid]);
                     self.agentMaintenanceGrid[self.agentParentGrids[i].grid] = dataGrid.getDataSource()._items;
                     let editedIndex = dataGrid.getRowIndexByKey(key);
+                    self.editedGridRows[self.agentParentGrids[i].grid] = editedIndex;
+
+                    let message = self.vari[0].PLEASE_SAVE_OR_CANCEL_ROW_CHANGES_FOR_HOST_RECORD;
+                    self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    // dataGrid.selectRowsByIndexes(editedIndex);
                     self.agentMaintenanceGrid[self.agentParentGrids[i].grid][editedIndex] = { ...self.agentMaintenanceGrid[self.agentParentGrids[i].grid][editedIndex],
                         ...values };
                     return Promise.resolve();
@@ -1241,6 +1278,7 @@ class maintainenceController extends configurationInterface {
             } else {
                 if (data.data.gridData) {
                     this.domain.recordEdited = false;
+                    this.editedGridRows = [];
                     let agentGridData = this.processGridData(data.data.gridData);
                     this.totalCountList[params.parentTable] = data.data.totalCount;
                     let dataSource = this.distributePaginatedAgentGridData(agentGridData, params.parentTable);

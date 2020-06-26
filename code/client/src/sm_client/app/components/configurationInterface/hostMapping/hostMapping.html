@@ -1,12 +1,12 @@
 <div class="white-bk">
     <div class="row" ng-if="vm.mrpType == 'ORACLE'">
-        <div class="col-xs-6">
+        <div class="col-xs-8 col-md-8">
             <label>{{vm.vari[0].ORACLE_EBS_ORGANIZATION_CODE}}</label>
             <input type="text" ng-model="vm.hostOrganization" class="form-control" ng-disabled="vm.screenIsViewOnly"
                 ng-change="vm.valueChanged()"  name="none" autocomplete="off"/>
             <span class="help-block">{{vm.vari[0].SEPARATE_WITH_SEMICOLON_IE_M1P1}}</span>
         </div>
-        <div class="col-xs-6">
+        <div class="col-xs-2 col-md-2">
             <label>{{vm.vari[0].MASTER_ORGANIZATION_CODE}}</label>
             <input type="text" ng-model="vm.masterOrganizationCode" class="form-control" ng-disabled="vm.screenIsViewOnly"
                 ng-change="vm.valueChanged()"  name="none" autocomplete="off"/>
@@ -26,10 +26,8 @@
                 <div class="row">
                     <div class="col-md-12 form-inline">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMBER_OF_LEFTMOST_CHARACTERS_FOR_ORGANIZATION_ID_FILTER}}">{{vm.vari[0].NUMBER_OF_LEFTMOST_CHARACTERS_FOR_ORGANIZATION_ID_FILTER}}</label>
-                        <div class="form-control"
-                            dx-number-box="{min:1, max:9999999999, bindingOptions: { disabled: 'vm.screenIsViewOnly'}}"
-                            ng-change="vm.valueChanged()" ng-model="vm.NLCharsForOrgFilter">
-                        </div>
+                        <input type="text" validate-number class="form-control" min="1" max="9999999999" ng-disabled="vm.screenIsViewOnly" ng-model="vm.NLCharsForOrgFilter">
+                    </div>
                     </div>
                     <div class="col-md-12" style="margin-top: 10px">
                         <tipgrid gridcontainer="vm.gridAgentOrganizationIdContainer"

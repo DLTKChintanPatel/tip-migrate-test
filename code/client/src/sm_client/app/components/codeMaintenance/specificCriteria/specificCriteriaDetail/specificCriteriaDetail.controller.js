@@ -1,4 +1,4 @@
-// LINT_TAG C0EF12CED151AC75783F1428ADB6CFD68B101D907A4D940B504AEAECCBF02664
+// LINT_TAG 4A85E126E56EF5235DB5051568910474217F01E64C8814E0512689CD2940085F
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -1076,10 +1076,13 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     convertToDecimalPlaces(fieldValue) {
         let precision = this.critRecord.minimumDecimalPrecision ? this.critRecord.minimumDecimalPrecision : 0;
         let newValue = fieldValue;
-        if (fieldValue && precision > 0) {
+        if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision > 0) {
             let power = Math.pow(10, precision);
             //fieldValue = parseFloat(fieldValue).toFixed(this.critRecord.minimumDecimalPrecision);
             newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(precision);
+        } else if (fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && precision == 0){
+            let power = Math.pow(10, 6);
+            newValue = (Math.round(parseFloat(newValue) * power) / power).toFixed(6);
         }
         return Number(newValue);
     }

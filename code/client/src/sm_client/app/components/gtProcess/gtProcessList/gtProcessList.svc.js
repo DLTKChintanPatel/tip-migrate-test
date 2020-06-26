@@ -1,4 +1,4 @@
-// LINT_TAG 484B2E2487C32681763D390F5FA230481C025980157E6E51C37409340B5F25C7
+// LINT_TAG 9DE549609BA0D19F672B69D65B10967CF6564963D1142BB2E65ED648F6E1950C
 'use strict';
 import $log from 'hlog';
 
@@ -124,6 +124,11 @@ class gtProcessListService {
                 "alignment": "center",
                 "dataField": 'locationCode',
                 "caption":   lang.LOCATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'locationCmnts',
+                "caption":   lang.LOCATION_COMMENTS
             },
             {
                 "alignment": "center",

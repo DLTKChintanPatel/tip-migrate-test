@@ -18,7 +18,7 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Routing_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTING_NUMBER}}</label>
-                            <input type="number" class="form-control" ng-model="vm.queryData.routingNumber">
+                            <input type="text" validate-number class="form-control" ng-model="vm.queryData.routingNumber">
                         </div>
                         <div class="col-md-6" style="padding-top: 20px"  ng-hide="vm.isBUOracleERPIntegrated">
                             <div id="routingReleased" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
@@ -29,7 +29,7 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_REVISION}}" ng-mouseenter="vm.openHelpInfo('Route_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTE_REVISION}}</label>
-                            <input type="number" class="form-control" ng-model="vm.queryData.routeRev">
+                            <input type="text" validate-number class="form-control" ng-model="vm.queryData.routeRev">
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_REVISION}}" ng-mouseenter="vm.openHelpInfo('MRP_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MRP_REVISION}}</label>
@@ -156,7 +156,7 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
-                            <input type="number" class="form-control" ng-model="vm.queryData.planNumber">
+                            <input type="text" validate-number class="form-control" ng-model="vm.queryData.planNumber">
                         </div>
                     </div>
                 </div>

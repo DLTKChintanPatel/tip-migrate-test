@@ -13,9 +13,9 @@
                                         <label ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}" ng-mouseenter="vm.openHelpInfo('Assigned_To', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSIGNED_TO }}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                        <input type="number" class="form-control" step="any" max="999" 
+                                        <input type="text" validate-number class="form-control" step="any" max="999" 
                                             ng-class="{'required-field': vm.element.drawRedBorder}"
-                                            ng-disabled="vm.screenIsViewOnly" 
+                                            ng-disabled="vm.isScreenReadOnly" 
                                             ng-model="vm.domain.currentSelectedRecord.assigneeDelay" 
                                             ng-change="vm.dataChanged()"
                                         />
@@ -24,9 +24,9 @@
                                         <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
                                         <input type="text" class="form-control"
                                             ng-model="vm.domain.currentSelectedRecord.amTypeExt.notiTempltAssigned" ng-change="vm.dataModified()"
-                                            ng-disabled="vm.screenIsViewOnly" />
+                                            ng-disabled="vm.isScreenReadOnly" />
                                         <span ng-click="vm.openNotificationTemplateFindForm('notiTempltAssigned')"
-                                            ng-hide="vm.screenIsViewOnly"
+                                            ng-hide="vm.isScreenReadOnly"
                                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
@@ -37,9 +37,9 @@
                                         <label ng-attr-title="{{vm.vari[0].TO_BE_AUDITED}}" ng-mouseenter="vm.openHelpInfo('To_Be_Audited', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TO_BE_AUDITED }}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                            <input type="number" class="form-control" step="any" max="999"
+                                            <input type="text" validate-number class="form-control" step="any" max="999"
                                             ng-class="{'required-field': vm.element.drawRedBorder}"
-                                            ng-disabled="vm.screenIsViewOnly" 
+                                            ng-disabled="vm.isScreenReadOnly" 
                                             ng-model="vm.domain.currentSelectedRecord.auditedDelay"
                                             ng-change="vm.dataChanged()"
                                         />
@@ -49,9 +49,9 @@
                                         <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
                                         <input type="text" class="form-control"
                                             ng-model="vm.domain.currentSelectedRecord.amTypeExt.notiTempltAudited" ng-change="vm.dataModified()"
-                                            ng-disabled="vm.screenIsViewOnly" />
+                                            ng-disabled="vm.isScreenReadOnly" />
                                         <span ng-click="vm.openNotificationTemplateFindForm('notiTempltAudited')"
-                                            ng-hide="vm.screenIsViewOnly"
+                                            ng-hide="vm.isScreenReadOnly"
                                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
@@ -72,9 +72,9 @@
                                         <label ng-attr-title="{{vm.vari[0].WARN_USER}}" ng-mouseenter="vm.openHelpInfo('Warn_User', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WARN_USER}}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                        <input type="number" class="form-control" step="any" max="999"
+                                        <input type="text" validate-number class="form-control" step="any" max="999"
                                             ng-class="{'required-field': vm.element.drawRedBorder}"
-                                            ng-disabled="vm.screenIsViewOnly" 
+                                            ng-disabled="vm.isScreenReadOnly" 
                                             ng-model="vm.domain.currentSelectedRecord.escNotify" 
                                             ng-change="vm.dataChanged()"
                                         />
@@ -85,9 +85,9 @@
                                         <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
                                         <input type="text" class="form-control"
                                             ng-model="vm.domain.currentSelectedRecord.amTypeExt.notiTempltWarnUser" ng-change="vm.dataModified()"
-                                            ng-disabled="vm.screenIsViewOnly" />
+                                            ng-disabled="vm.isScreenReadOnly" />
                                         <span ng-click="vm.openNotificationTemplateFindForm('notiTempltWarnUser')"
-                                            ng-hide="vm.screenIsViewOnly"
+                                            ng-hide="vm.isScreenReadOnly"
                                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
@@ -99,9 +99,9 @@
                                         <label ng-attr-title="{{vm.vari[0].ESCALATION}}" ng-mouseenter="vm.openHelpInfo('Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ESCALATION }}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                        <input type="number" class="form-control" step="any" max="999"
+                                        <input type="text" validate-number class="form-control" step="any" max="999"
                                             ng-class="{'required-field': vm.element.drawRedBorder}"
-                                            ng-disabled="vm.screenIsViewOnly" 
+                                            ng-disabled="vm.isScreenReadOnly" 
                                             ng-model="vm.domain.currentSelectedRecord.escOverdue"
                                             ng-change="vm.dataChanged()"
                                         />
@@ -112,9 +112,9 @@
                                         <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
                                         <input type="text" class="form-control"
                                             ng-model="vm.domain.currentSelectedRecord.amTypeExt.notiTempltEscalation" ng-change="vm.dataModified()"
-                                            ng-disabled="vm.screenIsViewOnly" />
+                                            ng-disabled="vm.isScreenReadOnly" />
                                         <span ng-click="vm.openNotificationTemplateFindForm('notiTempltEscalation')"
-                                            ng-hide="vm.screenIsViewOnly"
+                                            ng-hide="vm.isScreenReadOnly"
                                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
@@ -129,7 +129,7 @@
                     </label>
                     <div class="col-sm-2">
                         <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
-                            ng-disabled="vm.screenIsViewOnly" 
+                            ng-disabled="vm.isScreenReadOnly" 
                             ng-true-value="'T'" 
                             ng-false-value="'F'"
                             ng-change="vm.dataChanged()"

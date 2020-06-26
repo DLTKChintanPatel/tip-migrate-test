@@ -1,4 +1,4 @@
-// LINT_TAG 6971FF98BAC55CC837D137C9CC20F932A4DFD0059F62D8D770BE79D84730BCDE
+// LINT_TAG E9D832944E590995C2FE2FD525628F23170134F7E98E67DAE0093E822A47445
 'use strict';
 import $log from 'hlog';
 import ProcedureToCommonRelationController from '../procedureToCommonRelation.controller';
@@ -819,7 +819,7 @@ class ProcedureToCommonRelationListController extends ProcedureToCommonRelationC
     }
 
     convertToDecimalPlaces ( fieldValue ) {
-        if ( fieldValue && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0 ) {
+        if ( fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0 ) {
             return parseFloat( fieldValue ).toFixed( this.critRecord.minimumDecimalPrecision );
         }
         return fieldValue;

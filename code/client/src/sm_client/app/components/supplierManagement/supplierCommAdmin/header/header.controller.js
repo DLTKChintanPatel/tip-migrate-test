@@ -1,4 +1,4 @@
-// LINT_TAG DAD09E693F8DD1064F86CEB3299711531BD88158AE9AF34C79EAD8D4B8792B6E
+// LINT_TAG C9C72F7106053FA12D720B3D85AB846AE1B05DDCFDFE2A1A48C63A7C53C821AD
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
@@ -36,10 +36,11 @@ class HeaderController extends SupplierCommAdminController {
                 }
             });
         };
+
         editorConfig.readOnly = '(vm.headerService.isLetterReadOnly || "F" == vm.headerService.commAdminData.showAddressMtsn)'; // function we want to call or variable to decide read only or not. ex “vm.isScreenReadOnly” or “vm.isScreenReadOnly()” or “false” or “true” (false or true        I                                                        //incase editing is always readonly or always editable
         editorConfig.bindingOptions = {
             "value":    'vm.headerService.commAdminMemoData.addressText', //  This is a model element that we want to tie
-            "readOnly": '(vm.headerService.isLetterReadOnly || "F" == vm.headerService.commAdminData.showAddressMtsn)', // function we want to call or variable to decide read only or not. ex “vm.isScreenReadOnly” or “vm.isScreenReadOnly()” or “false” or “true” (false or true        I                                                                                                                     //  incase editing is always readonly or always editable
+            "readOnly": '(vm.headerService.isLetterReadOnly || "F" == vm.headerService.commAdminData.showAddressMtsn || vm.domain.isScreenReadOnlyForAdmin)', // function we want to call or variable to decide read only or not. ex “vm.isScreenReadOnly” or “vm.isScreenReadOnly()” or “false” or “true” (false or true        I                                                                                                                     //  incase editing is always readonly or always editable
             "disabled": '(vm.headerService.isLetterReadOnly || "F" == vm.headerService.commAdminData.showAddressMtsn)'
         };
         return editorConfig;

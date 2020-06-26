@@ -1,4 +1,4 @@
-// LINT_TAG 486CAD0FF98BDDB2AB240E3B3BF945EAA654118442F3F06AB2F7FA072F3F5CC2
+// LINT_TAG CCCB4D789CC09030BF3AA487A2746DC442E8145314A4011AD05B1DDCC1B28C9D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1877,7 +1877,7 @@ class ncDispositionController extends NonconformanceController {
                     } else {
                         let ncsn = this.ncData.ncRecord.ncsn;
                         let parentSerials = this.ncRecord.ncSerials;
-                        this.ncData = {};
+                        this.ncData = this.domain.getNcData();
                         this.ncData.ncRecord = this.ncRecord;
                         if (this.ncLineItem.dispPn) {
                             this.ncData.ncPn = this.ncLineItem.dispPn;
@@ -4447,7 +4447,15 @@ class ncDispositionController extends NonconformanceController {
             this.domain.isNcCreating = false;
             this.domain.isNcCreateInit = false;
             this.ncLineItem = this.ncData.nclinesD[this.scope.currentNumber] = jQuery.extend( true, {}, this.ncLineItemOrig );
-            this.$state.go(this.goingToStateWithoutSaving, {});
+            if (this.ncRecord.ncsn) {
+                super.unlockNc(this.ncRecord.ncsn, true);
+                if (this.ncRecord) {
+                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                }
+            }
+            this.timeout(() => {
+                this.$state.go(this.goingToStateWithoutSaving, {});
+            }, 100);
         }
     }
 
@@ -5043,7 +5051,7 @@ class ncDispositionController extends NonconformanceController {
                 "cellTemplate": (container, options) => {
                     if (options.data.ncnumber) {
                         container.append(`${options.data.ncnumber} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.openNonconformance(${options.rowIndex})"></i>`)(this.ncScope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-hide="'${options.data.ncnumber}' == vm.ncRecord.ncnumber" ng-click="vm.openNonconformance(${options.rowIndex})"></i>`)(this.ncScope));
                     }
                 }
             },
@@ -5380,13 +5388,13 @@ class ncDispositionController extends NonconformanceController {
                 "alignment": 'center',
                 "dataField": 'productGroup',
                 "dataType":  'string',
-                "caption":   lang.PRODUCTION_GROUP
+                "caption":   lang.PRODUCT_GROUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'productSubgroup',
                 "dataType":  'string',
-                "caption":   lang.PRODUCTION_SUB_GROUP
+                "caption":   lang.PRODUCT_SUBGROUP
             },
             {
                 "alignment": 'center',
@@ -5591,7 +5599,6 @@ class ncDispositionController extends NonconformanceController {
         let dataGrid = getGridInstance( this.ncTraceableHistoryGridContainer );
         if (this.ncTraceableHistoryFilterDisp) {
             dataGrid.columnOption("wdDisposition", {
-                "sortIndex": 2,
                 "sortOrder": "desc"
             });
         } else {
@@ -5601,7 +5608,8 @@ class ncDispositionController extends NonconformanceController {
     openNonconformance(rowIndex) {
         let row = this.getFilteredLinkedDocumentData()[rowIndex];
         let ncsn = this.getSnFromNumber(row.ncnumber);
-        if (ncsn) {
+        if (ncsn && ncsn != this.ncRecord.ncsn) {
+            angular.element('#NcTraceableHistory').modal('hide');
             this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.$state.current.name });
         }
     }

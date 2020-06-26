@@ -1,4 +1,4 @@
-// LINT_TAG 7EA3FB063D9FC7696A538617BBD9A7FD81DFB45631407FB92B8A54CDA41C9194
+// LINT_TAG D13791A2B0349DA5A21C76D18F4C1605F863D3A741C380A54B0E6237E2F453B1
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -326,7 +326,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
     }
 
     convertToDecimalPlaces ( fieldValue ) {
-        if ( fieldValue && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0 ) {
+        if ( fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0 ) {
             return parseFloat( fieldValue ).toFixed( this.critRecord.minimumDecimalPrecision );
         }
         return fieldValue;
@@ -403,7 +403,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         gridConfig.onInitNewRow = ( e ) => {
             $log.info( 'onInitNewRow', e );
         };
-        gridConfig.stateStoring = initGridStateStoring( self, self.amCommonCriteriaHistoryListGridContainer, self.amCommonCriteriaHistoryListGenericName ); 
+        gridConfig.stateStoring = initGridStateStoring( self, self.amCommonCriteriaHistoryListGridContainer, self.amCommonCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.amCommonCriteriaHistoryListGridContainer, self.amCommonCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
             //Add pivot grid button

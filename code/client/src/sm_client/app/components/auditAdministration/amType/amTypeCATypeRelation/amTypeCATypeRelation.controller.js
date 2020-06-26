@@ -1,4 +1,4 @@
-// LINT_TAG BEEF8976311400B905D423B68CE8F6647B5A3E072831D8256274ADC9F9D78C7
+// LINT_TAG 950E78FF3547A0C9736A1F6E7EA45C6E8D40A86E5633F100CFAFE0270E5E4A45
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller';
@@ -11,21 +11,21 @@ import {
 } from './../../../grid/grid.controller';
 
 class AmTypeCATypeRelationController extends AmTypeController {
-	constructor(amTypeCATypeRelationService, dataService, $state, amTypeDomain, $stateParams, $q, $scope, $location, $timeout, amTypeService) {
-		super("amTypeCATypeRelation", amTypeService, dataService, $state, amTypeDomain, $stateParams, $q, $scope, $timeout);
-		let self = this;
+    constructor(amTypeCATypeRelationService, dataService, $state, amTypeDomain, $stateParams, $q, $scope, $location, $timeout, amTypeService) {
+        super("amTypeCATypeRelation", amTypeService, dataService, $state, amTypeDomain, $stateParams, $q, $scope, $timeout);
+        let self = this;
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.domain = amTypeDomain;
         this.parentScope = $scope.$parent.$parent;
-		this.amTypeService = amTypeService;
-		this.amTypeCATypeRelationService = amTypeCATypeRelationService;
+        this.amTypeService = amTypeService;
+        this.amTypeCATypeRelationService = amTypeCATypeRelationService;
         this.amTypeCATypeRelGridContainer = this.enums.AM_TYPE_CA_TYPE_REL_GRID_CONTAINER;
         this.amTypeCATypeRelGenericName = this.enums.AM_TYPE_CA_TYPE_REL_GRID_GENERIC_NAME;
         this.amTypeCATypeRelGridData = [];
         this.caTypeDataMap = {};
-        this.caTypeLookupData = {types: []};
+        this.caTypeLookupData = { "types": [] };
         this.relationDataEdited = false;
 
         $scope.$on( 'tip:logout', () => {
@@ -40,45 +40,45 @@ class AmTypeCATypeRelationController extends AmTypeController {
             } else {
                 self.springlogout();
             }
-		} );
+        } );
 
         $scope.$on('AM_TYPE_RECORD_CHANGED', function (event, arg) {
             self.loadData();
-		});
+        });
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.amTypeCATypeRelGridData.slice(),
-            paginate: false
-        })
-		
-		this.loadData();
-	}
+            "store":    this.amTypeCATypeRelGridData.slice(),
+            "paginate": false
+        });
 
-	loadData() {
+        this.loadData();
+    }
+
+    loadData() {
         this.loadCaTypeList().then(() => {
             this.amTypeCATypeRelationGridConfig = this.getAmTypeCATypeRelationGridConfig(this);
-        })
-		const params = {
-			amType: this.domain.currentSelectedRecord.auditTypeCode,
-			businessUnit: this.userData.businessUnit
-		}
-		this.amTypeCATypeRelationService.getAmTypeToCaTypeList(params).then(data => {
-			if (data.message) {
-				this.warningMessage = this.vari[0][data.message] || data.message;
-				angular.element('#amTypeCATypeWarningModal').modal('show');
-			} else {
-				if (data.caTypeList) {
-					this.amTypeCATypeRelGridData = data.caTypeList;
-					this.amTypeCATypeRelGridOriginalData = angular.copy(data.caTypeList);
-					if (data.caTypeList.length) {
-						this.currentCATypeRelIndex = 0;
-						this.currentSelectedCATypeRel = this.amTypeCATypeRelGridData[0];
-					}
-				} else {
-					this.amTypeCATypeRelGridData = [];
-				}
-			}
-		})
-	}
+        });
+        const params = {
+            "amType":       this.domain.currentSelectedRecord.auditTypeCode,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.amTypeCATypeRelationService.getAmTypeToCaTypeList(params).then(data => {
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] || data.message;
+                angular.element('#amTypeCATypeWarningModal').modal('show');
+            } else {
+                if (data.caTypeList) {
+                    this.amTypeCATypeRelGridData = data.caTypeList;
+                    this.amTypeCATypeRelGridOriginalData = angular.copy(data.caTypeList);
+                    if (data.caTypeList.length) {
+                        this.currentCATypeRelIndex = 0;
+                        this.currentSelectedCATypeRel = this.amTypeCATypeRelGridData[0];
+                    }
+                } else {
+                    this.amTypeCATypeRelGridData = [];
+                }
+            }
+        });
+    }
 
     getAmTypeCATypeRelationGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
@@ -86,18 +86,18 @@ class AmTypeCATypeRelationController extends AmTypeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         gridConfig.editing = {
-            mode: 'cell',
-            allowUpdating: true
+            "mode":          'cell',
+            "allowUpdating": !this.isScreenReadOnly
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -115,7 +115,7 @@ class AmTypeCATypeRelationController extends AmTypeController {
                     e.component.selectRowsByIndexes(0);
                     self.amTypeRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.amTypeRowData) {
-                        this.currentSelectedCATypeRel = self.amTypeRowData
+                        this.currentSelectedCATypeRel = self.amTypeRowData;
                         this.currentSelectedCATypeRelOriginalData = angular.copy(this.currentSelectedCATypeRel);
                     }
                 } else if (lastSelectedRow) {
@@ -134,7 +134,7 @@ class AmTypeCATypeRelationController extends AmTypeController {
                             self.amTypeCATypeRelGridResults = items;
                             if (!self.firstLoad) {
                                 let newCurrentRecordIndex = items.indexOf(self.currentSelectedCATypeRel);
-                                if(newCurrentRecordIndex === -1) {
+                                if (newCurrentRecordIndex === -1) {
                                     self.currentCATypeRelIndex = 0;
                                     this.currentSelectedCATypeRel = self.amTypeCATypeRelGridResults[self.currentCATypeRelIndex];
                                     self.changeSelectedRow();
@@ -142,7 +142,7 @@ class AmTypeCATypeRelationController extends AmTypeController {
                             } else {
                                 self.firstLoad = false;
                             }
-                        });  
+                        });
                 }
             }
         };
@@ -151,10 +151,10 @@ class AmTypeCATypeRelationController extends AmTypeController {
             getToolBarConfig(e, self, self.amTypeCATypeRelGridContainer, self.amTypeCATypeRelGenericName, self.amTypeCATypeRelationGridConfig, self.vari[0]);
         };
         gridConfig.onRowClick = (e) => {
-			this.currentSelectedCATypeRel = e.data
-			this.currentSelectedCATypeRelOriginalData = angular.copy(this.currentSelectedCATypeRel);
-			this.currentCATypeRelIndex = this.amTypeCATypeRelGridResults.indexOf(e.data);
-			this.changeSelectedRow();
+            this.currentSelectedCATypeRel = e.data;
+            this.currentSelectedCATypeRelOriginalData = angular.copy(this.currentSelectedCATypeRel);
+            this.currentCATypeRelIndex = this.amTypeCATypeRelGridResults.indexOf(e.data);
+            this.changeSelectedRow();
         };
         gridConfig.onEditingStart = e => {
             if (this.relationDataEdited && e.key.amTypeCaTypeRelPk !== this.currentEditingRow.amTypeCaTypeRelPk) {
@@ -188,12 +188,12 @@ class AmTypeCATypeRelationController extends AmTypeController {
 
     addCATypeRel() {
         const newCATypeRel = {
-            amTypeCaTypeRelPk: 0,
-            amType: this.domain.currentSelectedRecord.auditTypeCode,
-            caType: '',
-            description: '',
-            businessUnit: this.userData.businessUnit
-        }
+            "amTypeCaTypeRelPk": 0,
+            "amType":            this.domain.currentSelectedRecord.auditTypeCode,
+            "caType":            '',
+            "description":       '',
+            "businessUnit":      this.userData.businessUnit
+        };
         this.amTypeCATypeRelGridData.push(newCATypeRel);
         this.currentSelectedCATypeRel = newCATypeRel;
         this.currentCATypeRelIndex = this.amTypeCATypeRelGridData.length - 1;
@@ -204,23 +204,23 @@ class AmTypeCATypeRelationController extends AmTypeController {
 
     loadCaTypeList() {
         const params = {
-            businessUnit: this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         return this.amTypeCATypeRelationService.getCATypeList(params).then(data => {
             if (data.caTypeList) {
-                this.caTypeDataMap = data.caTypeList.reduce((acc, item) => Object.assign(acc, {[item.type]: item}), {});
+                this.caTypeDataMap = data.caTypeList.reduce((acc, item) => Object.assign(acc, { [item.type]: item }), {});
                 this.caTypeLookupData.types = data.caTypeList.map(item => item.type);
             }
-        })
+        });
     }
 
     saveAmTypeToCaTypeRel() {
         const params = {
-            caType: this.currentSelectedCATypeRel,
-            auditType: this.domain.currentSelectedRecord.auditTypeCode,
-            businessUnit: this.userData.businessUnit,
-            isDeleting: false
-        }
+            "caType":       this.currentSelectedCATypeRel,
+            "auditType":    this.domain.currentSelectedRecord.auditTypeCode,
+            "businessUnit": this.userData.businessUnit,
+            "isDeleting":   false
+        };
 
         return this.amTypeCATypeRelationService
             .saveAmTypeToCaTypeRel(params)
@@ -241,16 +241,16 @@ class AmTypeCATypeRelationController extends AmTypeController {
                     }
                     this.relationDataEdited = false;
                 }
-            })
+            });
     }
 
     deactivateCATypeRelData() {
         const params = {
-            caType: this.currentSelectedCATypeRel,
-            auditType: this.domain.currentSelectedRecord.auditTypeCode,
-            businessUnit: this.userData.businessUnit,
-            isDeleting: true
-        }
+            "caType":       this.currentSelectedCATypeRel,
+            "auditType":    this.domain.currentSelectedRecord.auditTypeCode,
+            "businessUnit": this.userData.businessUnit,
+            "isDeleting":   true
+        };
 
         return this.amTypeCATypeRelationService
             .saveAmTypeToCaTypeRel(params)
@@ -271,7 +271,7 @@ class AmTypeCATypeRelationController extends AmTypeController {
                     }
                     this.relationDataEdited = false;
                 }
-            })
+            });
     }
 
     rowCancelChanges() {
@@ -306,6 +306,5 @@ class AmTypeCATypeRelationController extends AmTypeController {
         return doLogout;
     }
 }
-
 
 export default AmTypeCATypeRelationController;
