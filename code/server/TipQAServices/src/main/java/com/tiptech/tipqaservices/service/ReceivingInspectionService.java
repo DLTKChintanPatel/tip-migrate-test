@@ -1,4 +1,4 @@
-// LINT_TAG D47D86519237B0C160AD18858E29E1A3AC62A9D44C2996B8F5552A41096E8FE8
+// LINT_TAG 6F381B70A381279A76D79EF9A250D3824CF514A93E675C32B2501EDEA8859B54
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6122,11 +6122,17 @@ public class ReceivingInspectionService {
                 if (!isNullorEmpty(warehouse.getCostpointPrepend())) {
                     costpointQcInspectId = warehouse.getCostpointPrepend();
                 }
+                String risnString = String.valueOf(riRecord.getRisn());
+                if(risnString.length() + costpointQcInspectId.length() > 10) {
+                    // 40292: Truncate the RISN to remove any leading zeros and to a maximum character size of 10 minus the length of the Costpoint_PrePend
+                    int availableLength = 10 - costpointQcInspectId.length();
+                    costpointQcInspectId += risnString.substring(risnString.length() - availableLength);
+                } else {
                 if ("T".equals(warehouse.getCostpointLeftpadRisn())) {
-                    String risnString = "" + riRecord.getRisn();
-                    costpointQcInspectId += "00000000000000".substring(0, 14 - (costpointQcInspectId.length() + risnString.length())) + risnString;
+                        costpointQcInspectId += "00000000000000".substring(0, 10 - (costpointQcInspectId.length() + risnString.length())) + risnString;
                 } else {
                     costpointQcInspectId += riRecord.getRisn();
+                }
                 }
                 gHostTrans.setCostpointQcInspectId(costpointQcInspectId);
                 gHostTrans.setLocationAccept(warehouse.getLocationAccept());
