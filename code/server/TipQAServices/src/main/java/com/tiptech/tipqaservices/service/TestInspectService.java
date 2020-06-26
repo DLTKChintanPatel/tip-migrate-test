@@ -1,4 +1,4 @@
-// LINT_TAG 7266547ED60C0DCADC225F764CBD106FB19FAABEC5F67C30AABE86FDC30C7DE8
+// LINT_TAG DD6E8410CC981712E722D14E057586D701C952418AA36517B8E39E410B42B78C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
 import com.tiptech.tipqadatamodel.dao.TestInspectDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationCustomPopup;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
@@ -89,6 +90,10 @@ import com.tiptech.tipqaservices.dto.SupplierFromReceiverRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.TestInspectDefectCodeListRequestDTO;
+import com.tiptech.tipqaservices.dto.TestInspectDefectCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.TestInspectSerialRequestDTO;
+import com.tiptech.tipqaservices.dto.TestInspectSerialResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceElemTransactionsQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceElementStatusQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceElementStatusUpdateDeleteRequestDTO;
@@ -263,6 +268,41 @@ public class TestInspectService {
 
         return responseDTO;
     }
+
+    public TestInspectCreateSetupResponseDTO getTestInspectionSetup(TestInspectCreateSetupRequestDTO request) throws Exception {
+        TestInspectCreateSetupResponseDTO response = new TestInspectCreateSetupResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setSnSetup(snSetupDAO.getSnSetup(request.getBusinessUnit()));
+
+        GDefectCodes gDefectCodes = defectCodesDAO.getDefectCode("0",businessUnits);
+        List<GDefectCodes> defectCodesList = new ArrayList<>();
+        defectCodesList.add(gDefectCodes);
+        response.setDefectCodeList(defectCodesList);
+        response.setStandardRemarksList(standardRemarkDAO.getStandardRemarks(businessUnits, "SN"));
+        response.setSkillsToEmpList(userService.getGSkillsToEmpList(request.getLoginId(), request.getBusinessUnit()));
+        return response;
+    }
+
+    @Transactional
+    public TestInspectDefectCodeResponseDTO getDefectCodeList(TestInspectDefectCodeListRequestDTO request) {
+        TestInspectDefectCodeResponseDTO responseDTO = new TestInspectDefectCodeResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GDefectCodes> defectCodesList = defectCodesDAO.getDefectCodesSN(request.getSnSetup(),
+                request.getOperationCode(), request.getMasterBusinessUnit());
+        responseDTO.setDefectCodesList(defectCodesList);
+        responseDTO.setgOperation(operationDAO.getOperation(request.getOperationCode(), businessUnits));
+
+        return responseDTO;
+    }
+
+    public TestInspectSerialResponseDTO getSerialAssing(TestInspectSerialRequestDTO req) {
+        TestInspectSerialResponseDTO response = new TestInspectSerialResponseDTO();
+        GSerialAssign gSerialAssign = gSerialAssignDAO.getGSerialAssignRecord(req.getSerialNumber(),
+                req.getPartNumber(), req.getBusinessUnit());
+        response.setgSerialAssign(gSerialAssign);
+        return response;
+    }
+
 
     private void createSpecialInstructions(TestInspectCreateSetupRequestDTO requestDTO, TestInspectCreateSetupResponseDTO responseDTO) throws SQLException {
         if(isNull(requestDTO)) {

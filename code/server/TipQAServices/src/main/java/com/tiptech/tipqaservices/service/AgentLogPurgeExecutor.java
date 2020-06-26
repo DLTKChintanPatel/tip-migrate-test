@@ -1,4 +1,4 @@
-// LINT_TAG E34F07B35EFD801EF235237D5300D6413F8787A4D0549067788EAD71B1C90E58
+// LINT_TAG 52B3C7B80BE80814D45FF53C158CD15F1259EF21ACAC8B319396A5FE9E337EBD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AgentLogDAO;
@@ -18,6 +18,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ScheduledExecutorService;
+
+import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -50,6 +52,7 @@ public class AgentLogPurgeExecutor implements Runnable {
     @Override
     @Scheduled(fixedDelay = DAY_IN_MS)
     public void run() {
+        logger.log(Level.DEBUG, "MRAS : AgentLogPurgeExecutor heartbeat");
         String serverName;
         List<AgentInfoDTO> agents = null;
         ScheduledExecutorService scheduler = ScheduledTaskExecutorService.getInstance();

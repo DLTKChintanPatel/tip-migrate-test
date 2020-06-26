@@ -1,4 +1,4 @@
-// LINT_TAG 886E88C2E50B3668E04CC41FDB507D876528744BD28A9F4CB75D89CE4071F0E1
+// LINT_TAG 74BCA7E372CF41BD7B92113AE33FE9F65F99A6AEE10988FC58AEA908BBAC01FA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,9 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
+import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomResultsDTO;
@@ -74,6 +77,9 @@ public class ReportService {
 
     @Autowired
     private AttachmentsDAO attachmentsDAO;
+
+    @Autowired
+    private DMDocumentDAO dmDocumentDAO;
     
     @Autowired
     private ServletContext context;
@@ -411,6 +417,18 @@ public class ReportService {
         List<AttachmentResponseDTO> attachmentList;
         if (getAttachments) {
             attachmentList = attachmentsDAO.getFatAttachmentList(req);
+            // handle dm refs
+            for (AttachmentResponseDTO item : attachmentList) {
+                if (item.getDmsn() != null && item.getDmsn() > 0) {
+                    DmDocument doc = dmDocumentDAO.getDmDocument(item.getDmsnBusinessUnit(), item.getDmsn());
+                    if (doc.getDmrsn() > 0) {
+                        DmRepository rep = dmDocumentDAO.getDmRepository(doc.getBusinessUnit(), doc.getDmrsn());
+                        if (rep != null && rep.getDocument() != null) {
+                            item.setAttachment(rep.getDocument());
+                        }
+                    }
+                }
+            }
         } else {
             attachmentList = attachmentsDAO.getAttachmentList(req);
         }

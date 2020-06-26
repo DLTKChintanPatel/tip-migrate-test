@@ -1,8 +1,11 @@
-// LINT_TAG C99A5C829DC6C887430EE4D07F8A325F95D35B4373FD0C378395AFBC0EB41C16
+// LINT_TAG 70D7584DB103CD59897CE60F26F676D3ED92D0D1449C0C75688BD98C8331719
 package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.ServiceRegistryDAO;
 import com.tiptech.tipqadatamodel.domain.ServiceRegistry;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -16,6 +19,7 @@ import java.util.List;
 @Service(value = "SweepService")
 @EnableScheduling
 public class SweepService implements Runnable {
+    private final static Logger logger = LogManager.getLogger(MessageJobLookupService.class);
     private final ServiceRegistryDAO serviceRegistryDAO;
 
     @Autowired
@@ -26,6 +30,7 @@ public class SweepService implements Runnable {
     @Override
     @Scheduled(cron = "0 */60 * * * *")
     public void run() {
+        logger.log(Level.DEBUG, "MRAS : SweepService heartbeat");
         List<ServiceRegistry> nodes;
         nodes = serviceRegistryDAO.getOrphanNodes(60);
 

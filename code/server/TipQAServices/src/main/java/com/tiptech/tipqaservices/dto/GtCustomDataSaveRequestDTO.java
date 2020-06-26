@@ -1,3 +1,4 @@
+// LINT_TAG 5ADB15D0C84E4A018CCFAB0071702133D8C0EFAFC4A14E60BA35B3B567680DCB
 
 package com.tiptech.tipqaservices.dto;
 
@@ -9,17 +10,17 @@ import java.util.List;
  * @author Anand
  */
 public class GtCustomDataSaveRequestDTO {
-    private List<NcCustomElementDataDTO> customElementsData;
+    private List<GtCustomElementDataDTO> customElementsData;
     private String loginId;
-    private long toolNum;
+    private String toolNum;
     private String screenName;
     private String businessUnit;
 
-    public List<NcCustomElementDataDTO> getCustomElementsData() {
+    public List<GtCustomElementDataDTO> getCustomElementsData() {
         return customElementsData;
     }
 
-    public void setCustomElementsData(List<NcCustomElementDataDTO> customElementsData) {
+    public void setCustomElementsData(List<GtCustomElementDataDTO> customElementsData) {
         this.customElementsData = customElementsData;
     }
 
@@ -31,11 +32,11 @@ public class GtCustomDataSaveRequestDTO {
         this.loginId = loginId;
     }
 
-    public long getToolNum() {
+    public String getToolNum() {
         return toolNum;
     }
 
-    public void setToolNum(long toolNum) {
+    public void setToolNum(String toolNum) {
         this.toolNum = toolNum;
     }
 
@@ -57,7 +58,7 @@ public class GtCustomDataSaveRequestDTO {
     
     public boolean validate() throws Exception {
         boolean result;
-        if (this.getToolNum() == 0 && StringHelper.isNullorEmpty(this.getBusinessUnit())) {
+        if (StringHelper.isNullorEmpty(this.getToolNum()) && StringHelper.isNullorEmpty(this.getBusinessUnit())) {
             String message = "Custom element save data request expects a value for the following : \nReceived the values :"
                     +"\nToolNum : " + this.getToolNum()
                     +"\nbusinessUnit : " + this.getBusinessUnit();

@@ -1,4 +1,4 @@
-// LINT_TAG 9EDE6F50A31601B22106B5008496B329B421C1E3941BE74C91FBED717BFF9E56
+// LINT_TAG 91968464C193D10591D5C0ED23F7EAB72468736C34BE23E02A9E819CB6417767
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
 
+import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.HibernateException;
@@ -58,11 +59,12 @@ public final class HostConnectionUtils {
 
         String sessionFactoryKey = interfaceProfile.getBusinessUnit() + interfaceProfile.getMrpType() + interfaceProfile.getMrpVersion();
         if (isNullorEmpty(sessionFactoryKey)) {
-            //
+            logger.log(Level.DEBUG, "MRAS : The sessionFactoryKey is NULL OR EMPTY");
         } else if (sessionFactories.containsKey(sessionFactoryKey) && !shouldUpdateConnection) {
             response = true;
         } else { 
             try {
+                logger.log(Level.DEBUG, "MRAS : The INTERFACE PROFILE IS :"+ interfaceProfile);
                 if (!isNullorEmpty(interfaceProfile.getDbConnUrl()) && !isNullorEmpty(interfaceProfile.getSchemaName()) && !isNullorEmpty(interfaceProfile.getSchemaPassword())) {
 
                     SessionFactory sessionFactoryHost = getSessionFactoryForConfiguration(interfaceProfile.getInterfaceDbType(),
@@ -76,7 +78,7 @@ public final class HostConnectionUtils {
             }
             catch (Exception e) {
                 System.err.println("Host SessionFactory creation failed for sessionFactoryKey: " + sessionFactoryKey + " " + e.getMessage());
-                
+                logger.error("Host SessionFactory creation failed for sessionFactoryKey: " + sessionFactoryKey + " " + e.getMessage(), e);
 //                agentLog.pushAgentLog(EnumTypes.MRP_TYPE.ORACLE.getValue(), 
 //                        EnumTypes.INTERFACE_TYPE.ORACETOQA.getValue(), 
 //                        "???", 
@@ -122,7 +124,7 @@ public final class HostConnectionUtils {
                 .addPackage("com.tiptech.tipqadatamodel")
                 .addProperties(prop)
                 .buildSessionFactory();
-
+        logger.log(Level.DEBUG, "MRAS : SESSION FACTORY HOST IS :"+sessionFactoryHost);
         return sessionFactoryHost;
     }
 

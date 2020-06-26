@@ -1,4 +1,4 @@
-// LINT_TAG 155563D8B1B2800E07DFC3E59DD2231B1031786DA93D71F85D8DF8D36244745B
+// LINT_TAG DCEDF63C1C7A1BEAA6C966A3D7A8F688932486A2C72136C2142DD8A84D747A02
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,6 +67,7 @@ public class GSetupDTO extends BaseDTO {
     private LicenseResponseDTO licenseInfo;
     private String storeAttachmentsToFile;
     private String fileStoragePath;
+    private String allowFreeFormDataset;
 
     //For updateRelation only
     private String loginId;
@@ -496,5 +497,13 @@ public class GSetupDTO extends BaseDTO {
 
     public void setFileStoragePath(String fileStoragePath) {
         this.fileStoragePath = fileStoragePath;
+    }
+
+    public String getAllowFreeFormDataset() {
+        return allowFreeFormDataset;
+    }
+
+    public void setAllowFreeFormDataset(String allowFreeFormDataset) {
+        this.allowFreeFormDataset = allowFreeFormDataset;
     }
 }

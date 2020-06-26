@@ -1,4 +1,4 @@
-// LINT_TAG 6D223857A05546AE127F5FEC7F341806745FB3769264D614C5D8848449DE48F1
+// LINT_TAG 3421CD480858E8EDCA03E67844DC6E0AA96A70CC568EC992D8ECC1F48C00351A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2196,7 +2196,7 @@ public class ValidationService {
             debugMessage.append("\n snSetUpPartNumberValidationType = ").append(snSetUpPartNumberValidationType);
             logger.debug(debugMessage.toString());
             
-            if(!(ValidationType.Off.equals(shelfLifeExpirValidationType)) && "T".equals(gItemMaster.getTraceByShelfLife())){
+            if( !isNull(gItemMaster) && !(ValidationType.Off.equals(shelfLifeExpirValidationType)) && "T".equals(gItemMaster.getTraceByShelfLife())){
                 ResultAndMessage shelfLifeExpirResultAndMessage = validateShelfLifeExpir(shelfLifeExpiration, shelfLifeExpirValidationType, now);
                 isShelfLifeExpirValid =  shelfLifeExpirResultAndMessage.isIsSuccessful();
                 if(!isShelfLifeExpirValid){
@@ -2246,7 +2246,7 @@ public class ValidationService {
             }
 
 
-            if (isValidateSerialNumber && !(ValidationType.Off.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())))) {
+            if (isValidateSerialNumber &&  !isNull(snSetup) && !(ValidationType.Off.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())))) {
                 if (snSetup.getAllowSuppressExtParts().equals("T") && !isNull(gItemMaster) && gItemMaster.getExternallyManaged().equals("T")) {
                     isSerialNumberValid = true;
                 } else {

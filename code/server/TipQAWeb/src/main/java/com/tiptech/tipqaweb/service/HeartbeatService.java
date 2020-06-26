@@ -1,8 +1,9 @@
-// LINT_TAG 7F2B368F62FC723B762ED2FBF1A4B99A6EEA206940F5D197B236E7B4523AF020
+// LINT_TAG 629DE54A418DA49B283328F7521A238136A5047E85FFB5CE335F95C32C8C6AC5
 package com.tiptech.tipqaweb.service;
 
 import com.tiptech.tipqadatamodel.dao.ServiceRegistryDAO;
 import lombok.Getter;
+import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,6 +34,7 @@ public class HeartbeatService implements Runnable {
     @Override
     @Scheduled(cron = "0 */10 * * * *")
     public void run() {
+        logger.log(Level.DEBUG, "MRAS : HeartbeatService");
         Date updatedAt;
 
         updatedAt = serviceRegistryDAO.renewNode(generatedId);

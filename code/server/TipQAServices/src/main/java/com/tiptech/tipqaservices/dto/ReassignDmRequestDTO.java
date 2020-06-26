@@ -1,4 +1,4 @@
-// LINT_TAG FE8B13AE09E18234B9FFD150F035B441E600C263030561D8035CEB73D27E186
+// LINT_TAG EF3841797D1345781F799E25C8120E30BB431A9E8AB9AECC6F188CF7D5CABA9C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,15 @@ public class ReassignDmRequestDTO {
     private long dmsn;
     private String newDmWhoResp;
     private String emailResp;
+
+    public ReassignDmRequestDTO() {
+    }
+
+    public ReassignDmRequestDTO(String businessUnit, long dmsn, String newDmWhoResp) {
+        this.businessUnit = businessUnit;
+        this.dmsn = dmsn;
+        this.newDmWhoResp = newDmWhoResp;
+    }
 
     public String getEmailResp() {
         return emailResp;

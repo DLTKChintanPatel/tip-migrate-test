@@ -1,4 +1,4 @@
-// LINT_TAG C882AEEB94CEFA73D5508C013601068D68726D1D30E0E52D7D4AD4D59755A48
+// LINT_TAG B9CE4AE57AAB56F38AC18A5CBE85F7270A66EA2BB1CB4652175D45CD23285D18
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.AllowedBusinessUnitList;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.getToolForBuCreateRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -20,6 +21,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 /**
  *
@@ -82,7 +85,7 @@ public class BusinessUnitController {
         
         return response;
     }
-    
+
     @RequestMapping(value = "/getBusinessUnitHistory", method = RequestMethod.PUT)
     public @ResponseBody BusinessUnitListResponseDTO getBusinessUnitHistory(@RequestBody BaseRequestDTO request) {
         BusinessUnitListResponseDTO response = null;
@@ -94,7 +97,23 @@ public class BusinessUnitController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        
+
         return response;
     }
+
+    @RequestMapping(value = "bu/getBusinessUnitHistory", method = RequestMethod.PUT)
+    public @ResponseBody AllowedBusinessUnitList getAllowedBusinessUnitList(@RequestBody BaseRequestDTO request) {
+        AllowedBusinessUnitList response = new AllowedBusinessUnitList();
+        try{
+            List<String> businessUnitList = businessUnitService.getExtendedBusinessUnitList(request.getBusinessUnit());
+            response.setBusinessUnitList(businessUnitList);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
 }

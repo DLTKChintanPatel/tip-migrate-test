@@ -1,25 +1,14 @@
-// LINT_TAG 697D0906FDE64EB145B4C209BC413F436C8C947152FF16E13FDABCC0AB232A7D
+// LINT_TAG 71161F1452006B2D2C700E631B7D14DA0F7BD273EA97CAAB960CF663F9C57857
 package com.tiptech.tipqaservices.service;
 
 import com.habarisoft.scroogexhtml.ScroogeXHTML;
 import com.habarisoft.scroogexhtml.converter.DocumentType;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.HtmlToRtfConverter;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.StringReader;
-import java.io.StringWriter;
-import java.security.InvalidParameterException;
-import java.sql.Clob;
-import javax.swing.text.Document;
-import static java.util.Objects.isNull;
-import javax.swing.text.rtf.RTFEditorKit;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
@@ -28,6 +17,19 @@ import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import javax.swing.text.Document;
+import javax.swing.text.rtf.RTFEditorKit;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.StringReader;
+import java.io.StringWriter;
+import java.security.InvalidParameterException;
+import java.sql.Clob;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 @Service(value = "MemoService")
 @Scope("singleton")
@@ -63,7 +65,6 @@ public class MemoService {
      
         MemoTextIntfc memoTextIntfc = memosDAO.getMemoText(businessUnit, req.getModuleType(), req.getrStatus(), req.getMtsn(), useHistory);
         MemoResponseDTO memoResponseDTO = new MemoResponseDTO();
-        
 
         if (memoTextIntfc != null && memoTextIntfc.getMemoText() != null) {
             InputStream inForText = null;

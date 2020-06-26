@@ -1,4 +1,4 @@
-// LINT_TAG BDCBD30FA4C563681C723B075621361B8C6C832F28AD54E174C087DBC41DDB76
+// LINT_TAG BA6C24E55318FA0D5A5B4E2B1AE6E02AF5F726C3C1535AB3E3AF51F892F320E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1564,11 +1564,11 @@ public class DMDocumentService {
       
     public DmDocumentNextStatusResponseDTO saveOrUpdateDmAppr(DmApprRequestDTO req) throws Exception, Throwable {
         DmDocumentNextStatusResponseDTO response = new DmDocumentNextStatusResponseDTO();
-        List<DmAppr> dmApprList = null;
         Date currentDateTime = dateUtils.getCurrentDBDate();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        dmApprList = dmApprDAO.getDmAppr( businessUnits,req.getDmsn());
-        
+        List<DmAppr> dmApprList = dmApprDAO.getDmAppr( businessUnits,req.getDmsn());
+        boolean isUpdate = false;
+        DmAppr dmApprovalRow = null;
         String validation = updateApprovalValidate(req);
         if(!isNullorEmpty(validation)){
             response.setMessage(validation);
@@ -1584,10 +1584,10 @@ public class DMDocumentService {
                 if(req.getApprovalStatus()!= null){
                     dmAppr.setDatetimeAppr(currentDateTime);
                 }
-
+                isUpdate = true;
                 //updateRelation approval
                 dmApprDAO.saveOrUpdate(dmAppr);
-                
+                dmApprovalRow = dmAppr;
                 DmDocument dmDocument = new DmDocument();
                 dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
                 //check and update child documents
@@ -1618,9 +1618,10 @@ public class DMDocumentService {
                 if(req.getApprovalStatus()!= null){
                     dmApprRej.setDatetimeAppr(currentDateTime);
                 }
-
                 //updateRelation approval
                 dmApprDAO.saveOrUpdate(dmApprRej);
+                isUpdate = true;
+                dmApprovalRow = dmApprRej;
 
                 
                 DmAppr dmApprRejNew = new DmAppr(req.getDmsn(), req.getPresp(), req.getDocRev(), req.getAsmntOrder(),
@@ -1636,7 +1637,15 @@ public class DMDocumentService {
         }
 
         dmApprList = dmApprDAO.getDmAppr( businessUnits,req.getDmsn());
-        
+
+        if(isUpdate){
+            DmDocument dmRecord = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
+            ReassignDmResponseDTO reassignmentResponse = assignToNextApproval(dmApprList, req, dmRecord, dmApprovalRow);
+            if(reassignmentResponse != null) {
+                response.setDmDocument(reassignmentResponse.getDmDocument());
+            }
+        }
+
         //check process to next state
         int count = dmDocumentDAO.processToWR(req.getDmsn(), req.getBusinessUnit(), true, req.getDocRev());
         int count1 = dmDocumentDAO.processToWR(req.getDmsn(), req.getBusinessUnit(), false, req.getDocRev());
@@ -1653,12 +1662,23 @@ public class DMDocumentService {
 
             //moved to client side check because of scope issues
             response.setMessage("PROCESS_TO_NEXT_STATE");
-            
         }
 
         response.setDmApprGroup(dmApprList);
 
         return response;
+    }
+
+    private ReassignDmResponseDTO assignToNextApproval(List<DmAppr> dmApprList, DmApprRequestDTO request, DmDocument dmRecord, DmAppr appr) throws Throwable {
+        ReassignDmResponseDTO reassignmentResponse = null;
+        for(DmAppr approvalRow : dmApprList){
+            if(approvalRow.getDatetimeAppr() == null && approvalRow.getDocRev().equals(dmRecord.getDocRev()) && (appr.getDmApprPk() != approvalRow.getDmApprPk() || "REJ".equals(request.getApprovalStatus()))){
+                ReassignDmRequestDTO reassignReq = new ReassignDmRequestDTO(dmRecord.getBusinessUnit(), dmRecord.getDmsn(), approvalRow.getPresp());
+                reassignmentResponse = reassignDmDocument(reassignReq);
+                break;
+            }
+        }
+        return reassignmentResponse;
     }
     
     private String updateApprovalValidate(DmApprRequestDTO req){
@@ -1746,7 +1766,7 @@ public class DMDocumentService {
                         apprReq.setForceLoginidUse("T");
                         ApprGroupsListResponseDTO apprGroups = approvalGroupService.getApprovalGroupsList(apprReq);
                         if (apprGroups.getGroupList().size() > 0) {
-                            ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(apprGroups.getGroupList().get(0).getApprovalGroup(),"CA", req.getBusinessUnit()));
+                            ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(apprGroups.getGroupList().get(0).getApprovalGroup(),"DM", req.getBusinessUnit()));
                             if (isNull(apprGrpResponse.getLoginIdList()) && isNullorEmpty(req.getAssignTo())) {
                                 dmDocument.setWhoResp(approvalList.get(0).getPresp());
                             } else if (!isNull(apprGrpResponse.getLoginIdList()) && !isNullorEmpty(req.getAssignTo())) {
@@ -1768,7 +1788,9 @@ public class DMDocumentService {
                           
                     }
                     List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(businessUnits, dmDocument.getDmsn());
-
+                    if(!approvalList.get(0).getPresp().equals(approvalList.get(0).getPresp().toUpperCase())) {//Not approval group
+                        dmDocument.setWhoResp(approvalResponse.get(0).getPresp());
+                    }
                     //updates current and saves current into hist
                     dmDocumentDAO.saveDmDocument(dmDocument);
 

@@ -1,4 +1,4 @@
-// LINT_TAG F3D16639719329221E5B7E923957075F2B94A18BBE40C80F2F57D8B2FED8148C
+// LINT_TAG 7090A4579B259266503E51AEB7D81424C49E7E637FA38F8BA2F612FD26175AD9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,7 @@ public class GDashboardChart extends DomainBase{
     private Date dateModified;
     private String internalDashboard;
     private String supplierDashboard;
+    private Long pointsToPlot;
 
     public Long getChartId() {
         return chartId;
@@ -109,7 +110,14 @@ public class GDashboardChart extends DomainBase{
         this.gDashboardChartPK = gDashboardChartPK;
     }
 
-    
+    public Long getPointsToPlot() {
+        return pointsToPlot;
+    }
+
+    public void setPointsToPlot(Long pointsToPlot) {
+        this.pointsToPlot = pointsToPlot;
+    }
+
     @Override
     public String toString() {
         return "GDashboardChart{" + "chartId=" + chartId + ", chartName=" + chartName + ", chart=" + chart + ", queryId=" + queryId + ", rStatus=" + rStatus + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", internalDashboard=" + internalDashboard + ", supplierDashboard=" + supplierDashboard + '}';

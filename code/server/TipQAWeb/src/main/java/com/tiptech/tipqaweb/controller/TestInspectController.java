@@ -1,4 +1,4 @@
-// LINT_TAG 34C6C77138669FC64829F04E204CEF2065EFEB5019A8D9D8A0A4B2E5D1EF358E
+// LINT_TAG 7C9076AFBFA016EC497C766740AD14423C92005904E30F14D0D8F6F953148EC5
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.OpenNcSnListRequestDTO;
@@ -27,8 +27,12 @@ import com.tiptech.tipqaservices.dto.SupplierSiteCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectCreateSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.TestInspectDefectCodeListRequestDTO;
+import com.tiptech.tipqaservices.dto.TestInspectDefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.TestInspectSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.TestInspectSerialRequestDTO;
+import com.tiptech.tipqaservices.dto.TestInspectSerialResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceElementStatusQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceElementStatusUpdateDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnSetupRequestDTO;
@@ -90,6 +94,55 @@ public class TestInspectController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/testInspect/getTestInspectSetup", method = RequestMethod.PUT)
+    public TestInspectCreateSetupResponseDTO getTestInspectSetup(@RequestBody TestInspectCreateSetupRequestDTO request) {
+        TestInspectCreateSetupResponseDTO response = null;
+        try {
+
+            response = testInspectService.getTestInspectionSetup(request);
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TestInspectCreateSetupResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/testInspect/getDefectCodeListByOperation", method = RequestMethod.PUT)
+    public TestInspectDefectCodeResponseDTO getDefectCodeListByOperation(@RequestBody TestInspectDefectCodeListRequestDTO request) {
+        TestInspectDefectCodeResponseDTO response = null;
+        try {
+           if(request != null && request.validate()) {
+               response = testInspectService.getDefectCodeList(request);
+           }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TestInspectDefectCodeResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/testInspect/getTestInspectSerialAssign", method = RequestMethod.PUT)
+    public TestInspectSerialResponseDTO getTestInspectSerialAssign(@RequestBody TestInspectSerialRequestDTO request) {
+        TestInspectSerialResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = testInspectService.getSerialAssing(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TestInspectSerialResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
 
     @RequestMapping(value = "/testInspect/serialDestroyedScrap", method = RequestMethod.PUT)
     public SerialReworkScrapResponseDTO getSerialDestroyedOrScrap(@RequestBody SerialReworkScrapRequestDTO request) {

@@ -1,4 +1,4 @@
-// LINT_TAG E432CE225CDC9DB0BE696670630942A98AD9ED6C815F2C816AE0EA4BDA9A7EDB
+// LINT_TAG 64E6EB35CA9C9F0004BECADBD3ED2EA1BD818F08434A201CAA399B7DD3CE616F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import java.util.List;
 import static java.util.Objects.isNull;
 
 import java.util.Map;
+import java.util.Objects;
 import java.util.StringJoiner;
 import org.hibernate.query.NativeQuery;
 
@@ -333,7 +334,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
       
         try{
             StringJoiner sql = new StringJoiner(" ");
-            sql.add("SELECT [SUPPLIER_NUMBER], [PART_NUMBER], [SUPPLIER_STATUS], [SITE_CODE], [TIME_STAMP], [HOST_ORGANIZATION]")
+            sql.add("SELECT SUPPLIER_NUMBER, PART_NUMBER, SUPPLIER_STATUS, SITE_CODE, TIME_STAMP, HOST_ORGANIZATION")
                     .add(" FROM ")
                     .add(viewName)
                     .add(" WHERE 1=1");
@@ -359,7 +360,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         try{
             StringJoiner sql = new StringJoiner(" ");
-            sql.add(" SELECT [CUSTOMER_NUMBER], [HOST_CUSTOMER_ID], [CUSTOMER_NAME], [HOST_ORGANIZATION], [TIME_STAMP] ")
+            sql.add(" SELECT CUSTOMER_NUMBER, HOST_CUSTOMER_ID, CUSTOMER_NAME, HOST_ORGANIZATION, TIME_STAMP ")
                     .add(" FROM ")
                     .add(viewName)
                     .add(" WHERE 1=1 ");
@@ -385,9 +386,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         try{
             StringJoiner sql = new StringJoiner(" ");
-            sql.add("SELECT [CUSTOMER_NUMBER], [HOST_ADDRESS_ID], [ADDRESS1], [ADDRESS2], [ADDRESS3], [ADDRESS4], [CITY], [STATE]")
-                        .add(", [COUNTY], [PROVINCE], [COUNTRY], [POSTAL_CODE], [LOCATION], [PHONE_NUMBER], [FAX_NUMBER], [EMAIL_ADDRESS], [INSTITUTION]")
-                        .add(", [USE_FOR_COMPLAINT_REPORT], [HOST_ORGANIZATION], [TIME_STAMP]")
+            sql.add("SELECT CUSTOMER_NUMBER, HOST_ADDRESS_ID, ADDRESS1, ADDRESS2, ADDRESS3, ADDRESS4, CITY, STATE")
+                        .add(", COUNTY, PROVINCE, COUNTRY, POSTAL_CODE, LOCATION, PHONE_NUMBER, FAX_NUMBER, EMAIL_ADDRESS, INSTITUTION")
+                        .add(", USE_FOR_COMPLAINT_REPORT, HOST_ORGANIZATION, TIME_STAMP")
                         .add(" FROM ")
                         .add(viewName)
                         .add(" WHERE 1=1");
@@ -408,89 +409,81 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
     public StgPersonnel getStgPersonnelObject(Object[] queryResult, AgentInfoDTO agentInfo) throws Exception {
         StgPersonnel stgPersonnel = new StgPersonnel();
-        try {
 
-            stgPersonnel.generateDefaultValues(agentInfo);
-            stgPersonnel.setDfltBusinessUnit(agentInfo.getBusinessUnit());
-            stgPersonnel.setTmAcRecord("T");
-            stgPersonnel.setShowStatus("F");
-            stgPersonnel.setReceiveAmEmail("F");
-            stgPersonnel.setReceiveCaEmail("F");
-            stgPersonnel.setReceiveChEmail("F");
-            stgPersonnel.setReceiveDmEmail("F");
-            stgPersonnel.setReceiveNcEmail("F");
-            stgPersonnel.setReceiveTmEmail("F");
-            stgPersonnel.setReceiveSprEmail("F");
-            stgPersonnel.setReceiveRiEmail("F");
-            stgPersonnel.setReceiveGtEmail("F");
+        stgPersonnel.generateDefaultValues(agentInfo);
+        stgPersonnel.setDfltBusinessUnit(agentInfo.getBusinessUnit());
+        stgPersonnel.setTmAcRecord("T");
+        stgPersonnel.setShowStatus("F");
+        stgPersonnel.setReceiveAmEmail("F");
+        stgPersonnel.setReceiveCaEmail("F");
+        stgPersonnel.setReceiveChEmail("F");
+        stgPersonnel.setReceiveDmEmail("F");
+        stgPersonnel.setReceiveNcEmail("F");
+        stgPersonnel.setReceiveTmEmail("F");
+        stgPersonnel.setReceiveSprEmail("F");
+        stgPersonnel.setReceiveRiEmail("F");
+        stgPersonnel.setReceiveGtEmail("F");
 
-            stgPersonnel.setTmAcRecord((String) queryResult[3]);
-            stgPersonnel.setValidDl("F");
-            stgPersonnel.setDevPlanCreated("F");
-            stgPersonnel.setPersonnelId((String) queryResult[4]);
-            stgPersonnel.setFirstname((String) queryResult[5]);
-            stgPersonnel.setMiddleInitial((String) queryResult[6]);
-            stgPersonnel.setLastname((String) queryResult[7]);
-            stgPersonnel.setEmail((String) queryResult[8]);
-            stgPersonnel.setDateHired((Date) queryResult[9]);
-            stgPersonnel.setPhone((String) queryResult[10]);
-            stgPersonnel.setPhoneExtension((String) queryResult[11]);
-            stgPersonnel.setPersonnelType((String) queryResult[12]);
-            stgPersonnel.setPersonnelClass((String) queryResult[13]);
-            stgPersonnel.setLoginid((String) queryResult[14]);
-            stgPersonnel.setHostLastImportDate(dateUtils.getCurrentDBDate());
+        stgPersonnel.setTmAcRecord(Objects.toString(queryResult[3], null));
+        stgPersonnel.setValidDl("F");
+        stgPersonnel.setDevPlanCreated("F");
+        stgPersonnel.setPersonnelId(Objects.toString(queryResult[4], null));
+        stgPersonnel.setFirstname(Objects.toString(queryResult[5], null));
+        stgPersonnel.setMiddleInitial(Objects.toString(queryResult[6], null));
+        stgPersonnel.setLastname(Objects.toString(queryResult[7], null));
+        stgPersonnel.setEmail(Objects.toString(queryResult[8], null));
+        stgPersonnel.setDateHired((Date) queryResult[9]);
+        stgPersonnel.setPhone(Objects.toString(queryResult[10], null));
+        stgPersonnel.setPhoneExtension(Objects.toString(queryResult[11], null));
+        stgPersonnel.setPersonnelType(Objects.toString(queryResult[12], null));
+        stgPersonnel.setPersonnelClass(Objects.toString(queryResult[13], null));
+        stgPersonnel.setLoginid(Objects.toString(queryResult[14], null));
+        stgPersonnel.setHostLastImportDate(dateUtils.getCurrentDBDate());
 
-            stgPersonnel.setHostOrganization((String) queryResult[15]);
-            String rStatus = (String) queryResult[16];
-            stgPersonnel.setTransType("I".equals(rStatus) ? "D" : "A");
-            
-        } finally {
-            
-        }
+        stgPersonnel.setHostOrganization(Objects.toString(queryResult[15], null));
+        String rStatus = Objects.toString(queryResult[16], null);
+        stgPersonnel.setTransType("I".equals(rStatus) ? "D" : "A");
+
         return stgPersonnel;
      }
     public StgPersonnelBum getStgPersonnelBumObject(Object[] queryResult, AgentInfoDTO agentInfo) throws Exception {
         StgPersonnelBum stgPersonnelBum = new StgPersonnelBum();
-        try {
 
-            stgPersonnelBum.setrStatus("A");
-            stgPersonnelBum.setTransType("A");
-            stgPersonnelBum.setBusinessUnit(agentInfo.getBusinessUnit());
-            stgPersonnelBum.setAcAllowBuAccess((queryResult[16].equals("A")) ? "T" : "F");
-            stgPersonnelBum.setTmAllowBuAccess((queryResult[16].equals("A")) ? "T" : "F");
-            stgPersonnelBum.setTmSupervisor((String) queryResult[17]);
-            stgPersonnelBum.setDeptNum((String) queryResult[18]);                   
-            stgPersonnelBum.setInstructor("F");
-            stgPersonnelBum.setDeptNum((String) queryResult[18]);
-            stgPersonnelBum.setLoginid((String) queryResult[14]);
-            stgPersonnelBum.setInstructor("F");
-            stgPersonnelBum.setShowPartCost("F");
-            stgPersonnelBum.setProjectAccess("D");
-            stgPersonnelBum.setPrintPartCost("F");
-            stgPersonnelBum.setAcTrace("F");
-            stgPersonnelBum.setAmTrace("F");
-            stgPersonnelBum.setCaTrace("F");
-            stgPersonnelBum.setChTrace("F");
-            stgPersonnelBum.setDmTrace("F");
-            stgPersonnelBum.setGtTrace("F");
-            stgPersonnelBum.setIpTrace("F");
-            stgPersonnelBum.setNcTrace("F");
-            stgPersonnelBum.setPsTrace("F");
-            stgPersonnelBum.setRiTrace("F");
-            stgPersonnelBum.setSnTrace("F");
-            stgPersonnelBum.setSpcTrace("F");
-            stgPersonnelBum.setSrTrace("F");
-            stgPersonnelBum.setTmTrace("F");
-            stgPersonnelBum.setSprTrace("F");
-            stgPersonnelBum.setSfeTrace("F");
-            stgPersonnelBum.setPersonnelId((String) queryResult[4]);
+        stgPersonnelBum.setrStatus("A");
+        stgPersonnelBum.setTransType("A");
+        stgPersonnelBum.setBusinessUnit(agentInfo.getBusinessUnit());
+        stgPersonnelBum.setAcAllowBuAccess((queryResult[16].toString().equals("A")) ? "T" : "F");
+        stgPersonnelBum.setTmAllowBuAccess((queryResult[16].toString().equals("A")) ? "T" : "F");
+        stgPersonnelBum.setTmSupervisor(Objects.toString(queryResult[17], null));
+        stgPersonnelBum.setDeptNum(Objects.toString(queryResult[18], null));
+        stgPersonnelBum.setInstructor("F");
+        stgPersonnelBum.setLoginid(Objects.toString(queryResult[14], null));
+        stgPersonnelBum.setInstructor("F");
+        stgPersonnelBum.setShowPartCost("F");
+        stgPersonnelBum.setProjectAccess("D");
+        stgPersonnelBum.setPrintPartCost("F");
+        stgPersonnelBum.setAcTrace("F");
+        stgPersonnelBum.setAmTrace("F");
+        stgPersonnelBum.setCaTrace("F");
+        stgPersonnelBum.setChTrace("F");
+        stgPersonnelBum.setDmTrace("F");
+        stgPersonnelBum.setGtTrace("F");
+        stgPersonnelBum.setIpTrace("F");
+        stgPersonnelBum.setNcTrace("F");
+        stgPersonnelBum.setPsTrace("F");
+        stgPersonnelBum.setRiTrace("F");
+        stgPersonnelBum.setSnTrace("F");
+        stgPersonnelBum.setSpcTrace("F");
+        stgPersonnelBum.setSrTrace("F");
+        stgPersonnelBum.setTmTrace("F");
+        stgPersonnelBum.setSprTrace("F");
+        stgPersonnelBum.setSfeTrace("F");
 
-            String rStatus = (String) queryResult[16];
-            stgPersonnelBum.setTransType("I".equals(rStatus) ? "D" : "A");
+        stgPersonnelBum.setPersonnelId(Objects.toString(queryResult[4], null));
 
-        } finally {
-            
-        }
+        String rStatus = Objects.toString(queryResult[16], null);
+        stgPersonnelBum.setTransType("I".equals(rStatus) ? "D" : "A");
+
         return stgPersonnelBum;
      }
 
@@ -1025,32 +1018,32 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
         StringJoiner sql = new StringJoiner("");
 
         sql.add("Select ");
-        sql.add("[TIME_STAMP], ");
-        sql.add("[UL_PART_NUMBER], ");
-        sql.add("[UL_PART_REV], ");
-        sql.add("[LL_ORDER], ");
-        sql.add("[LL_PART_NUMBER], ");
-        sql.add("[LL_PART_REV], ");
-        sql.add("[LL_QUANTITY], ");
-        sql.add("[LL_QTY_TYPE], ");
-        sql.add("[LL_CUST_CODE], ");
-        sql.add("[LL_REF_DESIGNATOR], ");
-        sql.add("[TRACE_BY_SERIAL_NUMBER], ");
-        sql.add("[TRACE_BY_LOT_CODE], ");
-        sql.add("[TRACE_BY_DATE_CODE], ");
-        sql.add("[TRACE_BY_RECEIVER_NUMBER], ");
-        sql.add("[LL_COMPONENT_FIND_NUMBER], ");
-        sql.add("[LL_COMPONENT_LN_NUMBER], ");
-        sql.add("[LL_COMPONENT_TYPE], ");
-        sql.add("[LL_COMPONENT_RELEASE], ");
-        sql.add("[LL_COMPONENT_RELEASE_DATE], ");
-        sql.add("[LL_COMPONENT_BOM_CONFIG_ID], ");
-        sql.add("[LL_MAKE_BUY], ");
-        sql.add("[LL_EFFECT_START_DATE], ");
-        sql.add("[LL_EFFECT_END_DATE], ");
-        sql.add("[WORK_ORDER], ");
-        sql.add("[HOST_ORGANIZATION], ");
-        sql.add("[BOM_MEMO_TEXT] ");
+        sql.add("TIME_STAMP, ");
+        sql.add("UL_PART_NUMBER, ");
+        sql.add("UL_PART_REV, ");
+        sql.add("LL_ORDER, ");
+        sql.add("LL_PART_NUMBER, ");
+        sql.add("LL_PART_REV, ");
+        sql.add("LL_QUANTITY, ");
+        sql.add("LL_QTY_TYPE, ");
+        sql.add("LL_CUST_CODE, ");
+        sql.add("LL_REF_DESIGNATOR, ");
+        sql.add("TRACE_BY_SERIAL_NUMBER, ");
+        sql.add("TRACE_BY_LOT_CODE, ");
+        sql.add("TRACE_BY_DATE_CODE, ");
+        sql.add("TRACE_BY_RECEIVER_NUMBER, ");
+        sql.add("LL_COMPONENT_FIND_NUMBER, ");
+        sql.add("LL_COMPONENT_LN_NUMBER, ");
+        sql.add("LL_COMPONENT_TYPE, ");
+        sql.add("LL_COMPONENT_RELEASE, ");
+        sql.add("LL_COMPONENT_RELEASE_DATE, ");
+        sql.add("LL_COMPONENT_BOM_CONFIG_ID, ");
+        sql.add("LL_MAKE_BUY, ");
+        sql.add("LL_EFFECT_START_DATE, ");
+        sql.add("LL_EFFECT_END_DATE, ");
+        sql.add("WORK_ORDER, ");
+        sql.add("HOST_ORGANIZATION, ");
+        sql.add("BOM_MEMO_TEXT ");
         sql.add(" FROM ");
         sql.add(viewName);
         sql.add(" WHERE 1 = 1 ");

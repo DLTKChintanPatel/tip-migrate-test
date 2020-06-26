@@ -1,20 +1,13 @@
-// LINT_TAG B5242A90CC1446FAF6930F4A54486A7130D15CB4AE32178EA57785D1CE0B6D38
+// LINT_TAG 750FC9C8B7B6ECFE88D9795D3865678DFFD6CE3E6EF4D15B34D9DE2745CF54A0
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import com.tiptech.tipqadatamodel.domain.GTaskPlan;
-//import com.tiptech.tipqadatamodel.domain.GTaskPlanHist;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.sql.SQLException;
-import java.sql.Timestamp;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -23,6 +16,16 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.sql.SQLException;
+import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import static java.util.Objects.isNull;
+
+//import com.tiptech.tipqadatamodel.domain.GTaskPlanHist;
 
 
 @Repository(value = "GTaskDAO")
@@ -282,6 +285,8 @@ public class GTaskDAO extends BaseDAO{
         Criteria cr = session.createCriteria(GTaskPlan.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("sn", sn));
+        cr.addOrder(Order.asc("taskSequence"));
+        cr.addOrder(Order.asc("taskCode"));
         //cr.add(Restrictions.eq("moduleType", moduleType));
         
         //If there is no letter in list, then return task plan for all letter

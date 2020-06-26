@@ -1,4 +1,4 @@
-// LINT_TAG 4691DEDFFEFE44104164B4D2805B92BCEECCE5500BB4DDA80C628C741399FBF8
+// LINT_TAG 2D60E16B5EE04E514DBF5B48CA4E0EA5065974A1950FF0884B5D07C386C2588C
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -20,6 +20,8 @@ public class SnSpecInstructionsDTO {
     private Date dateModified;
     private String whoModified;
     private Image instImage;
+    private String instText;
+    private boolean editedSn = false;
 
     public SnSpecInstructionsDTO() {
     }
@@ -78,5 +80,21 @@ public class SnSpecInstructionsDTO {
 
     public void setInstImage(Image instImage) {
         this.instImage = instImage;
+    }
+
+    public String getInstText() {
+        return instText;
+    }
+
+    public void setInstText(String instText) {
+        this.instText = instText;
+    }
+
+    public boolean isEditedSn() {
+        return editedSn;
+    }
+
+    public void setEditedSn(boolean editedSn) {
+        this.editedSn = editedSn;
     }
 }

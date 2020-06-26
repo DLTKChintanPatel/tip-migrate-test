@@ -1,4 +1,4 @@
-// LINT_TAG 30BE6542906BE34490CA64DA359017ADAC7A687D9E43288F477C01EE78F979BC
+// LINT_TAG 76AFD42CA515D13A5BB2FE1E75940E52AB3555CFDB5A7410B86D7D708A038976
 package com.tiptech.tipqaservices.util;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -60,6 +60,7 @@ import java.awt.image.BufferedImage;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -498,13 +499,13 @@ public class ConversionUtility {
         return image;
     }
 
-    public File htmlToSvg(String html, int width, int height) throws IOException {
+    public String htmlToSvg(String html, int width, int height) throws IOException {
         logger.debug("htmlToSvg: " + System.currentTimeMillis());
 
-        File newFile = File.createTempFile("temp", ".svg");
+        ByteArrayOutputStream b = new ByteArrayOutputStream();
 
         try (
-                BufferedOutputStream out = new BufferedOutputStream(new FileOutputStream(newFile));
+                BufferedOutputStream out = new BufferedOutputStream(b);
                 ) {
             InputStream in = new ByteArrayInputStream(html.getBytes());
             HtmlImageRenderer htmlImageRenderer = new HtmlImageRenderer();
@@ -518,6 +519,6 @@ public class ConversionUtility {
             e.printStackTrace();
         }
 
-        return newFile;
+        return b.toString();
     }
 }

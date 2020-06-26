@@ -1,4 +1,4 @@
-// LINT_TAG F7B27CBA9359D4F93AF6D3838F4162ACE9A3973D0E4573201F95B14DC89F802B
+// LINT_TAG 7D79CC6239AC103689908CBA32EA87821F166737156832EB31196BDCDDBFF434
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.domain;
 
 
+import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
 
@@ -18,10 +19,10 @@ public class GDashboardConfigWeb extends DomainBase {
 
     private long itemId;
     private String description;
-    private long alertHigh;
-    private long alertLow;
-    private long alarmHigh;
-    private long alarmLow;
+    private Long alertHigh;
+    private Long alertLow;
+    private Long alarmHigh;
+    private Long alarmLow;
     private String drillDownTable;
     private long gDashboardConfigWebPk;
     private Clob query;
@@ -35,6 +36,12 @@ public class GDashboardConfigWeb extends DomainBase {
     private Date nextStartTime;
     private String aggregateFunction;
     private String aggregateColumn;
+    private BigDecimal trendLow;
+    private BigDecimal trendHigh;
+    private long pointsToPlot;
+    private long pointsToSave;
+    private String isDefined;
+    private String executeBusinessUnit;
 
     public GDashboardConfigWeb() {
         super();
@@ -56,35 +63,35 @@ public class GDashboardConfigWeb extends DomainBase {
         this.description = description;
     }
 
-    public long getAlertHigh() {
+    public Long getAlertHigh() {
         return alertHigh;
     }
 
-    public void setAlertHigh(long alertHigh) {
+    public void setAlertHigh(Long alertHigh) {
         this.alertHigh = alertHigh;
     }
 
-    public long getAlertLow() {
+    public Long getAlertLow() {
         return alertLow;
     }
 
-    public void setAlertLow(long alertLow) {
+    public void setAlertLow(Long alertLow) {
         this.alertLow = alertLow;
     }
 
-    public long getAlarmHigh() {
+    public Long getAlarmHigh() {
         return alarmHigh;
     }
 
-    public void setAlarmHigh(long alarmHigh) {
+    public void setAlarmHigh(Long alarmHigh) {
         this.alarmHigh = alarmHigh;
     }
 
-    public long getAlarmLow() {
+    public Long getAlarmLow() {
         return alarmLow;
     }
 
-    public void setAlarmLow(long alarmLow) {
+    public void setAlarmLow(Long alarmLow) {
         this.alarmLow = alarmLow;
     }
 
@@ -192,4 +199,59 @@ public class GDashboardConfigWeb extends DomainBase {
         this.aggregateColumn = aggregateColumn;
     }
 
+    public String getDrillDownTable() {
+        return drillDownTable;
+    }
+
+    public void setDrillDownTable(String drillDownTable) {
+        this.drillDownTable = drillDownTable;
+    }
+
+    public BigDecimal getTrendLow() {
+        return trendLow;
+    }
+
+    public void setTrendLow(BigDecimal trendLow) {
+        this.trendLow = trendLow;
+    }
+
+    public BigDecimal getTrendHigh() {
+        return trendHigh;
+    }
+
+    public void setTrendHigh(BigDecimal trendHigh) {
+        this.trendHigh = trendHigh;
+    }
+
+    public long getPointsToPlot() {
+        return pointsToPlot;
+    }
+
+    public void setPointsToPlot(long pointsToPlot) {
+        this.pointsToPlot = pointsToPlot;
+    }
+
+    public long getPointsToSave() {
+        return pointsToSave;
+    }
+
+    public void setPointsToSave(long pointsToSave) {
+        this.pointsToSave = pointsToSave;
+    }
+
+    public String getIsDefined() {
+        return isDefined;
+    }
+
+    public void setIsDefined(String isDefined) {
+        this.isDefined = isDefined;
+    }
+
+    public String getExecuteBusinessUnit() {
+        return executeBusinessUnit;
+    }
+
+    public void setExecuteBusinessUnit(String executeBusinessUnit) {
+        this.executeBusinessUnit = executeBusinessUnit;
+    }
 }

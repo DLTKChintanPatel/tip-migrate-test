@@ -1,4 +1,4 @@
-// LINT_TAG 4C55BE29E7EC739E8D41DF88AA0D00BBB7BB712042FC5FB147F2EFBF2356764E
+// LINT_TAG 6580094750FDCFE823603F49D04AAA4DED9D546DD19EFEC5CEA9476051B95B26
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -704,7 +704,14 @@ public class AuditDAO extends BaseDAO{
         sql.append("    AC_IDS1.FIRSTNAME F1, AC_IDS1.LASTNAME L1, \n"); // 30, 31
         sql.append("    AC_IDS2.FIRSTNAME F2, AC_IDS2.LASTNAME L2, \n"); // 32, 33
         sql.append("    AC_IDS3.FIRSTNAME F3, AC_IDS3.LASTNAME L3, \n"); // 34, 35
-        sql.append("    AC_IDS4.FIRSTNAME F4, AC_IDS4.LASTNAME L4 \n");  // 36, 37
+        sql.append("    AC_IDS4.FIRSTNAME F4, AC_IDS4.LASTNAME L4, \n");  // 36, 37
+        sql.append("    AM_RECORD.DATE_MODIFIED, AM_RECORD.WHO_MODIFIED, \n"); //38, 39
+        sql.append("    AM_RECORD.PCNT_PASSED, AM_RECORD.TOTAL_PASSED, \n"); //40,41
+        sql.append("    AM_RECORD.TOTAL_FAILED, AM_RECORD.PCNT_MAX_WEIGHTED, \n"); //42,43
+        sql.append("    AM_RECORD.TOTAL_SCORE, AM_RECORD.TOTAL_POSSIBLE, \n"); //44,45
+        sql.append("    AM_RECORD.TOTAL_WEIGHTED, TOTAL_POS_WEIGHTED \n"); //46,47
+        sql.append("    ");
+
         
         // handle selection additions here
         for(SelectDTO s : selects) {
@@ -821,6 +828,17 @@ public class AuditDAO extends BaseDAO{
             audit.setAuditperformedByName(StringHelper.getConcatenatedString((String)item[32], (String)item[33]));
             audit.setToBeAuditedName(StringHelper.getConcatenatedString((String)item[34], (String)item[35]));
             audit.setInspByName(StringHelper.getConcatenatedString((String)item[36], (String)item[37]));
+
+            audit.setDateModified((Date)item[38]);
+            audit.setWhoModified((String)item[39]);
+            audit.setPcntPassed((BigDecimal) item[40]);
+            audit.setTotalPassed(item[41]==null ? null : ((Number)item[41]).longValue());
+            audit.setTotalFailed(item[42]==null ? null : ((Number)item[42]).longValue());
+            audit.setPcntMaxWeighted((BigDecimal) item[43]);
+            audit.setTotalScore((BigDecimal) item[44]);
+            audit.setTotalPossible((BigDecimal) item[45]);
+            audit.setTotalWeighted((BigDecimal) item[46]);
+            audit.setTotalPosWeighted((BigDecimal) item[47]);
             
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();

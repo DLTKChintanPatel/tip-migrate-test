@@ -1,4 +1,4 @@
-// LINT_TAG A329D16BA08650C9DB5774A587A99738EC6B6C26888DAC2806CAB0410A7C5364
+// LINT_TAG 5627E9DD421E50F5D3C455C07F124A2E51DA60CEF8CEC3158256011B5998F6D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,10 +14,20 @@ import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
 import com.tiptech.tipqadatamodel.dto.QFieldDTO;
+import com.tiptech.tipqadatamodel.dto.TestQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TestQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.QueryProcess;
+import com.tiptech.tipqaservices.dto.ColumnListResponseDTO;
 import com.tiptech.tipqaservices.dto.DashboardCountRequestDTO;
 import com.tiptech.tipqaservices.dto.DashboardCountResponseDTO;
+import com.tiptech.tipqaservices.dto.DashboardTrendDataListResponseDTO;
+import com.tiptech.tipqaservices.dto.DashboardUserTrendDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.DashboardUserTrendInsertRequestDTO;
+import com.tiptech.tipqaservices.dto.GDashboardConfigListForCreateResponseDTO;
+import com.tiptech.tipqaservices.dto.ReorderDashboardTrendRequestDTO;
+import com.tiptech.tipqaservices.dto.RefreshDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardReponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardRequestDTO;
 import com.tiptech.tipqaservices.service.DashboardService;
@@ -279,5 +289,164 @@ public class DashboardController {
         return response;
     }
 
+    @RequestMapping(value = "dashboard/getActionCountsForApprovalGroup", method = RequestMethod.PUT)
+    public @ResponseBody DashboardCountResponseDTO getActionCountsForApporvalGroup(@RequestBody DashboardCountRequestDTO req) {
+        DashboardCountResponseDTO response = null;
+        try{
+            if (req != null && req.validate()) {
+                response = dashboardService.getActionCountsForApporvalGroup(req);
+                return response;
+            } else if (req == null) {
+                response = new DashboardCountResponseDTO();
+                response.setMessage("No request information received.");
+            }
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response = new DashboardCountResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 
+    @RequestMapping(value = "dashboard/getDashboardTrendData", method = RequestMethod.PUT)
+    public @ResponseBody
+    DashboardTrendDataListResponseDTO getDashboardTrendData(@RequestBody DashboardCountRequestDTO request) {
+        DashboardTrendDataListResponseDTO response = null;
+        try{
+            if (request != null && request.validate()) {
+                response = dashboardService.getDashboardTrendData(request);
+                return response;
+            } else if (request == null) {
+                response = new DashboardTrendDataListResponseDTO();
+                response.setMessage("No request information received.");
+            }
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response = new DashboardTrendDataListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dashboard/deleteDashboardTrendRow", method = RequestMethod.PUT)
+    public @ResponseBody
+    DashboardTrendDataListResponseDTO deleteDashboardTrendRow(@RequestBody DashboardUserTrendDeleteRequestDTO request) {
+        DashboardTrendDataListResponseDTO response = null;
+        try{
+            if (request != null && request.validate()) {
+                response = dashboardService.deleteDashboardUserTrendData(request);
+                return response;
+            } else if (request == null) {
+                response = new DashboardTrendDataListResponseDTO();
+                response.setMessage("No request information received.");
+            }
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response = new DashboardTrendDataListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dashboard/testQuery", method = RequestMethod.PUT)
+    public @ResponseBody TestQueryResponseDTO testQuery(@RequestBody TestQueryRequestDTO request) {
+        TestQueryResponseDTO response = new TestQueryResponseDTO();;
+        try{
+            if (request != null && request.validate()) {
+                response = dashboardService.testFreeFormQuery(request);
+                return response;
+            }
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response.setMessage(PropertyUtil.getString("SQL_ERROR").replace("%s%", e.getMessage()));
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dashboard/getDashboardConfigListForCreate", method = RequestMethod.PUT)
+    public @ResponseBody
+    GDashboardConfigListForCreateResponseDTO getDashboardConfigListForCreate() {
+        GDashboardConfigListForCreateResponseDTO response = null;
+        try{
+           response = dashboardService.getGDashboardConfigListForCreate();
+           return response;
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response = new GDashboardConfigListForCreateResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dashboard/insertDashboardTrendRow", method = RequestMethod.PUT)
+    public @ResponseBody
+    DashboardTrendDataListResponseDTO insertDashboardTrendRow(@RequestBody DashboardUserTrendInsertRequestDTO request) {
+        DashboardTrendDataListResponseDTO response = null;
+        try{
+            if (request != null && request.validate()) {
+                response = dashboardService.insertDashboardUserTrendData(request);
+                return response;
+            } else if (request == null) {
+                response = new DashboardTrendDataListResponseDTO();
+                response.setMessage("No request information received.");
+            }
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response = new DashboardTrendDataListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dashboard/reorderDashboardTrendRows", method = RequestMethod.PUT)
+    public @ResponseBody
+    DashboardTrendDataListResponseDTO reorderDashboardTrendRows(@RequestBody ReorderDashboardTrendRequestDTO request) {
+        DashboardTrendDataListResponseDTO response = null;
+        try{
+            if (request != null && request.validate()) {
+                response = dashboardService.reorderDashboardTrendDataForUser(request);
+                return response;
+            } else if (request == null) {
+                response = new DashboardTrendDataListResponseDTO();
+                response.setMessage("No request information received.");
+            }
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response = new DashboardTrendDataListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dashboard/getColumnList", method = RequestMethod.PUT)
+    public @ResponseBody ColumnListResponseDTO getColumnList(@RequestBody DashboardQueryDTO request) {
+        ColumnListResponseDTO response =  new ColumnListResponseDTO();
+        try{
+            if (request != null && request.validate()) {
+                response.setTrendDataList(dashboardService.getQueryFields(request.getDrillDownTable()));
+            } else if (request == null) {
+                response.setMessage("No request information received.");
+            }
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dashboard/refreshTrendData", method = RequestMethod.PUT)
+    public @ResponseBody DashboardTrendDataListResponseDTO refreshTrendDataforDataset(@RequestBody RefreshDataRequestDTO request) {
+        DashboardTrendDataListResponseDTO response =  new DashboardTrendDataListResponseDTO();
+        try{
+            if (request != null && request.validate()) {
+                response.setTrendDataList(dashboardService.refreshDashboardUserTrendDataForDataset(request));
+            } else if (request == null) {
+                response.setMessage("No request information received.");
+            }
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

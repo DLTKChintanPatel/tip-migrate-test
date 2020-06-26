@@ -1,4 +1,4 @@
-// LINT_TAG AA93D3232C61CD9760AD21FA9C589C9969D75C109D096A2D075B7922516AD8CF
+// LINT_TAG BCD941DAE7E460B344FDBA3FC4FAEE664FCC729BD41171932534CCE889833CFD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,7 +25,7 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.apache.commons.lang.exception.ExceptionUtils;
+import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.commons.validator.EmailValidator;

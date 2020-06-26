@@ -1,4 +1,4 @@
-// LINT_TAG 105D96DC5F17248B15D62E9389C89F77747E7EFA85602A4BF191C9D08EBA21A5
+// LINT_TAG 58A3955AFC4115801D0BABF303696F8BFD780770A295AAE86D9EB7D74D76A869
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -204,7 +204,6 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.olap4j.impl.ArrayMap;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -974,6 +973,8 @@ public class GageAndToolService {
                 GtMaster newGtMaster = new GtMaster();
                 copyProperties(req, newGtMaster);     
                 this.initializeGtMaster(newGtMaster);
+				newGtMaster.setGtStatusCode("NEW");
+                newGtMaster.setLastCalDate(null);
                 newGtMaster.setWhoModified(loginid);
                 newGtMaster.setDateModified(now);
                 newGtMaster.setToolNumRev(new Long(1));
@@ -1145,12 +1146,12 @@ public class GageAndToolService {
             fails.put("location", validation.getText());
         }
 
-        //locationCode
-        validation = ValidationType.fromString(gtType.getIssuedToValidate());
-        resultPair = validationService.validateLocationCode(gtMaster.getLocationCode(), businessUnitList, validation);
-        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.put("locationCode", validation.getText());
-        }
+        //locationCode - we do not need to validate this in GT Master, it should be validated only at Check Out transaction screen
+//        validation = ValidationType.fromString(gtType.getIssuedToValidate());
+//        resultPair = validationService.validateLocationCode(gtMaster.getLocationCode(), businessUnitList, validation);
+//        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+//            fails.put("locationCode", validation.getText());
+//        }
         
         //CategoryCode
         validation = ValidationType.fromString(gtType.getCategoryValidate());
@@ -2365,7 +2366,7 @@ public class GageAndToolService {
     private Map<String, String> validateIssuedToUpdate(GtType gtType, List<String> warningAccepted,
             String businessUnit, GtIssuedToUpdateDTO itemSepecificData){
         
-        Map<String, String> fails = new ArrayMap<>();
+        Map<String, String> fails = new HashMap<>();
         ResultAndMessage resultPair;
         ValidationType validation;
         

@@ -1,4 +1,4 @@
-// LINT_TAG 85CCC2E5A85621A427D2DD1FCCBD31CF22AE83912007A6D2185E910E1A2E39E6
+// LINT_TAG D9676FED157816423433A811A88AA74725605A0F491F37C3FC8038E2743CC1A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -40,6 +41,7 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     Long itemId;
     String chartType;
     Long yAxisColumn;
+    Long chartPointsToPlot;
 
     private long gDashboardConfigWebPk;
     private String userType;
@@ -55,6 +57,13 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     List<Integer> columnList;
     String description;
     List<Map<String, Object>> conditions;
+
+    private BigDecimal trendLow;
+    private BigDecimal trendHigh;
+    private long pointsToSave;
+    private long pointsToPlot;
+    private String isDefined;
+    public String drillDownTable;
 
 
     public Long getgDashboardChartPK() {
@@ -334,6 +343,62 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
 
     public void setAggregateColumn(String aggregateColumn) {
         this.aggregateColumn = aggregateColumn;
+    }
+
+    public Long getChartPointsToPlot() {
+        return chartPointsToPlot;
+    }
+
+    public void setChartPointsToPlot(Long chartPointsToPlot) {
+        this.chartPointsToPlot = chartPointsToPlot;
+    }
+
+    public BigDecimal getTrendLow() {
+        return trendLow;
+    }
+
+    public void setTrendLow(BigDecimal trendLow) {
+        this.trendLow = trendLow;
+    }
+
+    public BigDecimal getTrendHigh() {
+        return trendHigh;
+    }
+
+    public void setTrendHigh(BigDecimal trendHigh) {
+        this.trendHigh = trendHigh;
+    }
+
+    public long getPointsToSave() {
+        return pointsToSave;
+    }
+
+    public void setPointsToSave(long pointsToSave) {
+        this.pointsToSave = pointsToSave;
+    }
+
+    public long getPointsToPlot() {
+        return pointsToPlot;
+    }
+
+    public void setPointsToPlot(long pointsToPlot) {
+        this.pointsToPlot = pointsToPlot;
+    }
+
+    public String getIsDefined() {
+        return isDefined;
+    }
+
+    public void setIsDefined(String isDefined) {
+        this.isDefined = isDefined;
+    }
+
+    public String getDrillDownTable() {
+        return drillDownTable;
+    }
+
+    public void setDrillDownTable(String drillDownTable) {
+        this.drillDownTable = drillDownTable;
     }
 
     @Override

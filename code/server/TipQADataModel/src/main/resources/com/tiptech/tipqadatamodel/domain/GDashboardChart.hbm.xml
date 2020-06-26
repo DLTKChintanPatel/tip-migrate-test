@@ -37,6 +37,11 @@
 		<property name="supplierDashboard" type="string">
 			<column length="1" name="SUPPLIER_DASHBOARD"/>
 		</property>
+		<property name="pointsToPlot" type="java.lang.Long">
+			<column name="POINTS_TO_PLOT" precision="10" scale="0">
+				<comment>Maximum number of points that will be displayed on chart</comment>
+			</column>
+		</property>
 	</class>
 
   <database-object>

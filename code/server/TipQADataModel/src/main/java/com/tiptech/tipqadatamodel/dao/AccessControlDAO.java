@@ -1,4 +1,4 @@
-// LINT_TAG B6A0016524D1BCF7BBBB15B3FF363D8ABF8EB30BB9A7EE8FD1DFB750946A169
+// LINT_TAG 8ADD790247130FCD1373C4781E204991A6DE79A6637A54DBCF0FCAD476BC32C6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -744,6 +744,10 @@ public class AccessControlDAO extends BaseDAO {
 
     public AcIds getLoginId(String loginid) {
         Session session = sessionFactory.getCurrentSession();
+        return getLoginId(session, loginid);
+    }
+
+    public AcIds getLoginId(Session session, String loginid) {
         Criteria cr = session.createCriteria(AcIds.class);
         cr.add(Restrictions.eq("loginid", loginid));
         AcIds acIds = (AcIds) cr.uniqueResult();
@@ -801,6 +805,10 @@ public class AccessControlDAO extends BaseDAO {
 
     public AcIdsBum getAcIdsBumByLoginIdAndBusinessUnit(String loginid, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getAcIdsBumByLoginIdAndBusinessUnit(session, loginid, businessUnit);
+    }
+
+    public AcIdsBum getAcIdsBumByLoginIdAndBusinessUnit(Session session, String loginid, String businessUnit) {
         Criteria cr = session.createCriteria(AcIdsBum.class);
         cr.add(Restrictions.in("loginid", loginid));
         cr.add(Restrictions.in("businessUnit", businessUnit));

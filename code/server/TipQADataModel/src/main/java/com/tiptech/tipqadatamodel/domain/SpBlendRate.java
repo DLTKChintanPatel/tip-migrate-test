@@ -1,3 +1,4 @@
+// LINT_TAG 9F694A56CB3112DB5CEBA5AEA323C5C14AD4DE98D8FE6852200A428C5187EBCF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +7,8 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
+
 import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -102,7 +105,7 @@ public class SpBlendRate {
                 result = rate.multiply(weight);
             }
             if (result.compareTo(BigDecimal.ZERO) > 0) {
-                result = result.divide(BigDecimal.valueOf(100L), 2, BigDecimal.ROUND_HALF_UP);
+                result = result.divide(BigDecimal.valueOf(100L), 2, RoundingMode.HALF_UP);
             }
         }
         catch (ArithmeticException e) {

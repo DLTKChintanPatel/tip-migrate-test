@@ -1,4 +1,4 @@
-// LINT_TAG 84A4BC5DAB1E1BC31E3ECEB870515FF1D083D22BA345E579EDF5E776D51F45E4
+// LINT_TAG 561375613104967D9CEEF959DB58FA0379EF03698F2611653776E99B8387A484
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -32,24 +32,10 @@ import com.tiptech.tipqadatamodel.dto.Popup75InfoObjDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecMinimalInfoObj;
 import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.math.BigDecimal;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-
-import static java.util.Objects.isNull;
-import javax.persistence.TypedQuery;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
@@ -62,6 +48,20 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.TypedQuery;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 @Repository(value = "ItemDAO")
 public class ItemDAO extends BaseDAO {
@@ -207,7 +207,7 @@ public class ItemDAO extends BaseDAO {
         sb.append("ORDER BY UL_PART_NUMBER, UL_SERIAL_NUMBER");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.addEntity(SnUpperLevel.class);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("PART_NUMBER", partNumber);
@@ -342,7 +342,7 @@ public class ItemDAO extends BaseDAO {
         sb.append(" ORDER BY SN_LOWER_LEVEL.UL_REV DESC ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("bu", businessUnit);
         query.setParameterList("BUSINESS_UNIT_LIST", businessUnitList);
         query.setParameter("ulsn", ulsn);
@@ -368,7 +368,7 @@ public class ItemDAO extends BaseDAO {
         sb.append(" ORDER BY SN_LOWER_LEVEL.LL_ORDER ASC ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameterList("BUSINESS_UNIT_LIST", businessUnits);
         query.setParameter("LL_ULSN", ulsn);
@@ -400,7 +400,7 @@ public class ItemDAO extends BaseDAO {
         }
         sb.append(" ORDER BY SN_LOWER_LEVEL.LL_ORDER DESC ");
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameterList("BUSINESS_UNIT_LIST", businessUnitList);
         query.setParameter("LL_ULSN", ulsn);
@@ -429,7 +429,7 @@ public class ItemDAO extends BaseDAO {
 //        sb.append("		     where BUSINESS_UNIT = :BUSINESS_UNIT) ");
 //
 //        Session session = sessionFactory.getCurrentSession();
-//        SQLQuery query = session.createSQLQuery(sb.toString());
+//        NativeQuery query = session.createNativeQuery(sb.toString());
 //        query.addEntity(SnSetup.class);
 //        query.setParameter("BUSINESS_UNIT", businessUnit);
 //        SnSetup snSetup = (SnSetup) query.uniqueResult();
@@ -460,7 +460,7 @@ public class ItemDAO extends BaseDAO {
         sb.append("			  and gwo.BUSINESS_UNIT in :BUSINESS_UNITS) ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.addEntity(GItemMaster.class);
         query.setParameterList("BUSINESS_UNITS", businessUnits);
         query.setParameter("WORK_ORDER", workOrder);
@@ -700,7 +700,7 @@ public class ItemDAO extends BaseDAO {
         sb.append("and (R_STATUS = 'A') ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
 //        BigDecimal configCount = (BigDecimal) query.uniqueResult();
@@ -729,7 +729,7 @@ public class ItemDAO extends BaseDAO {
         }
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
 //        BigDecimal configCount = (BigDecimal) query.uniqueResult();
@@ -764,7 +764,7 @@ public class ItemDAO extends BaseDAO {
         }
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("UL_PART_NUMBER", ulPartNumber);
@@ -810,7 +810,7 @@ public class ItemDAO extends BaseDAO {
         }
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.addEntity(SnUpperLevel.class);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("llSerialNumber", serialNumber);
@@ -838,7 +838,7 @@ public class ItemDAO extends BaseDAO {
         sb.append("  AND (U.ULSN <> :ulsn) ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("llSerialNumber", serialNumber);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("llPartNumber", partNumber);
@@ -905,7 +905,7 @@ public class ItemDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(200);
         sql.append("SELECT ITEM_TYPE FROM G_ITEM_MASTER ");
         sql.append("where PART_NUMBER = :PART_NUMBER and BUSINESS_UNIT = :BUSINESS_UNIT ");
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("PART_NUMBER", partNumber);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         Object[] o = (Object[]) query.uniqueResult();
@@ -977,7 +977,7 @@ public class ItemDAO extends BaseDAO {
                 + "THIS \n"
                 + "where COMPUTEDLEVEL = (select max(COMPUTEDLEVEL) from THIS)");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 //        query.setParameter("ulSerialNumber", ulSerialNumber);
 //        query.setParameter("ulPartNumber", ulPartNumber);
         query.setParameter("llSerialNumber", llSerialNumber);
@@ -996,7 +996,7 @@ public class ItemDAO extends BaseDAO {
         sql.append("SET SN_LOWER_LEVEL.LL_SERIAL_NUMBER = :newllSerialNumber, SN_LOWER_LEVEL.LL_PART_NUMBER = :newllPartNumber ");
         sql.append("WHERE SN_LOWER_LEVEL.SN_LOWER_LEVEL_PK = :llPk ");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("newllSerialNumber", newllSerialNumber);
         query.setParameter("newllPartNumber", newllPartNumber);
         BigDecimal key = new BigDecimal(llPk);
@@ -1020,7 +1020,7 @@ public class ItemDAO extends BaseDAO {
 //        sql.append("AND RI.SUPPLIER = :supplierNumber ");
         sql.append("AND RI.BUSINESS_UNIT IN (:businessUnitList) ");
         
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("poNumber", poNumber);
         query.setParameter("poLine", poLine);
         query.setParameter("releaseNum", releaseNum);
@@ -1063,7 +1063,7 @@ public class ItemDAO extends BaseDAO {
         sb.append("and (BUSINESS_UNIT in (:BUSINESS_UNIT, :MBU))  ");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("PART_NUMBER", request.getPartNumber());
         query.setParameter("BUSINESS_UNIT", request.getBusinessUnit());
         query.setParameter("MBU", request.getMasterBusinessUnit());
@@ -1231,7 +1231,7 @@ public class ItemDAO extends BaseDAO {
         }
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         
         query.setParameter("pn", pn); 
@@ -1281,7 +1281,7 @@ public class ItemDAO extends BaseDAO {
         }
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         
         query.setParameter("pn", pn); 
@@ -1330,7 +1330,7 @@ public class ItemDAO extends BaseDAO {
         }
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         
         query.setParameter("pn", pn); 
@@ -1381,7 +1381,7 @@ public class ItemDAO extends BaseDAO {
         }
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         
         query.setParameter("pn", pn); 
@@ -1433,7 +1433,7 @@ public class ItemDAO extends BaseDAO {
         }
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         
         query.setParameter("pn", pn); 
@@ -1480,7 +1480,7 @@ public class ItemDAO extends BaseDAO {
         }
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         
         query.setParameter("pn", pn); 
@@ -3010,7 +3010,7 @@ public class ItemDAO extends BaseDAO {
         sql.append("AND  UL.BUSINESS_UNIT = :businessUnit ");
 
         
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("partNumber", ulPartNumber);
         query.setParameter("ulRev", ulRev);
         query.setParameter("ulsn", ulsn);
@@ -3039,7 +3039,7 @@ public class ItemDAO extends BaseDAO {
         sql.append("AND  LL.BUSINESS_UNIT = :businessUnit ");
 
         
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 //        query.setParameter("partNumber", partNumber);
         query.setParameter("llUlsn", llUlsn);
         query.setParameter("ulrev", ulrev);
@@ -3148,7 +3148,7 @@ public class ItemDAO extends BaseDAO {
         if(!isNullorEmpty(ulQuery)) {
             sql.append( ulQuery );
         }
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameter("businessUnit", req.getBusinessUnit());
         if(req.getLlSoftwareType() != null && req.getLlSoftwareType().size() > 0){
@@ -3688,7 +3688,7 @@ public class ItemDAO extends BaseDAO {
         }
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         
         query.setParameter("pn", pn); 

@@ -1,4 +1,4 @@
-// LINT_TAG 1A1D006AB154CBF1E010B46A70EBA40A68435B156C2B61233E707E95C0AE91B1
+// LINT_TAG 3635EB49C72537D6EE7BE03DBAE76D617F8CB8FB892F4EB18B7E2C630B178B96
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ public class DashboardDrillDownDTO extends BaseDTO {
     List<String> headers;
     List<String> displayKeys;
     String queryData;
+    Map<String, String> dataTypes;
 
     public List<Map<String, Object>> getData() {
         return data;
@@ -49,5 +50,13 @@ public class DashboardDrillDownDTO extends BaseDTO {
 
     public void setQueryData(String queryData) {
         this.queryData = queryData;
+    }
+
+    public Map<String, String> getDataTypes() {
+        return dataTypes;
+    }
+
+    public void setDataTypes(Map<String, String> dataTypes) {
+        this.dataTypes = dataTypes;
     }
 }

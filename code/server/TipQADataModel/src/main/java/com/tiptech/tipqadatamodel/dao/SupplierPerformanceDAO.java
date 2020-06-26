@@ -1,4 +1,4 @@
-// LINT_TAG 5550B2865F9A14D6ADD599CC557F40E63FC3584B3C2F3BA0AE12A5A935CB9BED
+// LINT_TAG F010B3E845DC404B782E87618146A2FD6CBD44B775964D34BF53E821ACC5A5D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -664,7 +664,7 @@ public class SupplierPerformanceDAO {
 
         cr.setProjection(Projections.rowCount());
         Long rowCount = (Long) cr.uniqueResult();
-        return (rowCount > 0L);
+        return (!(rowCount > 0L));
     }
     
 //    public void saveSrVendorRateQm(SrVendorRateQm srVendorRateQm) throws Exception {

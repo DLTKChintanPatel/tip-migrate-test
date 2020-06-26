@@ -1,4 +1,4 @@
-// LINT_TAG DE8D7C2533ED3A9DC8D304558B43967B4266BA85862FA3BDDA563633687EBDD2
+// LINT_TAG B6548FF744D3008EF6935BE259DB8B994F4E88AF011713A132184164AAFCC64E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -853,14 +853,12 @@ public class GtReportService {
         
         Map parameters = new HashMap();
         parameters.put("toolType", ((gtMaster.getGtype() != null) ? gtMaster.getGtype() : ""));
-        parameters.put("toolTypeDesc", "");
-        if(gtType != null) {
-            parameters.put("toolTypeDesc", gtType.getGtypeDesc());
-        }
+        parameters.put("toolTypeDesc", ((gtType != null && gtType.getGtypeDesc() != null) ? gtType.getGtypeDesc() : ""));
+
         
         GtStockRoom stockRoom = gtStockRoomDAO.duplicateStockRoom(gtMaster.getStockRoom(), buList);
         parameters.put("stockRoom", ((gtMaster.getStockRoom() != null) ? gtMaster.getStockRoom() : ""));
-        parameters.put("StockRoomDesc", "");
+        parameters.put("StockRoomDesc", ((stockRoom != null && stockRoom.getStockRoomDesc() != null) ? stockRoom.getStockRoomDesc() : ""));
         if(stockRoom != null) {
             parameters.put("StockRoomDesc", stockRoom.getStockRoomDesc());
         }

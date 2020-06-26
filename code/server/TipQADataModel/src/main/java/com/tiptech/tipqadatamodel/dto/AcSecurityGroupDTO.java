@@ -1,4 +1,4 @@
-// LINT_TAG 8741F313E2BB08E42E051A03B194FA1A7A7E7BA117FA27E2C5ADA2763B256350
+// LINT_TAG 87259E0D6F01DB3F1B85A2BE4372E93AFF417665EB943FFFF48545637624EFB7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,6 +51,7 @@ public class AcSecurityGroupDTO implements Serializable {
     private String allowAccessSupplierAudit;
     private String allowAcAuditTrail;
     private String allowAcLabelPrint;
+    private String allowFreeformToUser;
 
     public AcSecurityGroupDTO() {
     }
@@ -317,5 +318,13 @@ public class AcSecurityGroupDTO implements Serializable {
 
     public void setAllowAcLabelPrint(String allowAcLabelPrint) {
         this.allowAcLabelPrint = allowAcLabelPrint;
+    }
+
+    public String getAllowFreeformToUser() {
+        return allowFreeformToUser;
+    }
+
+    public void setAllowFreeformToUser(String allowFreeformToUser) {
+        this.allowFreeformToUser = allowFreeformToUser;
     }
 }

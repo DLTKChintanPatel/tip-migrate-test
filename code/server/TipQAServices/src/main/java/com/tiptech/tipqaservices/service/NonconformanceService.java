@@ -1,4 +1,4 @@
-// LINT_TAG 93640D65289C459DBECF222C544B976B75266DCCD64502763F77B131480DA972
+// LINT_TAG 6C6D4DFF315BF22BEFB0E72D8F584D8CD23229DA659A2D19E3D6DBD4F94F2081
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -236,7 +236,7 @@ import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.NcLetterLineNumberComparator;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
-import org.apache.commons.lang.ArrayUtils;
+import org.apache.commons.lang3.ArrayUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -3923,11 +3923,13 @@ public class NonconformanceService {
                 break;
             case CLS:
                 //do not allow lose if disposition codes prevent it.
-                validDispCode = getNcValidateDispositionCodes(
-                        nonconformObj.getNcsn(),
-                        nonconformObj.getBusinessUnit(),
-                        req.isFromInterface(),
-                        finalStatus);
+                if (req.getUserAcceptedAllWarnings() == false) {
+                    validDispCode = getNcValidateDispositionCodes(
+                            nonconformObj.getNcsn(),
+                            nonconformObj.getBusinessUnit(),
+                            req.isFromInterface(),
+                            finalStatus);
+                }
                 if(!isNullorEmpty(validDispCode.getMessage())){
                     response.setMessage(validDispCode.getMessage());
                 } else {
@@ -6903,7 +6905,7 @@ public class NonconformanceService {
         List<NcLineDataDTO> ncLines = nonconformanceLineDAO.getOrderedNCLineDispositions(ncsn, businessUnit);
         for(NcLineDataDTO line : ncLines) {
             GDispCodes disp = dispositionCodesDAO.getDisposition(line.getDisposition(), businessUnitList);
-            if(disp != null && ("P").equals(disp.getMrpDisCode()) && NonconformanceStatus.CLS.equals(nextStatus)){
+            if(disp != null && ("P").equals(disp.getMrpDisCode())) {
                 if(("WD").equals(nonconform.getNcStatus())){
                     response.setMessage("DISPOSITION_PREVENT_CLOSURE_ON_WD");
                 } else if(("WCL").equals(nonconform.getNcStatus())) {

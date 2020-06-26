@@ -1,4 +1,4 @@
-// LINT_TAG 3505DBB167AE29CDCAF2BB804BDEE3D62B002FE555F935DE12C5A8E64A3D7EA8
+// LINT_TAG B5CDAE5F70B79A0954BA5E4A40DC9C2CAAE0CA14C23092471B2A9D1705AB57C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -95,6 +95,7 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -388,8 +389,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
                         StgCommCode stgCommodity = new StgCommCode();
                         stgCommodity.setCommRefNum(commRefNum);
-                        stgCommodity.setCommDesc((String) queryResult[1]);
-                        stgCommodity.setHostOrganization((String) queryResult[2]);
+                        stgCommodity.setCommDesc(Objects.toString(queryResult[1], null));
+                        stgCommodity.setHostOrganization(Objects.toString(queryResult[2], null));
                         hostRecordDate = (Date) queryResult[3];
 
                         stgCommodity.setBusinessUnit(agentInfo.getBusinessUnit());
@@ -451,41 +452,41 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
     private void populateItemMasterFromView(StgItemMaster stgItemMaster, Object[] queryResult, boolean deltekRevisionInControl) {
-        String partNumber = (String) queryResult[3];
-        stgItemMaster.setHostOrganization(queryResult[27].toString());
+        String partNumber = Objects.toString(queryResult[3], null);
+        stgItemMaster.setHostOrganization(Objects.toString(queryResult[27], null));
         stgItemMaster.setPartNumber(partNumber);
         int fieldNo = 4;
-        stgItemMaster.setPartPlanner((String) queryResult[fieldNo++]);
-        stgItemMaster.setClassCode((String) queryResult[fieldNo++]);
+        stgItemMaster.setPartPlanner(Objects.toString(queryResult[fieldNo++], null));
+        stgItemMaster.setClassCode(Objects.toString(queryResult[fieldNo++], null));
 
         if(deltekRevisionInControl) {
             fieldNo++;
-            stgItemMaster.setPartRevision(queryResult[26].toString());
+            stgItemMaster.setPartRevision(Objects.toString(queryResult[26], null));
         } else {
-            stgItemMaster.setPartRevision((String) queryResult[fieldNo++]);
+            stgItemMaster.setPartRevision(Objects.toString(queryResult[fieldNo++], null));
         }
-        stgItemMaster.setPartDesc((String) queryResult[fieldNo++]);
+        stgItemMaster.setPartDesc(Objects.toString(queryResult[fieldNo++], null));
         fieldNo++;
-        stgItemMaster.setPartBuyer((String) queryResult[fieldNo++]);
-        stgItemMaster.setProdGroup((String) queryResult[fieldNo++]);
+        stgItemMaster.setPartBuyer(Objects.toString(queryResult[fieldNo++], null));
+        stgItemMaster.setProdGroup(Objects.toString(queryResult[fieldNo++], null));
 
-        stgItemMaster.setCommRefNum((String) queryResult[fieldNo++]);
+        stgItemMaster.setCommRefNum(Objects.toString(queryResult[fieldNo++], null));
         BigDecimal partStdCost = (BigDecimal) queryResult[fieldNo++];
         stgItemMaster.setPartStdCost(partStdCost);
-        stgItemMaster.setInvCode((String) queryResult[fieldNo++]);
-        stgItemMaster.setFactoryCode((String) queryResult[fieldNo++]);
+        stgItemMaster.setInvCode(Objects.toString(queryResult[fieldNo++], null));
+        stgItemMaster.setFactoryCode(Objects.toString(queryResult[fieldNo++], null));
         Long selfLife = Long.valueOf(String.valueOf(queryResult[fieldNo++]));
         stgItemMaster.setShelfLife(selfLife);
-        stgItemMaster.setTraceBySerialNumber((String) queryResult[fieldNo++]);
-        stgItemMaster.setTraceByLotCode((String) queryResult[fieldNo++]);
-        stgItemMaster.setTraceByDateCode(queryResult[fieldNo++].toString());
-        stgItemMaster.setTraceByReceiverNumber(queryResult[fieldNo++].toString());
-        stgItemMaster.setUnitOfMeasure(queryResult[fieldNo++].toString());
-        stgItemMaster.setModelNumber((String) queryResult[fieldNo++]);
-        stgItemMaster.setItemMake((String) queryResult[fieldNo++]);
-        stgItemMaster.setItemBuy((String) queryResult[fieldNo++]);
-        stgItemMaster.setInspRequired( (String) queryResult[fieldNo++]);
-        stgItemMaster.setRiPlanningRequired(queryResult[fieldNo].toString());
+        stgItemMaster.setTraceBySerialNumber(Objects.toString(queryResult[fieldNo++], null));
+        stgItemMaster.setTraceByLotCode(Objects.toString(queryResult[fieldNo++], null));
+        stgItemMaster.setTraceByDateCode(Objects.toString(queryResult[fieldNo++], null));
+        stgItemMaster.setTraceByReceiverNumber(Objects.toString(queryResult[fieldNo++], null));
+        stgItemMaster.setUnitOfMeasure(Objects.toString(queryResult[fieldNo++], null));
+        stgItemMaster.setModelNumber(Objects.toString(queryResult[fieldNo++], null));
+        stgItemMaster.setItemMake(Objects.toString(queryResult[fieldNo++], null));
+        stgItemMaster.setItemBuy(Objects.toString(queryResult[fieldNo++], null));
+        stgItemMaster.setInspRequired( Objects.toString(queryResult[fieldNo++], null));
+        stgItemMaster.setRiPlanningRequired(Objects.toString(queryResult[fieldNo], null));
     }
 
     @Override
@@ -590,21 +591,21 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
     private void populateWorkOrderFromView(StgWorkOrder stgWorkOrder, Object[] queryResult) {
-        stgWorkOrder.setWorkOrder((String) queryResult[0]);
-        stgWorkOrder.setPartNumber((String) queryResult[1]);
+        stgWorkOrder.setWorkOrder(Objects.toString(queryResult[0], null));
+        stgWorkOrder.setPartNumber(Objects.toString(queryResult[1], null));
         stgWorkOrder.setOrderQty((BigDecimal) queryResult[2]);
-        stgWorkOrder.setProject((String) queryResult[3]);
+        stgWorkOrder.setProject(Objects.toString(queryResult[3], null));
         stgWorkOrder.setJobDate((Date) queryResult[4]);
         stgWorkOrder.setSchCompleteDate((Date) queryResult[5]);
-        stgWorkOrder.setPlanner((String) queryResult[6]);
-        stgWorkOrder.setPartRevision((String) queryResult[7]);
+        stgWorkOrder.setPlanner(Objects.toString(queryResult[6], null));
+        stgWorkOrder.setPartRevision(Objects.toString(queryResult[7], null));
         stgWorkOrder.setPartStdCost((BigDecimal) queryResult[8]);
         stgWorkOrder.setConfigEffDate((Date) queryResult[12]);
         stgWorkOrder.setBomConfigId(StringHelper.getStringValueFromQueryResult(queryResult[13]));
-        stgWorkOrder.setHostOrganization((String) queryResult[14]);
+        stgWorkOrder.setHostOrganization(Objects.toString(queryResult[14], null));
         stgWorkOrder.setWorkSupervisor(StringHelper.getStringValueFromQueryResult(queryResult[16]));
         stgWorkOrder.setWorkOrderStatus(StringHelper.getStringValueFromQueryResult(queryResult[17], "REL"));
-        stgWorkOrder.setWarehouse((String) queryResult[23]);
+        stgWorkOrder.setWarehouse(Objects.toString(queryResult[23], null));
         stgWorkOrder.setWorkOrderType(StringHelper.getStringValueFromQueryResult(queryResult[25], "P"));
 
     }
@@ -1481,7 +1482,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgOperation.generateDefaultValues(agentInfo);
                         stgOperation.setHostLastImportDate(dateUtils.getCurrentDBDate());
                         stgOperation.setHostLastModifiedDate(hostRecordDate);
-                        stgOperation.setHostOrganization(queryResult[1].toString());
+                        stgOperation.setHostOrganization(Objects.toString(queryResult[1], null));
                         stgOperation.setOperationCode(StringHelper.getStringValueFromQueryResult(queryResult[9]));
                         response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, logs);
                         if (canUpdateCurrentDate(hostRecordDate, currentDate)) {
@@ -1514,14 +1515,14 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
     private void populateWoOperationStepsFromView(StgWorkOrderOperationSteps stgWorkOrderOperationSteps, Object[] queryResult) {
-        stgWorkOrderOperationSteps.setOpControlInspection((String)queryResult[5]);
-        stgWorkOrderOperationSteps.setOpControlManufacturing((String) queryResult[6]);
-        stgWorkOrderOperationSteps.setOpControlOsp((String) queryResult[7]);
-        stgWorkOrderOperationSteps.setOperationCode((String) queryResult[9]);
+        stgWorkOrderOperationSteps.setOpControlInspection(Objects.toString(queryResult[5], null));
+        stgWorkOrderOperationSteps.setOpControlManufacturing(Objects.toString(queryResult[6], null));
+        stgWorkOrderOperationSteps.setOpControlOsp(Objects.toString(queryResult[7], null));
+        stgWorkOrderOperationSteps.setOperationCode(Objects.toString(queryResult[9], null));
         stgWorkOrderOperationSteps.setStepOrder(stgWorkOrderOperationSteps.convertToLong(queryResult[10]));
         stgWorkOrderOperationSteps.setStepOrderSub(stgWorkOrderOperationSteps.convertToLong(queryResult[11]));
-        stgWorkOrderOperationSteps.setWorkCenter((String) queryResult[13]);
-        stgWorkOrderOperationSteps.setStepOrderDesc((String) queryResult[15]);
+        stgWorkOrderOperationSteps.setWorkCenter(Objects.toString(queryResult[13], null));
+        stgWorkOrderOperationSteps.setStepOrderDesc(Objects.toString(queryResult[15], null));
         stgWorkOrderOperationSteps.setLaunchExternalType("N");
         stgWorkOrderOperationSteps.setAltOperation("N");
 
@@ -1755,9 +1756,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 currentDate = lastRan;
                 for (Object[] queryResult : hostVendor) {
                     hostRecordDate = (Date) queryResult[0];
-                    String vNumber = (String) queryResult[1];
-                    String vType = (String) queryResult[3];
-                    String vName = (String) queryResult[2];
+                    String vNumber = Objects.toString(queryResult[1], null);
+                    String vType = Objects.toString(queryResult[3], null);
+                    String vName = Objects.toString(queryResult[2], null);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Vendor record: vNumber " + vNumber,logs);
                     StgVendor stgVendor = new StgVendor();
@@ -1771,7 +1772,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     stgVendor.setHostLastModifiedDate(hostRecordDate);
                     stgVendor.setHostLastImportDate(dateUtils.getCurrentDBDate());
                     stgVendor.setHostMrpType(agentInfo.getMrpType());
-                    stgVendor.setHostOrganization(queryResult[4].toString());
+                    stgVendor.setHostOrganization(Objects.toString(queryResult[4], null));
                     response = stgVendorDAO.saveVendor(stgVendor, true, logId, agentInfo, logs);
                     if (canUpdateCurrentDate(hostRecordDate, currentDate)) {
                         currentDate = hostRecordDate;
@@ -1825,29 +1826,29 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     StgVendorSites vendorSites = new StgVendorSites();
                     vendorSites.setTransType("A");
                     int index = 0;
-                    String vNumber = (String) queryResult[index++];
-                    String siteCode = (String) queryResult[index++];
+                    String vNumber = Objects.toString(queryResult[index++], null);
+                    String siteCode = Objects.toString(queryResult[index++], null);
                     vendorSites.setvNumber(vNumber);
                     vendorSites.setSiteCode(siteCode);
-                    vendorSites.setAdd1((String) queryResult[index++]);
-                    vendorSites.setAdd2((String) queryResult[index++]);
-                    vendorSites.setAdd3((String) queryResult[index++]);
-                    vendorSites.setCity((String) queryResult[index++]);
-                    vendorSites.setState((String) queryResult[index++]);
-                    vendorSites.setZip((String) queryResult[index++]);
-                    vendorSites.setProvince((String) queryResult[index++]);
-                    vendorSites.setCounty((String) queryResult[index++]);
-                    vendorSites.setCountry((String) queryResult[index++]);
-                    vendorSites.setPhone((String) queryResult[index++]);
-                    vendorSites.setFax((String) queryResult[index++]);
-                    vendorSites.setWww((String) queryResult[index++]);
-                    vendorSites.setContact1((String) queryResult[index++]);
-                    vendorSites.setContact1Phone((String) queryResult[index++]);
-                    vendorSites.setContact1Email((String) queryResult[index++]);
-                    vendorSites.setContact2((String) queryResult[index++]);
-                    vendorSites.setContact2Phone((String) queryResult[index++]);
-                    vendorSites.setContact2Email((String) queryResult[index++]);
-                    String usageForReport = (String) queryResult[index++];
+                    vendorSites.setAdd1(Objects.toString(queryResult[index++], null));
+                    vendorSites.setAdd2(Objects.toString(queryResult[index++], null));
+                    vendorSites.setAdd3(Objects.toString(queryResult[index++], null));
+                    vendorSites.setCity(Objects.toString(queryResult[index++], null));
+                    vendorSites.setState(Objects.toString(queryResult[index++], null));
+                    vendorSites.setZip(Objects.toString(queryResult[index++], null));
+                    vendorSites.setProvince(Objects.toString(queryResult[index++], null));
+                    vendorSites.setCounty(Objects.toString(queryResult[index++], null));
+                    vendorSites.setCountry(Objects.toString(queryResult[index++], null));
+                    vendorSites.setPhone(Objects.toString(queryResult[index++], null));
+                    vendorSites.setFax(Objects.toString(queryResult[index++], null));
+                    vendorSites.setWww(Objects.toString(queryResult[index++], null));
+                    vendorSites.setContact1(Objects.toString(queryResult[index++], null));
+                    vendorSites.setContact1Phone(Objects.toString(queryResult[index++], null));
+                    vendorSites.setContact1Email(Objects.toString(queryResult[index++], null));
+                    vendorSites.setContact2(Objects.toString(queryResult[index++], null));
+                    vendorSites.setContact2Phone(Objects.toString(queryResult[index++], null));
+                    vendorSites.setContact2Email(Objects.toString(queryResult[index++], null));
+                    String usageForReport = Objects.toString(queryResult[index++], null);
                     vendorSites.setUseForReports(isNull(usageForReport) ? "F" : usageForReport);
                     if("T".equals(usageForReport) ||  (!isNull(deltekSupplierSiteCode) && siteCode.equals(deltekSupplierSiteCode)) ) {
                         vendorSites.setUseForReports("T");
@@ -1926,7 +1927,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     for (Object[] queryResult : hostProjects) {
                         Date hostAbbrvTimeStamp = (Date) queryResult[0];
                         Date hostProjTimeStamp = (Date) queryResult[1];
-                        String project = (String) queryResult[2];
+                        String project = Objects.toString(queryResult[2], null);
                         
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Project record: " + project, logs);
@@ -1935,14 +1936,14 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgProject.setTransType("A");
                         stgProject.setrStatus("A");
                         stgProject.setBusinessUnit(agentInfo.getBusinessUnit());
-                        stgProject.setHostOrganization(queryResult[5].toString());
+                        stgProject.setHostOrganization(Objects.toString(queryResult[5], null));
                         stgProject.setHostLastImportDate(dateUtils.getDateTime());
                         stgProject.setHostMrpType(agentInfo.getMrpType());
                         stgProject.setHostLastModifiedDate(hostProjTimeStamp);
                         stgProject.setProject(project);
-                        stgProject.setContract((String) queryResult[3]);
-                        stgProject.setPriorityRating((String) queryResult[4]);
-                        stgProject.setProjectDesc((String) queryResult[6]);
+                        stgProject.setContract(Objects.toString(queryResult[3], null));
+                        stgProject.setPriorityRating(Objects.toString(queryResult[4], null));
+                        stgProject.setProjectDesc(Objects.toString(queryResult[6], null));
                         stgProject.setUseProjMrbAppr("F");
 
                         response = stgProjectDAO.saveProject(stgProject, true, logId, agentInfo, logs);
@@ -2126,10 +2127,10 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return response;
     }
     StgPoLineItem getStgPoLineItemObject (Object[] queryResult, AgentInfoDTO agentInfo) throws Exception {
-        String poNumber = (String) queryResult[3];
+        String poNumber = Objects.toString(queryResult[3], null);
         StgPoLineItem stgPoLineItem = new StgPoLineItem();
-        String poLineStatus = queryResult[14].toString();
-        String orgId = queryResult[23].toString();
+        String poLineStatus = Objects.toString(queryResult[14], null);
+        String orgId = Objects.toString(queryResult[23], null);
         long poLine = ((Number) queryResult[5]).longValue();
 
         if ("V".equals(poLineStatus)) {
@@ -2152,14 +2153,14 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgPoLineItem.setScheduleDate((Date) queryResult[8]);
         stgPoLineItem.setDateMrpNeeded((Date) queryResult[9]);
         stgPoLineItem.setDateOrgPromised((Date) queryResult[10]);
-        stgPoLineItem.setPartNumber((String) queryResult[11]);
-        stgPoLineItem.setPartRevision((String) queryResult[12]);
-        stgPoLineItem.setSupplier((String) queryResult[13]);
-        stgPoLineItem.setSiteCode((String) queryResult[27]);
-        stgPoLineItem.setSupplierPartNumber((String) queryResult[25]);
+        stgPoLineItem.setPartNumber(Objects.toString(queryResult[11], null));
+        stgPoLineItem.setPartRevision(Objects.toString(queryResult[12], null));
+        stgPoLineItem.setSupplier(Objects.toString(queryResult[13], null));
+        stgPoLineItem.setSiteCode(Objects.toString(queryResult[27], null));
+        stgPoLineItem.setSupplierPartNumber(Objects.toString(queryResult[25], null));
         stgPoLineItem.setPoLineStatus(poLineStatus);
-        stgPoLineItem.setInspRequired((String) queryResult[15]);
-        stgPoLineItem.setPurchaseType((String) queryResult[18]);
+        stgPoLineItem.setInspRequired(Objects.toString(queryResult[15], null));
+        stgPoLineItem.setPurchaseType(Objects.toString(queryResult[18], null));
         stgPoLineItem.setTransType("A");
         stgPoLineItem.setBusinessUnit(agentInfo.getBusinessUnit());
         stgPoLineItem.setHostLastImportDate(dateUtils.getCurrentDBDate());
@@ -2251,13 +2252,13 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         return response;
     }
     StgPoLineItemClause getStgPoLineItemClauseObject(Object[] queryResults, AgentInfoDTO agentInfo) throws Exception {
-        String clauseCode = queryResults[4].toString();
-        String clauseDes = queryResults[5].toString();
+        String clauseCode = Objects.toString(queryResults[4], null);
+        String clauseDes = Objects.toString(queryResults[5], null);
         StgPoLineItemClause stgPoLineItemClause = new StgPoLineItemClause();
 
         Number poLine = (Number) queryResults[3];
         stgPoLineItemClause.setBusinessUnit(agentInfo.getBusinessUnit());
-        stgPoLineItemClause.setPoNumber(queryResults[2].toString());
+        stgPoLineItemClause.setPoNumber(Objects.toString(queryResults[2], null));
         stgPoLineItemClause.setPoLine(poLine.longValue());
         stgPoLineItemClause.setClauseCode(clauseCode);
         stgPoLineItemClause.setClauseDesc(clauseDes);
@@ -2268,13 +2269,13 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgPoLineItemClause.setHostLastImportDate(dateUtils.getCurrentDBDate());
         stgPoLineItemClause.setHostMrpType(agentInfo.getMrpType());
         stgPoLineItemClause.setHostLastModifiedDate((Date) queryResults[0]);
-        stgPoLineItemClause.setHostOrganization(queryResults[8].toString());
+        stgPoLineItemClause.setHostOrganization(Objects.toString(queryResults[8], null));
 
         return stgPoLineItemClause;
     }
     StgClauseCode getStgClauseCodeObject(Object[] queryResults, AgentInfoDTO agentInfo) throws Exception {
         StgClauseCode stgClauseCode = new StgClauseCode();
-        stgClauseCode.setClauseCode(queryResults[4].toString());
+        stgClauseCode.setClauseCode(Objects.toString(queryResults[4], null));
         stgClauseCode.setClauseDesc((String) queryResults[5]);
         stgClauseCode.setClauseText((String) queryResults[6]);
         stgClauseCode.setTransType("A");
@@ -2282,7 +2283,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgClauseCode.setBusinessUnit(agentInfo.getBusinessUnit());
         stgClauseCode.setHostLastImportDate(dateUtils.getCurrentDBDate());
         stgClauseCode.setHostLastModifiedDate((Date) queryResults[1]);
-        stgClauseCode.setHostOrganization( queryResults[8].toString());
+        stgClauseCode.setHostOrganization( Objects.toString(queryResults[8], null));
         stgClauseCode.setHostMrpType(agentInfo.getMrpType());
         return stgClauseCode;
     }
@@ -2326,7 +2327,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     currentStdTxtTimeStamp = stdTxtTimeStamp;
 
                     for (Object[] queryResults : hostQualityClause) {
-                        String clauseCode = queryResults[4].toString();
+                        String clauseCode = Objects.toString(queryResults[4], null);
 
                         GClauseCode gClauseCode = stgPoLineDAO.getClauseCode(agentInfo.getBusinessUnit(), clauseCode);
                         if (isNull(gClauseCode)) {
@@ -2480,11 +2481,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgRouting.setHostLastModifiedDate(hostRecordDate);
                         stgRouting.setHostOrganization((queryResult[1] != null)? queryResult[1].toString() : "");
 
-                        stgRouting.setRouteCode((String) queryResult[3]);
-                        stgRouting.setRouteDesc((String) queryResult[4]);
-                        stgRouting.setMrpRouteRev((String) queryResult[5]);
-                        stgRouting.setRouteType((String) queryResult[6]);
-                        stgRouting.setRouteReleased((String) queryResult[7]);
+                        stgRouting.setRouteCode(Objects.toString(queryResult[3], null));
+                        stgRouting.setRouteDesc(Objects.toString(queryResult[4], null));
+                        stgRouting.setMrpRouteRev(Objects.toString(queryResult[5], null));
+                        stgRouting.setRouteType(Objects.toString(queryResult[6], null));
+                        stgRouting.setRouteReleased(Objects.toString(queryResult[7], null));
 
                         stgRouting.setStepOrder((queryResult[11] != null)? ((Number)queryResult[11]).longValue() : 0L); // default not given
 
@@ -2569,8 +2570,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         stgOperation.setHostMrpType(agentInfo.getMrpType());
                         stgOperation.setHostLastImportDate(dateUtils.getCurrentDBDate());
                         stgOperation.setHostLastModifiedDate(hostRecordDate);
-                        stgOperation.setHostOrganization(queryResult[1].toString());
-                        stgOperation.setOperationCode((String) queryResult[2]);
+                        stgOperation.setHostOrganization(Objects.toString(queryResult[1], null));
+                        stgOperation.setOperationCode(Objects.toString(queryResult[2], null));
                         stgOperation.setOperationDesc((queryResult[3] != null) ? queryResult[3].toString() : "");
 
                         response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, logs);
@@ -2673,31 +2674,32 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     private void populateReceiverFromView(StgReceiver stgReceiver, Object[] queryResult, Boolean unitOfMeasure) {
         stgReceiver.setHostLastModifiedDate((Date) queryResult[0]);
         Long receiptLine = stgReceiver.convertToLong(queryResult[5]);
-        stgReceiver.setReceiverNum((String) queryResult[6]);
-        stgReceiver.setPartNumber((String) queryResult[8]);
-        stgReceiver.setPartRevision((String) queryResult[9]);
-        stgReceiver.setSupplier((String) queryResult[10]);
-        stgReceiver.setSiteCode((String) queryResult[11]);
-        stgReceiver.setManufacturer((String) queryResult[12]);
-        stgReceiver.setProject((String) queryResult[13]);
-        stgReceiver.setPoNumber((String) queryResult[14]);
+        stgReceiver.setReceiverNum(Objects.toString(queryResult[6], null));
+        stgReceiver.setPartNumber(Objects.toString(queryResult[8], null));
+        stgReceiver.setPartRevision(Objects.toString(queryResult[9], null));
+        stgReceiver.setSupplier(Objects.toString(queryResult[10], null));
+        stgReceiver.setSiteCode(Objects.toString(queryResult[11], null));
+        stgReceiver.setManufacturer(Objects.toString(queryResult[12], null));
+        stgReceiver.setProject(Objects.toString(queryResult[13], null));
+        stgReceiver.setPoNumber(Objects.toString(queryResult[14], null));
         Long lineNumber =  stgReceiver.convertToLong(queryResult[15]);
         Long releaseNum =  stgReceiver.convertToLong(queryResult[16]);
         Long shipmentNum =  stgReceiver.convertToLong(queryResult[17]);
-        stgReceiver.setCommRefNum((String) queryResult[21]);
-        stgReceiver.setHostOrderNumber(queryResult[22].toString());
-        stgReceiver.setInspRequired(queryResult[23].toString());
-        BigDecimal lotQty = (BigDecimal) queryResult[24];
+        stgReceiver.setCommRefNum(Objects.toString(queryResult[21], null));
+        stgReceiver.setHostOrderNumber(Objects.toString(queryResult[22], null));
+        stgReceiver.setInspRequired(Objects.toString(queryResult[23], null));
+        BigDecimal lotQty = (BigDecimal) queryResult[18];
+        lotQty = ((lotQty == null) ? (BigDecimal) queryResult[24] : lotQty);
         BigDecimal lotQtyUom = (BigDecimal) queryResult[25];
         stgReceiver.setDateRec((Date) queryResult[27]);
         stgReceiver.setDueDate((Date) queryResult[28]);
-        stgReceiver.setFactoryCode((String) queryResult[31]);
-        stgReceiver.setLocation((String) queryResult[32]);
-        stgReceiver.setWarehouse((String) queryResult[34]);
+        stgReceiver.setFactoryCode(Objects.toString(queryResult[31], null));
+        stgReceiver.setLocation(Objects.toString(queryResult[32], null));
+        stgReceiver.setWarehouse(Objects.toString(queryResult[34], null));
         stgReceiver.setDateCompleted((Date)queryResult[35]);
-        stgReceiver.setPartBuyer((String) queryResult[36]);
-        stgReceiver.setHostOrganization(queryResult[39].toString());
-        stgReceiver.setUnitOfMeasure((String) queryResult[40]);
+        stgReceiver.setPartBuyer(Objects.toString(queryResult[36], null));
+        stgReceiver.setHostOrganization(Objects.toString(queryResult[39], null));
+        stgReceiver.setUnitOfMeasure(Objects.toString(queryResult[40], null));
 
         if(BigDecimal.ZERO.compareTo(lotQty) == 0) {
             stgReceiver.setTransType("D");
@@ -2834,7 +2836,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
     private void populateSerialNumRecordFromVew(StgSerialNum serialNum, Object[] queryResult, Boolean unitOfMeasure) {
-        serialNum.setDateCode((String) queryResult[1]);
+        serialNum.setDateCode(Objects.toString(queryResult[1], null));
         BigDecimal quantity = null;
         if(!isNull(unitOfMeasure) && unitOfMeasure) {
             quantity = (BigDecimal) queryResult[3];
@@ -2842,9 +2844,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             quantity = (BigDecimal) queryResult[2];
         }
         serialNum.setQuantity(quantity);
-        serialNum.setLotCode( (String) queryResult[6]);
-        serialNum.setAction((String) queryResult[7]);
-        serialNum.setSerialNumber((String) queryResult[5]);
+        serialNum.setLotCode( Objects.toString(queryResult[6], null));
+        serialNum.setAction(Objects.toString(queryResult[7], null));
+        serialNum.setSerialNumber(Objects.toString(queryResult[5], null));
         serialNum.setHostSerialLotSubKey(convertBigDecimalToLong(queryResult[9]));
     }
 
@@ -3104,37 +3106,37 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
     private void populateSnTranStampFromView(IntSnTransTmp intSnTransTmp, Object[] queryResult) {
         int fieldNo = 0;
-        intSnTransTmp.setPartNumber((String) queryResult[fieldNo++]);
-        intSnTransTmp.setSerialnum((String) queryResult[fieldNo++]);
-        intSnTransTmp.setWorkOrder((String) queryResult[fieldNo++]);
+        intSnTransTmp.setPartNumber(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setSerialnum(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setWorkOrder(Objects.toString(queryResult[fieldNo++], null));
         fieldNo++; // timestamp
-        intSnTransTmp.setOperation((String) queryResult[fieldNo++]);
+        intSnTransTmp.setOperation(Objects.toString(queryResult[fieldNo++], null));
         intSnTransTmp.setAttachmentGrp(convertBigDecimalToLong(queryResult[fieldNo++]));
         intSnTransTmp.setOpdatetime((Date) queryResult[fieldNo++]);
-        intSnTransTmp.setOperator((String) queryResult[fieldNo++]);
-        intSnTransTmp.setDefectnum((String) queryResult[fieldNo++]);
-        intSnTransTmp.setComponent((String) queryResult[fieldNo++]);
-        intSnTransTmp.setDesignate((String) queryResult[fieldNo++]);
-        intSnTransTmp.setCompvend((String) queryResult[fieldNo++]);
+        intSnTransTmp.setOperator(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setDefectnum(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setComponent(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setDesignate(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setCompvend(Objects.toString(queryResult[fieldNo++], null));
         intSnTransTmp.setTransTmpMtsn((Long) queryResult[fieldNo++]);
-        intSnTransTmp.setOperresp((String) queryResult[fieldNo++]);
+        intSnTransTmp.setOperresp(Objects.toString(queryResult[fieldNo++], null));
         intSnTransTmp.setQueTimeHrs((BigDecimal) queryResult[fieldNo++]); //15
-        intSnTransTmp.setRetestInsp((String) queryResult[fieldNo++]);
+        intSnTransTmp.setRetestInsp(Objects.toString(queryResult[fieldNo++], null));
         intSnTransTmp.setDefectQty(convertBigDecimalToLong(queryResult[fieldNo++]));
         BigDecimal ncSn =  (BigDecimal) queryResult[fieldNo++];
         intSnTransTmp.setNcsn(ncSn == null ? null : ncSn.longValue());
         BigDecimal chamber =  (BigDecimal) queryResult[fieldNo++];
         intSnTransTmp.setChamber(chamber == null ? null : chamber.byteValue());
-        intSnTransTmp.setTestSet((String) queryResult[fieldNo++]);
+        intSnTransTmp.setTestSet(Objects.toString(queryResult[fieldNo++], null));
         BigDecimal system =  (BigDecimal) queryResult[fieldNo++];
         intSnTransTmp.setSystem(system == null ? null : system.byteValue());
-        intSnTransTmp.setStation((String) queryResult[fieldNo++]);
+        intSnTransTmp.setStation(Objects.toString(queryResult[fieldNo++], null));
         BigDecimal channel = (BigDecimal) queryResult[fieldNo++];
         intSnTransTmp.setChannel(channel == null ? null : channel.byteValue());
-        intSnTransTmp.setCycle((String) queryResult[fieldNo++]);
-        intSnTransTmp.setTemp((String) queryResult[fieldNo++]);
-        intSnTransTmp.setVoltage((String) queryResult[fieldNo++]);
-        intSnTransTmp.setVib((String) queryResult[fieldNo++]);
+        intSnTransTmp.setCycle(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setTemp(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setVoltage(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setVib(Objects.toString(queryResult[fieldNo++], null));
         intSnTransTmp.setNotesMtsn(convertBigDecimalToLong(queryResult[fieldNo++]));
         intSnTransTmp.setFailureSn(convertBigDecimalToLong(queryResult[fieldNo++]));
         intSnTransTmp.setFailureGrouping(convertBigDecimalToLong(queryResult[fieldNo++]));
@@ -3145,47 +3147,47 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         intSnTransTmp.setEssSetPosition(convertBigDecimalToLong(queryResult[fieldNo++]));
         intSnTransTmp.setEssSetPosition(convertBigDecimalToLong(queryResult[fieldNo++]));  //35
         intSnTransTmp.setDefectPopupSn(convertBigDecimalToLong(queryResult[fieldNo++]));
-        intSnTransTmp.setTestCycle((String) queryResult[fieldNo++]);
-        intSnTransTmp.setTestTime((String) queryResult[fieldNo++]);
-        intSnTransTmp.setEti((String) queryResult[fieldNo++]);
-        intSnTransTmp.setFailDepOnEnv((String) queryResult[fieldNo++]);
-        intSnTransTmp.setAmbient((String) queryResult[fieldNo++]);
-        intSnTransTmp.setBurninTemp((String) queryResult[fieldNo++]);
-        intSnTransTmp.setBurninTempDesc((String) queryResult[fieldNo++]);
-        intSnTransTmp.setVibrLvl((String) queryResult[fieldNo++]);
-        intSnTransTmp.setVibrLvlDesc((String) queryResult[fieldNo++]);
-        intSnTransTmp.setOtherEnv((String) queryResult[fieldNo++]);
-        intSnTransTmp.setBit((String) queryResult[fieldNo++]);
-        intSnTransTmp.setFunctional((String) queryResult[fieldNo++]);
-        intSnTransTmp.setAtp((String) queryResult[fieldNo++]);
-        intSnTransTmp.setAte((String) queryResult[fieldNo++]);
-        intSnTransTmp.setVisual((String) queryResult[fieldNo++]);
-        intSnTransTmp.setPhotometrics((String) queryResult[fieldNo++]);
-        intSnTransTmp.setOtherDetect((String) queryResult[fieldNo++]);
-        intSnTransTmp.setOtherDetectDesc((String) queryResult[fieldNo++]);
+        intSnTransTmp.setTestCycle(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setTestTime(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setEti(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setFailDepOnEnv(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setAmbient(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setBurninTemp(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setBurninTempDesc(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setVibrLvl(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setVibrLvlDesc(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setOtherEnv(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setBit(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setFunctional(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setAtp(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setAte(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setVisual(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setPhotometrics(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setOtherDetect(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setOtherDetectDesc(Objects.toString(queryResult[fieldNo++], null));
         fieldNo++;
         fieldNo++;
-        intSnTransTmp.setPartRev((String) queryResult[fieldNo++]);
-        intSnTransTmp.setPrevWorkOrder((String) queryResult[fieldNo++]);
-        intSnTransTmp.setNcnumber((String) queryResult[fieldNo++]);
-        intSnTransTmp.setNcLetter((String) queryResult[fieldNo++]);
+        intSnTransTmp.setPartRev(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setPrevWorkOrder(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setNcnumber(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setNcLetter(Objects.toString(queryResult[fieldNo++], null));
         intSnTransTmp.setLineQty(convertBigDecimalToLong(queryResult[fieldNo++]));
         fieldNo++;
         fieldNo++;
-        intSnTransTmp.setWorkCenter((String) queryResult[fieldNo++]);
-        intSnTransTmp.setDateCode((String) queryResult[fieldNo++]);
-        intSnTransTmp.setAccepted((String) queryResult[fieldNo++]);
+        intSnTransTmp.setWorkCenter(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setDateCode(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setAccepted(Objects.toString(queryResult[fieldNo++], null));
         intSnTransTmp.setDateCodeQuantity(convertBigDecimalToLong(queryResult[fieldNo++]));
-        intSnTransTmp.setLotCode((String) queryResult[fieldNo++]);
+        intSnTransTmp.setLotCode(Objects.toString(queryResult[fieldNo++], null));
         fieldNo++;
         fieldNo++;
         fieldNo++;
         fieldNo++;
-        intSnTransTmp.setStoredUid((String) queryResult[fieldNo++]);
-        intSnTransTmp.setRawUid((String) queryResult[fieldNo++]);
-        intSnTransTmp.setConcatenatedUid((String) queryResult[fieldNo++]);
-        intSnTransTmp.setLabelPrinted((String) queryResult[fieldNo++]);
-        intSnTransTmp.setHostOrganization((String) queryResult[fieldNo]);
+        intSnTransTmp.setStoredUid(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setRawUid(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setConcatenatedUid(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setLabelPrinted(Objects.toString(queryResult[fieldNo++], null));
+        intSnTransTmp.setHostOrganization(Objects.toString(queryResult[fieldNo], null));
     }
 
     Boolean canUpdateCurrentDate(Date hostRecordDate, Date currentDate){
