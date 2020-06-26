@@ -1,4 +1,4 @@
-// LINT_TAG 8C5A3447866463BA1053EE58BFA7BAD55960A7E2FFDC6A74249FC90F08FE0F0D
+// LINT_TAG D47D86519237B0C160AD18858E29E1A3AC62A9D44C2996B8F5552A41096E8FE8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1875,7 +1875,7 @@ public class ReceivingInspectionService {
         }
 
         // validate trace by if needed
-        if(!"O".equals(riRecord.getIitype()) && !"N".equals(riSetup.getInvokeTraceControl())) {
+        if(!"O".equals(riRecord.getIitype()) && !"S".equals(riRecord.getInspOrigin()) && !"N".equals(riSetup.getInvokeTraceControl())) { //Do not check traceability for Source Inspection
 
             String fkey = validateByPartTrace(req.getSerialList(), getTraceabilityInformation(req.getBusinessUnit(), req.getWarehouse(), req.getPartNumber(), itemMaster));
 

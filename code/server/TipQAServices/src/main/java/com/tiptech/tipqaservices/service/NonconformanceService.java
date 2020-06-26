@@ -1,4 +1,4 @@
-// LINT_TAG 9720C8D3B6BA6085FBE203CF88CCEF2F39C09624550E88CDB9D3EEAD5FD757C0
+// LINT_TAG 50F8428F6FE40B68C433E55CF066993D2F03E6B5193C93249FA274D4D41039D8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2786,8 +2786,8 @@ public class NonconformanceService {
                     if(entry.getValue()) {
                         serialWithOpenNc++;
                     }
-                }
             }
+        }
         }
         return serialWithOpenNc;
     }
@@ -3416,7 +3416,7 @@ public class NonconformanceService {
                     element.setTransactSn(serialRecord.getNcTransactSn());
                 }
             }
-        }
+    }
     }
 
 //    private void saveNcSerialCreate(List<Ncline> nclines, List<NcSerialMaster> elements, List<NcSerialCreateDTO> createRecords, long ncsn, String businessUnit) throws IllegalAccessException, InvocationTargetException{
@@ -3630,8 +3630,8 @@ public class NonconformanceService {
 //                        response.setMessage("FORCE_TO_CREATE_CHILD_NC");
 //                    }
 //                    return response;
-//                }
 //            }
+//        }
 //        }
         List<Ncline> nclineListResponse = new ArrayList<>();
         List<Ncline> nclineList = req.getNcLineList();
@@ -4087,10 +4087,10 @@ public class NonconformanceService {
                                 }
                             }
                             break;
-                    }
                 }
             }
         }
+    }
     }
 
     private boolean isPopup75valid(Nonconform ncRecord, NcProcessToNextStatusResponseDTO response, NcTypeHistDTO ncTypeHistObj){
@@ -5171,7 +5171,7 @@ public class NonconformanceService {
             }
             nclineCUpdate.setNdate(dateUtils.getCurrentDBDate());
             nclineCUpdate.setLoginid(req.getLoginId());
-            String[] excludedProperties_ = {"ndate", "nclinePk"};
+            String[] excludedProperties_ = {"ndate", "nclinePk", "loginid"};
             BeanUtils.copyProperties(updatesNclineC, nclineCUpdate, excludedProperties_);
             nclineCUpdate.setRevision(nclineCUpdate.getRevision() + 1);
             updateNclineCMemoText(nclineCUpdate);
@@ -5277,7 +5277,7 @@ public class NonconformanceService {
                 }
                 nonconformanceDAO.saveNcLineD(nclineDUpdate);
             } else {
-                String[] excludedProperties = {"ndate", "nclineDPk"};
+                String[] excludedProperties = {"ndate", "nclineDPk", "loginid"};
                 BeanUtils.copyProperties(updatesNclineD, nclineDUpdate, excludedProperties);
                 nclineDUpdate.setRevision(nclineDUpdate.getRevision() + 1);
                 if(!isNullorEmpty(nclineDUpdate.getReferenceDesignator())){
@@ -5452,7 +5452,7 @@ public class NonconformanceService {
             }
             nclineClsUpdate.setNdate(dateUtils.getCurrentDBDate());
             nclineClsUpdate.setLoginid(req.getLoginId());
-            String[] excludedProperties_ = {"ndate"};
+            String[] excludedProperties_ = {"ndate", "loginid"};
             BeanUtils.copyProperties(updatesNclineCls, nclineClsUpdate, excludedProperties_);
             nclineClsUpdate.setRevision(nclineClsUpdate.getRevision() + 1);
             updateNclineClsMemoText(nclineClsUpdate);
