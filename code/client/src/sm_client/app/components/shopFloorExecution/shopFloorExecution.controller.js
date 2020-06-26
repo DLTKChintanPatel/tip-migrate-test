@@ -1,4 +1,4 @@
-// LINT_TAG 591E98C7073C156F255CB8203C08B2DD846E3E2808DE1C6A8297C153771B507E
+// LINT_TAG D802D4148F7AC723252C82052A33832EB39D5DFADA299920D9B882F62C044294
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6601,6 +6601,9 @@ class ShopFloorExecutionController extends ComponentController {
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openItemNumberFindForm('${options.rowIndex}')"></i>`)(self.scope));
+                        }
+                        if (options.data.traceByInventoryItemNumber === 'T') {
+                            container.css('background-color', '#3693F8');
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
