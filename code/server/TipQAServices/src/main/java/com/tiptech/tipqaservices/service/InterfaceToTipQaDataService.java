@@ -1,4 +1,4 @@
-// LINT_TAG 5611909DB36955366D5B7D7554056E1658C1018C1FD4E13BC8D833284F4631F9
+// LINT_TAG 854F8F14FD49D7FDDE1E219884B5D763B0BD1495C608B44BC52E73EE4657D54C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2408,7 +2408,6 @@ public class InterfaceToTipQaDataService {
 
                 String[] propertiesToSkip = null;
 
-                if ("F".equals(warehouseItemRelationEnabled)) {
                     GItemMaster itemMaster = stgItemMasterDAO.getItemMaster(businessUnit,
                             stgItemMaster.getPartNumber());
                     SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
@@ -2420,7 +2419,6 @@ public class InterfaceToTipQaDataService {
 
                         String[] nullPropertyNames = getNullPropertyNames(stgItemMaster);
                         String[] skipPropertyNames;
-
 
                         if (newRecord) {
                             itemMaster.setAppliesToFracas("F");
@@ -2476,11 +2474,12 @@ public class InterfaceToTipQaDataService {
                             errorMessage = e.getMessage();
                             logger.error(e);
                         }
-                } else {
+
+                if ("T".equals(warehouseItemRelationEnabled)) {
                     GWarehouseToItemRel warehouseToItemRel = warehouseToItemRelDAO.getWarehouseToItemRel(businessUnit,
                             stgItemMaster.getPartNumber(), stgItemMaster.getWarehouse());
 
-                    Boolean newRecord = warehouseToItemRel.getWarehouse() == null ? true : false;
+                    newRecord = warehouseToItemRel.getWarehouse() == null ? true : false;
 
 
                     /* transType -
@@ -2503,9 +2502,6 @@ public class InterfaceToTipQaDataService {
                             errorMessage = ex.getMessage();
                             logger.error(ex);
                         }
-
-
-
                 }
                 stgItemMaster.setrStatus(saveResult ? "C" : "E");
                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgItemMaster);

@@ -26,7 +26,7 @@
             <column length="1" name="ALLOW_ACCESS_LABEL_PRINT" not-null="true" default="'T'"/>
         </property>
         <property name="allowFreeformToUser" type="string">
-            <column length="1" name="ALW_USR_TO_USE_FREEFORM_DATASET" not-null="true" default="'F'">
+            <column length="1" name="ALW_USR_USE_FREEFORM_DATASET" not-null="true" default="'F'">
                 <comment>Allow user to use freeform dataset in data manager</comment>
             </column>
         </property>
