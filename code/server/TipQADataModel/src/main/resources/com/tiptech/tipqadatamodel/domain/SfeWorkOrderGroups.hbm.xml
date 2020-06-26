@@ -2,7 +2,7 @@
 <!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups" table = "SFE_WORK_ORDER_GROUPS" optimistic-lock="version">
-      <id name="sfeBatchRecordsPk" type="long">
+      <id name="sfeWorkOrderGroupsPk" type="long">
             <column name="SFE_WORK_ORDER_GROUPS_PK" precision="10" scale="0" />
             <generator class="native">
                 <param name="sequence">SFE_WORK_ORDER_GROUPS_SEQ</param>
@@ -50,22 +50,22 @@
         </property>
         <property name="startLoginId" type="string">
             <column length="8" name="START_LOGIN_ID">
-                <comment>To record who started the batch</comment>
+                <comment>To record who started the group</comment>
             </column>
         </property>
         <property name="stopLoginId" type="string">
             <column length="8" name="STOP_LOGIN_ID">
-                <comment>To record who stopped the batch</comment>
+                <comment>To record who stopped the group</comment>
             </column>
         </property>
         <property name="startDateTime" type="timestamp">
             <column name="START_DATE_TIME" length="7">
-                <comment>To record when did the batch start</comment>
+                <comment>To record when did the group start</comment>
             </column>
         </property>
         <property name="stopDateTime" type="timestamp">
             <column name="STOP_DATE_TIME" length="7">
-                <comment>To record when did the batch stop</comment>
+                <comment>To record when did the group stop</comment>
             </column>
         </property>
   </class>
