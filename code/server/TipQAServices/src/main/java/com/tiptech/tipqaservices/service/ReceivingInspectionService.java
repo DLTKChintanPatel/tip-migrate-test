@@ -1,4 +1,4 @@
-// LINT_TAG 1879C3B4BBDF90DA1091CBC2378AA1863C47333287ACBE8213388EFCD26BB6FE
+// LINT_TAG 1E16E426DBE16CC81FE35E7454B660D69A1421AAD300A465B92A36E87EFDE60C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4752,6 +4752,11 @@ public class ReceivingInspectionService {
         }
 
         return opStatMap;
+    }
+
+    @Transactional
+    public Map<String, String[]> validateRiResult(RiSetup riSetup, RiRecord riRecord, List<String> buList, RiResultSaveRequestDTO req) throws Throwable {
+        return validateRiResult(sessionFactory.getCurrentSession(), riSetup, riRecord, buList, req);
     }
 
     private Map<String, String[]> validateRiResult(Session session, RiSetup riSetup, RiRecord riRecord, List<String> buList, RiResultSaveRequestDTO req) throws Throwable {
