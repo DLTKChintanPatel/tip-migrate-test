@@ -1,4 +1,4 @@
-// LINT_TAG 5C33E66C603A9A0A037914A391B0D4EE677B770A4436DBE7017462791959E60A
+// LINT_TAG BC49ACCB345D087F975309B53801932717FCDB945C4657DC1FC668544EF1B6FE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -63,6 +63,8 @@ class DashboardController extends ComponentController {
         this.reqLoginId = this.userData.loginId;
         this.viewSupervised = false;
         this.approvalGroupAssginedGridData = [];
+        this.totalDashboardAssingedRecord = [];
+        this.columnsForCountTotalAssigned = this.dashboardService.getColumnsForCountAssignedRecords();
         $scope.$on('LANGUAGE_READY', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
             self.sfeDashboardGridConfig = self.opListGetGridConfig();
@@ -281,7 +283,9 @@ class DashboardController extends ComponentController {
     loadActionCountGrid(params) {
         let self = this;
         this.dashboardService.getActionCountData(params).then(data => {
+            self.totalDashboardAssingedRecord = [];
             self.actionCountGridData = data.records;
+            self.totalDashboardAssingedRecord = self.getAssingedRecordsCount(self.actionCountGridData, null);
         });
     }
 
@@ -1324,7 +1328,37 @@ class DashboardController extends ComponentController {
             } else {
                 this.approvalGroupAssginedGridData = data.records;
             }
+            this.totalDashboardAssingedRecord = this.getAssingedRecordsCount(this.actionCountGridData, this.approvalGroupAssginedGridData);
         });
+    }
+
+    getAssingedRecordsCount(loginIdAssignedList, approvalGrpAssignedList) {
+        let totalCountBasedOnColumns = [];
+        this.columnsForCountTotalAssigned.forEach(item => {
+            totalCountBasedOnColumns[item] = 0;
+        });
+
+        if (loginIdAssignedList && loginIdAssignedList.length > 0) {
+            loginIdAssignedList.forEach(item => {
+                Object.entries(item).map(([ key, value ]) => {
+                    if (this.columnsForCountTotalAssigned.includes(key)) {
+                        totalCountBasedOnColumns[key] += value;
+                    }
+                });
+            });
+        }
+
+        if (approvalGrpAssignedList && approvalGrpAssignedList.length > 0) {
+            approvalGrpAssignedList.forEach(item => {
+                Object.entries(item).map(([ key, value ]) => {
+                    if (this.columnsForCountTotalAssigned.includes(key)) {
+                        totalCountBasedOnColumns[key] += value;
+                    }
+                });
+            });
+        }
+
+        return totalCountBasedOnColumns;
     }
 
     loadTrendGrid(params) {

@@ -1,7 +1,7 @@
-// LINT_TAG B049D3797B429C4A7897FDB8DB8C93288B9000BFD16843529B6609387B6AC2EA
+// LINT_TAG 3E37327BEA066CC07E185B83F993C3B0CFCDE130DA037A2421830329DCBAC23D
 'use strict';
 import $log from 'hlog';
-import ChVoidComplaintController from '../chVoidComplaint.controller'
+import ChVoidComplaintController from '../chVoidComplaint.controller';
 import GridController from '../../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -14,7 +14,7 @@ import {
 
 class ChVoidComplaintListController extends ChVoidComplaintController {
     constructor(chVoidComplaintListService, dataService, $state, chVoidComplaintDomain, $stateParams, $q, $scope, $location, $timeout, chVoidComplaintService) {
-        super("chVoidComplaintList", chVoidComplaintService, dataService, $state, chVoidComplaintDomain, $stateParams, $q, $scope, $timeout)
+        super("chVoidComplaintList", chVoidComplaintService, dataService, $state, chVoidComplaintDomain, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -43,8 +43,8 @@ class ChVoidComplaintListController extends ChVoidComplaintController {
             this.chVoidComplaintListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.chVoidComplaintListData.slice(),
-            paginate: false
+            "store":    this.chVoidComplaintListData.slice(),
+            "paginate": false
         });
         this.chVoidComplaintGridConfig = this.getListGridConfig(this);
     }
@@ -60,14 +60,23 @@ class ChVoidComplaintListController extends ChVoidComplaintController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
-        };
-        gridConfig.scrolling = {
-            mode: 'infinite'
+            "enabled": true
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
+        };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 16
+        };
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -86,7 +95,7 @@ class ChVoidComplaintListController extends ChVoidComplaintController {
                     e.component.selectRowsByIndexes(0);
                     self.chVoidComplaintRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.chVoidComplaintRowData) {
-                        this.domain.currentSelectedRecord = self.chVoidComplaintRowData
+                        this.domain.currentSelectedRecord = self.chVoidComplaintRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
