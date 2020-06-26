@@ -1,4 +1,4 @@
-// LINT_TAG CCCB4D789CC09030BF3AA487A2746DC442E8145314A4011AD05B1DDCC1B28C9D
+// LINT_TAG E3293DD3C748400AB25E73D70B2DA2A32DF38E88D44736811FE1B6C0DE727AE9
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1577,7 +1577,7 @@ class ncDispositionController extends NonconformanceController {
                                 this.resetMemoTextFlags();
                                 super.ncDataWasSaved();
                                 self.dataLoading = true;
-                                if (this.scope.currentNumber && this.scope.currentNumber != -1) {
+                                if ((this.scope.currentNumber && this.scope.currentNumber != -1) || this.scope.currentNumber == 0) {
                                     this.ncLineItem = this.getNCLine(this.scope.currentNumber);
                                 }
                                 this.domain.setNcData(this.ncData);
@@ -2617,7 +2617,11 @@ class ncDispositionController extends NonconformanceController {
             };
         this.getAllocatedBasedOnLetter().then(() => {
             this.setNcLineItemFieldsIncaseLost(causeCodeToFill, disposition, dispPn, dispPnSn, referenceDesignator, subtierSupplier);
-            this.ncData.nclinesD.splice(this.getInsertIndex(), 0, this.ncLineItem);
+            if (this.ncData.nclinesD && this.ncData.nclinesD == 0) {
+                this.ncData.nclinesD.push(this.ncLineItem);
+            } else {
+                this.ncData.nclinesD.splice(this.getInsertIndex(), 0, this.ncLineItem);
+            }
             this.sortLines();
             this.customElementData = {};
             if ( this.ncType.ncShowDisDesc == 'T' && this.ncLineItem.disposition != '' ) {
@@ -5630,7 +5634,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     disableTraceHist() {
-        if (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F') {
+        if (this.ncRecord && this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F') {
             return true;
         }
         let states = [ "NEW", "SPR", "WCA", "WPD" ];

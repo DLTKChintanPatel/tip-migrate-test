@@ -1,4 +1,4 @@
-// LINT_TAG 9D4DB60648152A9D2B92859D538310A59DA5E8645EF089F37B953542A6E095FB
+// LINT_TAG 8C6AD8B70BC9C835F90B705AC9E44441062B1DEA1D3C9BAA06D80554F7433498
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -4773,7 +4773,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     disableTraceHist() {
-        if (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F') {
+        if (this.ncRecord && this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F') {
             return true;
         }
         let states = [ "NEW", "SPR", "WCA", "WPD" ];
