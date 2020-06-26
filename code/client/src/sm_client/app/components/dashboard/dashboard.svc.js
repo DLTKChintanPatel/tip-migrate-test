@@ -1,4 +1,4 @@
-// LINT_TAG CAC19A6C087D46AAED0FD1179E0F8B5084BAE677EE9E38354B19C36888AB3F77
+// LINT_TAG DD4EB68BAFD0AFC5534E34DE8646F6F03377C3FBAADAA5170FEA0E33015FC93B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -616,6 +616,25 @@ class DashboardService {
             }
         ];
         return columns;
+    }
+
+    getColumnsForCountAssignedRecords() {
+        let ara = [
+            'amCount',
+            'caCount',
+            'caTaskCount',
+            'chCount',
+            'dmCount',
+            'ipCommCritCount',
+            'ipCriteriaCount',
+            'manufacturingPlanCount',
+            'ncCount',
+            'ncTaskCount',
+            'riCommCritCount',
+            'riCriteriaCount',
+            'workOrderCount'
+        ];
+        return ara;
     }
 
     getDashboardGridData(dateToFrmtDateDetailed) {
