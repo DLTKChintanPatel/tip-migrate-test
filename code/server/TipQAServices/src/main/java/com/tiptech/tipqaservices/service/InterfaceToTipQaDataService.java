@@ -1,4 +1,4 @@
-// LINT_TAG 1D13105820E3F60962E4A93FBF1D2448BD4EF93ED4E4283C1C189EA616259908
+// LINT_TAG 5611909DB36955366D5B7D7554056E1658C1018C1FD4E13BC8D833284F4631F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6655,11 +6655,14 @@ public class InterfaceToTipQaDataService {
     public Boolean processAgentDepartment(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
-
+        int agentRecordProcessCount = 0;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Department");
             List<StgDepartment> stgDepartments = stgDepartmentDAO.getStgDepartmentList(businessUnit);
+            if(stgDepartments != null) {
+                agentRecordProcessCount = stgDepartments.size();
+            }
             for (StgDepartment stgDepartment : stgDepartments) {
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -6710,6 +6713,8 @@ public class InterfaceToTipQaDataService {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed Department");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the Department Agent");
         }
         return response;
     }
@@ -6717,11 +6722,14 @@ public class InterfaceToTipQaDataService {
     public Boolean processAgentWorkCenter(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
-
+        int agentRecordProcessCount = 0;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Work Center");
             List<StgWorkCenter> stgWorkCenterList = stgWorkCenterDAO.getStgWorkCenterList(businessUnit);
+            if(stgWorkCenterList != null) {
+                agentRecordProcessCount = stgWorkCenterList.size();
+            }
             for (StgWorkCenter stgWorkCenter : stgWorkCenterList) {
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -6766,6 +6774,8 @@ public class InterfaceToTipQaDataService {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed Work Center");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the Work Center Agent");
         }
         return response;
     }
@@ -6773,11 +6783,14 @@ public class InterfaceToTipQaDataService {
     public Boolean processAgentPersonnel(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
-
+        int agentRecordProcessCount = 0;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Personnel");
             List<StgPersonnel> stgPersonnelList = stgPersonnelDAO.getStgPersonnelList(businessUnit);
+            if(stgPersonnelList != null) {
+                agentRecordProcessCount = stgPersonnelList.size();
+            }
             for (StgPersonnel stgPersonnel : stgPersonnelList) {
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -6979,6 +6992,8 @@ public class InterfaceToTipQaDataService {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed Personnel");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the Personnel Agent");
         }
         return response;
     }
@@ -7133,11 +7148,14 @@ public class InterfaceToTipQaDataService {
     private Boolean processLotTransaction(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
-
+        int agentRecordProcessCount = 0;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started LotTransaction");
             List<StgLotTransactions> stgLotTransactionsList = stgLotTransactionsDAO.getLotTransactions(businessUnit);
+            if(stgLotTransactionsList != null) {
+                agentRecordProcessCount = stgLotTransactionsList.size();
+            }
             for (StgLotTransactions lotTransactions : stgLotTransactionsList) {
                 String errorMessage = null;
                 String logMessage = String.format(
@@ -7184,6 +7202,8 @@ public class InterfaceToTipQaDataService {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed LotTransactions");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the LotTransactions Agent");
         }
         return response;
     }
@@ -7309,11 +7329,15 @@ public class InterfaceToTipQaDataService {
     public Boolean processAgentReceiverStock(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         List<AgentLogDTO> logs = new ArrayList<>();
         Boolean response = false;
+        int agentRecordProcessCount = 0;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Receiver Stock");
             List<StgReceiverStock> stgReceiverStockList = stgReceiverStockDAO.getStgReceiverStockList(businessUnit,
                     "A");
+            if(stgReceiverStockList != null) {
+                agentRecordProcessCount = stgReceiverStockList.size();
+            }
             for (StgReceiverStock stgReceiverStock : stgReceiverStockList) {
                 String errorMessage = null;
                 RiRecord riRecord = riRecordDAO.getRiRecordByReceiver(stgReceiverStock.getReceiverNum(),
@@ -7384,6 +7408,8 @@ public class InterfaceToTipQaDataService {
         }
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                 "Completed Receiver Stock");
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                agentRecordProcessCount + " Records have been processed by the Receiver Stock Agent");
         return response;
     }
 
@@ -7487,12 +7513,16 @@ public class InterfaceToTipQaDataService {
                                                 long logId) throws Exception {
         List<AgentLogDTO> logs = new ArrayList<>();
         Boolean response = false;
+        int agentRecordProcessCount = 0;
         try {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Specific Criteria1",
                     logs);
             List<StgSpecificCriteria> stgSpecificCriteriaList = stgSpecificCriteriaDAO.getStgSpecificCriteriaList(
                     buisnessUnit, "A");
             GBusinessUnit gbusinessUnit = businessUnitDAO.getGBusinessUnit(buisnessUnit);
+            if(stgSpecificCriteriaList != null) {
+                agentRecordProcessCount = stgSpecificCriteriaList.size();
+            }
             for (StgSpecificCriteria stgSpecificCriteria : stgSpecificCriteriaList) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Specific Criteria record: " + stgSpecificCriteria.getCritCode(), logs);
@@ -7615,6 +7645,8 @@ stgSpecificCriteria.getSiteCode() : null,
         }
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                 "Completed Specific Criteria");
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                agentRecordProcessCount + " Records have been processed by the Specific Criteria Agent");
         return response;
     }
 
@@ -7797,10 +7829,14 @@ stgSpecificCriteria.getSiteCode() : null,
     public Boolean processAgentGTCalibration(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
+        int agentRecordProcessCount = 0;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started GTCalibration");
             List<StgGtCalRecord> stgCalibrationToBeProcessedList = stgGtCalRecordDAO.getStgCalRecord(businessUnit);
+            if(stgCalibrationToBeProcessedList != null) {
+                agentRecordProcessCount = stgCalibrationToBeProcessedList.size();
+            }
             for (StgGtCalRecord stgCalRecord : stgCalibrationToBeProcessedList) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "GT Calibration record: " + stgCalRecord.getToolNum(), logs);
@@ -7814,6 +7850,8 @@ stgSpecificCriteria.getSiteCode() : null,
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed GTCalibration");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the GTCalibration Agent");
         }
         return response;
     }
@@ -7972,10 +8010,14 @@ stgSpecificCriteria.getSiteCode() : null,
         List<AgentLogDTO> logs = new ArrayList<>();
         SnSetupDTO snSetup = snSetupDAO.getSnSetup(businessUnit);
         Boolean response = false;
+        int agentRecordProcessCount = 0;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started SN Config");
             List<StgSnConfig> stgSnConfigList = stgSnConfigDAO.getStgSnConfigList(businessUnit, "A");
+            if(stgSnConfigList != null) {
+                agentRecordProcessCount = stgSnConfigList.size();
+            }
             for (StgSnConfig stgSnConfig : stgSnConfigList) {
 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -8060,6 +8102,8 @@ stgSpecificCriteria.getSiteCode() : null,
         }
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                 "Completed SN Config");
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                agentRecordProcessCount + " Records have been processed by the SN Config Agent");
         return response;
     }
 
@@ -8250,11 +8294,15 @@ stgSpecificCriteria.getSiteCode() : null,
                                               long logId) throws SQLException, IOException {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
+        int agentRecordProcessCount = 0;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Nonconformance");
             List<StgNcHeader> stgNcHeaders = stgNonconformDAO.getStgNcHeaderList(businessUnit);
             String errorMessage = null;
+            if(stgNcHeaders != null) {
+                agentRecordProcessCount = stgNcHeaders.size();
+            }
             for (StgNcHeader stgNcHeader : stgNcHeaders) {
                 try {
                     String logMessage = "Nonconformance Record: Part Number: " + stgNcHeader.getNcPn() + " Module " +
@@ -8395,6 +8443,8 @@ stgSpecificCriteria.getSiteCode() : null,
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed Nonconformance");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the Nonconformance Agent");
         }
         return response;
     }
@@ -8598,9 +8648,13 @@ stgSpecificCriteria.getSiteCode() : null,
     public Boolean processAgentGage(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
+        int agentRecordProcessCount = 0;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Gage");
             List<StgGageMaster> stgGtMasterToBeProcessedList = stgGageMasterDAO.getStgGageMaster(businessUnit);
+            if(stgGtMasterToBeProcessedList != null) {
+                agentRecordProcessCount = stgGtMasterToBeProcessedList.size();
+            }
             for (StgGageMaster stgGtMaster : stgGtMasterToBeProcessedList) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Gage record: " + stgGtMaster.getToolNum(), logs);
@@ -8613,6 +8667,8 @@ stgSpecificCriteria.getSiteCode() : null,
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Gage");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the Gage Agent");
         }
         return response;
     }
