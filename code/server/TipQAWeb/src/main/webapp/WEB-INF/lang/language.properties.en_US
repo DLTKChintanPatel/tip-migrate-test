@@ -10098,3 +10098,4 @@ LOGIN_ID_ASSIGNED_RECORDS = Login ID Assigned Records
 APPROVAL_GROUP_ASSIGNED_RECORDS = Approval Group Assigned Records
 SERIAL_ONLY = Serial Only
 WORK_ORDER_ONLY = Work Order Only
+SINGLE_ORGANIZATION_WARNING = Single Organization. Semi-colon seperation not allowed

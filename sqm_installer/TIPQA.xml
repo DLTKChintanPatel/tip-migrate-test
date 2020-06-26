@@ -620,6 +620,21 @@ SMPP_HOST = ${smppHost}
 SMPP_PORT = ${smppPort}
 SMPP_USERNAME = ${smppUsername}
 SMPP_PASSWORD = ${smppPassword}
+JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
+SAP_WEB_SERVICE_PORT = 9999
+GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
+IP_OFFLINE_ENABLED = FALSE
+#Hibernate c3p0 connection pool settings
+#Minimum number of JDBC connections in the pool
+hibernate.c3p0.min_size = 2
+#Maximum number of JDBC connections in the pool
+hibernate.c3p0.max_size = 50
+#When an idle connection is removed from the pool (in second)
+hibernate.c3p0.timeout = 300
+#Number of prepared statements will be cached
+hibernate.c3p0.max_statements = 50
+#idle time in seconds before a connection is automatically validated
+hibernate.c3p0.idle_test_period = 3000
 			</text>
             <ruleList>
                 <ruleGroup>
@@ -663,6 +678,21 @@ SMPP_HOST = ${smppHost}
 SMPP_PORT = ${smppPort}
 SMPP_USERNAME = ${smppUsername}
 SMPP_PASSWORD = ${smppPassword}
+JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
+SAP_WEB_SERVICE_PORT = 9999
+GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
+IP_OFFLINE_ENABLED = FALSE
+#Hibernate c3p0 connection pool settings
+#Minimum number of JDBC connections in the pool
+hibernate.c3p0.min_size = 2
+#Maximum number of JDBC connections in the pool
+hibernate.c3p0.max_size = 50
+#When an idle connection is removed from the pool (in second)
+hibernate.c3p0.timeout = 300
+#Number of prepared statements will be cached
+hibernate.c3p0.max_statements = 50
+#idle time in seconds before a connection is automatically validated
+hibernate.c3p0.idle_test_period = 3000
 			</text>
             <ruleList>
                 <ruleGroup>
@@ -706,6 +736,21 @@ SMPP_HOST = ${smppHost}
 SMPP_PORT = ${smppPort}
 SMPP_USERNAME = ${smppUsername}
 SMPP_PASSWORD = ${smppPassword}
+JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
+SAP_WEB_SERVICE_PORT = 9999
+GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
+IP_OFFLINE_ENABLED = FALSE
+#Hibernate c3p0 connection pool settings
+#Minimum number of JDBC connections in the pool
+hibernate.c3p0.min_size = 2
+#Maximum number of JDBC connections in the pool
+hibernate.c3p0.max_size = 50
+#When an idle connection is removed from the pool (in second)
+hibernate.c3p0.timeout = 300
+#Number of prepared statements will be cached
+hibernate.c3p0.max_statements = 50
+#idle time in seconds before a connection is automatically validated
+hibernate.c3p0.idle_test_period = 3000
 			</text>
             <ruleList>
                 <ruleGroup>
@@ -770,6 +815,21 @@ SMPP_HOST = ${smppHost}
 SMPP_PORT = ${smppPort}
 SMPP_USERNAME = ${smppUsername}
 SMPP_PASSWORD = ${smppPassword}
+JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
+SAP_WEB_SERVICE_PORT = 9999
+GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
+IP_OFFLINE_ENABLED = FALSE
+#Hibernate c3p0 connection pool settings
+#Minimum number of JDBC connections in the pool
+hibernate.c3p0.min_size = 2
+#Maximum number of JDBC connections in the pool
+hibernate.c3p0.max_size = 50
+#When an idle connection is removed from the pool (in second)
+hibernate.c3p0.timeout = 300
+#Number of prepared statements will be cached
+hibernate.c3p0.max_statements = 50
+#idle time in seconds before a connection is automatically validated
+hibernate.c3p0.idle_test_period = 3000
 			</text>
             <ruleList>
                 <ruleGroup>
@@ -812,6 +872,21 @@ SMPP_HOST = ${smppHost}
 SMPP_PORT = ${smppPort}
 SMPP_USERNAME = ${smppUsername}
 SMPP_PASSWORD = ${smppPassword}
+JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
+SAP_WEB_SERVICE_PORT = 9999
+GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
+IP_OFFLINE_ENABLED = FALSE
+#Hibernate c3p0 connection pool settings
+#Minimum number of JDBC connections in the pool
+hibernate.c3p0.min_size = 2
+#Maximum number of JDBC connections in the pool
+hibernate.c3p0.max_size = 50
+#When an idle connection is removed from the pool (in second)
+hibernate.c3p0.timeout = 300
+#Number of prepared statements will be cached
+hibernate.c3p0.max_statements = 50
+#idle time in seconds before a connection is automatically validated
+hibernate.c3p0.idle_test_period = 3000
 			</text>
             <ruleList>
                 <ruleGroup>
@@ -854,6 +929,21 @@ SMPP_HOST = ${smppHost}
 SMPP_PORT = ${smppPort}
 SMPP_USERNAME = ${smppUsername}
 SMPP_PASSWORD = ${smppPassword}
+JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
+SAP_WEB_SERVICE_PORT = 9999
+GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
+IP_OFFLINE_ENABLED = FALSE
+#Hibernate c3p0 connection pool settings
+#Minimum number of JDBC connections in the pool
+hibernate.c3p0.min_size = 2
+#Maximum number of JDBC connections in the pool
+hibernate.c3p0.max_size = 50
+#When an idle connection is removed from the pool (in second)
+hibernate.c3p0.timeout = 300
+#Number of prepared statements will be cached
+hibernate.c3p0.max_statements = 50
+#idle time in seconds before a connection is automatically validated
+hibernate.c3p0.idle_test_period = 3000
 			</text>
             <ruleList>
                 <ruleGroup>
@@ -896,6 +986,21 @@ SMPP_HOST = ${smppHost}
 SMPP_PORT = ${smppPort}
 SMPP_USERNAME = ${smppUsername}
 SMPP_PASSWORD = ${smppPassword}
+JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
+SAP_WEB_SERVICE_PORT = 9999
+GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
+IP_OFFLINE_ENABLED = FALSE
+#Hibernate c3p0 connection pool settings
+#Minimum number of JDBC connections in the pool
+hibernate.c3p0.min_size = 2
+#Maximum number of JDBC connections in the pool
+hibernate.c3p0.max_size = 50
+#When an idle connection is removed from the pool (in second)
+hibernate.c3p0.timeout = 300
+#Number of prepared statements will be cached
+hibernate.c3p0.max_statements = 50
+#idle time in seconds before a connection is automatically validated
+hibernate.c3p0.idle_test_period = 3000
 			</text>
             <ruleList>
                 <ruleGroup>
@@ -952,6 +1057,21 @@ SMPP_HOST = ${smppHost}
 SMPP_PORT = ${smppPort}
 SMPP_USERNAME = ${smppUsername}
 SMPP_PASSWORD = ${smppPassword}
+JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
+SAP_WEB_SERVICE_PORT = 9999
+GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
+IP_OFFLINE_ENABLED = FALSE
+#Hibernate c3p0 connection pool settings
+#Minimum number of JDBC connections in the pool
+hibernate.c3p0.min_size = 2
+#Maximum number of JDBC connections in the pool
+hibernate.c3p0.max_size = 50
+#When an idle connection is removed from the pool (in second)
+hibernate.c3p0.timeout = 300
+#Number of prepared statements will be cached
+hibernate.c3p0.max_statements = 50
+#idle time in seconds before a connection is automatically validated
+hibernate.c3p0.idle_test_period = 3000
 			</text>
             <ruleList>
                 <ruleGroup>
@@ -1008,6 +1128,21 @@ SMPP_HOST = ${smppHost}
 SMPP_PORT = ${smppPort}
 SMPP_USERNAME = ${smppUsername}
 SMPP_PASSWORD = ${smppPassword}
+JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
+SAP_WEB_SERVICE_PORT = 9999
+GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
+IP_OFFLINE_ENABLED = FALSE
+#Hibernate c3p0 connection pool settings
+#Minimum number of JDBC connections in the pool
+hibernate.c3p0.min_size = 2
+#Maximum number of JDBC connections in the pool
+hibernate.c3p0.max_size = 50
+#When an idle connection is removed from the pool (in second)
+hibernate.c3p0.timeout = 300
+#Number of prepared statements will be cached
+hibernate.c3p0.max_statements = 50
+#idle time in seconds before a connection is automatically validated
+hibernate.c3p0.idle_test_period = 3000
 			</text>
             <ruleList>
                 <ruleGroup>
@@ -1064,6 +1199,21 @@ SMPP_HOST = ${smppHost}
 SMPP_PORT = ${smppPort}
 SMPP_USERNAME = ${smppUsername}
 SMPP_PASSWORD = ${smppPassword}
+JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
+SAP_WEB_SERVICE_PORT = 9999
+GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
+IP_OFFLINE_ENABLED = FALSE
+#Hibernate c3p0 connection pool settings
+#Minimum number of JDBC connections in the pool
+hibernate.c3p0.min_size = 2
+#Maximum number of JDBC connections in the pool
+hibernate.c3p0.max_size = 50
+#When an idle connection is removed from the pool (in second)
+hibernate.c3p0.timeout = 300
+#Number of prepared statements will be cached
+hibernate.c3p0.max_statements = 50
+#idle time in seconds before a connection is automatically validated
+hibernate.c3p0.idle_test_period = 3000
 			</text>
             <ruleList>
                 <ruleGroup>
@@ -1106,6 +1256,21 @@ SMPP_HOST = ${smppHost}
 SMPP_PORT = ${smppPort}
 SMPP_USERNAME = ${smppUsername}
 SMPP_PASSWORD = ${smppPassword}
+JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
+SAP_WEB_SERVICE_PORT = 9999
+GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
+IP_OFFLINE_ENABLED = FALSE
+#Hibernate c3p0 connection pool settings
+#Minimum number of JDBC connections in the pool
+hibernate.c3p0.min_size = 2
+#Maximum number of JDBC connections in the pool
+hibernate.c3p0.max_size = 50
+#When an idle connection is removed from the pool (in second)
+hibernate.c3p0.timeout = 300
+#Number of prepared statements will be cached
+hibernate.c3p0.max_statements = 50
+#idle time in seconds before a connection is automatically validated
+hibernate.c3p0.idle_test_period = 3000
 			</text>
             <ruleList>
                 <ruleGroup>
@@ -1148,6 +1313,21 @@ SMPP_HOST = ${smppHost}
 SMPP_PORT = ${smppPort}
 SMPP_USERNAME = ${smppUsername}
 SMPP_PASSWORD = ${smppPassword}
+JWT_SECRET = TheQuickBrownFoxJumpsOverTheLazyDogThereAreManyVariationsOfPassagesOfLoremIpsumAvailable
+SAP_WEB_SERVICE_PORT = 9999
+GET_REQUEST_URL_PREFIX = http://localhost:8080/TipQAWeb/cm/inspectionMachineFunction
+IP_OFFLINE_ENABLED = FALSE
+#Hibernate c3p0 connection pool settings
+#Minimum number of JDBC connections in the pool
+hibernate.c3p0.min_size = 2
+#Maximum number of JDBC connections in the pool
+hibernate.c3p0.max_size = 50
+#When an idle connection is removed from the pool (in second)
+hibernate.c3p0.timeout = 300
+#Number of prepared statements will be cached
+hibernate.c3p0.max_statements = 50
+#idle time in seconds before a connection is automatically validated
+hibernate.c3p0.idle_test_period = 3000
 			</text>
             <ruleList>
                 <ruleGroup>
