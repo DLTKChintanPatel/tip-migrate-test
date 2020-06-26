@@ -58,7 +58,7 @@ public class AgentLogDAO {
 		sql.append("select H.*, D.LOG_DATE, D.LOG_LEVEL, D.LOG_TRACE, D.AGENT_LOG_DETAIL_ID ");
 		sql.append("from G_AGENT_LOG_HEADER H, G_AGENT_LOG_DETAIL D ");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-            sql.append(" WITH(READPAST) ");
+            sql.append(" WITH(NOLOCK) ");
         }
 		sql.append("where H.LOG_ID = D.LOG_ID");
 		sql.append("  and BUSINESS_UNIT = :businessUnit ");
@@ -90,7 +90,7 @@ public class AgentLogDAO {
         for (Object[] queryResult : agentLogs) {
             AgentLogDTO dto = new AgentLogDTO(queryResult);
             response.add(dto);
-        }    
+        }
 
         return response;
     }
