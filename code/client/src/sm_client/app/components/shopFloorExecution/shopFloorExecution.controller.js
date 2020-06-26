@@ -1,4 +1,4 @@
-// LINT_TAG 36C69C7CD8FBE9DBF8C0382231795974554A7116A218FE9C94D68309D7FC15FE
+// LINT_TAG D802D4148F7AC723252C82052A33832EB39D5DFADA299920D9B882F62C044294
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -40,6 +40,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.clockOnActive = false;
             }
         }
+        this.formLoaded = {};
         this.serialNumbers = null;
         this.pieceLevelDataCaptureGridContainer = this.enums.PIECE_LEVEL_DATA_CAPTURE_GRID;
         // this.$stateParams = $stateParams;
@@ -767,7 +768,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.keyExpr = 'stepSn';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            $log.info('onContentReady - opListGetGridConfig', e);
             superOnContentReady(e);
             let selectedRow;
             if (self.domain.currentOperationInfo && self.domain.currentOperationInfo.woOperationStepRecord) {
@@ -852,7 +853,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (dataGrid) {
                 var keys = dataGrid.getSelectedRowKeys();
                 //Select only if currently not selected
-                if ( keys && keys[0] && selectedRow.setpSn == keys[0]) {
+                if ( keys && keys[0] && selectedRow.stepSn == keys[0]) {
                     //Do nothing
                 } else {
                     dataGrid.selectRows(selectedRow.stepSn, false);
@@ -904,23 +905,35 @@ class ShopFloorExecutionController extends ComponentController {
                 //
                 break;
             case "PN":
-                openPartNumberFindForm(this);
+                this.formLoaded.partnumber = true;
+                this.timeout(() => {
+                    openPartNumberFindForm(this);
+                }, 100);
                 break;
             case "LO":
                 findFormParams.appliesTo = [ "APPLIES_TO_ROUTING", "APPLIES_TO_IP" ];
                 this.operationFindFormSelect = 'LO';
-                angular.element('#OperationFind').modal('show');
-                openOperationFindForm(this, findFormParams);
+                this.formLoaded.operation = true;
+                this.timeout(() => {
+                    angular.element('#OperationFind').modal('show');
+                    openOperationFindForm(this, findFormParams);
+                }, 100);
                 break;
             case "NO":
                 findFormParams.appliesTo = [ "APPLIES_TO_ROUTING", "APPLIES_TO_IP" ];
                 this.operationFindFormSelect = 'NO';
-                angular.element('#OperationFind').modal('show');
-                openOperationFindForm(this, findFormParams);
+                this.formLoaded.operation = true;
+                this.timeout(() => {
+                    angular.element('#OperationFind').modal('show');
+                    openOperationFindForm(this, findFormParams);
+                }, 100);
                 break;
             case "WO":
-                angular.element('#WorkOrderFind').modal('show');
-                openWorkOrderFindForm(this);
+                this.formLoaded.workorder = true;
+                this.timeout(() => {
+                    angular.element('#WorkOrderFind').modal('show');
+                    openWorkOrderFindForm(this);
+                }, 100);
                 break;
             default:
                 // should never get here.
@@ -1962,7 +1975,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.columns = this.getViewTimeGridColumns(this.vari[0]);
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            $log.info('onContentReady - getViewTimeGridConfig', e);
             superOnContentReady(e);
             var dataGrid = getGridInstance(self.viewTimeGridContainer);
             if (dataGrid) {
@@ -2291,7 +2304,7 @@ class ShopFloorExecutionController extends ComponentController {
         };
 
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            $log.info('onContentReady - getMaterialExpirViewOverrideGridConfig');
             let veiwOverrideGridData = e.component.getVisibleRows().map(row => row.data);
             if (veiwOverrideGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
@@ -5981,7 +5994,7 @@ class ShopFloorExecutionController extends ComponentController {
         };
 
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            $log.info('onContentReady - getListInvItemNumberGridConfig');
             let invItemNumberGridData = e.component.getVisibleRows().map(row => row.data);
             if (invItemNumberGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
@@ -6016,7 +6029,7 @@ class ShopFloorExecutionController extends ComponentController {
         };
 
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            $log.info('onContentReady - getInvItemNumberMultipleSelectGridConfig');
             let invItemNumberGridData = e.component.getVisibleRows().map(row => row.data);
             if (invItemNumberGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
@@ -6060,7 +6073,10 @@ class ShopFloorExecutionController extends ComponentController {
             "machine":      'FROSFE',
             "businessUnit": this.userData.businessUnit
         };
-        openStandaloneSpcPastResultsDetails(params);
+        this.formLoaded.spcpastresultsdetails = true;
+        this.timeout(() => {
+            openStandaloneSpcPastResultsDetails(params);
+        }, 100);
     }
 
     startSessionEvent(element) {
@@ -6554,7 +6570,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            $log.info('onContentReady - getLowerLevelGridConfig', e);
             superOnContentReady(e);
             if (e.selectedRowsData && e.selectedRowsData.length == 0) {
                 e.component.selectRowsByIndexes( 0 );
@@ -6585,6 +6601,9 @@ class ShopFloorExecutionController extends ComponentController {
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openItemNumberFindForm('${options.rowIndex}')"></i>`)(self.scope));
+                        }
+                        if (options.data.traceByInventoryItemNumber === 'T') {
+                            container.css('background-color', '#3693F8');
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
@@ -7391,7 +7410,7 @@ class ShopFloorExecutionController extends ComponentController {
             "dataSource": 'vm.results',
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            $log.info( 'onContentReady - getBomPartRevisionGrid', e );
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
@@ -8453,6 +8472,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig['selection'] = { "mode": 'single' };
         gridConfig['editing'] =  { "mode": 'cell' };
         gridConfig.onContentReady = ( e ) => {
+            $log.info('onContentReady - getCustomDataCalcGridConfig', e);
             let id = Number(e.element[0].id.replace("sfeCustomDataCalcGridContainer", ""));
             var dataGrid = getGridInstance(this.customDataCalcGridContainer + id);
             self.customDataCalcGridInstance = e.component;
@@ -8863,20 +8883,26 @@ class ShopFloorExecutionController extends ComponentController {
     openItemNumberFindForm(idx) {
         this.selectedTab = 'mtffrtraceability';
         this.itemRowIdx = idx;
-        openInventoryItemNumberFindForm(this);
+        this.formLoaded.inventoryitemnumber = true;
+        this.timeout(() => {
+            openInventoryItemNumberFindForm(this);
+        }, 100);
     }
 
     openInventoryItemNumberFindForm(selectedTab) {
         this.selectedTab = selectedTab;
         this.itemRowIdx = -1;
 
-        openInventoryItemNumberFindForm(this);
+        this.formLoaded.inventoryitemnumber = true;
+        this.timeout(() => {
+            openInventoryItemNumberFindForm(this);
 
-        angular.element('#InventoryItemNumberFind').on('hide.bs.modal', () => {
-            angular.element('#' + this.selectedTab).trigger('click');
             angular.element('#InventoryItemNumberFind').on('hide.bs.modal', () => {
+                angular.element('#' + this.selectedTab).trigger('click');
+                angular.element('#InventoryItemNumberFind').on('hide.bs.modal', () => {
+                });
             });
-        });
+        }, 100);
     }
 
     selectInventoryItemNumberFind(data) {
@@ -9023,7 +9049,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.height = 300;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            $log.info( 'onContentReady - getLowerLevelTransactionMaterialGridConfig', e );
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -9739,7 +9765,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            $log.info('onContentReady - getSfeBatchPartialCompletionGridConfig');
             superOnContentReady(e);
         };
 
@@ -9883,7 +9909,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.height = 350;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            $log.info( 'onContentReady - getTimeLapseNonSerializedBatchSelectGridConfig', e );
             superOnContentReady(e);
         };
 
@@ -9926,7 +9952,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.height = 350;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            $log.info( 'onContentReady - getTimeLapseSerializedBatchSelectGridConfig', e );
             superOnContentReady(e);
         };
         gridConfig.onSelectionChanged = (e) => {

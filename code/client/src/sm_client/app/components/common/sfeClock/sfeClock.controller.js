@@ -1,4 +1,4 @@
-// LINT_TAG 873D3C338C5A1DDDD70A3E8C86ADEBAEBD9980FCE254D08E19199456E576A708
+// LINT_TAG A0BE332D922A16FFA9A9EBAD8D4989E194BD714E19100E9B782D08234C008470
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -11,13 +11,14 @@ var parentScope = {};
 var scthis;
 
 class SFEClockController extends ComponentController {
-    constructor($stateParams, $state, $q, $scope, dataService, messageDialogBoxService) {
+    constructor($stateParams, $state, $q, $scope, dataService, $timeout, messageDialogBoxService) {
         super('SFEClockController', dataService, $state, $q, $scope);
 
         scthis = this;
 
         this.$q = $q;
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.messageDialogBoxService = messageDialogBoxService;
 
         this.sfeDomain = null;
@@ -29,6 +30,7 @@ class SFEClockController extends ComponentController {
         this.laborType = null;
         this.ncNumber = null;
         this.ynBranch = "";
+        this.formLoaded = {};
 
         this.loginAuthenticated = "";
 
@@ -693,8 +695,11 @@ class SFEClockController extends ComponentController {
     }
 
     openNcNumberFindForm() {
-        angular.element('#nonconformanceQuery').modal('show');
-        openNonconformanceFindForm(this);
+        this.formLoaded.nonconformance = true;
+        this.timeout(() => {
+            angular.element('#nonconformanceQuery').modal('show');
+            openNonconformanceFindForm(this);
+        }, 100);
     }
 
     nonconformanceFindFormGridClickOK(rowData) {

@@ -1004,13 +1004,13 @@
 </div>
 
 <!-- Work Order Find Form -->
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm" ></tipworkorderfindform>
+<tipworkorderfindform lang="vm.vari[0]" ng-if="vm.formLoaded.workorder" pagescope="vm" ></tipworkorderfindform>
 
 <!-- Part Number Find Form -->
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tippartnumberfindform lang="vm.vari[0]" ng-if="vm.formLoaded.partnumber" pagescope="vm"></tippartnumberfindform>
 
 <!-- Operation Find Form -->
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
+<tipoperationfindform lang="vm.vari[0]" ng-if="vm.formLoaded.operation" pagescope="vm"></tipoperationfindform>
 
 <!-- Non Serialized WO Completions -->
 
@@ -1493,8 +1493,8 @@
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm' style="z-index: 1080;"></tipzoommemoform>
 <tipsfeclock lang='vm.vari[0]' pagescope='vm' style="z-index: 1080;"></tipsfeclock>
-<tipinventoryitemnumberfindform lang="vm.vari[0]" pagescope="vm"></tipinventoryitemnumberfindform>
-<tipspcpastresultsdetails lang='vm.vari[0]' pagescope='vm'></tipspcpastresultsdetails>
+<tipinventoryitemnumberfindform lang="vm.vari[0]" ng-if="vm.formLoaded.inventoryitemnumber" pagescope="vm"></tipinventoryitemnumberfindform>
+<tipspcpastresultsdetails lang='vm.vari[0]' ng-if="vm.formLoaded.spcpastresultsdetails" pagescope='vm'></tipspcpastresultsdetails>
 <tipmaterialexpirationwarningmessages lang="vm.vari[0]" pagescope="vm"></tipmaterialexpirationwarningmessages>
 
 <!-- Material Expiration View Override Modal -->

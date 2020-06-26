@@ -1,4 +1,4 @@
-// LINT_TAG DDFAD7A9D1A58EADF295E63C415E40320CA6293602B6C74CFF463F79C2C469D3
+// LINT_TAG BB0D57723B37D856D9D9F5BB241D5D7623F9F2373D981A3254D5A0D1831D86BA
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller';
@@ -216,6 +216,10 @@ class WarehousePartNumberController extends WarehouseController {
         this.warehousePartNumberService.updateWarehouseItemRelations(params).then(data => {
             if (data.success) {
                 this.domain.partNumberChanged = false;
+                dataToSave.forEach(data => {
+                    this.updateOriginalData(data);
+                });
+                this.onFilterChange();
                 this.clearDomainFlags();
             } else {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -226,8 +230,18 @@ class WarehousePartNumberController extends WarehouseController {
 
     getFilteredData() {
         let clonedData = angular.copy(this.domain.unchangedWarehouseData);
+        let regex = "";
+        let filterParams = this.domain.partNumberFilter.toLowerCase();
+        if (this.domain.partNumberFilter.includes("%")) {
+            let wildCardRegEx = new RegExp('%', 'g');
+            filterParams = filterParams.replace(wildCardRegEx, ".*");
+            filterParams = "^" + filterParams + "$";
+        }
+        regex = new RegExp(filterParams);
         return clonedData.filter(row => {
-            return row.partNumber.toLowerCase().startsWith(this.domain.partNumberFilter.toLowerCase()) && row.itemType == this.domain.defaultItemType;
+            let regexTest = regex.test(row.partNumber.toLowerCase());
+            let itemTypeTest = row.itemType == this.domain.defaultItemType;
+            return regexTest && itemTypeTest;
         });
     }
 
@@ -277,13 +291,24 @@ class WarehousePartNumberController extends WarehouseController {
                     row.traceByTraceCode = traceByTraceCode;
                     row.traceByDateCode = traceByDateCode;
                     row.itemType = itemType;
+                    this.updateOriginalData(row);
                     return row;
                 });
+                this.onFilterChange();
             } else {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warehousePartNumberWarningModal').modal('show');
             }
         });
+    }
+
+    updateOriginalData(updatedData) {
+        for (let i = 0; i < this.domain.unchangedWarehouseData.length; i++) {
+            if (this.domain.unchangedWarehouseData[i].partNumber === updatedData.partNumber) {
+                this.domain.unchangedWarehouseData[i] = updatedData;
+                break;
+            }
+        }
     }
 }
 

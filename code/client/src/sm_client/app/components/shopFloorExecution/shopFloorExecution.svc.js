@@ -1,4 +1,4 @@
-// LINT_TAG E1D961129FBAF7A12B97784A4052518C2A948D8F6BC0AFE1305011BD76CDA688
+// LINT_TAG 783D72113E28824F3B4EA6E2A10B03E5F6DEB699255FE7662D0EEC349BD468FD
 'use strict';
 import $log from 'hlog';
 
@@ -686,6 +686,18 @@ class ShopFloorExecutionService {
                 "cssClass":           'readonly',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.traceByWorkOrder == 'T' || data.traceByWorkOrder == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByInventoryItemNumber',
+                "allowEditing":       false,
+                "caption":            lang.TRACE_BY_INVENTORY_ITEM_NUMBER,
+                "dataType":           'boolean',
+                "cssClass":           'readonly',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByInventoryItemNumber == 'T' || data.traceByInventoryItemNumber == true ) ? true : false;
                     return cellvalue;
                 }
             }
