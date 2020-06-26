@@ -1,4 +1,4 @@
-// LINT_TAG DD5A4A795F4B3496C15239C39CCFCEDAF8CFBD223F8CF09026587F71946B4D14
+// LINT_TAG 4EC4D7CE742773BC936FF65CAF1C0A1B6E0991D85AD91CB0EEA15807DD5E47D2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -410,7 +410,7 @@ class GridController {
             "wordWrapEnabled": true,
             "cacheEnabled":    false,
             "onContentReady":  ( e, showRecordNum ) => {
-                console.info( 'onContentReady super' );
+                console.info( `onContentReady super: ${e.element[0].id}` );
                 let gridInstance = e.component;
                 let columnChooserView = e.component.getView( "columnChooserView" );
                 if ( !columnChooserView._popupContainer ) {
