@@ -1,4 +1,4 @@
-// LINT_TAG 39A08943EC06F00BAEEB26C517580B3045459A4CC5920638E71C6E080924C158
+// LINT_TAG A11FA89BD58C53FED6CC0B465C976D5F522CA322578B464AA270E544624A9EE4
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -622,6 +622,7 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         if (this.partNumberDataObj && this.partNumberDataObj.length > 1 && this.selectedPartNumberIndex > 0) {
             this.selectedPartNumberIndex--;
             this.selectedPartNumber = this.partNumberDataObj[this.selectedPartNumberIndex];
+            this.changeSelectedRow();
         }
     }
 
@@ -629,6 +630,7 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         if (this.partNumberDataObj && this.partNumberDataObj.length > 1 && this.selectedPartNumberIndex < this.partNumberDataObj.length - 1) {
             this.selectedPartNumberIndex++;
             this.selectedPartNumber = this.partNumberDataObj[this.selectedPartNumberIndex];
+            this.changeSelectedRow();
         }
     }
 
@@ -636,6 +638,7 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         if (this.partNumberDataObj && this.partNumberDataObj.length > 1) {
             this.selectedPartNumberIndex = 0;
             this.selectedPartNumber = this.partNumberDataObj[this.selectedPartNumberIndex];
+            this.changeSelectedRow();
         }
     }
 
@@ -643,6 +646,7 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
         if (this.partNumberDataObj && this.partNumberDataObj.length > 1) {
             this.selectedPartNumberIndex = this.partNumberDataObj.length - 1;
             this.selectedPartNumber = this.partNumberDataObj[this.selectedPartNumberIndex];
+            this.changeSelectedRow();
         }
     }
 
