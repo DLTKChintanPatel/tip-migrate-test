@@ -1,4 +1,4 @@
-// LINT_TAG 8E79DCE6E627E091D456C39CA1C361F48F79E5F264D8D62A5FFDA33C84FBDFB9
+// LINT_TAG C8003A597C359B5AE88981150DE5C8456F0ED12712F6177665D30053471D7A81
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrBaseScale;
@@ -258,7 +258,7 @@ public class SrSetupDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
 
         String getRiMastersSQL
-                = "select "
+                = "select distinct "
                 + "  M.SUPPLIER, "
                 + "  M.PART_NUMBER, "
                 + "  M.SITE_CODE "

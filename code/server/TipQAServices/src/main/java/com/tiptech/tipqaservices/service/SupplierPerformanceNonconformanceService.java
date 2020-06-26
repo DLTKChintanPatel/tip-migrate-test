@@ -1,4 +1,4 @@
-// LINT_TAG 183DF83EB539755F1C2F0760C9CFDB91527A5515699AFD4C0B7F6A5DA8C3BC82
+// LINT_TAG 4C425A44E537A262430D805338D0738950A8D9307838B1735E3FA48CF5933668
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -205,12 +205,12 @@ public class SupplierPerformanceNonconformanceService {
             ncPcsEval = ncPcsEval.add(ncRecord.getPiecesRated().multiply(scaleFactor));
             ncLotsEval = ncLotsEval.add(ncRecord.getLotsRated().multiply(scaleFactor));                    
         }
-            
+
         if (!(totalPieces.compareTo(BigDecimal.ZERO) == 0)){
-            trueRating = ((totalPieces.subtract(ncPcsEval)).divide(totalPieces, 2, BigDecimal.ROUND_HALF_UP)).multiply(wtPcs);
+            trueRating = ((totalPieces.subtract(ncPcsEval)).divide(totalPieces, 4, BigDecimal.ROUND_HALF_UP)).multiply(wtPcs).setScale(2, BigDecimal.ROUND_HALF_UP);
         }
         if (!(totalLots.compareTo(BigDecimal.ZERO) == 0)){
-            trueRating = trueRating.add(((totalLots.subtract(ncLotsEval)).divide(totalLots, 2, BigDecimal.ROUND_HALF_UP)).multiply(wtLots));
+            trueRating = trueRating.add(((totalLots.subtract(ncLotsEval)).divide(totalLots, 4, BigDecimal.ROUND_HALF_UP)).multiply(wtLots).setScale(2, BigDecimal.ROUND_HALF_UP));
         }
             
         if (!(trueRating.compareTo(BigDecimal.ZERO) < 0)){

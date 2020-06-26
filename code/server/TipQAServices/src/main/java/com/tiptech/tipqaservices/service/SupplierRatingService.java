@@ -1,4 +1,4 @@
-// LINT_TAG 3F705A347C88BA92C4D7FED4AE72E5E22C9E9B7A5D0E3241D840F1E9D0A79CBC
+// LINT_TAG E1515B7C1141E27C24F82F1DB9591301477FAE21136F04E0148F136B0C54830F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SupplierRatingDAO;
@@ -99,7 +99,7 @@ public class SupplierRatingService {
         BigDecimal pct = new BigDecimal(100);
         if(total != null && value != null &&
              (value.compareTo(BigDecimal.ZERO) > 0 && total.compareTo(BigDecimal.ZERO) > 0)) {
-              percentage = value.divide(total, 2, RoundingMode.HALF_UP);
+              percentage = value.divide(total, 4, RoundingMode.HALF_UP);
               percentage = percentage.multiply(pct);
               percentage.setScale(2, BigDecimal.ROUND_HALF_UP);
         }

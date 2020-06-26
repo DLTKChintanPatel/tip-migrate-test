@@ -1,4 +1,4 @@
-// LINT_TAG E63437CCA4406B0C101871CB12EE2A965A1013F089B4763B627F1430870EDC79
+// LINT_TAG 52D15AEF1E16901F43FC452875957B4BA980F6E6CC4276AC9954AF485EA0AD8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -320,7 +321,9 @@ public class StgWoPickListDAO {
         Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+        if(!StringHelper.isNullorEmpty(hostOrganization)) {
+            cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+        }
         cr.addOrder(Order.desc("picklistSeqNo"));
         cr.setMaxResults(1);
         List<GWorkOrdersPickList> queryList = cr.list();
