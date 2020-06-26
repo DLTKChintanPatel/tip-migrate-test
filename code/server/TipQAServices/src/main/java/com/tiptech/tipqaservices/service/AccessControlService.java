@@ -1,4 +1,4 @@
-// LINT_TAG 5BB0F8AACDF15AFDD9AC1AB4CBA781A9E8D47D84EEE1404AA4D47892076E2F77
+// LINT_TAG 777C73B2DE8094272048A6159EE1F10F7D7509AF2DA9049C5177D4869B85601C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1058,7 +1058,7 @@ public class AccessControlService {
             caTypeObj.setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
         }
         if("T".equals(caTypeObj.getUseEmailForCa())) {
-            notificationTemplateService.writeEmailRecordForCa(correctObj, caTypeObj.getNotiTempltReassigned(), null, false, "", null);
+            notificationTemplateService.writeEmailRecordForCa(correctObj, caTypeObj.getNotiTempltReassigned(), null, false, "", null, false);
         }
     }
     
