@@ -1,4 +1,4 @@
-// LINT_TAG 8479699A36397242EEE9F2020B64C4725F8D7F880304E4B5CDD5D97A82E1A516
+// LINT_TAG DE8852875B70F2725936BE005DB87E485D007CCE3433470EC92AD908E90AEE44
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -662,7 +662,7 @@ class ncClosureController extends NonconformanceController {
                         let msgElement = ( data.messageType == 'WARNING' ) ? '#warningMessYesNoNcClose' : '#warningMessNcClose';
                         angular.element( msgElement ).modal( 'show' );
                     }
-                } else if (this.IsJsonString(data.message)) {
+                } else if (data.message && this.IsJsonString(data.message)) {
                     this.handleValidationErrors(data.message);
                 } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
