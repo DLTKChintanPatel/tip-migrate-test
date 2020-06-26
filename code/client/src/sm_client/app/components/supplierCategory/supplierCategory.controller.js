@@ -1,4 +1,4 @@
-// LINT_TAG 7A63CDE3B4EBAE8D830DADA0B37093BA1C3CB1531DCF0C40F64B9D1E83A762B6
+// LINT_TAG 1B2B14D48974E553C4667274EDF7BCEC25809649A6B56DC9ABCBF7D0F7A8C0B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1067,10 +1067,10 @@ class SupplierCategoryController extends ComponentController {
                         this.warningMessage = this.vari[0][message];
                         angular.element('#skiplotWarningMess').modal('show');
                     } else {
-                        if (message.indexOf("exception") >= 0) {
-                            this.warningMessage = message;
-                        } else {
+                        if (this.vari[0][message]) {
                             this.warningMessage = this.vari[0][message];
+                        } else {
+                            this.warningMessage = message;
                         }
                         angular.element('#warningMess').modal('show');
                     }
