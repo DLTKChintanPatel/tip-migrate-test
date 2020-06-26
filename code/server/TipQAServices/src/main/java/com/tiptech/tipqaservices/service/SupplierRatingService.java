@@ -99,7 +99,7 @@ public class SupplierRatingService {
         BigDecimal pct = new BigDecimal(100);
         if(total != null && value != null &&
              (value.compareTo(BigDecimal.ZERO) > 0 && total.compareTo(BigDecimal.ZERO) > 0)) {
-              percentage = value.divide(total, 2, RoundingMode.HALF_UP);
+              percentage = value.divide(total, 4, RoundingMode.HALF_UP);
               percentage = percentage.multiply(pct);
               percentage.setScale(2, BigDecimal.ROUND_HALF_UP);
         }
