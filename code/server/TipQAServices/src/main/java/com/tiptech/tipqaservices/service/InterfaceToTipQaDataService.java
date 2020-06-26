@@ -1,4 +1,4 @@
-// LINT_TAG 854F8F14FD49D7FDDE1E219884B5D763B0BD1495C608B44BC52E73EE4657D54C
+// LINT_TAG 2125311FA8E526266C1813F6101C27C398E5B49D2C623D5AA3CD40971D371931
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2729,6 +2729,12 @@ public class InterfaceToTipQaDataService {
                 for (StgWorkOrder stgWorkOrder : stgWorkOrdersForSn) {
                     processSubAgentWoProcessSn(businessUnit, agentInfo, logId, stgWorkOrder, logs);
                 }
+            } else if (stgWorkOrdersForSn.size() == 0 && (agentInfo.getMrpType().equals(
+                    EnumTypes.MRP_TYPE.DELTEK.getValue()) || agentInfo.getMrpType().equals(
+                    EnumTypes.MRP_TYPE.ORACLE.getValue()) || (agentInfo.getMrpType().equals(
+                    EnumTypes.MRP_TYPE.TIPQA.getValue()) && hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true))) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "0 Records have been processed by the Work Order SN Agent");
             }
 
         } catch (Exception e) {
