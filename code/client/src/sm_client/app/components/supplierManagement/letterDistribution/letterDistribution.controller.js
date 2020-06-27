@@ -1,4 +1,4 @@
-// LINT_TAG 26EFE10BE1BD94301A70EDD0E12EE88123AFD18565520640F54ED143C909EDC5
+// LINT_TAG B0B068CC7B25C16037E4822C2B4100A4E2892298991EB2FF6E8A2416D04B1E32
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -261,7 +261,7 @@ class LetterDistributionController extends SupplierManagementController {
         if ( !this.userData.menuAccessMap.SRfrmSRMonthlyLetter35) {
             this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
             this.$state.go('error', { "data": this.warningMessage });
-        } else if (this.userData.restrictSupplier || this.userData.menuAccessMap.SRfrmSRMonthlyLetter35.accessType == "V") {
+        } else if (this.userData.restrictSupplier) {
             this.setScreenViewOnly();
         }
     }
