@@ -1,4 +1,4 @@
-// LINT_TAG B4A5F65FFFC5E195329FF0583FA3FBEBBC4AB32A3F09C1CF57B39E9F9BC0E38D
+// LINT_TAG 99D3A7D90810490FC97C473B79BD22C4D12F168D2B7BC93392AFDCE278663062
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2678,6 +2678,12 @@ class AppController extends ComponentController {
                                     //     "url": "app.ipmaintenance.ipmaintenancelist",
                                     //     "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpRecord121 ? this.userData.menuAccessMap.IPfrmIpRecord121.accessType : "N"
                                     // },
+                                    {
+                                        "isVisible":  this.userCanViewPage('IPfrmIpRecord121'),
+                                        "name":       lang.INPROCESS_INSPECTION_MAINTENANCE,
+                                        "url":        "app.ipmain.ipmainlist",
+                                        "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpRecord121 ? this.userData.menuAccessMap.IPfrmIpRecord121.accessType : "N"
+                                    },
                                     {
                                         "isVisible":  this.userCanViewPage('IPfrmIpOperationToCrit121'),
                                         "name":       lang.OPERATION_COMMON_RELATION,
