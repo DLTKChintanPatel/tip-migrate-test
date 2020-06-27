@@ -1,4 +1,4 @@
-// LINT_TAG 19CCB115D5B4AECB901DECD623341B149963B4E40650FFB481777829DC4F674A
+// LINT_TAG 9F71987E9EAFA6102219AB75778BA62D98B4B275D18C0FCFC1D9D8F296E0AB65
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,7 @@ import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.CopyGtCalCritsRequestDTO;
 import com.tiptech.tipqaservices.dto.CopyWizardGtmasterRecordsSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutRequestDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutResponseDTO;
@@ -1394,6 +1395,32 @@ public class GageAndToolController {
         GetToolsForLabelResponseDTO response = new GetToolsForLabelResponseDTO();
         try {
             response = gageAndToolService.getToolForLabelPrinting(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/gt/createMultipleGtCriteriaFromCopyWiz", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO createMultipleGtCriteriaFromCopyWiz(@RequestBody CopyGtCalCritsRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try {
+            response = gageAndToolService.createGtCalSpecCritFromCopyWiz(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/gt/validateGtCritsFromCopyWiz", method = RequestMethod.PUT)
+    public @ResponseBody CopyGtCalCritsRequestDTO validateGtCritsFromCopyWiz(@RequestBody CopyGtCalCritsRequestDTO request) {
+        CopyGtCalCritsRequestDTO response = new CopyGtCalCritsRequestDTO();
+        try {
+            response = gageAndToolService.validateGtSpecCritList(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
