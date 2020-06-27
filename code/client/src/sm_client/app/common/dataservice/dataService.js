@@ -1,5 +1,5 @@
 
-// LINT_TAG 26BF159C5102B07F74A9ED4DA66A1F23CDF77543D0C8AFF3383E1610B5B40505
+// LINT_TAG E8147EE32572F20298A79A9CB43BE779F9C6F7D0A2AF2C2B8E063619748F9013
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8781,6 +8781,14 @@ class DataService {
 
     saveCustomElementDataForGt(params) {
         return this.doPut('gt/dataCapture/saveData', params);
+    }
+
+    createMultipleGtCriteriaFromCopyWiz(params) {
+        return this.doPut('gt/createMultipleGtCriteriaFromCopyWiz', params);
+    }
+
+    validateGtCritsFromCopyWiz(params) {
+        return this.doPut('gt/validateGtCritsFromCopyWiz', params);
     }
 
     static factory($q, $http, restService) {

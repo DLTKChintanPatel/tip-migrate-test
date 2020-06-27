@@ -89,7 +89,24 @@
                                 </div>
                         </div>
                         </br>
-                        copy-from
+                        <div class="row">   
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                <tipgrid 
+                                    gridcontainer= "vm.specCalCopyWizListGridContainer" 
+                                    gridconfig= "vm.specCalCopyWizListGridConfig" 
+                                    results= "vm.critListGridData" 
+                                    gridcanedit= "false"
+                                    stategenericname= "vm.specCalCopyWizListGenericName"
+                                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.specCalCopyWizListGridContainer]" 
+                                    lang= "vm.vari[0]"
+                                    securitygroups= "vm.securityGroups"
+                                    savestate= "vm.saveGridConfigOkClick"
+                                    deletestate= "vm.onGridConfigDeleteClick"
+                                    pagescope= "vm"
+                                    >
+                                </tipgrid>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="tab-pane fade" id="gtSpecificCriteriaCopyWizardModal-copy-to" role="tabpanel"
@@ -128,16 +145,50 @@
                         aria-labelledby="gtSpecificCriteriaCopyWizardModal-result-tab">
                         <div class="row margin-btn-rows">
                             <div class="pull-right">
-                                <button type="button" class="btn btn-default" ng-click="vm.copyCritCancelClick()" ng-show="!vm.isCritCreated" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</button>
-                                <button type="button" class="btn btn-default" ng-click="vm.copyCritCancelClick()" ng-show="vm.isCritCreated" ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK}}</button>
-                                <!-- <button type="button" class="btn btn-default" ng-disabled="true" ng-attr-title="{{vm.vari[0].CLEAR}}" >{{vm.vari[0].CLEAR }}</button> -->
+                                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</button>
                                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].BACK}}" ng-click="vm.navBackToTab(vm.screenNames.copyTo)">{{vm.vari[0].BACK_ARROW }}</button>
                                 <button type="button" class="btn btn-primary" ng-disabled="vm.isCritCreated" ng-click="vm.createCritFromWizard()" ng-attr-title="{{vm.vari[0].DONE}}">{{vm.vari[0].DONE }}</button>
                                 <button type="button" class="btn btn-primary" ng-click="vm.againFunction()" ng-attr-title="{{vm.vari[0].AGAIN}}">{{vm.vari[0].AGAIN }}</button>
                             </div>
                         </div>
-                        </br>
-                        result
+                        <div class="row">   
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                <label style="margin-top: 10px;">{{vm.vari[0].NEWLY_CREATED_CRITERIA}}</label>
+                                <tipgrid 
+                                    gridcontainer= "vm.specCalCopyWizCurrSelectGridContainer" 
+                                    gridconfig= "vm.specCalCopyWizCurrSelectGridConfig" 
+                                    results= "vm.selectedCritFromList" 
+                                    gridcanedit= "false"
+                                    stategenericname= "vm.specCalCopyWizCurrSelectGenericName"
+                                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.specCalCopyWizCurrSelectGridContainer]" 
+                                    lang= "vm.vari[0]"
+                                    securitygroups= "vm.securityGroups"
+                                    savestate= "vm.saveGridConfigOkClick"
+                                    deletestate= "vm.onGridConfigDeleteClick"
+                                    pagescope= "vm"
+                                    >
+                                </tipgrid>
+                            </div>
+                        </div>
+                        <div class="row">   
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                <label style="margin-top: 10px;">{{vm.vari[0].PREVIOUSLY_ENTERED_CRITERIA}}</label>
+                                <tipgrid 
+                                    gridcontainer= "vm.specCalCopyWizPrevDataGridContainer" 
+                                    gridconfig= "vm.specCalCopyWizPrevDataGridConfig" 
+                                    results= "vm.prevCritListGridData" 
+                                    gridcanedit= "false"
+                                    stategenericname= "vm.specCalCopyWizPrevDataGenericName"
+                                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.specCalCopyWizPrevDataGridContainer]" 
+                                    lang= "vm.vari[0]"
+                                    securitygroups= "vm.securityGroups"
+                                    savestate= "vm.saveGridConfigOkClick"
+                                    deletestate= "vm.onGridConfigDeleteClick"
+                                    pagescope= "vm"
+                                    >
+                                </tipgrid>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

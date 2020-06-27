@@ -1,5 +1,5 @@
 
-// LINT_TAG 655B0BD04B84A53D1E6B636AD68D0915B8E708C4878ECB5FCC8D4FF90EE2A305
+// LINT_TAG 5C3E7C1A637B2F0D50CAE0E78DB0299F0A03BA12AE2EC9DBD587CEBBD3475EA9
 'use strict';
 
 class Enums {
@@ -1326,6 +1326,14 @@ class Enums {
 
         this.ASSET_TYPE_STOCK_ROOM_LIST_GRID_CONTAINER = 'assetTypeStockRoomListGridContainer';
         this.ASSET_TYPE_STOCK_ROOM_LIST_GENERIC_NAME = 'assetTypeStockRoomListGenericName';
+
+        // Specific Calibration Copy Wizard Grids
+        this.SPECIFIC_CALIBRATION_COPY_WIZ_LIST_GRID_CONTAINER = 'specificCalibrationCopyWizListGridContainer';
+        this.SPECIFIC_CALIBRATION_COPY_WIZ_LIST_GENERIC_NAME = 'specificCalibrationCopyWizListGenericName';
+        this.SPECIFIC_CALIBRATION_COPY_WIZ_CURR_SELECT_GRID_CONTAINER = 'specificCalibrationCopyWizCurrSelectGridContainer';
+        this.SPECIFIC_CALIBRATION_COPY_WIZ_CURR_SELECT_GENERIC_NAME = 'specificCalibrationCopyWizCurrSelectGenericName';
+        this.SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GRID_CONTAINER = 'specificCalibrationCopyWizPrevDataGridContainer';
+        this.SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GENERIC_NAME = 'specificCalibrationCopyWizPrevDataGenericName';
     }
 }
 
