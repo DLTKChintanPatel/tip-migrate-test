@@ -1,4 +1,4 @@
-// LINT_TAG CD3223756FA9E0B6F4CFFF10149770F9ABF38C9D2C61BA5D2E6B9F261D5C0EE4
+// LINT_TAG ED5B448D33818E6AE138851466A55485F9547D6DB31657E42C768F7737B1B3AD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -226,12 +226,14 @@ public class SupplierPerformanceReportService {
         if(reportList.isEmpty()){
             logger.info("Can not find any supplier based on your inputs.");
             response.setMessage("SUPPLIER_NOT_FOUND_TO_SEND_REPORT");
-        }else{
+            JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, request, new SupplierSearchDTO(),
+                    new SupplierPerformanceReportDTO(), startYear , startMonth, endYear, endMonth, bySiteCode, businessUnitList);
+            reportList.add(jasperPrint);
+        }
             if(!doSend){
                 //Download
                 reportService.exportToPdf(reportList, response, "Supplier Performance Report.pdf");
             }
-        } 
         return response;
     }
     
