@@ -1,4 +1,4 @@
-// LINT_TAG DD253F9783A1EDD3F3F2B355360CC6B3CADE822D893BA6784883235B6F5FBB53
+// LINT_TAG 364895495258DB26A8D5BA9D66C39C51BDEB2693DB4623E8B91586A374E5FB8E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -105,10 +105,19 @@ class SupplierMasterController extends ComponentController {
     selectSupplierByIndex(index) {
         this.domain.currentRecordIndex = index;
         let newSup = this.domain.supplierList[index];
-        this.domain.setCurrentSupplier(newSup);
-        this.domain.setCurrentSiteCode(newSup.siteCode);
+        this.setupDomainValues(newSup);
         this.setHeaderInfo(newSup);
         this.scope.$broadcast('SUPPLIER_CHANGED');
+    }
+
+    setupDomainValues(newSup) {
+        this.domain.setSmRecord(newSup);
+        this.domain.setCurrentSupplier(newSup);
+        this.domain.setSupplierSelected(true);
+        this.domain.setCurrentSiteCode(newSup.siteCode);
+        this.domain.setCurrentSupplierNumber(newSup.supplier);
+        this.domain.setSupplierBusinessUnit(newSup.businessUnit);
+        this.domain.setSupplierReadOnly((newSup.businessUnit == this.userData.businessUnit && newSup.rstatus == 'A') ? false : true);
     }
 
     deepCopy (arr) {
@@ -344,7 +353,7 @@ class SupplierMasterController extends ComponentController {
         angular.element("#" + warningMess).modal('hide');
         this.$state.go('app.suppliermaster.smaddress');
     }
-    
+
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#smWarningDelete').modal('show');

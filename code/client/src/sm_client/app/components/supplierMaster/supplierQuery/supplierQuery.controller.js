@@ -1,4 +1,4 @@
-// LINT_TAG CFC563095BEEAE34D71AD4CEEF22C9A9F89F081E38F4770144F22AF3F4B03D31
+// LINT_TAG 95C757F02BC8F961B98047706B0B2D5DBD0EB04990DFDE43F2A35E9013EE1BA8
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -75,11 +75,10 @@ class SupplierQueryController extends SupplierMasterController {
         this.populateCodes();
         this.bindDataToScreen();
 
-        $scope.$on('SUPPLIER_CHANGED', function(event, arg) {
+        $scope.$on('SUPPLIER_CHANGED', (event, arg) => {
             //self variable is a workaround to access scope variable in events
-            self.loadGVendor();
-            let dataGrid = getGridInstance(self.smListGridContainer);
-            dataGrid.selectRows(self.domain.getCurrentSupplier(), false);
+            self.smRecord = self.smRowData = self.domain.getSmRecord();
+            self.loadGVendor().then(() => self.changeSelectedRow());
             self.clearDone();
         });
 
@@ -700,7 +699,7 @@ class SupplierQueryController extends SupplierMasterController {
                 "vnumber":      this.domain.getCurrentSupplierNumber(),
                 "businessUnit": this.domain.getSupplierBusinessUnit()
             };
-            this.dataService.getGVendor(gVendorRequestDto)
+            return this.dataService.getGVendor(gVendorRequestDto)
                 .then(data => {
                     this.smRecord.supplier = data.data.vnumber;
                     this.smRecord.supplierName = data.data.vname;
