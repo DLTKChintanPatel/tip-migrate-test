@@ -13,6 +13,7 @@ import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCe
 import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
 import { openDefectCodeFindForm } from '../../../../common/defectCodeFindForm/defectCodeFindForm.controller';
 import { openWorkShiftFindForm } from '../../../../common/workShiftFindForm/workShiftFindForm.controller';
+import { openLinkedNcCreationPrompt } from '../../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 
 class traceableElementTransactionsFormViewController extends traceableElementTransactionsController {
     constructor(traceableElementTransactionsFormViewService, dataService, $state, traceableelementtransactionsdomain, $stateParams, $q, $scope, $timeout, $compile, shopfloorexecutiondomain) {
@@ -22,6 +23,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         this.scope = $scope;
         this.$scope = $scope;
         this.$compile = $compile;
+        this.$stateParams = $stateParams;
         this.domain = traceableelementtransactionsdomain;
         this.traceableElementTransactionsFormViewService = traceableElementTransactionsFormViewService;
         this.userData = this.dataService.getUser().getUserData();
@@ -155,6 +157,11 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                 self.springlogout();
             }
         });
+
+        if ($stateParams.ncsn && this.$stateParams.ncsn > 0 && this.$state.previousState.name.includes("app.nonconformance")) {
+            self.loadData();
+            this.updateRecordAndSave($stateParams.ncsn);
+        }
 
         this.loadData();
     }
@@ -962,6 +969,57 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    generateNcStart(record) {
+        let propertyMap = {
+            "modLinkSn": "snsn",
+            "workOrder": "workOrder",
+            "ncPn": "partNumber",
+            "ncPnRev": "inspectPartRevision",
+            "operationCode": "operation",
+            "stepOrder": "stepOrder",
+            "stepOrderSub": "stepOrderSub",
+            "ncLotQty":  "1",
+            "ncQtyNc":   "1",
+            "ncQtyInsp": "0"
+        };
+
+        let evaluations = [];
+        if (evaluations.length == 0) {
+            evaluations.push({
+                "letter":     'A',
+                "defectCode": "",
+                "ncDesc":     ""
+            });
+        }
+        if (evaluations.length == 1) {
+            evaluations[0].letter = 'A';
+            evaluations[0].defectCode = record.defectnum ? record.defectnum : "";
+            evaluations[0].defectQty = record.defectQty ? record.defectQty : null;
+        }
+
+        let params = {
+            "parentRecord":                record, //Object from where you want to copy data to NC identification
+            "parentLines":                 evaluations, //Object(s) from where you want to copy data to NC Discrepancy
+            "propertyMap":                 propertyMap, //Map which map properties of two module
+            "currentModule":               'SN', //Module in which you are currently in
+            //letterFieldName: 'ncLetter',    //Filled name of letter eg: ncLetter, chLetter
+            "allowLetterSelect":           false, //If you want to create CA using multiple letter then true, else false
+            "defaultLine":                 evaluations[0], //allowLetterSelect is false than set the current line as default lines
+            "serialList":                  record.serialnum ? [{"sn": record.serialnum}] : null,
+            "ncDataField":                 'ncsn', //ncsn or ncnumber in defaultLine/serialList
+            "isSerialized":                record.serialnum ? true : false,
+            "lotControlled":               false,
+            "selectLinesNotSerialNumbers": true,
+            "screenName":                  "TRACEABLE_ELEMENT_TRANSACTIONS",
+        };
+        openLinkedNcCreationPrompt(this, params);
+    }
+
+    updateRecordAndSave(ncsn) {
+        this.record.ncsn = ncsn;
+        this.saveDataToDb(false, false);
     }
 }
 

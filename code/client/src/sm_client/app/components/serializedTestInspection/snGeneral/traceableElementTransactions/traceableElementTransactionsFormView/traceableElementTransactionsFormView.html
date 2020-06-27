@@ -241,6 +241,13 @@
                         </div>
                     </div>
                 </div>
+                <div class="col-md-4 col-sm-12">
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-4 col-md-4">
+                            <button class="btn btn-md btn-primary" ng-disabled= "vm.record.ncnumber || vm.record.ncnumber !== '' || (vm.domain.snSetupObj.usingNcTrace !== 'T') || vm.isTraceElemTransactionsViewOnly() || vm.domain.newRecord == true" ng-click="vm.generateNcStart(vm.record)">{{vm.vari[0].GENERATE_NC}}</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </fieldset>
     </div>
@@ -486,3 +493,4 @@
 <tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
 <tipdefectcodefindform lang='vm.vari[0]' pagescope='vm'></tipdefectcodefindform>
 <tipworkshiftfindform lang="vm.vari[0]" pagescope="vm"></tipworkshiftfindform>
+<tiplinkednccreationprompt lang='vm.vari[0]' pagescope='vm'></tiplinkednccreationprompt>

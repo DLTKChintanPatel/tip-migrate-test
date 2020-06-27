@@ -38,7 +38,10 @@ let sfeTraceableElementTransactionsFormView = angular.module( 'sfetraceableeleme
             .state( 'app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionsformview', {
                 //"abstract": true,
                 "url":      '/sfetraceableelementtransactionsformview',
-                "template": '<sfetraceableelementtransactionsformview></sfetraceableelementtransactionsformview>'
+                "template": '<sfetraceableelementtransactionsformview></sfetraceableelementtransactionsformview>',
+                "params":   {
+                    "ncsn": null
+                }
             } );
     } )
     .directive( 'sfetraceableelementtransactionsformview', traceableElementTransactionsFormViewComponent )
