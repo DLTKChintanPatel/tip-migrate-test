@@ -129,6 +129,9 @@ class LinkedNcCreationPromptController {
             "businessUnit": this.userData.businessUnit,
             "modLinkFrom":  this.parentModule
         };
+        if (this.parentModule == "SN" && this.screenName == "TRACEABLE_ELEMENT_TRANSACTIONS") {
+            params.typeSrClass = "P";
+        }
         this.dataService.getNcTypeList(params).then(data => {
             $log.info('Received: ', data);
             data = data.data;
@@ -158,6 +161,17 @@ class LinkedNcCreationPromptController {
     }
 
     createNcWithNcType(ncType) {
+
+        if (this.parentModule == 'SN' && this.screenName == "TRACEABLE_ELEMENT_TRANSACTIONS") {
+            if (ncType.forceSerialUse == 'T' && this.parentRecord.workOrder) {
+                if (!this.parentRecord.serialnum) {
+                    this.warningMessage = this.vari[0].NC_REQUIRES_SERIAL_NUMBERS;
+                    angular.element('#warningMessLinedNcCreate').modal('show');
+                    return;
+                }
+            }
+        }
+
         //Return if no parentRecordSelected
         let ncRecordParams = {
             "loginId":                 this.userData.loginId,
@@ -216,6 +230,9 @@ class LinkedNcCreationPromptController {
                 "salesOrderNumber":     this.parentRecord[this.propertyMap.salesOrderNumber] ? this.parentRecord[this.propertyMap.salesOrderNumber] : '',
                 "salesOrderLineNumber": this.parentRecord[this.propertyMap.salesOrderLineNumber] ? this.parentRecord[this.propertyMap.salesOrderLineNumber] : '',
                 "workSupervisor":       this.parentRecord[this.propertyMap.workSupervisor] ? this.parentRecord[this.propertyMap.workSupervisor] : '',
+                "operationCode":        this.parentRecord[this.propertyMap.stepOrder] ? this.parentRecord[this.propertyMap.operationCode] : '',
+                "stepOrder":            this.parentRecord[this.propertyMap.operationCode] ? this.parentRecord[this.propertyMap.stepOrder] : '',
+                "stepOrderSub":         this.parentRecord[this.propertyMap.stepOrderSub] ? this.parentRecord[this.propertyMap.stepOrderSub] : '',
             },
             "serialMaster": this.isSerialized || this.lotControlled  ? this.generateSerialList() : []
         };
@@ -250,6 +267,11 @@ class LinkedNcCreationPromptController {
             //For DM
             this.$timeout(() => {
                 this.$state.go('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.$state.current.name, "fromModule": "DM", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+            }, 0);
+        } else if (this.parentModule == 'SN' && this.screenName == "TRACEABLE_ELEMENT_TRANSACTIONS") {
+            //For SN
+            this.$timeout(() => {
+                this.$state.go('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.$state.current.name, "fromModule": "SN", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
             }, 0);
         } else {
             //TODO - Need to handle other module similar to RI

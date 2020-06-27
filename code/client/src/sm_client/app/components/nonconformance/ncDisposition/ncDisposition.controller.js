@@ -1,4 +1,4 @@
-// LINT_TAG 98A9DF9449172FFBAE5173E47450CAE79E237585E5FF73CD4CB5AAB56AD2B4BE
+// LINT_TAG 68836911005E2A7DF9D5998D56BDCF5218EAA8FCD0C332005686AD543431FEF0
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2243,11 +2243,7 @@ class ncDispositionController extends NonconformanceController {
                                 }
                             });
                     } else {
-                        this.warningMessage = data.message;
-                        let translatedWarningMessage = this.vari[0].warningMessage;
-                        if (translatedWarningMessage) {
-                            this.warningMessage = translatedWarningMessage;
-                        }
+                        this.warningMessage = this.getVariMessage(data.message);
                         //angular.element( '#warningMessNcDisp' ).modal( 'show' );
                         this.displayErrorMessage(this.warningMessage);
                     }

@@ -29,7 +29,10 @@ let traceableelementtransactionsformview = angular.module( 'traceableelementtran
         $stateProvider
             .state( 'app.traceableelementtransactions.traceableelementtransactionsformview', {
                 "url":      '/traceableelementtransactionsformview',
-                "template": '<traceableelementtransactionsformview></traceableelementtransactionsformview>'
+                "template": '<traceableelementtransactionsformview></traceableelementtransactionsformview>',
+                "params":   {
+                    "ncsn": null
+                },
             } );
     } )
     .directive( 'traceableelementtransactionsformview', traceableElementTransactionsFormViewComponent )

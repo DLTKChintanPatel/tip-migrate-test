@@ -6397,6 +6397,7 @@ class NcIdentificationController extends NonconformanceController {
     handleIncomingDataFromOtherModule() {
         switch (this.stateParams.fromModule) {
             case "RI":
+            case "SN":
             case "GT_PROCESS":
             case "GT_REPAIR":
             case "DM":
@@ -6418,6 +6419,9 @@ class NcIdentificationController extends NonconformanceController {
                 break;
             case "DM":
                 this.handleCreatedNcRecordFromRI(this.ncRecord, true);
+                break;
+            case "SN":
+                this.handleCreatedNcRecordFromSNTraceableElemTrans(this.ncRecord);
                 break;
             default:
                 break;
@@ -6446,6 +6450,7 @@ class NcIdentificationController extends NonconformanceController {
             case "RI":
             case "GT_PROCESS":
             case "GT_REPAIR":
+            case "SN":
             case "DM":
                 this.setRiDataToNc();
                 break;
@@ -6473,6 +6478,21 @@ class NcIdentificationController extends NonconformanceController {
                     "transactSn":   0
                 };
                 this.traceByLotGridData.push(element);
+                this.traceBySerialGridData.push(element);
+            }
+        }
+
+        if (this.stateParams.fromModule == "SN" && (this.isTraceBySerial)) {
+            this.traceBySerialGridData = [];
+            for (let i = 0; i < this.serialMasterList.length; i++) {
+                let element = {
+                    "serialNumber": this.serialMasterList[i].serialNumber,
+                    "lotCode":      this.serialMasterList[i].lotCode  || null,
+                    "dateCode":     this.serialMasterList[i].dateCode || null,
+                    "heatCode":     this.serialMasterList[i].heatCode || null,
+                    "quantity":     this.serialMasterList[i].quantity || 1,
+                    "transactSn":   0
+                };
                 this.traceBySerialGridData.push(element);
             }
         }
@@ -6570,6 +6590,50 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
+    handleCreatedNcRecordFromSNTraceableElemTrans(ncRecord) {
+        let letterFieldName = this.stateParams.ncDataInfo.letterFieldName;
+        let selectLinesNotSerialNumbers = this.stateParams.ncDataInfo.selectLinesNotSerialNumbers;
+        let selectedLetters = this.stateParams.ncDataInfo.selectedLetters;
+        let parentLines = this.stateParams.ncDataInfo.parentLines;
+        let ncLineList = [];
+        for (let j = 0; j < parentLines.length; j++) {
+            if (selectLinesNotSerialNumbers ||
+               (selectedLetters[0] && parentLines[j][letterFieldName] == selectedLetters[0][letterFieldName])) {
+                ncLineList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit,
+                    parentLines[j].processCode, parentLines[j].defectLocation, parentLines[j].defectCode,
+                    parentLines[j].ncDesc, parentLines[j].ncInvestigation)); //TODO
+            }
+        }
+        if (ncLineList.length > 0) {
+            let param_B = {
+                "ncLineList":   ncLineList,
+                "ncsn":         ncRecord.ncsn,
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId
+            };
+            return this.dataService.saveNcDiscrepancy(param_B)
+                .then(data1 => {
+                    data1 = data1.data;
+                    $log.info('Received: ', data1);
+                    let message = data1.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
+                        } else {
+                            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        }
+                        angular.element('#warningMessNcIdent').modal('show');
+                    } else {
+                        this.createLinkedNcFromSNTraceableElemTransCallback(ncRecord);
+                        // parentScope.createLinkedNcCallback(ncRecord, this.selectedLetters);
+                    }
+                });
+        } else {
+            this.createLinkedNcFromSNTraceableElemTransCallback(ncRecord);
+            // parentScope.createLinkedNcCallback(ncRecord, this.selectedLetters);
+        }
+    }
+
     getNcLineItem(ncsn, currentNumber, businessUnit, processCode, defectLocation, defectCode, ncDesc, ncInvestigation) {
         let ncLineItem = {
             "attachmentGrp":              0,
@@ -6638,6 +6702,10 @@ class NcIdentificationController extends NonconformanceController {
         }
         this.saveMultiRow(selectedFailedCriteria);
         this.saveRiTransactForTraceable();
+        this.getNcRecordInfoAfterDescrpCreation();
+    }
+
+    createLinkedNcFromSNTraceableElemTransCallback(ncRecord) {
         this.getNcRecordInfoAfterDescrpCreation();
     }
 
