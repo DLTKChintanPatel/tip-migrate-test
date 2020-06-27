@@ -300,11 +300,11 @@
                     </div>
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].USE_CAUSE_CODE_FOR_COUNT}}" class="wrap-lablel" style="width:517px" ng-mouseenter="vm.openHelpInfo('Use_Cause_Code_from_CCA', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_CAUSE_CODE_FOR_COUNT}}</label>
-                        <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.useCaCcaCode" ng-change="vm.updateField()" ng-disabled="">
+                        <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.useCaCcaCode" ng-change="vm.updateField()" ng-disabled="vm.isSrSetupReadOnly ">
                     </div>
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].TREAT_NEG_TRUE_CA_RATING}}" class="wrap-lablel" style="width:517px" ng-mouseenter="vm.openHelpInfo('Treat_negative_True_CA_Rating', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TREAT_NEG_TRUE_CA_RATING}}</label>
-                        <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.ncAllowNegative" ng-change="vm.updateField()" ng-disabled="">
+                        <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.ncAllowNegative" ng-change="vm.updateField()" ng-disabled="vm.isSrSetupReadOnly">
                     </div>
                 </div>
             </div>
