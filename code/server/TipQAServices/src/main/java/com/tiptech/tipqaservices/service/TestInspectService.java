@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.OperationCustomPopupDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
@@ -198,6 +199,9 @@ public class TestInspectService {
 
     @Autowired
     private GSerialAssignDAO gSerialAssignDAO;
+
+    @Autowired
+    private NonconformanceDAO nonconformanceDAO;
 
     @Autowired
     private DateUtils dateUtils;
@@ -989,6 +993,11 @@ public class TestInspectService {
                         if("T".equalsIgnoreCase(requestData.getIsCommentRevised())) {
                             snTransHistRec.setIsTextRevised("T");
                             snTransHistRec.setTransHistMtsn(memoService.saveMemoHtml("SN", snTransHistRec.getBusinessUnit(), requestData.getCommentText(), snTransHistRec.getTransHistMtsn()));
+                        }
+                        if(!isNull(snTransHistRec.getNcsn()) && snTransHistRec.getNcsn() > 0){
+                            Nonconform ncRec = nonconformanceDAO.getNonconformance(snTransHistRec.getNcsn(), snTransHistRec.getBusinessUnit());
+                            snTransHistRec.setNcsn(ncRec.getNcsn());
+                            snTransHistRec.setNcnumber(ncRec.getNcnumber());
                         }
                         snProcDAO.updateSnTransHistRecord(snTransHistRec, false, userInfo.getLoginId(), false);
                     } else {
