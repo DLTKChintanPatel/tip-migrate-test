@@ -1,4 +1,4 @@
-// LINT_TAG 1373C31B652773A4F6863EB2F2639D1564B126C2FDFAE4EBA4F1F704B97E712B
+// LINT_TAG D9076D7EE9BE75D867E610E4D694EC72856A6E2BDECDA8A3A274EA9AA1009916
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -983,6 +983,7 @@ public class CriteriaDAO extends BaseDAO{
                sb.append(" AND crit.CRIT_DESC = :critDesc \n");
            }
         }
+        sb.append(" AND crit.R_STATUS = 'A' \n");
         sb.append(" ORDER BY crit.CRIT_CODE ASC \n");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createSQLQuery(sb.toString());
