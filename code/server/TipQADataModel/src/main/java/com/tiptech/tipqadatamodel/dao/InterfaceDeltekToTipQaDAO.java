@@ -1,4 +1,4 @@
-// LINT_TAG 20E0D4A9C71A91F3B39D061144DE95AE43E8EA6A8C53A1C0BC12B03F048D737
+// LINT_TAG D6BF30A366788BD8EA6E692AD0BB79F7D4A096E9B5DF6BFB480B0E1611B78A0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -200,7 +200,8 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 " INSP_REQUIRED, \n" +
                 " RI_PLANNING_REQUIRED,\n" +
                 " PART_REVISION_CTRLD,\n" +
-                " HOST_ORGANIZATION from ");
+                " HOST_ORGANIZATION ,\n" +
+                " TRACE_BY_SHELF_LIFE from ");
         sql.append(viewName);
         sql.append(" WHERE 1=1 ");
         if (!agentOptions.companyID.isEmpty()) {
