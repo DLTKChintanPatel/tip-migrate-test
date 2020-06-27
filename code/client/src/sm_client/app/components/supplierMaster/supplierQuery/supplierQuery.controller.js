@@ -1,4 +1,4 @@
-// LINT_TAG 95C757F02BC8F961B98047706B0B2D5DBD0EB04990DFDE43F2A35E9013EE1BA8
+// LINT_TAG A6BB49425C1964CBCE9B1D8C4D1CAB58ED774C63F2704666F616C7C37E3167CE
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -108,8 +108,20 @@ class SupplierQueryController extends SupplierMasterController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         //gridConfig['selection'] = { mode: "multiple" };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 16
+        };
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
+            self.domain.dataEdited = false;
+            self.clearDone();
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -151,11 +163,7 @@ class SupplierQueryController extends SupplierMasterController {
                 self.firstLoad = false;
             }
         };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            self.domain.dataEdited = false;
-            self.clearDone();
-        };
+
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             self.smRowData = e.data;
