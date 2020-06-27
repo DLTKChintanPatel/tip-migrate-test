@@ -13,8 +13,8 @@ import {
 } from './../../../grid/grid.controller';
 
 class EndUsePartModelListController extends EndUsePartModelController {
-    constructor(endUsePartModelListService, dataService, $state, endUsePartModelDomain, $stateParams, $q, $scope, $location, $timeout, endUsePartModelService) {
-        super("endUsePartModelList", endUsePartModelService, dataService, $state, endUsePartModelDomain, $stateParams, $q, $scope, $timeout);
+    constructor(endUsePartModelListService, dataService, $state, endUsePartModelDomain, $stateParams, $q, $scope, $location, $timeout, endUsePartModelService, messageDialogBoxService) {
+        super("endUsePartModelList", endUsePartModelService, dataService, $state, endUsePartModelDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

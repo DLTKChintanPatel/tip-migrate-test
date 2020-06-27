@@ -1342,6 +1342,10 @@ class Enums {
         this.SPECIFIC_CALIBRATION_COPY_WIZ_CURR_SELECT_GENERIC_NAME = 'specificCalibrationCopyWizCurrSelectGenericName';
         this.SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GRID_CONTAINER = 'specificCalibrationCopyWizPrevDataGridContainer';
         this.SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GENERIC_NAME = 'specificCalibrationCopyWizPrevDataGenericName';
+
+        
+        this.END_USE_PART_MODEL_LIST_GRID_CONTAINER = "CodemaintenanceEndUsePartModelGridContainer";
+        this.END_USE_PART_MODEL_LIST_GENERIC_NAME = "CodemaintenanceEndUsePartModel";
     }
 }
 

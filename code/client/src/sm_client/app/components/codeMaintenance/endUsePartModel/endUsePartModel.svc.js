@@ -7,10 +7,7 @@ class EndUsePartModelService {
     }
 
     saveOrUpdateRecord(params) {
-        return new Promise((resolve, reject) => {
-            resolve([]);
-        });
-        // return this.dataService.saveOrUpdateEndUsePartModel(params).then(result => result.data);
+        return this.dataService.updateSaveEndUsePartModel(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

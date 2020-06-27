@@ -3,7 +3,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].END_USE_PART_MODEL}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.modelNumber" ng-disabled='vm.isFieldReadOnly()' ng-change="vm.valueChanged()" maxlength = '50'/>
+                <input type="text" class="form-control" capitalize="true" ng-model="vm.record.modelNumber" ng-disabled='vm.isFieldReadOnly() || !vm.domain.newRecord' ng-change="vm.valueChanged()" maxlength = '50'/>
             </div>
         </div>
     </div>
@@ -19,7 +19,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" value="{{vm.record.businessUnit}}" readonly ng-change="vm.valueChanged()"/>
+                <input type="text" class="form-control" value="{{vm.record.businessUnit}}" readonly/>
             </div>
         </div>
     </div>
@@ -27,7 +27,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" value="{{vm.record.revisedBy}}" readonly ng-change="vm.valueChanged()"/>
+                <input type="text" class="form-control" value="{{vm.record.revisedBy}}" readonly/>
             </div>
         </div>
     </div>
@@ -35,11 +35,22 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" value="{{vm.record.dateRevised}}" readonly ng-change="vm.valueChanged()"/>
+                <input type="text" class="form-control" value="{{vm.displayedStringForDateRevised()}}" readonly/>
             </div>
         </div>
     </div>
-
+    <div class="row">
+        <div class="col-sm-12">
+            <label>{{vm.vari[0].COMMENTS}}</label>
+            <div id="endPartModelTextContainer" dx-html-editor="vm.getEditorConfig()"></div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12" style="height:24px;">
+            <attachmentbar class="dropup" settings="vm.commentsAttachSettings" save-parent="vm.commentsAttachmentSaveEvent(attachmentGrp)">
+            </attachmentbar>
+        </div>
+    </div>
 </div>
 
 <div class="modal" id="warningEndUsePartModelForm" tabindex="-1" role="dialog" data-backdrop="static">

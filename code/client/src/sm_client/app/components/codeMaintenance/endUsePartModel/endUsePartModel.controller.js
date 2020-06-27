@@ -4,7 +4,7 @@ import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class EndUsePartModelController extends ComponentController {
-    constructor(name, endUsePartModelService, dataService, $state, endUsePartModelDomain, $stateParams, $q, $scope, $timeout) {
+    constructor(name, endUsePartModelService, dataService, $state, endUsePartModelDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = endUsePartModelDomain;
         this.Scope = $scope.vm;
@@ -12,6 +12,7 @@ class EndUsePartModelController extends ComponentController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.endUsePartModelService = endUsePartModelService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.returnLanguage();
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -188,6 +189,10 @@ class EndUsePartModelController extends ComponentController {
     openSaveCancelWarningModal() {
         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
         angular.element('#warningEndUsePartModel').modal('show');
+    }
+
+    showWarningMessage(msgKey) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msgKey), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     cleanup(eventType, event) {

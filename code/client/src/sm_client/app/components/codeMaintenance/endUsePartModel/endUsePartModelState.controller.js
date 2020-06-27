@@ -3,8 +3,8 @@
 import EndUsePartModelController from './endUsePartModel.controller';
 
 class EndUsePartModelStateController extends EndUsePartModelController {
-    constructor(dataService, endUsePartModelDomain, endUsePartModelService, $state, $stateParams, $q, $scope, $timeout) {
-        super('endUsePartModel', endUsePartModelService, dataService, $state, endUsePartModelDomain, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, endUsePartModelDomain, endUsePartModelService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('endUsePartModel', endUsePartModelService, dataService, $state, endUsePartModelDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
     }

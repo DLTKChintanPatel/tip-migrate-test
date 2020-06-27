@@ -12,6 +12,7 @@ import endUsePartModelList from './endUsePartModelList/endUsePartModelList';
 import endUsePartModelFormView from './endUsePartModelFormView/endUsePartModelFormView';
 import endUsePartModelService from './endUsePartModel.svc';
 import endUsePartModelDomain from './endUsePartModel.domain';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 import 'angular-ui-sortable';
 let endUsePartModel = angular.module('endUsePartModel', [
@@ -19,7 +20,8 @@ let endUsePartModel = angular.module('endUsePartModel', [
     'ui.bootstrap',
     endUsePartModelQuery.name,
     endUsePartModelList.name,
-    endUsePartModelFormView.name
+    endUsePartModelFormView.name,
+    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

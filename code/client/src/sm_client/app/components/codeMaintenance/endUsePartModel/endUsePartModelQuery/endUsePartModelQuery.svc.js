@@ -7,14 +7,7 @@ class EndUsePartModelQueryService {
     }
 
     getEndUsePartModelList(params) {
-        return new Promise((resolve, reject) => {
-            resolve({ "departmentList": [
-                { "deptCode": "sdfsfd" },
-                { "deptCode": "ABCD" },
-                { "deptCode": "EFGH" },
-            ] });
-        });
-        // return this.dataService.getEndUsePartModelListForCodeMaintenance(params).then(result => result.data);
+        return this.dataService.getEndUsePartModelList(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

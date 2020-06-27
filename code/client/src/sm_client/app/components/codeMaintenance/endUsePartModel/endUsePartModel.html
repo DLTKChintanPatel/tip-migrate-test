@@ -1,16 +1,19 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
-        <div class="col-md-4 col-sm-4">
+        <div class="col-md-2 col-sm-2">
             <h4>{{ vm.vari[0].END_USE_PART_MODEL}}</h4>
         </div>
-        <div class="col-md-8 col-sm-8">
+        <div class="col-md-3">
+            <input type="text" class="form-control" readonly value="{{vm.domain.currentSelectedRecord.modelNumber}}"/>
+        </div>
+        <div class="col-md-7 col-sm-7">
             <div class="pull-right">
                 <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                 <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 
-                <button class="btn" title="New" ng-disabled="!vm.canAdd()" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'"
+                <button class="btn" title="New" ng-disabled="!vm.canAdd()" ng-hide="vm.domain.currentSelectedRecord.rstatus != 'A'"
                     ng-click="vm.createNewEndUsePartModel()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'"
                     ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>

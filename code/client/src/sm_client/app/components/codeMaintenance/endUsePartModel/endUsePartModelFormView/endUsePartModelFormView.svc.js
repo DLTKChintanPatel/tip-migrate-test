@@ -5,6 +5,10 @@ class EndUsePartModelFormViewService {
     constructor ( dataService ) {
         this.dataService = dataService;
     }
+    
+    getMemoText(params) {
+        return this.dataService.getMemo(params).then(result => result.data);
+    }
 
     static factory ( dataService ) {
         return new EndUsePartModelFormViewService( dataService );

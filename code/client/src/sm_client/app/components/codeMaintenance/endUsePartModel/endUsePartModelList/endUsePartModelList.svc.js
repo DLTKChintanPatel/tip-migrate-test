@@ -1,5 +1,6 @@
 // LINT_TAG 1A50290B7B65AE6119BFC833E099335578AE0ABB5F29EAC3AC08B084F067799C
 'use strict';
+import moment from 'moment'
 
 class EndUsePartModelListService {
     constructor(dataService) {
@@ -31,7 +32,13 @@ class EndUsePartModelListService {
             {
                 "alignment": 'center',
                 "dataField": 'dateRevised',
-                "caption":   lang.DATE_REVISED
+                "caption":   lang.DATE_REVISED,
+                customizeText: (cellInfo) => {
+                    if(cellInfo.value) {
+                        return moment(cellInfo.value, 'MM/DD/YYYY HH:mm:ss').format('MM/DD/YYYY hh:mm:ss a');
+                    }
+                    return cellInfo.value;
+                }
             },
 
         ];

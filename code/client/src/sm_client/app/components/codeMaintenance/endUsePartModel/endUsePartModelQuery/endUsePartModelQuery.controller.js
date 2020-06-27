@@ -4,8 +4,8 @@ import $log from 'hlog';
 import EndUsePartModelController from '../endUsePartModel.controller';
 
 class EndUsePartModelQueryController extends EndUsePartModelController {
-    constructor(endUsePartModelQueryService, dataService, $state, endUsePartModelDomain, $stateParams, $q, $scope, $location, $timeout, endUsePartModelService) {
-        super("endUsePartModelQuery", endUsePartModelService, dataService, $state, endUsePartModelDomain, $stateParams, $q, $scope, $timeout);
+    constructor(endUsePartModelQueryService, dataService, $state, endUsePartModelDomain, $stateParams, $q, $scope, $location, $timeout, endUsePartModelService, messageDialogBoxService) {
+        super("endUsePartModelQuery", endUsePartModelService, dataService, $state, endUsePartModelDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -29,7 +29,6 @@ class EndUsePartModelQueryController extends EndUsePartModelController {
             "modelNumber": this.domain.queryData.modelNumber,
             "modelDesc":   this.domain.queryData.modelDesc,
             "loginid":     this.domain.queryData.loginid,
-
             "rStatus":      this.domain.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
         };
@@ -37,13 +36,9 @@ class EndUsePartModelQueryController extends EndUsePartModelController {
             .then(data => {
                 $log.info('endUsePartModelList: ', data);
                 if (data.message) {
-                    this.scope.$emit("SET_WARNING_MESS", data.message);
-                    angular.element('#warningMess').modal('show');
+                    this.showWarningMessage(data.message);
                 } else {
-                    let modifiedData = data.endUsePartModelList.map(row => {
-                        return row;
-                    });
-                    this.domain.originalGridData = modifiedData;
+                    this.domain.originalGridData = data.endUsePartModelList;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
                     this.$state.go('app.codemaintenance.endusepartmodel.endusepartmodellist');
