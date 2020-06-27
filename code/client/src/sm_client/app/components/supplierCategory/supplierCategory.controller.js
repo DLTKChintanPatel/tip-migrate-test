@@ -1,4 +1,4 @@
-// LINT_TAG 1B2B14D48974E553C4667274EDF7BCEC25809649A6B56DC9ABCBF7D0F7A8C0B
+// LINT_TAG 16A11A8F8A81B0EC01990B27FEC199E41F322F7B8075C5203338FACA986F0FA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -857,6 +857,7 @@ class SupplierCategoryController extends ComponentController {
         };
         qualitativeGridConfig['onRowRemoved'] = (e) => {
             $log.info('onRowRemoved', e);
+            e.component.refresh();
         };
         qualitativeGridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
