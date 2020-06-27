@@ -10107,3 +10107,4 @@ DUPLICATE_RECORD_ENCOUNTERED_CHANGE_CRIT_CODE = Duplicate Records Encountered. T
 DUPLICATE_CRITERIA_CODE_NOT_CHANGED = The Duplicate Criteria Code has not been changed. The Criteria marked as Duplicate will not be saved.
 DUPLICATE_CRITERIA_CODE_EXISTS_CONTINUE = The Duplicate Criteria Code has not been changed. The Criteria marked as Duplicate will not be saved. Do you wish to continue?
 SAVE_CURRENT_SESSION_HIST = Do you wish to save current session's history?
+TOTALS = Totals
