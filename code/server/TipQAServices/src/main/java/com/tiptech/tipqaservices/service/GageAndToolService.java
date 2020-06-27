@@ -1,4 +1,4 @@
-// LINT_TAG 73A87E9BF52FC947B0D47311A20ACD37F0A2FC9A5D7C04600E9CB967A7B11CB7
+// LINT_TAG 192A892E8E62A7BDC22E348DB25BFCC9C1A3A9AFE900D6A9FB31D12B83522415
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,7 @@ import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
+import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
 import com.tiptech.tipqadatamodel.domain.GtCalRecord;
 import com.tiptech.tipqadatamodel.domain.GtCalResult;
 import com.tiptech.tipqadatamodel.domain.GtCalStdUsed;
@@ -136,6 +137,7 @@ import com.tiptech.tipqaservices.dto.CheckOutByEmpScreenInfoObj;
 import com.tiptech.tipqaservices.dto.CheckOutToCustScreenInfoObj;
 import com.tiptech.tipqaservices.dto.CheckOutToSupScreenInfoObj;
 import com.tiptech.tipqaservices.dto.CheckOutToolDisplayMessageDTO;
+import com.tiptech.tipqaservices.dto.CopyGtCalCritsRequestDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutRequestDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutResponseDTO;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
@@ -154,6 +156,7 @@ import com.tiptech.tipqaservices.dto.GetTransactionInFromSupplierListResponseDTO
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTransactionInFromTransferListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtAssetTransactionsResponseDTO;
+import com.tiptech.tipqaservices.dto.GtCalCritValidateDTO;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCalResultResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalibStdToolSaveUpdateRequestDTO;
@@ -178,6 +181,8 @@ import com.tiptech.tipqaservices.dto.GtTypeGetRequestDTO;
 import com.tiptech.tipqaservices.dto.GtTypeRespDTO;
 import com.tiptech.tipqaservices.dto.GtUpdateCaliResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.GtUpdateCaliResultsRequestObj;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIntervalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateRequestDTO;
@@ -4886,5 +4891,54 @@ public class GageAndToolService {
             gtMaster.setCalStatus("S");
         }
         gtMasterDAO.saveOrUpdate(gtMaster);
+    }
+
+    public BaseDTO createGtCalSpecCritFromCopyWiz(CopyGtCalCritsRequestDTO request) throws Exception {
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        validateGtSpecCritList(request, businessUnits);
+        for(GtCalCritValidateDTO crit : request.getCriteriaList()) {
+            if("T".equals(crit.getValidCrit())) {
+                GtCalCriteria criteria = new GtCalCriteria();
+                BeanUtils.copyProperties(crit, criteria);
+                criteria.setToolNum(request.getToolNum());
+                criteria.setCritSn(0L);
+                criteria.setGtCalCriteriaPk(0L);
+                criteria.setCritRev(1L);
+                criteria.setBusinessUnit(request.getBusinessUnit());
+                criteria.setWhoModified(userInfo.getLoginId());
+                criteria.setCritDate(dateUtils.getCurrentDBDate());
+                if(criteria.getInstMtsn() != null && criteria.getInstMtsn() > 0) {
+                    MemoRequestDTO memoReq = new MemoRequestDTO("IP", "A", criteria.getInstMtsn(), criteria.getBusinessUnit());
+                    MemoResponseDTO memoRes = memoService.getMemoText(memoReq, criteria.getBusinessUnit(), false);
+                    criteria.setInstMtsn(memoService.saveMemo("GT", criteria.getBusinessUnit(), memoRes.getText(), null));
+                }
+
+                Long histMtsn = memoService.copyMemoForHistRecord("GT", criteria.getBusinessUnit(),
+                        criteria.getInstMtsn() != null ? criteria.getInstMtsn() : 0);
+                gtCalCriteriaSpecificCalibrationDAO.saveOrUpdate(criteria, true, null, histMtsn);
+            }
+        }
+
+        return  response;
+    }
+
+    public CopyGtCalCritsRequestDTO validateGtSpecCritList(CopyGtCalCritsRequestDTO request) {
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        return validateGtSpecCritList(request, businessUnits);
+    }
+
+    public CopyGtCalCritsRequestDTO validateGtSpecCritList(CopyGtCalCritsRequestDTO request, List<String> businessUnits) {
+        List<GtCalCriteriahst> toolCriteriaList = gtCalCriteriaSpecificCalibrationDAO.getSpecificCalibrationHistList(businessUnits, request.getToolNum());
+        request.getCriteriaList().forEach(crit -> {
+            if(toolCriteriaList.stream().anyMatch(x -> x.getCritCode().equals(crit.getCritCode()))) {
+                crit.setValidCrit("F");
+                request.setMessage("DUPLICATE_RECORD_ENCOUNTERED_CHANGE_CRIT_CODE");
+            } else {
+                crit.setValidCrit("T");
+            }
+        });
+
+        return request;
     }
 }
