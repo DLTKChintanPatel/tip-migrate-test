@@ -1,4 +1,4 @@
-// LINT_TAG FA28A5F4B52BAD0793F75C06F7422C9FFC8F7A176A2BDB114D75748D59188312
+// LINT_TAG D5CB3E7AA6DDA22CC65CEC07B818766BEEFDD1639D632C06EAB30BCBFF9E35F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,7 +52,6 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -2483,9 +2482,13 @@ public class DMDocumentDAO extends BaseDAO {
         }
         return result;
     }
-    
+
     public DmRepository getDmRepository(String businessUnit, long dmrsn ) {
         Session session = sessionFactory.getCurrentSession();
+        return getDmRepository(session, businessUnit, dmrsn);
+    }
+    
+    public DmRepository getDmRepository(Session session, String businessUnit, long dmrsn ) {
         Criteria ca = session.createCriteria( DmRepository.class );
         ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
         ca.add( Restrictions.eq( "dmrsn", dmrsn ) );
@@ -2597,7 +2600,6 @@ public class DMDocumentDAO extends BaseDAO {
         query.setParameter( "BUSINESS_UNIT", businessUnit );
         query.setParameter( "DMSN", dmsn );
         query.setParameter( "DM_DOCUMENT_PK", dmDocumentPk );
-        List<DmDocumentHist> histList = new ArrayList<>();
         //Execute query and get response:
         Object[] queryResponseList =  (Object[]) query.uniqueResult();
         if(queryResponseList != null) {

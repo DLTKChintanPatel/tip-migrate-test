@@ -1,4 +1,4 @@
-// LINT_TAG A8B08137E8755F9497B7F76ABD6ED60777379788DA1FA106384463C98D90032B
+// LINT_TAG 2AAC92BBFB8964B0A530B1820FD8740DB8245212A6F931989FAAA8B50667DEAB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,8 @@ import com.tiptech.tipqaservices.dto.LoadLayoutRequestDTO;
 import com.tiptech.tipqaservices.dto.LoadLayoutResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveLayoutRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveLayoutResponseDTO;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -26,6 +28,9 @@ import java.sql.Clob;
 @Service(value = "UiLayoutService")
 @Scope("singleton")
 public class UiLayoutService {
+
+    @Autowired
+    private SessionFactory sessionFactory;
     
     @Autowired
     private UiLayoutDAO uiLayoutDAO;
@@ -48,10 +53,15 @@ public class UiLayoutService {
      
      }
 
-     public LayoutObjectDTO loadLayoutObject(String screenName,  String typeCode, long typeRev, String businessUnit) {
+    public LayoutObjectDTO loadLayoutObject(String screenName, String typeCode, long typeRev, String businessUnit) {
+         Session session = sessionFactory.getCurrentSession();
+         return loadLayoutObject(session, screenName, typeCode, typeRev, businessUnit);
+    }
+
+     public LayoutObjectDTO loadLayoutObject(Session session, String screenName, String typeCode, long typeRev, String businessUnit) {
          LayoutObjectDTO layoutObject = null;
          try {
-             GUiLayout temp = uiLayoutDAO.loadUILayout(null, screenName, typeCode, typeRev, businessUnit);// change Object to hibernate name
+             GUiLayout temp = uiLayoutDAO.loadUILayout(session, null, screenName, typeCode, typeRev, businessUnit);// change Object to hibernate name
              if (temp != null) {
                  Clob layoutClobObject = temp.getLayout(); // Get the data from the temp
                  String layoutString = layoutClobObject.getSubString(1, (int) layoutClobObject.length());
