@@ -829,7 +829,7 @@
             </div>
             <div class="row">
                 <div class="col-md-offset-11 col-md-1 col-sm-12">
-                    <button class="btn btn-primary btn-md" ng-click="vm.isSrSetupReadOnly || vm.validateAndSaveSrCategory()" ng-attr-title="{{vm.vari[0].SAVE}}">{{vm.vari[0].SAVE}}</button>
+                    <button class="btn btn-primary btn-md"  ng-disabled="vm.isSrSetupReadOnly" ng-click="vm.isSrSetupReadOnly || vm.validateAndSaveSrCategory()" ng-attr-title="{{vm.vari[0].SAVE}}">{{vm.vari[0].SAVE}}</button>
                 </div>
             </div>
         </div>
