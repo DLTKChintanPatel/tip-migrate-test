@@ -1,5 +1,5 @@
 
-// LINT_TAG 6CD657903BFA54FE69AB104C1653FC652F371610FC5D3CE1FDFC6B16A09DBC53
+// LINT_TAG 4AC8A2C15DE33EB5C799D7DAE9384A5E208A6B37D17A740E7FD3863FA496BD60
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8835,6 +8835,15 @@ class DataService {
     refreshTrendData(params) {
         return this.doPut('dashboard/refreshTrendData', params);
     }
+
+    createMultipleGtCriteriaFromCopyWiz(params) {
+        return this.doPut('gt/createMultipleGtCriteriaFromCopyWiz', params);
+    }
+
+    validateGtCritsFromCopyWiz(params) {
+        return this.doPut('gt/validateGtCritsFromCopyWiz', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

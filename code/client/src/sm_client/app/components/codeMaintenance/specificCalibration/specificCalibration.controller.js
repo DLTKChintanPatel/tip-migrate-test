@@ -1,8 +1,9 @@
-// LINT_TAG BD3D2643A005D4DD5DDE5B1514B2784674D772CF49F2A01E15320026935274F2
+// LINT_TAG D8AD8A2FA58FF891A8E3FA315874635466F4D89D5E965D2DE50B6506C3EE504E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openSpecificCalibrationCopyWizard } from './specificCalibrationCopyWizardModal/specificCalibrationCopyWizardModal.controller';
 
 class SpecificCalibrationController extends ComponentController {
     constructor ( name, dataService, specificcalibrationdomain, specificCalibrationService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -19,13 +20,14 @@ class SpecificCalibrationController extends ComponentController {
         this.domain.requiredToolChanged = false;
         this.domain.saveDisable = false;
         this.vari = this.dataService.returnLanguage();
+        this.domain.allowCopyHeader = false;
+        this.domain.allowCopyWizardInCurrentScreen = true;
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-
     }
 
     showWarningMessage(msg, decision) {
@@ -132,6 +134,11 @@ class SpecificCalibrationController extends ComponentController {
                 this.setRecord( this.domain.currentGridResults[this.domain.currentCritRecordIndex], this.Scope );
             }
         }
+    }
+
+    copyHeader() {
+        this.domain.doCopyHeader = true;
+        this.createNewCrit();
     }
 
     createNewCrit () {
@@ -487,6 +494,18 @@ class SpecificCalibrationController extends ComponentController {
         if (dataList.length > 0) {
             this.domain.toolNum = dataList[0].toolNum;
         }
+    }
+
+    canOpenCopyWizard() {
+        return this.domain.accessType == 'E' &&
+            this.domain.allowCopyWizardInCurrentScreen &&
+            this.domain.criteriaGridData &&
+            this.domain.criteriaGridData.length &&
+            !this.objectIsEmpty(this.domain.selectedListRow);
+    }
+
+    openCopyWizard() {
+        openSpecificCalibrationCopyWizard(this);
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 6605F04AE33C603564EDA3376C0C3040BB63A2A45EF920B7225213A6810E7EFC
+// LINT_TAG 906C6AA5CD687368F8A8DE629A5A058D8EB8404FAAE296C699A04CF9F53012C2
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -27,6 +27,7 @@ class SpecificCalibrationQueryController extends SpecificCalibrationController {
             this.specificcalibrationdomain.createNewDisable = false;
         }
         this.specificcalibrationdomain.saveDataDisable = true;
+        this.domain.allowCopyWizardInCurrentScreen = false;
         this.updateButtons();
 
         let self = this;
