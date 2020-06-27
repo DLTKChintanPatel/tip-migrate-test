@@ -1,4 +1,4 @@
-// LINT_TAG 1502DC88B7241D5EE6DF230AAAB6C9BEF457AC16EE3302D0908A06A2354B6D4B
+// LINT_TAG 4644CCC831CAF99D9E9E8DCE2BE2E8161DC6960FDE7C2ECAF632FE4535C32703
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.dao.GFindingCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
+import com.tiptech.tipqadatamodel.dao.GModelNumberDAO;
 import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GPlanApprTypeApprGrpDAO;
@@ -155,6 +156,7 @@ import com.tiptech.tipqadatamodel.domain.GLocToBinLocRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GManufacturerExt;
+import com.tiptech.tipqadatamodel.domain.GModelNumber;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GPartGroup;
@@ -486,6 +488,10 @@ import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EndUsePartModelListRequestDTO;
+import com.tiptech.tipqaservices.dto.EndUsePartModelListResponseDTO;
+import com.tiptech.tipqaservices.dto.EndUsePartModelUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.EndUsePartModelUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentListRequestDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentListResponseDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentUpdateRequestDTO;
@@ -961,6 +967,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private CaStdLinesDAO caStdLinesDAO;
+
+    @Autowired
+    private GModelNumberDAO gModelNumberDAO;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -6115,5 +6124,32 @@ public class CommonCodeMaintService {
         }
 
         return letter;
+    }
+
+    public EndUsePartModelListResponseDTO getEndUsePartModelList(EndUsePartModelListRequestDTO request) {
+        EndUsePartModelListResponseDTO response = new EndUsePartModelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setEndUsePartModelList(gModelNumberDAO.getModelNumberList(businessUnitList,
+                request.getModelNumber(),
+                request.getModelDesc(),
+                request.getLoginid(),
+                request.getrStatus())
+        );
+        return response;
+    }
+
+    public EndUsePartModelUpdateResponseDTO updateSaveEndUsePartModel(EndUsePartModelUpdateRequestDTO request) {
+        EndUsePartModelUpdateResponseDTO response = new EndUsePartModelUpdateResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GModelNumber gModelNumber = gModelNumberDAO.getModelNumberByModelNumber(businessUnitList,
+                request.getEndUsePartModel().getModelNumber());
+        if(gModelNumber != null && request.isIsNew()) {
+            response.setMessage("DUPLICATE_END_USE_PART_MODEL");
+        } else {
+            gModelNumber = request.getEndUsePartModel();
+            gModelNumberDAO.saveOrUpdateModelNumberRecord(gModelNumber, request.isIsNew());
+            response.setEndUsePartModel(gModelNumber);
+        }
+        return response;
     }
 }
