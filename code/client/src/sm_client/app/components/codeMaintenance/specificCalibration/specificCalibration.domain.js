@@ -1,4 +1,4 @@
-// LINT_TAG 3A09CF45CECE79837DD222CA10005506E89DAA51F41C92A9179A24CFF3B3349A
+// LINT_TAG 8465D0C953D78BD642EC4F65E71C1C6BBBDABD4B8CBB4EBC49FB152D2998E60E
 'use strict';
 import $log from 'hlog';
 
@@ -49,6 +49,9 @@ class SpecificCalibrationDomain {
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
         this.headerData = {};
+        this.allowCopyHeader = false;
+        this.doCopyHeader = false;
+        this.allowCopyWizardInCurrentScreen = false;
     }
 
     getSelectedListRow () {

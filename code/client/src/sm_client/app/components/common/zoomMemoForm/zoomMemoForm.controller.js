@@ -1,4 +1,4 @@
-// LINT_TAG 11FF282AF86E9123EAB8FCB2CCED9E980DD028C9F873719586880E9318637869
+// LINT_TAG 633DF7B492DE97C789C3A718A4608BB5EF4F4943915F7449621563D037F830AA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -51,6 +51,10 @@ class ZoomMemoFormController extends ComponentController {
 
     zoomMemoFormClickOk () {
         this.zoomElement.dataSource[this.zoomElement.bindValue] = this.zoomMemoTextValue;
+        //added for domains that have issues with refreshing bind value
+        if (parentScope.closeMemoFormPopUp) {
+            parentScope.closeMemoFormPopUp();
+        }
         angular.element( "#zoomMemo" ).modal( "hide" );
     }
 }

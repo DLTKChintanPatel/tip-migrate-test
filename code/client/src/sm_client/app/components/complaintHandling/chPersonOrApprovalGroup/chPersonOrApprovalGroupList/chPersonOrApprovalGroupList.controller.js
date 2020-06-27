@@ -1,4 +1,4 @@
-// LINT_TAG 87CF9ECD9C5D8C458D76BF3D7B97131BC4DD885988FCCFD6BDC3A83E52121177
+// LINT_TAG BD50801D741AEC11DE9086BEC47185BEF53D987384094A5007478D828239BF8F
 
 'use strict';
 import ChPersonOrApprovalGroupController from '../chPersonOrApprovalGroup.controller';
@@ -67,6 +67,7 @@ class ChPersonOrApprovalGroupListController extends ChPersonOrApprovalGroupContr
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
+
             let dataGrid = getGridInstance(self.chPersonOrApprovalGroupGridContainer);
 
             if (this.domain.chPersonOrApprovalGroupGridData.length > 0) {
@@ -85,6 +86,7 @@ class ChPersonOrApprovalGroupListController extends ChPersonOrApprovalGroupContr
                             self_.domain.originalGridData = items;
                         });
                 }
+                dataGrid.selectRows(this.chPersonOrApprovalGroupGridData[0], false);
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.chPersonOrApprovalGroupGridContainer, self.chPersonOrApprovalGroupListGenericName);
