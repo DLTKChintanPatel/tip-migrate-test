@@ -10108,3 +10108,4 @@ DUPLICATE_CRITERIA_CODE_NOT_CHANGED = The Duplicate Criteria Code has not been c
 DUPLICATE_CRITERIA_CODE_EXISTS_CONTINUE = The Duplicate Criteria Code has not been changed. The Criteria marked as Duplicate will not be saved. Do you wish to continue?
 SAVE_CURRENT_SESSION_HIST = Do you wish to save current session's history?
 TOTALS = Totals
+INSP_QTY_WARNING_IP_CREATE = Inspection Quantity must be greater than 0 and less than or equal to the Work Order Quantity

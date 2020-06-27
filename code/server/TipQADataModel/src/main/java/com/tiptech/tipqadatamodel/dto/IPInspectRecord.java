@@ -1,4 +1,4 @@
-// LINT_TAG 31ECA08A920092D6C92AFA54C8F55FFD76B6896EA59C31B2FB57F4C3150E0061
+// LINT_TAG 2147B2775FA31638F737697DB5CA8532A3AD74388319B740095C7658FA126D70
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,11 +38,11 @@ public class IPInspectRecord {
     private String workCenter;
     private BigDecimal lotQty;
     private String commRefNum;
-    @JsonSerialize( using = JsonDateSerializer.class )
-    @JsonDeserialize( using = JsonDateDeserializer.class )
+    @JsonSerialize(using = JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
     private Date orderDate;
-    @JsonSerialize( using = JsonDateSerializer.class )
-    @JsonDeserialize( using = JsonDateDeserializer.class )
+    @JsonSerialize(using = JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
     private Date dueDate;
     private String location;
     private String project;
@@ -55,8 +55,8 @@ public class IPInspectRecord {
     private BigDecimal qtyScrap;
     private BigDecimal qtyMrb;
     private String country;
-    @JsonSerialize( using = JsonDateSerializer.class )
-    @JsonDeserialize( using = JsonDateDeserializer.class )
+    @JsonSerialize(using = JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
     private Date dateCompleted;
     private String hostOrderNumber;
     private Long ipsn;
@@ -110,6 +110,9 @@ public class IPInspectRecord {
     private List<CustomDataDTO> additionalFields;
     private List<String> attachFileNames;
     private String lotResultText;
+
+    private String comments;
+    private Long auditCommentsMtsn;
 
     public IPInspectRecord () {
     }
@@ -728,5 +731,21 @@ public class IPInspectRecord {
 
     public void setLotResultText(String lotResultText) {
         this.lotResultText = lotResultText;
+    }
+
+    public String getComments() {
+        return comments;
+    }
+
+    public void setComments(String comments) {
+        this.comments = comments;
+    }
+
+    public Long getAuditCommentsMtsn() {
+        return auditCommentsMtsn;
+    }
+
+    public void setAuditCommentsMtsn(Long auditCommentsMtsn) {
+        this.auditCommentsMtsn = auditCommentsMtsn;
     }
 }
