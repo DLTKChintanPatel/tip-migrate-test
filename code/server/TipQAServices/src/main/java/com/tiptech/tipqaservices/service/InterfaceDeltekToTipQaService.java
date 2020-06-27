@@ -1,4 +1,4 @@
-// LINT_TAG 1185746FA892DBA7E4C8231195C5A4331103D5FF8EB05CA9A78324F489ED0413
+// LINT_TAG 5B0C105BDB03E2913F1A2FBC40E56E89D9239CCB9CFB5E8285F3D7119376D85A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -448,7 +448,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgItemMaster.setMslLevel("1");
         stgItemMaster.setCotsItem("F");
         stgItemMaster.setExternallyManaged("F");
-        stgItemMaster.setTraceByShelfLife("F");
     }
 
     private void populateItemMasterFromView(StgItemMaster stgItemMaster, Object[] queryResult, boolean deltekRevisionInControl) {
@@ -487,6 +486,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgItemMaster.setItemBuy(Objects.toString(queryResult[fieldNo++], null));
         stgItemMaster.setInspRequired( Objects.toString(queryResult[fieldNo++], null));
         stgItemMaster.setRiPlanningRequired(Objects.toString(queryResult[fieldNo], null));
+        fieldNo = 28;
+	    stgItemMaster.setTraceByShelfLife(Objects.toString(queryResult[fieldNo], null));
     }
 
     @Override

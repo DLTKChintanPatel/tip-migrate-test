@@ -1,4 +1,4 @@
-// LINT_TAG EE2FD85AB4DC198915FA89074AD8340C00122436F00EC3B087BC4200BDB70A56
+// LINT_TAG DC17CAE7B459544FDF05FF6F1A9533BC97A17E15B229FB7540C66B182A8E4F08
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2444,7 +2444,7 @@ public class InterfaceToTipQaDataService {
                             , "itemCfeGfe", "proprietary", "traceByUid", "traceByWorkOrder", "configurationRequired",
                              "prvntWoCloseOpenIp", "prvntWoCloseOpenNc", "prvntWoCloseMissingConfig",
                              "prvntWoCloseIncompConfig", "prvntWoCloseDeviceConfig", "prvntWoCloseRoutedQty",
-                             "traceByShelfLife", "timeControlledItem", "softwareRequired", "hazmatControlled",
+                             "timeControlledItem", "softwareRequired", "hazmatControlled",
                              "itemType", "softwareType", "setLineReplaceableUnit", "mslLevel", "cotsItem",
                              "externallyManaged"};
 
