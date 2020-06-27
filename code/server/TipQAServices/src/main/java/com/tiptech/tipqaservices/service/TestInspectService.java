@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.OperationCustomPopupDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
@@ -22,20 +23,7 @@ import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.StandardRemarkDAO;
 import com.tiptech.tipqadatamodel.dao.TestInspectDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GDefectCodes;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GOperationCustomPopup;
-import com.tiptech.tipqadatamodel.domain.GSerialAssign;
-import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.SnDevHistRpt;
-import com.tiptech.tipqadatamodel.domain.SnPwadmin;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
-import com.tiptech.tipqadatamodel.domain.SnTransCurr;
-import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
-import com.tiptech.tipqadatamodel.domain.SnTransHist;
-import com.tiptech.tipqadatamodel.domain.SnTransHistAudit;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InternalCustSerialNumRelQueryResponseObj;
@@ -198,6 +186,9 @@ public class TestInspectService {
 
     @Autowired
     private GSerialAssignDAO gSerialAssignDAO;
+
+    @Autowired
+    private NonconformanceDAO nonconformanceDAO;
 
     @Autowired
     private DateUtils dateUtils;
@@ -989,6 +980,11 @@ public class TestInspectService {
                         if("T".equalsIgnoreCase(requestData.getIsCommentRevised())) {
                             snTransHistRec.setIsTextRevised("T");
                             snTransHistRec.setTransHistMtsn(memoService.saveMemoHtml("SN", snTransHistRec.getBusinessUnit(), requestData.getCommentText(), snTransHistRec.getTransHistMtsn()));
+                        }
+                        if(!isNull(snTransHistRec.getNcsn()) && snTransHistRec.getNcsn() > 0){
+                            Nonconform ncRec = nonconformanceDAO.getNonconformance(snTransHistRec.getNcsn(), snTransHistRec.getBusinessUnit());
+                            snTransHistRec.setNcsn(ncRec.getNcsn());
+                            snTransHistRec.setNcnumber(ncRec.getNcnumber());
                         }
                         snProcDAO.updateSnTransHistRecord(snTransHistRec, false, userInfo.getLoginId(), false);
                     } else {
