@@ -1,4 +1,4 @@
-// LINT_TAG 9EBFDC14E63C39DF4CDD0A280416CA1557F3C4D4529F9E801B06E45B3A0F3AFA
+// LINT_TAG B047A3814227AC81B6578AA789BC97A08C4256CB0368DC9C40B5A50074E0CEA3
 package com.tiptech.tipqadatamodel.dao;
 
 
@@ -12,6 +12,8 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
 /**
  *
  * @author Anand
@@ -56,7 +58,7 @@ public class RiSerialsDAO extends BaseDAO {
       } 
       return riSerials;
     }
-    
+    @Transactional
     public List<RiSerial> getSerialsByReceiver(String businessUnit, String receiver){
         List<RiSerial> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
