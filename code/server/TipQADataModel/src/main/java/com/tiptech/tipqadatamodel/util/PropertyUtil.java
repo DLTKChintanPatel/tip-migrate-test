@@ -1,4 +1,4 @@
-// LINT_TAG 956A152BB01BC84FE058AE1C62295155F604B6C42ECDF1EB9ED07A7B25C90D59
+// LINT_TAG C616C1E5F2BFAC0C181B4B8F228D87735CF866561491882C90A3AD0AA346EB70
 package com.tiptech.tipqadatamodel.util;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -78,8 +78,12 @@ public final class PropertyUtil {
     
     private static void initSystemProperties(String contextPath) throws FileNotFoundException, IOException {
         if (systemProperties == null) {
-            String propertyFilesDir = contextPath + File.separator + "WEB-INF" + File.separator;
+            String propertyFilesDir = contextPath.split("apache-tomcat")[0];
             File systemPropFileToLoad = new File(propertyFilesDir + "system.properties");
+            if(!systemPropFileToLoad.exists()) {
+                propertyFilesDir = contextPath + File.separator + "WEB-INF" + File.separator;
+                systemPropFileToLoad = new File(propertyFilesDir + "system.properties");
+            }
             FileInputStream fileInput = null;
             JasperReportsContext jasperReportsContext = DefaultJasperReportsContext.getInstance();
             JRPropertiesUtil jrPropertiesUtil = JRPropertiesUtil.getInstance(jasperReportsContext);

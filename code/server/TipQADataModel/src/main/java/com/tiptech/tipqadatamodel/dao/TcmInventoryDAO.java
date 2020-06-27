@@ -1,4 +1,4 @@
-// LINT_TAG EC671310CD118FB221AA342D4C52F06BC5CC8BD1B21E108A73F32B53BD676769
+// LINT_TAG 9D2D576360CE52BBD9BC95CBAF4B3C2D2598415E92E99722582FC44EA7D4075B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -685,7 +685,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       FROM   IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION ");
         sql.append("       LEFT JOIN TCM_INVENTORY TCM_INVENTORY ");
         sql.append("       ON ( IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
-        sql.append("       AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
+        sql.append("       AND TCM_INVENTORY.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
         sql.append("       LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS ");
         sql.append("       ON ( IM_MATERIAL_ALLOCATION.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER ");
         sql.append("       AND G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
@@ -706,7 +706,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       AND TCM_INV_STAT.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
         sql.append("       LEFT JOIN SN_BOM_LOWER SN_BOM_LOWER ");
         sql.append("       ON (SN_BOM_LOWER.BUSINESS_UNIT IN ( :businessUnitList ) ");
-        sql.append("       AND SN_BOM_LOWER.LL_PART_NUMBER = TCM_INVENTORY.PART_NUMBER) ");
+        sql.append("       AND SN_BOM_LOWER.LL_PART_NUMBER = TCM_INVENTORY.PART_NUMBER ");
+        sql.append("       AND SN_BOM_LOWER.WORK_ORDER = :workOrder) ");
         sql.append("       WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
 
         Session session = sessionFactory.getCurrentSession();

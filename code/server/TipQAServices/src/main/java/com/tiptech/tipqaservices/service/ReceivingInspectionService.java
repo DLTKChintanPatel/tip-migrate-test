@@ -1,4 +1,4 @@
-// LINT_TAG 38F71C3279168744A9236C7047C89E3963720E9F25A72885FA76322FF0995553
+// LINT_TAG 6F381B70A381279A76D79EF9A250D3824CF514A93E675C32B2501EDEA8859B54
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1875,7 +1875,7 @@ public class ReceivingInspectionService {
         }
 
         // validate trace by if needed
-        if(!"O".equals(riRecord.getIitype()) && !"N".equals(riSetup.getInvokeTraceControl())) {
+        if(!"O".equals(riRecord.getIitype()) && !"S".equals(riRecord.getInspOrigin()) && !"N".equals(riSetup.getInvokeTraceControl())) { //Do not check traceability for Source Inspection
 
             String fkey = validateByPartTrace(req.getSerialList(), getTraceabilityInformation(req.getBusinessUnit(), req.getWarehouse(), req.getPartNumber(), itemMaster));
 
@@ -4756,6 +4756,11 @@ public class ReceivingInspectionService {
         return opStatMap;
     }
 
+    @Transactional
+    public Map<String, String[]> validateRiResult(RiSetup riSetup, RiRecord riRecord, List<String> buList, RiResultSaveRequestDTO req) throws Throwable {
+        return validateRiResult(sessionFactory.getCurrentSession(), riSetup, riRecord, buList, req);
+    }
+
     private Map<String, String[]> validateRiResult(Session session, RiSetup riSetup, RiRecord riRecord, List<String> buList, RiResultSaveRequestDTO req) throws Throwable {
         ResultAndMessage resultPair;
 
@@ -6117,11 +6122,17 @@ public class ReceivingInspectionService {
                 if (!isNullorEmpty(warehouse.getCostpointPrepend())) {
                     costpointQcInspectId = warehouse.getCostpointPrepend();
                 }
+                String risnString = String.valueOf(riRecord.getRisn());
+                if(risnString.length() + costpointQcInspectId.length() > 10) {
+                    // 40292: Truncate the RISN to remove any leading zeros and to a maximum character size of 10 minus the length of the Costpoint_PrePend
+                    int availableLength = 10 - costpointQcInspectId.length();
+                    costpointQcInspectId += risnString.substring(risnString.length() - availableLength);
+                } else {
                 if ("T".equals(warehouse.getCostpointLeftpadRisn())) {
-                    String risnString = "" + riRecord.getRisn();
-                    costpointQcInspectId += "00000000000000".substring(0, 14 - (costpointQcInspectId.length() + risnString.length())) + risnString;
+                        costpointQcInspectId += "00000000000000".substring(0, 10 - (costpointQcInspectId.length() + risnString.length())) + risnString;
                 } else {
                     costpointQcInspectId += riRecord.getRisn();
+                }
                 }
                 gHostTrans.setCostpointQcInspectId(costpointQcInspectId);
                 gHostTrans.setLocationAccept(warehouse.getLocationAccept());

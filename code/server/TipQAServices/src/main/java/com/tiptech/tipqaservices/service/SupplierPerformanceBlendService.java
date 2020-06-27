@@ -1,4 +1,4 @@
-// LINT_TAG D7B856CD2A911D620AAE1ADCD16F57FAD1E0A06AF894584D1E538E023D66D680
+// LINT_TAG EA038278D3A87FB894BD3B7E6F9F605C5CE24EA13F6CD1D766AC3E6DA3DE978C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -412,14 +412,14 @@ public class SupplierPerformanceBlendService {
             ncRate.setWtlots(new BigDecimal(srSetup.getNcWeightLots()));
 
             BigDecimal trueRating = BigDecimal.ZERO;
-            BigDecimal finalRating = BigDecimal.ZERO;  
+            BigDecimal finalRating = BigDecimal.ZERO;
             if (!(ncRate.getTotalPieces().compareTo(BigDecimal.ZERO) == 0)){
                 trueRating = ((ncRate.getTotalPieces().subtract(ncRate.getNcPcsEval()))
-                        .divide(ncRate.getTotalPieces(), 2, BigDecimal.ROUND_HALF_UP)).multiply(ncRate.getWtPcs());
+                        .divide(ncRate.getTotalPieces(), 4, BigDecimal.ROUND_HALF_UP)).multiply(ncRate.getWtPcs()).setScale(2, BigDecimal.ROUND_HALF_UP);
             }
             if (!(ncRate.getTotalLots().compareTo(BigDecimal.ZERO) == 0)){
                 trueRating = trueRating.add(((ncRate.getTotalLots().subtract(ncRate.getNcLotsEval())).
-                        divide(ncRate.getTotalLots(), 2, BigDecimal.ROUND_HALF_UP)).multiply(ncRate.getWtlots()));
+                        divide(ncRate.getTotalLots(), 4, BigDecimal.ROUND_HALF_UP)).multiply(ncRate.getWtlots()).setScale(2, BigDecimal.ROUND_HALF_UP));
             }
             if (!(trueRating.compareTo(BigDecimal.ZERO) < 0)){
                 finalRating = trueRating;

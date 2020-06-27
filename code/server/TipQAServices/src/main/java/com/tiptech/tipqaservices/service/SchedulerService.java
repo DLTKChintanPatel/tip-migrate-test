@@ -1,4 +1,4 @@
-// LINT_TAG F541CC078117F1A9D1BF46EC16FD5F24D834688E6D489063C71E5B4AAB6C8067
+// LINT_TAG 403620595BEFE5D2405C46BCC0BFA1FC2B2CECFD120A14305D292C2D04992AFA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -37,7 +37,6 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
 import org.springframework.stereotype.Service;
-import org.apache.commons.math3.stat.regression.SimpleRegression;
 
 /**
  *
@@ -163,6 +162,7 @@ private void scheduleOverdueJobs() {
             } else {
                 value = getValueForFreeformConfig(request, response, columnList);
             }
+
             BigDecimal slope;
             Date currDate = utilDAO.getDBCurrentDate();
             List<GDashboardValueWeb> gDashboardValueWebList = gDashboardConfigWebDAO.getAllGDashboardValueRecordForItem(request.getItemId());
@@ -170,7 +170,7 @@ private void scheduleOverdueJobs() {
             if (isNull(gDashboardValueWebList) || gDashboardValueWebList.isEmpty()) {
                 slope = BigDecimal.ZERO;
             } else {
-                slope = calculateSlope(gDashboardValueWebList.subList(0, Math.min(99, gDashboardValueWebList.size())), value, currDate); //Using 99 as current data is used as one record
+                slope = calculateSlope(gDashboardValueWebList, value);
             }
 
             gDashboardConfigWebDAO.saveDashboardValue(request.getItemId(), aggregate, columnList, response, value, slope, currDate);
@@ -395,7 +395,7 @@ private void scheduleOverdueJobs() {
         } catch (Exception e) {
             LOGGER.error("Exception getting data for freeform drilldown query", e);
         }
-        return value;
+        return  isNull(value) ? 0L : value;
     }
 
     private String formatFreeFormQuery(GDashboardConfigWeb request, List<Long> columnList) throws Exception {
@@ -417,23 +417,22 @@ private void scheduleOverdueJobs() {
         return prefixString + middleString + postFixString;
     }
 
-    private BigDecimal calculateSlope(List<GDashboardValueWeb> gDashboardValueWebList, Long curValue, Date curDate) {
-        SimpleRegression simpleRegression = new SimpleRegression(true);
-        double[][] regressionData = new double[ gDashboardValueWebList.size()][];
-        regressionData[0] = new double[]{(double) curDate.getTime()/1000000000, (double) curValue};
-        for (int index = 1; index < gDashboardValueWebList.size(); index++) {
-            double value = (double) gDashboardValueWebList.get(index).getValue();
-            double date = (double) gDashboardValueWebList.get(index).getSnapshotDatetime().getTime();
-            regressionData[index] = new double[]{date/1000000000, value};
+    private BigDecimal calculateSlope(List<GDashboardValueWeb> gDashboardValueWebList, Long curValue) {
+        double s1 = gDashboardValueWebList.size() + 1; //added one for the current value
+        double sX = 1.0;
+        double sY = curValue.doubleValue();
+        double sXX = sX * sX;
+        double sXY = sX * sY;
+        for (int index = 0; index < gDashboardValueWebList.size(); index++) {
+            double pX = index + 2.0;
+            double pY = gDashboardValueWebList.get(0).getValue().doubleValue();
+            sX += pX;
+            sY += pY;
+            sXX += pX * pX;
+            sXY += pX * pY;
         }
-        simpleRegression.addData(regressionData);
-        BigDecimal slope = null;
-        try {
-            slope = BigDecimal.valueOf(simpleRegression.getSlope());
-            slope = slope.setScale(4, BigDecimal.ROUND_HALF_UP);
-        } catch (Exception e) {
-            LOGGER.error("Exception calculating and formatting Slope value.", e);
-        }
-        return slope;
+        double slope = (s1*sXY - sX*sY)/(s1*sXX - sX*sX);
+        BigDecimal result = BigDecimal.valueOf(slope);
+        return result.setScale(4, BigDecimal.ROUND_HALF_UP);
     }
 }

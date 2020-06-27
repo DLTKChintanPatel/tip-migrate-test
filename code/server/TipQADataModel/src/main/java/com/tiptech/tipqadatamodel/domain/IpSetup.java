@@ -1,4 +1,4 @@
-// LINT_TAG D4C4F440C1C13B8CB9259B50CA5D9497E69CDD771A5F7D92058E59C27C6A721F
+// LINT_TAG AF027C7D7C2AE1A8F17294EC794D642BC6BEE94DD0E91421F0CFDDD386F7A061
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -69,14 +69,23 @@ public class IpSetup  extends DomainBase {
      private String initMajorSampLvl1916;
      private Long ipBadDays1916;
      private Long ipGoodDays1916;
-     private String enableIpCriteriaImport; 
+     private String enableIpCriteriaImport;
+     private String autoExpCritInstr;
      
      //NonDbFields
      private String isActive;
      private String isCommentRevised;
      private String commentText;
 
-     // This transient value is used to handle special characters in the DFLT_KEY_VALUE column
+    public String getAutoExpCritInstr() {
+        return autoExpCritInstr;
+    }
+
+    public void setAutoExpCritInstr(String autoExpCritInstr) {
+        this.autoExpCritInstr = autoExpCritInstr;
+    }
+
+    // This transient value is used to handle special characters in the DFLT_KEY_VALUE column
     // private String cleanDfltKeyValue;
     public IpSetup() {
     }

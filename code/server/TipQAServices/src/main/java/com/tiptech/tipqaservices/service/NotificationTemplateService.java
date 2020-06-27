@@ -1,4 +1,4 @@
-// LINT_TAG 902B80EB4A4D0728232D52E51DAF4103B1DBC0B2536C32B65E5024A51466CCE6
+// LINT_TAG 148A379897053CA43A2BCEC5C6A26CF1470793174CB65892F2421D67B1C6716D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -871,14 +871,14 @@ public class NotificationTemplateService {
 
     @Transactional
     public boolean writeEmailRecordForCa(Correct caRecord, String templateDescription, String comments,
-                                         boolean escalation, String toId, String ccLoginId) throws Exception {
+                                         boolean escalation, String toId, String ccLoginId, boolean taskAssignee) throws Exception {
         boolean res = false;
         Transaction tx = null;
         try (org.hibernate.Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
-            res = writeEmailRecordForCa(session, caRecord, templateDescription, comments, escalation, toId, ccLoginId);
+            res = writeEmailRecordForCa(session, caRecord, templateDescription, comments, escalation, toId, ccLoginId, taskAssignee);
 
             tx.commit();
         } catch (Exception e) {
@@ -1035,7 +1035,7 @@ public class NotificationTemplateService {
 
     public boolean writeEmailRecordForCa(org.hibernate.Session session, Correct caRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
-                                         String ccLoginId) throws Exception {
+                                         String ccLoginId, boolean taskAssignee) throws Exception {
         boolean result = false;
         if (caRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
@@ -1087,7 +1087,7 @@ public class NotificationTemplateService {
                 }
             }
 
-            if (!toId.equals(caRecord.getCaWhoResp()) && !escalation) {
+            if (!toId.equals(caRecord.getCaWhoResp()) && !escalation && !taskAssignee) {
                 toId = caRecord.getCaWhoResp();
                 if (TipUtils.isApprovalGroup(toId)) {
                     approvalGroupLogins(session, toId, caRecord.getBusinessUnit(), primaryLogins, ccLogins,
@@ -1635,7 +1635,7 @@ public class NotificationTemplateService {
             toId = caRecord.getCaWhoResp();
         }
         if (!StringHelper.isNullorEmpty(toId)) {
-            response = writeEmailRecordForCa(caRecord, templateDescription, comments, escalation, toId, "");
+            response = writeEmailRecordForCa(caRecord, templateDescription, comments, escalation, toId, "", false);
         } else {
             emailResponse.setSupervisorNotFound(
                     true); // 39589: if there is no AC_IDS_BUM.SUPERVISOR then the email and date next escalation
