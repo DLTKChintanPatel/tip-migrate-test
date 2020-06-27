@@ -1,5 +1,5 @@
 <div class=" white-bk" style="padding:20px">
-    <div class="row">
+    <div class="row" ng-hide="vm.instructionsExpanded">
         <div class='col-xs-12'>
             <tipgrid 
                 gridcontainer="vm.RICriteriaGridContainer" 
@@ -16,7 +16,7 @@
             </tipgrid>
         </div>
     </div>
-    <div style="display: flex; justify-content: center;">
+    <div style="display: flex; justify-content: center;" ng-hide="vm.instructionsExpanded">
         <div>
             <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.shrinkCriteriaGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
             <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.expandCriteriaGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
@@ -42,6 +42,10 @@
     </div>
     <div class="row">
         <div class="col-xs-12  col-sm-12 col-md-12">
+            <div class="row pull-right">
+                <button type="button" class="btn btn-default" ng-hide="vm.instructionsExpanded" ng-click="vm.expandInstructions();" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
+                <button type="button" class="btn btn-primary" ng-hide="!vm.instructionsExpanded" ng-click="vm.contractInstructions();" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
+            </div>
             <div class="row">
                 <div class="col-sm-12">
                     <label ng-mouseenter="vm.openHelpInfo('Instructions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].INSTRUCTIONS }}</label>
@@ -55,20 +59,20 @@
                 </div>
             </div>
 
-            <div class="row">
+            <div class="row" ng-hide="vm.instructionsExpanded">
                 <div class="col-sm-12">
                     <label ng-mouseenter="vm.openHelpInfo('Results', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].RESULT }}</label>
                     <div id="resultRemarksContainer" dx-html-editor="vm.getEditorConfigForResult()"></div>
                 </div>
             </div>
-            <div class="row">
+            <div class="row" ng-hide="vm.instructionsExpanded">
                 <div class="col-sm-12" style="height:24px;">
                     <attachmentbar class="dropdown" settings="vm.resultAttachSettings" save-parent="vm.saveResultRemarksAttachments(attachmentGrp)">
                     </attachmentbar>
                 </div>
             </div>
             <!-- Result/Traceability No. -->
-            <div ng-hide="vm.domain.riSetup.activateFaiRslt == 'F'">
+            <div ng-hide="vm.domain.riSetup.activateFaiRslt == 'F' || vm.instructionsExpanded">
                 <div class="row">
                     <div class="col-sm-12">
                         <label ng-mouseenter="vm.openHelpInfo('Result_Traceability_No', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RESULT_TRACEABILITY_NO}}</label>
@@ -85,7 +89,7 @@
 </div>
 
 
-<div class="white-bk">
+<div class="white-bk" ng-hide="vm.instructionsExpanded">
     <div class="row">
         <div class="col-md-12">
             <!-- <button type="button" class="btn btn-md btn-sm btn-default" ng-click="vm.zoomOut()" ng-disabled="vm.zoom <= 1 || vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-minus noMargin"></i></button> 

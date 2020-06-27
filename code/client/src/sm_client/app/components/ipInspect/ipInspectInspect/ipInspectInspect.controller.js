@@ -1,4 +1,4 @@
-// LINT_TAG 1C1379D92678C96BA9FCB3D362FF51BEFF1DB0140BD05620F8BA463BCF367D3B
+// LINT_TAG 77241416DD48F17D69545C515169ADC02B4F4BDFFAEA7453E47DC1A3471C93A5
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -143,6 +143,7 @@ class IpInspectInspectController extends IpInspectController {
         ];
         this.customDataCalcGridContainer = "ipInspectCustomDataCalcGridContainer";
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
+        this.contractInstructions();
     }
 
     activate () {
@@ -1166,6 +1167,7 @@ class IpInspectInspectController extends IpInspectController {
         } else {
             this.inspectionImage = this.transparentImage;
         }
+        this.tryAutoExpandInstructions();
     }
 
     openInsertCriteria () {
@@ -1332,6 +1334,17 @@ class IpInspectInspectController extends IpInspectController {
         } );
     }
 
+    tryAutoExpandInstructions () {
+        if (this.domain.ipSetup.autoExpCritInstr == 'T') {
+            this.timeout(() => {
+                let quill = $('#instructionsMemoContainer').dxHtmlEditor('instance').getQuillInstance();
+                if (quill.getLines().length > 13) {
+                    this.expandInstructions();
+                }
+            }, 300);
+        }
+    }
+
     loadMemoTexts() {
         if (!this.selectedCriteria.isTextRevised) {
             this.selectedCriteria.result = '';
@@ -1363,6 +1376,7 @@ class IpInspectInspectController extends IpInspectController {
                 this.messageDialogBoxService(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.selectedCriteria.instructions = data.data.memoHtml;
+                this.tryAutoExpandInstructions();
             }
         });
     }
@@ -3085,10 +3099,21 @@ class IpInspectInspectController extends IpInspectController {
         this.isInPollingMode = false;
     }
 
+    expandInstructions () {
+        this.instructionsExpanded = true;
+        this.instructionEditorHeight = 700;
+        this.resultEditorHeight = 0;
+    }
+
+    contractInstructions () {
+        this.instructionsExpanded = false;
+        this.instructionEditorHeight = 267;
+        this.resultEditorHeight = 133;
+    }
+
     getEditorConfigForIns() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 200;
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -3097,7 +3122,8 @@ class IpInspectInspectController extends IpInspectController {
         editorConfig.bindingOptions = {
             "value":    'vm.selectedCriteria.instructions',
             "readOnly": 'true',
-            "disabled": 'false'
+            "disabled": 'false',
+            "height":   'vm.instructionEditorHeight'
         };
         return editorConfig;
     }
@@ -3105,7 +3131,6 @@ class IpInspectInspectController extends IpInspectController {
     getEditorConfigForResult() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 200;
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -3121,7 +3146,8 @@ class IpInspectInspectController extends IpInspectController {
         editorConfig.bindingOptions = {
             "value":    'vm.selectedCriteria.result',
             "readOnly": '!vm.getResultTextEditingState()',
-            "disabled": 'false'
+            "disabled": 'false',
+            "height":   'vm.resultEditorHeight'
         };
         editorConfig.onInitialized = (e) => {
             self.resultEditor = e.component;
