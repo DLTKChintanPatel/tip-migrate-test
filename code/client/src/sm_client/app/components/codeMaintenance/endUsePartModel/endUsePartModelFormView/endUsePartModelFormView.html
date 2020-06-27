@@ -1,0 +1,56 @@
+<div class=" white-bk" style="padding:20px">
+        <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vm.vari[0].END_USE_PART_MODEL}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.modelNumber" ng-disabled='vm.isFieldReadOnly()' ng-change="vm.valueChanged()" maxlength = '50'/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.modelDesc" ng-disabled='vm.isFieldReadOnly()' ng-change="vm.valueChanged()" maxlength = '80'/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
+                <input type="text" class="form-control" value="{{vm.record.businessUnit}}" readonly ng-change="vm.valueChanged()"/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vm.vari[0].REVISED_BY}}</label>
+                <input type="text" class="form-control" value="{{vm.record.revisedBy}}" readonly ng-change="vm.valueChanged()"/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vm.vari[0].DATE_REVISED}}</label>
+                <input type="text" class="form-control" value="{{vm.record.dateRevised}}" readonly ng-change="vm.valueChanged()"/>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="modal" id="warningEndUsePartModelForm" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningModalClickOK()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
