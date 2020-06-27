@@ -10101,3 +10101,5 @@ SERIAL_ONLY = Serial Only
 WORK_ORDER_ONLY = Work Order Only
 SINGLE_ORGANIZATION_WARNING = Single Organization. Semi-colon seperation not allowed
 END_USE_PART_MODEL = End Use Part / Model
+DUPLICATE_END_USE_PART_MODEL = A duplicate End Use Part / Model already exists in the database. Please re-enter.
+PLEASE_ENTER_A_END_USE_PART_MODEL_BEFORE_CONTINUING=Please enter a End Use Part / Model before continuing.

@@ -1,4 +1,4 @@
-// LINT_TAG BA6DB2052298AD25797FF8C3575305AD6226059726D6E9642558FE033391C705
+// LINT_TAG B62459FC776EE11F70A263EBCC507C65848326374983AB57753D065B398592D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,7 +34,7 @@ public class GModelNumberDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder();
         sb.append("SELECT * FROM G_MODEL_NUMBER ")
                 .append("WHERE BUSINESS_UNIT IN (:businessUnitList) ")
-                .append("AND R_STATUS = RStatus ");
+                .append("AND R_STATUS = :RStatus ");
 
         if (!StringHelper.isNullorEmpty(modelNumber)) {
             if (modelNumber.contains("%") || modelNumber.contains("_")) {
@@ -82,7 +82,6 @@ public class GModelNumberDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "modelNumber", modelNumber));
         GModelNumber response =  querySingle(session, GModelNumber.class, conditions);
-        session.detach(response);
         return response;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 4644CCC831CAF99D9E9E8DCE2BE2E8161DC6960FDE7C2ECAF632FE4535C32703
+// LINT_TAG 2FF4F3E9B97DFF9B8CBF508C0AB1590CA1ACCBD7F1C5F225EEF5BB2C22CC3933
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6143,10 +6143,17 @@ public class CommonCodeMaintService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GModelNumber gModelNumber = gModelNumberDAO.getModelNumberByModelNumber(businessUnitList,
                 request.getEndUsePartModel().getModelNumber());
-        if(gModelNumber != null && request.isIsNew()) {
+        if (gModelNumber != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_END_USE_PART_MODEL");
         } else {
             gModelNumber = request.getEndUsePartModel();
+            if (request.isCommentEdited()) {
+                gModelNumber.setModelNumberMtsn(
+                        memoService.saveMemo("G", gModelNumber.getBusinessUnit(), request.getCommentText(), gModelNumber.getModelNumberMtsn())
+                );
+            }
+            gModelNumber.setRevisedBy(userInfo.getLoginId());
+            gModelNumber.setDateRevised(dateUtils.getCurrentDBDate());
             gModelNumberDAO.saveOrUpdateModelNumberRecord(gModelNumber, request.isIsNew());
             response.setEndUsePartModel(gModelNumber);
         }
