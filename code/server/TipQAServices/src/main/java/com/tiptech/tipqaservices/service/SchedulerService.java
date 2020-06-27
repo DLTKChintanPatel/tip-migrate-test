@@ -1,4 +1,4 @@
-// LINT_TAG DA73CA835B8ABCAEB8BF971807E5885DBDE7DC4C6353C20E1E17FAE20E37C225
+// LINT_TAG B8720175E96A0DF3245B1E4149F3DA11343C00060C44502C34AF5B6860AA10E0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -37,7 +37,6 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
 import org.springframework.stereotype.Service;
-import org.apache.commons.math3.stat.regression.SimpleRegression;
 
 /**
  *
@@ -170,7 +169,7 @@ private void scheduleOverdueJobs() {
             if (isNull(gDashboardValueWebList) || gDashboardValueWebList.isEmpty()) {
                 slope = BigDecimal.ZERO;
             } else {
-                slope = calculateSlope(gDashboardValueWebList.subList(0, Math.min(99, gDashboardValueWebList.size())), value, currDate); //Using 99 as current data is used as one record
+                slope = calculateSlope(gDashboardValueWebList, value);
             }
 
             gDashboardConfigWebDAO.saveDashboardValue(request.getItemId(), aggregate, columnList, response, value, slope, currDate);
@@ -417,23 +416,22 @@ private void scheduleOverdueJobs() {
         return prefixString + middleString + postFixString;
     }
 
-    private BigDecimal calculateSlope(List<GDashboardValueWeb> gDashboardValueWebList, Long curValue, Date curDate) {
-        SimpleRegression simpleRegression = new SimpleRegression(true);
-        double[][] regressionData = new double[ gDashboardValueWebList.size()][];
-        regressionData[0] = new double[]{(double) curDate.getTime()/1000000000, (double) curValue};
-        for (int index = 1; index < gDashboardValueWebList.size(); index++) {
-            double value = (double) gDashboardValueWebList.get(index).getValue();
-            double date = (double) gDashboardValueWebList.get(index).getSnapshotDatetime().getTime();
-            regressionData[index] = new double[]{date/1000000000, value};
+    private BigDecimal calculateSlope(List<GDashboardValueWeb> gDashboardValueWebList, Long curValue) {
+        double s1 = gDashboardValueWebList.size() + 1; //added one for the current value
+        double sX = 1.0;
+        double sY = curValue.doubleValue();
+        double sXX = sX * sX;
+        double sXY = sX * sY;
+        for (int index = 0; index < gDashboardValueWebList.size(); index++) {
+            double pX = index + 2.0;
+            double pY = gDashboardValueWebList.get(0).getValue().doubleValue();
+            sX += pX;
+            sY += pY;
+            sXX += pX * pX;
+            sXY += pX * pY;
         }
-        simpleRegression.addData(regressionData);
-        BigDecimal slope = null;
-        try {
-            slope = BigDecimal.valueOf(simpleRegression.getSlope());
-            slope = slope.setScale(4, BigDecimal.ROUND_HALF_UP);
-        } catch (Exception e) {
-            LOGGER.error("Exception calculating and formatting Slope value.", e);
-        }
-        return slope;
+        double slope = (s1*sXY - sX*sY)/(s1*sXX - sX*sX);
+        BigDecimal result = BigDecimal.valueOf(slope);
+        return result.setScale(4, BigDecimal.ROUND_HALF_UP);
     }
 }
