@@ -8,7 +8,7 @@
                 <button class="btn btn-default" ng-hide="!vm.internalUser || vm.restrictCustomer" ng-disabled="vm.isSmCommodityViewOnly" ng-click="vm.openDmDocumentFindForm()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button class="btn btn-default" ng-hide="!vm.internalUser || vm.restrictCustomer" ng-disabled="vm.isSmCommodityViewOnly" ng-click="vm.clickDelete()">
+                <button class="btn btn-default" ng-hide="!vm.internalUser || vm.restrictCustomer" ng-disabled="vm.isSmCommodityViewOnly || vm.disableDeleteButton()" ng-click="vm.clickDelete()">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
             </div>
