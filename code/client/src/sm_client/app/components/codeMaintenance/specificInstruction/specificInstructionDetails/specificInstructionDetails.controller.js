@@ -1,4 +1,4 @@
-// LINT_TAG 58AEFF2407562ABA3D95F9F927485126F6DE4AD77195E405BB99D2779140EB22
+// LINT_TAG C3FCB5C23862EAFBB3D08288F519BF181A3A9207A4540452599AE15B3CC3AE8B
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -722,10 +722,11 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     elementSpecData.elementId = elementId;
                     elementSpecData.isRequired = element.isRequired ? "T" : "F";
                     if (element.elementType == 'recordAsset') {
-                        if (element.assetInputType === "assetNumber") {
+                        let attr = JSON.parse(element.attributes);
+                        if (attr.assetInputType === "assetNumber") {
                             elementSpecData.elementSpecInputType = 'assetNumber';
                             elementSpecData.elementSpecInputValue = element.assetNumber;
-                        } else if (element.assetInputType === 'assetFamily') {
+                        } else if (attr.assetInputType === 'assetFamily') {
                             elementSpecData.elementSpecInputType = 'assetFamily';
                             elementSpecData.elementSpecInputValue = element.assetFamily;
                         }
@@ -1217,7 +1218,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.timeout(() => {
                 let html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
                 if (elementToView.elementType === 'recordAsset') {
-                    html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElements[n].id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
+                    html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${elementToView.id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
                 }
                 let element = document.getElementById(elementToView.id);
                 element = angular.element(element);
