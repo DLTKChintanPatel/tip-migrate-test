@@ -1,4 +1,4 @@
-// LINT_TAG 29ABF10EA3673D76F9E8297D1F94EDAA8897C7336BA6C09FDD2CEC129D6141CB
+// LINT_TAG 3001BC4F13B2B803AD5D58E1AF593C69A938624D7EE12E3E0C24528AECC1274E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3427,6 +3427,39 @@ public class ReceivingDAO extends BaseDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         List<RiRecord> response = cr.list();
+        return response;
+    }
+
+    @Transactional
+    public List<RiPriority> getRiPriorityList(String poNumber, Long lineNumber, String project, String partNumber, List<String> businessUnits) {
+        Date now = dateUtils.getCurrentDBDate();
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT PO_NUMBER, LINE_NUMBER, PART_NUMBER, PROJECT, INSP_PRIORITY FROM RI_PRIORITY ");
+        sql.append(" WHERE ( (PO_NUMBER = :poNumber AND LINE_NUMBER = :lineNumber) ");
+        sql.append(" OR (PROJECT = :project) ");
+        sql.append(" OR (PART_NUMBER = :partNumber) ");
+        sql.append(" ) AND CLEAR_DATE > :now ");
+        sql.append(" AND BUSINESS_UNIT IN :businessUnitList ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("poNumber", poNumber);
+        query.setParameter("lineNumber", lineNumber);
+        query.setParameter("project", project);
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("now", now);
+        query.setParameterList("businessUnitList", businessUnits);
+        List<Object[]> queryResult = query.list();
+        List<RiPriority> response = new ArrayList<>();
+        for(Object[] record : queryResult) {
+            RiPriority riPriority = new RiPriority();
+            riPriority.setPoNumber((String) record[0]);
+            riPriority.setLineNumber(record[1] == null ? null :((BigDecimal)record[1]).longValue());
+            riPriority.setPartNumber((String)record[2]);
+            riPriority.setProject((String)record[3]);
+            riPriority.setInspPriority((String)record[4]);
+            response.add(riPriority);
+        }
         return response;
     }
 }
