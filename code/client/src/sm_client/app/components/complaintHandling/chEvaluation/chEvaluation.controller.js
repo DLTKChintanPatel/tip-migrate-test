@@ -1,4 +1,4 @@
-// LINT_TAG DC9D4B40C9D4BAD31E255D5ECE63434261F98442E5D099EBFC4BC3CE7F256587
+// LINT_TAG B0E7C29DB5F858A10233B2FBBB7ABF4A36AF78041E91982D144D095331E8083C
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -675,7 +675,7 @@ class ChEvaluationController extends ComplaintHandlingController {
 
     enableDisableFields() {
         if (this.lookUpUIElementById) {
-            this.setElementState("complaintCode", "F", this.chType.complaintValidate, false);
+            this.setElementState("complaintCode", "F", this.chType.complaintValidate, "F");
             this.setElementState("costWorkType", "F", "O", this.chType.forceCostWorkType);
             this.setElementState("defectCode", "F", "O", this.chType.reqDefectCode);
             this.setElementState("returnAuthNumber", "F", "O", this.chType.reqRmaNumber);
@@ -701,7 +701,7 @@ class ChEvaluationController extends ComplaintHandlingController {
     updateChType( scope ) {
         let self = scope;
         self.chType.complaintValidate = self.lookUpUIElementById.complaintCode.validationType;
-        self.chType.forceCostWorkType = self.lookUpUIElementById.defectCode.validationType;
+        self.chType.forceCostWorkType = self.lookUpUIElementById.costWorkType.forceRequired ? "T" : "F";
         self.chType.reqDefectCode = self.lookUpUIElementById.defectCode.forceRequired ? "T" : "F";
         self.chType.reqRmaNumber = self.lookUpUIElementById.returnAuthNumber.forceRequired ? "T" : "F";
         self.chTypeDomain.recordEdited = true;

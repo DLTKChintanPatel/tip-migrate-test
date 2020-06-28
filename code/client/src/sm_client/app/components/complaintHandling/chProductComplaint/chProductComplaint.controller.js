@@ -1,4 +1,4 @@
-// LINT_TAG 7E4C3C04E55EDC824893C41A7F12C0AC8E4CB0E45021E0D80455987F9BCFAE70
+// LINT_TAG 1E0AF13CC7B3E22C108D81479B657D9DD77962303004CA12CA51D7AE001A3A9F
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -1122,7 +1122,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isReadOnly":              false,
                 "dataSourceName":          "chProductComplaint.complaint",
                 "dropdownselection":       "productSubGroupList",
-                "bindValue":               "productSubgroup",
+                "bindValue":               "productSubGroup",
                 "codePropertyName":        "productSubgroup",
                 "descriptionPropertyName": "productSubgroupDesc",
                 "ngChangeEventName":       "dataModified",
@@ -1276,7 +1276,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 this.chProductComplaint.complaint.productGroupList.sort((a, b) => (a.productGroup > b.productGroup) ? 1 : -1);
             }
             if (this.chProductComplaint.complaint.productSubGroupList) {
-                this.chProductComplaint.complaint.productSubGroupList.sort((a, b) => (a.productSubgroup > b.productSubgroup) ? 1 : -1);
+                this.chProductComplaint.complaint.productSubGroupList.sort((a, b) => (a.productSubGroup > b.productSubGroup) ? 1 : -1);
             }
             if (this.chProductComplaint.complaint.eventLocationList) {
                 this.chProductComplaint.complaint.eventLocationList.sort((a, b) => (a.eventLocation > b.eventLocation) ? 1 : -1);
@@ -1366,6 +1366,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
             this.setElementState("environment", "F", this.chType.environmentCodeValidate, "F");
             this.setElementState("productGroup", "F", this.chType.productGroupValidate, "F");
             this.setElementState("productSubGroup", "F", this.chType.productSubGroupValidate, "F");
+            this.setElementState("eventProblemDescription", "F", "O", (this.chType.reqEventDescription == "P") ? "T" : "F", "F");
 
             //     this.setElementState("defectQty", "F", "O", this.chType.forceDefectQty);
             //     this.setElementState("defectLocation", this.chType.lockDefLocFld, this.chType.defLocValidate, "F");
@@ -1412,6 +1413,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         self.chType.reqRmaNumber = self.lookUpUIElementById.returnAuthNumber.forceRequired ? 'T' : 'F';
         self.chType.reqCustQarNumber = self.lookUpUIElementById.customerQarNumber.forceRequired ? 'T' : 'F';
         self.chType.reqValue = self.lookUpUIElementById.value.forceRequired ? 'T' : 'F';
+        self.chType.reqEventDescription = self.lookUpUIElementById.eventProblemDescription.forceRequired ? 'P' : 'M';
         self.chType.locationValidate = self.lookUpUIElementById.locateCode.validationType;
         self.chType.contractValidate = self.lookUpUIElementById.contract.validationType;
         self.chType.projectValidate = self.lookUpUIElementById.project.validationType;
@@ -1678,6 +1680,31 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 deferred.reject( "chProductComplaint validation failed" );
                 return;
             }
+            if (this.isRequired("deviceType", this.chProductComplaint.product.deviceType, this.vari[0].ENTER_VALID_DEVICE_TYPE)) {
+                deferred.reject("chProductComplaint validation failed");
+                return;
+            }
+            if (this.isRequired("productModelNum", this.chProductComplaint.product.productModelNum, this.vari[0].ENTER_VALID_MODEL_NUMBER)) {
+                deferred.reject("chProductComplaint validation failed");
+                return;
+            }
+            if (this.isRequired("lotNumber", this.chProductComplaint.product.lotNumber, this.vari[0].ENTER_VALID_LOT_CODE)) {
+                deferred.reject("chProductComplaint validation failed");
+                return;
+            }
+            if (this.isRequired("customerQarNumber", this.chProductComplaint.product.customerQarNumber, this.vari[0].ENTER_VALID_QAR_NUMBER)) {
+                deferred.reject("chProductComplaint validation failed");
+                return;
+            }
+            if (this.isRequired("value", this.chProductComplaint.product.value, this.vari[0].ENTER_VALID_VALUE)) {
+                deferred.reject("chProductComplaint validation failed");
+                return;
+            }
+
+            if (this.isRequired("complaintCode", this.chProductComplaint.complaint.complaintCode, this.vari[0].PLEASE_ENTER_VALID_COMPLAINT_CODE_BEFORE_CONTINUING)) {
+                deferred.reject("chEvaluation validation failed");
+                return;
+            }
 
             if ( this.lookUpUIElementById.lineQty.isRequired && this.chRecord.chQtyCh < this.chProductComplaint.product.lineQty) {
                 this.lookUpUIElementById.lineQty.drawRedBorder = true;
@@ -1711,7 +1738,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 if ( this.isRequired( "eventProblemDescription", this.chProductComplaint.complaint.eventProblemDescription, this.vari[0].CH_EVENT_PROBLEM_DESC_REQUIRED ) ) {
                     deferred.reject( "chProductComplaint validation failed" );
                     return;
-                } else if ( this.chType.reqEventDescription == "M" && this.isNullOrEmpty( this.chProductComplaint.complaint.eventProblemDescription ) ) {
+                } else if ( this.chType.reqEventDescription == "P" && this.isNullOrEmpty( this.chProductComplaint.complaint.eventProblemDescription ) ) {
                     if ( !this.userClickedOkayForEventProblemWarning.includes( index ) ) {
                         this.lookUpUIElementById.eventProblemDescription.drawRedBorder = true;
                         this.warningMessage = this.vari[0].CH_EVENT_PROBLEM_DESC_NOT_ENTERED + ": " + this.chProductComplaint.complaint.chLetter;
@@ -3292,7 +3319,10 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.domain.findFormLoaded.tiplocationfindform = true;
         this.timeout(() => {
             angular.element('#locationQuery').modal('show');
-            openLocationFindForm(this, this.enums.MODULE_NAME.CH);
+            let params = {
+                "moduleType": this.enums.MODULE_NAME.CH
+            };
+            openLocationFindForm(this, params);
         }, 0);
     }
 
