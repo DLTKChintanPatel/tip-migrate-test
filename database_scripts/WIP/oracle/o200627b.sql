@@ -27,10 +27,9 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
-		Execute Immediate 'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1074, ''MD'', 69, 953, ''F'', ''frmGModelNumber'', ''END_USE_PART_MODEL'')';
-
-		Execute Immediate 'INSERT INTO AC_MODULE_ACCESS (SECURITY_GROUP, MODULE_TYPE, ACCESS_TYPE, AC_GTSN, MENU_ID, BUSINESS_UNIT) SELECT SECURITY_GROUP, ''MD'', ACCESS_TYPE, 0,  1074, BUSINESS_UNIT FROM AC_MODULE_ACCESS WHERE MENU_ID = 625';
+	  
+		Execute Immediate
+		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) SELECT 1074, ''MD'', 69, 953, ''F'', ''frmGModelNumber'', ''END_USE_PART_MODEL'' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM AC_MENU_WEB WHERE MENU_ID = 1074 AND MODULE_TYPE = ''MD'')';
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
