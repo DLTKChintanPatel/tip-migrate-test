@@ -1,4 +1,4 @@
-// LINT_TAG FE79BC345CD834977CDC0528CC5C0EBD4234D2A187E3C2675EE7C0E0FCF8D168
+// LINT_TAG 9C44B16070CB58803195C095203825BE7EF4B5D7954040ABC26D525A8CBE893C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GUiLayout;
-import java.sql.Clob;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -19,6 +18,8 @@ import org.hibernate.criterion.Subqueries;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.sql.Clob;
+
 /**
  *
  * @author Dhaivat
@@ -29,11 +30,14 @@ public class UiLayoutDAO extends BaseDAO{
     
 //    @Autowired
 //    private BusinessUnitDAO businessUnitDAO; // Change the class name to proper table name once table is created
-    
-     public GUiLayout loadUILayout(String loginId, String screenName, String typeCode, long typeRev, String businessUnit){
-        
+
+    public GUiLayout loadUILayout(String loginId, String screenName, String typeCode, long typeRev, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        
+        return loadUILayout(session, loginId, screenName, typeCode, typeRev, businessUnit);
+    }
+    
+    public GUiLayout loadUILayout(Session session, String loginId, String screenName, String typeCode, long typeRev, String businessUnit){
+
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiLayout.class);
         Projection proj = Projections.max("typeRev");
         maxRevisionQuery.add(Restrictions.eq("screenName", screenName));

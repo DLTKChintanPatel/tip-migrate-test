@@ -1,4 +1,4 @@
-// LINT_TAG B697CF74ED02B43442BCF3A607B81D4FF6E149B79DE536F7899647A2ADF4DAC8
+// LINT_TAG F12F8A0C2E66F4480061CD3E52B7A052FA62A12914E967C664E40DF690EDDF25
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -942,7 +942,8 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "IP_RECORD.USED_IN_1916_SAMP, \n" );
         sb.append( "IP_RECORD.SUPPLIER, \n" );
         sb.append( "IP_RECORD.ADDITIONAL_CHANGES, \n" );
-        sb.append( "IP_RECORD.ORIG_LOT_QTY " );
+        sb.append( "IP_RECORD.ORIG_LOT_QTY, \n" );
+        sb.append( "IP_RECORD.AUDIT_COMMENTS_MTSN " );
         return;
     }
 
@@ -1046,10 +1047,12 @@ public class InspectionDAO extends BaseDAO {
         if ( item[72] != null ) {
             newRec.setOrigLotQty(( (BigDecimal) item[72] ).longValueExact() );
         }
-        
+        if (item[73] != null) {
+            newRec.setAuditCommentsMtsn(((BigDecimal)item[73]).longValueExact());
+        }
         List<CustomDataDTO> addFields = new ArrayList<>();
         if ( selects != null && selects.size() > 0 ) {
-            int i = 72;
+            int i = 73;
             for ( SelectDTO s : selects ) {
                 i++;
                 CustomDataDTO data = new CustomDataDTO();
@@ -2878,8 +2881,8 @@ public class InspectionDAO extends BaseDAO {
         }
         return null;
     }
-    
-    public List<IPInspectRecord> queryIpList(List<String> buList, QueryOptionsDTO qOptions) {
+
+    public List<IPInspectRecord> queryIpList(List<String> buList, QueryOptionsDTO qOptions, String rStatus) {
         Session session = sessionFactory.getCurrentSession();
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -2911,7 +2914,11 @@ public class InspectionDAO extends BaseDAO {
         }
 
         sql.append( "WHERE IP_RECORD.BUSINESS_UNIT = :busUnit \n" );
-        sql.append( "AND IP_RECORD.R_STATUS = 'A' \n" );
+        if (!isNullorEmpty(rStatus) && ("I").equals(rStatus)) {
+            sql.append( "AND IP_RECORD.R_STATUS = 'I' \n" );
+        } else {
+            sql.append( "AND IP_RECORD.R_STATUS = 'A' \n" );
+        }
         
         //38313 - Find out if query criterias has IPSN number
         boolean hasIpsn = false;

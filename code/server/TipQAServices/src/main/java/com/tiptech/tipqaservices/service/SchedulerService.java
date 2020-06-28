@@ -1,4 +1,4 @@
-// LINT_TAG B8720175E96A0DF3245B1E4149F3DA11343C00060C44502C34AF5B6860AA10E0
+// LINT_TAG 403620595BEFE5D2405C46BCC0BFA1FC2B2CECFD120A14305D292C2D04992AFA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -162,6 +162,7 @@ private void scheduleOverdueJobs() {
             } else {
                 value = getValueForFreeformConfig(request, response, columnList);
             }
+
             BigDecimal slope;
             Date currDate = utilDAO.getDBCurrentDate();
             List<GDashboardValueWeb> gDashboardValueWebList = gDashboardConfigWebDAO.getAllGDashboardValueRecordForItem(request.getItemId());
@@ -394,7 +395,7 @@ private void scheduleOverdueJobs() {
         } catch (Exception e) {
             LOGGER.error("Exception getting data for freeform drilldown query", e);
         }
-        return value;
+        return  isNull(value) ? 0L : value;
     }
 
     private String formatFreeFormQuery(GDashboardConfigWeb request, List<Long> columnList) throws Exception {

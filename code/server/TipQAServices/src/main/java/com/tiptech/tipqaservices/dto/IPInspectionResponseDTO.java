@@ -1,4 +1,4 @@
-// LINT_TAG 2906024F384331E29E5B140EE6C326E1BB7E5C979FD9DDB40D2EEB2A51A82565
+// LINT_TAG 6DF41223FCDAE1CA685B72DCD963BDDF114E6E5A558543867D6B4962A184980D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
@@ -44,7 +45,9 @@ public class IPInspectionResponseDTO extends BaseDTO {
     private ipDuplicateDTO duplicateWarning;
     private boolean isFromSfe;
     private Boolean isInitiating;
-    
+    private GWorkOrders workOrder;
+    private boolean updateComment;
+
     //added for for grid of processCode's
     private List<IpRecordToProcDTO> processCodeRel;
 
@@ -216,4 +219,19 @@ public class IPInspectionResponseDTO extends BaseDTO {
         this.linkedNcRecords = linkedNcRecords;
     }
 
+    public GWorkOrders getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(GWorkOrders workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public boolean getUpdateComment() {
+        return updateComment;
+    }
+
+    public void setUpdateComment(boolean updateComment) {
+        this.updateComment = updateComment;
+    }
 }

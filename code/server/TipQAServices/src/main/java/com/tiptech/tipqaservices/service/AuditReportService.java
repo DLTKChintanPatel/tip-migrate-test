@@ -1,4 +1,4 @@
-// LINT_TAG A7C16C541312715951750679EED60207278C16562884F7FF17F956CF0DBA2D7A
+// LINT_TAG BDC0033E234371F82C19F0A7E6A55447F25971E8D9DA5D3E674DFCC4A6B260
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -255,7 +255,7 @@ public class AuditReportService {
                 groupBy = "Assigned To";
                 break;
             case "B":
-                groupBy = "Inspected By";
+                groupBy = "Assigned By";
                 break;
             default:
                 break;

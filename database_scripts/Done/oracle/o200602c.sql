@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2020
    mods by: Chintan
    date: 06/02/2020
-   versions: 10.0.0.12
+   versions: 10.0.0.13
    issue: 40731
    desc: ADD CAUSE_CODE_NEW, CAUSE_CODE_WCA and CAUSE_CODE_WD for NC to quick find and query builder. Also rename display Key CAUSE_CODE to CASUE_CODE_ANY
 */

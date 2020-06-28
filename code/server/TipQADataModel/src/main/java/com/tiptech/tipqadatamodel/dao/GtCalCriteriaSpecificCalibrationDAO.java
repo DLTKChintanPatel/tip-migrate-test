@@ -1,4 +1,4 @@
-// LINT_TAG C130B74D62FA1F7FB8A22F424D64364EBCEA96183C0D4D580F5FC649E9D98829
+// LINT_TAG 32F9DE719C3AB9DEA8F18BAC4E84051A1149EE8464F5C42270ACFD191EB501BF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtCritRequiredTools;
@@ -324,5 +324,14 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
             response.add(asset);
         }
         return response;
+    }
+
+    public List<GtCalCriteriahst> getSpecificCalibrationHistList(List<String> businessUnits, String toolNum) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtCalCriteriahst.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.in("toolNum", toolNum));
+        List<GtCalCriteriahst> gtCalCriterias = cr.list();
+        return gtCalCriterias;
     }
 }

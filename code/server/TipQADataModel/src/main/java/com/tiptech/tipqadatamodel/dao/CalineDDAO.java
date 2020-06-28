@@ -1,3 +1,4 @@
+// LINT_TAG E30791B066D25B0BC6783E672531B81B3FF3B66643363E86E4AF52FFF0260E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.CalineD;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -14,6 +14,8 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 /**
  *
@@ -25,9 +27,13 @@ public class CalineDDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
-    
-     public List<CalineD> getCalineDForCa (String businessUnit, Long casn){
+
+    public List<CalineD> getCalineDForCa (String businessUnit, Long casn){
         Session session = sessionFactory.getCurrentSession();
+        return getCalineDForCa(session, businessUnit, casn);
+    }
+    
+     public List<CalineD> getCalineDForCa (Session session, String businessUnit, Long casn){
         Criteria ca = session.createCriteria(CalineD.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));
         ca.add(Restrictions.eq("casn", casn));
