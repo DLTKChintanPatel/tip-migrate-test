@@ -100,9 +100,15 @@ public class SFEToolUsageDAO extends BaseDAO{
         Criteria cr = session.createCriteria(GtMasterUsage.class);
         cr.add(Restrictions.eq("toolNum", req.getToolNum()));
         cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
-        cr.add(Restrictions.eq("stepOrder", req.getStepOrder()));
-        cr.add(Restrictions.eq("stepOrderSub", req.getStepOrderSub()));
-        cr.add(Restrictions.eq("operation", req.getOperation()));
+        if (req.getStepOrder() != null) {
+            cr.add(Restrictions.eq("stepOrder", req.getStepOrder()));
+        }
+        if(req.getStepOrderSub() != null) {
+            cr.add(Restrictions.eq("stepOrderSub", req.getStepOrderSub()));
+        }
+        if (!isNullorEmpty(req.getOperation())) {
+            cr.add(Restrictions.eq("operation", req.getOperation()));
+        }
         List<GtMasterUsage> gtMasterUsages = (List<GtMasterUsage>) cr.list();
         return gtMasterUsages;
     }
