@@ -10116,3 +10116,4 @@ UPDATE_CHECK_IN_MEMO = Update Check In Memo
 ADDITIONAL_CHECK_OUT_COMMENTS = Additional Check Out Comments
 ADDITIONAL_CHECK_IN_COMMENTS = Additional Check In Comments
 ENTER_VALID_WORK_CENTER = Please enter a valid Work Order.
+SCORING = Scoring
