@@ -1,5 +1,5 @@
 
-// LINT_TAG 4AC8A2C15DE33EB5C799D7DAE9384A5E208A6B37D17A740E7FD3863FA496BD60
+// LINT_TAG 479D0AC92332A5EB998DC6452251E88B7F01F9C46F5EAABA7902295860E61541
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8850,6 +8850,18 @@ class DataService {
 
     updateSaveEndUsePartModel(params) {
         return this.doPut('cm/updateSaveEndUsePartModel', params);
+    }
+
+    saveEndUsePartModelLoginIdRelation(params) {
+        return this.doPut('cm/updateSaveEndUsePartModelLoginIdRelation', params);
+    }
+
+    getEndUsePartModelLoginIdRelationList(params) {
+        return this.doPut('cm/listEndUsePartModelLoginIdRelations', params);
+    }
+
+    massUpdateEndUsePartModelLoginIdRel(params) {
+        return this.doPut('cm/massUdpateEndUsePartModelLoginIdRel', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,8 +1,9 @@
-// LINT_TAG 2E569BCD408D1DEE89E28A1DC0A81B4EB1AB850960F7CAA1EA7EBDA4867177B6
+// LINT_TAG 2740140538F40176B75945CF84733692273CFA56A80D2E35AB44720E686FC76A
 'use strict';
 import $log from 'hlog';
 import EndUsePartModelController from '../endUsePartModel.controller';
 import GridController from './../../../grid/grid.controller';
+import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import {
     getGridInstance,
     getToolBarConfig,
@@ -22,6 +23,7 @@ class EndUsePartModelListController extends EndUsePartModelController {
         this.endUsePartModelListService = endUsePartModelListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.endUsePartModelService = endUsePartModelService;
+        this.messageDialogBoxService = messageDialogBoxService;
 
         this.endUsePartModelGridContainer = this.enums.END_USE_PART_MODEL_LIST_GRID_CONTAINER;
         this.endUsePartModelGenericName = this.enums.END_USE_PART_MODEL_LIST_GENERIC_NAME;
@@ -131,6 +133,51 @@ class EndUsePartModelListController extends EndUsePartModelController {
         };
 
         return gridConfig;
+    }
+
+    openLoginIdFindForm(massUpdateField) {
+        this.massUpdateLoginIdFind = massUpdateField;
+        angular.element("#loginIdQuery").modal("show");
+        openLoginIdFindForm(this);
+    }
+
+    loginIdFindFormGridClickOK(selectedRow) {
+        angular.element('#loginIdQuery').modal('hide');
+        if (selectedRow && selectedRow[0].loginId) {
+            if (this.massUpdateLoginIdFind == "loginIdFrom") {
+                this.massUpLoginIdFrm = selectedRow[0].loginId;
+            } else {
+                this.massUpLoginIdTo = selectedRow[0].loginId;
+            }
+        }
+    }
+
+    massUpdateClickOk() {
+        let message = this.vari[0].YOU_ARE_ABOUT_TO_UPDATE_RECORDS_DO_YOU_WISH_TO_CONTINUE;
+        message = message.replace("%1%", "1");
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                let params = {
+                    "modelNumber":  this.domain.currentSelectedRecord.modelNumber,
+                    "loginIdFrm":   this.massUpLoginIdFrm,
+                    "loginIdTo":    this.massUpLoginIdTo,
+                    "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                };
+                this.dataService.massUpdateEndUsePartModelLoginIdRel(params).then(data => {
+                    if (data.data.message) {
+                        let message = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                    angular.element('#endUsePartModelMassUpdateModal').modal('hide');
+                });
+            }
+        });
+    }
+
+    openMassUpdate() {
+        this.massUpLoginIdFrm = "";
+        this.massUpLoginIdTo = "";
+        angular.element('#endUsePartModelMassUpdateModal').modal('show');
     }
 }
 

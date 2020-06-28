@@ -1,4 +1,4 @@
-// LINT_TAG 2CF3A318EB0C8AEFFFC6BB8994FB9D3D79AAAA0B753752AA38F2634CF0F1419C
+// LINT_TAG 1DA2A7526BAFD04812EAB749AED481AB2B599D9966EEDD441CAFD2BD93368111
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,6 +13,7 @@ import endUsePartModelFormView from './endUsePartModelFormView/endUsePartModelFo
 import endUsePartModelService from './endUsePartModel.svc';
 import endUsePartModelDomain from './endUsePartModel.domain';
 import messageDialogBox from '../../messageDialogBox/messageDialogBox';
+import endUsePartModelLoginIdRelation from './endUsePartModelLoginIdRelation/endUsePartModelLoginIdRelation';
 
 import 'angular-ui-sortable';
 let endUsePartModel = angular.module('endUsePartModel', [
@@ -21,7 +22,8 @@ let endUsePartModel = angular.module('endUsePartModel', [
     endUsePartModelQuery.name,
     endUsePartModelList.name,
     endUsePartModelFormView.name,
-    messageDialogBox.name
+    messageDialogBox.name,
+    endUsePartModelLoginIdRelation.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

@@ -1,5 +1,5 @@
 
-// LINT_TAG 557416414A893F22B3C3F72080592865AF62BF795F97721AF6E31DF624630914
+// LINT_TAG D81CE7A1CE48C08A40EE18F441976D7E1239D2F5E285B595607E187139DF047C
 'use strict';
 
 class Enums {
@@ -1343,9 +1343,12 @@ class Enums {
         this.SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GRID_CONTAINER = 'specificCalibrationCopyWizPrevDataGridContainer';
         this.SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GENERIC_NAME = 'specificCalibrationCopyWizPrevDataGenericName';
 
-        
         this.END_USE_PART_MODEL_LIST_GRID_CONTAINER = "CodemaintenanceEndUsePartModelGridContainer";
         this.END_USE_PART_MODEL_LIST_GENERIC_NAME = "CodemaintenanceEndUsePartModel";
+
+        //END USE PART MODEL LOGINID LIST GRID
+        this.END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GRID_CONTAINER = "endUsePartModelLoginIdRelationListGridContainer";
+        this.END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GENERIC_NAME = "endUsePartModelLoginIdRelationListGridGenericName";
     }
 }
 

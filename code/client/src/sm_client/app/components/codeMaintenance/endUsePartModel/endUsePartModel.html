@@ -50,6 +50,12 @@
                     {{vm.vari[0].END_USE_PART_MODEL}}
                 </a>
             </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="nav_tab_endusepartmodel_form" ng-attr-title="{{vm.vari[0].LOGIN_ID_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.endusepartmodel.endusepartmodelloginidrelation" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].LOGIN_ID_RELATION}}
+                </a>
+            </li>
         </ul>
         <ui-view></ui-view>
     </div>
