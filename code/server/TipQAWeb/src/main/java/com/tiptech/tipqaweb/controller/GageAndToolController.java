@@ -1,4 +1,4 @@
-// LINT_TAG 9F71987E9EAFA6102219AB75778BA62D98B4B275D18C0FCFC1D9D8F296E0AB65
+// LINT_TAG 1769F508AF757B4F089B822215B4F7FF3F7A276ED01B8C968F9C889DB7AF2AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,6 +81,8 @@ import com.tiptech.tipqaservices.dto.GtRRValuesDTO;
 import com.tiptech.tipqaservices.dto.GtReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
 import com.tiptech.tipqaservices.dto.GtToolFamilyListResponseDTO;
+import com.tiptech.tipqaservices.dto.GtTransSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.GtTransSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTransactionInByEmployeeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTransactionOutByEmployeeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTransactionOutToCustResponseDTO;
@@ -1421,6 +1423,21 @@ public class GageAndToolController {
         CopyGtCalCritsRequestDTO response = new CopyGtCalCritsRequestDTO();
         try {
             response = gageAndToolService.validateGtSpecCritList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "cm/saveOrUpdateAssetTransaction", method = RequestMethod.PUT)
+    public @ResponseBody GtTransSaveResponseDTO saveOrUpdateAssetTransaction(@RequestBody GtTransSaveRequestDTO request) {
+        GtTransSaveResponseDTO response = new GtTransSaveResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = gageAndToolService.saveOrUpdateAssetTransaction(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());

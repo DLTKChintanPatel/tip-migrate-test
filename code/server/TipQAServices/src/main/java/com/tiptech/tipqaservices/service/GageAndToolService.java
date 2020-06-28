@@ -1,4 +1,4 @@
-// LINT_TAG 192A892E8E62A7BDC22E348DB25BFCC9C1A3A9AFE900D6A9FB31D12B83522415
+// LINT_TAG B7AB66D89E453C253C59E0458981996114FE3B400FF645568EEB4279D41DA4C8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalStdUsedDAO;
@@ -82,6 +83,8 @@ import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeleteGtProcessRowRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCustomerResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisObj;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
 import com.tiptech.tipqadatamodel.dto.GetAssetStatusListRequestDTO;
@@ -172,6 +175,8 @@ import com.tiptech.tipqaservices.dto.GtRRValuesDTO;
 import com.tiptech.tipqaservices.dto.GtReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
 import com.tiptech.tipqaservices.dto.GtToolFamilyListResponseDTO;
+import com.tiptech.tipqaservices.dto.GtTransSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.GtTransSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTransactionInByEmployeeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTransactionOutByEmployeeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTransactionOutToCustResponseDTO;
@@ -400,6 +405,9 @@ public class GageAndToolService {
 
     @Autowired
     private NotificationTemplateService notificationTemplateService;
+
+    @Autowired
+    private CustomerDAO customerDAO;
 
     public GtStockRoomListResponse getToolTypeToStockRoomLocation(BaseRequestDTO req) {
         GtStockRoomListResponse response = new GtStockRoomListResponse();
@@ -4940,5 +4948,112 @@ public class GageAndToolService {
         });
 
         return request;
+    }
+
+    public GtTransSaveResponseDTO saveOrUpdateAssetTransaction(GtTransSaveRequestDTO request) throws Exception {
+        GtTransSaveResponseDTO response = new GtTransSaveResponseDTO();
+        GtTransRecordDTO gtTransRecordDTO = request.getGtTransRecordDTO();
+        if(!isNull(gtTransRecordDTO)) {
+            String recordType = gtTransRecordDTO.getGtStatusCode().substring(1);
+            List<String> buList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+
+            switch (recordType) {
+                case "C":
+                    GtCustTrans gtCustTrans = gtCustTransDAO.getCustTransByPk(gtTransRecordDTO.getGtCustTransPk());
+                    BeanUtils.copyProperties(gtTransRecordDTO, gtCustTrans);
+                    FindFormCustomerRequestDTO customerRequestDTO = new FindFormCustomerRequestDTO();
+                    customerRequestDTO.setCustomerName(gtTransRecordDTO.getCustomerName());
+                    List<FindFormCustomerResponseDTO> customers = customerDAO.getCustomerList(customerRequestDTO, buList);
+                    if (isNull(customers) || customers.isEmpty()) {
+                        response.setMessage("INVALID_CUSTOMER");
+                        return response;
+                    }
+                    gtCustTrans.setCustomerNumber(customers.get(0).getCustomer());
+                    if (request.isInCommentsUpdated()) {
+                        long mtsn = memoService.saveMemo("GT", request.getBusinessUnit(), request.getInComments(), gtTransRecordDTO.getInMtsn());
+                        gtCustTrans.setCustUseInMtsn(mtsn);
+                        gtTransRecordDTO.setInMtsn(mtsn);
+                    }
+                    if (request.isOutCommentsUpdated()) {
+                        long mtsn = memoService.saveMemo("GT", request.getBusinessUnit(), request.getOutComments(), gtTransRecordDTO.getOutMtsn());
+                        gtCustTrans.setCustUseOutMtsn(mtsn);
+                        gtTransRecordDTO.setOutMtsn(mtsn);
+                    }
+                    gtCustTransDAO.saveOrUpdateOutTransactions(gtCustTrans, false);
+                    break;
+                case "E":
+                    GtToolUse gtToolUse = gtToolUseDAO.getGtToolUse(gtTransRecordDTO.getGtToolUsePk());
+                    String validateionErrorMessage = validateAssetRecordChanges(gtTransRecordDTO);
+                    if (!isNullorEmpty(validateionErrorMessage)) {
+                        response.setMessage(validateionErrorMessage);
+                        return response;
+                    }
+                    BeanUtils.copyProperties(gtTransRecordDTO, gtToolUse);
+                    if (request.isInCommentsUpdated()) {
+                        long mtsn = memoService.saveMemo("GT", request.getBusinessUnit(), request.getInComments(), gtTransRecordDTO.getInMtsn());
+                        gtToolUse.setToolUseInMtsn(mtsn);
+                        gtTransRecordDTO.setInMtsn(mtsn);
+                    }
+                    if (request.isOutCommentsUpdated()) {
+                        long mtsn = memoService.saveMemo("GT", request.getBusinessUnit(), request.getOutComments(), gtTransRecordDTO.getOutMtsn());
+                        gtToolUse.setToolUseOutMtsn(mtsn);
+                        gtTransRecordDTO.setOutMtsn(mtsn);
+                    }
+                    gtToolUseDAO.saveOrUpdateInTransactions(gtToolUse, false);
+                    break;
+                case "S":
+                    GtVendUse gtVendUse = gtVendUseDAO.getVendUseByPk(gtTransRecordDTO.getGtVendUsePk());
+                    BeanUtils.copyProperties(gtTransRecordDTO, gtVendUse);
+                    if (request.isInCommentsUpdated()) {
+                        long mtsn = memoService.saveMemo("GT", request.getBusinessUnit(), request.getInComments(), gtTransRecordDTO.getInMtsn());
+                        gtVendUse.setVendUseMtsn(mtsn);
+                        gtTransRecordDTO.setInMtsn(mtsn);
+                    }
+                    if (request.isOutCommentsUpdated()) {
+                        long mtsn = memoService.saveMemo("GT", request.getBusinessUnit(), request.getOutComments(), gtTransRecordDTO.getOutMtsn());
+                        gtVendUse.setVendUseOutMtsn(mtsn);
+                        gtTransRecordDTO.setOutMtsn(mtsn);
+                    }
+                    gtVendUseDAO.saveOrUpdateVendUse(gtVendUse, false);
+                    break;
+                default:
+                    break;
+            }
+        }
+        response.setGtTransRecord(gtTransRecordDTO);
+        return response;
+    }
+
+    private String validateAssetRecordChanges(GtTransRecordDTO gtTransRecordDTO) {
+        ResultAndMessage woValidate = validationService.validateWorkOrder(gtTransRecordDTO.getWorkOrder(), gtTransRecordDTO.getBusinessUnit(),
+                ValidationType.NullAllow);
+        if (!woValidate.isIsSuccessful()) {
+            return "INVALID_WO";
+        }
+
+        ResultAndMessage projectValidate = validationService.validateProject(gtTransRecordDTO.getProject(), gtTransRecordDTO.getBusinessUnit(),
+                ValidationType.NullAllow, null, null);
+        if (!projectValidate.isIsSuccessful()) {
+            return "INVALID_PROJECT";
+        }
+
+        ResultAndMessage factoryValidate = validationService.validateFactory(gtTransRecordDTO.getFactoryCode(), gtTransRecordDTO.getBusinessUnit(),
+                ValidationType.NullAllow, EnumTypes.MODULE_NAME.GT);
+        if (!factoryValidate.isIsSuccessful()) {
+            return "ENTER_VALID_FACTORY_CODE";
+        }
+
+        ResultAndMessage workCenterValidate = validationService.validateWorkCenter(gtTransRecordDTO.getWorkCenter(), gtTransRecordDTO.getBusinessUnit(),
+                ValidationType.NullAllow);
+        if (!workCenterValidate.isIsSuccessful()) {
+            return "ENTER_VALID_WORK_CENTER";
+        }
+
+        ResultAndMessage locationValidate = validationService.validateLocation(gtTransRecordDTO.getLocation(), gtTransRecordDTO.getBusinessUnit(),
+                ValidationType.NullAllow, EnumTypes.MODULE_NAME.GT, null, null);
+        if (!locationValidate.isIsSuccessful()) {
+            return "ENTER_VALID_LOCATION_CODE";
+        }
+        return null;
     }
 }

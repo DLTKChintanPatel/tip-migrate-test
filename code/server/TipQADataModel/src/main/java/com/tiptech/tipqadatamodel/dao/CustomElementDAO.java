@@ -1,4 +1,4 @@
-// LINT_TAG B60FE79E48942CB9809DF5ACAA3E1B978C0A537AE4B75B9053B1090CB67A98A5
+// LINT_TAG 3B0263BF929F054AEEB068D70F6A16703482A93F663A68509485A9A69FF5E16F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -604,6 +604,10 @@ public class CustomElementDAO extends BaseDAO {
 
     public List<CaCustomData> getCaCustomElementsData(long casn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getCaCustomElementsData(session, casn, businessUnit);
+    }
+
+    public List<CaCustomData> getCaCustomElementsData(Session session, long casn, String businessUnit) {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT A.* \n");
         sql.append("FROM CA_CUSTOM_DATA A \n");
@@ -611,7 +615,7 @@ public class CustomElementDAO extends BaseDAO {
         sql.append("WHERE B.REVISION IS NULL \n");
         sql.append("AND A.CASN = :caSn \n");
         sql.append("AND A.BUSINESS_UNIT = :businessUnit \n");
-        sql.append("ORDER BY SCREEN_NAME, ELEMENT_ID ");
+        sql.append("ORDER BY A.SCREEN_NAME, A.ELEMENT_ID ");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(CaCustomData.class);
@@ -1347,6 +1351,11 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public List<UiElemRecDTO> getCaCustomeElementsByType(String typeCode, long typeRev, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getCaCustomeElementsByType(session, typeCode, typeRev, businessUnit);
+    }
+
+    public List<UiElemRecDTO> getCaCustomeElementsByType(Session session, String typeCode, long typeRev, String businessUnit) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT UE.G_UI_ELEMENTS_PK, \n");
         sql.append("UE.LABEL, \n");
@@ -1373,7 +1382,6 @@ public class CustomElementDAO extends BaseDAO {
         sql.append("AND CT.TYPE_REV = :typeRev \n");
         sql.append("ORDER BY URTO.SCREEN_NAME, UE.ELEMENT_ID, UE.REVISION");
 
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("busUnit", businessUnit);
         query.setParameter("typeCode", typeCode);

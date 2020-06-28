@@ -1,4 +1,4 @@
-// LINT_TAG FA1BC20502345C471CEAC9C23513ADC1EBF21EFBC443698850F0A4172295AAEA
+// LINT_TAG 65A5E9D9C8A77504E34CE240C9AF3260C3BC997641DF768F063ABAEB1437CDE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -249,7 +249,9 @@ public class EmailService {
         if (canSendPrimaryEmail || canSendCCEmail) {
             //  Don't send emails to ourselves, we already know we processed the record
             if (!whoResp.equals(loginId) || "SPC".equalsIgnoreCase(module)) {   //NOPMD
-                writeEmailRecord(session, whoResp, "U", module, messageText, primaryLogins, ccLogins, businessUnit, "", docSn, mtsn, canActivateParallelEmails, "", null, false, null, null, "");
+                writeEmailRecord(session, whoResp, "U", module, messageText, primaryLogins, ccLogins, businessUnit, "", docSn,
+                        mtsn, canActivateParallelEmails, "", null, false, null, null,
+                        "", false);
             }
         }
         
@@ -257,7 +259,9 @@ public class EmailService {
             String subscriptionMessage = this.generateSubscriptionEmailText(module, docSn, docSummary, previousStatus, status, loginId, whoByFormattedName, whoByEmail, whoResp, whoRespFormattedName, whoRespEmail, businessUnit, memoText, notificationType);
             for(String recipient : extraRecipients) {
                 if(!StringHelper.isNullorEmpty(subscriptionMessage)) {
-                    writeEmailRecord(session, recipient, "U", module, subscriptionMessage, recipient, "", businessUnit, "", docSn, mtsn, true, "", null, false, null, null, "");
+                    writeEmailRecord(session, recipient, "U", module, subscriptionMessage, recipient, "", businessUnit, "", docSn,
+                            mtsn, true, "", null, false, null, null,
+                            "", false);
                 }
             } 
         }
@@ -301,9 +305,12 @@ public class EmailService {
         }
     }
     
-    public void writeEmailRecord(Session session, String recipient, String recType, String msgType, String msgText, String primaryLogins, String ccLogins,
-                                String businessUnit, String aReportType, long docSn, long mtsn, boolean canActivateParallelEmails, String siteCode, String recipntEmail, boolean hasAttachment, byte[] attachment, String attachmentName, String subject) throws Exception {
+    public boolean writeEmailRecord(Session session, String recipient, String recType, String msgType, String msgText, String primaryLogins,
+                                 String ccLogins, String businessUnit, String aReportType, long docSn, long mtsn, boolean canActivateParallelEmails,
+                                 String siteCode, String recipntEmail, boolean hasAttachment, byte[] attachment, String attachmentName, String subject,
+                                 boolean isFromSmLetterDistribution) throws Exception {
 
+        boolean response = false;
         if (!canActivateParallelEmails && docSn > 0) {
             emailDAO.updateEmailMsg(session, docSn, msgType, businessUnit);
         }
@@ -337,12 +344,29 @@ public class EmailService {
         emailRecord.setEnteredDate(dateUtils.getCurrentDBDate());
         emailRecord.setSubject(subject);
         emailRecord.setSiteCode(siteCode);
-        
-        emailDAO.insertEmailMsg(session, emailRecord);
-        
+
+        if(isFromSmLetterDistribution && !StringHelper.isNullorEmpty(recipntEmail)) {
+            ReportResponseDTO reportResponse = new ReportResponseDTO(attachment, attachmentName);
+            BaseReportDTO baseReportDTO = new BaseReportDTO();
+            baseReportDTO.setEmailTo(recipntEmail);
+            baseReportDTO.setEmailCc(ccLogins);
+            baseReportDTO.setEmailSubject(subject);
+            baseReportDTO.setEmailBody(msgText);
+            baseReportDTO.setBusinessUnit(businessUnit);
+            baseReportDTO.setMessageType(msgType);
+            response = writeEmailRecordForSmLetterDistribution(reportResponse, baseReportDTO);
+            if(response) {
+                emailDAO.insertEmailMsg(session, emailRecord);
+            }
+        }
+        if(!isFromSmLetterDistribution) {
+            emailDAO.insertEmailMsg(session, emailRecord);
+        }
+
         if(hasAttachment){
             attachmentsDAO.insertEmailAttachment(session, emailRecord.getMsgId(), attachment, attachmentName, businessUnit);
         }
+        return response;
     }
     
     private boolean canReceiveEmail(AcIds record, String moduleToEmail) {
@@ -694,4 +718,31 @@ public class EmailService {
 
     }
 
+    @Transactional
+    public boolean writeEmailRecordForSmLetterDistribution(ReportResponseDTO reportResponse, BaseReportDTO req) throws Exception {
+        boolean res = false;
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            res = writeEmailRecordForSmLetterDistribution(session, reportResponse, req);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return res;
+    }
+
+    public boolean writeEmailRecordForSmLetterDistribution(Session session, ReportResponseDTO reportResponse, BaseReportDTO req) throws Exception {
+        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, req.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
+        TEmailOptions emailOptions = new TEmailOptions();
+        if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+            emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+        } else {
+            return false;
+        }
+        return  InterfaceReportsMailDAO.sendMail(reportResponse.getAttachment(), reportResponse.getFilename(), req.getEmailTo(), req.getEmailCc(),
+                dateUtils.getCurrentDBDate(), emailOptions, req.getEmailBody(), agentInfo.getBusinessUnit(), req.getEmailSubject());
+    }
 }

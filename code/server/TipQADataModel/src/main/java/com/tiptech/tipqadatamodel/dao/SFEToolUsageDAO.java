@@ -14,6 +14,8 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
 /**
  *
  * @author Anand
@@ -39,20 +41,40 @@ public class SFEToolUsageDAO extends BaseDAO{
         sql.append("  ON GTU.BUSINESS_UNIT = GT.BUSINESS_UNIT \n");  
         sql.append("  AND GTU.TOOL_NUM = GT.TOOL_NUM \n");
         sql.append("WHERE GTU.BUSINESS_UNIT = :businessUnit \n");
-        sql.append("AND GTU.OPERATION = :operation \n");
-        sql.append("AND GTU.STEP_ORDER = :stepOrder \n");
-        sql.append("AND GTU.STEP_ORDER_SUB = :stepOrderSub \n");
-        sql.append("AND GTU.WORK_ORDER = :workOrder \n");
-        sql.append("AND GTU.PART_NUMBER = :partNumber \n");
+        if ( !isNullorEmpty(req.getOperationCode())) {
+            sql.append("AND GTU.OPERATION = :operation \n");
+        }
+        if ( req.getStepOrder() != null) {
+            sql.append("AND GTU.STEP_ORDER = :stepOrder \n");
+        }
+        if ( req.getStepOrderSub() != null) {
+            sql.append("AND GTU.STEP_ORDER_SUB = :stepOrderSub \n");
+        }
+        if ( !isNullorEmpty(req.getWorkOrder())) {
+            sql.append("AND GTU.WORK_ORDER = :workOrder \n");
+        }
+        if ( !isNullorEmpty(req.getPartNumber())) {
+            sql.append("AND GTU.PART_NUMBER = :partNumber \n");
+        }
         sql.append("ORDER BY GTU.TOOL_NUM" );
            
         query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", req.getBusinessUnit());
-        query.setParameter("operation", req.getOperationCode());
-        query.setParameter("stepOrder", req.getStepOrder());
-        query.setParameter("stepOrderSub", req.getStepOrderSub());
-        query.setParameter("workOrder", req.getWorkOrder());
-        query.setParameter("partNumber", req.getPartNumber());
+        if ( !isNullorEmpty(req.getOperationCode())) {
+            query.setParameter("operation", req.getOperationCode());
+        }
+        if ( req.getStepOrder() != null) {
+            query.setParameter("stepOrder", req.getStepOrder());
+        }
+        if ( req.getStepOrderSub() != null) {
+            query.setParameter("stepOrderSub", req.getStepOrderSub());
+        }
+        if ( !isNullorEmpty(req.getWorkOrder())) {
+            query.setParameter("workOrder", req.getWorkOrder());
+        }
+        if ( !isNullorEmpty(req.getPartNumber())) {
+            query.setParameter("partNumber", req.getPartNumber());
+        }
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
         //Convert query response to return type:
@@ -78,9 +100,15 @@ public class SFEToolUsageDAO extends BaseDAO{
         Criteria cr = session.createCriteria(GtMasterUsage.class);
         cr.add(Restrictions.eq("toolNum", req.getToolNum()));
         cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
-        cr.add(Restrictions.eq("stepOrder", req.getStepOrder()));
-        cr.add(Restrictions.eq("stepOrderSub", req.getStepOrderSub()));
-        cr.add(Restrictions.eq("operation", req.getOperation()));
+        if (req.getStepOrder() != null) {
+            cr.add(Restrictions.eq("stepOrder", req.getStepOrder()));
+        }
+        if(req.getStepOrderSub() != null) {
+            cr.add(Restrictions.eq("stepOrderSub", req.getStepOrderSub()));
+        }
+        if (!isNullorEmpty(req.getOperation())) {
+            cr.add(Restrictions.eq("operation", req.getOperation()));
+        }
         List<GtMasterUsage> gtMasterUsages = (List<GtMasterUsage>) cr.list();
         return gtMasterUsages;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG DC17CAE7B459544FDF05FF6F1A9533BC97A17E15B229FB7540C66B182A8E4F08
+// LINT_TAG 14163FB1AE929D041F8B4ABB1F55D345A66BE3802EAA22FBFC07AEBB65CE1747
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -175,6 +175,7 @@ import com.tiptech.tipqadatamodel.domain.RiPoDistributions;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.RiPoLineShipment;
+import com.tiptech.tipqadatamodel.domain.RiPriority;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
@@ -4440,7 +4441,7 @@ public class InterfaceToTipQaDataService {
                     List<StgVendor> stgVendors = stgVendorDAO.getVendors(businessUnit);
                     List<String> vendorTypeList = supplierTypeDAO.getSupplierTypes(businessUnit);
                     if(vendorTypeList != null) {
-                        agentRecordProcessCount = vendorTypeList.size();
+                        agentRecordProcessCount = stgVendors.size();
                     }
                     for (StgVendor stgVendor : stgVendors) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -6378,6 +6379,9 @@ public class InterfaceToTipQaDataService {
             riRecord.setInspOrigin(stgReceiver.getInspOrigin() == null ? "R" : stgReceiver.getInspOrigin());
             riRecord.setInspRequired(stgReceiver.getInspRequired());
             riRecord.setWdsProject(stgReceiver.getProject());
+            if(newRecord && riRecord.getInspPriority() == null) {
+                populateReceiverPriority(riRecord, businessUnits);
+            }
 
             SrReceiver srReceiver = null;
             Boolean isNewSrReceiberRecord = false;
@@ -6448,6 +6452,24 @@ public class InterfaceToTipQaDataService {
             response = true;
         }
         return response;
+    }
+
+    private void populateReceiverPriority(RiRecord riRecord, List<String> businessUnits) throws Exception {
+        List<RiPriority> priorityList = receivingDAO.getRiPriorityList(riRecord.getPoNumber(), riRecord.getLineNumber(),
+                riRecord.getWdsProject(), riRecord.getPartNumber(), businessUnits);
+        //list size can be max 3
+        String priority = null;
+        for(RiPriority riPriority : priorityList) {
+            if(riPriority.getPoNumber() != null && riPriority.getLineNumber() != null) {
+                priority = riPriority.getInspPriority();
+                break;
+            } else if(riPriority.getProject() != null) {
+                priority = riPriority.getInspPriority();
+            } else if(riPriority.getPartNumber() != null && priority == null) {
+                priority = riPriority.getInspPriority();
+            }
+        }
+        riRecord.setInspPriority(priority);
     }
 
     private boolean shouldSkipSrReceiver(String hostOrderNumber, String receiptNum,  List<String> businessUnits) {
