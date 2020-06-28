@@ -10121,3 +10121,6 @@ ADDITIONAL_CHECK_IN_COMMENTS = Additional Check In Comments
 ENTER_VALID_WORK_CENTER = Please enter a valid Work Order.
 SCORING = Scoring
 NO_EMAIL_ADDRESS_PRESENT = No Email Address present
+UPDATE_SELECTED_RECORDS_FROM = Update Selected Records From
+UPDATE_SELECTED_RECORDS_TO = Update Selected Records To
+YOU_ARE_ABOUT_TO_UPDATE_RECORDS_DO_YOU_WISH_TO_CONTINUE = You are about to update %1% records. Do you wish to continue?
