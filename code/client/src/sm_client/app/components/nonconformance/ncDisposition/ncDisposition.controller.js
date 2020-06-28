@@ -1,4 +1,4 @@
-// LINT_TAG 98A9DF9449172FFBAE5173E47450CAE79E237585E5FF73CD4CB5AAB56AD2B4BE
+// LINT_TAG 4FD38A79095AE05E8F5B6E2190E69014D286B57DF99F6BF8D572B092FA961CD4
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1179,6 +1179,9 @@ class ncDispositionController extends NonconformanceController {
         $log.info( 'openTaskPlanning' );
         let self = this;
         this.saveData().then( () => {
+            if (!this.taskTemplateModalOpened) {
+                this.moveToTaskPlan();
+            }
         } ).catch(() => {
         });
     }
@@ -1611,9 +1614,8 @@ class ncDispositionController extends NonconformanceController {
                                 if (currentLineD && currentLineD.disposition && (!currentLineD.nclineDPk || currentLineD.nclineDPk == 0)) {
                                     this.checkAddTaskTemplate();
                                 } else {
-                                    this.moveToTaskPlan();
+                                    resolve([]);
                                 }
-                                resolve([]);
                             });
                         }
                     });
@@ -1650,7 +1652,6 @@ class ncDispositionController extends NonconformanceController {
                         if (this.forceProcessChildNc) {
                             this.processChildNc();
                         }
-                        this.moveToTaskPlan();
                     }
                 }
             } );
@@ -1741,7 +1742,6 @@ class ncDispositionController extends NonconformanceController {
         let selectedRowsCopy = angular.copy(this.taskPlanTemplateLower);
         this.updateAttachmentAndMemoText(selectedRowsCopy, lastSequence);
         this.taskTemplateModalOpened = false;
-        this.moveToTaskPlan();
     }
 
     updateAttachmentAndMemoText( selectedRows, lastSequence ) {
@@ -1881,6 +1881,8 @@ class ncDispositionController extends NonconformanceController {
                     this.updateWithNcRecord(this.ncData.ncRecord);
                     if (this.forceProcessChildNc) {
                         this.processChildNc();
+                    } else {
+                        this.moveToTaskPlan();
                     }
                 }
             } );
@@ -2243,11 +2245,7 @@ class ncDispositionController extends NonconformanceController {
                                 }
                             });
                     } else {
-                        this.warningMessage = data.message;
-                        let translatedWarningMessage = this.vari[0].warningMessage;
-                        if (translatedWarningMessage) {
-                            this.warningMessage = translatedWarningMessage;
-                        }
+                        this.warningMessage = this.getVariMessage(data.message);
                         //angular.element( '#warningMessNcDisp' ).modal( 'show' );
                         this.displayErrorMessage(this.warningMessage);
                     }

@@ -1,4 +1,4 @@
-// LINT_TAG BF3480BE1DF9602EAD438817D4B04C15FCAD5113D8A55958FA7CECDDA47CB111
+// LINT_TAG 450314E5C4395A3F0E326ABB552EEEA59F45EA1FD5CD8CDF7B06BAB74A72DD12
 'use strict';
 import AssetTransactionController from '../assetTransaction.controller';
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
@@ -15,6 +15,8 @@ class AssetTransactionFormViewController extends AssetTransactionController {
         this.assetTransactionService = assettransactionservice;
         this.domain = assettransactiondomain;
         this.warningMessOkClickAction = null;
+        this.isScreenViewOnly = this.userData.gtData.gtPwadmin.allowEditViewTransaction == "F" ||
+                            this.userData.menuAccessMap.GTfrmViewToolGTTransactions233.accessType == "V";
 
         this.record = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
@@ -33,14 +35,24 @@ class AssetTransactionFormViewController extends AssetTransactionController {
         }
 
         let self = this;
+        this.loadMemoTexts(this);
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
-            self.updateDateFormatsToJSFormat(self);
+            self.updateFields(self);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
             if (self.record.toolNum && self.record.toolNum != "") {
-                self.saveData(self.record);
+                self.updateDateToFrmtDate(self);
+                let params = {
+                    "gtTransRecordDTO":   self.record,
+                    "inCommentsUpdated":  self.inCommentsUpdated,
+                    "outCommentsUpdated": self.outCommentsUpdated,
+                    "inComments":         self.inComments,
+                    "outComments":        self.outComments,
+                    "businessUnit":       self.userData.businessUnit
+                };
+                self.saveData(params);
             } else {
                 self.warningMessage = self.vari[0].PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI; //ENTER_CATEGORY_CODE;
                 self.warningMessOkClickAction = () => {
@@ -53,17 +65,18 @@ class AssetTransactionFormViewController extends AssetTransactionController {
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
-            self.updateDateFormatsToJSFormat(self);
+            self.updateFields(self);
         });
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
                 "businessUnit": self.userData.businessUnit,
             };
+            self.clearComments();
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
-            self.updateDateFormatsToJSFormat(self);
+            self.updateFields(self);
         } );
 
         $scope.$on( '$stateChangeStart', function ( event ) {
@@ -104,6 +117,129 @@ class AssetTransactionFormViewController extends AssetTransactionController {
             this.record.customerName = rows[0].customer;
             this.domain.recordIsEdited();
         }
+    }
+
+    getEditorConfigForOutComments() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.outComments',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        editorConfig.onInitialized = (e) => {
+            self.resultEditor = e.component;
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForInComments() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.inComments',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        editorConfig.onInitialized = (e) => {
+            self.resultEditor = e.component;
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForUpdateComments() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.updateComments',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        editorConfig.onInitialized = (e) => {
+            self.resultEditor = e.component;
+        };
+        return editorConfig;
+    }
+
+    updateCheckInOutMemo(fromInComment) {
+        this.updateCommentsHeader = fromInComment ? this.vari[0].ADDITIONAL_CHECK_IN_COMMENTS :
+            this.vari[0].ADDITIONAL_CHECK_OUT_COMMENTS;
+        this.fromInComments = fromInComment;
+        self.updateComments = '';
+        angular.element('#updateCommentsModal').modal('show');
+    }
+
+    updateCommentsModalOkClicked() {
+        if (this.updateComments && this.updateComments != '') {
+            if (this.fromInComments) {
+                this.inCommentsUpdated = true;
+                this.inComments += this.updateComments;
+            } else {
+                this.outCommentsUpdated = true;
+                this.outComments += this.updateComments;
+            }
+            this.domain.recordEdited = true;
+        }
+    }
+
+    loadMemoTexts(self) {
+        this.inCommentsUpdated = false;
+        this.outCommentsUpdated = false;
+        self.clearComments(self);
+
+        if (self.record.inMtsn && self.record.inMtsn > 0) {
+            self.getMemoInOutTexts(self, self.record.inMtsn, true);
+        }
+        if (self.record.outMtsn && self.record.outMtsn > 0) {
+            self.getMemoInOutTexts(self, self.record.outMtsn, false);
+        }
+    }
+
+    getMemoInOutTexts(self, mtsn, isFRomIn) {
+        let memoTextDto = {
+            "moduleType":   "GT",
+            "rStatus":      "A",
+            "mtsn":         mtsn,
+            "businessUnit": self.userData.businessUnit
+        };
+        self.dataService.getMemoText(memoTextDto).then(data => {
+            if (data.data.message) {
+                self.warningMessage = data.data.message;
+                angular.element('#warningMessAssetTransactionFormView').modal('show');
+            }
+
+            if (isFRomIn) {
+                self.inComments = data.data.memoHtml ? data.data.memoHtml : '';
+            } else {
+                self.outComments = data.data.memoHtml ? data.data.memoHtml : '';
+            }
+        });
+    }
+
+    updateFields(self) {
+        self.updateDateFormatsToJSFormat(self);
+        self.loadMemoTexts(self);
+    }
+
+    clearComments(self) {
+        self.inComments = '';
+        self.outComments = '';
+        self.updateComments = '';
+    }
+
+    updateDateToFrmtDate(selfRef) {
+        selfRef.record.contractAuthDate = selfRef.dateToFrmtDate(selfRef.record.contractAuthDate);
+        selfRef.record.contractDate = selfRef.dateToFrmtDate(selfRef.record.contractDate);
+        selfRef.record.dueDate = selfRef.dateToFrmtDate(selfRef.record.dueDate);
     }
 }
 

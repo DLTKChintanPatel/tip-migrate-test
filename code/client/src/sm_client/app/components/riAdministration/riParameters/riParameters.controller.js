@@ -1,4 +1,4 @@
-// LINT_TAG B6C5A0D955EAF56B12D27AC3FB89FE9D9701A4705BB9AE34501C91AC3B902566
+// LINT_TAG 2FB1E6FB50B7AE822355F8484AC377FF5E5B01FA9D66DFAD6A7D6E1892FE9E8F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -357,7 +357,8 @@ class RiParametersController extends ComponentController {
             "gageValidate":              'O',
             "toolNumbersEntered":        'N',
             "alwDtEntOnLot":             'F',
-            "enableRiCriteriaImport":    'F'
+            "enableRiCriteriaImport":    'F',
+            "autoCritExpInstr":          'F'
         };
         return defaultValue;
     }

@@ -20,7 +20,8 @@ class TraceableElementTransactionsController extends ComponentController {
         this.domain.tab = 'TR';
 
         this.activate();
-
+        this.getSnSetUp();
+        this.getNcPwadmin();
         var self = this;
         $scope.$on( 'OPERATION_CHANGED', function () {
             // self.activate();
@@ -95,6 +96,33 @@ class TraceableElementTransactionsController extends ComponentController {
         this.assignUILayoutDataSources( standardView );
     }
 
+    getSnSetUp () {
+        this.dataService.getSnSetup().then( data =>{
+            if ( data.data.message ) {
+                this.warningMessage = data.data.message;
+                angular.element( "#warningMessTraceElemTransParent" ).modal( 'show' );
+            } else {
+                this.domain.snSetupObj = data.data.snSetup;
+            }
+        } );
+    }
+
+    getNcPwadmin() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getNcPwAdmin(params).then(data => {
+            $log.info('get pwadmin: ', data);
+            if (data.data.message) {
+                let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.ncPwAdmin = data.data.ncPwAdmin;
+            }
+        });
+    }
+
     prevRecord() {
         if (!this.checkIfUnsavedDataAvailable()) {
             if (this.domain.transDataGridResults && this.domain.transDataGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
@@ -136,6 +164,7 @@ class TraceableElementTransactionsController extends ComponentController {
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
         this.domain.dataChanged = false;
+        this.domain.newRecord = false;
         // this.domain.recordCreationInProcess = false;
         this.domain.selectedGridRow = angular.copy(this.domain.originalRecord);
         this.Scope.$broadcast( 'RECORD_CHANGED' );
@@ -152,6 +181,7 @@ class TraceableElementTransactionsController extends ComponentController {
         this.domain.dataChanged = false;
         this.domain.deleteDisable =  false;
         this.domain.createNewDisable =  false;
+        this.domain.newRecord = false;
         this.domain.saveDataDisable = true;
         this.Scope.$broadcast('RECORD_CHANGED');
     }
@@ -188,6 +218,7 @@ class TraceableElementTransactionsController extends ComponentController {
         this.domain.saveDataDisable = this.domain.recordCreationInProcess ? false : true;
         this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
+        this.domain.newRecord = true;
 
         this.domain.selectedGridRow = {};
         this.domain.selectedGridRow.rstatus = "A";

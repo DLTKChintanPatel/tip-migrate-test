@@ -1,4 +1,4 @@
-// LINT_TAG FD0CD962413C7E3E573E1A3721815097B23E106D4289C0ABFBB0290E3A874130
+// LINT_TAG 8B95DB062FDF7DEEE4256CA9DF9857B4385A6A7BC34B4322E9A69EF126234B0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -37,6 +37,7 @@ class TraceableBOMController extends ComponentController {
         this.domain.copyUlsn = false;
 
         // this.domain.isScreenReadOnly = false;
+        this.domain.isUpperQueryState = $state.is('app.traceablebom.traceablebomquery');
         this.domain.isUpperListState = $state.is('app.traceablebom.traceablebomupperlist');
         this.domain.isLowerRelState = $state.is('app.traceablebom.traceablebomlowerrel');
 
@@ -213,6 +214,7 @@ class TraceableBOMController extends ComponentController {
     }
 
     copyBOMClickOk() {
+        this.domain.memoTextEdited = true; //need to store the memo when copying the BOM
         this.saveUpperLevelRecord();
         angular.element('#copyBOMModal').modal('hide');
     }

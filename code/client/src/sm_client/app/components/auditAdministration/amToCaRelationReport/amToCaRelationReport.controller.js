@@ -1,4 +1,4 @@
-// LINT_TAG 8E4F2A2C2B11F8D559AD5801E9E8564E28A8010E54BFCED85E644B0099BD59C9
+// LINT_TAG AB1CBD48ADFEF9EE86C40220C3788D829D0E9B11B42F998297A7FDF05262A179
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -29,7 +29,7 @@ class amToCaRelationReportController extends auditAdministrationController {
         this.userData = this.dataService.getUser().getUserData();
         this.activate();
 
-        this.siteCodeMRUValues = this.dataService.getMRUList('siteCodeMRU');
+        this.siteCodeList = [];
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "amToCaRelationReport tip:logout" );
@@ -143,6 +143,11 @@ class amToCaRelationReportController extends auditAdministrationController {
     supplierFindFormGridClickOK ( selectedRow ) {
         angular.element( '#supplierQuery' ).modal( 'hide' );
         this.record.supplier = selectedRow.supplierNumber;
+        this.siteCodeList = [];
+        this.siteCodeList.push(selectedRow.siteCode);
+        if (this.siteCodeList.length > 0) {
+            this.record.siteCode = this.siteCodeList[0];
+        }
     }
 
     openLocationCodeFindForm() {
@@ -231,6 +236,7 @@ class amToCaRelationReportController extends auditAdministrationController {
 
     clearFields() {
         this.record = {};
+        this.siteCodeList = [];
         this.record.statusSelection = "A";
         this.record.showInactive = false;
         this.record.dateCreatedTo = new Date();

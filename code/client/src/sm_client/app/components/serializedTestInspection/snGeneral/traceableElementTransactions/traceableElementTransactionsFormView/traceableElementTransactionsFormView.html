@@ -241,6 +241,16 @@
                         </div>
                     </div>
                 </div>
+                <div class="col-md-4 col-sm-12">
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-4 col-md-4">
+                            <button class="btn btn-md btn-primary" ng-disabled= "vm.domain.newRecord == true || (vm.record.ncnumber && vm.record.ncnumber !== '') || (vm.domain.snSetupObj.usingNcTrace !== 'T') || vm.isTraceElemTransactionsViewOnly() " ng-click="vm.generateNcStart(vm.record)">{{vm.vari[0].GENERATE_NC}}</button>
+                        </div>
+                        <div class="col-sm-4 col-md-4">
+                            <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.record.workOrder || !vm.record.partNumber || vm.isTraceElemTransactionsViewOnly() || vm.domain.newRecord == true" ng-click="vm.shopData()">{{vm.vari[0].TOOL_USAGE}}</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </fieldset>
     </div>
@@ -405,7 +415,7 @@
 
 
 <!-- General Warning -->
-<div class="modal" id="traceElementTransFormViewWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal3" id="traceElementTransFormViewWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
@@ -475,6 +485,49 @@
     </div>
 </div>
 
+<!-- Shop Data Modal -->
+<div class="modal" id="shopDataModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-left">{{vm.vari[0].TOOL_USAGE_ENTRY}}</h5>
+            </div>
+            <div class="modal-body">
+            <div class="row margin-btn-rows">
+                <div class="col-sm-12">
+                    <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER}}</label>
+                    <input type="text" class="" style="width: 400px" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated || vm.recordIsViewOnly" capitalize="true" name="txtToolNumber" autocomplete="off">
+                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.addTool()" ng-disabled="vm.isTraceElemTransactionsViewOnly()">Add</button>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-12" style="height: 300px">
+                    <tipgrid gridcontainer="vm.shopToolsGridContainer" gridconfig="vm.shopToolsGridConfig" results="vm.shopToolsGridData"></tipgrid>
+                </div>
+            </div>
+        </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" ng-disabled="vm.isTraceElemTransactionsViewOnly()">{{vm.vari[0].DELETE_SELECTED_TOOLS}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal2" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.modalContinue()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningMessOkClick()">{{vm.vari[0].NO}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 <tippartnumberfindform lang='vm.vari[0]' pagescope='vm'></tippartnumberfindform>
 <tipoperationfindform lang='vm.vari[0]' pagescope='vm'></tipoperationfindform>
@@ -486,3 +539,4 @@
 <tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
 <tipdefectcodefindform lang='vm.vari[0]' pagescope='vm'></tipdefectcodefindform>
 <tipworkshiftfindform lang="vm.vari[0]" pagescope="vm"></tipworkshiftfindform>
+<tiplinkednccreationprompt lang='vm.vari[0]' pagescope='vm'></tiplinkednccreationprompt>

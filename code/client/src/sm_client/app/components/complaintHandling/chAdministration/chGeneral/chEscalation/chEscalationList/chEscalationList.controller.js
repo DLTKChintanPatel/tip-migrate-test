@@ -1,7 +1,7 @@
-// LINT_TAG 4F314B2746D00ABA17FE8DBA814DE1FE8357FEFEB338C96DA3B9475C09156F0F
+// LINT_TAG 2C290227EE592E078F92F2D71417848EC2FCA75BA4F447011C256F2AF3714698
 'use strict';
 import $log from 'hlog';
-import ChEscalationController from '../chEscalation.controller'
+import ChEscalationController from '../chEscalation.controller';
 import GridController from '../../../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -12,7 +12,7 @@ import {
 
 class ChEscalationListController extends ChEscalationController {
     constructor(chEscalationListService, dataService, $state, chEscalationDomain, $stateParams, $q, $scope, $location, $timeout, chEscalationService, messageDialogBoxService) {
-        super("chEscalationList", chEscalationService, dataService, $state, chEscalationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("chEscalationList", chEscalationService, dataService, $state, chEscalationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.chEscalationListService = chEscalationListService;
@@ -44,14 +44,14 @@ class ChEscalationListController extends ChEscalationController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -70,7 +70,7 @@ class ChEscalationListController extends ChEscalationController {
                     e.component.selectRowsByIndexes(0);
                     self.chEscalationRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.chEscalationRowData) {
-                        this.domain.currentSelectedRecord = self.chEscalationRowData
+                        this.domain.currentSelectedRecord = self.chEscalationRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -107,11 +107,16 @@ class ChEscalationListController extends ChEscalationController {
             if (gridDoubleClick(e)) {
                 this.$state.go('app.chescalation.chescalationformview');
             } else {
-                this.domain.currentSelectedRecord = e.data
+                this.domain.currentSelectedRecord = e.data;
                 this.setAccess();
                 this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);
                 this.changeSelectedRow();
             }
+        };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
         };
 
         return gridConfig;

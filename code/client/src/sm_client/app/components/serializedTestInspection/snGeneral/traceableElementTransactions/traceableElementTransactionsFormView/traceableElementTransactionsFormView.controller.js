@@ -13,6 +13,7 @@ import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCe
 import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
 import { openDefectCodeFindForm } from '../../../../common/defectCodeFindForm/defectCodeFindForm.controller';
 import { openWorkShiftFindForm } from '../../../../common/workShiftFindForm/workShiftFindForm.controller';
+import { openLinkedNcCreationPrompt } from '../../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 
 class traceableElementTransactionsFormViewController extends traceableElementTransactionsController {
     constructor(traceableElementTransactionsFormViewService, dataService, $state, traceableelementtransactionsdomain, $stateParams, $q, $scope, $timeout, $compile, shopfloorexecutiondomain) {
@@ -22,6 +23,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         this.scope = $scope;
         this.$scope = $scope;
         this.$compile = $compile;
+        this.$stateParams = $stateParams;
         this.domain = traceableelementtransactionsdomain;
         this.traceableElementTransactionsFormViewService = traceableElementTransactionsFormViewService;
         this.userData = this.dataService.getUser().getUserData();
@@ -29,7 +31,10 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
 
         this.historyListGridContainer = this.enums.TRACE_ELEMENT_TRANS_HISTORY_LIST_GRID_CONTAINER;
         this.historyListGenericName = this.enums.TRACE_ELEMENT_TRANS_HISTORY_LIST_GENERIC_NAME;
+        this.shopToolsGridContainer = "shopToolsGridContainer";
         this.historyList = [];
+        this.shopToolsGridData = [];
+        this.toolNumEntry = this.getToolNumEntry();
 
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -155,6 +160,11 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
                 self.springlogout();
             }
         });
+
+        if ($stateParams.ncsn && this.$stateParams.ncsn > 0 && this.$state.previousState.name.includes("app.nonconformance")) {
+            self.loadData();
+            this.updateRecordAndSave($stateParams.ncsn);
+        }
 
         this.loadData();
     }
@@ -962,6 +972,269 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    generateNcStart(record) {
+        let propertyMap = {
+            "modLinkSn": "snsn",
+            "workOrder": "workOrder",
+            "ncPn": "partNumber",
+            "ncPnRev": "inspectPartRevision",
+            "operationCode": "operation",
+            "stepOrder": "stepOrder",
+            "stepOrderSub": "stepOrderSub",
+            "ncLotQty":  "1",
+            "ncQtyNc":   "1",
+            "ncQtyInsp": "0"
+        };
+
+        let evaluations = [];
+        if (evaluations.length == 0) {
+            evaluations.push({
+                "letter":     'A',
+                "defectCode": "",
+                "ncDesc":     ""
+            });
+        }
+        if (evaluations.length == 1) {
+            evaluations[0].letter = 'A';
+            evaluations[0].defectCode = record.defectnum ? record.defectnum : "";
+            evaluations[0].defectQty = record.defectQty ? record.defectQty : null;
+        }
+
+        let params = {
+            "parentRecord":                record, //Object from where you want to copy data to NC identification
+            "parentLines":                 evaluations, //Object(s) from where you want to copy data to NC Discrepancy
+            "propertyMap":                 propertyMap, //Map which map properties of two module
+            "currentModule":               'SN', //Module in which you are currently in
+            //letterFieldName: 'ncLetter',    //Filled name of letter eg: ncLetter, chLetter
+            "allowLetterSelect":           false, //If you want to create CA using multiple letter then true, else false
+            "defaultLine":                 evaluations[0], //allowLetterSelect is false than set the current line as default lines
+            "serialList":                  record.serialnum ? [{"sn": record.serialnum}] : null,
+            "ncDataField":                 'ncsn', //ncsn or ncnumber in defaultLine/serialList
+            "isSerialized":                record.serialnum ? true : false,
+            "lotControlled":               false,
+            "selectLinesNotSerialNumbers": true,
+            "screenName":                  "TRACEABLE_ELEMENT_TRANSACTIONS",
+        };
+        openLinkedNcCreationPrompt(this, params);
+    }
+
+    updateRecordAndSave(ncsn) {
+        this.record.ncsn = ncsn;
+        this.saveDataToDb(false, false);
+    }
+
+    getToolNumEntry() {
+        return {
+            "toolNumEntry": {
+                "toolNumDesc":        "",
+                "toolNum":            "",
+                "toolBeingValidated": false
+            }
+        };
+    }
+
+    shopData() {
+        if (this.record && (this.record.workOrder || this.record.partNumber)) {
+            let params = {
+                "operationCode": this.record.operation ? this.record.operation : null,
+                "stepOrder":     this.record.stepOrder ? this.record.stepOrder : null,
+                "stepOrderSub":  this.record.stepOrderSub ? this.record.stepOrderSub : null,
+                "partNumber":    this.record.partNumber ? this.record.partNumber : null,
+                "workOrder":     this.record.workOrder,
+                "businessUnit":  this.userData.businessUnit
+            };
+            this.dataService.getShopRecordToolsData(params)
+                .then(data => {
+                    $log.info('get shopTools Data: ', data);
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message;
+                        angular.element("#traceElementTransFormViewWarningModal").modal("show");
+                    } else {
+                        angular.element("#shopDataModal").modal("show");
+                        if (data.data.sfeToolUsage) {
+                            this.shopToolsGridData = data.data.sfeToolUsage;
+                            // this.domain.setSnSetup(data.data.snSetup);
+                        } else {
+                            this.shopToolsGridData = [];
+                        }
+                        this.shopToolsGridConfig = this.getShopToolsGridConfig();
+                    }
+                });
+        } else {
+            angular.element("#shopDataModal").modal("show");
+            this.shopToolsGridData = [];
+            this.shopToolsGridConfig = this.getShopToolsGridConfig();
+        }
+    }
+
+    getShopToolsGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getShopDataCollectionGridColumns(this.vari[0]);
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+        };
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 300;
+        return gridConfig;
+    }
+
+    getShopDataCollectionGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption":   lang.TOOL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toolNumDesc',
+                "caption":   lang.DESCRIPTION
+            },
+        ];
+        return columns;
+    }
+
+    addTool() { //Validate entered Tool Number and save.
+        if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
+            this.toolNumEntry.toolNum = angular.uppercase(this.toolNumEntry.toolNum);
+            this.validateAndSaveToolNumberEntry();
+        }
+    }
+
+    validateAndSaveToolNumberEntry() {
+        //Check for duplicate entry for this operation.
+        this.toolNumEntry.toolBeingValidated = true;
+        this.validateToolNumber(this.toolNumEntry.toolNum, this.shopToolsGridData, this.domain.snSetupObj.gageValidate).then(validation => {
+            this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
+            $('#txtToolNumber').focus();
+            this.focusId = "txtToolNumber";
+            if (!validation.validated) {
+                this.toolNumEntry.toolBeingValidated = false;
+                this.warningMessage = validation.message;
+                if (validation.askToContinue) {
+                    this.modalYesEvent = this.saveToolNumEntered;
+                    angular.element('#warningMessYesNo').modal('show');
+                } else {
+                    angular.element('#traceElementTransFormViewWarningModal').modal('show');
+                    this.toolNumEntry.toolNum = "";
+                    this.toolNumEntry.toolNumDesc = "";
+                }
+            } else {
+                this.saveToolNumEntered(this.toolNumEntry, this.shopToolsGridData);
+            }
+        });
+    }
+
+    validateToolNumber(toolNum, toolUsage, gageValidate) {
+        var deferred = this.$q.defer();
+        let validation = {};
+        const dupExits = toolUsage.some(row => {
+            return (row.toolNum === toolNum);
+        });
+
+        if (dupExits) {
+            validation.validated = false;
+            validation.message = "The Tool " + toolNum + ", has already been entered.";
+            validation.askToContinue = false;
+            validation.toolNumDesc = "";
+            deferred.resolve(validation);
+        } else {
+            this.doToolValidation(toolNum, gageValidate).then(result => {
+                deferred.resolve(result);
+            });
+        }
+        return deferred.promise;
+    }
+
+    saveToolNumEntered(toolNumEntry, shopToolsGridData) {
+        //add tool to grid.
+        let newTool = {
+            "moduleSn":        0,
+            "module":          "SN",
+            "toolNum":         toolNumEntry.toolNum,
+            "loginid":         this.userData.loginId,
+            "dateUsed":        0,
+            "businessUnit":    this.userData.businessUnit,
+            "partNumber":      this.record.partNumber ? this.record.partNumber : null,
+            "workOrder":       this.record.workOrder ? this.record.workOrder : null,
+            "operation":       this.record.operation ? this.record.operation : null,
+            "stepOrder":       this.record.stepOrder ? this.record.stepOrder : null,
+            "stepOrderSub":    this.record.stepOrderSub ? this.record.stepOrderSub : null,
+            "gtMasterUsagePk": 0
+        };
+        $log.info('New Tool entered. ', newTool);
+        //Save to database
+        return this.saveTool(newTool).then(result => {
+            if (result.sfeToolUsageDTO) {
+                shopToolsGridData.push(result.sfeToolUsageDTO);
+            }
+        }).then(() => {
+            //angular.element('#shopToolsGridContainer').dxDataGrid('instance').refresh();
+            this.toolNumEntry.toolBeingValidated = false;
+            $('#txtToolNumber').focus();
+            this.toolNumEntry.toolNum = ""; //clear tool entered so the user can scan another tool.
+            this.toolNumEntry.toolNumDesc = "";
+        });
+    }
+
+    doToolValidation(toolNum, gageValidate) {
+        //call server to validate tool and skill.
+        return this.dataService.validateToolNumber(toolNum, gageValidate).then(result => {
+            return { "validated": result.data.validated, "message": result.data.message, "askToContinue": result.data.askToContinue, "toolNumDesc": result.data.toolNumDesc };
+        });
+    }
+
+    saveTool(sfeToolUsageRec) {
+        return this.dataService.sfeSaveTool(sfeToolUsageRec).then(result => result.data);
+    }
+
+    deleteTool() {
+        self = this;
+        let dataGrid = getGridInstance(self.shopToolsGridContainer);
+        let rows = dataGrid.getSelectedRowKeys();
+        let toolRow = rows[0];
+        if (toolRow) {
+            this.deleteToolData(toolRow.toolNum, this.shopToolsGridData);
+        }
+    }
+
+    deleteToolData(toolNum, shopToolsGridData) {
+        let index = -1;
+        for (let i = 0; (i < shopToolsGridData.length) && (index == -1); i++) {
+            if (shopToolsGridData[i].toolNum === toolNum) {
+                index = i;
+            }
+        }
+
+        if (index > -1) {
+            let params = {
+                "toolNum":      shopToolsGridData[index].toolNum,
+                "operation":    this.record.operation ? this.record.operation : null,
+                "stepOrder":    this.record.stepOrder ? this.record.stepOrder : null,
+                "stepOrderSub": this.record.stepOrderSub ? this.record.stepOrderSub : null,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.sfeDeleteTool(params).then(result => result.data); //Delete from database.
+            shopToolsGridData.splice(index, 1); //Delete tool from tool storage array.
+        }
+    }
+
+    modalContinue() {
+        angular.element('#warningMessYesNo').modal('hide');
+        this.modalYesEvent(this.toolNumEntry, this.shopToolsGridData);
+        this.modalYesEvent = null;
+        this.doFocus();
+    }
+
+    warningMessOkClick() {
+        if (this.isToolsValidationFail) {
+            angular.element("#shopDataModal").modal("show");
+        }
+        this.warningMessOkEvent();
+        this.warningMessOkEvent = this.defaultWarningOkEvent;
     }
 }
 

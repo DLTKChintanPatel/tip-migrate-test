@@ -1,8 +1,15 @@
 <div class="row">
-    <div class="col-md-6"> {{ vm.vari[0].DATA_MANAGER }}</div>
+    <div class="col-md-6"> 
+        <div class="margin-btn-rows">{{ vm.vari[0].DATA_MANAGER }}</div>
+        <div class="margin-btn-rows">
+            <button class="btn btn-primary btn-md pull-left" type="button" ng-click="vm.goBackToDashboard()">
+                {{ vm.vari[0].BACK }}
+            </button>
+        </div>
+    </div>
     <div class="col-md-6">
         <button class="btn btn-primary btn-md pull-right" type="button" ng-click="vm.addDataset()">
-            <i class="fa fa-plus"></i> &nbsp;&nbsp;{{ vm.vari[0].NEW_DATASET }}
+            {{ vm.vari[0].NEW_CHART }}
         </button>
         <!-- <div style="padding-top:8px;">
             <div class="pull-right" style="margin-right:5px;"> {{ vm.vari[0].INACTIVE_STATUS }}</div>

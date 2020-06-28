@@ -1,4 +1,4 @@
-// LINT_TAG D85C34F7C8F96FF6783AB0229163256412341381CF505B567F3663DA672C8A10
+// LINT_TAG AA03236C8A975E4607483D9811810799DEA4D21788F28826A486CADEF6F0E532
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -370,6 +370,10 @@ class ChartWizardController extends ComponentController {
     chartModified() {
         this.canSaveChart = (this.addChart.chartName != "" && this.addChart.queryId > 0);
         // this.canSaveChart = (this.addChart.chartName != "" && this.addChart.queryId > 0 && this.addChart.yAxis != "");
+    }
+
+    goBackToDashboard(){
+        this.$state.go('app.dashboard');
     }
 }
 export default ChartWizardController;

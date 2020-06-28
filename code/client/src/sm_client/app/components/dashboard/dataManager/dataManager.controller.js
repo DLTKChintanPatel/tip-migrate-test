@@ -1,4 +1,4 @@
-// LINT_TAG DAA9ED4B12E2598CF70A5D51013D9DB21EF4F0E31D35C30D19FC8A7990AC36C0
+// LINT_TAG B75F83622F8B21660C2C9C039BA07CB0C96FF86D895EC9648A1BB24C8BDF8568
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1375,6 +1375,10 @@ class DataManagerController extends ComponentController {
             self.refreshedDataset.push(self.lastClickedCell.data.itemId);
             localStorage.setItem('refreshData', JSON.stringify(self.refreshedDataset));
         }
+    }
+
+    goBackToDashboard(){
+        this.$state.go('app.dashboard');
     }
 }
 export default DataManagerController;

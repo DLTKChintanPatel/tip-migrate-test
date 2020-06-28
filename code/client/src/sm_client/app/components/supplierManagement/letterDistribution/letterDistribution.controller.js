@@ -1,4 +1,4 @@
-// LINT_TAG B0B068CC7B25C16037E4822C2B4100A4E2892298991EB2FF6E8A2416D04B1E32
+// LINT_TAG AB135C1153B7C5AE99790B772AB5B7A88C81A64900EEA0DCECBA3D3C3C8067DD
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -235,9 +235,9 @@ class LetterDistributionController extends SupplierManagementController {
         params.siteCode = this.siteCode;
         params.useAllSiteCodes = this.siteCode == '<ALL>' ? true : false;
         params.businessUnit = this.userData.businessUnit;
-        params.supplierType = this.supplierType ? this.supplierType.vendorType : "";
+        params.supplierType = this.supplierType && this.supplierType.vendorType.trim() !== "" ? this.supplierType.vendorType : "";
         params.destGroup = this.destGroup;
-        params.mrpStatus = this.mrpStatus;
+        params.mrpStatus = this.mrpStatus && this.mrpStatus.trim() !== "" ? this.mrpStatus : "";
         params.srCategory = this.srCategory ? this.srCategory.srCategory : "";
 
         params.qualOneMonth = isNaN(parseInt(this.qualOneMonth)) ? this.qualOneMonth : '=' + this.qualOneMonth;

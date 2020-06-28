@@ -1,5 +1,5 @@
 
-// LINT_TAG 479D0AC92332A5EB998DC6452251E88B7F01F9C46F5EAABA7902295860E61541
+// LINT_TAG 6CC134C654D6991E6F908FEABCAC8658F89FF2D717D7E0632EA342F849F19C0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6166,11 +6166,11 @@ class DataService {
     }
 
     saveUpdateAssetTransaction(params) {
-        //return this.doPut("cm/saveOrUpdateAssetTransaction", params);
-        let d = $.Deferred();
-        d.resolve([]);
+        return this.doPut("cm/saveOrUpdateAssetTransaction", params);
+        // let d = $.Deferred();
+        // d.resolve([]);
 
-        return d.promise();
+        // return d.promise();
     }
 
     deleteAssetTransaction(params) {
