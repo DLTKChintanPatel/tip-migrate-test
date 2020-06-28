@@ -8844,6 +8844,26 @@ class DataService {
         return this.doPut('gt/validateGtCritsFromCopyWiz', params);
     }
 
+    getEndUsePartModelList(params) {
+        return this.doPut('cm/getEndUsePartModelList', params);
+    }
+
+    updateSaveEndUsePartModel(params) {
+        return this.doPut('cm/updateSaveEndUsePartModel', params);
+    }
+
+    saveEndUsePartModelLoginIdRelation(params) {
+        return this.doPut('cm/updateSaveEndUsePartModelLoginIdRelation', params);
+    }
+
+    getEndUsePartModelLoginIdRelationList(params) {
+        return this.doPut('cm/listEndUsePartModelLoginIdRelations', params);
+    }
+
+    massUpdateEndUsePartModelLoginIdRel(params) {
+        return this.doPut('cm/massUdpateEndUsePartModelLoginIdRel', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

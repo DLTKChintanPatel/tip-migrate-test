@@ -1,4 +1,4 @@
-// LINT_TAG 99D3A7D90810490FC97C473B79BD22C4D12F168D2B7BC93392AFDCE278663062
+// LINT_TAG C323D44C98A0ADE16A5E75CF53BEC085272ADC189A38811551D12EF8D9DC84F6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4648,6 +4648,13 @@ class AppController extends ComponentController {
                                         "url":        "app.codemaintenance.designauthority.designauthorityquery",
                                         "parentName": "app.codemaintenance.designauthority",
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmDesignAuthority953 ? this.userData.menuAccessMap.MDfrmDesignAuthority953.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('MDfrmGModelNumber953'),
+                                        "name":       lang.END_USE_PART_MODEL,
+                                        "url":        "app.codemaintenance.endusepartmodel.endusepartmodelquery",
+                                        "parentName": "app.codemaintenance.endusepartmodel",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmGModelNumber953 ? this.userData.menuAccessMap.MDfrmGModelNumber953.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmFactory953'),
