@@ -1,4 +1,4 @@
-// LINT_TAG E363B28EB3207478550E62D6ECEB52AAD246BBD2191C9A2A6F578FB76C666BB9
+// LINT_TAG E005D546360D54420277F1F3B9EA9FA343C11A210479DF92F0D7D722B7DBB1EE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -74,6 +74,10 @@ import com.tiptech.tipqadatamodel.dto.DeleteOrReactivatePlannApprTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.EndUsePartModelLoginIdRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.EndUsePartModelLoginIdRelationListingRequestDTO;
+import com.tiptech.tipqadatamodel.dto.EndUsePartModelLoginIdRelationUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.EndUsePartModelLoginIdRelationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
@@ -149,6 +153,8 @@ import com.tiptech.tipqadatamodel.dto.LocationCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturerListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MassUpdateEndUsePartModelLoginIdRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MassUpdateEndUsePartModelLoginRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListResponseDTO;
@@ -253,6 +259,10 @@ import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EndUsePartModelListRequestDTO;
+import com.tiptech.tipqaservices.dto.EndUsePartModelListResponseDTO;
+import com.tiptech.tipqaservices.dto.EndUsePartModelUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.EndUsePartModelUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentListRequestDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentListResponseDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentUpdateRequestDTO;
@@ -3877,6 +3887,86 @@ public class CommonCodeMaintController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new GSkillLevelOverrideListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/getEndUsePartModelList", method = RequestMethod.PUT)
+    public EndUsePartModelListResponseDTO getEndUsePartModelList(@RequestBody EndUsePartModelListRequestDTO request) {
+        EndUsePartModelListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getEndUsePartModelList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new EndUsePartModelListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/updateSaveEndUsePartModel", method = RequestMethod.PUT)
+    public EndUsePartModelUpdateResponseDTO updateSaveEndUsePartModel(@RequestBody EndUsePartModelUpdateRequestDTO request) {
+        EndUsePartModelUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveEndUsePartModel(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new EndUsePartModelUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/updateSaveEndUsePartModelLoginIdRelation", method = RequestMethod.PUT)
+    public EndUsePartModelLoginIdRelationUpdateResponseDTO updateSaveCommodityCodeLoginIdRelation(@RequestBody EndUsePartModelLoginIdRelationUpdateRequestDTO request) {
+        EndUsePartModelLoginIdRelationUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveEndUsePartModelLoginIdRelation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new EndUsePartModelLoginIdRelationUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/listEndUsePartModelLoginIdRelations", method = RequestMethod.PUT)
+    public EndUsePartModelLoginIdRelationListResponseDTO listEndUsePartModelLoginIdRelations(@RequestBody EndUsePartModelLoginIdRelationListingRequestDTO req) {
+        EndUsePartModelLoginIdRelationListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.listEndUsePartModelLoginIdRelations(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new EndUsePartModelLoginIdRelationListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/cm/massUdpateEndUsePartModelLoginIdRel", method = RequestMethod.PUT)
+    public MassUpdateEndUsePartModelLoginIdRelResponseDTO listEndUsePartModelLoginIdRelations(@RequestBody MassUpdateEndUsePartModelLoginRelRequestDTO req) {
+        MassUpdateEndUsePartModelLoginIdRelResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.massUpdateEndUsePartModelLoginIdRel(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new MassUpdateEndUsePartModelLoginIdRelResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
