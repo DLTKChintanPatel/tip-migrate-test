@@ -1,4 +1,4 @@
-// LINT_TAG 148A379897053CA43A2BCEC5C6A26CF1470793174CB65892F2421D67B1C6716D
+// LINT_TAG DE1BAC69BA49F913D53DC393747EF060669F87054799D7FA6F5374648069791F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
@@ -2887,14 +2888,15 @@ public class NotificationTemplateService {
         }
 
         if (!StringHelper.isNullorEmpty(upperLevelItemMaster.getPartPlanner())) {
-            List<AcIds> acIds = accessControlDAO.getAcIdsByPartPlanner(upperLevelItemMaster.getPartPlanner());
-            if (acIds != null && acIds.size() > 0) {
-                for (AcIds item : acIds) {
-                    primaryLogins.add(item.getLoginid());
-                    String fullName = StringHelper.getConcatenatedString(item.getFirstname(), item.getLastname());
-                    nameByLogin.put(item.getLoginid(), fullName);
-                    emailByLogin.put(item.getLoginid(), item.getEmail());
-                    lastSuccessfulEmailReceiver = item;
+            AcIdAssociation acIdAssociation = accessControlDAO.getLoginAssociation(upperLevelItemMaster.getPartPlanner(), "PLANNER");
+            if(acIdAssociation != null){
+                AcIds planner = accessControlDAO.getLoginId(acIdAssociation.getLoginid());
+                if(planner != null){
+                    primaryLogins.add(planner.getLoginid());
+                    String fullName = StringHelper.getConcatenatedString(planner.getFirstname(), planner.getLastname());
+                    nameByLogin.put(planner.getLoginid(), fullName);
+                    emailByLogin.put(planner.getLoginid(), planner.getEmail());
+                    lastSuccessfulEmailReceiver = planner;
                 }
             }
         }
