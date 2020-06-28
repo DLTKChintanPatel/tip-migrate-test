@@ -1,4 +1,4 @@
-// LINT_TAG A812DA411257D571F9DE5CDCE561C0F118FB7AB75971E09C0421C0A5AA00C1C0
+// LINT_TAG 713B128D1DFB3FCC48C77E822376C74623BD6258833B3566BE7B7904799D9D61
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -308,7 +308,7 @@ public class BusinessUnitHelperDAO {
         "      PO_INSP_REQUIRED_VALIDATE, USE_ITEM_MASTER_COMM_REF_NUM,  \n" +
         "      FRC_DEFECT_CODE_FAIL_CRIT,  \n" +
         "      ARD_NUM_AT_TRACE, CONTRACT_VALIDATE, LOCK_CONTRACT_FLD,  \n" +
-        "      APPLIES_TO_SI_CONTRACT  \n" +
+        "      APPLIES_TO_SI_CONTRACT, AUTO_EXP_CRIT_INSTR  \n" +
         "      ) values (  \n" +
         "      :RISETUP_SN,  \n" +
         "      :USING_NC_TRACE, :DISP_RI_NC_BTH_HST, :FIRST_RECEIPT,  \n" +
@@ -370,7 +370,7 @@ public class BusinessUnitHelperDAO {
         "      :PO_INSP_REQUIRED_VALIDATE, :USE_ITEM_MASTER_COMM_REF_NUM,  \n" +
         "      :FRC_DEFECT_CODE_FAIL_CRIT,  \n" +
         "      :ARD_NUM_AT_TRACE, :CONTRACT_VALIDATE, :LOCK_CONTRACT_FLD,  \n" +
-        "      :APPLIES_TO_SI_CONTRACT) ");
+        "      :APPLIES_TO_SI_CONTRACT, :AUTO_EXP_CRIT_INSTR) ");
 
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("RISETUP_SN", 1);
@@ -517,6 +517,7 @@ public class BusinessUnitHelperDAO {
         query.setParameter("ARD_NUM_AT_TRACE", "F");
         query.setParameter("LOCK_CONTRACT_FLD", "F");
         query.setParameter("APPLIES_TO_SI_CONTRACT", "T");
+        query.setParameter("AUTO_EXP_CRIT_INSTR", "F");
         query.executeUpdate();
     }
     

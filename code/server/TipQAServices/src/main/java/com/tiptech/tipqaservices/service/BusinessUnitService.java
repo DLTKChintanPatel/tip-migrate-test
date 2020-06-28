@@ -1,4 +1,4 @@
-// LINT_TAG 1E2E970E027E0A6EE5C91C6C2EC4612FD00B25AEAE995F5001C9EA8758683A9C
+// LINT_TAG 8FC037E8C8581152513D1E3975ABD8486B44BD693B65B15E4D7F4927E6E83B68
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,28 +41,12 @@ import com.tiptech.tipqadatamodel.domain.SrPwadmin;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.getToolForBuCreateRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateBusinessUnitRequestDTO;
-import java.net.InetAddress;
-import java.net.UnknownHostException;
-import java.sql.Connection;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashSet;
-import java.util.List;
-import static java.util.Objects.isNull;
-import java.util.Set;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import javax.naming.InitialContext;
-import javax.naming.NamingException;
-import javax.sql.DataSource;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -71,6 +55,24 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.naming.InitialContext;
+import javax.naming.NamingException;
+import javax.sql.DataSource;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 @Service(value = "BusinessUnitService")
 @Scope("singleton")
@@ -940,6 +942,7 @@ public class BusinessUnitService {
         ipSetup.setReqNewCritReadyAppr("F");
         ipSetup.setSkipactive("F");
         ipSetup.setEnableIpCriteriaImport("F");
+        ipSetup.setAutoExpCritInstr("F");
     }
 
     public String getValidParentBu(GBusinessUnit gBusinessUnit){

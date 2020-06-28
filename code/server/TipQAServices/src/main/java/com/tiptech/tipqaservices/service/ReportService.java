@@ -1,4 +1,4 @@
-// LINT_TAG 6D348E904EF3D398951AF466067B37552736BB64C55A81F0CD6EA0C4C7F6F643
+// LINT_TAG A0172F0ACCA412FBD3F51B8F26FC927C93DB6D2763406A695503984E9C6ED6C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,14 +13,20 @@ import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomReportFieldDTO;
 import com.tiptech.tipqadatamodel.dto.CustomResultsDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
+import com.tiptech.tipqadatamodel.dto.LayoutItemDTO;
+import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
+import com.tiptech.tipqadatamodel.dto.LayoutViewDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.CustomReportFieldDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
+import com.tiptech.tipqaservices.util.DeepCopyViaJackson;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -36,9 +42,11 @@ import org.apache.commons.io.FileUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.servlet.ServletContext;
 import java.io.ByteArrayOutputStream;
@@ -63,6 +71,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
+import java.util.stream.Collectors;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
@@ -80,9 +89,15 @@ public class ReportService {
 
     @Autowired
     private DMDocumentDAO dmDocumentDAO;
+
+    @Autowired
+    private MemoService memoService;
     
     @Autowired
     private ServletContext context;
+
+    @Autowired
+    private SessionFactory sessionFactory;
     
     /**
      * Convert only one report to pdf stream
@@ -150,6 +165,66 @@ public class ReportService {
         response.setFilename(outPutFileName);   
         logger.info("Excel creation time : "+ (System.currentTimeMillis() - start));
         return success;
+    }
+
+    public List<UiElemRecDTO> getCustomDataFieldsForSect(List<UiElemRecDTO> custRec, LayoutObjectDTO layoutObject, String viewName) {
+        List<UiElemRecDTO> result = new ArrayList<>();
+        for (LayoutViewDTO view : layoutObject.getViews()) {
+            if (viewName != null && !view.getName().equals(viewName)) {
+                // getting only a particular view, and this view wasn't it.
+                continue;
+            }
+            DeepCopyViaJackson deepCopy = new DeepCopyViaJackson();
+            List<LayoutItemDTO> itemList = view.getItems();
+            for (LayoutItemDTO item : itemList) {
+                String fkey = item.getValueByKey("id");
+                try {
+                    long fkeyVal = Long.valueOf(fkey);
+                    for ( UiElemRecDTO cust : custRec) {
+                        if (cust.getElementId() == fkeyVal) {
+                            UiElemRecDTO newRec = (UiElemRecDTO) deepCopy.deepCopy(cust, UiElemRecDTO.class);
+                            result.add(newRec);
+                            break;
+                        }
+                    }
+                } catch (NumberFormatException e) {
+                    // not a custom field, we ignore
+                }
+            }
+        }
+        return result;
+    }
+
+    public void createLabelValuePairForReport(List<LabelValuePairDTO> objectToFill, Object objectToPrint, LayoutObjectDTO layoutObject, String viewName, Map<String,String> identMap) throws IllegalAccessException {
+        Object fieldValueObject;
+
+        DateFormat dateFormat = new SimpleDateFormat("M/d/yyyy");
+
+        List<Field> allFields = getAllFields(new ArrayList(), objectToPrint.getClass());
+
+        for (LayoutViewDTO view : layoutObject.getViews()) {
+            if (viewName != null && !view.getName().equals(viewName)) {
+                // getting only a particular view, and this view wasn't it.
+                continue;
+            }
+            List<LayoutItemDTO> itemList = view.getItems();
+            for (LayoutItemDTO item : itemList) {
+                String fkey = item.getValueByKey("id");
+                List<Field> fields = allFields.stream().filter(f -> f.getName().equals(fkey)).collect(Collectors.toList());
+                if (fields != null && !fields.isEmpty()) {
+                    Field field = fields.get(0);
+                    field.setAccessible(true);
+                    fieldValueObject = field.get(objectToPrint);
+                    if(fieldValueObject instanceof Date){
+                        fieldValueObject = dateFormat.format(fieldValueObject);
+                    }
+                    if (fieldValueObject != null) {
+                        objectToFill.add(new LabelValuePairDTO(identMap.get(fkey), fieldValueObject.toString()));
+                    }
+                    field.setAccessible(false);
+                }
+            }
+        }
     }
     
     public void createLableValuePairForReport(List<LabelValuePairDTO> objectToFill, Object objectToPrint, Map<String,String> lablesToPrint, String screenPrefix) throws IllegalAccessException {
@@ -411,18 +486,25 @@ public class ReportService {
         return fileName;
     }
 
+    @Transactional
     public List<String> getAttachmentList(AttachmentManager attachMgr, AttachmentRequestDTO req,
+                                          boolean getAttachments) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        return getAttachmentList(session, attachMgr, req, getAttachments);
+    }
+
+    public List<String> getAttachmentList(Session session, AttachmentManager attachMgr, AttachmentRequestDTO req,
                                            boolean getAttachments) throws SQLException {
         List<String> list = new ArrayList<>();
         List<AttachmentResponseDTO> attachmentList;
         if (getAttachments) {
-            attachmentList = attachmentsDAO.getFatAttachmentList(req);
+            attachmentList = attachmentsDAO.getFatAttachmentList(session, req);
             // handle dm refs
             for (AttachmentResponseDTO item : attachmentList) {
                 if (item.getDmsn() != null && item.getDmsn() > 0) {
-                    DmDocument doc = dmDocumentDAO.getDmDocument(item.getDmsnBusinessUnit(), item.getDmsn());
+                    DmDocument doc = dmDocumentDAO.getDmDocument(session, item.getDmsnBusinessUnit(), item.getDmsn());
                     if (doc.getDmrsn() > 0) {
-                        DmRepository rep = dmDocumentDAO.getDmRepository(doc.getBusinessUnit(), doc.getDmrsn());
+                        DmRepository rep = dmDocumentDAO.getDmRepository(session, doc.getBusinessUnit(), doc.getDmrsn());
                         if (rep != null && rep.getDocument() != null) {
                             item.setAttachment(rep.getDocument());
                         }
@@ -430,7 +512,7 @@ public class ReportService {
                 }
             }
         } else {
-            attachmentList = attachmentsDAO.getAttachmentList(req);
+            attachmentList = attachmentsDAO.getAttachmentList(session, req);
         }
         for (AttachmentResponseDTO item : attachmentList) {
             attachMgr.addAttachment(item);
@@ -439,44 +521,60 @@ public class ReportService {
         return list;
     }
 
-    private void buildCustomResults(UiElemRecDTO rec, CustomReportFieldDTO dto, String module) {
+    private void buildCustomResults(String busUnit, UiElemRecDTO rec, CustomReportFieldDTO dto, String module) {
         CustomResultsDTO cres = rec.getData();
         SimpleDateFormat dateTime = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
         SimpleDateFormat dateOnly = new SimpleDateFormat("yyyy-MM-dd");
-        String svg;
+        String svg = "";
+        String html = "";
+        String dval;
         switch ( rec.getElementType() ) {
             case "attachmentbarWithTextarea":
             case "spcDataEntry":
             case "textarea":
                 logger.debug(module);
+                long mtsn = cres.getTextMtsn();
+                MemoResponseDTO resp = memoService.getMemoText(new MemoRequestDTO(module, null, mtsn, busUnit), busUnit);
+                html = resp.getMemoHtml();
+                if (!html.contains("<body")) {
+                    html = "<html><body>" + html + "</body></html>";
+                }
                 break;
             case "date":
+                dval = (cres != null ? dateOnly.format(cres.getDateValue()) : "");
                 svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
-                        "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + (cres != null ? dateOnly.format(cres.getDateValue()) : "") + "</text></svg>";
+                        "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + dval + "</text></svg>";
                 dto.setSvg(svg);
+                html = "<html><body><p>" + dval  + "</p></body></html>";
+                dto.setHtml(html);
                 break;
             case "timeLapseEvent":
             case "datetime":
+                dval = (cres != null ? dateTime.format(cres.getDateValue()) : "");
                 svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
-                        "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + (cres != null ? dateTime.format(cres.getDateValue()) : "") + "</text></svg>";
-                dto.setSvg(svg);
+                        "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + dval + "</text></svg>";
+                html = "<html><body><p>" + dval  + "</p></body></html>";
                 break;
             case "checkbox":
                 // TODO, create svg check box for this
+                dval = (cres != null ? cres.getTextValue() : "");
+                html = "<html><body><p><input type=\"checkbox\" " + ("T".equals(dval) ? "checked" : "") + "></p></body></html>";
             case "recordAsset":
             case "dropdown":
             case "radiogroup":
             case "sectionHeader":
             case "input":
+                dval = (cres != null ? cres.getTextValue() : "");
                 svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
-                        "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + (cres != null ? cres.getTextValue() : "") + "</text></svg>";
-                dto.setSvg(svg);
+                        "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + dval + "</text></svg>";
+                html = "<html><body><p>" + dval  + "</p></body></html>";
                 break;
             case "customDataCalculation":
             case "number":
+                dval = (cres != null ? cres.getNumberValue().toString() : "");
                 svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">" + "<text x=\"5\" y=\"17\" font-size = " +
-                        "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + (cres != null ? cres.getNumberValue().toString() : "") + "</text></svg>";
-                dto.setSvg(svg);
+                        "\"12\" font-family=\"Sans,Arial,sans-serif\" >" + dval + "</text></svg>";
+                html = "<html><body><p>" + dval  + "</p></body></html>";
                 break;
             case "timeControlled":
                 svg = "<svg xmlns=\"http://www.w3.org/2000/svg\">\n" + "<text x=\"5\" y=\"17\" font-size = \"12\" font-family=\"Sans,Arial,sans-serif\" >"
@@ -485,14 +583,20 @@ public class ReportService {
                         + (cres != null ? dateTime.format(cres.getEndTime()) : "")
                         + "</text>\n" + "<text x=\"5\" y=\"41\" font-size = \"12\" font-family=\"Sans,Arial,sans-serif\" >"
                         + (cres != null ? cres.getElapsedTime().toString() : "") + "</text>\n" + "</svg>";
-                dto.setSvg(svg);
+                html = "html><body><p>" +
+                        "Start: " + (cres != null ? dateTime.format(cres.getStartTime()) : "") + "<br>" +
+                        "End: " + (cres != null ? dateTime.format(cres.getEndTime()) : "") + "<br>" +
+                        "Elapsed: " + (cres != null ? cres.getElapsedTime().toString() : "") +
+                        "</p></body></html>";
                 break;
             default:
                 break;
         }
+        dto.setSvg(svg);
+        dto.setHtml(html);
     }
 
-    public void buildCustFields(List<UiElemRecDTO> custRec, List<CustomReportFieldDTO> customData, AttachmentManager attachMgr, String module, boolean getFat) throws SQLException {
+    public void buildCustFields(String busUnit, List<UiElemRecDTO> custRec, List<CustomReportFieldDTO> customData, AttachmentManager attachMgr, String module, boolean getFat) throws SQLException {
         if (custRec != null && !custRec.isEmpty()) {
             for (UiElemRecDTO rec : custRec) {
                 CustomReportFieldDTO dto = new CustomReportFieldDTO();
@@ -503,7 +607,8 @@ public class ReportService {
                                 new AttachmentRequestDTO(module, "A", rec.getData().getAttachmentGrp(), rec.getData().getBusinessUnit()), getFat);
                         dto.setAttachments(attachments);
                     }
-                    buildCustomResults(rec, dto, module);
+                    buildCustomResults(busUnit, rec, dto, module);
+                    customData.add(dto);
                 }
 
             }
