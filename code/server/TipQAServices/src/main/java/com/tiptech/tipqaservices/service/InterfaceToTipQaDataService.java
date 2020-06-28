@@ -1,4 +1,4 @@
-// LINT_TAG DC17CAE7B459544FDF05FF6F1A9533BC97A17E15B229FB7540C66B182A8E4F08
+// LINT_TAG 553F08165C35AF3DB2C83A291A345B37A012D0D50501C6A0871309C8F8471A17
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4440,7 +4440,7 @@ public class InterfaceToTipQaDataService {
                     List<StgVendor> stgVendors = stgVendorDAO.getVendors(businessUnit);
                     List<String> vendorTypeList = supplierTypeDAO.getSupplierTypes(businessUnit);
                     if(vendorTypeList != null) {
-                        agentRecordProcessCount = vendorTypeList.size();
+                        agentRecordProcessCount = stgVendors.size();
                     }
                     for (StgVendor stgVendor : stgVendors) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
