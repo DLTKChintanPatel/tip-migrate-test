@@ -1,4 +1,4 @@
-// LINT_TAG 65AF4E9C306EBE362198ACEE9A506B03DF4DFB22ED8F93664AD80787685C2646
+// LINT_TAG 3BC8BD38F2C04E90D98CEF2DC29DD001BD2A6D40F9EE0E179AC27CA64610A154
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -167,6 +167,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         ];
         this.customDataCalcGridContainer = "riInspectCustomDataCalcGridContainer";
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
+        this.contractInstructions();
     }
 
     getRIToolListingGridConfig (self) {
@@ -488,6 +489,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         // this.getAttachmentImage(6);
         this.loadMemoTexts();
         this.getAttachmentSettings();
+        this.tryAutoExpandInstructions();
     }
 
     // on selection Changed
@@ -1123,6 +1125,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                 });
                                 this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex];
                                 this.changeSelectedRow();
+                                this.tryAutoExpandInstructions();
                             }
                         });
                     }
@@ -1728,6 +1731,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     this.domain.currentRICriteriaIndex = rowIndex;
                     this.domain.currentSelectedRICriteria = this.domain.RICriteriaListData[rowIndex];
                     this.changeSelectedRow();
+                    this.tryAutoExpandInstructions();
                 }
             });
         } else {
@@ -1911,7 +1915,19 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             critList.forEach(e => {
                 e.isTextRevised = true;
                 e.instructionsText = rowData.instructionsText;
+                this.tryAutoExpandInstructions();
             });
+        }
+    }
+
+    tryAutoExpandInstructions () {
+        if (this.domain.riSetup.autoExpCritInstr == 'T') {
+            this.timeout(() => {
+                let quill = $('#instructionsContainer').dxHtmlEditor('instance').getQuillInstance();
+                if (quill.getLines().length > 17) {
+                    this.expandInstructions();
+                }
+            }, 300);
         }
     }
 
@@ -1929,6 +1945,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 this.timeout(() => {
                     this.domain.currentSelectedRICriteria.instructionsText = data;
                     $('#instructions').html(this.domain.currentSelectedRICriteria.instructionsText);
+                    this.tryAutoExpandInstructions();
                 }, 0);
             }).catch(err => {
                 this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -3377,10 +3394,21 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         }
     }
 
+    expandInstructions () {
+        this.instructionsExpanded = true;
+        this.instructionEditorHeight = 800;
+        this.resultEditorHeight = 0;
+    }
+
+    contractInstructions () {
+        this.instructionsExpanded = false;
+        this.instructionEditorHeight = 333;
+        this.resultEditorHeight = 167;
+    }
+
     getEditorConfigForIns() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -3396,7 +3424,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         editorConfig.bindingOptions = {
             "value":    'vm.domain.currentSelectedRICriteria.instructionsText',
             "readOnly": '!vm.getInsTextEditingState()',
-            "disabled": 'false'
+            "disabled": 'false',
+            "height":   'vm.instructionEditorHeight'
         };
         return editorConfig;
     }
@@ -3404,7 +3433,6 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     getEditorConfigForResult() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -3420,7 +3448,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         editorConfig.bindingOptions = {
             "value":    'vm.domain.currentSelectedRICriteria.resultText',
             "readOnly": '!vm.getResultRemarksEditingState()',
-            "disabled": 'false'
+            "disabled": 'false',
+            "height":   'vm.resultEditorHeight'
         };
         return editorConfig;
     }

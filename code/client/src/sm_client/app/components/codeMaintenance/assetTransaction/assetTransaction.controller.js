@@ -1,4 +1,4 @@
-// LINT_TAG 1DB517538A816701BDAF32216BB33A83BE31D042D8B774797686EA0A86A7C21A
+// LINT_TAG 28EA09E73E6505B9547AF914D3D0EDEBE13C2DB26E99C3BD677F73F95154F97
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -18,9 +18,8 @@ class AssetTransactionController extends CodeMaintenanceController {
             this.initLanguage($timeout);
         }
 
-        //this screen is always just read only
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
-            this.domain.viewOnly = true;
+            this.domain.viewOnly = false;
         } else {
             this.domain.viewOnly = true;
         }
@@ -48,14 +47,7 @@ class AssetTransactionController extends CodeMaintenanceController {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    saveData(record) {
-        let params = {
-            "isNew":        this.domain.newRecord,
-            "businessUnit": this.userData.businessUnit,
-            "category":     record.category,
-            "categoryDesc": record.categoryDesc,
-            "status":       "A"
-        };
+    saveData(params) {
         this.saveUpdateAssetTransaction(params)
             .then(data => {
                 $log.info('saveUpdateAssetTransaction: ', data);
@@ -64,17 +56,8 @@ class AssetTransactionController extends CodeMaintenanceController {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         angular.element('#warningMessAssetTransactionFormView').modal('show');
                     } else {
-                        if (this.domain.newRecord == true) {
-                            //this.domain.originalGridData.push(data.assetRecord);
-                            this.domain.originalGridData.push(data.category);
-                            this.domain.originalGridData.push(data.categoryDesc);
-                            this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
-                        } else {
-                            this.domain.originalGridData[this.domain.currentRecordIndex].category = data.category;
-                            this.domain.originalGridData[this.domain.currentRecordIndex].categoryDesc = data.categoryDesc;
-                        }
-                        this.domain.currentSelectedRecord.category = data.category;
-                        this.domain.currentSelectedRecord.categoryDesc = data.categoryDesc;
+                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.gtTransRecord;
+                        this.domain.currentSelectedRecord = data.gtTransRecord;
                         //this.domain.viewOnly = true;
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('RECORD_CHANGED');
@@ -179,7 +162,7 @@ class AssetTransactionController extends CodeMaintenanceController {
                 }
             });
     }
-    
+
     prevRecord() {
         if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
