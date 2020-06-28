@@ -1,4 +1,4 @@
-// LINT_TAG F65801F4506AD06FB2AF12B999FD953D44676C6F595A6BF91007E23B474A976
+// LINT_TAG 136CB0D16F6014ED2ED2E8E2CB7448B2399BA392EF41E21E6585A8843D1087E8
 /**
  * Base controller class
  */
@@ -2073,7 +2073,8 @@ export function getDefaultHtmlEditorConfig() {
             "enabled":        true
         },
         "toolbar": {
-            "items": [
+            "multiline": false,
+            "items":     [
                 "undo",
                 "redo",
                 "separator",
