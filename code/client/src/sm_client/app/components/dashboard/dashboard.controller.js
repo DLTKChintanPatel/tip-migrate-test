@@ -1,4 +1,4 @@
-// LINT_TAG BC49ACCB345D087F975309B53801932717FCDB945C4657DC1FC668544EF1B6FE
+// LINT_TAG 7B6FAA68276D14360D2017A13BFEED8FCE310F838A10E00773CC2CDA910EDAE9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -137,7 +137,8 @@ class DashboardController extends ComponentController {
         this.sfeDashboardGridData = this.dashboardService.getDashboardGridData(this.dateToFrmtDateDetailed);
         this.getMdSetup();
         let params = {
-            "loginid": this.userData.loginId
+            "loginid": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
         this.loadActionCountGrid(params);
         this.loadTrendGrid(params);
@@ -1238,9 +1239,14 @@ class DashboardController extends ComponentController {
     refreshGridsForUser() {
         let actionCountGridParams = {
             "loginid":        this.reqLoginId,
-            "viewSupervised": this.viewSupervised
+            "viewSupervised": this.viewSupervised,
+            "businessUnit": this.userData.businessUnit
         };
         this.loadActionCountGrid(actionCountGridParams);
+        let params = {
+            "loginid":        this.reqLoginId
+        }
+        this.loadTrendGrid(params);
 
         // TODO: same action for Approval Count Grid
     }
@@ -1367,7 +1373,7 @@ class DashboardController extends ComponentController {
             if (data.message) {
                 this.warningMessage = data.message;
                 angular.element("#warningMess").modal("show");
-            } else if (data.trendDataList && data.trendDataList.length > 0) {
+            } else if (data.trendDataList) {
                 self.trendGridData = data.trendDataList;
             }
         });
