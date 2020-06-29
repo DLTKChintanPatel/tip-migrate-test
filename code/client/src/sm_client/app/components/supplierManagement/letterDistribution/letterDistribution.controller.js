@@ -1,4 +1,4 @@
-// LINT_TAG 26EFE10BE1BD94301A70EDD0E12EE88123AFD18565520640F54ED143C909EDC5
+// LINT_TAG AB135C1153B7C5AE99790B772AB5B7A88C81A64900EEA0DCECBA3D3C3C8067DD
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -235,9 +235,9 @@ class LetterDistributionController extends SupplierManagementController {
         params.siteCode = this.siteCode;
         params.useAllSiteCodes = this.siteCode == '<ALL>' ? true : false;
         params.businessUnit = this.userData.businessUnit;
-        params.supplierType = this.supplierType ? this.supplierType.vendorType : "";
+        params.supplierType = this.supplierType && this.supplierType.vendorType.trim() !== "" ? this.supplierType.vendorType : "";
         params.destGroup = this.destGroup;
-        params.mrpStatus = this.mrpStatus;
+        params.mrpStatus = this.mrpStatus && this.mrpStatus.trim() !== "" ? this.mrpStatus : "";
         params.srCategory = this.srCategory ? this.srCategory.srCategory : "";
 
         params.qualOneMonth = isNaN(parseInt(this.qualOneMonth)) ? this.qualOneMonth : '=' + this.qualOneMonth;
@@ -261,7 +261,7 @@ class LetterDistributionController extends SupplierManagementController {
         if ( !this.userData.menuAccessMap.SRfrmSRMonthlyLetter35) {
             this.warningMessage = "You are not authorized to access Corrective Action at status 'NEW'.";
             this.$state.go('error', { "data": this.warningMessage });
-        } else if (this.userData.restrictSupplier || this.userData.menuAccessMap.SRfrmSRMonthlyLetter35.accessType == "V") {
+        } else if (this.userData.restrictSupplier) {
             this.setScreenViewOnly();
         }
     }

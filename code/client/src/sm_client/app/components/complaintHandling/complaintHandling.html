@@ -51,9 +51,9 @@
                 <!-- <button class="btn" title="Download" ng-click="vm.downloadDailyActivity()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
             </div>
         </h4>
-    </div>
+    </div> </br>
 
-    <div class="row">
+    <div class = "row">
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignChPrompt()" ng-disabled="!vm.isReassignEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseCh()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>

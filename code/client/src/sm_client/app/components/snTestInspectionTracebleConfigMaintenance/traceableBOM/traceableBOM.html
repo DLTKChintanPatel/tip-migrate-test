@@ -71,7 +71,7 @@
                 <div class="col-sm-2">
                     <button class="btn btn-primary" title="{{vm.vari[0].COPY_BOM}}" 
                         ng-click="vm.openCopyBOMModal()"
-                        ng-disabled="!vm.domain.currentSelectedRecord.ulsn || vm.domain.isScreenReadOnly || !vm.domain.isUpperListState || vm.domain.recordEdited || vm.domain.lowerRelDataEdited || vm.domain.snPwadmin.allowCopyBom == 'F'"
+                        ng-disabled="!vm.domain.currentSelectedRecord.ulsn || vm.domain.isScreenReadOnly || vm.domain.isUpperQueryState || vm.domain.recordEdited || vm.domain.lowerRelDataEdited || vm.domain.snPwadmin.allowCopyBom == 'F'"
                     >
                         {{vm.vari[0].COPY_BOM}}
                     </button>

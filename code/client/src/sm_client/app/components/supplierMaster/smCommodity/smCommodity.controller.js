@@ -1,4 +1,4 @@
-// LINT_TAG 66C0BB09237832602C4C48AAF871D240BE867CFDEE7B869BEFA1B09B2C34811D
+// LINT_TAG 837987B62FEB8E7AD38A9DBCEC0018AE20F5B01D8A4A316987C0E43CF0E94C83
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -673,6 +673,10 @@ class SmCommodityController extends SupplierMasterController {
                 this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
+    }
+
+    disableDeleteButton() {
+        return !(this.smCommodityGridData && this.smCommodityGridData.length > 0);
     }
 }
 

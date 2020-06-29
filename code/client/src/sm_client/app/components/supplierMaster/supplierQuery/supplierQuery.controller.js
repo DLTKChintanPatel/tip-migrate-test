@@ -1,4 +1,4 @@
-// LINT_TAG CFC563095BEEAE34D71AD4CEEF22C9A9F89F081E38F4770144F22AF3F4B03D31
+// LINT_TAG A6BB49425C1964CBCE9B1D8C4D1CAB58ED774C63F2704666F616C7C37E3167CE
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -75,11 +75,10 @@ class SupplierQueryController extends SupplierMasterController {
         this.populateCodes();
         this.bindDataToScreen();
 
-        $scope.$on('SUPPLIER_CHANGED', function(event, arg) {
+        $scope.$on('SUPPLIER_CHANGED', (event, arg) => {
             //self variable is a workaround to access scope variable in events
-            self.loadGVendor();
-            let dataGrid = getGridInstance(self.smListGridContainer);
-            dataGrid.selectRows(self.domain.getCurrentSupplier(), false);
+            self.smRecord = self.smRowData = self.domain.getSmRecord();
+            self.loadGVendor().then(() => self.changeSelectedRow());
             self.clearDone();
         });
 
@@ -109,8 +108,20 @@ class SupplierQueryController extends SupplierMasterController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         //gridConfig['selection'] = { mode: "multiple" };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 16
+        };
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
+        let superOnRowScroll = gridConfig.onRowScroll;
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            superOnRowScroll(e);
+            self.domain.dataEdited = false;
+            self.clearDone();
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -152,11 +163,7 @@ class SupplierQueryController extends SupplierMasterController {
                 self.firstLoad = false;
             }
         };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            self.domain.dataEdited = false;
-            self.clearDone();
-        };
+
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             self.smRowData = e.data;
@@ -700,7 +707,7 @@ class SupplierQueryController extends SupplierMasterController {
                 "vnumber":      this.domain.getCurrentSupplierNumber(),
                 "businessUnit": this.domain.getSupplierBusinessUnit()
             };
-            this.dataService.getGVendor(gVendorRequestDto)
+            return this.dataService.getGVendor(gVendorRequestDto)
                 .then(data => {
                     this.smRecord.supplier = data.data.vnumber;
                     this.smRecord.supplierName = data.data.vname;

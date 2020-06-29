@@ -1,4 +1,4 @@
-// LINT_TAG 8F2237FF90C629830517AACC540DD8E8B998BADE477CFC459CDF5ED3061F8501
+// LINT_TAG 663DF32F0B2CB920C4203B5D26268657134F5742C28297DB710C949DF408CE52
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -497,6 +497,7 @@ class ChListController extends ComplaintHandlingController {
                         self.domain.setChList(data.data.chList);
                         self.domain.currentRecordIndex = 0;
                         self.firstLoad = true;
+                        self.domain.setSelectedListRow(null);
                         self.repaintGrid = true;
                         if (data.data.chList && data.data.chList.length == 1) {
                             this.listGridSelect(data.data.chList[0], true);

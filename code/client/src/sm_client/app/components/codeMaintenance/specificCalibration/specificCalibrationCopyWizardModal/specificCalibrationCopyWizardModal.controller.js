@@ -1,4 +1,4 @@
-// LINT_TAG 415483794F2332A2D96AE196B86B42E7F7FF911708BA3DDDE2F05B086259822F
+// LINT_TAG 57D9FA516BF1CE6B6C3B421DFE2F2E07C4CA75E69A645AC80D5499E3404B4CBA
 'use strict';
 import $log from 'hlog';
 
@@ -37,7 +37,6 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
             "result":   "result",
         };
         childScope = this;
-        this.prevCritListGridData = [];
     }
 
     openAssetFindForm(dataField) {
@@ -66,7 +65,7 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
         };
         this.clearWizQuery();
         this.clearNewHeader();
-
+        this.prevCritListGridData = [];
         this.triggerQueryTab();
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG E3293DD3C748400AB25E73D70B2DA2A32DF38E88D44736811FE1B6C0DE727AE9
+// LINT_TAG 4FD38A79095AE05E8F5B6E2190E69014D286B57DF99F6BF8D572B092FA961CD4
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -85,6 +85,7 @@ class ncDispositionController extends NonconformanceController {
         this.isMultiWorkWithZeroSplit = false;
         this.isQtyReadOnly = false;
         this.isPrefillComment = false;
+        this.taskTemplateModalOpened = false;
 
         this.getDefectCodes().then(data => {
             if (data && data.length) {
@@ -167,6 +168,13 @@ class ncDispositionController extends NonconformanceController {
         if ( self.vari ) {
             self.serialAssignGridConfig = self.getSerialAssignGridConfig();
         }
+
+        $scope.$on('ESCAPE_PRESSED_MODAL_CLOSED', function () {
+            if (self.taskTemplateModalOpened) {
+                self.taskTemplateModalOpened = false;
+                self.moveToTaskPlan();
+            }
+        });
 
         if ($stateParams.reverse) {
             this.handleReverse();
@@ -1171,18 +1179,24 @@ class ncDispositionController extends NonconformanceController {
         $log.info( 'openTaskPlanning' );
         let self = this;
         this.saveData().then( () => {
-            let params = {
-                "currentLetter":    self.ncLineItem.ncLetter,
-                "fromState":        self.$state.current.name,
-                "recordIsViewOnly": !(self.domain.userHasEditAccess && this.screenPerm),
-                "lineNumber":       self.ncLineItem.lineNumber,
-                "currentNumber":    this.scope.currentNumber,
-                "currentDisp":      self.ncLineItem.disposition
-            };
-            // this.$state.go('app.nonconformance.nctaskplan', params);
-            super.navigateToPage( 'nctaskplan', params );
+            if (!this.taskTemplateModalOpened) {
+                this.moveToTaskPlan();
+            }
         } ).catch(() => {
         });
+    }
+
+    moveToTaskPlan() {
+        let params = {
+            "currentLetter":    this.ncLineItem.ncLetter,
+            "fromState":        this.$state.current.name,
+            "recordIsViewOnly": !(this.domain.userHasEditAccess && this.screenPerm),
+            "lineNumber":       this.ncLineItem.lineNumber,
+            "currentNumber":    this.scope.currentNumber,
+            "currentDisp":      this.ncLineItem.disposition
+        };
+        // this.$state.go('app.nonconformance.nctaskplan', params);
+        super.navigateToPage( 'nctaskplan', params );
     }
 
     process () {
@@ -1582,9 +1596,6 @@ class ncDispositionController extends NonconformanceController {
                                 }
                                 this.domain.setNcData(this.ncData);
                                 this.updateWithNcRecord(this.ncData.ncRecord);
-                                if (currentLineD && currentLineD.disposition && (!currentLineD.nclineDPk || currentLineD.nclineDPk == 0)) {
-                                    this.checkAddTaskTemplate();
-                                }
                                 if (!this.processClick) {
                                     this.checkFromState();
                                 }
@@ -1600,7 +1611,11 @@ class ncDispositionController extends NonconformanceController {
                                         self.dataLoading = false;
                                     }, 250);
                                 }
-                                resolve([]);
+                                if (currentLineD && currentLineD.disposition && (!currentLineD.nclineDPk || currentLineD.nclineDPk == 0)) {
+                                    this.checkAddTaskTemplate();
+                                } else {
+                                    resolve([]);
+                                }
                             });
                         }
                     });
@@ -1631,6 +1646,7 @@ class ncDispositionController extends NonconformanceController {
                 } else {
                     if (data.taskPlanTemplates && data.taskPlanTemplates.length > 0 && data.typeTemplateRel && this.ncLineItem.disposition && this.ncLineItem.disposition != null && this.ncLineItem.detailTaskPlanReq == 'T' && data.typeTemplateRel == true) {
                         this.taskPlanTemplates = data.taskPlanTemplates;
+                        this.taskTemplateModalOpened = true;
                         angular.element( '#taskPlanTemplateSelect' ).modal( 'show' );
                     } else {
                         if (this.forceProcessChildNc) {
@@ -1684,6 +1700,19 @@ class ncDispositionController extends NonconformanceController {
         return gridConfig;
     }
 
+    getEditorConfigForTemplateSelect() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.ncTaskTemplateCodeText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
     loadNcTaskTemplateCodeMemoText ( e ) {
         var self = this;
         e.currentSelectedRowKeys.forEach( function ( rowData ) {
@@ -1712,6 +1741,7 @@ class ncDispositionController extends NonconformanceController {
         let lastSequence = 0;
         let selectedRowsCopy = angular.copy(this.taskPlanTemplateLower);
         this.updateAttachmentAndMemoText(selectedRowsCopy, lastSequence);
+        this.taskTemplateModalOpened = false;
     }
 
     updateAttachmentAndMemoText( selectedRows, lastSequence ) {
@@ -1851,12 +1881,15 @@ class ncDispositionController extends NonconformanceController {
                     this.updateWithNcRecord(this.ncData.ncRecord);
                     if (this.forceProcessChildNc) {
                         this.processChildNc();
+                    } else {
+                        this.moveToTaskPlan();
                     }
                 }
             } );
     }
 
     cancelTasksUsingTemplate() {
+        this.taskTemplateModalOpened = false;
         if (this.forceProcessChildNc) {
             this.processChildNc();
         }
@@ -2212,11 +2245,7 @@ class ncDispositionController extends NonconformanceController {
                                 }
                             });
                     } else {
-                        this.warningMessage = data.message;
-                        let translatedWarningMessage = this.vari[0].warningMessage;
-                        if (translatedWarningMessage) {
-                            this.warningMessage = translatedWarningMessage;
-                        }
+                        this.warningMessage = this.getVariMessage(data.message);
                         //angular.element( '#warningMessNcDisp' ).modal( 'show' );
                         this.displayErrorMessage(this.warningMessage);
                     }

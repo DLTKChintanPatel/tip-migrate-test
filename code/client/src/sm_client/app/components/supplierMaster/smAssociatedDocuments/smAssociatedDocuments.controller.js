@@ -1,4 +1,4 @@
-// LINT_TAG A2FE5B7DE5AEB3EB19570973DCEADDBDEA3B4437A75F424EC35F10131E7F0E11
+// LINT_TAG A615E2C153A10F774D24C8A6F8A5E33AED8EF7281CBA615162D1131EE0119C4A
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -1072,6 +1072,10 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
     showUploadErrorMessage(errorUploadingFiles) {
         let message = this.getVariMessage("ERROR_UPLOADING_FILES");
         this.showWarningMessage(message);
+    }
+
+    disableDeleteButton() {
+        return !(this.smAssociatedDocumentsGridData && this.smAssociatedDocumentsGridData.length > 0);
     }
 }
 

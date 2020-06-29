@@ -1,4 +1,4 @@
-// LINT_TAG D63845AA56B3306934BEAD627F1CE3E2CB95762CBF9DFE6A15EAF83B9BED4F2F
+// LINT_TAG E8DF31C291E53AFFA003B12CBF7A450146D10A754D40994E5B2161F773792A38
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -982,10 +982,11 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                     elementSpecData.elementId = elementId;
                     elementSpecData.isRequired = element.isRequired ? "T" : "F";
                     if (element.elementType == 'recordAsset') {
-                        if (element.assetInputType === "assetNumber") {
+                        let attr = JSON.parse(element.attributes);
+                        if (attr.assetInputType === "assetNumber") {
                             elementSpecData.elementSpecInputType = 'assetNumber';
                             elementSpecData.elementSpecInputValue = element.assetNumber;
-                        } else if (element.assetInputType === 'assetFamily') {
+                        } else if (attr.assetInputType === 'assetFamily') {
                             elementSpecData.elementSpecInputType = 'assetFamily';
                             elementSpecData.elementSpecInputValue = element.assetFamily;
                         }

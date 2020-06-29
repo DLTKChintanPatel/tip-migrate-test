@@ -24,7 +24,7 @@ System.config({
 
   map: {
     "AngularPlus/AngularPlus": "github:AngularPlus/AngularPlus@0.9.3",
-    "DevExpress": "npm:devextreme@19.2.7",
+    "DevExpress": "npm:devextreme@20.1.4",
     "angular": "github:angular/bower-angular@1.6.4",
     "angular-animate": "github:angular/bower-angular-animate@1.6.4",
     "angular-mocks": "npm:angular-mocks@1.6.4",
@@ -473,12 +473,12 @@ System.config({
       "inherits": "npm:inherits@2.0.3",
       "minimalistic-assert": "npm:minimalistic-assert@1.0.1"
     },
-    "npm:devexpress-diagram@0.1.54": {
+    "npm:devexpress-diagram@1.0.5": {
       "process": "github:jspm/nodelibs-process@0.1.2"
     },
-    "npm:devextreme@19.2.7": {
-      "devexpress-diagram": "npm:devexpress-diagram@0.1.54",
-      "devexpress-gantt": "npm:devexpress-gantt@0.0.29",
+    "npm:devextreme@20.1.4": {
+      "devexpress-diagram": "npm:devexpress-diagram@1.0.5",
+      "devexpress-gantt": "npm:devexpress-gantt@1.0.3",
       "fs": "github:jspm/nodelibs-fs@0.1.2",
       "jszip": "npm:jszip@3.4.0",
       "path": "github:jspm/nodelibs-path@0.1.0",
