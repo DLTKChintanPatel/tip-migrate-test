@@ -1,4 +1,4 @@
-// LINT_TAG 464C1415ECE37741B3D37430B56DA9BBFEA00F9FDBAFAAAEB5E7F97F9FAC6433
+// LINT_TAG F9EA2B968326DA5AAA5213C8AF3986BE7112C6332182C0D63E51DB91F5289F57
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -29,7 +29,7 @@ class ProcessMonthlyResultsController extends ComponentController {
         this.siteCode = "";
         this.partNumber = "";
         this.commodityCode = "";
-        this.distributionGroup = "";
+        this.printGroup = "";
         var currDate = new Date();
         this.ratingMonth = (currDate.getMonth() == 0) ? 12 : currDate.getMonth();
         this.ratingYear = (currDate.getMonth() == 0) ? currDate.getFullYear() - 1 : currDate.getFullYear();
@@ -116,7 +116,7 @@ class ProcessMonthlyResultsController extends ComponentController {
                     "siteCode":              this.siteCode,
                     "partNumber":            this.partNumber,
                     "commodityCode":         this.commodityCode,
-                    "printGroup":            this.distributionGroup,
+                    "printGroup":            this.printGroup,
                     "ratingMonth":           this.ratingMonth,
                     "ratingYear":            this.ratingYear,
                     "fromDate":              this.fromDate,
@@ -254,7 +254,7 @@ class ProcessMonthlyResultsController extends ComponentController {
 
     ratingBySupplierValidation() {
         let isValid = true;
-        if (!this.supplier.length > 0 && !this.distributionGroup.length > 0) {
+        if (!this.supplier.length > 0 && !this.printGroup.length > 0) {
             isValid = isValid ? false : isValid;
             this.warningMessage = "Please enter Supplier or Distribution Group.";
         }
@@ -264,7 +264,7 @@ class ProcessMonthlyResultsController extends ComponentController {
 
     ratingByPartNumberValidation() {
         let isValid = true;
-        if (!this.supplier.length > 0 && !this.distributionGroup.length > 0 && !this.partNumber.length > 0) {
+        if (!this.supplier.length > 0 && !this.printGroup.length > 0 && !this.partNumber.length > 0) {
             isValid = isValid ? false : isValid;
             this.warningMessage = "Please enter Supplier, Distribution Group, or Part Number.";
         }
@@ -274,7 +274,7 @@ class ProcessMonthlyResultsController extends ComponentController {
 
     ratingByCommodityValidation() {
         let isValid = true;
-        if (!this.supplier.length > 0 && !this.distributionGroup.length > 0 && !this.commodityCode.length > 0) {
+        if (!this.supplier.length > 0 && !this.printGroup.length > 0 && !this.commodityCode.length > 0) {
             isValid = isValid ? false : isValid;
             this.warningMessage = "Please enter Supplier, Distribution Group, or Commodity Code.";
         }
