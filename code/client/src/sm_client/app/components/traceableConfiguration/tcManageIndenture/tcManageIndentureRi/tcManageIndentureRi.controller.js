@@ -48,8 +48,8 @@ class TcManageIndentureRiController extends TcManageIndentureController {
     }
 
     rowClicked(data) {
-        if (data.risn) {
-            this.moveToRelatedScreenOnGridClick(data.risn, "RI");
+        if (data.receiverNumber) {
+            this.moveToRelatedScreenOnGridClick(data.receiverNumber, "RI");
         }
     }
 
