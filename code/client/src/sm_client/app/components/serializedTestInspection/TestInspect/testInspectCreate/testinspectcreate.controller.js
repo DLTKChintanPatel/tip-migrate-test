@@ -1,4 +1,4 @@
-// LINT_TAG 85576E7FD5292D2B1030EA5E09B7EACED2E5DD4BCB3F594A362A51A9472639EF
+// LINT_TAG 11E2FAB22834A547BCD4EC64C312881D0532E5257D4EDD0B4432EF29369E37FA
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -6,7 +6,8 @@ import { openWorkOrderFindForm } from "../../../common/workOrderFindForm/workOrd
 import GridController, { getGridInstance } from "../../../grid/grid.controller";
 import moment from 'moment';
 import { openWorkOrderOperationStepsFindForm } from "../../../common/workOrderOperationStepsFindForm/workOrderOperationStepsFindForm.controller";
-import {openPartNumberFindForm} from "../../../common/partNumberFindForm/partNumberFindForm.controller";
+import { openPartNumberFindForm } from "../../../common/partNumberFindForm/partNumberFindForm.controller";
+// import { openUidForm } from '../../../common/uidForm/uidForm.controller';
 
 class TetsInspectionCreateController extends TestInspectController {
     constructor(testInspectCreateService, dataService, $state, domain, $stateParams, $location, $q, $scope, $timeout, restService) {
@@ -379,8 +380,8 @@ class TetsInspectionCreateController extends TestInspectController {
             "inspectionQty":          this.dataObject.inspQty,
             "skipPartValidation":     this.skipPartValidation ? this.skipPartValidation : false,
             "skipSupplierValidation": this.skipSupplierValidation ? this.skipSupplierValidation : false,
-            "planNumber":              this.workOrder ? this.workOrder.planNumber : 0,
-            "planRevision":            this.workOrder ? this.workOrder.planRevision : 0,
+            "planNumber":             this.workOrder ? this.workOrder.planNumber : 0,
+            "planRevision":           this.workOrder ? this.workOrder.planRevision : 0,
         };
     }
 
@@ -1914,8 +1915,8 @@ class TetsInspectionCreateController extends TestInspectController {
             if (!this.partNumberList) {
                 let params = {
                     "businessUnit": this.userData.businessUnit,
-                    "altMfgPart": null,
-                    "isTypeAhead": false,
+                    "altMfgPart":   null,
+                    "isTypeAhead":  false,
                 };
                 this.dataService.getPartNumberList(params)
                     .then(data => {
@@ -1971,7 +1972,7 @@ class TetsInspectionCreateController extends TestInspectController {
 
     populatePartNumberFields() {
         let partNumberRecord = this.partNumberList.find(record => record.partNumber === this.dataObject.partNumber);
-        if(!partNumberRecord) {
+        if (!partNumberRecord) {
             this.validationWarningMessage = this.vari[0].RECORD_NOT_FOUND;
             this.dataObject.partNumber = null;
             angular.element('#validationWarningMess').modal('show');
@@ -1980,6 +1981,55 @@ class TetsInspectionCreateController extends TestInspectController {
             this.getWorkOrder();
         }
     }
+
+    // openUidForm () {
+    //     let dataGrid = getGridInstance(this.multiDefectGridContainer);
+    //     let rows = dataGrid.getSelectedRowsData();
+    //     for (let row of rows) {
+    //         if (!row.serialNumber) {
+    //             return;
+    //         }
+    //     }
+    //     rows = rows.map(row => angular.copy(row));
+    //     for (let row of rows) {
+    //         row.partNumber = row.partNumber;
+    //         row.serialNumber = row.serialNumber;
+    //         row.dateUidConfirmed = row.dateConfirmed;
+    //         row.whoUidConfirmed = row.whoConfirmed;
+    //     }
+    //     this.findFormLoaded.tipuidform = true;
+    //     this.timeout(() => {
+    //         openUidForm(this, rows, true, "RI", this.domain.modifiedRiIdentRec.riRecord.supplier, this.domain.modifiedRiIdentRec.riRecord.siteCode);
+    //     }, 0);
+    // }
+
+    // uidFormGridClickOK () {
+    // }
+
+    // saveUidRow (row) {
+    //     this.updateUidRows([ row ]);
+    // }
+
+    // updateUidRows (rows) {
+    //     let serialMap = new Map();
+    //     for (let row of this.dataObject.component) {
+    //         serialMap.set(row.serialNumber, row);
+    //     }
+    //     for (let row of rows) {
+    //         let rowPart = {
+    //             "storedUid":       row.storedUid,
+    //             "rawUid":          row.rawUid,
+    //             "concatenatedUid": row.concatenatedUid,
+    //             "uidConfirmed":    row.uidConfirmed,
+    //             "whoConfirmed":    row.whoUidConfirmed,
+    //             "dateConfirmed":   row.dateUidConfirmed
+    //         };
+    //         let foundRow = serialMap.get(row.serialNumber);
+    //         if (foundRow) {
+    //             angular.merge(foundRow, rowPart);
+    //         }
+    //     }
+    // }
 }
 
 export default TetsInspectionCreateController;
