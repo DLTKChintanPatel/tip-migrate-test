@@ -550,7 +550,7 @@ public class ComplaintHandlingService {
         }
         
         validation = ValidationType.fromString(chType.getCustomerTypeValidate());
-        resultPair = validationService.validateCustomer(chRecord.getCustomerType(), businessUnitList, validation);
+        resultPair = validationService.validateCustomerType(chRecord.getCustomerType(), businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("customerType", validation.getText());
         }
