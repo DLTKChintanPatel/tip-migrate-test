@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2019
     mods by: Enosis
        date: 06/27/2020
-   versions: WEB
+   versions: 10.0.0.13
       issue: TWJ-88
        desc: Add Date revised and revised by columns in GModelNumber
 */
@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o200627a';
+  filename := 'o200628a';
   res := update_begin_step(filename, '10.0.0.13');
   if res = 1 then
     Begin

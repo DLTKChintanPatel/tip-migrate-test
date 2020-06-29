@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2019
     mods by: Enosis
        date: 06/27/2020
-   versions: WEB
+   versions: 10.0.0.13
       issue: TWJ-88
        desc: Add Menu item for end use part / model number
 */
@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o200627b';
+  filename := 'o200628b';
   res := update_begin_step(filename, '10.0.0.13');
   if res = 1 then
     Begin
@@ -28,9 +28,15 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) SELECT 1074, ''MD'', 69, 953, ''F'', ''frmGModelNumber'', ''END_USE_PART_MODEL'' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM AC_MENU_WEB WHERE MENU_ID = 1074 AND MODULE_TYPE = ''MD'')';
-
+	  BEGIN
+		Execute Immediate 
+	  'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
+		VALUES (1074, ''MD'', 69, 953, ''F'', ''frmGModelNumber'', ''END_USE_PART_MODEL'')';
+	  EXCEPTION
+	    WHEN column_exists THEN
+		  NULL;
+	  END;
+	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

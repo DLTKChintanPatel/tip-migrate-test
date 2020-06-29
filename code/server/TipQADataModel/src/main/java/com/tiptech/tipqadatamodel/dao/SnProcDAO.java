@@ -826,14 +826,14 @@ public class SnProcDAO extends BaseDAO {
         return snTransCurr;
     }
 
-    public SnTransHist getSnTransHist ( String partNumber, String serialNumber, String businessUnit, String wokrOrder, Long stepOrder, Long stepOrderSub ) {
+    public SnTransHist getSnTransHist ( String partNumber, String serialNumber, String businessUnit, String workOrder, Long stepOrder, Long stepOrderSub ) {
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria( SnTransHist.class );
         cr.add( Restrictions.eq( "partNumber", partNumber ) );
         cr.add( Restrictions.eq( "serialnum", serialNumber ) );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "wokrOrder", wokrOrder ) );
+        cr.add( Restrictions.eq( "workOrder", workOrder ) );
         cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
         cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
         cr.add( Restrictions.eq( "accepted", "T" ) );
