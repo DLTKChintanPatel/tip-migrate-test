@@ -1,4 +1,4 @@
-// LINT_TAG E8DF31C291E53AFFA003B12CBF7A450146D10A754D40994E5B2161F773792A38
+// LINT_TAG C0745CB30D3FD625F4011B4020D39DB23DEC7FA18685378DFABD895BBB3A275D
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -331,6 +331,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                             element.embeddedHtml = true;
                             element.isVisible = true;
                             element.isReadOnly = true;
+                            element.updateElement = true;
+                            element.isRequired = element.isRequired == 'T' ? true : false;
                             element.id = element.elementId;
                         });
                         for (var i = 0; i < data.elements.length; i++) {
@@ -856,6 +858,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         elementToView.isDataModified = false;
         elementToView.embeddedHtml = true;
         elementToView.isReadOnly = true;
+        elementToView.updateElement = true;
         // if (elementToView.elementType === 'timeControlled') {
         //     elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         // } else if (elementToView.elementType === 'timeLapseEvent') {
