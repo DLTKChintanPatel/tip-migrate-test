@@ -1,4 +1,4 @@
-// LINT_TAG 64220C350D461E718263D563CE0CDF666557FD0FE0CD81301CA937FF9F7CD855
+// LINT_TAG EEB23597977DF9E01C29C0CA0BB6A859B7935781864651F09375BB4B590CE84A
 "use strict";
 
 class ipMainListService {
@@ -135,7 +135,7 @@ class ipMainListService {
             {
                 "alignment": "center",
                 "dataField": "iptype",
-                "caption":   lang.INSPECTION_TYPE
+                "caption":   lang.IP_TYPE
             },
             {
                 "alignment": "center",
