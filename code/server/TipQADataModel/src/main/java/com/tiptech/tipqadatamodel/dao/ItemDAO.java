@@ -1,4 +1,4 @@
-// LINT_TAG 6F5CCA0002F5FC43D6BC35BD0CA486870DC61F054BDC7AD725D1350BC3F32FDC
+// LINT_TAG 1B47812EB9C4A68FF6248149B790515ED76F8347939E9FFC87F2D072F19CDFE3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2680,7 +2680,7 @@ public class ItemDAO extends BaseDAO {
             query.setParameter("itemCfeGfe", request.getItemCfeGfe());
         }
         if(!isNullorEmpty(request.getInspRequired())){
-            query.setParameter("itemRequired", request.getInspRequired());
+            query.setParameter("inspRequired", request.getInspRequired());
         }
         if(!isNullorEmpty(request.getRiPlanningRequired())){
             query.setParameter("riPlanningRequired", request.getRiPlanningRequired());
