@@ -6,6 +6,7 @@ import GridController from '../../grid/grid.controller';
 import { setupConditionFormat, openConditionFormat } from '../../common/conditionFormat/conditionFormat.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import { openMassReassCommForNcCa } from '../../common/massReassCommForNcCa/massReassCommForNcCa.controller';
+import moment from 'moment';
 
 class CaListController extends CorrectiveActionController {
     constructor ( caListService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $compile) {
@@ -707,25 +708,30 @@ class CaListController extends CorrectiveActionController {
         let res = false;
         for (let i = 0; i < rarr.length; i++) {
             let val = rarr[i];
+            this.currentDate = new Date();
+            this.currentDate.setHours(0,0,0,0);
+            let currentDate = moment(this.dateToFrmtDate(this.currentDate));
+            let expirationDate = moment(this.dateToFrmtDate(lval)).toDate();
+            let updatedDate = currentDate.add(val, 'days').toDate();
             switch (compare) {
                 case "EQUALS2":
-                    if (lval == val) {
-                        res = true;
+                    if (currentDate.add(val, 'days').isSame(expirationDate, 'day')) {
+                        return true;
                     }
                     break;
                 case "NOTEQ2":
-                    if (lval != val) {
-                        res = true;
+                    if (!currentDate.add(val, 'days').isSame(expirationDate, 'day')) {
+                        return true;
                     }
                     break;
                 case "GTEQ2":
-                    if (lval >= val) {
-                        res = true;
+                    if (updatedDate <= expirationDate) {
+                        return true;
                     }
                     break;
                 case "LTEQ2":
-                    if (lval <= val) {
-                        res = true;
+                    if (updatedDate >= expirationDate) {
+                        return true;
                     }
                     break;
                 default:
@@ -773,13 +779,20 @@ class CaListController extends CorrectiveActionController {
         switch (crit.columnValue) {
             case "caNextEscDate":
                 if (data.nextEscDate ) {
-                    return this.nextEscDateProcess(data.nextEscDate, crit.operationValue, arr);
+                    // return this.nextEscDateProcess(data.nextEscDate, crit.operationValue, arr);
+                    for (let i = 0; i < arr.length; i++) {
+                        let val = arr[i];
+                        if (data.nextEscDate) {
+                            data.nextEscDate = this.dateToFrmtDate(data.nextEscDate);
+                            return this.nextEscDateProcess(data.nextEscDate, crit.operationValue, arr);
+                        }
+                    }
                 } else {
                     return false;
                 }
             case "caPriority":
-                if (data.caPriority) {
-                    return this.numberProcess(data.caPriority, crit.operationValue, arr);
+                if (data.caDocumentPriority) {
+                    return this.numberProcess(data.caDocumentPriority, crit.operationValue, arr);
                 } else {
                     return false;
                 }
