@@ -1,4 +1,4 @@
-// LINT_TAG 9DDC80155DE21BC62705592FA290B619FFA910A6405203042ADFEBA8F1B328D9
+// LINT_TAG 6309C4226059BF22BF00A4DF57D4D378ABA40BDDF6D44AFFB5F1B3CBA77F9A6E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -121,7 +121,7 @@ public class DispositionCodesDAO {
         check.add(Restrictions.in("securityGroup", securityGroups));
         List<GSecToDisCdRel> gSecToDisCdRelCheck = check.list();
 
-        if (gSecToDisCdRelCheck.size() == securityGroups.size()) {
+        if (gSecToDisCdRelCheck.size() == securityGroups.size() || "T".equals(gBusinessUnit.getForceDefectCodeBySecgroup())) {
             Criteria crit = session.createCriteria(GSecToDisCdRel.class);
             crit.add(Restrictions.in("businessUnit", businessUnits));
             crit.add(Restrictions.in("securityGroup", securityGroups));
