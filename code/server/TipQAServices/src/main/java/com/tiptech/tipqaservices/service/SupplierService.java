@@ -1,4 +1,4 @@
-// LINT_TAG 5C681DC213430CCBF63BD7892D0126941651098E72B26D11E24A801E1EF768DA
+// LINT_TAG EA8597775E2BDDD4AF2405EB0331A273F12275CE6A48533D60C27BB3E4E6746B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
@@ -40,7 +40,7 @@ public class SupplierService {
             gVendor = gVendorDAO.getGVendor(requestDTO.getSupplier(), requestDTO.getBusinessUnit());
         }
         if (requestDTO.getSupplier().contentEquals("%") || !isNull(gVendor)) {
-            List<String> resultList = supplierDAO.getSupplierSiteCodes(requestDTO.getSupplier(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
+            List<String> resultList = supplierDAO.getSupplierSiteCodesWithReports(requestDTO.getSupplier(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getUseForReports());
             response.setSiteCodes(resultList);
             response.setgVendor(gVendor);
         }

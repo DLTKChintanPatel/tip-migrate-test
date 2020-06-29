@@ -3,9 +3,9 @@
    Copyright (C) TIP Technologies, Inc. 1989-2019
     mods by: Enosis
        date: 06/27/2020
-   versions: WEB
+   versions: 10.0.0.13
       issue: TWJ-88
-       desc: Add Date revised and revised by columns in GModelNumber
+       desc: Add Menu item for end use part / model number
 */
 
 DECLARE 
@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o200627a';
+  filename := 'o200628b';
   res := update_begin_step(filename, '10.0.0.13');
   if res = 1 then
     Begin
@@ -27,22 +27,16 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
+	  
 	  BEGIN
-		Execute Immediate 'ALTER TABLE G_MODEL_NUMBER ADD REVISED_BY VARCHAR2(8 char) NULL';
+		Execute Immediate 
+	  'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
+		VALUES (1074, ''MD'', 69, 953, ''F'', ''frmGModelNumber'', ''END_USE_PART_MODEL'')';
 	  EXCEPTION
 	    WHEN column_exists THEN
 		  NULL;
 	  END;
 	  
-	  BEGIN
-		Execute Immediate 'ALTER TABLE G_MODEL_NUMBER ADD DATE_REVISED DATE NULL';
-	  EXCEPTION
-	    WHEN column_exists THEN
-		  NULL;
-	  END;
-		
-
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

@@ -1,24 +1,27 @@
-// LINT_TAG 570B6E35D157E2D60CEE9C1A081FEF552E7A5D1B338217053EAC85886BEF205A
+// LINT_TAG 81CD70743589F80FB58CD784C34991E7E571AFDBB64EA7E3672254356F4F00D9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 @Repository( value = "SupplierDAO" )
 public class SupplierDAO extends BaseDAO {
@@ -28,7 +31,7 @@ public class SupplierDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         return getSupplierSiteCodes(session, supplier, businessUnit, masterBusinessUnit);
     }
-    
+
     public List<String> getSupplierSiteCodes(Session session, String supplier, String businessUnit, String masterBusinessUnit) {
         StringBuilder sql = new StringBuilder();
         sql.append("Select SITE_CODE ");
@@ -51,7 +54,43 @@ public class SupplierDAO extends BaseDAO {
         }
         return responseList;
     }
-    
+
+    @Transactional
+    public List<String> getSupplierSiteCodesWithReports(String supplier, String businessUnit, String masterBusinessUnit, String useForReports) {
+        Session session = sessionFactory.getCurrentSession();
+        return getSupplierSiteCodesWithReports(session, supplier, businessUnit, masterBusinessUnit, useForReports);
+    }
+
+    public List<String> getSupplierSiteCodesWithReports(Session session, String supplier, String businessUnit, String masterBusinessUnit, String useForReports) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("Select SITE_CODE ");
+        sql.append("from G_VENDOR_SITES ");
+        sql.append("where V_NUMBER = :supplier ");
+        if(!isNullorEmpty(useForReports)) {
+            sql.append("and USE_FOR_REPORTS = :useForReports ");
+        }
+        sql.append("and BUSINESS_UNIT in (:CBU, :MBU) ");
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("supplier", supplier);
+        query.setParameter("CBU", businessUnit);
+        if(!isNullorEmpty(useForReports)) {
+            query.setParameter("useForReports", useForReports);
+        }
+        query.setParameter("MBU", ((masterBusinessUnit != null) ? masterBusinessUnit : StringHelper.EMPTY_STRING));
+
+        List<String> queryResponse = query.list();
+        List<String> responseList = new ArrayList(queryResponse.size());
+
+        for(String record : queryResponse) {
+            if(record != null){
+                responseList.add(record);
+            }
+        }
+        return responseList;
+    }
+
+
     public List<String> getSupplierSiteCodes(Session session, String supplier, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder();
         sql.append("Select SITE_CODE ");

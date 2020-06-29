@@ -1,16 +1,17 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2019
+   Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 06/27/2020
+       date: 27/06/2020
    versions: WEB
-      issue: TWJ-88
-       desc: Add Date revised and revised by columns in GModelNumber
+      issue: TWJ-38
+       desc: Add MENU for IP In-Process Inspection Maintenance
+ New Fields: INPROCESS_INSPECTION_MAINTENANCE
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-DECLARE @ex int
+DECLARE @cnt int
 select @filename = 'm200627a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.13';
@@ -25,22 +26,12 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-
-	set @ex = dbo.columnExists('G_MODEL_NUMBER', 'REVISED_BY');
-	if @ex < 1
-	begin
-    ALTER TABLE G_MODEL_NUMBER ADD REVISED_BY NVARCHAR(8) NULL;
-	end;
-
-	set @ex = dbo.columnExists('G_MODEL_NUMBER', 'DATE_REVISED');
-	if @ex < 1
-	begin
-    ALTER TABLE G_MODEL_NUMBER ADD DATE_REVISED DATETIME NULL;
-	end;
-
+	if Not exists (select * from AC_MENU_WEB where MENU_ID = 1073)
+		INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC)
+	   		VALUES (1073,'IP',20,121,'F','frmIpRecord','INPROCESS_INSPECTION_MAINTENANCE');
+	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
   execute update_end_step @p_update_filename = @filename;
 end
-go
