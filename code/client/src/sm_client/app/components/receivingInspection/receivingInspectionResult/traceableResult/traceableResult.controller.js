@@ -1,4 +1,4 @@
-// LINT_TAG CB8B831BFE095DD3A356A96972AC5F5742A1611473EB0AE9ABBDEDD3CCF792C9
+// LINT_TAG 1798949182C1C6E7149B6B5B1D94465ADC9194E5D9D89BC8019F1E1B26B4C428
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -1417,22 +1417,14 @@ class TraceableResultController extends RIResultController {
         }
         this.findFormLoaded.tipuidform = true;
         this.timeout(() => {
-            openUidForm(this, rows, true);
+            openUidForm(this, rows, true, "RI", this.domain.modifiedRiIdentRec.riRecord.supplier, this.domain.modifiedRiIdentRec.riRecord.siteCode);
         }, 0);
     }
 
     uidFormGridClickOK () {
     }
 
-    applyUidRow (row) {
-        this.updateUidRows([ row ]);
-    }
-
-    confirmUidRow (row) {
-        this.updateUidRows([ row ]);
-    }
-
-    clearUidRow (row) {
+    saveUidRow (row) {
         this.updateUidRows([ row ]);
     }
 

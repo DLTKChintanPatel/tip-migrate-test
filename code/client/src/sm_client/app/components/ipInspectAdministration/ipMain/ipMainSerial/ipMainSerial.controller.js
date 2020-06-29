@@ -1,4 +1,4 @@
-// LINT_TAG C35A775DC79B7BBC906123E63B5984DF0F4AC538236CB5BB66119464CBEB69B6
+// LINT_TAG 64447D6D980D750328417B3876629369165DFEEFD7625EEA2E487F9928702D7A
 'use strict';
 
 import $log from 'hlog';
@@ -32,6 +32,10 @@ class IpMainSerialController extends IpMainController {
 
     activate() {
         super.activate();
+    }
+
+    isReadOnly() {
+        return this.domain.inspectDetails.ipRec.ipsn == null || this.domain.inactiveList;
     }
 
     cancelChanges() {

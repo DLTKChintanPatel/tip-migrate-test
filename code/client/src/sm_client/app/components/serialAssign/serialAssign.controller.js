@@ -1,4 +1,4 @@
-// LINT_TAG BCA0724348BDE5B6A798F4A7ABFDD7F4D29924D974D1FD9E303B3E2904536C52
+// LINT_TAG 125705998188C117EA784ECEA4353706282BA54543BFC75212E5834700A568E0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -27,6 +27,7 @@ class SerialAssignController extends ComponentController {
 
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        this.customerData = {};
         this.getSnSetup().then(() => {
             this.getPwadmin().then(() => {
                 this.choice = "B";
@@ -1236,7 +1237,7 @@ class SerialAssignController extends ComponentController {
                 }
                 angular.element( '#snAssignWarnModel' ).modal( 'show' );
             } else {
-                self.customerData = data.customer;
+                self.customerData = data.customer || {};
                 $log.info( "customerData: ", self.customerData );
                 self.uidChange();
             }

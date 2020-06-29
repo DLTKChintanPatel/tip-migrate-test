@@ -49,8 +49,8 @@ class TcManageIndentureNcController extends TcManageIndentureController {
     }
 
     rowClicked(data) {
-        if (data.ncsn) {
-            this.moveToRelatedScreenOnGridClick(data.ncsn, "NC");
+        if (data.ncnumber) {
+            this.moveToRelatedScreenOnGridClick(data.ncnumber, "NC");
         }
     }
 

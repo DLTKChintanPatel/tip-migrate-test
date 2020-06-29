@@ -1,4 +1,4 @@
-// LINT_TAG F7BB95DC9DF5DFA594038FFE036130E35A436FBE629B84BE112D5977E585CD9B
+// LINT_TAG BB4B6D3D465300BD0E6381A8C75B9AFFB1130068628823AD5E29E282A00A1905
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -4251,15 +4251,7 @@ class TcDetailController extends TraceableConfigurationController {
     uidFormGridClickOK () {
     }
 
-    applyUidRow (row) {
-        this.updateUidRows([ row ]);
-    }
-
-    confirmUidRow (row) {
-        this.updateUidRows([ row ]);
-    }
-
-    clearUidRow (row) {
+    saveUidRow (row) {
         this.updateUidRows([ row ]);
     }
 

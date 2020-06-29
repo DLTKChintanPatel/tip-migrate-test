@@ -1,4 +1,4 @@
-// LINT_TAG A70ACE39BBD2E646854E6ACC28A489D96BD2EEB8431B7D76FB3A37B8AA1C4940
+// LINT_TAG AFA593DD115DA50C0795314CD683A72B2104C2CD336D544E0C93461D15C85B0E
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignments from '../serialNumAssignments.controller';
@@ -347,15 +347,7 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
     uidFormGridClickOK () {
     }
 
-    applyUidRow (row) {
-        this.updateUidRows([ row ]);
-    }
-
-    confirmUidRow (row) {
-        this.updateUidRows([ row ]);
-    }
-
-    clearUidRow (row) {
+    saveUidRow (row) {
         this.updateUidRows([ row ]);
     }
 

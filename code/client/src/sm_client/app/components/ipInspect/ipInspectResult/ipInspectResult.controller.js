@@ -1,4 +1,4 @@
-// LINT_TAG 26B5DA507FD414C2B93A7BFBBDB0A30B946F1BF84808860560B940F0E09F1C03
+// LINT_TAG 29023ADAAB2E9DACAFCCADF8F9A357D5D27EDB54F1A7D5BD39500BC480CD85D0
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -3282,15 +3282,7 @@ class IpInspectResultController extends IpInspectController {
     uidFormGridClickOK () {
     }
 
-    applyUidRow (row) {
-        this.updateUidRows([ row ]);
-    }
-
-    confirmUidRow (row) {
-        this.updateUidRows([ row ]);
-    }
-
-    clearUidRow (row) {
+    saveUidRow (row) {
         this.updateUidRows([ row ]);
     }
 
