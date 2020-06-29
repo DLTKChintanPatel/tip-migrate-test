@@ -296,11 +296,23 @@ class ConditionFormatController extends ComponentController {
 
     populateCFList(self, list, rlist) {
         this.savedCF = [];
+        this.itemCondtions = [];
 
         if (list && list.length > 0) {
             for (var item of list) {
                 let condDetails = JSON.parse(item.conditions);
                 let key = item.ownerId + "_" + item.moduleType + "_" + item.formatName;
+                let conditionValue;
+
+                var displayCondition = this.columns.filter((x) => condDetails.conditions.find((y) => x.id === y.columnValue));
+                let arrayOfConditions = displayCondition.map((x) => x.name);
+
+                if (displayCondition.length>1) {
+                    conditionValue = arrayOfConditions.join(",");
+                } else {
+                    conditionValue = displayCondition[0].name;
+                }
+
                 var newq = {
                     "formatName": item.formatName,
                     "enabled":    item.enabled,
@@ -309,7 +321,8 @@ class ConditionFormatController extends ComponentController {
                     "sendEmail":  item.sendEmail,
                     "sendSms":    item.sendSms,
                     "recipients": item.recipients,
-                    "details":    condDetails
+                    "details":    condDetails,
+                    "conditionValue":   conditionValue,
                 };
 
                 newq.recipientList = rlist && rlist[key] ? rlist[key] : [];
@@ -867,9 +880,18 @@ class ConditionFormatController extends ComponentController {
         this.saveCFData(this.currCF);
     }
 
-    enableCF(cf) {
+    enableCF(cf,index) {
         this.isNew = false;
         this.saveCFData(cf);
+         // clear other checks
+         if (cf.enabled == 'T') {
+            for (let i=0 ; i<this.savedCF.length; i++) {
+                if (index != i && this.savedCF[i].enabled == 'T') {
+                    this.savedCF[i].enabled = 'F';
+                }
+            }
+        }
+
     }
 
     saveCFData(cf) {

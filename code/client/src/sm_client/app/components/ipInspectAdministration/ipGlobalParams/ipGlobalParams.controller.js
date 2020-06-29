@@ -84,7 +84,8 @@ class IpGlobalParamsController extends ComponentController {
                     this.classCodeList = data.data.classCodeList;
                     this.methodList = data.data.methodList;
                     this.levelList = data.data.inspectionLevelList;
-                    this.autoLevelList = data.data.autoInspectionList;
+                    this.autoLevelList = angular.copy(data.data.autoInspectionList.filter(level => level.sampleType == 'AUTO'));
+
                     this.generateElementArrayFromObjects( this.classCodeList, this.domain.classCodeElementArrayList, "classification" );
                     this.generateElementArrayFromObjects( this.methodList, this.domain.methodElementArrayList, "planCode" );
                     this.generateElementArrayFromObjects( this.levelList, this.domain.inspectionLevelList, "inspectionLevel" );

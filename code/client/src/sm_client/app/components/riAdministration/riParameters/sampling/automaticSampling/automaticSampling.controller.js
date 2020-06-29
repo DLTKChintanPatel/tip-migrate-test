@@ -29,12 +29,12 @@ class AutomaticSamplingController extends RiParametersController {
     }
 
     loadOptions() {
-        this.riInitAutoLevelOptions = angular.copy(this.domain.inspectionLevelList
-            .filter(level => level.planCode == 'AUTO')
+        this.riInitAutoLevelOptions = angular.copy(this.domain.autoInspectionList
+            .filter(level => level.sampleType == 'AUTO')
             .map(level => {
                 return {
-                    "label": level.inspectionLevel + ' - ' + level.inspLevelName,
-                    "level": level.inspectionLevel
+                    "label": level.autoLevel + ' - ' + level.autoLevelDesc,
+                    "level": level.autoLevel
                 };
             }));
         this.riInitAutoLevelOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);

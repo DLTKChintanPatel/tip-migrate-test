@@ -9,6 +9,7 @@ import { openMassReassCommForNcCa } from '../../common/massReassCommForNcCa/mass
 import { setupConditionFormat, openConditionFormat } from '../../common/conditionFormat/conditionFormat.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
+import moment from 'moment';
 
 class NcListController extends NonconformanceController {
     constructor(ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, shopfloorexecutiondomain, $window, messageDialogBoxService) {
@@ -1226,25 +1227,30 @@ class NcListController extends NonconformanceController {
         let res = false;
         for (let i = 0; i < rarr.length; i++) {
             let val = rarr[i];
+            this.currentDate = new Date();
+            this.currentDate.setHours(0,0,0,0);
+            let currentDate = moment(this.dateToFrmtDate(this.currentDate));
+            let expirationDate = moment(this.dateToFrmtDate(lval)).toDate();
+            let updatedDate = currentDate.add(val, 'days').toDate();
             switch (compare) {
                 case "EQUALS2":
-                    if (lval == val) {
-                        res = true;
+                    if (currentDate.add(val, 'days').isSame(expirationDate, 'day')) {
+                        return true;
                     }
                     break;
                 case "NOTEQ2":
-                    if (lval != val) {
-                        res = true;
+                    if (!currentDate.add(val, 'days').isSame(expirationDate, 'day')) {
+                        return true;
                     }
                     break;
                 case "GTEQ2":
-                    if (lval >= val) {
-                        res = true;
+                    if (updatedDate <= expirationDate) {
+                        return true;
                     }
                     break;
                 case "LTEQ2":
-                    if (lval <= val) {
-                        res = true;
+                if (updatedDate >= expirationDate ) {
+                        return true;
                     }
                     break;
                 default:
@@ -1291,15 +1297,20 @@ class NcListController extends NonconformanceController {
         let arr = crit.criteriaValue;
         switch (crit.columnValue) {
             case "ncNextEscDate":
-                if (data.nextEscDate ) {
-                    data.nextEscDate = this.dateToFrmtDate(data.nextEscDate);
-                    return this.nextEscDateProcess(data.nextEscDate, crit.operationValue, arr);
+                if (data.nextEscDate) {
+                    for (let i = 0; i < arr.length; i++) {
+                        let val = arr[i];
+                        if (data.nextEscDate) {
+                            data.nextEscDate = this.dateToFrmtDate(data.nextEscDate);
+                            return this.nextEscDateProcess(data.nextEscDate, crit.operationValue, arr);
+                        }
+                    }
                 } else {
                     return false;
                 }
             case "ncPriority":
-                if (data.ncPriority) {
-                    return this.numberProcess(data.ncPriority, crit.operationValue, arr);
+                if (data.ncDocumentPriority) {
+                    return this.numberProcess(data.ncDocumentPriority, crit.operationValue, arr);
                 } else {
                     return false;
                 }
