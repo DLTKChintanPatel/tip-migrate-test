@@ -1,3 +1,4 @@
+// LINT_TAG B089F372460E39BB0A07C49AB2209FD188539AF4ABE8C18D084B16E0244C8DE9
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -7,6 +8,7 @@ public class SupplierSiteCodesRequestDTO extends BaseDTO {
     private String supplier;
     private String businessUnit;
     private String masterBusinessUnit;
+    private String useForReports;
 
     public String getSupplier() {
         return supplier;
@@ -30,6 +32,14 @@ public class SupplierSiteCodesRequestDTO extends BaseDTO {
 
     public void setMasterBusinessUnit(String masterBusinessUnit) {
         this.masterBusinessUnit = masterBusinessUnit;
+    }
+
+    public String getUseForReports() {
+        return useForReports;
+    }
+
+    public void setUseForReports(String useForReports) {
+        this.useForReports = useForReports;
     }
 
     public boolean validate() throws Exception {
