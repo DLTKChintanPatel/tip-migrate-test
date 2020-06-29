@@ -6079,7 +6079,6 @@ NC_NOT_CREATED_FOR_CH_LETTER=The CH Type requires Nonconformance to be created i
 INSPECTION_OPEN_QTY_GREATER_THEN_ZERO=Open Inspection quantity is greater then 0
 SLD_NEW_SALES_ORDER_LINE_NUMBER=New - Sales Order Line Number
 SUM_OF_QUANTITIES_MUST_EQUAL_LOT_QUANTITY=The sum of the Quantities (Open + Accepted + RTV + Scrap + NCR + Destroyed) must be equal to the Lot Quantity
-SOFTWARE_PROCESS_CONTROL=Software Process Control
 ALLOW_LINKING_ATTACHMENTS=Allow Linking Attachments
 CORRECTIVE_ACTION=Corrective Action
 IP_CRITERIA_RESULTS_TEXT=IP Criteria Results Text
