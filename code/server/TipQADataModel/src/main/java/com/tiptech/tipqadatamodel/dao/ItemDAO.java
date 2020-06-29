@@ -1,4 +1,4 @@
-// LINT_TAG 6F5CCA0002F5FC43D6BC35BD0CA486870DC61F054BDC7AD725D1350BC3F32FDC
+// LINT_TAG CEA206036C42D2ABCF718750C9448D54DFAA5AB172F83D8EDFA6ECC438C82434
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GPnToOperation;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
+import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotHist;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
@@ -1077,9 +1078,13 @@ public class ItemDAO extends BaseDAO {
         }
         return result;
     }
-    
-    @Transactional
+
     public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount) {
+        return findPartNumberList(buList, request, maxRecordCount, null);
+    }
+
+    @Transactional
+    public List<GItemMaster> findPartNumberList(List<String> buList, FindPartNumberRequestDTO request, long maxRecordCount, String restrictSupplier) {
         String partNumber = request.getPartNumber();
         if(request.isIsTypeAhead()){
             partNumber = partNumber + "%";  //When using with auto complete text box
@@ -1092,6 +1097,16 @@ public class ItemDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GItemMaster.class);
         cr.add(Restrictions.in("businessUnit", buList));
+        if (!isNullorEmpty(restrictSupplier)) {
+            DetachedCriteria subquery = DetachedCriteria.forClass(RiPoLineItem.class);
+            Projection proj = Projections.groupProperty("partNumber");
+            subquery.add(Restrictions.eq("partNumber", partNumber));
+            subquery.add(Restrictions.in("businessUnit", buList));
+            subquery.add(Restrictions.eq("RStatus", "A"));
+            subquery.add(Restrictions.eq("supplier", restrictSupplier));
+            subquery.setProjection(proj);
+            cr.add(Subqueries.propertyEq("partNumber", subquery));
+        }
         if(!isNullorEmpty(partNumber)){
             if(partNumber.contains("%") || partNumber.contains("_")){
                 cr.add(Restrictions.like("partNumber", partNumber));
