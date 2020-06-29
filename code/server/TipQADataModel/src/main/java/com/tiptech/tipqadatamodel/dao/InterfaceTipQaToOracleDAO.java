@@ -2786,7 +2786,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
             sqlQuery.addEntity(GHostTransDeliver.class);
             List<GHostTransDeliver> queryResult = (List<GHostTransDeliver>) sqlQuery.list();
-            if (queryResult.size() > 0) {
+            if (queryResult != null && queryResult.size() > 0) {
                 response = queryResult.get(0);
             }
         } catch (Exception e) {
