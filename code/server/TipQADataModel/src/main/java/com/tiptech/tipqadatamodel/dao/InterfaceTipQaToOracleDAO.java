@@ -265,7 +265,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Session sessionOra = null;
         Session session = null;
         Transaction tx = null;
-        
+        int agentRecordProcessCount = 0;
         List<AgentLogDTO> logs = new ArrayList<>();
         try{
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
@@ -277,6 +277,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 try {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started MaterialTransactions Agent", logs);
                     List<GHostTrans> gHostTransList = gHostTransDAO.getGHostTransList (session,agentInfo);
+                    
+                    if(gHostTransList != null) {
+                        agentRecordProcessCount = gHostTransList.size();
+                    }
                     
                     for( GHostTrans gHostTrans : gHostTransList){
                         GHostTransDisp gHostTransDisp = gHostTransDispDAO.getGHostTransDisp (session, gHostTrans.getGHostTransPk(), agentInfo);
@@ -333,6 +337,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     return false;
                 } finally {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed MaterialTransactions", logs);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the MaterialTransactions Agent", logs);
                     agentLog.pushAgentLog(logs, true);
                 }
             }     
@@ -439,6 +444,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         String definationViewName = "TIPQA_ORG_DEFINITIONS_V";
         String itemMasterViewName = "TIPQA_ITEM_MASTER_V";
         List<AgentLogDTO> logs = new ArrayList<>();
+        int agentRecordProcessCount = 0;
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL Out Agent", logs);
 
@@ -484,7 +490,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     }
                     
                     List<GHostVendorCommodityStatus> statuses = getHostVendorCommodityStatuses(agentInfo.getBusinessUnit(), MRP_TYPE.ORACLE);
-            
+                    if(statuses != null) {
+                        agentRecordProcessCount = agentRecordProcessCount + statuses.size();
+                    }
                     for (GHostVendorCommodityStatus status : statuses) {
                         Transaction tx = null;
                         Date now = new Date();
@@ -736,6 +744,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                
 
                     List<GHostVendorPartStatus> partStatuses = getHostVendorPartStatuses(agentInfo.getBusinessUnit(), MRP_TYPE.ORACLE);
+                    if(partStatuses != null) {
+                        agentRecordProcessCount = agentRecordProcessCount + partStatuses.size();
+                    }
                     for (GHostVendorPartStatus status : partStatuses) {
                         Transaction tx = null;
                         Date now = new Date();
@@ -996,6 +1007,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Error in ASL Agent: " + ex.getMessage(), logs, stackTrace);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Agent", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the ASL Agent", logs);
             agentLog.pushAgentLog(logs, true);
         }
         return isSuccessful;
@@ -3270,6 +3282,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Session session = null;
         int transactionOption = agentInfo.getInterfaceOptions().getQAToOracleOptionsData().transactionOption;
         Date now = dateUtils.getCurrentDBDate();
+        int agentRecordProcessCount = 0;
         try {
             session = sessionFactoryORA.openSession();
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ReceiverOut Agent", logs);
@@ -3282,7 +3295,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             buList.add(gBusinessUnit.getParentBu());
             gHostTrans = getGHostTransRecordsForReceiverOut(agentInfo, "RI", "R", logId, logs, agentInfo.getBusinessUnit());
             List<GHostTrans> gHostTransCurrentItem = new ArrayList<>();
-            
+            if(gHostTrans != null) {
+                agentRecordProcessCount = gHostTrans.size();
+            }
             for (GHostTrans gHostTransItem : gHostTrans) {
                 Long orgId = getOrgIdFromMap(orgCodeToOrgIdMap, agentInfo, gHostTransItem.getWarehouse(), logId, logs);
                 List<GHostTrans> gHostTransCurrentItemList = getAllGHostTransForReceiver(gHostTransItem, buList);
@@ -3347,6 +3362,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
 
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ReceiverOut Agent", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the ReceiverOut Agent", logs);
             agentLog.pushAgentLog(logs, true);
             response = true;
         } catch (Exception e) {
@@ -3447,7 +3463,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Session sessionOra = null;
         Session session = null;
         Date now = dateUtils.getCurrentDBDate();
-        
+        int agentRecordProcessCount = 0;
         try {
             sessionOra = sessionFactoryORA.openSession();
             session = sessionFactory.openSession();
@@ -3455,6 +3471,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             
             Map<String,Integer> hishestStepOrder = getHighestStepOrder(agentInfo.getBusinessUnit());
             Boolean isHighest = false;
+            
+            if(gHostTrans != null) {
+                agentRecordProcessCount = gHostTrans.size();
+            }
             for (GHostTrans record: gHostTrans) {
                 isHighest = hishestStepOrder.get((String)record.getQaOrderNumber())==record.getStepOrder().intValue();
                 Long interfaceTransId = insertIntoWipMoveTransInterface(agentInfo, sessionOra, record, logId, logs, isHighest);
@@ -3493,6 +3513,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed operationOut");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, agentRecordProcessCount + " Records have been processed by the operationOut Agent");
 
             if (session != null) {
                 session.close();
