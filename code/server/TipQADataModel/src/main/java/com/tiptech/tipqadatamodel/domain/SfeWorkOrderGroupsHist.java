@@ -1,4 +1,4 @@
-// LINT_TAG A6DF7AFB077AFE0C04458ED2C9F3364C9813AD244B8F62BDAD39E008EBDF0A87
+// LINT_TAG 5E02A547B2F4BB31B2713AAC4BB4AA229930BD2AD4612AB39D465460965138
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,7 +21,7 @@ public class SfeWorkOrderGroupsHist extends DomainBase {
     @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
     private Date dateModified;
     private long revision;
-    private Long gropQuantity;
+    private Long groupQuantity;
     private String groupStatus;
     private String businessUnit;
     private long snsn;
@@ -33,6 +33,16 @@ public class SfeWorkOrderGroupsHist extends DomainBase {
     @JsonSerialize(using = JsonDateDetailedSerializer.class)
     @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
     private Date stopDateTime;
+    private String batchNumber;
+
+    public String getBatchNumber() {
+        return batchNumber;
+    }
+
+    public void setBatchNumber(String batchNumber) {
+        this.batchNumber = batchNumber;
+    }
+
 
     public long getSfeWorkOrdersGroupHistPk() {
         return sfeWorkOrdersGroupHistPk;
@@ -82,12 +92,12 @@ public class SfeWorkOrderGroupsHist extends DomainBase {
         this.revision = revision;
     }
 
-    public Long getGropQuantity() {
-        return gropQuantity;
+    public Long getGroupQuantity() {
+        return groupQuantity;
     }
 
-    public void setGropQuantity(Long gropQuantity) {
-        this.gropQuantity = gropQuantity;
+    public void setGroupQuantity(Long groupQuantity) {
+        this.groupQuantity = groupQuantity;
     }
 
     public String getGroupStatus() {

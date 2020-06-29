@@ -68,5 +68,10 @@
                 <comment>To record when did the group stop</comment>
             </column>
         </property>
+        <property name="batchNumber" type="string">
+             <column length="3" name="BATCH_NUMBER">
+                <comment>To store associated operation step data segment batch</comment>
+            </column>
+         </property>
   </class>
 </hibernate-mapping>
