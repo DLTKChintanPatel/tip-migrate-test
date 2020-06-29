@@ -1,4 +1,4 @@
-// LINT_TAG 87CAF4894FD32F4882B38224120AD5B5DEB67F7E5AB548FB563A730813410231
+// LINT_TAG CB8ED027B6E167E749734670ACA0766858CDAFBA60F730270D494E3108252C09
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3253,15 +3253,39 @@ public class ComplaintHandlingService {
             }
             
             validation = ValidationType.fromString(chType.getManSiteValidate());
-            resultPair = validationService.validateManufacturerSite(chProductComplaints.get(i).getProduct().getManufactureSite(), businessUnitList, validation);
+            resultPair = validationService.validateManufacturer(chProductComplaints.get(i).getProduct().getManufactureSite(), businessUnitList, validation);
             if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-                fails.add(new ValidationResponse("manufacturingSite", validation.getText(), chProductComplaints.get(i).getProduct().getChLetter()));
+                fails.add(new ValidationResponse("manufactureSite", validation.getText(), chProductComplaints.get(i).getProduct().getChLetter()));
             }
             
             validation = ValidationType.fromString(chType.getProgramValidate());
             resultPair = validationService.validateProgram(chProductComplaints.get(i).getComplaint().getProgramCode(), businessUnit, validation, "F", "", "F", "");
             if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
                 fails.add(new ValidationResponse("programCode", validation.getText(), chProductComplaints.get(i).getProduct().getChLetter()));
+            }
+
+            validation = ValidationType.fromString(chType.getComplaintValidate());
+            resultPair = validationService.validateComplaintCode(chProductComplaints.get(i).getComplaint().getComplaintCode(), validation);
+            if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+                fails.add(new ValidationResponse("complaintCode", validation.getText(), chProductComplaints.get(i).getProduct().getChLetter()));
+            }
+
+            validation = ValidationType.fromString(chType.getEnvironmentCodeValidate());
+            resultPair = validationService.validateEnvironmentCode(chProductComplaints.get(i).getComplaint().getEnvironment(), validation);
+            if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+                fails.add(new ValidationResponse("environment", validation.getText(), chProductComplaints.get(i).getProduct().getChLetter()));
+            }
+
+            validation = ValidationType.fromString(chType.getProductGroupValidate());
+            resultPair = validationService.validateProductGroup(chProductComplaints.get(i).getComplaint().getProductGroup(), validation);
+            if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+                fails.add(new ValidationResponse("productGroup", validation.getText(), chProductComplaints.get(i).getProduct().getChLetter()));
+            }
+
+            validation = ValidationType.fromString(chType.getProductSubGroupValidate());
+            resultPair = validationService.validateProductSubGroup(chProductComplaints.get(i).getComplaint().getProductSubGroup(), validation);
+            if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+                fails.add(new ValidationResponse("productSubGroup", validation.getText(), chProductComplaints.get(i).getProduct().getChLetter()));
             }
         }
         String tempMessage = "";

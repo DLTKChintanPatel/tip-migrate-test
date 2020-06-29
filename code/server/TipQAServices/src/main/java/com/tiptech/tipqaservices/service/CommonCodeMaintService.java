@@ -1,4 +1,4 @@
-// LINT_TAG F013EB98CCDF73291C639F1C7ECC54846FE5A9F86767796A3F3F7E9FCBCF6EC4
+// LINT_TAG 915E18D9191772BED8441BE7F8401F2B6631D41D102CDD61F9C9317DB807CCC2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.dao.GFindingCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
+import com.tiptech.tipqadatamodel.dao.GModelNumberDAO;
 import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GPlanApprTypeApprGrpDAO;
@@ -155,6 +156,8 @@ import com.tiptech.tipqadatamodel.domain.GLocToBinLocRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GManufacturerExt;
+import com.tiptech.tipqadatamodel.domain.GModelNumber;
+import com.tiptech.tipqadatamodel.domain.GModelToLoginidRel;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
 import com.tiptech.tipqadatamodel.domain.GPartGroup;
@@ -286,6 +289,10 @@ import com.tiptech.tipqadatamodel.dto.DeleteOrReactivatePlannApprTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.EndUsePartModelLoginIdRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.EndUsePartModelLoginIdRelationListingRequestDTO;
+import com.tiptech.tipqadatamodel.dto.EndUsePartModelLoginIdRelationUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.EndUsePartModelLoginIdRelationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
@@ -371,6 +378,8 @@ import com.tiptech.tipqadatamodel.dto.LocationCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturerListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MassUpdateEndUsePartModelLoginIdRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MassUpdateEndUsePartModelLoginRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListResponseDTO;
@@ -486,6 +495,10 @@ import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.EndUsePartModelListRequestDTO;
+import com.tiptech.tipqaservices.dto.EndUsePartModelListResponseDTO;
+import com.tiptech.tipqaservices.dto.EndUsePartModelUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.EndUsePartModelUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentListRequestDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentListResponseDTO;
 import com.tiptech.tipqaservices.dto.EnvironmentUpdateRequestDTO;
@@ -961,6 +974,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private CaStdLinesDAO caStdLinesDAO;
+
+    @Autowired
+    private GModelNumberDAO gModelNumberDAO;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -6116,4 +6132,109 @@ public class CommonCodeMaintService {
 
         return letter;
     }
+
+    public EndUsePartModelListResponseDTO getEndUsePartModelList(EndUsePartModelListRequestDTO request) {
+        EndUsePartModelListResponseDTO response = new EndUsePartModelListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setEndUsePartModelList(gModelNumberDAO.getModelNumberList(businessUnitList,
+                request.getModelNumber(),
+                request.getModelDesc(),
+                request.getLoginid(),
+                request.getrStatus())
+        );
+        return response;
+    }
+
+    public EndUsePartModelUpdateResponseDTO updateSaveEndUsePartModel(EndUsePartModelUpdateRequestDTO request) {
+        EndUsePartModelUpdateResponseDTO response = new EndUsePartModelUpdateResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GModelNumber gModelNumber = gModelNumberDAO.getModelNumberByModelNumber(businessUnitList,
+                request.getEndUsePartModel().getModelNumber());
+        if (gModelNumber != null && request.isIsNew()) {
+            response.setMessage("DUPLICATE_END_USE_PART_MODEL");
+        } else {
+            gModelNumber = request.getEndUsePartModel();
+            if (request.isCommentEdited()) {
+                gModelNumber.setModelNumberMtsn(
+                        memoService.saveMemo("G", gModelNumber.getBusinessUnit(), request.getCommentText(), gModelNumber.getModelNumberMtsn())
+                );
+            }
+            gModelNumber.setRevisedBy(userInfo.getLoginId());
+            gModelNumber.setDateRevised(dateUtils.getCurrentDBDate());
+            gModelNumberDAO.saveOrUpdateModelNumberRecord(gModelNumber, request.isIsNew());
+            response.setEndUsePartModel(gModelNumber);
+        }
+        return response;
+    }
+
+    public EndUsePartModelLoginIdRelationUpdateResponseDTO updateSaveEndUsePartModelLoginIdRelation(@RequestBody EndUsePartModelLoginIdRelationUpdateRequestDTO request) throws Exception {
+        EndUsePartModelLoginIdRelationUpdateResponseDTO response = new EndUsePartModelLoginIdRelationUpdateResponseDTO();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        GModelToLoginidRel relation = null;
+        if(request.isUpdateRelation()) {
+            relation = gModelNumberDAO.getGModelToLoginRel(request.getGModelToLoginidRelPk());
+        } else {
+            relation = gModelNumberDAO.getGModelToLoginRelByModelNumberAndLoginId(request.getModelNumber(), request.getLoginId(), businessUnits);
+        }
+        if(relation != null && request.isNewRelation() == true) {
+            response.setMessage("DUPLICATE_LOGIN_ID_RELATION");
+        } else if(request.isDeleteRelation()) {
+            if(relation != null) {
+                gModelNumberDAO.deleteObject(relation);
+            }
+            response.setRelation(null);
+        } else {
+            if(relation == null) {
+                relation = new GModelToLoginidRel();
+            }
+            relation.setModelNumber(request.getModelNumber());
+            relation.setLoginid(request.getLoginId());
+            relation.setBusinessUnit(request.getBusinessUnit());
+            relation.setEmailRecipient(request.getEmailRecipient());
+            gModelNumberDAO.saveOrUpdate(relation);
+            response.setRelation(gModelNumberDAO.getGModelToLoginIdRelation(request.getModelNumber(), request.getLoginId(), businessUnits));
+        }
+        return response;
+    }
+
+    public EndUsePartModelLoginIdRelationListResponseDTO listEndUsePartModelLoginIdRelations(EndUsePartModelLoginIdRelationListingRequestDTO req) throws Exception {
+        EndUsePartModelLoginIdRelationListResponseDTO endUsePartModelLoginIdRelations = new EndUsePartModelLoginIdRelationListResponseDTO();
+        endUsePartModelLoginIdRelations.setRelationList(
+                gModelNumberDAO.getGModelToLoginIdRelationList(
+                        req.getModelNumber(),
+                        businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit())));
+        return endUsePartModelLoginIdRelations;
+
+    }
+
+    public MassUpdateEndUsePartModelLoginIdRelResponseDTO massUpdateEndUsePartModelLoginIdRel(MassUpdateEndUsePartModelLoginRelRequestDTO request) {
+        MassUpdateEndUsePartModelLoginIdRelResponseDTO response = new MassUpdateEndUsePartModelLoginIdRelResponseDTO();
+        if(request.getModelNumber() != null && request.getLoginIdFrm() != null && request.getLoginIdTo() != null) {
+            List<String> loginIds = new ArrayList<>();
+            loginIds.add(request.getLoginIdFrm());
+            loginIds.add(request.getLoginIdTo());
+            List<AcIds> acIds = accessControlDAO.getLoginIdRecords(loginIds);
+            if(acIds == null || acIds.size() < 2) {
+                response.setMessage("INVALID_LOGINID");
+                response.setSuccess(false);
+                return response;
+            }
+            List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+            GModelToLoginidRel relationWithSpecificLoginId = gModelNumberDAO.getGModelToLoginRelByModelNumberAndLoginId(request.getModelNumber(), request.getLoginIdFrm(), businessUnitList);
+            if(relationWithSpecificLoginId != null ) {
+                GModelToLoginidRel alreadyExistingRelation = gModelNumberDAO.getGModelToLoginRelByModelNumberAndLoginId(request.getModelNumber(), request.getLoginIdTo(), businessUnitList);
+                if(alreadyExistingRelation != null) {
+                    response.setMessage("DUPLICATE_LOGIN_ID_RELATION");
+                    response.setSuccess(false);
+                } else {
+                    relationWithSpecificLoginId.setLoginid(request.getLoginIdTo());
+                    gModelNumberDAO.saveOrUpdate(relationWithSpecificLoginId);
+                    response.setSuccess(true);
+                }
+            }
+        }
+        return response;
+    }
+
 }

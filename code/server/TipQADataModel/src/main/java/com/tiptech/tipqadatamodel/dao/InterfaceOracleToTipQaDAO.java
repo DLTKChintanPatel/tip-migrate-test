@@ -1,4 +1,4 @@
-// LINT_TAG 7A1345E68CBBFD6B7277F830A537AD1C7AFA2C4A1D7E5CA0D63FE2546D3B4580
+// LINT_TAG 6FE9CEBC3702C2E8B65BA4D65550C5B03EC12ACFA1D7B4B8130FBC52D10760BA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4258,11 +4258,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.append(" WHERE 1=1 ");
         sql.append(" AND (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
 
-        if(!agentOptions.repairTypes.isEmpty()) {
+        if(!StringHelper.isNullorEmpty(agentOptions.repairTypes)) {
             sql.append(" and UPPER(REQUEST_TYPE) in (:repairTypes) ");
         }
         SQLQuery query = session.createSQLQuery(sql.toString());
-        if (!agentOptions.repairTypes.isEmpty()) {
+        if (!StringHelper.isNullorEmpty(agentOptions.repairTypes)) {
             String repairTypes = agentOptions.repairTypes.toUpperCase();
             query.setParameterList("repairTypes", repairTypes.split((";")));  //"PURCHASING"
         }

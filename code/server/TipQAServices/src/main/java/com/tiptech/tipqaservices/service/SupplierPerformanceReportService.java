@@ -1,4 +1,4 @@
-// LINT_TAG CD3223756FA9E0B6F4CFFF10149770F9ABF38C9D2C61BA5D2E6B9F261D5C0EE4
+// LINT_TAG AFFAF6AD68D4266BCE34550ED6C76CD720ACA0F12C379D0AADD1C58778B37CE2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -207,6 +207,7 @@ public class SupplierPerformanceReportService {
         }
         
         List<JasperPrint> reportList = new ArrayList();
+        boolean emailSent = false;
         for(SupplierSearchDTO vendorOrSite : vendorList){
             if(vendorOrSite.isUseForPrinting() && !(bySiteCode && defaultSiteCode.equals(vendorOrSite.getSiteCode()))){
                 SupplierPerformanceReportDTO reportDto = reportDtoMap.get(vendorOrSite.getSupplier()+vendorOrSite.getSiteCode());
@@ -219,19 +220,28 @@ public class SupplierPerformanceReportService {
                     reportService.exportToPdf(jasperPrint, response, vendorOrSite.getSupplier() + " Supplier Performance Report.pdf");
                     String messageText = "Attached is your monthly supplier performance report.";
                     String siteCode = bySiteCode? vendorOrSite.getSiteCode() : null;
-                    emailService.writeEmailRecord(null, vendorOrSite.getSupplier(), "S", "SR", messageText, vendorOrSite.getSupplier(), "", request.getBusinessUnit(), "", 0, 0, false, siteCode,vendorOrSite.getDestinationEmail() ,true, response.getAttachment(), response.getFilename(), "");
+                    emailSent |= emailService.writeEmailRecord(null, vendorOrSite.getSupplier(), "S", "SR", messageText,
+                            vendorOrSite.getSupplier(), "", request.getBusinessUnit(), "", 0, 0,
+                            false, siteCode, vendorOrSite.getDestinationEmail() ,true,
+                            response.getAttachment(), response.getFilename(), "", true);
                 }
             }
         }
+        if(!emailSent && doSend && !reportList.isEmpty()) {
+            response.setMessage("NO_EMAIL_ADDRESS_PRESENT");
+        }
+
         if(reportList.isEmpty()){
             logger.info("Can not find any supplier based on your inputs.");
             response.setMessage("SUPPLIER_NOT_FOUND_TO_SEND_REPORT");
-        }else{
+            JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, request, new SupplierSearchDTO(),
+                    new SupplierPerformanceReportDTO(), startYear , startMonth, endYear, endMonth, bySiteCode, businessUnitList);
+            reportList.add(jasperPrint);
+        }
             if(!doSend){
                 //Download
                 reportService.exportToPdf(reportList, response, "Supplier Performance Report.pdf");
             }
-        } 
         return response;
     }
     

@@ -1,4 +1,4 @@
-// LINT_TAG 71161F1452006B2D2C700E631B7D14DA0F7BD273EA97CAAB960CF663F9C57857
+// LINT_TAG 8551F213C17921B678D612B1E2D9B9308889F1326433AE45B1B79DBFC5ED9EC0
 package com.tiptech.tipqaservices.service;
 
 import com.habarisoft.scroogexhtml.ScroogeXHTML;
@@ -39,7 +39,7 @@ public class MemoService {
 
     @Autowired
     private MemosDAO memosDAO;
-    
+
     @Autowired
     private HtmlToRtfConverter htmlToRtfConverter;
 

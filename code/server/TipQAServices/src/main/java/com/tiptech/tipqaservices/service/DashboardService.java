@@ -1,4 +1,4 @@
-// LINT_TAG C8300C46078699853E9EE62BB0FABEF7741A35EB70FDCAD56FB64013B80D7327
+// LINT_TAG 757E1223667D4945795CDA7BA50D541831020515C069E8E8DBEF4047C103D3FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -986,6 +986,7 @@ public class DashboardService {
     @Transactional
     public DashboardCountResponseDTO getActionCounts(DashboardCountRequestDTO req) {
         DashboardCountResponseDTO response = new DashboardCountResponseDTO();
+        String currentBu = req.getBusinessUnit();
         
         Session session = sessionFactory.getCurrentSession();
         
@@ -1169,12 +1170,18 @@ public class DashboardService {
                 }
             }
         }
-        
-        for (DashboardActionCountDTO item : result) {
+
+        for(int i=0; i< result.size(); i++){
             // fill in name info
-            String login = item.getLoginid();
+            String login = result.get(i).getLoginid();
             String fullname = getUsersFullName(login, users);
-            item.setName(fullname);
+            result.get(i).setName(fullname);
+            //find current bu record and move it to first
+            if( i!=0 && currentBu.equals(result.get(i).getBusinessUnit())){
+                DashboardActionCountDTO temp = result.get(0);
+                result.set(0, result.get(i));
+                result.set(i, temp);
+            }
         }
         
         response.setRecords(result);

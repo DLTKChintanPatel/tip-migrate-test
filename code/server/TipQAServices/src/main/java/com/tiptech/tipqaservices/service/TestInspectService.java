@@ -1,4 +1,4 @@
-// LINT_TAG DD6E8410CC981712E722D14E057586D701C952418AA36517B8E39E410B42B78C
+// LINT_TAG 5773CD10A7CAC3F27BE120A773B9D17AD8EDFFDA6ACF58B7B14A7FE4F4E409A9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.OperationCustomPopupDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
@@ -29,6 +30,7 @@ import com.tiptech.tipqadatamodel.domain.GOperationCustomPopup;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SnDevHistRpt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
@@ -200,6 +202,9 @@ public class TestInspectService {
     private GSerialAssignDAO gSerialAssignDAO;
 
     @Autowired
+    private NonconformanceDAO nonconformanceDAO;
+
+    @Autowired
     private DateUtils dateUtils;
 
     @Autowired
@@ -297,8 +302,11 @@ public class TestInspectService {
 
     public TestInspectSerialResponseDTO getSerialAssing(TestInspectSerialRequestDTO req) {
         TestInspectSerialResponseDTO response = new TestInspectSerialResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GSerialAssign gSerialAssign = gSerialAssignDAO.getGSerialAssignRecord(req.getSerialNumber(),
                 req.getPartNumber(), req.getBusinessUnit());
+        GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(gSerialAssign.getWorkOrder(), businessUnits);
+        response.setgWorkOrders(gWorkOrders);
         response.setgSerialAssign(gSerialAssign);
         return response;
     }
@@ -989,6 +997,11 @@ public class TestInspectService {
                         if("T".equalsIgnoreCase(requestData.getIsCommentRevised())) {
                             snTransHistRec.setIsTextRevised("T");
                             snTransHistRec.setTransHistMtsn(memoService.saveMemoHtml("SN", snTransHistRec.getBusinessUnit(), requestData.getCommentText(), snTransHistRec.getTransHistMtsn()));
+                        }
+                        if(!isNull(snTransHistRec.getNcsn()) && snTransHistRec.getNcsn() > 0){
+                            Nonconform ncRec = nonconformanceDAO.getNonconformance(snTransHistRec.getNcsn(), snTransHistRec.getBusinessUnit());
+                            snTransHistRec.setNcsn(ncRec.getNcsn());
+                            snTransHistRec.setNcnumber(ncRec.getNcnumber());
                         }
                         snProcDAO.updateSnTransHistRecord(snTransHistRec, false, userInfo.getLoginId(), false);
                     } else {

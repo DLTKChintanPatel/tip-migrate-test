@@ -838,5 +838,6 @@
 	<mapping resource="com/tiptech/tipqadatamodel/domain/GAgentServiceToServer.hbm.xml"/>
       <mapping resource="com/tiptech/tipqadatamodel/domain/SfeWorkOrderGroups.hbm.xml"/>
       <mapping resource="com/tiptech/tipqadatamodel/domain/SfeWorkOrderGroupsHist.hbm.xml"/>
+	<mapping resource="com/tiptech/tipqadatamodel/domain/GDashboardConfig.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>

@@ -1,4 +1,5 @@
-// LINT_TAG 4438D4C4010B1E4A36BDAA39B37E3C1ECFF709E265C906E685151A913E76031C
+// LINT_TAG DA645003BC8819E2D13C1F4DFCFF3E1615B59A33F887CEFAF6D0584689B5A019
+package com.tiptech.tipqadatamodel.dto;
 package com.tiptech.tipqaservices.dto;
 
 import java.awt.Image;
@@ -9,6 +10,7 @@ public class CustomReportFieldDTO {
     private String label;
     private Image image;
     private String svg;
+    private String html;
     private List<String> attachments;
 
     public CustomReportFieldDTO() {}
@@ -51,5 +53,13 @@ public class CustomReportFieldDTO {
 
     public void setAttachments(List<String> attachments) {
         this.attachments = attachments;
+    }
+
+    public String getHtml() {
+        return html;
+    }
+
+    public void setHtml(String html) {
+        this.html = html;
     }
 }

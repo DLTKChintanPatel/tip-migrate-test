@@ -919,15 +919,36 @@ public class NonconformanceService {
             nonconformanceDAO.updateNonconformance(nonconformance);
         }
 
-        if(!isNull(aRequest.getIsFromSFE()) && aRequest.getIsFromSFE() && isNew && !isNull(aRequest.getSerialMaster()) && (aRequest.getSerialMaster().size() > 0) && !isNull(aRequest.getIsIPReinspect()) && aRequest.getIsIPReinspect()){
+        if(!isNull(aRequest.getIsFromSFE()) && isNew && !isNull(aRequest.getSerialMaster()) && (aRequest.getSerialMaster().size() > 0) && !isNull(aRequest.getIsIPReinspect())){
             BigDecimal inspectQty = BigDecimal.ZERO;
             for(TraceableElementDTO traceableElement : aRequest.getSerialMaster()){
                 SnTransHist snTransHist = snProcDAO.getSnTransHist(nonconformance.getNcPn(), traceableElement.getSerialNumber(), nonconformance.getBusinessUnit(), nonconformance.getWorkOrder(), nonconformance.getStepOrder(), nonconformance.getStepOrderSub());
-                inspectQty = inspectQty.add(new BigDecimal(snTransHist.getLineQty()));
-                snTransHist.setAccepted("F");
-                snProcDAO.changeAcceptanceInSnTransHist(snTransHist);
+                if (snTransHist != null) {
+                    inspectQty = inspectQty.add(new BigDecimal(snTransHist.getLineQty()));
+                    snTransHist.setAccepted("F");
+                    snProcDAO.changeAcceptanceInSnTransHist(snTransHist);
+                }
             }
             inspectQty = inspectQty.negate();
+
+            int stepOrder = (nonconformance.getStepOrder() != null) ? Math.toIntExact(nonconformance.getStepOrder()) : 0;
+            int stepOrderSub = (nonconformance.getStepOrderSub() != null) ? Math.toIntExact(nonconformance.getStepOrderSub()) : 0;
+
+            BigDecimal previousNcQtyNc = BigDecimal.ZERO;
+            previousNcQtyNc = nonconformance.getNcQtyNc();
+
+            BigDecimal qtyNcr = BigDecimal.ZERO;
+            if("T".equals(nonconformance.getNcSerials())) {
+                //NCR qty updates for Serialized NC
+                BigDecimal ncQtyToNcr = this.getNcrQtyToUpdate(aRequest.getSerialMaster(), nonconformance, true, false);
+                qtyNcr = ncQtyToNcr;
+            } else {
+                //NCR qty updates for Nonserialized NC
+                BigDecimal ncQtyToNcr = nonconformance.getNcQtyNc();
+                qtyNcr = ncQtyToNcr.subtract(previousNcQtyNc);
+                qtyNcr = getNcrQtyForNonserialNC(nonconformance, nonconformance.getOperationCode(), stepOrder, stepOrderSub, qtyNcr);
+            }
+
             Date currentDBDate = dateUtils.getCurrentDBDate();
                     inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
                         nonconformance.getWorkOrder(),
@@ -937,7 +958,7 @@ public class NonconformanceService {
                         Math.toIntExact(nonconformance.getStepOrderSub()),
                         inspectQty,
                         null,
-                        nonconformance.getNcQtyNc(),
+                        qtyNcr,
                         userInfo.getLoginId(),
                         currentDBDate);
         }

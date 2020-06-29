@@ -1,4 +1,4 @@
-// LINT_TAG 3421CD480858E8EDCA03E67844DC6E0AA96A70CC568EC992D8ECC1F48C00351A
+// LINT_TAG 341D16C84DDE7DE828D660F69FA8F7F62F14CCD3D8CE0CA9335C4D42BA117EC2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1175,6 +1175,62 @@ public class ValidationService {
             }
         }
 
+        return resultPair;
+    }
+
+    public ResultAndMessage validateComplaintCode(String value, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        if (commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            // as the field is a dropdown field and use can not type/copy-paste value into the field, the validation checks whether the field has any value of not
+            resultPair.isSuccessful = (!isNullorEmpty(value));
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "complaintCode", value);
+            }
+        }
+        return resultPair;
+    }
+
+    public ResultAndMessage validateEnvironmentCode(String value, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        if (commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            // as the field is a dropdown field and use can not type/copy-paste value into the field, the validation checks whether the field has any value of not
+            resultPair.isSuccessful = (!isNullorEmpty(value));
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "environment", value);
+            }
+        }
+        return resultPair;
+    }
+
+    public ResultAndMessage validateProductGroup(String value, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        if (commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            // as the field is a dropdown field and use can not type/copy-paste value into the field, the validation checks whether the field has any value of not
+            resultPair.isSuccessful = (!isNullorEmpty(value));
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "productGroup", value);
+            }
+        }
+        return resultPair;
+    }
+
+    public ResultAndMessage validateProductSubGroup(String value, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        if (commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            // as the field is a dropdown field and use can not type/copy-paste value into the field, the validation checks whether the field has any value of not
+            resultPair.isSuccessful = (!isNullorEmpty(value));
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "productSubGroup", value);
+            }
+        }
         return resultPair;
     }
 

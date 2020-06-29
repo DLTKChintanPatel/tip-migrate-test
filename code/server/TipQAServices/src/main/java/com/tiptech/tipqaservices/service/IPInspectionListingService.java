@@ -1,4 +1,4 @@
-// LINT_TAG AF1B4E0D41F6C8BC4BB3EC48D7EC55ED2B1C7B84A8D3A0DF06810EDFF1FACBD5
+// LINT_TAG E588A27377FE38DC49D05E9A4C35258B78D805C42278769753FCD08E814A435E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -328,7 +328,7 @@ public class IPInspectionListingService {
             qOptions.getCriteria().add(sb.toString());
         }
         
-        List<IPInspectRecord> tlist = inspectionDAO.queryIpList(buList, qOptions);
+        List<IPInspectRecord> tlist = inspectionDAO.queryIpList(buList, qOptions, req.getrStatus());
         
         List<IPInspectRecord> reslist = new ArrayList<>();
         for(IPInspectRecord rec : tlist) {
