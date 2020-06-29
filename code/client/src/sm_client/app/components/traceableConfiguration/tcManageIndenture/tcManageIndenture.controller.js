@@ -1,4 +1,4 @@
-// LINT_TAG F15AD7B3A74E815C30A2CC3111DDDD1458E4AD60E0A723F9DD336D1DB5BB1D2F
+// LINT_TAG D087C739FB9BFFE5C99473360A63A852BA998152D48EF74F5AAD1EAB0884C77
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -334,6 +334,40 @@ class TcManageIndentureController extends TraceableConfigurationController {
                 //     break;
                 case "IP":
                     recordSnList = this.nodeMap[nodeText].ipRecList;
+                    if (recordSnList.length > 0) {
+                        this.generateIpQueryDataAndMove(recordSnList);
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
+    moveToRelatedScreenOnGridClick(recordSn, moduleName) {
+        if (recordSn && !this.domain.isShopFloorTc) {
+            let recordSnList = [];
+            switch (moduleName) {
+                case "NC":
+                    recordSnList.push(recordSn);
+                    if (recordSnList.length > 0) {
+                        this.generateNcQueryDataAndMove(recordSnList);
+                    }
+                    break;
+                case "RI":
+                    recordSnList.push(recordSn);
+                    if (recordSnList.length > 0) {
+                        this.generateRiQueryDataAndMove(recordSnList);
+                    }
+                    break;
+                // case "TI":
+                //     recordSnList = this.nodeMap[nodeText].tiList;
+                //     if (recordSnList.length > 0) {
+                //         this.generateIpQueryDataAndMove(recordSnList);
+                //     }
+                //     break;
+                case "IP":
+                    recordSnList.push(recordSn);
                     if (recordSnList.length > 0) {
                         this.generateIpQueryDataAndMove(recordSnList);
                     }
