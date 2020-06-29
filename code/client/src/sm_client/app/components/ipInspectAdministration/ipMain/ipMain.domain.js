@@ -1,4 +1,4 @@
-// LINT_TAG FA95AA3E1C00A67BCAF495126E91C26543DB42CA974B76B68835A623B800ED55
+// LINT_TAG 50CE6AE2A1D4F7C6D1FC8A8ACFFCC22939F129F58BE34519B502A69D0C1C5751
 'use strict';
 
 const IP = new WeakMap();
@@ -11,6 +11,7 @@ class IpMainDomain {
         this.origDetails = {};
         this.ipSelectRow = {};
         this.ipMaintenanceListGridData = [];
+        this.currentIpGridResults = [];
         this.flagChange = false;
         this.gSerialAssign = null;
         this.createIP = false;
@@ -35,12 +36,14 @@ class IpMainDomain {
 
     clear() {
         this.inspectDetails = { "ipRec": {} };
-        this.origDetails = {};
+        this.origDetails = { "ipRec": {} };
         this.ipSelectRow = {};
         this.ipMaintenanceListGridData = [];
+        this.currentIpGridResults = [];
         this.flagChange = false;
         this.createIP = false;
         this.inactiveList = false;
+        this.currentIpRecordIndex = 0;
     }
 
     static factory() {
