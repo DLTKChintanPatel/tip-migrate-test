@@ -1,4 +1,4 @@
-// LINT_TAG 3194E6966AFE3C8DA2BDED7AF8D21D9E71CF7F14C69CE14EA69C19478D61F1BC
+// LINT_TAG 3E432F1233E1CCA55CED5A40DE99E0802C395EB18381FDC324B416C5F8821D1C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2443,7 +2443,8 @@ class ComplaintHandlingController extends ComponentController {
             "salesOrderNumber":     "orgSalesOrderNumber",
             "salesOrderLineNumber": "orgSalesOrderLineNumber",
             "workSupervisor":       "workSupervisor",
-            "caLotQty":             "chQtyCh"
+            "caLotQty":             "chQtyCh",
+            "caSummary":            "chSummary"
         };
         let params = {
             "parentRecord":      chRecord,     //Object from where you want to copy data to CA identification
