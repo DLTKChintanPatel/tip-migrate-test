@@ -1,4 +1,4 @@
-// LINT_TAG 5E9AE2EE3FD80E55E1EE1A9CD87081286F133CB35D8A38DDAA0A670FF7E795F9
+// LINT_TAG 42DF83BB3A48429EC987CD04AB6EC8C5606308518C2B59A2736D9CFB356B324B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1707,5 +1707,23 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
 
         return specificInstructions;
+    }
+
+    public List<GManufacturingPlan> getAllPlanMatchingPartAlternateMrp(String partNumber,
+                                                                       String partRevision,
+                                                                       String alternate,
+                                                                       String mrpRouteRev,
+                                                                       List<String> busienssUnitList,
+                                                                       Long ignoringPlanNumber) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit" ,busienssUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber" ,partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partRevision" ,partRevision));
+        conditions.add(new QueryCondition(isNullorEmpty(alternate) ? ConditionType.NULL: ConditionType.EQ, "alternate", alternate));
+        conditions.add(new QueryCondition(isNullorEmpty(mrpRouteRev) ? ConditionType.NULL: ConditionType.EQ, "mrpRouteRev", mrpRouteRev));
+        if(ignoringPlanNumber != null){
+            conditions.add(new QueryCondition(ConditionType.NE, "planNumber" ,ignoringPlanNumber));
+        }
+        return queryList(GManufacturingPlan.class, conditions);
     }
 }

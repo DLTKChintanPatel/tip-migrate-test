@@ -1,4 +1,4 @@
-// LINT_TAG A7F5E26A9647F1B7174E229B9D11AA735671582F90205F61F5A4147DC8B2223F
+// LINT_TAG 38BAD2E94146F4AC229A58E7541938CEC4A4252BC39B20EDB50D3766E73D3D81
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -549,17 +549,33 @@ public class ManufacturingPlanService {
         return response;
     }
 
+    public GManufacturingPlan findDuplicatePlanMatchingHeaders(GManufacturingPlan plan) {
+        GManufacturingPlan duplicatePlan = null;
+        List<GManufacturingPlan> matchedPlans = manufacturingPlanDAO.getAllPlanMatchingPartAlternateMrp(
+                plan.getPartNumber(),
+                plan.getPartRevision(),
+                plan.getAlternate(),
+                plan.getMrpRouteRev(),
+                businessUnitService.getBusinessUnitList(plan.getBusinessUnit()),
+                plan.getPlanNumber()
+        );
+        if(matchedPlans != null && !matchedPlans.isEmpty()) {
+            duplicatePlan = matchedPlans.get(0);
+        }
+        return duplicatePlan;
+    }
+
     public RoutingUpdateResponseDTO addRouteToPlan(MfgPlanApplyRoutingStepsRequestDTO req) throws SQLException, Throwable {
         RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
-        if(req.getRouteCode().getMrpRouteRev() != null) {
-            List<GRouteCode> plansWithSameRouteCodeAndMrpRev = gRouteCodeDAO.getRouteCodeAssociatedToSomePlanByrouteCodeAndMrpRev(req.getRouteCode().getRouteCode(),
-                    req.getRouteCode().getMrpRouteRev(), req.getRouteCode().getBusinessUnit());
-            if(plansWithSameRouteCodeAndMrpRev != null && plansWithSameRouteCodeAndMrpRev.size() > 0) {
-                response.setMessage("DUPLICATE_PLAN_EXISTS_WITH_ROUTE_CODE_AND_MRP_ROUTE_REV");
-                response.setRouteCode(plansWithSameRouteCodeAndMrpRev.get(0));
-                return response;
-            }
-        }
+//        if(req.getRouteCode().getMrpRouteRev() != null) {
+//            List<GRouteCode> plansWithSameRouteCodeAndMrpRev = gRouteCodeDAO.getRouteCodeAssociatedToSomePlanByrouteCodeAndMrpRev(req.getRouteCode().getRouteCode(),
+//                    req.getRouteCode().getMrpRouteRev(), req.getRouteCode().getBusinessUnit());
+//            if(plansWithSameRouteCodeAndMrpRev != null && plansWithSameRouteCodeAndMrpRev.size() > 0) {
+//                response.setMessage("DUPLICATE_PLAN_EXISTS_WITH_ROUTE_CODE_AND_MRP_ROUTE_REV");
+//                response.setRouteCode(plansWithSameRouteCodeAndMrpRev.get(0));
+//                return response;
+//            }
+//        }
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GRouteCode routeCode = gRouteCodeDAO.getRouteCode(
                 req.getRouteCode().getRouteCode(),
@@ -585,7 +601,13 @@ public class ManufacturingPlanService {
         if(!isNullorEmpty(routeCode.getMrpRouteRev())) {
             plan.setMrpRouteRev(routeCode.getMrpRouteRev());
         }
-        
+
+        GManufacturingPlan duplicateManufacturingPlan = findDuplicatePlanMatchingHeaders(plan);
+        if(duplicateManufacturingPlan != null) { // means found
+            response.setMessage("DUPLICATE_PLAN_EXISTS_WITH_PART_NUMBER_PART_REVISION_ALTERNATE_AND_MRP_REVISION");
+            response.setDuplicatePlanDetails(duplicateManufacturingPlan);
+            return response;
+        }
 //        SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
 //        savePlanReq.setManufacturingPlan(plan);
 //        savePlanReq.setPlanningApprovalType(plan.getPlanningApprovalType());

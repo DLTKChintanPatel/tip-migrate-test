@@ -1,4 +1,4 @@
-// LINT_TAG 68FB7C0B65EF6E522FCD409FDC5CC729BAB622C9F3895E85D2E0D3DA7C68BB98
+// LINT_TAG FFBDFAAC3AA696C0EBBF0ABA87A34F05B61A79A52465B1034ED8A4378EDC95F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -18,6 +19,7 @@ import java.util.List;
 public class RoutingUpdateResponseDTO extends BaseDTO{
     private GRouteCode routeCode;
     private List<GRouteOperationSteps> operationSteps;
+    private GManufacturingPlan duplicatePlanDetails;
 
     public GRouteCode getRouteCode() {
         return routeCode;
@@ -33,5 +35,13 @@ public class RoutingUpdateResponseDTO extends BaseDTO{
 
     public void setOperationSteps(List<GRouteOperationSteps> operationSteps) {
         this.operationSteps = operationSteps;
+    }
+
+    public GManufacturingPlan getDuplicatePlanDetails() {
+        return duplicatePlanDetails;
+    }
+
+    public void setDuplicatePlanDetails(GManufacturingPlan duplicatePlanDetails) {
+        this.duplicatePlanDetails = duplicatePlanDetails;
     }
 }
