@@ -1,4 +1,4 @@
-// LINT_TAG 2E9F52A9985FAE4817F80164FF9A42CD633B96EBA755B71F2516048EAE37C730
+// LINT_TAG 3CE4910ADB60FA11CFACA6046950738307C7D16D98031F53BAEA56380BB6F6F2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -80,7 +80,7 @@ class IpMaintenanceController extends ComponentController {
     setConditionalValues () {
         this.myType = this.getIPType( this.newRec.typeCode );
 
-        if ( this.myType.defaultManProcRefToWo === 'T' ) {
+        if ( this.myType && this.myType.defaultManProcRefToWo === 'T' ) {
             this.newRec.mfgProcessRef = this.newRec.workOrder;
         } else {
             this.newRec.mfgProcessRef = "";
