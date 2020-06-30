@@ -1,4 +1,4 @@
-// LINT_TAG 6F381B70A381279A76D79EF9A250D3824CF514A93E675C32B2501EDEA8859B54
+// LINT_TAG 3EEFE37ADC5A76C53AC548E0F6437F6B5EAAA6BA380D529F3436A4115527F44C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7666,7 +7666,7 @@ public class ReceivingInspectionService {
         newSampRelation.setrStatus("A");
         newSampRelation.setCurrLevel(currentLevel);
         newSampRelation.setUseAsSamp("T");
-        newSampRelation.setDiscontinue("T");
+        newSampRelation.setDiscontinue("F");
 
         sampleRelations.add(newSampRelation);
         riMasterDAO.saveUpdateRiSmapleLevel(sampleRelations, riMasterPk);
