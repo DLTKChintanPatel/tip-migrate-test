@@ -1,4 +1,4 @@
-// LINT_TAG 1ADEF8BBFCD137A5DBA1CFA0F53EC8E19875603E3BCDDD0673DE133CA5C7D520
+// LINT_TAG A8ADD9CD06386AF2EC306568BE3BA3A94D3E3AE64C92B3678EFF176B3105BA89
 'use strict';
 import {
     cloneDeep,
@@ -334,7 +334,15 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' },
                 { 'displayKey': 'CORRECT.DATE_RESPONSE_DUE', 'displayValue': 'Date Response Due' },
                 { 'displayKey': 'CORRECT.DATE_EXTENDED', 'displayValue': 'Date Extended' },
-                { 'displayKey': 'CORRECT.DATE_ACTION_DUE', 'displayValue': 'Date Action Due' }
+                { 'displayKey': 'CORRECT.DATE_ACTION_DUE', 'displayValue': 'Date Action Due' },
+                { 'displayKey': 'CORRECT.CUSTOMER_NUMBER', 'displayValue': 'Customer Number' },
+				{ 'displayKey': 'CORRECT.CUSTOMER_CANUMBER', 'displayValue': 'Customer CA Number' },
+                { 'displayKey': 'CORRECT.CA_CONTRACT', 'displayValue': 'Contract' },
+                { 'displayKey': 'CORRECT.CA_PRIORITY', 'displayValue': 'Priority' },
+                { 'displayKey': 'CORRECT.CA_END_ITEM_SN', 'displayValue': 'CA End Item SN' },
+                { 'displayKey': 'CORRECT.CA_DRAW_NUM', 'displayValue': 'Drawing Number' },
+                { 'displayKey': 'CORRECT.CA_DRAW_REV', 'displayValue': 'Drawing Revision' }
+
             ];
         }
         if (moduleType == 'NC') {
@@ -359,7 +367,18 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'NONCONFORM.NC_SUMMARY', 'displayValue': 'NC Summary' },
                 { 'displayKey': 'NONCONFORM.WHO_MODIFIED', 'displayValue': 'Revised By' },
                 { 'displayKey': 'WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL', 'displayValue': 'Revised By Details' },
-                { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' }
+                { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' },
+                { 'displayKey': 'NONCONFORM.CUSTOMER_NUMBER', 'displayValue': 'Customer Number' },
+                { 'displayKey': 'NONCONFORM.NC_LOT_QTY', 'displayValue': 'Lot Qty' },
+                { 'displayKey': 'NONCONFORM.NC_QTY_INSP', 'displayValue': 'Inspected Quantity' },
+                { 'displayKey': 'NONCONFORM.NC_DRAW_NUM', 'displayValue': 'Drawing Number' },
+                { 'displayKey': 'NONCONFORM.NC_DRAW_REV', 'displayValue': 'Drawing Revision' },
+                { 'displayKey': 'NONCONFORM.NC_FACTORY_CODE', 'displayValue': 'Factory Code' },
+                { 'displayKey': 'NONCONFORM.NC_TOOL_NUM', 'displayValue': 'Asset Number' },
+                { 'displayKey': 'NONCONFORM.FRACAS_IDENTIFIER', 'displayValue': 'Fracas Identifier' },
+                { 'displayKey': 'NONCONFORM.CUSTOMER_NCNUMBER', 'displayValue': 'Customer NC Number' },
+                { 'displayKey': 'NONCONFORM.WORK_CENTER', 'displayValue': 'Work Center' }
+
             ];
         } else if (moduleType == 'DM') {
             return [
@@ -398,7 +417,14 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'CH_IDENTIFICATION.CH_SUMMARY', 'displayValue': 'CH Summary' },
                 { 'displayKey': 'CH_IDENTIFICATION.WHO_MODIFIED', 'displayValue': 'Revised By' },
                 { 'displayKey': 'WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL', 'displayValue': 'Revised By Details' },
-                { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' }
+                { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' },
+                { 'displayKey': 'CH_IDENTIFICATION.REPORTED_BY_NAME', 'displayValue': 'Reported By Name' },
+                { 'displayKey': 'CH_IDENTIFICATION.REPORTED_BY_OCCUP', 'displayValue': 'Reported By Title/Occupation' },
+                { 'displayKey': 'CH_IDENTIFICATION.REPORTED_BY_EMAIL', 'displayValue': 'Reported By Email' },
+                { 'displayKey': 'CH_IDENTIFICATION.CH_QTY_CH', 'displayValue': 'Complaint Qty' },
+                { 'displayKey': 'CH_IDENTIFICATION.CH_DATE_AWARE', 'displayValue': 'Date Aware' },
+                { 'displayKey': 'CH_IDENTIFICATION.SOURCE_CODE', 'displayValue': 'Source Code' },
+
             ];
         }
         if (moduleType == 'TCM') {

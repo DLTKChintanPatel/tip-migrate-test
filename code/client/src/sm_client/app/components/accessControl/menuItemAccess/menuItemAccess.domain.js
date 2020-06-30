@@ -1,4 +1,4 @@
-// LINT_TAG 7D33B9DB22013DC13CBC8CCE6DA375D0656FBD44CB76DDD4C1C47D5652ECEAA7
+// LINT_TAG F96003D2E154D88946A735C71E73AF792424C600A92FB1C6934B3A7A07198DAD
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -10,33 +10,33 @@ class MenuItemAccessDomain {
     }
 
     initializeDomain() {
-      this.securityGroupGridData = [];
-      this.firstLoad = true;
-      this.currentRecordIndex = 0;
-      this.currentSelectedSecurityGroupRecord = {};
-      this.currentSecurityGroupGridResults = [];
-      this.saveDataDisable = true;
-      this.isDataModified = false;
-      this.deleteDisable = true;
-      this.createNewDisable = true;
-      this.isCopyHeaderDisable = true;
-      this.reactivateDisable = true;
-      this.auditTrailDisable = true;
-      this.isCreatingNewSpecificInstruction = false;
-      this.moduleList = [];
-      this.currentSelectedModule="";
-      this.accessTypeChanged = false;
+        this.securityGroupGridData = [];
+        this.firstLoad = true;
+        this.currentRecordIndex = 0;
+        this.currentSelectedSecurityGroupRecord = {};
+        this.currentSecurityGroupGridResults = [];
+        this.saveDataDisable = true;
+        this.isDataModified = false;
+        this.deleteDisable = true;
+        this.createNewDisable = true;
+        this.isCopyHeaderDisable = true;
+        this.reactivateDisable = true;
+        this.auditTrailDisable = true;
+        this.isCreatingNewSpecificInstruction = false;
+        this.moduleList = [];
+        this.currentSelectedModule = "";
+        this.accessTypeChanged = false;
     }
 
     clearDomain() {
-      this.initializeDomain();
+        this.initializeDomain();
     }
 
     dumpToLog() {
         $log.info('menuItemAccess', OC.get(this));
     }
 
-    dataModified(){
+    dataModified() {
         console.log("Data Modified");
     }
 
