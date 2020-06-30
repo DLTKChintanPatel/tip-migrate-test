@@ -336,7 +336,7 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'CORRECT.DATE_EXTENDED', 'displayValue': 'Date Extended' },
                 { 'displayKey': 'CORRECT.DATE_ACTION_DUE', 'displayValue': 'Date Action Due' },
                 { 'displayKey': 'CORRECT.CUSTOMER_NUMBER', 'displayValue': 'Customer Number' },
-				{ 'displayKey': 'CORRECT.CUSTOMER_CANUMBER', 'displayValue': 'Customer CA Number' },
+                { 'displayKey': 'CORRECT.CUSTOMER_CANUMBER', 'displayValue': 'Customer CA Number' },
                 { 'displayKey': 'CORRECT.CA_CONTRACT', 'displayValue': 'Contract' },
                 { 'displayKey': 'CORRECT.CA_PRIORITY', 'displayValue': 'Priority' },
                 { 'displayKey': 'CORRECT.CA_END_ITEM_SN', 'displayValue': 'CA End Item SN' },
@@ -394,9 +394,15 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'DM_DOCUMENT.BUSINESS_UNIT', 'displayValue': 'Business Unit' },
                 { 'displayKey': 'DM_DOCUMENT.OWNER', 'displayValue': 'Owner' },
                 { 'displayKey': 'DM_OWNER.FIRSTNAME_LASTNAME_EMAIL', 'displayValue': 'Owner Details' },
+                { 'displayKey': 'DM_DOCUMENT.DOC_AUTHOR', 'displayValue': 'Author' },
                 { 'displayKey': 'DM_DOCUMENT.WHO_MODIFIED', 'displayValue': 'Revised By' },
                 { 'displayKey': 'WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL', 'displayValue': 'Revised By Details' },
-                { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' }
+                { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' },
+                { 'displayKey': 'DM_DOCUMENT.CHECKEDOUT_BY', 'displayValue': 'Checked out By' },
+                { 'displayKey': 'DM_DOCUMENT.DATE_CHECKEDOUT', 'displayValue': 'Date Checked Out' },
+                { 'displayKey': 'DM_DOCUMENT.PROJECT', 'displayValue': 'Project' },
+                { 'displayKey': 'DM_DOCUMENT.DM_CATEGORY', 'displayValue': 'DM Category' },
+                { 'displayKey': 'DM_DOCUMENT.DEPT_NUMBER', 'displayValue': 'Dept Number' },
             ];
         }
         if (moduleType == 'CH') {
@@ -422,6 +428,7 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'CH_IDENTIFICATION.REPORTED_BY_OCCUP', 'displayValue': 'Reported By Title/Occupation' },
                 { 'displayKey': 'CH_IDENTIFICATION.REPORTED_BY_EMAIL', 'displayValue': 'Reported By Email' },
                 { 'displayKey': 'CH_IDENTIFICATION.CH_QTY_CH', 'displayValue': 'Complaint Qty' },
+                { 'displayKey': 'CH_IDENTIFICATION.CH_LOT_QTY', 'displayValue': 'Lot Qty' },
                 { 'displayKey': 'CH_IDENTIFICATION.CH_DATE_AWARE', 'displayValue': 'Date Aware' },
                 { 'displayKey': 'CH_IDENTIFICATION.SOURCE_CODE', 'displayValue': 'Source Code' },
 
