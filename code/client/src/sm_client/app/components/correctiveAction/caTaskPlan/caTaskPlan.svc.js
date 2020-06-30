@@ -1,4 +1,4 @@
-// LINT_TAG BEAFB0F1FB219CA43F173CAC13148999388FDF70BF6EBA1CB12974BC00FA2278
+// LINT_TAG 7A4D59B5F8249FD46B901C5CE82CF2AFC783574B24C1A140E929C9BB394207AB
 'use strict';
 class caTaskPlanService {
     constructor ( dataService ) {
@@ -109,14 +109,17 @@ class caTaskPlanService {
             {
                 "alignment":    'center',
                 "dataField":    'dateVerified',
-                "allowEditing": false,
-                "caption":      lang.DATE_COMPLETED
+                "dataType":     "date",
+                "caption":      lang.DATE_COMPLETED,
+                "cssClass":     ( self.caPwadmin.alwEditTaskPlanFlw === 'T' && self.caData.caTypes.editTaskPlanDateComplete === 'T' && self.caRecord.caStatus === 'WFL' ) ? '' : 'readonly',
+                "allowEditing": ( self.caPwadmin.alwEditTaskPlanFlw === 'T' && self.caData.caTypes.editTaskPlanDateComplete === 'T' && self.caRecord.caStatus === 'WFL' ) ? true : false
             },
             {
                 "alignment":    'center',
                 "dataField":    'verifiedBy',
-                "allowEditing": false,
                 "caption":      lang.COMPLETED_BY,
+                "cssClass":     ( self.caPwadmin.alwEditTaskPlanFlw === 'T' && self.caData.caTypes.editTaskPlanDateComplete === 'T' && self.caRecord.caStatus === 'WFL' ) ? '' : 'readonly',
+                "allowEditing": ( self.caPwadmin.alwEditTaskPlanFlw === 'T' && self.caData.caTypes.editTaskPlanDateComplete === 'T' && self.caRecord.caStatus === 'WFL' ) ? true : false,
                 "cellTemplate": (container, options) => {
                     if (options.data.verifiedBy) {
                         container.append(`${options.data.verifiedBy} `);
