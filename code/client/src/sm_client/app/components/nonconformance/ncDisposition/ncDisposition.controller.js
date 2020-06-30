@@ -1,4 +1,4 @@
-// LINT_TAG 4FD38A79095AE05E8F5B6E2190E69014D286B57DF99F6BF8D572B092FA961CD4
+// LINT_TAG 2464DB981DF7D96B7A0036A789B20079ABB7385198E911FE3CD2FB5377A08F58
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1611,7 +1611,7 @@ class ncDispositionController extends NonconformanceController {
                                         self.dataLoading = false;
                                     }, 250);
                                 }
-                                if (currentLineD && currentLineD.disposition && (!currentLineD.nclineDPk || currentLineD.nclineDPk == 0)) {
+                                if (currentLineD && currentLineD.disposition) {
                                     this.checkAddTaskTemplate();
                                 } else {
                                     resolve([]);
