@@ -1,4 +1,4 @@
-// LINT_TAG 14163FB1AE929D041F8B4ABB1F55D345A66BE3802EAA22FBFC07AEBB65CE1747
+// LINT_TAG C36F641C9E7C67C4C0E30480ECC8CE304303A7EB2BCA86CFE3379942C28224B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5914,9 +5914,8 @@ public class InterfaceToTipQaDataService {
             }
         } finally {
             agentLog.pushAgentLog(logs, true);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                    agentRecordProcessCount + " Records have been processed by the Receiver Agent",
-                    logs);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentRecordProcessCount + " Records have been processed by the Receiver Agent");
         }
     }
 
