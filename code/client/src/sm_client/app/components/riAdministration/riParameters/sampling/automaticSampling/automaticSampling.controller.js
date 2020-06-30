@@ -30,7 +30,7 @@ class AutomaticSamplingController extends RiParametersController {
 
     loadOptions() {
         this.riInitAutoLevelOptions = [];
-        if(this.domain && this.domain.autoInspectionList) {}
+        if (this.domain && this.domain.autoInspectionList) {
             this.riInitAutoLevelOptions = angular.copy(this.domain.autoInspectionList
                 .filter(level => level.sampleType == 'AUTO')
                 .map(level => {
@@ -40,7 +40,7 @@ class AutomaticSamplingController extends RiParametersController {
                     };
                 }));
             this.riInitAutoLevelOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
-    }
+        }
         this.z14InitSampLvlOptions = [
             { "label": `Z14R - ${this.vari[0].Z14_REDUCED}`, "level": 'Z14R' },
             { "label": `Z14N - ${this.vari[0].Z14_NORMAL}`, "level": 'Z14N' },
