@@ -1,4 +1,4 @@
-// LINT_TAG 8553AA51640B1B8EC67175A35B66792C89C661B1CE5A561EFADBDD9B70CD1661
+// LINT_TAG 4B90DE7BAED98E845B45F951D172DDC99C9B6F5054999406979B5039C6A50AB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -709,8 +709,8 @@ public class InterfaceService {
                 classes.add(columnsSet1);
                 break;
             case "Routing":
-                columnsSet1 = getAgentMaintenanceGridColumns(StgOperation.class,"operaion");
-                columnsSet2 = getAgentMaintenanceGridColumns(StgRouting.class,"routing");
+                columnsSet1 = getAgentMaintenanceGridColumns(StgRouting.class,"routing");
+                columnsSet2 = getAgentMaintenanceGridColumns(StgOperation.class,"operaion");
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
                 break;
