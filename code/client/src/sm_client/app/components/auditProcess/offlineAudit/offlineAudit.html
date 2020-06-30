@@ -280,9 +280,9 @@
                 });
 
                 function fillMemoText(id){    
-                    $('#criteriaInstructions').text("");
+                    $('#criteriaInstructions').html("");
                     $('#criteriaResults').val("");
-                    $('#criteriaInstructions').text(criteriaList[id].memo.instructionText);
+                    $('#criteriaInstructions').html(criteriaList[id].memo.instructionText);
                     $('#criteriaResults').val(criteriaList[id].memo.resultText);
                 }
 
