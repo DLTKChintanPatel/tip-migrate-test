@@ -96,6 +96,7 @@ class RiParametersController extends ComponentController {
                     this.domain.currentRiSetupSn = this.domain.currentSelectedRevision.risetupSn;
                     this.domain.revisionHistoryData = angular.copy(data.historyList);
                     this.domain.inspectionLevelList = data.inspectionLevelList;
+                    this.domain.autoInspectionList = data.autoInspectionList;
                     this.domain.methodList = data.methodList;
                     this.domain.operationStati = data.operationStati;
                     this.dfltCritStatusOptions = this.domain.operationStati.map(row => row.statusCode);
