@@ -1,4 +1,4 @@
-// LINT_TAG 3A0F2AE30CE4569C031F2B4523E4F0D87C23D819F95B7333C9D2CE6F75FF52D8
+// LINT_TAG 729ADAE7B0A272D1CE39BA913C26C6194D2B1F17259E6DC8B487DDE776E8DFD7
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -609,7 +609,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                     this.enableDisableFields();
                     // this.disableChQtyFldIfSerialized();
 
-                    if (this.isChUpdating) {
+                    if (this.domain.isChUpdating) {
                         this.updateViews();
                         this.domain.isChUpdating = false;
                         this.isChUpdating = false;
