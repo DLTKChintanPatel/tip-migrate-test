@@ -1,4 +1,4 @@
-// LINT_TAG 744F7CB0B702F779BF2D0C1B64EE377C73865F6F2CEA7265A6758740FA64D9CB
+// LINT_TAG C7713FE0E55FF95A80801736C82D20F2B887F299C2BDF12CC073759D525B04A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -358,6 +358,7 @@ public class NcTypeDAO extends BaseDAO {
         
         sql.append("SELECT TE.NC_TYPE_TASK_PLAN_TEMPLATE_PK, TE.NC_TYPE, TE.TEMPLATE_NAME, TE.DISPOSITION, TE.BUSINESS_UNIT, TU.WHO_MODIFIED, TU.DATE_MODIFIED");
         sql.append(" FROM NC_TYPE_TASK_PLAN_TEMPLATE TE LEFT JOIN NC_TASK_PLAN_TEMPLATE_UPPER TU ON TE.TEMPLATE_NAME = TU.TEMPLATE_NAME");
+        sql.append(" AND TE.BUSINESS_UNIT = TU.BUSINESS_UNIT");
         sql.append(" WHERE TE.NC_TYPE = :ncType AND TE.BUSINESS_UNIT IN (:businessUnits)");
         
         Session session = sessionFactory.getCurrentSession();

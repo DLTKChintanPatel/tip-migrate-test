@@ -3920,7 +3920,7 @@ public class ReceivingInspectionService {
         response.setInspectionLevelList(gSampleLevelsDAO.getInspectionLevelList(session, req.getBusinessUnit(), "", ""));
         response.setMethodList(gSamplePlanDAO.getSamplePlanList(session, req.getBusinessUnit(), "RI"));
         response.setOperationStati(gOperationStatusDAO.getOperationStatusList(session, buList, "RI"));
-
+        response.setAutoInspectionList(gAutoLevelDAO.getAutoLevelsList(userInfo.getBusinessUnit()));
         return response;
     }
 
