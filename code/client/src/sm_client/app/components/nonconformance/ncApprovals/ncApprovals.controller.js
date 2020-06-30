@@ -1,4 +1,4 @@
-// LINT_TAG D90D0B486BDCE705FB8EEF61D5E74C0EFDECDA6D9507F1C6DE4B78D7EBA7C450
+// LINT_TAG F8ECEA7E7DF77AF2DDEE6CD17A026FAEECBC9414B998EC3714EAF252826EB5DA
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -300,6 +300,8 @@ class NcApprovalsController extends NonconformanceController {
     }
 
     addMemoText () {
+        this.previousComments = this.ncData.descriptionText;
+        this.previousMemoAttachemnt = this.ncRecord.attachGrpAppr;
         this.updatecommentsAttachSettings.attachmentGrp = this.ncRecord.attachGrpAppr;
         super.lockNc(this.ncRecord.ncsn);
         angular.element( '#approvalCommentsModel' ).modal( 'show' );
@@ -321,6 +323,8 @@ class NcApprovalsController extends NonconformanceController {
                 this.ncRecord = data.ncRecord;
                 this.domain.ncData.ncRecord = this.ncRecord;
                 super.unlockNc(this.ncRecord.ncsn);
+                this.previousComments = this.ncData.descriptionText;
+                this.previousMemoAttachemnt = this.ncRecord.attachGrpAppr;
                 angular.element( '#approvalCommentsModel' ).modal( 'hide' );
             } );
     }
@@ -1189,6 +1193,11 @@ class NcApprovalsController extends NonconformanceController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    clearComments() {
+        this.ncData.descriptionText = this.previousComments;
+        this.ncRecord.attachGrpAppr = this.previousMemoAttachemnt;
     }
 }
 export default NcApprovalsController;

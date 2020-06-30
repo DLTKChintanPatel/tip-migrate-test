@@ -1,4 +1,4 @@
-// LINT_TAG D087C739FB9BFFE5C99473360A63A852BA998152D48EF74F5AAD1EAB0884C77
+// LINT_TAG CDB75320F6FF9096EE84490DAEC9F3748718CE479913B2C0321E136CB5E215B1
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -349,13 +349,13 @@ class TcManageIndentureController extends TraceableConfigurationController {
             let recordSnList = [];
             switch (moduleName) {
                 case "NC":
-                    recordSnList.push(recordSn);
+                    recordSnList.push({ "ncnumber": recordSn });
                     if (recordSnList.length > 0) {
                         this.generateNcQueryDataAndMove(recordSnList);
                     }
                     break;
                 case "RI":
-                    recordSnList.push(recordSn);
+                    recordSnList.push({ "receiverNumber": recordSn });
                     if (recordSnList.length > 0) {
                         this.generateRiQueryDataAndMove(recordSnList);
                     }
@@ -367,7 +367,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
                 //     }
                 //     break;
                 case "IP":
-                    recordSnList.push(recordSn);
+                    recordSnList.push({ "ipsn": recordSn });
                     if (recordSnList.length > 0) {
                         this.generateIpQueryDataAndMove(recordSnList);
                     }

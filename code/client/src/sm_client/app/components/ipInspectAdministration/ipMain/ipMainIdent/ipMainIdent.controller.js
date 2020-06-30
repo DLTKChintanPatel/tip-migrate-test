@@ -1,4 +1,4 @@
-// LINT_TAG EE5AD6C2C22B26F51FAE1B8241210D4A69A9F4B24321A4D2C87E8F41E51343C4
+// LINT_TAG EF601F56C77EEFB48997B4DDA51F0C4118094B2DD59F2CA5AB20C75DE0B3CA6A
 'use strict';
 
 import $log from 'hlog';
@@ -699,7 +699,6 @@ class IpMainIdentController extends IpMainController {
             } else {
                 this.domain.inspectDetails = data;
                 angular.copy(this.domain.inspectDetails, this.domain.origDetails);
-                this.domain.ipMaintenanceListGridData.push(this.domain.inspectDetails.ipRec);
                 if (this.domain.createIP) {
                     this.updateOrAddInGrid();
                 }
@@ -1553,11 +1552,13 @@ class IpMainIdentController extends IpMainController {
     }
 
     setConditionalValues () {
-        this.myType = this.getIPType(this.domain.inspectDetails.ipRec.typeCode);
-        if (this.myType.defaultManProcRefToWo === 'T') {
-            this.domain.inspectDetails.ipRec.mfgProcessRef = this.domain.inspectDetails.ipRec.workOrder;
-        } else {
-            this.domain.inspectDetails.ipRec.mfgProcessRef = "";
+        if (this.domain.inspectDetails.ipRec.ipsn) {
+            this.myType = this.getIPType(this.domain.inspectDetails.ipRec.typeCode);
+            if (this.myType && this.myType.defaultManProcRefToWo === 'T') {
+                this.domain.inspectDetails.ipRec.mfgProcessRef = this.domain.inspectDetails.ipRec.workOrder;
+            } else {
+                this.domain.inspectDetails.ipRec.mfgProcessRef = "";
+            }
         }
     }
 

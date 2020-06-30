@@ -1,4 +1,4 @@
-// LINT_TAG EA8D684C06F685A323A0AA2AE8C45E179DD406054EDA8C89BAA41DFC8C3E2BC1
+// LINT_TAG 210A1DE5A1FE8766071A96DEE8DAB1B3D150E553575553C3CD323D5391D6C665
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -406,7 +406,7 @@ class IpInspectController extends ComponentController {
     setConditionalValues () {
         this.myType = this.getIPType( this.newRec.typeCode );
 
-        if ( this.myType.defaultManProcRefToWo === 'T' ) {
+        if ( this.myType && this.myType.defaultManProcRefToWo === 'T' ) {
             this.newRec.mfgProcessRef = this.newRec.workOrder;
         } else {
             this.newRec.mfgProcessRef = "";
