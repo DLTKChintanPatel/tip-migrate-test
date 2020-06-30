@@ -1,9 +1,10 @@
-// LINT_TAG EA8597775E2BDDD4AF2405EB0331A273F12275CE6A48533D60C27BB3E4E6746B
+// LINT_TAG 41844BD1A37F3F77FA80585338125C17858E1561A41FC00DA68206D7BFE7D006
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodesResponseDTO;
@@ -13,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -40,8 +42,13 @@ public class SupplierService {
             gVendor = gVendorDAO.getGVendor(requestDTO.getSupplier(), requestDTO.getBusinessUnit());
         }
         if (requestDTO.getSupplier().contentEquals("%") || !isNull(gVendor)) {
-            List<String> resultList = supplierDAO.getSupplierSiteCodesWithReports(requestDTO.getSupplier(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getUseForReports());
-            response.setSiteCodes(resultList);
+            List<GVendorSites> gVendorSitesList = supplierDAO.getSupplierSiteCodesWithReports(requestDTO.getSupplier(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), requestDTO.getUseForReports());
+            response.setgVendorSitesList(gVendorSitesList);
+            List<String> siteCodes = new ArrayList<>();
+            for(GVendorSites gVendorSites : gVendorSitesList) {
+                siteCodes.add(gVendorSites.getSiteCode());
+            }
+            response.setSiteCodes(siteCodes);
             response.setgVendor(gVendor);
         }
         else {
