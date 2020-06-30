@@ -1,4 +1,4 @@
-// LINT_TAG A12C88479A0195B8D056021E7F53E02AA2F9543C99DCC59B57A96D9F36C6230F
+// LINT_TAG 75E86D5B182B086EC5C51A9691886AADF12F4CAD87C6A3BC90C6A5A2EC561B1A
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -485,14 +485,6 @@ class maintainenceController extends configurationInterface {
                 break;
             case "Routing":
                 agent = {
-                    "grid": "operation"
-                };
-                this.agentGrids.push(agent);
-                this.agentParentGrids.push(agent);
-                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
-                this.arrayOfGridColumns[agent.grid] = [];
-                this.gridLabel[agent.grid] = this.vari[0].OPERATION;
-                agent = {
                     "grid": "routing"
                 };
                 this.agentGrids.push(agent);
@@ -500,6 +492,15 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].ROUTING;
+
+                agent = {
+                    "grid": "operation"
+                };
+                this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].OPERATION;
                 break;
             case "SpecificCriteria":
                 agent = {
