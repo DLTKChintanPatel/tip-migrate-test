@@ -1,4 +1,4 @@
-// LINT_TAG 88FA833E5E730DA365E7B0E387CB8A97BE58662C09F308FEE2EA75008E11DA29
+// LINT_TAG EF601F56C77EEFB48997B4DDA51F0C4118094B2DD59F2CA5AB20C75DE0B3CA6A
 'use strict';
 
 import $log from 'hlog';
@@ -1554,7 +1554,7 @@ class IpMainIdentController extends IpMainController {
     setConditionalValues () {
         if (this.domain.inspectDetails.ipRec.ipsn) {
             this.myType = this.getIPType(this.domain.inspectDetails.ipRec.typeCode);
-            if (this.myType.defaultManProcRefToWo === 'T') {
+            if (this.myType && this.myType.defaultManProcRefToWo === 'T') {
                 this.domain.inspectDetails.ipRec.mfgProcessRef = this.domain.inspectDetails.ipRec.workOrder;
             } else {
                 this.domain.inspectDetails.ipRec.mfgProcessRef = "";
