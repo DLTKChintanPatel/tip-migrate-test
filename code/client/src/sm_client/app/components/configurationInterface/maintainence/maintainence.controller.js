@@ -1,4 +1,4 @@
-// LINT_TAG 75E86D5B182B086EC5C51A9691886AADF12F4CAD87C6A3BC90C6A5A2EC561B1A
+// LINT_TAG A12C88479A0195B8D056021E7F53E02AA2F9543C99DCC59B57A96D9F36C6230F
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -492,7 +492,6 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].ROUTING;
-
                 agent = {
                     "grid": "operation"
                 };
@@ -884,8 +883,8 @@ class maintainenceController extends configurationInterface {
                 saveRequest.stgRepairOrderData = toBeSavedOrUpdatedRows[0];
                 break;
             case "Routing":
-                saveRequest.stgOperationData = toBeSavedOrUpdatedRows[0];
-                saveRequest.stgRouteCodeData = toBeSavedOrUpdatedRows[1];
+                saveRequest.stgOperationData = toBeSavedOrUpdatedRows[1];
+                saveRequest.stgRouteCodeData = toBeSavedOrUpdatedRows[0];
                 break;
             case "SNAssign":
                 saveRequest.intSnTransStampData = toBeSavedOrUpdatedRows[0];
@@ -1380,11 +1379,11 @@ class maintainenceController extends configurationInterface {
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgRepairOrderData ? agentGridData.stgRepairOrderData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "Routing":
-                if (parentGrid == 'operation') {
-                    this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgOperationData ? agentGridData.stgOperationData : [];
+                if (parentGrid == 'routing') {
+                    this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgRouteCodeData ? agentGridData.stgRouteCodeData : [];
                     return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-                } else if (parentGrid == 'routing') {
-                    this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgRouteCodeData ? agentGridData.stgRouteCodeData : [];
+                } else if (parentGrid == 'operation') {
+                    this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgOperationData ? agentGridData.stgOperationData : [];
                     return this.agentMaintenanceGrid[this.agentGrids[1].grid];
                 }
                 break;
