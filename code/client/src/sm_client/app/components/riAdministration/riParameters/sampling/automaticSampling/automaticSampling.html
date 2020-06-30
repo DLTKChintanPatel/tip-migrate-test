@@ -23,7 +23,7 @@
                     <div class="col-md-12">
                         <label ng-mouseenter="vm.openHelpInfo('Initial_Auto_level_inserted', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INITIAL_AUTOMATIC_LEVEL_INSERTED_FOR_RECORD_CREATED_BASED_ON_RI_ACTIVITY}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRevision.riInitAutoLevel" class="form-control"
-                            ng-options="type.level as type.label for type in vm.riInitAutoLevelOptions" style="width: 50%;"></select>
+                            ng-options="type.level as type.label for type in vm.riInitAutoLevelOptions" ng-change="vm.valueChanged()" style="width: 50%;"></select>
                     </div>
                 </div>
                 <div class="row" style="">

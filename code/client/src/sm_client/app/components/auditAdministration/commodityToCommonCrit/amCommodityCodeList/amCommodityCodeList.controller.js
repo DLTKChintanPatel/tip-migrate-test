@@ -33,13 +33,16 @@ class AmCommodityCodeListController extends CommodityToCommonRelation {
     getGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.amCommodityCodeListService.getCommodityListGridColumns(this.vari[0]);
-        gridConfig['paging'] = {
-            pageSize: 10
-        }
+        // gridConfig['paging'] = {
+        //     pageSize: 10
+        // }
         gridConfig['height'] = 500
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
         }
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
         gridConfig['onInitialized'] = (e) =>{
             if(!this.isEmpty(this.amcommoditytocommonrelationdomain.commodityGridState)){
                 if(!this.isEmpty(this.amcommoditytocommonrelationdomain.currentCommodityCodeData)){
@@ -82,10 +85,12 @@ class AmCommodityCodeListController extends CommodityToCommonRelation {
                 }
             }
         }
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig['onSelectionChanged'] = (e) => {    
             $log.info('onSelectionChanged', e);
             this.amcommoditytocommonrelationdomain.setCurrentCommodityCodeData(e.selectedRowsData[0]);
             this.updateHeaderInfo(e.selectedRowsData[0]);
+            superOnRowScroll(e);
             
         }
         gridConfig['onRowClick'] = (e) => {
@@ -120,7 +125,7 @@ class AmCommodityCodeListController extends CommodityToCommonRelation {
     changeSelectedRow(){
         let dataGrid = getGridInstance(this.amCommodityCodeListGridContainer);
         dataGrid.selectRows(this.amcommoditytocommonrelationdomain.currentCommodityCodeData, false);
-        this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex );
+        //  this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex );
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
