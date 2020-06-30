@@ -1,4 +1,4 @@
-// LINT_TAG 9E8D64EE8EE5F6B997ED3D26B754543C0A1D69790A910C59306752D9F900F609
+// LINT_TAG D893C236DC3E73A4062FAFC2101B2EA6453A1875B798815D98E0E5DCE923C43D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -478,7 +478,7 @@ public class LookupService {
         FindPartNumberResponseDTO response = new FindPartNumberResponseDTO();
         List<String> buList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         GSetup gSetup = gSetupDAO.getGSetup();
-        List<GItemMaster> gItemMasterList = itemDao.findPartNumberList(buList, request, gSetup.getMaxRecordCount());
+        List<GItemMaster> gItemMasterList = itemDao.findPartNumberList(buList, request, gSetup.getMaxRecordCount(), userInfo.getRestrictSupplier());
         List<GItemMasterExt> itemMasterExt = itemDao.getItemMasterExtList(request.getPartNumber(), buList);
         List<GItemMaster> filteredItemMaster = new ArrayList<>();
         List<ExportItemDTO<GItemMaster>> expitems = new ArrayList<>();
