@@ -1,4 +1,4 @@
-// LINT_TAG D229195248C22790FB1A63A3DAE908C452E2614A223FAC3104FC15A05C56FB2E
+// LINT_TAG BF4A2A01ED712770D9D69B1339557D9CAE6CA1C98A2F7DD2B05EF18469B2D589
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -77,17 +77,15 @@ public class SupplierPerformanceRIQualityService {
         
         qualityPieces.calculate();
 
-        //Lots Qty Accepted = size of riQualityList (List<SupplierRIQuality>) with qtyAccepted > 0
-        qualityLots.setQtyAccepted(new BigDecimal(riQualityList.stream()
-                                    .map(SupplierRIQuality::getQtyAccepted)
-                                    .filter(q -> q != null && q.compareTo(BigDecimal.ZERO) > 0)
-                                    .count()));
-        
         //Lots Qty Rejected = size of riQualityList (List<SupplierRIQuality>) with qtyRejected > 0
         qualityLots.setQtyRejected(new BigDecimal(riQualityList.stream()
                                     .map(SupplierRIQuality::getQtyRejected)
                                     .filter(q -> q != null && q.compareTo(BigDecimal.ZERO) > 0)
                                     .count()));
+
+        //Lots Qty Accepted = size of riQualityList (List<SupplierRIQuality>) with qtyAccepted > 0 and qtyRejected == 0
+        BigDecimal qtyAccepted = BigDecimal.valueOf(riQualityList.size()).subtract(qualityLots.getQtyRejected());
+        qualityLots.setQtyAccepted(qtyAccepted);
         
         qualityLots.calculate();
         
