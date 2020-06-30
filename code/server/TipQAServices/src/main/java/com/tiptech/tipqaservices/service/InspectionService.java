@@ -1,4 +1,4 @@
-// LINT_TAG 3243EA716BB9ECDB1A9F2BEC43C80B6AA467B92636739598A1769C4913EC3341
+// LINT_TAG 45332A26F9E7DFE7203962B29223153D270297C589FA4D65DCC331CB9AAC4BCB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -913,7 +913,7 @@ public class InspectionService {
         if ( isNullorEmpty(reqRec.getInspStatus()) ) {
             reqRec.setInspStatus( "W" );
         } else {
-            if ( reqRec.getDateInsp() == null ) {
+            if ( reqRec.getDateInsp() == null && ("S").equals(reqRec.getInspStatus())) {
                 reqRec.setDateInsp( now );
             }
         }
