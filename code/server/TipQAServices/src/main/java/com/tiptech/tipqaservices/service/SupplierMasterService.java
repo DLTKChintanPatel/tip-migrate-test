@@ -1,4 +1,4 @@
-// LINT_TAG 3F20FF591B382BEADCAB07F490E673358FEC4273BAA5CCB5B2D323DC19074C06
+// LINT_TAG 27D0550DFB8D7F0A89EF59040DABC889AA3B66C993EBDBC06FB528DCCE1FB254
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -382,12 +382,22 @@ public class SupplierMasterService {
     }
             
     private void specialHandlingJoins(QueryOptionsDTO qOptions) {
-//        List<String> joins = qOptions.getJoins();
+        List<String> joins = qOptions.getJoins();
         List<QuerySpecificDTO> specs = qOptions.getSpecialRequests();
 
         for(QuerySpecificDTO entry : specs) {
 
             switch(entry.getName()) {
+                case "SHAND_PART_NUMBER":
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN SR_PART_NUMBER_STATUS ")) {
+                        String join = " LEFT JOIN SR_PART_NUMBER_STATUS ON G_VENDOR.V_NUMBER = SR_PART_NUMBER_STATUS.SUPPLIER_NUMBER AND G_VENDOR.BUSINESS_UNIT = SR_PART_NUMBER_STATUS.BUSINESS_UNIT ";
+                        joins.add(join);
+                    }
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NCLINE_C_HIST ")) {
+                        String join = " LEFT JOIN SR_PN_CERT ON G_VENDOR.V_NUMBER = SR_PN_CERT.SUPPLIER_NUMBER AND SR_PN_CERT.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT ";
+                        joins.add(join);
+                    }
+                    break;
                 default:
                     break;
             }
@@ -427,6 +437,12 @@ public class SupplierMasterService {
                     sql.append(") ");
                     criteria.set(critIdx, sql.toString());
                     break;
+                case "SHAND_PART_NUMBER":
+                    sql.append("( ");
+                    partNumber(sql, curr, qOptions.getLists());
+                    sql.append(") ");
+                    criteria.set(critIdx, sql.toString());
+                    break;
                 default:
                     logger.error("Unknown special handling request: " + crit);
                     if ( "AND".equals(curr.getRelation()) ) {
@@ -442,6 +458,14 @@ public class SupplierMasterService {
             specialHandlingJoins(qOptions);
         }
 
+    }
+
+    private void partNumber(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
+        List<String> columns = new ArrayList<>();
+        columns.add("SR_PART_NUMBER_STATUS.PART_NUMBER");
+        columns.add("SR_PN_CERT.PART_NUMBER");
+        String key = "QBSMpartNumber";
+        queryService.textSpecial(columns, sql, curr, variables, key);
     }
 
     public SupplierListResponseDTO getSupplierList ( QueryRequestDTO req ) throws Throwable {
