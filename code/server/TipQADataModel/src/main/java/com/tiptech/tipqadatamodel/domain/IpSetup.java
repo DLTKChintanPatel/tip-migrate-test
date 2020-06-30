@@ -350,7 +350,9 @@ public class IpSetup  extends DomainBase {
     }
     
     public void setIpInitAutoLevel(String ipInitAutoLevel) {
-        this.ipInitAutoLevel = ipInitAutoLevel;
+        if(ipInitAutoLevel == null || ipInitAutoLevel.length() <= 4) {
+            this.ipInitAutoLevel = ipInitAutoLevel;
+        }
     }
     public Date getAutoSampRunDate() {
         return this.autoSampRunDate;
