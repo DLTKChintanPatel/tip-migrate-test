@@ -28,36 +28,27 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  
-    BEGIN
-		Execute Immediate 
-	    'update q_field set q_op_group_name = ''chType'' where id = 441';
-	  	EXCEPTION 
-		  WHEN column_not_exists THEN
-		  NULL;
-	  END;
+	    update q_field set q_op_group_name = 'chType' where id = 441;
 	
 	BEGIN
-		Execute Immediate 
-	    'insert into q_operation (id, display_key, q_op_group_name, template, value_type, value_allowed)
-			values (''318'', ''WHICH_IS_BLANK'', ''chType'', ''(col is null or col = '''')'', ''text'', ''F'')';
-	  EXCEPTION
-	    WHEN DUP_VAL_ON_INDEX THEN
-		  NULL;
-	  END;
+	    insert into q_operation (id, display_key, q_op_group_name, template, value_type, value_allowed)
+			values ('318', 'WHICH_IS_BLANK', 'chType', '(col is null or col = '''')', 'text', 'F');
+	EXCEPTION
+	  WHEN DUP_VAL_ON_INDEX THEN
+		NULL;
+	END;
 
     BEGIN
-		Execute Immediate 
-	    'insert into q_operation (id, display_key, q_op_group_name, template, value_type, value_allowed)
-			values (''319'', ''TEXT_CONTAINED_IN_LIST'', ''chType'', ''col in (snip)'', ''choicemulti'', ''T'')';
+	    insert into q_operation (id, display_key, q_op_group_name, template, value_type, value_allowed)
+			values ('319', 'TEXT_CONTAINED_IN_LIST', 'chType', 'col in (snip)', 'choicemulti', 'T');
 	  EXCEPTION
 	    WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
 	  END;
 
 	BEGIN
-		Execute Immediate 
-	    'insert into q_op_group (name, query) 
-			values ( ''chType'', ''select ch_type as "VAL" from ch_type where business_unit in ( :buList ) and r_status = ''''A'''' order by ch_type'')';
+	    insert into q_op_group (name, query) 
+			values ( 'chType', 'select ch_type as "VAL" from ch_type where business_unit in ( :buList ) and r_status = ''A'' order by ch_type');
 	  EXCEPTION
 	    WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
