@@ -8,7 +8,7 @@
        desc: changed value type [number] of nextEscDate field
 */
 
-ECLARE @filename varchar(10)
+DECLARE @filename varchar(10)
 DECLARE @res int
 select @filename = 'm200629a'
 
