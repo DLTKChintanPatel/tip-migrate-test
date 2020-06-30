@@ -1,4 +1,4 @@
-// LINT_TAG A2576AE10314A3337678A34AD67AB50AF7B43E5F2F5ECF4BC8097D7ABF9CDD3E
+// LINT_TAG 3269965482424645B14409546139C83BD7EF6BEDC5EECBDEE3A45D74ECE0D8D
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2493,7 +2493,11 @@ class CaIdentificationController extends CorrectiveActionController {
                     super.unlockCa(this.caRecord.casn);
                 }
                 this.domain.setCaReturnState(null);
-                this.domain.clearPreviousStateData();
+
+                if (!(this.state.previousState.name == "app.auditprocess.auditresult" && super.getGoingToState().includes("app.correctiveaction.cadiscrepancy"))) {
+                    this.domain.clearPreviousStateData();
+                }
+
                 this.domain.lockedByOther = false;
                 if (this.caRecord) {
                     this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
