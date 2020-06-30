@@ -1,4 +1,4 @@
-// LINT_TAG F9EA2B968326DA5AAA5213C8AF3986BE7112C6332182C0D63E51DB91F5289F57
+// LINT_TAG A229BADC0F69B83DD75E6F4DA2F7C44F0D3E70F1EB005FB36B674C1012ED5966
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -256,7 +256,7 @@ class ProcessMonthlyResultsController extends ComponentController {
         let isValid = true;
         if (!this.supplier.length > 0 && !this.printGroup.length > 0) {
             isValid = isValid ? false : isValid;
-            this.warningMessage = "Please enter Supplier or Distribution Group.";
+            this.warningMessage = "Please enter Supplier or Print Group.";
         }
 
         return isValid;
@@ -266,7 +266,7 @@ class ProcessMonthlyResultsController extends ComponentController {
         let isValid = true;
         if (!this.supplier.length > 0 && !this.printGroup.length > 0 && !this.partNumber.length > 0) {
             isValid = isValid ? false : isValid;
-            this.warningMessage = "Please enter Supplier, Distribution Group, or Part Number.";
+            this.warningMessage = "Please enter Supplier, Print Group, or Part Number.";
         }
 
         return isValid;
@@ -276,7 +276,7 @@ class ProcessMonthlyResultsController extends ComponentController {
         let isValid = true;
         if (!this.supplier.length > 0 && !this.printGroup.length > 0 && !this.commodityCode.length > 0) {
             isValid = isValid ? false : isValid;
-            this.warningMessage = "Please enter Supplier, Distribution Group, or Commodity Code.";
+            this.warningMessage = "Please enter Supplier, Print Group, or Commodity Code.";
         }
 
         return isValid;
