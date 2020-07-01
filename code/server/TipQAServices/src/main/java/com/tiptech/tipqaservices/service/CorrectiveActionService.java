@@ -1,4 +1,4 @@
-// LINT_TAG BAA258145C48F8304DC19B61809AB4B3086A434B20F5A7E773760C6ACE347F7A
+// LINT_TAG 71822D9C3C7089160064C82837AC683FEF2C13769ACD49294DED07FAE6A98376
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -947,7 +947,7 @@ public class CorrectiveActionService extends BaseDAO {
             } else {
                 CaTaskPlan caTaskPlanOrig = caTaskPlansFromDb.get(caTaskPlanDTO.getIndex());
                 BeanUtils.copyProperties(caTaskPlanOrig, caTaskPlan);
-                String[] excludedProperties = {"caTaskPlanPk", "nextEscDate", "dateModified", "dateVerified", "isFollowupTextRevised", "isTaskPlanTextRevised", "revision"};
+                String[] excludedProperties = {"caTaskPlanPk", "nextEscDate", "dateModified", "isFollowupTextRevised", "isTaskPlanTextRevised", "revision"};
                 updateTaskPlan(caTaskPlanDTO, caTaskPlanOrig, request, response, caRecord);
                 this.updateTaskPlanMemoText(caTaskPlanDTO);
                 BeanUtils.copyProperties(caTaskPlanDTO, caTaskPlan);

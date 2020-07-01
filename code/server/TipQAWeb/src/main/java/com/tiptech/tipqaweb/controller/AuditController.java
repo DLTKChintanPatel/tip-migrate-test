@@ -1,4 +1,4 @@
-// LINT_TAG AE3ADB8BFF11335E6DD193274E50384C344CEDA1F4452F461B36C4FBEA45F6C
+// LINT_TAG DC8FE70BCCB92FE58D87B85F350C87DB29C434EAB073D654E76CD8A6DBC44A66
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1194,7 +1194,7 @@ public class AuditController {
                     response.setMessage("UNABLE_TO_GET_LOCK");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     return response;
-            }
+                }
 
                 response = auditService.reverseAudit(req);
 
