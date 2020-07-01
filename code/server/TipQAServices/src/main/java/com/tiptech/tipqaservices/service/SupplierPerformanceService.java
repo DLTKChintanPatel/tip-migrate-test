@@ -617,15 +617,15 @@ public class SupplierPerformanceService {
             }
             if (!isNull(blendMonth3Summary)) {
                 baseVendorRate.setQ3Month(blendMonth3Summary.getQualitySummary());
-                baseVendorRate.setO3Month(blendMonth3Summary.getQualitySummary());
+                    baseVendorRate.setO3Month(blendMonth3Summary.getOverallSummary());
             }
             if (!isNull(blendMonth6Summary)) {
                 baseVendorRate.setQ6Month(blendMonth6Summary.getQualitySummary());
-                baseVendorRate.setO6Month(blendMonth6Summary.getQualitySummary());
+                baseVendorRate.setO6Month(blendMonth6Summary.getOverallSummary());
             }
             if (!isNull(blendMonth12Summary)) {
                 baseVendorRate.setQ12Month(blendMonth12Summary.getQualitySummary());
-                baseVendorRate.setO12Month(blendMonth12Summary.getQualitySummary());
+                baseVendorRate.setO12Month(blendMonth12Summary.getOverallSummary());
             }
             
             /* Old Activity: not needed anymore */
