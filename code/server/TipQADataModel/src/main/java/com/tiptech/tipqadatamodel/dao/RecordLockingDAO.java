@@ -1,4 +1,4 @@
-// LINT_TAG 37E1D33D8BE6864FF8EA45958971432F994B6E987271913619857432BF8AA4D3
+// LINT_TAG 562A8DA29790C5C4F4DA1A2B9FD940D5D8C34EEB32540A049A387236BB785749
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -6,11 +6,11 @@ import com.tiptech.tipqadatamodel.domain.GLockFile;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -46,7 +46,7 @@ public class RecordLockingDAO extends BaseDAO{
         sql.append("AND RECORD_LOCKED = 'T'");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         query.setParameter("LOCKSN", lockSN);
         query.setParameter("MODULE_CODE", moduleCode);
@@ -76,7 +76,7 @@ public class RecordLockingDAO extends BaseDAO{
         sql.append("AND RECORD_LOCKED = 'T'");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         query.setParameter("LOCKSN", lockSN);
         query.setParameter("MODULE_CODE", moduleCode);
@@ -92,7 +92,7 @@ public class RecordLockingDAO extends BaseDAO{
         sql.append("VALUES (").append(lockSN).append(", '").append(loginId).append("', CURRENT_TIMESTAMP, '").append(moduleCode).append("', '").append(businessUnit).append("', 'T', 'T')");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         int updated = query.executeUpdate();
         return updated;
     }
@@ -103,7 +103,7 @@ public class RecordLockingDAO extends BaseDAO{
         sql.append("VALUES (").append(lockSN).append(", '").append(loginId).append("', CURRENT_TIMESTAMP, '").append(moduleCode).append("', '").append(businessUnit).append("', 'T', 'T', :LOCK_VALUE)");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("LOCK_VALUE", lockValue);
         int updated = query.executeUpdate();
         return updated;
@@ -144,7 +144,7 @@ public class RecordLockingDAO extends BaseDAO{
         sql.append("AND LOCK_BY = :LOGINID \n");
 
         //Get current session and create query:
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters to query:
         if (lockSN > 0L) {
             query.setParameter("LOCK_SN", lockSN);
@@ -197,7 +197,7 @@ public class RecordLockingDAO extends BaseDAO{
         }
 
         //Get current session and create query:
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters to query:
         if (lockSN > 0L) {
             query.setParameter("LOCK_SN", lockSN);

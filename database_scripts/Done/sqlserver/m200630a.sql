@@ -27,11 +27,9 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	select @cnt = count(1) from q_field where id = 441;
-	if @cnt = 1
-	BEGIN
+	
 		update q_field set q_op_group_name = 'chType' where id = 441;
-	END;
+	
 
 	select @cnt = count(1) from q_operation where id = '318';
 	if @cnt < 1

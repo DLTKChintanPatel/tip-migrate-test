@@ -815,7 +815,15 @@ public class NotificationTemplateService {
                     sanitizeString(ncRecord.getWhoModified()));
             text = text.replace(generateKeyForFields("WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL"),
                     getLoginIdDetailsString(ncRecord.getWhoModified()));
-
+            text = text.replace(generateKeyForFields("NONCONFORM.NC_LOT_QTY"), ""+(ncRecord.getNcLotQty()));
+            text = text.replace(generateKeyForFields("NONCONFORM.NC_QTY_INSP"), ""+(ncRecord.getNcQtyInsp()));
+            text = text.replace(generateKeyForFields("NONCONFORM.NC_DRAW_NUM"), sanitizeString(ncRecord.getNcDrawNum()));
+            text = text.replace(generateKeyForFields("NONCONFORM.NC_DRAW_REV"), sanitizeString(ncRecord.getNcDrawRev()));
+            text = text.replace(generateKeyForFields("NONCONFORM.NC_FACTORY_CODE"), sanitizeString(ncRecord.getNcFactoryCode()));
+            text = text.replace(generateKeyForFields("NONCONFORM.NC_TOOL_NUM"), sanitizeString(ncRecord.getNcToolNum()));
+            text = text.replace(generateKeyForFields("NONCONFORM.FRACAS_IDENTIFIER"), sanitizeString(ncRecord.getFracasIdentifier()));
+            text = text.replace(generateKeyForFields("NONCONFORM.CUSTOMER_NCNUMBER"), sanitizeString(ncRecord.getCustomerNcnumber()));
+            text = text.replace(generateKeyForFields("NONCONFORM.WORK_CENTER"), sanitizeString(ncRecord.getWorkCenter()));
             if (StringHelper.isNullorEmpty(comments)) {
                 text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
             } else {
@@ -1455,7 +1463,6 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields("AC_IDS.FIRSTNAME, LASTNAME, EMAIL"),
                     getLoginIdDetailsString(chRecord.getChWhoResp()));
             text = text.replace(generateKeyForFields("CH_IDENTIFICATION.BUSINESS_UNIT"), chRecord.getBusinessUnit());
-            text = text.replace(generateKeyForFields("CH IDENTIFICATION BUSINESS UNIT"), chRecord.getBusinessUnit());
             text = text.replace(generateKeyForFields("CH_IDENTIFICATION.DATE_MODIFIED"),
                     getDateString(chRecord.getDateModified()));
             text = text.replace(generateKeyForFields("CH_IDENTIFICATION.CH_SUMMARY"),
@@ -1464,7 +1471,18 @@ public class NotificationTemplateService {
                     sanitizeString(chRecord.getWhoModified()));
             text = text.replace(generateKeyForFields("CH_IDENTIFICATION.FIRSTNAME_LASTNAME_EMAIL"),
                     getLoginIdDetailsString(chRecord.getWhoModified()));
-
+            text = text.replace(generateKeyForFields("CH_IDENTIFICATION.REPORTED_BY_NAME"),
+                    sanitizeString(chRecord.getReportedByName()));
+            text = text.replace(generateKeyForFields("CH_IDENTIFICATION.REPORTED_BY_OCCUP"),
+                    sanitizeString(chRecord.getReportedByOccup()));
+            text = text.replace(generateKeyForFields("CH_IDENTIFICATION.REPORTED_BY_EMAIL"),
+                    sanitizeString(chRecord.getReportedByEmail()));
+            text = text.replace(generateKeyForFields("CH_IDENTIFICATION.CH_QTY_CH"), ""+chRecord.getChQtyCh());
+            text = text.replace(generateKeyForFields("CH_IDENTIFICATION.CH_LOT_QTY"), ""+chRecord.getChLotQty());
+            text = text.replace(generateKeyForFields("CH_IDENTIFICATION.CH_DATE_AWARE"),
+                    getDateString(chRecord.getChDateAware()));
+            text = text.replace(generateKeyForFields("CH_IDENTIFICATION.SOURCE_CODE"),
+                    sanitizeString(chRecord.getReportedByName()));
             if (StringHelper.isNullorEmpty(comments)) {
                 text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
             } else {
@@ -1562,6 +1580,13 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields("DM_DOCUMENT.OWNER"), sanitizeString(dmRecord.getOwner()));
             text = text.replace(generateKeyForFields("DM_OWNER.FIRSTNAME_LASTNAME_EMAIL"),
                     getLoginIdDetailsString(dmRecord.getOwner()));
+            text = text.replace(generateKeyForFields("DM_DOCUMENT.DOC_AUTHOR"), sanitizeString(dmRecord.getDocAuthor()));
+            text = text.replace(generateKeyForFields("DM_DOCUMENT.CHECKEDOUT_BY"), sanitizeString(dmRecord.getCheckedoutBy()));
+            text = text.replace(generateKeyForFields("DM_DOCUMENT.DATE_CHECKEDOUT"),
+                    getDateString(dmRecord.getDateCheckedout()));
+            text = text.replace(generateKeyForFields("DM_DOCUMENT.PROJECT"), sanitizeString(dmRecord.getProject()));
+            text = text.replace(generateKeyForFields("DM_DOCUMENT.DM_CATEGORY"), sanitizeString(dmRecord.getDmCategory()));
+            text = text.replace(generateKeyForFields("DM_DOCUMENT.DEPT_NUMBER"), sanitizeString(dmRecord.getDeptNumber()));
             text = text.replace(generateKeyForFields("DM_DOCUMENT.DM_WHO_RESP"), sanitizeString(dmRecord.getWhoResp()));
             text = text.replace(generateKeyForFields("DM_DOCUMENT.WHO_MODIFIED"),
                     sanitizeString(dmRecord.getWhoModified()));

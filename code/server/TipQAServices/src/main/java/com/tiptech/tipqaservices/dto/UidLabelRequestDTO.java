@@ -1,4 +1,4 @@
-// LINT_TAG 37C00FC6142ECAB0F88F3C1B3F1D904B350A7A9E03C60CA3162FBD8396598842
+// LINT_TAG 29D182F0422C9B3E62BA1801C145635F0E7D011859813E576FCF9C633FCA1D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,11 +13,20 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
  * @author Dhaivat
  */
 public class UidLabelRequestDTO extends BaseRequestDTO {
+    private String cageCode;
     private String enterpriseIdentifier;
     private String partNumber;
     private String serialNumber;
     private String rawUid;
     private String withBarcode;
+
+    public String getCageCode() {
+        return cageCode;
+    }
+
+    public void setCageCode(String cageCode) {
+        this.cageCode = cageCode;
+    }
 
     public String getEnterpriseIdentifier() {
         return enterpriseIdentifier;
