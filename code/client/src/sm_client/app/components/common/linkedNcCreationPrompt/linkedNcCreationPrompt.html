@@ -7,7 +7,7 @@
                 </div>
                 <div class="col-sm-6">
                     <div class="pull-right">
-                        <button class="btn btn-md btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                        <button class="btn btn-md btn-primary" data-dismiss="modal" ng-click="vm.cancelBeforeCreate()">{{vm.vari[0].CANCEL}}</button>
                         <button class="btn btn-md btn-primary" data-dismiss="modal" ng-click="vm.selectedNcType()">{{vm.vari[0].OK}}</button>
                     </div>
                 </div>
@@ -53,7 +53,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-md btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button class="btn btn-md btn-primary" data-dismiss="modal" ng-click="vm.cancelBeforeCreate()">{{vm.vari[0].CANCEL}}</button>
                 <button class="btn btn-md btn-primary" data-dismiss="modal" ng-click="vm.insertLetterForNC()">{{vm.vari[0].OK}}</button>
             </div>
         </div>

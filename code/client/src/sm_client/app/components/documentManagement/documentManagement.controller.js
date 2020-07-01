@@ -1,4 +1,4 @@
-// LINT_TAG 7134328C9A0DCA324D4F792DCB21127128A255EB2C01291DBE6F7094A41150F3
+// LINT_TAG B8521CC53EF80ADA8D393DFEBF0E4F83108750ADFAC9A47260FEF24A034EB18F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -21,7 +21,7 @@ class documentManagementController extends ComponentController {
             this.initLanguage( $timeout );
         }
 
-        if( !this.domain.getPwadmin() ) {
+        if ( !this.domain.getPwadmin() ) {
             this.getPwadmin();
         }
         this.domain.userHasEditAccess = this.getUserHasEditAccess( this );
@@ -44,7 +44,6 @@ class documentManagementController extends ComponentController {
                 this.springlogout();
             }
         });
-        
     }
 
     getUserHasEditAccess ( thisScope ) {

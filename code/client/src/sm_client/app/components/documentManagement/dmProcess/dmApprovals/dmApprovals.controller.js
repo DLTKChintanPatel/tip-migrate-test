@@ -1,4 +1,4 @@
-// LINT_TAG E907E8CD78FB59FB875C76EAA170392F6D60C890DB2B1943438BC2E8050D7934
+// LINT_TAG 126108D27C8EBFC64E6BDC33AE3838BAEBD61FF77699CB8E6E7873CE9F4690D6
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -25,6 +25,7 @@ class DmApprovalsController extends dmProcessController {
         this.defaultContacts = [];
         this.dmApprovalsgridCanEdit = false;
         this.changeAppr = {};
+        this.domain.sName = $state.current.name;
 
         this.yesApprAction = () => {
             angular.element('#warningMessYesNoDmAppr').modal('hide');
@@ -67,6 +68,19 @@ class DmApprovalsController extends dmProcessController {
     activate() {
         super.activate();
         this.deployAttachBars();
+        this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if ( this.domain.lockedByOther ) {
+                let warningMessage = this.generateRecordLockInfoMessage(data);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.setScreenViewOnly(true);
+            } else {
+                if (this.notificationService) {
+                    this.notificationService.subscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
+                }
+            }
+        });
         this.applyMenuItemAccess();
         this.setApprovalData();
     }

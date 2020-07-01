@@ -1,4 +1,4 @@
-// LINT_TAG 56ADB7EE2846E3ED845AE816CE07072D2D003DC0F59042FC7049F041779ADC62
+// LINT_TAG 191E879FBFC41083CA4DD1857ABAD6A9C810462FFCD06AA24CA85E7B3982DD44
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -155,6 +155,10 @@ class AuditProcessController extends ComponentController {
                     angular.element('#audits').trigger('click');
                 }
             });
+    }
+
+    canCancelAudits() {
+        return this.domain.recordChanged;
     }
 
     canSaveOrCancelAudits() {
@@ -460,6 +464,8 @@ class AuditProcessController extends ComponentController {
             this.domain.lockedByOther = true;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             });
+        } else {
+            this.domain.lockedByOther = false;
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 3DAF1BDE45A9EDC4B6437D44DC57185E11F347FFC01B931202FA81B1E0CAF1CA
+// LINT_TAG C0AE8F8A2D5908B108024F8D094F386F3F657C005397D023E9F209E7DCCD7120
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -161,7 +161,6 @@ class LinkedNcCreationPromptController {
     }
 
     createNcWithNcType(ncType) {
-
         if (this.parentModule == 'SN' && this.screenName == "TRACEABLE_ELEMENT_TRANSACTIONS") {
             if (ncType.forceSerialUse == 'T' && this.parentRecord.workOrder) {
                 if (!this.parentRecord.serialnum) {
@@ -495,6 +494,12 @@ class LinkedNcCreationPromptController {
         }
         secondLetter = String.fromCharCode((currentNumber % 26) + 65);
         return firstLetter + secondLetter;
+    }
+
+    cancelBeforeCreate() {
+        if (parentScope.cancelCreationUnlock) {
+            parentScope.cancelCreationUnlock(parentScope);
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG C60A3922BED139EADAA56EDA19003101273933907F196CB38F5BCCFD526FDCA0
+// LINT_TAG D6A57192057C0EB7F0BEC3E7FBC0AB5A70FEC476D1A8F7526F469780B213C936
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -234,6 +234,19 @@ class AuditResultController extends AuditProcessController {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+
+        this.checkRecordLockStatus(this.auditIdentificationData.amRecord.amsn).then( data => {
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element('#warningMess').modal('show');
+            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                angular.element('#warningMess').modal('show');
+                this.setScreenViewOnly();
+            } else {
+                this.subscribeRecordLockUpdate(this.auditIdentificationData.amRecord);
             }
         });
 
@@ -636,13 +649,13 @@ class AuditResultController extends AuditProcessController {
                 "dropdownselection": "fracasIdentifierList",
                 "ngChangeEventName": "recChanged",
             }, {
-                "id":             8,
-                "elementType":    "datetime",
-                "displayLabelID": "DATE_COMPLETED",
-                "isVisible":      true,
-                "isReadOnly":     this.domain.amType.alwDateCompleteEdit =="T" ? false : true,
-                "dataSourceName": "uiDataSource",
-                "bindValue":      "dateAuditCompleted",
+                "id":                8,
+                "elementType":       "datetime",
+                "displayLabelID":    "DATE_COMPLETED",
+                "isVisible":         true,
+                "isReadOnly":        this.domain.amType.alwDateCompleteEdit == "T" ? false : true,
+                "dataSourceName":    "uiDataSource",
+                "bindValue":         "dateAuditCompleted",
                 "ngChangeEventName": "recChanged"
             }, {
                 "id":                      9,
@@ -666,13 +679,13 @@ class AuditResultController extends AuditProcessController {
                 "drilldownClickEventName": 'drilldownCompletedBy'
             },
             {
-                "id":             11,
-                "elementType":    "datetime",
-                "displayLabelID": "DATE_STARTED",
-                "isVisible":      true,
-                "isReadOnly":      this.domain.amType.alwDateInspEdit =="T" ? false : true,
-                "dataSourceName": "uiDataSource",
-                "bindValue":      "dateStarted",
+                "id":                11,
+                "elementType":       "datetime",
+                "displayLabelID":    "DATE_STARTED",
+                "isVisible":         true,
+                "isReadOnly":        this.domain.amType.alwDateInspEdit == "T" ? false : true,
+                "dataSourceName":    "uiDataSource",
+                "bindValue":         "dateStarted",
                 "ngChangeEventName": "recChanged"
             },
             {

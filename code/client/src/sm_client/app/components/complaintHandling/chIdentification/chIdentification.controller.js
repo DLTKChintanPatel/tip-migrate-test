@@ -1,4 +1,4 @@
-// LINT_TAG 729ADAE7B0A272D1CE39BA913C26C6194D2B1F17259E6DC8B487DDE776E8DFD7
+// LINT_TAG 325F1F209F0C119577766ABDE2450EC7296E3D979CA5507B463319154E079678
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -94,6 +94,8 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.hasDependency = true;
         this.workOrder = null;
         this.workOrderSerials = [];
+
+        this.domain.sName = this.lastDotName(this.$state.current.name);
         // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
         //     this.domain.setChType(this.stateParams.chType);
         //     this.isFrom
@@ -1183,21 +1185,19 @@ class ChIdentificationController extends ComplaintHandlingController {
                 this.setAccess();
                 this.enableDisableFields();
                 if (this.chRecord && this.chRecord.chsn > 0) {
-                    if (!this.getIsStatusViewOnly()) {
-                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                        this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
-                            if (data.message) {
-                                this.warningMessage = this.getVariMessage(data.message);
-                                angular.element('#warningMessChIdent').modal('show');
-                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                                this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                angular.element('#warningMessChIdent').modal('show');
-                                this.setScreenViewOnly();
-                            } else {
-                                this.subscribeRecordLockUpdate(this.chRecord);
-                            }
-                        });
-                    }
+                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                    this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            angular.element('#warningMessChIdent').modal('show');
+                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            angular.element('#warningMessChIdent').modal('show');
+                            this.setScreenViewOnly();
+                        } else {
+                            this.subscribeRecordLockUpdate(this.chRecord);
+                        }
+                    });
                 }
                 if (this.isFromChUIConfig) {
                     this.uiConfigSetup(); //Only for ChType maintenance

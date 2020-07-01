@@ -1,4 +1,4 @@
-// LINT_TAG AFAB94D52937E316ED88A461CD7DD4B65DCB6AF5583E4A08D4FE1E3C61E1FC49
+// LINT_TAG FB773CFB74D224470C922918D1EE54E8E2662ABCF5BD1AC5E94E98BE38BB37FB
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -174,12 +174,14 @@ class dmProcessController extends ComponentController {
         this.messageDialogBoxService.show("MARK_DOC_OBSOLETE_YES_NO", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.lockDm(this.domain.dmData.dmRecord.dmsn).then( () => {
-                    if (this.domain.lockedDmsn == this.domain.dmData.dmRecord.dmsn) {
+                    if (this.domain.lockedDmsn == this.domain.dmData.dmRecord.dmsn && !this.domain.lockedByOther) {
                         if (this.domain.dmData.dmType.promptForCommentsStatus === "T") {
                             angular.element('#obsoleteCommentsModal').modal('show');
                         } else {
                             this.setDmObosolete("");
                         }
+                    } else {
+                        this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 });
             }
@@ -1109,6 +1111,8 @@ class dmProcessController extends ComponentController {
         let disable = false;
         if ( this.domain.lockedByOther ) {
             disable = true;
+        } else if (this.domain.sName.indexOf('.dmlist') > -1) {
+            disable = true;
         } else if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly && this.hasTypeEditAccess())  {
             if (this.domain.dmData.dmRecord.dmStatus == "WE") {
                 if (!this.$state.current.name.includes("dmevaluation") || this.domain.dmData.dmRecord.dateCheckedout) { //Disable process when document is checked out
@@ -1322,6 +1326,10 @@ class dmProcessController extends ComponentController {
                 this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
                 this.domain.lockedByOther = false;
                 this.domain.lockedDmsn = lockSn;
+            } else {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                this.domain.lockedByOther = true;
+                this.domain.lockedDmsn = 0;
             }
         });
     }
@@ -1339,9 +1347,15 @@ class dmProcessController extends ComponentController {
             if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
                 this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
                 this.domain.lockedByOther = true;
+                this.domain.lockedDmsn = 0;
             } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
                 this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
                 this.domain.lockedByOther = false;
+                this.domain.lockedDmsn = dmsn;
+            } else {
+                this.domain.recordLockStatusMessage = '';
+                this.domain.lockedByOther = false;
+                this.domain.lockedDmsn = 0;
             }
             return result.data;
         });
@@ -1377,6 +1391,9 @@ class dmProcessController extends ComponentController {
         if ( this.domain.lockedByOther ) {
             return true;
         }
+        if (this.domain.sName.indexOf('.dmlist') > -1) {
+            return true;
+        }
         if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly) {
             return true;
         }
@@ -1407,6 +1424,9 @@ class dmProcessController extends ComponentController {
 
     disallowObsolete() {
         if ( this.domain.lockedByOther ) {
+            return true;
+        }
+        if (this.domain.sName.indexOf('.dmlist') > -1) {
             return true;
         }
         if ( !this.domain.dmData || !this.domain.dmData.dmRecord || !this.domain.dmData.dmRecord.dmStatus || this.domain.dmData.dmRecord.dmStatus == 'VD') {
@@ -1546,6 +1566,9 @@ class dmProcessController extends ComponentController {
     disallowReassign() {
         //defaults no record or record edited
         if (this.domain.lockedByOther) {
+            return true;
+        }
+        if (this.domain.sName.indexOf('.dmlist') > -1) {
             return true;
         }
         if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly) {

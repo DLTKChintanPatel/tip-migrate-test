@@ -1,4 +1,4 @@
-// LINT_TAG D57FF8B1492AD08247941A3BE7E1619704EDEFB10169EEDC93BF493CAECA444B
+// LINT_TAG 554128BF1E66653D5D98E332587CA843E366FD02BEAF5550F5A4A2C3341B6228
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -6,8 +6,8 @@ import GridController from '../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring, getGridInstance } from '../../grid/grid.controller';
 
 class NcActionHistoryController extends NonconformanceController {
-    constructor ( ncActionHistoryService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService ) {
-        super( 'ncActionHistory', dataService, nonconformancedomain, ncActionHistoryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService );
+    constructor ( ncActionHistoryService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, notificationService ) {
+        super( 'ncActionHistory', dataService, nonconformancedomain, ncActionHistoryService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService );
         super.activate();
         this.stateName = $state.current.name;
         this.domain = nonconformancedomain;
@@ -27,6 +27,20 @@ class NcActionHistoryController extends NonconformanceController {
 
         let self = this;
         this.screenIsViewOnly = true;
+
+        this.checkRecordLockStatus(this.ncRec.ncsn).then( data => {
+            if (data.message) {
+                self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                let warningMessage = self.generateRecordLockInfoMessage(data);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (self.notificationService) {
+                    self.notificationService.subscribe(self.ncRec.ncsn + self.userData.businessUnit, self);
+                }
+            }
+        });
+
         if ( this.userData.suppliers && this.userData.suppliers.length > 0 ) {
             $state.go( this.$state.previousState.name );
         } else {
