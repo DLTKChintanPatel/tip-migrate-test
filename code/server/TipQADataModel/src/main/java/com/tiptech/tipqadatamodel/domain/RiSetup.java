@@ -627,7 +627,9 @@ public class RiSetup  extends DomainBase {
     }
     
     public void setRiInitAutoLevel(String riInitAutoLevel) {
-        this.riInitAutoLevel = riInitAutoLevel;
+        if(riInitAutoLevel == null || riInitAutoLevel.length() <= 4) {
+            this.riInitAutoLevel = riInitAutoLevel;
+        }
     }
     public Long getDayOverrideTight() {
         return this.dayOverrideTight;

@@ -1,7 +1,8 @@
-// LINT_TAG 81CD70743589F80FB58CD784C34991E7E571AFDBB64EA7E3672254356F4F00D9
+// LINT_TAG 852219A208D9D84DEE02ED8B5F69DBB27EA66352AF1E97C2421927C2B9C2E9FF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -56,14 +57,14 @@ public class SupplierDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<String> getSupplierSiteCodesWithReports(String supplier, String businessUnit, String masterBusinessUnit, String useForReports) {
+    public List<GVendorSites> getSupplierSiteCodesWithReports(String supplier, String businessUnit, String masterBusinessUnit, String useForReports) {
         Session session = sessionFactory.getCurrentSession();
         return getSupplierSiteCodesWithReports(session, supplier, businessUnit, masterBusinessUnit, useForReports);
     }
 
-    public List<String> getSupplierSiteCodesWithReports(Session session, String supplier, String businessUnit, String masterBusinessUnit, String useForReports) {
+    public List<GVendorSites> getSupplierSiteCodesWithReports(Session session, String supplier, String businessUnit, String masterBusinessUnit, String useForReports) {
         StringBuilder sql = new StringBuilder();
-        sql.append("Select SITE_CODE ");
+        sql.append("Select * ");
         sql.append("from G_VENDOR_SITES ");
         sql.append("where V_NUMBER = :supplier ");
         if(!isNullorEmpty(useForReports)) {
@@ -79,15 +80,9 @@ public class SupplierDAO extends BaseDAO {
         }
         query.setParameter("MBU", ((masterBusinessUnit != null) ? masterBusinessUnit : StringHelper.EMPTY_STRING));
 
-        List<String> queryResponse = query.list();
-        List<String> responseList = new ArrayList(queryResponse.size());
-
-        for(String record : queryResponse) {
-            if(record != null){
-                responseList.add(record);
-            }
-        }
-        return responseList;
+        query.addEntity(GVendorSites.class);
+        List<GVendorSites> queryResponse = query.list();
+        return queryResponse;
     }
 
 

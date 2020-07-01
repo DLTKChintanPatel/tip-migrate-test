@@ -1,4 +1,4 @@
-// LINT_TAG CB8ED027B6E167E749734670ACA0766858CDAFBA60F730270D494E3108252C09
+// LINT_TAG C5FDFABD15A02FFF69B7C05AB694C0244284A38C6A8ED6B1E62002AFBB6E8D87
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -550,7 +550,7 @@ public class ComplaintHandlingService {
         }
         
         validation = ValidationType.fromString(chType.getCustomerTypeValidate());
-        resultPair = validationService.validateCustomer(chRecord.getCustomerType(), businessUnitList, validation);
+        resultPair = validationService.validateCustomerType(chRecord.getCustomerType(), businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("customerType", validation.getText());
         }

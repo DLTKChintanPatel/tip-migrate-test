@@ -1,3 +1,4 @@
+// LINT_TAG C948DECEB0104134D517A3698B5F8EE2FE9C06840789817CA7637442FC5D5B7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,7 +23,7 @@ public class SupplierLetterDistributionRequestDTO extends BaseRequestDTO {
         private String siteCode;
         private boolean useAllSiteCodes;
         private String supplierType;
-        private String destGroup;
+        private String printGroup;
         private String mrpStatus;
         private String srCategory;
         private String qualOneMonth;
@@ -118,12 +119,12 @@ public class SupplierLetterDistributionRequestDTO extends BaseRequestDTO {
         this.supplierType = supplierType;
     }
 
-    public String getDestGroup() {
-        return destGroup;
+    public String getPrintGroup() {
+        return printGroup;
     }
 
-    public void setDestGroup(String destGroup) {
-        this.destGroup = destGroup;
+    public void setPrintGroup(String printGroup) {
+        this.printGroup = printGroup;
     }
 
     public String getMrpStatus() {

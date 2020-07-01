@@ -1,4 +1,4 @@
-// LINT_TAG E0400920A89566C8150152772A93327AE56F8CBBEC9CB04BB1E1909045B96B98
+// LINT_TAG D2EEDD65E3C66E1C689E6DD7F6D250634B8CE8F0122353E763C16817729BF8BC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ConditionalField;
@@ -119,12 +119,32 @@ public class ConditionalFormatDAO extends BaseDAO {
         return resultList;
     }
 
+    public int clearEnabledCondition (Session session, String ownerId, String moduleType ) {
+//        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder( 2048 );
+        sql.append( "UPDATE CONDITIONAL_FORMAT \n" );
+        sql.append( "SET ENABLED = 'F' \n" );
+        sql.append( "WHERE OWNER_ID = :ownerId \n" );
+        sql.append( "AND MODULE_TYPE = :moduleType \n" );
+        sql.append( "AND ENABLED = 'T' " );
+        logger.debug( sql.toString() );
+        NativeQuery query = session.createNativeQuery( sql.toString() );
+        query.setParameter( "ownerId", ownerId );
+        query.setParameter( "moduleType", moduleType );
+        int changeCnt = query.executeUpdate();
+        return changeCnt;
+    }
+
     public boolean save(boolean isNew, ConditionalFormat format) throws Throwable {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
+            if ("T".equals(format.getEnabled()) ) {
+                int changeCnt = clearEnabledCondition(session, format.getOwnerId(), format.getModuleType() );
+                logger.debug( "conditionFormatDAO.save.changeCnt: " + changeCnt );
+            }
             if (isNew) {
                 session.persist(format);
             } else {

@@ -1,4 +1,4 @@
-// LINT_TAG CFA8705DB949262C8146F3C0177AB942A7C91F698C26BBAEF3F2F289D20AE5CA
+// LINT_TAG 4B90DE7BAED98E845B45F951D172DDC99C9B6F5054999406979B5039C6A50AB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -709,8 +709,8 @@ public class InterfaceService {
                 classes.add(columnsSet1);
                 break;
             case "Routing":
-                columnsSet1 = getAgentMaintenanceGridColumns(StgOperation.class,"operaion");
-                columnsSet2 = getAgentMaintenanceGridColumns(StgRouting.class,"routing");
+                columnsSet1 = getAgentMaintenanceGridColumns(StgRouting.class,"routing");
+                columnsSet2 = getAgentMaintenanceGridColumns(StgOperation.class,"operaion");
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
                 break;
@@ -776,7 +776,11 @@ public class InterfaceService {
                 classes.add(columnsSet1);
                 break;
             case "ReceiverOut":
+                if("DELTEK".equalsIgnoreCase(hostMrpType)){
+                    columnsSet1 = getAgentMaintenanceGridColumns(GHostTrans.class,"gHostTransDeltek");
+                }else{
                 columnsSet1 = getAgentMaintenanceGridColumns(GHostTrans.class,"gHostTrans");
+                }
                 columnsSet2 = getAgentMaintenanceGridColumns(GHostTransDisp.class,"gHostTransDisp");
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
@@ -1175,6 +1179,13 @@ public class InterfaceService {
                     {
                         add("GHostTransPk");
                         add("costpointQcInspectId");
+                    }
+                };
+                break;
+            case "gHostTransDeltek":
+                ignoredColumns = new ArrayList(){
+                    {
+                        add("GHostTransPk");
                     }
                 };
                 break;
@@ -1809,6 +1820,18 @@ public class InterfaceService {
                 };
                 break;
             case "gHostTrans":
+                nonEditableColumns = new ArrayList(){
+                    {
+                        add("qaOrderNumber");
+                        add("transId");
+                        add("businessUnit");
+                        add("errorMsg");
+                        add("moduleCode");
+                        add("hostInspId");
+                    }
+                };
+                break;
+            case "gHostTransDeltek":
                 nonEditableColumns = new ArrayList(){
                     {
                         add("qaOrderNumber");

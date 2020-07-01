@@ -1,4 +1,4 @@
-// LINT_TAG 9F9DE0DFA39B320A69943AFF6F1E714D17DEEBB82090FDA195CB315F465EBF4
+// LINT_TAG 45332A26F9E7DFE7203962B29223153D270297C589FA4D65DCC331CB9AAC4BCB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -913,7 +913,7 @@ public class InspectionService {
         if ( isNullorEmpty(reqRec.getInspStatus()) ) {
             reqRec.setInspStatus( "W" );
         } else {
-            if ( reqRec.getDateInsp() == null ) {
+            if ( reqRec.getDateInsp() == null && ("S").equals(reqRec.getInspStatus())) {
                 reqRec.setDateInsp( now );
             }
         }
@@ -4195,6 +4195,18 @@ public class InspectionService {
                 }
                 if(isNullorEmpty(critRequest.getCustomer())){
                     critRequest.setCustomer(dfltKeyValue);
+                }
+                if(dfltKeyValue.equals(requestData.getPartNumber())){
+                    requestData.setPartNumber("");
+                }
+                if(dfltKeyValue.equals(requestData.getOperationCode())){
+                    requestData.setOperationCode("");
+                }
+                if(dfltKeyValue.equals(requestData.getProcessCode())){
+                    requestData.setProcessCode("");
+                }
+                if(dfltKeyValue.equals(requestData.getCustomerNumber())){
+                    requestData.setCustomerNumber("");
                 }
             }
             critList = inspectionDAO.getSpecificCrit(critRequest, true);

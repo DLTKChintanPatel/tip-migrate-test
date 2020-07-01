@@ -1,4 +1,4 @@
-// LINT_TAG 915E18D9191772BED8441BE7F8401F2B6631D41D102CDD61F9C9317DB807CCC2
+// LINT_TAG CC798D4E377B3B4E71208BACA5B0D46BBE42A7FAD2D4783F1D573864CF654D27
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6135,7 +6135,7 @@ public class CommonCodeMaintService {
 
     public EndUsePartModelListResponseDTO getEndUsePartModelList(EndUsePartModelListRequestDTO request) {
         EndUsePartModelListResponseDTO response = new EndUsePartModelListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         response.setEndUsePartModelList(gModelNumberDAO.getModelNumberList(businessUnitList,
                 request.getModelNumber(),
                 request.getModelDesc(),

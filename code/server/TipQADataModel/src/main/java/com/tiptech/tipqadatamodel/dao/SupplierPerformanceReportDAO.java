@@ -1,4 +1,4 @@
-// LINT_TAG 98AB9238C9EEC84EB5FCEE8CEA5F2EAB3BBB31422C314121EC1296C68A9402B0
+// LINT_TAG CDBAE835F19A46761602F616C91A290832D6AF9C56E2341468B465B941BE055B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -109,8 +109,8 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(request.getMrpStatus())) {
             sql.append("    AND V.V_STATUS = :MRP_STATUS ");
         }
-        if (!StringHelper.isNullorEmpty(request.getDestGroup())) {
-            sql.append("    AND VRS.LETTER_GROUP = :DEST_GROUP ");
+        if (!StringHelper.isNullorEmpty(request.getPrintGroup())) {
+            sql.append("    AND VRS.LETTER_GROUP = :PRINT_GROUP ");
         }
         logger.debug(sql.toString());
 
@@ -122,8 +122,8 @@ public class SupplierPerformanceReportDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(request.getSupplierType())) {
             query.setParameter("SUPPLIER_TYPE", request.getSupplierType());
         }
-        if (!StringHelper.isNullorEmpty(request.getDestGroup())) {
-            query.setParameter("DEST_GROUP", request.getDestGroup());
+        if (!StringHelper.isNullorEmpty(request.getPrintGroup())) {
+            query.setParameter("PRINT_GROUP", request.getPrintGroup());
         }
         if (!StringHelper.isNullorEmpty(request.getMrpStatus())) {
             query.setParameter("MRP_STATUS", request.getMrpStatus());
@@ -248,8 +248,8 @@ order by V.V_NUMBER;
         else {
             sql.append("      and R.SITE_CODE = S.SITE_CODE ");
         }
-        if (!StringHelper.isNullorEmpty(request.getDestGroup())) {
-            sql.append("      and R.LETTER_GROUP = :DEST_GROUP ");
+        if (!StringHelper.isNullorEmpty(request.getPrintGroup())) {
+            sql.append("      and R.LETTER_GROUP = :PRINT_GROUP ");
         }
         
         sql.append("  left outer join SR_VENDOR_RATE VR ");
@@ -303,8 +303,8 @@ order by V.V_NUMBER;
         //if (!"supplier".equals(request.getReportOption())) {
         //    query.setParameter("SITE_CODE", request.getSiteCode());
         //}
-        if (!StringHelper.isNullorEmpty(request.getDestGroup())) {
-            query.setParameter("DEST_GROUP", request.getDestGroup());
+        if (!StringHelper.isNullorEmpty(request.getPrintGroup())) {
+            query.setParameter("PRINT_GROUP", request.getPrintGroup());
         }
         if (!StringHelper.isNullorEmpty(request.getMrpStatus())) {
             query.setParameter("MRP_STATUS", request.getMrpStatus());
