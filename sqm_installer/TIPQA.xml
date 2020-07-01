@@ -195,48 +195,6 @@
                         </ruleGroup>
                     </ruleList>
                 </linkShortcut>
-                <shortcut>
-                    <comment></comment>
-                    <exec>${installdir}/DB-Updater.jar</exec>
-                    <icon></icon>
-                    <name>DBUpdater</name>
-                    <path>${installdir}/DB-Updater.jar</path>
-                    <platforms>all</platforms>
-                    <runAsAdmin>0</runAsAdmin>
-                    <runInTerminal>0</runInTerminal>
-                    <windowsExec>${installdir}/DB-Updater.jar</windowsExec>
-                    <windowsExecArgs></windowsExecArgs>
-                    <windowsIcon></windowsIcon>
-                    <windowsPath>${installdir}/DB-Updater.jar</windowsPath>
-                </shortcut>
-				<shortcut>
-                    <comment></comment>
-                    <exec>${installdir}/SQLViewUtilty.jar</exec>
-                    <icon></icon>
-                    <name>SQLViewUtilty</name>
-                    <path>${installdir}/SQLViewUtilty.jar</path>
-                    <platforms>all</platforms>
-                    <runAsAdmin>0</runAsAdmin>
-                    <runInTerminal>0</runInTerminal>
-                    <windowsExec>${installdir}/SQLViewUtilty.jar</windowsExec>
-                    <windowsExecArgs></windowsExecArgs>
-                    <windowsIcon></windowsIcon>
-                    <windowsPath>${installdir}/SQLViewUtilty.jar</windowsPath>
-                </shortcut>
-                <shortcut>
-                    <comment></comment>
-                    <exec>${installdir}/CleanDB-Tool.jar</exec>
-                    <icon></icon>
-                    <name>CleanDB-Tool</name>
-                    <path>${installdir}/CleanDB-Tool.jar</path>
-                    <platforms>all</platforms>
-                    <runAsAdmin>0</runAsAdmin>
-                    <runInTerminal>0</runInTerminal>
-                    <windowsExec>${installdir}/CleanDB-Tool.jar</windowsExec>
-                    <windowsExecArgs></windowsExecArgs>
-                    <windowsIcon></windowsIcon>
-                    <windowsPath>${installdir}/CleanDB-Tool.jar</windowsPath>
-                </shortcut>
             </desktopShortcutList>
             <folderList>
                 <folder>
