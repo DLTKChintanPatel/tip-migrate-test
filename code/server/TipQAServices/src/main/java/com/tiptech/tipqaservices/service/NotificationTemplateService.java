@@ -1317,11 +1317,21 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields("WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL"),
                     getLoginIdDetailsString(caRecord.getWhoModified()));
 
+            text = text.replace(generateKeyForFields("CORRECT.CUSTOMER_NUMBER"), sanitizeString(caRecord.getCustomerNumber()));
+            text = text.replace(generateKeyForFields("CORRECT.CUSTOMER_CANUMBER"), sanitizeString(caRecord.getCustomerCanumber()));
+            text = text.replace(generateKeyForFields("CORRECT.CA_CONTRACT"), sanitizeString(caRecord.getCaContract()));
+            text = text.replace(generateKeyForFields("CORRECT.CA_PRIORITY"), sanitizeString(caRecord.getCaPriority()));
+            text = text.replace(generateKeyForFields("CORRECT.CA_END_ITEM_SN"), sanitizeString(caRecord.getCaEndItemSn()));
+            text = text.replace(generateKeyForFields("CORRECT.CA_DRAW_NUM"), sanitizeString(caRecord.getCaDrawNum()));
+            text = text.replace(generateKeyForFields("CORRECT.CA_DRAW_REV"), sanitizeString(caRecord.getCaDrawRev()));
+
             if (StringHelper.isNullorEmpty(comments)) {
                 text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
             } else {
                 text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
             }
+
+
         }
         return text;
     }
