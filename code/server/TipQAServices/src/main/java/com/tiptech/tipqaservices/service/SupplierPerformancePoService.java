@@ -177,12 +177,13 @@ public class SupplierPerformancePoService {
         /* Pieces Qty Late = Sum of qtyLate in poDeliveries (List<SupplierPODelivery>) */
         deliveryPieces.setQtyLate(summary.qtyLateSum);
 
+        deliveryPieces.setQtyOrdered(summary.qtyOrderedSum);
+
         deliveryPieces.calculateEarly();
         deliveryPieces.calculateLate();
         deliveryPieces.calculateOnTime(summary.qtyOrderedSum);
         //deliveryPieces.calculateOnTime();
 
-        deliveryPieces.setQtyOrdered(summary.qtyOrderedSum);
         deliveryPieces.calculateOutstanding();
         deliveryPieces.calculateResultOutstanding();
 

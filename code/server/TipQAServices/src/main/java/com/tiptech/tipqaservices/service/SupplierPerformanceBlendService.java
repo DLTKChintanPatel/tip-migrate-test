@@ -371,12 +371,13 @@ public class SupplierPerformanceBlendService {
         if (poDelPc.getQtyTotal().compareTo(BigDecimal.ZERO) > 0) {
             poDelPc.calculateEarly();
             poDelPc.calculateLate();
-            poDelPc.calculateOnTime();
+            poDelPc.calculateOnTime(poDelPc.getQtyOrdered());
             poDelPc.calculateOutstanding();
             poDelPc.calculateResultOutstanding();
             
             poDel.setWeightPieces(srSetup.getPoLineDeliveryWeightOverall());
-            poDel.calculate(poDelPc.getResultOnTime(), poDelPc.getQtyOrdered());
+            poDel.calculate(poDelPc.getQtyEarly(), poDelPc.getQtyLate(), poDelPc.getQtyOrdered());
+            //poDel.calculate(poDelPc.getResultOnTime(), poDelPc.getQtyOrdered());
             //poDel.calculate(poDelPc.getResultOutstanding());
         }
     }

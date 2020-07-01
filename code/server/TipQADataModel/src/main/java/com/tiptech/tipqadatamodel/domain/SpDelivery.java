@@ -21,12 +21,12 @@ public class SpDelivery implements Cloneable {
     
     final static Logger logger = LogManager.getLogger(SpDelivery.class);
 
-    private BigDecimal qtyTotal = BigDecimal.ZERO;
-    private BigDecimal qtyEarly = BigDecimal.ZERO;
-    private BigDecimal qtyLate = BigDecimal.ZERO;
-    private BigDecimal resultEarly = BigDecimal.ZERO;
-    private BigDecimal resultLate = BigDecimal.ZERO;
-    private BigDecimal resultOnTime = BigDecimal.ZERO;
+    public BigDecimal qtyTotal = BigDecimal.ZERO;
+    public BigDecimal qtyEarly = BigDecimal.ZERO;
+    public BigDecimal qtyLate = BigDecimal.ZERO;
+    public BigDecimal resultEarly = BigDecimal.ZERO;
+    public BigDecimal resultLate = BigDecimal.ZERO;
+    public BigDecimal resultOnTime = BigDecimal.ZERO;
 
     
     public BigDecimal getQtyTotal() {

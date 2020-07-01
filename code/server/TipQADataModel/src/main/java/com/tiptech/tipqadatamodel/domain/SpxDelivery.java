@@ -65,6 +65,11 @@ public class SpxDelivery extends SpDelivery implements Cloneable{
         return result;
     }
 
+    @Override
+    public void calculateLate() {
+        this.resultLate = SpDelivery.calculateEarlyOrLate(this.qtyOrdered, this.qtyLate);
+    }
+
     public void calculateOutstanding() {
         this.qtyOutstanding = SpxDelivery.calculateOutstanding(this.qtyOrdered, super.getQtyTotal());
     }
