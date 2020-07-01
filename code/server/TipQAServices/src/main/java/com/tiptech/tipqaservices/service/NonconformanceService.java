@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-// LINT_TAG 50F8428F6FE40B68C433E55CF066993D2F03E6B5193C93249FA274D4D41039D8
-=======
 // LINT_TAG 179A2B275DB631EEC77469A3802BCC6BCE8024E4D76751640E88C3121995E343
->>>>>>> parent of b180ac9b39... TWJ-116: Readding code to fix this ticket that somehow did not get committed the first time around
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -922,13 +918,8 @@ public class NonconformanceService {
         } else {
             nonconformanceDAO.updateNonconformance(nonconformance);
         }
-<<<<<<< HEAD
-
-        if(!isNull(aRequest.getIsFromSFE()) && isNew && !isNull(aRequest.getSerialMaster()) && (aRequest.getSerialMaster().size() > 0) && !isNull(aRequest.getIsIPReinspect())){
-=======
         
         if(!isNull(aRequest.getIsFromSFE()) && aRequest.getIsFromSFE() && isNew && !isNull(aRequest.getSerialMaster()) && (aRequest.getSerialMaster().size() > 0) && !isNull(aRequest.getIsIPReinspect()) && aRequest.getIsIPReinspect()){
->>>>>>> parent of b180ac9b39... TWJ-116: Readding code to fix this ticket that somehow did not get committed the first time around
             BigDecimal inspectQty = BigDecimal.ZERO;
             for(TraceableElementDTO traceableElement : aRequest.getSerialMaster()){
                 SnTransHist snTransHist = snProcDAO.getSnTransHist(nonconformance.getNcPn(), traceableElement.getSerialNumber(), nonconformance.getBusinessUnit(), nonconformance.getWorkOrder(), nonconformance.getStepOrder(), nonconformance.getStepOrderSub());
@@ -2816,12 +2807,8 @@ public class NonconformanceService {
                     if(entry.getValue()) {
                         serialWithOpenNc++;
                     }
-<<<<<<< HEAD
-=======
-                } 
->>>>>>> parent of b180ac9b39... TWJ-116: Readding code to fix this ticket that somehow did not get committed the first time around
-            }
-        }
+                }
+       	    }
         }
         return serialWithOpenNc;
     }
@@ -3450,11 +3437,7 @@ public class NonconformanceService {
                     element.setTransactSn(serialRecord.getNcTransactSn());
                 }
             }
-<<<<<<< HEAD
-    }
-=======
         }   
->>>>>>> parent of b180ac9b39... TWJ-116: Readding code to fix this ticket that somehow did not get committed the first time around
     }
 
 //    private void saveNcSerialCreate(List<Ncline> nclines, List<NcSerialMaster> elements, List<NcSerialCreateDTO> createRecords, long ncsn, String businessUnit) throws IllegalAccessException, InvocationTargetException{
@@ -3668,10 +3651,7 @@ public class NonconformanceService {
 //                        response.setMessage("FORCE_TO_CREATE_CHILD_NC");
 //                    }
 //                    return response;
-<<<<<<< HEAD
-=======
 //                }  
->>>>>>> parent of b180ac9b39... TWJ-116: Readding code to fix this ticket that somehow did not get committed the first time around
 //            }
 //        }
 //        }
@@ -4117,20 +4097,12 @@ public class NonconformanceService {
                                 }
                             }   
                             break;
-<<<<<<< HEAD
-=======
                     } 
->>>>>>> parent of b180ac9b39... TWJ-116: Readding code to fix this ticket that somehow did not get committed the first time around
                 }
             }
         }
     }
-<<<<<<< HEAD
-    }
-
-=======
     
->>>>>>> parent of b180ac9b39... TWJ-116: Readding code to fix this ticket that somehow did not get committed the first time around
     private boolean isPopup75valid(Nonconform ncRecord, NcProcessToNextStatusResponseDTO response, NcTypeHistDTO ncTypeHistObj){
         boolean isValid = true;
         if(ncTypeHistObj.getTypePrePopup() == 75 && "T".equals(ncTypeHistObj.getFrcCmpltPrePop())){
