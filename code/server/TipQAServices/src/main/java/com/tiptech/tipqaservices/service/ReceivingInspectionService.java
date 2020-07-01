@@ -1,4 +1,4 @@
-// LINT_TAG 3EEFE37ADC5A76C53AC548E0F6437F6B5EAAA6BA380D529F3436A4115527F44C
+// LINT_TAG 3BBAE454077C3137A553576AEB6E0DBD431108B8D73395A62E6657D9A7843381
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4756,11 +4756,6 @@ public class ReceivingInspectionService {
         return opStatMap;
     }
 
-    @Transactional
-    public Map<String, String[]> validateRiResult(RiSetup riSetup, RiRecord riRecord, List<String> buList, RiResultSaveRequestDTO req) throws Throwable {
-        return validateRiResult(sessionFactory.getCurrentSession(), riSetup, riRecord, buList, req);
-    }
-
     private Map<String, String[]> validateRiResult(Session session, RiSetup riSetup, RiRecord riRecord, List<String> buList, RiResultSaveRequestDTO req) throws Throwable {
         ResultAndMessage resultPair;
 
@@ -4859,7 +4854,7 @@ public class ReceivingInspectionService {
 						if(!"T".equals(gOpStat.getRiComplete())) {
 							resultPair = new ResultAndMessage();
 							resultPair.setIsSuccessful(false);
-							resultPair.setMessage("CANNOT_COMPLETE_THE_INSPECTION_WITH_A_CRIT_STATUS_NOT_COMPLETE");
+							resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS");
 							addThisFailure(fails, resultPair, ValidationType.Validation, riResult.getCritCode(), acceptedWarnings);
 						}
 					} else {

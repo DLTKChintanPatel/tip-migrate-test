@@ -1,4 +1,4 @@
-// LINT_TAG E1FCAB076C80B7D3EA74D754B8B601F641A0CC0211EF55F46864098219748269
+// LINT_TAG 66654975907CBA8D0DC30CB396EF193765D89CB812E13CC38E407FB9BD02F08F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.domain.GPnToOperation;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
-import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotHist;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
@@ -1097,16 +1096,16 @@ public class ItemDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GItemMaster.class);
         cr.add(Restrictions.in("businessUnit", buList));
-        if (!isNullorEmpty(restrictSupplier)) {
-            DetachedCriteria subquery = DetachedCriteria.forClass(RiPoLineItem.class);
-            Projection proj = Projections.groupProperty("partNumber");
-            subquery.add(Restrictions.eq("partNumber", partNumber));
-            subquery.add(Restrictions.in("businessUnit", buList));
-            subquery.add(Restrictions.eq("RStatus", "A"));
-            subquery.add(Restrictions.eq("supplier", restrictSupplier));
-            subquery.setProjection(proj);
-            cr.add(Subqueries.propertyEq("partNumber", subquery));
-        }
+//        if (!isNullorEmpty(restrictSupplier)) {
+//            DetachedCriteria subquery = DetachedCriteria.forClass(RiPoLineItem.class);
+//            Projection proj = Projections.groupProperty("partNumber");
+//            subquery.add(Restrictions.eq("partNumber", partNumber));
+//            subquery.add(Restrictions.in("businessUnit", buList));
+//            subquery.add(Restrictions.eq("RStatus", "A"));
+//            subquery.add(Restrictions.eq("supplier", restrictSupplier));
+//            subquery.setProjection(proj);
+//            cr.add(Subqueries.propertyEq("partNumber", subquery));
+//        }
         if(!isNullorEmpty(partNumber)){
             if(partNumber.contains("%") || partNumber.contains("_")){
                 cr.add(Restrictions.like("partNumber", partNumber));
