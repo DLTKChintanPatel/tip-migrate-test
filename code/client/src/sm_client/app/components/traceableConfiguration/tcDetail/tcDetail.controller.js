@@ -1,4 +1,4 @@
-// LINT_TAG BB4B6D3D465300BD0E6381A8C75B9AFFB1130068628823AD5E29E282A00A1905
+// LINT_TAG 4361F4E6FC7C286FB88D06D91F48AD1565181434207368635868D6F65EBDE08A
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -4234,7 +4234,7 @@ class TcDetailController extends TraceableConfigurationController {
             openUidForm(this, [ row ], true);
         } else {
             let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
-            let rows = dataGrid.getSelectedRowsData()[0];
+            let rows = dataGrid.getSelectedRowsData();
             if (rows && rows.length > 0) {
                 rows = rows.map(row => angular.copy(row));
                 for (let row of rows) {
