@@ -1,4 +1,4 @@
-// LINT_TAG 9EDE6F50A31601B22106B5008496B329B421C1E3941BE74C91FBED717BFF9E56
+// LINT_TAG 93767EE68074535976D7DA46608489FE299450577A4E1CC8CEC89B65F3E568A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -115,7 +115,8 @@ public final class HostConnectionUtils {
         prop.setProperty("hibernate.c3p0.jdbcUrl", connectionUrl);
         prop.setProperty("hibernate.c3p0.min_size", "15");
         prop.setProperty("hibernate.c3p0.max_size", "50");
-        prop.setProperty("hibernate.c3p0.timeout", "300");
+        //moving timeout to be greater then idle test period
+        prop.setProperty("hibernate.c3p0.timeout", "4000");
         prop.setProperty("hibernate.c3p0.max_statements", "50");
         prop.setProperty("hibernate.c3p0.idle_test_period", "3000");
         //prop.setProperty("hibernate.connection.oracle.jdbc.ReadTimeout", "900000");

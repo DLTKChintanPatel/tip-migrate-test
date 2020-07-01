@@ -1,4 +1,4 @@
-// LINT_TAG 6FE9CEBC3702C2E8B65BA4D65550C5B03EC12ACFA1D7B4B8130FBC52D10760BA
+// LINT_TAG F1BB42857D57F6A10E72026C833F64F31528A5990584BAF3A6BF8A0C80B77C66
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1044,6 +1044,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                 List<Object[]> hostWoRouting = getHostWorkOrderRoutings(session, routeViewName, lastRan, deletionViewName,
                         routingDeletionViewPresent, agentOptions, orgIds);
+
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Work Order agent host routings searched");
+
                 currentDate = lastRan;
                 Object[] prevHeader = {null, null, null};
                 Object[] curHeader = new Object[3];
