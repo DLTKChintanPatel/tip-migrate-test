@@ -1,4 +1,4 @@
-// LINT_TAG CF1DA00F921C67925326D052C99E8FE9C254826CB90DFEA320D15ACA19F2264B
+// LINT_TAG 6E49B2C941F7F9FA1BEC4B0193569A941EFBCACC8C5FAAE6A49CCD36F960A3FA
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -26,6 +26,7 @@ class dmReleaseController extends dmProcessController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.dmReleaseGridData = [];
         this.location = $location;
+        this.domain.sName = $state.current.name;
         // this.taskPlanEnable = true;
         // this.taskPlanHide = false;
         this.processClick = false;
@@ -118,21 +119,19 @@ class dmReleaseController extends dmProcessController {
         this.activate();
 
         if (this.domain.dmData.dmRecord.dmsn > 0) {
-            if (!this.screenIsViewOnly) {
-                //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
-                    if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        angular.element('#warningMessNcDiscrep').modal('show');
-                    } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                        this.warningMessage = this.generateRecordLockInfoMessage(data);
-                        angular.element('#warningMessNcDiscrep').modal('show');
-                        this.setScreenViewOnly();
-                    } else {
-                        this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
-                    }
-                });
-            }
+            //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+            this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#warningMessNcDiscrep').modal('show');
+                } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                    this.warningMessage = this.generateRecordLockInfoMessage(data);
+                    angular.element('#warningMessNcDiscrep').modal('show');
+                    this.setScreenViewOnly();
+                } else {
+                    this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
+                }
+            });
         }
         // }
         setTimeout(function () {

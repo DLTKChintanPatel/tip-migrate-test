@@ -1,4 +1,4 @@
-// LINT_TAG 1A62DECE9C7079B3EA92AEC7BF9F705254740E73D54E8416E36B72C9EAD9131D
+// LINT_TAG 1332D238C79B2A6E37D3E2402771C749B7F5EB4BBD63B12EE36603B01B59D356
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -32,6 +32,7 @@ class CaListController extends CorrectiveActionController {
         this.caListGridData = [];
         this.formattingConditions = [];
         this.domain.setProcessEnabled( false );
+        this.domain.sName = $state.current.name;
 
         this.autoload = ((this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) || this.passedQuery) ? false : true;
         $log.info("autoload: ", this.autoload);
@@ -355,8 +356,8 @@ class CaListController extends CorrectiveActionController {
             };
             e.toolbarOptions.items.push( mr );
 
-             //Add conditional formatting icons
-             let settings = {
+            //Add conditional formatting icons
+            let settings = {
                 "location": "after",
                 "widget":   "dxButton",
                 "options":  {
@@ -709,7 +710,7 @@ class CaListController extends CorrectiveActionController {
         for (let i = 0; i < rarr.length; i++) {
             let val = rarr[i];
             this.currentDate = new Date();
-            this.currentDate.setHours(0,0,0,0);
+            this.currentDate.setHours(0, 0, 0, 0);
             let currentDate = moment(this.dateToFrmtDate(this.currentDate));
             let expirationDate = moment(this.dateToFrmtDate(lval)).toDate();
             let updatedDate = currentDate.add(val, 'days').toDate();
@@ -790,6 +791,7 @@ class CaListController extends CorrectiveActionController {
                 } else {
                     return false;
                 }
+                break;
             case "caPriority":
                 if (data.caDocumentPriority) {
                     return this.numberProcess(data.caDocumentPriority, crit.operationValue, arr);

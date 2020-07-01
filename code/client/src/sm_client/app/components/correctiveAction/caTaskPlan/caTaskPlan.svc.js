@@ -1,4 +1,4 @@
-// LINT_TAG BEAFB0F1FB219CA43F173CAC13148999388FDF70BF6EBA1CB12974BC00FA2278
+// LINT_TAG 27060B07D927C7796A6656F9EA3C0361B4446AE0C69BBC7E75A42EB8146795E7
 'use strict';
 class caTaskPlanService {
     constructor ( dataService ) {
@@ -109,19 +109,44 @@ class caTaskPlanService {
             {
                 "alignment":    'center',
                 "dataField":    'dateVerified',
-                "allowEditing": false,
-                "caption":      lang.DATE_COMPLETED
+                "dataType":     "date",
+                "caption":      lang.DATE_COMPLETED,
+                "cssClass":     ( self.caPwadmin.alwEditTaskPlanFlw === 'T' && self.caData.caTypes.editTaskPlanDateComplete === 'T' && self.caRecord.caStatus === 'WFL' ) ? '' : 'readonly',
+                "allowEditing": ( self.caPwadmin.alwEditTaskPlanFlw === 'T' && self.caData.caTypes.editTaskPlanDateComplete === 'T' && self.caRecord.caStatus === 'WFL' ) ? true : false
             },
             {
                 "alignment":    'center',
                 "dataField":    'verifiedBy',
-                "allowEditing": false,
                 "caption":      lang.COMPLETED_BY,
+                "cssClass":     ( self.caPwadmin.alwEditTaskPlanFlw === 'T' && self.caData.caTypes.editTaskPlanDateComplete === 'T' && self.caRecord.caStatus === 'WFL' ) ? '' : 'readonly',
+                "allowEditing": ( self.caPwadmin.alwEditTaskPlanFlw === 'T' && self.caData.caTypes.editTaskPlanDateComplete === 'T' && self.caRecord.caStatus === 'WFL' ) ? true : false,
                 "cellTemplate": (container, options) => {
                     if (options.data.verifiedBy) {
                         container.append(`${options.data.verifiedBy} `);
                         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>`)($scope));
                     }
+
+                    if ( self.caPwadmin.alwEditTaskPlanFlw === 'T'
+                        && self.caData.caTypes.editTaskPlanDateComplete === 'T'
+                        && self.caRecord.caStatus === 'WFL' ) {
+                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindFormModal(${options.rowIndex})"></i>`)($scope));
+                    }
+                },
+                "editCellTemplate": (cellElement, options) => {
+                    $('<div>')
+                        .appendTo(cellElement)
+                        .dxTextBox({
+                            "value":          options.data.verifiedBy,
+                            "onValueChanged": (e) => {
+                                options.setValue(e.value);
+                            }
+                        });
+                    let template = "";
+                    template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                        style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; 
+                        padding-right: 6px" ng-click="vm.drilldownCompletedBy(${options.rowIndex})">`;
+                    template += `</i>`;
+                    cellElement.append($compile(template)($scope));
                 }
             },
             {

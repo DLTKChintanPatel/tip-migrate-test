@@ -1,4 +1,4 @@
-// LINT_TAG 8C6AD8B70BC9C835F90B705AC9E44441062B1DEA1D3C9BAA06D80554F7433498
+// LINT_TAG 396B862E54675C6369308FA9C9A60FC0A31878CBBCA3D142F6FEE822B8F5D709
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2710,23 +2710,21 @@ class ncDiscrepancyController extends NonconformanceController {
                 }
 
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
-                    if (!this.getIsStatusViewOnly()) {
-                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                        this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
-                            if (data.message) {
-                                this.warningMessage = this.getVariMessage(data.message);
-                                angular.element('#warningMessNcDiscrep').modal('show');
-                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                                this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                angular.element('#warningMessNcDiscrep').modal('show');
-                                this.setScreenViewOnly(false);
-                            } else {
-                                if (this.notificationService) {
-                                    this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
-                                }
+                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                    this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            angular.element('#warningMessNcDiscrep').modal('show');
+                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            angular.element('#warningMessNcDiscrep').modal('show');
+                            this.setScreenViewOnly(false);
+                        } else {
+                            if (this.notificationService) {
+                                this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                             }
-                        });
-                    }
+                        }
+                    });
                 }
                 if ( this.isFromNcUIConfig ) {
                     this.uiConfigSetup(); //Only for NcType maintenance

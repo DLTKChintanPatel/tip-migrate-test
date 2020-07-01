@@ -1,4 +1,4 @@
-// LINT_TAG 1E0AF13CC7B3E22C108D81479B657D9DD77962303004CA12CA51D7AE001A3A9F
+// LINT_TAG D8072FCF3CE50AE3E319D0187AD477E6FB18E2B94DF3489EB12AD0200ED060C6
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -49,6 +49,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.taskPlanEnable = true;
         this.taskPlanHide = false;
         this.processClick = false;
+        this.domain.sName = this.lastDotName(this.$state.current.name);
         // this.isProcessVisible = true;
         this.isFromChUIConfig = false;
         if ( this.$state.current.name.includes('chtypeuiconfig') ) {
@@ -2663,20 +2664,18 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 $('#commentsText').attr('contenteditable', !this.lookUpUIElementById["commentsText"].isReadOnly);
                 $('#eventProblemDescription').attr('contenteditable', !this.lookUpUIElementById["eventProblemDescription"].isReadOnly);
                 if (this.chRecord && this.chRecord.chsn > 0) {
-                    if (!this.getIsStatusViewOnly()) {
-                        this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
-                            if (data.message) {
-                                this.warningMessage = this.getVariMessage(data.message);
-                                angular.element('#warningMessChDiscrep').modal('show');
-                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                                this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                angular.element('#warningMessChDiscrep').modal('show');
-                                this.setScreenViewOnly();
-                            } else {
-                                this.subscribeRecordLockUpdate(this.chRecord);
-                            }
-                        });
-                    }
+                    this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            angular.element('#warningMessChDiscrep').modal('show');
+                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            angular.element('#warningMessChDiscrep').modal('show');
+                            this.setScreenViewOnly();
+                        } else {
+                            this.subscribeRecordLockUpdate(this.chRecord);
+                        }
+                    });
                 }
                 if ( this.isFromChUIConfig ) {
                     this.uiConfigSetup(); //Only for ChType maintenance

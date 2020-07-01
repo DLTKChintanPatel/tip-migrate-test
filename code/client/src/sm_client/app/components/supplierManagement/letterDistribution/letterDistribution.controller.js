@@ -1,4 +1,4 @@
-// LINT_TAG AB135C1153B7C5AE99790B772AB5B7A88C81A64900EEA0DCECBA3D3C3C8067DD
+// LINT_TAG A069AD6B72D217B9EE16541BA124573125BF200E5633EDFCF970DE53A112AE6A
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -202,7 +202,7 @@ class LetterDistributionController extends SupplierManagementController {
 
         this.supplier = "";
         this.supplierType = "";
-        this.destGroup = "";
+        this.printGroup = "";
         this.mrpStatus = "";
         this.srCategory = "";
 
@@ -236,7 +236,7 @@ class LetterDistributionController extends SupplierManagementController {
         params.useAllSiteCodes = this.siteCode == '<ALL>' ? true : false;
         params.businessUnit = this.userData.businessUnit;
         params.supplierType = this.supplierType && this.supplierType.vendorType.trim() !== "" ? this.supplierType.vendorType : "";
-        params.destGroup = this.destGroup;
+        params.printGroup = this.printGroup;
         params.mrpStatus = this.mrpStatus && this.mrpStatus.trim() !== "" ? this.mrpStatus : "";
         params.srCategory = this.srCategory ? this.srCategory.srCategory : "";
 

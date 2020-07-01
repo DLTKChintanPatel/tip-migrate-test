@@ -1,4 +1,4 @@
-// LINT_TAG D2785D7D9DEB27ECE575190F2A99BB24D1764981993702F322F35D9DC3560021
+// LINT_TAG 3440A59F5B237A503ECE534E7093B58D443B19051AFC8EFD894753B8DE578C03
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -384,7 +384,7 @@ class SmReportSetupController extends SupplierMasterController {
             {
                 "id":                "destByPrinter",
                 "elementType":       "mixedcaseinput",
-                "displayLabelID":    "DISTRIBUTION_GROUP",
+                "displayLabelID":    "PRINT_GROUP",
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "isRequired":        false,

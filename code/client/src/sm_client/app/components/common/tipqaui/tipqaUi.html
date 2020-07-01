@@ -802,11 +802,11 @@
 </div> -->
 <!-- embedded HTML5 editor -->
 <span ng-if="vm.element.elementType == 'input' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
-	<span ng-if="vm.element.updateElement" style="position: absolute;font-size: 90%;margin-top: -14px;">
+	<span ng-if="vm.element.updateElement" class="req-span">
 		<input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="vm.element.isRequired" />
 		<label>{{vm.lang.REQUIRED}}</label>
 	</span>
-	<span id="{{vm.element.elementId}}" contenteditable="false" ng-model="input">
+	<span id="{{vm.element.elementId}}" contenteditable="false" ng-model="input" ng-class="{'elem-span': vm.element.updateElement }">
 		<!-- <i class="fa fa-registered ng-scope inactive" ng-if="vm.element.updateElement" ng-attr-title="{{vm.lang.V_TYPE_REQUIRED}}" ng-click="vm.element.forceRequired = vm.element.isValidationIconDisabled ? vm.element.forceRequired : !vm.element.forceRequired; vm.element.typeCodeChangeEvent(vm.element)" 
 		ng-class="{'active':vm.element.forceRequired == true, 'inactive':vm.element.forceRequired == false}" style="position: absolute; font-size: 90%; margin-left: -13px;" title="Required - Required Parameter"></i> -->
 		<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
@@ -818,11 +818,11 @@
 	</span>
 </span>
 <span ng-if="vm.element.elementType == 'checkbox' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
-	<span ng-if="vm.element.updateElement" style="position: absolute;font-size: 90%;margin-top: -14px;">
+	<span ng-if="vm.element.updateElement" class="req-span">
 		<input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="vm.element.isRequired" />
 		<label>{{vm.lang.REQUIRED}}</label>
 	</span>
-	<span id="{{vm.element.elementId}}" contenteditable="false" ng-model="input">
+	<span id="{{vm.element.elementId}}" contenteditable="false" ng-model="input" ng-class="{'elem-span': vm.element.updateElement }">
 		<!-- <div class="col-sm-12" style="margin-top:31px; margin-bottom:1px" ng-class="{'required-field': vm.element.drawRedBorder}" > -->
 			<!-- <i class="fa fa-registered ng-scope inactive" ng-if="vm.element.updateElement" ng-attr-title="{{vm.lang.V_TYPE_REQUIRED}}" ng-click="vm.element.forceRequired = vm.element.isValidationIconDisabled ? vm.element.forceRequired : !vm.element.forceRequired; vm.element.typeCodeChangeEvent(vm.element)" 
 				ng-class="{'active':vm.element.forceRequired == true, 'inactive':vm.element.forceRequired == false}" style="position: absolute; font-size: 90%; margin-left: -13px;" title="Required - Required Parameter"></i> -->
@@ -833,11 +833,11 @@
 	</span>
 </span>
 <span ng-if="vm.element.elementType == 'tristatecheckbox' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
-	<span ng-if="vm.element.updateElement" style="position: absolute;font-size: 90%;margin-top: -14px;">
+	<span ng-if="vm.element.updateElement" class="req-span">
 		<input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="vm.element.isRequired" />
 		<label>{{vm.lang.REQUIRED}}</label>
 	</span>
-	<span id="{{vm.element.elementId}}" contenteditable="false" ng-model="input">
+	<span id="{{vm.element.elementId}}" contenteditable="false" ng-model="input" ng-class="{'elem-span': vm.element.updateElement }">
 		<!-- <div class="col-sm-12" style="margin-top:31px; margin-bottom:1px" ng-class="{'required-field': vm.element.drawRedBorder}" > -->
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<span style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></span>
@@ -846,11 +846,11 @@
 	</span>
 </span>
 <span ng-if="vm.element.elementType == 'paramcheckbox' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
-	<span ng-if="vm.element.updateElement" style="position: absolute;font-size: 90%;margin-top: -14px;">
+	<span ng-if="vm.element.updateElement" class="req-span">
 		<input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="vm.element.isRequired" />
 		<label>{{vm.lang.REQUIRED}}</label>
 	</span>
-	<span id="{{vm.element.elementId}}" contenteditable="false" ng-model="input">
+	<span id="{{vm.element.elementId}}" contenteditable="false" ng-model="input" ng-class="{'elem-span': vm.element.updateElement }">
 		<!-- <div class="col-sm-12" style="margin-top:31px; margin-bottom:1px" ng-class="{'required-field': vm.element.drawRedBorder}" > -->
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<span style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active': vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></span>
@@ -859,10 +859,11 @@
 	</span>
 </span>
 <span ng-if="vm.element.elementType == 'date' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
-	<span ng-if="vm.element.updateElement" style="position: absolute;font-size: 90%;margin-top: -14px;">
+	<span ng-if="vm.element.updateElement" class="req-span">
 		<input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="vm.element.isRequired" />
 		<label>{{vm.lang.REQUIRED}}</label>
 	</span>
+	<span ng-class="{'elem-span': vm.element.updateElement }">
 	<!-- <div class="row">
 		<div class="col-sm-12"> -->
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
@@ -870,12 +871,14 @@
 			<input id="{{vm.element.id}}" type="date"  max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="customElementInputBox" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
 		<!-- </div>
 	</div> -->
+	</span>
 </span>
 <span ng-if="vm.element.elementType == 'datetime' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
-	<span ng-if="vm.element.updateElement" style="position: absolute;font-size: 90%;margin-top: -14px;">
+	<span ng-if="vm.element.updateElement" class="req-span">
 		<input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="vm.element.isRequired" />
 		<label>{{vm.lang.REQUIRED}}</label>
 	</span>
+	<span ng-class="{'elem-span': vm.element.updateElement }">
 	<!-- <div class="row">
 		<div class="col-sm-12"> -->
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
@@ -897,12 +900,14 @@
 			</span>
 		<!-- </div>
 	</div> -->
+	</span>
 </span>
 <span ng-if="vm.element.elementType == 'number' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
-	<span ng-if="vm.element.updateElement" style="position: absolute;font-size: 90%;margin-top: -14px;">
+	<span ng-if="vm.element.updateElement" class="req-span">
 		<input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="vm.element.isRequired" />
 		<label>{{vm.lang.REQUIRED}}</label>
 	</span>
+	<span ng-class="{'elem-span': vm.element.updateElement }">
 	<!-- <div class="row">
 		<div class="col-sm-12"> -->
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
@@ -910,12 +915,14 @@
 			<input id="{{vm.element.id}}" type="text" validate-number maxlength="{{vm.element.maxlength}}" min="{{vm.element.numMinValue}}" max="{{vm.element.numMaxValue}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" onkeydown="javascript: return event.keyCode == 69 ? false : true" min="0" class="customElementInputBox" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
 		<!-- </div>
 	</div> -->
+	</span>
 </span>
 <span ng-if="vm.element.elementType == 'datetimewithstamp' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
-	<span ng-if="vm.element.updateElement" style="position: absolute;font-size: 90%;margin-top: -14px;">
+	<span ng-if="vm.element.updateElement" class="req-span">
 		<input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="vm.element.isRequired" />
 		<label>{{vm.lang.REQUIRED}}</label>
 	</span>
+	<span ng-class="{'elem-span': vm.element.updateElement }">
 	<!-- <span class="row"> -->
 		<!-- <span class="col-sm-12"> -->
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
@@ -940,12 +947,14 @@
 			<!-- </span>			
 		</span> -->
 	<!-- </span> -->
+	</span>
 </span>
 <span ng-if="vm.element.elementType == 'textarea' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
-	<span ng-if="vm.element.updateElement" style="position: absolute;font-size: 90%;margin-top: -14px;">
+	<span ng-if="vm.element.updateElement" class="req-span">
 		<input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="vm.element.isRequired" />
 		<label>{{vm.lang.REQUIRED}}</label>
 	</span>
+	<span ng-class="{'elem-span': vm.element.updateElement }">
 	<!-- <div class="row"> -->
 		<!-- <div class="col-sm-12"> -->
 			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label>
@@ -958,9 +967,10 @@
 			<span id="{{vm.element.id}}" name="{{vm.element.bindValue}}" ng-model="vm.element.dataSource[vm.element.bindValue]"  contenteditable="true" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" style="height:83px" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-change="vm.element.ngChangeEvent()"></span>			 
 		<!-- </div>
 	</div> -->
+	</span>
 </span>
 <span class="slimAttachmentBar" ng-if="vm.element.elementType == 'attachmentbarWithTextarea' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
-	<span ng-if="vm.element.updateElement" style="position: absolute;font-size: 90%;margin-top: -14px;">
+	<span ng-if="vm.element.updateElement" class="req-span">
 		<input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="vm.element.isRequired" />
 		<label>{{vm.lang.REQUIRED}}</label>
 	</span>
@@ -976,18 +986,18 @@
 	</span>
 </span>
 <span ng-if="vm.element.elementType == 'dropdown' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
-	<span ng-if="vm.element.updateElement" style="position: absolute;font-size: 90%;margin-top: -14px;">
+	<span ng-if="vm.element.updateElement" class="req-span">
 		<input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="vm.element.isRequired" />
 		<label>{{vm.lang.REQUIRED}}</label>
 	</span>
-	<span>
+	<span ng-class="{'elem-span': vm.element.updateElement }">
 		<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 		<span style="float: right;" ng-if="vm.element.typeCodeSetup" ng-class="{'div-not-active' : vm.element.isViewOnlyUser }" ng-include="'./app/common/html/global/validationSetup.html'"></span>
 		<select id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" style="width: 200px;" class="customElementInputBox" ng-class="{'required-field': vm.element.drawRedBorder || vm.element.isRequired}" ng-change="vm.element.ngChangeEvent()" ng-options="temp for temp in vm.element.dataSource[vm.element.dropdownselection] || vm.element.dropdownselection" ng-disabled="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"></select>
 	</span>
 </span>
 <span ng-if="vm.element.elementType == 'timeControlled' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
-	<span ng-if="vm.element.updateElement" style="position: absolute;font-size: 90%;margin-top: -14px;">
+	<span ng-if="vm.element.updateElement" class="req-span">
 		<input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="vm.element.isRequired" />
 		<label>{{vm.lang.REQUIRED}}</label>
 	</span>
@@ -1072,29 +1082,33 @@
 	</span>
 </span>
 <span ng-if="vm.element.elementType == 'radiogroup' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
-	<span ng-if="vm.element.updateElement" style="position: absolute;font-size: 90%;margin-top: -14px;">
+	<span ng-if="vm.element.updateElement" class="req-span">
 		<input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="vm.element.isRequired" />
 		<label>{{vm.lang.REQUIRED}}</label>
 	</span>
-	<span>
-		<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
-	</span>
-	<span class="row">
-		<span class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="option in vm.element.radioGroupOptions">
-			<input type="radio" ng-click="vm.element.ngClickEvent(vm.element)" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-change="vm.element.ngChangeEvent()" ng-value="option.displayKey || option" ng-disabled="vm.element.isReadOnly"/>{{option.displayValue || option}}
+	<span ng-class="{'elem-span': vm.element.updateElement }">
+		<span>
+			<label ng-mouseenter="vm.element.labelMouseEnterEvent()" ng-mouseleave="vm.element.labelMouseLeaveEvent()">{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+		</span>
+		<span class="row">
+			<span class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="option in vm.element.radioGroupOptions">
+				<input type="radio" ng-click="vm.element.ngClickEvent(vm.element)" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-change="vm.element.ngChangeEvent()" ng-value="option.displayKey || option" ng-disabled="vm.element.isReadOnly"/>{{option.displayValue || option}}
+			</span>
 		</span>
 	</span>
 </span>
 <span ng-if="vm.element.elementType == 'recordAsset' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
-	<span ng-if="vm.element.updateElement" style="position: absolute;font-size: 90%;margin-top: -14px;">
+	<span ng-if="vm.element.updateElement" class="req-span">
 		<input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="vm.element.isRequired" />
 		<label>{{vm.lang.REQUIRED}}</label>
 	</span>
-	<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label>
-	<input id="{{vm.element.id}}" name="{{vm.element.bindValue}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.required}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent(vm.element)" ng-readonly="vm.element.isReadOnly" capitalize="true" ng-focus="vm.element.ngFocusEvent(vm.element)"/>
+	<span ng-class="{'elem-span': vm.element.updateElement }">
+		<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label>
+		<input id="{{vm.element.id}}" name="{{vm.element.bindValue}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.required}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent(vm.element)" ng-readonly="vm.element.isReadOnly" capitalize="true" ng-focus="vm.element.ngFocusEvent(vm.element)"/>
+	</span>
 </span>
 <span ng-if="vm.element.elementType == 'spcDataEntry' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
-	<span ng-if="vm.element.updateElement" style="position: absolute;font-size: 90%;margin-top: -14px;">
+	<span ng-if="vm.element.updateElement" class="req-span">
 		<input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="vm.element.isRequired" />
 		<label>{{vm.lang.REQUIRED}}</label>
 	</span>

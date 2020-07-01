@@ -1,4 +1,4 @@
-// LINT_TAG F8ECEA7E7DF77AF2DDEE6CD17A026FAEECBC9414B998EC3714EAF252826EB5DA
+// LINT_TAG 51E214F63F1F71EEA0FB496F126C8CD8261FAF6A1E6EBC39442795DD2A39837B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -85,6 +85,20 @@ class NcApprovalsController extends NonconformanceController {
         if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
         }
+
+        this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                let warningMessage = this.generateRecordLockInfoMessage(data);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.setScreenViewOnly(false);
+            } else {
+                if (this.notificationService) {
+                    this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                }
+            }
+        });
 
         if ( ( self.ncRecord && self.ncRecord.ncsn ) || self.domain.getIsStateFromNcUIConfig() == true ) {
             self.activate();

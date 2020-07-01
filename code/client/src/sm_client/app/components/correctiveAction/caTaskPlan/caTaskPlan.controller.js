@@ -1,4 +1,4 @@
-// LINT_TAG F0D3438FAD8EC8A23615672D6DF62F34480F4092A3AAA9695E62EEE79C3DDC1F
+// LINT_TAG 83289167187631F9D7244AF487FAD9BE0D863286098DBA797147A59D501B36E9
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -6,6 +6,7 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridSelectRows, initGridStateStoring, getToolBarConfig, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class CaTaskPlanController extends CorrectiveActionController {
     constructor ( caTaskPlanService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $compile, $location, $timeout, $filter, messageDialogBoxService) {
@@ -502,6 +503,7 @@ class CaTaskPlanController extends CorrectiveActionController {
              */
             this.caTaskPlanGridData[i].dateExtended = this.caTaskPlanGridData[i].dateExtended instanceof Date ? this.dateToFrmtDate( this.caTaskPlanGridData[i].dateExtended ) : this.caTaskPlanGridData[i].dateExtended ? this.dateToFrmtDate( new Date( this.caTaskPlanGridData[i].dateExtended ) ) : null;
             this.caTaskPlanGridData[i].dateActionDue = this.caTaskPlanGridData[i].dateActionDue instanceof Date ? this.dateToFrmtDate( this.caTaskPlanGridData[i].dateActionDue ) : this.caTaskPlanGridData[i].dateActionDue ? this.dateToFrmtDate( new Date( this.caTaskPlanGridData[i].dateActionDue ) ) : null;
+            this.caTaskPlanGridData[i].dateVerified = this.caTaskPlanGridData[i].dateVerified instanceof Date ? this.dateToFrmtDate( this.caTaskPlanGridData[i].dateVerified ) : this.caTaskPlanGridData[i].dateVerified ? this.dateToFrmtDate( new Date( this.caTaskPlanGridData[i].dateVerified ) ) : null;
         }
     }
 
@@ -1007,6 +1009,27 @@ class CaTaskPlanController extends CorrectiveActionController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    openLoginIdFindFormModal(index) {
+        this.loginIdFindFormClickIndex = index;
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this, false, false);
+    }
+
+    loginIdFindFormGridClickOK(selectedRow) {
+        angular.element('#loginIdQuery').modal('hide');
+        let dataGrid = getGridInstance(this.caTaskPlanGridContainer);
+        let key = dataGrid.getKeyByRowIndex(this.loginIdFindFormClickIndex);
+        if (selectedRow && selectedRow[0]) {
+            this.isModified = true;
+            dataGrid.byKey(key).then(data => {
+                data.verifiedBy = selectedRow[0].loginId;
+                if (this.domain.lockedSn != this.caRecord.casn) {
+                    super.lockCa(this.caRecord.casn);
+                }
+            });
+        }
     }
 }
 

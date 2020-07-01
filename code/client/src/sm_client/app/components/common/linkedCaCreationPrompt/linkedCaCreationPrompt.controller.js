@@ -1,4 +1,4 @@
-// LINT_TAG CCC4A558D1BB0FBCB31CEF540C6CE7DCEC3F575B02F3AC27CAC805FBBDAAE2DD
+// LINT_TAG B6B02518C2480FBC78D5D360A36E4875BACB2C49B8635B54CC4D4C87A161755B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -479,6 +479,12 @@ class LinkedCaCreationPromptController {
     //     secondLetter = String.fromCharCode((currentNumber % 26) + 65);
     //     return firstLetter + secondLetter;
     // }
+
+    cancelBeforeCreate() {
+        if (parentScope.cancelCreationUnlock) {
+            parentScope.cancelCreationUnlock(parentScope);
+        }
+    }
 }
 
 export function openLinkedCaCreationPrompt( pageScope, params ) {

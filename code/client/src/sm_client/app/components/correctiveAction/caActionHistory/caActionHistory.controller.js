@@ -1,4 +1,4 @@
-// LINT_TAG E6902B22630009E9E1C61A95AF20BFF05F51B6FF00AA5EA20B8B3BE853F8614F
+// LINT_TAG D69922E5F76F1FFDE514C06208039F158FD19EF96664753A13E4B2F681B668D0
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -18,6 +18,8 @@ class CaActionHistoryController extends CorrectiveActionController {
         this.caData = this.domain.getCaData();
         this.caRecordRec = this.caData ? this.caData.caResults : {};
         this.parentScope = $scope.$parent.$parent.vm;
+
+        this.domain.sName = $state.current.name;
 
         this.caActionHistoryGridContainer = this.enums.CORRECTIVE_ACTION_ACTION_HISTORY_GRID_CONTAINER;
         this.caActionHistoryGenericName = this.enums.CORRECTIVE_ACTION_ACTION_HISTORY_GENERIC_NAME;
@@ -44,6 +46,23 @@ class CaActionHistoryController extends CorrectiveActionController {
         }
 
         this.loadData();
+        if (this.domain.selectedListRow && this.domain.selectedListRow.casn > 0) {
+            //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+            this.checkRecordLockStatus(this.domain.selectedListRow.casn).then( data => {
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#warningMessCaClo').modal('show');
+                } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                    this.warningMessage = this.generateRecordLockInfoMessage(data);
+                    angular.element('#warningMessCaClo').modal('show');
+                    this.setScreenViewOnly(true);
+                } else {
+                    if (this.notificationService) {
+                        this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                    }
+                }
+            });
+        }
 
         $scope.$on( 'CA_RECORD_CHANGED', function () {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );

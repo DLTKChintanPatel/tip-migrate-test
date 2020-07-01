@@ -41,18 +41,18 @@
                             </div>
                         </div>
                         <div class="row">
-                            <fieldset>
+                            <fieldset ng-disabled="vm.form.obtainFrom != 'SUPPLIER'">
                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].USE_FOR_UID_GENERATION}}">{{vm.vari[0].USE_FOR_UID_GENERATION}}</legend>
                                 <div class="col-sm-2 col-xs-4">
-                                    <input type="radio" value="D" ng-change="vm.setEnterpriseIdentifier()" ng-model="vm.form.cageCode" ng-attr-title="{{vm.vari[0].CAGE_CODE}}">
+                                    <input type="radio" value="D" ng-change="vm.gVendorSitesChanged()" ng-model="vm.form.cageCode" ng-attr-title="{{vm.vari[0].CAGE_CODE}}">
                                     <label>{{vm.vari[0].CAGE_CODE}}</label>
                                 </div>
                                 <div class="col-sm-2 col-xs-4">
-                                    <input type="radio" value="LD" ng-change="vm.setEnterpriseIdentifier()" ng-model="vm.form.cageCode" ng-attr-title="{{vm.vari[0].DODAAC}}">
+                                    <input type="radio" value="LD" ng-change="vm.gVendorSitesChanged()" ng-model="vm.form.cageCode" ng-attr-title="{{vm.vari[0].DODAAC}}">
                                     <label>{{vm.vari[0].DODAAC}}</label>
                                 </div>
                                 <div class="col-sm-2 col-xs-4">
-                                    <input type="radio" value="UN" ng-change="vm.setEnterpriseIdentifier()" ng-model="vm.form.cageCode" ng-attr-title="{{vm.vari[0].DUNS}}">
+                                    <input type="radio" value="UN" ng-change="vm.gVendorSitesChanged()" ng-model="vm.form.cageCode" ng-attr-title="{{vm.vari[0].DUNS}}">
                                     <label>{{vm.vari[0].DUNS}}</label>
                                 </div>
                             </fieldset>
@@ -124,7 +124,7 @@
                                 <label ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <select class="form-control" ng-disabled="vm.form.obtainFrom != 'SUPPLIER' || vm.fromModule == 'RI'" ng-model="vm.form.siteCode" ng-options="x for x in vm.siteCodesList"></select>
+                                <select class="form-control" id="gVendorSitesSelect" ng-disabled="vm.form.obtainFrom != 'SUPPLIER' || vm.fromModule == 'RI'" ng-change="vm.gVendorSitesChanged()" ng-model="vm.form.gVendorSites" ng-options="x as x.siteCode for x in vm.gVendorSitesList"></select>
                             </div>
                         </div>
                         <div class="row">

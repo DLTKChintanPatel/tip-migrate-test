@@ -1,4 +1,4 @@
-// LINT_TAG EB51FDDFCD6FF4D765D147D53001D9FA5EEC93A575CFBCB776D67CAB6E8A3769
+// LINT_TAG 2520A6AEDA33AC921967661FE2231F1989F68A805F565E10B65226BAE35FCF7C
 'use strict';
 
 class genericNotificationTemplateService {
@@ -34,7 +34,14 @@ class genericNotificationTemplateService {
                 { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' },
                 { 'displayKey': 'CORRECT.DATE_RESPONSE_DUE', 'displayValue': 'Date Response Due' },
                 { 'displayKey': 'CORRECT.DATE_EXTENDED', 'displayValue': 'Date Extended' },
-                { 'displayKey': 'CORRECT.DATE_ACTION_DUE', 'displayValue': 'Date Action Due' }
+                { 'displayKey': 'CORRECT.DATE_ACTION_DUE', 'displayValue': 'Date Action Due' },
+                { 'displayKey': 'CORRECT.CUSTOMER_NUMBER', 'displayValue': 'Customer Number' },
+                { 'displayKey': 'CORRECT.CUSTOMER_CANUMBER', 'displayValue': 'Customer CA Number' },
+                { 'displayKey': 'CORRECT.CA_CONTRACT', 'displayValue': 'Contract' },
+                { 'displayKey': 'CORRECT.CA_PRIORITY', 'displayValue': 'Priority' },
+                { 'displayKey': 'CORRECT.CA_END_ITEM_SN', 'displayValue': 'CA End Item SN' },
+                { 'displayKey': 'CORRECT.CA_DRAW_NUM', 'displayValue': 'Drawing Number' },
+                { 'displayKey': 'CORRECT.CA_DRAW_REV', 'displayValue': 'Drawing Revision' }
             ];
         }
         if (moduleType == 'NC') {
@@ -59,7 +66,17 @@ class genericNotificationTemplateService {
                 { 'displayKey': 'NONCONFORM.NC_SUMMARY', 'displayValue': 'NC Summary' },
                 { 'displayKey': 'NONCONFORM.WHO_MODIFIED', 'displayValue': 'Revised By' },
                 { 'displayKey': 'WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL', 'displayValue': 'Revised By Details' },
-                { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' }
+                { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' },
+                { 'displayKey': 'NONCONFORM.CUSTOMER_NUMBER', 'displayValue': 'Customer Number' },
+                { 'displayKey': 'NONCONFORM.NC_LOT_QTY', 'displayValue': 'Lot Qty' },
+                { 'displayKey': 'NONCONFORM.NC_QTY_INSP', 'displayValue': 'Inspected Quantity' },
+                { 'displayKey': 'NONCONFORM.NC_DRAW_NUM', 'displayValue': 'Drawing Number' },
+                { 'displayKey': 'NONCONFORM.NC_DRAW_REV', 'displayValue': 'Drawing Revision' },
+                { 'displayKey': 'NONCONFORM.NC_FACTORY_CODE', 'displayValue': 'Factory Code' },
+                { 'displayKey': 'NONCONFORM.NC_TOOL_NUM', 'displayValue': 'Asset Number' },
+                { 'displayKey': 'NONCONFORM.FRACAS_IDENTIFIER', 'displayValue': 'Fracas Identifier' },
+                { 'displayKey': 'NONCONFORM.CUSTOMER_NCNUMBER', 'displayValue': 'Customer NC Number' },
+                { 'displayKey': 'NONCONFORM.WORK_CENTER', 'displayValue': 'Work Center' }
             ];
         } else if (moduleType == 'DM') {
             return [
@@ -77,7 +94,12 @@ class genericNotificationTemplateService {
                 { 'displayKey': 'DM_OWNER.FIRSTNAME_LASTNAME_EMAIL', 'displayValue': 'Owner Details' },
                 { 'displayKey': 'DM_DOCUMENT.WHO_MODIFIED', 'displayValue': 'Revised By' },
                 { 'displayKey': 'WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL', 'displayValue': 'Revised By Details' },
-                { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' }
+                { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' },
+                { 'displayKey': 'DM_DOCUMENT.CHECKEDOUT_BY', 'displayValue': 'Checked out By' },
+                { 'displayKey': 'DM_DOCUMENT.DATE_CHECKEDOUT', 'displayValue': 'Date Checked Out' },
+                { 'displayKey': 'DM_DOCUMENT.PROJECT', 'displayValue': 'Project' },
+                { 'displayKey': 'DM_DOCUMENT.DM_CATEGORY', 'displayValue': 'DM Category' },
+                { 'displayKey': 'DM_DOCUMENT.DEPT_NUMBER', 'displayValue': 'Dept Number' },
             ];
         }
         if (moduleType == 'CH') {
@@ -98,7 +120,14 @@ class genericNotificationTemplateService {
                 { 'displayKey': 'CH_IDENTIFICATION.CH_SUMMARY', 'displayValue': 'CH Summary' },
                 { 'displayKey': 'CH_IDENTIFICATION.WHO_MODIFIED', 'displayValue': 'Revised By' },
                 { 'displayKey': 'WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL', 'displayValue': 'Revised By Details' },
-                { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' }
+                { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' },
+                { 'displayKey': 'CH_IDENTIFICATION.REPORTED_BY_NAME', 'displayValue': 'Reported By Name' },
+                { 'displayKey': 'CH_IDENTIFICATION.REPORTED_BY_OCCUP', 'displayValue': 'Reported By Title/Occupation' },
+                { 'displayKey': 'CH_IDENTIFICATION.REPORTED_BY_EMAIL', 'displayValue': 'Reported By Email' },
+                { 'displayKey': 'CH_IDENTIFICATION.CH_QTY_CH', 'displayValue': 'Complaint Qty' },
+                { 'displayKey': 'CH_IDENTIFICATION.CH_LOT_QTY', 'displayValue': 'Lot Qty' },
+                { 'displayKey': 'CH_IDENTIFICATION.CH_DATE_AWARE', 'displayValue': 'Date Aware' },
+                { 'displayKey': 'CH_IDENTIFICATION.SOURCE_CODE', 'displayValue': 'Source Code' },
             ];
         }
         if (moduleType == 'TCM') {
@@ -147,7 +176,7 @@ class genericNotificationTemplateService {
                 { 'displayKey': 'CUSTOMER_NUMBER', 'displayValue': 'Customer Number' }
             ];
         }
-        
+
         if (moduleType == 'SN') {
             return [
                 { 'displayKey': 'Upper Level', 'displayValue': 'Upper Level' },

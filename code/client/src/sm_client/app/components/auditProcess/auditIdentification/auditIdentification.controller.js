@@ -1,4 +1,4 @@
-// LINT_TAG 50E3807CC92F6E376A64F52CE8D236DD642B523D18855C71D28947467873390C
+// LINT_TAG ACAF8E42755CED19C3D445E3AD4F21A856AB1D5B94EBBE0CFA171FCC38FBCCB0
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -373,21 +373,20 @@ class AuditIdentificationController extends AuditProcessController {
                 this.applyMenuItemAccess();
                 this.enableDisableFields();
                 if (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.amsn > 0) {
-                    if (!this.domain.isAuditReadOnly && !this.getIsStatusViewOnly()) {
-                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                        this.checkRecordLockStatus(this.auditIdentificationData.amRecord.amsn).then( data => {
-                            if (data.message) {
-                                this.warningMessage = this.getVariMessage(data.message);
-                                angular.element('#warningMess').modal('show');
-                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                                this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                angular.element('#warningMess').modal('show');
-                                this.setScreenViewOnly();
-                            } else {
-                                this.subscribeRecordLockUpdate(this.auditIdentificationData.amRecord);
-                            }
-                        });
-                    }
+                    // Need this for buttons as well as screen read only status...
+                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                    this.checkRecordLockStatus(this.auditIdentificationData.amRecord.amsn).then( data => {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            angular.element('#warningMess').modal('show');
+                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            angular.element('#warningMess').modal('show');
+                            this.setScreenViewOnly();
+                        } else {
+                            this.subscribeRecordLockUpdate(this.auditIdentificationData.amRecord);
+                        }
+                    });
                 }
                 this.drawAsterisks();
                 if (this.$state.current.name.includes('amtypeuiconfig')) {

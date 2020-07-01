@@ -207,6 +207,41 @@ rjw: Hide this for now, DPMO needs to be redesigned per Jim
             <div class="col-sm-7">
                 <hr class="sqm-hr">
             </div>
+            <div class="col-sm-12">
+                <div class="col-sm-7">
+                </div>
+                <div class="col-sm-1">
+                    <label for="" ng-mouseenter="vm.openHelpInfo('Quality_Rating', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUALITY_6_MONTH}}</label>
+                </div>
+                <div class="col-sm-1">
+                </div>
+                <div class="col-sm-1">
+                    <label for="" ng-mouseenter="vm.openHelpInfo('Delivery_Rating', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DELIVERY_6_MONTH}}</label>
+                </div>
+                <div class="col-sm-1">
+                </div>
+                <div class="col-sm-1">
+                    <label for="" ng-mouseenter="vm.openHelpInfo('Overall_Rating', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OVERALL_6_MONTH}}</label>
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="col-sm-7">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="qual1Month" readonly ng-model="vm.domain.month6Matrix.summary.qualitySummary" name="qual1Month" name="qual1Month" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="del2Month" readonly ng-model="vm.domain.month6Matrix.summary.deliverySummary" name="del2Month" name="del2Month" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="over1Month" readonly ng-model="vm.domain.month6Matrix.summary.overallSummary" name="over1Month" name="over1Month" autocomplete="off">
+                </div>
+            </div>
+            <!--
             <div class="col-sm-4">
             </div>
             <div class="col-sm-8">
@@ -222,7 +257,7 @@ rjw: Hide this for now, DPMO needs to be redesigned per Jim
                 <div class="col-sm-1">
                     <input type="text" size="7" class="form-control input-sm" id="over1Month" readonly ng-model="vm.domain.month6Matrix.summary.overallSummary" name="over1Month" name="over1Month" autocomplete="off">
                 </div>
-            </div>
+            </div>-->
             <div class="col-sm-12">&nbsp;</div>
         </div>
     </div>

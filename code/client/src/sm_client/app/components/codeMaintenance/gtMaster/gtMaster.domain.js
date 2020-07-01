@@ -1,4 +1,4 @@
-// LINT_TAG C13AE7A79495F3A1970ED21520C42F72649083F9BEFE6C8CE395EC4C83F2F00B
+// LINT_TAG 1BB6D826CCC3590369778F354D7011408C7998A3C8510641FDE0A54FB434FEEF
 'use strict';
 import $log from 'hlog';
 
@@ -20,6 +20,7 @@ class GTMasterDomain {
         this.copyWizardNewRecordList = [];
         this.lockedToolNum = 0;
         this.enablePrintLable = false;
+        this.initLookUpElement();
     }
 
     createRecord() {
@@ -43,6 +44,21 @@ class GTMasterDomain {
         if ( this.gtMaster ) {
             this.gtMaster.isInitilized = false;
         }
+    }
+
+    initLookUpElement() {
+        this.lookUpField = {
+            "stockRoom":      "STOCK_ROOM",
+            "location":       "STOCK_ROOM_LOCATION",
+            "category":       "STANDARD_TOOL_NUMBER",
+            "partNumber":     "PART_NUMBER",
+            "manufacturer":   "MANUFACTURER",
+            "toolClass":      "TOOL_CLASSIFICATION",
+            "fedSupplyCode":  "FEDERAL_SUPPLY_CODE",
+            "fedSupplyClass": "FEDERAL_SUPPLY_CLASSIFICATION",
+            "commRefNum":     "PROCEDURE_CODE",
+            "toolFamily":     "TOOL_FAMILY"
+        };
     }
 
     setGtType ( type ) {

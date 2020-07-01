@@ -4767,3 +4767,13 @@ a.title, a > span.title {
 .remove-left-margin {
     margin-left: 0 !important;
 }
+
+.req-span {
+  position: relative;
+  font-size: 90%;
+  top:-14px;
+}
+
+.elem-span {
+  margin-left: -80px;
+}

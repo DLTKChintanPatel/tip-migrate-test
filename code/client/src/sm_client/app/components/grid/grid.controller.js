@@ -1,4 +1,4 @@
-// LINT_TAG 4EC4D7CE742773BC936FF65CAF1C0A1B6E0991D85AD91CB0EEA15807DD5E47D2
+// LINT_TAG 57B6803E0AFEBE4D4B7D246C4DB012C5FD7A39E8D33336D6AAD3BC01F96E4477
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -340,6 +340,17 @@ function initDragging ( gridInstance ) {
     } );
 }
 
+export  function isGridInGroupMode (dataGrid) {
+    var colCount = 0, colNames = [];
+    for (i = 0;i < dataGrid.columnCount();i++) {
+        if (dataGrid.columnOption(i, "groupIndex") > -1) {
+            colCount++;
+            colNames.push(dataGrid.columnOption(i, "dataField"));
+        }
+    }
+    return colNames.length > 0;
+}
+
 class GridController {
     constructor ( $stateParams, $state, $q, $scope ) {
         this.name = 'grid';
@@ -495,6 +506,43 @@ class GridController {
                     }
                 }
                 e.component._options.dataSource = gridData;
+            },
+            "onContextMenuPreparing": function(e) {
+                let dataGrid = e.component;
+                if (e.target == "header" && dataGrid && isGridInGroupMode(dataGrid)) {
+                    // e.items can be undefined
+                    if (!e.items) e.items = [];
+                    if (e.column.dataType == 'number') {
+                        const groupContextMenus = [
+                            { "text": "Sum", "summaryType": 'sum' },
+                            { "text": "Avg", "summaryType": 'avg' },
+                            { "text": "Count", "summaryType": 'count' },
+                            { "text": "Min", "summaryType": 'min' },
+                            { "text": "Max", "summaryType": 'max' },
+                        ];
+                        groupContextMenus.forEach(groupContextMenu => {
+                            e.items.push({
+                                "text":        groupContextMenu.text,
+                                "onItemClick": function() {
+                                    let groupItems = dataGrid.option("summary.groupItems");
+                                    if (!groupItems) {
+                                        groupItems = [];
+                                    }
+                                    let groupItem = groupItems.find(r => r.column == e.column.dataField);
+                                    if (!groupItem) {
+                                        groupItem = {
+                                            "column":            e.column.dataField,
+                                            "showInGroupFooter": true
+                                        };
+                                        groupItems.push(groupItem);
+                                    }
+                                    groupItem.summaryType = groupContextMenu.summaryType,
+                                    dataGrid.option("summary.groupItems", groupItems);
+                                }
+                            });
+                        });
+                    }
+                }
             }
         };
         DevExpress.ui.dxTreeView.defaultOptions( {
