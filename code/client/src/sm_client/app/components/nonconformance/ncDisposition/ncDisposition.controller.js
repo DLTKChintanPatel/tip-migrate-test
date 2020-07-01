@@ -1,4 +1,4 @@
-// LINT_TAG C38660F8F9A8550DA9FECA7E56B37E0BAC058E6104CDF994A74506DD39DFCEA
+// LINT_TAG 5597884A580435C3C1AB69E14208D3E4E4FFB5C03C0406578C2CEBF1DEB67E84
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1611,7 +1611,7 @@ class ncDispositionController extends NonconformanceController {
                                         self.dataLoading = false;
                                     }, 250);
                                 }
-                                if (currentLineD && currentLineD.disposition) {
+                                if (currentLineD && !this.isNullOrEmpty(currentLineD.disposition) && this.checkForTaskPlan) {
                                     this.checkAddTaskTemplate();
                                 } else {
                                     resolve([]);
@@ -1653,6 +1653,7 @@ class ncDispositionController extends NonconformanceController {
                             this.processChildNc();
                         }
                     }
+                    this.checkForTaskPlan = false;
                 }
             } );
     }
@@ -2604,7 +2605,7 @@ class ncDispositionController extends NonconformanceController {
         let dispPnSn = ncLineForInsertingLetter.dispPnSn;
         let referenceDesignator = ncLineForInsertingLetter.referenceDesignator;
         let subtierSupplier = ncLineForInsertingLetter.subtierSupplier;
-
+        this.checkForTaskPlan = true;
         this.ncLineItem =
             {
                 "attachmentGrp":              0,
