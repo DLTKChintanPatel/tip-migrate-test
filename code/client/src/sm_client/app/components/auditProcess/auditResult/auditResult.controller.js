@@ -237,7 +237,7 @@ class AuditResultController extends AuditProcessController {
             }
         });
 
-        this.checkRecordLockStatus(this.auditIdentificationData.amRecord.amsn).then( data => {
+        this.checkRecordLockStatus(this.domain.amRecord.amsn).then( data => {
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#warningMess').modal('show');
@@ -246,7 +246,7 @@ class AuditResultController extends AuditProcessController {
                 angular.element('#warningMess').modal('show');
                 this.setScreenViewOnly();
             } else {
-                this.subscribeRecordLockUpdate(this.auditIdentificationData.amRecord);
+                this.subscribeRecordLockUpdate(this.domain.amRecord);
             }
         });
 
