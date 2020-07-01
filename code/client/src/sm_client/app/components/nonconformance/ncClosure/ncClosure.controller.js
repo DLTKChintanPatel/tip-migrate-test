@@ -1,4 +1,4 @@
-// LINT_TAG 8479699A36397242EEE9F2020B64C4725F8D7F880304E4B5CDD5D97A82E1A516
+// LINT_TAG 31EB0CA398FC19A58EEF0F1807556FE29A113B6E28B0E97D080072AA2CC1E812
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -662,12 +662,15 @@ class ncClosureController extends NonconformanceController {
                         let msgElement = ( data.messageType == 'WARNING' ) ? '#warningMessYesNoNcClose' : '#warningMessNcClose';
                         angular.element( msgElement ).modal( 'show' );
                     }
-                } else if (this.IsJsonString(data.message)) {
-                    this.handleValidationErrors(data.message);
                 } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                         this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED);
                         angular.element('#warningMess').modal('show');
+                    }
+                    this.domain.failedLinkedRecMessage = "";
+                    if (this.IsJsonString(data.message)) {
+                        // Need to handle IP Messages as well like this. For that need to make server side change whe we have nothing to do
+                        this.domain.failedLinkedRecMessage = data.message;
                     }
                     // if (data.message == "RI_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                     //     this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].RI_MOD_LINK_CAN_NOT_BE_COMPLETED);
