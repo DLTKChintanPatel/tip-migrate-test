@@ -1,4 +1,4 @@
-// LINT_TAG 6BFFAF3EB43E328ED892C9E667506F7CBFDA24303561C49C09671A651B0E04ED
+// LINT_TAG A7531858D3471A4B3F9A90194C1D380574DF2C38A1665A26C2C67AE7C341D1C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -493,7 +493,8 @@ public class SupplierPerformanceService {
             if (!isNull(priorBaseVendorRate)) {
                 /* Prior month's RI Delivery Rating */
                 if (spRatingResult.getRiDelivery().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE)) {
-                    spRatingResult.setRiDelivery(supplierPerformanceReceivingService.getPriorMonthDeliveryRating(priorBaseVendorRate));
+                    //spRatingResult.setRiDelivery(supplierPerformanceReceivingService.getPriorMonthDeliveryRating(priorBaseVendorRate));
+                    spRatingResult.getRiDelivery().setResult(supplierPerformanceReceivingService.getPriorMonthDeliveryRating(priorBaseVendorRate).getResult());
                 }
                 
                 if ((spRatingResult.getRiQuality().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE)) 
@@ -504,21 +505,27 @@ public class SupplierPerformanceService {
 
                     /* Prior month's RI Quality Rating */
                     if (spRatingResult.getRiQuality().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE)) {
-                        spRatingResult.setRiQuality(supplierPerformanceRIQualityService.getPriorMonthQualityRating(
-                                priorBaseVendorRate, priorSrVendorRateQm));
+//                        spRatingResult.setRiQuality(supplierPerformanceRIQualityService.getPriorMonthQualityRating(
+//                                priorBaseVendorRate, priorSrVendorRateQm));
+                        spRatingResult.getRiQuality().setResult(supplierPerformanceRIQualityService.getPriorMonthQualityRating(
+                                priorBaseVendorRate, priorSrVendorRateQm).getResult());
+
                     }
     
                     /* Prior month's PO Delivery Rating */
                     if (!isNull(priorSrVendorRateQm)) {
                         if (spRatingResult.getPoDelivery().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE)) {   //NOPMD
-                            spRatingResult.setPoDelivery(supplierPerformancePoService.getPriorMonthDeliveryRating(priorSrVendorRateQm));
+//                            spRatingResult.setPoDelivery(supplierPerformancePoService.getPriorMonthDeliveryRating(priorSrVendorRateQm));
+                            spRatingResult.getPoDelivery().setResult(supplierPerformancePoService.getPriorMonthDeliveryRating(priorSrVendorRateQm).getResult());
                         }
                     }
                     
                     /* Prior month's NC Rating */
                     if (!isNull(priorSrVendorRateQm)) {
                         if (spRatingResult.getNcRate().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE)) {   //NOPMD
-                            spRatingResult.setNcRate(supplierPerformanceNonconformanceService.getPriorMonthNcRating(priorSrVendorRateQm));
+//                            spRatingResult.setNcRate(supplierPerformanceNonconformanceService.getPriorMonthNcRating(priorSrVendorRateQm));
+                            spRatingResult.getNcRate().setFinalRating(supplierPerformanceNonconformanceService.getPriorMonthNcRating(priorSrVendorRateQm).getFinalRating());
+                            spRatingResult.getNcRate().setTrueRating(supplierPerformanceNonconformanceService.getPriorMonthNcRating(priorSrVendorRateQm).getTrueRating());
                         }
                     }
                 }

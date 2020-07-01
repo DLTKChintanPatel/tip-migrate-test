@@ -1,4 +1,4 @@
-// LINT_TAG 7D8CF1EF9892FBBC4ED5756A481DB56C250F9174479ED742138947A5EFACF8C8
+// LINT_TAG 6BDB572C2CD2580A5CD88F2CE250A009C6EFEC0870680200F04990BB030CC209
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -163,6 +163,10 @@ public class SupplierPerformancePoService {
         groupSummary.entrySet().stream().forEach(logger::debug);
         
         Summary summary = (Summary)groupSummary.get(-1);
+
+        if(summary == null) {
+            summary = new Summary();
+        }
         
         /* Pieces Qty Total = Sum of qtyReceived in poDeliveries (List<SupplierPODelivery>) */
         deliveryPieces.setQtyTotal(summary.qtyReceivedSum);
@@ -314,7 +318,7 @@ public class SupplierPerformancePoService {
         List<SupplierPORecord> poRecords = getSupplierPORecords(spSupplierSearch, srSetup,
                 childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, whichDueDate);
         
-        if (!isNull(poRecords) && !poRecords.isEmpty()) {
+//        if (!isNull(poRecords) && !poRecords.isEmpty()) {
 
             for (SupplierPORecord po : poRecords) {
                 
@@ -404,7 +408,7 @@ public class SupplierPerformancePoService {
             logger.debug("PERCENT_QtyOutstanding: " + deliveryPieces.getResultOutstanding());
             
             logger.debug("FinalRating>PO_DELIVERY: " + poDeliveryRating.getResult());
-        }    
+//        }
 
         if (poRecords.size() > 0) {
             poDeliveryRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.PO);
