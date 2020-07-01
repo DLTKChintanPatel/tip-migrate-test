@@ -1,4 +1,4 @@
-// LINT_TAG 42A4E1865D1A0772CAA84F7B94D47563C90F9BE314150952B0C2608AFC671523
+// LINT_TAG E3522EF610287C82FE1E53A2F31F91DA675E3508B7ED66039483A7D4F974FB12
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -205,6 +205,17 @@ class CorrectiveActionController extends ComponentController {
             this.domain.getCaRecord().caStatus != 'CLS' &&  this.domain.getCaRecord().caStatus != 'VD' &&
             !this.domain.lockedByOther &&
             this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T');
+    }
+
+    canReassign() {
+        return this.domain.userHasEditAccess &&
+        this.domain.sName.indexOf( 'calist' ) == -1 &&
+        this.domain.getCaRecord() &&
+        this.domain.getCaRecord().casn > 0 &&
+        (!this.domain.getCaRecord().isCaViewOnly || this.domain.getCaRecord().isCaViewOnly == false ) &&
+        this.domain.getCaRecord().caStatus != 'CLS' &&  this.domain.getCaRecord().caStatus != 'VD' &&
+        !this.domain.lockedByOther &&
+        this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T';
     }
 
     getPwadmin () {
@@ -418,15 +429,18 @@ class CorrectiveActionController extends ComponentController {
         };
 
         return this.dataService.lockCa(params).then( result => {
-            if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
+            if ( result && result.data && result.data.lockStatus) {
                 this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                this.domain.lockedByOther = false;
-                this.domain.lockedSn = casn;
-                this.domain.setSelectedViewOnlyStatus( false );
-            } else {
-                this.domain.lockedSn = 0;
+                if (result.data.lockStatus.lockedBy == this.userData.loginId) {
+                    this.domain.lockedByOther = false;
+                    this.domain.lockedSn = casn;
+                    this.domain.setSelectedViewOnlyStatus( false );
+                } else {
+                    this.domain.lockedByOther = true;
+                    this.domain.setSelectedViewOnlyStatus( true );
+                    this.domain.lockedSn = 0;
+                }
             }
-            this.setReassignButton();
         });
     }
 
@@ -457,8 +471,9 @@ class CorrectiveActionController extends ComponentController {
             let message = this.generateRecordLockInfoMessage(data);
             this.domain.recordLockStatusMessage = angular.copy(message);
             this.domain.lockedByOther = true;
-            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            });
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.domain.lockedByOther = false;
         }
     }
 
@@ -975,14 +990,14 @@ class CorrectiveActionController extends ComponentController {
             } else {
                 this.lockCa(this.domain.selectedListRow.casn).then( () => {
                     if (this.domain.lockedSn == this.domain.selectedListRow.casn) {
-                this.findFormLoaded.reassign = true;
-                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                    angular.element( '#reassignModel' ).modal( 'show' );
-                    openReassignModal( this.caType, this, "CA", this.domain.getCaPwadmin().allowReassignEmailCc == 'T');
-                }, 0);
+                        this.findFormLoaded.reassign = true;
+                        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                            angular.element( '#reassignModel' ).modal( 'show' );
+                            openReassignModal( this.caType, this, "CA", this.domain.getCaPwadmin().allowReassignEmailCc == 'T');
+                        }, 0);
                     } else {
                         this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
-            }
+                    }
                 });
             }
         } else {

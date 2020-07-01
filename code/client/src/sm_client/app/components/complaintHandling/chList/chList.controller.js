@@ -1,4 +1,4 @@
-// LINT_TAG 663DF32F0B2CB920C4203B5D26268657134F5742C28297DB710C949DF408CE52
+// LINT_TAG 5A25A35B79529A96953481A63FE713CD457978A807D1E3645E2DA4E5A4418D15
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -30,6 +30,8 @@ class ChListController extends ComplaintHandlingController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.win = $window;
+
+        this.domain.sName = this.lastDotName(this.$state.current.name);
 
         // Need to handle loading of grid differently when we're in sfeComplaintHandling vs complainthandling.
         //   In sfeComplaintHandling we want to load all CH's with the WO # on the current SFE WorkOrder.

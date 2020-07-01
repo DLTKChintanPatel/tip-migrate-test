@@ -1,4 +1,4 @@
-// LINT_TAG 8E3F2B3006955E2DF82028820BA3A42B951F4E2A8B26BAD98BD1E2DD4AB45B8D
+// LINT_TAG 3BFD40B36CD628D4B6C16C3E20AC22B1474B3BA85C4173D9DAF3E62A63B82ACF
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -26,6 +26,7 @@ class DmReleasedDocumentController extends dmProcessController {
         this.treeViewListGridContainer = 'treeViewListGridContainer';
         this.rowClickCount = 0;
         this.disObsoleteBtn(true);
+        this.domain.sName = $state.current.name;
         //dynamic setting of column width
         this.chartWidth = "col-md-12";
         this.pageWidth = "hide";
@@ -34,6 +35,20 @@ class DmReleasedDocumentController extends dmProcessController {
         this.releasedRow = {};
         this.viewDocFamily();
         this.downloadOnce =  true;
+
+        this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if ( this.domain.lockedByOther ) {
+                let warningMessage = this.generateRecordLockInfoMessage(data);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.setScreenViewOnly(true);
+            } else {
+                if (this.notificationService) {
+                    this.notificationService.subscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
+                }
+            }
+        });
 
         var self = this;
         $scope.$on('LANGUAGE_READY', function () {

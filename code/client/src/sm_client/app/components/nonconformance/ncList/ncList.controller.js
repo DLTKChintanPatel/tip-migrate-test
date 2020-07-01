@@ -1,4 +1,4 @@
-// LINT_TAG 3BBF67E00EFD6BE93E4F8E99984A0FF44152504D62C3344E650880694541E38A
+// LINT_TAG DF95C9CB295ABB03B8AF51BD41E64AE6F4CE1A42C27950853659C4731BE4040
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -723,9 +723,25 @@ class NcListController extends NonconformanceController {
                         this.clearSelectedLetterAndLine();
                         super.setHeaderInfo(data.data.ncRecord, this.parentScope);
                         this.loadNCTypeObject(data.data.ncRecord.ncType, data.data.ncRecord.ncTypeRev);
+                        this.lockStatusCheck(data.data.ncRecord.ncsn);
                     }
                 });
         }
+    }
+
+    lockStatusCheck(ncsn) {
+        this.checkRecordLockStatus(ncsn).then( data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if ( this.domain.lockedByOther ) {
+                let warningMessage = this.generateRecordLockInfoMessage(data);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (this.notificationService) {
+                    this.notificationService.subscribe(ncsn + this.userData.businessUnit, this);
+                }
+            }
+        });
     }
 
     setPhysAcctButtons(e) {
@@ -1228,7 +1244,7 @@ class NcListController extends NonconformanceController {
         for (let i = 0; i < rarr.length; i++) {
             let val = rarr[i];
             this.currentDate = new Date();
-            this.currentDate.setHours(0,0,0,0);
+            this.currentDate.setHours(0, 0, 0, 0);
             let currentDate = moment(this.dateToFrmtDate(this.currentDate));
             let expirationDate = moment(this.dateToFrmtDate(lval)).toDate();
             let updatedDate = currentDate.add(val, 'days').toDate();
@@ -1249,7 +1265,7 @@ class NcListController extends NonconformanceController {
                     }
                     break;
                 case "LTEQ2":
-                if (updatedDate >= expirationDate ) {
+                    if (updatedDate >= expirationDate ) {
                         return true;
                     }
                     break;
@@ -1308,6 +1324,7 @@ class NcListController extends NonconformanceController {
                 } else {
                     return false;
                 }
+                break;
             case "ncPriority":
                 if (data.ncDocumentPriority) {
                     return this.numberProcess(data.ncDocumentPriority, crit.operationValue, arr);

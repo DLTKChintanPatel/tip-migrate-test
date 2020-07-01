@@ -1,4 +1,4 @@
-// LINT_TAG 6CAE122F0385D13092C6F15707E1601489D790825291BD52E69C2C62C4DD6219
+// LINT_TAG B0432B3D32D5796E6CA71B976FF105C338F7954110CCFA80F0458F0B3B50727B
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -187,7 +187,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     openInitiationModal() {
         this.lockRecord(this.domain.currentSelectedRI.risn).then( () => {
-            if (this.domain.lockedSn == this.domain.currentSelectedRI.risn) {
+            if (this.domain.lockedSn == this.domain.currentSelectedRI.risn && !this.domain.lockedByOther) {
                 if (this.state.current.name.includes('receivinginspectionlist')) {
                     let params = {};
                     params.risn = this.domain.currentSelectedRI.risn;
@@ -840,7 +840,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     // Modify key Data
     showModifyKeyData() {
         this.lockRecord(this.domain.currentSelectedRI.risn).then( () => {
-            if (this.domain.lockedSn == this.domain.currentSelectedRI.risn) {
+            if (this.domain.lockedSn == this.domain.currentSelectedRI.risn && !this.domain.lockedByOther) {
                 this.keyDataGridData = [];
                 this.keyDataModified = false;
                 this.keyDataModifiedRow = null;
@@ -864,6 +864,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                         }
                     });
                 }
+            } else {
+                this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }

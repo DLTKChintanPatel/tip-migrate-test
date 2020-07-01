@@ -1,4 +1,4 @@
-// LINT_TAG 136CB0D16F6014ED2ED2E8E2CB7448B2399BA392EF41E21E6585A8843D1087E8
+// LINT_TAG 918B51A0E140CB9CE90EEE83CB41517E5AED82134BB075E1AF03F584FF98B0B3
 /**
  * Base controller class
  */
@@ -2061,6 +2061,17 @@ class ComponentController {
     //https://dev.to/alldanielscott/how-to-compare-numbers-correctly-in-javascript-1l4i
     compareDecimalEqual(a, b, delta = Number.EPSILON) {
         return Math.abs(a - b) < delta;
+    }
+
+    lastDotName(text) {
+        let result;
+        let idx = text.lastIndexOf('.');
+        if (idx < 0) {
+            result = text;
+        } else {
+            result = text.substr(idx + 1);
+        }
+        return result;
     }
 }
 

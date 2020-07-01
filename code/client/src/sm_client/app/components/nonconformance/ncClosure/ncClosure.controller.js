@@ -1,4 +1,4 @@
-// LINT_TAG DE8852875B70F2725936BE005DB87E485D007CCE3433470EC92AD908E90AEE44
+// LINT_TAG 6E9DBF01657429F921A83B0CDFC6A21D06FC284306A4BE86032EA9BB28CEF933
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -989,23 +989,20 @@ class ncClosureController extends NonconformanceController {
                     this.setScreenViewOnly();
                 }
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
-                    if (!this.getIsStatusViewOnly()) {
-                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                        this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
-                            if (data.message) {
-                                this.warningMessage = this.getVariMessage(data.message);
-                                angular.element('#warningMessNcIdent').modal('show');
-                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                                this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                angular.element('#warningMessNcIdent').modal('show');
-                                this.setScreenViewOnly();
-                            } else {
-                                if (this.notificationService) {
-                                    this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
-                                }
+                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                    this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
+                        if (data.message) {
+                            this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                            let warningMessage = this.generateRecordLockInfoMessage(data);
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.setScreenViewOnly();
+                        } else {
+                            if (this.notificationService) {
+                                this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                             }
-                        });
-                    }
+                        }
+                    });
                 }
                 if ( this.isFromNcUIConfig != true ) {
                     this.enableDisableFields();
