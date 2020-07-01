@@ -34,8 +34,11 @@ public class MainMenu extends JFrame {
 
 
     private JTextField directory;
+    
+    MainMenu that;
 
     public MainMenu() {
+        that = this;
         actionListeners = new MainMenuActionListeners(this);
         this.createGui();
         repaint();
@@ -101,7 +104,26 @@ public class MainMenu extends JFrame {
             public void mouseClicked(MouseEvent e) {
                 super.mouseClicked(e);
                 String folderPath = Utils.selectDirectory(directory.getText());
-                if(!folderPath.isEmpty()) {
+                
+                String dbScripts = folderPath
+                        +File.separator
+                        +"WEB-INF"
+                        +File.separator
+                        +"database_scripts";
+                
+                File dbUpdaterFolder = new File(dbScripts);
+                if(!dbUpdaterFolder.exists()) {
+                   System.out.println(dbScripts);
+                   
+                   //@TODO Show an error
+                   directory.setText("");
+                   JOptionPane.showMessageDialog(that,
+                                "Please select a valid application directory",
+                                "Error",
+                                JOptionPane.ERROR_MESSAGE);
+                   
+                }
+                else{
                     directory.setText(folderPath);
                     Settings.directory = folderPath;
                     Utils.saveDirectory(folderPath);
