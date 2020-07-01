@@ -1,4 +1,4 @@
-// LINT_TAG 143BD5CF64F0C9A2A87EB7E7A967DFF78083FE98A6D554E9D224D0CAE019DA74
+// LINT_TAG 61BA0B9A4E0F71E0EA33BCE9A69715C089E2B0972854FC8000A58FC71CC2F39A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -150,6 +150,10 @@ public class SupplierPerformanceReceivingService {
         groupSummary.entrySet().stream().forEach(logger::debug);
         
         Summary summary = (Summary)groupSummary.get(-1);
+
+        if (summary == null) {
+            summary = new Summary();
+        }
         
         
         //Pieces Qty Total = Sum of srLotQty in riDeliveryList (List<SupplierRIDelivery>)
@@ -208,95 +212,92 @@ public class SupplierPerformanceReceivingService {
         resultList.sort(Comparator.comparing(SupplierRIDelivery::toString));
         
         String prevReceiverNum = "";
-        if (!isNull(resultList) && !resultList.isEmpty()) {
-                
-                for (SupplierRIDelivery dto : resultList) {
-                    SrDelivery delivery = new SrDelivery();
+        for (SupplierRIDelivery dto : resultList) {
+            SrDelivery delivery = new SrDelivery();
 
-                    if (!prevReceiverNum.equals(dto.getReceiverNum()) && !doNotCalculateRating) {
-                        srDeliveryDAO.deleteSrDelivery(dto.getReceiverNum(), dto.getBusinessUnit());
-                    }
-
-    //                String excludedProperties = null;
-    //                if (!request.getIncludeSiteLevelRating()) {
-    //                    excludedProperties = "siteCode";
-    //                }
-                    BeanUtils.copyProperties(dto, delivery /*, excludedProperties*/);
-
-                    delivery.setSrCategory(srSetup.getSrCategory());
-                    delivery.setSrCategoryRev(srSetup.getSrCategoryRev());
-
-                    Date dateDeadline = null;
-                    if (srSetup.getUseRecDateMRP().equals("T")) {
-                        dateDeadline = dto.getDueDate();
-                    }
-                    else if (srSetup.getUseRecDatePromised().equals("T")) {
-                        dateDeadline = dto.getDateOrgPromised();
-                    }
-                    else if (srSetup.getUseRecDateScheduled().equals("T")) {
-                        dateDeadline = dto.getScheduleDate();
-                    }
-
-                    if (isNull(dateDeadline) && srSetup.getNullDateOntime().equals("T")) {  //treat null date on-time
-                        dateDeadline = dto.getDateRec();
-                    }
-
-                    if ((dto.getDateRec().compareTo(startDateOfMonth) >= 0) && (dto.getDateRec().before(endDateOfMonth))) {
-                        BigDecimal scaleFactor = supplierPerformanceService.getEarlyLateDays(delivery,
-                                srBaseScales, dateDeadline, dto.getDateRec(), srSetup.getBusinessUnit(), 
-                                srSetup.getSrCategory(), srSetup.getWinOrScaleDel(), srSetup.getEarlyShipDays(), 
-                                srSetup.getLateShipDays());
-
-                        delivery.setRatingFactor(scaleFactor);
-
-                        // if daysEarlyLate = 0 then no late or early
-                        if (delivery.getDaysLate().compareTo(BigDecimal.ZERO) > 0) {
-                            delivery.setQtyLate(dto.getSrLotQty().multiply(scaleFactor));
-                            delivery.setLotLate(scaleFactor);  //1*RatingFactor
-                        }
-                        else {
-                            delivery.setQtyLate(BigDecimal.ZERO);
-                            delivery.setLotLate(BigDecimal.ZERO);
-                        }
-
-                        if (delivery.getDaysEarly().compareTo(BigDecimal.ZERO) > 0) {
-                            delivery.setQtyEarly(dto.getSrLotQty().multiply(scaleFactor));
-                            delivery.setLotEarly(scaleFactor);  //1*RatingFactor
-                        }
-                        else {
-                            delivery.setQtyEarly(BigDecimal.ZERO);
-                            delivery.setLotEarly(BigDecimal.ZERO);
-                        }
-
-                        //populate SR_DELIVERY based on return value.
-                        if(!doNotCalculateRating){
-                            srDeliveryDAO.saveSrDelivery(delivery);
-                        }
-                        srDeliveries.add(delivery);
-                    }
-                    prevReceiverNum = dto.getReceiverNum();
-                    //copy result back to the DTO to send back to UI
-                    BeanUtils.copyProperties(delivery, dto);
+            if (!prevReceiverNum.equals(dto.getReceiverNum()) && !doNotCalculateRating) {
+                srDeliveryDAO.deleteSrDelivery(dto.getReceiverNum(), dto.getBusinessUnit());
             }
 
-            calculateRIDeliveryResult(srSetup, riDeliveryRating, srDeliveries, resultList);
-            
-            logger.debug("QTY_TOTAL: " + deliveryPieces.getQtyTotal());
-            logger.debug("QTY_EARLY: " + deliveryPieces.getQtyEarly());
-            logger.debug("QTY_LATE: " + deliveryPieces.getQtyLate());
-            logger.debug("LOT_TOTAL: " + deliveryLots.getQtyTotal());
-            logger.debug("LOT_EARLY: " + deliveryLots.getQtyEarly());
-            logger.debug("LOT_LATE: " + deliveryLots.getQtyLate());
+//                String excludedProperties = null;
+//                if (!request.getIncludeSiteLevelRating()) {
+//                    excludedProperties = "siteCode";
+//                }
+            BeanUtils.copyProperties(dto, delivery /*, excludedProperties*/);
 
-            logger.debug("Pieces>PERCENT_EARLY: " + deliveryPieces.getResultEarly());
-            logger.debug("Pieces>PERCENT_LATE: " + deliveryPieces.getResultLate());
-            logger.debug("Pieces>PERCENT_OnTime: " + deliveryPieces.getResultOnTime());
-            logger.debug("Lots>PERCENT_EARLY: " + deliveryLots.getResultEarly());
-            logger.debug("Lots>PERCENT_LATE: " + deliveryLots.getResultLate());
-            logger.debug("Lots>PERCENT_OnTime: " + deliveryLots.getResultOnTime());
+            delivery.setSrCategory(srSetup.getSrCategory());
+            delivery.setSrCategoryRev(srSetup.getSrCategoryRev());
 
-            logger.debug("FinalRating>RI_DELIVERY: " + riDeliveryRating.getResult());
-        }    
+            Date dateDeadline = null;
+            if (srSetup.getUseRecDateMRP().equals("T")) {
+                dateDeadline = dto.getDueDate();
+            }
+            else if (srSetup.getUseRecDatePromised().equals("T")) {
+                dateDeadline = dto.getDateOrgPromised();
+            }
+            else if (srSetup.getUseRecDateScheduled().equals("T")) {
+                dateDeadline = dto.getScheduleDate();
+            }
+
+            if (isNull(dateDeadline) && srSetup.getNullDateOntime().equals("T")) {  //treat null date on-time
+                dateDeadline = dto.getDateRec();
+            }
+
+            if ((dto.getDateRec().compareTo(startDateOfMonth) >= 0) && (dto.getDateRec().before(endDateOfMonth))) {
+                BigDecimal scaleFactor = supplierPerformanceService.getEarlyLateDays(delivery,
+                        srBaseScales, dateDeadline, dto.getDateRec(), srSetup.getBusinessUnit(),
+                        srSetup.getSrCategory(), srSetup.getWinOrScaleDel(), srSetup.getEarlyShipDays(),
+                        srSetup.getLateShipDays());
+
+                delivery.setRatingFactor(scaleFactor);
+
+                // if daysEarlyLate = 0 then no late or early
+                if (delivery.getDaysLate().compareTo(BigDecimal.ZERO) > 0) {
+                    delivery.setQtyLate(dto.getSrLotQty().multiply(scaleFactor));
+                    delivery.setLotLate(scaleFactor);  //1*RatingFactor
+                }
+                else {
+                    delivery.setQtyLate(BigDecimal.ZERO);
+                    delivery.setLotLate(BigDecimal.ZERO);
+                }
+
+                if (delivery.getDaysEarly().compareTo(BigDecimal.ZERO) > 0) {
+                    delivery.setQtyEarly(dto.getSrLotQty().multiply(scaleFactor));
+                    delivery.setLotEarly(scaleFactor);  //1*RatingFactor
+                }
+                else {
+                    delivery.setQtyEarly(BigDecimal.ZERO);
+                    delivery.setLotEarly(BigDecimal.ZERO);
+                }
+
+                //populate SR_DELIVERY based on return value.
+                if(!doNotCalculateRating){
+                    srDeliveryDAO.saveSrDelivery(delivery);
+                }
+                srDeliveries.add(delivery);
+            }
+            prevReceiverNum = dto.getReceiverNum();
+            //copy result back to the DTO to send back to UI
+            BeanUtils.copyProperties(delivery, dto);
+    }
+
+    calculateRIDeliveryResult(srSetup, riDeliveryRating, srDeliveries, resultList);
+
+    logger.debug("QTY_TOTAL: " + deliveryPieces.getQtyTotal());
+    logger.debug("QTY_EARLY: " + deliveryPieces.getQtyEarly());
+    logger.debug("QTY_LATE: " + deliveryPieces.getQtyLate());
+    logger.debug("LOT_TOTAL: " + deliveryLots.getQtyTotal());
+    logger.debug("LOT_EARLY: " + deliveryLots.getQtyEarly());
+    logger.debug("LOT_LATE: " + deliveryLots.getQtyLate());
+
+    logger.debug("Pieces>PERCENT_EARLY: " + deliveryPieces.getResultEarly());
+    logger.debug("Pieces>PERCENT_LATE: " + deliveryPieces.getResultLate());
+    logger.debug("Pieces>PERCENT_OnTime: " + deliveryPieces.getResultOnTime());
+    logger.debug("Lots>PERCENT_EARLY: " + deliveryLots.getResultEarly());
+    logger.debug("Lots>PERCENT_LATE: " + deliveryLots.getResultLate());
+    logger.debug("Lots>PERCENT_OnTime: " + deliveryLots.getResultOnTime());
+
+    logger.debug("FinalRating>RI_DELIVERY: " + riDeliveryRating.getResult());
 
         if (resultList.size() > 0) {
             riDeliveryRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE);
