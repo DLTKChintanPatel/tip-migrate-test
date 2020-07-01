@@ -1,4 +1,4 @@
-// LINT_TAG 7ED8D2A0368E04212635105CDDD6B6CAB508AB0F033E6B589B1E137AD2BDBC24
+// LINT_TAG 96DDC7889FA70369ED1BEBB9F9FB73ABD96472F2A7F06F4BA4CD71BD5C8C3C34
 'use strict';
 import $log from 'hlog';
 import EndUsePartModelController from '../endUsePartModel.controller';
@@ -44,13 +44,6 @@ class EndUsePartModelLoginIdRelationController extends EndUsePartModelController
         } );
         $scope.$on( 'CANCEL_END_USE_PART_MODEL_CHANGES', function ( event, arg ) {
             self_.cancelData();
-        } );
-        $scope.$on( '$stateChangeStart', function ( event ) {
-            if ( self_.domain.recordEdited ) {
-                event.preventDefault();
-                self_.warningMessage = self_.vari[0].SAVE_DATA_WARNING;
-                angular.element('#endUsePartModelLoginIdRelationWarningModal').modal('show');
-            }
         } );
     }
 
@@ -136,11 +129,10 @@ class EndUsePartModelLoginIdRelationController extends EndUsePartModelController
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            if ((self.domain.recordEdited && e.key != self.selectedRelationKey) || (self.selectedRelationKey.businessUnit != self.userData.businessUnit)) {
+            if ((self.domain.recordEdited && e.key != self.selectedRelationKey) || (self.selectedRelationKey && self.selectedRelationKey.businessUnit != self.userData.businessUnit)) {
                 e.cancel = true;
             }
         };
-
 
         gridConfig.onRowUpdating = (e) => {
             self.selectedRelationKey = e.key;
@@ -148,7 +140,7 @@ class EndUsePartModelLoginIdRelationController extends EndUsePartModelController
         };
 
         gridConfig.onCellClick = (e) => {
-            if(e.data && (e.data.businessUnit != self.userData.businessUnit || this.domain.screenReadOnly || !this.newRelation)) {
+            if (e.data && (e.data.businessUnit != self.userData.businessUnit || this.domain.screenReadOnly || !this.newRelation)) {
                 e.component.columnOption("loginId", "allowEditing", false);
             } else {
                 e.component.columnOption("loginId", "allowEditing", true);
@@ -176,7 +168,7 @@ class EndUsePartModelLoginIdRelationController extends EndUsePartModelController
         }
         if ( this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.modelNumber ) {
             let params = {
-                "modelNumber":   this.domain.currentSelectedRecord.modelNumber,
+                "modelNumber":  this.domain.currentSelectedRecord.modelNumber,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.endUsePartModelLoginIdRelationService.getEndUsePartModelLoginIdRelationList( params ).then( data =>{
@@ -186,6 +178,8 @@ class EndUsePartModelLoginIdRelationController extends EndUsePartModelController
                 } else {
                     if ( data.relationList ) {
                         this.endUsePartModelLoginIdRelationListData = data.relationList;
+                        let dataGrid = getGridInstance(this.endUsePartModelLoginRelationListGridContainer);
+                        dataGrid.selectRows(this.endUsePartModelLoginIdRelationListData[0]);
                     } else {
                         this.endUsePartModelLoginIdRelationListData = [];
                     }
@@ -211,7 +205,7 @@ class EndUsePartModelLoginIdRelationController extends EndUsePartModelController
             let grid = getGridInstance(this.endUsePartModelLoginRelationListGridContainer);
             let rows = grid.getVisibleRows();
             let loginIdDetails = selectedRow[0];
-            let row = rows[grid.getRowIndexByKey(this.loginIdKey)]
+            let row = rows[grid.getRowIndexByKey(this.loginIdKey)];
             row.data.loginId = loginIdDetails.loginId;
             row.data.firstName = loginIdDetails.firstName;
             row.data.lastName = loginIdDetails.lastName;
@@ -224,7 +218,7 @@ class EndUsePartModelLoginIdRelationController extends EndUsePartModelController
     createNewRelation () {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.modelNumber) {
             let entry = {
-                "modelNumber":   this.domain.currentSelectedRecord.modelNumber,
+                "modelNumber":  this.domain.currentSelectedRecord.modelNumber,
                 "loginId":      '',
                 "businessUnit": this.userData.businessUnit
             };
@@ -240,7 +234,7 @@ class EndUsePartModelLoginIdRelationController extends EndUsePartModelController
             let dataGrid = getGridInstance(this.endUsePartModelLoginRelationListGridContainer);
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
                 let loginIdRecords = this.endUsePartModelLoginIdRelationListData.filter(record => record.loginId == keyData.loginId);
-                if(loginIdRecords && loginIdRecords.length > 1) {
+                if (loginIdRecords && loginIdRecords.length > 1) {
                     this.warningMessage = this.vari[0].DUPLICATE_LOGIN_ID_RELATION;
                     let clickOkAction = () => {
                         let rowIndex = dataGrid.getRowIndexByKey(this.selectedRelationKey);
@@ -257,7 +251,7 @@ class EndUsePartModelLoginIdRelationController extends EndUsePartModelController
                             angular.element("#endUsePartModelLoginIdRelationWarningModal").modal("show");
                         } else {
                             let logInIdCheck = data.loginIdList.find(record => record.loginId == keyData.loginId);
-                            if(!this.isNullOrEmpty(logInIdCheck)) {
+                            if (!this.isNullOrEmpty(logInIdCheck)) {
                                 this.saveData();
                             } else {
                                 this.warningMessage = this.vari[0].INVALID_LOGINID;
@@ -279,14 +273,14 @@ class EndUsePartModelLoginIdRelationController extends EndUsePartModelController
             let dataGrid = getGridInstance(this.endUsePartModelLoginRelationListGridContainer);
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
                 let params = {
-                    "newRelation":                 this.newRelation,
-                    "updateRelation":              !this.newRelation,
-                    "deleteRelation":              false,
-                    "modelNumber":            this.domain.currentSelectedRecord.modelNumber,
-                    "GModelToLoginidRelPk":    keyData.gmodelToLoginidRelPk,
-                    "loginId":               keyData.loginId,
-                    "emailRecipient":       keyData.emailRecipient ? "T" : "F",
-                    "businessUnit":          this.userData.businessUnit
+                    "newRelation":          this.newRelation,
+                    "updateRelation":       !this.newRelation,
+                    "deleteRelation":       false,
+                    "modelNumber":          this.domain.currentSelectedRecord.modelNumber,
+                    "GModelToLoginidRelPk": keyData.gmodelToLoginidRelPk,
+                    "loginId":              keyData.loginId,
+                    "emailRecipient":       keyData.emailRecipient != null ? keyData.emailRecipient : "F",
+                    "businessUnit":         this.userData.businessUnit
                 };
                 this.endUsePartModelLoginIdRelationService.saveEndUsePartModelLoginIdRelation(params).then(data => {
                     if (data.message) {
@@ -322,20 +316,19 @@ class EndUsePartModelLoginIdRelationController extends EndUsePartModelController
             this.selectedRelationKey = null;
             let removed = this.endUsePartModelLoginIdRelationListData.splice(index, 1);
             this.deleteRelation(selectedRows[0]);
-
         }
     }
 
     deleteRelation (record) {
         if (!this.domain.recordEdited) {
             let params = {
-                "newRelation":        false,
-                "updateRelation":     false,
-                "deleteRelation":     true,
-                "modelNumber":   this.domain.currentSelectedRecord.modelNumber,
-                "loginId":      record.loginId,
-                "emailRecipient":       record.emailRecipient ? "T" : "F",
-                "businessUnit": this.userData.businessUnit
+                "newRelation":    false,
+                "updateRelation": false,
+                "deleteRelation": true,
+                "modelNumber":    this.domain.currentSelectedRecord.modelNumber,
+                "loginId":        record.loginId,
+                "emailRecipient": record.emailRecipient != null ? record.emailRecipient : "F",
+                "businessUnit":   this.userData.businessUnit
             };
             this.endUsePartModelLoginIdRelationService.saveEndUsePartModelLoginIdRelation(params).then(data => {
                 if (data.message) {
