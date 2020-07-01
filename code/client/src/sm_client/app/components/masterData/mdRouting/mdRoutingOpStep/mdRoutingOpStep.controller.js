@@ -1,4 +1,4 @@
-// LINT_TAG 563577045D8EDD49178300A62719CCB3193CAFECE8A3BC7B47941C8A21E1DC04
+// LINT_TAG 15C582841B38B5F1BE23F208774884F21AEC3F0520239D0C3F3ECB463A4E1172
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -945,7 +945,6 @@ class mdRoutingOpStepController extends mdRoutingController {
             this.gridKey.opControlInspection = rows[0].opControlInspection;
             this.gridKey.opControlManufacturing = rows[0].opControlManufacturing;
             this.gridKey.opControlOsp = rows[0].opControlOsp;
-            this.gridKey.opcodeRevision = rows[0].revision;
             this.gridKey.operationDesc = rows[0].operationDesc;
             this.gridKey.businessUnit = rows[0].businessUnit;
             this.opRecordedEdited = true;
@@ -960,7 +959,6 @@ class mdRoutingOpStepController extends mdRoutingController {
                 row.opControlInspection = this.operationCodes[j].opControlInspection;
                 row.opControlManufacturing = this.operationCodes[j].opControlManufacturing;
                 row.opControlOsp = this.operationCodes[j].opControlOsp;
-                row.opcodeRevision = this.operationCodes[j].revision;
                 row.operationDesc = this.operationCodes[j].operationDesc;
                 row.businessUnit = this.operationCodes[j].businessUnit;
                 break;
