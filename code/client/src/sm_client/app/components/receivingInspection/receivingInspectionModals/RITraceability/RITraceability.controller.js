@@ -1,4 +1,4 @@
-// LINT_TAG 873819ADFDD5B0300D5835322CAFF64286CA4975BCA4A03574DC5FF4316CF74C
+// LINT_TAG C4BC1D881E80EB361F041C1E4C7C58D3360D12E6F443200558A5D2EE94334304
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -163,6 +163,9 @@ class RITraceabilityController extends ReceivingInspectionController {
         let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
         dataGrid.refresh();
         angular.element('#riTraceabilityModal').modal('hide');
+        if (this.parentscope.cancelTraceableModal) {
+            this.parentscope.cancelTraceableModal();
+        }
     }
 
     validateQty() {

@@ -1,4 +1,4 @@
-// LINT_TAG F6400DD9BAA8E683059DE04FC9AF380BF3D4B769CB61C6B7C846B5794B7D5797
+// LINT_TAG 4825C9340428325E4A52B427842F064E5E11B45F83DD1AF18491F6BA509DF852
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -534,6 +534,9 @@ class ReceivingInspectionController extends ComponentController {
                 this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
                 this.domain.lockedByOther = false;
                 this.domain.lockedSn = lockSn;
+            } else {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                this.domain.lockedByOther = true;
             }
         });
     }
@@ -1017,7 +1020,9 @@ class ReceivingInspectionController extends ComponentController {
             this.domain.modifiedRiIdentRec.transactList = res.transactList;
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
             angular.element('#riTraceabilityModal').modal('hide');
-            this.saveRiRecord();
+            this.saveRiRecord().then( () => {
+                this.unlockRecord(this.domain.lockedSn);
+            });
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
                 //angular.element('#riTraceabilityModal').modal('hide');

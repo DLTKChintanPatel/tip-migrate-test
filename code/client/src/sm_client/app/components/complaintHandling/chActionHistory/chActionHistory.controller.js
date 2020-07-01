@@ -1,4 +1,4 @@
-// LINT_TAG 7B0C10FFFEF362B55C73DFB47FD3C6F5B9B9F647A7338E93E280AA55E88DD4DE
+// LINT_TAG D1ABA625C74F6EFB48C3506220C1C5D82B3020C1A9B5883CE5C045EF601F38BD
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -22,6 +22,8 @@ class ChActionHistoryController extends ComplaintHandlingController {
 
         this.count = 0;
         this.currentActionHistoryComments;
+
+        this.domain.sName = this.lastDotName(this.$state.current.name);
 
         let self = this;
         this.screenIsViewOnly = true;
@@ -60,6 +62,7 @@ class ChActionHistoryController extends ComplaintHandlingController {
 
     loadData () {
         this.screenIsViewOnly = true;
+        this.checkRecordLockStatus(this.domain.selectedListRow.chsn);
         if ( this.domain.selectedListRow ) {
             let params = {
                 "chsn":         this.domain.selectedListRow.chsn,

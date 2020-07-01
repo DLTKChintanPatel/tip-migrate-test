@@ -1,4 +1,4 @@
-// LINT_TAG F414B111ACEA3B341D23682CBACF2963105E77C726462504CBEDE1B45314BAE6
+// LINT_TAG D6B2E3C7AF6520C72F215C4868E94B3EA654F05B76BC8D63F0F275F80205455A
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -17,10 +17,24 @@ class dmActionHistoryController extends dmProcessController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.disObsoleteBtn(true);
+        this.domain.sName = $state.current.name;
 
         this.dmActionHistoryGridContainer = this.enums.DM_ACTION_HISTORY_GRID_CONTAINER;
         this.dmActionHistoryGenericName = this.enums.DM_ACTION_HISTORY_GENERIC_NAME;
         this.dmActionHistoryData = [];
+
+        this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if ( this.domain.lockedByOther ) {
+                let warningMessage = this.generateRecordLockInfoMessage(data);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (this.notificationService) {
+                    this.notificationService.subscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
+                }
+            }
+        });
 
         this.count = 0;
         this.currentActionHistoryComments = '';

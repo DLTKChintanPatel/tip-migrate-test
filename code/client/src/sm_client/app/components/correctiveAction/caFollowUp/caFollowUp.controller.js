@@ -1,4 +1,4 @@
-// LINT_TAG 90BC1C599CE65A527230D40C39BC71C1179A9B5CC7639B432C3FBD67E01A7C92
+// LINT_TAG 5DCD8424BBDC460346AD4666CA87F35F8DBD31E0B2BA70EFE77B277253D1721B
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -23,6 +23,8 @@ class CaFollowUpController extends CorrectiveActionController {
         this.canEditThisStatus = false;
         this.savedDataWarningMsgs = [];
         this.userAcceptedClientWarnings = false;
+
+        this.domain.sName = $state.current.name;
 
         if (this.$state.current.name.includes('catypeuiconfig')) {
             this.isFromCaUIConfig = true;
@@ -1001,23 +1003,21 @@ class CaFollowUpController extends CorrectiveActionController {
                 // this.drawAsterisks();
                 this.enableDisableFields();
                 if (this.caRecord && this.caRecord.casn > 0) {
-                    if (!this.getIsStatusViewOnly()) {
-                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                        this.checkRecordLockStatus(this.caRecord.casn).then( data => {
-                            if (data.message) {
-                                this.warningMessage = this.getVariMessage(data.message);
-                                angular.element('#warningMessCaFlw').modal('show');
-                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                                this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                angular.element('#warningMessCaFlw').modal('show');
-                                this.setScreenViewOnly(true);
-                            } else {
-                                if (this.notificationService) {
-                                    this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
-                                }
+                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                    this.checkRecordLockStatus(this.caRecord.casn).then( data => {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            angular.element('#warningMessCaFlw').modal('show');
+                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            angular.element('#warningMessCaFlw').modal('show');
+                            this.setScreenViewOnly(true);
+                        } else {
+                            if (this.notificationService) {
+                                this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                             }
-                        });
-                    }
+                        }
+                    });
                 }
                 this.showHideTaskPlanningButton();
                 this.updateViews();

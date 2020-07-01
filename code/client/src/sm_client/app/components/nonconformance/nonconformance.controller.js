@@ -1,4 +1,4 @@
-// LINT_TAG 2759DD112B2093CA08607A9A807879E3A42344964FF0482D300433A3F02A50A2
+// LINT_TAG 909144C93ED0FE6F067767C1A74FA68049554829EB5726227D84006D088E61F1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -377,6 +377,9 @@ class NonconformanceController extends ComponentController {
                 this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
                 this.domain.lockedByOther = false;
                 this.domain.lockedNcsn = ncsn;
+            } else {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                this.domain.lockedByOther = true;
             }
         });
     }
@@ -394,9 +397,11 @@ class NonconformanceController extends ComponentController {
             if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
                 this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
                 this.domain.lockedByOther = true;
+                this.domain.lockedNcsn = 0;
             } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
                 this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
                 this.domain.lockedByOther = false;
+                this.domain.lockedNcsn = ncsn;
             }
             return result.data;
         });
@@ -408,8 +413,12 @@ class NonconformanceController extends ComponentController {
             let message = this.generateRecordLockInfoMessage(data);
             this.domain.recordLockStatusMessage = angular.copy(message);
             this.domain.lockedByOther = true;
-            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            });
+            this.domain.lockedNcsn = 0;
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
+            let message = this.generateRecordLockInfoMessage(data);
+            this.domain.recordLockStatusMessage = angular.copy(message);
+            this.domain.lockedByOther = false;
         }
     }
 
@@ -3109,10 +3118,20 @@ class NonconformanceController extends ComponentController {
             params.allowLetterSelect = false;
             params.defaultLine = this.domain.ncData.nclines[0];
         }
-        this.findFormLoaded.linkedCaCreation = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            openLinkedCaCreationPrompt( this, params);
-        }, 0);
+        this.lockNc(this.domain.ncData.ncRecord.ncsn).then( () => {
+            if (this.domain.lockedNcsn == this.domain.ncData.ncRecord.ncsn && !this.domain.lockedByOther) {
+                this.findFormLoaded.linkedCaCreation = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    openLinkedCaCreationPrompt( this, params);
+                }, 0);
+            } else {
+                this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    cancelCreationUnlock(self) {
+        self.unlockNc(this.domain.lockedNcsn);
     }
 
     allowCopyToClipboard() {

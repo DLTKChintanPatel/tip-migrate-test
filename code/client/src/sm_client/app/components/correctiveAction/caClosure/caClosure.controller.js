@@ -1,4 +1,4 @@
-// LINT_TAG 96A521AE095560DD072804A9B080F865BC723C931462141998630CC39CCE5982
+// LINT_TAG CD79FD68E973B61857668B8CB49746BC8F3747EBB3FFCC62DDB5F51E7B9F91BA
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -22,6 +22,8 @@ class CaClosureController extends CorrectiveActionController {
         this.scope.letterHighest = 'A';
         this.isCaViewOnly = false;
         this.isFromCaUIConfig = false;
+
+        this.domain.sName = $state.current.name;
 
         this.defaultContacts = [];
 
@@ -727,23 +729,21 @@ class CaClosureController extends CorrectiveActionController {
                 }
                 this.showHideFieldsBasedOnCaType();
                 if (this.caRecord && this.caRecord.casn > 0) {
-                    if (!this.getIsStatusViewOnly()) {
-                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                        this.checkRecordLockStatus(this.caRecord.casn).then( data => {
-                            if (data.message) {
-                                this.warningMessage = this.getVariMessage(data.message);
-                                angular.element('#warningMessCaClo').modal('show');
-                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                                this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                angular.element('#warningMessCaClo').modal('show');
-                                this.setScreenViewOnly(true);
-                            } else {
-                                if (this.notificationService) {
-                                    this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
-                                }
+                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                    this.checkRecordLockStatus(this.caRecord.casn).then( data => {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            angular.element('#warningMessCaClo').modal('show');
+                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            angular.element('#warningMessCaClo').modal('show');
+                            this.setScreenViewOnly(true);
+                        } else {
+                            if (this.notificationService) {
+                                this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                             }
-                        });
-                    }
+                        }
+                    });
                 }
                 this.drawAsterisks();
                 this.updateViews();

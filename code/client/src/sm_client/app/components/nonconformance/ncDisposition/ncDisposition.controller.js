@@ -1,4 +1,4 @@
-// LINT_TAG 2464DB981DF7D96B7A0036A789B20079ABB7385198E911FE3CD2FB5377A08F58
+// LINT_TAG 5597884A580435C3C1AB69E14208D3E4E4FFB5C03C0406578C2CEBF1DEB67E84
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1611,7 +1611,7 @@ class ncDispositionController extends NonconformanceController {
                                         self.dataLoading = false;
                                     }, 250);
                                 }
-                                if (currentLineD && currentLineD.disposition) {
+                                if (currentLineD && !this.isNullOrEmpty(currentLineD.disposition) && this.checkForTaskPlan) {
                                     this.checkAddTaskTemplate();
                                 } else {
                                     resolve([]);
@@ -1653,6 +1653,7 @@ class ncDispositionController extends NonconformanceController {
                             this.processChildNc();
                         }
                     }
+                    this.checkForTaskPlan = false;
                 }
             } );
     }
@@ -2604,7 +2605,7 @@ class ncDispositionController extends NonconformanceController {
         let dispPnSn = ncLineForInsertingLetter.dispPnSn;
         let referenceDesignator = ncLineForInsertingLetter.referenceDesignator;
         let subtierSupplier = ncLineForInsertingLetter.subtierSupplier;
-
+        this.checkForTaskPlan = true;
         this.ncLineItem =
             {
                 "attachmentGrp":              0,
@@ -3107,23 +3108,21 @@ class ncDispositionController extends NonconformanceController {
                 self.enableDisableFields();
 
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
-                    if (!this.getIsStatusViewOnly()) {
-                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                        this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
-                            if (data.message) {
-                                this.warningMessage = this.getVariMessage(data.message);
-                                angular.element('#warningMessNcDisp').modal('show');
-                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                                this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                angular.element('#warningMessNcDisp').modal('show');
-                                this.setScreenViewOnly(false);
-                            } else {
-                                if (this.notificationService) {
-                                    this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
-                                }
+                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                    this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            angular.element('#warningMessNcDisp').modal('show');
+                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            angular.element('#warningMessNcDisp').modal('show');
+                            this.setScreenViewOnly(false);
+                        } else {
+                            if (this.notificationService) {
+                                this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                             }
-                        });
-                    }
+                        }
+                    });
                 }
                 if ( this.isFromNcUIConfig ) {
                     this.uiConfigSetup(); //Only for NcType maintenance

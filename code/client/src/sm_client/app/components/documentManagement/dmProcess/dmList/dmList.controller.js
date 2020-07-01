@@ -1,4 +1,4 @@
-// LINT_TAG FB0D46F2BFDDEF34F3619698741A44FF4ADF0705111D524ADC6D1B15F1A80719
+// LINT_TAG BE0D73DCB0107CCE5045205B593965330CC80D049367E0AF6418589848BF8F72
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -15,6 +15,7 @@ class dmListController extends dmProcessController {
         this.qyeryButton = false;
         this.disObsoleteBtn(true);
         this.scope = $scope;
+        this.domain.sName = $state.current.name;
         if ($stateParams.data) {
             this.passedQuery = $stateParams.data.params;
             $log.info("passedQuery: ", this.passedQuery);
@@ -377,7 +378,6 @@ class dmListController extends dmProcessController {
         }
         return doLogout;
     }
-
 }
 
 export default dmListController;
