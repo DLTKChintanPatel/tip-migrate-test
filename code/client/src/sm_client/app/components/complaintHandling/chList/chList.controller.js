@@ -1,4 +1,4 @@
-// LINT_TAG 5A25A35B79529A96953481A63FE713CD457978A807D1E3645E2DA4E5A4418D15
+// LINT_TAG D38ED2433549E9811132E3B97372B7E396592D12EBAB26296EBA76AD05F63E6D
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -158,16 +158,9 @@ class ChListController extends ComplaintHandlingController {
 
     setGridOptions() {
         let datagrid = getGridInstance(this.chListGridContainer);
-        if (this.domain && this.domain.pwAdmin && this.domain.pwAdmin.alwProcessGridExport == 'T') {
-            datagrid.option("export.enabled", true);
-        } else {
-            datagrid.option("export.enabled", false);
-        }
-        if (this.domain && this.domain.pwAdmin && this.domain.pwAdmin.alwProcessRptPrint == 'T') {
-            datagrid.option("selection.mode", "multiple");
-        } else {
-            datagrid.option("selection.mode", "single");
-        }
+        datagrid.option("export.enabled", true);
+        datagrid.option("selection.mode", "multiple");
+
         datagrid.repaint();
     }
 
