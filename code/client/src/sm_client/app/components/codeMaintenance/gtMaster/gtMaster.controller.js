@@ -1,4 +1,4 @@
-// LINT_TAG 13025324356B678FD899E2EFC422080FB01BC98D22252DBCE9B34B4242440DAE
+// LINT_TAG 528851651E548C901C9CE626B0EAA032943758DF219D8A5DD1CDC8B156A99289
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -527,7 +527,14 @@ class GTMasterController extends CodeMaintenanceController {
             let key = this.savedDataWarningMsgs[0];
             this.focusId = key;
             this.warningMessage = this.vari[0].YES_NO_VARIABLE;
-            this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID]);
+            let displayId = key;
+            let lookUpElement = this.lookUpUIElementById[key];
+            if (lookUpElement) {
+                displayId = this.vari[0][lookUpElement.displayId];
+            } else if ( this.vari[0][this.domain.lookUpField[displayId]]) {
+                displayId = this.vari[0][this.domain.lookUpField[displayId]];
+            }
+            this.warningMessage = this.warningMessage.replace("%1%", displayId);
             angular.element('#warningMessYesNoGtIdent').modal('show');
             return false;
         } else {
