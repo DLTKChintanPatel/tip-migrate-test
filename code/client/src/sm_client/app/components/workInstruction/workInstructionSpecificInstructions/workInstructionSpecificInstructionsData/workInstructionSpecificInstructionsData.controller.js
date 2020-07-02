@@ -1,4 +1,4 @@
-// LINT_TAG DFA77168771747951A325C5114D2F1681292E42D4F4682BCED4F311D50D0A6D9
+// LINT_TAG 3D8DB1C1B63EA01F193FB27C04CBA9904E7D02DA46A28E302ABD85D8D614EC19
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -382,7 +382,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
 
     extraElementArguments() {
         let string = `
-        <div class="equal-margin" ng-if="element.elementType == 'customDataCalculation'">
+        <div id="cdc-{{element.id}}" class="equal-margin" ng-if="element.elementType == 'customDataCalculation' && element.updateElement">
             <div class="scheduler-border"  ng-show="true">
                 <div class="row margin-btn-rows" ng-show="true">
                     <div class = "col-md-6">
@@ -410,7 +410,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                 </div>
             </div>
         </div>
-        <div class="equal-margin" ng-if="element.elementType == 'timeLapseEvent'">
+        <div id="tle-{{element.id}}" class="equal-margin" ng-if="element.elementType == 'timeLapseEvent' && element.updateElement">
             <div class="scheduler-border"  ng-show="true">
                 <div class="row margin-btn-rows" ng-show="true">
                     <div class='col-xs-6 text-left'>

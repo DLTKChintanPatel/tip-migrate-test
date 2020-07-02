@@ -1,4 +1,4 @@
-// LINT_TAG 57B6803E0AFEBE4D4B7D246C4DB012C5FD7A39E8D33336D6AAD3BC01F96E4477
+// LINT_TAG 4481EC69A7D4E512835DB823FD32ECA2B1E683246918E9B45E56DAAE87539A1B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -531,8 +531,8 @@ class GridController {
                                     let groupItem = groupItems.find(r => r.column == e.column.dataField);
                                     if (!groupItem) {
                                         groupItem = {
-                                            "column":            e.column.dataField,
-                                            "showInGroupFooter": true
+                                            "column":        e.column.dataField,
+                                            "alignByColumn": true,
                                         };
                                         groupItems.push(groupItem);
                                     }

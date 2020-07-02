@@ -1,4 +1,4 @@
-// LINT_TAG 9691B72205660B4194132CC65DFE99CB89D8B6D94B9BC167645A2CA27C9E2DB5
+// LINT_TAG F154692574031DAA63345777DABC3DC42AED7B0FBC57BB3139F01E2939C2D6A9
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -750,6 +750,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         for (var i = 0; i < elements.length; i++) {
             if (this.getElementIdFromID(elements[i].id) != 0) {
                 saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
+                let elem = this.getAddedExtraElementArguments(elements[i].id);
+                if (elem) {
+                    saveHtml = saveHtml.replace(elem, '');
+                }
             }
         }
         return saveHtml;
@@ -1233,9 +1237,18 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         }
     }
 
+    getAddedExtraElementArguments(id) {
+        let elem = document.getElementById('cdc-' + id);
+        if (elem) {
+            return elem;
+        }
+        elem = document.getElementById('tle-' + id);
+        return elem;
+    }
+
     extraElementArguments() {
         let string = `
-        <div class="equal-margin" ng-if="element.elementType == 'customDataCalculation'">
+        <div id="cdc-{{element.id}}" class="equal-margin" ng-if="element.elementType == 'customDataCalculation' && element.updateElement">
             <div class="scheduler-border"  ng-show="true">
                 <div class="row margin-btn-rows" ng-show="true">
                     <div class = "col-md-6">
@@ -1263,7 +1276,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 </div>
             </div>
         </div>
-        <div class="equal-margin" ng-if="element.elementType == 'timeLapseEvent'">
+        <div id="tle-{{element.id}}" class="equal-margin" ng-if="element.elementType == 'timeLapseEvent' && element.updateElement">
             <div class="scheduler-border"  ng-show="true">
                 <div class="row margin-btn-rows" ng-show="true">
                     <div class='col-xs-6 text-left'>
