@@ -1,18 +1,26 @@
-// LINT_TAG B117CF8168039D78666239341068AAD05F5E78F6AD327F316778BF67C0AB6C6
+// LINT_TAG BA44543C7A452AEF2F28D1CE6713510D25B0990F0F9B6762F4ED2CFD833B606B
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.GModelToLoginidRel;
+
+import java.util.List;
+
 public class MassUpdateEndUsePartModelLoginRelRequestDTO extends  BaseRequestDTO {
-    private String modelNumber;
+
+    private List<String> modelNumbers;
     private String loginIdFrm;
     private String loginIdTo;
+    private Boolean markConfirmed;
+    private List<GModelToLoginidRel> relationsToBeSaved;
 
-    public String getModelNumber() {
-        return modelNumber;
+    public List<String> getModelNumbers() {
+        return modelNumbers;
     }
 
-    public void setModelNumber(String modelNumber) {
-        this.modelNumber = modelNumber;
+    public void setModelNumbers(List<String> modelNumbers) {
+        this.modelNumbers = modelNumbers;
     }
+
 
     public String getLoginIdFrm() {
         return loginIdFrm;
@@ -29,6 +37,24 @@ public class MassUpdateEndUsePartModelLoginRelRequestDTO extends  BaseRequestDTO
     public void setLoginIdTo(String loginIdTo) {
         this.loginIdTo = loginIdTo;
     }
+
+    public Boolean getMarkConfirmed() {
+        return markConfirmed;
+    }
+
+    public void setMarkConfirmed(Boolean markConfirmed) {
+        this.markConfirmed = markConfirmed;
+    }
+
+    public List<GModelToLoginidRel> getRelationsToBeSaved() {
+        return relationsToBeSaved;
+    }
+
+    public void setRelationsToBeSaved(List<GModelToLoginidRel> relationsToBeSaved) {
+        this.relationsToBeSaved = relationsToBeSaved;
+    }
+
+
 
 
 }

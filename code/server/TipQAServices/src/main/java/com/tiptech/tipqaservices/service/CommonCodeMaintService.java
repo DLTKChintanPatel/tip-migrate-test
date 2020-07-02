@@ -1,4 +1,4 @@
-// LINT_TAG CC798D4E377B3B4E71208BACA5B0D46BBE42A7FAD2D4783F1D573864CF654D27
+// LINT_TAG A5659319E89B1DDC08B0AC13F1FFAE65E28EC489E1BAC0EAB65A310BCD16C842
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6210,7 +6210,8 @@ public class CommonCodeMaintService {
 
     public MassUpdateEndUsePartModelLoginIdRelResponseDTO massUpdateEndUsePartModelLoginIdRel(MassUpdateEndUsePartModelLoginRelRequestDTO request) {
         MassUpdateEndUsePartModelLoginIdRelResponseDTO response = new MassUpdateEndUsePartModelLoginIdRelResponseDTO();
-        if(request.getModelNumber() != null && request.getLoginIdFrm() != null && request.getLoginIdTo() != null) {
+        if(request.getModelNumbers() != null && request.getModelNumbers().size()  > 0
+                && request.getLoginIdFrm() != null && request.getLoginIdTo() != null) {
             List<String> loginIds = new ArrayList<>();
             loginIds.add(request.getLoginIdFrm());
             loginIds.add(request.getLoginIdTo());
@@ -6220,21 +6221,27 @@ public class CommonCodeMaintService {
                 response.setSuccess(false);
                 return response;
             }
-            List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-            GModelToLoginidRel relationWithSpecificLoginId = gModelNumberDAO.getGModelToLoginRelByModelNumberAndLoginId(request.getModelNumber(), request.getLoginIdFrm(), businessUnitList);
-            if(relationWithSpecificLoginId != null ) {
-                GModelToLoginidRel alreadyExistingRelation = gModelNumberDAO.getGModelToLoginRelByModelNumberAndLoginId(request.getModelNumber(), request.getLoginIdTo(), businessUnitList);
-                if(alreadyExistingRelation != null) {
-                    response.setMessage("DUPLICATE_LOGIN_ID_RELATION");
-                    response.setSuccess(false);
-                } else {
-                    relationWithSpecificLoginId.setLoginid(request.getLoginIdTo());
-                    gModelNumberDAO.saveOrUpdate(relationWithSpecificLoginId);
-                    response.setSuccess(true);
+            List<GModelToLoginidRel> relationsToSave = new ArrayList<>();
+            if(!request.getMarkConfirmed() && (request.getRelationsToBeSaved() == null || request.getRelationsToBeSaved().size() == 0)) {
+                long recordsToBeUpdated = 0;
+                List<GModelToLoginidRel> relationWithSpecificFromLoginId = gModelNumberDAO.getGModelToLoginRelationListByModelNumbersAndLoginId(request.getModelNumbers(), request.getLoginIdFrm(), request.getBusinessUnit());
+                List<GModelToLoginidRel> relationWithSpecificToLoginId = gModelNumberDAO.getGModelToLoginRelationListByModelNumbersAndLoginId(request.getModelNumbers(), request.getLoginIdTo(), request.getBusinessUnit());
+                for(GModelToLoginidRel relation : relationWithSpecificFromLoginId) {
+                    boolean exist = relationWithSpecificToLoginId.stream().anyMatch(item -> item.getModelNumber().equals(relation.getModelNumber()));
+                    if(!exist) {
+                        recordsToBeUpdated += 1;
+                        relation.setLoginid(request.getLoginIdTo());
+                        relationsToSave.add(relation);
+                    }
                 }
+                response.setMessage("YOU_ARE_ABOUT_TO_UPDATE_RECORDS_DO_YOU_WISH_TO_CONTINUE");
+                response.setNumberOfRecordsToBeAffected(recordsToBeUpdated);
+                response.setRealationsToBeSaved(relationsToSave);
+            } else if(request.getRelationsToBeSaved() != null && request.getRelationsToBeSaved().size() > 0){
+                relationsToSave = request.getRelationsToBeSaved();
+                response.setSuccess(gModelNumberDAO.saveOrUpdateObjects(relationsToSave));
             }
         }
         return response;
     }
-
 }
