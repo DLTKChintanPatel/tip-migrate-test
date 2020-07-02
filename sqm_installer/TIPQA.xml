@@ -195,7 +195,7 @@
                         </ruleGroup>
                     </ruleList>
                 </linkShortcut>
-                <shortcut>
+                <!--<shortcut>
                     <comment></comment>
                     <exec>${installdir}/DB-Updater.jar</exec>
                     <icon></icon>
@@ -208,9 +208,9 @@
                     <windowsExecArgs></windowsExecArgs>
                     <windowsIcon></windowsIcon>
                     <windowsPath>${installdir}</windowsPath>
-                </shortcut>
+                </shortcut>-->
 
-		<shortcut>
+				<!--<shortcut>
                     <comment></comment>
                     <exec>${installdir}/SQLViewUtilty.jar</exec>
                     <icon></icon>
@@ -223,8 +223,8 @@
                     <windowsExecArgs></windowsExecArgs>
                     <windowsIcon></windowsIcon>
                     <windowsPath>${installdir}</windowsPath>
-                </shortcut>
-                <shortcut>
+                </shortcut>-->
+                <!--<shortcut>
                     <comment></comment>
                     <exec>${installdir}/CleanDB-Tool.jar</exec>
                     <icon></icon>
@@ -237,7 +237,7 @@
                     <windowsExecArgs></windowsExecArgs>
                     <windowsIcon></windowsIcon>
                     <windowsPath>${installdir}</windowsPath>
-                </shortcut>
+                </shortcut>-->
             </desktopShortcutList>
             <folderList>
                 <folder>
