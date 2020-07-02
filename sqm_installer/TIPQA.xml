@@ -195,6 +195,49 @@
                         </ruleGroup>
                     </ruleList>
                 </linkShortcut>
+                <shortcut>
+                    <comment></comment>
+                    <exec>${installdir}/DB-Updater.jar</exec>
+                    <icon></icon>
+                    <name>DBUpdater</name>
+                    <path>${installdir}</path>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <windowsExec>${installdir}/DB-Updater.jar</windowsExec>
+                    <windowsExecArgs></windowsExecArgs>
+                    <windowsIcon></windowsIcon>
+                    <windowsPath>${installdir}</windowsPath>
+                </shortcut>
+
+		<shortcut>
+                    <comment></comment>
+                    <exec>${installdir}/SQLViewUtilty.jar</exec>
+                    <icon></icon>
+                    <name>SQLViewUtilty</name>
+                    <path>${installdir}</path>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <windowsExec>${installdir}/SQLViewUtilty.jar</windowsExec>
+                    <windowsExecArgs></windowsExecArgs>
+                    <windowsIcon></windowsIcon>
+                    <windowsPath>${installdir}</windowsPath>
+                </shortcut>
+                <shortcut>
+                    <comment></comment>
+                    <exec>${installdir}/CleanDB-Tool.jar</exec>
+                    <icon></icon>
+                    <name>CleanDB-Tool</name>
+                    <path>${installdir}</path>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <windowsExec>${installdir}/CleanDB-Tool.jar</windowsExec>
+                    <windowsExecArgs></windowsExecArgs>
+                    <windowsIcon></windowsIcon>
+                    <windowsPath>${installdir}</windowsPath>
+                </shortcut>
             </desktopShortcutList>
             <folderList>
                 <folder>
@@ -323,7 +366,7 @@
                         </setWindowsACL>
                     </actionList>
                     <actionList>
-                        <changePermissions permissions="0777" files="${installdir}/dbupdater/*"/>
+                        <changePermissions permissions="0777" files="${installdir}/cleandbtool/*"/>
                     </actionList>
                 </folder>
                 <folder>
