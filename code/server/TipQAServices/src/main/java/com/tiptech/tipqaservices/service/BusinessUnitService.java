@@ -515,7 +515,7 @@ public class BusinessUnitService {
             this.handleSpcModuleDefaultData(businessUnit, session);                
         }
         this.handleAgentsDefaultData(businessUnit, session); // TODO
-        
+        this.handleLegacyPopupData(businessUnit, session);
         session.flush();
         
         if ("T".equals(businessUnit.getBuIsMasterBu()) || StringUtils.isEmpty(businessUnit.getParentBu())) {
@@ -777,6 +777,11 @@ public class BusinessUnitService {
             businessUnitHelperDao.insertDefaultTipQaInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
         }
 
+    }
+
+    private void handleLegacyPopupData(GBusinessUnit businessUnitObj, Session session) throws SQLException {
+        String toBusinessUnit = businessUnitObj.getBusinessUnit();
+        businessUnitHelperDao.insertLegacyPopupData(session, userInfo.getBusinessUnit(), toBusinessUnit);
     }
     
     private void handleTmModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException {
