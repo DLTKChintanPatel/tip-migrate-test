@@ -1,4 +1,4 @@
-// LINT_TAG DF95C9CB295ABB03B8AF51BD41E64AE6F4CE1A42C27950853659C4731BE4040
+// LINT_TAG B84EF559FBFB333B45C6860965F98C5F1B5F30BDC00ABDF82593727F3649190E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -356,24 +356,6 @@ class NcListController extends NonconformanceController {
         };
         gridConfig.selection = {
             "mode": 'multiple'
-        };
-        gridConfig.summary = {
-            "groupItems": [ {
-                "column":        "ncLotQty",
-                "summaryType":   "sum",
-                "displayFormat": "{0} Lots",
-            }, {
-                "column":        "ncQtyNc",
-                "summaryType":   "sum",
-                "displayFormat": "{0} NC Quantity",
-            }, {
-                "column":            "partExtendedCost",
-                "summaryType":       "sum",
-                "valueFormat":       "currency",
-                "displayFormat":     "Total: {0}",
-                "showInGroupFooter": false,
-                "alignByColumn":     true
-            } ]
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
