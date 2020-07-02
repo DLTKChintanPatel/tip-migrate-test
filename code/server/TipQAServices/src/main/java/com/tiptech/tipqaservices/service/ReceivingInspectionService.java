@@ -1,4 +1,4 @@
-// LINT_TAG 3BBAE454077C3137A553576AEB6E0DBD431108B8D73395A62E6657D9A7843381
+// LINT_TAG 152D16D4119852464CDFDEF101358A901C1D51728086FB76518E992CFEB54B9F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -47,10 +47,8 @@ import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
-import com.tiptech.tipqadatamodel.domain.GHostReceiverStatus;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
-import com.tiptech.tipqadatamodel.domain.GHostTransactStatus;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GPartGroup;
@@ -6057,7 +6055,7 @@ public class ReceivingInspectionService {
         }
         GHostTrans gHostTrans = null;
         gHostTrans = new GHostTrans();
-        String[] propertiesToIgnore = new String[] { "hostPoKey", "lineNumber", "useInvtAbbrv", "origLotQty" };
+        String[] propertiesToIgnore = new String[] { "hostPoKey", "useInvtAbbrv", "origLotQty" }; // removing line number from ignore, as it is required by deltek
         copyProperties( riRecord, gHostTrans, propertiesToIgnore );
         logger.log( Level.DEBUG, "set gHostTrans data" );
         gHostTrans.setTranstat( "R" );
@@ -6143,41 +6141,43 @@ public class ReceivingInspectionService {
                 } else {
                     saveGHostTransPerNcline(gHostTrans, riRecord);
                 }
-                GHostReceiverStatus gHostReceiverStatus = new GHostReceiverStatus();
-                gHostReceiverStatus.setRisn(riRecord.getRisn());
-                gHostReceiverStatus.setQtyAccept(gHostTrans.getQtyAccepted());
-                gHostReceiverStatus.setQtyMrb(gHostTrans.getQtyMrb());
-                gHostReceiverStatus.setQtyReject(gHostTrans.getQtyRejected());
-                gHostReceiverStatus.setQtyScrap(gHostTrans.getQtyScrap().add(gHostTrans.getQtyDestroyed()));
-                gHostReceiverStatus.setDateModified(dateUtils.getCurrentSQLDate());
-                gHostReceiverStatus.setBusinessUnit(gHostTrans.getBusinessUnit());
-                // check if ghostalreadyexists getting duplicate record with same risn
-                GHostReceiverStatus prevRecHost = inspectionDAO.getGHostReceiverStatus(gHostTrans.getBusinessUnit(), riRecord.getRisn());
-                if(!isNull(prevRecHost)) {
-                    gHostReceiverStatus.setGHostReceiverStatusPk(prevRecHost.getGHostReceiverStatusPk());
-                }
-                inspectionDAO.saveGHostReceiverStatus(gHostReceiverStatus);
-
-                GHostTransactStatus gHostTransactStatus = new GHostTransactStatus();
-                gHostTransactStatus.setRisn(riRecord.getRisn());
-                gHostTransactStatus.setQtyAccept(gHostTrans.getQtyAccepted());
-                gHostTransactStatus.setQtyMrb(gHostTrans.getQtyMrb());
-                gHostTransactStatus.setQtyReject(gHostTrans.getQtyRejected());
-                gHostTransactStatus.setQtyScrap(gHostTrans.getQtyScrap().add(gHostTrans.getQtyDestroyed()));
-                gHostTransactStatus.setHostTransQty(gHostTrans.getQtyAccepted().add(
-                        gHostTrans.getQtyMrb().add(
-                                gHostTrans.getQtyRejected().add(
-                                        gHostTrans.getQtyScrap().add(
-                                                gHostTrans.getQtyDestroyed())))));
-                gHostTransactStatus.setBusinessUnit(gHostTrans.getBusinessUnit());
-                inspectionDAO.saveGHostTransactStatus(gHostTransactStatus);
+                // Removing as per Frank, as receiver status will only be inserted after outbound process
+//                GHostReceiverStatus gHostReceiverStatus = new GHostReceiverStatus();
+//                gHostReceiverStatus.setRisn(riRecord.getRisn());
+//                gHostReceiverStatus.setQtyAccept(gHostTrans.getQtyAccepted());
+//                gHostReceiverStatus.setQtyMrb(gHostTrans.getQtyMrb());
+//                gHostReceiverStatus.setQtyReject(gHostTrans.getQtyRejected());
+//                gHostReceiverStatus.setQtyScrap(gHostTrans.getQtyScrap().add(gHostTrans.getQtyDestroyed()));
+//                gHostReceiverStatus.setDateModified(dateUtils.getCurrentSQLDate());
+//                gHostReceiverStatus.setBusinessUnit(gHostTrans.getBusinessUnit());
+//                // check if ghostalreadyexists getting duplicate record with same risn
+//                GHostReceiverStatus prevRecHost = inspectionDAO.getGHostReceiverStatus(gHostTrans.getBusinessUnit(), riRecord.getRisn());
+//                if(!isNull(prevRecHost)) {
+//                    gHostReceiverStatus.setGHostReceiverStatusPk(prevRecHost.getGHostReceiverStatusPk());
+//                }
+//                inspectionDAO.saveGHostReceiverStatus(gHostReceiverStatus);
+//
+//                GHostTransactStatus gHostTransactStatus = new GHostTransactStatus();
+//                gHostTransactStatus.setRisn(riRecord.getRisn());
+//                gHostTransactStatus.setQtyAccept(gHostTrans.getQtyAccepted());
+//                gHostTransactStatus.setQtyMrb(gHostTrans.getQtyMrb());
+//                gHostTransactStatus.setQtyReject(gHostTrans.getQtyRejected());
+//                gHostTransactStatus.setQtyScrap(gHostTrans.getQtyScrap().add(gHostTrans.getQtyDestroyed()));
+//                gHostTransactStatus.setHostTransQty(gHostTrans.getQtyAccepted().add(
+//                        gHostTrans.getQtyMrb().add(
+//                                gHostTrans.getQtyRejected().add(
+//                                        gHostTrans.getQtyScrap().add(
+//                                                gHostTrans.getQtyDestroyed())))));
+//                gHostTransactStatus.setBusinessUnit(gHostTrans.getBusinessUnit());
+//                inspectionDAO.saveGHostTransactStatus(gHostTransactStatus);
             }
         }
 
         GItemMaster gItemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
         boolean isDeltekInterface = isInterfaceBeingUsed(MRP_TYPE.DELTEK, webInterfaceProfiles, bu);
-        if(!(isDeltekInterface &&
-                "Receipt".equals(bu.getSerialLotAssignmentAt()))) {
+        // Removed this condition, as it conflicts with the inner conditions of 'for' block
+//        if(!(isDeltekInterface &&
+//                "Receipt".equals(bu.getSerialLotAssignmentAt()))) {
             for (RiTransact riTransact : transactList) {
                 GHostTransDisp gHostTransDisp = null;
                 //gHostTransDisp = inspectionDAO.getGHostTransDisp(gHostTrans.getBusinessUnit(), gHostTrans.getTransId(), serialDTO.getSerialNum());
@@ -6260,7 +6260,7 @@ public class ReceivingInspectionService {
                 logger.log(Level.DEBUG, "save gHostTransDisp data");
                 inspectionDAO.saveGHostTransDisp(gHostTransDisp);
             }
-        }
+//        }
     }
 
     private void saveGHostTrans ( RiRecord riRecord, List<RiTransact> transactList, List<RiTransactDTO> olRiTransactList, RiRecord oldRecord ) throws IllegalAccessException, InvocationTargetException, Exception {

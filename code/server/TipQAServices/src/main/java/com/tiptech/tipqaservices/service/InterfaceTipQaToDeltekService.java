@@ -1,25 +1,25 @@
-// LINT_TAG 7FE7023E5B07D971C1F98CD435F6E478FEBEA0948025B8356EE834AB26947000
+// LINT_TAG DFB2A0B20C141D7834CBC316071238E99ACF4BF1F369A462C3B64282C7FC6DC2
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
 import com.tiptech.tipqadatamodel.dao.GHostTransDispDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
-import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
-import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDeltekToTipQaDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
+import com.tiptech.tipqadatamodel.dao.SnProcDAO;
+import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
-import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.GHostReceiverStatus;
-import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
+import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GHostTransactStatus;
+import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.QAToDeltekOptions;
-import com.tiptech.tipqadatamodel.domain.TipQaAslOut;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.domain.TipQaAslOut;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
@@ -36,8 +36,6 @@ import com.tiptech.tipqaservices.dto.RcminspInsphdrQcinspections;
 import com.tiptech.tipqaservices.dto.RcminspInsplnInspdetails;
 import com.tiptech.tipqaservices.dto.RcminspInsplnrejRejectioninf;
 import com.tiptech.tipqaservices.dto.TipcpintfxsServiceClientBaseResponseDTO;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -48,8 +46,10 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static java.util.Objects.isNull;
@@ -1156,7 +1156,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         boolean response = true;
         GHostReceiverStatus receiverStatus = new GHostReceiverStatus();
         if(ghrStatus != null) {
-            PropertyHelper.copyProperties(ghrStatus, receiverStatus);
+            PropertyHelper.copyProperties(ghrStatus, receiverStatus); // handling duplicate issue
         }
         receiverStatus.setDateModified(currentDate);
         receiverStatus.setBusinessUnit(hostTrans.getBusinessUnit());
