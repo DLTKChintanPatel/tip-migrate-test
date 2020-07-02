@@ -1,4 +1,4 @@
-// LINT_TAG DFB2A0B20C141D7834CBC316071238E99ACF4BF1F369A462C3B64282C7FC6DC2
+// LINT_TAG BAB6FB3E5AE54597E170092D7AA7BBA1703F8A791DA93A700A02CE5BA899C3FC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
@@ -740,8 +740,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         }
 
         rcminspInsplnInspdetails.setInspEmplId(inspImplId);
-
-        if(qtyMrb.compareTo(BigDecimal.ZERO) > 0) {
+        // as per discussion on 7/2/2016, for now no MRP qty will be sent
+        // making the condition false
+        if(false && qtyMrb.compareTo(BigDecimal.ZERO) > 0) {
             rcminspInsplnInspdetails.setMrbLocId(hostTrans.getLocationMrb());
             rcminspInsplnInspdetails.setMrbQtyInsp(objectToString(qtyMrb));
         }
@@ -836,7 +837,10 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                                             "0",
                                             false,
                                             hostTransactStatus));
-                        } else if(transDisp.getDisposition().equals("N")) {
+                        }
+                        // as per discussion on 7/2/2016, for now no MRP qty/transaction will be sent
+                        // making the condition false
+                        else if(false && transDisp.getDisposition().equals("N")) {
                             commonRecordList.add(
                                     createSingleCommonTraceableRecordForReceiverOut(
                                             transDisp,
@@ -876,7 +880,10 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                         if(transDisp.getDisposition().equals("A")) {
                             acceptedQty = acceptedQty.add(transDisp.getQuantity());
                             acceptedRecord = transDisp;
-                        } else if(transDisp.getDisposition().equals("N")) {
+                        }
+                        // as per discussion on 7/2/2016, for now no MRP qty/transaction will be sent
+                        // making the condition false
+                        else if( false && transDisp.getDisposition().equals("N")) {
                             mrbQty = mrbQty.add(transDisp.getQuantity());
                             acceptedRecord = transDisp;
                         } else if(transDisp.getDisposition().equals("R")) {
@@ -888,6 +895,12 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                         }
                     }
                 }
+
+                // as per discussion on 7/2/2016, for now no MRP qty/transaction will be sent
+                // setting the value to zero, though it should not be greater than zero as of current implementation,
+                // still doing it to be safe
+                mrbQty = BigDecimal.ZERO;
+
                 if(acceptedRecord == null && rejectedRecord == null && scrapedRecord == null) {
                     continue;
                 }
