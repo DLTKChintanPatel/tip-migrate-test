@@ -104,10 +104,10 @@ class ChApprovalsController extends ComplaintHandlingController {
             this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    angular.element('#warningMessChCause').modal('show');
+                    angular.element('#warningMessChAppr').modal('show');
                 } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
                     this.warningMessage = this.generateRecordLockInfoMessage(data);
-                    angular.element('#warningMessChCause').modal('show');
+                    angular.element('#warningMessChAppr').modal('show');
                     this.setScreenViewOnly();
                 } else {
                     this.subscribeRecordLockUpdate(this.chRecord);
@@ -794,8 +794,6 @@ class ChApprovalsController extends ComplaintHandlingController {
         if ( this.warningMessage == this.vari[0].SAVE_IDENTIFICATION_FIRST ) {
             // this.$state.go('app.complainthandling.chidentification');
             super.navigateToPage( 'chidentification' );
-        } else {
-            this.doFocus();
         }
     }
 

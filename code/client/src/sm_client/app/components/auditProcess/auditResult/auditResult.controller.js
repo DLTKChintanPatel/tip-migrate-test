@@ -236,19 +236,20 @@ class AuditResultController extends AuditProcessController {
                 self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
-
-        this.checkRecordLockStatus(this.domain.amRecord.amsn).then( data => {
-            if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
-                angular.element('#warningMess').modal('show');
-            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                this.warningMessage = this.generateRecordLockInfoMessage(data);
-                angular.element('#warningMess').modal('show');
-                this.setScreenViewOnly();
-            } else {
-                this.subscribeRecordLockUpdate(this.domain.amRecord);
-            }
-        });
+        if (this.domain.auditIdentificationTabParams.amsn && this.domain.auditIdentificationTabParams.amsn > 0) {
+            this.checkRecordLockStatus(this.domain.auditIdentificationTabParams.amsn).then( data => {
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#warningMess').modal('show');
+                } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                    this.warningMessage = this.generateRecordLockInfoMessage(data);
+                    angular.element('#warningMess').modal('show');
+                    this.setScreenViewOnly();
+                } else {
+                    this.subscribeRecordLockUpdate(this.domain.auditIdentificationTabParams.amsn);
+                }
+            });
+        }
 
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("parentId", displayAdminPane);

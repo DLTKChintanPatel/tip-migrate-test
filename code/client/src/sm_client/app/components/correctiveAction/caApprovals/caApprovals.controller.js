@@ -118,10 +118,10 @@ class CaApprovalsController extends CorrectiveActionController {
             this.checkRecordLockStatus(this.caRecord.casn).then( data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    angular.element('#warningMessCaCause').modal('show');
+                    angular.element('#warningMessCaAppr').modal('show');
                 } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
                     this.warningMessage = this.generateRecordLockInfoMessage(data);
-                    angular.element('#warningMessCaCause').modal('show');
+                    angular.element('#warningMessCaAppr').modal('show');
                     this.setScreenViewOnly(true);
                 } else {
                     if (this.notificationService) {

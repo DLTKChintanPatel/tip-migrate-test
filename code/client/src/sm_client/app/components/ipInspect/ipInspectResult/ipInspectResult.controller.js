@@ -435,6 +435,7 @@ class IpInspectResultController extends IpInspectController {
                         this.warningMessage = this.generateRecordLockInfoMessage(data);
                         angular.element('#warningMess').modal('show');
                         //Only two fields are editable in screen
+                        this.domain.lockedByOther = true;
                         this.setScreenViewOnly();
                     } else {
                         this.subscribeRecordLockUpdate(this.inspectionData.ipRec);
@@ -535,7 +536,7 @@ class IpInspectResultController extends IpInspectController {
                         "elementType":       "date",
                         "displayLabelID":    "DATE_INSP_STARTED",
                         "isVisible":         true,
-                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
+                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T') || this.domain.lockedByOther ,
                         "ngChangeEventName": "setHasChanged",
                         "dataSourceName":    "domain.inspectDetails.ipRec",
                         "bindValue":         "dateInsp"
@@ -554,7 +555,7 @@ class IpInspectResultController extends IpInspectController {
                         "elementType":             "lowercaseinput",
                         "displayLabelID":          "INSPECTED_BY",
                         "isVisible":               true,
-                        "isReadOnly":              !this.canEditIP() || this.domain.inspectDetails.ipRec.inspStatus == 'C' || this.domain.inspectDetails.ipPwadmin.allowEditInspectBy != 'T',
+                        "isReadOnly":              !this.canEditIP() || this.domain.inspectDetails.ipRec.inspStatus == 'C' || this.domain.inspectDetails.ipPwadmin.allowEditInspectBy != 'T' || this.domain.lockedByOther ,
                         "dataSourceName":          "domain.inspectDetails.ipRec",
                         "bindValue":               "inspBy",
                         "ngChangeEventName":       "inspByChanged",
@@ -566,7 +567,7 @@ class IpInspectResultController extends IpInspectController {
                         "elementType":       "input",
                         "displayLabelID":    "COUNTRY_ORIGIN",
                         "isVisible":         true,
-                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
+                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T') || this.domain.lockedByOther ,
                         "ngChangeEventName": "setHasChanged",
                         "dataSourceName":    "domain.inspectDetails.ipRec",
                         "bindValue":         "country"
@@ -576,7 +577,7 @@ class IpInspectResultController extends IpInspectController {
                         "elementType":       "input",
                         "displayLabelID":    "ADDITIONAL_CHANGES",
                         "isVisible":         true,
-                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
+                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T') || this.domain.lockedByOther ,
                         "ngChangeEventName": "setHasChanged",
                         "dataSourceName":    "domain.inspectDetails.ipRec",
                         "bindValue":         "additionalChanges"
@@ -624,7 +625,7 @@ class IpInspectResultController extends IpInspectController {
                         "className":       "no-spin",
                         "displayLabelID":  "ACCEPTED_QUANTITY_CHANGED",
                         "isVisible":       true,
-                        "isReadOnly":      !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedQty !== 'T'),
+                        "isReadOnly":      !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedQty !== 'T') || this.domain.lockedByOther ,
                         "dataSourceName":  "quantities",
                         "bindValue":       "qtyAcceptedChanged",
                         "ngBlurEventName": "updateNewAcceptedQuantity",
@@ -656,7 +657,7 @@ class IpInspectResultController extends IpInspectController {
                         "className":       "no-spin",
                         "displayLabelID":  "SCRAPPED_QUANTITY_CHANGED",
                         "isVisible":       true,
-                        "isReadOnly":      !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedQty !== 'T'),
+                        "isReadOnly":      !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedQty !== 'T') || this.domain.lockedByOther ,
                         "dataSourceName":  "quantities",
                         "bindValue":       "qtyScrapChanged",
                         "ngBlurEventName": "updateNewScrappedQuantity",
@@ -688,7 +689,7 @@ class IpInspectResultController extends IpInspectController {
                         "className":       "no-spin",
                         "displayLabelID":  "NONCONFORMING_QUANTITY_CHANGED",
                         "isVisible":       true,
-                        "isReadOnly":      !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedQty !== 'T'),
+                        "isReadOnly":      !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedQty !== 'T') || this.domain.lockedByOther ,
                         "dataSourceName":  "quantities",
                         "bindValue":       "qtyMrbChanged",
                         "ngBlurEventName": "updateNewNonconformQuantity",
@@ -711,7 +712,7 @@ class IpInspectResultController extends IpInspectController {
                         "elementType":       "date",
                         "displayLabelID":    "DATE_INSPECTION_STARTED",
                         "isVisible":         true,
-                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
+                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T') || this.domain.lockedByOther ,
                         "ngChangeEventName": "setHasChanged",
                         "dataSourceName":    "domain.inspectDetails.ipRec",
                         "bindValue":         "dateInsp"
@@ -730,7 +731,7 @@ class IpInspectResultController extends IpInspectController {
                         "elementType":             "lowercaseinput",
                         "displayLabelID":          "INSPECTED_BY",
                         "isVisible":               true,
-                        "isReadOnly":              !this.canEditIP() || this.domain.inspectDetails.ipRec.inspStatus == 'C' || this.domain.inspectDetails.ipPwadmin.allowEditInspectBy != 'T',
+                        "isReadOnly":              !this.canEditIP() || this.domain.inspectDetails.ipRec.inspStatus == 'C' || this.domain.inspectDetails.ipPwadmin.allowEditInspectBy != 'T' || this.domain.lockedByOther ,
                         "dataSourceName":          "domain.inspectDetails.ipRec",
                         "bindValue":               "inspBy",
                         "ngChangeEventName":       "inspByChanged",
@@ -742,7 +743,7 @@ class IpInspectResultController extends IpInspectController {
                         "elementType":       "input",
                         "displayLabelID":    "COUNTRY_ORIGIN",
                         "isVisible":         true,
-                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
+                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T') || this.domain.lockedByOther ,
                         "ngChangeEventName": "setHasChanged",
                         "dataSourceName":    "domain.inspectDetails.ipRec",
                         "bindValue":         "country"
@@ -764,7 +765,7 @@ class IpInspectResultController extends IpInspectController {
 
     attachmentBarSetup () {
         this.inspectorRemarksAttachSettings = {
-            "isViewOnly":          !this.canEditIP(),
+            "isViewOnly":          !this.canEditIP() || this.domain.lockedByOther,
             "moduleType":          "IP",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
@@ -3203,7 +3204,7 @@ class IpInspectResultController extends IpInspectController {
         editorConfig.readOnly = '!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == "C" && vm.domain.inspectDetails.ipPwadmin.editClosedInsp !== "T")';
         editorConfig.bindingOptions = {
             "value":    'vm.currentInspectorRemarks',
-            "readOnly": '!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == "C" && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == "F")',
+            "readOnly": '!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == "C" && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == "F") || vm.domain.lockedByOther',
             "disabled": 'false'
         };
         return editorConfig;
