@@ -1,4 +1,4 @@
-// LINT_TAG 10C2510E5F31EA753660A9AD313D3C40FB00B4B53FB8C24FA2FEE7678C6ABFE5
+// LINT_TAG E122C3FA6A144D30387953D1B1FD6D4616099D0B2C12FC4B96227B9E0472BCB6
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -368,22 +368,14 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         for (var i = 0; i < elements.length; i++) {
             if (elements[i].id != 0) {
                 saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
-                let elem = this.getAddedExtraElementArguments(elements[i].id);
-                if (elem) {
-                    saveHtml = saveHtml.replace(elem, '');
-                }
+                let wrapped = $("<div>" + saveHtml + "</div>");
+                wrapped.find('div.atchbar').remove();
+                wrapped.find('div#cdc-' + elements[i].id).remove();
+                wrapped.find('div#tle-' + elements[i].id).remove();
+                saveHtml  = wrapped.html();
             }
         }
         return saveHtml;
-    }
-
-    getAddedExtraElementArguments(id) {
-        let elem = document.getElementById('cdc-' + id);
-        if (elem) {
-            return elem;
-        }
-        elem = document.getElementById('tle-' + id);
-        return elem;
     }
 
     generalWorkSpecInstructionWarningModalClickOK() {
