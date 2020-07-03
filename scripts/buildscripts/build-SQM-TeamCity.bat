@@ -52,7 +52,7 @@ copy /B SQLViewUtiltyApplication\target\SQLViewUtilty.jar ..\sqm_installer\sm_in
 
 cd ..
 cd sqm_installer
-call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.13"
+call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.14DevA"
 cd ..
 REM md .\product\DBscripts
 xcopy /s .\database_scripts\Done .\product\DBscripts
