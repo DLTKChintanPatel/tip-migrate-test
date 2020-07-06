@@ -1,4 +1,4 @@
-// LINT_TAG 844C65212A3CEF67B830850CBAECC205C019F90436E5FA85C6E6C722B4D0090D
+// LINT_TAG 7C082DA0B314EDC6138E5FAA25A099D13F679FAE779CC32C44CACFC3C4D33A9C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 
 
@@ -27,6 +28,8 @@ public class FindCustomElementsRequestDTO {
     private String dataCaptureLevel;
     private boolean isFromDataSegmentQuery;
     private String machineCapable;
+    @JsonProperty("RStatus")
+    private String RStatus;
 
     public boolean isIsFromDataSegmentQuery() {
         return isFromDataSegmentQuery;
@@ -146,6 +149,14 @@ public class FindCustomElementsRequestDTO {
 
     public void setMachineCapable(String machineCapable) {
         this.machineCapable = machineCapable;
+    }
+
+    public String getRStatus() {
+        return RStatus;
+    }
+
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
     }
 
     public boolean validate() throws Exception {
