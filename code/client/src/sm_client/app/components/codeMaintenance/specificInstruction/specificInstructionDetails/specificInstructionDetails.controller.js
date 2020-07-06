@@ -1,4 +1,4 @@
-// LINT_TAG F154692574031DAA63345777DABC3DC42AED7B0FBC57BB3139F01E2939C2D6A9
+// LINT_TAG 4C84CA4D28E38358D677762967089E0436597E36F01A29952AD73BA3AE7343B1
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -750,12 +750,18 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         for (var i = 0; i < elements.length; i++) {
             if (this.getElementIdFromID(elements[i].id) != 0) {
                 saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
-                let elem = this.getAddedExtraElementArguments(elements[i].id);
-                if (elem) {
-                    saveHtml = saveHtml.replace(elem, '');
-                }
+                // remove all divs that is outside of the element span
+                let wrapped = $("<div>" + saveHtml + "</div>");
+                wrapped.find('div.atchbar').remove();
+                wrapped.find('div#cdc-' + elements[i].id).remove();
+                wrapped.find('div#tle-' + elements[i].id).remove();
+                saveHtml  = wrapped.html();
             }
         }
+        // remove comment tags from the html string
+        saveHtml = saveHtml.replace(/<!--.*?-->/g, "");
+        // remove unnecesary white spaces between the tags
+        saveHtml = saveHtml.replace(/>[\s]*(&|<)/g, ">$1");
         return saveHtml;
     }
 
@@ -1235,15 +1241,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.warningMessage = this.vari[0].DUPLICATE_CUSTOM_ELEMENT_ADDED;
             angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
         }
-    }
-
-    getAddedExtraElementArguments(id) {
-        let elem = document.getElementById('cdc-' + id);
-        if (elem) {
-            return elem;
-        }
-        elem = document.getElementById('tle-' + id);
-        return elem;
     }
 
     extraElementArguments() {
