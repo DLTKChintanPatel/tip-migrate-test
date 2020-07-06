@@ -1,25 +1,25 @@
-// LINT_TAG 7FE7023E5B07D971C1F98CD435F6E478FEBEA0948025B8356EE834AB26947000
+// LINT_TAG BAB6FB3E5AE54597E170092D7AA7BBA1703F8A791DA93A700A02CE5BA899C3FC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
 import com.tiptech.tipqadatamodel.dao.GHostTransDispDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
-import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
-import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDeltekToTipQaDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
+import com.tiptech.tipqadatamodel.dao.SnProcDAO;
+import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
-import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.GHostReceiverStatus;
-import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
+import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GHostTransactStatus;
+import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.QAToDeltekOptions;
-import com.tiptech.tipqadatamodel.domain.TipQaAslOut;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.domain.TipQaAslOut;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
@@ -36,8 +36,6 @@ import com.tiptech.tipqaservices.dto.RcminspInsphdrQcinspections;
 import com.tiptech.tipqaservices.dto.RcminspInsplnInspdetails;
 import com.tiptech.tipqaservices.dto.RcminspInsplnrejRejectioninf;
 import com.tiptech.tipqaservices.dto.TipcpintfxsServiceClientBaseResponseDTO;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -48,8 +46,10 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static java.util.Objects.isNull;
@@ -740,8 +740,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         }
 
         rcminspInsplnInspdetails.setInspEmplId(inspImplId);
-
-        if(qtyMrb.compareTo(BigDecimal.ZERO) > 0) {
+        // as per discussion on 7/2/2016, for now no MRP qty will be sent
+        // making the condition false
+        if(false && qtyMrb.compareTo(BigDecimal.ZERO) > 0) {
             rcminspInsplnInspdetails.setMrbLocId(hostTrans.getLocationMrb());
             rcminspInsplnInspdetails.setMrbQtyInsp(objectToString(qtyMrb));
         }
@@ -836,7 +837,10 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                                             "0",
                                             false,
                                             hostTransactStatus));
-                        } else if(transDisp.getDisposition().equals("N")) {
+                        }
+                        // as per discussion on 7/2/2016, for now no MRP qty/transaction will be sent
+                        // making the condition false
+                        else if(false && transDisp.getDisposition().equals("N")) {
                             commonRecordList.add(
                                     createSingleCommonTraceableRecordForReceiverOut(
                                             transDisp,
@@ -876,7 +880,10 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                         if(transDisp.getDisposition().equals("A")) {
                             acceptedQty = acceptedQty.add(transDisp.getQuantity());
                             acceptedRecord = transDisp;
-                        } else if(transDisp.getDisposition().equals("N")) {
+                        }
+                        // as per discussion on 7/2/2016, for now no MRP qty/transaction will be sent
+                        // making the condition false
+                        else if( false && transDisp.getDisposition().equals("N")) {
                             mrbQty = mrbQty.add(transDisp.getQuantity());
                             acceptedRecord = transDisp;
                         } else if(transDisp.getDisposition().equals("R")) {
@@ -888,6 +895,12 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                         }
                     }
                 }
+
+                // as per discussion on 7/2/2016, for now no MRP qty/transaction will be sent
+                // setting the value to zero, though it should not be greater than zero as of current implementation,
+                // still doing it to be safe
+                mrbQty = BigDecimal.ZERO;
+
                 if(acceptedRecord == null && rejectedRecord == null && scrapedRecord == null) {
                     continue;
                 }
@@ -1156,7 +1169,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         boolean response = true;
         GHostReceiverStatus receiverStatus = new GHostReceiverStatus();
         if(ghrStatus != null) {
-            PropertyHelper.copyProperties(ghrStatus, receiverStatus);
+            PropertyHelper.copyProperties(ghrStatus, receiverStatus); // handling duplicate issue
         }
         receiverStatus.setDateModified(currentDate);
         receiverStatus.setBusinessUnit(hostTrans.getBusinessUnit());

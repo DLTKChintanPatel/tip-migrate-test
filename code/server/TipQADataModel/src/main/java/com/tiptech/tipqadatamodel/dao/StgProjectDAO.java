@@ -123,20 +123,23 @@ public class StgProjectDAO {
             if (project.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 if (isNewRecord) {
                     session.save(project);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Saving New project: " + project.getProject() + " ID: " + project.getProjectId(), logs);
                 }
                 else{
                     session.update(project);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Updated the project: " + project.getProject() + " ID: " + project.getProjectId(), logs);
                 }
                 tx.commit();
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved project: " + project.getProject() + " ID: " + project.getProjectId(), logs);
+
             }
             response = true;
         } 
         catch (Exception e) {
             project.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved project: " + project.getProject() + " ID: " + project.getProjectId() + "; Exception: " + e.getMessage(), logs);
+                    "Error Saving project: " + project.getProject() + " ID: " + project.getProjectId() + "; Exception: " + e.getMessage(), logs);
             if(tx != null) {
                 tx.rollback();
             }

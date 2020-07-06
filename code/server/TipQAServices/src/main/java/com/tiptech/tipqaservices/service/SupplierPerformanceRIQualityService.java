@@ -1,4 +1,4 @@
-// LINT_TAG D229195248C22790FB1A63A3DAE908C452E2614A223FAC3104FC15A05C56FB2E
+// LINT_TAG FC48BB66032533F1065101B3DD6D52592970DAF021946D719BB37E76507C0135
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -77,17 +77,15 @@ public class SupplierPerformanceRIQualityService {
         
         qualityPieces.calculate();
 
-        //Lots Qty Accepted = size of riQualityList (List<SupplierRIQuality>) with qtyAccepted > 0
-        qualityLots.setQtyAccepted(new BigDecimal(riQualityList.stream()
-                                    .map(SupplierRIQuality::getQtyAccepted)
-                                    .filter(q -> q != null && q.compareTo(BigDecimal.ZERO) > 0)
-                                    .count()));
-        
         //Lots Qty Rejected = size of riQualityList (List<SupplierRIQuality>) with qtyRejected > 0
         qualityLots.setQtyRejected(new BigDecimal(riQualityList.stream()
                                     .map(SupplierRIQuality::getQtyRejected)
                                     .filter(q -> q != null && q.compareTo(BigDecimal.ZERO) > 0)
                                     .count()));
+
+        //Lots Qty Accepted = size of riQualityList (List<SupplierRIQuality>) with qtyAccepted > 0 and qtyRejected == 0
+        BigDecimal qtyAccepted = BigDecimal.valueOf(riQualityList.size()).subtract(qualityLots.getQtyRejected());
+        qualityLots.setQtyAccepted(qtyAccepted);
         
         qualityLots.calculate();
         
@@ -137,30 +135,26 @@ public class SupplierPerformanceRIQualityService {
                     
         List<SupplierRIQuality> resultList = getSupplierRIQualityRecords(spSupplierSearch, 
                 srSetup, childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
-        
-        if (!isNull(resultList) && !resultList.isEmpty()) {
 
-            calculateRIQualityResult(srSetup, riQualityRating, resultList);
-            
-            /* Base Quality Calc results */
-            logger.debug("QTY_ACC: " + qualityPieces.getQtyAccepted());
-            logger.debug("QTY_REJ: " + qualityPieces.getQtyRejected());
-            logger.debug("Pieces>QTY_PERCENT_ACC: " + qualityPieces.getResult());
-            logger.debug("LOT_ACC: " + qualityLots.getQtyAccepted());
-            logger.debug("LOT_REJ: " + qualityLots.getQtyRejected());
-            logger.debug("Lots>LOT_PERCENT_ACC: " + qualityLots.getResult());
-            logger.debug("FinalRating>RI_QUALITY: " + riQualityRating.getResult());
+        calculateRIQualityResult(srSetup, riQualityRating, resultList);
 
-            /* DPMO Quality Calc results */
-            //logger.debug("Defects per Unit: " + dpu);
-            logger.debug("Total DefectQty: " + riQualityRating.getTotalDefects());
-            logger.debug("Total OpportunityCount: " + riQualityRating.getTotalOpportunityCount());
-            logger.debug("Total Qty: " + riQualityRating.getTotalQty());
-            logger.debug("Defect Percentage: " + riQualityRating.getDefectPercent());
-            logger.debug("Yield Percentage: " + riQualityRating.getYieldPercent());
-            logger.debug("DPMO: " + riQualityRating.getDpmo());
-            
-        }    
+        /* Base Quality Calc results */
+        logger.debug("QTY_ACC: " + qualityPieces.getQtyAccepted());
+        logger.debug("QTY_REJ: " + qualityPieces.getQtyRejected());
+        logger.debug("Pieces>QTY_PERCENT_ACC: " + qualityPieces.getResult());
+        logger.debug("LOT_ACC: " + qualityLots.getQtyAccepted());
+        logger.debug("LOT_REJ: " + qualityLots.getQtyRejected());
+        logger.debug("Lots>LOT_PERCENT_ACC: " + qualityLots.getResult());
+        logger.debug("FinalRating>RI_QUALITY: " + riQualityRating.getResult());
+
+        /* DPMO Quality Calc results */
+        //logger.debug("Defects per Unit: " + dpu);
+        logger.debug("Total DefectQty: " + riQualityRating.getTotalDefects());
+        logger.debug("Total OpportunityCount: " + riQualityRating.getTotalOpportunityCount());
+        logger.debug("Total Qty: " + riQualityRating.getTotalQty());
+        logger.debug("Defect Percentage: " + riQualityRating.getDefectPercent());
+        logger.debug("Yield Percentage: " + riQualityRating.getYieldPercent());
+        logger.debug("DPMO: " + riQualityRating.getDpmo());
         
         if ((!isNull(qualityPieces.getResult()) && (qualityPieces.getResult().compareTo(BigDecimal.ZERO) > 0))
                 || (!isNull(qualityLots.getResult()) && (qualityLots.getResult().compareTo(BigDecimal.ZERO) > 0))) {

@@ -195,6 +195,49 @@
                         </ruleGroup>
                     </ruleList>
                 </linkShortcut>
+                <!--<shortcut>
+                    <comment></comment>
+                    <exec>${installdir}/DB-Updater.jar</exec>
+                    <icon></icon>
+                    <name>DBUpdater</name>
+                    <path>${installdir}</path>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <windowsExec>${installdir}/DB-Updater.jar</windowsExec>
+                    <windowsExecArgs></windowsExecArgs>
+                    <windowsIcon></windowsIcon>
+                    <windowsPath>${installdir}</windowsPath>
+                </shortcut>-->
+
+				<!--<shortcut>
+                    <comment></comment>
+                    <exec>${installdir}/SQLViewUtilty.jar</exec>
+                    <icon></icon>
+                    <name>SQLViewUtilty</name>
+                    <path>${installdir}</path>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <windowsExec>${installdir}/SQLViewUtilty.jar</windowsExec>
+                    <windowsExecArgs></windowsExecArgs>
+                    <windowsIcon></windowsIcon>
+                    <windowsPath>${installdir}</windowsPath>
+                </shortcut>-->
+                <!--<shortcut>
+                    <comment></comment>
+                    <exec>${installdir}/CleanDB-Tool.jar</exec>
+                    <icon></icon>
+                    <name>CleanDB-Tool</name>
+                    <path>${installdir}</path>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <windowsExec>${installdir}/CleanDB-Tool.jar</windowsExec>
+                    <windowsExecArgs></windowsExecArgs>
+                    <windowsIcon></windowsIcon>
+                    <windowsPath>${installdir}</windowsPath>
+                </shortcut>-->
             </desktopShortcutList>
             <folderList>
                 <folder>
@@ -256,7 +299,13 @@
                             <origin>sm_installation_root/TIPEncryptor.class</origin>
                         </distributionFile>
                         <distributionFile>
+                            <origin>sm_installation_root/DB-Updater.jar</origin>
+                        </distributionFile>
+                        <distributionFile>
                             <origin>sm_installation_root/SQLViewUtilty.jar</origin>
+                        </distributionFile>
+                        <distributionFile>
+                            <origin>sm_installation_root/CleanDB-Tool.jar</origin>
                         </distributionFile>
                     </distributionFileList>
                 </folder>
@@ -265,6 +314,25 @@
                     <destination>${installdir}</destination>
                     <name>programfilesosx</name>
                     <platforms>osx</platforms>
+                </folder>
+                <folder>
+                    <destination>${installdir}/dbupdater/</destination>
+                    <name>dbupdater</name>
+                    <platforms>all</platforms>
+                    <actionList>
+                        <clearWindowsACL>
+                            <files>${installdir}/dbupdater/*</files>
+                        </clearWindowsACL>
+                        <setWindowsACL>
+                            <action>allow</action>
+                            <files>${installdir}/*;${installdir}/dbupdater/*</files>
+                            <permissions>file_read_data file_write_data file_execute</permissions>
+                            <users>S-1-1-0</users>
+                        </setWindowsACL>
+                    </actionList>
+                    <actionList>
+                        <changePermissions permissions="0777" files="${installdir}/dbupdater/*"/>
+                    </actionList>
                 </folder>
                 <folder>
                     <destination>${installdir}/sqlviewutilty/</destination>
@@ -280,6 +348,25 @@
                             <permissions>file_read_data file_write_data file_execute</permissions>
                         </setWindowsACL>
                         <changePermissions files="${installdir}/sqlviewutilty/*" permissions="0777"/>
+                    </actionList>
+                </folder>
+                <folder>
+                    <destination>${installdir}/cleandbtool/</destination>
+                    <name>cleandbtool</name>
+                    <platforms>all</platforms>
+                    <actionList>
+                        <clearWindowsACL>
+                            <files>${installdir}/cleandbtool/*</files>
+                        </clearWindowsACL>
+                        <setWindowsACL>
+                            <action>allow</action>
+                            <files>${installdir}/*;${installdir}/cleandbtool/*</files>
+                            <permissions>file_read_data file_write_data file_execute</permissions>
+                            <users>S-1-1-0</users>
+                        </setWindowsACL>
+                    </actionList>
+                    <actionList>
+                        <changePermissions permissions="0777" files="${installdir}/cleandbtool/*"/>
                     </actionList>
                 </folder>
                 <folder>

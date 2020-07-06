@@ -1,4 +1,4 @@
-// LINT_TAG 1524DD7BDB3564751DA09F62510CE34E0FE87B6803598BFFAEF1DBF562AC458C
+// LINT_TAG ED755A7B9F65F19F7A29B1A8F3C78D61B33CB722E7544C1F787D65FD1CCF045
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -109,13 +109,20 @@ public class GModelNumberDAO extends BaseDAO {
         return querySingle(session, GModelToLoginidRel.class, conditions);
     }
 
-    public GModelToLoginidRel getGModelToLoginRelByModelNumberAndLoginId(String modelNumber, String loginId, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
+    public List<GModelToLoginidRel> getGModelToLoginRelationListByModelNumbersAndLoginId(List<String> modelNumbers, String loginId, String businessUnit){
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.IN, "modelNumber", modelNumbers));
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(GModelToLoginidRel.class, conditions);
+    }
+
+    public GModelToLoginidRel getGModelToLoginRelByModelNumberAndLoginId(String modelNumber, String loginId, List<String> businessUnits) {
         List<QueryCondition> conditions = new ArrayList();
         conditions.add(new QueryCondition(ConditionType.EQ, "modelNumber", modelNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        return querySingle(session, GModelToLoginidRel.class, conditions);
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        return querySingle(GModelToLoginidRel.class, conditions);
     }
 
     public List<GModelToLoginidRel> getGModelToLoginIdRelationsByModelNumber(String modelNumber, List<String> businessUnitList) {

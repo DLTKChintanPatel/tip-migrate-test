@@ -1,8 +1,8 @@
-// LINT_TAG 408AB6D509AA9019A5A6B3B79667161996E03C8F7EF2DE725BD16198F8E8D1B3
+// LINT_TAG 3D7380BF23E24823A3D5A521AD83490CE736B2CE1075A577856D878657CDEFFC
 
 package com.tiptech.tipqadatamodel.domain;
 
-public class StgPersonnelBumJob extends StgMasterBase {
+public class StgPersonnelBumJob extends StgBase {
     private long personnelBumJobId;
     private String personnelId;
     private String jobCode;

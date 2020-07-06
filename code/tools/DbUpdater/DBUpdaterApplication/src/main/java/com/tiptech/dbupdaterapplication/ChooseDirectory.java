@@ -7,14 +7,19 @@ import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
 import java.net.URL;
 
 
 public class ChooseDirectory extends JFrame {
     private JTextField directory;
     private EventListener eventListener;
+    
+    ChooseDirectory that;
 
     public ChooseDirectory() {
+        
+        that=this;
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setVisible(true);
@@ -77,8 +82,27 @@ public class ChooseDirectory extends JFrame {
 
         private void getDirectory() {
             String directory = Utils.selectDirectory(null);
-            if(!directory.isEmpty())
-                chooseDirectory.getDirectory().setText(directory);
+            
+            String dbScripts = directory
+                        +File.separator
+                        +"WEB-INF"
+                        +File.separator
+                        +"database_scripts";
+                
+                File dbUpdaterFolder = new File(dbScripts);
+                if(!dbUpdaterFolder.exists()) {
+                   System.out.println(dbScripts);
+                   
+                   //@TODO Show an error
+                   chooseDirectory.getDirectory().setText("");
+                   JOptionPane.showMessageDialog(that,
+                                "Please select a valid application directory.",
+                                "Error",
+                                JOptionPane.ERROR_MESSAGE);
+                }
+                else{
+                    chooseDirectory.getDirectory().setText(directory);
+                }
         }
 
         private void saveSettings() {

@@ -36,8 +36,8 @@
         </plugins>
     </build>
     <properties>
-        <buildNumber>10.0.0-TIPWEB.13DevA</buildNumber>
-        <TipqaDBCompatibleVersion>7.10.13</TipqaDBCompatibleVersion>    
+        <buildNumber>10.0.0-TIPWEB.14DevA</buildNumber>
+        <TipqaDBCompatibleVersion>7.10.14</TipqaDBCompatibleVersion>    
         <javaee-web-api-version>7.0</javaee-web-api-version>
         <hibernate-validator-version>6.0.7.Final</hibernate-validator-version>
         <jackson-version>2.9.3</jackson-version>

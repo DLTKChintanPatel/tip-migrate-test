@@ -1,4 +1,4 @@
-// LINT_TAG 87B47ECD08335AE673C92A944F5645BD3606F42AE7B7A6EF4AA4E61D28624D8D
+// LINT_TAG E01E981C7F8714C6D29710D94DE48ED42C9E8B8931FC8EEAA290F90AB96212BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -234,7 +234,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.util.Strings;
 import org.apache.maven.shared.utils.StringUtils;
-import org.apache.xpath.operations.Operation;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -1685,7 +1684,7 @@ public class ShopFloorService {
             if (serialList.size() > 0) {
                 lastDto = serialList.get(serialList.size() - 1);
                 // 41243 - No need to update last Serial Number used of child record
-                if (gItemMaster.getPartNumber().equals(gItemMaster.getPartFamily())){
+                if (StringHelper.isNullorEmpty(gItemMaster.getPartFamily()) || gItemMaster.getPartNumber().equals(gItemMaster.getPartFamily())){
                     gItemMaster.setLastSerialNumberUsed(lastDto.getSerialNum());
                     itemDAO.updateItemMaster(gItemMaster);
                 }

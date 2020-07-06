@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2020-06-11T18:35:37 -->
+<!-- 2020-06-30T15:19:45 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="UidLabelWithBarcode" pageWidth="288" pageHeight="216" columnWidth="288" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="4bce79e6-f8d1-4770-828f-475b51cc8992">
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -23,6 +23,7 @@
 	<field name="enterpriseIdentifier" class="java.lang.String"/>
 	<field name="serialNumber" class="java.lang.String"/>
 	<field name="rawUid" class="java.lang.String"/>
+	<field name="cageCode" class="java.lang.String"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
@@ -30,15 +31,8 @@
 		<band height="216" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="inch"/>
 			<property name="com.jaspersoft.studio.layout"/>
-			<staticText>
-				<reportElement style="Column header" x="0" y="10" width="30" height="15" forecolor="#000000" uuid="4c646a65-6fe7-4b1b-9236-0341913cd8dc"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="SansSerif" size="9" isBold="false"/>
-				</textElement>
-				<text><![CDATA[CAG]]></text>
-			</staticText>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement style="Detail" x="30" y="30" width="248" height="15" uuid="2ce88534-0d19-489f-a532-0dfc4564f1b0">
+				<reportElement style="Detail" x="62" y="30" width="216" height="15" uuid="2ce88534-0d19-489f-a532-0dfc4564f1b0">
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -61,7 +55,9 @@
 				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
 			</textField>
 			<componentElement>
-				<reportElement positionType="Float" x="30" y="7" width="248" height="20" isRemoveLineWhenBlank="true" uuid="cdf85fdf-66b5-4cc6-8744-aab050316a34">
+				<reportElement positionType="Float" x="62" y="7" width="216" height="20" isRemoveLineWhenBlank="true" uuid="cdf85fdf-66b5-4cc6-8744-aab050316a34">
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 					<printWhenExpression><![CDATA[$F{enterpriseIdentifier}.length() <= 20]]></printWhenExpression>
 				</reportElement>
 				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
@@ -78,7 +74,7 @@
 				</jr:barbecue>
 			</componentElement>
 			<staticText>
-				<reportElement style="Column header" x="30" y="7" width="248" height="20" forecolor="#000000" uuid="d8d7a12a-c84e-49a7-87cb-685bae1e7386">
+				<reportElement style="Column header" x="62" y="7" width="216" height="20" forecolor="#000000" uuid="d8d7a12a-c84e-49a7-87cb-685bae1e7386">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<printWhenExpression><![CDATA[$F{enterpriseIdentifier}.length() > 20]]></printWhenExpression>
 				</reportElement>
@@ -140,6 +136,11 @@
 					<jr:codeExpression><![CDATA[$F{rawUid}]]></jr:codeExpression>
 				</jr:DataMatrix>
 			</componentElement>
+			<textField>
+				<reportElement x="0" y="10" width="62" height="15" uuid="5b905849-c5d4-4f65-ab56-3c0df26eb8c2"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{cageCode}]]></textFieldExpression>
+			</textField>
 		</band>
 	</title>
 	<pageHeader>

@@ -1,4 +1,4 @@
-// LINT_TAG EA038278D3A87FB894BD3B7E6F9F605C5CE24EA13F6CD1D766AC3E6DA3DE978C
+// LINT_TAG 3AFDC09EE72554FD770F8FC35497D5706DC866A2A98B6A803419021E55D01BB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -371,12 +371,13 @@ public class SupplierPerformanceBlendService {
         if (poDelPc.getQtyTotal().compareTo(BigDecimal.ZERO) > 0) {
             poDelPc.calculateEarly();
             poDelPc.calculateLate();
-            poDelPc.calculateOnTime();
+            poDelPc.calculateOnTime(poDelPc.getQtyOrdered());
             poDelPc.calculateOutstanding();
             poDelPc.calculateResultOutstanding();
             
             poDel.setWeightPieces(srSetup.getPoLineDeliveryWeightOverall());
-            poDel.calculate(poDelPc.getResultOnTime(), poDelPc.getQtyOrdered());
+            poDel.calculate(poDelPc.getQtyEarly(), poDelPc.getQtyLate(), poDelPc.getQtyOrdered());
+            //poDel.calculate(poDelPc.getResultOnTime(), poDelPc.getQtyOrdered());
             //poDel.calculate(poDelPc.getResultOutstanding());
         }
     }
@@ -623,7 +624,7 @@ public class SupplierPerformanceBlendService {
             }
             /* Now do the rest of the months */
             if (!isNull(vendorBlend)) {
-                for (int i = 2; i < supplierBlendRecords.size() && (ratingMonthsFound < blendMonth.getValue()); i++) {
+                for (int i = 0; i < supplierBlendRecords.size() && (ratingMonthsFound < blendMonth.getValue()); i++) {
                     vendorBlend = supplierBlendRecords.get(i);
                     
                     if ("C".equals(calcByActiveOrCalendar) || isSupplierActive(spSupplierRatingResult)) {

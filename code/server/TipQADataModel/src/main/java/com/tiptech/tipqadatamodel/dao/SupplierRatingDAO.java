@@ -209,31 +209,65 @@ public class SupplierRatingDAO {
         sql.append("  AND (V.R_STATUS = 'A') ");
         List<String> supList = request.getSupplier();
         if ( supList != null && supList.size() > 0 ) {
-            sql.append("  AND (V.V_NUMBER IN (:SUPPLIER)) ");
+            if(supList.size() == 1) {
+                String supplier =  supList.get(0);
+                if(supplier.contains("%") || supplier.contains("_")) {
+                    sql.append("  AND (V.V_NUMBER LIKE (:SUPPLIER)) ");
+                } else {
+                    sql.append("  AND (V.V_NUMBER = (:SUPPLIER)) ");
+                }
+            } else {
+                sql.append("  AND (V.V_NUMBER IN (:SUPPLIERS)) ");
+            }
+
         }
         if (!StringHelper.isNullorEmpty(request.getSupplierName())) {
-            sql.append("  AND (V.V_NAME = :SUPPLIER_NAME) ");
+            if(request.getSupplierName().contains("%") ||request.getSupplierName().contains("_")) {
+                sql.append("  AND (V.V_NAME LIKE :SUPPLIER_NAME) ");
+            } else {
+                sql.append("  AND (V.V_NAME = :SUPPLIER_NAME) ");
+            }
         }
         if (!StringHelper.isNullorEmpty(request.getPrintGroup())) {
-            sql.append("  AND (R.LETTER_GROUP = :LETTER_GROUP) ");
+            if(request.getPrintGroup().contains("%") ||request.getPrintGroup().contains("_")) {
+                sql.append("  AND (R.LETTER_GROUP LIKE :LETTER_GROUP) ");
+            } else {
+                sql.append("  AND (R.LETTER_GROUP = :LETTER_GROUP) ");
+            }
         }
         if (!StringHelper.isNullorEmpty(request.getParentSupplierId())) {
-            sql.append("  AND (V.PARENT_V_NUMBER = :PARENT_SUPPLIER) ");
+            if(request.getParentSupplierId().contains("%") ||request.getParentSupplierId().contains("_")) {
+                sql.append("  AND (V.PARENT_V_NUMBER LIKE :PARENT_SUPPLIER) ");
+            } else {
+                sql.append("  AND (V.PARENT_V_NUMBER = :PARENT_SUPPLIER) ");
+            }
         }
         if (!StringHelper.isNullorEmpty(request.getSupplierType())) {
-            sql.append("  AND (V.V_TYPE = :SUPPLIER_TYPE) ");
+                sql.append("  AND (V.V_TYPE = :SUPPLIER_TYPE) ");
         }
         if (!StringHelper.isNullorEmpty(request.getSurveyApprovalClass())) {
-            sql.append("  AND (S.APP_CLASS = :SURVEY_APPROVAL_CLASS) ");
+            if(request.getSurveyApprovalClass().contains("%") || request.getSurveyApprovalClass().contains("_")) {
+                sql.append("  AND (S.APP_CLASS LIKE :SURVEY_APPROVAL_CLASS) ");
+            } else {
+                sql.append("  AND (S.APP_CLASS = :SURVEY_APPROVAL_CLASS) ");
+            }
         }
         if (!StringHelper.isNullorEmpty(request.getSupplierCategory())) {
-            sql.append("  AND (V.SR_CATEGORY = :SR_CATEGORY) ");
+                sql.append("  AND (V.SR_CATEGORY = :SR_CATEGORY) ");
         }
         if (!StringHelper.isNullorEmpty(request.getCity())) {
-            sql.append("  AND V.V_NUMBER IN (SELECT V_NUMBER FROM G_VENDOR_SITES WHERE (BUSINESS_UNIT = :BUSINESS_UNIT) AND (CITY = :CITY)) ");
+            if(request.getCity().contains("%") || request.getCity().contains("_")) {
+                sql.append("  AND V.V_NUMBER IN (SELECT V_NUMBER FROM G_VENDOR_SITES WHERE (BUSINESS_UNIT = :BUSINESS_UNIT) AND (CITY LIKE :CITY)) ");
+            } else {
+                sql.append("  AND V.V_NUMBER IN (SELECT V_NUMBER FROM G_VENDOR_SITES WHERE (BUSINESS_UNIT = :BUSINESS_UNIT) AND (CITY = :CITY)) ");
+            }
         }
         if (!StringHelper.isNullorEmpty(request.getState())) {
-            sql.append("  AND V.V_NUMBER IN (SELECT V_NUMBER FROM G_VENDOR_SITES WHERE (BUSINESS_UNIT = :BUSINESS_UNIT) AND (STATE = :STATE)) ");
+            if(request.getState().contains("%") || request.getState().contains("_")) {
+                sql.append("  AND V.V_NUMBER IN (SELECT V_NUMBER FROM G_VENDOR_SITES WHERE (BUSINESS_UNIT = :BUSINESS_UNIT) AND (STATE LIKE :STATE)) ");
+            } else {
+                sql.append("  AND V.V_NUMBER IN (SELECT V_NUMBER FROM G_VENDOR_SITES WHERE (BUSINESS_UNIT = :BUSINESS_UNIT) AND (STATE = :STATE)) ");
+            }
         }
 
         // AND (
@@ -281,7 +315,12 @@ public class SupplierRatingDAO {
         query.setParameterList("BU_LIST", businessUnitMBUList);
         if ( supList != null && supList.size() > 0 ) {
             logger.log(Level.DEBUG, supList);
-            query.setParameterList("SUPPLIER", supList);
+            if(supList.size() == 1) {
+                query.setParameter("SUPPLIER", supList.get(0));
+            } else {
+                query.setParameterList("SUPPLIERS", supList);
+            }
+
         }
         if (!StringHelper.isNullorEmpty(request.getSupplierName())) {
             query.setParameter("SUPPLIER_NAME", request.getSupplierName());
