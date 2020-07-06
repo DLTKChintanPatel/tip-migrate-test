@@ -1,4 +1,4 @@
-// LINT_TAG E122C3FA6A144D30387953D1B1FD6D4616099D0B2C12FC4B96227B9E0472BCB6
+// LINT_TAG D504DED497D968A59B6FFFB81B674BD33A3FA969FE2FA3C09FBFB7C1BA800EE
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -375,6 +375,10 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                 saveHtml  = wrapped.html();
             }
         }
+        // remove comment tags from the html string
+        saveHtml = saveHtml.replace(/<!--.*?-->/g, "");
+        // remove unnecesary white spaces between the tags
+        saveHtml = saveHtml.replace(/>[\s]*(&|<)/g, ">$1");
         return saveHtml;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG BC19F24915BD6F6DD3E2AD84044D030D465FBBADE424342E8ABD38F1756C0F3E
+// LINT_TAG 4C84CA4D28E38358D677762967089E0436597E36F01A29952AD73BA3AE7343B1
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -758,6 +758,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 saveHtml  = wrapped.html();
             }
         }
+        // remove comment tags from the html string
+        saveHtml = saveHtml.replace(/<!--.*?-->/g, "");
+        // remove unnecesary white spaces between the tags
+        saveHtml = saveHtml.replace(/>[\s]*(&|<)/g, ">$1");
         return saveHtml;
     }
 
