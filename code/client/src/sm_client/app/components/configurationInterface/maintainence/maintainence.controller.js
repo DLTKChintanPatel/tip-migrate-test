@@ -485,14 +485,6 @@ class maintainenceController extends configurationInterface {
                 break;
             case "Routing":
                 agent = {
-                    "grid": "operation"
-                };
-                this.agentGrids.push(agent);
-                this.agentParentGrids.push(agent);
-                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
-                this.arrayOfGridColumns[agent.grid] = [];
-                this.gridLabel[agent.grid] = this.vari[0].OPERATION;
-                agent = {
                     "grid": "routing"
                 };
                 this.agentGrids.push(agent);
@@ -500,6 +492,14 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].ROUTING;
+                agent = {
+                    "grid": "operation"
+                };
+                this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].OPERATION;
                 break;
             case "SpecificCriteria":
                 agent = {
@@ -883,8 +883,8 @@ class maintainenceController extends configurationInterface {
                 saveRequest.stgRepairOrderData = toBeSavedOrUpdatedRows[0];
                 break;
             case "Routing":
-                saveRequest.stgOperationData = toBeSavedOrUpdatedRows[0];
-                saveRequest.stgRouteCodeData = toBeSavedOrUpdatedRows[1];
+                saveRequest.stgOperationData = toBeSavedOrUpdatedRows[1];
+                saveRequest.stgRouteCodeData = toBeSavedOrUpdatedRows[0];
                 break;
             case "SNAssign":
                 saveRequest.intSnTransStampData = toBeSavedOrUpdatedRows[0];
@@ -1379,11 +1379,11 @@ class maintainenceController extends configurationInterface {
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgRepairOrderData ? agentGridData.stgRepairOrderData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "Routing":
-                if (parentGrid == 'operation') {
-                    this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgOperationData ? agentGridData.stgOperationData : [];
+                if (parentGrid == 'routing') {
+                    this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgRouteCodeData ? agentGridData.stgRouteCodeData : [];
                     return this.agentMaintenanceGrid[this.agentGrids[0].grid];
-                } else if (parentGrid == 'routing') {
-                    this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgRouteCodeData ? agentGridData.stgRouteCodeData : [];
+                } else if (parentGrid == 'operation') {
+                    this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgOperationData ? agentGridData.stgOperationData : [];
                     return this.agentMaintenanceGrid[this.agentGrids[1].grid];
                 }
                 break;

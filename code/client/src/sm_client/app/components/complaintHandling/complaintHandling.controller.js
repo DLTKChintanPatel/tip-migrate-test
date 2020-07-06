@@ -1,4 +1,4 @@
-// LINT_TAG 3E432F1233E1CCA55CED5A40DE99E0802C395EB18381FDC324B416C5F8821D1C
+// LINT_TAG 72B505EC1CFD96137FDC9E3EA849371ABD02938FCB0D07DE00A7E231C2F07B9E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -325,12 +325,21 @@ class ComplaintHandlingController extends ComponentController {
             "loginId":      this.userData.loginId,
             "chsn":         chsn,
         };
+        let self = this;
         return this.dataService.complaintHandlingLock(params).then( result => {
-            if ( result.data && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                this.domain.lockedByOther = false;
-                this.domain.lockedChsn = chsn;
+            $log.info("lockCh result: ", result);
+            if ( result.data && result.data && result.data.lockStatus ) {
+                self.domain.recordLockStatusMessage = self.generateRecordLockInfoMessage(result.data.lockStatus);
+                if ( result.data && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == self.userData.loginId) {
+                    self.domain.lockedByOther = false;
+                    self.domain.lockedChsn = chsn;
+                    self.setReassignButton();
+                } else {
+                    self.domain.lockedByOther = true;
+                    self.setReassignButton();
+                }
             }
+            return self.domain.lockedByOther;
         });
     }
 
@@ -350,7 +359,13 @@ class ComplaintHandlingController extends ComponentController {
             } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
                 this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
                 this.domain.lockedByOther = false;
+                this.domain.lockedChsn = chsn;
+            } else {
+                this.domain.recordLockStatusMessage = '';
+                this.domain.lockedByOther = false;
+                this.domain.lockedChsn = 0;
             }
+            this.setReassignButton();
             return result.data;
         });
     }
@@ -361,9 +376,14 @@ class ComplaintHandlingController extends ComponentController {
             let message = this.generateRecordLockInfoMessage(data);
             this.domain.recordLockStatusMessage = angular.copy(message);
             this.domain.lockedByOther = true;
-            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            });
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
+            this.domain.lockedByOther = false;
+            this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
+        } else {
+            this.domain.lockedByOther = false;
         }
+        this.setReassignButton();
     }
 
     subscribeRecordLockUpdate(record) {
@@ -546,10 +566,12 @@ class ComplaintHandlingController extends ComponentController {
     allowNcCreate() {
         let result = false;
         if (this.domain.ncPwadmin &&
-            this.domain.ncPwadmin.allowDocumentCreation == 'T' &&
-            this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingNcTrace == 'T' &&
-            (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
-            this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) {
+                this.domain.ncPwadmin.allowDocumentCreation == 'T' &&
+                this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingNcTrace == 'T' &&
+                !this.domain.lockedByOther &&
+                (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
+                this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0 &&
+                (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint')) {
             result = true;
         }
         return result;
@@ -560,7 +582,9 @@ class ComplaintHandlingController extends ComponentController {
             (this.domain.caPwadmin &&
                 this.domain.caPwadmin.allowDocumentCreation == 'T' &&
                 this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingCaTrace == 'T' &&
+                !this.domain.lockedByOther &&
                 (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
+                (this.domain.sName == 'chcausecorrectiveaction' || this.domain.sName == 'chclosure' || this.domain.sName == 'chevaluation' || this.domain.sName == 'chproductcomplaint') &&
                 this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) ? true : false);
     }
 
@@ -1030,7 +1054,7 @@ class ComplaintHandlingController extends ComponentController {
                 angular.element('#warningMessCh').modal('show');
             } else {
                 this.lockCh(this.chRecord.chsn).then (() =>{
-                    if (this.chRecord.chsn == this.domain.lockedChsn) {
+                    if (this.chRecord.chsn == this.domain.lockedChsn && !this.domain.lockedByOther) {
                         this.domain.findFormLoaded.tipreassigneefindform = true;
                         this.timeout(() => {
                             angular.element('#reassignModel').modal('show');
@@ -2415,7 +2439,13 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     caCreateClick() {
-        this.scope.$broadcast('CREATE_LINKED_CA');
+        if (this.chRecord && this.chRecord.chsn) {
+            this.lockCh(this.chRecord.chsn).then( () => {
+                if (!this.domain.lockedByOther) {
+                    this.scope.$broadcast('CREATE_LINKED_CA');
+                }
+            });
+        }
     }
 
     createCa(currentNumber) {
@@ -2538,7 +2568,17 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     ncCreateClick() {
-        this.scope.$broadcast('CREATE_LINKED_NC');
+        if (this.chRecord && this.chRecord.chsn) {
+            this.lockCh(this.chRecord.chsn).then( () => {
+                if (!this.domain.lockedByOther) {
+                    this.scope.$broadcast('CREATE_LINKED_NC');
+                }
+            });
+        }
+    }
+
+    cancelCreationUnlock(self) {
+        self.unlockCh(self.domain.lockedChsn, false);
     }
 
     createNc(currentNumber) {

@@ -1,4 +1,4 @@
-// LINT_TAG 2740140538F40176B75945CF84733692273CFA56A80D2E35AB44720E686FC76A
+// LINT_TAG 1D7D28AC4E44166D2817A9D2AE48BD94F0D60F52FA64C5DA21F51577973E84A0
 'use strict';
 import $log from 'hlog';
 import EndUsePartModelController from '../endUsePartModel.controller';
@@ -75,6 +75,7 @@ class EndUsePartModelListController extends EndUsePartModelController {
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
+        gridConfig.selection = { "mode": 'multiple' };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -152,25 +153,33 @@ class EndUsePartModelListController extends EndUsePartModelController {
         }
     }
 
-    massUpdateClickOk() {
-        let message = this.vari[0].YOU_ARE_ABOUT_TO_UPDATE_RECORDS_DO_YOU_WISH_TO_CONTINUE;
-        message = message.replace("%1%", "1");
-        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                let params = {
-                    "modelNumber":  this.domain.currentSelectedRecord.modelNumber,
-                    "loginIdFrm":   this.massUpLoginIdFrm,
-                    "loginIdTo":    this.massUpLoginIdTo,
-                    "businessUnit": this.domain.currentSelectedRecord.businessUnit
-                };
-                this.dataService.massUpdateEndUsePartModelLoginIdRel(params).then(data => {
-                    if (data.data.message) {
-                        let message = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    }
-                    angular.element('#endUsePartModelMassUpdateModal').modal('hide');
-                });
+    massUpdateClickOk(markConfirmed, recordsToBeSaved) {
+        var dataGrid = getGridInstance(this.endUsePartModelGridContainer);
+        this.modelNumbers = dataGrid.getSelectedRowsData().map(row => row.modelNumber);
+        let params = {
+            "modelNumbers":       this.modelNumbers,
+            "loginIdFrm":         this.massUpLoginIdFrm,
+            "loginIdTo":          this.massUpLoginIdTo,
+            "businessUnit":       this.userData.businessUnit,
+            "markConfirmed":      markConfirmed,
+            "relationsToBeSaved": recordsToBeSaved
+        };
+        this.dataService.massUpdateEndUsePartModelLoginIdRel(params).then(data => {
+            if (data.data.message) {
+                if (data.data.message == "YOU_ARE_ABOUT_TO_UPDATE_RECORDS_DO_YOU_WISH_TO_CONTINUE") {
+                    let message = this.vari[0][data.data.message];
+                    message = message.replace("%1%", data.data.numberOfRecordsToBeAffected);
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.massUpdateClickOk(true, data.data.realationsToBeSaved);
+                        }
+                    });
+                } else {
+                    let message = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
             }
+            angular.element('#endUsePartModelMassUpdateModal').modal('hide');
         });
     }
 

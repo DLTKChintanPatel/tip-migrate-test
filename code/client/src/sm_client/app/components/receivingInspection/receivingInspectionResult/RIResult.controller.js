@@ -1,4 +1,4 @@
-// LINT_TAG F46474A78BCB976D9F6CBF88190F2EF394F01F46F0122F19F6EBD2F3F49FA260
+// LINT_TAG F09064DC15E3586388C002C1AE8B03EFEFF325C5B94E3F2E5A6923CC462A67E8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -189,21 +189,19 @@ class RIResultController extends ReceivingInspectionController {
             uiView.forEach(view => {
                 this.assignUILayoutDataSources(view);
                 if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
-                    if (!this.fieldReadOnly) {
-                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                        this.checkRecordLockStatus(this.domain.currentSelectedRI.risn).then( data => {
-                            if (data.message) {
-                                this.warningMessage = this.getVariMessage(data.message);
-                                angular.element('#riresultwarningmodal').modal('show');
-                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                                this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                angular.element('#riresultwarningmodal').modal('show');
-                                this.setScreenViewOnly();
-                            } else {
-                                this.subscribeRecordLockUpdate(this.domain.currentSelectedRI);
-                            }
-                        });
-                    }
+                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                    this.checkRecordLockStatus(this.domain.currentSelectedRI.risn).then( data => {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            angular.element('#riresultwarningmodal').modal('show');
+                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            angular.element('#riresultwarningmodal').modal('show');
+                            this.setScreenViewOnly();
+                        } else {
+                            this.subscribeRecordLockUpdate(this.domain.currentSelectedRI);
+                        }
+                    });
                 }
             });
         }
@@ -704,7 +702,7 @@ class RIResultController extends ReceivingInspectionController {
         }
 
         if (this.domain.RICriteriaListData) {
-            let faiCompleteStatus = true;  
+            let faiCompleteStatus = true;
             for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
                 if (this.domain.RICriteriaListData[i].faiComplete == "F") {
                     faiCompleteStatus = false;
@@ -967,7 +965,7 @@ class RIResultController extends ReceivingInspectionController {
                     ekey = errors[key][1];
                     str = self.vari[0][ekey];
                     dkey = self.domain.displayLabelID[key];
-                    if (ekey == "CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS" || ekey == "CANNOT_COMPLETE_THE_INSPECTION_WITH_A_CRIT_STATUS_NOT_COMPLETE" || ekey == "CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT") {
+                    if (ekey == "CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS" || ekey == "CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT") {
                         errorMsg += (str.replace("%1%", key) + '\n');
                     } else {
                         errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');

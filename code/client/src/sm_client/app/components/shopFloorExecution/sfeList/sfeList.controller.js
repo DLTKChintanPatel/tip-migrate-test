@@ -1,4 +1,4 @@
-// LINT_TAG 65589104FE464F82B13210A066AC2618E810202AD4ACBA1B64A9217360A48796
+// LINT_TAG 9E31E42A699B866C6C446A9298501A9DC1B52C0D8105B8F9B221E33012844DE8
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -273,18 +273,6 @@ class SfeListController extends ShopFloorExecutionController {
         };
         gridConfig.filterPanel = {
             "visible": 'true'
-        };
-        gridConfig.summary = {
-            "groupItems": [ {
-                "column":        "orderQty",
-                "summaryType":   "count",
-                "displayFormat": "Number of Orders : {0}",
-            }, {
-                "column":            "orderQty",
-                "summaryType":       "sum",
-                "displayFormat":     "Total Order Quantity: {0}",
-                "showInGroupFooter": true
-            } ]
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {

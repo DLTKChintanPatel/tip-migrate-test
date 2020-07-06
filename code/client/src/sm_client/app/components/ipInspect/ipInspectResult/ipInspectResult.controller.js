@@ -435,6 +435,7 @@ class IpInspectResultController extends IpInspectController {
                         this.warningMessage = this.generateRecordLockInfoMessage(data);
                         angular.element('#warningMess').modal('show');
                         //Only two fields are editable in screen
+                        this.domain.lockedByOther = true;
                         this.setScreenViewOnly();
                     } else {
                         this.subscribeRecordLockUpdate(this.inspectionData.ipRec);
@@ -535,7 +536,7 @@ class IpInspectResultController extends IpInspectController {
                         "elementType":       "date",
                         "displayLabelID":    "DATE_INSP_STARTED",
                         "isVisible":         true,
-                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
+                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T') || this.domain.lockedByOther ,
                         "ngChangeEventName": "setHasChanged",
                         "dataSourceName":    "domain.inspectDetails.ipRec",
                         "bindValue":         "dateInsp"
@@ -742,7 +743,7 @@ class IpInspectResultController extends IpInspectController {
                         "elementType":       "input",
                         "displayLabelID":    "COUNTRY_ORIGIN",
                         "isVisible":         true,
-                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T'),
+                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T') || this.domain.lockedByOther ,
                         "ngChangeEventName": "setHasChanged",
                         "dataSourceName":    "domain.inspectDetails.ipRec",
                         "bindValue":         "country"
@@ -764,7 +765,7 @@ class IpInspectResultController extends IpInspectController {
 
     attachmentBarSetup () {
         this.inspectorRemarksAttachSettings = {
-            "isViewOnly":          !this.canEditIP(),
+            "isViewOnly":          !this.canEditIP() || this.domain.lockedByOther,
             "moduleType":          "IP",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
@@ -3203,7 +3204,7 @@ class IpInspectResultController extends IpInspectController {
         editorConfig.readOnly = '!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == "C" && vm.domain.inspectDetails.ipPwadmin.editClosedInsp !== "T")';
         editorConfig.bindingOptions = {
             "value":    'vm.currentInspectorRemarks',
-            "readOnly": '!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == "C" && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == "F")',
+            "readOnly": '!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == "C" && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == "F") || vm.domain.lockedByOther',
             "disabled": 'false'
         };
         return editorConfig;
@@ -3217,7 +3218,8 @@ class IpInspectResultController extends IpInspectController {
     }
 
     setScreenViewOnly() {
-        super.setScreenViewOnly( this.combinedArrayofAllSection );
+        let combinedArrayOfAllSection = [this.traceableView1, this.traceableView2, this.nonTraceableView1, this.nonTraceableView2, this.nonTraceableView3]
+        super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
     isCreateNcDisabled() {

@@ -1,4 +1,4 @@
-// LINT_TAG DE8852875B70F2725936BE005DB87E485D007CCE3433470EC92AD908E90AEE44
+// LINT_TAG 8977DEE2A76109530EC5788FC1CE793BFDAB0B19005AA331484FBA2945E6CDDC
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -662,12 +662,15 @@ class ncClosureController extends NonconformanceController {
                         let msgElement = ( data.messageType == 'WARNING' ) ? '#warningMessYesNoNcClose' : '#warningMessNcClose';
                         angular.element( msgElement ).modal( 'show' );
                     }
-                } else if (data.message && this.IsJsonString(data.message)) {
-                    this.handleValidationErrors(data.message);
                 } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                         this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED);
                         angular.element('#warningMess').modal('show');
+                    }
+                    this.domain.failedLinkedRecMessage = "";
+                    if (this.IsJsonString(data.message)) {
+                        // Need to handle IP Messages as well like this. For that need to make server side change whe we have nothing to do
+                        this.domain.failedLinkedRecMessage = data.message;
                     }
                     // if (data.message == "RI_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                     //     this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].RI_MOD_LINK_CAN_NOT_BE_COMPLETED);
@@ -989,23 +992,20 @@ class ncClosureController extends NonconformanceController {
                     this.setScreenViewOnly();
                 }
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
-                    if (!this.getIsStatusViewOnly()) {
-                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                        this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
-                            if (data.message) {
-                                this.warningMessage = this.getVariMessage(data.message);
-                                angular.element('#warningMessNcIdent').modal('show');
-                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                                this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                angular.element('#warningMessNcIdent').modal('show');
-                                this.setScreenViewOnly();
-                            } else {
-                                if (this.notificationService) {
-                                    this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
-                                }
+                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                    this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
+                        if (data.message) {
+                            this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                            let warningMessage = this.generateRecordLockInfoMessage(data);
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.setScreenViewOnly();
+                        } else {
+                            if (this.notificationService) {
+                                this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                             }
-                        });
-                    }
+                        }
+                    });
                 }
                 if ( this.isFromNcUIConfig != true ) {
                     this.enableDisableFields();
@@ -1722,7 +1722,7 @@ class ncClosureController extends NonconformanceController {
                     ekey = errors[key][1];
                     str = self.vari[0][ekey];
                     dkey = self.domain.displayLabelID[key];
-                    if (ekey == "CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS" || ekey == "CANNOT_COMPLETE_THE_INSPECTION_WITH_A_CRIT_STATUS_NOT_COMPLETE" || ekey == "CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT") {
+                    if (ekey == "CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS" || ekey == "CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT") {
                         errorMsg += (str.replace("%1%", key) + '\n');
                     } else {
                         errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');

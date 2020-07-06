@@ -1,4 +1,4 @@
-// LINT_TAG A2576AE10314A3337678A34AD67AB50AF7B43E5F2F5ECF4BC8097D7ABF9CDD3E
+// LINT_TAG DA0F61E9220C66210D2EEA48EE44AF1AEAEE34F7F6393EBA52B702CC2875C15
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -51,6 +51,7 @@ class CaIdentificationController extends CorrectiveActionController {
         } else {
             this.casn = $stateParams.casn;
         }
+        this.domain.sName = $state.current.name;
 
         this.domain.caReturnState = this.domain.caReturnState ? this.domain.caReturnState : $stateParams.caReturnState;
         this.isFromCaUIConfig = false;
@@ -2119,23 +2120,21 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
                 this.enableDisableFields();
                 if (this.caRecord && this.caRecord.casn > 0) {
-                    if (!this.getIsStatusViewOnly()) {
-                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                        this.checkRecordLockStatus(this.caRecord.casn).then( data => {
-                            if (data.message) {
-                                this.warningMessage = this.getVariMessage(data.message);
-                                angular.element('#warningMessCaIdent').modal('show');
-                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                                this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                angular.element('#warningMessCaIdent').modal('show');
-                                this.setScreenViewOnly(true);
-                            } else {
-                                if (this.notificationService) {
-                                    this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
-                                }
+                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                    this.checkRecordLockStatus(this.caRecord.casn).then( data => {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            angular.element('#warningMessCaIdent').modal('show');
+                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            angular.element('#warningMessCaIdent').modal('show');
+                            this.setScreenViewOnly(true);
+                        } else {
+                            if (this.notificationService) {
+                                this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                             }
-                        });
-                    }
+                        }
+                    });
                 }
                 // this.drawAsterisks();
                 this.updateViews();
@@ -2493,7 +2492,11 @@ class CaIdentificationController extends CorrectiveActionController {
                     super.unlockCa(this.caRecord.casn);
                 }
                 this.domain.setCaReturnState(null);
-                this.domain.clearPreviousStateData();
+
+                if (!(this.state.previousState.name == "app.auditprocess.auditresult" && super.getGoingToState().includes("app.correctiveaction.cadiscrepancy"))) {
+                    this.domain.clearPreviousStateData();
+                }
+
                 this.domain.lockedByOther = false;
                 if (this.caRecord) {
                     this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);

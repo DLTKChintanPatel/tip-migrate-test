@@ -1,4 +1,4 @@
-// LINT_TAG C3FCB5C23862EAFBB3D08288F519BF181A3A9207A4540452599AE15B3CC3AE8B
+// LINT_TAG F154692574031DAA63345777DABC3DC42AED7B0FBC57BB3139F01E2939C2D6A9
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -750,6 +750,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         for (var i = 0; i < elements.length; i++) {
             if (this.getElementIdFromID(elements[i].id) != 0) {
                 saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
+                let elem = this.getAddedExtraElementArguments(elements[i].id);
+                if (elem) {
+                    saveHtml = saveHtml.replace(elem, '');
+                }
             }
         }
         return saveHtml;
@@ -927,9 +931,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         for (var n = 0; n < fillElements.length; n++) {
             let elemId = this.getElementIdFromID(fillElements[n].id);
             if (elemId != 0) {
-                let html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
+                let html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
                 if (isNaN(fillElements[n].id)) {
-                    html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElements[n].id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
+                    html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${fillElements[n].id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
                 }
                 let element = document.getElementById(fillElements[n].id);
                 element = angular.element(element);
@@ -1216,9 +1220,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             }
             this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( '<span style="display:none">%&amp;@&amp;%</span>', '&nbsp<span id="' + elementToView.id + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp' );
             this.timeout(() => {
-                let html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
+                let html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
                 if (elementToView.elementType === 'recordAsset') {
-                    html = angular.element(`<span style="padding-top:10px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${elementToView.id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
+                    html = angular.element(`<span style="padding-top:12px" class="tipqaui-dotted-border"><span ng-repeat="element in vm.customDataCaptureView | filter:{id:'${elementToView.id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span>`);
                 }
                 let element = document.getElementById(elementToView.id);
                 element = angular.element(element);
@@ -1233,9 +1237,18 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         }
     }
 
+    getAddedExtraElementArguments(id) {
+        let elem = document.getElementById('cdc-' + id);
+        if (elem) {
+            return elem;
+        }
+        elem = document.getElementById('tle-' + id);
+        return elem;
+    }
+
     extraElementArguments() {
         let string = `
-        <div class="equal-margin" ng-if="element.elementType == 'customDataCalculation'">
+        <div id="cdc-{{element.id}}" class="equal-margin" ng-if="element.elementType == 'customDataCalculation' && element.updateElement">
             <div class="scheduler-border"  ng-show="true">
                 <div class="row margin-btn-rows" ng-show="true">
                     <div class = "col-md-6">
@@ -1263,7 +1276,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 </div>
             </div>
         </div>
-        <div class="equal-margin" ng-if="element.elementType == 'timeLapseEvent'">
+        <div id="tle-{{element.id}}" class="equal-margin" ng-if="element.elementType == 'timeLapseEvent' && element.updateElement">
             <div class="scheduler-border"  ng-show="true">
                 <div class="row margin-btn-rows" ng-show="true">
                     <div class='col-xs-6 text-left'>

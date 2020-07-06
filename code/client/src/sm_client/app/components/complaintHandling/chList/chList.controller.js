@@ -1,4 +1,4 @@
-// LINT_TAG 663DF32F0B2CB920C4203B5D26268657134F5742C28297DB710C949DF408CE52
+// LINT_TAG D38ED2433549E9811132E3B97372B7E396592D12EBAB26296EBA76AD05F63E6D
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -30,6 +30,8 @@ class ChListController extends ComplaintHandlingController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.win = $window;
+
+        this.domain.sName = this.lastDotName(this.$state.current.name);
 
         // Need to handle loading of grid differently when we're in sfeComplaintHandling vs complainthandling.
         //   In sfeComplaintHandling we want to load all CH's with the WO # on the current SFE WorkOrder.
@@ -156,16 +158,9 @@ class ChListController extends ComplaintHandlingController {
 
     setGridOptions() {
         let datagrid = getGridInstance(this.chListGridContainer);
-        if (this.domain && this.domain.pwAdmin && this.domain.pwAdmin.alwProcessGridExport == 'T') {
-            datagrid.option("export.enabled", true);
-        } else {
-            datagrid.option("export.enabled", false);
-        }
-        if (this.domain && this.domain.pwAdmin && this.domain.pwAdmin.alwProcessRptPrint == 'T') {
-            datagrid.option("selection.mode", "multiple");
-        } else {
-            datagrid.option("selection.mode", "single");
-        }
+        datagrid.option("export.enabled", true);
+        datagrid.option("selection.mode", "multiple");
+
         datagrid.repaint();
     }
 

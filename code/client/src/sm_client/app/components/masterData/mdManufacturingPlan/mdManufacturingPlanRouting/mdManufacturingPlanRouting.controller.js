@@ -1,4 +1,4 @@
-// LINT_TAG 57886833CF4482B884ECF74AC99F0E2B22C775F9E16A5D447B836400967CEFE5
+// LINT_TAG 26CDCE8DFE8154AF1DD75819B418EF770DA31D49DE25361495CD95621EC432D2
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -627,11 +627,16 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                     .then(data => {
                         if (data.message) {
                             this.warningMessage = data.message;
-                            if (this.warningMessage == "DUPLICATE_PLAN_EXISTS_WITH_ROUTE_CODE_AND_MRP_ROUTE_REV") {
+                            if (this.warningMessage == "DUPLICATE_PLAN_EXISTS_WITH_PART_NUMBER_PART_REVISION_ALTERNATE_AND_MRP_REVISION") {
                                 let msg = this.getVariMessage(this.warningMessage);
-                                msg = msg.replace("%1%", this.domain.routingData.gRouteCode.routeCode);
-                                msg = msg.replace("%2%", this.domain.routingData.gRouteCode.mrpRouteRev);
-                                msg = msg.replace("%3%", data.routeCode.planNumber);
+                                if (this.objectIsEmpty(data.duplicatePlanDetails)) {
+                                    data.duplicatePlanDetails = {};
+                                }
+
+                                const messageSubKeys = [ 'planNumber', 'partNumber', 'partRevision', 'alternate', 'mrpRouteRev' ];
+                                messageSubKeys.forEach(subKey => {
+                                    msg = msg.replace(`%${subKey}%`, data.duplicatePlanDetails[subKey] ? data.duplicatePlanDetails[subKey] : 'null');
+                                });
                                 this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);

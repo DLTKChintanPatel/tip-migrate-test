@@ -1,4 +1,4 @@
-// LINT_TAG AC7ABD758C5A5D9D8E004A1A015CAFECA5BA7C79C70E36710B6EC1C7C133EF75
+// LINT_TAG F4B7C7CE62868377A75378872CF962AE02EF00D2032B81D7919A4768D3DDF725
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -26,7 +26,9 @@ class UidFormController {
         this.vari = this.dataService.returnLanguage();
         childScope = this;
         this.form = {};
-        this.siteCodesList = [];
+        this.gVendor = {};
+        this.gVendorSitesList = [];
+        this.form.gVendorSites = {};
     }
 
     initialize (rows, allowConfirm, fromModule, riSupplier, riSiteCode) {
@@ -53,11 +55,11 @@ class UidFormController {
         this.form.cageCode = 'D';
         this.form.obtainFrom = 'BUSINESS_UNIT';
         this.fromModule = fromModule;
-        this.form.supplier = riSupplier;
-        this.form.siteCode = riSiteCode;
         this.riSupplier = riSupplier;
         this.riSiteCode = riSiteCode;
-        this.siteCodesList = [];
+        this.gVendor = {};
+        this.gVendorSitesList = [];
+        this.form.gVendorSites = {};
         this.form.uidConfirmed = 'F';
         this.form.whoUidConfirmed = null;
         this.form.dateUidConfirmed = null;
@@ -68,7 +70,7 @@ class UidFormController {
         this.setColumns();
         this.timeout(() => {
             $('#scannedUid').focus();
-        },  0);
+        },  300);
     }
 
     setColumns () {
@@ -82,15 +84,19 @@ class UidFormController {
             this.form.businessUnit = this.userData.businessUnit;
             this.form.customer = null;
             this.form.supplier = null;
-            this.form.siteCode = null;
+            this.form.gVendorSites = null;
         } else if (this.form.obtainFrom == 'CUSTOMER') {
             this.form.businessUnit = null;
             this.form.supplier = null;
-            this.form.siteCode = null;
+            this.form.gVendorSites = null;
         } else {
             this.form.businessUnit = null;
             this.form.customer = null;
-            this.form.supplier = this.riSupplier;
+            if (this.fromModule == 'RI') {
+                this.form.supplier = this.riSupplier;
+            } else {
+                this.form.supplier = this.gVendor.vnumber;
+            }
         }
     }
 
@@ -120,15 +126,23 @@ class UidFormController {
             if (!data.message) {
                 this.gVendor = data.gVendor || {};
                 if (this.fromModule == 'RI') {
-                    this.siteCodesList = [ this.riSiteCode ];
-                    this.form.siteCode = this.riSiteCode;
+                    this.gVendorSitesList = [];
+                    this.form.gVendorSites = null;
+                    for (let gVendorSites of data.gVendorSitesList) {
+                        if (gVendorSites.siteCode == this.riSiteCode) {
+                            this.gVendorSitesList.push(gVendorSites);
+                            this.form.gVendorSites = gVendorSites;
+                        }
+                    }
                 } else {
-                    this.siteCodesList = data.siteCodes;
-                    this.siteCode = this.siteCodesList[0];
+                    this.gVendorSitesList = data.gVendorSitesList;
+                    this.form.gVendorSites = this.gVendorSitesList[0];
                 }
+                angular.element('#gVendorSitesSelect').selected = this.form.gVendorSites;
             } else {
                 this.gVendor = {};
-                this.siteCodesList = [];
+                this.gVendorSitesList = [];
+                this.form.gVendorSites = {};
             }
             this.setColumns();
         });
@@ -220,9 +234,26 @@ class UidFormController {
         return parts[0];
     }
 
+    extractCageCode (rawUid) {
+        let marker = rawUid.match(/17V|12V|3V|7L|18V/g)[0];
+        switch (marker) {
+            case "17V":
+                return 'CAG';
+            case "12V":
+                return 'DUNS';
+            case "7L":
+                return "DoDAAC";
+            case "3V":
+                return "GS1";
+            default:
+                return "Other";
+        }
+    }
+
     prepParamsForLabel () {
         let params = {
             "enterpriseIdentifier": this.extractEnterpriseIdentifier(this.selectedRow.rawUid),
+            "cageCode":             this.extractCageCode(this.selectedRow.rawUid),
             "partNumber":           this.selectedRow.partNumber,
             "serialNumber":         this.selectedRow.serialNumber,
             "rawUid":               this.selectedRow.rawUid,
@@ -268,6 +299,9 @@ class UidFormController {
             this.form.whoUidConfirmed = row.whoUidConfirmed;
             this.form.dateUidConfirmed = row.dateUidConfirmed;
             parentScope.saveUidRow(row);
+            this.timeout(() => {
+                $('#scannedUid').focus();
+            },  300);
         }
         this.updateStateForRow();
     }
@@ -297,7 +331,11 @@ class UidFormController {
                     this.form.uidConfirmed = 'F';
                     this.form.whoUidConfirmed = null;
                     this.form.dateUidConfirmed = null;
-                    this.updateStateForRow();
+                    this.timeout(() => {
+                        $('#scannedUid').focus();
+                        this.confirmFailed = false;
+                        this.updateStateForRow();
+                    }, 300);
                 });
             } else {
                 this.messageDialogBoxService.show(this.vari[0].UID_BARCODE_DOES_NOT_MATCH, this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
@@ -305,7 +343,7 @@ class UidFormController {
                         $('#scannedUid').focus();
                         this.confirmFailed = true;
                         this.updateStateForRow();
-                    }, 10);
+                    }, 300);
                 });
             }
         }
@@ -355,7 +393,13 @@ class UidFormController {
             this.form.buEnterpriseIdentifier = null;
             this.form.supplierEnterpriseIdentifier = null;
         } else {
-            this.enterpriseIdentifier = this.gVendor ? this.gVendor.enterpriseIdentifier : null;
+            if (this.form.cageCode == 'D') {
+                this.enterpriseIdentifier = this.form.gVendorSites.entidDCageCode;
+            } else if (this.form.cageCode == 'LD') {
+                this.enterpriseIdentifier = this.form.gVendorSites.entidLdDoDaac;
+            } else if (this.form.cageCode == 'UN') {
+                this.enterpriseIdentifier = this.form.gVendorSites.entidUnDuns;
+            }
             this.form.supplierEnterpriseIdentifier = this.enterpriseIdentifier;
             this.form.buEnterpriseIdentifier = null;
             this.form.customerEnterpriseIdentifier = null;
@@ -374,11 +418,16 @@ class UidFormController {
             this.form.buIssuingAgencyCode = null;
             this.form.supplierIssuingAgencyCode = null;
         } else {
-            this.issuingAgencyCode = this.gVendor ? this.gVendor.issuingAgencyCode : null;
+            this.issuingAgencyCode = this.form.cageCode;
             this.form.supplierIssuingAgencyCode = this.issuingAgencyCode;
             this.form.buIssuingAgencyCode = null;
             this.form.customerIssuingAgencyCode = null;
         }
+    }
+
+    gVendorSitesChanged () {
+        this.setEnterpriseIdentifier();
+        this.setIssuingAgencyCode();
     }
 
     getSerialNumberListGridConfig() {

@@ -1,4 +1,4 @@
-// LINT_TAG F326E131265D41110F01B78563587BE9E632030AC357FD466A8D0588727DB3E7
+// LINT_TAG 7137A7DF2B346FA0100004B7475CDAE2719F8B2177B5E8F4624A8F07F63835EB
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -156,22 +156,20 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             //
             this.loadCustomElementsData();
             if (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.risn > 0) {
-                if (!this.isFieldsReadOnly) {
-                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                    this.checkRecordLockStatus(this.domain.modifiedRiIdentRec.riRecord.risn).then( data => {
-                        if (data.message) {
-                            this.warningMessage = this.getVariMessage(data.message);
-                            angular.element('#warningMessRiIdent').modal('show');
-                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                            this.warningMessage = this.generateRecordLockInfoMessage(data);
-                            angular.element('#warningMessRiIdent').modal('show');
-                            //Only two fields are editable in screen
-                            this.setScreenViewOnly();
-                        } else {
-                            this.subscribeRecordLockUpdate(this.domain.modifiedRiIdentRec.riRecord);
-                        }
-                    });
-                }
+                //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                this.checkRecordLockStatus(this.domain.modifiedRiIdentRec.riRecord.risn).then( data => {
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#warningMessRiIdent').modal('show');
+                    } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                        this.warningMessage = this.generateRecordLockInfoMessage(data);
+                        angular.element('#warningMessRiIdent').modal('show');
+                        //Only two fields are editable in screen
+                        this.setScreenViewOnly();
+                    } else {
+                        this.subscribeRecordLockUpdate(this.domain.modifiedRiIdentRec.riRecord);
+                    }
+                });
             }
             if (this.isFromRiUIConfig) {
                 this.uiConfigSetup(); //Only for Ri Setup
@@ -1946,12 +1944,23 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             this.warningMessage = this.vari[0].TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS;
             angular.element('#warningMessRiIdent').modal('show');
         } else {
-            this.findFormLoaded.riserialnumbermodal = true;
-            this.timeout(() => {
-                openRISerialNumberModal();
-                this.scope.$broadcast('INITIALIZE_SERIAL_MODAL');
-            }, 0);
+            this.lockRecord(this.domain.modifiedRiIdentRec.riRecord.risn).then( () => {
+                if (this.domain.lockedSn == this.domain.modifiedRiIdentRec.riRecord.risn && !this.domain.lockedByOther) {
+                    this.findFormLoaded.riserialnumbermodal = true;
+                    this.timeout(() => {
+                        openRISerialNumberModal();
+                        this.scope.$broadcast('INITIALIZE_SERIAL_MODAL');
+                    }, 0);
+                } else {
+                    this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
         }
+    }
+
+    cancelSerialModal() {
+        this.unlockRecord(this.domain.lockedSn);
+        angular.element('#riserialnumber').modal('hide');
     }
 
     updateSerialList(data) {
@@ -1986,20 +1995,31 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             this.warningMessage = this.vari[0].TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS;
             angular.element('#warningMessRiIdent').modal('show');
         } else {
-            this.findFormLoaded.ritraceabilitymodal = true;
-            this.timeout(() => {
-                openRITraceabilityModal();
-            }, 0);
+            this.lockRecord(this.domain.modifiedRiIdentRec.riRecord.risn).then( () => {
+                if (this.domain.lockedSn == this.domain.modifiedRiIdentRec.riRecord.risn && !this.domain.lockedByOther) {
+                    this.findFormLoaded.ritraceabilitymodal = true;
+                    this.timeout(() => {
+                        openRITraceabilityModal();
+                    }, 0);
+                } else {
+                    this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
         }
+    }
+
+    cancelTraceableModal() {
+        this.unlockRecord(this.domain.lockedSn);
+        angular.element('#riTraceabilityModal').modal('hide');
     }
 
     canAddOrRemoveTraceability() {
         //nontraceable button should always be avaliable
-        return (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W" && ((this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true));
+        return (!this.domain.lockedByOther && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W" && ((this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true));
     }
 
     canAddOrRemoveSerial() {
-        return this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W";
+        return !this.domain.lockedByOther && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W";
     }
 
     // Change size based on Admin UI Pan open/close

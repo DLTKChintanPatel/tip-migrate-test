@@ -1,4 +1,4 @@
-// LINT_TAG 8F2160B3A8118FEC82331385372A8E2B84B234958AE338C20133652C247543F4
+// LINT_TAG BB652B6B8E70CBA61C013F25E7E8826B8BB9F0E23E7670A98F3EA50F8FDD8AF3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -88,7 +88,7 @@ class EndUsePartModelController extends ComponentController {
     }
 
     canDelete() {
-        return !this.domain.screenReadOnly && !this.objectIsEmpty(this.domain.currentSelectedRecord) && this.domain.saveDataDisable;
+        return !this.domain.screenReadOnly && !this.objectIsEmpty(this.domain.currentSelectedRecord) && this.domain.saveDataDisable && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
     }
 
     canReactivate() {

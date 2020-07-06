@@ -1,4 +1,4 @@
-// LINT_TAG 584E2C2888074C5A197814F26E45E75D6D2F06B250AE8EAAC42052BE6C9218DD
+// LINT_TAG 6DEE39311DC968BEF51F3115444CADE555EF87CA79829AF2ECB5E36E0492E3C8
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -18,6 +18,7 @@ class DmEvaluationController extends dmProcessController {
         this.dmEvaluationService = dmEvaluationService;
         this.disObsoleteBtn(false);
         this.vari = this.dataService.returnLanguage();
+        this.domain.sName = $state.current.name;
         //this.parentScope = $scope.$parent.$parent;
         let self = this;
         this.timeout = $timeout;
@@ -39,6 +40,19 @@ class DmEvaluationController extends dmProcessController {
         this.$compile = $compile;
         this.win = $window;
         this.additionalColumns = [];
+        this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if ( this.domain.lockedByOther ) {
+                let warningMessage = this.generateRecordLockInfoMessage(data);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.setScreenViewOnly(true);
+            } else {
+                if (this.notificationService) {
+                    this.notificationService.subscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
+                }
+            }
+        });
     }
 
     /**Called when user click on Add Data segment from AM Type setup */
