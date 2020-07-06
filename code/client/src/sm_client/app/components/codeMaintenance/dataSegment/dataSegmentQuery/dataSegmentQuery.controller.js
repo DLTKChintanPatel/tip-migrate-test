@@ -1,4 +1,4 @@
-// LINT_TAG F38C04F06A9EBC04C847162AAA57F362CB6A5C81B6CCFD879CE72EBA407770D5
+// LINT_TAG 457FCC3D03AA00B7442924D461DA5A7C5437DF304A208B2D79CFE3700CBB0C99
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -69,28 +69,28 @@ class DataSegmentQueryController extends DataSegmentController {
 
     performQuery() {
         var elementType = "";
-        if(this.segmentType)
-        {
+        if (this.segmentType) {
             // reset elementType from datetimewithstamp to datetime
             elementType = this.segmentType.id == "datetimewithstamp" ? 'datetime' : this.segmentType.id;
         }
 
         let params = {
-            "label":              this.segmentName,
-            "elementType":        elementType,
-            "businessUnit":       this.userData.businessUnit,
-            "appliesToOperation": this.appliesToOperation == true ? "T" : (this.appliesToOperation == false ? 'F' : this.appliesToOperation),
-            "appliesToAM":        this.appliesToAM == true ? "T" : (this.appliesToAM == false ? 'F' : this.appliesToAM),
-            "appliesToDM":        this.appliesToDM == true ? "T" : (this.appliesToDM == false ? 'F' : this.appliesToDM),
-            "appliesToGT":        this.appliesToGT == true ? "T" : (this.appliesToGT == false ? 'F' : this.appliesToGT),
-            "appliesToSN":        this.appliesToSN == true ? "T" : (this.appliesToSN == false ? 'F' : this.appliesToSN),
-            "appliesToCA":        this.appliesToCA == true ? "T" : (this.appliesToCA == false ? 'F' : this.appliesToCA),
-            "appliesToNC":        this.appliesToNC == true ? "T" : (this.appliesToNC == false ? 'F' : this.appliesToNC),
-            "appliesToRI":        this.appliesToRI == true ? "T" : (this.appliesToRI == false ? 'F' : this.appliesToRI),
-            "appliesToIP":        this.appliesToIP == true ? "T" : (this.appliesToIP == false ? 'F' : this.appliesToIP),
-            "appliesToCH":        this.appliesToCH == true ? "T" : (this.appliesToCH == false ? 'F' : this.appliesToCH),
-            "dataCaptureLevel":   this.dataCaptureLevel,
-            "isFromDataSegmentQuery": true
+            "label":                  this.segmentName,
+            "elementType":            elementType,
+            "businessUnit":           this.userData.businessUnit,
+            "appliesToOperation":     this.appliesToOperation == true ? "T" : (this.appliesToOperation == false ? 'F' : this.appliesToOperation),
+            "appliesToAM":            this.appliesToAM == true ? "T" : (this.appliesToAM == false ? 'F' : this.appliesToAM),
+            "appliesToDM":            this.appliesToDM == true ? "T" : (this.appliesToDM == false ? 'F' : this.appliesToDM),
+            "appliesToGT":            this.appliesToGT == true ? "T" : (this.appliesToGT == false ? 'F' : this.appliesToGT),
+            "appliesToSN":            this.appliesToSN == true ? "T" : (this.appliesToSN == false ? 'F' : this.appliesToSN),
+            "appliesToCA":            this.appliesToCA == true ? "T" : (this.appliesToCA == false ? 'F' : this.appliesToCA),
+            "appliesToNC":            this.appliesToNC == true ? "T" : (this.appliesToNC == false ? 'F' : this.appliesToNC),
+            "appliesToRI":            this.appliesToRI == true ? "T" : (this.appliesToRI == false ? 'F' : this.appliesToRI),
+            "appliesToIP":            this.appliesToIP == true ? "T" : (this.appliesToIP == false ? 'F' : this.appliesToIP),
+            "appliesToCH":            this.appliesToCH == true ? "T" : (this.appliesToCH == false ? 'F' : this.appliesToCH),
+            "dataCaptureLevel":       this.dataCaptureLevel,
+            "isFromDataSegmentQuery": true,
+            "RStatus":                this.domain.active == true ? "A" : "I"
         };
         this.dataSegmentQueryService.findCustomElement(params).then(data =>{
             if (data.message) {
