@@ -1,4 +1,4 @@
-// LINT_TAG 4361F4E6FC7C286FB88D06D91F48AD1565181434207368635868D6F65EBDE08A
+// LINT_TAG 5CCF29BE440100F3021A2A30CD88B9C42B68ECE57761A8F67E9645A39C0201BE
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1131,7 +1131,11 @@ class TcDetailController extends TraceableConfigurationController {
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
-                                "value": options.data.workOrder,
+                                "value":          options.data.workOrder,
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value : '');
+                                    self.currentLowerRecord.workOrder = (e.value ? e.value : '');
+                                }
                             });
                         if (self.gridCanEdit) {
                             let template = "";

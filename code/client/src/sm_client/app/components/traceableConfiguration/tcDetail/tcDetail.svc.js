@@ -1,4 +1,4 @@
-// LINT_TAG FA2F0715B48817FC1BAC42C2783C5FD1697CE4C96B7A7963BF9ADB57E8481224
+// LINT_TAG 123CCB09B02A900BFD13FE165D6159168B990D1F8B6CCEA553F3DC111BE8E561
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -2692,6 +2692,7 @@ class tcDetailService {
         rtn.isInserted = true;
         rtn.isDeleted = false;
         rtn.isModified = false;
+        rtn.workOrder = '';
 
         return rtn;
     }
