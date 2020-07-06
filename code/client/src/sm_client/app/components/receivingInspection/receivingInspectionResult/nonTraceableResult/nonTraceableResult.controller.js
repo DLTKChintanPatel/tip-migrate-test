@@ -1,4 +1,4 @@
-// LINT_TAG F8708742D982DDA32284A92ABF31778E21D2AD77877DA7122A8EBC9F171977C1
+// LINT_TAG 24BFDD381F80C0944F479391F3E5E097EDFA1A497F064E77D884D789076BB300
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -728,7 +728,7 @@ class NonTraceableResultController extends RIResultController {
     getEditorConfigForScopeFai() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 200;
+        editorConfig.height = 400;
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
