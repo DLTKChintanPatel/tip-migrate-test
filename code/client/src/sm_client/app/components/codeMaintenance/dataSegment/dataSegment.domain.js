@@ -1,4 +1,4 @@
-// LINT_TAG 86F94E2CC4634E9E89457897401F17C91FD5A1A40FC09B34F4472BE74256E6B8
+// LINT_TAG 796B078E0132F2DD4A0EEDC99128EC0FD5D136936F942E2C618EDE49AF643F54
 'use strict';
 import $log from 'hlog';
 
@@ -6,6 +6,7 @@ const AP = new WeakMap();
 class DataSegmentDomain {
     constructor () {
         AP.set( this, {} );
+        this.active = true;
         this.mapSource = [];
         this.memoMap = new Map();
         this.viewOnly = true;

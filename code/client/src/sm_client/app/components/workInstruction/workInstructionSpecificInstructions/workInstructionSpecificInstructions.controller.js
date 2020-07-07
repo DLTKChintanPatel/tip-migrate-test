@@ -1,4 +1,4 @@
-// LINT_TAG 10C2510E5F31EA753660A9AD313D3C40FB00B4B53FB8C24FA2FEE7678C6ABFE5
+// LINT_TAG D504DED497D968A59B6FFFB81B674BD33A3FA969FE2FA3C09FBFB7C1BA800EE
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -368,22 +368,18 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         for (var i = 0; i < elements.length; i++) {
             if (elements[i].id != 0) {
                 saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
-                let elem = this.getAddedExtraElementArguments(elements[i].id);
-                if (elem) {
-                    saveHtml = saveHtml.replace(elem, '');
-                }
+                let wrapped = $("<div>" + saveHtml + "</div>");
+                wrapped.find('div.atchbar').remove();
+                wrapped.find('div#cdc-' + elements[i].id).remove();
+                wrapped.find('div#tle-' + elements[i].id).remove();
+                saveHtml  = wrapped.html();
             }
         }
+        // remove comment tags from the html string
+        saveHtml = saveHtml.replace(/<!--.*?-->/g, "");
+        // remove unnecesary white spaces between the tags
+        saveHtml = saveHtml.replace(/>[\s]*(&|<)/g, ">$1");
         return saveHtml;
-    }
-
-    getAddedExtraElementArguments(id) {
-        let elem = document.getElementById('cdc-' + id);
-        if (elem) {
-            return elem;
-        }
-        elem = document.getElementById('tle-' + id);
-        return elem;
     }
 
     generalWorkSpecInstructionWarningModalClickOK() {

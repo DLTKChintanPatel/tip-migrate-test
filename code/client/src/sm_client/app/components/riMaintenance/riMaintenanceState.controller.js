@@ -1,4 +1,4 @@
-// LINT_TAG AD43B89A4DFFF236204E2A85E6B969E74259399A3BACBE8DAE46E1EC759F6C69
+// LINT_TAG C2B42889EAFBEEC3514B4BFB597EF2756C996180FCBA6E14D4128FE81C97CD9A
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller';
@@ -192,6 +192,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
             params.riRecord.srcDateInserted = params.riRecord.srcDateInserted ? this.dateToFrmtDate(new Date(params.riRecord.srcDateInserted)) : null;
             params.riRecord.dateSourceInspDue = params.riRecord.srdateSourceInspDueDateInserted ? this.dateToFrmtDate(new Date(params.riRecord.dateSourceInspDue)) : null;
             params.riRecord.dateCreated = params.riRecord.dateCreated ? this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated)) : null;
+            params.calculatedShelfLifeExpirationDate = params.calculatedShelfLifeExpirationDate ? this.dateToFrmtDate(new Date(params.calculatedShelfLifeExpirationDate)) : null;
             let promise;
             if (params.riRecord.risn) {
                 promise = this.riMaintenanceService.updateRiIdentificationRecord(params).then(data => {
