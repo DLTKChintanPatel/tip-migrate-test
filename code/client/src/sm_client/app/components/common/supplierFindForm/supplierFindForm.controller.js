@@ -1,4 +1,4 @@
-// LINT_TAG 2B894F2C8C422177A331264D1F421BB2C0BE63B6F27675FBDDC23B592D3D878C
+// LINT_TAG AF0F50FE725ECB1147A76B1C0CED882AC54E895F57EFD8AEC478A1B9BC0F011C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -129,11 +129,11 @@ class SupplierFindFormController extends ComponentController {
                 "dataField": 'supplierNumber',
                 "caption":   lang.NUMBER,
             },
-            {
-                "alignment": 'center',
-                "dataField": 'siteCode',
-                "caption":   lang.SITE_CODE,
-            },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'siteCode',
+            //     "caption":   lang.SITE_CODE,
+            // },
             {
                 "alignment": 'center',
                 "dataField": 'vName',
