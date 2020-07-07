@@ -1,4 +1,4 @@
-// LINT_TAG 17552E5C9E4C602AA202822CDA7F2AEA807756CBC7CE4B5A85EB07AF211467F7
+// LINT_TAG D3685CC9BA01584B51D84FAC02B0A7611B2A4FDA2F8399A30D54223D2B735361
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -46,6 +46,11 @@ class BusinessUnitListController extends BusinessUnitSetupController {
                 } else {
                     if (data.businessUnitList) {
                         this.domain.businessUnitList = data.businessUnitList;
+                        for (let bu of data.businessUnitList) {
+                            if (!bu.escLevelLimit) {
+                                bu.escLevelList = 0;
+                            }
+                        }
                         this.businessUnitListTreeView =  data.businessUnitList;
                         this.domain.createNavigateList(this, data.businessUnitList);
                     } else {
