@@ -3163,6 +3163,10 @@ public class ItemDAO extends BaseDAO {
             sql.append( ulQuery );
         }
         NativeQuery query = session.createNativeQuery(sql.toString());
+
+        if(!isNullorEmpty(ulQuery) && req.getUlDateRevised()!= null) {
+            query.setParameter("ulDateRevised", req.getUlDateRevised());
+        }
         
         query.setParameter("businessUnit", req.getBusinessUnit());
         if(req.getLlSoftwareType() != null && req.getLlSoftwareType().size() > 0){
@@ -3289,7 +3293,7 @@ public class ItemDAO extends BaseDAO {
             sql.append(" and up.BOM_CONFIG_ID = '" + req.getUlBomConfigId() + "' \n");
         }
         if(req.getUlDateRevised()!= null) {
-            sql.append(" and up.DATE_MODIFIED = '" + req.getUlDateRevised() + "' \n");
+            sql.append(" and up.DATE_MODIFIED = :ulDateRevised \n");
         }
         return sql.toString();
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 8955068AFC37FC52BEA099D55B63E121380DD492E6E329B29D14F0EE8973596D
+// LINT_TAG 747E448E92013DFB97FF09594218303F7058A6B8575DCD78DC93A5D2CC46F036
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2060,14 +2060,16 @@ public class CustomDataCaptureService {
         customRecord.setModuleFk(moduleFk);
         customRecord.setModuleRev(moduleRev);
     }
-    
+
+    @Transactional
     public FindCustomElementsResponseDTO findCutomElements(FindCustomElementsRequestDTO request) throws SQLException {
         FindCustomElementsResponseDTO response = new FindCustomElementsResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
         List<GUiElements> customElements = customElementDao.findCustomElements(
-                request.getLabel(), request.getElementType(), request.getBusinessUnit(), 
+                session, request.getLabel(), request.getElementType(), request.getBusinessUnit(),
                 request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(), 
                 request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(),
-                request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery(), request.getMachineCapable());
+                request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery(), request.getMachineCapable(), request.getRStatus());
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
         for(GUiElements element : customElements){
             CustomElementDTO customElement = new CustomElementDTO();
