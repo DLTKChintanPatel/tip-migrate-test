@@ -1,4 +1,4 @@
-// LINT_TAG AC4C27F99606A0D5AA4E6BCA547E923F481109FD4BF89174356408CED84BF700
+// LINT_TAG 4383B14700A2BD9F96538DF3C7B3B2C18FADCDE6A44785172192BCAF9F83B861
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1977,9 +1977,9 @@ class DmParentDocumentController extends dmEvaluationController {
             if (this.domain.dmData.dmType.editKeywordsWoReverse === "T") {
                 this.keywordEditable = true;
             }
-            if (this.domain.dmData.dmType.editParentdocWoReverse === "T") {
+            /*if (this.domain.dmData.dmType.editParentdocWoReverse === "T") {
                 this.lookUpUIElementById["11"].isReadOnly = false;
-            }
+            }*/
             if (this.domain.dmData.dmType.editTitleWoReverse === "T") {
                 this.lookUpUIElementById["1"].isReadOnly = false;
             }

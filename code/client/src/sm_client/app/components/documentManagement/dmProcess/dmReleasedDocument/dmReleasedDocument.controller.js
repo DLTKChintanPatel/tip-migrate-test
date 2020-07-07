@@ -1,4 +1,4 @@
-// LINT_TAG 3BFD40B36CD628D4B6C16C3E20AC22B1474B3BA85C4173D9DAF3E62A63B82ACF
+// LINT_TAG DF5A7674EDDF0EADAD51FF164D8C791D60149DFFCEC57376293945453BFECB61
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -20,8 +20,8 @@ class DmReleasedDocumentController extends dmProcessController {
         this.domain = dmprocessdomain;
         this.dmReleasedDocumentService = dmReleasedDocumentService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.gridContainer = this.enums.DV_LIST_GRID_CONTAINER;
-        this.dmViewerListGenericName = this.enums.DV_LIST_GENERIC_NAME;
+        this.gridContainer = this.enums.DV_RELDOC_LIST_GRID_CONTAINER;
+        this.dmViewerListGenericName = this.enums.DV_RELDOC_LIST_GENERIC_NAME;
         this.dmViewerListgridCanEdit = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
         this.rowClickCount = 0;
