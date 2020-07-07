@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: tab
-       date: 07/77/2020
+       date: 07/07/2020
    versions: WEB
       issue: TWJ-276
        desc: Updating G_BUSINESS_UNIT to support adding Escalation Level Limit and Escalation Limit Exceded Contact(s)
