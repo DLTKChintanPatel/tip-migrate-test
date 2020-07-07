@@ -1,4 +1,4 @@
-// LINT_TAG 9BF1D077C14B31BC1DA5DC3F3FF4683644267AF1EFE3A995871100ACC3BB4240
+// LINT_TAG 5B9848DC5D039086E09C981275F64C4D0BF7E3C2B31A2346F58AC132942F38EC
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -210,16 +210,16 @@ public class OperationCodeService {
                                 }
                                 operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), false, changeEvent, request.getRequiredToolsList());
                                 if(!"N".equals(request.getOperationRecord().getLaunchExternalType())) {
-                                GUiCustomRecords latestCustomRecord = customElementDAO.getMaxVersionedCustomRecord(request.getOperationRecord().getGOperationPk(),
-                                        request.getOperationRecord().getRevision(), "SN");
-                                if(latestCustomRecord != null) {
-                                    latestCustomRecord.setEnableCustomDataCapture("F");
-                                    latestCustomRecord.setWhoModified(userInfo.getLoginId());
-                                    latestCustomRecord.setDateModified(dateModified);
-                                    latestCustomRecord.setRevision(latestCustomRecord.getRevision()+1);
-                                    customElementDAO.createOrUpdateCustomRecord(latestCustomRecord);
+                                    GUiCustomRecords latestCustomRecord = customElementDAO.getMaxVersionedCustomRecord(request.getOperationRecord().getGOperationPk(),
+                                            request.getOperationRecord().getRevision(), "SN");
+                                    if(latestCustomRecord != null) {
+                                        latestCustomRecord.setEnableCustomDataCapture("F");
+                                        latestCustomRecord.setWhoModified(userInfo.getLoginId());
+                                        latestCustomRecord.setDateModified(dateModified);
+                                        latestCustomRecord.setRevision(latestCustomRecord.getRevision()+1);
+                                        customElementDAO.createOrUpdateCustomRecord(latestCustomRecord);
+                                    }
                                 }
-                            }
 
                                 if (request.getOperationRecord().getRStatus().equals("I")
                                         && request.getOperationRecord().getPlanNumber() != 0) { // inactive instructions if a plan operation get inactivate
