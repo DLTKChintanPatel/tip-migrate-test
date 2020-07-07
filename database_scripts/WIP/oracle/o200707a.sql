@@ -4,8 +4,8 @@
     mods by: tab
        date: 07/07/2020
    versions: WEB
-      issue: TWJ-274
-       desc: Updating RI_SETUP and IP_SETUP to include the column AUTO_EXP_CRIT_INSTR, defaulting to 'F'
+      issue: TWJ-276
+       desc: Updating G_BUSINESS_UNIT to support adding Escalation Level Limit and Escalation Limit Exceded Contact(s)
 */
 
 DECLARE 
