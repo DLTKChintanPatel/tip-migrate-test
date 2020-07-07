@@ -97,12 +97,14 @@
                     <div class="row">
                         <div class="col-sm-10">
                             <label ng-mouseenter="vm.openHelpInfo('Externally_Managed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                                <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                <!-- <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     ng-disabled="vm.screenIsViewOnly" 
                                     ng-true-value="'T'" 
                                     ng-false-value="'F'"
                                     ng-model="vm.domain.query.ulExternallyManaged"
-                                />
+                                /> -->
+                                <div id="ulExternallyManaged" ng-disabled="vm.screenIsViewOnly" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.query.ulExternallyManaged">
+                                </div>
                                 {{vm.vari[0].EXTERNALLY_MANAGED}}
                             </label>
                         </div>
@@ -303,12 +305,17 @@
                     <div class="row">
                         <div class="col-sm-10">
                             <label ng-mouseenter="vm.openHelpInfo('Externally_Managed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                                <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                <!-- <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     ng-disabled="vm.screenIsViewOnly" 
                                     ng-true-value="'T'" 
                                     ng-false-value="'F'"
                                     ng-model="vm.domain.query.llExternallyManaged"
-                                />
+                                /> -->
+                                <div id="llExternallyManaged"
+                                ng-disabled="vm.screenIsViewOnly"
+                                dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                                ng-model="vm.domain.query.llExternallyManaged">
+                                </div>
                                 {{vm.vari[0].EXTERNALLY_MANAGED}}
                             </label>
                         </div>

@@ -81,7 +81,9 @@ class TraceableBOMQueryController extends TraceableBOMController {
             'llTraceByDateCode',
             'llTraceByWorkOrder',
             'llTraceByLotCode',
-            'llTraceByUid'
+            'llTraceByUid',
+            'llExternallyManaged',
+            'ulExternallyManaged',
         ];
 
         traceCodeStates.forEach(traceCodeState => {
