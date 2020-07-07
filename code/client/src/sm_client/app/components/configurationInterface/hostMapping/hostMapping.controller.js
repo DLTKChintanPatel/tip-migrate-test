@@ -1,5 +1,5 @@
-// LINT_TAG 21EAE55F54FF4FF0E6468F2AE3298AD2C39D75918944B64ED15DC4BBA6D29716
-// LINT_TAG CDB5A04249F89B3BAAA7764FDF9F64A20C980E701CF179612A909CC7099832DB
+// LINT_TAG F57735B450BA2361F0DEDFFBF209BF2F9A4B592D61A43E845FE5E22CC7E0D7A5
+// LINT_TAG 241A0258F7DF80A268309A7496DCEF0D01D9D8B7917FD57DB017FB029EDA040D
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -88,7 +88,6 @@ class hostMappingController extends configurationInterface {
             agentOptionsJson["TOracleToQAOptions.Data"].MasterItemOrganization = this.masterOrganizationCode;
         } else if (agent.interfaceType.includes('QATO')) {
             agentOptionsJson["TQAToOracleOptions.Data"].OrganizationID = this.hostOrganization;
-            agentOptionsJson["TOracleToQAOptions.Data"].MasterItemOrganization = this.masterOrganizationCode;
         }
 
         return {
