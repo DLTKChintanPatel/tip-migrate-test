@@ -1,4 +1,4 @@
-// LINT_TAG 669536C97BCC621A9F11D768556D78ABC2F0A7CB8571845B13A1325BE3A6968C
+// LINT_TAG 4F5D03E2FACDB5FEC2F92C466539F8A947E683E11EA6BAEBA29B7434DE43D6FE
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -104,12 +104,12 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
     }
 
     approvalGroupClickOk(selectedRowData) {
-        if (modalType == 'APPROVAL_FIND_FORM') {
+        if (this.modalType == 'APPROVAL_FIND_FORM') {
             if (selectedRowData && selectedRowData.apprGrp) {
                 this.domain.currentBuRecord.approvalGroup = selectedRowData.apprGrp;
                 this.dataModified();
             }
-        } else if (modalType == 'ESC_LIMIT_EXC_CONTACT') {
+        } else if (this.modalType == 'ESC_LIMIT_EXC_CONTACT') {
             this.domain.currentBuRecord.escLimitExcContact = selectedRowData;
             this.dataModified();
         }
