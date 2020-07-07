@@ -1,4 +1,4 @@
-// LINT_TAG DE1BAC69BA49F913D53DC393747EF060669F87054799D7FA6F5374648069791F
+// LINT_TAG 7E6A09F75E92A8D6C8F5B664C232F709AE248E79D4AA4793BF15DF222F8FAE75
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -79,6 +79,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
+
+import static java.util.Objects.isNull;
 
 @Service(value = "NotificationTemplateService")
 @Scope("singleton")
@@ -613,10 +615,10 @@ public class NotificationTemplateService {
                     emailByLogin.put(toId, acIds.getEmail());
                     String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
                     nameByLogin.put(toId, fullName);
-                    if (escalation) {
-                        updateCCForEscalation(session, ccLogins,
-                                ncTaskPlanAssignTo == null ? ncRecord.getNcWhoResp() : ncTaskPlanAssignTo, toId,
-                                ncRecord.getBusinessUnit(), emailByLogin, nameByLogin);
+                    if (escalation && !updateCCForEscalation(session, ccLogins,
+                            ncTaskPlanAssignTo == null ? ncRecord.getNcWhoResp() : ncTaskPlanAssignTo, toId,
+                            ncRecord.getBusinessUnit(), emailByLogin, nameByLogin, 0, MODULE_NAME.NC)) {
+                        return true;
                     }
                 }
             }
@@ -960,9 +962,9 @@ public class NotificationTemplateService {
                     String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
                     nameByLogin.put(toId, fullName);
 
-                    if (escalation) {
-                        updateCCForEscalation(session, ccLogins, dmRecord.getWhoResp(), toId,
-                                dmRecord.getBusinessUnit(), emailByLogin, nameByLogin);
+                    if (escalation && !updateCCForEscalation(session, ccLogins, dmRecord.getWhoResp(), toId,
+                            dmRecord.getBusinessUnit(), emailByLogin, nameByLogin, 0, MODULE_NAME.DM)) {
+                        return true;
                     }
                 }
             }
@@ -1089,9 +1091,9 @@ public class NotificationTemplateService {
                     String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
                     nameByLogin.put(toId, fullName);
 
-                    if (escalation) {
-                        updateCCForEscalation(session, ccLogins, caRecord.getCaWhoResp(), toId,
-                                caRecord.getBusinessUnit(), emailByLogin, nameByLogin);
+                    if (escalation && !updateCCForEscalation(session, ccLogins, caRecord.getCaWhoResp(), toId,
+                            caRecord.getBusinessUnit(), emailByLogin, nameByLogin, 0, MODULE_NAME.CA)) {
+                        return true;
                     }
                 }
             }
@@ -1223,14 +1225,34 @@ public class NotificationTemplateService {
 
     // 39586: the email should address the email message with the assignee in the to block and the lower levels in
     // the escalation chain
-    public void updateCCForEscalation(org.hibernate.Session session, Set<String> ccLogins, String currentLogin,
+    public boolean updateCCForEscalation(org.hibernate.Session session, Set<String> ccLogins, String currentLogin,
                                       String uptoLogin, String businessUnit, Map<String, String> emailByLogin,
-                                      Map<String, String> nameByLogin) {
+                                      Map<String, String> nameByLogin, long level, MODULE_NAME moduleName) {
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
+        long escLevelLimit = !isNull(gBusinessUnit.getEscLevelLimit()) ? gBusinessUnit.getEscLevelLimit() : 0L;
+        AcIds acIds;
         if (currentLogin == null ? uptoLogin == null : currentLogin.equals(uptoLogin)) {
-            return;
+            if (escLevelLimit > 0 && level == escLevelLimit) {
+                if (!TipUtils.isApprovalGroup(gBusinessUnit.getEscLimitExcContact())) {
+                    if (session != null) {
+                        acIds = businessUnitDAO.getAcIds(session, gBusinessUnit.getEscLimitExcContact());
+                    } else {
+                        acIds = businessUnitDAO.getAcIds(gBusinessUnit.getEscLimitExcContact());
+                    }
+                    emailByLogin.put(gBusinessUnit.getEscLimitExcContact(), acIds.getEmail());
+                    String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
+                    nameByLogin.put(gBusinessUnit.getEscLimitExcContact(), fullName);
+                    ccLogins.add(gBusinessUnit.getEscLimitExcContact());
+                } else {
+                    approvalGroupLogins(session, gBusinessUnit.getEscLimitExcContact(), businessUnit,
+                            new HashSet<String>(), ccLogins, emailByLogin, nameByLogin, 0, true, moduleName);
+                }
+                return true;
+            } else {
+                return (escLevelLimit < 1 || level < escLevelLimit);
+            }
         }
         ccLogins.add(currentLogin);
-        AcIds acIds;
         if (session != null) {
             acIds = businessUnitDAO.getAcIds(session, currentLogin);
         } else {
@@ -1248,8 +1270,28 @@ public class NotificationTemplateService {
             acIdsBum = businessUnitDAO.getAcIdsBum(currentLogin, businessUnit);
         }
         if (!StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
-            updateCCForEscalation(session, ccLogins, acIdsBum.getSupervisor(), uptoLogin, businessUnit, emailByLogin,
-                    nameByLogin);
+            return updateCCForEscalation(session, ccLogins, acIdsBum.getSupervisor(), uptoLogin, businessUnit, emailByLogin,
+                    nameByLogin, level + 1, moduleName);
+        } else {
+            if(escLevelLimit > 0 && level == escLevelLimit) {
+                if (!TipUtils.isApprovalGroup(gBusinessUnit.getEscLimitExcContact())) {
+                    if (session != null) {
+                        acIds = businessUnitDAO.getAcIds(session, gBusinessUnit.getEscLimitExcContact());
+                    } else {
+                        acIds = businessUnitDAO.getAcIds(gBusinessUnit.getEscLimitExcContact());
+                    }
+                    emailByLogin.put(gBusinessUnit.getEscLimitExcContact(), acIds.getEmail());
+                    String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
+                    nameByLogin.put(gBusinessUnit.getEscLimitExcContact(), fullName);
+                    ccLogins.add(gBusinessUnit.getEscLimitExcContact());
+                } else {
+                    approvalGroupLogins(session, gBusinessUnit.getEscLimitExcContact(), businessUnit,
+                            new HashSet<String>(), ccLogins, emailByLogin, nameByLogin, 0, true, moduleName);
+                }
+                return true;
+            } else {
+                return (escLevelLimit < 1 || level < escLevelLimit);
+            }
         }
     }
 
@@ -1804,9 +1846,9 @@ public class NotificationTemplateService {
                     String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
                     nameByLogin.put(toId, fullName);
 
-                    if (escalation) {
-                        updateCCForEscalation(session, ccLogins, chRecord.getChWhoResp(), toId,
-                                chRecord.getBusinessUnit(), emailByLogin, nameByLogin);
+                    if (escalation && !updateCCForEscalation(session, ccLogins, chRecord.getChWhoResp(), toId,
+                            chRecord.getBusinessUnit(), emailByLogin, nameByLogin, 0, MODULE_NAME.CH)) {
+                        return true;
                     }
                 }
             }
@@ -2301,10 +2343,9 @@ public class NotificationTemplateService {
                         emailByLogin.put(toId, acIds.getEmail());
                         String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
                         nameByLogin.put(toId, fullName);
-                        if (escalation) {
-                            updateCCForEscalation(session, ccLogins,
-                                    amRecord.getAssignedTo(), toId,
-                                    amRecord.getBusinessUnit(), emailByLogin, nameByLogin);
+                        if (escalation && !updateCCForEscalation(session, ccLogins, amRecord.getAssignedTo(), toId,
+                                amRecord.getBusinessUnit(), emailByLogin, nameByLogin, 0, MODULE_NAME.AM)) {
+                            return true;
                         }
                     }
                 }
@@ -2575,9 +2616,9 @@ public class NotificationTemplateService {
                 emailByLogin.put(toId, acIds.getEmail());
                 String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
                 nameByLogin.put(toId, fullName);
-                if (escalation) {
-                    updateCCForEscalation(session, ccLogins, record.getStatusCodeLogin(), toId,
-                            record.getBusinessUnit(), emailByLogin, nameByLogin);
+                if (escalation && !updateCCForEscalation(session, ccLogins, record.getStatusCodeLogin(), toId,
+                        record.getBusinessUnit(), emailByLogin, nameByLogin, 0, MODULE_NAME.GT)) {
+                    return true;
                 }
             }
 

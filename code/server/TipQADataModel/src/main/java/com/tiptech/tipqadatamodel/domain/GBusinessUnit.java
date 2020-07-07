@@ -1,4 +1,4 @@
-// LINT_TAG 70912C7E27E5364B172695C5EE164145D0248315A3DC2246F4B7054484746639
+// LINT_TAG 64E607B4F714E0D568095B1DD3764C27A448E6CCB145999EE5D3F311BC9033C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -190,18 +190,18 @@ public class GBusinessUnit  extends DomainBase {
      private String allowMultiTime;
      private String serialNum;
      private String portalHelpFile;
+    private Long escLevelLimit;
+    private String escLimitExcContact;
      
      //Non DB
      private String isCommentRevised;
      private String commentText;
-    private long escLevelLimit;
-    private String escLimitExcContact;
 
-    public long getEscLevelLimit() {
+    public Long getEscLevelLimit() {
         return escLevelLimit;
     }
 
-    public void setEscLevelLimit(long escLevelLimit) {
+    public void setEscLevelLimit(Long escLevelLimit) {
         this.escLevelLimit = escLevelLimit;
     }
 
