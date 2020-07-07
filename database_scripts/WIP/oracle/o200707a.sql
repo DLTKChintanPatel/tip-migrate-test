@@ -1,6 +1,6 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2019
+   Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: tab
        date: 07/07/2020
    versions: WEB
