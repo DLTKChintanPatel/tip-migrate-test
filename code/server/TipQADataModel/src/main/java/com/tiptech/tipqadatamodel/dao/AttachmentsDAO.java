@@ -1,4 +1,4 @@
-// LINT_TAG C5ED35BBAAAB4524F681EF4818DF846B5DE8FBB7846CE5203AFE286442425A5B
+// LINT_TAG 9E1E41BEF2E41437C52B7F8196DD949BCC9977065C491D22586EBF6A710E2FEF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -670,21 +670,22 @@ public class AttachmentsDAO extends BaseDAO {
                     + "(D.DOC_REVIEW_DATE < CURRENT_TIMESTAMP)) ");
             sql.append(" AND ((T.ALW_VIEW_SUPERSEDED_DOC <> 'P') OR (D.DOC_SUPERSEDED = 'F')) ");
         } else {
-            sql.append(" AND R.DOC_REV_INDEX = ( SELECT MAX(DOC_REV_INDEX) FROM "
-                    + "DM_RELEASED X WHERE X.DMSN = R.DMSN AND X.BUSINESS_UNIT = R.BUSINESS_UNIT ) ");
+            sql.append(" AND (R.DOC_REV_INDEX = ( SELECT MAX(DOC_REV_INDEX) FROM "
+                    + "DM_RELEASED X WHERE X.DMSN = R.DMSN AND X.BUSINESS_UNIT = R.BUSINESS_UNIT ) "
+                    + "OR (R.DOC_REV_INDEX IS NULL OR R.DOC_REV_INDEX = ''))" );
             sql.append(" AND T.DM_TYPE_CODE = D.DM_TYPE_CODE AND T.BUSINESS_UNIT IN (:BU, :MBU) "
                     + "AND S.DMRSN = R.DMRSN AND S.BUSINESS_UNIT = R.BUSINESS_UNIT ");
             sql.append(" AND D.DM_TYPE_CODE NOT IN ( SELECT DM_TYPE_CODE FROM G_SEC_TO_DM_TYPE "
                     + "WHERE SECURITY_GROUP IN ( SELECT SECURITY_GROUP FROM AC_ID_SECGRP_REL "
                     + "WHERE LOGINID = :LOGINID AND BUSINESS_UNIT = D.BUSINESS_UNIT ) "
                     + "AND BUSINESS_UNIT = D.BUSINESS_UNIT AND DENY_VIEW_EDIT = 'T' ) ");
-            sql.append(" AND ((T.ALW_VIEW_OBS_DOC <> 'P') OR (D.DM_STATUS <> 'OBS') "
-                    + "OR (D.DM_STATUS <> 'VD')) AND ((T.ALW_VIEW_EXP_REVIEW_DATE_DOC <> 'P') "
+            sql.append(" AND ((T.ALW_VIEW_OBS_DOC <> 'P') OR (D.DM_STATUS <> 'OBS' "
+                    + "AND D.DM_STATUS <> 'VD')) AND ((T.ALW_VIEW_EXP_REVIEW_DATE_DOC <> 'P') "
                     + "OR (D.DOC_REVIEW_DATE < CURRENT_TIMESTAMP)) AND "
                     + "((T.ALW_VIEW_SUPERSEDED_DOC <> 'P') OR (D.DOC_SUPERSEDED = 'F')) ");
             //AND R.DOC_REV = :DOC_REV 
         }
-        sql.append(" AND R.DMSN =:DMSN AND R.FILENAME = :FILENAME AND R.BUSINESS_UNIT IN (:BU, :MBU) ");
+        sql.append(" AND R.DMSN =:DMSN AND R.BUSINESS_UNIT IN (:BU, :MBU) ");
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -694,7 +695,7 @@ public class AttachmentsDAO extends BaseDAO {
         query.setParameter("LOGINID", aRequest.getLoginId());
         //query.setParameter("DOC_REV", aRequest.getDocRev());
         query.setParameter("DMSN", aRequest.getDmsn());
-        query.setParameter("FILENAME", aRequest.getFilename());
+        //query.setParameter("FILENAME", aRequest.getFilename());
 
         List<Object> resultList = query.list();
         AttachmentResponseDTO responseDTO = new AttachmentResponseDTO();

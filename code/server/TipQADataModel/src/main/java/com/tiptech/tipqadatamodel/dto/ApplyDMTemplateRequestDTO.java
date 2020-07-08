@@ -1,4 +1,4 @@
-// LINT_TAG CADC7C9AC98937F1FB2272DBD66EDC9DCEF542096FA5B1D1EE5CD5FD61D677E2
+// LINT_TAG 44B2A7FB99C832A5F4BEA55F172B2CDA2DC7B52337B97902E8E9533BB994F6B4
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -18,6 +18,10 @@ public class ApplyDMTemplateRequestDTO {
     private String proprietary;
     private long attachmentGrp;
     private boolean reuseAttachGrp;
+    private boolean dmTemplate;
+
+    public ApplyDMTemplateRequestDTO() {
+    }
 
     public String getModuleType() {
         return moduleType;
@@ -98,6 +102,14 @@ public class ApplyDMTemplateRequestDTO {
     public void setReuseAttachGrp(boolean reuseAttachGrp) {
         this.reuseAttachGrp = reuseAttachGrp;
     }
+
+    public boolean isDmTemplate() {
+        return dmTemplate;
+    }
+
+    public void setDmTemplate(boolean dmTemplate) {
+        this.dmTemplate = dmTemplate;
+    }
     
     public boolean validate() {
         return !(StringHelper.isNullorEmpty(this.getLoginId()) ||
@@ -106,4 +118,5 @@ public class ApplyDMTemplateRequestDTO {
                  StringHelper.isNullorEmpty(this.getModuleType()) ||
                  StringHelper.isNullorEmpty(this.getFilename()));
     }
+
 }
