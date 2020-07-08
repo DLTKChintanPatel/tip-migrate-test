@@ -1,4 +1,4 @@
-// LINT_TAG 467DF84EBAAEA73D8A5FD1850313E525E1EE1D91AC977D6F80A9A475194E5CC3
+// LINT_TAG 3A52D2BE7CB386C3B7B2F33AB7987AC29730804F30D100B12BC49C089BDF2F43
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -220,7 +220,9 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
     updateSiteCode () {
         if (this.domain.queryObject.supplierNumber) {
             this.siteCodeList = [];
-            this.validateSupplierAndGetSiteCodes();
+            if (this.userData.activateSupplierBySiteCode) {
+                this.validateSupplierAndGetSiteCodes();
+            }
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG E01EECBAAD6EE09DB5108A81BD6F0C05E9EA017DA0DFCAF6D2FD0C2A1F7E1466
+// LINT_TAG 4A105D9AE39F45D7B25CD9E8767F33A7DF68E74EFB49EA77470DCCB1F8CD8DC6
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -208,7 +208,9 @@ class BusinessUnitSetupDomain {
             "autoCreateLotConfiguration":  'F',
             "hostOrganizationAslEnabled":  "F",
             "hostOrganizationAslList":     "F",
-            "materialTransaction":         "F"
+            "materialTransaction":         "F",
+            "escLevelLimit":               0,
+            "escLimitExcContact":          null
         };
         this.dataModified = true;
         this.newRec = true;

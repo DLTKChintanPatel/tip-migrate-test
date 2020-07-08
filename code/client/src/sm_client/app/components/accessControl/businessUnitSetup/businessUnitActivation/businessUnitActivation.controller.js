@@ -1,4 +1,4 @@
-// LINT_TAG 24CB0A69E6C39E1EF02BB8B3CBA8FA30CFFB4D9B6A36FA69DEF09CDD3B05718B
+// LINT_TAG 4F5D03E2FACDB5FEC2F92C466539F8A947E683E11EA6BAEBA29B7434DE43D6FE
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -94,13 +94,23 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
     }
 
     //Find Form Start
-    openApprovalGroupFindForm() {
-        openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true);
+    openApprovalGroupFindForm(modalType) {
+        this.modalType = modalType;
+        if (modalType == 'APPROVAL_FIND_FORM') {
+            openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true);
+        } else if (modalType == 'ESC_LIMIT_EXC_CONTACT') {
+            openPersonApprovalGroupModal(this, "ESC_LIMIT_EXC_CONTACT", false);
+        }
     }
 
     approvalGroupClickOk(selectedRowData) {
-        if (selectedRowData && selectedRowData.apprGrp) {
-            this.domain.currentBuRecord.approvalGroup = selectedRowData.apprGrp;
+        if (this.modalType == 'APPROVAL_FIND_FORM') {
+            if (selectedRowData && selectedRowData.apprGrp) {
+                this.domain.currentBuRecord.approvalGroup = selectedRowData.apprGrp;
+                this.dataModified();
+            }
+        } else if (this.modalType == 'ESC_LIMIT_EXC_CONTACT') {
+            this.domain.currentBuRecord.escLimitExcContact = selectedRowData;
             this.dataModified();
         }
     }

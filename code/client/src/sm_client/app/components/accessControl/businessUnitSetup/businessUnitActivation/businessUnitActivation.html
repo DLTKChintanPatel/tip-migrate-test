@@ -85,7 +85,34 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-8 col-sm-12">
+                <div class="col-md-4 col-sm-12">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <div class="col-md-4 col-sm-6">
+                                    <label>{{vm.vari[0].ESCALATION_LEVEL_LIMIT}}</label>
+                                </div>
+                                <div class="col-md-4 col-sm-6">
+                                    <input type="text" validate-number min="0" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.escLevelLimit"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <div class="col-md-4 col-sm-6">
+                                    <label>{{vm.vari[0].ESCALATION_LIMIT_EXCEEDED_CONTACTS}}</label>
+                                </div>
+                                <div class="col-md-4 col-sm-6 has-feedback">
+                                    <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.escLimitExcContact"/><span ng-click="!vm.screenIsViewOnly && vm.openApprovalGroupFindForm('ESC_LIMIT_EXC_CONTACT')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12">
                     <div class="row" ng-if="vm.currentBuType == 'CHILD'">
                         <div class="col-md-11 col-sm-11">
                             <label style="float:right" ng-mouseenter="vm.openHelpInfo('Master_Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONTROL_SAMPLING_FIRST_ARTICLE_SKIP_LOT_INSP_MBU_LEVEL}}</label>
@@ -121,7 +148,7 @@
                         <div class="col-md-3 col-sm-5 has-feedback">
                             <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activatePurgeData == 'F'" ng-model="vm.domain.currentBuRecord.approvalGroup"
                                 ng-change="vm.dataModified()" />
-                            <span ng-click="!vm.screenIsViewOnly && vm.openApprovalGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                            <span ng-click="!vm.screenIsViewOnly && vm.openApprovalGroupFindForm('APPROVAL_FIND_FORM')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
