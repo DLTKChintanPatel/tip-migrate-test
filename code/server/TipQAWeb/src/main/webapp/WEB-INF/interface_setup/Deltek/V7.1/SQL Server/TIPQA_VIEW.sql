@@ -1444,8 +1444,8 @@ select
 	,null						as TRACE_BY_UID
 	,null						as TRACE_BY_HEAT_CODE
 	,null						as TRACE_BY_WORK_ORDER 
-	,(case P.SHELF_LIFE_DAYS_NO 
-		when 0 then 'T' 
+	,(case WHEN (P.SHELF_LIFE_DAYS_NO > 0)
+		then 'T'
 		else 'F' end)			as TRACE_BY_SHELF_LIFE
 	,null						as LIFE_CYCLE_DURATION
 	,null						as TIME_CONTROLLED_ITEM
