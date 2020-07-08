@@ -1,4 +1,4 @@
-// LINT_TAG DF3163E95A6C9A69D583E0C55925FF43DD3853CF31A8A05E88FCAE85261804AA
+// LINT_TAG 2E55522FB3F1CAABF47543086F2545CD05A5579FED5F38C33751DF1BAD4FE9EA
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -1049,7 +1049,8 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 "docRev":           (thisScope.settings.excludeDocRev ? null : row.docRev),
                 "filename":         row.filename,
                 "attachmentGrp":    thisScope.settings.attachmentGrp,
-                "reuseAttachGrp":   thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false
+                "reuseAttachGrp":   thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false,
+                "dmTemplate":       thisScope.linkingDmTemplate
             };
             if ( thisScope.settings.allowProprietary && thisScope.settings.canShowProprietary ) {
                 let modalSettings = getDefaultModalSettings();
@@ -1078,18 +1079,22 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     thisScope.applyDm = function( params ) {
         $log.info('applyDm', params);
         dataService.applyDmTemplate( params ).then( response => {
-            $log.info('applyDmTemplate response', params);
+            $log.info('applyDmTemplate response', response);
             if ( !response.data.message ) {
                 attachmentUploadDTO.moduleType = params.moduleType;
                 attachmentUploadDTO.filename = params.filename;
                 attachmentUploadDTO.attachmentGrp = thisScope.settings.attachmentGrp;
                 attachmentUploadDTO.storeFile = "T";
-                attachmentUploadDTO.storeDoc = "T";
-                attachmentUploadDTO.dmsn = params.dmsn;
+                if (params.dmTemplate) {
+                    attachmentUploadDTO.storeDoc = "F";
+                } else {
+                    attachmentUploadDTO.storeDoc = "T";
+                    attachmentUploadDTO.dmsn = params.dmsn;
+                    attachmentUploadDTO.dmsnBusinessUnit = params.dmsnBusinessUnit;
+                    attachmentUploadDTO.isDmTemplate = false;
+                }
                 attachmentUploadDTO.businessUnit = params.businessUnit;
-                attachmentUploadDTO.dmsnBusinessUnit = params.dmsnBusinessUnit;
                 attachmentUploadDTO.docViewed = "F";
-                attachmentUploadDTO.isDmTemplate = this.linkingDmTemplate;
                 attachmentUploadDTO.reuseAttachGrp = thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false;
                 if ( response.data.attachmentGrp != null && response.data.attachmentGrp > 0 ) {
                     thisScope.attachments = $filter( 'filter' )( thisScope.attachments,
