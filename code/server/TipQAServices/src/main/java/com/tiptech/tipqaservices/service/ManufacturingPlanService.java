@@ -1,4 +1,4 @@
-// LINT_TAG 38BAD2E94146F4AC229A58E7541938CEC4A4252BC39B20EDB50D3766E73D3D81
+// LINT_TAG 954AF812A2790184F623695C4B625ABD5F6D538C223C131C917345F0A3EDDFFC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -474,6 +474,20 @@ public class ManufacturingPlanService {
         customDataCaptureService.copyOperationTimeLapseEventData(oldOperationList, newOperationList);
     }
 
+    public List<String> findRemovedOperationsComparingRouteSteps(List<GRouteOperationSteps> oldSteps, List<GRouteOperationSteps> newSteps) {
+        List<String> deletedOperations = new ArrayList<>();
+        Set<String> operationSet = new HashSet<>();
+        for(GRouteOperationSteps newStep: newSteps) {
+            operationSet.add(newStep.getOperationCode());
+        }
+        for(GRouteOperationSteps oldStep: oldSteps) {
+            if(!operationSet.contains(oldStep.getOperationCode())) {
+                deletedOperations.add(oldStep.getOperationCode());
+            }
+        }
+        return deletedOperations;
+    }
+
     public RoutingUpdateResponseDTO applyRoutingOperationSteps(MfgPlanApplyRoutingStepsRequestDTO req) throws SQLException {
         RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
         List<GRouteOperationSteps> opSteps = req.getOperationSteps();
@@ -485,7 +499,13 @@ public class ManufacturingPlanService {
         if(req.getForceCloneOperationList() == null) {
             req.setForceCloneOperationList(new ArrayList<>());
         }
-        
+
+        // Finding the operations that are not being used anymore under this plan and inactivating them and associated instructions
+        List<GRouteOperationSteps> oldOperationSteps = routingCodeService.getOperationStepsForRoute(req.getRouteCode());
+        List<String> unusedOperationList = findRemovedOperationsComparingRouteSteps(oldOperationSteps, opSteps);
+        saveObjectList.addAll(operationCodeService.getRecordsAssociatedToTheOperationListAndPlanInactivatingParams(
+                unusedOperationList, req.getPlanNumber(), req.getPlanRevision(), req.getBusinessUnit(), true));
+
         for (GRouteOperationSteps step : opSteps) {
             List<GUiCustomRecords> customRecords = new ArrayList<>();
             boolean continueClone = true;

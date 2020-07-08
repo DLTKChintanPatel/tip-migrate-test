@@ -1,4 +1,4 @@
-// LINT_TAG 2D20FF267C4F8836E2BC0AA9F8089639C3CFC9539156F3BC123EA0FDE56323B5
+// LINT_TAG 749D24DA39606872F6363177D8FDA6183EC7A3E1156C20B3E485A368F4E828A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,11 +9,11 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
-import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
+import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GOperation;
-import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GOperationExt;
+import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -27,24 +27,26 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.RoutingAuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingDataResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingListResponseDTO;
+import com.tiptech.tipqaservices.dto.RoutingOpRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingOpResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanResponseDTO;
-import com.tiptech.tipqaservices.dto.RoutingOpRequestDTO;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 import java.io.IOException;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.beans.BeanUtils;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -440,6 +442,18 @@ public class RoutingCodeService {
             saveObjectList.add(op);
         }
         return routeNew;
+    }
+
+    public List<GRouteOperationSteps> getOperationStepsForRoute(GRouteCode routeCode) {
+        return routeCodeDAO.getRouteOperationDetail(routeCode.getRouteCode(),
+                routeCode.getRouteRev(),
+                routeCode.getRoutingSequenceId(),
+                businessUnitService.getBusinessUnitList(routeCode.getBusinessUnit()),
+                routeCode.getRouteNumber(),
+                routeCode.getPlanNumber(),
+                routeCode.getPlanRevision(),
+                routeCode.getMrpRouteRev(),
+                routeCode.getAlternate());
     }
     
 }

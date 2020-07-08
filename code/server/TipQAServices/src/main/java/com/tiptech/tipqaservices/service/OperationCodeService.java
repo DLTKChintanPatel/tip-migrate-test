@@ -1,4 +1,4 @@
-// LINT_TAG E020B864772E55598C8B1D33F91D71DB1B57BBCFDA0C675CC9A4F36B32D8E3D
+// LINT_TAG 5B9848DC5D039086E09C981275F64C4D0BF7E3C2B31A2346F58AC132942F38EC
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -36,8 +36,8 @@ import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationToCommonCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationToCommonCriteriaRequestDTO;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CloneOperationCodeRequestDTO;
@@ -49,17 +49,18 @@ import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOperationCodeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOperationCodeResponseDTO;
-import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import static java.util.Objects.isNull;
-
-import java.util.Date;
-import java.util.List;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import static java.util.Objects.isNull;
 
 @Service(value = "OperationCodeService")
 @Scope("singleton")
@@ -209,16 +210,32 @@ public class OperationCodeService {
                                 }
                                 operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), false, changeEvent, request.getRequiredToolsList());
                                 if(!"N".equals(request.getOperationRecord().getLaunchExternalType())) {
-                                GUiCustomRecords latestCustomRecord = customElementDAO.getMaxVersionedCustomRecord(request.getOperationRecord().getGOperationPk(),
-                                        request.getOperationRecord().getRevision(), "SN");
-                                if(latestCustomRecord != null) {
-                                    latestCustomRecord.setEnableCustomDataCapture("F");
-                                    latestCustomRecord.setWhoModified(userInfo.getLoginId());
-                                    latestCustomRecord.setDateModified(dateModified);
-                                    latestCustomRecord.setRevision(latestCustomRecord.getRevision()+1);
-                                    customElementDAO.createOrUpdateCustomRecord(latestCustomRecord);
+                                    GUiCustomRecords latestCustomRecord = customElementDAO.getMaxVersionedCustomRecord(request.getOperationRecord().getGOperationPk(),
+                                            request.getOperationRecord().getRevision(), "SN");
+                                    if(latestCustomRecord != null) {
+                                        latestCustomRecord.setEnableCustomDataCapture("F");
+                                        latestCustomRecord.setWhoModified(userInfo.getLoginId());
+                                        latestCustomRecord.setDateModified(dateModified);
+                                        latestCustomRecord.setRevision(latestCustomRecord.getRevision()+1);
+                                        customElementDAO.createOrUpdateCustomRecord(latestCustomRecord);
+                                    }
                                 }
-                            }
+
+                                if (request.getOperationRecord().getRStatus().equals("I")
+                                        && request.getOperationRecord().getPlanNumber() != 0) { // inactive instructions if a plan operation get inactivate
+                                    List<String> operationCodeList = new ArrayList<>();
+                                    operationCodeList.add(request.getOperationRecord().getOperationCode());
+                                    List<Object> recordToInactivate = getRecordsAssociatedToTheOperationListAndPlanInactivatingParams(
+                                            operationCodeList,
+                                            request.getOperationRecord().getPlanNumber(),
+                                            request.getOperationRecord().getPlanRevision(),
+                                            request.getOperationRecord().getBusinessUnit(),
+                                            false
+                                    );
+                                    if(!recordToInactivate.isEmpty()){
+                                        operationDAO.saveOrUpdateObjects(recordToInactivate);
+                                    }
+                                }
                                 response.setOperationRecord(request.getOperationRecord());                                
                                 response.setRequiredToolsList(operationDAO.getOpCriteriaReqToolList(request.getOperationRecord().getOperationCode(), 
                                     request.getOperationRecord().getRevision(), 
@@ -737,6 +754,37 @@ public class OperationCodeService {
                 request.getRevision(), request.getBusinessUnit());
         response.setOpCritRequiredToolList(results);
         return response;
+    }
+
+
+    public List<Object> getRecordsAssociatedToTheOperationListAndPlanInactivatingParams(List<String> operationCodeList,
+                                                                                        Long planNumber,
+                                                                                        Long planRevision,
+                                                                                        String businessUnit,
+                                                                                        boolean addOperationRecord) {
+        List<Object> associatedRecords = new ArrayList<>();
+        for (String operationCode : operationCodeList) {
+            GOperation operation = operationDAO.getGOperationByPlanNumber(null, operationCode, planNumber, planRevision, businessUnit);
+            if (addOperationRecord
+                    && operation != null) { // operation might be null if common operation
+                operation.setRStatus("I"); // It is a logical delete and not a hard delete from database
+                associatedRecords.add(operation);
+            }
+            // Since while cloning we are not cloning the relations if operation already under plan
+            // and here we are just inactivating the operation,
+            // we will not do any changes on the relation records as it will make issue while cloning the same operation again
+            List<SnSpecInstructions> instructions = manufacturingPlanDAO.getSpecificInstructionsWithNoWorkOrderForPlan(
+                    planNumber,
+                    planRevision,
+                    businessUnitService.getBusinessUnitList(businessUnit),
+                    operationCode, // as instruction cloned even if the operation is common, so we removing instruction without checking for common operation
+                    null);
+            for (SnSpecInstructions instruction : instructions) {
+                instruction.setRStatus("I"); // inactivating the record
+                associatedRecords.add(instruction);
+            }
+        }
+        return associatedRecords;
     }
 
 }
