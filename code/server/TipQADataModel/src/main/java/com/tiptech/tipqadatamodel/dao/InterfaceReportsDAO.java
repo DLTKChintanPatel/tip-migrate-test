@@ -159,6 +159,7 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
             Map<String, Object> parameters = new HashMap<String, Object>();
             parameters.put("ItemDataSource", itemsJRBean);
             parameters.put("PartDataSource", partJRBean);
+            parameters.put("BusinessUnit", businessUnit.getBusinessUnit());
             if(riWarningReportList.size() > 0) {
                 parameters.put("Header1", "Parts Currently on PO");
             }

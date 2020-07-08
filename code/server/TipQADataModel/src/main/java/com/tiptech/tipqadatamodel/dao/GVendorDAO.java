@@ -1,4 +1,4 @@
-// LINT_TAG 389DD0F39CFF47DF08AAB35F6280CAC63C24C2325015FB58314A3C7F42D428C4
+// LINT_TAG A15C7E23E1F53EA444BC2055689983A561C6E863BD344FB2B606D7DEFACCF404
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -509,8 +509,8 @@ public class GVendorDAO extends BaseDAO{
                         " G_VENDOR.TOOL_MFG_ONLY, \n" +
                         " G_VENDOR.SUBTIER_TYPE, \n" +
                         " G_VENDOR.SUPPLIER_STATUS, \n" +
-                        " G_VENDOR.G_VENDOR_PK, \n" +
-                        " G_VENDOR_SITES.SITE_CODE \n" +
+                        " G_VENDOR.G_VENDOR_PK \n" +
+                      //  " G_VENDOR_SITES.SITE_CODE \n" +
                         " FROM G_VENDOR \n" +
                         "   LEFT JOIN G_VENDOR_SURVEY \n" +
                         "     ON (G_VENDOR.V_NUMBER = G_VENDOR_SURVEY.SUPPLIER) \n" +
