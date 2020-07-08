@@ -5245,6 +5245,7 @@ class NcIdentificationController extends NonconformanceController {
         if (selectedRow[0].contract) {
             this.ncRecord.ncContract = selectedRow[0].contract;
         }
+        this.dataModified();
     }
 
     openContractFindForm() {
@@ -5261,6 +5262,7 @@ class NcIdentificationController extends NonconformanceController {
         if (selectedRow[0].project) {
             this.ncRecord.ncProject = selectedRow[0].project;
         }
+        this.dataModified();
     }
 
     openStepOrderFindForm() {
