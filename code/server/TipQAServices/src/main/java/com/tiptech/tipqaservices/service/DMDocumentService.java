@@ -1,4 +1,4 @@
-// LINT_TAG 565E419E316B341950F14F6C73D4F08445A2D41631CC0A30C55D02D7124BB12D
+// LINT_TAG 8540172BD642511EEAE4CEB8E2D47E93E05A4F7AD6AABE77EAF33FD92B7DCB09
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -580,30 +580,38 @@ public class DMDocumentService {
         dmAttachReq.setDmsn( req.getDmsn() );
         dmAttachReq.setFilename( req.getFilename() );
         dmAttachReq.setAtRev( 0 );
-        AttachmentResponseDTO dmAttachResponse;
-        try {
-            dmAttachResponse = attachmentsDAO.getDMAttachment( dmAttachReq );
-        } catch ( SQLException e ) {
-            response.setMessage( e.getMessage() );
-            return response;
-        }
         AttachmentUpdateRequestDTO attachUpdateReq = new AttachmentUpdateRequestDTO();
+        if (req.isDmTemplate()) {
+            try {
+                AttachmentResponseDTO dmAttachResponse = attachmentsDAO.getDMAttachment(dmAttachReq);
+                if (dmAttachResponse == null || dmAttachResponse.getAttachment() == null || dmAttachResponse.getAttachment().length == 0) {
+                    response.setMessage("NO_ATTACH_FOUND");
+                    return response;
+                }
+                attachUpdateReq.setStoreDoc( "F" );
+                attachUpdateReq.setAttachment( dmAttachResponse.getAttachment() );
+            } catch (SQLException e) {
+                response.setMessage(e.getMessage());
+                return response;
+            }
+        } else {
+            attachUpdateReq.setStoreDoc( "T" );
+            attachUpdateReq.setDmsn(req.getDmsn());
+            attachUpdateReq.setDmsnBusinessUnit(req.getDmsnBusinessUnit());
+            attachUpdateReq.setDocRev( req.getDocRev() );
+        }
+
         attachUpdateReq.setUpdateKind( UpdateKind.Insert );
         attachUpdateReq.setAttachmentGrp( req.getAttachmentGrp() );
         attachUpdateReq.setReuseAttachGrp( req.isReuseAttachGrp() );
         attachUpdateReq.setFilename( req.getFilename() );
-        attachUpdateReq.setDmsn( req.getDmsn() );
-        attachUpdateReq.setDmsnBusinessUnit( req.getDmsnBusinessUnit() );
         attachUpdateReq.setBusinessUnit( req.getBusinessUnit() );
-        attachUpdateReq.setDocRev( req.getDocRev() );
         attachUpdateReq.setDocViewed( "F" );
         attachUpdateReq.setProprietary( req.getProprietary().equals( "T" ) ? "T" : "F" );
         attachUpdateReq.setAtSn( 0 );
         attachUpdateReq.setAtRev( 0 );
         attachUpdateReq.setStoreFile( "T" );
-        attachUpdateReq.setStoreDoc( "T" );
         attachUpdateReq.setModuleType( req.getModuleType() );
-        attachUpdateReq.setAttachment( dmAttachResponse.getAttachment() );
         attachUpdateReq.setLoginId(userInfo.getLoginId());
         AttachmentResponseDTO attachUpdateResponse;
         try {
