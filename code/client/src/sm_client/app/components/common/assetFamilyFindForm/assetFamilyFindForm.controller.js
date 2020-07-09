@@ -1,4 +1,4 @@
-// LINT_TAG 6508CF3A1532DEEF368D24D3617B6DA43A1E72EB31FD6D4968AFE6F51B1DF9E6
+// LINT_TAG ECDEE84280D3C950471171E62E110F77D61C23BA43AA47297670469BBB823EF5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -25,6 +25,13 @@ class AssetFamilyFindFormController {
     }
 
     initialize() {
+        $('#assetFamilyQuery').find('.modal-content').resizable({});
+        $('#assetFamilyQuery').find('.modal-dialog').draggable();
+        $('#assetFamilyQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.assetFamilyListGridConfig = this.getAssetFamilyListGridConfig();
         this.assetFamilyListGridData = [];
         this.findForm = {};

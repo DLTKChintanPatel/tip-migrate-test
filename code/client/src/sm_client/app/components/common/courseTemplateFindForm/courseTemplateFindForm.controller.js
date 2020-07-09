@@ -1,4 +1,4 @@
-// LINT_TAG D9562EA01C1140DBAEA982AD12946FB10CAE0F7532753C446EAB25CC2CB4E449
+// LINT_TAG F1D3B42AE2FD279E95491EFD5A39878315C0571054943EE85202CFC93EC523E7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -19,6 +19,13 @@ class CourseTemplateFindFormController {
     }
 
     initialize() {
+        $('#courseTemplateQuery').find('.modal-content').resizable({});
+        $('#courseTemplateQuery').find('.modal-dialog').draggable();
+        $('#courseTemplateQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.courseTemplateListGridConfig = this.getCourseTemplateListGridConfig();
         this.courseTemplateListGridData = [];
         this.findForm = {};

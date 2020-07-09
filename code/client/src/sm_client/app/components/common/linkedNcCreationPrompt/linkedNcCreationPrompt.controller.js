@@ -1,4 +1,4 @@
-// LINT_TAG C0AE8F8A2D5908B108024F8D094F386F3F657C005397D023E9F209E7DCCD7120
+// LINT_TAG 7AD3C7C70752CDD9538D7CA773A6C21FF64AC7838BC167B00694C69E66B84A8B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -19,6 +19,20 @@ class LinkedNcCreationPromptController {
         this.letterDataGridContainer = 'serialListDataGridContainer';
         this.letterDataGridConfig = this.getLetterDataGridConfig();
         componentScope = this;
+        let ids = [
+            '#ncTypeModal',
+            '#warningMessLinedNcCreate',
+            '#letterSelectForNc'
+        ];
+        for (let id of ids) {
+            $(id).find('.modal-content').resizable({});
+            $(id).find('.modal-dialog').draggable();
+            $(id).on('show.bs.modal', function () {
+                $(this).find('.modal-body').css({
+                    'max-height': '100%'
+                });
+            });
+        }
     }
 
     setup( params ) {

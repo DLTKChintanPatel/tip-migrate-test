@@ -1,4 +1,4 @@
-// LINT_TAG 4651215101B1B50B7758BBB6FFAB292E3F2D1E84FB4AF25CC5DCE0976EB35A5D
+// LINT_TAG 206250E5A97981D7F4B1CEED38B31A9152AC0D084A30FC75CE2EAAA549A29424
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -23,6 +23,13 @@ class CaTaskPlanTemplateFindFormController {
     }
 
     initialize() {
+        $('#caTaskPlanTemplateQuery').find('.modal-content').resizable({});
+        $('#caTaskPlanTemplateQuery').find('.modal-dialog').draggable();
+        $('#caTaskPlanTemplateQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.caTaskPlanTemplateUpperListGridConfig = this.getCaTaskPlanTemplateUpperListGridConfig();
         this.caTaskPlanTemplateUpperListGridData = [];
         this.caTaskPlanTemplateLowerListGridConfig = this.getCaTaskPlanTemplateLowerListGridConfig();

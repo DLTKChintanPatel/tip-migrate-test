@@ -1,4 +1,4 @@
-// LINT_TAG AF0BA5305550D88FA500360BDB2D460ECDA408B6DCFE9EC7D32B30EFC5A88904
+// LINT_TAG D0A5B832179B0A2540016AA098F8B44F1E17778D6550C3A59949586C37D46DB3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -44,6 +44,13 @@ class ComplaintFindFormController {
     }
 
     initialize() {
+        $('#complaintFindFormQuery').find('.modal-content').resizable({});
+        $('#complaintFindFormQuery').find('.modal-dialog').draggable();
+        $('#complaintFindFormQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.complaintListGridConfig = this.getComplaintListGridConfig();
         this.complaintListGridData = [];
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");

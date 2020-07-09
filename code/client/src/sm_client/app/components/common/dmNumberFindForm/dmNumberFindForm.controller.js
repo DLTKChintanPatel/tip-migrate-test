@@ -1,4 +1,4 @@
-// LINT_TAG A369B88D7C37261E18550C905D62B2C1F255F30587E75FED8D1F807ED1DB59C1
+// LINT_TAG 5CECB9C5E850C796B1EE8312C2EBD914AAB24DB37332D6E1CD7D537C859DC4E0
 'use strict';
 import $log from 'hlog';
 import GridController, { gridDoubleClick, getGridInstance } from '../../grid/grid.controller';
@@ -17,6 +17,13 @@ class openDmNumberFindFormController {
     }
 
     initialize() {
+        $('#dmNumberQuery').find('.modal-content').resizable({});
+        $('#dmNumberQuery').find('.modal-dialog').draggable();
+        $('#dmNumberQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.dmNumberListGridConfig = this.getDmNumberListGridConfig();
         this.dmNumberListGridData = [];
         this.findForm = {};

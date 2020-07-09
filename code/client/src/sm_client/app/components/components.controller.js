@@ -1,4 +1,4 @@
-// LINT_TAG 918B51A0E140CB9CE90EEE83CB41517E5AED82134BB075E1AF03F584FF98B0B3
+// LINT_TAG 976229699FDFD7C66A372BF66996E0192583D570BE3899DA96E69B01736C7BD3
 /**
  * Base controller class
  */
@@ -134,6 +134,26 @@ class ComponentController {
             //     this.logout(true);    //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             // }
         };
+
+        setTimeout(() => {
+            $('.modal-content').resizable({});
+            $('.modal-dialog').draggable();
+            $('.modal').on('show.bs.modal', function () {
+                $(this).find('.modal-body').css({
+                    'max-height': '100%'
+                });
+            });
+            $('.modal2').on('show.bs.modal', function () {
+                $(this).find('.modal-body').css({
+                    'max-height': '100%'
+                });
+            });
+            $('.modal3').on('show.bs.modal', function () {
+                $(this).find('.modal-body').css({
+                    'max-height': '100%'
+                });
+            });
+        }, 100);
     }
 
     initLanguage($timeout) {

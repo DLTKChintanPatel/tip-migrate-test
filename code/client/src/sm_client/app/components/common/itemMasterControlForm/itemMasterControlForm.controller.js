@@ -1,4 +1,4 @@
-// LINT_TAG DD0BF03DED65CB0FCA9854B1B535B63592D899C1D058F7A0CAD165F668A21CD
+// LINT_TAG 958CF395B170E3F563D352B7695B920B15E056B8BEB8F2A26890C87EEBD85FBA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -18,6 +18,13 @@ class ItemMasterControlFormController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.initAttachmentBars();
         this.clearData();
+        $('#itemMasterControlModal').find('.modal-content').resizable({});
+        $('#itemMasterControlModal').find('.modal-dialog').draggable();
+        $('#itemMasterControlModal').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
     }
 
     clearData () {

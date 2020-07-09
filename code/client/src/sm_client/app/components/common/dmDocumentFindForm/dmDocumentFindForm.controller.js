@@ -1,4 +1,4 @@
-// LINT_TAG 5D5AE511A7AF9A6ED9D410C6A9711C488F1102ED2117633EC110A089264A6AB1
+// LINT_TAG 8F1242ECA8419DF8677716A699F46EDB62C59E81D4445D319C2BDF7EA8BE1CD0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -39,6 +39,13 @@ class DmDocumentFindFormController extends ComponentController {
         this.findDmDocumentQuery = true;
         this.findDmDocumentQueryResult = false;
         dmTemp = this;
+        $('#dmDocumentFindFormModal').find('.modal-content').resizable({});
+        $('#dmDocumentFindFormModal').find('.modal-dialog').draggable();
+        $('#dmDocumentFindFormModal').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
     }
 
     setup () {
@@ -67,7 +74,7 @@ class DmDocumentFindFormController extends ComponentController {
 
     populateKeywordList () {
         this.keywordList = [ "" ];
-        
+
         let params = {
             "rstatus":      "A",
             "businessUnit": this.userData.businessUnit

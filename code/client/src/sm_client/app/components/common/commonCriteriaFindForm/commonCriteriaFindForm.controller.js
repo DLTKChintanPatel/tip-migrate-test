@@ -1,4 +1,4 @@
-// LINT_TAG 17E3A286327F6FD551A55FBCB06A4A56AB1CBF94504F278B191E9A07366596A3
+// LINT_TAG CF953FC75EF67359F151BDE535699492A9EE1F5B04D500742F8B46FDAB1E7D45
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -24,6 +24,13 @@ class CommonCriteriaFindFormController {
     }
 
     initialize () {
+        $('#commonCriteriaQuery').find('.modal-content').resizable({});
+        $('#commonCriteriaQuery').find('.modal-dialog').draggable();
+        $('#commonCriteriaQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.commonCriteriaListGridConfig = this.getCommonCriteriaListGridConfig();
         this.commonCriteriaListGridData = [];
         this.findForm = {};
@@ -130,7 +137,7 @@ class CommonCriteriaFindFormController {
             "dataSource": 'vm.results'
         };
         gridConfig.selection = {
-            "allowSelectAll":     false,
+            "allowSelectAll": false,
             // "showCheckBoxesMode": 'none',
         };
         gridConfig.height = 320;
