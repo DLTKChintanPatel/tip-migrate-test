@@ -1,5 +1,5 @@
 
-// LINT_TAG 9A07D83137FAB74EBB1AF9973F7578D4228013066DC06DD62DC1D055132230E5
+// LINT_TAG 4F043FCA5CBFA80AE379323DC1CB2BD785BBCBB9D1D384B9F53ED2D2E0C8A93B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8544,6 +8544,10 @@ class DataService {
 
     dmPrintReportHeader(params) {
         return this.doPut("dm/printReportHeader", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printIpLabel(params) {
+        return this.doPut("ip/downloadPDFlabel", params, undefined, { "responseType": "arraybuffer" });
     }
 
     printNcToCh(params) {

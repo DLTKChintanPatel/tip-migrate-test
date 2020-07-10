@@ -1,4 +1,4 @@
-// LINT_TAG 29023ADAAB2E9DACAFCCADF8F9A357D5D27EDB54F1A7D5BD39500BC480CD85D0
+// LINT_TAG 3E5E5B983D23FE66EC1DA858247F7768FFF4F25AD08C6D6C24BE39AEA935E5
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -536,7 +536,7 @@ class IpInspectResultController extends IpInspectController {
                         "elementType":       "date",
                         "displayLabelID":    "DATE_INSP_STARTED",
                         "isVisible":         true,
-                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T') || this.domain.lockedByOther ,
+                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T') || this.domain.lockedByOther,
                         "ngChangeEventName": "setHasChanged",
                         "dataSourceName":    "domain.inspectDetails.ipRec",
                         "bindValue":         "dateInsp"
@@ -743,7 +743,7 @@ class IpInspectResultController extends IpInspectController {
                         "elementType":       "input",
                         "displayLabelID":    "COUNTRY_ORIGIN",
                         "isVisible":         true,
-                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T') || this.domain.lockedByOther ,
+                        "isReadOnly":        !this.canEditIP() || (this.domain.inspectDetails.ipRec.inspStatus === 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T') || this.domain.lockedByOther,
                         "ngChangeEventName": "setHasChanged",
                         "dataSourceName":    "domain.inspectDetails.ipRec",
                         "bindValue":         "country"
@@ -1755,7 +1755,8 @@ class IpInspectResultController extends IpInspectController {
                     if (this.userData.businessUnitObj.printCsvLblFile == 'T') {
                         this.doDownload();
                     } else {
-                        this.messageDialogBoxService.show("NO_LABELS_DEFINED", this.enums.MESSAGE_DIALOG_BOX.OK);
+                        //this.messageDialogBoxService.show("NO_LABELS_DEFINED", this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.doLabelDownload();
                     }
                 }
             });
@@ -1763,7 +1764,7 @@ class IpInspectResultController extends IpInspectController {
             if (this.userData.businessUnitObj.printCsvLblFile == 'T') {
                 this.doDownload();
             } else {
-                this.messageDialogBoxService.show("NO_LABELS_DEFINED", this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.doLabelDownload();
             }
         }
     }
@@ -1772,6 +1773,37 @@ class IpInspectResultController extends IpInspectController {
         let form = this.constructDownloadForm();
         form.submit();
         document.body.removeChild( form );
+    }
+
+    doLabelDownload() {
+        var params = this.prepParamsForLabel();
+        if (params) {
+            this.dataService.printIpLabel(params).then(result => {
+                var contentDispositionHeader = result.headers('Content-Disposition');
+                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                var file = new Blob([ result.data ], { "type": 'octet/stream' });
+                let dllink = document.createElement('a');
+                dllink.href = window.URL.createObjectURL(file);
+                dllink.setAttribute("download", fileName);
+                document.body.appendChild(dllink);
+                dllink.click();
+                document.body.removeChild(dllink);
+            });
+        }
+    }
+
+    prepParamsForLabel() {
+        let params = {};
+        params.workOrder = this.inspectionData.ipRec.workOrder;
+        params.partNumber = this.inspectionData.ipRec.partNumber;
+        params.partRevision = this.inspectionData.ipRec.partRevision;
+        params.businessUnit = this.inspectionData.ipRec.businessUnit;
+        params.qtyAccept = this.inspectionData.ipRec.qtyAccepted;
+        params.qtyLot = this.inspectionData.ipRec.lotQty;
+        params.project = this.inspectionData.ipRec.project;
+        params.inspectDate = this.dateToFrmtDateDetailed(this.inspectionData.ipRec.dateInsp);
+        params.inspectBy = this.inspectionData.ipRec.inspBy;
+        return params;
     }
 
     constructDownloadForm () {
@@ -3218,7 +3250,7 @@ class IpInspectResultController extends IpInspectController {
     }
 
     setScreenViewOnly() {
-        let combinedArrayOfAllSection = [this.traceableView1, this.traceableView2, this.nonTraceableView1, this.nonTraceableView2, this.nonTraceableView3]
+        let combinedArrayOfAllSection = [ this.traceableView1, this.traceableView2, this.nonTraceableView1, this.nonTraceableView2, this.nonTraceableView3 ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
