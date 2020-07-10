@@ -1,4 +1,4 @@
-// LINT_TAG 69674DFA6F14FD977BA9BC1850757D20A1BFF82928483D14452AD5A913A2A7CF
+// LINT_TAG A067F511397F011FA46A4F794A0531E7BCC9D9A03B320740B4A97DF6FF5C93AA
 'use strict';
 import $log from 'hlog';
 import businessUnitPoDetail from '../businessUnitPoDetail.controller';
@@ -95,11 +95,11 @@ class agentLogController extends businessUnitPoDetail {
         gridConfig.height = 500;
         gridConfig.paging = {
             "enabled":  true,
-            "pageSize": 10
+            "pageSize": 100
         };
         gridConfig.pager = {
             "showPageSizeSelector": true,
-            "allowedPageSizes":     [ 20, 50, 100 ],
+            "allowedPageSizes":     [ 100, 300, 500, 1000, 3000 ],
             "showInfo":             true
         };
         let superOnContentReady = gridConfig.onContentReady;

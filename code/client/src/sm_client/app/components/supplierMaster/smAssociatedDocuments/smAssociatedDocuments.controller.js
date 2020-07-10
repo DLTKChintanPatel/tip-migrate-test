@@ -1,4 +1,4 @@
-// LINT_TAG A615E2C153A10F774D24C8A6F8A5E33AED8EF7281CBA615162D1131EE0119C4A
+// LINT_TAG DF3EFA6F5731626B5B9786386DC4CA24C20ED206825CB5BC12126C5913E402EC
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -740,7 +740,11 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             .then( data => {
                 $log.info( 'dmTypeList: ', data );
                 if ( data.message ) {
-                    this.warningMessage = data.message;
+                    if (this.vari[0][data.message]) {
+                        this.warningMessage = this.vari[0][data.message];
+                    } else {
+                        this.warningMessage = data.message;
+                    }
                     angular.element( '#warningMess' ).modal( 'show' );
                 } else {
                     this.smDocumentsSubmittal.dmTypeList = data.dmTypeList;
