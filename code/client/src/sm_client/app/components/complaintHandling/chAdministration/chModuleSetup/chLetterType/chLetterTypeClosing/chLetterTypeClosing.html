@@ -9,8 +9,12 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label ng-mouseenter="vm.openHelpInfo('Complimentary_Close', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMPLIMENTARY_CLOSE}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.complimentaryClose"
-                        ng-disabled='vm.isFieldReadOnly()' ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"/>
+                    <input type="text" name="compClose" list="complimentaryClose" class="form-control" maxlength='60' autocomplete="off" ng-model="vm.domain.modifiedRecord.complimentaryClose" ng-disabled="vm.isFieldReadOnly()" ng-change="vm.valueChanged()"/>
+                    <datalist id="complimentaryClose">
+                        <option value="Sincerely">Sincerely</option>
+                        <option value="Respectfully">Respectfully</option>
+                        <option value="Regards">Regards</option>
+                    </datalist>
                 </div>
             </div>
         </div>
