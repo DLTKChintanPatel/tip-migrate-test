@@ -1,4 +1,4 @@
-// LINT_TAG EADDC274E2582F1102AD0F68B60D3A4F8B3A49C978343A35853410F624605530
+// LINT_TAG 4A8E869B45683E0F8C4460E8D1B4BA325CCEAC203CFC990221D159720C6DE5BB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -367,6 +367,8 @@ class CorrectiveActionFindFormController {
 
     projectFindFormGridClickOK(rows) {
         this.findForm.project = this.singleValueFromArray(rows, 'project');
+        this.findForm.contract = this.singleValueFromArray(rows, 'contract');
+        this.findForm.priorityRating = this.singleValueFromArray(rows, 'priorityRating');
         this.handleOK('projectQuery');
     }
 

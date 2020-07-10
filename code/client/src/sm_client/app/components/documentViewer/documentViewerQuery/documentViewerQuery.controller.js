@@ -1,4 +1,4 @@
-// LINT_TAG 6D2BA66419A44E687EF310F09707C7D47D4CB889DFD247BF78279D12ACE503D9
+// LINT_TAG 725E6A2FB41A72D03A875608223F9E63F89CBFA4F1F9B02310503D14D22F1FA2
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -125,6 +125,8 @@ class DocumentViewerQueryController extends DocumentViewerController {
     projectFindFormGridClickOK ( selectedRow ) {
         angular.element( '#projectQuery' ).modal( 'hide' );
         this.dataObject.project = selectedRow[0].project;
+        this.dataObject.contract = selectedRow[0].contract;
+        this.dataObject.priorityRating = selectedRow[0].priorityRating;
     }
 
     openContractFindForm () {

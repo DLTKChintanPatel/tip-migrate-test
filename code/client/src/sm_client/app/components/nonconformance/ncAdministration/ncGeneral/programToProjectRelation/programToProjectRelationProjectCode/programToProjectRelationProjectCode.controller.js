@@ -1,4 +1,4 @@
-// LINT_TAG 1C061C04DB58B98A776DBF3C23C00F1EFA3A72D71E1EAA07650C1AF55BCA632F
+// LINT_TAG C2CB7C30AA30108571AA277081995132B0C409868469D0CD3926085062815ED2
 'use strict';
 import $log from 'hlog';
 import programToProjectRelationController from '../programToProjectRelation.controller';
@@ -350,6 +350,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
             this.saveProgramToProjectRel(data);
         } else {
             this.LocationGridkey.project = data[0].project;
+            this.LocationGridkey.priority = data[0].priorityRating;
             this.LocationGridkey.projectDesc = data[0].projectDesc;
             this.LocationGridkey.whoModified = this.userData.loginId;
             this.LocationGridkey.dateModified = this.getCurrentDate();

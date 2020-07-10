@@ -1,4 +1,4 @@
-// LINT_TAG D1EDDD225D88C3873EF512EC49BFA893085F0962060868629032C9943591A979
+// LINT_TAG E3FCE6167823B35C9944FBFBE2F2D0BE4A8358EA1193F5E976B6BD52A7DB8D88
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -479,6 +479,8 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
         angular.element('#projectQuery').modal("hide");
         if (selectedRows && selectedRows.length > 0) {
             this.record.project = selectedRows[0].project;
+            this.record.contract = selectedRows[0].contract;
+            this.record.priorityRating = selectedRows[0].priorityRating;
             this.dataModified();
         }
     }
@@ -977,16 +979,16 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
 
     generateNcStart(record) {
         let propertyMap = {
-            "modLinkSn": "snsn",
-            "workOrder": "workOrder",
-            "ncPn": "partNumber",
-            "ncPnRev": "inspectPartRevision",
+            "modLinkSn":     "snsn",
+            "workOrder":     "workOrder",
+            "ncPn":          "partNumber",
+            "ncPnRev":       "inspectPartRevision",
             "operationCode": "operation",
-            "stepOrder": "stepOrder",
-            "stepOrderSub": "stepOrderSub",
-            "ncLotQty":  "1",
-            "ncQtyNc":   "1",
-            "ncQtyInsp": "0"
+            "stepOrder":     "stepOrder",
+            "stepOrderSub":  "stepOrderSub",
+            "ncLotQty":      "1",
+            "ncQtyNc":       "1",
+            "ncQtyInsp":     "0"
         };
 
         let evaluations = [];
@@ -1011,7 +1013,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             //letterFieldName: 'ncLetter',    //Filled name of letter eg: ncLetter, chLetter
             "allowLetterSelect":           false, //If you want to create CA using multiple letter then true, else false
             "defaultLine":                 evaluations[0], //allowLetterSelect is false than set the current line as default lines
-            "serialList":                  record.serialnum ? [{"sn": record.serialnum}] : null,
+            "serialList":                  record.serialnum ? [ { "sn": record.serialnum } ] : null,
             "ncDataField":                 'ncsn', //ncsn or ncnumber in defaultLine/serialList
             "isSerialized":                record.serialnum ? true : false,
             "lotControlled":               false,

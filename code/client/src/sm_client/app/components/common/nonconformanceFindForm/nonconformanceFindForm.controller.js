@@ -1,4 +1,4 @@
-// LINT_TAG 38A1BE613275F47860C1CB63D820D7CAEBA0386F110551C3139D39B47E56A041
+// LINT_TAG 996D3654CA54F6CDB0CDF1B54386338A059CC67763C3DABC61A9CE88B5264C9A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -418,6 +418,8 @@ class NonconformanceFindFormController {
 
     projectFindFormGridClickOK(rowData) {
         this.findForm.project = rowData[0].project;
+        this.findForm.contract = rowData[0].contract;
+        this.findForm.priorityRating = rowData[0].priorityRating;
         angular.element('#projectQuery').modal('hide');
         this.handleOK('projectQuery');
     }

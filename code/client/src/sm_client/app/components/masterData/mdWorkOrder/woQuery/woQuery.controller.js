@@ -1,4 +1,4 @@
-// LINT_TAG CB4A1372BF7EA2053CADBA32B79CF5CC0D058FF78C6454ABE250D8F06B30AF23
+// LINT_TAG 53A9C4B4DE142EED716F570DE6977819B9838FCFFD7E11264E1288B6A05FD695
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -223,6 +223,8 @@ class WOQueryController extends MasterDataController {
     projectFindFormGridClickOK(rowData) {
         angular.element('#projectQuery').modal('hide');
         this.dataObject.mdProject = rowData[0].project;
+        this.dataObject.mdContract = rowData[0].contract;
+        this.dataObject.projectPriorityRating = rowData[0].priorityRating;
     }
 
     queryProductGroup() {

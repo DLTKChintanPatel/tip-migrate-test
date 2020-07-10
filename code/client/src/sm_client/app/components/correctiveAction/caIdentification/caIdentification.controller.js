@@ -1,4 +1,4 @@
-// LINT_TAG DA0F61E9220C66210D2EEA48EE44AF1AEAEE34F7F6393EBA52B702CC2875C15
+// LINT_TAG 1DD5C77CC1FA08FB93A678A1A744972799BB05D480253A20201AE7FAAF9BFDA4
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2633,6 +2633,7 @@ class CaIdentificationController extends CorrectiveActionController {
         angular.element('#projectQuery').modal('hide');
         if (this.caRecord) {
             this.caRecord.caProject = projectRowData[0].project;
+            this.caRecord.caPriority = projectRowData[0].priorityRating;
             if (projectRowData[0].contract) {
                 this.caRecord.caContract = projectRowData[0].contract;
             }

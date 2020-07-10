@@ -1,4 +1,4 @@
-// LINT_TAG B7F912129AF8FCF6B28E61FB19140CF36D3DF135EB8F8B325AD2D3A15C6E382
+// LINT_TAG E4B510E88589417B967809CA3D108F38A99B39ACC016F9F26ACD19B2125CDA83
 'use strict';
 import $log from 'hlog';
 import TraceElementStatusController from '../traceElementStatus.controller';
@@ -275,6 +275,8 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
         angular.element('#projectQuery').modal("hide");
         if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.project = selectedRows[0].project;
+            this.domain.queryObject.contract = selectedRows[0].contract;
+            this.domain.queryObject.priority = selectedRows[0].priorityRating;
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG EEC0CFA0B984089C186DC2BF8457E9381CDD047283F1E8E0C7F6C63577F5C61B
+// LINT_TAG 4C6257F9AB0CF216F4C24A46379FEA9ECC80F52E400A7698F2C46FDE912BFC7F
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1512,6 +1512,8 @@ class IpInspectIdentController extends IpInspectController {
         angular.element( '#projectQuery' ).modal( 'hide' );
         if (rowData && rowData.length > 0) {
             this.domain.inspectDetails.ipRec.project = rowData[0].project;
+            this.domain.inspectDetails.ipRec.contract = rowData[0].contract;
+            this.domain.inspectDetails.ipRec.priority = rowData[0].priorityRating;
             this.valChanged();
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG BD559344E6F55CCD98E2AFC7A3E0A240388F6CF35CD50C6DD2FE5C82B751AB14
+// LINT_TAG FE2473288629A9664389D415ADE85635BABE00FC289B2D0F35F7856E221102D
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -259,6 +259,8 @@ class ncReportsListingController extends ncReportsController {
     projectFindFormGridClickOK ( selectedRow ) {
         angular.element( '#projectQuery' ).modal( 'hide' );
         this.record.ncProject = selectedRow[0].project;
+        this.record.ncContract = selectedRow[0].contract;
+        this.record.ncPriority = selectedRow[0].priorityRating;
     }
 
     openContractFindForm () {

@@ -1,4 +1,4 @@
-// LINT_TAG AFA593DD115DA50C0795314CD683A72B2104C2CD336D544E0C93461D15C85B0E
+// LINT_TAG 40F471DFE284339073919F26C396C921347B9317C14BAC53942FC0E3C54DE159
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignments from '../serialNumAssignments.controller';
@@ -155,6 +155,8 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
         angular.element('#projectQuery').modal("hide");
         if (selectedRows && selectedRows.length > 0) {
             this.domain.selectedListRow.project = selectedRows[0].project;
+            this.domain.selectedListRow.contract = selectedRows[0].contract;
+            this.domain.selectedListRow.priorityRating = selectedRows[0].priorityRating;
             this.dataModified();
         }
     }

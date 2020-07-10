@@ -1,4 +1,4 @@
-// LINT_TAG 6D41C1453CB882D50EC2879703A8CDACAEB206343FF6807079CC60C1B9768C10
+// LINT_TAG 358DA81F84120EE3F6D87AED29B49CC067749A095D516C71D3D53969CCCADB08
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -2103,6 +2103,8 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     projectFindFormGridClickOK(rowData) {
         if (rowData && rowData.length > 0 && rowData[0] && rowData[0].project) {
             this.domain.modifiedRiIdentRec.riRecord.wdsProject = rowData[0].project;
+            this.domain.modifiedRiIdentRec.riRecord.contract = rowData[0].contract;
+            this.domain.modifiedRiIdentRec.priorityRating = rowData[0].priorityRating;
             this.valueChanged();
         }
         angular.element('#projectQuery').modal('hide');
