@@ -1,4 +1,4 @@
-// LINT_TAG 7CED81D658EAD00D321796839D2761ACCB44A459AADDA3B6384080D1F749C709
+// LINT_TAG 79E790C39B0B2D83A7EA0FB7A729E71A8868EC0586A1BB16E2666E1BFBE2E6C6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,18 +6,31 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqaservices.dto.IPInspectResultCSVGenerateRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectResultSerialDTO;
+import com.tiptech.tipqaservices.dto.IpLabelRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.util.CSVField;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.HashMap;
-import java.util.Map;
-import org.springframework.beans.factory.annotation.Autowired;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import javax.servlet.ServletContext;
+import java.io.File;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 /**
  *
  * @author tab
@@ -25,10 +38,19 @@ import org.springframework.stereotype.Service;
 @Service(value = "IPInspectResultCSVFileGenerateService")
 public class IPInspectResultCSVFileGenerateService {
     final static Logger logger = LogManager.getLogger(IPInspectResultCSVFileGenerateService.class);
-    
+
+    @Autowired
+    private GWorkOrderDAO gWorkOrderDAO;
+
+    @Autowired
+    private ReportService reportService;
+
+    @Autowired
+    private ServletContext context;
+
     @Autowired
     CSVFileGenerateService csvFileGenerateService;
-    
+
     private static List<CSVField> header;
     
     static {
@@ -100,5 +122,53 @@ public class IPInspectResultCSVFileGenerateService {
         List<Map<String, String>> entries = new ArrayList<>();
         entries.add(entry);
         return csvFileGenerateService.generateCSV(fileName, header, entries);
+    }
+
+    public ReportResponseDTO generatePDFLabel(IpLabelRequestDTO req) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ipLabel" + File.separator + "IpLabel.jasper";
+        response = fillIpLabelReport(compiledReportFilePath, req);
+        return response;
+    }
+
+    public ReportResponseDTO fillIpLabelReport(String compiledReportFilePath, IpLabelRequestDTO req) throws  JRException, IllegalArgumentException {
+
+        GWorkOrders wo = null;
+        if (StringUtils.isEmpty(req.getPartRevision()) || StringUtils.isEmpty(req.getProject())) {
+            // get work order, see if it's there
+            wo = gWorkOrderDAO.getWorkOrder(req.getWorkOrder(), req.getBusinessUnit());
+        }
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy hh:mm:ss a");
+        String strDate = df.format(req.getInspectDate());
+        Map parameters = new HashMap();
+        parameters.put("workOrder", req.getWorkOrder());
+        parameters.put("partNumber", req.getPartNumber());
+        parameters.put("qtyAccept", req.getQtyAccept().toString());
+        parameters.put("qtyLot", req.getQtyLot().toString());
+        parameters.put("inspectDate", strDate);
+        parameters.put("inspectBy", req.getInspectBy());
+
+        if (StringUtils.isEmpty(req.getPartRevision()) && wo != null) {
+            parameters.put("partRevision", wo.getPartRevision());
+        } else {
+            parameters.put("partRevision", req.getPartRevision());
+        }
+
+        if (StringUtils.isEmpty(req.getProject()) && wo != null) {
+            parameters.put("project", wo.getProject());
+        } else {
+            parameters.put("project", req.getProject());
+        }
+
+        List<String> noContent = new ArrayList<>();
+        JRBeanCollectionDataSource empty = new JRBeanCollectionDataSource(noContent);
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, empty);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "IpLabel.pdf");
+        return response;
     }
 }
