@@ -1,4 +1,4 @@
-// LINT_TAG 3671D3116595E1297CECA9A3DB57D8A1747F384E3CA45EDFD0CEFB3CADD7D188
+// LINT_TAG 52CBEE14CAD7C412CB3FD400B8676B8131A38483E864A64D3E62393BAC53CB29
 'use strict';
 import $log from 'hlog';
 import businessUnitAutoSampling from '../businessUnitAutoSampling.controller';
@@ -23,8 +23,9 @@ class scheduleController extends businessUnitAutoSampling {
         this.interfaceAgentOptionsData = {};
         this.getActiveRecords();
 
-        if (!this.objectIsEmpty(this.domain.agentData.agentOptions['TAutoSampOptions.Data'])) {
-            this.interfaceAgentOptionsData = angular.copy(this.domain.agentData.agentOptions['TAutoSampOptions.Data']);
+        let autoSamplingAgentOptions = lodash.get(this.domain.agentData, `agentOptions['TAutoSampOptions.Data']`, {});
+        if (!this.objectIsEmpty(autoSamplingAgentOptions)) {
+            this.interfaceAgentOptionsData = angular.copy(autoSamplingAgentOptions);
             this.setScheduleTime();
         }
         $scope.$on('CANCEL_AUTO_SAMPLING_CHANGES', () => {
