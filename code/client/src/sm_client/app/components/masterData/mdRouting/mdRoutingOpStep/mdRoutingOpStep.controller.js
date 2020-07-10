@@ -1,4 +1,4 @@
-// LINT_TAG 15C582841B38B5F1BE23F208774884F21AEC3F0520239D0C3F3ECB463A4E1172
+// LINT_TAG 4B18C641A2BDF90B3D4AF234FE463ECF12912FA07FC221AFCFB1BF57380A8081
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -115,7 +115,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "launchExternalType":     "N",
                 "routingSequenceId":      self.domain.routingData.routeCode.routingSequenceId,
                 "opControlInspection":    'F',
-                "opControlManufacturing": 'F',
+                "opControlManufacturing": 'T',
                 "opControlOsp":           'F',
                 "fromHost":               'F',
                 "reworkStep":             'F',
@@ -368,7 +368,7 @@ class mdRoutingOpStepController extends mdRoutingController {
             e.data.launchExternalType = "N";
             e.data.routingSequenceId = this.domain.routingData.routeCode.routingSequenceId;
             e.data.opControlInspection = 'F';
-            e.data.opControlManufacturing = 'F';
+            e.data.opControlManufacturing = 'T';
             e.data.opControlOsp = 'F';
             e.data.fromHost = 'F';
         };
@@ -560,6 +560,12 @@ class mdRoutingOpStepController extends mdRoutingController {
                             self.selectedStepCopy = angular.copy(self.selectedStep);
                         }
                         e.setValue(args.value.toUpperCase());
+                        if (args.value == "N" || args.value == "P") {
+                            self.selectedStep.opControlManufacturing = 'T';
+                            self.selectedStep.opControlInspection = 'F';
+                        } else if (args.value == "I" || args.value == "S") {
+                            self.selectedStep.opControlInspection = 'T';
+                        }
                         self.opRecordedEdited = true;
                     };
                 } else if ( e.dataField == 'deptCode' ) {
