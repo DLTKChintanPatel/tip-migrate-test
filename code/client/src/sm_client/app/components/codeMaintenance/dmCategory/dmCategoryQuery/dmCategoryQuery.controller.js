@@ -1,12 +1,12 @@
-// LINT_TAG 7C804618A97A487AC5E0BB63A29AB9367B02BA9B8BD4E56B3B8EBC094938A1F0
+// LINT_TAG B3D6953AE972F78B5B1DA00F97738050CB46D7DA20E941E0489D969E28D90130
 'use strict';
 import DMCategoryController from './../dmCategory.controller';
 
 class DMCategoryQueryController extends DMCategoryController {
-    constructor(dataService, $state, $q, $scope, //For Component
+    constructor(dataService, $state, $stateParams, $q, $scope, //For Component
         dmcategorydomain, dmcategoryservice, $timeout, messageDialogBoxService, //For Base
         dmCategoryQueryService /*For DM category query */) {
-        super('dmCategoryQuery', dataService, $state, $q, $scope, //For component
+        super('dmCategoryQuery', dataService, $state, $stateParams, $q, $scope, //For component
             dmcategorydomain, dmcategoryservice, $timeout, messageDialogBoxService /*For Base*/);
 
         //Default properties
