@@ -10129,3 +10129,4 @@ PART_NUMBER_ANY = Part Number - Any
 NO_ATTACH_FOUND = No attachment found.
 TRACEABLE_ELEMENTS = Traceable Elements
 WARN_IF_TOOL_IS_PART=Warn If asset is Part of a Test Station Upon Check Out By Employee
+NO_DOCUMENT_TYPES_HAVE_BEEN_CONFIGURED_FOR_DOCUMENT_SUBMITTAL = No Document Types have been configured for Document Submittal

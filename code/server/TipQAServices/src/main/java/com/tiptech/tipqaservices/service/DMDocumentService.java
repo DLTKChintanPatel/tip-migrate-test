@@ -1,4 +1,4 @@
-// LINT_TAG 5B53B28C5151E371EE48441D4E3871DE19DE62FA08F14EBE36C75C2918BE17B4
+// LINT_TAG 31BFAAEA8B0662C59802B158A1F21E31FFB9C4A66EF09457C7B7CC4F3BA1B812
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -372,7 +372,7 @@ public class DMDocumentService {
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> dmTypes = allowDenyMap.get( "DMTypesCreate" );
         if(dmTypes == null || dmTypes.isEmpty()) {
-            throw new IllegalStateException(PropertyUtil.getString("NO_DOC_TYPE_DEFINED"));        
+            throw new IllegalStateException(PropertyUtil.getString("NO_DOCUMENT_TYPES_HAVE_BEEN_CONFIGURED_FOR_DOCUMENT_SUBMITTAL"));
         }
         List<DmType> dmTypeList = dmTypeDAO.getDmTypeList( request.getBusinessUnit(), dmTypes );
         DMTypeListResponseDTO response = new DMTypeListResponseDTO();
