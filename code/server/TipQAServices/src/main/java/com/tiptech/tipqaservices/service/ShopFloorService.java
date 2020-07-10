@@ -1,4 +1,4 @@
-// LINT_TAG A4D2B5AAB90ABB84AB4EB900BDE16DB36137E83C4599D00D266FC5BBE0A44B82
+// LINT_TAG 694C190A6DFCEC63C54AB70D0FFD976D72E9784C1C332CE67463999A8B1BEB49
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3181,7 +3181,8 @@ public class ShopFloorService {
                     gRouteCodeOld.getPlanNumber(),
                     gRouteCodeOld.getPlanRevision(),
                     gRouteCodeOld.getMrpRouteRev(),
-                    gRouteCodeOld.getAlternate());
+                    gRouteCodeOld.getAlternate(),
+                    gRouteCodeOld.getRoutingSequenceId());
             
             for(GRouteOperationSteps gRouteOperationStepsOld: gRouteOperationStepsOldList){
                 GRouteOperationSteps gRouteOperationStepsNew = new GRouteOperationSteps();
