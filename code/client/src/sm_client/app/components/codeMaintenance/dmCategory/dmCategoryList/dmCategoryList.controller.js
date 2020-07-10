@@ -1,14 +1,14 @@
-// LINT_TAG E1FB924C2DA6E2C39FE61408513C850A8E7C6858449594FA9C5BE84033CBA829
+// LINT_TAG AA7CA3445081C4B31A3AE3F3C1136E1DCF6DEDA8411D60B7918118350B36F28D
 'use strict';
 import DMCategoryController from './../dmCategory.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 
 class DMCategoryListController extends DMCategoryController {
-    constructor(dataService, $state, $q, $scope, //For Component
+    constructor(dataService, $state, $stateParams, $q, $scope, //For Component
         dmcategorydomain, dmcategoryservice, $timeout, messageDialogBoxService, //For Base
         dmCategoryListService /*For DM category List*/) {
-        super('dmCategoryList', dataService, $state, $q, $scope, //For component
+        super('dmCategoryList', dataService, $state, $stateParams, $q, $scope, //For component
             dmcategorydomain, dmcategoryservice, $timeout, messageDialogBoxService/*For Base*/);
         super.activate();
 
@@ -22,12 +22,12 @@ class DMCategoryListController extends DMCategoryController {
         this.dataService = dataService;
 
         this.gridParameters = {
-            "containerName":            this.enums.DM_CATEGORY_GRID_CONTAINER,
-            "stateGenericName":         this.enums.DM_CATEGORY_GRID_GENERIC_NAME,
-            "lang":                     this.vari[0],
-            "securityGroups":           this.securityGroups,
-            "savestate":                this.saveGridConfigOkClick,
-            "deletestate":              this.onGridConfigDeleteClick
+            "containerName":    this.enums.DM_CATEGORY_GRID_CONTAINER,
+            "stateGenericName": this.enums.DM_CATEGORY_GRID_GENERIC_NAME,
+            "lang":             this.vari[0],
+            "securityGroups":   this.securityGroups,
+            "savestate":        this.saveGridConfigOkClick,
+            "deletestate":      this.onGridConfigDeleteClick
         };
 
         this.gridParameters.gridConfig = this.getListGridConfig(this);

@@ -1,11 +1,12 @@
-// LINT_TAG 170F7F9CBABA82D772E1D983117E028D99D6D732DB0A4828CE1C80464ACE77C5
+// LINT_TAG 609A6D3CBD7F02A74EDDB77DEDA0BA826EB5CF41D64115A194F1B56CB7AFED51
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class DMCategoryController extends ComponentController {
     constructor(name, dataService, $state, $stateParams, $q, $scope, dmcategorydomain, dmcategoryservice, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $stateParams, $q, $scope);
+        //super(name, dataService, $state, $stateParams, $q, $scope);
+        super(name, dataService, $state, $q, $scope, dmcategorydomain);
 
         this.domain = dmcategorydomain;
         this.scope = $scope;

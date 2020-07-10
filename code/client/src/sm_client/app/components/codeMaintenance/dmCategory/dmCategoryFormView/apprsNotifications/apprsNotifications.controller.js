@@ -1,4 +1,4 @@
-// LINT_TAG E00C9574620CA89C5F87CD104C2E3DCBD2572B2B430FBECD05F4F93D620D676F
+// LINT_TAG 9A086809022F1F639604E7F048384148A84D9406260217B9B3FD3E6CD72E5EAD
 'use strict';
 import $log from 'hlog';
 import DMCategoryFormViewController from './../dmCategoryFormView.controller';
@@ -17,7 +17,7 @@ class ApprsNotificationsController extends DMCategoryFormViewController {
         this.apprsNotificationsService = apprsnotificationsservice;
         this.domain = apprsnotificationsdomain;
         super.activate();
-        
+
         let self = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self.vari = self.dataService.returnLanguage();
@@ -50,17 +50,16 @@ class ApprsNotificationsController extends DMCategoryFormViewController {
 
     setUserAccess() {
         this.screenIsViewOnly = false;
-        if(this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
+        if (this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
             this.screenIsViewOnly = (this.userData.businessUnit != this.segmentRecord.businessUnit);
             this.domain.createNewDisable = false;
-            this.domain.deleteDisable = this.screenIsViewOnly? true : false;
+            this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
         } else {
             // empty record
             this.domain.deleteDisable = true;
             if (this.isNew) {
                 this.screenIsViewOnly = false;
                 this.domain.createNewDisable = true;
-                
             } else {
                 this.screenIsViewOnly = true;
                 this.domain.createNewDisable = false;
@@ -69,9 +68,8 @@ class ApprsNotificationsController extends DMCategoryFormViewController {
         if (this.domain.viewOnly) {
             this.screenIsViewOnly = true;
         }
-        
     }
-    
+
     loadData () {
         $log.info("loadData");
         if (this.domain.currentSelectedRecord) {
@@ -97,12 +95,12 @@ class ApprsNotificationsController extends DMCategoryFormViewController {
 
     saveFormData() {
         if (!this.segmentRecord.apprsNotifications) {
+            //empty block lint fix
         } else {
             this.saveRecord(this.segmentRecord).then( () => {
                 this.loadData();
                 this.setUserAccess();
             });
-            
         }
     }
 
@@ -147,8 +145,6 @@ class ApprsNotificationsController extends DMCategoryFormViewController {
         }
         return doLogout;
     }
-    
-  
 }
 
 export default ApprsNotificationsController;
