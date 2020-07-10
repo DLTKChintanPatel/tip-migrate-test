@@ -1,4 +1,4 @@
-// LINT_TAG EDA99D91516BD42B6C55B59AF6C67210E42CF761E011F6E72EF7B6D1EC7CA500
+// LINT_TAG 826B7D71C646D2AE18F3024BC5EA4F50C7FDC7F1B899BAA22313CD7EC73920BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dto.QFieldDTO;
 import com.tiptech.tipqadatamodel.dto.TestQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TestQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.GDashboardConfigWebQuery;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.QueryProcess;
 import com.tiptech.tipqaservices.dto.ColumnListResponseDTO;
@@ -446,6 +447,19 @@ public class DashboardController {
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dashboard/testDefinedQuery", method = RequestMethod.PUT)
+    public @ResponseBody TestQueryResponseDTO testDefinedQuery(@RequestBody GDashboardConfigWebQuery request) {
+        TestQueryResponseDTO response = new TestQueryResponseDTO();;
+        try{
+            response = dashboardService.testDefinedQuery(request);
+            return response;
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response.setMessage(PropertyUtil.getString("SQL_ERROR").replace("%s%", e.getMessage()));
         }
         return response;
     }

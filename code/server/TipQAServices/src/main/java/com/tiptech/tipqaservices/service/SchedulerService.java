@@ -1,4 +1,4 @@
-// LINT_TAG 403620595BEFE5D2405C46BCC0BFA1FC2B2CECFD120A14305D292C2D04992AFA
+// LINT_TAG 8BBA3BB830EA8D73B4C189EB6A7CE2A314D16827B6EC24A9E7FBED49D0313D8C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -156,7 +156,7 @@ private void scheduleOverdueJobs() {
 
             if ("T".equals(request.getIsDefined())) {
                 GDashboardConfigWebQuery q = objectMapper.readValue(sr, GDashboardConfigWebQuery.class);
-                value = getValueForDefinedConfig(q, queryClob, response);
+                value = getValueForDefinedConfig(q, response);
                 columnList = q.getColumnList();
                 aggregate = q.getAggregate();
             } else {
@@ -184,7 +184,7 @@ private void scheduleOverdueJobs() {
         }
     }
 
-    private String formatValueQuery(GDashboardConfigWebQuery q, QueryOptionsDTO queryOptions) throws JsonProcessingException {
+    public String formatValueQuery(GDashboardConfigWebQuery q, QueryOptionsDTO queryOptions) throws JsonProcessingException {
         StringBuilder query = new StringBuilder(2048);
         String dbField;
         String tableName = "";
@@ -358,9 +358,9 @@ private void scheduleOverdueJobs() {
         return delay;
     }
 
-    private Long getValueForDefinedConfig(GDashboardConfigWebQuery q, String queryClob, List<Object[]> response) {
+    private Long getValueForDefinedConfig(GDashboardConfigWebQuery q, List<Object[]> response) {
         try {
-            QueryOptionsDTO qOptions = dashboardService.processQuery(q.getQueryType(), queryClob);
+            QueryOptionsDTO qOptions = dashboardService.processQuery(q);
 
             if (!StringHelper.isNullorEmpty(q.getQueryType()) && q.getColumnList().size() > 0 && q.getConditions().size() > 0) {
                 String query = formatValueQuery(q, qOptions);
