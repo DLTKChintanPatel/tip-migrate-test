@@ -1,4 +1,4 @@
-// LINT_TAG 8ADD790247130FCD1373C4781E204991A6DE79A6637A54DBCF0FCAD476BC32C6
+// LINT_TAG CFDDC7053DB513F582335FBC49C39F3C8BE402177851288D34032E48047E4ECB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
@@ -1600,7 +1600,8 @@ public class AccessControlDAO extends BaseDAO {
                             "       BUSINESS_UNIT\n" +
                             "  FROM AM_RECORD\n" +
                             " WHERE     1 = 1\n" +
-                            "       AND (BUSINESS_UNIT IN (:businessUnitList))\n" );
+                            "       AND (BUSINESS_UNIT IN (:businessUnitList))" +
+                            "       AND (AUDIT_STATUS NOT IN ('C'))\n");
             if(!isNullorEmpty(assignedTo)){
                 sql.append( "       AND ASSIGNED_TO = :assignedTo \n");
             }
@@ -1626,7 +1627,8 @@ public class AccessControlDAO extends BaseDAO {
                             "       BUSINESS_UNIT\n" +
                             "  FROM CORRECT\n" +
                             " WHERE     1 = 1\n" +
-                            "       AND (BUSINESS_UNIT IN (:businessUnitList)) \n" );
+                            "       AND (BUSINESS_UNIT IN (:businessUnitList))" +
+                            "       AND (CA_STATUS NOT IN ('VD', 'CLS'))\n" );
             if(!isNullorEmpty(assignedTo)){
                 sql.append( "       AND CA_WHO_RESP = :assignedTo \n");
             }
@@ -1655,7 +1657,8 @@ public class AccessControlDAO extends BaseDAO {
                             "       BUSINESS_UNIT\n" +
                             "  FROM CH_IDENTIFICATION\n" +
                             " WHERE     1 = 1\n" +
-                            "       AND (BUSINESS_UNIT IN (:businessUnitList)) \n" );
+                            "       AND (BUSINESS_UNIT IN (:businessUnitList))" +
+                            "       AND (CH_STATUS NOT IN ('VD', 'CLS'))\n" );
             if(!isNullorEmpty(assignedTo)){
                 sql.append( "       AND CH_WHO_RESP = :assignedTo \n");
             }
@@ -1684,7 +1687,8 @@ public class AccessControlDAO extends BaseDAO {
                             "       BUSINESS_UNIT\n" +
                             "  FROM DM_DOCUMENT\n" +
                             " WHERE     1 = 1\n" +
-                            "       AND (BUSINESS_UNIT IN (:businessUnitList)) \n" );
+                            "       AND (BUSINESS_UNIT IN (:businessUnitList))" +
+                            "       AND (DM_STATUS NOT IN ('VD', 'CLS'))\n" );
             if(!isNullorEmpty(assignedTo)){
                 sql.append( "       AND WHO_RESP = :assignedTo \n");
             }
@@ -1713,7 +1717,8 @@ public class AccessControlDAO extends BaseDAO {
                             "       BUSINESS_UNIT\n" +
                             "  FROM NONCONFORM\n" +
                             " WHERE     1 = 1\n" +
-                            "       AND (BUSINESS_UNIT IN (:businessUnitList)) \n" );
+                            "       AND (BUSINESS_UNIT IN (:businessUnitList))" +
+                            "       AND (NC_STATUS NOT IN ('VD', 'CLS'))\n" );
             if(!isNullorEmpty(assignedTo)){
                 sql.append( "       AND NC_WHO_RESP = :assignedTo \n");
             }
@@ -1742,7 +1747,8 @@ public class AccessControlDAO extends BaseDAO {
                             "       BUSINESS_UNIT\n" +
                             "  FROM SPR_IDENTIFICATION\n" +
                             " WHERE     1 = 1\n" +
-                            "       AND (BUSINESS_UNIT IN (:businessUnitList)) \n" );
+                            "       AND (BUSINESS_UNIT IN (:businessUnitList))" +
+                            "       AND (SPR_STATUS NOT IN ('VD', 'CLS'))\n" );
             if(!isNullorEmpty(assignedTo)){
                 sql.append( "       AND WHO_RESP = :assignedTo \n");
             }

@@ -10131,3 +10131,4 @@ UPDATE_SELECTED_RECORDS_TO = Update Selected Records To
 YOU_ARE_ABOUT_TO_UPDATE_RECORDS_DO_YOU_WISH_TO_CONTINUE = You are about to update %1% records. Do you wish to continue?
 DUPLICATE_PLAN_EXISTS_WITH_PART_NUMBER_PART_REVISION_ALTERNATE_AND_MRP_REVISION = Duplicate plan %planNumber% exists with Part Number: %partNumber%, Part Revision %partRevision%, Alternate %alternate% and MRP Revision: %mrpRouteRev%
 PART_NUMBER_ANY = Part Number - Any
+NO_ATTACH_FOUND = No attachment found.

@@ -1,4 +1,4 @@
-// LINT_TAG C36F641C9E7C67C4C0E30480ECC8CE304303A7EB2BCA86CFE3379942C28224B4
+// LINT_TAG 3292A08E8DBD48F5287BA53FFCB9A19C06D5E7B32ACE9C94FA87E42C3FE5633
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6444,7 +6444,7 @@ public class InterfaceToTipQaDataService {
             if (!EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && !alreadyProcessedHostOrderNumber) {
                 srReceiverDAO.updateSaveSrReceiver(srReceiver, isNewSrReceiberRecord);
                 if (isCombined) {
-                    srReceiverDAO.updateSrReceiverRecordWithReiptNum(receiptNumParam, stgReceiver.getReceiverNum(),
+                    srReceiverDAO.updateSrReceiverRecordWithReceiptNum(receiptNumParam, riRecord.getReceiverNum(),
                             businessUnit);
                 }
             }

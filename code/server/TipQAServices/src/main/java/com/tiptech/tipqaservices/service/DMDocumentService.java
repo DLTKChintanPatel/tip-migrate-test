@@ -1,4 +1,4 @@
-// LINT_TAG BA6C24E55318FA0D5A5B4E2B1AE6E02AF5F726C3C1535AB3E3AF51F892F320E
+// LINT_TAG 5B53B28C5151E371EE48441D4E3871DE19DE62FA08F14EBE36C75C2918BE17B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -580,30 +580,38 @@ public class DMDocumentService {
         dmAttachReq.setDmsn( req.getDmsn() );
         dmAttachReq.setFilename( req.getFilename() );
         dmAttachReq.setAtRev( 0 );
-        AttachmentResponseDTO dmAttachResponse;
-        try {
-            dmAttachResponse = attachmentsDAO.getDMAttachment( dmAttachReq );
-        } catch ( SQLException e ) {
-            response.setMessage( e.getMessage() );
-            return response;
-        }
         AttachmentUpdateRequestDTO attachUpdateReq = new AttachmentUpdateRequestDTO();
+        if (req.isDmTemplate()) {
+            try {
+                AttachmentResponseDTO dmAttachResponse = attachmentsDAO.getDMAttachment(dmAttachReq);
+                if (dmAttachResponse == null || dmAttachResponse.getAttachment() == null || dmAttachResponse.getAttachment().length == 0) {
+                    response.setMessage("NO_ATTACH_FOUND");
+                    return response;
+                }
+                attachUpdateReq.setStoreDoc( "F" );
+                attachUpdateReq.setAttachment( dmAttachResponse.getAttachment() );
+            } catch (SQLException e) {
+                response.setMessage(e.getMessage());
+                return response;
+            }
+        } else {
+            attachUpdateReq.setStoreDoc( "T" );
+            attachUpdateReq.setDmsn(req.getDmsn());
+            attachUpdateReq.setDmsnBusinessUnit(req.getDmsnBusinessUnit());
+            attachUpdateReq.setDocRev( req.getDocRev() );
+        }
+
         attachUpdateReq.setUpdateKind( UpdateKind.Insert );
         attachUpdateReq.setAttachmentGrp( req.getAttachmentGrp() );
         attachUpdateReq.setReuseAttachGrp( req.isReuseAttachGrp() );
         attachUpdateReq.setFilename( req.getFilename() );
-        attachUpdateReq.setDmsn( req.getDmsn() );
-        attachUpdateReq.setDmsnBusinessUnit( req.getDmsnBusinessUnit() );
         attachUpdateReq.setBusinessUnit( req.getBusinessUnit() );
-        attachUpdateReq.setDocRev( req.getDocRev() );
         attachUpdateReq.setDocViewed( "F" );
         attachUpdateReq.setProprietary( req.getProprietary().equals( "T" ) ? "T" : "F" );
         attachUpdateReq.setAtSn( 0 );
         attachUpdateReq.setAtRev( 0 );
         attachUpdateReq.setStoreFile( "T" );
-        attachUpdateReq.setStoreDoc( "T" );
         attachUpdateReq.setModuleType( req.getModuleType() );
-        attachUpdateReq.setAttachment( dmAttachResponse.getAttachment() );
         attachUpdateReq.setLoginId(userInfo.getLoginId());
         AttachmentResponseDTO attachUpdateResponse;
         try {
@@ -2882,36 +2890,42 @@ public class DMDocumentService {
                 trailing = trailing + aPart;
             }
         }
-        StringBuilder end = new StringBuilder(trailing);
-        char last = trailing.charAt(trailing.length()-1);
-        if(last == 'Z'){
-          if(trailing.length() > 1){
-            char sndLast = trailing.charAt(trailing.length()-2);
-            last ='A';
-            end.setCharAt(trailing.length()-1, last);
-            if(sndLast == 'Z'){
-              if(trailing.length() > 2){
-                char trdLast = trailing.charAt(trailing.length()-3);
-                sndLast ='A';
-                end.setCharAt(trailing.length()-2, sndLast);
-                trdLast+=1;
-                end.setCharAt(trailing.length()-3, trdLast);
-              } else {
-                end = new StringBuilder("AAA");
-              }
-            } else {
-              sndLast+=1;
-              end.setCharAt(trailing.length()-2, sndLast);
-            }
-          } else {
-            end = new StringBuilder("AA");
-          }
-        } else {
-          last+=1;
-          end.setCharAt(trailing.length()-1, last);
+        try {
+            Long value = Long.valueOf(leading, 10);
+            return (value + 1) + "A";
+        } catch (NumberFormatException e) {
+            return "1A";
         }
-        String response = leading + end;
-        return response;
+//        StringBuilder end = new StringBuilder(trailing);
+//        char last = trailing.charAt(trailing.length()-1);
+//        if(last == 'Z'){
+//          if(trailing.length() > 1){
+//            char sndLast = trailing.charAt(trailing.length()-2);
+//            last ='A';
+//            end.setCharAt(trailing.length()-1, last);
+//            if(sndLast == 'Z'){
+//              if(trailing.length() > 2){
+//                char trdLast = trailing.charAt(trailing.length()-3);
+//                sndLast ='A';
+//                end.setCharAt(trailing.length()-2, sndLast);
+//                trdLast+=1;
+//                end.setCharAt(trailing.length()-3, trdLast);
+//              } else {
+//                end = new StringBuilder("AAA");
+//              }
+//            } else {
+//              sndLast+=1;
+//              end.setCharAt(trailing.length()-2, sndLast);
+//            }
+//          } else {
+//            end = new StringBuilder("AA");
+//          }
+//        } else {
+//          last+=1;
+//          end.setCharAt(trailing.length()-1, last);
+//        }
+//        String response = leading + end;
+//        return response;
      }
     
     public DmGetDocumentSubscriptionRelResponseDTO getDocumentSubscriptionRel(

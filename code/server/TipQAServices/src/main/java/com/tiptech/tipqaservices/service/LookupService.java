@@ -1,4 +1,4 @@
-// LINT_TAG D893C236DC3E73A4062FAFC2101B2EA6453A1875B798815D98E0E5DCE923C43D
+// LINT_TAG D06F9D804664A2669C4CDB85EB0F52D094CDA083F1631C0587827FD3E7C1A92
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -544,7 +544,7 @@ public class LookupService {
             supplierRecordData.setToolMfgOnly((String) temp[9]);
             supplierRecordData.setSubtierType((String) temp[10]);
             supplierRecordData.setSupplierStatus((String) temp[11]);
-            supplierRecordData.setSiteCode((String) temp[13]);
+            //supplierRecordData.setSiteCode((String) temp[13]);
             supplierList.add(supplierRecordData);
         }
         response.setgVendorDataList(supplierList);
