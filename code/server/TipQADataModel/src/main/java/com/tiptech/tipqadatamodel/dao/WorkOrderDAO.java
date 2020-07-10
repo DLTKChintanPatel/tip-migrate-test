@@ -1,4 +1,4 @@
-// LINT_TAG C3D7B57485699FDBA4B54A15F1CC1BA00413AA4238AA2330333B0044BDC5F00F
+// LINT_TAG 8FF1702D9A731B23ABD7830B42174D1E5047E7EAD35F1A8B4EBAB5234058D343
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1460,9 +1460,9 @@ public class WorkOrderDAO extends BaseDAO {
     public List<WorkOrderQueryResult> getWorkOrderQueryList(WorkOrderQueryRequestDTO req, List<String> buList, List<String> approvalGroup, boolean ignorWildCard) {
         StringBuilder sb = new StringBuilder(2048);
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-            sb.append("SELECT  ");
+            sb.append("SELECT DISTINCT  ");
         }else{
-            sb.append("SELECT  TOP(1000) ");
+            sb.append("SELECT DISTINCT TOP(1000) ");
         }
         sb.append("G_WORK_ORDERS.WORK_ORDER, \n ");
         sb.append("G_WORK_ORDERS.PART_NUMBER, \n ");
@@ -1556,6 +1556,18 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("INNER JOIN G_SERIAL_ASSIGN GSN ON (G_WORK_ORDERS.WORK_ORDER = GSN.WORK_ORDER) \n ");
             sb.append("      AND GSN.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
             sb.append("      AND GSN.SERIALNUM = :serialNumber \n ");
+        }
+
+        if(!isNullorEmpty(req.getGroupNumber())) {
+            sb.append("INNER JOIN G_WORK_ORDER_OPERATION_STEPS WOS \n ");
+            sb.append("      ON G_WORK_ORDERS.WORK_ORDER = WOS.WORK_ORDER \n ");
+            sb.append("         AND G_WORK_ORDERS.BUSINESS_UNIT = WOS.BUSINESS_UNIT \n ");
+            sb.append("INNER JOIN SFE_WORK_ORDER_GROUPS \n ");
+            sb.append("       ON SFE_WORK_ORDER_GROUPS.SNSN = (SELECT MIN(STEP_SN) FROM G_WORK_ORDER_OPERATION_STEPS WOS_B \n ");
+            sb.append("                                         WHERE WOS_B.OPERATION_CODE = WOS.OPERATION_CODE \n ");
+            sb.append("                                             AND WOS_B.STEP_ORDER = WOS.STEP_ORDER \n ");
+            sb.append("                                             AND WOS_B.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB \n ");
+            sb.append("                                             AND WOS_B.BUSINESS_UNIT = WOS.BUSINESS_UNIT) \n ");
         }
         
         if(req.isIsFromDashboard()) {
@@ -1784,6 +1796,12 @@ public class WorkOrderDAO extends BaseDAO {
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sb.append("AND ROWNUM <= 1000 \n ");
         }
+
+        if ( !isNullorEmpty( req.getGroupNumber() ) ) {
+            sb.append("AND SFE_WORK_ORDER_GROUPS.GROUP_NUMBER ");
+            sb.append( (( !ignorWildCard && req.getGroupNumber().contains("%") || req.getGroupNumber().contains("_")) ) ? "LIKE" : "=" );
+            sb.append(" :groupNumber \n ");
+        }
         
         sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER");
         
@@ -1952,6 +1970,10 @@ public class WorkOrderDAO extends BaseDAO {
         if(req.isIsFromDashboard()) {
             query.setParameter("businessUnit", req.getBusinessUnit());
             query.setParameterList("approvalGroup", approvalGroup);
+        }
+
+        if(!isNullorEmpty(req.getGroupNumber())) {
+            query.setParameter("groupNumber", req.getGroupNumber());
         }
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();

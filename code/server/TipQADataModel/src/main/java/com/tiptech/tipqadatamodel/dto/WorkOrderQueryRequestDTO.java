@@ -1,4 +1,4 @@
-// LINT_TAG FAE347B7FB38443582EB409FD485AD2AC753AF6F026E78D6C7DD9AC163AB4FDC
+// LINT_TAG 97CF2A3CA7DA0FBF3BD2E48E0F641335C2887CB358D933F0243E38811E5C3680
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -111,6 +111,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private Long prioritySequence;
     private Long hostWorkOrderPriority;
     private int allStepCount;
+    private String groupNumber;
 
     public WorkOrderQueryRequestDTO() {
     }
@@ -616,5 +617,13 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
 
     public void setAllStepCount(int allStepCount) {
         this.allStepCount = allStepCount;
+    }
+
+    public String getGroupNumber() {
+        return groupNumber;
+    }
+
+    public void setGroupNumber(String groupNumber) {
+        this.groupNumber = groupNumber;
     }
 }
