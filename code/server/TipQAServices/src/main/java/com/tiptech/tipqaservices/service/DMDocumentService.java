@@ -1,4 +1,4 @@
-// LINT_TAG 5B53B28C5151E371EE48441D4E3871DE19DE62FA08F14EBE36C75C2918BE17B4
+// LINT_TAG E47BC7164F8A8D2B0A773E124D7163173230EC68853DDB8C8FA7DC25FB0EA7BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -372,7 +372,7 @@ public class DMDocumentService {
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> dmTypes = allowDenyMap.get( "DMTypesCreate" );
         if(dmTypes == null || dmTypes.isEmpty()) {
-            throw new IllegalStateException(PropertyUtil.getString("NO_DOC_TYPE_DEFINED"));        
+            throw new IllegalStateException(PropertyUtil.getString("NO_DOCUMENT_TYPES_HAVE_BEEN_CONFIGURED_FOR_DOCUMENT_SUBMITTAL"));
         }
         List<DmType> dmTypeList = dmTypeDAO.getDmTypeList( request.getBusinessUnit(), dmTypes );
         DMTypeListResponseDTO response = new DMTypeListResponseDTO();
@@ -546,22 +546,17 @@ public class DMDocumentService {
                 DmDocument upperLevelDm = dmDocumentDAO.getupperLevelDocument(lowerList1.getBusinessUnit(),
                         lowerList1.getChildDmsn(), true);
                 DmDocumentHist upperLevel = dmDocumentDAO.getDmDocumentHist(lowerList1.getChildDmsn(),
-                        lowerList1.getBusinessUnit(), upperLevelDm.getDmDocumentPk());
+                        lowerList1.getBusinessUnit(), upperLevelDm.getRevision());
                 DocumentFamilyTreeView tempTree = new DocumentFamilyTreeView();
-                
-                BeanUtils.copyProperties( tempTree, upperLevel );
-                tempTree.setParentId( req.getDmDocumentHistPk() );
                 if ( upperLevel != null ) {
+                    BeanUtils.copyProperties( tempTree, upperLevel );
+                    tempTree.setParentId( req.getDmDocumentHistPk() );
                     DocumentFamilyViewResponseDTO responseTemp = new DocumentFamilyViewResponseDTO();
                     responseTemp = documentFamilyViewsAll( upperLevel, showAllDocs );
                     BeanUtils.copyProperties( tempTree, upperLevel );
                     tempTree.setKeyId( upperLevel.getDmDocumentHistPk());
                     responseTree.add( tempTree );
                     responseTree.addAll( responseTemp.getDocumentFamilyTreeView() );
-                } else {
-                    //Dev Extreme required a keyId to keep from matching with upperlevel ulsn turn negative
-                    tempTree.setKeyId( ( upperLevel.getDmDocumentHistPk() * -1 ) );
-                    responseTree.add( tempTree );
                 }
             }
         }
