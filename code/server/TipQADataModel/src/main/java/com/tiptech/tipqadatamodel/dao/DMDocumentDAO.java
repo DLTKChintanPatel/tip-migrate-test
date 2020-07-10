@@ -1,4 +1,4 @@
-// LINT_TAG D5CB3E7AA6DDA22CC65CEC07B818766BEEFDD1639D632C06EAB30BCBFF9E35F
+// LINT_TAG 48FDBF082BA4625C1033F718C6F8A7CBF543E9E55B892172D307EB05A1AAE7DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2588,22 +2588,22 @@ public class DMDocumentDAO extends BaseDAO {
         return isSuccess;
     }
     
-    public DmDocumentHist getDmDocumentHist(long dmsn, String businessUnit, Long dmDocumentPk) {
+    public DmDocumentHist getDmDocumentHist(long dmsn, String businessUnit, Long revision) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 200 );
         sb.append( "SELECT hist.* \n" );
         sb.append( "FROM DM_DOCUMENT_HIST hist \n" );
         sb.append( "WHERE DMSN = :DMSN \n" );
         sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
-        sb.append( "AND DM_DOCUMENT_PK = :DM_DOCUMENT_PK \n" );
+        sb.append( "AND REVISION = :REVISION \n" );
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.setParameter( "BUSINESS_UNIT", businessUnit );
         query.setParameter( "DMSN", dmsn );
-        query.setParameter( "DM_DOCUMENT_PK", dmDocumentPk );
+        query.setParameter( "REVISION", revision );
         //Execute query and get response:
-        Object[] queryResponseList =  (Object[]) query.uniqueResult();
-        if(queryResponseList != null) {
-            DmDocumentHist record = new DmDocumentHist(queryResponseList);
+        List<Object[]> queryResponseList = query.list(); //Since DM_DOCUMENT_HIST table has no unique index we can expect query result to be unique
+        if(!queryResponseList.isEmpty()) {
+            DmDocumentHist record = new DmDocumentHist(queryResponseList.get(0));
             return record;
         } else {
             return null;

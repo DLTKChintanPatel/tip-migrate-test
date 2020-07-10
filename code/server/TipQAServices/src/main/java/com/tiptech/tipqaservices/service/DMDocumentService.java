@@ -1,4 +1,4 @@
-// LINT_TAG 31BFAAEA8B0662C59802B158A1F21E31FFB9C4A66EF09457C7B7CC4F3BA1B812
+// LINT_TAG E47BC7164F8A8D2B0A773E124D7163173230EC68853DDB8C8FA7DC25FB0EA7BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -546,22 +546,17 @@ public class DMDocumentService {
                 DmDocument upperLevelDm = dmDocumentDAO.getupperLevelDocument(lowerList1.getBusinessUnit(),
                         lowerList1.getChildDmsn(), true);
                 DmDocumentHist upperLevel = dmDocumentDAO.getDmDocumentHist(lowerList1.getChildDmsn(),
-                        lowerList1.getBusinessUnit(), upperLevelDm.getDmDocumentPk());
+                        lowerList1.getBusinessUnit(), upperLevelDm.getRevision());
                 DocumentFamilyTreeView tempTree = new DocumentFamilyTreeView();
-                
-                BeanUtils.copyProperties( tempTree, upperLevel );
-                tempTree.setParentId( req.getDmDocumentHistPk() );
                 if ( upperLevel != null ) {
+                    BeanUtils.copyProperties( tempTree, upperLevel );
+                    tempTree.setParentId( req.getDmDocumentHistPk() );
                     DocumentFamilyViewResponseDTO responseTemp = new DocumentFamilyViewResponseDTO();
                     responseTemp = documentFamilyViewsAll( upperLevel, showAllDocs );
                     BeanUtils.copyProperties( tempTree, upperLevel );
                     tempTree.setKeyId( upperLevel.getDmDocumentHistPk());
                     responseTree.add( tempTree );
                     responseTree.addAll( responseTemp.getDocumentFamilyTreeView() );
-                } else {
-                    //Dev Extreme required a keyId to keep from matching with upperlevel ulsn turn negative
-                    tempTree.setKeyId( ( upperLevel.getDmDocumentHistPk() * -1 ) );
-                    responseTree.add( tempTree );
                 }
             }
         }
