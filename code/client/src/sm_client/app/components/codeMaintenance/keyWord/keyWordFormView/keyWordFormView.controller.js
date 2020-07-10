@@ -1,20 +1,15 @@
-// LINT_TAG 7C28EB9825255EB6167F90508155A628E42E0B70765C3AF3C85967C72CA09167
+// LINT_TAG 7AC1E2B2BD7A647D7BA0813A68385FFC585185EFA9A07D2A3D3C96D8B2C04BA7
 'use strict';
 import $log from 'hlog';
-import KeywordController from '../keyword.controller'
+import KeywordController from '../keyword.controller';
 
 class KeywordFormViewController extends KeywordController {
-    constructor(
-        //For Component
-        dataService, $state, $q, $scope,
+    constructor( dataService, $state, $stateParams, $q, $scope,
         //For Base
         keywordDomain, keywordService, $timeout, messageDialogBoxService,
 
         keywordFormViewService) {
-
-        super(
-            //For component
-            'keywordFormView', dataService, $state, $q, $scope,
+        super( 'keywordFormView', dataService, $state, $stateParams, $q, $scope,
             //For Base
             keywordDomain, keywordService, $timeout, messageDialogBoxService);
 
@@ -28,9 +23,9 @@ class KeywordFormViewController extends KeywordController {
         this.parentScope = $scope.$parent.$parent.vm;
         let self = this;
         let accsessTypeObj = this.userData.menuAccessMap["DMfrmGKeyword649"];
-        this.accessType = accsessTypeObj ? accsessTypeObj.accessType : "N"
+        this.accessType = accsessTypeObj ? accsessTypeObj.accessType : "N";
 
-        this.readOnly = this.accessType != 'E'
+        this.readOnly = this.accessType != 'E';
 
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
@@ -38,19 +33,18 @@ class KeywordFormViewController extends KeywordController {
 
         //Setup record
         this.record = {
-            keyword: '',
-            businessUnit: '',
-            appliesToDmViewer: false,
-            appliesToDm: false
-        }
+            "keyword":           '',
+            "businessUnit":      '',
+            "appliesToDmViewer": false,
+            "appliesToDm":       false
+        };
 
         this.disabledState = {
-            keyword: true,
-            businessUnit: true,
-            appliesToDmViewer: true,
-            appliesToDm: true
-        }
-
+            "keyword":           true,
+            "businessUnit":      true,
+            "appliesToDmViewer": true,
+            "appliesToDm":       true
+        };
 
         //BROWSE MODE
         if (this.domain.formMode != this.enums.FROM_MODE_NEW) {
@@ -60,7 +54,6 @@ class KeywordFormViewController extends KeywordController {
             self.setFormBrowseMode();
         });
 
-
         //EDIT MODE/NEW MODE
         $scope.$on('KEYWORD_ACCEPT', function (event, arg) {
             self.saveChanges();
@@ -69,7 +62,6 @@ class KeywordFormViewController extends KeywordController {
             self.cancelEditChanges();
         });
 
-
         //NEW MODE
         if (this.domain.formMode == this.enums.FROM_MODE_NEW) {
             self.setFormNewMode();
@@ -77,7 +69,6 @@ class KeywordFormViewController extends KeywordController {
         $scope.$on('KEYWORD_ADD', function (event, arg) {
             self.setFormNewMode();
         });
-
 
         //DELETE MODE
         $scope.$on('KEYWORD_DELETED', function (event, arg) {
@@ -90,11 +81,9 @@ class KeywordFormViewController extends KeywordController {
     }
 
     valueChanged() {
-
         if (this.domain.formMode == this.enums.FROM_MODE_BROWSE) {
-            this.setFormEditMode()
-        }
-        else if (this.domain.formMode == this.enums.FROM_MODE_EDIT) {
+            this.setFormEditMode();
+        } else if (this.domain.formMode == this.enums.FROM_MODE_EDIT) {
             //Not doing anyting
 
         } else if (this.domain.formMode == this.enums.FROM_MODE_NEW) {
@@ -103,7 +92,6 @@ class KeywordFormViewController extends KeywordController {
     }
 
     setFormBrowseMode() {
-
         let record = angular.copy(this.domain.currentSelectedRecord);
 
         if (record == null) record = {};
@@ -126,7 +114,6 @@ class KeywordFormViewController extends KeywordController {
 
         this.disabledState.businessUnit = true;
 
-
         this.timeout(() => {
             this.record = record;
             this.domain.setBrowseModeBtnState();
@@ -148,15 +135,14 @@ class KeywordFormViewController extends KeywordController {
         this.disabledState.appliesToDm = false;
         this.disabledState.businessUnit = true;
 
-
         //Update model
         this.timeout(() => {
             this.record = {
-                keyword: '',
-                appliesToDm: true,
-                businessUnit: this.userData.businessUnit,
-                appliesToDmViewer: false
-            }
+                "keyword":           '',
+                "appliesToDm":       true,
+                "businessUnit":      this.userData.businessUnit,
+                "appliesToDmViewer": false
+            };
         }, 0);
     }
 
@@ -165,13 +151,12 @@ class KeywordFormViewController extends KeywordController {
     }
 
     saveChanges() {
-
         let saveParam = {
-            gkeyword: this.record,
-            rStatus: this.record.rstatus,
-            businessUnit: this.userData.businessUnit,
-            isNew: this.domain.formMode == this.enums.FROM_MODE_NEW
-        }
+            "gkeyword":     this.record,
+            "rStatus":      this.record.rstatus,
+            "businessUnit": this.userData.businessUnit,
+            "isNew":        this.domain.formMode == this.enums.FROM_MODE_NEW
+        };
         saveParam.gkeyword.appliesToDmViewer =
             saveParam.gkeyword.appliesToDmViewer == true ? 'T' : 'F';
 
@@ -181,7 +166,6 @@ class KeywordFormViewController extends KeywordController {
         if (this.domain.formMode == this.enums.FROM_MODE_EDIT
             && !this.validateEditedRecord()) {
             return;
-
         } else if (this.domain.formMode == this.enums.FROM_MODE_NEW
             && !this.validateNewRecord()) {
             return;
@@ -193,24 +177,19 @@ class KeywordFormViewController extends KeywordController {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                         .then(response => {
-                            //@TODO Set Focus on code 
+                            //@TODO Set Focus on code
                         });
-                }
-                else {
-
+                } else {
                     if (this.domain.formMode == this.enums.FROM_MODE_NEW) {
-
                         this.domain.recordInserted(data.gkeyword);
-                    }
-                    else {
+                    } else {
                         this.domain.recordUpdated(data.gkeyword);
                     }
 
                     //Browse State
-                    this.domain.formMode == this.enums.FROM_MODE_BROWSE
+                    this.domain.formMode == this.enums.FROM_MODE_BROWSE;
                     this.domain.setBrowseModeBtnState();
                     this.setFormBrowseMode();
-
                 }
             });
     }
@@ -220,7 +199,6 @@ class KeywordFormViewController extends KeywordController {
     }
 
     validateNewRecord() {
-
         if (!this.record.keyword) {
             let warningMessage = this.vari[0].PLEASE_ENTER_A_KEYWORD_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)

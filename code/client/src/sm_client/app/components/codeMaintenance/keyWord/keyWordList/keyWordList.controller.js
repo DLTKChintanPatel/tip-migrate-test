@@ -1,4 +1,4 @@
-// LINT_TAG EEC42990A8ED44AB520092CA61D1C58ADFF522360BEFD925754989D4BB739122
+// LINT_TAG 8DDAE7DEB876106ECAB32D541C0F030029FA29470BD7CFA46DE7054751920981
 'use strict';
 import KeywordController from '../keyword.controller';
 import GridController from './../../../grid/grid.controller';
@@ -10,10 +10,10 @@ import {
 } from './../../../grid/grid.controller';
 
 class KeywordListController extends KeywordController {
-    constructor(dataService, $state, $q, $scope, //For Component
+    constructor(dataService, $state, $stateParams, $q, $scope, //For Component
         keywordDomain, keywordService, $timeout, messageDialogBoxService, //For Base
         keywordListService) {
-        super('keywordList', dataService, $state, $q, $scope, //For component
+        super('keywordList', dataService, $state, $stateParams, $q, $scope, //For component
             keywordDomain, keywordService, $timeout, messageDialogBoxService/*For Base*/);
         super.activate();
 
@@ -27,12 +27,12 @@ class KeywordListController extends KeywordController {
         this.dataService = dataService;
 
         this.gridParameters = {
-            "containerName":            this.enums.KEYWORD_LIST_GRID_CONTAINER,
-            "stateGenericName":         this.enums.KEYWORD_LIST_GENERIC_NAME,
-            "lang":                     this.vari[0],
-            "securityGroups":           this.securityGroups,
-            "savestate":                this.saveGridConfigOkClick,
-            "deletestate":              this.onGridConfigDeleteClick
+            "containerName":    this.enums.KEYWORD_LIST_GRID_CONTAINER,
+            "stateGenericName": this.enums.KEYWORD_LIST_GENERIC_NAME,
+            "lang":             this.vari[0],
+            "securityGroups":   this.securityGroups,
+            "savestate":        this.saveGridConfigOkClick,
+            "deletestate":      this.onGridConfigDeleteClick
         };
 
         this.gridParameters.gridConfig = this.getListGridConfig(this);
