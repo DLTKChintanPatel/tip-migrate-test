@@ -76,6 +76,11 @@
                     </div>
                 </form>
                 <br/>
+                <div class="row" ng-hide="vm.isFreeFormDataset">
+                    <div class="col-md-2 col-sm-2 col-xs-2 pull-right">
+                        <button class="btn" type="button" name="button" ng-click="vm.testDefinedQuery()">{{vm.lang.TEST_QUERY}}</button>
+                    </div>
+                </div>
                 <div class="panel panel-default column-builder" ng-hide="vm.isFreeFormDataset">
                     <div class="panel-heading" style="background-color:white;color:black;"> {{ vm.vari[0].QUERY_BUILDER }} </div>
                     <div class="panel-body" style="background-color:white;color:black;">

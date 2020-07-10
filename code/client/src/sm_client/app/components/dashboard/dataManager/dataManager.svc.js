@@ -1,4 +1,4 @@
-// LINT_TAG 9B6C1F04C8D6C8C9748048EC1B5CFAED8CCD965907B54B801B34EE23A832C4CC
+// LINT_TAG 8C3E177BCF61D377E11DFE0A45D64B95695A4A12FCF452FB8FFE1B10A85D1463
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -77,6 +77,10 @@ class DataManagerService {
 
     testQuery(params) {
         return this.dataservice.testQuery(params);
+    }
+
+    testDefinedQuery(params) {
+        return this.dataservice.testDefinedQuery(params);
     }
 
     getColumnListForFreeForm(params) {
