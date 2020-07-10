@@ -1,4 +1,4 @@
-// LINT_TAG B08E7BD35EABFD9F7A9A5BFECF1C531E68D7139C9EF4B197779BEBCD03BABFF8
+// LINT_TAG 3289BF2AB97F9EF24002B823D32717894F94158907FCDD6C6A422EC7C737C136
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -139,6 +139,7 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         this.domain.queryObject.workOrderStatus = "";
         this.domain.queryObject.priority = "";
         this.domain.queryObject.workShift = "";
+        this.domain.queryObject.groupNumber = "";
     }
 
     performQuery() {
@@ -195,6 +196,7 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
             "workOrderStatus":             this.domain.queryObject.workOrderStatus,
             "priority":                    this.domain.queryObject.priority,
             "workShift":                   this.domain.queryObject.workShift,
+            "groupNumber":                 this.domain.queryObject.groupNumber
         };
         this.traceableElementTransactionsQueryService.getTraceElemTransactionsQueryResult(params).then(data =>{
             if (data.message) {

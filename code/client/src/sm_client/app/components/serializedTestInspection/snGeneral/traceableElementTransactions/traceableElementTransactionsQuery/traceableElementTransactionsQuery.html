@@ -122,6 +122,14 @@
                     <span ng-click="vm.openWorkShiftForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].GROUP_NUMBER}}" ng-mouseenter="vm.openHelpInfo('GROUP_NUMBER', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GROUP_NUMBER}}</label>
+                </div>
+                <div class="col-md-3 col-sm-6 has-feedback">
+                    <input type="text" class="form-control" maxlength="20" ng-model="vm.domain.queryObject.groupNumber" >
+                </div>
+            </div>
         </div>
         <div class="col-md-6 col-sm-12">
             <div class="row margin-btn-rows">
