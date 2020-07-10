@@ -1,4 +1,4 @@
-// LINT_TAG 4B18C641A2BDF90B3D4AF234FE463ECF12912FA07FC221AFCFB1BF57380A8081
+// LINT_TAG 466C36E5634361C9D049B40FA649EA02512ABDDD4F4365D6ADDB235A43E380D0
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -787,6 +787,10 @@ class mdRoutingOpStepController extends mdRoutingController {
                     let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
                     return cellvalue;
                 },
+                "setCellValue": function (rowData, value) {
+                    let newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
+                }
             },
             {
                 "alignment":          'center',
@@ -797,6 +801,10 @@ class mdRoutingOpStepController extends mdRoutingController {
                     let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
                     return cellvalue;
                 },
+                "setCellValue": function (rowData, value) {
+                    let newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
+                }
             },
             {
                 "alignment":          'center',
@@ -807,6 +815,10 @@ class mdRoutingOpStepController extends mdRoutingController {
                     let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
                     return cellvalue;
                 },
+                "setCellValue": function (rowData, value) {
+                    let newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
+                }
             },
             {
                 "alignment": 'center',
@@ -957,16 +969,18 @@ class mdRoutingOpStepController extends mdRoutingController {
         }
     }
 
-    fillRowOpCodeDesc (row) {
+    fillRowOpCodeDesc (row, onlyDescription) {
         for (let j = 0; j < this.operationCodes.length ; j++) {
             if (row.operationCode == this.operationCodes[j].operationCode) {
-                row.launchExternalType = this.operationCodes[j].launchExternalType;
-                row.reworkStep = this.operationCodes[j].reworkStep;
-                row.opControlInspection = this.operationCodes[j].opControlInspection;
-                row.opControlManufacturing = this.operationCodes[j].opControlManufacturing;
-                row.opControlOsp = this.operationCodes[j].opControlOsp;
                 row.operationDesc = this.operationCodes[j].operationDesc;
-                row.businessUnit = this.operationCodes[j].businessUnit;
+                if (!onlyDescription) {
+                    row.launchExternalType = this.operationCodes[j].launchExternalType;
+                    row.reworkStep = this.operationCodes[j].reworkStep;
+                    row.opControlInspection = this.operationCodes[j].opControlInspection;
+                    row.opControlManufacturing = this.operationCodes[j].opControlManufacturing;
+                    row.opControlOsp = this.operationCodes[j].opControlOsp;
+                    row.businessUnit = this.operationCodes[j].businessUnit;
+                }
                 break;
             }
         }
@@ -975,7 +989,7 @@ class mdRoutingOpStepController extends mdRoutingController {
     fillOpCodeDesc() {
         if (this.opStepListGridData) {
             for (let i = 0; i < this.opStepListGridData.length ; i++) {
-                this.fillRowOpCodeDesc(this.opStepListGridData[i]);
+                this.fillRowOpCodeDesc(this.opStepListGridData[i], true);
             }
         }
     }
