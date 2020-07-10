@@ -1,4 +1,4 @@
-// LINT_TAG ACAF8E42755CED19C3D445E3AD4F21A856AB1D5B94EBBE0CFA171FCC38FBCCB0
+// LINT_TAG D476730A3286FC0B53C7E170A8637DE89780706357BB396EF7D1257A7DE32AE3
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -2428,6 +2428,8 @@ class AuditIdentificationController extends AuditProcessController {
     projectFindFormGridClickOK(projectRowData) {
         angular.element('#projectQuery').modal('hide');
         this.auditIdentificationData.amRecord.project = projectRowData[0].project;
+        this.auditIdentificationData.amRecord.contract = projectRowData[0].contract;
+        this.auditIdentificationData.amRecord.priorityRating = projectRowData[0].priorityRating;
         this.dataUpdated();
     }
 

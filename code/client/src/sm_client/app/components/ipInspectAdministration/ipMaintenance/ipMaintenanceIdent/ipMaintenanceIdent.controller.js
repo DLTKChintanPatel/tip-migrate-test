@@ -1,4 +1,4 @@
-// LINT_TAG D241B2CEF77AC0CFF079C0BE9433C416BBB1B491B60BC21A93D34C5D39F465C7
+// LINT_TAG 341DAC482E9EFD67007D6B00FB90BDED33C087F6AAFD498EFBDF047EA13C6063
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -1313,6 +1313,8 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
     projectFindFormGridClickOK ( rowData ) {
         angular.element( '#projectQuery' ).modal( 'hide' );
         this.domain.inspectDetails.ipRec.project = rowData[0].project;
+        this.domain.inspectDetails.ipRec.contract = rowData[0].contract;
+        this.domain.inspectDetails.ipRec.priority = rowData[0].priorityRating;
     }
 
     openWorkCenterFind () {

@@ -1,4 +1,4 @@
-// LINT_TAG 6E4C351AC41F4C4C446E83D98481F72229483E1189E5F21182090473B1BF6E3F
+// LINT_TAG C37ECD90DF8A32FCAA5A2A26CCC2C623FBB2A04EB3D47931BC2668BC3031426A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -1079,6 +1079,7 @@ class CopyMultiNcFormController {
         if (this.newNc.ncProject != rows[0].project) {
             this.newNc.ncProject = rows[0].project;
             this.newNc.ncContract = rows[0].contract;
+            this.newNc.priorityRating = rows[0].priorityRating;
             this.setChanged();
         }
         angular.element('#copy_Entry').trigger('click');

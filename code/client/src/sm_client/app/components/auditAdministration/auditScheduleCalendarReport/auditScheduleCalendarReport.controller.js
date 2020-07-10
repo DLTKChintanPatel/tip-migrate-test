@@ -1,4 +1,4 @@
-// LINT_TAG B6B47852F8A8089D73FBBDBFDF4949718F8C6A32029DFE4B147F2F1F5A2E523E
+// LINT_TAG C52A21CDE2FC4A38A0B8BAA92114D8819ACF664CBFA80EA4BB2FBC669D7BBC55
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -205,6 +205,8 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
     projectFindFormGridClickOK ( selectedRow ) {
         angular.element( '#projectQuery' ).modal( 'hide' );
         this.record.project = selectedRow[0].project;
+        this.record.contract = selectedRow[0].contract;
+        this.record.priorityRating = selectedRow[0].priorityRating;
     }
 
     openFactoryCodeFindForm () {

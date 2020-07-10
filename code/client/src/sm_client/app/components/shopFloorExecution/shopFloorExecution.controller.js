@@ -1,4 +1,4 @@
-// LINT_TAG D802D4148F7AC723252C82052A33832EB39D5DFADA299920D9B882F62C044294
+// LINT_TAG EE99983C30BB15CA7D35F91BD5067DD4D88B5BB3D26D232A04750F06BDF004B8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5368,21 +5368,25 @@ class ShopFloorExecutionController extends ComponentController {
 
     okShopDataCollection() {
         //checking whether any custom data calculation segment has unsaved changes
-        let customDataEdited = false;
         this.expirationWarningFromMaterialAllocationLoad = false;
-        for (let key in this.editCustomDataRow) {
-            if (this.editCustomDataRow[key]) {
-                customDataEdited = true;
-            }
-        }
-        if (this.traceabilityEdited || this.isOperationNotesEdited
-            || (!this.objectIsEmpty(this.currentSelectedBatch) && (this.isCustomElementEdited || customDataEdited || this.isBatchRecordEdited))) {
+
+        if (this.unsavedChangesInDataCollectionTab()) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element('#sfeWarningMess').modal('show');
         } else {
             angular.element("#shopDataModal").modal("hide");
             this.setFocusToBarcodeInput("barCodeInput");
         }
+    }
+
+    unsavedChangesInDataCollectionTab() {
+        let customDataEdited = false;
+        for (let key in this.editCustomDataRow) {
+            if (this.editCustomDataRow[key]) {
+                customDataEdited = true;
+            }
+        }
+        return this.traceabilityEdited || (!this.objectIsEmpty(this.currentSelectedBatch) && (this.isCustomElementEdited || customDataEdited || this.isBatchRecordEdited));
     }
 
     //For piece level

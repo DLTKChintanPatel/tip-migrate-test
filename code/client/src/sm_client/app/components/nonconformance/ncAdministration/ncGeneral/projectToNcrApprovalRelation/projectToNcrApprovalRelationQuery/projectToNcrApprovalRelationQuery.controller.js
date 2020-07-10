@@ -1,4 +1,4 @@
-// LINT_TAG 4243220DFCB041E281B3AD61D28CF6E5D537342EB5D5A5FC41520FD60B99A182
+// LINT_TAG D7AB47C3D5EF857F3512591B6A60401E7B7C3B4EA17603611F2E79344DF15468
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -33,19 +33,18 @@ class projectToNcrApprovalRelationQueryController extends projectToNcrApprovalRe
 
     queryProject() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            project: this.queryData.project ? this.queryData.project.toUpperCase() : "",
-            contract: this.queryData.contract ? this.queryData.contract : "",
-            priorityRating: this.queryData.priorityRating ? this.queryData.priorityRating: "",
-        }
+            "businessUnit":   this.userData.businessUnit,
+            "project":        this.queryData.project ? this.queryData.project.toUpperCase() : "",
+            "contract":       this.queryData.contract ? this.queryData.contract : "",
+            "priorityRating": this.queryData.priorityRating ? this.queryData.priorityRating : "",
+        };
         this.dataService.getNCProjectList(params)
             .then(data => {
                 $log.info('ProjectList: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalProjectWarningModal').modal('show');
-                }
-                else {
+                } else {
                     this.domain.projectList = data.data.projectList;
                     this.domain.selectedProject = null;
                     this.navigateToListTab();
@@ -53,8 +52,8 @@ class projectToNcrApprovalRelationQueryController extends projectToNcrApprovalRe
             });
     }
 
-    navigateToListTab(){
-        this.$state.go('app.projecttoncrapprovalrelation.projecttoncrapprovalrelationlist'); 
+    navigateToListTab() {
+        this.$state.go('app.projecttoncrapprovalrelation.projecttoncrapprovalrelationlist');
     }
 
     //Find Form Start
@@ -67,11 +66,13 @@ class projectToNcrApprovalRelationQueryController extends projectToNcrApprovalRe
     projectFindFormGridClickOK ( selectedRow ) {
         angular.element( '#projectQuery' ).modal( 'hide' );
         this.queryData.project = selectedRow[0].project;
+        this.queryData.contract = selectedRow[0].contract;
+        this.queryData.priorityRating = selectedRow[0].priorityRating;
     }
 
     //Find Form End
 
-    clearProject(){
+    clearProject() {
         this.queryData = [];
     }
 }

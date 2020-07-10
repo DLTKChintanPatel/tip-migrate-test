@@ -1,4 +1,4 @@
-// LINT_TAG AF0BA5305550D88FA500360BDB2D460ECDA408B6DCFE9EC7D32B30EFC5A88904
+// LINT_TAG A27C6F4896814628A246D46CFF4459B9C969CF784324AB94CCD433557BA22648
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -286,6 +286,8 @@ class ComplaintFindFormController {
 
     projectFindFormGridClickOK(data) {
         this.findForm.project = data[0].project;
+        this.findForm.contract = data[0].contract;
+        this.findForm.priorityRating = data[0].priorityRating;
         angular.element("#projectQuery").modal('hide');
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 362988FD3852161468F53F31AB8A99EBB6A794E6DB8F53792314ED8297DDEF57
+// LINT_TAG DF75E4DAEF311B89DFE11FAD31C2D682048886EF687840E02A03BBA3FCDC8432
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -457,6 +457,8 @@ class WorkOrderFindFormController extends ComponentController {
 
     projectFindFormGridClickOK(rowData) {
         this.findForm.project = rowData[0].project;
+        this.findForm.contract = rowData[0].contract;
+        this.findForm.priority = rowData[0].priorityRating;
         this.handleOkCancel('projectQuery');
     }
 

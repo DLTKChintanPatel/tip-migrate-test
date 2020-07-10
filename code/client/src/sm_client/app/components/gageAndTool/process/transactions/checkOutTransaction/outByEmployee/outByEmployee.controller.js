@@ -1,4 +1,4 @@
-// LINT_TAG 27B1DC091819B14E9A1B3F1CAFA0D680956E05796FE9BE7F0B85F1F5B7101C68
+// LINT_TAG 17F39FDD9D0CC89DEF0E6835F6574F80021F726883F53CCD0F38C361D2B62C4B
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -134,6 +134,7 @@ class OutByEmployeeController extends CheckOutTransactionController {
         if (selectedRows != null && selectedRows[0] != null) {
             this.domain.outByEmployeeInfo.project = selectedRows[0].project;
             this.domain.outByEmployeeInfo.contract = selectedRows[0].contract;
+            this.domain.outByEmployeeInfo.priority = selectedRows[0].priorityRating;
             // this.recordIsEdited();
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG E22626B328F8198F73BDDAC90FDA9D957E397A836CC477836353D73B7FF4B1D4
+// LINT_TAG 97018EB07E5085C6D7DE3C2F78ECEB8835419901A14C0D62D1E7181A9EDF39F
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -191,6 +191,8 @@ class LoginIdQueryController extends LoginIdController {
     projectFindFormGridClickOK(selectedRows) {
         if (selectedRows != null && selectedRows[0] != null) {
             this.domain.loginIdQuery.project = selectedRows[0].project;
+            this.domain.loginIdQuery.contract = selectedRows[0].contract;
+            this.domain.loginIdQuery.priorityRating = selectedRows[0].priorityRating;
         }
         angular.element('#projectQuery').modal('hide');
     }

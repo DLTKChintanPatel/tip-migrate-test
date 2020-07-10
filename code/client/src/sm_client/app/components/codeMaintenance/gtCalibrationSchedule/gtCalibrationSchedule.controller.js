@@ -1,4 +1,4 @@
-// LINT_TAG 2289EF108D2B588CF0B476E57AF435AA9D7D4855697FEE778B8BCF8FA791CC24
+// LINT_TAG B85D63737EE64A00017357C1F34DDF5888B6206A64FF0C4DD7DC0D030CEF98D5
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -174,6 +174,8 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
     projectFindFormGridClickOK ( selectedRow ) {
         angular.element( '#projectQuery' ).modal( 'hide' );
         this.record.project = selectedRow[0].project;
+        this.record.contract = selectedRow[0].contract;
+        this.record.priorityRating = selectedRow[0].priorityRating;
     }
 
     openFactoryCodeFindForm () {

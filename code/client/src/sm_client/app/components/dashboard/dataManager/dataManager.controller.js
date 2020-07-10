@@ -1,4 +1,4 @@
-// LINT_TAG B75F83622F8B21660C2C9C039BA07CB0C96FF86D895EC9648A1BB24C8BDF8568
+// LINT_TAG 4C4D1E767B804C805EBF3995A8EAB91D6CE0D6A10C7AFB97A1DD72B34A5FBD7B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1377,8 +1377,32 @@ class DataManagerController extends ComponentController {
         }
     }
 
-    goBackToDashboard(){
+    goBackToDashboard() {
         this.$state.go('app.dashboard');
+    }
+
+    testDefinedQuery() {
+        var params = {
+            "queryType":         this.addDataSet.dataSource,
+            "aggregateFunction": this.addDataSet.aggregateFunction,
+            "aggregateColumn":   this.addDataSet.aggregateColumn,
+
+        };
+        params.columnList = this.addDataSet.selectedColumns.map(function (rec) {
+            return rec.id;
+        });
+        params.conditions = this.captureConditions();
+        params.executeBusinessUnit = this.addDataSet.executeBusinessUnit ? this.addDataSet.executeBusinessUnit : this.userData.businessUnit;
+
+        this.dataManagerService.testDefinedQuery(params).then(result => {
+            if (result.data.message) {
+                let warningMessage = this.getVariMessage(result.data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let successMessage = this.vari[0].SUCCESSFUL_QUERY_TEST.replace('%d%', result.data.queryResult);
+                this.messageDialogBoxService.show(successMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
     }
 }
 export default DataManagerController;

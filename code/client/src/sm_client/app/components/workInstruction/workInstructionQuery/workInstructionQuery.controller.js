@@ -1,4 +1,4 @@
-// LINT_TAG E565EE0A98C7A32D2103F710521986DAA320E52C6C12973C6F23BA72C256CBAB
+// LINT_TAG 2522052BE658AA4271A389AC94FD58B3BE453F84B2B7B7D3E21C141054CF284C
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -359,6 +359,8 @@ class WorkInstructionQueryController extends WorkInstructionController {
     projectFindFormGridClickOK(rowData) {
         angular.element('#projectQuery').modal('hide');
         this.domain.dataObject.mdProject = rowData[0].project;
+        this.domain.dataObject.mdContract = rowData[0].contract;
+        this.domain.dataObject.mdWOPriority = rowData[0].priorityRating;
     }
 
     queryProductGroup() {
