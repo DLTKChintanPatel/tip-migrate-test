@@ -1,4 +1,4 @@
-// LINT_TAG 8540172BD642511EEAE4CEB8E2D47E93E05A4F7AD6AABE77EAF33FD92B7DCB09
+// LINT_TAG 5B53B28C5151E371EE48441D4E3871DE19DE62FA08F14EBE36C75C2918BE17B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2890,36 +2890,42 @@ public class DMDocumentService {
                 trailing = trailing + aPart;
             }
         }
-        StringBuilder end = new StringBuilder(trailing);
-        char last = trailing.charAt(trailing.length()-1);
-        if(last == 'Z'){
-          if(trailing.length() > 1){
-            char sndLast = trailing.charAt(trailing.length()-2);
-            last ='A';
-            end.setCharAt(trailing.length()-1, last);
-            if(sndLast == 'Z'){
-              if(trailing.length() > 2){
-                char trdLast = trailing.charAt(trailing.length()-3);
-                sndLast ='A';
-                end.setCharAt(trailing.length()-2, sndLast);
-                trdLast+=1;
-                end.setCharAt(trailing.length()-3, trdLast);
-              } else {
-                end = new StringBuilder("AAA");
-              }
-            } else {
-              sndLast+=1;
-              end.setCharAt(trailing.length()-2, sndLast);
-            }
-          } else {
-            end = new StringBuilder("AA");
-          }
-        } else {
-          last+=1;
-          end.setCharAt(trailing.length()-1, last);
+        try {
+            Long value = Long.valueOf(leading, 10);
+            return (value + 1) + "A";
+        } catch (NumberFormatException e) {
+            return "1A";
         }
-        String response = leading + end;
-        return response;
+//        StringBuilder end = new StringBuilder(trailing);
+//        char last = trailing.charAt(trailing.length()-1);
+//        if(last == 'Z'){
+//          if(trailing.length() > 1){
+//            char sndLast = trailing.charAt(trailing.length()-2);
+//            last ='A';
+//            end.setCharAt(trailing.length()-1, last);
+//            if(sndLast == 'Z'){
+//              if(trailing.length() > 2){
+//                char trdLast = trailing.charAt(trailing.length()-3);
+//                sndLast ='A';
+//                end.setCharAt(trailing.length()-2, sndLast);
+//                trdLast+=1;
+//                end.setCharAt(trailing.length()-3, trdLast);
+//              } else {
+//                end = new StringBuilder("AAA");
+//              }
+//            } else {
+//              sndLast+=1;
+//              end.setCharAt(trailing.length()-2, sndLast);
+//            }
+//          } else {
+//            end = new StringBuilder("AA");
+//          }
+//        } else {
+//          last+=1;
+//          end.setCharAt(trailing.length()-1, last);
+//        }
+//        String response = leading + end;
+//        return response;
      }
     
     public DmGetDocumentSubscriptionRelResponseDTO getDocumentSubscriptionRel(
