@@ -1,4 +1,4 @@
-// LINT_TAG E01E981C7F8714C6D29710D94DE48ED42C9E8B8931FC8EEAA290F90AB96212BD
+// LINT_TAG A4D2B5AAB90ABB84AB4EB900BDE16DB36137E83C4599D00D266FC5BBE0A44B82
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3211,7 +3211,9 @@ public class ShopFloorService {
     public OpenWOWithWaitingOperationRoutingRecordsUpdateDTO updateOpenWOWithWaitingOperationRoutingRecords(OpenWOWithWaitingOperationRoutingRecordsUpdateDTO request) throws SQLException{
         OpenWOWithWaitingOperationRoutingRecordsUpdateDTO response = new OpenWOWithWaitingOperationRoutingRecordsUpdateDTO();
         for(OpenWOWaitingOperationRoutingRecordResponseDTO record : request.getOpenWOWaitingOperationRoutingList()){
-            workOrderDAO.updateWORouteRev(record.getWorkOrder(), record.getRouteRev(), record.getWorkOrderRevision(), record.getBusinessUnit());
+            GWorkOrders workOrderRecord = workOrderDAO.getGWorkOrder(record.getWorkOrder(), record.getBusinessUnit());
+            workOrderDAO.updateWORouteRev(workOrderRecord.getWorkOrder(), workOrderRecord.getRouteRev(),
+                    workOrderRecord.getWorkOrderRevision(), workOrderRecord.getBusinessUnit());
             GWorkOrders gWO = workOrderDAO.getGWorkOrder(record.getWorkOrder(), record.getBusinessUnit());
             workOrderDAO.insertGWorkOrdersAudit(gWO);
             GWorkOrderOperationSteps gWorkOrderOperationStepsOld = workOrderOperationStepsDAO.getWOOperationStepsRecord(record.getWorkOrder(), record.getRouteRev(), record.getOperationCode(), record.getStepOrder(), record.getStepOrderSub(), record.getBusinessUnit());
