@@ -1,4 +1,4 @@
-// LINT_TAG 3292A08E8DBD48F5287BA53FFCB9A19C06D5E7B32ACE9C94FA87E42C3FE5633
+// LINT_TAG FAB480DB17F3B3F950FFD35E1B096A4927FEB7A8B418B02F3D7B608F02D2247B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -911,6 +911,8 @@ public class InterfaceToTipQaDataService {
         String agentRecordType = isWOSubAgent ? "Work Order Bom" : "Bom";
         String agentLogExceptionPrefix = isWOSubAgent ? "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " : "InterfaceToTipQaDAO.processAgentBom Exception: ";
         int agentRecordProcessCount = 0;
+        Boolean isErrorFromBOMLower = false;
+
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started " + agentRecordType, logs);
 
@@ -1015,7 +1017,13 @@ public class InterfaceToTipQaDataService {
                         continue;
                     }
 
-                    errorMessage = processBomLower(businessUnit, agentInfo, logId, isWOSubAgent, logs, agentLogExceptionPrefix, shouldExplodeBom, stgBomUpper, snBomUpper, previousUlRev);
+                    try{
+                        errorMessage = processBomLower(businessUnit, agentInfo, logId, isWOSubAgent, logs, agentLogExceptionPrefix, shouldExplodeBom, stgBomUpper, snBomUpper, previousUlRev);
+                    }
+                    catch (Exception e){
+                        isErrorFromBOMLower = true;
+                        throw e;
+                    }
 
                     if(isWOSubAgent) {
                         try {
@@ -1052,7 +1060,7 @@ public class InterfaceToTipQaDataService {
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    agentLogExceptionPrefix + e.getMessage(), logs, stackTrace);
+                    agentLogExceptionPrefix + (isErrorFromBOMLower? "Error in BOM Lower: ":"") + e.getMessage(), logs, stackTrace);
             logger.error(e);
         } finally {
             if(!isWOSubAgent) {

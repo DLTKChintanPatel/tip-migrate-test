@@ -10127,3 +10127,6 @@ YOU_ARE_ABOUT_TO_UPDATE_RECORDS_DO_YOU_WISH_TO_CONTINUE = You are about to updat
 DUPLICATE_PLAN_EXISTS_WITH_PART_NUMBER_PART_REVISION_ALTERNATE_AND_MRP_REVISION = Duplicate plan %planNumber% exists with Part Number: %partNumber%, Part Revision %partRevision%, Alternate %alternate% and MRP Revision: %mrpRouteRev%
 PART_NUMBER_ANY = Part Number - Any
 NO_ATTACH_FOUND = No attachment found.
+TRACEABLE_ELEMENTS = Traceable Elements
+WARN_IF_TOOL_IS_PART=Warn If asset is Part of a Test Station Upon Check Out By Employee
+NO_DOCUMENT_TYPES_HAVE_BEEN_CONFIGURED_FOR_DOCUMENT_SUBMITTAL = No Document Types have been configured for Document Submittal

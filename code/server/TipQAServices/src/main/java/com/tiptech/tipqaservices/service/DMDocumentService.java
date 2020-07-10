@@ -1,4 +1,4 @@
-// LINT_TAG 8540172BD642511EEAE4CEB8E2D47E93E05A4F7AD6AABE77EAF33FD92B7DCB09
+// LINT_TAG E47BC7164F8A8D2B0A773E124D7163173230EC68853DDB8C8FA7DC25FB0EA7BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -372,7 +372,7 @@ public class DMDocumentService {
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> dmTypes = allowDenyMap.get( "DMTypesCreate" );
         if(dmTypes == null || dmTypes.isEmpty()) {
-            throw new IllegalStateException(PropertyUtil.getString("NO_DOC_TYPE_DEFINED"));        
+            throw new IllegalStateException(PropertyUtil.getString("NO_DOCUMENT_TYPES_HAVE_BEEN_CONFIGURED_FOR_DOCUMENT_SUBMITTAL"));
         }
         List<DmType> dmTypeList = dmTypeDAO.getDmTypeList( request.getBusinessUnit(), dmTypes );
         DMTypeListResponseDTO response = new DMTypeListResponseDTO();
@@ -546,22 +546,17 @@ public class DMDocumentService {
                 DmDocument upperLevelDm = dmDocumentDAO.getupperLevelDocument(lowerList1.getBusinessUnit(),
                         lowerList1.getChildDmsn(), true);
                 DmDocumentHist upperLevel = dmDocumentDAO.getDmDocumentHist(lowerList1.getChildDmsn(),
-                        lowerList1.getBusinessUnit(), upperLevelDm.getDmDocumentPk());
+                        lowerList1.getBusinessUnit(), upperLevelDm.getRevision());
                 DocumentFamilyTreeView tempTree = new DocumentFamilyTreeView();
-                
-                BeanUtils.copyProperties( tempTree, upperLevel );
-                tempTree.setParentId( req.getDmDocumentHistPk() );
                 if ( upperLevel != null ) {
+                    BeanUtils.copyProperties( tempTree, upperLevel );
+                    tempTree.setParentId( req.getDmDocumentHistPk() );
                     DocumentFamilyViewResponseDTO responseTemp = new DocumentFamilyViewResponseDTO();
                     responseTemp = documentFamilyViewsAll( upperLevel, showAllDocs );
                     BeanUtils.copyProperties( tempTree, upperLevel );
                     tempTree.setKeyId( upperLevel.getDmDocumentHistPk());
                     responseTree.add( tempTree );
                     responseTree.addAll( responseTemp.getDocumentFamilyTreeView() );
-                } else {
-                    //Dev Extreme required a keyId to keep from matching with upperlevel ulsn turn negative
-                    tempTree.setKeyId( ( upperLevel.getDmDocumentHistPk() * -1 ) );
-                    responseTree.add( tempTree );
                 }
             }
         }
@@ -2890,36 +2885,42 @@ public class DMDocumentService {
                 trailing = trailing + aPart;
             }
         }
-        StringBuilder end = new StringBuilder(trailing);
-        char last = trailing.charAt(trailing.length()-1);
-        if(last == 'Z'){
-          if(trailing.length() > 1){
-            char sndLast = trailing.charAt(trailing.length()-2);
-            last ='A';
-            end.setCharAt(trailing.length()-1, last);
-            if(sndLast == 'Z'){
-              if(trailing.length() > 2){
-                char trdLast = trailing.charAt(trailing.length()-3);
-                sndLast ='A';
-                end.setCharAt(trailing.length()-2, sndLast);
-                trdLast+=1;
-                end.setCharAt(trailing.length()-3, trdLast);
-              } else {
-                end = new StringBuilder("AAA");
-              }
-            } else {
-              sndLast+=1;
-              end.setCharAt(trailing.length()-2, sndLast);
-            }
-          } else {
-            end = new StringBuilder("AA");
-          }
-        } else {
-          last+=1;
-          end.setCharAt(trailing.length()-1, last);
+        try {
+            Long value = Long.valueOf(leading, 10);
+            return (value + 1) + "A";
+        } catch (NumberFormatException e) {
+            return "1A";
         }
-        String response = leading + end;
-        return response;
+//        StringBuilder end = new StringBuilder(trailing);
+//        char last = trailing.charAt(trailing.length()-1);
+//        if(last == 'Z'){
+//          if(trailing.length() > 1){
+//            char sndLast = trailing.charAt(trailing.length()-2);
+//            last ='A';
+//            end.setCharAt(trailing.length()-1, last);
+//            if(sndLast == 'Z'){
+//              if(trailing.length() > 2){
+//                char trdLast = trailing.charAt(trailing.length()-3);
+//                sndLast ='A';
+//                end.setCharAt(trailing.length()-2, sndLast);
+//                trdLast+=1;
+//                end.setCharAt(trailing.length()-3, trdLast);
+//              } else {
+//                end = new StringBuilder("AAA");
+//              }
+//            } else {
+//              sndLast+=1;
+//              end.setCharAt(trailing.length()-2, sndLast);
+//            }
+//          } else {
+//            end = new StringBuilder("AA");
+//          }
+//        } else {
+//          last+=1;
+//          end.setCharAt(trailing.length()-1, last);
+//        }
+//        String response = leading + end;
+//        return response;
      }
     
     public DmGetDocumentSubscriptionRelResponseDTO getDocumentSubscriptionRel(
