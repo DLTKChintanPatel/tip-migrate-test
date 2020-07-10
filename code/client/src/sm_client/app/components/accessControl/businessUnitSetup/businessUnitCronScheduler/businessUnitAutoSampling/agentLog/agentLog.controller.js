@@ -1,4 +1,4 @@
-// LINT_TAG 9ADA622F32C9BEB2305FDAF35A3025E5C73799CB2B5F68424CA545E5DBBE826E
+// LINT_TAG 377C6733A4AB5369928345567A3DB6C7E61EFB84E6B62A77A3EF58B2FD1A5C41
 'use strict';
 import $log from 'hlog';
 import businessUnitAutoSampling from '../businessUnitAutoSampling.controller';
@@ -94,11 +94,11 @@ class agentLogController extends businessUnitAutoSampling {
         gridConfig.height = 500;
         gridConfig.paging = {
             "enabled":  true,
-            "pageSize": 10
+            "pageSize": 100
         };
         gridConfig.pager = {
             "showPageSizeSelector": true,
-            "allowedPageSizes":     [ 20, 50, 100 ],
+            "allowedPageSizes":     [ 100, 300, 500, 1000, 3000 ],
             "showInfo":             true
         };
         let superOnContentReady = gridConfig.onContentReady;
