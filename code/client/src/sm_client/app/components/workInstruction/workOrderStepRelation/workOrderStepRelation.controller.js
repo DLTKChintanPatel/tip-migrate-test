@@ -1,4 +1,4 @@
-// LINT_TAG 63F9B347D8386A09DD3CD7000F643F81D9782DAAA9CE85B65E85D44B787EF118
+// LINT_TAG 8651ABF8603C5C1AB2FA4483081809B01462A435087196A333E4F3E98C8A06AB
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -330,9 +330,11 @@ class WOOpStepRelController extends WorkInstructionController {
                 "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'planApprovalStatus',
-                "caption":   lang.PLAN_APPROVAL_STATUS
+                "alignment":    'center',
+                "dataField":    'planApprovalStatus',
+                "caption":      lang.PLAN_APPROVAL_STATUS,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
         ];
         return columns;
@@ -676,8 +678,11 @@ class WOOpStepRelController extends WorkInstructionController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": this.domain.workInstructions.selectedWo.planApprovalStatus == 'NEW',
+            "mode": 'cell',
+        };
+        gridConfig.bindingOptions = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit',
         };
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
