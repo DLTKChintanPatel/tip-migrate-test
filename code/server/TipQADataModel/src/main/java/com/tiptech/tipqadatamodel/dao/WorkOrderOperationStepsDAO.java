@@ -1,4 +1,4 @@
-// LINT_TAG A4714CAA2956A33E2D87F1F4429D13FB572B101AA0D4CDDF2D592E4B1616EF5B
+// LINT_TAG B0A9404E8925CE6500B98E7C872ED577FB6B157A6B8F14E8AC3F944D643B34C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -151,7 +151,8 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         return response;
     }
     
-    public List<GRouteOperationSteps> getGRouteOperationStepsRecord(String routeCode, long routeNumber, long routeRev, String busniessUnit, String hostOrganization, Long planNumber, Long planRevision, String mrpRouteRev, String alternate){
+    public List<GRouteOperationSteps> getGRouteOperationStepsRecord(String routeCode, long routeNumber, long routeRev, String busniessUnit,
+                    String hostOrganization, Long planNumber, Long planRevision, String mrpRouteRev, String alternate, long routingSequenceId){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GRouteOperationSteps.class);
         cr.add(Restrictions.eq("businessUnit", busniessUnit));
@@ -166,6 +167,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
 //        }
         cr.add(Restrictions.eq("planNumber", planNumber));
         cr.add(Restrictions.eq("planRevision", planRevision));
+        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId));
         
         if(mrpRouteRev != null) {
             cr.add(Restrictions.eq("mrpRouteRev", mrpRouteRev));

@@ -1,4 +1,4 @@
-// LINT_TAG 757E1223667D4945795CDA7BA50D541831020515C069E8E8DBEF4047C103D3FD
+// LINT_TAG 27334C101B33ABE701AA18183A49CAEF5674E9BF89B715616B30084B26F28F12
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,7 +68,6 @@ import com.tiptech.tipqaservices.dto.SupplierDashboardReponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierDashboardRequestDTO;
 import static com.tiptech.tipqaservices.service.QueryService.logger;
 
-import java.io.StringReader;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
@@ -523,8 +522,7 @@ public class DashboardService {
         return response;
     }
 
-    public QueryOptionsDTO processQuery(String queryType, String conditions) {
-        logger.debug("conditions: " + conditions);
+    public QueryOptionsDTO processQuery(GDashboardConfigWebQuery q) {
         List<String> joins = new ArrayList();
         List<String> criteria = new ArrayList();
         Map<String,List> variables = new HashMap<>();
@@ -536,11 +534,6 @@ public class DashboardService {
         Date today = DateUtils.truncate(utilDao.getDBCurrentDate(), Calendar.DAY_OF_MONTH);
 
         try {
-            StringReader sr = new StringReader(conditions);
-            ObjectMapper objectMapper = new ObjectMapper();
-            //objectMapper.configure(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY, true);
-            GDashboardConfigWebQuery q = objectMapper.readValue(sr, GDashboardConfigWebQuery.class);
-
             for ( QueryCriteria crit : q.getConditions() ) {
                 logger.debug("process.columnValue: " + crit.getColumnValue());
                 QField field = queryDAO.getFieldById(new Long(crit.getColumnValue()));
@@ -565,7 +558,7 @@ public class DashboardService {
                 }
                 // add join if needed
                 String[] parts = colName.split("[.]");
-                List<String> jlist = queryDAO.getJoinText(queryType, parts[0]);
+                List<String> jlist = queryDAO.getJoinText(q.getQueryType(), parts[0]);
                 if ( !jlist.isEmpty() ) {
                     tj.addAll(jlist);
                 }
@@ -1305,6 +1298,25 @@ public class DashboardService {
     public List<DashboardTrendDataDTO> refreshDashboardUserTrendDataForDataset(RefreshDataRequestDTO request){
         List<DashboardTrendDataDTO> response;
         response = gDashboardUserWebDAO.getDashBoardTrendValueListForUser(request.getLoginid(), request.getItemId());
+        return response;
+    }
+
+    @Transactional
+    public TestQueryResponseDTO testDefinedQuery(GDashboardConfigWebQuery request){
+        TestQueryResponseDTO response = new TestQueryResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        try{
+            QueryOptionsDTO qOption = processQuery(request);
+            String querySql = schedulerService.formatValueQuery(request, qOption);
+            int res = gDashboardConfigWebDAO.getAggregateValue(querySql, qOption, session).intValue();
+            response.setQueryResult(res);
+        } catch(NonUniqueResultException e){
+            response.setMessage(PropertyUtil.getString("MULTIPLE_RESULTS_RETURNED"));
+        } catch(ClassCastException e){
+            response.setMessage(PropertyUtil.getString("NON_INTEGER_ERROR"));
+        } catch(Exception e){
+            response.setMessage(PropertyUtil.getString("SQL_ERROR").replace("%s%", e.getMessage()));
+        }
         return response;
     }
 }

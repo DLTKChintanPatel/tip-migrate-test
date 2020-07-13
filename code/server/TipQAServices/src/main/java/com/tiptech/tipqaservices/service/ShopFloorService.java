@@ -1,4 +1,4 @@
-// LINT_TAG E01E981C7F8714C6D29710D94DE48ED42C9E8B8931FC8EEAA290F90AB96212BD
+// LINT_TAG 694C190A6DFCEC63C54AB70D0FFD976D72E9784C1C332CE67463999A8B1BEB49
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3228,7 +3228,8 @@ public class ShopFloorService {
                     gRouteCodeOld.getPlanNumber(),
                     gRouteCodeOld.getPlanRevision(),
                     gRouteCodeOld.getMrpRouteRev(),
-                    gRouteCodeOld.getAlternate());
+                    gRouteCodeOld.getAlternate(),
+                    gRouteCodeOld.getRoutingSequenceId());
             
             for(GRouteOperationSteps gRouteOperationStepsOld: gRouteOperationStepsOldList){
                 GRouteOperationSteps gRouteOperationStepsNew = new GRouteOperationSteps();
@@ -3258,7 +3259,9 @@ public class ShopFloorService {
     public OpenWOWithWaitingOperationRoutingRecordsUpdateDTO updateOpenWOWithWaitingOperationRoutingRecords(OpenWOWithWaitingOperationRoutingRecordsUpdateDTO request) throws SQLException{
         OpenWOWithWaitingOperationRoutingRecordsUpdateDTO response = new OpenWOWithWaitingOperationRoutingRecordsUpdateDTO();
         for(OpenWOWaitingOperationRoutingRecordResponseDTO record : request.getOpenWOWaitingOperationRoutingList()){
-            workOrderDAO.updateWORouteRev(record.getWorkOrder(), record.getRouteRev(), record.getWorkOrderRevision(), record.getBusinessUnit());
+            GWorkOrders workOrderRecord = workOrderDAO.getGWorkOrder(record.getWorkOrder(), record.getBusinessUnit());
+            workOrderDAO.updateWORouteRev(workOrderRecord.getWorkOrder(), workOrderRecord.getRouteRev(),
+                    workOrderRecord.getWorkOrderRevision(), workOrderRecord.getBusinessUnit());
             GWorkOrders gWO = workOrderDAO.getGWorkOrder(record.getWorkOrder(), record.getBusinessUnit());
             workOrderDAO.insertGWorkOrdersAudit(gWO);
             GWorkOrderOperationSteps gWorkOrderOperationStepsOld = workOrderOperationStepsDAO.getWOOperationStepsRecord(record.getWorkOrder(), record.getRouteRev(), record.getOperationCode(), record.getStepOrder(), record.getStepOrderSub(), record.getBusinessUnit());

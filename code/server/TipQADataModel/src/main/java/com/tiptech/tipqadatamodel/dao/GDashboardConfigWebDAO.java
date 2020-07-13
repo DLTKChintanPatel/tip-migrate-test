@@ -1,4 +1,4 @@
-// LINT_TAG 6753B6131F4111377F8E2E39ADD37A647E47C88E8233416E739D2BED6502D0E3
+// LINT_TAG 49C6EF138C964BA1D63D38F00E4D17243DCB8AFCD8F95DA68FA270B8EF97F323
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -152,6 +152,10 @@ public class GDashboardConfigWebDAO extends BaseDAO {
 
     public Long getAggregateValue(String queryStr, QueryOptionsDTO qOptions) {
         Session session = sessionFactory.getCurrentSession();
+        return getAggregateValue(queryStr, qOptions, session);
+    }
+
+    public Long getAggregateValue(String queryStr, QueryOptionsDTO qOptions, Session session) {
         NativeQuery query = session.createNativeQuery(queryStr);
         if(!isNull(qOptions)) {
             Map<String, List> vars = qOptions.getLists();
@@ -349,6 +353,7 @@ public class GDashboardConfigWebDAO extends BaseDAO {
             Criteria cr = session.createCriteria(GDashboardConfigWeb.class)
                                 .add(Restrictions.or(Restrictions.lt("nextStartTime", curDate), Restrictions.isNull("nextStartTime"))) ///TODO BADRI
                                 .add(Restrictions.eq("rStatus", "A"));
+
             return cr.list();
         } catch (Exception e) {
             LOGGER.error("Error fetching scheduled jobs", e);

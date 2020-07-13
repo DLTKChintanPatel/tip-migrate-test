@@ -1,4 +1,4 @@
-// LINT_TAG 4B90DE7BAED98E845B45F951D172DDC99C9B6F5054999406979B5039C6A50AB2
+// LINT_TAG E220C6CFE7E8B10C00481ED96B544C86ED8CF2C7631779864F92660683867BBE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -865,7 +865,6 @@ public class InterfaceService {
             case "bomLowerLevel":
                 ignoredColumns = new ArrayList() {
                     {
-                        add("rStatus");
                         add("businessUnit");
                         add("hostImportedAt");
                         add("hostModifiedAt");

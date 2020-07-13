@@ -1,4 +1,4 @@
-// LINT_TAG C7713FE0E55FF95A80801736C82D20F2B887F299C2BDF12CC073759D525B04A
+// LINT_TAG BF07BA11CEFDBE84F83E6383E40992A0BFDFF8B97F2ECE4138629D76F2D0A6B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -583,8 +583,8 @@ public class NcTypeDAO extends BaseDAO {
                 cr.add(Restrictions.eq("typeSrClass", typeSrClass));
             }
 
-            cr.addOrder(Order.asc("typeCode"));
             cr.addOrder(Order.asc("typeOrder"));
+            cr.addOrder(Order.asc("typeCode"));
             NcTypesForNc = cr.list();
         } catch (Exception ex) {
             StringBuilder strBuild = new StringBuilder(150);

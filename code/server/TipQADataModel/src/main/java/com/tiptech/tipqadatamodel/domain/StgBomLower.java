@@ -1,4 +1,4 @@
-// LINT_TAG 518ADE9E617B8EC25C953D56072468333C42A89CE0469B466E555FB783D3338E
+// LINT_TAG D87E0FEC6DB66E1B0361ADCA4DB1105FDA6AF29078E96BC830B3317229A7F7A7
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -9,9 +9,6 @@ public class StgBomLower extends StgBase {
     private long bomLowerId;
     private long bomUpperId;
     private BigDecimal llOrder;
-    private String businessUnit;
-    private String rStatus;
-    private String transType;
     private String llPartNumber;
     private String llPartRev;
     private BigDecimal llQuantity;
@@ -76,30 +73,6 @@ public class StgBomLower extends StgBase {
 
     public void setLlOrder(BigDecimal llOrder) {
         this.llOrder = llOrder;
-    }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
-    }
-
-    public String getrStatus() {
-        return rStatus;
-    }
-
-    public void setrStatus(String rStatus) {
-        this.rStatus = rStatus;
-    }
-
-    public String getTransType() {
-        return transType;
-    }
-
-    public void setTransType(String transType) {
-        this.transType = transType;
     }
 
     public String getLlPartNumber() {
