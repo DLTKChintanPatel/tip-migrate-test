@@ -1,4 +1,4 @@
-// LINT_TAG 457FCC3D03AA00B7442924D461DA5A7C5437DF304A208B2D79CFE3700CBB0C99
+// LINT_TAG 74BE231110438E3DC9E39AF9CFE7AF455442BF20AC7365BE1361B781F553B73D
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -43,7 +43,7 @@ class DataSegmentQueryController extends DataSegmentController {
         } else {
             this.screenIsViewOnly = true;
         }
-        this.domain.createNewDisable = true;
+        this.domain.createNewDisable = false;
         this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
         this.domain.saveDataDisable = true;
     }
@@ -63,7 +63,7 @@ class DataSegmentQueryController extends DataSegmentController {
         this.appliesToIP = undefined;
         this.dataCaptureLevel = "";
         this.domain.deleteDisable = true;
-        this.domain.createNewDisable = true;
+        this.domain.createNewDisable = false;
         this.domain.saveDataDisable = true;
     }
 
