@@ -1,4 +1,4 @@
-// LINT_TAG 16A11A8F8A81B0EC01990B27FEC199E41F322F7B8075C5203338FACA986F0FA
+// LINT_TAG 3C734F434924628843E333FB8DFCFF92F26FB8173CFB8F4DE786D3F5ACD529C8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -226,6 +226,11 @@ class SupplierCategoryController extends ComponentController {
             "B": this.vari[0].BOTH
         };
         this.RateMethod = {
+            "Window": this.vari[0].WINDOW,
+            "Scale":  this.vari[0].SCALE
+        };
+        this.PoRateMethods = {
+            "":       "",
             "Window": this.vari[0].WINDOW,
             "Scale":  this.vari[0].SCALE
         };
@@ -527,7 +532,7 @@ class SupplierCategoryController extends ComponentController {
 
         //PO
         this.poDeliveryScaleData = this.srCategorySpecificData.srPoScale;
-        this.poRateMethod = this.srCategorySpecificData.supplierCategory.poRateMethod;
+        this.poRateMethod = this.srCategorySpecificData.supplierCategory.poRateMethod || "";
         this.poPurchaseTypes = this.srCategorySpecificData.supplierCategory.poPurchaseTypes;
         //this.poDelivPieces = this.srCategorySpecificData.supplierCategory.poDelivPieces;
         //this.poDelivLots = this.srCategorySpecificData.supplierCategory.poDelivLots;
@@ -1027,7 +1032,7 @@ class SupplierCategoryController extends ComponentController {
             "alertRatingPercnt":                this.alertRatingPercnt,
             "gblDlvrPrfmTrgt":                  this.gblDlvrPrfmTrgt,
             "gblQltyPrfmTrgt":                  this.gblQltyPrfmTrgt,
-            "poRateMethod":                     this.poRateMethod,
+            "poRateMethod":                     this.poRateMethod && this.poRateMethod != "" ? this.poRateMethod : null,
             "poPurchaseTypes":                  this.poPurchaseTypes,
             "poEarlyShipDays":                  this.poEarlyShipDays,
             "poLateShipDays":                   this.poLateShipDays,
@@ -1367,19 +1372,19 @@ class SupplierCategoryController extends ComponentController {
     updatePoDate(id) {
         switch (id) {
             case "dateScheduled":
-                this.usePoDateScheduled = 'T';
+                // this.usePoDateScheduled = 'T';
                 this.usePoDatePromised = 'F';
                 this.usePoDateMRP = 'F';
                 break;
             case "datePromised":
                 this.usePoDateScheduled = 'F';
-                this.usePoDatePromised = 'T';
+                // this.usePoDatePromised = 'T';
                 this.usePoDateMRP = 'F';
                 break;
             case "dateMRP":
                 this.usePoDateScheduled = 'F';
                 this.usePoDatePromised = 'F';
-                this.usePoDateMRP = 'T';
+                // this.usePoDateMRP = 'T';
                 break;
         }
         this.updateField();

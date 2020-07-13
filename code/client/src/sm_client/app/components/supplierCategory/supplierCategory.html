@@ -690,7 +690,7 @@
                             <div class="row equal-margin">
                                 <div class="col-sm-4 col-md-4">
                                     <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].RATE_METHOD }}" ng-mouseenter="vm.openHelpInfo('Rate_Method', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RATE_METHOD}}</label>
-                                    <select ng-model="vm.poRateMethod" ng-options="poRate for poRate in vm.RateMethod" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                                    <select ng-model="vm.poRateMethod" ng-options="poRate for poRate in vm.PoRateMethods" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                                 </div>
                                 <div class="col-sm-8 col-md-8">
                                     <label class="wrap-lablel" style="width:256px;" ng-attr-title="{{vm.vari[0].EXCLUDE_POS_WITH_THIS_BUYER}}">{{vm.vari[0].EXCLUDE_POS_WITH_THIS_BUYER}}</label>
