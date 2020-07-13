@@ -1,4 +1,4 @@
-// LINT_TAG C3D7B57485699FDBA4B54A15F1CC1BA00413AA4238AA2330333B0044BDC5F00F
+// LINT_TAG 17C4BA18671904E22F048219CF8CCBF3CED456A06293FD9CDC7DC82E789DE993
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -939,7 +939,7 @@ public class WorkOrderDAO extends BaseDAO {
         List<String> workOrders = query.list();
         return workOrders;
     }
- public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems(WorkOrderOperationRequestDTO request, String businessUnit, List<String> businessUnitList) {
+ public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems(WorkOrderOperationRequestDTO request, String businessUnit, List<String> businessUnitList, String showBatchOp) {
      return getWorkOrderOperationsItems(
              request.getWorkOrder(), 
              businessUnit, 
@@ -948,7 +948,7 @@ public class WorkOrderDAO extends BaseDAO {
              request.getAllowQueryLbu().equals("T"),
              request.getPlanNumber(),
              request.getPlanRevision(),
-             0);
+             0, showBatchOp);
  }
     public List<WorkOrderOperationsResponseDTO> getWorkOrderOperationsItems(
             String workOrder, 
@@ -958,7 +958,8 @@ public class WorkOrderDAO extends BaseDAO {
             boolean allowQueryLbu,
             long planNumber,
             long planRevision,
-            long stepOrder) {
+            long stepOrder,
+            String showBatchOp) {
     
         StringBuffer sb = new StringBuffer(11000);
         sb.append("SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, \n");  //0
@@ -1094,7 +1095,15 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE, \n" );
         sb.append("          G_OPERATION_HIST.REQ_TOOL_USAGE, \n" );
         sb.append("          G_OPERATION_HIST.MIN_TOOLS_REQUIRED, \n" );         // 54
-        sb.append("          G_OPERATION_EXT.ALLOW_PROCESS_PRERELEASE_TCM \n" ); 
+        sb.append("          G_OPERATION_EXT.ALLOW_PROCESS_PRERELEASE_TCM, \n" );
+        sb.append("          (SELECT MIN(STEP_SN)");
+        sb.append("          FROM G_WORK_ORDER_OPERATION_STEPS A \n");
+        sb.append("          WHERE A.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
+        sb.append("          AND A.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n");
+        sb.append("          AND A.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n");
+        sb.append("          AND A.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
+        sb.append("          AND A.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT) MIN_STEP_SN, \n"); //56
+        sb.append("          G_OPERATION_EXT.ALLOW_GROUP_OP_COMPLETION \n" );
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS \n");
         sb.append(" LEFT JOIN G_WORK_ORDERS WO ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = WO.WORK_ORDER AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = WO.BUSINESS_UNIT ");
         sb.append("LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST ON (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE \n");
@@ -1124,6 +1133,10 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("                  (SELECT GBU.BUSINESS_UNIT FROM G_BUSINESS_UNIT GBU WHERE GBU.PARENT_BU = :businessUnit))) \n");
         } else {
             sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n");
+        }
+        if("T".equals(showBatchOp)) {
+            sb.append("AND (G_OPERATION_EXT.ALLOW_GROUP_OP_COMPLETION = 'T') \n");
+            sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS in ('W', 'S', 'A'))\n");
         }
         sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n");
         if(stepOrder != 0) {
@@ -1166,7 +1179,7 @@ public class WorkOrderDAO extends BaseDAO {
 
     public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(String workOrder, String businessUnit, List<String> businessUnitList, long routeRev, boolean allowQueryLbu) {
         WorkOrderOperationsListResponseDTO response = new WorkOrderOperationsListResponseDTO();
-        List<WorkOrderOperationsResponseDTO> resultList = getWorkOrderOperationsItems(workOrder, businessUnit, businessUnitList, routeRev, allowQueryLbu, 0, 0, 0);
+        List<WorkOrderOperationsResponseDTO> resultList = getWorkOrderOperationsItems(workOrder, businessUnit, businessUnitList, routeRev, allowQueryLbu, 0, 0, 0, "F");
         response.setWorkOrderOperationsList(resultList);
         return response;
     }
@@ -1449,9 +1462,9 @@ public class WorkOrderDAO extends BaseDAO {
     public List<WorkOrderQueryResult> getWorkOrderQueryList(WorkOrderQueryRequestDTO req, List<String> buList, List<String> approvalGroup, boolean ignorWildCard) {
         StringBuilder sb = new StringBuilder(2048);
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-            sb.append("SELECT  ");
+            sb.append("SELECT DISTINCT  ");
         }else{
-            sb.append("SELECT  TOP(1000) ");
+            sb.append("SELECT DISTINCT TOP(1000) ");
         }
         sb.append("G_WORK_ORDERS.WORK_ORDER, \n ");
         sb.append("G_WORK_ORDERS.PART_NUMBER, \n ");
@@ -1545,6 +1558,18 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("INNER JOIN G_SERIAL_ASSIGN GSN ON (G_WORK_ORDERS.WORK_ORDER = GSN.WORK_ORDER) \n ");
             sb.append("      AND GSN.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
             sb.append("      AND GSN.SERIALNUM = :serialNumber \n ");
+        }
+
+        if(!isNullorEmpty(req.getGroupNumber())) {
+            sb.append("INNER JOIN G_WORK_ORDER_OPERATION_STEPS WOS \n ");
+            sb.append("      ON G_WORK_ORDERS.WORK_ORDER = WOS.WORK_ORDER \n ");
+            sb.append("         AND G_WORK_ORDERS.BUSINESS_UNIT = WOS.BUSINESS_UNIT \n ");
+            sb.append("INNER JOIN SFE_WORK_ORDER_GROUPS \n ");
+            sb.append("       ON SFE_WORK_ORDER_GROUPS.SNSN = (SELECT MIN(STEP_SN) FROM G_WORK_ORDER_OPERATION_STEPS WOS_B \n ");
+            sb.append("                                         WHERE WOS_B.OPERATION_CODE = WOS.OPERATION_CODE \n ");
+            sb.append("                                             AND WOS_B.STEP_ORDER = WOS.STEP_ORDER \n ");
+            sb.append("                                             AND WOS_B.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB \n ");
+            sb.append("                                             AND WOS_B.BUSINESS_UNIT = WOS.BUSINESS_UNIT) \n ");
         }
         
         if(req.isIsFromDashboard()) {
@@ -1773,6 +1798,12 @@ public class WorkOrderDAO extends BaseDAO {
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sb.append("AND ROWNUM <= 1000 \n ");
         }
+
+        if ( !isNullorEmpty( req.getGroupNumber() ) ) {
+            sb.append("AND SFE_WORK_ORDER_GROUPS.GROUP_NUMBER ");
+            sb.append( (( !ignorWildCard && req.getGroupNumber().contains("%") || req.getGroupNumber().contains("_")) ) ? "LIKE" : "=" );
+            sb.append(" :groupNumber \n ");
+        }
         
         sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER");
         
@@ -1941,6 +1972,10 @@ public class WorkOrderDAO extends BaseDAO {
         if(req.isIsFromDashboard()) {
             query.setParameter("businessUnit", req.getBusinessUnit());
             query.setParameterList("approvalGroup", approvalGroup);
+        }
+
+        if(!isNullorEmpty(req.getGroupNumber())) {
+            query.setParameter("groupNumber", req.getGroupNumber());
         }
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
@@ -2987,5 +3022,12 @@ public class WorkOrderDAO extends BaseDAO {
 
         return responseList;
 }
+    public GWorkOrderOperationSteps getWorkOrderOperationStepBySnsnAndBu(long snsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepSn", snsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(session, GWorkOrderOperationSteps.class, conditions);
+    }
 
 }

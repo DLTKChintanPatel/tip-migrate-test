@@ -1,4 +1,4 @@
-// LINT_TAG AD2C59BF4733D2B257BF3C218BF7BA7D5BCC2D66DF63BE17D610A346C10DEC49
+// LINT_TAG 6F4C00B79CB9F6B6C2ECA2E1285A9B658DBBB149B19664484DA12F0C6973A328
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,15 +21,21 @@ import com.tiptech.tipqaservices.dto.CustomElementDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetByPkDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataForMultipleStepsRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataForMultipleStepsResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementSaveRequestDto;
 import com.tiptech.tipqaservices.dto.CustomElementSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchResponseDTO;
 import com.tiptech.tipqaservices.dto.DataSegmentAuditTrailDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
+import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataSaveRequestDTO;
@@ -585,6 +591,52 @@ public class CustomDataCaptureController {
         } catch(Throwable e){
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/dataCapture/getAllElementsForABatch", method = RequestMethod.PUT)
+    public @ResponseBody GetCustomElementsInBatchResponseDTO getElementsByCustomRecord(@RequestBody GetCustomElementsInBatchRequestDTO request){
+        GetCustomElementsInBatchResponseDTO response = new GetCustomElementsInBatchResponseDTO();
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getCustomElementsInBatch(request);
+            }
+        } catch (Exception e) {
+            response = new GetCustomElementsInBatchResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sn/dataCapture/saveDataInBatches", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementsSaveInBatchResponseDTO saveCustomElementDataForSn(@RequestBody CustomElementsSaveInBatchRequestDTO request) {
+        CustomElementsSaveInBatchResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.saveSnCustomDataInBatches(request);
+            }
+        } catch (Throwable e) {
+            response = new CustomElementsSaveInBatchResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sn/dataCapture/getSavedDataForMultipleSteps", method = RequestMethod.PUT)
+    public @ResponseBody
+    CustomElementGetSaveDataForMultipleStepsResponseDTO getSavedCustomElementDataForSn(@RequestBody CustomElementGetSaveDataForMultipleStepsRequestDTO request) {
+        CustomElementGetSaveDataForMultipleStepsResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getSnCustomElementsDataForMultipleSteps(request);
+            }
+        } catch (Exception e) {
+            response = new CustomElementGetSaveDataForMultipleStepsResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
         }
         return response;
     }

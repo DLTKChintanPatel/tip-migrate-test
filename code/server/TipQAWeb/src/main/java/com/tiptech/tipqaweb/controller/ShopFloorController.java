@@ -1,4 +1,4 @@
-// LINT_TAG 991D5E000A1D99165E33D47A6BE4C85C289A901736683FF82A5695BE8946D602
+// LINT_TAG 60D6E734C3D618756DC48E3B44C2A16AD2591FE24172F560BA02B4027B9F0CDF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,9 +46,18 @@ import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.GetGroupManagementWoListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetGroupManagementWoListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetSfeBatchRecordsByPksResponseDTO;
+import com.tiptech.tipqaservices.dto.GetSfeBatchesByPksRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordAssetNumberValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.CommonBooleanResponseDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
+import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityRequestDTO;
+import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityResponseDTO;
+import com.tiptech.tipqaservices.dto.SfeWorkOrderGroupDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.SfeWorkOrderGroupsCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.SfeWorkOrderGroupsCreateResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeClockOnOffResponseDTO;
 import com.tiptech.tipqaservices.dto.MinStepSnRequestDTO;
 import com.tiptech.tipqaservices.dto.MinStepSnResponseDTO;
@@ -1213,6 +1222,82 @@ public class ShopFloorController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new MatAllocCureValidationForWoResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+     @RequestMapping(value = "sf/getBatchRecordsByPks", method =  RequestMethod.PUT)
+    public GetSfeBatchRecordsByPksResponseDTO getSfeBatchrecordsByPks(@RequestBody GetSfeBatchesByPksRequestDTO request) {
+        GetSfeBatchRecordsByPksResponseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = shopFloorService.getSfeBatchRecordsByPks(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetSfeBatchRecordsByPksResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/getGroupManagementWoListing", method =  RequestMethod.PUT)
+    public GetGroupManagementWoListResponseDTO getSfeBatchManagementWoListing(@RequestBody GetGroupManagementWoListRequestDTO request) {
+        GetGroupManagementWoListResponseDTO response = null;
+        try{
+            if(request != null && request.validate()) {
+                response = shopFloorService.getSfeBatchMangementWoListing(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetGroupManagementWoListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/createSfeWorkOrderGroups", method = RequestMethod.PUT)
+    public SfeWorkOrderGroupsCreateResponseDTO createSfeWorkOrderGroups(@RequestBody SfeWorkOrderGroupsCreateRequestDTO request) {
+        SfeWorkOrderGroupsCreateResponseDTO response = null;
+        try {
+            response = shopFloorService.createSfeWorkOrderGroups(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SfeWorkOrderGroupsCreateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/deleteSfeWorkOrderGroupRow", method = RequestMethod.PUT)
+    public BaseDTO deleteSfeWorkOrderGroupRow(@RequestBody SfeWorkOrderGroupDeleteRequestDTO request) {
+        BaseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = shopFloorService.deleteSfeWorkOrderGroupRow(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/setWorkingQuantity", method = RequestMethod.PUT)
+    public SfeSetWorkingQuantityResponseDTO setWorkingQuantity(@RequestBody SfeSetWorkingQuantityRequestDTO request) {
+        SfeSetWorkingQuantityResponseDTO response = null;
+        try {
+            response = shopFloorService.createSfeBatchWithRemainingQuanitites(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SfeSetWorkingQuantityResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
