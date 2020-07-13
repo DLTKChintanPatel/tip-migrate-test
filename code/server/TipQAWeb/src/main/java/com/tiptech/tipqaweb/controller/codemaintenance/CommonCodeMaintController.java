@@ -1,4 +1,4 @@
-// LINT_TAG E005D546360D54420277F1F3B9EA9FA343C11A210479DF92F0D7D722B7DBB1EE
+// LINT_TAG 60CA057DC753F69B775823A19952687D1B650DE40600494B986C75033E5A8E01
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -216,7 +216,7 @@ import com.tiptech.tipqadatamodel.dto.TaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateWarehouseItemRelationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WarehouseMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRepairNumListRequestDTO;
@@ -1411,7 +1411,7 @@ public class CommonCodeMaintController {
     }
 
     @RequestMapping(value = "/cm/updateWarehouseItemRelations", method = RequestMethod.PUT)
-    public SuccessDTO updateWarehouseItemRelations(@RequestBody UpdateWarehouseItemRelationListRequestDTO request) {
+    public SuccessDTO updateWarehouseItemRelations(@RequestBody WarehouseMassUpdateRequestDTO request) {
         SuccessDTO response = null;
         try {
             response = commonCodeMaintService.updateWarehouseItemRelations(request);

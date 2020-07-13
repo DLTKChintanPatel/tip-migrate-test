@@ -1,4 +1,4 @@
-// LINT_TAG BEB11F34E01806C1B64E0D063A9B2AF6A6E107AE642C9C9777224A6C74C6D9D
+// LINT_TAG 9D38CB3101556FE2DBD2199684DB46DE684BDBFF1DA6FD1228E5F734B2A63DB9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,15 +8,8 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.dto.WarehouseItemRelationDTO;
+import com.tiptech.tipqadatamodel.dto.WarehouseMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.stream.Collectors;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -28,6 +21,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.stream.Collectors;
+
 /**
  *
  * @author rs
@@ -36,10 +38,10 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "WarehouseDAO")
 @Transactional
 public class WarehouseDAO {
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     public List<GWarehouse> getWarehouseList(List<String> businessUnits, String warehouse, String location, String country,String reqBaanAutomation, String autoCompleteReceiver){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GWarehouse.class);
@@ -222,7 +224,7 @@ public class WarehouseDAO {
         
         return isSuccess;
     }
-    
+
     // This function is not tested or invoked yet.
     public boolean updateWarehouseItemRelationDTOs(List<WarehouseItemRelationDTO> warehouseItemRelations) {
         Transaction tx = null;
@@ -248,37 +250,49 @@ public class WarehouseDAO {
         return isSuccess;
     }
     
-    public boolean updateWarehouseItemRelations(List<WarehouseItemRelationDTO> warehouseItemRelations, String whoModified, Date dateModified) {
-        boolean isSuccess = false;
+    public boolean updateWarehouseItemRelations(WarehouseMassUpdateRequestDTO massUpdate, String whoModified, Date dateModified) {
         StringBuilder sql;
-        Session session = sessionFactory.getCurrentSession();
-        
-        for(WarehouseItemRelationDTO warehouseItemRelation : warehouseItemRelations) {
-            sql = new StringBuilder();
-            sql.append(" UPDATE G_WAREHOUSE_TO_ITEM_REL");
-            sql.append(" SET ITEM_TYPE= :itemType, TRACE_BY_DATE_CODE= :dateCode, TRACE_BY_TRACE_CODE= :traceCode, TRACE_BY_HEAT_CODE= :heatCode, WHO_MODIFIED= :whoModified, DATE_MODIFIED= :dateModified");
-            sql.append(" WHERE BUSINESS_UNIT= :businessUnit AND WAREHOUSE= :warehouse AND PART_NUMBER= :partNumber");
-            SQLQuery query = session.createSQLQuery(sql.toString());
-            query.setParameter("whoModified", whoModified);
-            query.setParameter("dateModified", dateModified);
-            query.setParameter("itemType", warehouseItemRelation.getItemType());
-            query.setParameter("traceCode", warehouseItemRelation.getTraceByTraceCode());
-            query.setParameter("dateCode", warehouseItemRelation.getTraceByDateCode());
-            query.setParameter("heatCode", warehouseItemRelation.getTraceByHeatCode());
-            
-            query.setParameter("businessUnit", warehouseItemRelation.getBusinessUnit());
-            query.setParameter("warehouse", warehouseItemRelation.getWarehouse());
-            query.setParameter("partNumber", warehouseItemRelation.getPartNumber());
-            
+
+        for(int i = 0; i < massUpdate.getPartNumber().size(); i += 500) {
+            List<String> pns = new ArrayList<>();
+            for (int j = 0; j < 500; j++) {
+                if ((i + j) < massUpdate.getPartNumber().size()) {
+                    pns.add(massUpdate.getPartNumber().get(i + j));
+                }
+            }
+
+            Session session = sessionFactory.openSession();
+            Transaction tx = session.beginTransaction();
+            tx.setTimeout(10000);
+
             try {
+                sql = new StringBuilder();
+                sql.append(" UPDATE G_WAREHOUSE_TO_ITEM_REL");
+                sql.append(" SET ITEM_TYPE= :itemType, TRACE_BY_DATE_CODE= :dateCode, TRACE_BY_TRACE_CODE= :traceCode, TRACE_BY_HEAT_CODE= :heatCode, WHO_MODIFIED= :whoModified, DATE_MODIFIED= :dateModified");
+                sql.append(" WHERE BUSINESS_UNIT = :businessUnit ");
+                sql.append(" AND PART_NUMBER IN :pns ");
+                sql.append(" AND WAREHOUSE = :warehouse ");
+                SQLQuery query = session.createSQLQuery(sql.toString());
+                query.setParameter("whoModified", whoModified);
+                query.setParameter("dateModified", dateModified);
+                query.setParameter("itemType", massUpdate.getItemType());
+                query.setParameter("traceCode", massUpdate.getTraceByTraceCode());
+                query.setParameter("dateCode", massUpdate.getTraceByDateCode());
+                query.setParameter("heatCode", massUpdate.getTraceByHeatCode());
+                query.setParameter("businessUnit", massUpdate.getBusinessUnit());
+                query.setParameter("warehouse", massUpdate.getWarehouse());
+                query.setParameterList("pns", pns);
                 query.executeUpdate();
-                isSuccess = true;
-            } catch(Exception e) {
-                isSuccess = false;
+                tx.commit();
+                session.close();
+            } catch (Exception e) {
+                tx.rollback();
+                session.close();
                 throw e;
             }
         }
-        return isSuccess;
+
+        return true;
     }
 
 }
