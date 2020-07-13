@@ -12,7 +12,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm200713d'
+select @filename = 'm200713e'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.14';
 if @res = 1
@@ -27,60 +27,21 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	set @ex = dbo.columnExists('IP_SETUP', 'IP_INIT_AUTO_LEVEL');
-  if @ex = 1
-  begin
 		Alter table IP_SETUP alter column IP_INIT_AUTO_LEVEL nvarchar(20);
-	end;
 
-
-	set @ex = dbo.columnExists('IP_SETUP', 'IP_DFLT_INSP_LEVEL');
-  if @ex = 1
-  begin
 		Alter table IP_SETUP alter column IP_DFLT_INSP_LEVEL nvarchar(20);
-	end;
 
-
-	set @ex = dbo.columnExists('IP_SETUP', 'SAMP_MTHD_DFLT');
-  if @ex = 1
-  begin
 		Alter table IP_SETUP alter column SAMP_MTHD_DFLT nvarchar(20);
-	end;
 
-
-	set @ex = dbo.columnExists('IP_SETUP', 'INSP_LEVEL_DFLT');
-  if @ex = 1
-  begin
 		Alter table IP_SETUP alter column INSP_LEVEL_DFLT nvarchar(20);
-	end;
 
-
-	set @ex = dbo.columnExists('RI_SETUP', 'RI_INIT_AUTO_LEVEL');
-  if @ex = 1
-  begin
 		Alter table RI_SETUP alter column RI_INIT_AUTO_LEVEL nvarchar(20);
-	end;
 
-
-	set @ex = dbo.columnExists('RI_SETUP', 'RI_DFLT_INSP_LEVEL');
-  if @ex = 1
-  begin
 		Alter table RI_SETUP alter column RI_DFLT_INSP_LEVEL nvarchar(20);
-	end;
 
-
-	set @ex = dbo.columnExists('RI_SETUP', 'SAMP_MTHD_DFLT');
-  if @ex = 1
-  begin
 		Alter table RI_SETUP alter column SAMP_MTHD_DFLT nvarchar(20);
-	end;
 
-
-	set @ex = dbo.columnExists('RI_SETUP', 'INSP_LEVEL_DFLT');
-  if @ex = 1
-  begin
 		Alter table RI_SETUP alter column INSP_LEVEL_DFLT nvarchar(20);
-	end;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
