@@ -1,5 +1,5 @@
 
-// LINT_TAG A7093DE632E143526CD9AB878AF87700587D7F33F4F410E97ED454BAB364B208
+// LINT_TAG 50BA8323DDCB8BB4FA1B26EF1EBA1BFCCD6CB617396DBC628C8B91BB1B433FEB
 'use strict';
 
 class Enums {
@@ -1354,6 +1354,11 @@ class Enums {
         //END USE PART MODEL LOGINID LIST GRID
         this.END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GRID_CONTAINER = "endUsePartModelLoginIdRelationListGridContainer";
         this.END_USE_PART_MODEL_LOGIN_ID_RELATION_LIST_GENERIC_NAME = "endUsePartModelLoginIdRelationListGridGenericName";
+        //SFE batch mangement grids
+        this.SFE_GROUP_LISTING_GRID_GENERIC_NAME = "sfeGroupListingGridGenericName";
+        this.SFE_GROUP_LISTING_GRID_CONTAINER = "sfeGroupListingGridContainer";
+        this.SFE_GROUP_MANAGEMENT_WO_GRID_GENERIC_NAME = "sfeGroupManagementWoGridGenericName";
+        this.SFE_GROUP_MANAGEMENT_WO_GRID_CONTAINER = "sfeGroupManagementWoGridContainer";
     }
 }
 

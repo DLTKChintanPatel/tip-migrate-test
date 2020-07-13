@@ -342,7 +342,8 @@ class WOQueryController extends MasterDataController {
             'lotCode':                 this.dataObject.lotCode ? this.dataObject.lotCode : null,
             'projectPriorityRating':   this.dataObject.projectPriorityRating || null,
             'prioritySequence':        this.dataObject.prioritySequence || null,
-            'hostWorkOrderPriority':   this.dataObject.hostWorkOrderPriority || null
+            'hostWorkOrderPriority':   this.dataObject.hostWorkOrderPriority || null,
+            'groupNumber':             this.dataObject.groupNumber ? this.dataObject.groupNumber : null
         };
     }
 
@@ -398,6 +399,7 @@ class WOQueryController extends MasterDataController {
         this.dataObject.taskName = "";
         this.dataObject.planningGroup = "";
         this.dataObject.lotCode = "";
+        this.dataObject.groupNumber = "";
     }
 
     selectAllOpenStatus() {

@@ -139,6 +139,7 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         this.domain.queryObject.workOrderStatus = "";
         this.domain.queryObject.priority = "";
         this.domain.queryObject.workShift = "";
+        this.domain.queryObject.groupNumber = "";
     }
 
     performQuery() {
@@ -195,6 +196,7 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
             "workOrderStatus":             this.domain.queryObject.workOrderStatus,
             "priority":                    this.domain.queryObject.priority,
             "workShift":                   this.domain.queryObject.workShift,
+            "groupNumber":                 this.domain.queryObject.groupNumber
         };
         this.traceableElementTransactionsQueryService.getTraceElemTransactionsQueryResult(params).then(data =>{
             if (data.message) {

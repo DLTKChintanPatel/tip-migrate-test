@@ -1,4 +1,4 @@
-// LINT_TAG 783D72113E28824F3B4EA6E2A10B03E5F6DEB699255FE7662D0EEC349BD468FD
+// LINT_TAG 4F4B28EDD111A795CAFD134D6D1E1D241D19B771EC34F513527390AE906969C0
 'use strict';
 import $log from 'hlog';
 
@@ -1209,6 +1209,9 @@ class ShopFloorExecutionService {
                 "caption":   lang.BATCH_NO
             }
         ];
+    }
+    getAllCustomElementsInBatch(params) {
+        return this.dataService.getAllCustomElementsInBatch(params).then(result => result.data);
     }
 
     static factory(dataService) {
