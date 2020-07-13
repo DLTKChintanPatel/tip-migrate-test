@@ -1,4 +1,4 @@
-// LINT_TAG 759DD0D8C503BDC78AF4376C6E98C262BA26BA45326AB307AEB8B08082426A07
+// LINT_TAG C569F5129568EC699672D1F053D41B23C900EB4A630F678908A8781D7322DF0C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -238,7 +238,7 @@ public class SupplierPerformanceService {
         SpRatingResult spSupplierRatingResult = new SpRatingResult();
         List<SupplierRIDelivery> riDeliveries;
         List<SupplierRIQuality> riQualities;
-        List<SupplierPODelivery> poDeliveries;
+        List<SupplierPODelivery> poDeliveries = null;
         CaTransactionsByPenaltyType caTransactions;
         List<SupplierNCLineRecords> nonconformances;
         List<SrVendorRateQic> qualitativeRecords;
@@ -310,10 +310,12 @@ public class SupplierPerformanceService {
                     riQualities = supplierPerformanceRIQualityService.executeRIQualityRating(
                             spSupplierSearch, srSetup, spSupplierRatingResult, 
                             childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+                    if(shouldExecutePoDelivery(srSetup)) {
                     logger.debug("executePoDeliveryRating");
                     poDeliveries = supplierPerformancePoService.executePoDeliveryRating(
                             spSupplierSearch, request, srSetup, spSupplierRatingResult,
                             childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+                    }
                     logger.debug("executeCaRating");
                     caTransactions = supplierPerformanceCaService.executeCaRating(
                             spSupplierSearch, srSetup, spSupplierRatingResult, 
@@ -372,10 +374,12 @@ public class SupplierPerformanceService {
                                 supplierPerformanceRIQualityService.executeRISiteQualityRating(
                                             spSupplierSearch.getCalcType(), request, srSetup, 
                                             riQualities, supplierSite.getSiteCode(), spSiteRatingResult);
+                                if(shouldExecutePoDelivery(srSetup)) {
                                 logger.debug("executePoSiteDeliveryRating");
                                 supplierPerformancePoService.executePoSiteDeliveryRating(
                                             spSupplierSearch, request, srSetup,
                                             poDeliveries, supplierSite.getSiteCode(), spSiteRatingResult);
+                                }
                                 logger.debug("executeCaSiteRating");
                                 supplierPerformanceCaService.executeCaSiteRating(srSetup, caTransactions, 
                                             supplierSite.getSiteCode(), spSiteRatingResult);
@@ -409,7 +413,9 @@ public class SupplierPerformanceService {
                         populateSupplierPerformanceSettings(spSupplierRatingResult, srSetup);
                         spResponse.setRiDeliveries(riDeliveries);
                         spResponse.setRiQualities(riQualities);
+                        if(shouldExecutePoDelivery(srSetup)) {
                         spResponse.setPoDeliveries(poDeliveries);
+                        }
                         /**Remove duplicates start**/
                         List<SupplierCaTransaction> allCaTransactions = new ArrayList<>();
                         allCaTransactions.addAll(caTransactions.getCaCreated());
@@ -1014,6 +1020,18 @@ public class SupplierPerformanceService {
         spSettings.setNcWeightPieces(srSetup.getNcWeightPieces());
         spSettings.setSrNcScales(srSetupDao.getBaseSrScale(EnumTypes.SUPPLIER_PERFORMANCE_SR_SCALE_TYPE.NC,
             srSetup.getSrCategory(), srSetup.getBusinessUnit()));
+    }
+    
+    private boolean shouldExecutePoDelivery(SrSetup srSetup) {
+        return !(StringHelper.isNullorEmpty(srSetup.getPoRateMethod()) &&
+                StringHelper.isNullorEmpty(srSetup.getPoPurchaseTypes()) &&
+                (srSetup.getPoEarlyShipDays() == null || srSetup.getPoEarlyShipDays() <= 0) &&
+                (srSetup.getPoLateShipDays() == null || srSetup.getPoLateShipDays() <= 0) &&
+                !"T".equals(srSetup.getUsePoDateScheduled()) &&
+                !"T".equals(srSetup.getUsePoDatePromised()) &&
+                !"T".equals(srSetup.getUsePoDateMRP()) &&
+                (srSetup.getPoLineDeliveryWeight() == null || srSetup.getPoLineDeliveryWeight().doubleValue() == 0) &&
+                (srSetup.getPoLineDeliveryWeightOverall() == null || srSetup.getPoLineDeliveryWeightOverall().doubleValue() == 0));
     }
     
 /*Tried to refactor the code in calculateSupplierRating. Couldn't do it as of now 

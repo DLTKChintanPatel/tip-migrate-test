@@ -1,4 +1,4 @@
-// LINT_TAG 330AA299CFCBD4F5B1464504ED237E1FDA91A2311A4F43D1F56354ED2442D222
+// LINT_TAG 20BAA1D51538479802600199F93500FEF819C352E311B7A3D3C4A6C837E3C30A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ public class GOperationExt extends DomainBase{
     private Long approvalMtsn;
     private Long attachGrpAppr;
     private String allowProcessPreReleaseTcm;
+    private String allowGroupOpCompletion;
     
     public GOperationExt() {
         super();
@@ -139,6 +140,14 @@ public class GOperationExt extends DomainBase{
 
     public void setAllowProcessPreReleaseTcm(String allowProcessPreReleaseTcm) {
         this.allowProcessPreReleaseTcm = allowProcessPreReleaseTcm;
+    }
+
+    public String getAllowGroupOpCompletion() {
+        return allowGroupOpCompletion;
+    }
+
+    public void setAllowGroupOpCompletion(String allowGroupOpCompletion) {
+        this.allowGroupOpCompletion = allowGroupOpCompletion;
     }
     
 }

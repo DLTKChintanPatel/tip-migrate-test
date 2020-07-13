@@ -1,4 +1,4 @@
-// LINT_TAG 3CDFC775630F1C29E822CDBACE85E595F97AEFE71E5511FC51464382EE0900DD
+// LINT_TAG 468BCC28D72ED26A40AAC890BE2028260A4D295BB7AE9083B100F66246CC0F15
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -945,7 +945,7 @@ public class GSerialAssignDAO {
     public TraceElemTransactionsQueryResponseDTO getTraceElemTransactionsQueryResult(String businessUnit, List<String> businessUnitList, String serialnum, String dateCode, String lotCode, String heatCode, String traceCode, String partNumber, String operator, String operation, Long stepOrder, Long subStepOrder,
                                     String opControlInsp, String opControlManuf, String opControlOsp, String nextOperationCode, Long nextOpStepOrder, Long nextOpSubStepOrder, Long snsn, Date opDatetimeFrom, Date opDatetimeTo, Long defectQty, String designate, String component, String supplier, String siteCode,
                                     String workOrder, String prevWorkOrder, String partRev, String inspectPartRev, String workCenter, String factoryCode, String locateCode, String priority, String workOrderStatus, String project, String routeTempUsed, Long routeTempRev, String planner, Date dateReleasedFrom, Date dateReleasedTo,
-                                    Date schedCompDateFrom, Date schedCompDateTo, String rStatus, String toolNumber, String ncNumber, String operatorResp, Long queueHours, String loginId, String checkProjectAccess, String workShift, String engineering, String manufacturing, String phantom ){
+                                    Date schedCompDateFrom, Date schedCompDateTo, String rStatus, String toolNumber, String ncNumber, String operatorResp, Long queueHours, String loginId, String checkProjectAccess, String workShift, String engineering, String manufacturing, String phantom, String groupNumber ){
         
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder( 2048 );
@@ -992,6 +992,12 @@ public class GSerialAssignDAO {
         sql.append(" LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER\n" +
                     "            ON SN_TRANS_HIST.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER\n" +
                 "                   AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))\n");
+        if(!isNullorEmpty(groupNumber)){
+            sql.append("  INNER JOIN SFE_WORK_ORDER_GROUPS SFE_WORK_ORDER_GROUPS\n" +
+                    "             ON     (SN_TRANS_HIST.SNSN = SFE_WORK_ORDER_GROUPS.SNSN)\n" +
+                    "                AND (SN_TRANS_HIST.BUSINESS_UNIT =\n" +
+                    "                         SFE_WORK_ORDER_GROUPS.BUSINESS_UNIT) \n");
+        }
         sql.append(" WHERE  1 = 1 \n");
         if(!isNullorEmpty(serialnum)){
             if(serialnum.contains("%") || serialnum.contains("_")){
@@ -1269,6 +1275,15 @@ public class GSerialAssignDAO {
         if(!isNullorEmpty(rStatus)) {
             sql.append(" AND (SN_TRANS_HIST.R_STATUS = :rStatus) \n");
         }
+
+        if(!isNullorEmpty(groupNumber)){
+            if(groupNumber.contains("%") || groupNumber.contains("_")){
+                sql.append(" AND (SFE_WORK_ORDER_GROUPS.GROUP_NUMBER like :groupNumber) \n");
+            }
+            else{
+                sql.append(" AND (SFE_WORK_ORDER_GROUPS.GROUP_NUMBER = :groupNumber) \n");
+            }
+        }
         sql.append("ORDER BY SN_TRANS_HIST.SERIALNUM,\n" +
                     "         SN_TRANS_HIST.PART_NUMBER,\n" +
                     "         SN_TRANS_HIST.OPDATETIME \n");
@@ -1421,6 +1436,9 @@ public class GSerialAssignDAO {
         }
         if(!isNullorEmpty(rStatus)) {
             query.setParameter("rStatus", rStatus);
+        }
+        if(!isNullorEmpty(groupNumber)) {
+            query.setParameter("groupNumber", groupNumber);
         }
 
         List<Object[]> qlist = query.list();

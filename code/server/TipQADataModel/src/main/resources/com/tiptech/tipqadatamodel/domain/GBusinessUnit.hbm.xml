@@ -673,6 +673,17 @@
             <column length="8" name="ESC_LIMIT_EXC_CONTACT"></column>
         </property>
 
+	    <property name="activateWoGroupProcessing" type="string">
+            <column length="1" name="ACTIVATE_WO_GROUP_PROCESSING" default="'F'">
+                <comment>Activate work order batch processing in shop floor execution</comment>
+            </column>
+        </property>
+        <property name="activateOpWitness" type="string">
+            <column length="1" name="ACTIVATE_OP_WITNESS" default="'F'">
+                <comment>TODO: Need to add an appropriate comment</comment>
+            </column>
+        </property>
+
     </class>
 
   <database-object>

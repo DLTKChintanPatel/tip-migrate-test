@@ -58,6 +58,11 @@
         <property name="allowProcessPreReleaseTcm" type="string">
             <column length="1" name="ALLOW_PROCESS_PRERELEASE_TCM"/>
         </property>
+        <property name="allowGroupOpCompletion" type="string">
+            <column length="1" name="ALLOW_GROUP_OP_COMPLETION">
+                <comment>To allow operation completion in batch</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

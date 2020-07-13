@@ -1,4 +1,4 @@
-// LINT_TAG 747E448E92013DFB97FF09594218303F7058A6B8575DCD78DC93A5D2CC46F036
+// LINT_TAG 5C2B70D3FA291AD5C6279BC2636545EFD8DB158AA9C25356142C41B6352EEC4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,7 @@ import com.tiptech.tipqadatamodel.domain.QTypeFields;
 import com.tiptech.tipqadatamodel.domain.RiCustomData;
 import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
 import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
+import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
 import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
@@ -86,6 +87,12 @@ import com.tiptech.tipqaservices.dto.CustomElementAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDataDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataForMultipleStepsRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataForMultipleStepsResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchResponseDTO;
+import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchRequestDTO;
+import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteResponseDTO;
@@ -123,6 +130,7 @@ import com.tiptech.tipqaservices.dto.SnCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.SpcSfeCommCritUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SpcSfeCommCritUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcSfeCommCritValidationDTO;
+import com.tiptech.tipqaservices.dto.StepCustomElementSaveDataDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseEventAttributesDTO;
 import org.antlr.stringtemplate.StringTemplate;
 import org.apache.commons.lang3.StringUtils;
@@ -669,6 +677,20 @@ public class CustomDataCaptureService {
     public CustomElementGetResponseDTO getElementsByCustomRecord(CustomElementGetRequestDTO request) throws SQLException {
         return getElementsByCustomRecord(null, request);
     }
+
+    public GetCustomElementsInBatchResponseDTO getCustomElementsInBatch(GetCustomElementsInBatchRequestDTO request) throws SQLException {
+        GetCustomElementsInBatchResponseDTO response = new GetCustomElementsInBatchResponseDTO();
+        List<CustomElementGetResponseDTO> responseDTOS = new ArrayList<>();
+        List<CustomElementGetRequestDTO> requestDTOS = request.getRequestDTOs();
+        if(requestDTOS != null && requestDTOS.size() > 0) {
+            for(CustomElementGetRequestDTO req: requestDTOS) {
+                CustomElementGetResponseDTO res = getElementsByCustomRecord(null, req);
+                responseDTOS.add(res);
+            }
+        }
+        response.setResponseDTOList(responseDTOS);
+        return response;
+    }
     
     public CustomElementGetResponseDTO getElementsByCustomRecord(Session session, CustomElementGetRequestDTO request) throws SQLException {
         CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();
@@ -997,7 +1019,29 @@ public class CustomDataCaptureService {
             response.setCustomElementsData(savedData);
         }
         return response;
-    }       
+    }
+
+    public CustomElementsSaveInBatchResponseDTO saveSnCustomDataInBatches(CustomElementsSaveInBatchRequestDTO request) throws  SQLException, Exception {
+        CustomElementsSaveInBatchResponseDTO response = new CustomElementsSaveInBatchResponseDTO();
+        boolean success = true;
+        if(request.getRequestDtos() != null && request.getRequestDtos().size() > 0) {
+            for(CustomElementSaveRequestDto req: request.getRequestDtos()) {
+                CustomElementSaveResponseDTO res = saveSnCustomData(req);
+                success = success && res.isSuccess();
+            }
+            if(request.getGroupsToUpdate() != null && request.getGroupsToUpdate().size() > 0) {
+                for(SfeWorkOrderGroups group: request.getGroupsToUpdate()) {
+                    group.setRevision(group.getRevision() + 1);
+                    group.setWhoModified(userInfo.getLoginId());
+                    group.setDateModified(dateUtils.getCurrentDBDate());
+                }
+                shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(request.getGroupsToUpdate(), false);
+                response.setUpdatedGroups(request.getGroupsToUpdate());
+            }
+        }
+        response.setSuccess(success);
+        return response;
+    }
             
     public CustomElementSaveResponseDTO saveSnCustomData(CustomElementSaveRequestDto req) throws SQLException, Exception{
         CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
@@ -1109,6 +1153,15 @@ public class CustomDataCaptureService {
                 }
                 shopFloorDAO.updateOrSaveSfeBatchRecords(batchRecord, isNew, reqSerialNums, newTimeLapseBatchRel);
             } 
+        }
+
+        if(req.getGroupRecord() != null) {
+            req.getGroupRecord().setRevision(req.getGroupRecord().getRevision() + 1);
+            req.getGroupRecord().setWhoModified(userInfo.getLoginId());
+            req.getGroupRecord().setDateModified(dateUtils.getCurrentDBDate());
+            List<SfeWorkOrderGroups> groupRecords = new ArrayList<>();
+            groupRecords.add(req.getGroupRecord());
+            shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(groupRecords, false);
         }
         
 //      TODO: If we prevent to update data segment without batch then need to bring it into upper if block
@@ -2386,6 +2439,25 @@ public class CustomDataCaptureService {
         }
         
         customElementDao.saveOrUpdateObjects(timeLapseDataToSave);
+    }
+
+    public CustomElementGetSaveDataForMultipleStepsResponseDTO getSnCustomElementsDataForMultipleSteps(CustomElementGetSaveDataForMultipleStepsRequestDTO request) throws SQLException{
+        CustomElementGetSaveDataForMultipleStepsResponseDTO response = new CustomElementGetSaveDataForMultipleStepsResponseDTO();
+        if(request.getRequestDtos() != null && request.getRequestDtos().size() > 0) {
+            List<StepCustomElementSaveDataDTO> stepsCustomElementData = new ArrayList<>();
+            for(CustomElementGetSaveDataRequestDTO reqDto : request.getRequestDtos()) {
+                if(reqDto.getElementId()!= null && !reqDto.getElementId().isEmpty()) {
+                    List<Long> elementIdList = reqDto.getElementId();
+                    List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(reqDto.getModuleSn(), reqDto.getSnTransHistSn(), elementIdList, request.getBusinessUnit(), reqDto.getScreenName());
+                    StepCustomElementSaveDataDTO stepDto = new StepCustomElementSaveDataDTO();
+                    stepDto.setStepSn(reqDto.getModuleSn());
+                    stepDto.setCustomElementData(savedData);
+                    stepsCustomElementData.add(stepDto);
+                }
+            }
+            response.setStepsCustomElementsData(stepsCustomElementData);
+        }
+        return response;
     }
     
 }

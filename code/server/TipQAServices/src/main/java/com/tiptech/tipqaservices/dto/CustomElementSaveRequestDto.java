@@ -1,4 +1,4 @@
-// LINT_TAG 20D882ECC7F713E69A71BFC761AA2150E00CFB389AA24B00349671E14A59D1A7
+// LINT_TAG 8ABDE8FA3FCFFB2C18024E61D68C12BF537D1C7DF42F3005FAE8766FC363EA6E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -32,6 +33,7 @@ public class CustomElementSaveRequestDto extends BaseDTO {
     private SfeBatchRecordsDTO batchRecordDTO;
     private boolean customDataEdited;
     private boolean workOrderSerializable;
+    private SfeWorkOrderGroups groupRecord;
 
     public boolean isWorkOrderSerializable() {
         return workOrderSerializable;
@@ -169,7 +171,17 @@ public class CustomElementSaveRequestDto extends BaseDTO {
     public void setScreenName(String screenName) {
         this.screenName = screenName;
     }
-    
+
+
+    public SfeWorkOrderGroups getGroupRecord() {
+        return groupRecord;
+    }
+
+    public void setGroupRecord(SfeWorkOrderGroups groupRecord) {
+        this.groupRecord = groupRecord;
+    }
+
+
     public boolean validate() throws Exception {
         boolean result;
         if (this.getModuleSn()== 0 && StringHelper.isNullorEmpty(this.getBusinessUnit())) {

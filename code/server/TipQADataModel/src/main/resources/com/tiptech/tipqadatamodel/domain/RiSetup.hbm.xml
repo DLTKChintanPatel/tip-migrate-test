@@ -126,14 +126,14 @@
       </column>
     </property>
     <property name="sampMthdDflt" type="string">
-      <column length="4" name="SAMP_MTHD_DFLT">
+      <column length="20" name="SAMP_MTHD_DFLT">
         <comment>Sample Method: A user-defined field that indicates within an inspection criteria the selected sample method. This parameter establishes a default Sample
                 Method that will fill in automatically when generating a new Common or Specific criteria. If desired, the user can change the sample setup on the criteria screen.
                 This functionality is simply a time saving technique.</comment>
       </column>
     </property>
     <property name="inspLevelDflt" type="string">
-      <column length="8" name="INSP_LEVEL_DFLT">
+      <column length="20" name="INSP_LEVEL_DFLT">
         <comment>Inspection Level: The level of Inspection associated with Mil Std 105E or ANSI Spec for sampling inspection characteristics. This parameter establishes a
                 default Inspection Level that will fill in automatically when generating a new Common or Specific criteria. If desired, the user can change the sample setup on the
                 criteria screen. This functionality is simply a time saving technique.</comment>
@@ -404,12 +404,12 @@
       </column>
     </property>
     <property name="riDfltInspLevel" type="string">
-      <column length="8" name="RI_DFLT_INSP_LEVEL">
+      <column length="20" name="RI_DFLT_INSP_LEVEL">
         <comment>Default Sampling Inspection Level: This parameter establishes the default Inspection Level for Automatic Sampling.</comment>
       </column>
     </property>
     <property name="riInitAutoLevel" type="string">
-      <column length="4" name="RI_INIT_AUTO_LEVEL">
+      <column length="20" name="RI_INIT_AUTO_LEVEL">
         <comment>Initial Automatic Level to be Inserted for New Records drop down box defines what sampling level to be used for a first inspection of a part number
                 criteria with sample method auto. In order to complete this item sample methods and automatic sampling adjustment levels must be set-up. A value can then be
                 selected that defines the sample method to be used when a part number is inspected for the first time and the sample method on the criteria is set to auto. If

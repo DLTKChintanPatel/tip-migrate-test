@@ -1,4 +1,4 @@
-// LINT_TAG 187910AD76CA087D5AE0DFED10393A4DDF7BD95D52941BC26B18D80DB8B09312
+// LINT_TAG D78F2BF8685D9E7B450ED09F8DBDBF07E00B0662FB3172A8ACE42F56F869EBFB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -74,6 +74,7 @@ import com.tiptech.tipqaservices.dto.SiListResponseDTO;
 import com.tiptech.tipqaservices.dto.SiRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.SiRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.DTOHelper;
+import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.CalculationHelper;
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -86,6 +87,8 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -230,6 +233,9 @@ public class SourceInspectionService {
     
     @Autowired
     private SupplierStatusCodesDAO supplierStatusCodesDao;
+
+    @Autowired
+    private ValidationService validationService;
     
     private void specialHandlingJoins(QueryOptionsDTO qOptions) {
 //        List<String> joins = qOptions.getJoins();
@@ -335,6 +341,12 @@ public class SourceInspectionService {
         }else{
             SupplierStatusDTO supplierDetail = status.get(0);
             supplierStatus = supplierDetail.getNewStatus();
+        }
+
+        ResultAndMessage resultPair = validationService.validatePart(request.getPartNumber(), request.getBusinessUnit(), ValidationType.Lookup);
+        if(resultPair != null){
+            response.setMessage("ENTER_VALID_PART_NUMBER");
+            return response;
         }
     
         if(siConfig.getSrStatusNotify() == null && siConfig.getSrStatusNotify2() == null && siConfig.getSrStatusNotify3() == null){

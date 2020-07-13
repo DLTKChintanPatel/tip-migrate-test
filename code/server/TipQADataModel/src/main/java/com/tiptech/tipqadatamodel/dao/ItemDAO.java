@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dto.Popup75InfoObjDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecMinimalInfoObj;
 import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -3165,9 +3166,11 @@ public class ItemDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
 
         if(!isNullorEmpty(ulQuery) && req.getUlDateRevised()!= null) {
-            query.setParameter("ulDateRevised", req.getUlDateRevised());
+            Date dateRevised = DateUtils.truncate(req.getUlDateRevised());
+            query.setParameter( "ulDateRevisedFrom", dateRevised);
+            query.setParameter( "ulDateRevisedTo", dateUtils.addDay(dateRevised, 1));
         }
-        
+
         query.setParameter("businessUnit", req.getBusinessUnit());
         if(req.getLlSoftwareType() != null && req.getLlSoftwareType().size() > 0){
             query.setParameterList("softwareType", req.getLlSoftwareType());
@@ -3293,7 +3296,8 @@ public class ItemDAO extends BaseDAO {
             sql.append(" and up.BOM_CONFIG_ID = '" + req.getUlBomConfigId() + "' \n");
         }
         if(req.getUlDateRevised()!= null) {
-            sql.append(" and up.DATE_MODIFIED = :ulDateRevised \n");
+            sql.append(" and up.DATE_MODIFIED  >= :ulDateRevisedFrom \n");
+            sql.append(" and up.DATE_MODIFIED  < :ulDateRevisedTo \n");
         }
         return sql.toString();
     }

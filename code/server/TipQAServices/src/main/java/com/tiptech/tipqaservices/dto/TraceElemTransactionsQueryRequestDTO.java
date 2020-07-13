@@ -1,4 +1,4 @@
-// LINT_TAG 86972D673FFFDAB77B9C216C55AE5B7EE6D8BFEE2E44649CCF04BDF7E9936E4D
+// LINT_TAG 9FCE956333D6B933DFD9BB8D1011AEEDB652A39F77F91DFCE23CE41DAD4FC1E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -80,6 +80,7 @@ public class TraceElemTransactionsQueryRequestDTO extends BaseRequestDTO{
     private String engineering;
     private String manufacturing;
     private String phantom;
+    private String groupNumber;
 
     public String getSerialNumber() {
         return serialNumber;
@@ -479,5 +480,13 @@ public class TraceElemTransactionsQueryRequestDTO extends BaseRequestDTO{
 
     public void setPhantom(String phantom) {
         this.phantom = phantom;
+    }
+
+    public String getGroupNumber() {
+        return groupNumber;
+    }
+
+    public void setGroupNumber(String groupNumber) {
+        this.groupNumber = groupNumber;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 5B7772FB94B970F30A93F229E91D4DA882ACE53DC9E09BF35FB2FAB15D71C063
+// LINT_TAG 8961177DC5A8D81FBB4F181C38A541E565CD54D5D39F731C7D48E65AEEE826B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -84,7 +84,10 @@ public class WorkOrderOperationsResponseDTO {
     private Long minToolsRequired;
     private String planApprovalStatus;
     private String allowProcessPreReleaseTcm;
-    
+    private String allowBatchOpCompletion;
+    private BigDecimal availableQuantity;
+    private boolean associatedToGroup;
+
     public WorkOrderOperationsResponseDTO () {
 
     }
@@ -146,6 +149,8 @@ public class WorkOrderOperationsResponseDTO {
         this.reqToolUsage = ((element[53] != null) ? ((String)element[53]) : "F");
         this.minToolsRequired = ( element[54] != null ) ? ( (BigDecimal) element[54] ).longValue() : 0;
         this.allowProcessPreReleaseTcm = (String) element[55];
+        this.minStepSn = ( element[56] != null ) ? ( (BigDecimal) element[56] ).longValue() : 0;
+        this.allowBatchOpCompletion = (String) element[57];
     }
 
     public long getGWorkOrderOperStepsPk () {
@@ -627,4 +632,30 @@ public class WorkOrderOperationsResponseDTO {
     public void setAllowProcessPreReleaseTcm(String allowProcessPreReleaseTcm) {
         this.allowProcessPreReleaseTcm = allowProcessPreReleaseTcm;
     }
+
+    public String getAllowBatchOpCompletion() {
+        return allowBatchOpCompletion;
+    }
+
+    public void setAllowBatchOpCompletion(String allowBatchOpCompletion) {
+        this.allowBatchOpCompletion = allowBatchOpCompletion;
+    }
+
+    public BigDecimal getAvailableQuantity() {
+        return availableQuantity;
+    }
+
+    public void setAvailableQuantity(BigDecimal availableQuantity) {
+        this.availableQuantity = availableQuantity;
+    }
+
+
+    public boolean isAssociatedToGroup() {
+        return associatedToGroup;
+    }
+
+    public void setAssociatedToGroup(boolean associatedToGroup) {
+        this.associatedToGroup = associatedToGroup;
+    }
+
 }
