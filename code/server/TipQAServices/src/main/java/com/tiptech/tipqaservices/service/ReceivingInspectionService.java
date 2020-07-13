@@ -1,4 +1,4 @@
-// LINT_TAG 152D16D4119852464CDFDEF101358A901C1D51728086FB76518E992CFEB54B9F
+// LINT_TAG 76ABF67E94F27643B7B8CCBF6B861235AFD70D2181B7C999BCFB2180554A6E0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1831,6 +1831,13 @@ public class ReceivingInspectionService {
             }
         }
 
+        validationType = ValidationType.Validation;
+        resultPair = validationService.validatePart(riRecord.getPartNumber(), riRecord.getBusinessUnit(), validationType);
+        if(!isNull(resultPair)) {
+            resultPair.setMessage("ENTER_VALID_PART_NUMBER");
+            addThisFailure(fails, resultPair, validationType, "partNumber", warningsAccepted);
+        }
+
         Set<String> warnSet = new HashSet<>();
         if(StringUtils.isNotEmpty(riSetup.getSrStatusNotify())) {
             warnSet.add(riSetup.getSrStatusNotify());
@@ -1873,7 +1880,7 @@ public class ReceivingInspectionService {
         }
 
         // validate trace by if needed
-        if(!"O".equals(riRecord.getIitype()) && !"S".equals(riRecord.getInspOrigin()) && !"N".equals(riSetup.getInvokeTraceControl())) { //Do not check traceability for Source Inspection
+        if(!"O".equals(riRecord.getIitype()) && !"S".equals(riRecord.getInspOrigin()) && !"N".equals(riSetup.getInvokeTraceControl()) && !isNull(itemMaster)) { //Do not check traceability for Source Inspection
 
             String fkey = validateByPartTrace(req.getSerialList(), getTraceabilityInformation(req.getBusinessUnit(), req.getWarehouse(), req.getPartNumber(), itemMaster));
 
@@ -3369,20 +3376,21 @@ public class ReceivingInspectionService {
             riRecord.setAuditCommentsMtsn(memoService.saveMemoHtml("RI", dtoRec.getBusinessUnit(), dto.getAuditCommentsText(), dtoRec.getAuditCommentsMtsn()));
         }
 
-        if(riRecord.getLotQty().compareTo(BigDecimal.ONE) < 0) {
-            response.setMessage("LOT_QUANTITY_CANNOT_BE_ZERO");
-            return response;
+//        if(riRecord.getLotQty().compareTo(BigDecimal.ONE) < 0) {
+//            response.setMessage("LOT_QUANTITY_CANNOT_BE_ZERO");
+//            return response;
 
             //njp: 1/29/19 - From maintenance perspective this validation is not true hence removed
 //        } else if(riRecord.getLotQty().compareTo(riRecord.getQtyOpen().add(riRecord.getQtyAccepted()).add(riRecord.getQtyRejected()).add(riRecord.getQtyScrap()).add(riRecord.getQtyMrb()).add(riRecord.getQtyDestroyed())) != 0) {
 //            response.setMessage("SUM_OF_QUANTITIES_MUST_EQUAL_LOT_QUANTITY");
-//            return response;            
-        } else if(isNullorEmpty(riRecord.getReceiverNum()) || "".equals(riRecord.getReceiverNum().trim())) {
+//            return response;
+//        }
+        if(isNullorEmpty(riRecord.getReceiverNum()) || "".equals(riRecord.getReceiverNum().trim())) {
             response.setMessage("PLEASE_ENTER_A_RECEIVER_NUMBER");
             return response;
         }
 
-        if("R".equals(riRecord.getInspOrigin())) {
+        if("R".equals(riRecord.getInspOrigin()) || "S".equals(riRecord.getInspOrigin())) {
             GItemMaster itemMaster = itemDAO.getGItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
             if(isNull(itemMaster)) {
                 response.setMessage("ENTER_VALID_PART_NUMBER");
