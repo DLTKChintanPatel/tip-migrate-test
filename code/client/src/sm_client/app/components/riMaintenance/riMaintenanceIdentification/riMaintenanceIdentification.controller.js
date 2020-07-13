@@ -1,4 +1,4 @@
-// LINT_TAG 358DA81F84120EE3F6D87AED29B49CC067749A095D516C71D3D53969CCCADB08
+// LINT_TAG 942E4370485DE6E011A0BE34184382B579CD3F1E25E888415054AC66A2E9B2A7
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -503,7 +503,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "displayLabelID":          "RECEIVER_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              !this.domain.recordNew ? true : (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspOrigin === "R") ? false : true,
-                "isRequired":              false,
+                "isRequired":              true,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":               50,
@@ -576,7 +576,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "displayLabelID":          "PART_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly,
-                "isRequired":              false,
+                "isRequired":              true,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":               50,
