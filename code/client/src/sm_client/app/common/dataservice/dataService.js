@@ -1,5 +1,5 @@
 
-// LINT_TAG 4F043FCA5CBFA80AE379323DC1CB2BD785BBCBB9D1D384B9F53ED2D2E0C8A93B
+// LINT_TAG 8F0043B4FA83263F0E2A47D09DAFDA1DA61B3A0E009E1C8495B100790B4BDB03
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8870,6 +8870,38 @@ class DataService {
 
     testDefinedQuery(params) {
         return this.doPut('dashboard/testDefinedQuery', params);
+    }
+
+    getAllCustomElementsInBatch(params) {
+        return this.doPut('dataCapture/getAllElementsForABatch', params);
+    }
+
+    saveCustomElementsInBatches(params) {
+        return this.doPut('sn/dataCapture/saveDataInBatches', params);
+    }
+
+    getBatchRecordsByPks(params) {
+        return this.doPut('sf/getBatchRecordsByPks', params);
+    }
+
+    getSfeGroupManagemenWoListing(params) {
+        return this.doPut('sf/getGroupManagementWoListing', params);
+    }
+
+    createSfeWorkOrderGroups(params) {
+        return this.doPut('sf/createSfeWorkOrderGroups', params);
+    }
+
+    groupManagementSetWorkingQuantity(params) {
+        return this.doPut('sf/setWorkingQuantity', params);
+    }
+
+    getSavedElementDataForMultipleSn(params) {
+        return this.doPut('sn/dataCapture/getSavedDataForMultipleSteps', params);
+    }
+
+    deleteSfeWorkOrderGroupRow(params) {
+        return this.doPut('sf/deleteSfeWorkOrderGroupRow', params);
     }
 
     static factory($q, $http, restService) {

@@ -89,7 +89,7 @@
                     <input type="checkbox" ng-model="vm.operationRecord.allowProcessPreReleaseTcm"  ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION}}</label>
                 </div>
                 <div>
-                    <input type="checkbox" ng-model="vm.operationRecord.allowBatchOpCompletion" ng-disabled="vm.disableBatchOpCompletion()" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified(); vm.allowBatchOpCompToggled()"/><label>{{vm.vari[0].ALLOW_BATCH_OPERATION_COMPLETION}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.allowGroupOpCompletion" ng-disabled="vm.disableBatchOpCompletion()" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified(); vm.allowBatchOpCompToggled()"/><label>{{vm.vari[0].ALLOW_GROUP_OPERATION_COMPLETION}}</label>
                 </div>
             </div>
             <!-- <div>

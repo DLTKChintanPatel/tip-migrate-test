@@ -1,4 +1,4 @@
-// LINT_TAG 6E256CCD97E6AB2F4FE8B6A2EDE114B6711A51693A3EB19980C52FF8E9053276
+// LINT_TAG 942C7BD9C23514524C91C576124E417F03D2D0885535879027D7F2544CEB2F35
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -160,10 +160,8 @@ class OperationCodeDetailsController extends OperationCodeController {
                 let message = data.data.message;
                 if (message) {
                     this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if (data.data.elements && data.data.elements.length > 0) {
-                        this.customDataCapture = data.data.elements;
-                    }
+                } else if (data.data.elements && data.data.elements.length > 0) {
+                    this.customDataCapture = data.data.elements;
                 }
             });
         }
