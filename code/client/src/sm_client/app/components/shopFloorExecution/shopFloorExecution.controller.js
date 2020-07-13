@@ -1,4 +1,4 @@
-// LINT_TAG 3DB3140DB3B560330D7953043CCEAE62073C94B8D46DAB81AB5EED4EF58E55E2
+// LINT_TAG 6DC9D32B44D78D63061F9A77B5E788E045C9E0DB3B651C0B41FDF3EB870A1738
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3347,7 +3347,11 @@ class ShopFloorExecutionController extends ComponentController {
         }
         let self = this;
         let allPromise = [];
-        allPromise.push(this.loadCustomElements(groupManagementInfo, this.domain.customElementDtoList[groupManagementInfo.woGridIdx]));
+        if (!this.objectIsEmpty(groupManagementInfo)) {
+            allPromise.push(this.loadCustomElements(groupManagementInfo, this.domain.customElementDtoList[groupManagementInfo.woGridIdx]));
+        } else {
+            allPromise.push(this.loadCustomElements());
+        }
 
         allPromise.push(this.getWorkOrderSerialNumbers(groupManagementInfo));
         allPromise.push(this.loadInstCustomElements(groupManagementInfo));
@@ -4024,7 +4028,7 @@ class ShopFloorExecutionController extends ComponentController {
             };
             let nextIdx;
             let nextOp;
-            if (this.objectIsEmpty(groupManagementInfo) && groupManagementInfo.allOpStepsForWo && groupManagementInfo.allOpStepsForWo.length > 0) {
+            if (!this.objectIsEmpty(groupManagementInfo) && groupManagementInfo.allOpStepsForWo && groupManagementInfo.allOpStepsForWo.length > 0) {
                 let currentOpIdx = groupManagementInfo.allOpStepsForWo.findIndex(record => record.operationCode == groupManagementInfo.operationCode && record.stepOrder == groupManagementInfo.stepOrder && record.stepOrderSub == groupManagementInfo.stepOrderSub);
                 nextIdx = 1 + currentOpIdx;
                 nextOp = groupManagementInfo.allOpStepsForWo;
