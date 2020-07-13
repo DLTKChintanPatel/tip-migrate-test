@@ -1,4 +1,4 @@
-// LINT_TAG A7531858D3471A4B3F9A90194C1D380574DF2C38A1665A26C2C67AE7C341D1C5
+// LINT_TAG 759DD0D8C503BDC78AF4376C6E98C262BA26BA45326AB307AEB8B08082426A07
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -914,7 +914,9 @@ public class SupplierPerformanceService {
                 List<GVendorSites> gVendorSitesList = gVendorSitesDAO.getVendorSitesList(gVendor.getVNumber(), gVendor.getBusinessUnit());
                 List<String> siteCodes = new ArrayList<>();
                 for(GVendorSites gVendorSite : gVendorSitesList){
-                    siteCodes.add(gVendorSite.getSiteCode());
+                    if(!"N/A".equals(gVendorSite.getSiteCode())) {
+                        siteCodes.add(gVendorSite.getSiteCode());
+                    }
                 }
                 if(!siteCodes.isEmpty()){
                     siteCodes.add("");

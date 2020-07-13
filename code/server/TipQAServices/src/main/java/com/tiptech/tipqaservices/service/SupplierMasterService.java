@@ -1,4 +1,4 @@
-// LINT_TAG 27D0550DFB8D7F0A89EF59040DABC889AA3B66C993EBDBC06FB528DCCE1FB254
+// LINT_TAG 5C8C0AC702F397D773A5E7E3412717C8F1F6F2A357A5B57A1316C5586467685A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -765,8 +765,10 @@ public class SupplierMasterService {
             PropertyHelper.copyProperties(site, dto);
             dto.setIsOnlySiteCode(onlySiteCode);
             dto.setListHasAddress(listHasAddress);
-            
-            dtoList.add(dto);
+            // Supplier Master shouldn't display N/A value
+            if(!"N/A".equals(dto.getSiteCode())){
+                dtoList.add(dto);
+            }
         }
         
         response.setAddressDtoList(dtoList);
