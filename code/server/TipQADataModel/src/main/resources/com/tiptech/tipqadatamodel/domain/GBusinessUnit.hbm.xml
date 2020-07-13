@@ -673,8 +673,8 @@
             <column length="8" name="ESC_LIMIT_EXC_CONTACT"></column>
         </property>
 
-	<property name="activateWoBatchProcessing" type="string">
-            <column length="1" name="ACTIVATE_WO_BATCH_PROCESSING" default="'F'">
+	    <property name="activateWoGroupProcessing" type="string">
+            <column length="1" name="ACTIVATE_WO_GROUP_PROCESSING" default="'F'">
                 <comment>Activate work order batch processing in shop floor execution</comment>
             </column>
         </property>

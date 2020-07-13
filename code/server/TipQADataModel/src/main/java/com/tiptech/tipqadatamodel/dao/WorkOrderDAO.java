@@ -1,4 +1,4 @@
-// LINT_TAG 8FF1702D9A731B23ABD7830B42174D1E5047E7EAD35F1A8B4EBAB5234058D343
+// LINT_TAG 17C4BA18671904E22F048219CF8CCBF3CED456A06293FD9CDC7DC82E789DE993
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1101,7 +1101,9 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          WHERE A.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
         sb.append("          AND A.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n");
         sb.append("          AND A.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n");
-        sb.append("          AND A.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT) MIN_STEP_SN \n"); //56
+        sb.append("          AND A.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
+        sb.append("          AND A.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT) MIN_STEP_SN, \n"); //56
+        sb.append("          G_OPERATION_EXT.ALLOW_GROUP_OP_COMPLETION \n" );
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS \n");
         sb.append(" LEFT JOIN G_WORK_ORDERS WO ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = WO.WORK_ORDER AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = WO.BUSINESS_UNIT ");
         sb.append("LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST ON (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE \n");
@@ -1133,7 +1135,7 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n");
         }
         if("T".equals(showBatchOp)) {
-            sb.append("AND (G_OPERATION_EXT.ALLOW_BATCH_OP_COMPLETION = 'T') \n");
+            sb.append("AND (G_OPERATION_EXT.ALLOW_GROUP_OP_COMPLETION = 'T') \n");
             sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS in ('W', 'S', 'A'))\n");
         }
         sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n");
@@ -3020,5 +3022,12 @@ public class WorkOrderDAO extends BaseDAO {
 
         return responseList;
 }
+    public GWorkOrderOperationSteps getWorkOrderOperationStepBySnsnAndBu(long snsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepSn", snsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(session, GWorkOrderOperationSteps.class, conditions);
+    }
 
 }

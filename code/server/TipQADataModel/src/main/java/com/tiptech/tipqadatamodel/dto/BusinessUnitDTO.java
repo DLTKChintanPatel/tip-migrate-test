@@ -1,4 +1,4 @@
-// LINT_TAG BFEBD100401F56AF5784E8175F0D7A5562646D56D967D9255BD8F06CE012AF02
+// LINT_TAG CD13B2CA1D08258A033BCBBE8EBDD8E06308AD2B4DD7133582DF72BE8CA69C18
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -181,6 +181,8 @@ public class BusinessUnitDTO{
     private String hostOrganizationAslDefault;
     private String hostOrganizationAslEnabled;
     private String hostOrganizationAslList;
+    private String activateWoGroupProcessing;
+    private String activateOpWitness;
      
      // Non db field for tree list AC
      private String parentId;
@@ -1484,6 +1486,24 @@ public class BusinessUnitDTO{
 
     public void setHostOrganizationAslList(String hostOrganizationAslList) {
         this.hostOrganizationAslList = hostOrganizationAslList;
+    }
+
+
+
+    public String getActivateWoGroupProcessing() {
+        return activateWoGroupProcessing;
+    }
+
+    public void setActivateWoGroupProcessing(String activateWoGroupProcessing) {
+        this.activateWoGroupProcessing = activateWoGroupProcessing;
+    }
+
+    public String getActivateOpWitness() {
+        return activateOpWitness;
+    }
+
+    public void setActivateOpWitness(String activateOpWitness) {
+        this.activateOpWitness = activateOpWitness;
     }
 
     @Override

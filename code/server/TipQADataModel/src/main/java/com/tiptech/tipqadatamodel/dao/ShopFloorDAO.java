@@ -1,4 +1,4 @@
-// LINT_TAG 26DCD2CFD3D2E85860941908E797188567993E504D6E940B26F2BB2D99C08EC1
+// LINT_TAG AE6C019EDF66DA9952636B486EC3C64BA74D21D3D2A461D9BF22DFC0D39EF4C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,8 @@ import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
 import com.tiptech.tipqadatamodel.domain.SfeBatchRecordsHist;
 import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
+import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
+import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroupsHist;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
@@ -40,6 +42,7 @@ import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataReque
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
@@ -2254,7 +2257,16 @@ public class ShopFloorDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(SfeBatchRecords.class, conditions, session);
-}
+    }
+
+    public SfeBatchRecords getBatchRecordBySnsnAndBatchNumber(long snsn, String batchNumber, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "batchNumber", batchNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(session, SfeBatchRecords.class, conditions);
+    }
     
     public List<SfeBatchToSerialNums> getSerialNumbersListPerBatch(long batchRecordPk) {
         Session session = sessionFactory.getCurrentSession();
@@ -2262,7 +2274,14 @@ public class ShopFloorDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "sfeBatchRecordsPk", batchRecordPk));
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         return queryList(SfeBatchToSerialNums.class, conditions, session);
-    } 
+    }
+
+    public List<SfeBatchRecords> getBatchRecordsByPks(List<Long> batchPks) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.IN, "sfeBatchRecordsPk", batchPks));
+        return queryList(SfeBatchRecords.class, conditions, session);
+    }
     
     public void updateOrSaveSfeBatchRecords(SfeBatchRecords sfeBatchRecord, boolean isNew, List<SfeBatchToSerialNums> relationsToSave, OpTimeLapseBatchRel timeLapsebatchRelToSave) throws  Exception {
         Transaction tx = null;
@@ -2376,5 +2395,77 @@ public class ShopFloorDAO extends BaseDAO {
 
         return response;
 
+    }
+
+    public SfeWorkOrderGroups getWorkOrderGroupBySnsnAndGroupNumber(long snsn, String groupNumber, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "groupNumber", groupNumber));
+        return querySingle(SfeWorkOrderGroups.class, conditions);
+    }
+
+    public List<SfeWorkOrderGroups> getWorkOrderGroupBySnsnAndBu(long snsn, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(SfeWorkOrderGroups.class, conditions);
+    }
+
+    public List<SfeWorkOrderGroups> getGroupListByGroupNumberAndBu(String groupNumber, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "groupNumber", groupNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(SfeWorkOrderGroups.class, conditions);
+    }
+
+    public void saveOrUpdateSfeWorkOrderGroupsList(List <SfeWorkOrderGroups> sfeWorkOrderGroupsList, boolean isNew) throws  Exception {
+        saveOrUpdateSfeWorkOrderGroupsList(sfeWorkOrderGroupsList, isNew, null, null);
+    }
+
+    public void saveOrUpdateSfeWorkOrderGroupsList(List <SfeWorkOrderGroups> sfeWorkOrderGroupsList, boolean isNew,
+                                                   List<SfeBatchRecordsDTO> batchRecordsDtos, List<OpTimeLapseBatchRel> timeLapseRelToSave) throws  Exception {
+            Transaction tx = null;
+        try(Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            for (SfeWorkOrderGroups sfeWorkOrderGroup : sfeWorkOrderGroupsList) {
+                if (isNew) {
+                    session.save(sfeWorkOrderGroup);
+                } else {
+                    session.update(sfeWorkOrderGroup);
+                }
+                SfeWorkOrderGroupsHist workOrderGroupsHistHist = new SfeWorkOrderGroupsHist();
+                BeanUtils.copyProperties(sfeWorkOrderGroup, workOrderGroupsHistHist);
+                session.save(workOrderGroupsHistHist);
+            }
+            if (!isNull(batchRecordsDtos) && !batchRecordsDtos.isEmpty()) {
+                for (SfeBatchRecordsDTO sfeBatchRecordDto : batchRecordsDtos) {
+                    SfeBatchRecords sfeBatchRecords = sfeBatchRecordDto.getBatchReocord();
+                    session.save(sfeBatchRecords);
+                    sfeBatchRecordDto.getBatchReocord().setSfeBatchRecordsPk(sfeBatchRecords.getSfeBatchRecordsPk());
+                    SfeBatchRecordsHist batchRecordHist = new SfeBatchRecordsHist();
+                    BeanUtils.copyProperties(sfeBatchRecords, batchRecordHist);
+                    session.save(batchRecordHist);
+                    if(!isNull(sfeBatchRecordDto.getSerialNumbersAssociatedToBatch()) && !sfeBatchRecordDto.getSerialNumbersAssociatedToBatch().isEmpty()) {
+                        for(SfeBatchToSerialNums relation : sfeBatchRecordDto.getSerialNumbersAssociatedToBatch()) {
+                            relation.setSfeBatchRecordsPk(sfeBatchRecords.getSfeBatchRecordsPk());
+                            session.save(relation);
+                        }
+                    }
+                }
+            }
+            if (!isNull(timeLapseRelToSave) && !timeLapseRelToSave.isEmpty()) {
+                for (OpTimeLapseBatchRel timeLapseRel: timeLapseRelToSave) {
+                    session.save(timeLapseRel);
+                }
+            }
+            tx.commit();
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        }
     }
 }

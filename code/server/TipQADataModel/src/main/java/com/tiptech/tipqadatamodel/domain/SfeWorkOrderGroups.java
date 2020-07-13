@@ -1,4 +1,4 @@
-// LINT_TAG 5BF24C59292F41726F83B2A459DF87645977C710538AFB683E72FC5AF364581A
+// LINT_TAG 380A050A38978C32B8348346CEF4B8DD826BD16FE29CD62CCF24583EE9A3FB5A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -138,7 +138,6 @@ public class SfeWorkOrderGroups extends DomainBase {
         this.stopDateTime = stopDateTime;
     }
 
-
     public String getBatchNumber() {
         return batchNumber;
     }
@@ -146,6 +145,4 @@ public class SfeWorkOrderGroups extends DomainBase {
     public void setBatchNumber(String batchNumber) {
         this.batchNumber = batchNumber;
     }
-
-
 }

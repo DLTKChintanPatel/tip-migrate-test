@@ -1,4 +1,4 @@
-// LINT_TAG 1F2761FB54EB8ECA14A1926BB94B2FD35F09D54C3431615CC2CFC4C668C854F5
+// LINT_TAG 8C432C10BCF3F541A907046CD6F2BFCBAB8A7C769B5D20018244B70BBB21BA66
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -572,7 +572,7 @@ public class OperationDAO extends BaseDAO {
                 + " A.APPROVAL_MTSN, \n"
                 + " A.ATTACH_GRP_APPR, \n"
                 + " A.ALLOW_PROCESS_PRERELEASE_TCM, \n"
-                + " A.ALLOW_BATCH_OP_COMPLETION \n"
+                + " A.ALLOW_GROUP_OP_COMPLETION \n"
                 + " FROM G_OPERATION_EXT A\n"
                 + " INNER JOIN(\n"
                     + "SELECT OPERATION_CODE\n"
@@ -609,7 +609,7 @@ public class OperationDAO extends BaseDAO {
             ext.setApprovalMtsn(element[i] == null ? null : ((Number) element[i]).longValue()); i++;
             ext.setAttachGrpAppr(element[i] == null ? null : ((Number) element[i]).longValue()); i++;
             ext.setAllowProcessPreReleaseTcm((String )element[i++]);
-            ext.setAllowBatchOpCompletion((String) element[i++]);
+            ext.setAllowGroupOpCompletion((String) element[i++]);
             extensionList.add(ext);
         }
         return extensionList;
@@ -641,7 +641,7 @@ public class OperationDAO extends BaseDAO {
                    gOp.setApprovalMtsn(ext.getApprovalMtsn());
                    gOp.setAttachGrpAppr(ext.getAttachGrpAppr());
                    gOp.setAllowProcessPreReleaseTcm(ext.getAllowProcessPreReleaseTcm());
-                   gOp.setAllowBatchOpCompletion(ext.getAllowBatchOpCompletion());
+                   gOp.setAllowGroupOpCompletion(ext.getAllowGroupOpCompletion());
                    break;
                 }
             }
