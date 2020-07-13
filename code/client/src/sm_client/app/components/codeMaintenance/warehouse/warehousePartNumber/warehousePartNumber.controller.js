@@ -1,4 +1,4 @@
-// LINT_TAG BB0D57723B37D856D9D9F5BB241D5D7623F9F2373D981A3254D5A0D1831D86BA
+// LINT_TAG 93E6D0EE8DA4A4EBE653D47FF8108F5EF82C0F33DAF4D23CE648B07D8ABB6C8E
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller';
@@ -275,13 +275,13 @@ class WarehousePartNumberController extends WarehouseController {
         let itemType = this.massUpdate.itemType;
         let modifiedData = angular.copy(selectedRowsData);
         let params = {
-            "warehouseItemRelationList": modifiedData.map(row => {
-                row.traceByHeatCode = traceByHeatCode;
-                row.traceByTraceCode = traceByTraceCode;
-                row.traceByDateCode = traceByDateCode;
-                row.itemType = itemType;
-                return row;
-            })
+            "traceByHeatCode":  traceByHeatCode,
+            "traceByTraceCode": traceByTraceCode,
+            "traceByDateCode":  traceByDateCode,
+            "itemType":         itemType,
+            "partNumber":       modifiedData.map(modifiedData => modifiedData.partNumber),
+            "businessUnit":     this.userData.businessUnit,
+            "warehouse":        this.domain.currentSelectedRecord.warehouse
         };
 
         this.warehousePartNumberService.updateWarehouseItemRelations(params).then(data => {
