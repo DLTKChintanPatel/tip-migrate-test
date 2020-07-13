@@ -1,4 +1,4 @@
-// LINT_TAG D90E4DD1FEE0A12DA941061363BF55FF00A8773BF0E955C38ADEDA426EE9CACB
+// LINT_TAG 6DB3A30B2CE8E97E3E4A88CC4C9F17A3F9065756837DDDB0AAF3C4172C8AD35F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5244,6 +5244,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncProject = selectedRow[0].project;
         if (selectedRow[0].contract) {
             this.ncRecord.ncContract = selectedRow[0].contract;
+            this.ncRecord.ncPriority = selectedRow[0].priorityRating;
         }
         this.dataModified();
     }

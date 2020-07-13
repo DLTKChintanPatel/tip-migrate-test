@@ -1,4 +1,4 @@
-// LINT_TAG 8A70199169E5D3DEBF6E2E92AB637A232CA49908563D106DBA9BBF43629245CC
+// LINT_TAG CEF6130BF0FF356EA7CCA679EDED7DF079488BDA4DF3E35ACBA377249BC9A348
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../../../../grid/grid.controller';
@@ -98,11 +98,11 @@ class agentLogController extends EmailIntegrationEscalationController {
         gridConfig.height = 500;
         gridConfig.paging = {
             "enabled":  true,
-            "pageSize": 10
+            "pageSize": 100
         };
         gridConfig.pager = {
             "showPageSizeSelector": true,
-            "allowedPageSizes":     [ 20, 50, 100 ],
+            "allowedPageSizes":     [ 100, 300, 500, 1000, 3000 ],
             "showInfo":             true
         };
         let superOnContentReady = gridConfig.onContentReady;

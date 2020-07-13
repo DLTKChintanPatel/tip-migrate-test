@@ -1,4 +1,4 @@
-// LINT_TAG 7635EA2587CE941B35E642148109911151CC80E43B56D7A3D5D9E704E2456113
+// LINT_TAG 6A636F0A81AF07D4DEDF81CA11332F23FD0A2BB47D8164E315DC89818CC15448
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -65,6 +65,8 @@ class workOrderTravellerController extends ComponentController {
     projectFindFormGridClickOK(selectedRow) {
         angular.element('#projectQuery').modal('hide');
         this.record.project = selectedRow[0].project;
+        this.record.contract = selectedRow[0].contract;
+        this.record.priorityRating = selectedRow[0].priorityRating;
     }
 
     openWorkCenterFindForm() {

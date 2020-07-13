@@ -1,4 +1,4 @@
-// LINT_TAG 90B8E909262543BE92CF8179D4CA744134E466D955FBDF54918069ACF97AEFDA
+// LINT_TAG C74C883B3C0F539DF101B30976D278CB9F31B9E19B2F015121DDD155F8C3B2E0
 'use strict';
 import $log from 'hlog';
 import RiPriorityByProjectController from '../riPriorityByProject.controller';
@@ -65,6 +65,8 @@ class RiPriorityByProjectQueryController extends RiPriorityByProjectController {
     projectFindFormGridClickOK(selectedRows) {
         if (selectedRows != null && selectedRows[0] != null) {
             this.domain.query.project = selectedRows[0].project;
+            this.domain.query.contract = selectedRows[0].contract;
+            this.domain.query.priority = selectedRows[0].priorityRating;
         }
         angular.element('#projectQuery').modal('hide');
     }

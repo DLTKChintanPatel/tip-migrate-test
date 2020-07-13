@@ -1,4 +1,4 @@
-// LINT_TAG EF601F56C77EEFB48997B4DDA51F0C4118094B2DD59F2CA5AB20C75DE0B3CA6A
+// LINT_TAG C3A8E943DAAE48293E46CBBA1A5F6756285E57DC330D772B669B5947798D7C4A
 'use strict';
 
 import $log from 'hlog';
@@ -334,6 +334,8 @@ class IpMainIdentController extends IpMainController {
     projectFindFormGridClickOK(rowData) {
         angular.element('#projectQuery').modal('hide');
         this.domain.inspectDetails.ipRec.project = rowData[0].project;
+        this.domain.inspectDetails.ipRec.contract = rowData[0].contract;
+        this.domain.inspectDetails.ipRec.priority = rowData[0].priorityRating;
         this.valChanged();
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2596E769001945B3E6F9FDA364A78A8BB505924F7E7C872F0D5C7646F9762A86
+// LINT_TAG 3E9FB50D19DAF1524DBD9F6F106A736171154E98EC8721D99F956C8E0C1427DF
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
@@ -71,6 +71,8 @@ class projectToProgramRelationQueryController extends projectToProgramRelationCo
     projectFindFormGridClickOK ( selectedRow ) {
         angular.element( '#projectQuery' ).modal( 'hide' );
         this.queryData.project = selectedRow[0].project;
+        this.queryData.contract = selectedRow[0].contract;
+        this.queryData.priorityRating = selectedRow[0].priorityRating;
     }
 
     //Find Form End

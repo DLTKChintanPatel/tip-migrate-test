@@ -1,4 +1,4 @@
-// LINT_TAG A9F87F4733F501A0160593C1F40FA17A937C818F72262715C805D69DA5AA769C
+// LINT_TAG FAAAC0618B7BC0D89FC93720EFA30942D8E186A837A44DCF6F2198347204F979
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -252,6 +252,8 @@ class gtAssetHistoryController extends CodeMaintenanceController {
         angular.element( '#projectQuery' ).modal( 'hide' );
         if (!this.isSupplierTransactionEnabled && !this.isTransferTransactionEnabled && !this.screenIsViewOnly) {
             this.record.project = selectedRow[0].project;
+            this.record.contract = selectedRow[0].contract;
+            this.record.priorityRating = selectedRow[0].priorityRating;
         }
     }
 

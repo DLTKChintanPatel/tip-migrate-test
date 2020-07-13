@@ -240,7 +240,7 @@
                     </div>
                     <div class="row">
                         <div class="form-group">
-                            <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].WARM_IF_TOOL_IS_PART}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].WARN_IF_TOOL_IS_PART}}</label>
                             <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitEmployee" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                                 ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{select}}">{{select}}</option>

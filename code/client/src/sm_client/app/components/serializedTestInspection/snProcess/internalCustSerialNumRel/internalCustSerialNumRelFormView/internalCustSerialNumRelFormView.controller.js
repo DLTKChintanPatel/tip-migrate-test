@@ -1,4 +1,4 @@
-// LINT_TAG 7B81AEDE4BF789F1798AF0A03A702C521108F1C80EFBFA1006CF24292448EA29
+// LINT_TAG B6E251CF252E2D20209E36356F770EB1D9431B581D10F39839417DAD2D45A268
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRel from '../internalCustSerialNumRel.controller';
@@ -162,6 +162,8 @@ class InternalCustSerialNumRelFormViewController extends InternalCustSerialNumRe
         angular.element('#projectQuery').modal("hide");
         if (selectedRows && selectedRows.length > 0) {
             this.domain.selectedListRow.project = selectedRows[0].project;
+            this.domain.selectedListRow.contract = selectedRows[0].contract;
+            this.domain.selectedListRow.priorityRating = selectedRows[0].priorityRating;
             this.dataModified();
         }
     }

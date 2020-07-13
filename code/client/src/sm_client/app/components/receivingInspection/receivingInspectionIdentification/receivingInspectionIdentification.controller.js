@@ -1,4 +1,4 @@
-// LINT_TAG 7137A7DF2B346FA0100004B7475CDAE2719F8B2177B5E8F4624A8F07F63835EB
+// LINT_TAG F99FA04325629C842D60EE27A952A3672B09D66C2D604BCDF3E708BE307F0583
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -1798,6 +1798,8 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
     projectFindFormGridClickOK(rowData) {
         this.domain.modifiedRiIdentRec.riRecord.wdsProject = rowData[0].project;
+        this.domain.modifiedRiIdentRec.riRecord.contract = rowData[0].contract;
+        this.domain.modifiedRiIdentRec.riRecord.priority = rowData[0].priorityRating;
         this.valueChanged();
         angular.element('#projectQuery').modal('hide');
     }

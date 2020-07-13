@@ -1,4 +1,4 @@
-// LINT_TAG 68737CB3383AD77B273CF26944E5DAAA10EE0809D5D13EF19862778AB639478E
+// LINT_TAG 42BECC3005263124120065DFC7673C3B16B564F29B40B3E7ADA71B107F301401
 
 'use strict';
 import $log from 'hlog';
@@ -297,6 +297,8 @@ class ncReportsAgingController extends ncReportsController {
     projectFindFormGridClickOK ( selectedRow ) {
         angular.element( '#projectQuery' ).modal( 'hide' );
         this.record.ncProject = selectedRow[0].project;
+        this.record.ncContract = selectedRow[0].contract;
+        this.record.ncPriority = selectedRow[0].priorityRating;
     }
 
     openContractFindForm () {

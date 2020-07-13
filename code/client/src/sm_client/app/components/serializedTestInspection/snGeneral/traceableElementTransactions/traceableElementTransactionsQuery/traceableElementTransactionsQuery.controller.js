@@ -1,4 +1,4 @@
-// LINT_TAG 3289BF2AB97F9EF24002B823D32717894F94158907FCDD6C6A422EC7C737C136
+// LINT_TAG 56D78774E9C5A3B087272E3F1331BE31049754F084B09694B519AEE434390449
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -326,6 +326,8 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         angular.element('#projectQuery').modal("hide");
         if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.project = selectedRows[0].project;
+            this.domain.queryObject.contract = selectedRows[0].contract;
+            this.domain.queryObject.priority = selectedRows[0].priorityRating;
         }
     }
 

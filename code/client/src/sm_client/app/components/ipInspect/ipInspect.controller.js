@@ -1,4 +1,4 @@
-// LINT_TAG 210A1DE5A1FE8766071A96DEE8DAB1B3D150E553575553C3CD323D5391D6C665
+// LINT_TAG F4E5D81710DF3083F90B372EF571FD3C72FE304B1FDACEE05AC79C3EF13F4CD4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2767,6 +2767,7 @@ class IpInspectController extends ComponentController {
         if (rowData && rowData.length > 0) {
             this.newRec.project = rowData[0].project;
             this.newRec.contract = rowData[0].contract;
+            this.newRec.priority = rowData[0].priorityRating;
         }
     }
 

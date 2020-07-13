@@ -1,4 +1,4 @@
-// LINT_TAG 83B1C4CBAE8AA708B9410F0AB2E13E33FF6183FBAC77443AD291CED4B841D488
+// LINT_TAG DAF6E10BF5A6C5D4142B780BD220FFEBDC5A459222726F22FF880D9536C0BD19
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -112,7 +112,33 @@ class WOOpStepRelController extends MasterDataController {
         this.workOrderStepGridGenericName = this.enums.WO_OPERATION_STEP_GRID_GENERIC_NAME;
         this.operationCodes = [];
         this.getOperationCodes().then(data=>{
-            this.gridListConfig = this.getListGridConfigs();
+            if (!this.gridListConfig) {
+                this.gridListConfig = this.getListGridConfigs();
+            } else {
+                let datagrid = getGridInstance(this.workOrderStepGridContainer);
+                let columns = [
+                    'stepOrder',
+                    'stepOrderDesc',
+                    'stepOrderSub',
+                    'operationCode',
+                    'deptCode',
+                    'workCenter',
+                    'reworkStep',
+                    'reworkType',
+                    'operationHours',
+                    'altOperation',
+                    'priorityOverrideType',
+                    'processCode',
+                    'toolNum',
+                    'skillLevel'
+                ];
+                datagrid.beginUpdate();
+                for (let column of columns) {
+                    datagrid.column(column, 'allowEditing', domain.selectedListRow.planNumber == 0);
+                    datagrid.column(column, 'cssClass', domain.selectedListRow.planNumber != 0 ? 'readonly' : null);
+                }
+                datagrid.endUpdate();
+            }
         });
         if (this.userData.businessUnitObj.allowEditRouteFromHost == "F") {
             this.allowEditRouteFromHost = false;
@@ -377,7 +403,7 @@ class WOOpStepRelController extends MasterDataController {
     getListGridConfigs() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.woOpStepRelService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.woOpStepRelService.getListGridColumns(this.vari[0], this.domain.selectedListRow.planNumber);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

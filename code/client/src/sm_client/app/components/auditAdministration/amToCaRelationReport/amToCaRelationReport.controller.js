@@ -1,4 +1,4 @@
-// LINT_TAG AB1CBD48ADFEF9EE86C40220C3788D829D0E9B11B42F998297A7FDF05262A179
+// LINT_TAG 3709B3A1E61D9DD14732722EF446E0A238ECA736296EEE33956A616388982246
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -170,6 +170,8 @@ class amToCaRelationReportController extends auditAdministrationController {
     projectFindFormGridClickOK ( selectedRow ) {
         angular.element( '#projectQuery' ).modal( 'hide' );
         this.record.project = selectedRow[0].project;
+        this.record.contract = selectedRow[0].contract;
+        this.record.priorityRating = selectedRow[0].priorityRating;
     }
 
     openFactoryCodeFindForm () {

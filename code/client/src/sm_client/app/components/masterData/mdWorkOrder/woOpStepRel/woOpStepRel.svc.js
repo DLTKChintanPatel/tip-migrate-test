@@ -1,4 +1,4 @@
-// LINT_TAG 8AA55872F76D2092EDF94CBC9BC82DC3B73D9160B7C0A00E6C3740E4BD763621
+// LINT_TAG 75D92575F64795780363AC704A0E51D0DBFCF09DC2D19728B9A7DAF3699C307F
 'use strict';
 
 class woOpStepRelService {
@@ -10,24 +10,30 @@ class woOpStepRelService {
         return this.dataService.getOperationNotes(request).then(result => result.data);
     }
 
-    getListGridColumns(lang) {
+    getListGridColumns(lang, planNumber) {
         let columns = [
             {
-                "alignment": 'center', //can edit
-                "dataField": 'stepOrder',
-                "dataType":  'number',
-                "caption":   lang.STEP_ORDER
+                "alignment":    'center', //can edit
+                "dataField":    'stepOrder',
+                "dataType":     'number',
+                "caption":      lang.STEP_ORDER,
+                "allowEditing": planNumber == 0,
+                "cssClass":     planNumber != 0 ? 'readonly' : null
             },
             {
-                "alignment": 'center', //can edit
-                "dataField": 'stepOrderDesc',
-                "caption":   lang.STEP_ORDER_DESCRIPTION
+                "alignment":    'center', //can edit
+                "dataField":    'stepOrderDesc',
+                "caption":      lang.STEP_ORDER_DESCRIPTION,
+                "allowEditing": planNumber == 0,
+                "cssClass":     planNumber != 0 ? 'readonly' : null
             },
             {
-                "alignment": 'center', //can edit
-                "dataField": 'stepOrderSub',
-                "dataType":  'number',
-                "caption":   lang.SUB_STEP_ORDER
+                "alignment":    'center', //can edit
+                "dataField":    'stepOrderSub',
+                "dataType":     'number',
+                "caption":      lang.SUB_STEP_ORDER,
+                "allowEditing": planNumber == 0,
+                "cssClass":     planNumber != 0 ? 'readonly' : null
             },
             {
                 "alignment":     'center', //can edit
@@ -35,6 +41,8 @@ class woOpStepRelService {
                 "caption":       lang.OPERATION_CODE,
                 //"cssClass":  'uppercase'
                 "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
+                "allowEditing":  planNumber == 0,
+                "cssClass":      planNumber != 0 ? 'readonly' : null
             },
             {
                 "alignment":    'center',
@@ -49,9 +57,11 @@ class woOpStepRelService {
                 "caption":   lang.OPERATION_STATUS
             },
             {
-                "alignment": 'center', //can edit
-                "dataField": 'launchExternalType',
-                "caption":   lang.OPERATION_METHOD
+                "alignment":    'center', //can edit
+                "dataField":    'launchExternalType',
+                "caption":      lang.OPERATION_METHOD,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
                 "alignment": 'center',
@@ -86,73 +96,96 @@ class woOpStepRelService {
                 // "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'opControlInspection',
-                "caption":   lang.INSPECTION,
-                "cssClass":  'readonly'
+                "alignment":    'center',
+                "dataField":    'opControlInspection',
+                "caption":      lang.INSPECTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'opControlManufacturing',
-                "caption":   lang.MANUFACTURING,
-                "cssClass":  'readonly'
+                "alignment":    'center',
+                "dataField":    'opControlManufacturing',
+                "caption":      lang.MANUFACTURING,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center', //can edit
-                "dataField": 'opControlOsp',
-                "caption":   lang.OSP
-                // dataType: 'boolean',
+                "alignment":    'center', //can edit
+                "dataField":    'opControlOsp',
+                "caption":      lang.OSP,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center', //can edit
-                "dataField": 'deptCode',
-                "caption":   lang.DEPARTMENT_CODE
+                "alignment":    'center', //can edit
+                "dataField":    'deptCode',
+                "caption":      lang.DEPARTMENT_CODE,
+                "allowEditing": planNumber == 0,
+                "cssClass":     planNumber != 0 ? 'readonly' : null
             },
             {
-                "alignment": 'center', //can edit
-                "dataField": 'workCenter',
-                "caption":   lang.WORK_CENTER
+                "alignment":    'center', //can edit
+                "dataField":    'workCenter',
+                "caption":      lang.WORK_CENTER,
+                "allowEditing": planNumber == 0,
+                "cssClass":     planNumber != 0 ? 'readonly' : null
             },
             {
-                "alignment": 'center',
-                "dataField": 'reworkStep', //can edit
-                "caption":   lang.REWORK_STEP
+                "alignment":    'center',
+                "dataField":    'reworkStep', //can edit
+                "caption":      lang.REWORK_STEP,
                 //dataType: 'boolean',
+                "allowEditing": planNumber == 0,
+                "cssClass":     planNumber != 0 ? 'readonly' : null
             },
             {
-                "alignment": 'center', //can edit
-                "dataField": 'reworkType',
-                "caption":   lang.REWORK_TYPE
+                "alignment":    'center', //can edit
+                "dataField":    'reworkType',
+                "caption":      lang.REWORK_TYPE,
+                "allowEditing": planNumber == 0,
+                "cssClass":     planNumber != 0 ? 'readonly' : null
             },
             {
-                "alignment": 'center', //can edit
-                "dataField": 'operationHours',
-                "caption":   lang.OPERATION_HOURS
+                "alignment":    'center', //can edit
+                "dataField":    'operationHours',
+                "caption":      lang.OPERATION_HOURS,
+                "allowEditing": planNumber == 0,
+                "cssClass":     planNumber != 0 ? 'readonly' : null
             },
             {
-                "alignment": 'center', //can edit
-                "dataField": 'altOperation',
-                "caption":   lang.ALTERNATE_OPERATION
+                "alignment":    'center', //can edit
+                "dataField":    'altOperation',
+                "caption":      lang.ALTERNATE_OPERATION,
+                "allowEditing": planNumber == 0,
+                "cssClass":     planNumber != 0 ? 'readonly' : null
             },
             {
-                "alignment": 'center', //can edit
-                "dataField": 'priorityOverrideType',
-                "caption":   lang.PRIORITY_OVERRIDE_TYPE
+                "alignment":    'center', //can edit
+                "dataField":    'priorityOverrideType',
+                "caption":      lang.PRIORITY_OVERRIDE_TYPE,
+                "allowEditing": planNumber == 0,
+                "cssClass":     planNumber != 0 ? 'readonly' : null
             },
             {
-                "alignment": 'center', //can edit
-                "dataField": 'processCode',
-                "caption":   lang.PROCESS_CODE
+                "alignment":    'center', //can edit
+                "dataField":    'processCode',
+                "caption":      lang.PROCESS_CODE,
+                "allowEditing": planNumber == 0,
+                "cssClass":     planNumber != 0 ? 'readonly' : null
             },
             {
-                "alignment": 'center', //can edit
-                "dataField": 'toolNum',
-                "caption":   lang.TOOL_NUMBER
+                "alignment":    'center', //can edit
+                "dataField":    'toolNum',
+                "caption":      lang.TOOL_NUMBER,
+                "allowEditing": planNumber == 0,
+                "cssClass":     planNumber != 0 ? 'readonly' : null
             },
             {
-                "alignment": 'center', //can edit
-                "dataField": 'skillLevel',
-                "caption":   lang.SKILL_LEVEL
+                "alignment":    'center', //can edit
+                "dataField":    'skillLevel',
+                "caption":      lang.SKILL_LEVEL,
+                "allowEditing": planNumber == 0,
+                "cssClass":     planNumber != 0 ? 'readonly' : null
             },
             {
                 "alignment":          'center',

@@ -1,4 +1,4 @@
-// LINT_TAG 121938E5FFF6C4B17133BFB7780A9BDA9A3533FBFF2C9E005CB7E989C60B1525
+// LINT_TAG A8B1B09B4C742E380CEB007B432B82122DB5F5501B401371D469FEB343CAC8FF
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -495,6 +495,8 @@ class WorkOrderController extends MasterDataController {
     projectFindFormGridClickOK(data) {
         angular.element('#projectQuery').modal('hide');
         this.workOrderData.project = data[0].project;
+        this.workOrderData.contract = data[0].contract;
+        this.workOrderData.woPriority = data[0].priorityRating;
         this.dataChanged();
     }
 

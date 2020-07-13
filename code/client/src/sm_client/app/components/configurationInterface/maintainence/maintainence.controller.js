@@ -1,4 +1,4 @@
-// LINT_TAG A12C88479A0195B8D056021E7F53E02AA2F9543C99DCC59B57A96D9F36C6230F
+// LINT_TAG D35DB18FAA766E671AC030AA7098F4693309CEEB448F3481F04006BAF818FE
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -442,7 +442,7 @@ class maintainenceController extends configurationInterface {
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
-                this.gridLabel[agent.grid] = this.vari[0].SERIAL_NUMBER;
+                this.gridLabel[agent.grid] = this.vari[0].TRACEABLE_ELEMENTS;
                 if (this.queryData.mrpType === "TIPQA") {
                     agent = {
                         "grid": "receiverDates"

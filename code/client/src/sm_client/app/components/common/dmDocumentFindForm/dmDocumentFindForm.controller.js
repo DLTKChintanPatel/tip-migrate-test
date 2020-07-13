@@ -1,4 +1,4 @@
-// LINT_TAG 5D5AE511A7AF9A6ED9D410C6A9711C488F1102ED2117633EC110A089264A6AB1
+// LINT_TAG 3C658DFA1102D442BD33F836B502BE4E2B037E8E6DC6E0F6C1519D2329127FBE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -67,7 +67,7 @@ class DmDocumentFindFormController extends ComponentController {
 
     populateKeywordList () {
         this.keywordList = [ "" ];
-        
+
         let params = {
             "rstatus":      "A",
             "businessUnit": this.userData.businessUnit
@@ -370,6 +370,8 @@ class DmDocumentFindFormController extends ComponentController {
         angular.element('#projectQuery').modal('hide');
         if (selectedRow && selectedRow[0].project) {
             this.findForm.project = selectedRow[0].project;
+            this.findForm.contract = selectedRow[0].contract;
+            this.findForm.priorityRating = selectedRow[0].priorityRating;
         }
     }
 

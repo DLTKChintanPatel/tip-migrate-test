@@ -1,4 +1,4 @@
-// LINT_TAG CD6BBE4B5B4107EF9004D43F5CD9AD08B2DF485D15E7736F43AE90B8C56F1F0E
+// LINT_TAG 4B32246605D55808D67C7DA014EC07D1ED9D44CA7F86151930579088D3725A4
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -19,7 +19,7 @@ class caReportsLateLetterController extends caReportsController {
         this.domain = careportsdomain;
         this.caReportsLateLetterService = caReportsLateLetterService;
         this.record = {};
-        this.siteCodes = [''];
+        this.siteCodes = [ '' ];
         this.setupReport();
         this.activate();
         this.updateSiteCode();
@@ -43,14 +43,12 @@ class caReportsLateLetterController extends caReportsController {
                 this.springlogout();
             }
         });
-
     }
 
-    activate(){
+    activate() {
     }
 
-
-    triggerReport(){
+    triggerReport() {
         this.updateMRUs();
         this.downloadReport();
     }
@@ -61,7 +59,6 @@ class caReportsLateLetterController extends caReportsController {
         document.body.removeChild( form );
         return;
     }
-
 
     constructDownloadForm () {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
@@ -78,7 +75,6 @@ class caReportsLateLetterController extends caReportsController {
         return form;
     }
 
-    
     addFieldsToDownloadForm ( form ) {
         let params = this.prepParamsForReport();
 
@@ -95,67 +91,66 @@ class caReportsLateLetterController extends caReportsController {
     }
 
     updateMRUs () {
-        if(this.record.caPn) {
+        if (this.record.caPn) {
             this.dataService.addMRUEntry('partNumberMRU', this.record.caPn);
         }
-        if(this.record.caSupplier) {
+        if (this.record.caSupplier) {
             this.dataService.addMRUEntry('supplierMRU', this.record.caSupplier);
         }
-        if(this.record.caContract) {
+        if (this.record.caContract) {
             this.dataService.addMRUEntry('contractMRU', this.record.caContract);
         }
-        if(this.record.caWhoResp) {
+        if (this.record.caWhoResp) {
             this.dataService.addMRUEntry('assignedToMRU', this.record.caWhoResp);
         }
-        if(this.record.caProject) {
+        if (this.record.caProject) {
             this.dataService.addMRUEntry('projectMRU', this.record.caProject);
         }
-        if(this.record.caProgramcode) {
+        if (this.record.caProgramcode) {
             this.dataService.addMRUEntry('programCodeMRU', this.record.caProgramcode);
         }
     }
 
     prepParamsForReport () {
         let params = {
-            caType: this.record.caType != undefined ? this.record.caType : "",
-            caNumber: this.record.caNumber != undefined ? this.record.caNumber : "",
-            siteCode: this.record.siteCode != undefined ? this.record.siteCode : "",
-            caPn: this.record.caPn != undefined ? this.record.caPn : "",
-            caLocation: this.record.caLocation != undefined ? this.record.caLocation : "",
-            caWhoResp: this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
-            caSupplier: this.record.caSupplier != undefined ? this.record.caSupplier : "",
-            caFactoryCode: this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
-            caContract: this.record.caContract != undefined ? this.record.caContract : "",
-            caProject: this.record.caProject != undefined ? this.record.caProject : "",
-            caPriority: this.record.caPriority != undefined ? this.record.caPriority : "",
-            caProgramcode: this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
-            actionLetter: this.record.actionLetter == 'T' ? true : false,
-            includeImage: this.record.includeImage,
-            businessUnit: this.userData.businessUnit,
+            "caType":        this.record.caType != undefined ? this.record.caType : "",
+            "caNumber":      this.record.caNumber != undefined ? this.record.caNumber : "",
+            "siteCode":      this.record.siteCode != undefined ? this.record.siteCode : "",
+            "caPn":          this.record.caPn != undefined ? this.record.caPn : "",
+            "caLocation":    this.record.caLocation != undefined ? this.record.caLocation : "",
+            "caWhoResp":     this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
+            "caSupplier":    this.record.caSupplier != undefined ? this.record.caSupplier : "",
+            "caFactoryCode": this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
+            "caContract":    this.record.caContract != undefined ? this.record.caContract : "",
+            "caProject":     this.record.caProject != undefined ? this.record.caProject : "",
+            "caPriority":    this.record.caPriority != undefined ? this.record.caPriority : "",
+            "caProgramcode": this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
+            "actionLetter":  this.record.actionLetter == 'T' ? true : false,
+            "includeImage":  this.record.includeImage,
+            "businessUnit":  this.userData.businessUnit,
         };
 
         return params;
     }
 
     updateSiteCode () {
-        this.siteCodes = [''];
-        if(this.userData.restrictSupplier) {
+        this.siteCodes = [ '' ];
+        if (this.userData.restrictSupplier) {
             let supplier = this.record.caSupplier;
             for (var i in this.userData.supplierSiteCodeMap[supplier]) {
                 this.siteCodes.push(this.userData.supplierSiteCodeMap[supplier][i]);
             }
-        }
-        else{
-            this.validateSupplierAndGetSiteCodes()
+        } else {
+            this.validateSupplierAndGetSiteCodes();
         }
     }
 
-    validateSupplierAndGetSiteCodes(){
-        if(this.record && this.record.caSupplier){
-            let params ={
-                businessUnit: this.userData.businessUnit,
-                supplier: this.record.caSupplier
-            }
+    validateSupplierAndGetSiteCodes() {
+        if (this.record && this.record.caSupplier) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier":     this.record.caSupplier
+            };
             this.dataService.getSupplierName(params).then(data => {
                 this.siteCodes = data.data.siteCodeList ? data.data.siteCodeList : [];
                 if (this.siteCodes && this.record.siteCode && this.siteCodes.indexOf(this.record.siteCode) < 0) {
@@ -165,8 +160,8 @@ class caReportsLateLetterController extends caReportsController {
         }
     }
 
-    setupReport(){
-        this.record = {}
+    setupReport() {
+        this.record = {};
         this.record.actionLetter = 'F';
         this.record.includeImage = true;
     }
@@ -180,7 +175,7 @@ class caReportsLateLetterController extends caReportsController {
 
     locationFindFormGridClickOK(data) {
         angular.element('#locationQuery').modal('hide');
-        if(data && data[0] && data[0].locateCode){
+        if (data && data[0] && data[0].locateCode) {
             this.record.caLocation = data[0].locateCode;
         }
     }
@@ -191,7 +186,7 @@ class caReportsLateLetterController extends caReportsController {
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(rowData && rowData[0] && rowData[0].partNumber){
+        if (rowData && rowData[0] && rowData[0].partNumber) {
             this.record.caPn = rowData[0].partNumber;
         }
     }
@@ -203,7 +198,7 @@ class caReportsLateLetterController extends caReportsController {
 
     programFindFormGridClickOK ( selectedRow ) {
         angular.element( '#programQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0] && selectedRow[0].programCode){
+        if (selectedRow && selectedRow[0] && selectedRow[0].programCode) {
             this.record.caProgramcode = selectedRow[0].programCode;
         }
     }
@@ -215,7 +210,7 @@ class caReportsLateLetterController extends caReportsController {
 
     factoryFindFormGridClickOK ( selectedRow ) {
         angular.element( '#factoryQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0] && selectedRow[0].factoryCode){
+        if (selectedRow && selectedRow[0] && selectedRow[0].factoryCode) {
             this.record.caFactoryCode = selectedRow[0].factoryCode;
         }
     }
@@ -227,8 +222,10 @@ class caReportsLateLetterController extends caReportsController {
 
     projectFindFormGridClickOK ( selectedRow ) {
         angular.element( '#projectQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0] && selectedRow[0].project){
+        if (selectedRow && selectedRow[0] && selectedRow[0].project) {
             this.record.caProject = selectedRow[0].project;
+            this.record.caContract = selectedRow[0].contract;
+            this.record.caPriority = selectedRow[0].priorityRating;
         }
     }
 
@@ -239,7 +236,7 @@ class caReportsLateLetterController extends caReportsController {
 
     contractFindFormGridClickOK ( selectedRow ) {
         angular.element( '#contractQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow[0] && selectedRow[0].contract){
+        if (selectedRow && selectedRow[0] && selectedRow[0].contract) {
             this.record.caContract = selectedRow[0].contract;
         }
     }
@@ -251,27 +248,26 @@ class caReportsLateLetterController extends caReportsController {
 
     supplierFindFormGridClickOK ( selectedRow ) {
         angular.element( '#supplierQuery' ).modal( 'hide' );
-        if(selectedRow && selectedRow.supplierNumber) {
+        if (selectedRow && selectedRow.supplierNumber) {
             this.record.caSupplier = selectedRow.supplierNumber;
             this.updateSiteCode();
         }
     }
 
-    openPersonApprovalGroupFindForm(){
+    openPersonApprovalGroupFindForm() {
         openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
     }
 
-    approvalGroupFindFormGridClickOK(selectedRow){
+    approvalGroupFindFormGridClickOK(selectedRow) {
         angular.element('#findAssigneeModel').modal('hide');
-        if(selectedRow && selectedRow[0]) {
-            if(selectedRow[0].apprGrp || selectedRow[0].description) {
+        if (selectedRow && selectedRow[0]) {
+            if (selectedRow[0].apprGrp || selectedRow[0].description) {
                 this.record.caWhoResp = selectedRow[0].apprGrp;
-            } else if(selectedRow[0].loginId) {
+            } else if (selectedRow[0].loginId) {
                 this.record.caWhoResp = selectedRow[0].loginId;
             }
         }
     }
-
 }
 
 export default caReportsLateLetterController;

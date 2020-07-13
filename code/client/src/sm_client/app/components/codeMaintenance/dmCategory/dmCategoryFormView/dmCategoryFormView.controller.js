@@ -1,4 +1,4 @@
-// LINT_TAG 5C470DCBD61C33AFB020D665C1065C15DDA1886EFBDA5522CF0B618C99A64D28
+// LINT_TAG 8CE4A5FAE2BE2AC16B5CBCFD3D06595BB1505BC9F3F9D2533F2A4D8CD98FB2C8
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -16,7 +16,7 @@ class DMCategoryFormViewController extends DMCategoryController {
     // eslint-disable-next-line function-paren-newline
     constructor(
         //For Component
-        dataService, $state, $q, $scope,
+        dataService, $state, $stateParams, $q, $scope,
         //For Base
         dmcategorydomain, dmcategoryservice, $timeout, messageDialogBoxService,
         /*For DM category form */
@@ -24,7 +24,7 @@ class DMCategoryFormViewController extends DMCategoryController {
         // eslint-disable-next-line function-paren-newline
         super(
             //For component
-            'dmCategoryFormView', dataService, $state, $q, $scope,
+            'dmCategoryFormView', dataService, $state, $stateParams, $q, $scope,
             //For Base
             dmcategorydomain, dmcategoryservice, $timeout, messageDialogBoxService);
 

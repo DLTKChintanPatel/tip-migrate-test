@@ -1,4 +1,4 @@
-// LINT_TAG EFAC25DE42000D4371E1D0E69566AC04ADF7B496254BCC2C791472254BD9D430
+// LINT_TAG 8651ABF8603C5C1AB2FA4483081809B01462A435087196A333E4F3E98C8A06AB
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -91,7 +91,7 @@ class WOOpStepRelController extends WorkInstructionController {
         this.selectRouteStepsGridContainer = this.enums.SELECT_ROUTE_STEPS_FOR_WO_COPY_GRID_CONTAINER;
     }
 
-    getListGridColumns(lang) {
+    getListGridColumns(lang, planNumber) {
         let columns = [
             {
                 "alignment": 'center', //can edit
@@ -151,57 +151,64 @@ class WOOpStepRelController extends WorkInstructionController {
                         container[0].innerText = lang.ALTERNATE;
                     }
                 },
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',  //can edit
-                "dataField": 'launchExternalType',
-                "caption":   lang.OPERATION_METHOD
+                "alignment":    'center',  //can edit
+                "dataField":    'launchExternalType',
+                "caption":      lang.OPERATION_METHOD,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'qtyAccepted',
-                "allowEditing": false,
                 "caption":      lang.ACCEPTED_QTY,
+                "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'qtyScrap',
-                "allowEditing": false,
                 "caption":      lang.SCRAPPED_QTY,
+                "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'qtyNcr',
-                "allowEditing": false,
                 "caption":      lang.NCR_QTY,
+                "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'qtyMfg',
-                "allowEditing": false,
                 "caption":      lang.MFG_COMPLETION_QTY,
+                "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'opControlInspection',
-                "caption":   lang.INSPECTION,
-                "cssClass":  'readonly'
+                "alignment":    'center',
+                "dataField":    'opControlInspection',
+                "caption":      lang.INSPECTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'opControlManufacturing',
-                "caption":   lang.MANUFACTURING,
-                "cssClass":  'readonly'
+                "alignment":    'center',
+                "dataField":    'opControlManufacturing',
+                "caption":      lang.MANUFACTURING,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',   //can edit
-                "dataField": 'opControlOsp',
-                "caption":   lang.OSP
-                // dataType: 'boolean',
+                "alignment":    'center',   //can edit
+                "dataField":    'opControlOsp',
+                "caption":      lang.OSP,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
                 "alignment": 'center',  //can edit
@@ -243,14 +250,14 @@ class WOOpStepRelController extends WorkInstructionController {
                 "alignment":          'center',
                 "dataField":          'preventIfPriorIncomplete',
                 "caption":            lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
-                "allowEditing":       false,
-                "cssClass":           'readonly',
                 "dataType":           'boolean',
                 "width":              190,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.preventIfPriorIncomplete == 'T' || data.preventIfPriorIncomplete == true) ? true : false;
                     return cellvalue;
-                }
+                },
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
@@ -262,7 +269,7 @@ class WOOpStepRelController extends WorkInstructionController {
             {
                 "alignment":    'center',
                 "dataField":    'fromHost',
-                "caption":      lang.FROM_HOST,
+                "caption":      lang.FROM_HOS,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
@@ -304,29 +311,29 @@ class WOOpStepRelController extends WorkInstructionController {
             {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
-                "allowEditing": false,
                 "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'whoModifiedStep',
-                "allowEditing": false,
                 "caption":      lang.REVISED_BY,
+                "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'dateModifiedStep',
-                "allowEditing": false,
                 "caption":      lang.DATE_REVISED,
+                "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'planApprovalStatus',
-                "allowEditing": false,
                 "caption":      lang.PLAN_APPROVAL_STATUS,
+                "allowEditing": false,
                 "cssClass":     'readonly'
             }
         ];
@@ -667,12 +674,15 @@ class WOOpStepRelController extends WorkInstructionController {
     woGetListGridConfigs() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.getListGridColumns(this.vari[0], this.domain.workInstructions.selectedWo.planNumber);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+        };
+        gridConfig.bindingOptions = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit',
         };
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -1055,7 +1065,20 @@ class WOOpStepRelController extends WorkInstructionController {
                 angular.element('#generalRoutingOpWarningModal').modal('show');
             } else {
                 this.operationCodes = data.data.operationList;
-                this.gridListConfig = this.woGetListGridConfigs(this);
+                if (!this.gridListConfig) {
+                    this.gridListConfig = this.woGetListGridConfigs(this);
+                } else {
+                    let datagrid = getGridInstance(this.workOrderStepGridContainer);
+                    let columns = [
+                    ];
+                    datagrid.beginUpdate();
+                    for (let column of columns) {
+                        datagrid.column(column, 'allowEditing', this.domain.workInstructions.selectedWo.planNumber == 0);
+                        datagrid.column(column, 'cssClass', this.domain.workInstructions.selectedWo.planNumber != 0 ? 'readonly' : null);
+                    }
+                    datagrid.option('editing.allowUpdating', this.domain.workInstructions.selectedWo.planApprovalStatus == 'NEW');
+                    datagrid.endUpdate();
+                }
             }
         });
     }

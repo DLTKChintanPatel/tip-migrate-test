@@ -1,17 +1,16 @@
-// LINT_TAG F29177A3DBBE25A05758E0928AD299C50918DFE3A7C0D570318D92751C136E3C
+// LINT_TAG 65DCD1EC50F48743BDEAEF32396D2DB8F2622F6D9D501AB0710D4AD9217D4BFA
 'use strict';
 import $log from 'hlog';
-import KeywordController from '../keyword.controller'
+import KeywordController from '../keyword.controller';
 
 class KeywordQueryController extends KeywordController {
-    constructor(dataService, $state, $q, $scope,//For Component
+    constructor(dataService, $state, $stateParams, $q, $scope, //For Component
         keywordDomain, keywordService, $timeout, messageDialogBoxService, //For Base
         keywordQueryService) {
+        super('keywordQuery', dataService, $state, $stateParams, $q, $scope, //For component
+            keywordDomain, keywordService, $timeout, messageDialogBoxService /*For Base*/);
 
-        super('keywordQuery', dataService, $state, $q, $scope, //For component
-        keywordDomain, keywordService, $timeout, messageDialogBoxService /*For Base*/);
-        
-            //Default properties
+        //Default properties
         this.keywordQueryService = keywordQueryService;
         this.domain = keywordDomain;
         this.$state = $state;
@@ -25,29 +24,25 @@ class KeywordQueryController extends KeywordController {
         this.domain.setQueryModeBtnState();
     }
 
-
     clearQuery() {
         this.domain.resetQueryModel();
     }
 
     queryData() {
-
         let params = {
-            keyword: this.domain.queryModel.keyword,
-            rStatus: this.domain.queryModel.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
+            "keyword":      this.domain.queryModel.keyword,
+            "rStatus":      this.domain.queryModel.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
         };
 
         this.domain.isActiveQuery = this.domain.queryModel.active;
 
         this.keywordQueryService.getKeywordList(params)
             .then(data => {
-
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-
                     //Fresh Query, reset domain data
                     this.domain.gridData = [];
                     this.domain.currentRecordIndex = -1;
@@ -68,7 +63,6 @@ class KeywordQueryController extends KeywordController {
                 }
             });
     }
-
 }
 
 export default KeywordQueryController;

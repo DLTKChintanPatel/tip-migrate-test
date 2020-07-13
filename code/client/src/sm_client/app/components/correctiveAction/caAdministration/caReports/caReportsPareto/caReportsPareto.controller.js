@@ -1,4 +1,4 @@
-// LINT_TAG EB5D30E4B4DB8C59E6612A5B4948FD4333E4AAA9A04689DB95ACE599C45EA4D3
+// LINT_TAG B94DBE8DD7046280F889A2A2FB7B4B6180650829BC624D515FCFA9D1A0963987
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -312,6 +312,8 @@ class caReportsParetoController extends caReportsController {
         angular.element( '#projectQuery' ).modal( 'hide' );
         if (selectedRow && selectedRow[0] && selectedRow[0].project) {
             this.record.caProject = selectedRow[0].project;
+            this.record.caContract = selectedRow[0].contract;
+            this.record.caPriority = selectedRow[0].priorityRating;
         }
     }
 

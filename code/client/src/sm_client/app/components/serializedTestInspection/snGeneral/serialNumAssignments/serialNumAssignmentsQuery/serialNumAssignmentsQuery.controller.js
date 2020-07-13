@@ -1,4 +1,4 @@
-// LINT_TAG EFA2A4D86FA5298271FF5B965884C0D118F302683C06F5EA02742088E4649555
+// LINT_TAG 3CD7E366CC18F0BC2839367233C12A430BC80768C2C99FB04ED8EF8D93E0071B
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignmentsController from '../serialNumAssignments.controller';
@@ -229,6 +229,7 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
         if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.project = selectedRows[0].project;
             this.domain.queryObject.contract = selectedRows[0].contract;
+            this.domain.queryObject.priorityRating = selectedRows[0].priorityRating;
         }
     }
 

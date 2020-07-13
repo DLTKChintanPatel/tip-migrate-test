@@ -1,5 +1,5 @@
 
-// LINT_TAG 6CC134C654D6991E6F908FEABCAC8658F89FF2D717D7E0632EA342F849F19C0
+// LINT_TAG 4F043FCA5CBFA80AE379323DC1CB2BD785BBCBB9D1D384B9F53ED2D2E0C8A93B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8546,6 +8546,10 @@ class DataService {
         return this.doPut("dm/printReportHeader", params, undefined, { "responseType": "arraybuffer" });
     }
 
+    printIpLabel(params) {
+        return this.doPut("ip/downloadPDFlabel", params, undefined, { "responseType": "arraybuffer" });
+    }
+
     printNcToCh(params) {
         return this.doPut("nc/ncToChRelation", params, undefined, { "responseType": "arraybuffer" });
     }
@@ -8862,6 +8866,10 @@ class DataService {
 
     massUpdateEndUsePartModelLoginIdRel(params) {
         return this.doPut('cm/massUdpateEndUsePartModelLoginIdRel', params);
+    }
+
+    testDefinedQuery(params) {
+        return this.doPut('dashboard/testDefinedQuery', params);
     }
 
     static factory($q, $http, restService) {
