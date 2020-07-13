@@ -424,6 +424,9 @@ class TraceableBOMController extends ComponentController {
                 } else {
                     this.domain.currentSelectedRecord = data.upperLevel;
                     this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                    if (this.domain.newRecord == true) {
+                        this.domain.traceableBOMUpperListGridData[this.domain.traceableBOMUpperListGridData.length-1] =  this.domain.currentSelectedRecord;
+                    }
                     this.domain.currentRecordIndex = this.domain.traceableBOMUpperListGridData.findIndex(item => {
                         return item.ulsn == this.domain.currentSelectedRecord.ulsn && item.ulRev == this.domain.currentSelectedRecord.ulRev && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
                     });
