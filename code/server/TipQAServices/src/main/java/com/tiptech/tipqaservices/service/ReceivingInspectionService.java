@@ -1,4 +1,4 @@
-// LINT_TAG 930FD4B842FF2BC3CE4E8D0A3414A03A735C74C411AD7DE97E43821BEB7A45F6
+// LINT_TAG 76ABF67E94F27643B7B8CCBF6B861235AFD70D2181B7C999BCFB2180554A6E0
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3376,15 +3376,16 @@ public class ReceivingInspectionService {
             riRecord.setAuditCommentsMtsn(memoService.saveMemoHtml("RI", dtoRec.getBusinessUnit(), dto.getAuditCommentsText(), dtoRec.getAuditCommentsMtsn()));
         }
 
-        if(riRecord.getLotQty().compareTo(BigDecimal.ONE) < 0) {
-            response.setMessage("LOT_QUANTITY_CANNOT_BE_ZERO");
-            return response;
+//        if(riRecord.getLotQty().compareTo(BigDecimal.ONE) < 0) {
+//            response.setMessage("LOT_QUANTITY_CANNOT_BE_ZERO");
+//            return response;
 
             //njp: 1/29/19 - From maintenance perspective this validation is not true hence removed
 //        } else if(riRecord.getLotQty().compareTo(riRecord.getQtyOpen().add(riRecord.getQtyAccepted()).add(riRecord.getQtyRejected()).add(riRecord.getQtyScrap()).add(riRecord.getQtyMrb()).add(riRecord.getQtyDestroyed())) != 0) {
 //            response.setMessage("SUM_OF_QUANTITIES_MUST_EQUAL_LOT_QUANTITY");
-//            return response;            
-        } else if(isNullorEmpty(riRecord.getReceiverNum()) || "".equals(riRecord.getReceiverNum().trim())) {
+//            return response;
+//        }
+        if(isNullorEmpty(riRecord.getReceiverNum()) || "".equals(riRecord.getReceiverNum().trim())) {
             response.setMessage("PLEASE_ENTER_A_RECEIVER_NUMBER");
             return response;
         }
