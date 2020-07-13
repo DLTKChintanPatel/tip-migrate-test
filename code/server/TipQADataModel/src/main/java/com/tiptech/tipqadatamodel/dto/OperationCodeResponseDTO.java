@@ -1,3 +1,4 @@
+// LINT_TAG 5EC9BA19E0E8DDD861B9F51242653A3542AF1E8565854DA73AC46624CCF1D7F8
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqadatamodel.dto;
 
@@ -22,6 +23,8 @@ public class OperationCodeResponseDTO extends BaseDTO {
     private String appliesToRouting;
     private String appliesToNc;
     private String appliesToSpc;
+    private String appliesToTc;
+    private String appliesToMfgPlan;
     private String businessUnit;
     private String useAsDevhistRec;
     private String preventIfPriorIncomplete;
@@ -65,6 +68,8 @@ public class OperationCodeResponseDTO extends BaseDTO {
         appliesToRouting = gOp.getAppliesToRouting();
         appliesToNc = gOp.getAppliesToNc();
         appliesToSpc = gOp.getAppliesToSpc();
+        appliesToTc = gOp.getAppliesToTc();
+        appliesToMfgPlan = gOp.getAppliesToMfgPlan();
         businessUnit = gOp.getBusinessUnit();
         useAsDevhistRec = gOp.getUseAsDevhistRec();
         preventIfPriorIncomplete = gOp.getPreventIfPriorIncomplete();
@@ -207,6 +212,22 @@ public class OperationCodeResponseDTO extends BaseDTO {
 
     public void setAppliesToSpc ( String appliesToSpc ) {
         this.appliesToSpc = appliesToSpc;
+    }
+
+    public String getAppliesToTc() {
+        return appliesToTc;
+    }
+
+    public void setAppliesToTc(String appliesToTc) {
+        this.appliesToTc = appliesToTc;
+    }
+
+    public String getAppliesToMfgPlan() {
+        return appliesToMfgPlan;
+    }
+
+    public void setAppliesToMfgPlan(String appliesToMfgPlan) {
+        this.appliesToMfgPlan = appliesToMfgPlan;
     }
 
     public String getBusinessUnit () {

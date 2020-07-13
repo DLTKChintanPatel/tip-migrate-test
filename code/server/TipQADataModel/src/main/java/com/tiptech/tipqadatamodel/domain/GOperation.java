@@ -1,4 +1,4 @@
-// LINT_TAG 88D2F8112E181C0940BC692010410D34EE49B420AC34E749D2A11A712132BF0
+// LINT_TAG 8965F89BBDE54C9657A086D718932F62CAA2F8FEF3CDDF7C912CEAB26A125BAB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -75,7 +75,25 @@ public class GOperation  extends DomainBase {
      private String isAttachmentGrpTemplateRevised;
      private String customDataCaptureEnabled;
      private String planningApprovalType;
-     
+    private String appliesToMfgPlan;
+    private String appliesToTc;
+
+    public String getAppliesToTc() {
+        return appliesToTc;
+    }
+
+    public void setAppliesToTc(String appliesToTc) {
+        this.appliesToTc = appliesToTc;
+    }
+
+    public String getAppliesToMfgPlan() {
+        return appliesToMfgPlan;
+    }
+
+    public void setAppliesToMfgPlan(String appliesToMfgPlan) {
+        this.appliesToMfgPlan = appliesToMfgPlan;
+    }
+
     public GOperation() {
     }
 
