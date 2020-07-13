@@ -25,6 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
+    
+        ALTER TABLE Q_JOIN ALTER COLUMN JOIN_TEXT NVARCHAR(1024);
 
 		select @cnt = count(1) from q_field where id = 900;
 		if @cnt < 1
