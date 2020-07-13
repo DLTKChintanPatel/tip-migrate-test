@@ -1,4 +1,4 @@
-// LINT_TAG 152D16D4119852464CDFDEF101358A901C1D51728086FB76518E992CFEB54B9F
+// LINT_TAG 930FD4B842FF2BC3CE4E8D0A3414A03A735C74C411AD7DE97E43821BEB7A45F6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1831,6 +1831,13 @@ public class ReceivingInspectionService {
             }
         }
 
+        validationType = ValidationType.Validation;
+        resultPair = validationService.validatePart(riRecord.getPartNumber(), riRecord.getBusinessUnit(), validationType);
+        if(!isNull(resultPair)) {
+            resultPair.setMessage("ENTER_VALID_PART_NUMBER");
+            addThisFailure(fails, resultPair, validationType, "partNumber", warningsAccepted);
+        }
+
         Set<String> warnSet = new HashSet<>();
         if(StringUtils.isNotEmpty(riSetup.getSrStatusNotify())) {
             warnSet.add(riSetup.getSrStatusNotify());
@@ -1873,7 +1880,7 @@ public class ReceivingInspectionService {
         }
 
         // validate trace by if needed
-        if(!"O".equals(riRecord.getIitype()) && !"S".equals(riRecord.getInspOrigin()) && !"N".equals(riSetup.getInvokeTraceControl())) { //Do not check traceability for Source Inspection
+        if(!"O".equals(riRecord.getIitype()) && !"S".equals(riRecord.getInspOrigin()) && !"N".equals(riSetup.getInvokeTraceControl()) && !isNull(itemMaster)) { //Do not check traceability for Source Inspection
 
             String fkey = validateByPartTrace(req.getSerialList(), getTraceabilityInformation(req.getBusinessUnit(), req.getWarehouse(), req.getPartNumber(), itemMaster));
 
@@ -3382,7 +3389,7 @@ public class ReceivingInspectionService {
             return response;
         }
 
-        if("R".equals(riRecord.getInspOrigin())) {
+        if("R".equals(riRecord.getInspOrigin()) || "S".equals(riRecord.getInspOrigin())) {
             GItemMaster itemMaster = itemDAO.getGItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
             if(isNull(itemMaster)) {
                 response.setMessage("ENTER_VALID_PART_NUMBER");
