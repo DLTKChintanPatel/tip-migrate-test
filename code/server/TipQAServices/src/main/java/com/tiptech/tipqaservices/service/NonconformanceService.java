@@ -1,4 +1,4 @@
-// LINT_TAG 179A2B275DB631EEC77469A3802BCC6BCE8024E4D76751640E88C3121995E343
+// LINT_TAG DD232CB22A18B62BD0953932AB24C5409F2E118E7BA74E71968844F817A00DE8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4405,6 +4405,39 @@ public class NonconformanceService {
        return ncProcessToNextStatusResponseDTO;
     }
 
+    boolean validateExtendedCostRelation(BigDecimal partExtCost, BigDecimal maxExtCost, BigDecimal minExtCost){
+        if(maxExtCost != null && minExtCost != null && partExtCost.compareTo(maxExtCost) == -1 && partExtCost.compareTo(minExtCost) == 1){
+            return true;
+        } else if(maxExtCost != null && minExtCost == null && partExtCost.compareTo(maxExtCost) == -1) {
+            return true;
+        } else if(minExtCost != null && maxExtCost == null && partExtCost.compareTo(minExtCost) == 1){
+            return true;
+        }
+        return false;
+    }
+
+    void addAdditionalApprovals(Nonconform aNonconformance, Set<String>approvalsWithoutDuplicates, List<String>businessUnitList) {
+        List<NcApprovals> approvalGroupsList = nonconformanceDAO.getNcApprovalGroups(businessUnitList, aNonconformance.getNcType());
+        for (NcApprovals approvalGroups : approvalGroupsList) {
+            if(!approvalsWithoutDuplicates.contains(approvalGroups.getApprovalGroup()) &&
+                    validateExtendedCostRelation(aNonconformance.getPartExtendedCost(),
+                            approvalGroups.getMaximumExtendedCost(), approvalGroups.getMinimumExtendedCost())) {
+                NcAppr ncAppr = new NcAppr();
+                ncAppr.setNcsn(aNonconformance.getNcsn());
+                ncAppr.setPresp(approvalGroups.getApprovalGroup());
+                if (approvalGroups.getDisposition() != null) {
+                    GDispCodes gDispositionCode = dispositionCodesDAO.getDisposition(approvalGroups.getDisposition(), aNonconformance.getBusinessUnit());
+                    ncAppr.setMarkNoNaAppr(gDispositionCode.getMarkNoNaAppr());
+                }
+                ncAppr.setRevision(aNonconformance.getNcRev());
+                ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
+                ncAppr.setAsmntOrder(approvalGroups.getAsmntOrder());
+                nonconformanceDAO.saveNcAppr(ncAppr);
+                approvalsWithoutDuplicates.add(approvalGroups.getApprovalGroup());
+            }
+        }
+    }
+
     private Nonconform processNcToWA(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHistDTO ncTypeHistObj, List<NcApprovals> approvalGroups, NcProcessToNextStatusRequestDTO req, List<GCauseCodes> ncCauseCodes) throws Exception {
         if(hastaskPlan(aNonconformance, ncTypeHistObj)){
             // per Jim these requirements where invalid and need to be removed
@@ -4438,6 +4471,12 @@ public class NonconformanceService {
                 if(isNull(aNonconformance.getNcDateDis())){
                     aNonconformance.setNcDateDis(dbDate);
                 }
+                List<String> businessUnitList;
+                if(req.isFromInterface()) {
+                    businessUnitList = businessUnitService.getBusinessUnitList(aNonconformance.getBusinessUnit());
+                } else {
+                    businessUnitList = businessUnitService.getChildParentBusinessUnitList(aNonconformance.getBusinessUnit());
+                }
                 if ((!isNull(approvalGroups) && !approvalGroups.isEmpty()) || !isNullorEmpty(req.getNcWhoResp())) {
 //                    HashMap<String, NcAppr> ncApprList = new HashMap<>();
                     boolean found = false;
@@ -4456,6 +4495,7 @@ public class NonconformanceService {
 //                            nonconformanceDAO.saveNcAppr(ncAppr);
 //                        }
                     }
+                    boolean initialGroupWasAdded = false;
                     if(!isNullorEmpty(req.getNcWhoResp()) && !isNullorEmpty(req.getGroupId()) && (req.getGroupId()).equals(req.getNcWhoResp())){
                         NcAppr ncAppr = new NcAppr();
                         ncAppr.setNcsn(aNonconformance.getNcsn());
@@ -4463,6 +4503,7 @@ public class NonconformanceService {
                         ncAppr.setRevision(aNonconformance.getNcRev());
                         ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
                         nonconformanceDAO.saveNcAppr(ncAppr);
+                        initialGroupWasAdded = true;
                         //ncApprList.put(req.getGroupId(),ncAppr);
                     }
                     if (!isNull(approvalGroups)) {
@@ -4492,6 +4533,13 @@ public class NonconformanceService {
                                 approvalsWithoutDuplicates.add(approvalGroups.get(i).getApprovalGroup());
                             }
                         }
+                        if(aNonconformance.getPartExtendedCost() != null) {
+                            if(initialGroupWasAdded) {
+                                approvalsWithoutDuplicates.add(req.getGroupId());
+                            }
+                            addAdditionalApprovals(aNonconformance,approvalsWithoutDuplicates, businessUnitList);
+                        }
+
                     }
 //                    for (NcProgramToLogin relation : programLogins) {
 //                        if (!found) {
@@ -4529,18 +4577,24 @@ public class NonconformanceService {
 //                        it.remove(); 
 //                    }      
                 } else {
+                    Set<String> approvalsWithoutDuplicates = new HashSet<>();
                     if (isNull(approvalGroups) || approvalGroups.isEmpty()) {
                         NcAppr ncAppr = new NcAppr();
                         ncAppr.setNcsn(req.getNcsn());
                         if (req.isIsCreateApprovalGroup()) {
                             ncAppr.setPresp(req.getGroupId());
+                            approvalsWithoutDuplicates.add(req.getGroupId());
                         } else {
                             ncAppr.setPresp(aNonconformance.getNcInspector());
+                            approvalsWithoutDuplicates.add(aNonconformance.getNcInspector());
                         }
                         ncAppr.setRevision(aNonconformance.getNcRev());
                         ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
                         ncAppr.setAsmntOrder(new Long(0));
                         nonconformanceDAO.saveNcAppr(ncAppr);
+                    }
+                    if(aNonconformance.getPartExtendedCost() != null) {
+                        addAdditionalApprovals(aNonconformance,approvalsWithoutDuplicates, businessUnitList);
                     }
                     String autoAssignTo = getConditionalAssignTo(aNonconformance, ncTypeHistObj.getAutoAssignAuthorWa(), ncTypeHistObj.getAutoAssignBuyerWa(), ncTypeHistObj.getAutoAssignPlannerWa(), "");
                     if (!isNullorEmpty(autoAssignTo)) {

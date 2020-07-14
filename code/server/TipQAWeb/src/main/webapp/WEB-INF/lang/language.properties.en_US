@@ -10161,3 +10161,7 @@ ALLOW_GROUP_OPERATION_COMPLETION = Allow Group Operation Completion
 ACTIVATE_OPERATION_WITNESS = Activate Operation \"Witness\"
 SHOW_GROUP_OPERATIONS = Show Group Operations
 THE_SELECTED_WORK_ORDER_HAS_ONE_OR_MORE_GROUP_ASSOCIATED_THAT_HAVE_NOT_BEEN_COMPLETED = The selected work order has one or more group records associated that have not been completed. Do you wish to view these records?
+MINIMUM_EXTENDED_COST = Minimum Extended Cost
+MAXIMUM_EXTENDED_COST = Maximum Extended Cost
+THE_MINIMUM_EXTENDED_COST_NEEDS_TO_BE_LESS_THAN_THE_MAXIMUM_EXTENDED_COST_OR_BLANK = The Minimum Extended Cost needs to be less than the Maximum Extended Cost or blank
+THE_MAXIMUM_EXTENDED_COST_NEEDS_TO_BE_GREATER_THAN_THE_MINIMUM_EXTENDED_COST_OR_BLANK = The Maximum Extended Cost needs to be greater than the Minimum Extended Cost or blank

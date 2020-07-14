@@ -1,4 +1,4 @@
-// LINT_TAG 1F423EAB69A8E7060D9D2522F15CB8E6C5E2550FAD7D3124503AB4D11E878FD6
+// LINT_TAG D48DC4276DA155DC51BA8842CE6268477B477BFF8FBE8C58364220E62450DE81
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -28,10 +30,14 @@ public class NcApprovals  extends DomainBase {
      @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateModified;
      private String whoModified;
+    private BigDecimal minimumExtendedCost;
+    private BigDecimal maximumExtendedCost;
      //Non Db fields
      private String isEdited;
      private String isNew;
      private String isDelete;
+
+
 
     public NcApprovals() {
     }
@@ -58,6 +64,22 @@ public class NcApprovals  extends DomainBase {
        this.locateCode = locateCode;
        this.dateModified = dateModified;
        this.whoModified = whoModified;
+    }
+
+    public NcApprovals(long ncApprovalsPk, String ncType, String approvalGroup, String disposition, Long asmntOrder, String applyToWa, String applyToPopup, String businessUnit, String locateCode, Date dateModified, String whoModified,BigDecimal minimumExtendedCost, BigDecimal maximumExtendedCost) {
+        this.ncApprovalsPk = ncApprovalsPk;
+        this.ncType = ncType;
+        this.approvalGroup = approvalGroup;
+        this.disposition = disposition;
+        this.asmntOrder = asmntOrder;
+        this.applyToWa = applyToWa;
+        this.applyToPopup = applyToPopup;
+        this.businessUnit = businessUnit;
+        this.locateCode = locateCode;
+        this.dateModified = dateModified;
+        this.whoModified = whoModified;
+        this.minimumExtendedCost = minimumExtendedCost;
+        this.maximumExtendedCost = maximumExtendedCost;
     }
 
     public NcApprovals(long ncApprovalsPk, String ncType, String approvalGroup, String disposition, Long asmntOrder, String applyToWa, String applyToPopup, String businessUnit, String locateCode, Date dateModified, String whoModified, String isEdited, String isNew, String isDelete) {
@@ -179,6 +201,22 @@ public class NcApprovals  extends DomainBase {
 
     public void setIsNew(String isNew) {
         this.isNew = isNew;
+    }
+
+    public BigDecimal getMinimumExtendedCost() {
+        return minimumExtendedCost;
+    }
+
+    public void setMinimumExtendedCost(BigDecimal minimumExtendedCost) {
+        this.minimumExtendedCost = minimumExtendedCost;
+    }
+
+    public BigDecimal getMaximumExtendedCost() {
+        return maximumExtendedCost;
+    }
+
+    public void setMaximumExtendedCost(BigDecimal maximumExtendedCost) {
+        this.maximumExtendedCost = maximumExtendedCost;
     }
 
     @Override
