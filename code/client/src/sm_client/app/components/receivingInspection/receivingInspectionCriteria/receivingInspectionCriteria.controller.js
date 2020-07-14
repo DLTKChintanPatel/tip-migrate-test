@@ -1,4 +1,4 @@
-// LINT_TAG DB48427936D4A78434AFA2FBC3430123C9963427DAA9C32D3F526D3202910497
+// LINT_TAG 63BB8E6EF81E1B157BD351220B7B7B0897D1D74ED611BAD784FC4958A6F33532
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -440,7 +440,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         };
         this.resultAttachSettings = {
             "isViewOnly":          !this.validatedCriteria,
-            "moduleType":          "G",
+            "moduleType":          "RI",
             "canInsertAttachment": this.validatedCriteria,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
