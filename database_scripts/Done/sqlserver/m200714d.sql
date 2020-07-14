@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm200714d.sql'
+select @filename = 'm200714d'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.14';
 if @res = 1
@@ -26,28 +26,16 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	set @ex = dbo.columnExists('G_OPERATION', 'APPLIES_TO_TC');
+	set @ex = dbo.columnExists('G_OPERATION_EXT', 'APPLIES_TO_TC');
 	if @ex < 1
 	begin
-    ALTER TABLE G_OPERATION ADD APPLIES_TO_TC NVARCHAR(1) NOT NULL DEFAULT 'F'
+    ALTER TABLE G_OPERATION_EXT ADD APPLIES_TO_TC NVARCHAR(1) NOT NULL DEFAULT 'F'
 	end;
 
-	set @ex = dbo.columnExists('G_OPERATION', 'APPLIES_TO_MFG_PLAN');
+	set @ex = dbo.columnExists('G_OPERATION_EXT', 'APPLIES_TO_MFG_PLAN');
 	if @ex < 1
 	begin
-    ALTER TABLE G_OPERATION ADD APPLIES_TO_MFG_PLAN NVARCHAR(1) NOT NULL DEFAULT 'F' ;
-	end;
-
-	set @ex = dbo.columnExists('G_OPERATION_HIST', 'APPLIES_TO_TC');
-	if @ex < 1
-	begin
-    ALTER TABLE G_OPERATION_HIST ADD APPLIES_TO_TC NVARCHAR(1) NOT NULL DEFAULT 'F'
-	end;
-
-	set @ex = dbo.columnExists('G_OPERATION_HIST', 'APPLIES_TO_MFG_PLAN');
-	if @ex < 1
-	begin
-    ALTER TABLE G_OPERATION_HIST ADD APPLIES_TO_MFG_PLAN NVARCHAR(1) NOT NULL DEFAULT 'F' ;
+    ALTER TABLE G_OPERATION_EXT ADD APPLIES_TO_MFG_PLAN NVARCHAR(1) NOT NULL DEFAULT 'F' ;
 	end;
 
 	-- ----------------------------------------------------------------------
