@@ -1,4 +1,4 @@
-// LINT_TAG 7B6FAA68276D14360D2017A13BFEED8FCE310F838A10E00773CC2CDA910EDAE9
+// LINT_TAG 4361BCA70FD13E1E09291EEE8162901BA03DEBE487A16D3E7F31AE203882208A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -137,7 +137,7 @@ class DashboardController extends ComponentController {
         this.sfeDashboardGridData = this.dashboardService.getDashboardGridData(this.dateToFrmtDateDetailed);
         this.getMdSetup();
         let params = {
-            "loginid": this.userData.loginId,
+            "loginid":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         this.loadActionCountGrid(params);
@@ -1240,12 +1240,12 @@ class DashboardController extends ComponentController {
         let actionCountGridParams = {
             "loginid":        this.reqLoginId,
             "viewSupervised": this.viewSupervised,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit":   this.userData.businessUnit
         };
         this.loadActionCountGrid(actionCountGridParams);
         let params = {
-            "loginid":        this.reqLoginId
-        }
+            "loginid": this.reqLoginId
+        };
         this.loadTrendGrid(params);
 
         // TODO: same action for Approval Count Grid
@@ -1516,6 +1516,7 @@ class DashboardController extends ComponentController {
         let datagrid = getGridInstance(this.trendGridContainter);
         let gridKey = datagrid.getKeyByRowIndex(index);
         this.trendDrillDownHeader = this.vari[0].DRILLDOWN + ": " + gridKey.description;
+        let uniqueColumnNavigateInfo = self.dashboardService.getUniqueColumnInfoToNavigate(gridKey.drillDownTable);
         let params = {
             "gDashboardConfigWebPk": gridKey.gDashboardValueWebPk
         };
@@ -1534,6 +1535,9 @@ class DashboardController extends ComponentController {
                         };
                         if (data.dataTypes && data.dataTypes[header] && data.dataTypes[header] == "date") {
                             column.dataType = "date";
+                        }
+                        if (header === uniqueColumnNavigateInfo.displayKey) {
+                            column.cellTemplate = self.getCellTemplateForDrillDownLinkedColumn(self, uniqueColumnNavigateInfo);
                         }
                         columns.push(column);
                     });
@@ -1589,6 +1593,36 @@ class DashboardController extends ComponentController {
             });
         });
         localStorage.removeItem('refreshData');
+    }
+
+    getCellTemplateForDrillDownLinkedColumn(self, uniqueColumnNavigateInfo) {
+        return (container, options) => {
+            container.append(options.data[uniqueColumnNavigateInfo.displayKey]);
+            $('<i/>')
+                .addClass('glyphicon glyphicon-info-sign pull-right')
+                .attr('style', 'cursor: pointer')
+                .click(function () {
+                    //Do something with options.data;
+                    let params = {
+                        "queryType": uniqueColumnNavigateInfo.queryType
+                    };
+                    let cond = {
+                        "relation":   "AND",
+                        "conditions": [
+                            {
+                                "columnValue":    uniqueColumnNavigateInfo.id,
+                                "operationValue": uniqueColumnNavigateInfo.operationValue,
+                                "criteriaValue":  [ options.data[uniqueColumnNavigateInfo.displayKey] ]
+                            }
+                        ]
+                    };
+                    params.conditions = JSON.stringify(cond);
+                    params.menuAccessMap = uniqueColumnNavigateInfo.menuAccessMap;
+                    angular.element('#trendDrillDownModal').modal('hide');
+                    self.dashboardService.navigateToScreen(self, self.userData.businessUnit, uniqueColumnNavigateInfo.stateToNavigate, params);
+                })
+                .appendTo(container);
+        };
     }
 }
 export default DashboardController;

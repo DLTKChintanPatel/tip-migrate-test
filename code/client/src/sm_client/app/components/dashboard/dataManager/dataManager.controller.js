@@ -1,4 +1,4 @@
-// LINT_TAG 4C4D1E767B804C805EBF3995A8EAB91D6CE0D6A10C7AFB97A1DD72B34A5FBD7B
+// LINT_TAG 426A8CCEA481AA888115B3F38BD14D1A4A1EF93F93C4A06E09E8645329FAED43
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -277,6 +277,7 @@ class DataManagerController extends ComponentController {
                             self.addDataSet.dateModified = self.dateToFrmtDateDetailed(recordDetails.dateModified);
                             self.addDataSet.whoModified = recordDetails.whoModified;
                             self.addDataSet.isDefined = recordDetails.isDefined;
+                            self.disableUniqueSelectedColumn(self, self.addDataSet.selectedColumns);
                         });
                     } else if (recordDetails.isDefined === "F") {
                         self.isFreeFormDataset = true;
@@ -540,6 +541,17 @@ class DataManagerController extends ComponentController {
         }
     }
 
+    disableUniqueSelectedColumn(scope, selectedColumns) {
+        let uniqueId = 0;
+        if (this.addDataSet.dataSource) {
+            uniqueId = scope.getUniqueIdByModule(this.addDataSet.dataSource);
+        }
+        let uniqueIndex = selectedColumns.findIndex(column => column.id = uniqueId);
+        if (uniqueIndex > -1) {
+            selectedColumns[uniqueIndex].isDisabled = true;
+        }
+    }
+
     getUniqueIdByModule(moduleName) {
         let uniqueId = 0;
         switch (this.addDataSet.dataSource) {
@@ -555,10 +567,12 @@ class DataManagerController extends ComponentController {
                 uniqueId = 21;
                 this.aggregateFunctionDisabled = false;
                 break;
-            case "SI":
+            case "IP":
+                uniqueId = 532;
                 this.aggregateFunctionDisabled = false;
                 break;
-            case "SM":
+            case "RI":
+                uniqueId = 356;
                 this.aggregateFunctionDisabled = false;
                 // this.addDataSet.aggregateFunction = this.aggregateFunctions[0].value;
                 break;
