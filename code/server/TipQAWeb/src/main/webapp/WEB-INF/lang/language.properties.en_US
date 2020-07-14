@@ -10174,3 +10174,4 @@ OP_NOT_APPLICABLE_TO_NC = The selected Operation Code is not applicable to Nonco
 OP_NOT_APPLICABLE_TO_SERIALIZED_TEST_INSPECTION = The selected Operation Code is not applicable to Serialized Test/Inspection
 OP_NOT_APPLICABLE_TO_MFG_PLAN = The selected Operation Code is not applicable to Manufacturing Plan
 OP_NOT_APPLICABLE_TO_IP = The selected Operation COde is not applicable to In-Process Inspection
+ASSET_DESCRIPTION = Asset Description
