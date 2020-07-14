@@ -1,4 +1,4 @@
-// LINT_TAG EF037792C3369DE984D3E3329961726176928EEB8815D760ED8DC3FF0CD433E
+// LINT_TAG 56587D865D73E11695DEDE903929C3104D43EF0CB970462C07D96F30328CE1C1
 'use strict';
 import $log from 'hlog';
 
@@ -19,6 +19,7 @@ class RiFaiDomain {
         this.userViewOnly = true;
         this.recAreActive = true;
         this.isNewRecord = false;
+        this.siteCodeList = [];
 
         this.ipTypes = [];
         this.opCodeRequired = false;

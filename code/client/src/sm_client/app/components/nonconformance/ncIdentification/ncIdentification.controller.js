@@ -1,4 +1,4 @@
-// LINT_TAG 6DB3A30B2CE8E97E3E4A88CC4C9F17A3F9065756837DDDB0AAF3C4172C8AD35F
+// LINT_TAG 8DE5EF7FC1D13C5C3342065930142C18031C7733684ED3AA8D7DE851D4CED775
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3060,7 +3060,7 @@ class NcIdentificationController extends NonconformanceController {
             "displayLabelID":          "DATE_DUE",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              this.isDueDateReadOnly(),
             "dataSourceName":          "ncRecord",
             "bindValue":               "dueDate",
             "ngChangeEventName":       "dataModified",
@@ -6900,6 +6900,22 @@ class NcIdentificationController extends NonconformanceController {
         setTimeout(()=>{
             this.isQtySectionVisible = this.quantityView && this.quantityView.length > 0;
         });
+    }
+
+    isDueDateReadOnly() {
+        if (this.domain.ncData && this.ncType) {
+            if (this.ncType.editDateDueWoReverse == "F" && this.domain.ncData.ncStatus != "NEW" && this.domain.ncData.ncStatus != "SPR" && this.domain.ncData.ncStatus != "WPD") {
+                return true;
+            } else if (this.ncType.editDateDueWoReverse == "T" && this.domain.ncData.ncStatus != "CLS" && this.ncPwAdmin.alwEditWoRev == "F") {
+                return true;
+            } else if (this.ncType.editDateDueWoReverse == "T" && this.domain.ncData.ncStatus == "CLS" && this.ncPwAdmin.alwEditWoRevCls == "F") {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return true;
+        }
     }
 }
 

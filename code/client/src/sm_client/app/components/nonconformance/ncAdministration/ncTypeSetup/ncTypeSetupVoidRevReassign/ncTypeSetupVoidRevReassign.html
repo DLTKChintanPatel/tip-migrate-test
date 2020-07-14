@@ -145,6 +145,10 @@
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editLocationCodeWoReverse" ng-change="vm.dataModified()"/>
                                         <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
                                     </div>
+                                    <div>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editDateDueWoReverse" ng-change="vm.dataModified()"/>
+                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_DUE}}</label>
+                                    </div>
                                 </div>
                         </fieldset>
                     </div>             

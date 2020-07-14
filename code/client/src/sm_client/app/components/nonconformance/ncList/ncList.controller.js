@@ -1,4 +1,4 @@
-// LINT_TAG B84EF559FBFB333B45C6860965F98C5F1B5F30BDC00ABDF82593727F3649190E
+// LINT_TAG 2BA0D0DD7F83F2FC25489C288FCA31CCA8E1D6EDCBB6F6AD42B267F05954985C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -459,6 +459,7 @@ class NcListController extends NonconformanceController {
             }
             this.domain.allSelectedListRows = e.selectedRowsData;
             self.setPhysAcctButtons(e);
+            self.listGridSelect(e.currentSelectedRowKeys[0], false, true);
         };
         gridConfig.onRowClick = (e) => {
             // standard gridDoubleClick doesn't work, as we need both single & double click.

@@ -1,4 +1,4 @@
-// LINT_TAG BAEC0C19319F09245E9C7AF7D453958BEE1A01EE28EB645167785E411CD27CD8
+// LINT_TAG 22CEC157B0A0EE082A5BB36905E5CDEC38A8FD1F5E5448EA758ADB0D0E3E9619
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -465,7 +465,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
     onMeasurementChange(rowData, newMeaurementValue) {
         let self = this;
         rowData.measure = parseFloat(newMeaurementValue);
-        if (isNan(rowData.measure)) {
+        if (isNaN(rowData.measure)) {
             rowData.measure = null;
         }
         if ((rowData.specMin || rowData.specMin === 0) && (rowData.specMax || rowData.specMax === 0)) {
