@@ -426,7 +426,7 @@
       </column>
     </property>
     <property name="substPartRev" type="string">
-      <column length="3" name="SUBST_PART_REV">
+      <column length="20" name="SUBST_PART_REV">
         <comment>Substitute Value for Part Revision: This parameter establishes a default value for the data entity of Part Revision when it does not exist in an Item
                 master record, or if it is not to be used in the determination of Auto Sampling, Skip Lot, or First Article.</comment>
       </column>

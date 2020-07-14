@@ -154,7 +154,7 @@
       </column>
     </property>
     <property name="partRev" type="string">
-      <column length="10" name="PART_REV">
+      <column length="20" name="PART_REV">
         <comment>Part Revision: Revision number for the part number.</comment>
       </column>
     </property>
@@ -308,7 +308,7 @@
       <column length="15" name="NEXT_OPERATION"/>
     </property>
     <property name="inspectPartRevision" type="string">
-      <column length="10" name="INSPECT_PART_REVISION"/>
+      <column length="20" name="INSPECT_PART_REVISION"/>
     </property>
     <property name="stepOrderSub" type="java.lang.Long">
       <column name="STEP_ORDER_SUB" precision="10" scale="0"/>

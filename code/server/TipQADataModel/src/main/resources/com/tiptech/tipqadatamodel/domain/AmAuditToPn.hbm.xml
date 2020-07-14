@@ -35,7 +35,7 @@
       </column>
     </property>
     <property name="partRevision" type="string">
-      <column length="10" name="PART_REVISION"/>
+      <column length="20" name="PART_REVISION"/>
     </property>
     <property name="origBusinessUnit" type="string">
       <column length="3" name="ORIG_BUSINESS_UNIT" not-null="true"/>
