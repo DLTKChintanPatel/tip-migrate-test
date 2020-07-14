@@ -1,4 +1,4 @@
-// LINT_TAG 558F55D5A84500CEC8D070D37FA930C315C34AFE672F0C1B16AEA829430861C1
+// LINT_TAG 9272FEB39909470D0ED4B0D4395CFEE39F8D5B4FE250F585E160803400D5565D
 package com.tiptech.tipqaservices.dto;
 
 import java.util.Date;
@@ -22,6 +22,11 @@ public class SerialNumberSaveDTO {
         this.serialNum = serialNum;
         this.mrpStatus = mrpStatus;
         this.ipTransactSn = ipTransactSn;
+    }
+
+    public SerialNumberSaveDTO(String serialNum, String mrpStatus) {
+        this.serialNum = serialNum;
+        this.mrpStatus = mrpStatus;
     }
 
     public SerialNumberSaveDTO() {
