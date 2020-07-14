@@ -82,6 +82,9 @@
         <property name="lockPnRevFldGen" type="string">
             <column length="1" name="LOCK_PN_REV_FLD_GEN" not-null="true" />
         </property>
+        <property name="editDateDueWoReverse" type="string">
+            <column length="1" name="EDIT_DATE_DUE_WO_REVERSE" not-null="true" default="'F'"/>
+        </property>
     </class>
 
   <database-object>
