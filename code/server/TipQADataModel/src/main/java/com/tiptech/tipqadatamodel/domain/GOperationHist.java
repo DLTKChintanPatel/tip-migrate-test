@@ -1,4 +1,4 @@
-// LINT_TAG E366A26751CA5060511B69341C615593F12EB4082DC1F3D4876C2D77B64DA878
+// LINT_TAG 5E03EE6C9A7614877228F5BEBF4825973323FC8D1F1DCC2D6878A05CC639C9E1
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -61,24 +61,6 @@ public class GOperationHist  extends DomainBase {
      private Long planNumber;
      private Long planRevision;
      private String useForFaiProcessing;
-    private String appliesToTc;
-    private String appliesToMfgPlan;
-
-    public String getAppliesToMfgPlan() {
-        return appliesToMfgPlan;
-    }
-
-    public void setAppliesToMfgPlan(String appliesToMfgPlan) {
-        this.appliesToMfgPlan = appliesToMfgPlan;
-    }
-
-    public String getAppliesToTc() {
-        return appliesToTc;
-    }
-
-    public void setAppliesToTc(String appliesToTc) {
-        this.appliesToTc = appliesToTc;
-    }
 
     public GOperationHist() {
     }
