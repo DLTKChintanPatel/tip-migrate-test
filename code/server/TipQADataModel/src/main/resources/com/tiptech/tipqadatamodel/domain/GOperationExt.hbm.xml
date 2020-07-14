@@ -63,6 +63,12 @@
                 <comment>To allow operation completion in batch</comment>
             </column>
         </property>
+        <property name="appliesToTc" type="string">
+            <column length="1" name="APPLIES_TO_TC" not-null="true" default="'F'"/>
+        </property>
+        <property name="appliesToMfgPlan" type="string">
+            <column length="1" name="APPLIES_TO_MFG_PLAN" not-null="true" default="'F'"/>
+        </property>
     </class>
 
   <database-object>
