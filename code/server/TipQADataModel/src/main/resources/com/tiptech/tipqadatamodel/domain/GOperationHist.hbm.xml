@@ -129,12 +129,6 @@
     <property name="useForFaiProcessing" type="string">
       <column length="1" name="USE_FOR_FAI_PROCESSING" default="'T'"/>
     </property>
-    <property name="appliesToTc" type="string">
-      <column length="1" name="APPLIES_TO_TC" not-null="true" default="'F'"/>
-    </property>
-    <property name="appliesToMfgPlan" type="string">
-      <column length="1" name="APPLIES_TO_MFG_PLAN" not-null="true" default="'F'"/>
-    </property>
   </class>
 
   <database-object>
