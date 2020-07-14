@@ -1,4 +1,4 @@
-// LINT_TAG 1215BE249D31DFE2B432BA07855E62B5A8DF3966004F29040297D8A480A989F9
+// LINT_TAG 91647C20EBC3830000B3E32AB0243B4337C9EA21DA18D6F4A135F166FC040FE4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -73,6 +73,7 @@ class RiFaiController extends ComponentController {
     setCurrentRecordFromSelected () {
         if ( this.domain.selectedRow ) {
             this.domain.currentRecord = angular.copy( this.domain.selectedRow );
+            this.validateSupplierAndGetSiteCodes();
         } else {
             this.domain.currentRecord = {};
         }
@@ -207,6 +208,7 @@ class RiFaiController extends ComponentController {
             }
         } else {
             this.domain.isNewRecord = true;
+            this.domain.siteCodeList = [];
             this.$state.go( 'app.rifai.rifaiinspect' );
         }
     }
@@ -332,11 +334,11 @@ class RiFaiController extends ComponentController {
                 "supplier":     this.domain.currentRecord.vnumber
             };
             this.dataService.getSupplierName(params).then(data => {
-                this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
-                if (this.siteCodeList && this.domain.currentRecord.siteCode && this.siteCodeList.indexOf(this.domain.currentRecord.siteCode) < 0) {
+                this.domain.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+                if (this.domain.siteCodeList && this.domain.currentRecord.siteCode && this.domain.siteCodeList.indexOf(this.domain.currentRecord.siteCode) < 0) {
                     this.domain.queryData.siteCode = "";
                 }
-                this.siteCodeList.sort();
+                this.domain.siteCodeList.sort();
             });
         }
     }

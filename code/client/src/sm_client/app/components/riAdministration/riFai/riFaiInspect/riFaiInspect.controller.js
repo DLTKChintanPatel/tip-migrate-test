@@ -1,4 +1,4 @@
-// LINT_TAG 25C4F796162420F42D4122E0C16B39EEFD462850042ED1DDF7B2E8DEEABE10C0
+// LINT_TAG BF831106D46990F4189427A1A0B170C7379E29918CC2ABFE0B7995716AC8A537
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -142,6 +142,9 @@ class RiFaiInspectController extends RiFaiController {
     newRecord ( self ) {
         self.domain.setCurrentRecordToNew();
         self.setSelections();
+        if (this.domain.riSetup) {
+            this.domain.currentRecord.partRevision = this.domain.riSetup.substPartRev;
+        }
         this.noReview = this.domain.currentRecord.faiComplete == 'T' ? false : true;
         self.initAttachmentBars();
     }

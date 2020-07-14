@@ -1,4 +1,4 @@
-// LINT_TAG 85B75BF98064F70E2BD5B6C882F96530D15535E017DD07F275A114CD5ECE64E1
+// LINT_TAG 76BE01A87002D5B7AD38DE443FBBD56939C230851C99F4A963D88C8CC1D6993B
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -205,6 +205,11 @@ class IpInspectListController extends IpInspectController {
             $log.info( 'onContentReady', e );
             superOnContentReady( e, true );
             let dataGrid = e.component;
+
+            if (this.$state.previousState.name.includes("app.dashboard") && self.domain.ipInspectListGridData.length == 1) {
+                self.domain.ipSelectRow = self.domain.ipInspectListGridData[0];
+                self.navigateToIdentTab();
+            }
 
             let filter = dataGrid.getCombinedFilter();
             $log.info( 'filter', filter );

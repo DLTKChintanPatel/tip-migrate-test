@@ -1,4 +1,4 @@
-// LINT_TAG CDB75320F6FF9096EE84490DAEC9F3748718CE479913B2C0321E136CB5E215B1
+// LINT_TAG 553C810111C145B5459A050384F486EFE490F73CF0E4DDD7B25880BBD9D0580
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -200,6 +200,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
                 "heatCode":       data.heatCode,
                 "dateCode":       data.dateCode,
                 "businessUnit":   data.businessUnit,
+                "workOrder":      data.workOrder
             };
         }
 
