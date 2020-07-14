@@ -1,4 +1,4 @@
-// LINT_TAG 8C432C10BCF3F541A907046CD6F2BFCBAB8A7C769B5D20018244B70BBB21BA66
+// LINT_TAG B141E8AE3124241D2E899CA3E55CA9BCF32687F3326B845881390B40610D48EC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -407,6 +407,14 @@ public class OperationDAO extends BaseDAO {
 
         if(!StringHelper.isNullorEmpty(request.getAppliesToSpc())){
             cr.add(Restrictions.eq("appliesToSpc", request.getAppliesToSpc()));
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getAppliesToTc())){
+            cr.add(Restrictions.eq("appliesToTc", request.getAppliesToTc()));
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getAppliesToMfgPlan())){
+            cr.add(Restrictions.eq("appliesToMfgPlan", request.getAppliesToMfgPlan()));
         }
 
 //        Disjunction appliesToOr = Restrictions.disjunction();

@@ -1,4 +1,4 @@
-// LINT_TAG D2EEDD65E3C66E1C689E6DD7F6D250634B8CE8F0122353E763C16817729BF8BC
+// LINT_TAG A93F5360A103B384F36530C49A274458CC78805C9E14EF3779D915224DA8CD2B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ConditionalField;
@@ -238,15 +238,17 @@ public class ConditionalFormatDAO extends BaseDAO {
     }
 
     public List<ConditionalOpGroup> getOpGroups(List<String> ogs) {
-        Session session = sessionFactory.getCurrentSession();
+        List<ConditionalOpGroup> resultList = new ArrayList<>();
 
-        Criteria cr = session.createCriteria(ConditionalOpGroup.class);
-        cr.add(Restrictions.in("name", ogs));
+        if (!ogs.isEmpty()) {
+            Session session = sessionFactory.getCurrentSession();
 
-        List<ConditionalOpGroup> resultList = cr.list();
-        if (resultList == null) {
-            resultList = new ArrayList<>();
+            Criteria cr = session.createCriteria(ConditionalOpGroup.class);
+            cr.add(Restrictions.in("name", ogs));
+
+            resultList = cr.list();
         }
+
         return resultList;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG FF7F8FCEB9B8BC7EA2E20F27A8338B4C6D30115B1852C47D910B6D77232C715F
+// LINT_TAG B74989ACE0183B5B0CA3716A2BDCBC73DE3BB767C617C71079D5D36546B5F3A7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2526,7 +2526,7 @@ public class NonconformanceReportService {
             case "WA":
                 return "Approval";
             case "WCL":
-                return "Closure";
+                return "Waiting Closure";
             case "CLS":
                 return "Closed";
             default:

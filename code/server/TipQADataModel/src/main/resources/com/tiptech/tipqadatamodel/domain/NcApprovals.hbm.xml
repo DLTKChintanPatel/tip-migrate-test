@@ -59,6 +59,12 @@
     <property name="whoModified" type="string">
       <column length="8" name="WHO_MODIFIED"/>
     </property>
+      <property name="minimumExtendedCost" type="big_decimal">
+          <column name="MINIMUM_EXTENDED_COST" precision="32" scale="4"/>
+      </property>
+      <property name="maximumExtendedCost" type="big_decimal">
+          <column name="MAXIMUM_EXTENDED_COST" precision="32" scale="4"/>
+      </property>
   </class>
 
   <database-object>

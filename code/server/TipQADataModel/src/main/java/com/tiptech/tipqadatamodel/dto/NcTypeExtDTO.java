@@ -1,4 +1,4 @@
-// LINT_TAG 1EDEEF7E6B0553FEBE46AEBB3D044349EE0F1201F0D69FB2342E271341619F08
+// LINT_TAG AC7E601D119CD5AE00C5C3224F6EC1EC157A19A1CAEE4159429D448EFFC66D5E
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -378,6 +378,7 @@ public class NcTypeExtDTO {
     private String binLocationValidate;
     private String suppressMrpDispUpdates;//360
     private String validateOnSubassyAppliesTo;
+    private String editDateDueWoReverse;
     // ext only fields
     private String lockCommodity;
     private String lockPnRevFldGen;
@@ -3526,4 +3527,11 @@ public class NcTypeExtDTO {
         this.notiTempltReassigned = notiTmpltReassigned;
     }
 
+    public String getEditDateDueWoReverse() {
+        return editDateDueWoReverse;
+    }
+
+    public void setEditDateDueWoReverse(String editDateDueWoReverse) {
+        this.editDateDueWoReverse = editDateDueWoReverse;
+    }
 }

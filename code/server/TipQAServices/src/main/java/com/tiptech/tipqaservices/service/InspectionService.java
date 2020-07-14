@@ -2032,7 +2032,9 @@ public class InspectionService {
                 attachRequest.setBusinessUnit(inspectionCriteriaDTO.getBusinessUnit());
                 attachRequest.setrStatus("A");
                 AttachmentResponseDTO attachResponse = attachmentService.getAttachment(attachRequest);
-                inspectionCriteriaDTO.setAttachment(attachResponse.getAttachment());
+                if (attachResponse != null) {
+                    inspectionCriteriaDTO.setAttachment(attachResponse.getAttachment());
+                }
             }
             inspectionCriteriaDTOList.add(inspectionCriteriaDTO);
         }

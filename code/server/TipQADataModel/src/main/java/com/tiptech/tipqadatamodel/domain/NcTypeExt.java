@@ -1,4 +1,4 @@
-// LINT_TAG EAFAFDA063718FB653595C9274B7D89A4F337B6DC2A4E89BD0AEFA0621509D3F
+// LINT_TAG 8FB106C799CB5B17B62F20ADBE9A3D182AA92477134F6FBB9EA2A5FA88112155
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -34,6 +34,7 @@ public class NcTypeExt {
     private String useEmailForTaskCompleted;
     private String notiTempltReassigned;
     private String lockPnRevFldGen;
+    private String editDateDueWoReverse;
             
     @JsonIgnore
     private NcType ncType;
@@ -268,4 +269,11 @@ public class NcTypeExt {
         this.lockPnRevFldGen = lockPnRevFldGen;
     }
 
+    public String getEditDateDueWoReverse() {
+        return editDateDueWoReverse;
+    }
+
+    public void setEditDateDueWoReverse(String editDateDueWoReverse) {
+        this.editDateDueWoReverse = editDateDueWoReverse;
+    }
 }

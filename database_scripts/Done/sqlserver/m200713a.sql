@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
-select @filename = 'm200710d'
+select @filename = 'm200713a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.14';
 if @res = 1
@@ -25,6 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
+    
+        ALTER TABLE Q_JOIN ALTER COLUMN JOIN_TEXT NVARCHAR(1024);
 
 		select @cnt = count(1) from q_field where id = 900;
 		if @cnt < 1

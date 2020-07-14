@@ -1,4 +1,4 @@
-// LINT_TAG A5659319E89B1DDC08B0AC13F1FFAE65E28EC489E1BAC0EAB65A310BCD16C842
+// LINT_TAG FBD87EC7ACDB5D841EA4D9AE689CCC5ABF20F3FF5A4152BA27A5BAE30967819C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -444,8 +444,8 @@ import com.tiptech.tipqadatamodel.dto.TaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WarehouseItemRelationDTO;
+import com.tiptech.tipqadatamodel.dto.WarehouseMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteRequest;
@@ -1919,13 +1919,9 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public SuccessDTO updateWarehouseItemRelations(UpdateWarehouseItemRelationListRequestDTO request) throws SQLException {
+    public SuccessDTO updateWarehouseItemRelations(WarehouseMassUpdateRequestDTO request) throws SQLException {
         SuccessDTO response = new SuccessDTO();
-        if(request.getWarehouseItemRelationList() != null && request.getWarehouseItemRelationList().size() > 0) {
-            response.setSuccess(warehouseDAO.updateWarehouseItemRelations(request.getWarehouseItemRelationList(), userInfo.getLoginId(), dateUtils.getCurrentDBDate()));
-        } else {
-            response.setSuccess(false);
-        }
+        response.setSuccess(warehouseDAO.updateWarehouseItemRelations(request, userInfo.getLoginId(), dateUtils.getCurrentDBDate()));
         return response;
     }
 

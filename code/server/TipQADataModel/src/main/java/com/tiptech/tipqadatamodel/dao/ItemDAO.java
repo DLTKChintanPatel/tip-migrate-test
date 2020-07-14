@@ -1,4 +1,4 @@
-// LINT_TAG 66654975907CBA8D0DC30CB396EF193765D89CB812E13CC38E407FB9BD02F08F
+// LINT_TAG B43435A770A32A69143A72388658D11D55433C0B8140ECAA4B7954228D36D269
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1221,9 +1221,14 @@ public class ItemDAO extends BaseDAO {
             throw exception;
         }
     }
-    
+
     @Transactional
-    public List<Long> getIp(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
+    public List<Long> getIp(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit) {
+        return getIp(pn, sn, lotCode, heatCode, dateCode, businessUnit, null);
+    }
+
+    @Transactional
+    public List<Long> getIp(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit, String workOrder) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT i.ipsn  \n");
         sb.append("FROM ip_record i, ip_transact ism  \n");
@@ -1244,6 +1249,9 @@ public class ItemDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty( dateCode ) ) {
           sb.append("AND ism.date_code = :dateCode  \n");  
         }
+        if (StringUtils.isNotEmpty(workOrder)) {
+            sb.append("AND i.work_order = :workOrder  \n");
+        }
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -1261,6 +1269,9 @@ public class ItemDAO extends BaseDAO {
         }
         if ( StringUtils.isNotEmpty( dateCode ) ) {
           query.setParameter("dateCode", dateCode);   
+        }
+        if (StringUtils.isNotEmpty(workOrder)) {
+            query.setParameter("workOrder", workOrder);
         }
 
         List<BigDecimal> resultTemp =  (query.getResultList());

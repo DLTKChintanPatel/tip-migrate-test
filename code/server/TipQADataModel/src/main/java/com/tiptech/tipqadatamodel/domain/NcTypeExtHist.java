@@ -1,4 +1,4 @@
-// LINT_TAG 95EB03380775617208D22A09F70B5BF28DB49971A9C2FD5FF57651C020D43D05
+// LINT_TAG C34977C1F256A5DA115F588C5F3C8D2AE6E5EBE4953E3CC7B75C457129BC3B9D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +41,8 @@ public class NcTypeExtHist {
     private String useEmailForTaskCompleted;
     private String notiTempltReassigned;
     private String lockPnRevFldGen;
+    private String editDateDueWoReverse;
+
     // one-to-one
     @JsonIgnore
     private NcTypeHist ncTypeHist;
@@ -284,5 +286,12 @@ public class NcTypeExtHist {
     public void setLockPnRevFldGen(String lockPnRevFldGen) {
         this.lockPnRevFldGen = lockPnRevFldGen;
     }
-    
+
+    public String getEditDateDueWoReverse() {
+        return editDateDueWoReverse;
+    }
+
+    public void setEditDateDueWoReverse(String editDateDueWoReverse) {
+        this.editDateDueWoReverse = editDateDueWoReverse;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 20BAA1D51538479802600199F93500FEF819C352E311B7A3D3C4A6C837E3C30A
+// LINT_TAG CB1166F0763714769110227E34CF533F8E049254E08596D39851202E921727BA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,7 +25,25 @@ public class GOperationExt extends DomainBase{
     private Long attachGrpAppr;
     private String allowProcessPreReleaseTcm;
     private String allowGroupOpCompletion;
-    
+    private String appliesToTc;
+    private String appliesToMfgPlan;
+
+    public String getAppliesToMfgPlan() {
+        return appliesToMfgPlan;
+    }
+
+    public void setAppliesToMfgPlan(String appliesToMfgPlan) {
+        this.appliesToMfgPlan = appliesToMfgPlan;
+    }
+
+    public String getAppliesToTc() {
+        return appliesToTc;
+    }
+
+    public void setAppliesToTc(String appliesToTc) {
+        this.appliesToTc = appliesToTc;
+    }
+
     public GOperationExt() {
         super();
     }
