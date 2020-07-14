@@ -1,4 +1,4 @@
-// LINT_TAG 15330BFAE0DD48A10A92E45341481B40AB2794836576488954FD580A1B7F252E
+// LINT_TAG BA2BDAE13FE4FCC8BF1B91BDB467BB23E96DA20F2CD32A931EE89B5046DAF12
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -28,6 +28,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
         this.selectedRelationIndex = 0;
         this.newRecIndex = 0;
         this.isGridDataModified = false;
+        this.lastChangedMinMax = "max";
 
         let self = this;
 
@@ -243,6 +244,14 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                 if ( e.dataField == 'locateCode' ) {
                     self.columnValueChanged(e, "locateCode");
                 }
+                if ( e.dataField == 'minimumExtendedCost') {
+                    this.lastChangedMinMax = "min";
+                    self.columnValueChanged(e, "minimumExtendedCost");
+                }
+                if ( e.dataField == 'maximumExtendedCost') {
+                    this.lastChangedMinMax = "max";
+                    self.columnValueChanged(e, "maximumExtendedCost");
+                }
             }
         };
         gridConfig.onEditingStart = (e) => {
@@ -263,6 +272,8 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                 e.component.columnOption("asmntOrder", "allowEditing", false);
                 e.component.columnOption("applyToPopup", "allowEditing", false);
                 e.component.columnOption("locateCode", "allowEditing", false);
+                e.component.columnOption("minimumExtendedCost", "allowEditing", false);
+                e.component.columnOption("maximumExtendedCost", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
                 e.component.columnOption("disposition", "allowEditing", true);
@@ -271,6 +282,8 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                 e.component.columnOption("asmntOrder", "allowEditing", true);
                 e.component.columnOption("applyToPopup", "allowEditing", true);
                 e.component.columnOption("locateCode", "allowEditing", this.domain.ncType.enableApprovalRelation == "T");
+                e.component.columnOption("minimumExtendedCost", "allowEditing", true);
+                e.component.columnOption("maximumExtendedCost", "allowEditing", true);
             }
             if ( self.isGridDataModified == false) {
                 self.newRecIndex = self.visibleGridNcTypeList.indexOf(e.data);
@@ -373,6 +386,20 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
             },
             {
                 "alignment":    'center',
+                "dataField":    'minimumExtendedCost',
+                "allowEditing": true,
+                "caption":      lang.MINIMUM_EXTENDED_COST,
+                "dataType":     'number'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'maximumExtendedCost',
+                "allowEditing": true,
+                "caption":      lang.MAXIMUM_EXTENDED_COST,
+                "dataType":     'number'
+            },
+            {
+                "alignment":    'center',
                 "dataField":    'dateModified',
                 "allowEditing": false,
                 "caption":      lang.DATE_MODIFIED,
@@ -465,6 +492,12 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
         this.dataChangedInGrid();
     }
 
+    isValidMinMaxExtendedCost(approvalGroup) {
+        return ((!approvalGroup.minimumExtendedCost && approvalGroup.minimumExtendedCost != 0)
+            || (!approvalGroup.maximumExtendedCost && approvalGroup.maximumExtendedCost != 0)
+            || (approvalGroup.minimumExtendedCost < approvalGroup.maximumExtendedCost));
+    }
+
     saveData () {
         let error = false;
         for (let i = 0;i < this.approvalGroupNcTypeList.length;i++) {
@@ -485,6 +518,15 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                 break;
             } else if (this.approvalGroupNcTypeList[i].asmtOrder == 0 || this.approvalGroupNcTypeList[i].asmtOrder < 0 ) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_POSITIVE_ASMNT_ORDER;
+                angular.element( "#apprWarningMess" ).modal( "show" );
+                error = true;
+                break;
+            } else if (!this.isValidMinMaxExtendedCost(this.approvalGroupNcTypeList[i])) {
+                if (this.lastChangedMinMax == "max") {
+                    this.warningMessage = this.vari[0].THE_MAXIMUM_EXTENDED_COST_NEEDS_TO_BE_GREATER_THAN_THE_MINIMUM_EXTENDED_COST_OR_BLANK;
+                } else {
+                    this.warningMessage = this.vari[0].THE_MINIMUM_EXTENDED_COST_NEEDS_TO_BE_LESS_THAN_THE_MAXIMUM_EXTENDED_COST_OR_BLANK;
+                }
                 angular.element( "#apprWarningMess" ).modal( "show" );
                 error = true;
                 break;
