@@ -1,4 +1,4 @@
-// LINT_TAG 4BA170B424824FE12EB1BF7B0DE728B0C1FC003504E2E62E175F5FC99EAD04D7
+// LINT_TAG 47AF54279595FA94E14C8515FD6810C9F3F41AD844B4B19E1A0D9FB5DB96E2ED
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -203,6 +203,14 @@ class IpGlobalParamsController extends ComponentController {
     }
 
     saveRecord() {
+        if (this.isNullOrEmpty(this.domain.selectedListRow.dfltKeyValue)) {
+            this.warningMessage = this.getVariMessage("SUBSTITUTE_VALUE_TO_BE_USED_WHEN_PART_NUMBER_OPERATION_CODE_PROCESS_CODE_NULL_CAN_NOT_BE_BLANK");
+            angular.element( "#ipGlobalParamsParentWarningModal" ).modal( "show" );
+            if (!this.$state.current.name.includes("app.ipglobalparams.ipglobalparamsvalidation")) {
+                this.$state.go("app.ipglobalparams.ipglobalparamsvalidation");
+            }
+            return;
+        }
         this.warningYesNoMessage =  this.vari[0].DO_YOU_WISH_TO_IMPLEMENT_THESE_CHANGES_TO_IP_SETUP;
         angular.element( "#ipGlobalParamsYesNoParentWarningModal" ).modal( "show" );
         this.softWarningMessageClickYes = this.saveDataToDb;
