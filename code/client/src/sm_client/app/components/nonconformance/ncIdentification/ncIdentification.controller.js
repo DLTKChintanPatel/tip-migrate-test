@@ -2399,6 +2399,7 @@ class NcIdentificationController extends NonconformanceController {
 
         // Tool related fields use the same Validate rule
         this.setElementState("ncToolNum", this.ncType.lockGageCode, this.ncType.gageValidate, "F");
+        this.setElementState("ncToolDesc", "T",this.ncType.activateGtFieldSection == 'T' ? 'O':'D' , "F");
 
         this.setElementState("gtCommRefNum", "T", this.ncType.gtCommRefValidate, "F");
 
@@ -2632,6 +2633,18 @@ class NcIdentificationController extends NonconformanceController {
                 }
             });
         }
+    }
+
+    getGtMasterRecord(ncToolNum){
+        let params = {
+            "toolNum":      ncToolNum,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getGTMasterRecord(params).then(data => {
+            if (data.data) {
+                this.ncRecord.ncToolDesc = data.data.toolNumDesc;
+            }
+        });
     }
 
     getItemMaster(partNumber) {
@@ -3696,6 +3709,16 @@ class NcIdentificationController extends NonconformanceController {
             "isValidationIconVisible": true
         },
         {
+            "id":             "ncToolDesc",
+            "elementType":    "input",
+            "displayLabelID": "ASSET_DESCRIPTION",
+            "isVisible":      true,
+            "drawRedBorder":  false,
+            "isReadOnly":     true, // never editable
+            "dataSourceName": "ncRecord",
+            "bindValue":      "ncToolDesc",
+        },
+        {
             "id":                      "gtCommRefNum",
             "elementType":             "input",
             "displayLabelID":          "PROCEDURE_CODE",
@@ -3867,6 +3890,10 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.ncDateCreat = this.getCurrentDate();
             this.ncRecord.customerNumber = this.userData.restrictCustomer;
             this.ncRecord.ncStatus = 'NEW';
+        }
+
+        if(this.ncRecord.ncToolNum) {
+            this.getGtMasterRecord(this.ncRecord.ncToolNum);
         }
         this.formatDate();
         this.loadUILayout();
@@ -6466,6 +6493,11 @@ class NcIdentificationController extends NonconformanceController {
         this.isTraceByLotDateHeat = this.stateParams.ncDataInfo.ncRecordParams.isLotControlled;
         this.serialMasterList = this.stateParams.ncDataInfo.ncRecordParams.serialMaster;
         this.loadPartNumberDetails(this.ncRecord.ncPn);
+
+        if (this.stateParams.fromModule == "GT_REPAIR" && this.ncRecord.ncToolNum ) {
+            this.getGtMasterRecord(this.ncRecord.ncToolNum);
+        }
+
         if (this.stateParams.fromModule == "RI" && (this.isTraceBySerial || this.isTraceByLotDateHeat)) {
             this.traceByLotGridData = [];
             this.traceBySerialGridData = [];

@@ -317,8 +317,23 @@ class assetRepairFormViewController extends AssetRepairController {
     }
 
     generateNcStart(record) {
+        if(record.toolNum) {
+            let params = {
+                "toolNum":     record.toolNum,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getGTMasterRecord(params).then(data => {
+                if (data.data) {
+                    this.record.commRefNum = data.data.commRefNum;
+                    this.record.partNumber = data.data.partNumber;
+                }
+            });
+        }
+
         let propertyMap = {
-            "ncPn":      "toolNum",
+            "ncPn":      "partNumber",
+            "ncToolNum":  "toolNum",
+            "gtCommRefNum": "commRefNum",
             "modLinkSn": "repairSn",
             "ncLotQty":  "1",
             "ncQtyNc":   "1",
@@ -357,7 +372,7 @@ class assetRepairFormViewController extends AssetRepairController {
 
     navigateToNc (record) {
         if (record && record.ncsn) {
-            this.$state.go("app.nonconformance.ncidentification", { "ncsn": record.ncsn });
+            this.$state.go("app.nonconformance.ncidentification", { "ncsn": record.ncsn , "stateToReturn": this.$state.current.name });
         }
     }
 

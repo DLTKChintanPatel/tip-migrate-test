@@ -232,9 +232,18 @@ class LinkedNcCreationPromptController {
                 "operationCode":        this.parentRecord[this.propertyMap.stepOrder] ? this.parentRecord[this.propertyMap.operationCode] : '',
                 "stepOrder":            this.parentRecord[this.propertyMap.operationCode] ? this.parentRecord[this.propertyMap.stepOrder] : '',
                 "stepOrderSub":         this.parentRecord[this.propertyMap.stepOrderSub] ? this.parentRecord[this.propertyMap.stepOrderSub] : '',
+                "ncToolNum":            this.parentRecord[this.propertyMap.ncToolNum] ? this.parentRecord[this.propertyMap.ncToolNum] : '',
+                "gtCommRefNum":         this.parentRecord[this.propertyMap.gtCommRefNum] ? this.parentRecord[this.propertyMap.gtCommRefNum] : '',
             },
             "serialMaster": this.isSerialized || this.lotControlled  ? this.generateSerialList() : []
         };
+
+        if (this.parentModule == 'GT' && this.screenName == "GT_REPAIR") {
+            if (ncType.activateGtFieldSection == 'F' ) {
+                ncRecordParams.nonconformance.ncToolNum =  '';
+                ncRecordParams.nonconformance.gtCommRefNum = '';
+            }
+        }
 
         let ncDataInfo = {
             "ncRecordParams":              ncRecordParams,
