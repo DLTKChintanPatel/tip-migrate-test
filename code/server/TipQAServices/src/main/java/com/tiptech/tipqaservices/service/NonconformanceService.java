@@ -1,4 +1,4 @@
-// LINT_TAG 179A2B275DB631EEC77469A3802BCC6BCE8024E4D76751640E88C3121995E343
+// LINT_TAG C029A0B454BFBFFD36F3F887EF55715751B91E9FEBF8BD316B0BDDEFFFD06D20
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -919,7 +919,9 @@ public class NonconformanceService {
             nonconformanceDAO.updateNonconformance(nonconformance);
         }
         
-        if(!isNull(aRequest.getIsFromSFE()) && aRequest.getIsFromSFE() && isNew && !isNull(aRequest.getSerialMaster()) && (aRequest.getSerialMaster().size() > 0) && !isNull(aRequest.getIsIPReinspect()) && aRequest.getIsIPReinspect()){
+        //if(!isNull(aRequest.getIsFromSFE()) && aRequest.getIsFromSFE() && isNew && !isNull(aRequest.getSerialMaster()) && (aRequest.getSerialMaster().size() > 0) && !isNull(aRequest.getIsIPReinspect()) && aRequest.getIsIPReinspect()){
+        // opening up outside sfe. confusing to user if row is red because nc exists but op steps are not getting updated
+        if(isNew && !isNull(aRequest.getSerialMaster()) && (aRequest.getSerialMaster().size() > 0) ){
             BigDecimal inspectQty = BigDecimal.ZERO;
             for(TraceableElementDTO traceableElement : aRequest.getSerialMaster()){
                 SnTransHist snTransHist = snProcDAO.getSnTransHist(nonconformance.getNcPn(), traceableElement.getSerialNumber(), nonconformance.getBusinessUnit(), nonconformance.getWorkOrder(), nonconformance.getStepOrder(), nonconformance.getStepOrderSub());
@@ -6697,8 +6699,22 @@ public class NonconformanceService {
         IPInspectionResponseDTO ipResponse = inspectionService.getIPInspectDetail(ipRequest);
         //using two differnt serialDTO's for request and response makes no sense so have to convert here.
         List<SerialNumberSaveDTO> serialList = new ArrayList<>();
-        for(SerialDTO serial: ipResponse.getSerialList()){
-            SerialNumberSaveDTO temp = new SerialNumberSaveDTO(serial.getSerialNum(), serial.getMrpStatus(), serial.getIpTransactSn());
+//        for(SerialDTO serial: ipResponse.getSerialList()){
+//            SerialNumberSaveDTO temp = new SerialNumberSaveDTO(serial.getSerialNum(), serial.getMrpStatus(), serial.getIpTransactSn());
+//
+//            serialList.add(temp);
+//        }
+
+        List<NcSerialDataDTO> ncSerialClsList = nonconformanceLineDAO.getOrderedNCSerialClosures(nonconformRec.getNcsn(), nonconformRec.getBusinessUnit());
+        for(NcSerialDataDTO serial: ncSerialClsList){
+            NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), serial.getNcLetter(), serial.getLineNumber(), serial.getBusinessUnit());
+            SerialNumberSaveDTO temp = new SerialNumberSaveDTO(serial.getSn(), lineD.getMrpDisCode());
+            for(SerialDTO ipSerial: ipResponse.getSerialList()){
+                if(serial.getSn().equals(ipSerial.getSerialNum())) {
+                    temp.setIpTransactSn(ipSerial.getIpTransactSn());
+                }
+            }
+
             serialList.add(temp);
         }
         
