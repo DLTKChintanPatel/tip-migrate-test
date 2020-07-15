@@ -1,4 +1,4 @@
-// LINT_TAG 396B862E54675C6369308FA9C9A60FC0A31878CBBCA3D142F6FEE822B8F5D709
+// LINT_TAG 63CF7E12748B84446420C34F07B42C5BC6411F998D4B0B8D4EF9930D2AB700DD
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1776,6 +1776,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
                         this.dataService.childNcCreating = true;
                         this.dataService.priviousState = this.$state.current.name;
+                        this.domain.stateToReturn = this.$state.current.name;
                         this.navigateToIdentification( null, true);
                     }
                 } );
@@ -1903,6 +1904,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
                 this.dataService.childNcCreating = true;
                 this.dataService.priviousState = this.$state.current.name;
+                this.domain.stateToReturn = this.$state.current.name;
                 this.navigateToIdentification( null, true);
             }
         }

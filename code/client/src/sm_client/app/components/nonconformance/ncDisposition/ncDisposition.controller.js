@@ -1,4 +1,4 @@
-// LINT_TAG 5597884A580435C3C1AB69E14208D3E4E4FFB5C03C0406578C2CEBF1DEB67E84
+// LINT_TAG 78C14B18F20D566CCB5B50FF0ABE4EA3961987458FA8EF4395449765A5F26EE
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1936,6 +1936,7 @@ class ncDispositionController extends NonconformanceController {
                         this.dataService.tempNcData.lineQty = this.ncLineItem.lineQty;
                         this.dataService.childNcCreating = true;
                         this.dataService.priviousState = this.$state.current.name;
+                        this.domain.stateToReturn = this.$state.current.name;
                         this.navigateToIdentification( null, true);
                     }
                 } );
@@ -2074,6 +2075,7 @@ class ncDispositionController extends NonconformanceController {
                 this.dataService.tempNcData.lineQty = this.ncLineItem.lineQty;
                 this.dataService.childNcCreating = true;
                 this.dataService.priviousState = this.$state.current.name;
+                this.domain.stateToReturn = this.$state.current.name;
                 this.navigateToIdentification( null, true);
             }
         }
