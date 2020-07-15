@@ -1,4 +1,4 @@
-// LINT_TAG 3860E0A348147F21497CB24AACCFCF321846E8EC084EAD3736EDCB8C586E6F01
+// LINT_TAG CA158CC221330D1923A5F32E744618C8EA12B1F676215CE167542EF6D5FD2089
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -627,7 +627,7 @@ public class RiSetup  extends DomainBase {
     }
     
     public void setRiInitAutoLevel(String riInitAutoLevel) {
-        if(riInitAutoLevel == null || riInitAutoLevel.length() <= 4) {
+        if(riInitAutoLevel == null || riInitAutoLevel.length() <= 20) {
             this.riInitAutoLevel = riInitAutoLevel;
         }
     }

@@ -31,7 +31,7 @@
     <property name="attachmentFileName" type="string">
       <column name="ATTACHMENT_FILE_NAME" length="100"/>
     </property>
-    <property name="fileAttachment" type="blob">
+    <property name="fileAttachmentBlob" type="blob">
       <column name="FILE_ATTACHMENT"/>
     </property>
     <property name="hostMrpType" type="string">

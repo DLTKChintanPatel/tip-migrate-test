@@ -1,4 +1,4 @@
-// LINT_TAG 3001BC4F13B2B803AD5D58E1AF593C69A938624D7EE12E3E0C24528AECC1274E
+// LINT_TAG 3A14473098282ABD053316A77C1F175D84A80A657A9B5DBB5BA12BC3431ADEB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2177,6 +2177,22 @@ public class ReceivingDAO extends BaseDAO {
         Root<RiTransact> root = criteria.from(RiTransact.class);
         criteria.select(root).where(
                 builder.equal(root.get("businessUnit"), businessUnit),
+                builder.equal(root.get("receiverNum"), receiverNum),
+                builder.equal(root.get("RStatus"), "A"));
+        criteria.select(root).orderBy(
+                builder.asc(root.get("beginningSn"))
+        );
+        List<RiTransact> response = session.createQuery(criteria).getResultList();
+
+        return response;
+    }
+
+    public List<RiTransact> getRiTransactListMBUEnabled(Session session, String receiverNum, List<String> businessUnits) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<RiTransact> criteria = builder.createQuery(RiTransact.class);
+        Root<RiTransact> root = criteria.from(RiTransact.class);
+        criteria.select(root).where(
+                builder.in(root.get("businessUnit")).value(businessUnits),
                 builder.equal(root.get("receiverNum"), receiverNum),
                 builder.equal(root.get("RStatus"), "A"));
         criteria.select(root).orderBy(

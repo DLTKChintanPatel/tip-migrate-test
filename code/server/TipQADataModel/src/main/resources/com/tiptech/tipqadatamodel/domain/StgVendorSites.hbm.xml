@@ -103,6 +103,15 @@
     <property name="hostSiteId" type="java.lang.String">
       <column name="HOST_SITE_ID" length="40"/>
     </property>
+    <property name="entidLdDoDaac" type="string">
+      <column length="10" name="ENTID_LD_DO_DAAC"/>
+    </property>
+    <property name="entidUnDuns" type="string">
+      <column length="10" name="ENTID_UN_DUNS"/>
+    </property>
+    <property name="entidDCageCode" type="string">
+      <column length="10" name="ENTID_D_CAGE_CODE"/>
+    </property>
 
   </class>
 

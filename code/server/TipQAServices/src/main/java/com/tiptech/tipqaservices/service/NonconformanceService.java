@@ -3889,7 +3889,12 @@ public class NonconformanceService {
             return response;
         }
         BaseDTO validDispCode = new BaseDTO();
-        NonconformanceStatus finalStatus = getNextConfiguredStatus(null, ncTypeHistObj, originalStatus, ncPwadmin);
+        NonconformanceStatus finalStatus;
+        if(req.isAutoClose()) {
+            finalStatus = NonconformanceStatus.valueOf("CLS");
+        } else {
+            finalStatus = getNextConfiguredStatus(null, ncTypeHistObj, originalStatus, ncPwadmin);
+        }
 //        NonconformanceStatus tempStatus = originalStatus;
         boolean doSave= true;
         switch (finalStatus) {
@@ -3974,6 +3979,10 @@ public class NonconformanceService {
         }
 
         if(isNullorEmpty(response.getMessage()) && doSave){
+            String agingMemo = null;
+            if(req.isAutoClose()) {
+                agingMemo = PropertyUtil.getString("THIS_NONCONFORMANCE_WILL_BE_AUTOMATICALLY_CLOSED");
+            }
             Nonconform nonconformRes = updateNc(nonconformObj , null, true, "PROCESS", "", true, req.isFromInterface(), true);
 
             if (NonconformanceStatus.NEW.equals(originalStatus)) { // rjw 4/30/18: WR-II-35481-0169.07
@@ -6764,13 +6773,56 @@ public class NonconformanceService {
             NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), serial.getNcLetter(), serial.getLineNumber(), serial.getBusinessUnit());
             SerialNumberSaveDTO temp = new SerialNumberSaveDTO(serial.getSn(), lineD.getMrpDisCode());
             for(SerialDTO ipSerial: ipResponse.getSerialList()){
-                if(serial.getSn().equals(ipSerial.getSerialNum())) {
+                if(serial.getSn() != null && serial.getSn().equals(ipSerial.getSerialNum())) {
                     temp.setIpTransactSn(ipSerial.getIpTransactSn());
+                    serialList.add(temp);
+                } else {
+                    if( ((serial.getDateCode() != null && serial.getDateCode().equals(ipSerial.getDateCode())) || serial.getDateCode() == null)
+                        && ((serial.getHeatCode() != null && serial.getHeatCode().equals(ipSerial.getHeatCode())) || serial.getHeatCode() == null)
+                        && ((serial.getLotCode() != null && serial.getLotCode().equals(ipSerial.getLotCode())) || serial.getLotCode() == null) ) {
+                        temp.setIpTransactSn(ipSerial.getIpTransactSn());
+                        serialList.add(temp);
                 }
             }
-
-            serialList.add(temp);
+            }
         }
+
+        //update quantitys
+        BigDecimal ncrQty = ipResponse.getIpRec().getQtyMrb();
+        //need to update per disposition code
+        List<NclineCls> ncClsList = nonconformanceLineDAO.getOrderedNCLineClosures(nonconformRec.getNcsn(), nonconformRec.getBusinessUnit());
+        //List<NcLineDataDTO> nclineDList = nonconformanceLineDAO.getOrderedNCLineDispositions(nonconformRec.getNcsn(), nonconformRec.getBusinessUnit());
+        for(NclineCls tempLine : ncClsList) {
+            if(!isNull(tempLine.getPhysicalQty()) && tempLine.getPhysicalQty().compareTo(BigDecimal.ZERO) > 0) {
+                NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), tempLine.getNcLetter(), tempLine.getLineNumber(), tempLine.getBusinessUnit());
+                if(lineD != null && ncrQty != null && ncrQty.compareTo(BigDecimal.ZERO) > 0){
+                    switch( lineD.getMrpDisCode() ) {
+                        case "A": //Accept
+                            ipResponse.getIpRec().setQtyAccepted(ipResponse.getIpRec().getQtyAccepted() != null ? ipResponse.getIpRec().getQtyAccepted().add(tempLine.getPhysicalQty()):tempLine.getPhysicalQty());
+                            ncrQty = ncrQty.subtract(tempLine.getPhysicalQty());
+                            break;
+                        case "D": //Destroyed
+                            break;
+                        case "M": //NCR - Do nothing becase we want ncrQty to not change
+                            break;
+                        case "P": //Prevent - Not possible to close a nc with prevented qty
+                            break;
+                        case "R": //RTV
+                            break;
+                        case "S": //Scrap
+                            ipResponse.getIpRec().setQtyScrap(ipResponse.getIpRec().getQtyScrap() != null ? ipResponse.getIpRec().getQtyScrap().add(tempLine.getPhysicalQty()):tempLine.getPhysicalQty());
+                            ncrQty = ncrQty.subtract(tempLine.getPhysicalQty());
+                            break;
+                        case "T": //Temporary
+                            break;
+                        default:
+                            break;
+        }
+                }
+            }
+        }
+
+        ipResponse.getIpRec().setQtyMrb(ncrQty);
         
         SaveInspectionRowRequestDTO inspectionRequest = new SaveInspectionRowRequestDTO(ipResponse.getIpRec().getIpsn(),
                 true,
@@ -6831,7 +6883,7 @@ public class NonconformanceService {
                             case "T": //Temporary
                                 riRecord.setQtyStocked(riRecord.getQtyStocked() != null ? riRecord.getQtyStocked().add(tempLine.getPhysicalQty()): tempLine.getPhysicalQty());
                                 ncrQty = ncrQty.subtract(tempLine.getPhysicalQty());
-                                break;                            
+                                break;
                             default:
                                 break;
                         }

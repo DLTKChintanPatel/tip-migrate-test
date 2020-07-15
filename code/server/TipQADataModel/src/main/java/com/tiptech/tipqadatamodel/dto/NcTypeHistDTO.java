@@ -1,4 +1,4 @@
-// LINT_TAG BC08B6F5B75E61D7F11A475B032D4DB273CF2326DC0506703C878BF99DF60575
+// LINT_TAG BC33786921C0BD5E8FD596DD3EB35B585C9B28C86B7CBC6B651CEFA82F6080EE
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -403,6 +403,7 @@ public class NcTypeHistDTO {
     private String useEmailForApproved;
     private String useEmailForTaskCompleted;
     private String notiTempltReassigned;
+    private BigDecimal autoCloseBelowExtendedCost;
     
     public NcTypeHistDTO() {}
 
@@ -3501,5 +3502,12 @@ public class NcTypeHistDTO {
     public void setNotiTempltReassigned(String notiTmpltReassigned) {
         this.notiTempltReassigned = notiTmpltReassigned;
     }
-    
+
+    public BigDecimal getAutoCloseBelowExtendedCost() {
+        return autoCloseBelowExtendedCost;
+    }
+
+    public void setAutoCloseBelowExtendedCost(BigDecimal autoCloseBelowExtendedCost) {
+        this.autoCloseBelowExtendedCost = autoCloseBelowExtendedCost;
+    }
 }

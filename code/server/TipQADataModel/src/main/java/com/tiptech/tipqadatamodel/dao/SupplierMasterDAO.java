@@ -1,4 +1,4 @@
-// LINT_TAG 7A0F5FFAB69F766248A502AD87927D01DB330FD2E953EF625DD7E4E88DCD6AD8
+// LINT_TAG EC5BF8A373C36B352044B356374BBA9D0A7C6CE8C6F3206F405159500D0FE532
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -246,13 +246,17 @@ public class SupplierMasterDAO {
         sql.append("G_VENDOR.RI_ACTIVITY, \n");         // 47
         sql.append("G_VENDOR.PO_ACTIVITY, \n");         // 48
         sql.append("G_VENDOR.NC_ACTIVITY, \n");         // 49
-        sql.append("SR_STAT.NEW_STATUS \n");
+        sql.append("SR_STAT.NEW_STATUS, \n");           // 50
+        sql.append("G_VENDOR_SITES.ENTID_D_CAGE_CODE, \n");    //51
+        sql.append("G_VENDOR_SITES.ENTID_LD_DO_DAAC, \n");     //52
+        sql.append("G_VENDOR_SITES.ENTID_UN_DUNS \n");         //53
+
 
         if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
-            sql.append(", G_VENDOR_SITES.CONTACT1, \n");      // 51
-            sql.append("G_VENDOR_SITES.CONTACT1_PHONE, \n");// 52
-            sql.append("G_VENDOR_SITES.CONTACT1_EMAIL, \n");// 53
-            sql.append("G_VENDOR_SITES.SITE_CODE");      // 54
+            sql.append(", G_VENDOR_SITES.CONTACT1, \n");      // 54
+            sql.append("G_VENDOR_SITES.CONTACT1_PHONE, \n");// 55
+            sql.append("G_VENDOR_SITES.CONTACT1_EMAIL, \n");// 56
+            sql.append("G_VENDOR_SITES.SITE_CODE");      // 57
         }
         
         // handle selection additions here
@@ -407,11 +411,14 @@ public class SupplierMasterDAO {
             supplier.setSupplierLimitedToToolManufacturing((String)item[44]);
             supplier.setSubtierType((String)item[46]);
             supplier.setMRP_Status((String)item[50]);
+            supplier.setEntidDCageCode((String)item[51]);
+            supplier.setEntidLdDoDaac((String)item[52]);
+            supplier.setEntidUnDuns((String)item[53]);
             if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
-                supplier.setQualityContact((String) item[51]);
-                supplier.setQualityContactPhone((String) item[52]);
-                supplier.setQualityContactEmail((String) item[53]);
-                supplier.setSiteCode((String)item[54]);
+                supplier.setQualityContact((String) item[54]);
+                supplier.setQualityContactPhone((String) item[55]);
+                supplier.setQualityContactEmail((String) item[56]);
+                supplier.setSiteCode((String)item[57]);
             }
             
             getRatingInfo(supplier, buInfo);
@@ -419,7 +426,7 @@ public class SupplierMasterDAO {
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
-                int i = 53;
+                int i = 56;
                 for ( SelectDTO s : selects ) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();

@@ -1,4 +1,4 @@
-// LINT_TAG D06F9D804664A2669C4CDB85EB0F52D094CDA083F1631C0587827FD3E7C1A92
+// LINT_TAG 88B8E059D20DFCAEC1AB0341F6A169C2F45C14D6D314DA409F6C8D609C4BFE60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1309,7 +1309,7 @@ public class LookupService {
         GetGWorkOrderOperationStepsListResponseDTO response = new GetGWorkOrderOperationStepsListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setOperationCodeList(gWorkOrderOperationStepsDAO.getWorkOrderOperationStepsList(request.getWorkOrder(),
-                request.getOperationCode(), request.getOperationDesc(), businessUnitList, request.getAppliesToIp()));
+                request.getOperationCode(), request.getOperationDesc(), businessUnitList, request.getAppliesToIp(), request.getAppliesToSn()));
         return response;
     }
 
