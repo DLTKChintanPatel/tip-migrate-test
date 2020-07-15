@@ -1,4 +1,4 @@
-// LINT_TAG DD232CB22A18B62BD0953932AB24C5409F2E118E7BA74E71968844F817A00DE8
+// LINT_TAG 371B96A43A21085DD94FCA2823CC5489FC54A397580C6F8A1650EC1630BDB4CD
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6764,13 +6764,56 @@ public class NonconformanceService {
             NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), serial.getNcLetter(), serial.getLineNumber(), serial.getBusinessUnit());
             SerialNumberSaveDTO temp = new SerialNumberSaveDTO(serial.getSn(), lineD.getMrpDisCode());
             for(SerialDTO ipSerial: ipResponse.getSerialList()){
-                if(serial.getSn().equals(ipSerial.getSerialNum())) {
+                if(serial.getSn() != null && serial.getSn().equals(ipSerial.getSerialNum())) {
                     temp.setIpTransactSn(ipSerial.getIpTransactSn());
+                    serialList.add(temp);
+                } else {
+                    if( ((serial.getDateCode() != null && serial.getDateCode().equals(ipSerial.getDateCode())) || serial.getDateCode() == null)
+                        && ((serial.getHeatCode() != null && serial.getHeatCode().equals(ipSerial.getHeatCode())) || serial.getHeatCode() == null)
+                        && ((serial.getLotCode() != null && serial.getLotCode().equals(ipSerial.getLotCode())) || serial.getLotCode() == null) ) {
+                        temp.setIpTransactSn(ipSerial.getIpTransactSn());
+                        serialList.add(temp);
+                    }
                 }
             }
-
-            serialList.add(temp);
         }
+
+        //update quantitys
+        BigDecimal ncrQty = ipResponse.getIpRec().getQtyMrb();
+        //need to update per disposition code
+        List<NclineCls> ncClsList = nonconformanceLineDAO.getOrderedNCLineClosures(nonconformRec.getNcsn(), nonconformRec.getBusinessUnit());
+        //List<NcLineDataDTO> nclineDList = nonconformanceLineDAO.getOrderedNCLineDispositions(nonconformRec.getNcsn(), nonconformRec.getBusinessUnit());
+        for(NclineCls tempLine : ncClsList) {
+            if(!isNull(tempLine.getPhysicalQty()) && tempLine.getPhysicalQty().compareTo(BigDecimal.ZERO) > 0) {
+                NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), tempLine.getNcLetter(), tempLine.getLineNumber(), tempLine.getBusinessUnit());
+                if(lineD != null && ncrQty != null && ncrQty.compareTo(BigDecimal.ZERO) > 0){
+                    switch( lineD.getMrpDisCode() ) {
+                        case "A": //Accept
+                            ipResponse.getIpRec().setQtyAccepted(ipResponse.getIpRec().getQtyAccepted() != null ? ipResponse.getIpRec().getQtyAccepted().add(tempLine.getPhysicalQty()):tempLine.getPhysicalQty());
+                            ncrQty = ncrQty.subtract(tempLine.getPhysicalQty());
+                            break;
+                        case "D": //Destroyed
+                            break;
+                        case "M": //NCR - Do nothing becase we want ncrQty to not change
+                            break;
+                        case "P": //Prevent - Not possible to close a nc with prevented qty
+                            break;
+                        case "R": //RTV
+                            break;
+                        case "S": //Scrap
+                            ipResponse.getIpRec().setQtyScrap(ipResponse.getIpRec().getQtyScrap() != null ? ipResponse.getIpRec().getQtyScrap().add(tempLine.getPhysicalQty()):tempLine.getPhysicalQty());
+                            ncrQty = ncrQty.subtract(tempLine.getPhysicalQty());
+                            break;
+                        case "T": //Temporary
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
+        }
+
+        ipResponse.getIpRec().setQtyMrb(ncrQty);
         
         SaveInspectionRowRequestDTO inspectionRequest = new SaveInspectionRowRequestDTO(ipResponse.getIpRec().getIpsn(),
                 true,
@@ -6831,7 +6874,7 @@ public class NonconformanceService {
                             case "T": //Temporary
                                 riRecord.setQtyStocked(riRecord.getQtyStocked() != null ? riRecord.getQtyStocked().add(tempLine.getPhysicalQty()): tempLine.getPhysicalQty());
                                 ncrQty = ncrQty.subtract(tempLine.getPhysicalQty());
-                                break;                            
+                                break;
                             default:
                                 break;
                         }
