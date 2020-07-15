@@ -1,4 +1,4 @@
-// LINT_TAG 5B9848DC5D039086E09C981275F64C4D0BF7E3C2B31A2346F58AC132942F38EC
+// LINT_TAG BBA8F844075770B8F5468D636598114FEB5AAB61F935368541B459C068AE9947
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -59,7 +59,6 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import static java.util.Objects.isNull;
 
 @Service(value = "OperationCodeService")
@@ -104,7 +103,9 @@ public class OperationCodeService {
         
         GOperation operation = operationDAO.getOperation(operationCode, businessUnits);
         if(isNull(operation)){
-            throw new IllegalArgumentException(objToString(operation, GOperation.class));
+            OperationCodeResponseDTO response = new OperationCodeResponseDTO();
+            response.setMessage("INVALID_OPERATION_CODE");
+            return response;
         }
         return new OperationCodeResponseDTO(operation);
     }

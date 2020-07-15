@@ -1,4 +1,4 @@
-// LINT_TAG 5B0C105BDB03E2913F1A2FBC40E56E89D9239CCB9CFB5E8285F3D7119376D85A
+// LINT_TAG 4DC2C13910AC408B0A481CCCB3AB3FFE319A06C19D8705F7C3A16EACDBBF120D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2312,7 +2312,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     private Boolean processSubTaskPoLineClause(AgentInfoDTO agentInfo, long logId, String viewName, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDel, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
         try {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started PoLineItemClause");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Clause");
 
             if (!isNull(sessionFactoryDel)) {
 
@@ -2359,7 +2359,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         }
 
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Po Line Item Clause record: " + clauseCode, logs);
+                                "Po Clause record: " + clauseCode, logs);
 
                         StgPoLineItemClause stgPoLineItemClause = getStgPoLineItemClauseObject(queryResults, agentInfo);
                         hostPoLineClauseTimeStamp = (Date) queryResults[0];
@@ -2387,12 +2387,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 } finally {
                     interfaceDAO.setAgentHostTableDate(poLineClauseObj, currentPoLineClauseTimeStamp, poLineClauseTimeStamp);
                     interfaceDAO.setAgentHostTableDate(stdTxtTimeStampObj, currentStdTxtTimeStamp, stdTxtTimeStamp);
-                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed PoLineItemClause");
                     agentLog.pushAgentLog(logs, true);
                 }
             }
         } finally {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Line Item Clause");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Clause");
         }
         return response;
     }
@@ -2424,16 +2423,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             }
             
             response = processSubTaskPoLineItem(agentInfo, logId, viewName, agentOptions, sessionFactoryDel,  logs);
-            
-            String viewNameForClause = "TIPQA_PO_LINE_CLAUSE_V";
-            Boolean isClauseViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewNameForClause, agentInfo);
-
-            if (!isClauseViewPresent) {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Line View: " + viewNameForClause + " is missing", logs);
-                return false;
-            }
-            
-            response = response & processSubTaskPoLineClause(agentInfo, logId, viewNameForClause, agentOptions, sessionFactoryDel,  logs);
 
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -3217,4 +3206,39 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
     }
 
 
+    Boolean processAgentPoClause(AgentInfoDTO agentInfo, long logId) throws Exception{
+
+
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+
+        try {
+
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Clause");
+
+            DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+            if (agentOptions.companyID.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Clause filter 'companyID' is empty");
+                return  false;
+            }
+            SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+
+            String viewNameForClause = "TIPQA_PO_LINE_CLAUSE_V";
+            Boolean isClauseViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewNameForClause, agentInfo);
+
+            if (!isClauseViewPresent) {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Clause View: " + viewNameForClause + " is missing", logs);
+                return false;
+            }
+
+            response = processSubTaskPoLineClause(agentInfo, logId, viewNameForClause, agentOptions, sessionFactoryDel,  logs);
+
+        } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            logger.error("InterfaceDeltekToTipQaService.processAgentPoClause Exception ", e);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceDeltekToTipQaService.processAgentPoClause Exception: " + e.getMessage(), stackTrace);
+        }
+        return response;
+    }
 }

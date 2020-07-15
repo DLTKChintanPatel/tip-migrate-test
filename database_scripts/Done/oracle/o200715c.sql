@@ -1,11 +1,11 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2020
-    mods by: tab
-       date: 07/14/2020
+   Copyright (C) TIP Technologies, Inc. 1989-2019
+    mods by: Enosis
+       date: 07/15/2020
    versions: 10.0.0.14
-      issue: TWJ-216
-       desc: Add APPLIES_TO_TC and APPLIES_TO_MFG_PLAN fields to G_OPERATION
+      issue: TWJ-533
+      desc: Add Auto Close Below Extended Cost column into NC_TYPE_EXT and NC_TYPE_EXT_HIST
 */
 
 DECLARE 
@@ -14,7 +14,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o200713f';
+  filename := 'o200715c';
   res := update_begin_step(filename, '10.0.0.14');
   if res = 1 then
     Begin
@@ -29,32 +29,19 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 	  BEGIN
-      Execute Immediate 'ALTER TABLE G_OPERATION ADD APPLIES_TO_TC VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
+		Execute Immediate 'ALTER TABLE NC_TYPE_EXT ADD AUTO_CLOSE_BELOW_EXTENDED_COST NUMBER(15, 4) NULL';
 	  EXCEPTION
 	    WHEN column_exists THEN
 		  NULL;
 	  END;
 
-	  BEGIN
-      Execute Immediate 'ALTER TABLE G_OPERATION ADD APPLIES_TO_MFG_PLAN VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
-	  EXCEPTION
-	    WHEN column_exists THEN
-		  NULL;
-	  END;
-    
     BEGIN
-      Execute Immediate 'ALTER TABLE G_OPERATION_HIST ADD APPLIES_TO_TC VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
+		Execute Immediate 'ALTER TABLE NC_TYPE_EXT_HIST ADD AUTO_CLOSE_BELOW_EXTENDED_COST NUMBER(15, 4) NULL';
 	  EXCEPTION
 	    WHEN column_exists THEN
 		  NULL;
 	  END;
-
-	  BEGIN
-      Execute Immediate 'ALTER TABLE G_OPERATION_HIST ADD APPLIES_TO_MFG_PLAN VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
-	  EXCEPTION
-	    WHEN column_exists THEN
-		  NULL;
-	  END;
+		
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

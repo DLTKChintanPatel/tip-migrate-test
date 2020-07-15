@@ -1,4 +1,4 @@
-// LINT_TAG B4DB0D6FD99F7A10376DB352C3D875A89EE80FD58B2BCFC25B1CECCF0657C5E7
+// LINT_TAG 51C89B27462DAD327683E03B7E24036042C81D624D2DAFAA91A48E69E9A03980
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -11,13 +11,21 @@ import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.FetchType;
 import javax.persistence.Lob;
+import javax.sql.rowset.serial.SerialBlob;
 
 public class StgClauseCode extends StgMasterBase {
     private long clauseCodeId;
     private String clauseCode;
     private String clauseDesc;
     private String attachmentFileName;
-    private Blob fileAttachment;
+
+
+    private byte[] fileAttachment;
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "FILE_ATTACHMENT", columnDefinition = "BLOB", nullable = true)
+    private Blob fileAttachmentBlob;
 
     @JsonIgnore
     @Lob
@@ -78,13 +86,27 @@ public class StgClauseCode extends StgMasterBase {
         this.clauseTextClob = stringToClob(clauseText);
     }
 
-    public Blob getFileAttachment() {
+    public byte[] getFileAttachment() {
         return fileAttachment;
     }
 
-    public void setFileAttachment(Blob fileAttachment) {
-        this.fileAttachment = fileAttachment;
+    public void setFileAttachment(byte[] fileAttachment) throws SQLException {
+        if (fileAttachment != null) {
+            this.fileAttachment = fileAttachment;
+            this.fileAttachmentBlob = new SerialBlob(fileAttachment);
+        }
     }
 
-    
+    public Blob getFileAttachmentBlob() {
+        return fileAttachmentBlob;
+    }
+
+    public void setFileAttachmentBlob(Blob fileAttachmentBlob) throws SQLException {
+        if (fileAttachmentBlob == null || fileAttachmentBlob.length() == 0) {
+            this.fileAttachmentBlob = null;
+        } else {
+            this.fileAttachment = fileAttachmentBlob.getBytes(1, (int) fileAttachmentBlob.length());
+            this.fileAttachmentBlob = fileAttachmentBlob;
+        }
+    }
 }

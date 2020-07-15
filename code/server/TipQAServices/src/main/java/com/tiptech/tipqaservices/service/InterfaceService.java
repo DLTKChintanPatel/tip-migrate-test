@@ -1,4 +1,4 @@
-// LINT_TAG E220C6CFE7E8B10C00481ED96B544C86ED8CF2C7631779864F92660683867BBE
+// LINT_TAG 780BEF09980702372336335E10CBDED7C5EAFBA4064B1A684B94BB6FEC1F4D51
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
 import com.tiptech.tipqadatamodel.domain.StgBomUpper;
+import com.tiptech.tipqadatamodel.domain.StgClauseCode;
 import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
@@ -819,6 +820,10 @@ public class InterfaceService {
                 columnsSet1 = getAgentMaintenanceGridColumns(GHostSerialAssignments.class,"gHostSerialAssignments");
                 classes.add(columnsSet1);
                 break;
+            case "POClause":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgClauseCode.class,"poClause");
+                classes.add(columnsSet1);
+                break;
             default:
                 break;
         }
@@ -1483,6 +1488,15 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "poClause":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("fileAttachment");
+                        add("fileAttachmentBlob");
+                        add("clauseTextClob");
+                    }
+                };
+                break;
             default:
                 ignoredColumns = new ArrayList();
                 break;
@@ -1994,6 +2008,16 @@ public class InterfaceService {
                     {
                         add("transId");
                         add("businessUnit");
+                        add("errorMsg");
+                    }
+                };
+                break;
+            case "poClause":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("clauseCodeId");
+                        add("businessUnit");
+                        add("errorCode");
                         add("errorMsg");
                     }
                 };
@@ -2626,6 +2650,15 @@ public class InterfaceService {
                     }
                     gridResults.setgHostSerialAssignments(gHostSerialAssignments);
                     break;
+                case "POClause":
+                    List<StgClauseCode> stgClauseCodeData;
+                    AgentMaintenanceGridDataQueryDTO<StgClauseCode> stgClauseCodeDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgClauseCode.class, request, true);
+                    stgClauseCodeData = interfaceDAO.getStgGridDataByBuAndHostMrpType(stgClauseCodeDataQueryDTO);
+                    if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
+                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(stgClauseCodeDataQueryDTO));
+                    }
+                    gridResults.setStgClauseCodeData(stgClauseCodeData);
+                    break;
                 default:
                     break;
             }
@@ -2768,6 +2801,9 @@ public class InterfaceService {
                     break;
                 case "SNAssignOut":
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostSerialAssignments());
+                    break;
+                case "POClause":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgClauseCodeData());
                     break;
                 default:
                     break;

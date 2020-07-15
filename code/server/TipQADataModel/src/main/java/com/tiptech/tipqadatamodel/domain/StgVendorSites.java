@@ -1,4 +1,4 @@
-// LINT_TAG 22180B67391B1CB43B5067CBED18C464E809EEB6F884373952FD234FCDBB7CD9
+// LINT_TAG A4EB8026923C1236BA303514151B2A45B86BA2EF40229CC9857FEF5D53556C79
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -30,6 +30,9 @@ public class StgVendorSites extends StgBase {
     private String add6;
     private String vName2;
     private String hostSiteId;
+    private String entidLdDoDaac;
+    private String entidUnDuns;
+    private String entidDCageCode;
 
     public String getHostSiteId() {
         return hostSiteId;
@@ -245,6 +248,30 @@ public class StgVendorSites extends StgBase {
 
     public void setvName2(String vName2) {
         this.vName2 = vName2;
+    }
+
+    public String getEntidLdDoDaac() {
+        return entidLdDoDaac;
+    }
+
+    public void setEntidLdDoDaac(String entidLdDoDaac) {
+        this.entidLdDoDaac = entidLdDoDaac;
+    }
+
+    public String getEntidUnDuns() {
+        return entidUnDuns;
+    }
+
+    public void setEntidUnDuns(String entidUnDuns) {
+        this.entidUnDuns = entidUnDuns;
+    }
+
+    public String getEntidDCageCode() {
+        return entidDCageCode;
+    }
+
+    public void setEntidDCageCode(String entidDCageCode) {
+        this.entidDCageCode = entidDCageCode;
     }
 
 }
