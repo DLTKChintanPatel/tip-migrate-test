@@ -1,4 +1,4 @@
-// LINT_TAG 3E5E5B983D23FE66EC1DA858247F7768FFF4F25AD08C6D6C24BE39AEA935E5
+// LINT_TAG CF9ED902EE7917FB1E5B000E1C11DA952105E9BB8C9831A1A21E5679B09EC1D9
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2186,6 +2186,13 @@ class IpInspectResultController extends IpInspectController {
                 } else {
                     if ( data.ncTypeList ) {
                         this.ncTypeListGridData = data.ncTypeList;
+                        if (this.domain.isShopFloorIP) {
+                            this.ncTypeListGridData = this.ncTypeListGridData.filter(function(obj) {
+                                if (obj.appliesToSfeIp == 'T') {
+                                    return obj;
+                                }
+                            });
+                        }
                         if ( data.ncTypeList.length > 1 || data.ncTypeList.length == 0 ) {
                             angular.element( '#ncTypeSelectModal' ).modal( 'show' );
                         } else if ( data.ncTypeList.length == 1 ) {

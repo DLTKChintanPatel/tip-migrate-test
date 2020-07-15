@@ -1,4 +1,4 @@
-// LINT_TAG E6D93D875D67D81E2FC829590EB2B26A16A26C72439F6C51F5BA924B5F8745F6
+// LINT_TAG C5891614BB8A0DD0096BC3EBA4D86F61395EFDB75C2E3917166DCAD2849E64AA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1470,6 +1470,13 @@ class NonconformanceController extends ComponentController {
                     this.$state.go('error', { "data": data.message });
                 } else {
                     this.ncTypeListGridData = data.ncTypeList;
+                    if (this.domain.isShopFloorNc) {
+                        this.ncTypeListGridData = this.ncTypeListGridData.filter(function(obj) {
+                            if (obj.appliesToShopFloor == 'T') {
+                                return obj;
+                            }
+                        });
+                    }
                     this.domain.isNcCreating = true;
                     angular.element('#NcTypeSelect').modal('show');
                 }

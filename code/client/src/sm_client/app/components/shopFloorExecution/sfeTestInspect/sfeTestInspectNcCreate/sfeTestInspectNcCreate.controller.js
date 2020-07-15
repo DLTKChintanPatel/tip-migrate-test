@@ -1,4 +1,4 @@
-// LINT_TAG 3741558BE478354FBE27714093D8CE1F955C0FB47E10A0997894C6D8367E006F
+// LINT_TAG EE4FDF2CB9642042EB5D575E99981A319FF346C97584B000E1EC748567DE1A18
 /* global critCode */
 'use strict';
 import $log from 'hlog';
@@ -171,7 +171,11 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
                 if (data.message) {
                     this.$state.go('error', { "data": data.message });
                 } else {
-                    this.ncTypeListGridData = data.ncTypeList;
+                    this.ncTypeListGridData = data.ncTypeList.filter(function(obj) {
+                        if (obj.appliesToSfeSn == 'T') {
+                            return obj;
+                        }
+                    });
                     angular.element('#NcTypeSelect').modal('show');
                 }
             });
