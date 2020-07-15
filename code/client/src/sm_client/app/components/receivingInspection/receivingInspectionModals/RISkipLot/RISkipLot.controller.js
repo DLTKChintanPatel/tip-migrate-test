@@ -1,4 +1,4 @@
-// LINT_TAG 51614EA53331202A0C7FD818E0FA58FF7B11C31F9527B4E31D46FF219EB1A93F
+// LINT_TAG 111D24AEB45261F7C3394582570D9CF03196DD5387BCF1C457DE4B3B05443A
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -152,6 +152,7 @@ class RISkipLotController extends ReceivingInspectionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
+                "maxlength":               20,
                 "isValidationIconVisible": false
             },
             {

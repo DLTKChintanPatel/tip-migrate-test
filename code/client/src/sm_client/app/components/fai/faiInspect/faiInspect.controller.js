@@ -1,4 +1,4 @@
-// LINT_TAG 693414ACF9817BAF61030E2A40584B94207CECCCDA65B15E9F3DDC306A47280B
+// LINT_TAG AE5C8704DDDEEDA9BEE4D9EF8391A2C74E0CEAA5F4AF9207FF0EFCAE23E62C4A
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -199,6 +199,7 @@ class FaiInspectController extends FaiController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "partRevision",
+                "maxlength":         20,
                 "ngChangeEventName": "valChanged"
             },
             {

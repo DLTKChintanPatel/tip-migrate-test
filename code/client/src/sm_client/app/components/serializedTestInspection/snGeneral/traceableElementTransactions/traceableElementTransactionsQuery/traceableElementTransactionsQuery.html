@@ -153,7 +153,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.partRevision" capitalize="true" name="none" autocomplete="off">
+                    <input type="text" class="form-control" maxlength = "20"  ng-model="vm.domain.queryObject.partRevision" capitalize="true" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row margin-btn-rows">

@@ -62,7 +62,7 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION }}</label>
-                <input type="text" ng-model="vm.specificcriteriadomain.queryObject.partRevision" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true" name="none" autocomplete="off"/>
+                <input type="text" ng-model="vm.specificcriteriadomain.queryObject.partRevision" maxlength = "20" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true" name="none" autocomplete="off"/>
                 <!-- <select ng-model="vm.specificcriteriadomain.queryObject.partNumber" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.specificcriteriadomain.queryObject.element.isReadOnly" ng-change="vm.specificcriteriadomain.queryObject.operationMethodSet()"></select> -->
             </div>
             <div class="equal-margin">

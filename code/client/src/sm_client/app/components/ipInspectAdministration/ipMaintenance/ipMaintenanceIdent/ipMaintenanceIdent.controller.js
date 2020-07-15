@@ -1,4 +1,4 @@
-// LINT_TAG 341DAC482E9EFD67007D6B00FB90BDED33C087F6AAFD498EFBDF047EA13C6063
+// LINT_TAG DCF46E05D3FCDE9D4B6F431E102A367A12FD02D6D07709307AD15CB3D132413F
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -278,6 +278,7 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "partRevision",
+                "maxlength":         20,
                 "ngChangeEventName": "valChanged"
             },
             {

@@ -1,4 +1,4 @@
-// LINT_TAG 165FE26EDF2BB9B1F0FA61B51502F3CBD2DCF89158DBA35A83F8AF6AD31B8D5A
+// LINT_TAG 5B721EDE1778AE56240CA89F7751617E2CE098DE753EB2EE92273A7EA29B0D12
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -1125,7 +1125,7 @@ class ItemMasterQueryController extends ItemMasterController {
             "dataSourceName":          "itemmasterdomain.queryObj",
             "bindValue":               "partRevision",
             // "ngChangeEventName":       "dataChanged",
-            "maxlength":               10,
+            "maxlength":               20,
             "ngEnterEventName":        "handleEnterKey",
             "helpName":                "Part_Revision",
             "isLockIconVisible":       false,
