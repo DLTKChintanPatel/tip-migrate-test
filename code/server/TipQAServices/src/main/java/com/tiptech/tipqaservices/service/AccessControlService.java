@@ -1,4 +1,4 @@
-// LINT_TAG 777C73B2DE8094272048A6159EE1F10F7D7509AF2DA9049C5177D4869B85601C
+// LINT_TAG 328DD13FB756B3CFC953CDA6A3BDDBB179819A36C5C942013670D99A90391212
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -951,7 +951,7 @@ public class AccessControlService {
             ncRecord.setNcWhoResp(newAssignedTo);
             docRecord.setAssigned(newAssignedTo);
             NcTypeHistDTO ncTypeObj = ncTypeDAO.getNcTypeHistForBu(session, ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
-            nonconformanceService.reassignNc(session, ncRecord, ncRecord.getBusinessUnit(), ncTypeObj, newAssignedTo, null); // TODO SESSION
+            nonconformanceService.reassignNc(session, ncRecord, ncRecord.getBusinessUnit(), ncTypeObj, newAssignedTo, null, false); // TODO SESSION
         }
         else if(!isNullorEmpty(newAuthor)){
             ncRecord.setNcInspector(newAuthor);
@@ -1058,7 +1058,7 @@ public class AccessControlService {
             caTypeObj.setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
         }
         if("T".equals(caTypeObj.getUseEmailForCa())) {
-            notificationTemplateService.writeEmailRecordForCa(correctObj, caTypeObj.getNotiTempltReassigned(), null, false, "", null, false);
+            notificationTemplateService.writeEmailRecordForCa(correctObj, caTypeObj.getNotiTempltReassigned(), null, false, "", null, false, false);
         }
     }
     

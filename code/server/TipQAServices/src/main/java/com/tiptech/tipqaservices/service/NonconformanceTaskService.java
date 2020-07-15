@@ -223,9 +223,9 @@ public class NonconformanceTaskService {
             }
             //NC Type - Send Email When Previous Task in Sequence is Completed
             if(priorTaskCompleted && sendEmailOnPriorTaskCompletion && "T".equals(ncTypeHistObj.getSendTaskEmailPrior()) && "P".equals(ncTypeHistObj.getStatusForTaskEmail()) && !"WCL".equals(ncRecord.getNcStatus())) {
-                notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false, ncTaskPlanDTO.getAssignTo(), null);
+                notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false, ncTaskPlanDTO.getAssignTo(), null, false);
             } else if (priorTaskCompleted && sendEmailOnPriorTaskCompletion && "T".equals(ncTypeHistObj.getSendTaskEmailPrior()) && "W".equals(ncTypeHistObj.getStatusForTaskEmail()) && "WCL".equals(ncRecord.getNcStatus())) {
-                notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false, ncTaskPlanDTO.getAssignTo(), null);
+                notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, false, ncTaskPlanDTO.getAssignTo(), null, false);
             }
 
             if (canSave) {
@@ -303,7 +303,7 @@ public class NonconformanceTaskService {
                             nonconformanceService.insertDataInIntermediateStatses(ncRecord, true, ncCauseCodes, ncTypeHist);
                         ncRecord.setNcStatus("CLS");
                         ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
-                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "PROCESS", "", true);                        
+                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "PROCESS", "", true, true);
                         // TODO: send email for NC Approved
                     }
 // rjw 5/22/2018: This makes no sense, believe it was an issue when we merged all servers
@@ -316,12 +316,12 @@ public class NonconformanceTaskService {
 //                    }
                 }else{
                     if(ncTypeHist.getAssignAuthorAfterTaskplan().equals("T")){
-                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "REASSIGN", "", true);
+                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "REASSIGN", "", true, false);
                     }
                 }
             } else if (!isNullorEmpty(whoResp)) {
                 ncRecord.setNcWhoResp(whoResp);
-                ncResponse = nonconformanceService.updateNc(ncRecord, null, true, "REASSIGN", "", true);                
+                ncResponse = nonconformanceService.updateNc(ncRecord, null, true, "REASSIGN", "", true, false);
             }
         }
         
@@ -454,7 +454,7 @@ public class NonconformanceTaskService {
     
     private void createNcTaskPlanEmail(Nonconform aNonconformance, NcTypeHistDTO ncType, NcTaskPlanDTO ncTaskPlanDTO) throws Exception{
         
-        notificationTemplateService.writeEmailRecordForNc(aNonconformance, ncType.getNotiTempltAssigned(), "", false, ncTaskPlanDTO.getAssignTo(), ncTaskPlanDTO.getLastEscLoginid());
+        notificationTemplateService.writeEmailRecordForNc(aNonconformance, ncType.getNotiTempltAssigned(), "", false, ncTaskPlanDTO.getAssignTo(), ncTaskPlanDTO.getLastEscLoginid(), false);
         
     }
     
