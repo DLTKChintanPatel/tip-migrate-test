@@ -1,4 +1,4 @@
-// LINT_TAG C65FAA5B304AADEC48FCD770366A04D4CED45CFC4706F2F7DCD9C28F81391BC3
+// LINT_TAG 4CF9F06517E3EEB10057F307723EE5F0685BB9B38F7FC34FE8A89972BE8FC561
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -32,7 +32,8 @@ class WorkOrderOperationStepsFindFormController {
             "workOrder":     lookupParams.workOrder,
             "operationCode": this.findForm.operationCode,
             "operationDesc": this.findForm.operationDesc,
-            "businessUnit":  this.userData.businessUnit
+            "businessUnit":  this.userData.businessUnit,
+            "appliesToSn":   'T'
         };
 
         this.dataService.findWorkOrderOperationStepsList(params).then(data =>{

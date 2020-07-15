@@ -91,7 +91,7 @@
                             </div>
                             <div>
                                 <label>{{vm.vari[0].OPERATION_CODE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.operationCode" ng-disabled="vm.inspectionViewOnly || vm.dataObject.snSetup.lockOpcodeOnFailChain == 'T'" name="none" autocomplete="off">
+                                <input type="text" class="form-control" id="operationCode" ng-blur="vm.operationCodeBlurred()" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.operationCode" ng-disabled="vm.inspectionViewOnly || vm.dataObject.snSetup.lockOpcodeOnFailChain == 'T'" name="none" autocomplete="off">
                             </div>
                             <div>
                                 <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>

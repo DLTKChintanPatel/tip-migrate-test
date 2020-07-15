@@ -1,4 +1,4 @@
-// LINT_TAG C0A7D74E152498C4ACE58134CC0DCA1F27CA5E06F8A40B648500A993E02D44F7
+// LINT_TAG D21C75905226C10023C89575E664A5095E111FDCD09361D1BD80706CC33319C8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -75,16 +75,25 @@ class OperationFindFormController extends ComponentController {
 
         if (lookupParams.appliesTo && lookupParams.appliesTo.length > 0) {
             this.fixedAppliesTo = true;
-            this.findForm.appliesToIp = lookupParams.appliesTo.indexOf("APPLIES_TO_IP") != -1 ? true : undefined;
-            this.findForm.appliesToRouting = lookupParams.appliesTo.indexOf("APPLIES_TO_ROUTING") != -1 ? true : undefined;
-            this.findForm.appliesToNc = lookupParams.appliesTo.indexOf("APPLIES_TO_NC") != -1 ? true : undefined;
-            this.findForm.appliesToSpc = lookupParams.appliesTo.indexOf("APPLIES_TO_SPC") != -1 ? true : undefined;
+            this.findForm.appliesToIp = lookupParams.appliesTo.indexOf("APPLIES_TO_IP") != -1 ? true : false;
+            this.findForm.appliesToRouting = lookupParams.appliesTo.indexOf("APPLIES_TO_ROUTING") != -1 ? true : false;
+            this.findForm.appliesToTc = lookupParams.appliesTo.indexOf("APPLIES_TO_TC") != -1 ? true : false;
+            this.findForm.appliesToNc = lookupParams.appliesTo.indexOf("APPLIES_TO_NC") != -1 ? true : false;
+            this.findForm.appliesToMfgPlan = lookupParams.appliesTo.indexOf("APPLIES_TO_MFG_PLAN") != -1 ? true : false;
+        } else if (!lookupParams.unsetAll) {
+            this.fixedAppliesTo = undefined;
+            this.findForm.appliesToIp = false;
+            this.findForm.appliesToRouting = false;
+            this.findForm.appliesToTc = false;
+            this.findForm.appliesToNc = false;
+            this.findForm.appliesToMfgPlan = false;
         } else {
             this.fixedAppliesTo = undefined;
             this.findForm.appliesToIp = undefined;
             this.findForm.appliesToRouting = undefined;
+            this.findForm.appliesToTc = undefined;
             this.findForm.appliesToNc = undefined;
-            this.findForm.appliesToSpc = undefined;
+            this.findForm.appliesToMfgPlan = undefined;
         }
 
         this.findForm.reworkStep = undefined;
@@ -119,7 +128,8 @@ class OperationFindFormController extends ComponentController {
                 "appliesToIp":            this.findForm.appliesToIp == true ? 'T' : (this.findForm.appliesToIp == false ? 'F' : this.findForm.appliesToIp),
                 "appliesToRouting":       this.findForm.appliesToRouting == true ? 'T' : (this.findForm.appliesToRouting == false ? 'F' : this.findForm.appliesToRouting),
                 "appliesToNc":            this.findForm.appliesToNc == true ? 'T' : (this.findForm.appliesToNc == false ? 'F' : this.findForm.appliesToNc),
-                "appliesToSpc":           this.findForm.appliesToSpc == true ? 'T' : (this.findForm.appliesToSpc == false ? 'F' : this.findForm.appliesToSpc),
+                "appliesToTc":            this.findForm.appliesToTc == true ? 'T' : (this.findForm.appliesToTc == false ? 'F' : this.findForm.appliesToTc),
+                "appliesToMfgPlan":       this.findForm.appliesToMfgPlan == true ? 'T' : (this.findForm.appliesToMfgPlan == false ? 'F' : this.findForm.appliesToMfgPlan),
                 // "appliesTo":              lookupParams.appliesTo,
                 "useFactoryToOperation":  (lookupParams.useFactoryToOperation && lookupParams.useFactoryToOperation == "T") ? "T" : "F",
                 "factory":                (lookupParams.factory) ? lookupParams.factory : "",
@@ -295,11 +305,11 @@ class OperationFindFormController extends ComponentController {
             },
             {
                 "alignment":          'center',
-                "dataField":          'appliesToSpc',
-                "caption":            lang.APPLIES_TO_SPC,
+                "dataField":          'appliesToTc',
+                "caption":            lang.APPLIES_TO_TRACEABLE_CONFIGURATION,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
-                    let cellvalue = (data.appliesToSpc == 'T' || data.appliesToSpc == true) ? true : false;
+                    let cellvalue = (data.appliesToTc == 'T' || data.appliesToTc == true) ? true : false;
                     return cellvalue;
                 },
             },
@@ -310,6 +320,16 @@ class OperationFindFormController extends ComponentController {
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToMfgPlan',
+                "caption":            lang.APPLIES_TO_MANUFACTURING_PLAN,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToMfgPlan == 'T' || data.appliesToMfgPlan == true) ? true : false;
                     return cellvalue;
                 },
             },

@@ -1,4 +1,4 @@
-// LINT_TAG DAF6E10BF5A6C5D4142B780BD220FFEBDC5A459222726F22FF880D9536C0BD19
+// LINT_TAG A8B7236DDFF68C72756FC83CD53AEB50B85CA11DF3674232E15E3E42EC18F45B
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -1001,6 +1001,7 @@ class WOOpStepRelController extends MasterDataController {
             this.findFormLoaded.operationFindForm = true;
             this.timeout(() => {
                 let params = {
+                    "unsetAll": true
                 };
                 openOperationFindForm(this, params, false);
             }, 0);

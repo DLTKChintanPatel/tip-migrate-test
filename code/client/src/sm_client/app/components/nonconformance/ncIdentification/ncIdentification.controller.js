@@ -1,4 +1,4 @@
-// LINT_TAG 6DB3A30B2CE8E97E3E4A88CC4C9F17A3F9065756837DDDB0AAF3C4172C8AD35F
+// LINT_TAG 2B9EEA11C1E5B7BF2B44257E68B068C1183D52A3A8988B8FA6C09ECDFC3FD98C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2938,6 +2938,7 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":               "operationCode",
             "ngClickEventName":        "openOperationFindForm",
             "ngChangeEventName":       "dataModified",
+            "ngBlurEventName":         "operationCodeBlurred",
             "maxlength":               15,
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
@@ -5138,8 +5139,34 @@ class NcIdentificationController extends NonconformanceController {
 
     selectOperationFind(selectedRow) {
         angular.element('#OperationFind').modal('hide');
-        this.ncRecord.operationCode = selectedRow[0].operationCode;
-        this.dataModified();
+        if (selectedRow && selectedRow[0]) {
+            if (selectedRow[0].appliesToNc == 'T') {
+                this.ncRecord.operationCode = selectedRow[0].operationCode;
+                this.dataModified();
+            } else {
+                this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_NC'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        }
+    }
+
+    operationCodeBlurred () {
+        if (this.ncRecord.operationCode) {
+            let params = {
+                "operation":    this.ncRecord.operationCode,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getOperation(params).then(result => result.data).then(data => {
+                if (data && data.appliesToNc != 'T') {
+                    this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_NC'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                        $('#operationCode').focus();
+                    });
+                } else if (data && data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                        $('#operationCode').focus();
+                    });
+                }
+            });
+        }
     }
 
     openSupPartFindForm() {

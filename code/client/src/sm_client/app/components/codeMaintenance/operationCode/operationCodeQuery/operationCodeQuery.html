@@ -63,16 +63,19 @@
                 <div id="appliesToIPChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToIp" ></div><label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IP_MODULE}}</label>
             </div>
             <div >
-                <div id="appliesToRoutingChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToRouting" ></div><label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SN_MODULE}}</label>
+                <div id="appliesToRoutingChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToRouting" ></div><label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SERIALIZED_TEST_INSPECTION}}</label>
             </div>
             <div >
-                <div id="appliesToSpcChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToSpc" ></div><label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPC_MODULE}}</label>
+                <div id="appliesToTcChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToTc" ></div><label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRACEABLE_CONFIGURATION}}</label>
             </div>
             <div >
                 <div id="appliesToNcChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToNc" ></div><label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_IDENTIFICATION_TAB}}</label>
             </div>
             <div >
                 <div id="useAsDevhistRecChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.useAsDevhistRec" ></div><label ng-mouseenter="vm.openHelpInfo('Use_Device_History_for_IP___SN', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_AS_DEVICE_HISTORY_RECORD_FOR_IP_AND_SN}}</label>
+            </div>
+            <div >
+                <div id="appliesToMfgPlanChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToMfgPlan" ></div><label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MANUFACTURING_PLAN}}</label>
             </div>
             <div class="equal-margin">
                 <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].DATA_CAPTURE}}">{{vm.vari[0].DATA_CAPTURE}}</label>

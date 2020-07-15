@@ -1,4 +1,4 @@
-// LINT_TAG 5CCF29BE440100F3021A2A30CD88B9C42B68ECE57761A8F67E9645A39C0201BE
+// LINT_TAG 2715875037F44B6D9644C4078C8853B05F100A0F53569970239946C31AFD9238
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -3335,18 +3335,50 @@ class TcDetailController extends TraceableConfigurationController {
     openOperationFindFormModal(forModifyKeyData) {
         this.forModifyKeyData = forModifyKeyData;
         let params = {
-            "appliesTo": [ "APPLIES_TO_SN" ]
+            "appliesTo": [ "APPLIES_TO_TC" ]
         };
         openOperationFindForm(this, params, false);
     }
 
     selectOperationFind(selectedRows) {
         if (selectedRows && selectedRows[0]) {
-            if (!this.forModifyKeyData) {
-                this.newTcRecord.ulOperation = selectedRows[0].operationCode;
+            if (selectedRows[0].appliesToTc == 'T') {
+                if (!this.forModifyKeyData) {
+                    this.newTcRecord.ulOperation = selectedRows[0].operationCode;
+                } else {
+                    this.modifyTcRecord.ulOperation = selectedRows[0].operationCode;
+                }
             } else {
-                this.modifyTcRecord.ulOperation = selectedRows[0].operationCode;
+                this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_TC'), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
+        }
+    }
+
+    operationCodeBlurred (newTcRecord) {
+        let params = {
+            "operation":    newTcRecord ? this.newTcRecord.ulOperation : this.modifyTcRecord.ulOperation,
+            "businessUnit": this.userData.businessUnit
+        };
+        if (params.operation) {
+            this.dataService.getOperation(params).then(result => result.data).then(data => {
+                if (data && data.appliesToTc != 'T') {
+                    this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_TC'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                        if (newTcRecord) {
+                            $('#newTcRecord_ulOperation').focus();
+                        } else {
+                            $('#modifyTcRecord_ulOperation').focus();
+                        }
+                    });
+                } else if (data && data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                        if (newTcRecord) {
+                            $('#newTcRecord_ulOperation').focus();
+                        } else {
+                            $('#modifyTcRecord_ulOperation').focus();
+                        }
+                    });
+                }
+            });
         }
     }
 

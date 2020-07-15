@@ -1,4 +1,4 @@
-// LINT_TAG 11E2FAB22834A547BCD4EC64C312881D0532E5257D4EDD0B4432EF29369E37FA
+// LINT_TAG AA973340417F88210B51994DDC4B05501896304C374A2E5F2C7DA21C0CDED92C
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -15,6 +15,7 @@ class TetsInspectionCreateController extends TestInspectController {
         this.vari = this.dataService.returnLanguage();
         this.shopToolsGridData = [];
         this.domain = domain;
+        this.timeout = $timeout;
         this.dataObject = {};
         this.userData = this.dataService.getUser().getUserData();
         this.dataObject.defectCodeList = [];
@@ -1888,11 +1889,57 @@ class TetsInspectionCreateController extends TestInspectController {
     workOrderOperationStepsFindFormGridClickOK(selectedData) {
         angular.element('#workOrderOperationStepsQuery').modal('hide');
         if (selectedData && selectedData.length > 0) {
-            let selectedOperation = selectedData[0];
-            this.dataObject.operationCode = selectedOperation.operationCode;
-            this.dataObject.stepOrder = selectedOperation.stepOrder;
-            this.dataObject.stepOrderSub = selectedOperation.stepOrderSub;
-            this.getDefectCodeList();
+            let params = {
+                "operation":    selectedData[0].operationCode,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getOperation(params).then(result => result.data).then(data => {
+                if (data && !data.message) {
+                    if (data.appliesToSn == 'T') {
+                        let selectedOperation = selectedData[0];
+                        this.dataObject.operationCode = selectedOperation.operationCode;
+                        this.dataObject.stepOrder = selectedOperation.stepOrder;
+                        this.dataObject.stepOrderSub = selectedOperation.stepOrderSub;
+                        this.getDefectCodeList();
+                    } else {
+                        this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_SERIALIZED_TEST_INSPECTION'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                }
+            });
+        }
+    }
+
+    operationCodeBlurred () {
+        if (this.dataObject.operationCode) {
+            let params = {
+                "operation":    this.dataObject.operationCode,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getOperation(params).then(result => result.data).then(data => {
+                if (data && !data.message) {
+                    if (data.appliesToSn == 'T') {
+                        this.getDefectCodeList();
+                    } else {
+                        this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_SERIALIZED_TEST_INSPECTION'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                            this.timeout(() => {
+                                $('#operationCode').focus();
+                            }, 100);
+                        });
+                    }
+                } else if (data && data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                        this.timeout(() => {
+                            $('#operationCode').focus();
+                        }, 100);
+                    });
+                } else {
+                    this.messageDialogBoxService.show(this.getVariMessage('ENTER_VALID_OPERATION'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                        this.timeout(() => {
+                            $('#operationCode').focus();
+                        }, 100);
+                    });
+                }
+            });
         }
     }
 

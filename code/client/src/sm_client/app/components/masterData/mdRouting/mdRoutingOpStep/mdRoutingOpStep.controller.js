@@ -1,4 +1,4 @@
-// LINT_TAG 466C36E5634361C9D049B40FA649EA02512ABDDD4F4365D6ADDB235A43E380D0
+// LINT_TAG 68C08E03A713B904CB535858894CB141199F984ED57E33C952B5C7EBE9E570CC
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -943,6 +943,7 @@ class mdRoutingOpStepController extends mdRoutingController {
             this.findFormLoaded.operationFindForm = true;
             this.$timeout(() => {
                 let params = {
+                    "unsetAll":        true,
                     "fixedPlanNumber": true,
                     "planNumber":      0
                 };
