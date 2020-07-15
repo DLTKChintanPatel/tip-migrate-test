@@ -1,4 +1,4 @@
-// LINT_TAG 426A8CCEA481AA888115B3F38BD14D1A4A1EF93F93C4A06E09E8645329FAED43
+// LINT_TAG CC5EF8B55EA24440528DF1E13C91530B07C6FF9FD6A1C8BFC13DE44CEC76C24D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -816,7 +816,7 @@ class DataManagerController extends ComponentController {
             "dataSource":       this.valsrc,
             "bindValue":        "criteria" + this.bindCounter,
             "displayLabelID":   "BLANK",
-            "width":            'col-xs-12 col-sm-6 col-md-5 col-sm-2',
+            "width":            'col-xs-12 col-sm-6 col-md-4 col-sm-2',
             "ngClickEventName": "deleteCondition"
         };
         criteriaField.ngClickEvent = (id) => {
@@ -921,7 +921,7 @@ class DataManagerController extends ComponentController {
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "width":            'col-xs-12 col-sm-6 col-md-5 col-sm-2',
+                "width":            'col-xs-12 col-sm-6 col-md-4 col-sm-2',
                 // bindValue: "criteria" + this.bindCounter,
                 "ngClickEventName": "deleteCondition"
             };

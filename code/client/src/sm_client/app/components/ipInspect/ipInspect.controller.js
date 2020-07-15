@@ -1,4 +1,4 @@
-// LINT_TAG F4E5D81710DF3083F90B372EF571FD3C72FE304B1FDACEE05AC79C3EF13F4CD4
+// LINT_TAG 1DBDFAB9126C58209375CFFA8031846BEEA6D41C7B26F35F2F8A7A514B4AEFD2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1822,7 +1822,6 @@ class IpInspectController extends ComponentController {
     getOperationCodeData() {
         let opProm;
         if ( this.newRec.operationCode && this.domain.locus != "SFE" ) {
-            this.autoFillProcessCodes();
             let oparm = {
                 "operation":    this.newRec.operationCode,
                 "businessUnit": this.userData.businessUnit
@@ -1830,15 +1829,21 @@ class IpInspectController extends ComponentController {
             opProm = this.dataService.getOperation ( oparm ).then( data => {
                 $log.info ( "op data: ", data );
                 if ( data.data.message ) {
-                    if ( self.vari[0][data.data.message] ) {
-                        self.setIpInspectMessage( self.vari[0][data.data.message] );
-                    } else {
-                        self.setIpInspectMessage( data.data.message );
-                    }
-                    this.domain.operation = null;
-                    angular.element( '#ipInspectWarn' ).modal( 'show' );
+                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                        this.timeout(() => {
+                            $('#operationCode').focus();
+                        }, 100);
+                    });
                 } else {
-                    this.domain.operation = data.data;
+                    if (data.data.appliesToIp == 'T') {
+                        this.autoFillProcessCodes();
+                    } else {
+                        this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_IP'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                            this.timeout(() => {
+                                $('#operationCode').focus();
+                            }, 100);
+                        });
+                    }
                 }
             } );
         } else {
@@ -2802,8 +2807,12 @@ class IpInspectController extends ComponentController {
     selectOperationFind ( rowData ) {
         angular.element( '#OperationFind' ).modal( 'hide' );
         if (rowData && rowData.length > 0) {
-            this.newRec.operationCode = rowData[0].operationCode;
-            this.autoFillProcessCodes();
+            if (rowData[0].appliesToIp == 'T') {
+                this.newRec.operationCode = rowData[0].operationCode;
+                this.autoFillProcessCodes();
+            } else {
+                this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_IP'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
         }
     }
 

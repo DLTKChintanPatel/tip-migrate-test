@@ -1,4 +1,4 @@
-// LINT_TAG 2B5BD0066A1164B604F8C9FABE99C3242F8A73286C26859350273A13C7222772
+// LINT_TAG 74BCAC11BE8B82080663E63A9A3F6008586D177628253FAB5A19B833A50FEC23
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -317,9 +317,9 @@ class assetRepairFormViewController extends AssetRepairController {
     }
 
     generateNcStart(record) {
-        if(record.toolNum) {
+        if (record.toolNum) {
             let params = {
-                "toolNum":     record.toolNum,
+                "toolNum":      record.toolNum,
                 "businessUnit": this.userData.businessUnit
             };
             this.dataService.getGTMasterRecord(params).then(data => {
@@ -331,13 +331,13 @@ class assetRepairFormViewController extends AssetRepairController {
         }
 
         let propertyMap = {
-            "ncPn":      "partNumber",
-            "ncToolNum":  "toolNum",
+            "ncPn":         "partNumber",
+            "ncToolNum":    "toolNum",
             "gtCommRefNum": "commRefNum",
-            "modLinkSn": "repairSn",
-            "ncLotQty":  "1",
-            "ncQtyNc":   "1",
-            "ncQtyInsp": "0"
+            "modLinkSn":    "repairSn",
+            "ncLotQty":     "1",
+            "ncQtyNc":      "1",
+            "ncQtyInsp":    "0"
         };
 
         let evaluations = [];
@@ -372,7 +372,7 @@ class assetRepairFormViewController extends AssetRepairController {
 
     navigateToNc (record) {
         if (record && record.ncsn) {
-            this.$state.go("app.nonconformance.ncidentification", { "ncsn": record.ncsn , "stateToReturn": this.$state.current.name });
+            this.$state.go("app.nonconformance.ncidentification", { "ncsn": record.ncsn, "stateToReturn": this.$state.current.name });
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 909144C93ED0FE6F067767C1A74FA68049554829EB5726227D84006D088E61F1
+// LINT_TAG 73234E82F99369DF9344389EF4F3D505ABD2798722002C82FFA178DD1D92BCA5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1470,6 +1470,13 @@ class NonconformanceController extends ComponentController {
                     this.$state.go('error', { "data": data.message });
                 } else {
                     this.ncTypeListGridData = data.ncTypeList;
+                    if (this.domain.isShopFloorNc) {
+                        this.ncTypeListGridData = this.ncTypeListGridData.filter(function(obj) {
+                            if (obj.appliesToShopFloor == 'T') {
+                                return obj;
+                            }
+                        });
+                    }
                     this.domain.isNcCreating = true;
                     angular.element('#NcTypeSelect').modal('show');
                 }
@@ -1873,7 +1880,7 @@ class NonconformanceController extends ComponentController {
     }
 
     canClickDone() {
-        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && (this.domain.getNcData().ncRecord.modLinkFrom == 'NC' || this.domain.getNcData().ncRecord.modLinkFrom == 'CH' || (this.domain.getNcData().ncRecord.modLinkFrom == 'RI' && this.domain.stateToReturn) || this.domain.getNcData().ncRecord.modLinkFrom == 'IP' || (this.domain.getNcData().ncRecord.modLinkFrom == 'GT' && this.domain.stateToReturn))) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult") || (this.domain.previousState.url == "/traceableelementtransactionsformview"))) || this.domain.stateToReturn) {
+        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && ((this.domain.getNcData().ncRecord.modLinkFrom == 'NC' || this.domain.getNcData().ncRecord.modLinkFrom == 'CH' || this.domain.getNcData().ncRecord.modLinkFrom == 'RI' || this.domain.getNcData().ncRecord.modLinkFrom == 'IP' ||  this.domain.getNcData().ncRecord.modLinkFrom == 'GT') && this.domain.stateToReturn)) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult") || (this.domain.previousState.url == "/traceableelementtransactionsformview"))) || this.domain.stateToReturn) {
             return true;
         } else {
             return false;

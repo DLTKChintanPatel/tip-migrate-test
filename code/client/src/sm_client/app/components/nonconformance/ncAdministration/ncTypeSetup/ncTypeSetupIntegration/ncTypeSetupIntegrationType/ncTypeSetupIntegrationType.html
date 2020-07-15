@@ -22,6 +22,12 @@
 				ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeSrClass != 'P'"
 				ng-model="vm.domain.ncType.appliesToIp" ng-change="vm.domain.setEditedNcType('appliesToIp', vm.domain.ncType.appliesToIp);"/>
 				<label ng-mouseenter="vm.openHelpInfo('Type_Integration', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GENERATE_FROM_IP}}</label>
+				<ul style="list-style: none;">
+					<input type="checkbox" id="appliesToSfeIp" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
+					ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.typeSrClass != 'P' || vm.domain.ncType.appliesToIp == 'F'"
+					ng-model="vm.domain.ncType.appliesToSfeIp" ng-change="vm.domain.setEditedNcType('appliesToSfeIp', vm.domain.ncType.appliesToSfeIp);"/>
+					<label ng-mouseenter="vm.openHelpInfo('Type_Integration', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GENERATE_FROM_SFE_IP}}</label>
+				</ul>
 			</div>
 			<div>
 				<input type="checkbox" id="appliesToNc" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
@@ -38,6 +44,12 @@
 				<input type="checkbox" id="appliesToSn" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
 				ng-model="vm.domain.ncType.appliesToSn" ng-change="vm.domain.setEditedNcType('appliesToSn', vm.domain.ncType.appliesToSn);"/>
 				<label ng-mouseenter="vm.openHelpInfo('Type_Integration', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GENERATE_FROM_SN}}</label>
+				<ul style="list-style: none;">
+					<input type="checkbox" id="appliesToSfeSn" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
+					ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.appliesToSn == 'F'"
+					ng-model="vm.domain.ncType.appliesToSfeSn" ng-change="vm.domain.setEditedNcType('appliesToSfeSn', vm.domain.ncType.appliesToSfeSn);"/>
+					<label ng-mouseenter="vm.openHelpInfo('Type_Integration', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GENERATE_FROM_SFE_SN}}</label>
+				</ul>
 			</div>
 			<div>
 				<input type="checkbox" id="appliesToSpc" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
@@ -53,6 +65,11 @@
 				<input type="checkbox" id="appliesToPs" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
 				ng-model="vm.domain.ncType.appliesToPs" ng-change="vm.domain.setEditedNcType('appliesToPs', vm.domain.ncType.appliesToPs);"/>
 				<label ng-mouseenter="vm.openHelpInfo('Type_Integration', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GENERATE_FROM_PORTAL}}</label>
+			</div>
+			<div>
+				<input type="checkbox" id="appliesToShopFloor" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+				ng-model="vm.domain.ncType.appliesToShopFloor" ng-change="vm.domain.setEditedNcType('appliesToShopFloor', vm.domain.ncType.appliesToShopFloor);"/>
+				<label ng-mouseenter="vm.openHelpInfo('Type_Integration', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GENERATE_FROM_SHOP_FLOOR}}</label>
 			</div>
 		</fieldset>
     </div>

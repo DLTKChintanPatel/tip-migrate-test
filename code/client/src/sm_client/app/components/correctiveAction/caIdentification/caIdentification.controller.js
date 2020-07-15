@@ -1,4 +1,4 @@
-// LINT_TAG 1DD5C77CC1FA08FB93A678A1A744972799BB05D480253A20201AE7FAAF9BFDA4
+// LINT_TAG 9CF413D8B2379E6BBC28146367D8FE38A0F3BBF03A32CEF542EB7B0289414E6C
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2491,9 +2491,10 @@ class CaIdentificationController extends CorrectiveActionController {
                 if ((!super.getGoingToState().includes("app.correctiveaction") || super.getGoingToState().includes("app.correctiveaction.calist")) && this.caRecord && this.caRecord.casn > 0) {
                     super.unlockCa(this.caRecord.casn);
                 }
-                this.domain.setCaReturnState(null);
 
-                if (!(this.state.previousState.name == "app.auditprocess.auditresult" && super.getGoingToState().includes("app.correctiveaction.cadiscrepancy"))) {
+                if (!((this.state.previousState.name == "app.auditprocess.auditresult" || this.state.previousState.name.includes("app.complainthandling"))
+                        && super.getGoingToState().includes("app.correctiveaction.cadiscrepancy"))) {
+                    this.domain.setCaReturnState(null);
                     this.domain.clearPreviousStateData();
                 }
 

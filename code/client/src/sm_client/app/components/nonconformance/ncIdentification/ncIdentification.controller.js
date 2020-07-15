@@ -2951,6 +2951,7 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":               "operationCode",
             "ngClickEventName":        "openOperationFindForm",
             "ngChangeEventName":       "dataModified",
+            "ngBlurEventName":         "operationCodeBlurred",
             "maxlength":               15,
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
@@ -5165,8 +5166,34 @@ class NcIdentificationController extends NonconformanceController {
 
     selectOperationFind(selectedRow) {
         angular.element('#OperationFind').modal('hide');
-        this.ncRecord.operationCode = selectedRow[0].operationCode;
-        this.dataModified();
+        if (selectedRow && selectedRow[0]) {
+            if (selectedRow[0].appliesToNc == 'T') {
+                this.ncRecord.operationCode = selectedRow[0].operationCode;
+                this.dataModified();
+            } else {
+                this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_NC'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        }
+    }
+
+    operationCodeBlurred () {
+        if (this.ncRecord.operationCode) {
+            let params = {
+                "operation":    this.ncRecord.operationCode,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getOperation(params).then(result => result.data).then(data => {
+                if (data && data.appliesToNc != 'T') {
+                    this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_NC'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                        $('#operationCode').focus();
+                    });
+                } else if (data && data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                        $('#operationCode').focus();
+                    });
+                }
+            });
+        }
     }
 
     openSupPartFindForm() {

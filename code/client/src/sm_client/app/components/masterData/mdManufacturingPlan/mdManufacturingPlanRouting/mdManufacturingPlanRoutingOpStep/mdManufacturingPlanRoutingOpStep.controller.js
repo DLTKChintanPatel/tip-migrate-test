@@ -1,4 +1,4 @@
-// LINT_TAG B35DC1458D7A82D3DEC1D909BAE4852779E69BD2A19DE0A6FE9828270751C7DE
+// LINT_TAG 7CAFF493CC3DA1D11B14F7AC783C03CBC0E46277C8397CFB7CDFF9101E33B85B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -534,13 +534,39 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    if (self.opRecordedEdited == false) {
-                                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                                    if (e.value) {
+                                        let params = {
+                                            "operation":    e.value.toUpperCase(),
+                                            "businessUnit": self.userData.businessUnit
+                                        };
+                                        self.dataService.getOperation(params).then(result => result.data).then(data => {
+                                            if (data && !data.message) {
+                                                if (data.appliesToMfgPlan == 'T') {
+                                                    if (self.opRecordedEdited == false) {
+                                                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                                                    }
+                                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                                    options.data.operationCode = e.value ? e.value.toUpperCase() : '';
+                                                    self.fillRowOpCodeDesc(options.data);
+                                                    self.opRecordedEdited = true;
+                                                } else {
+                                                    this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_MFG_PLAN'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                                    options.setValue(e.previousValue);
+                                                    options.data.operationCode = e.previousValue;
+                                                }
+                                            } else if (data && data.message) {
+                                                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                            }
+                                        });
+                                    } else {
+                                        if (self.opRecordedEdited == false) {
+                                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                                        }
+                                        options.setValue(e.value ? e.value.toUpperCase() : '');
+                                        options.data.operationCode = e.value ? e.value.toUpperCase() : '';
+                                        self.fillRowOpCodeDesc(options.data);
+                                        self.opRecordedEdited = true;
                                     }
-                                    options.setValue(e.value ? e.value.toUpperCase() : '');
-                                    options.data.operationCode = e.value ? e.value.toUpperCase() : '';
-                                    self.fillRowOpCodeDesc(options.data);
-                                    self.opRecordedEdited = true;
                                 }
                             });
                         let template = "";
@@ -900,6 +926,9 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             this.findFormLoaded.operationFindForm = true;
             this.$timeout(() => {
                 let params = {
+                    "appliesTo": [
+                        'APPLIES_TO_MFG_PLAN'
+                    ],
                     "planNumber": null, // this.domain.currentSelectedRecord.planNumber
                     // nullPlanNumber: true
                 };
@@ -911,26 +940,30 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
     selectOperationFind (rows) {
         // this.findFormLoaded.operationFindForm = false;
         if (rows && rows.length > 0 && rows[0] && rows[0].operationCode) {
-            if (!this.opRecordedEdited) {
-                this.selectedStepCopy = angular.copy(this.selectedStep);
-            }
-            this.gridKey.operationCode = rows[0].operationCode;
-            this.gridKey.operationDesc = rows[0].operationDesc;
-            this.gridKey.launchExternalType = rows[0].launchExternalType;
-            this.gridKey.reworkStep = rows[0].reworkStep;
-            this.gridKey.opControlInspection = rows[0].opControlInspection;
-            this.gridKey.opControlManufacturing = rows[0].opControlManufacturing;
-            this.gridKey.opControlOsp = rows[0].opControlOsp;
-            this.gridKey.opcodeRevision = rows[0].revision;
-            this.gridKey.businessUnit = rows[0].businessUnit;
+            if (rows[0].appliesToMfgPlan == 'T') {
+                if (!this.opRecordedEdited) {
+                    this.selectedStepCopy = angular.copy(this.selectedStep);
+                }
+                this.gridKey.operationCode = rows[0].operationCode;
+                this.gridKey.operationDesc = rows[0].operationDesc;
+                this.gridKey.launchExternalType = rows[0].launchExternalType;
+                this.gridKey.reworkStep = rows[0].reworkStep;
+                this.gridKey.opControlInspection = rows[0].opControlInspection;
+                this.gridKey.opControlManufacturing = rows[0].opControlManufacturing;
+                this.gridKey.opControlOsp = rows[0].opControlOsp;
+                this.gridKey.opcodeRevision = rows[0].revision;
+                this.gridKey.businessUnit = rows[0].businessUnit;
 
-            // this.gridKey.fromHost = rows[0].opControlFromHost;
-            // this.gridKey.hostOrganization = rows[0].hostOrganization;
-            // this.gridKey.hostMrpType = rows[0].hostMrpType;
-            this.gridKey.commonOperation = rows[0].commonOperation;
-            this.gridKey.planNumber = rows[0].planNumber;
-            this.gridKey.planRevision = rows[0].planRevision;
-            this.opRecordedEdited = true;
+                // this.gridKey.fromHost = rows[0].opControlFromHost;
+                // this.gridKey.hostOrganization = rows[0].hostOrganization;
+                // this.gridKey.hostMrpType = rows[0].hostMrpType;
+                this.gridKey.commonOperation = rows[0].commonOperation;
+                this.gridKey.planNumber = rows[0].planNumber;
+                this.gridKey.planRevision = rows[0].planRevision;
+                this.opRecordedEdited = true;
+            } else {
+                this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_MFG_PLAN'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
         }
     }
 

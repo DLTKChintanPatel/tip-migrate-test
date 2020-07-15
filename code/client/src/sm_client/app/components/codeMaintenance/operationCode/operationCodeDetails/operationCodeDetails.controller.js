@@ -1,4 +1,4 @@
-// LINT_TAG A8A07BE2FFAB72D8C4D229D096E45F4450F4F1C1D0AA1985478CE05047A1B07A
+// LINT_TAG BC73DAAF0AA4B0C91899BC6070D5B0E720DBFD5EA6D339C7FF150C1CD9B8F6A1
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -550,6 +550,16 @@ class OperationCodeDetailsController extends OperationCodeController {
             this.operationRecord.reqSfeWitness == 'N';
         } else {
             this.operationRecord.opControlManufacturing = "T";
+        }
+        if (this.operationRecord.launchExternalType == 'I') {
+            this.operationRecord.appliesToIp = 'T';
+        } else {
+            this.operationRecord.appliesToIp = 'F';
+        }
+        if (this.operationRecord.launchExternalType == 'S') {
+            this.operationRecord.appliesToRouting = 'T';
+        } else {
+            this.operationRecord.appliesToRouting = 'F';
         }
     }
 

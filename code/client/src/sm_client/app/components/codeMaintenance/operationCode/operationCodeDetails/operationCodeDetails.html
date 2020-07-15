@@ -147,19 +147,22 @@
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}" ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.appliesToIp" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IP_MODULE}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.appliesToIp" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IP_MODULE}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.appliesToRouting" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SN_MODULE}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.appliesToRouting" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SERIALIZED_TEST_INSPECTION}}</label>
                 </div>
                 <div >
-                    <input type="checkbox" ng-model="vm.operationRecord.appliesToSpc" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPC_MODULE}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.appliesToTc" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRACEABLE_CONFIGURATION}}</label>
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.appliesToNc" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_IDENTIFICATION_TAB}}</label>
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.useAsDevhistRec" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label ng-mouseenter="vm.openHelpInfo('Use_Device_History_for_IP___SN', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_AS_DEVICE_HISTORY_RECORD_FOR_IP_AND_SN}}</label>
+                </div>
+                <div >
+                    <input type="checkbox" ng-model="vm.operationRecord.appliesToMfgPlan" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MANUFACTURING_PLAN}}</label>
                 </div>
             </div>
             <div>   

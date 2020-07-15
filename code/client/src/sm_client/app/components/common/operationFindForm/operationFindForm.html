@@ -71,24 +71,31 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-sm-12">
-                                <div class="col-sm-2">
-                                    <div id="operationAppliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.appliesToIp"></div>
-                                    <label>{{vm.vari[0].APPLIES_TO_IP}}</label>
+                            <fieldset>
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}">{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
+                                <div class="col-sm-12">
+                                    <div class="col-sm-2">
+                                        <div id="operationAppliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.appliesToIp"></div>
+                                        <label>{{vm.vari[0].IP_MODULE}}</label>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <div id="appliesToRouting" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.appliesToRouting"></div>
+                                        <label>{{vm.vari[0].SERIALIZED_TEST_INSPECTION}}</label>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <div id="appliesToTc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.appliesToTc"></div>
+                                        <label>{{vm.vari[0].TRACEABLE_CONFIGURATION}}</label>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <div id="operationAppliesToNc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.appliesToNc"></div>
+                                        <label>{{vm.vari[0].NC_IDENTIFICATION}}</label>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <div id="appliesToMfgPlan" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.appliesToMfgPlan"></div>
+                                        <label>{{vm.vari[0].MANUFACTURING_PLAN}}</label>
+                                    </div>
                                 </div>
-                                <div class="col-sm-2">
-                                    <div id="appliesToRouting" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.appliesToRouting"></div>
-                                    <label>{{vm.vari[0].APPLIES_TO_SN}}</label>
-                                </div>
-                                <div class="col-sm-2">
-                                    <div id="operationAppliesToNc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.appliesToNc"></div>
-                                    <label>{{vm.vari[0].APPLIES_TO_NC}}</label>
-                                </div>
-                                <div class="col-sm-2">
-                                    <div id="appliesToSpc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.appliesToSpc"></div>
-                                    <label>{{vm.vari[0].APPLIES_TO_SPC}}</label>
-                                </div>
-                            </div>
+                            </fieldset>
                         </div>
                         <div class="row">
                             <div class="col-sm-2">

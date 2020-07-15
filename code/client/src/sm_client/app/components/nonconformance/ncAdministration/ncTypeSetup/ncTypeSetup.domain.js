@@ -1,4 +1,4 @@
-// LINT_TAG FB6AC084558E0F4500D08FE0A7E508A0CB08EABFC61E1D54FFCC1F44C1329D7E
+// LINT_TAG 171C23ADCF04E6377345EEA668ADBBD6D9F6E040E9512950254932A67CEB70C4
 'use strict';
 import $log from 'hlog';
 import Enums from '../../../common/enums';
@@ -179,6 +179,9 @@ class ncTypeSetupDomain {
             "appliesToRi":                "F",
             "appliesToSn":                "T",
             "appliesToSpc":               "T",
+            "appliesToSfeIp":             "F",
+            "appliesToSfeSn":             "F",
+            "appliesToShopFloor":         "F",
             "programValidate":            "O",
             "printIdnPop":                "F",
             "printPrePop":                "F",
@@ -446,6 +449,22 @@ class ncTypeSetupDomain {
         this.editedNcType[param] = value;
         this.edited = true;
         this.saveDataDisable = false;
+        switch (param) {
+            case "appliesToIp":
+                if (value == "F") {
+                    this.editedNcType["appliesToSfeIp"] = "F";
+                    this.ncType.appliesToSfeIp = "F";
+                }
+                break;
+            case "appliesToSn":
+                if (value == "F") {
+                    this.editedNcType["appliesToSfeSn"] = "F";
+                    this.ncType.appliesToSfeSn = "F";
+                }
+                break;
+            default:
+                break;
+        }
     }
 
     setNcTypeAndEditedType(param, value) {
