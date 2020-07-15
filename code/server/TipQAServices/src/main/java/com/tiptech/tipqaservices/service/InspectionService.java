@@ -1,4 +1,4 @@
-// LINT_TAG 45332A26F9E7DFE7203962B29223153D270297C589FA4D65DCC331CB9AAC4BCB
+// LINT_TAG E14E0EAC455E91B691085D75AEBCAC58A6EF0F56EB326ED9AC57919F9CAAFD9B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1034,8 +1034,9 @@ public class InspectionService {
             response = saveIpRecord( req, true );
         }
         
-        
-        if ( !isNull( req.isIsFromSfe() ) && req.isIsFromSfe() == true && !isNull( req.getSerialList() ) && req.getSerialList().size() > 0 ) {
+        // removing sfe flag so records will update wo outside sfe. is confusing if ip is created and highlighing and ip is done but wo is never updated
+        //if ( !isNull( req.isIsFromSfe() ) && req.isIsFromSfe() == true && !isNull( req.getSerialList() ) && req.getSerialList().size() > 0 ) {
+        if ( !isNull( req.getSerialList() ) && req.getSerialList().size() > 0 ) {
             BigDecimal inspectQty = BigDecimal.ZERO;
             BigDecimal scrapQty = BigDecimal.ZERO;
 //            for(SerialDTO traceableElement : req.getSerialList()){

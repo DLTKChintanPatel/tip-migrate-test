@@ -1,4 +1,4 @@
-// LINT_TAG EAEA314B657FC9BB78330B9A9188EF1C58C493F4D2BD892BF817ECB81E5E8B02
+// LINT_TAG D56B326B9F2BD9FEC14335640CB5D2F15301EE36EEC6938FC0A61055E333C6C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -84,6 +84,10 @@ public class SupplierListResultDTO {
     boolean isSupplierViewOnly;
     String siteCode;
     String rStatus;
+    String entidLdDoDaac;
+    String entidUnDuns;
+    String entidDCageCode;
+
     private List<CustomDataDTO> additionalFields;
 
     public String getSupplier() {
@@ -516,6 +520,30 @@ public class SupplierListResultDTO {
 
     public void setrStatus(String rStatus) {
         this.rStatus = rStatus;
+    }
+
+    public String getEntidLdDoDaac() {
+        return entidLdDoDaac;
+    }
+
+    public void setEntidLdDoDaac(String entidLdDoDaac) {
+        this.entidLdDoDaac = entidLdDoDaac;
+    }
+
+    public String getEntidUnDuns() {
+        return entidUnDuns;
+    }
+
+    public void setEntidUnDuns(String entidUnDuns) {
+        this.entidUnDuns = entidUnDuns;
+    }
+
+    public String getEntidDCageCode() {
+        return entidDCageCode;
+    }
+
+    public void setEntidDCageCode(String entidDCageCode) {
+        this.entidDCageCode = entidDCageCode;
     }
 
 }

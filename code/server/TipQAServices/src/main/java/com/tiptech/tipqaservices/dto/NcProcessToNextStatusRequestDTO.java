@@ -1,4 +1,4 @@
-// LINT_TAG B34EE7B0D33C84F5CA21F1718A679E45ED9B78E250D8800361749989124CD888
+// LINT_TAG 2C5D20C5E90F14DBE5F035B95B33A603579E95C13D9A15159D43BFD95AA9CF27
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
     private boolean userAcceptedAllWarnings;
     private String apprGroup;
     private boolean fromInterface;
+    private boolean autoClose;
 
     public String getApprGroup() {
         return apprGroup;
@@ -165,6 +166,14 @@ public class NcProcessToNextStatusRequestDTO extends NcBaseDTO{
 
     public void setFromInterface(boolean fromInterface) {
         this.fromInterface = fromInterface;
+    }
+
+    public boolean isAutoClose() {
+        return autoClose;
+    }
+
+    public void setAutoClose(boolean autoClose) {
+        this.autoClose = autoClose;
     }
 
     @Override

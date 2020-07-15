@@ -1,4 +1,4 @@
-// LINT_TAG 8C432C10BCF3F541A907046CD6F2BFCBAB8A7C769B5D20018244B70BBB21BA66
+// LINT_TAG C35F52C88CEF5AD97D4F78446827DADF53A57C03402B9EBA59C4BCD5AC067BE2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -45,6 +45,9 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -446,7 +449,39 @@ public class OperationDAO extends BaseDAO {
 //        }
         
         List<GOperation> operations = cr.list();
-        return operations;     
+
+        cr = session.createCriteria(GOperationExt.class);
+
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+
+        if(!StringHelper.isNullorEmpty(request.getAppliesToTc())){
+            cr.add(Restrictions.eq("appliesToTc", request.getAppliesToTc()));
+        }
+
+        if(!StringHelper.isNullorEmpty(request.getAppliesToMfgPlan())){
+            cr.add(Restrictions.eq("appliesToMfgPlan", request.getAppliesToMfgPlan()));
+        }
+
+        List<GOperationExt> operationExts = cr.list();
+        List<GOperation> filteredOperations = new ArrayList<>();
+
+        for(GOperation operation : operations) {
+            if(StringHelper.isNullorEmpty(request.getAppliesToTc()) && StringHelper.isNullorEmpty(request.getAppliesToMfgPlan())) {
+                filteredOperations.add(operation);
+            }
+            for(GOperationExt operationExt : operationExts) {
+                if(!isNull(operationExt.getGOperationPk()) &&
+                        operation.getGOperationPk() == operationExt.getGOperationPk() &&
+                        operation.getRevision() == operationExt.getRevision()) {
+                    copyProperties(operationExt, operation);
+                    if(!StringHelper.isNullorEmpty(request.getAppliesToTc()) || !StringHelper.isNullorEmpty(request.getAppliesToMfgPlan())) {
+                        filteredOperations.add(operation);
+                    }
+                }
+            }
+        }
+
+        return filteredOperations;
     }
     
 //    private GOperationExt getOperationCodeExtensionByRev(String operationCode, String businessUnit, long revision){

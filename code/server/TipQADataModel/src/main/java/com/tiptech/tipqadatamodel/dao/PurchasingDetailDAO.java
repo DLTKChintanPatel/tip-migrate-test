@@ -1,4 +1,4 @@
-// LINT_TAG B87326E6B65FB25F7D17B58E627DBE2743333065A624D3030894DA75717635AA
+// LINT_TAG 2E7A59D163E8C50C894E707F8BEFE358D3F5ACFBFB9BB459F47196151FA67400
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -488,13 +488,13 @@ public class PurchasingDetailDAO extends BaseDAO {
 
     @Transactional
     public List<PurchasingDetailShipment> getPuchasingDetailShipment(String poNumber, long poLineNumber,
-            long releaseNumber, String businessUnit) {
+            long releaseNumber, List<String> businessUnits) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select SHIPMENT_NUM, SHIPMENT_QTY, SCHEDULE_DATE, ");
         sql.append("DATE_MRP_NEEDED, DATE_ORG_PROMISED, BUSINESS_UNIT ");
         sql.append("from RI_PO_LINE_SHIPMENT ");
         sql.append("where PO_NUMBER = :poNumber and PO_LINE = :poLine and RELEASE_NUM = :releaseNum ");
-        sql.append("and BUSINESS_UNIT = :businessUnit ");
+        sql.append("and BUSINESS_UNIT in :businessUnits ");
         sql.append("order by SHIPMENT_NUM");
 
         Session session = sessionFactory.getCurrentSession();
@@ -502,7 +502,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         query.setParameter("poNumber", poNumber);
         query.setParameter("poLine", poLineNumber);
         query.setParameter("releaseNum", releaseNumber);
-        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnits", businessUnits);
 
         List<Object[]> qryResponse = query.list();
 
@@ -1376,6 +1376,37 @@ public class PurchasingDetailDAO extends BaseDAO {
             throw e;
         }
         return riPoLineItem;
-    }       
+    }
+
+    @Transactional
+    public List<PurchasingDetailReceipt> getPuchasingDetailReceiptsMbuCbuEnabled(String poNumber, long poLineNumber, List<String> businessUnits) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("select RPD.RECEIVER_NUM, RPD.PROJECT, RPD.QUANTITY_ORDERED, RPD.QUANTITY_DELIVERED, ");
+        sql.append("RPD.TRANSACTION_TYPE, RPD.HOST_MRP_TYPE, RPD.HOST_LAST_IMPORT_DATE, ");
+        sql.append("RPD.HOST_ORGANIZATION, RPD.PO_DISTRIBUTION_ID, RPD.PROJECT_ID, ");
+        sql.append("RPD.TASK_ID, RPD.QUANTITY_CANCELLED, RI.LOT_QTY, RI.INSP_STATUS, RI.DATE_REC , RI.PO_NUMBER, RI.LINE_NUMBER, ");
+        sql.append("RPD.QTY_OPEN, RPD.QTY_ACCEPTED, RPD.QTY_REJECTED, RPD.QTY_SCRAP, RPD.QTY_MRB, RPD.QTY_DESTROYED ");
+        sql.append("from RI_RECORD RI, RI_PO_DISTRIBUTIONS RPD ");
+        sql.append("where RI.PO_NUMBER = :poNumber and RI.LINE_NUMBER = :poLine ");
+        sql.append("and RI.BUSINESS_UNIT in :businessUnits and RPD.R_STATUS = 'A' ");
+        sql.append("and RI.BUSINESS_UNIT = RPD.BUSINESS_UNIT and RI.RECEIVER_NUM = RPD.RECEIVER_NUM");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("poNumber", poNumber);
+        query.setParameter("poLine", poLineNumber);
+        query.setParameter("businessUnits", businessUnits);
+
+        List<Object[]> qryResponse = query.list();
+
+        List<PurchasingDetailReceipt> resultList = new ArrayList<>();
+
+        for (Object[] item : qryResponse) {
+            PurchasingDetailReceipt dto = new PurchasingDetailReceipt(item);
+            resultList.add(dto);
+        }
+
+        return resultList;
+    }
        
 }

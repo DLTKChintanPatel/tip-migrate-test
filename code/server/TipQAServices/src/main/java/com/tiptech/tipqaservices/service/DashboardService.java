@@ -1,4 +1,4 @@
-// LINT_TAG 27334C101B33ABE701AA18183A49CAEF5674E9BF89B715616B30084B26F28F12
+// LINT_TAG 80068DAED6F8BDD0CF08DB628523C10F912BE3F231EC82225660EEC7727C051
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -176,7 +176,14 @@ public class DashboardService {
     //TODO Need to determine the expected response in case of success/failure
     public boolean deleteQuery(long queryId) {
         long itemId = gDashboardConfigWebDAO.deactivateDashboardWebQuery(queryId);
-//        gDashboardUserWebDAO.deleteRecordFromUserWeb(itemId);
+        List<GDashboardUserWeb> userWebRecords = gDashboardUserWebDAO.getGDashboardUserWebByItemId(queryId);
+        for (GDashboardUserWeb userWebRecord : userWebRecords) {
+            ReorderDashboardTrendRequestDTO reorderDashboardTrendRequest = new ReorderDashboardTrendRequestDTO();
+            reorderDashboardTrendRequest.setToIndex(0);
+            reorderDashboardTrendRequest.setFromIndex((int) userWebRecord.getDisplayOrder());
+            reorderDashboardTrendRequest.setLoginId(userWebRecord.getLoginid());
+            reorderDashboardTrendDataForUser(reorderDashboardTrendRequest);
+        }
         return itemId > 0;
     }
 
@@ -1235,12 +1242,12 @@ public class DashboardService {
     public DashboardTrendDataListResponseDTO reorderDashboardTrendDataForUser(ReorderDashboardTrendRequestDTO request) {
         List<GDashboardUserWeb> gDashboardUserWebList = gDashboardUserWebDAO.getGDashboardValueWebForUser(request.getLoginId());
         List<GDashboardUserWeb> recordsToUpdate = new ArrayList<>();
-        int toIndex = request.getToIndex();
+        int toIndex = request.getToIndex() == 0 ? gDashboardUserWebList.size() : request.getToIndex();
         int fromIndex = request.getFromIndex();
-        boolean isFromLower = fromIndex < toIndex;
+        boolean isFromLower = request.getToIndex() == 0 || fromIndex < toIndex;
         for (GDashboardUserWeb gDashboardUserWeb : gDashboardUserWebList) {
             if (gDashboardUserWeb.getDisplayOrder() == fromIndex ) {
-                gDashboardUserWeb.setDisplayOrder(toIndex);
+                gDashboardUserWeb.setDisplayOrder(request.getToIndex());
                 recordsToUpdate.add(gDashboardUserWeb);
                 continue;
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 41B9829D8B99D797A6CCD38BC75F1D83CEAC169AEB356AEACA93B15D816AA2F5
+// LINT_TAG EB67665F7986B9C39846E3FD63AFACC1D430BD3D2B4C6C5772BED3973A477917
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,8 @@ public class FindOperationRequestDTO extends BaseRequestDTO {
     private String appliesToRouting;
     private String appliesToNc;
     private String appliesToSpc;
+    private String appliesToTc;
+    private String appliesToMfgPlan;
     private String useFactoryToOperation;
     private String factory;
     private String filterOpcodeFindForm;
@@ -124,6 +126,22 @@ public class FindOperationRequestDTO extends BaseRequestDTO {
 
     public void setAppliesToSpc(String appliesToSpc) {
         this.appliesToSpc = appliesToSpc;
+    }
+
+    public String getAppliesToTc() {
+        return appliesToTc;
+    }
+
+    public void setAppliesToTc(String appliesToTc) {
+        this.appliesToTc = appliesToTc;
+    }
+
+    public String getAppliesToMfgPlan() {
+        return appliesToMfgPlan;
+    }
+
+    public void setAppliesToMfgPlan(String appliesToMfgPlan) {
+        this.appliesToMfgPlan = appliesToMfgPlan;
     }
 
     public String getUseFactoryToOperation() {
