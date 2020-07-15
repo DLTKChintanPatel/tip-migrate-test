@@ -1,4 +1,4 @@
-// LINT_TAG C34977C1F256A5DA115F588C5F3C8D2AE6E5EBE4953E3CC7B75C457129BC3B9D
+// LINT_TAG DA5DC0D9586B00926CCF16932356F4CFE9F26059B365E1C94FA84F53729CD706
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,8 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import java.math.BigDecimal;
 
 /**
  *
@@ -42,6 +44,10 @@ public class NcTypeExtHist {
     private String notiTempltReassigned;
     private String lockPnRevFldGen;
     private String editDateDueWoReverse;
+    private String appliesToSfeIp;
+    private String appliesToSfeSn;
+    private String appliesToShopFloor;
+    private BigDecimal autoCloseBelowExtendedCost;
 
     // one-to-one
     @JsonIgnore
@@ -293,5 +299,37 @@ public class NcTypeExtHist {
 
     public void setEditDateDueWoReverse(String editDateDueWoReverse) {
         this.editDateDueWoReverse = editDateDueWoReverse;
+    }
+
+    public String getAppliesToSfeIp() {
+        return appliesToSfeIp;
+    }
+
+    public void setAppliesToSfeIp(String appliesToSfeIp) {
+        this.appliesToSfeIp = appliesToSfeIp;
+    }
+
+    public String getAppliesToSfeSn() {
+        return appliesToSfeSn;
+    }
+
+    public void setAppliesToSfeSn(String appliesToSfeSn) {
+        this.appliesToSfeSn = appliesToSfeSn;
+    }
+
+    public String getAppliesToShopFloor() {
+        return appliesToShopFloor;
+    }
+
+    public void setAppliesToShopFloor(String appliesToShopFloor) {
+        this.appliesToShopFloor = appliesToShopFloor;
+    }
+
+    public BigDecimal getAutoCloseBelowExtendedCost() {
+        return autoCloseBelowExtendedCost;
+    }
+
+    public void setAutoCloseBelowExtendedCost(BigDecimal autoCloseBelowExtendedCost) {
+        this.autoCloseBelowExtendedCost = autoCloseBelowExtendedCost;
     }
 }

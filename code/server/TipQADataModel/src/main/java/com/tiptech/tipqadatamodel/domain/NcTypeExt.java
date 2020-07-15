@@ -1,7 +1,9 @@
-// LINT_TAG 8FB106C799CB5B17B62F20ADBE9A3D182AA92477134F6FBB9EA2A5FA88112155
+// LINT_TAG C41028327D1FCFC3DD6802E12F6A43BEACC140F96F36620EF63CA97110D5403B
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import java.math.BigDecimal;
 
 /**
  *
@@ -35,6 +37,10 @@ public class NcTypeExt {
     private String notiTempltReassigned;
     private String lockPnRevFldGen;
     private String editDateDueWoReverse;
+    private String appliesToSfeIp;
+    private String appliesToSfeSn;
+    private String appliesToShopFloor;
+    private BigDecimal autoCloseBelowExtendedCost;
             
     @JsonIgnore
     private NcType ncType;
@@ -275,5 +281,37 @@ public class NcTypeExt {
 
     public void setEditDateDueWoReverse(String editDateDueWoReverse) {
         this.editDateDueWoReverse = editDateDueWoReverse;
+    }
+
+    public String getAppliesToSfeIp() {
+        return appliesToSfeIp;
+    }
+
+    public void setAppliesToSfeIp(String appliesToSfeIp) {
+        this.appliesToSfeIp = appliesToSfeIp;
+    }
+
+    public String getAppliesToSfeSn() {
+        return appliesToSfeSn;
+    }
+
+    public void setAppliesToSfeSn(String appliesToSfeSn) {
+        this.appliesToSfeSn = appliesToSfeSn;
+    }
+
+    public String getAppliesToShopFloor() {
+        return appliesToShopFloor;
+    }
+
+    public void setAppliesToShopFloor(String appliesToShopFloor) {
+        this.appliesToShopFloor = appliesToShopFloor;
+    }
+
+    public BigDecimal getAutoCloseBelowExtendedCost() {
+        return autoCloseBelowExtendedCost;
+    }
+
+    public void setAutoCloseBelowExtendedCost(BigDecimal autoCloseBelowExtendedCost) {
+        this.autoCloseBelowExtendedCost = autoCloseBelowExtendedCost;
     }
 }

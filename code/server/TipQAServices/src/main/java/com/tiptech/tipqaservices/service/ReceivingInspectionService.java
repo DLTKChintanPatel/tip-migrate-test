@@ -1,4 +1,4 @@
-// LINT_TAG 76ABF67E94F27643B7B8CCBF6B861235AFD70D2181B7C999BCFB2180554A6E0
+// LINT_TAG 107F9456C3CBE6C2F646DAFA6012815B728006B51236F093582638D591314AEB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4559,7 +4559,7 @@ public class ReceivingInspectionService {
         RiSetup riSetup = riSetupDAO.getSiConfig(session, businessUnit);
 
         RiRecord riRecord = receivingDAO.getRiRecord(session, businessUnit, req.getRisn(), null);
-        List<RiTransact> transactList = receivingDAO.getRiTransactList(session, riRecord.getReceiverNum(), businessUnit);
+        List<RiTransact> transactList = receivingDAO.getRiTransactListMBUEnabled(session, riRecord.getReceiverNum(), buList);
 
         String busUnit;
         if("T".equals(gBusinessUnit.getControlInspectionsAtMbu()) && gBusinessUnit.getParentBu() != null) {

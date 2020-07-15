@@ -1,4 +1,4 @@
-// LINT_TAG FAB480DB17F3B3F950FFD35E1B096A4927FEB7A8B418B02F3D7B608F02D2247B
+// LINT_TAG 296BDFB540CAE9DC82DE07FD073C8023079958C0E9AE904737B80655BBBE774C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5076,88 +5076,6 @@ public class InterfaceToTipQaDataService {
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Started Po Line");
-            List<StgClauseCode> stgClauseCodes = stgPoLineDAO.getClauseCodes(businessUnit);
-            if(stgClauseCodes != null) {
-                agentRecordProcessCount = stgClauseCodes.size();
-            }
-            try {
-                for (StgClauseCode stgClauseCode : stgClauseCodes) {
-                    String errorMessage = null;
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Stg Clause Code record: " + stgClauseCode.getClauseCode(), logs);
-
-                    GClauseCode gClauseCode = stgPoLineDAO.getClauseCode(businessUnit, stgClauseCode.getClauseCode());
-                    Boolean newRecord = !(gClauseCode.getGClauseCodePk() > 0L);
-                    if ("A".equals(gClauseCode.getRStatus())) {
-                        if ("D".equals(stgClauseCode.getTransType()) && !newRecord) {
-                            gClauseCode.setRStatus("I");
-                        }
-
-                        ZNextId zNextIdForMemoText = itemDAO.getNext("RI_MEMO_TEXT", businessUnit, "MTSN");
-                        long mtsn = zNextIdForMemoText.getNextId();
-
-                        mtsn = memosDAO.updateMemoUsingTransaction("RI", stgClauseCode.getClauseText(), businessUnit,
-                                mtsn);//ToDO: Needs Testing.
-                        gClauseCode.setClauseMtsn(mtsn);
-
-                        Blob attachment = stgClauseCode.getFileAttachment();
-                        if (!isNull(attachment)) {
-                            //getting attachment group
-                            if (attachment.length() > 2000 * 1024) {
-                                agentLog.addAgentLogDetails(agentInfo, logId,
-                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                                        "The Attachment File " + stgClauseCode.getAttachmentFileName() + " not " +
-                                                "imported. The Attachment Size" + ((int) (attachment.length() / 1024)) + " " +
-                                          "exceeds the Maximum Attachment Size allowed 2000 mb in Access " + "Control" +
- "/Setup/Global Product Parameters,",
-                                        logs);
-                                continue;
-                            }
-                            ZNextId zNextIdForAttachmentGroup = itemDAO.getNext("G_CRIT_ATTACH", businessUnit,
-                                    "ATTACHMENT");
-                            long atsn = zNextIdForAttachmentGroup.getNextId();
-                            AttachmentUpdateRequestDTO attachmentUpdateRequestDTO = new AttachmentUpdateRequestDTO();
-                            attachmentUpdateRequestDTO.setUpdateKind(UpdateKind.Insert);
-                            attachmentUpdateRequestDTO.setModuleType("G");
-                            attachmentUpdateRequestDTO.setFilename(stgClauseCode.getAttachmentFileName());
-                            attachmentUpdateRequestDTO.setAttachment(
-                                    attachment.getBytes(1l, (int) attachment.length()));
-                            attachmentUpdateRequestDTO.setStoreFile("T");
-                            attachmentUpdateRequestDTO.setStoreDoc("F");
-                            attachmentUpdateRequestDTO.setBusinessUnit(businessUnit);
-                            attachmentUpdateRequestDTO.setProprietary("F");
-                            attachmentUpdateRequestDTO.setAtRev(0);
-                            attachmentUpdateRequestDTO.setDocRev("1A");
-                            attachmentUpdateRequestDTO.setDocViewed("F");
-                            attachmentUpdateRequestDTO.setAtSn(atsn);
-                            attachmentUpdateRequestDTO.setLoginId("system");
-                            AttachmentResponseDTO responseDTO = attachmentsDAO.updateAttachment(
-                                    attachmentUpdateRequestDTO);
-                            gClauseCode.setAttachmentGrp(responseDTO.getAttachmentGrp());
-                        } else {
-                            gClauseCode.setAttachmentGrp(0);
-                        }
-
-                        copyProperties(stgClauseCode, gClauseCode, getNullPropertyNames(stgClauseCode));
-                        gClauseCode.setDateRevised(dateUtils.getCurrentDBDate());
-                        gClauseCode.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                        Boolean saveResult = true;
-                        try {
-                            gClauseCodeDAO.saveOrUpdateClauseCode(gClauseCode, newRecord);
-                        } catch (Exception e) {
-                            saveResult = false;
-                            errorMessage = e.getMessage();
-                            logger.error(e);
-                        }
-                        stgClauseCode.setrStatus(saveResult ? "C" : "E");
-                        ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgClauseCode);
-                        stgPoLineDAO.saveClauseCode(stgClauseCode, false, logId, agentInfo, logs);
-                    }
-                }
-            } finally {
-                agentLog.pushAgentLog(logs, true);
-            }
-            logs.clear();
             List<StgPoLineItem> stgPoLineItems = stgPoLineDAO.getPoLines(businessUnit);
             if(stgPoLineItems != null) {
                 agentRecordProcessCount = agentRecordProcessCount + stgPoLineItems.size();
@@ -8985,5 +8903,108 @@ stgSpecificCriteria.getSiteCode() : null,
         snBomLowerExt.setSnBomLower(snBomLower);
         success = stgBomDAO.saveOrUpdate(snBomLowerExt);
         return success;
+    }
+
+    public Boolean processAgentPoClause(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        int agentRecordProcessCount = 0;
+        try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    "Started Po Clause");
+            List<StgClauseCode> stgClauseCodes = stgPoLineDAO.getClauseCodes(businessUnit);
+            if(stgClauseCodes != null) {
+                agentRecordProcessCount = stgClauseCodes.size();
+            }
+            try {
+                for (StgClauseCode stgClauseCode : stgClauseCodes) {
+                    String errorMessage = null;
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Stg Clause Code record: " + stgClauseCode.getClauseCode(), logs);
+
+                    GClauseCode gClauseCode = stgPoLineDAO.getClauseCode(businessUnit, stgClauseCode.getClauseCode());
+                    Boolean newRecord = !(gClauseCode.getGClauseCodePk() > 0L);
+                    if ("A".equals(gClauseCode.getRStatus())) {
+                        if ("D".equals(stgClauseCode.getTransType()) && !newRecord) {
+                            gClauseCode.setRStatus("I");
+                        }
+
+                        ZNextId zNextIdForMemoText = itemDAO.getNext("RI_MEMO_TEXT", businessUnit, "MTSN");
+                        long mtsn = zNextIdForMemoText.getNextId();
+
+                        mtsn = memosDAO.updateMemoUsingTransaction("RI", stgClauseCode.getClauseText(), businessUnit,
+                                mtsn);//ToDO: Needs Testing.
+                        gClauseCode.setClauseMtsn(mtsn);
+
+                        Blob attachment = stgClauseCode.getFileAttachmentBlob();
+                        if (!isNull(attachment)) {
+                            //getting attachment group
+                            if (attachment.length() > 2000 * 1024) {
+                                agentLog.addAgentLogDetails(agentInfo, logId,
+                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                        "The Attachment File " + stgClauseCode.getAttachmentFileName() + " not " +
+                                                "imported. The Attachment Size" + ((int) (attachment.length() / 1024)) + " " +
+                                                "exceeds the Maximum Attachment Size allowed 2000 mb in Access " + "Control" +
+                                                "/Setup/Global Product Parameters,",
+                                        logs);
+                                continue;
+                            }
+                            ZNextId zNextIdForAttachmentGroup = itemDAO.getNext("G_CRIT_ATTACH", businessUnit,
+                                    "ATTACHMENT");
+                            long atsn = zNextIdForAttachmentGroup.getNextId();
+                            AttachmentUpdateRequestDTO attachmentUpdateRequestDTO = new AttachmentUpdateRequestDTO();
+                            attachmentUpdateRequestDTO.setUpdateKind(UpdateKind.Insert);
+                            attachmentUpdateRequestDTO.setModuleType("G");
+                            attachmentUpdateRequestDTO.setFilename(stgClauseCode.getAttachmentFileName());
+                            attachmentUpdateRequestDTO.setAttachment(
+                                    attachment.getBytes(1l, (int) attachment.length()));
+                            attachmentUpdateRequestDTO.setStoreFile("T");
+                            attachmentUpdateRequestDTO.setStoreDoc("F");
+                            attachmentUpdateRequestDTO.setBusinessUnit(businessUnit);
+                            attachmentUpdateRequestDTO.setProprietary("F");
+                            attachmentUpdateRequestDTO.setAtRev(0);
+                            attachmentUpdateRequestDTO.setDocRev("1A");
+                            attachmentUpdateRequestDTO.setDocViewed("F");
+                            attachmentUpdateRequestDTO.setAtSn(atsn);
+                            attachmentUpdateRequestDTO.setLoginId("system");
+                            AttachmentResponseDTO responseDTO = attachmentsDAO.updateAttachment(
+                                    attachmentUpdateRequestDTO);
+                            gClauseCode.setAttachmentGrp(responseDTO.getAttachmentGrp());
+                        } else {
+                            gClauseCode.setAttachmentGrp(0);
+                        }
+
+                        copyProperties(stgClauseCode, gClauseCode, getNullPropertyNames(stgClauseCode));
+                        gClauseCode.setDateRevised(dateUtils.getCurrentDBDate());
+                        gClauseCode.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                        Boolean saveResult = true;
+                        try {
+                            gClauseCodeDAO.saveOrUpdateClauseCode(gClauseCode, newRecord);
+                        } catch (Exception e) {
+                            saveResult = false;
+                            errorMessage = e.getMessage();
+                            logger.error(e);
+                        }
+                        stgClauseCode.setrStatus(saveResult ? "C" : "E");
+                        ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgClauseCode);
+                        stgPoLineDAO.saveClauseCode(stgClauseCode, false, logId, agentInfo, logs);
+                    }
+                }
+            } finally {
+                agentLog.pushAgentLog(logs, true);
+            }
+            logs.clear();
+            response = true;
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    "Completed Po Clause");
+        } catch (Exception e) {
+            String stackTrace = AgentUtil.getStackTraceMessage(e);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDataService.processAgentPoClause Exception: " + e.getMessage(), stackTrace);
+            logger.error(e);
+        }
+        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                agentRecordProcessCount + " Records have been processed by the Po Clause Agent");
+        return response;
     }
 }

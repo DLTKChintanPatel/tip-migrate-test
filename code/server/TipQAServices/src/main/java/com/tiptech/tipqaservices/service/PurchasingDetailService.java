@@ -1,4 +1,4 @@
-// LINT_TAG 5EEFF802CD53A2A0968023BE6D38F60A64CAC56CE81C7B9919732E7D39924385
+// LINT_TAG 64B0EDFBA48C721CF1785909D011B910A2408D0810C08F7C2FC5C84817ED879E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -122,10 +122,10 @@ public class PurchasingDetailService {
 
         response.setClauses(purchasingDetailDao.getPuchasingDetailClause(request.getPoNumber(), 
                 request.getPoLine(), businessUnits, request.getReleaseNumber()));
-        response.setReceipts(purchasingDetailDao.getPuchasingDetailReceipts(request.getPoNumber(),
-                 request.getPoLine(), request.getBusinessUnit()));
+        response.setReceipts(purchasingDetailDao.getPuchasingDetailReceiptsMbuCbuEnabled(request.getPoNumber(),
+                 request.getPoLine(), businessUnits));
         response.setShipments(purchasingDetailDao.getPuchasingDetailShipment(request.getPoNumber(), request.getPoLine(),
-                request.getReleaseNumber(), request.getBusinessUnit()));
+                request.getReleaseNumber(), businessUnits));
 
         return response;
     }
