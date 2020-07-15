@@ -2014,6 +2014,9 @@ public class InterfaceToTipQaDataService {
             copyProperties(source, target, propertiesToSkip);
             return;
         }
+        String propertyName = null;
+        String overwriteField = null;
+
         try {
             List<String> sourceObjectProperties = getObjectProperties(source);
             List<String> targetObjectProperties = getObjectProperties(target);
@@ -2042,9 +2045,9 @@ public class InterfaceToTipQaDataService {
 
             for (GAgentOverwriteSettings settings : overwriteSettings) {
 
-                String overwriteField = settings.getOverwriteField();
+                overwriteField = settings.getOverwriteField();
 
-                String propertyName = mapDbColToClassProp.get(overwriteField);
+                propertyName = mapDbColToClassProp.get(overwriteField);
 
                 if (sourceObjectProperties.indexOf(propertyName) == -1) {
                     /*property not found in source Object*/
@@ -2105,6 +2108,9 @@ public class InterfaceToTipQaDataService {
             String stackTrace = AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.applyOverwriteSettings Exception: " + e.getMessage(), stackTrace);
+            logger.error("Property Name: " + propertyName + ", OverwriteField: "+overwriteField);
+            logger.error("Source : " +source.toString());
+            logger.error("Target : " +target.toString());
             logger.error(e);
         }
     }
