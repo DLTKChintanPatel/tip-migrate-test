@@ -1614,6 +1614,9 @@ class ncDispositionController extends NonconformanceController {
                                 if (currentLineD && !this.isNullOrEmpty(currentLineD.disposition) && this.checkForTaskPlan) {
                                     this.checkAddTaskTemplate();
                                 } else {
+                                    if (this.forceProcessChildNc) {
+                                        this.processChildNc();
+                                    }
                                     resolve([]);
                                 }
                             });
