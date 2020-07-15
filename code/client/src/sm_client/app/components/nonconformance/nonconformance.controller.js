@@ -1,4 +1,4 @@
-// LINT_TAG 909144C93ED0FE6F067767C1A74FA68049554829EB5726227D84006D088E61F1
+// LINT_TAG E6D93D875D67D81E2FC829590EB2B26A16A26C72439F6C51F5BA924B5F8745F6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1873,7 +1873,7 @@ class NonconformanceController extends ComponentController {
     }
 
     canClickDone() {
-        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && (this.domain.getNcData().ncRecord.modLinkFrom == 'NC' || this.domain.getNcData().ncRecord.modLinkFrom == 'CH' || (this.domain.getNcData().ncRecord.modLinkFrom == 'RI' && this.domain.stateToReturn) || this.domain.getNcData().ncRecord.modLinkFrom == 'IP' ||  this.domain.getNcData().ncRecord.modLinkFrom == 'GT')) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult" || this.domain.previousState.url == "/traceableelementtransactionsformview"))) || this.domain.stateToReturn) {
+        if ((this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.modLinkSn && (this.domain.getNcData().ncRecord.modLinkFrom == 'NC' || this.domain.getNcData().ncRecord.modLinkFrom == 'CH' || (this.domain.getNcData().ncRecord.modLinkFrom == 'RI' && this.domain.stateToReturn) || this.domain.getNcData().ncRecord.modLinkFrom == 'IP' ||  this.domain.getNcData().ncRecord.modLinkFrom == 'GT' && this.domain.stateToReturn)) || (this.domain.previousState && ((this.domain.previousState.url == "/sfetcmanageindentureconfig") || (this.domain.previousState.url == "/sfetcmanageindenturenc") || (this.domain.previousState.url == "/nontraceableresult") || (this.domain.previousState.url == "/ipinspectresult") || (this.domain.previousState.url == "/traceableelementtransactionsformview"))) || this.domain.stateToReturn) {
             return true;
         } else {
             return false;

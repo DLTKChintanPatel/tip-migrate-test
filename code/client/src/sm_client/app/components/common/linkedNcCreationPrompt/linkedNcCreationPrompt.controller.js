@@ -1,4 +1,4 @@
-// LINT_TAG C0AE8F8A2D5908B108024F8D094F386F3F657C005397D023E9F209E7DCCD7120
+// LINT_TAG 2C0D0EC0B96541308B58067AB0FD7941A7F86FB7B0A44CDAD453F00C953F8235
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -232,9 +232,18 @@ class LinkedNcCreationPromptController {
                 "operationCode":        this.parentRecord[this.propertyMap.stepOrder] ? this.parentRecord[this.propertyMap.operationCode] : '',
                 "stepOrder":            this.parentRecord[this.propertyMap.operationCode] ? this.parentRecord[this.propertyMap.stepOrder] : '',
                 "stepOrderSub":         this.parentRecord[this.propertyMap.stepOrderSub] ? this.parentRecord[this.propertyMap.stepOrderSub] : '',
+                "ncToolNum":            this.parentRecord[this.propertyMap.ncToolNum] ? this.parentRecord[this.propertyMap.ncToolNum] : '',
+                "gtCommRefNum":         this.parentRecord[this.propertyMap.gtCommRefNum] ? this.parentRecord[this.propertyMap.gtCommRefNum] : '',
             },
             "serialMaster": this.isSerialized || this.lotControlled  ? this.generateSerialList() : []
         };
+
+        if (this.parentModule == 'GT' && this.screenName == "GT_REPAIR") {
+            if (ncType.activateGtFieldSection == 'F' ) {
+                ncRecordParams.nonconformance.ncToolNum =  '';
+                ncRecordParams.nonconformance.gtCommRefNum = '';
+            }
+        }
 
         let ncDataInfo = {
             "ncRecordParams":              ncRecordParams,

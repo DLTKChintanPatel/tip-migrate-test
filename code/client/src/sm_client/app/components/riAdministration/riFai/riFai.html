@@ -74,7 +74,7 @@
                     <label class="pull-right" ng-attr-title="{{vm.vari[0].SITE_CODE}}" ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE_CODE}}</label>
                 </div>
                 <div class="col-md-5">
-                    <select ng-model="vm.domain.currentRecord.siteCode" class="form-control" ng-options="temp for temp in vm.siteCodeList" ng-disabled="!vm.domain.isNewRecord"></select>
+                    <select ng-model="vm.domain.currentRecord.siteCode" class="form-control" ng-options="temp for temp in vm.domain.siteCodeList" ng-disabled="!vm.domain.isNewRecord"></select>
                 </div>
             </div>
             <div class="row margin-btn-rows">

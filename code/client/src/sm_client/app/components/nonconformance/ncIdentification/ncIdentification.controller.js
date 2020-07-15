@@ -1,4 +1,4 @@
-// LINT_TAG 2B9EEA11C1E5B7BF2B44257E68B068C1183D52A3A8988B8FA6C09ECDFC3FD98C
+// LINT_TAG 8DE5EF7FC1D13C5C3342065930142C18031C7733684ED3AA8D7DE851D4CED775
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2399,6 +2399,7 @@ class NcIdentificationController extends NonconformanceController {
 
         // Tool related fields use the same Validate rule
         this.setElementState("ncToolNum", this.ncType.lockGageCode, this.ncType.gageValidate, "F");
+        this.setElementState("ncToolDesc", "T",this.ncType.activateGtFieldSection == 'T' ? 'O':'D' , "F");
 
         this.setElementState("gtCommRefNum", "T", this.ncType.gtCommRefValidate, "F");
 
@@ -2632,6 +2633,18 @@ class NcIdentificationController extends NonconformanceController {
                 }
             });
         }
+    }
+
+    getGtMasterRecord(ncToolNum){
+        let params = {
+            "toolNum":      ncToolNum,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getGTMasterRecord(params).then(data => {
+            if (data.data) {
+                this.ncRecord.ncToolDesc = data.data.toolNumDesc;
+            }
+        });
     }
 
     getItemMaster(partNumber) {
@@ -3048,7 +3061,7 @@ class NcIdentificationController extends NonconformanceController {
             "displayLabelID":          "DATE_DUE",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              this.isDueDateReadOnly(),
             "dataSourceName":          "ncRecord",
             "bindValue":               "dueDate",
             "ngChangeEventName":       "dataModified",
@@ -3697,6 +3710,16 @@ class NcIdentificationController extends NonconformanceController {
             "isValidationIconVisible": true
         },
         {
+            "id":             "ncToolDesc",
+            "elementType":    "input",
+            "displayLabelID": "ASSET_DESCRIPTION",
+            "isVisible":      true,
+            "drawRedBorder":  false,
+            "isReadOnly":     true, // never editable
+            "dataSourceName": "ncRecord",
+            "bindValue":      "ncToolDesc",
+        },
+        {
             "id":                      "gtCommRefNum",
             "elementType":             "input",
             "displayLabelID":          "PROCEDURE_CODE",
@@ -3868,6 +3891,10 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.ncDateCreat = this.getCurrentDate();
             this.ncRecord.customerNumber = this.userData.restrictCustomer;
             this.ncRecord.ncStatus = 'NEW';
+        }
+
+        if(this.ncRecord.ncToolNum) {
+            this.getGtMasterRecord(this.ncRecord.ncToolNum);
         }
         this.formatDate();
         this.loadUILayout();
@@ -6493,6 +6520,11 @@ class NcIdentificationController extends NonconformanceController {
         this.isTraceByLotDateHeat = this.stateParams.ncDataInfo.ncRecordParams.isLotControlled;
         this.serialMasterList = this.stateParams.ncDataInfo.ncRecordParams.serialMaster;
         this.loadPartNumberDetails(this.ncRecord.ncPn);
+
+        if (this.stateParams.fromModule == "GT_REPAIR" && this.ncRecord.ncToolNum ) {
+            this.getGtMasterRecord(this.ncRecord.ncToolNum);
+        }
+
         if (this.stateParams.fromModule == "RI" && (this.isTraceBySerial || this.isTraceByLotDateHeat)) {
             this.traceByLotGridData = [];
             this.traceBySerialGridData = [];
@@ -6895,6 +6927,22 @@ class NcIdentificationController extends NonconformanceController {
         setTimeout(()=>{
             this.isQtySectionVisible = this.quantityView && this.quantityView.length > 0;
         });
+    }
+
+    isDueDateReadOnly() {
+        if (this.domain.ncData && this.ncType) {
+            if (this.ncType.editDateDueWoReverse == "F" && this.domain.ncData.ncStatus != "NEW" && this.domain.ncData.ncStatus != "SPR" && this.domain.ncData.ncStatus != "WPD") {
+                return true;
+            } else if (this.ncType.editDateDueWoReverse == "T" && this.domain.ncData.ncStatus != "CLS" && this.ncPwAdmin.alwEditWoRev == "F") {
+                return true;
+            } else if (this.ncType.editDateDueWoReverse == "T" && this.domain.ncData.ncStatus == "CLS" && this.ncPwAdmin.alwEditWoRevCls == "F") {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return true;
+        }
     }
 }
 

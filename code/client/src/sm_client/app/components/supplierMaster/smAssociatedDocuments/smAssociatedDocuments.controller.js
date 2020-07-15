@@ -1,4 +1,4 @@
-// LINT_TAG DF3EFA6F5731626B5B9786386DC4CA24C20ED206825CB5BC12126C5913E402EC
+// LINT_TAG 5EAB14251B64525ACE88EB651BB4731E0A923630BCD79DD2BC3DA0A272F68300
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -43,7 +43,6 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.fileRef = [];
         this.disableSubmitBtn = true;
         this.attachedDocuments = [];
-        this.rowClickCount = 0;
         if ( !this.domain.accessMap.tsAssocDox7 ) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
@@ -169,17 +168,13 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             $log.info( 'onRowClick', e );
             this.DMListRowSelectedData = e.data;
             var dmsn = e.data.dmsn;
-            this.rowClickCount = this.rowClickCount + 1;
             this.parentDmNumber = dmsn;
             if (dmsn === undefined) {
                 e.cancel = true;
                 return;
             }
-            if (this.rowClickCount > 1 && this.temp_dmsn == dmsn) {
+            if (gridDoubleClick(e)) {
                 this.validationBeforeDownload(e);
-                this.rowClickCount = 0;
-            } else {
-                this.temp_dmsn = dmsn;
             }
         };
 
@@ -300,7 +295,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
                 let dmDocumentDownloadRequestDTO = {
                     "dmsn":         e.data.dmsn,
                     "docRev":       e.data.docRev,
-                    "fileName":     e.data.filename,
+                    "filename":     e.data.filename,
                     "businessUnit": this.userData.businessUnit
                 };
                 this.dmDocumentDownloadRequestDTO = dmDocumentDownloadRequestDTO;
@@ -324,14 +319,10 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
                 //         this.warningMessage =  this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_OK;
                 //         angular.element('#warningMess').modal('show');
                 //     }else if((e.data.dmStatus == "REL")){
-                this.showDocument(dmDocumentDownloadRequestDTO);
+                this.downloadFile(dmDocumentDownloadRequestDTO);
                 //}
             }
         });
-    }
-
-    showDocument(data) {
-        this.downloadFile(data);
     }
 
     loadSMAssociatedDocumentsGrid () {
@@ -493,7 +484,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         let rows = gridInstance.getVisibleRows();
         let clickedRowData = rows[rowIndex];
         if (clickedRowData && clickedRowData.data) {
-            this.showDocument( clickedRowData.data );
+            this.downloadFile( clickedRowData.data );
         }
     }
 
@@ -573,11 +564,12 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         downloadFileParams.businessUnit = data.businessUnit;
         downloadFileParams.useDmDocument = true;
         downloadFileParams._csrf = this.xsrf;
+        let businessUnit = data.businessUnit ? data.businessUnit : this.userData.businessUnit;
         this.dataService.updateRequests(false); //Show load panel
         return this.$http({
             "method":  'POST',
             "url":     url,
-            "data":    'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.fileName + '&businessUnit=' + data.businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
+            "data":    'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.filename + '&businessUnit=' + businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
             "headers": {
                 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
                 'Accept':       'text/html, */*'
@@ -598,7 +590,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
                 var downloadUrl = window.URL.createObjectURL(blob);
 
                 linkElement.setAttribute('href', downloadUrl);
-                linkElement.setAttribute("download", data.fileName);
+                linkElement.setAttribute("download", data.filename);
 
                 var clickEvent = new MouseEvent("click", {
                     "view":       window,

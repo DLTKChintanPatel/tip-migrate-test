@@ -1,4 +1,4 @@
-// LINT_TAG BD0D7734C04A506965E1C950333537101D0BC5CD9B67DCCA3B0AFF168501E546
+// LINT_TAG DC3D98BD164B20A219F4A4832A8864FFE8D2EABA822EB5A26CFB01F8B3C1EB83
 'use strict';
 import $log from 'hlog';
 import Enums from '../../../common/enums';
@@ -387,6 +387,7 @@ class ncTypeSetupDomain {
             "editInvestOnCreateTab":      "F",
             "editInvestOnDispTab":        "F",
             "editLocationCodeWoReverse":  "F",
+            "editDateDueWoReverse":       "F",
             "enableApprovalRelation":     "F",
             "enableNcHold":               "F",
             "activateOutboundWorkflow":   "F",

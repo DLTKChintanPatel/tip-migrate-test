@@ -1,4 +1,4 @@
-// LINT_TAG 77BBA56E2369DFAA3F3ADEB924B3D0CAFE738EBC832A737A41D04318C750D6DB
+// LINT_TAG 1341C9BDE39F1699EB98B4B9C6D5F8DBA5135683ED0817B4129B2A79C65357E8
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -204,6 +204,12 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource().sort();
+
+                if (this.$state.previousState.name.includes("app.dashboard") && self.domain.receivingInspectionListData.length == 1) {
+                    self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0];
+                    self.domain.modifiedRiIdentRec = {};
+                    self.$state.go('app.receivinginspection.receivinginspectionidentification');
+                }
 
                 let lastSelectedRow = self.domain.currentSelectedRI;
                 let keys = dataGrid.getSelectedRowKeys();

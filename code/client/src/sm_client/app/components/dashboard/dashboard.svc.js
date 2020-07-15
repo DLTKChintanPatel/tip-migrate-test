@@ -1,4 +1,4 @@
-// LINT_TAG DD4EB68BAFD0AFC5534E34DE8646F6F03377C3FBAADAA5170FEA0E33015FC93B
+// LINT_TAG EA6231D80922691CC771659A65AD6E97F328588EF57F1A5BEE6820FE9D151F62
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1473,6 +1473,58 @@ class DashboardService {
 
     refreshParticularTrendData(params) {
         return this.dataservice.refreshTrendData(params).then(result => result.data);
+    }
+
+    getUniqueColumnInfoToNavigate(drilldownTable) {
+        switch (drilldownTable) {
+            case "NONCONFORM":
+                return {
+                    "id":              115,
+                    "displayKey":      "NC_NUMBER",
+                    "queryType":       "NC",
+                    "stateToNavigate": "app.nonconformance.nclist",
+                    "menuAccessMap":   "NCfrmNcProcess65",
+                    "operationValue":  1
+                };
+            case "AM_RECORD":
+                return {
+                    "id":              21,
+                    "displayKey":      "SEQUENCE_NUMBER",
+                    "queryType":       "AM",
+                    "stateToNavigate": "app.auditprocess.auditlist",
+                    "menuAccessMap":   "AMfrmAMAudit384",
+                    "operationValue":  51
+                };
+            case "CORRECT":
+                return {
+                    "id":              53,
+                    "displayKey":      "CA_NUMBER",
+                    "queryType":       "CA",
+                    "stateToNavigate": "app.correctiveaction.calist",
+                    "menuAccessMap":   "CAfrmCaProcess1",
+                    "operationValue":  1
+                };
+            case "IP_RECORD":
+                return {
+                    "id":              532,
+                    "displayKey":      "SEQUENCE_NUMBER",
+                    "queryType":       "IP",
+                    "stateToNavigate": "app.ipinspect.ipinspectlist",
+                    "menuAccessMap":   "IPfrmIpInspect4",
+                    "operationValue":  51
+                };
+            case "RI_RECORD":
+                return {
+                    "id":              356,
+                    "displayKey":      "SEQUENCE_NUMBER",
+                    "queryType":       "RI",
+                    "stateToNavigate": "app.receivinginspection.receivinginspectionlist",
+                    "menuAccessMap":   "RIfrmRIInspect2",
+                    "operationValue":  51
+                };
+            default:
+                return {};
+        }
     }
     //
     static factory(dataService) {
