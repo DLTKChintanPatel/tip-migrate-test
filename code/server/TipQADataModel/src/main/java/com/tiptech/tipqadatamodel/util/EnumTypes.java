@@ -1,4 +1,4 @@
-// LINT_TAG F6561ABBB7BDCAC5AE219B2DCA9E9AE5AEFF11F8951B1701F5DDFA136AA6E8AD
+// LINT_TAG 2BFFEC1F31C3CFD887A076AD0CBA9D3E59CEC3D51AAA4BB1FF8A952DB275F892
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -456,7 +456,8 @@ public final class EnumTypes {
 	    SN_ASSING_OUT ("SNAssignOut"),
         SN_CONFIG ("SNConfig"),
         MANUFACTURING("Manufacturing"),
-        GT_MASTER ("Gage");
+        GT_MASTER ("Gage"),
+        PO_CLAUSE ("POClause");
         private final String value;
 
         private static final Map<String, BACKGROUND_AGENT> ENUM_MAP;

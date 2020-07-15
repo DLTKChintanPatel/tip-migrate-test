@@ -1,4 +1,4 @@
-// LINT_TAG F1BB42857D57F6A10E72026C833F64F31528A5990584BAF3A6BF8A0C80B77C66
+// LINT_TAG 808C67704EB07F878DEF889BADA6B0B5CFDC79C8E7077C20F0A27C0936F14A71
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3461,14 +3461,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
 
-    private void processSubAgentPoQualityClause(SessionFactory sessionFactoryORA, OracleToQAOptions agentOptions, AgentInfoDTO agentInfo, long logId) throws Exception {
+    private Boolean processSubAgentPoQualityClause(SessionFactory sessionFactoryORA, OracleToQAOptions agentOptions, AgentInfoDTO agentInfo, long logId) throws Exception {
         List<AgentLogDTO> logs = new ArrayList<>();
-
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line Clause Code");
         List<String> attachmentCategory = getAttachmentCategory(agentOptions.attachmentCategories.split(";"));
         if (agentOptions.organizationID.isEmpty()) {
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Line filter 'organizationID' is empty");
-            return;
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Clause filter 'organizationID' is empty");
+            return false;
         }
 
         Date lastRan = null;
@@ -3486,8 +3484,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                 if (!mainViewPresent) {
                     agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                            "PoLine agent Error: " + mainViewName + " not found");
-                    return ;
+                            "Po Clause agent Error: " + mainViewName + " not found");
+                    return false;
                 }
 
                 List<String> organizationIds = new ArrayList<String>();
@@ -3501,8 +3499,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
                 if (organizationIds.isEmpty() && operatingUnits.isEmpty()) {
                     agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                            "PoLine agent Error: 'Organization Code' is invalid");
-                    return ;
+                            "PO Clause agent Error: 'Organization Code' is invalid");
+                    return false;
                 }
 
                 List<Object[]> hostQualityClause = getHostQualityClause(session, mainViewName, lastRan, agentOptions,
@@ -3519,7 +3517,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     stgClauseCode.setClauseDesc((String) queryResult[2]);
                     stgClauseCode.setAttachmentFileName((String) queryResult[8]);
-                    stgClauseCode.setFileAttachment((Blob) queryResult[9]);
+                    stgClauseCode.setFileAttachmentBlob((Blob) queryResult[9]);
                     stgClauseCode.setTransType("A");
                     stgClauseCode.setrStatus("A");
                     stgClauseCode.setClauseText(getClauseTextStr(queryResult[6], queryResult[7]));
@@ -3545,8 +3543,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 agentLog.pushAgentLog(logs, true);
             }
         }
-
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Line Clause Code");
+        return true;
     }
 
     private List<Object[]> getHostPoLines(Session session, String viewName, Date lastRan, List<String> organizationIds) {
@@ -3594,9 +3591,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         try{
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-
-            //quality Clause
-            processSubAgentPoQualityClause(sessionFactoryORA, agentOptions, agentInfo, logId);
 
             List<String> attachmentCategory = getAttachmentCategory(agentOptions.attachmentCategories.split(";"));
             List<AgentLogDTO> logs = new ArrayList<>();
@@ -5489,5 +5483,28 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         SQLQuery projectQuery = session.createSQLQuery(projectSql.toString());
         return projectQuery;
+    }
+
+    public Boolean processAgentPoClause(AgentInfoDTO agentInfo, long logId)
+            throws Exception {
+        Boolean response = false;
+        try{
+            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Clause");
+
+            //quality Clause
+            response = processSubAgentPoQualityClause(sessionFactoryORA, agentOptions, agentInfo, logId);
+
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Clause");
+
+        } catch (Exception e) {
+            String stackTrace = AgentUtil.getStackTraceMessage(e);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceOracleToTipQaDAO.processAgentPoClause Exception: " + e.getMessage(), stackTrace);
+            logger.error("InterfaceOracleToTipQaDAO.processAgentPoClause Exception ", e);
+        }
+        return response;
     }
 }

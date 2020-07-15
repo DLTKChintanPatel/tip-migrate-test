@@ -1,4 +1,4 @@
-// LINT_TAG 713B128D1DFB3FCC48C77E822376C74623BD6258833B3566BE7B7904799D9D61
+// LINT_TAG 8798BC4CEAC68EC8BA874BD1AC7FF077B107F098CB42D13E4477DDC7D137565E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1667,7 +1667,7 @@ public class BusinessUnitHelperDAO {
         
         String[] agentType= 
         {"Contract", "ItemMaster", "Commodity", "Department", "WorkCenter", "Vendor", "WorkOrder", "SNAssign", "POLine",
-            "Receiver", "BOM", "Operation", "Routing", "Customer", "Personnel", "ASL"};
+            "Receiver", "BOM", "Operation", "Routing", "Customer", "Personnel", "ASL", "POClause"};
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
@@ -1945,7 +1945,7 @@ public class BusinessUnitHelperDAO {
     {
         String[] agentTypeList = 
         {"Contract", "ItemMaster", "Commodity", "Vendor", "WorkOrder", "POLine",
-            "Receiver", "BOM", "Routing", "Customer", "ASL", "RepairOrder", "Inventory"};
+            "Receiver", "BOM", "Routing", "Customer", "ASL", "RepairOrder", "Inventory", "POClause"};
         
         for (String agentType1 : agentTypeList) {
             if (agentType1.equals(agentType)) {
@@ -1962,7 +1962,7 @@ public class BusinessUnitHelperDAO {
         
         String[] agentType= 
         {"Contract", "ItemMaster", "Commodity", "Vendor", "WorkOrder", "POLine",
-            "Receiver", "BOM", "Routing", "Customer", "ASL", "RepairOrder", "Inventory"};
+            "Receiver", "BOM", "Routing", "Customer", "ASL", "RepairOrder", "Inventory", "POClause"};
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
@@ -2088,7 +2088,7 @@ public class BusinessUnitHelperDAO {
         String[] agentType= 
         {"Contract", "ItemMaster", "Commodity", "Department", "Vendor", "WorkOrder", "POLine",
             "Receiver", "ReceiverStock", "SNConfig", "Routing", "Customer", "NC", "Gage",
-            "GtCalibration", "Personnel", "SpecificCriteria"};
+            "GtCalibration", "Personnel", "SpecificCriteria", "POClause"};
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");

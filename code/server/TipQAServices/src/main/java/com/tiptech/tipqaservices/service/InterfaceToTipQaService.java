@@ -1,4 +1,4 @@
-// LINT_TAG 805B8F5CF84AC2244EF693B59644B397EDBC6D718080C56B42C33CE8346A6074
+// LINT_TAG 8DD77802ED141BA24D07FCB96CA8D5881A8BD1720588EEEC6B7AB8E60E75735F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -113,6 +113,9 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 break;
             case GT_MASTER:
                 response = processAgentGage(agentInfo.getBusinessUnit(), agentInfo);
+                break;
+            case PO_CLAUSE:
+                response = processAgentPoClause(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             default:
                 logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
@@ -544,6 +547,22 @@ public class InterfaceToTipQaService extends InterfaceERPService {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                   "InterfaceToTipQaService.processAgentGage Exception: " + e.getMessage(), stackTrace);
             logger.error("InterfaceToTipQaService.processAgentGage Exception ", e);
+        }
+        return response;
+    }
+
+    private Boolean processAgentPoClause(String businessUnit, AgentInfoDTO agentInfo) throws Exception {
+        Boolean response = false;
+        long logId = 0L;
+        try {
+            logId = agentLog.pushAgentLogHeader(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started PO Clause interface staging to TipQa",true);
+            response = interfaceToTipQaDAO.processAgentPoClause(businessUnit, agentInfo, logId);
+            agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed PO Clause interface staging to TipQa", true);
+        } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaService.processAgentPoClause Exception: " + e.getMessage(), stackTrace);
+            logger.error("InterfaceToTipQaService.processAgentPoClause Exception ", e);
         }
         return response;
     }

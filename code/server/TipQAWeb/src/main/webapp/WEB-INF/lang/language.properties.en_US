@@ -10178,3 +10178,5 @@ ASSET_DESCRIPTION = Asset Description
 GENERATE_FROM_SFE_IP = Generate from SFE IP
 GENERATE_FROM_SFE_SN = Generate from SFE SN
 GENERATE_FROM_SHOP_FLOOR = Generate from Shop Floor
+PO_CLAUSE = POClause
+
