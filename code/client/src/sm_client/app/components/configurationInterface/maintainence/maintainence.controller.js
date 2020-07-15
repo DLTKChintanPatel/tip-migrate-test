@@ -1,4 +1,4 @@
-// LINT_TAG D35DB18FAA766E671AC030AA7098F4693309CEEB448F3481F04006BAF818FE
+// LINT_TAG BAC02F5FDBD7C1847CE99ED530E177D1CBA8FA6BCE254DEEB6FE493FF54E472E
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -768,6 +768,16 @@ class maintainenceController extends configurationInterface {
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].HOST_SERIAL_ASSIGNMENTS;
                 break;
+            case "POClause":
+                agent = {
+                    "grid": "poClause"
+                };
+                this.agentGrids.push(agent);
+                this.agentParentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].PO_CLAUSE;
+                break;
             default:
                 break;
         }
@@ -954,6 +964,9 @@ class maintainenceController extends configurationInterface {
                 break;
             case "SNAssignOut":
                 saveRequest.gHostSerialAssignments = toBeSavedOrUpdatedRows[0];
+                break;
+            case "POClause":
+                saveRequest.stgClauseCodeData = toBeSavedOrUpdatedRows[0];
                 break;
             default:
                 break;
@@ -1479,6 +1492,9 @@ class maintainenceController extends configurationInterface {
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "SNAssignOut":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostSerialAssignments ? agentGridData.gHostSerialAssignments : [];
+                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
+            case "POClause":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgClauseCodeData ? agentGridData.stgClauseCodeData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             default:
                 break;
