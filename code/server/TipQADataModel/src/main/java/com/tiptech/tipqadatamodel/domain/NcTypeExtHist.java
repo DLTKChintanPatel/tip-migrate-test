@@ -1,4 +1,4 @@
-// LINT_TAG C34977C1F256A5DA115F588C5F3C8D2AE6E5EBE4953E3CC7B75C457129BC3B9D
+// LINT_TAG BA6BF09FBD245C3FD8A96854EC0BC9A09249F5097A72D5BE8A62543AB379CA04
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,6 +42,9 @@ public class NcTypeExtHist {
     private String notiTempltReassigned;
     private String lockPnRevFldGen;
     private String editDateDueWoReverse;
+    private String appliesToSfeIp;
+    private String appliesToSfeSn;
+    private String appliesToShopFloor;
 
     // one-to-one
     @JsonIgnore
@@ -293,5 +296,29 @@ public class NcTypeExtHist {
 
     public void setEditDateDueWoReverse(String editDateDueWoReverse) {
         this.editDateDueWoReverse = editDateDueWoReverse;
+    }
+
+    public String getAppliesToSfeIp() {
+        return appliesToSfeIp;
+    }
+
+    public void setAppliesToSfeIp(String appliesToSfeIp) {
+        this.appliesToSfeIp = appliesToSfeIp;
+    }
+
+    public String getAppliesToSfeSn() {
+        return appliesToSfeSn;
+    }
+
+    public void setAppliesToSfeSn(String appliesToSfeSn) {
+        this.appliesToSfeSn = appliesToSfeSn;
+    }
+
+    public String getAppliesToShopFloor() {
+        return appliesToShopFloor;
+    }
+
+    public void setAppliesToShopFloor(String appliesToShopFloor) {
+        this.appliesToShopFloor = appliesToShopFloor;
     }
 }

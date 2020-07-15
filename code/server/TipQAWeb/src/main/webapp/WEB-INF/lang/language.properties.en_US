@@ -10175,3 +10175,6 @@ OP_NOT_APPLICABLE_TO_SERIALIZED_TEST_INSPECTION = The selected Operation Code is
 OP_NOT_APPLICABLE_TO_MFG_PLAN = The selected Operation Code is not applicable to Manufacturing Plan
 OP_NOT_APPLICABLE_TO_IP = The selected Operation Code is not applicable to In-Process Inspection
 ASSET_DESCRIPTION = Asset Description
+GENERATE_FROM_SFE_IP = Generate from SFE IP
+GENERATE_FROM_SFE_SN = Generate from SFE SN
+GENERATE_FROM_SHOP_FLOOR = Generate from Shop Floor

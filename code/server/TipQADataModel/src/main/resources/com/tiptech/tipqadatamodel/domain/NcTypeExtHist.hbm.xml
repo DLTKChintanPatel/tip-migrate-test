@@ -91,6 +91,15 @@
         <property name="editDateDueWoReverse" type="string">
             <column length="1" name="EDIT_DATE_DUE_WO_REVERSE" not-null="true" default="'F'"/>
         </property>
+        <property name="appliesToSfeIp" type="string">
+            <column length="1" name="APPLIES_TO_SFE_IP" not-null="true" default="'F'"/>
+        </property>
+        <property name="appliesToSfeSn" type="string">
+            <column length="1" name="APPLIES_TO_SFE_SN" not-null="true" default="'F'"/>
+        </property>
+        <property name="appliesToShopFloor" type="string">
+            <column length="1" name="APPLIES_TO_SHOP_FLOOR" not-null="true" default="'F'"/>
+        </property>
     </class>
 
   <database-object>

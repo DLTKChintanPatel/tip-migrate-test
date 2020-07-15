@@ -1,4 +1,4 @@
-// LINT_TAG AC7E601D119CD5AE00C5C3224F6EC1EC157A19A1CAEE4159429D448EFFC66D5E
+// LINT_TAG 9B11871B3B8F6329601BB6CDA5F681E82CB53999FF16026FFFF6CC8F14911195
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -404,6 +404,9 @@ public class NcTypeExtDTO {
     private String useEmailForApproved;
     private String useEmailForTaskCompleted;
     private String notiTempltReassigned;
+    private String appliesToSfeIp;
+    private String appliesToSfeSn;
+    private String appliesToShopFloor;
     
     //Non DB Field
     private String isCommentRevised;
@@ -3533,5 +3536,29 @@ public class NcTypeExtDTO {
 
     public void setEditDateDueWoReverse(String editDateDueWoReverse) {
         this.editDateDueWoReverse = editDateDueWoReverse;
+    }
+
+    public String getAppliesToSfeIp() {
+        return appliesToSfeIp;
+    }
+
+    public void setAppliesToSfeIp(String appliesToSfeIp) {
+        this.appliesToSfeIp = appliesToSfeIp;
+    }
+
+    public String getAppliesToSfeSn() {
+        return appliesToSfeSn;
+    }
+
+    public void setAppliesToSfeSn(String appliesToSfeSn) {
+        this.appliesToSfeSn = appliesToSfeSn;
+    }
+
+    public String getAppliesToShopFloor() {
+        return appliesToShopFloor;
+    }
+
+    public void setAppliesToShopFloor(String appliesToShopFloor) {
+        this.appliesToShopFloor = appliesToShopFloor;
     }
 }
