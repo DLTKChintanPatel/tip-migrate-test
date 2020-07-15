@@ -1,4 +1,4 @@
-// LINT_TAG B1E5CC17DB75D3E9DD92F96F2146AB9FD976FDD493884422B3A160B17BF48E9B
+// LINT_TAG EAA45C8D503BB83FCE7F19F3A8CD3F5AAA60940E8B00B2E108A4804980D45C3A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2249,11 +2249,11 @@ public class NotificationTemplateService {
         return message;
     }
 
-    @Transactional
     public EmailResponseDTO writeEmailRecordForAm(AmRecord amRecord, String templateDescription, String comments,
                                                   boolean escalation, boolean sendToSupervisor) throws Exception {
         return writeEmailRecordForAm(amRecord, templateDescription, comments, escalation, sendToSupervisor, false);
     }
+    @Transactional
     public EmailResponseDTO writeEmailRecordForAm(AmRecord amRecord, String templateDescription, String comments,
                                                   boolean escalation, boolean sendToSupervisor, boolean useToBeAudited) throws Exception {
         Boolean response = false;
