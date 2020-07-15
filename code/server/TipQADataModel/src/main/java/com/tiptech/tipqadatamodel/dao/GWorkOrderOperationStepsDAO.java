@@ -1,18 +1,20 @@
-// LINT_TAG 53B80E719FD5B18D53404A0E766D9EFEC8EB0D812E305FED3E67413AE3E83CAD
+// LINT_TAG DA34020CAA5DCEE8ABD206D3625EF0D39519D757D3562A4D41D4B51B9FD705C6
 
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.FindFormGWorkOrderOperationStepsDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationResponseDTO;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.util.ArrayList;
-import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 @Repository(value = "GWorkOrderOperationStepsDAO")
 @Transactional
@@ -22,7 +24,7 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
     private SessionFactory sessionFactory;
     
     public List<FindFormGWorkOrderOperationStepsDTO> getWorkOrderOperationStepsList(String workOrder, String operationCode, 
-            String operationDesc, List<String> businessUnitList, String appliesToIp){
+            String operationDesc, List<String> businessUnitList, String appliesToIp, String appliesToSn){
         StringBuilder sql = new StringBuilder(3000);
         sql.append(" SELECT G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, ");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, ");
@@ -51,6 +53,10 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
             sql.append(" AND G_WORK_ORDERS.R_STATUS = 'A' ");
             sql.append(" AND G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A' ");
             sql.append(" AND G_OPERATION.APPLIES_TO_IP = 'T' ");
+        }
+
+        if (!isNullorEmpty(appliesToSn) && "T".equals(appliesToSn)) {
+            sql.append(" AND G_OPERATION.APPLIES_TO_SN = 'T' ");
         }
 
         if(!isNullorEmpty(workOrder)){
