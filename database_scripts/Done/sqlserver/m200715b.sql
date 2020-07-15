@@ -134,6 +134,6 @@ Begin
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
---  execute update_end_step @p_update_filename = @filename;
+    execute update_end_step @p_update_filename = @filename;
 end
 go
