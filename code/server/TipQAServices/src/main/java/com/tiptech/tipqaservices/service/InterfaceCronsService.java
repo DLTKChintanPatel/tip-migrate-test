@@ -59,6 +59,7 @@ import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.util.NextDateInRange;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -144,6 +145,9 @@ public class InterfaceCronsService extends InterfaceERPService {
     
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private NextDateInRange nextDateInRange;
     
     @Override
     Boolean processAgentRiROutings(AgentInfoDTO agentInfo, long logId) throws Exception {

@@ -1,4 +1,4 @@
-// LINT_TAG 7E6A09F75E92A8D6C8F5B664C232F709AE248E79D4AA4793BF15DF222F8FAE75
+// LINT_TAG B1E5CC17DB75D3E9DD92F96F2146AB9FD976FDD493884422B3A160B17BF48E9B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2252,6 +2252,10 @@ public class NotificationTemplateService {
     @Transactional
     public EmailResponseDTO writeEmailRecordForAm(AmRecord amRecord, String templateDescription, String comments,
                                                   boolean escalation, boolean sendToSupervisor) throws Exception {
+        return writeEmailRecordForAm(amRecord, templateDescription, comments, escalation, sendToSupervisor, false);
+    }
+    public EmailResponseDTO writeEmailRecordForAm(AmRecord amRecord, String templateDescription, String comments,
+                                                  boolean escalation, boolean sendToSupervisor, boolean useToBeAudited) throws Exception {
         Boolean response = false;
         EmailResponseDTO emailResponse = new EmailResponseDTO();
         emailResponse.setSentSuccess(false);
@@ -2264,7 +2268,11 @@ public class NotificationTemplateService {
                 toId = acIdsBums.getSupervisor();
             }
         } else {
-            toId = amRecord.getAssignedTo();
+            if(useToBeAudited) {
+                toId = amRecord.getToBeAudited();
+            } else {
+                toId = amRecord.getAssignedTo();
+            }
         }
 
         org.hibernate.Session session = sessionFactory.getCurrentSession();
