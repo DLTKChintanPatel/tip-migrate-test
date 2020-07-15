@@ -10180,4 +10180,7 @@ GENERATE_FROM_SFE_SN = Generate from SFE SN
 GENERATE_FROM_SHOP_FLOOR = Generate from Shop Floor
 PO_CLAUSE = POClause
 SUBSTITUTE_VALUE_TO_BE_USED_WHEN_PART_NUMBER_OPERATION_CODE_PROCESS_CODE_NULL_CAN_NOT_BE_BLANK = "Substitute Value to be Used When Part Number, Operation Code, or Process Code is Null" can not be blank. Please enter a valid substitute value to be used.
+AUTO_CLOSE_NC_WHEN_PROCESSING_FROM_STATUS_NEW_IF_EXTENDED_COST_BELOW = Auto Close NC when processing from Status NEW if extended Cost Below
+THIS_NONCONFORMANCE_WILL_BE_AUTOMATICALLY_CLOSED = Due to the Extended Cost of this material, this Nonconformance will be Automatically Closed
+
 

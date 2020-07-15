@@ -1,4 +1,4 @@
-// LINT_TAG DD232CB22A18B62BD0953932AB24C5409F2E118E7BA74E71968844F817A00DE8
+// LINT_TAG 2681746BC1C0A061DE33BEDED687EF6E565745E34C5C3BA62D991D2807BC19BD
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3889,7 +3889,12 @@ public class NonconformanceService {
             return response;
         }
         BaseDTO validDispCode = new BaseDTO();
-        NonconformanceStatus finalStatus = getNextConfiguredStatus(null, ncTypeHistObj, originalStatus, ncPwadmin);
+        NonconformanceStatus finalStatus;
+        if(req.isAutoClose()) {
+            finalStatus = NonconformanceStatus.valueOf("CLS");
+        } else {
+            finalStatus = getNextConfiguredStatus(null, ncTypeHistObj, originalStatus, ncPwadmin);
+        }
 //        NonconformanceStatus tempStatus = originalStatus;
         boolean doSave= true;
         switch (finalStatus) {
@@ -3974,7 +3979,12 @@ public class NonconformanceService {
         }
 
         if(isNullorEmpty(response.getMessage()) && doSave){
-            Nonconform nonconformRes = updateNc(nonconformObj , null, true, "PROCESS", "", true, req.isFromInterface());
+            String agingMemo = null;
+            if(req.isAutoClose()) {
+                agingMemo = PropertyUtil.getString("THIS_NONCONFORMANCE_WILL_BE_AUTOMATICALLY_CLOSED");
+            }
+            Nonconform nonconformRes = updateNc(nonconformObj , agingMemo, true,
+                    "PROCESS", "", true, req.isFromInterface());
 
             if (NonconformanceStatus.NEW.equals(originalStatus)) { // rjw 4/30/18: WR-II-35481-0169.07
                 doMrbUploadHold(nonconformRes);   //JPC 12/27/15

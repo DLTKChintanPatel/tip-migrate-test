@@ -94,6 +94,9 @@
         <property name="appliesToShopFloor" type="string">
             <column length="1" name="APPLIES_TO_SHOP_FLOOR" not-null="true" default="'F'"/>
         </property>
+        <property name="autoCloseBelowExtendedCost" type="big_decimal">
+            <column name="AUTO_CLOSE_BELOW_EXTENDED_COST" precision="15" scale="4"/>
+        </property>
     </class>
 
   <database-object>

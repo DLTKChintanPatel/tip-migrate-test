@@ -1,7 +1,9 @@
-// LINT_TAG C36E34790A9F618FBB31160B1C41B79A342A769F1BFA05C939499A6EE964BFBD
+// LINT_TAG C41028327D1FCFC3DD6802E12F6A43BEACC140F96F36620EF63CA97110D5403B
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import java.math.BigDecimal;
 
 /**
  *
@@ -38,6 +40,7 @@ public class NcTypeExt {
     private String appliesToSfeIp;
     private String appliesToSfeSn;
     private String appliesToShopFloor;
+    private BigDecimal autoCloseBelowExtendedCost;
             
     @JsonIgnore
     private NcType ncType;
@@ -302,5 +305,13 @@ public class NcTypeExt {
 
     public void setAppliesToShopFloor(String appliesToShopFloor) {
         this.appliesToShopFloor = appliesToShopFloor;
+    }
+
+    public BigDecimal getAutoCloseBelowExtendedCost() {
+        return autoCloseBelowExtendedCost;
+    }
+
+    public void setAutoCloseBelowExtendedCost(BigDecimal autoCloseBelowExtendedCost) {
+        this.autoCloseBelowExtendedCost = autoCloseBelowExtendedCost;
     }
 }
