@@ -1,4 +1,4 @@
-// LINT_TAG 94410DB2ECBD89F3EFDD3666C473F6096FE82D1BC30EEEA422DF50BEF43F541F
+// LINT_TAG C70C57987469F1280ABAA0AD9108FE32E2DB36559A36FC99EFC0C2A850891315
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1141,6 +1141,14 @@ public class NotificationTemplateService {
             primaryLogins.remove(userLogin);
             ccLogins.remove(userLogin);
 
+            String sep = System.lineSeparator();
+
+            if(taskAssignee) {
+                notificationTemplate.setContentText(
+                        notificationTemplate.getContentText() + sep + sep + "<b style='color: red;'>Note: You are receiving this " +
+                                "email because one or more tasks have been assigned to you.<b>");
+            }
+
             result = sendCaEmail(notificationTemplate, templateDescription, escalation, caRecord, emailOptions, rtype,
                     comments, primaryLogins, ccLogins, emailByLogin, nameByLogin);
 
@@ -1151,7 +1159,7 @@ public class NotificationTemplateService {
                 } else {
                     subscriberNotificationTemplate = null;
                 }
-                String sep = System.lineSeparator();
+
                 subscriberNotificationTemplate.setContentText(
                         subscriberNotificationTemplate.getContentText() + sep + sep + "Note: You are receiving this " +
                          "message as part of the subscription.");
