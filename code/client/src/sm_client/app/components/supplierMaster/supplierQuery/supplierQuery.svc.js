@@ -1,4 +1,4 @@
-// LINT_TAG D3FAC84BB6B8A4522C4D018CC22D755206A787CBEB00F26F1070A1C2A982FB48
+// LINT_TAG 136B03B85DEEA4B994070C559331D6BDCC1F3B4C3497A9F5068F59AE8C338D67
 'use strict';
 import $log from 'hlog';
 
@@ -419,6 +419,21 @@ class supplierQueryService {
                 "dataField": 'poYearToDate',
                 "caption":   lang.PO_YEAR_TO_DATE
             },
+            {
+                "alignment": 'center',
+                "dataField": 'entidLdDoDaac',
+                "caption":   lang.ENTID_LD_DO_DAAC
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'entidUnDuns',
+                "caption":   lang.ENTID_UN_DUNS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'entidDCageCode',
+                "caption":   lang.ENTID_D_CAGE_CODE
+            }
         ];
         return columns;
     }

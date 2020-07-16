@@ -1,4 +1,4 @@
-// LINT_TAG 918B51A0E140CB9CE90EEE83CB41517E5AED82134BB075E1AF03F584FF98B0B3
+// LINT_TAG 72625A9C1FEA8DEAD2CB17A9506067D2F9B34490C51EE88190A37B7841E5C697
 /**
  * Base controller class
  */
@@ -2072,6 +2072,10 @@ class ComponentController {
             result = text.substr(idx + 1);
         }
         return result;
+    }
+
+    isNullOrUndefined(field) {
+        return (field == null || field == undefined);
     }
 }
 

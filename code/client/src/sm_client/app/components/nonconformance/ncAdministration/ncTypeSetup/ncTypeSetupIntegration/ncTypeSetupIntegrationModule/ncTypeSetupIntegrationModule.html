@@ -238,6 +238,14 @@
                                 </div>
                             </fieldset>
                         </div>
+                        <div class="equal-margin">
+                            <label class="wrap-lablel">{{vm.vari[0].AUTO_CLOSE_NC_WHEN_PROCESSING_FROM_STATUS_NEW_IF_EXTENDED_COST_BELOW}}</label>
+                            <input type="number" class="form-control" style="max-width:10em" 
+                                min="0"
+                                oninput="makeValidFloatingPointData(this,11,4)"
+                                ng-change="vm.domain.setEditedNcType('autoCloseBelowExtendedCost', vm.domain.ncType.autoCloseBelowExtendedCost)"
+                                ng-model="vm.domain.ncType.autoCloseBelowExtendedCost">
+                        </div>
                     </fieldset>
                 </div>
             </fieldset>

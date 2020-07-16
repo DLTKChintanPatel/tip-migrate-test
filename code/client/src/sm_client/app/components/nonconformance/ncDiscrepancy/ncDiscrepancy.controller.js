@@ -1,4 +1,4 @@
-// LINT_TAG 396B862E54675C6369308FA9C9A60FC0A31878CBBCA3D142F6FEE822B8F5D709
+// LINT_TAG 15BE0029EE4987EC7880B4BA6533459FE96917D0BD8BD208D859F27D08C79C38
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1215,13 +1215,30 @@ class ncDiscrepancyController extends NonconformanceController {
         }
     }
 
+    isAutomaticProcessToClose() {
+        if ( this.ncRecord && this.ncType
+            && this.ncRecord.ncStatus === 'NEW'
+            && !this.isNullOrUndefined(this.ncType.autoCloseBelowExtendedCost)
+            && !this.isNullOrUndefined(this.ncRecord.partExtendedCost)
+            && (this.ncType.autoCloseBelowExtendedCost > this.ncRecord.partExtendedCost)
+        ) {
+            let msg = this.vari[0].THIS_NONCONFORMANCE_WILL_BE_AUTOMATICALLY_CLOSED;
+            return this.messageDialogBoxService
+                .show(msg, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL)
+                .then(res => res == this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+        return Promise.resolve(false);
+    }
+
     process () {
         this.processClick = true;
         // this.saveCustomElementsData(this.ncLineItem.ncLetter);
         this.validateNclinesData(true).then( () => {
             this.saveData().then( () => {
                 this.validateQty().then( () => {
-                    this.processToNextNcStatus();
+                    this.isAutomaticProcessToClose().then(res => {
+                        this.processToNextNcStatus(res);
+                    });
                 }, () => {
                 } );
             } ).catch(() => {
@@ -1247,7 +1264,9 @@ class ncDiscrepancyController extends NonconformanceController {
                 //Process => Do not forget to process when there are M validations
                 if (onProcess) {
                     this.validateQty().then( () => {
-                        this.processToNextNcStatus();
+                        this.isAutomaticProcessToClose().then(res => {
+                            this.processToNextNcStatus(res);
+                        });
                     }, () => {
                     } );
                 }
@@ -1776,6 +1795,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
                         this.dataService.childNcCreating = true;
                         this.dataService.priviousState = this.$state.current.name;
+                        this.domain.stateToReturn = this.$state.current.name;
                         this.navigateToIdentification( null, true);
                     }
                 } );
@@ -1903,6 +1923,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
                 this.dataService.childNcCreating = true;
                 this.dataService.priviousState = this.$state.current.name;
+                this.domain.stateToReturn = this.$state.current.name;
                 this.navigateToIdentification( null, true);
             }
         }
@@ -1919,7 +1940,7 @@ class ncDiscrepancyController extends NonconformanceController {
         // }
     }
 
-    processToNextNcStatus () {
+    processToNextNcStatus (isAutoClose) {
         let self = this;
         let params = {
             "ncsn":                       this.ncRecord.ncsn,
@@ -1938,7 +1959,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     self.nextStatusAssignee = data.approvalGroup;
                     if ( self.nextStatusAssignee === self.nextStatusAssignee.toLowerCase() ) {
                         self.ncRecord.ncWhoResp = self.nextStatusAssignee;
-                        self.processToNextStatus();
+                        self.processToNextStatus(isAutoClose);
                     } else {
                         params = {
                             "businessUnit":  self.userData.businessUnit,
@@ -1960,13 +1981,13 @@ class ncDiscrepancyController extends NonconformanceController {
                                         angular.element( '#loginIdModal' ).modal( 'show' );
                                     } else {
                                         self.ncRecord.ncWhoResp = result.approvalGroup;
-                                        self.processToNextStatus();
+                                        self.processToNextStatus(isAutoClose);
                                     }
                                 }
                             } );
                     }
                 } else {
-                    self.processToNextStatus();
+                    self.processToNextStatus(isAutoClose);
                 }
             }
         } );
@@ -1983,7 +2004,7 @@ class ncDiscrepancyController extends NonconformanceController {
         angular.element( '#loginIdModal' ).modal( 'hide' );
     }
 
-    processToNextStatus () {
+    processToNextStatus (isAutoClose) {
         let self = this;
         let params = {
             "ncsn":                       this.ncRecord.ncsn,
@@ -1992,7 +2013,8 @@ class ncDiscrepancyController extends NonconformanceController {
             "locateCode":                 this.ncRecord.ncLocation,
             "loginId":                    this.userData.loginId,
             "ncWhoResp":                  this.ncRecord.ncWhoResp,
-            "userAcceptedAllWarnings":    this.acceptedWarning
+            "userAcceptedAllWarnings":    this.acceptedWarning,
+            "autoClose":                  isAutoClose
         };
         this.ncDiscrepancyService.processToNextNcStatus( params )
             .then( data =>{
@@ -2002,7 +2024,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.messageDialogBoxService.show(this.warningMessage.this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 this.acceptedWarning = true;
-                                this.processToNextStatus();
+                                this.processToNextStatus(isAutoClose);
                             }
                         });
                     } else {
