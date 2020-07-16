@@ -1,4 +1,4 @@
-// LINT_TAG 402F58CC907BE8E8B67D596D67926C68A3189D041ECD7A14D68DDB194F4CB53A
+// LINT_TAG 53038973BA643BE03A20D8C78190B285B768D66CAA39222CF380021C3B33BCEF
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -757,9 +757,10 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "caption":   lang.SUB_STEP_ORDER
             },
             {
-                "alignment": 'center',
-                "dataField": 'operationCode',
-                "caption":   lang.OPERATION_CODE
+                "alignment":    'center',
+                "dataField":    'operationCode',
+                "caption":      lang.OPERATION_CODE,
+                "allowEditing": false
             },
             {
                 "alignment":    'center',
@@ -960,6 +961,7 @@ class mdRoutingOpStepController extends mdRoutingController {
             this.gridKey.opControlOsp = rows[0].opControlOsp;
             this.gridKey.operationDesc = rows[0].operationDesc;
             this.gridKey.businessUnit = rows[0].businessUnit;
+            this.gridKey.opcodeRevision = rows[0].revision;
             this.opRecordedEdited = true;
         }
     }

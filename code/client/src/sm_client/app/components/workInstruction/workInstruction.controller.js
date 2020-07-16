@@ -1,4 +1,4 @@
-// LINT_TAG 61BBE57714E514EB3D745F14315DAD1CC5DC211AF9CA671D8CE0AC627D013CA7
+// LINT_TAG 7C5C65B2AC51B1D256E0D576D6AABCE5B4123EF57B574D9C9B01902DAA699191
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -243,6 +243,7 @@ class WorkInstructionController extends ComponentController {
             "routeNumber":   selectedRecord.routingNumber,
             'planNumber':    selectedRecord ? selectedRecord.planNumber : null,
             'planRevision':  selectedRecord ? selectedRecord.planRevision : null,
+            'manageByRoute': this.domain.workInstructions.queryType == 'routing' ? true : false
 
         };
         this.dataService.getWorkInstructionList( params )

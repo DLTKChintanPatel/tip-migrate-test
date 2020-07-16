@@ -16,7 +16,7 @@ let escalation = angular.module('escalation', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.catype.escalation', {
+            .state('app.catype.canotifications.escalation', {
                 url: '/escalation',
                 template: '<escalation></escalation>'
             });
