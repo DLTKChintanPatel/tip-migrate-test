@@ -1,8 +1,8 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2019
+   Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 07/14/2020
+       date: 07/16/2020
    versions: 10.0.0.14
       issue: TWJ-655
        desc: Increase length of PART_REVISION and equivalent fields in all the tables listed in the issue
@@ -10,7 +10,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = 'm200714c'
+select @filename = 'm200716a'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.14';
 if @res = 1
