@@ -29,7 +29,7 @@
       <column name="LL_PART_NUMBER" length="50" not-null="true"/>
     </property>
     <property name="llPartRev" type="string">
-      <column name="LL_PART_REV" length="6"/>
+      <column name="LL_PART_REV" length="20"/>
     </property>
     <property name="llQuantity" type="big_decimal">
       <column name="LL_QUANTITY" precision="14" scale="4"/>

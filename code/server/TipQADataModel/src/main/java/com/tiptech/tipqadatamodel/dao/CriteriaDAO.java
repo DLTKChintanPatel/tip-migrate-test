@@ -1,4 +1,4 @@
-// LINT_TAG D9076D7EE9BE75D867E610E4D694EC72856A6E2BDECDA8A3A274EA9AA1009916
+// LINT_TAG FD5DDC783527FD1325FF08601EBDD8850918DD66D210A9123CD220FA6A166CA5
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -1044,11 +1044,6 @@ public class CriteriaDAO extends BaseDAO{
 
         StringBuilder sb = new StringBuilder();    
         sb.append(" Select crit.* FROM AM_COMM_CRIT crit \n " +
-                " INNER JOIN (SELECT CRIT_CODE, MAX(CRIT_REV) as maxRev \n" +
-                " FROM AM_COMM_CRIT \n" +
-                " GROUP BY CRIT_CODE) groupedRec \n" +
-                " ON groupedRec.CRIT_CODE = crit.CRIT_CODE \n" +
-                " AND groupedRec.maxRev = crit.CRIT_REV \n" + 
                 " WHERE 1 = 1 \n" + 
                 " AND crit.BUSINESS_UNIT IN :businessUnitList \n");
         
@@ -1057,7 +1052,7 @@ public class CriteriaDAO extends BaseDAO{
         } else {
             sb.append(" AND crit.R_STATUS = 'A' \n");
         }
-            
+        sb.append(" AND crit.CRIT_REV = (select max(tr.CRIT_REV) from AM_COMM_CRIT tr where crit.CRIT_CODE = tr.CRIT_CODE and crit.BUSINESS_UNIT = tr.BUSINESS_UNIT) \n");
         if(!isNullorEmpty(critCode)){
            if(critCode.contains("%") || critCode.contains("_")){
                 sb.append(" AND crit.CRIT_CODE like :critCode \n");
