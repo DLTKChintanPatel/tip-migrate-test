@@ -1,4 +1,4 @@
-// LINT_TAG 107F9456C3CBE6C2F646DAFA6012815B728006B51236F093582638D591314AEB
+// LINT_TAG 7F9E31B998E5B961EF260DC93586332549B908E51DEBD4165B5D567457988661
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6387,7 +6387,7 @@ public class ReceivingInspectionService {
                         BigDecimal lotQty = srReceiverList.get(0).getLotQty();
                         String hostOrderNumber = srReceiverList.get(0).getHostOrderNumber();
                         BigDecimal qtyToInsert = riRecordQtyDestroyed.min(lotQty);
-                        saveGHostTables(qtyToInsert, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
+                        processDestroyedQTYForReceiver(qtyToInsert, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
                         riRecordQtyDestroyed = riRecordQtyDestroyed.subtract(qtyToInsert);
                         lotQty = lotQty.subtract(qtyToInsert);
                         if (lotQty.compareTo(BigDecimal.ZERO) == 0) {
@@ -6413,7 +6413,7 @@ public class ReceivingInspectionService {
                     saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecordQtyScrap, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);
                 }
                 if(riRecordQtyDestroyed.compareTo(BigDecimal.ZERO) != 0) {
-                    saveGHostTables(riRecordQtyDestroyed, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);
+                    processDestroyedQTYForReceiver(riRecordQtyDestroyed, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, null);
                 }
             }
         } else {
@@ -6440,7 +6440,7 @@ public class ReceivingInspectionService {
                             riTransToUpdate.add(riTransact.getRiTransactPk());
                             break;
                         case "D":
-                            saveGHostTables(qtySn, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
+                            processDestroyedQTYForReceiver(qtySn, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
                             riTransToUpdate.add(riTransact.getRiTransactPk());
                             break;
                         default:
@@ -6480,7 +6480,7 @@ public class ReceivingInspectionService {
                                 riTransToUpdate.add(riTransact.getRiTransactPk());
                                 break;
                             case "D":
-                                saveGHostTables(qtyToDecrement, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
+                                processDestroyedQTYForReceiver(qtyToDecrement, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
                                 riTransToUpdate.add(riTransact.getRiTransactPk());
                                 break;
                             default:
@@ -6508,7 +6508,7 @@ public class ReceivingInspectionService {
                                 riTransToUpdate.add(riTransact.getRiTransactPk());
                                 break;
                             case "D":
-                                saveGHostTables(qtySn, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
+                                processDestroyedQTYForReceiver(qtySn, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, riTransact.getHostOrderNumber());
                                 riTransToUpdate.add(riTransact.getRiTransactPk());
                                 break;
                             default:
@@ -6601,6 +6601,13 @@ public class ReceivingInspectionService {
                 gHostTransDisp.setModuleCode("RI");
                 gHostTransDisp.setinspId(riRecord.getRisn());
                 gHostTransDisp.setDisposition(riTransact.getAction());
+                if("D".equals(gHostTransDisp.getDisposition())){
+                    if("Accept".equalsIgnoreCase(bu.getMrpDispositionCode())){
+                        gHostTransDisp.setDisposition("A");
+                    }else{
+                        gHostTransDisp.setDisposition("R");
+                    }
+                }
                 gHostTransDisp.setQuantity(riTransact.getQtySn());
                 gHostTransDisp.setBusinessUnit(riRecord.getBusinessUnit());
                 gHostTransDisp.setQaOrderNumber(riRecord.getReceiverNum());
@@ -7679,6 +7686,14 @@ public class ReceivingInspectionService {
 
     public boolean isValidPlanCode(String planCode){
         return "AUTO".equals(planCode) || "Z14".equals(planCode) || "1916".equals(planCode);
+    }
+
+    public void processDestroyedQTYForReceiver(BigDecimal riRecordQtyDestroyed, RiRecord riRecord, List<RiTransact> transactList, RiRecord oldRecord, List<InterfaceProfileToBuDTO> webInterfaceProfiles, GBusinessUnit bu, String hostOrderNumber) throws Exception {
+        if("Accept".equalsIgnoreCase(bu.getMrpDispositionCode())){
+            saveGHostTables(riRecordQtyDestroyed, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
+        }else{
+            saveGHostTables(BigDecimal.ZERO, riRecordQtyDestroyed, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu, hostOrderNumber);
+        }
     }
 
 }
