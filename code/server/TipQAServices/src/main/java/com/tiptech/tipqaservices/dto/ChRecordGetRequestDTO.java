@@ -1,4 +1,4 @@
-// LINT_TAG 23D3D4D9DB67D7742911DC8D49A1569916886F73017E0824D4D06327EAA37968
+// LINT_TAG 76CD1A70B39F26351361AA40588FA22A8AAE709B6AB35709F7400E2C05EFFEC6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,8 +34,8 @@ public class ChRecordGetRequestDTO extends BaseDTO {
         return chnumber;
     }
 
-    public void setChnumber(String chnumber) {
-        this.chnumber = chnumber;
+    public void setChnumber(String chNumber) {
+        this.chnumber = chNumber;
     }
 
     public Long getChTypeRev() {

@@ -1,4 +1,4 @@
-// LINT_TAG A4A460AD6E2038F7A8D676F289565A2A67164582DD3C5905EF0E0EB8418A5388
+// LINT_TAG C571400A9BD99428CD1B6159116FD23029733F8C6B61C2BE9760903DF40205BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,12 +10,10 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.ChAging;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
 import com.tiptech.tipqadatamodel.domain.ChApprovals;
-import com.tiptech.tipqadatamodel.domain.ChClosure;
 import com.tiptech.tipqadatamodel.domain.ChCca;
 import com.tiptech.tipqadatamodel.domain.ChCcaAudit;
+import com.tiptech.tipqadatamodel.domain.ChClosure;
 import com.tiptech.tipqadatamodel.domain.ChClosureAudit;
-import com.tiptech.tipqadatamodel.domain.ChIdentification;
-import com.tiptech.tipqadatamodel.domain.ChIdentificationAudit;
 import com.tiptech.tipqadatamodel.domain.ChComplaint;
 import com.tiptech.tipqadatamodel.domain.ChComplaintAudit;
 import com.tiptech.tipqadatamodel.domain.ChComplaintStd;
@@ -24,6 +22,8 @@ import com.tiptech.tipqadatamodel.domain.ChEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChEvaluationAudit;
 import com.tiptech.tipqadatamodel.domain.ChEvaluationStd;
 import com.tiptech.tipqadatamodel.domain.ChEvaluationStdAudit;
+import com.tiptech.tipqadatamodel.domain.ChIdentification;
+import com.tiptech.tipqadatamodel.domain.ChIdentificationAudit;
 import com.tiptech.tipqadatamodel.domain.ChProcessReport;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.ChProductAudit;
@@ -50,8 +50,6 @@ import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.dto.ChApprovalGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChComplaintFindFormDTO;
 import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
@@ -71,21 +69,6 @@ import com.tiptech.tipqadatamodel.dto.GetChVoidComplaintRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.lang.reflect.InvocationTargetException;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.stream.Collectors;
-
-import static java.util.Objects.isNull;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -102,6 +85,23 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.lang.reflect.InvocationTargetException;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 @Repository(value = "ComplaintHandlingDAO")
 @Transactional
@@ -898,7 +898,28 @@ public class ComplaintHandlingDAO extends BaseDAO {
 //        return response;
 //
 //    }
-    
+
+    public List<ChSerialProduct> getChSerialProductList(long chsn, String aLetter, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChSerialProduct> criteria = builder.createQuery(ChSerialProduct.class);
+        Root<ChSerialProduct> root = criteria.from(ChSerialProduct.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("chsn"), chsn));
+        predicates.add(builder.equal(root.get("chLetter"), aLetter));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.orderBy(builder.asc(root.get("sn")));
+
+        List<ChSerialProduct> rlist = session.createQuery(criteria).getResultList();
+
+        return rlist;
+    }
+
     public ChSerialProduct getChSerialProduct(long chsn, String aLetter, String sn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ChSerialProduct.class);
@@ -1430,6 +1451,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         criteria.select(root).where(
             builder.in(root.get("businessUnit")).value(businessUnits)
         );
+        criteria.orderBy(builder.asc(root.get("chLetterTypeOrder")));
         List<ChStandardLetter> chLetterTypeList = session.createQuery(criteria).getResultList();
         return chLetterTypeList;
     }
