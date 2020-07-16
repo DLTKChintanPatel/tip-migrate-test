@@ -206,6 +206,24 @@ BEGIN
 
 		Execute Immediate
 		'ALTER TABLE STG_BOM_UPPER MODIFY UL_PART_REV VARCHAR2(20 CHAR)';
+		
+		Execute Immediate
+		'ALTER TABLE CORRECT MODIFY CA_PN_REV VARCHAR2(20 CHAR)';
+
+		Execute Immediate
+		'ALTER TABLE CORRECT_HIST MODIFY CA_PN_REV VARCHAR2(20 CHAR)';
+
+		Execute Immediate
+		'ALTER TABLE SN_BOM_LOWER MODIFY LL_PN_REV VARCHAR2(20 CHAR)';
+
+		Execute Immediate
+		'ALTER TABLE NONCONFORM MODIFY NC_PN_REV VARCHAR2(20 CHAR)';
+
+		Execute Immediate
+		'ALTER TABLE NONCONFORM_HIST MODIFY NC_PN_REV VARCHAR2(20 CHAR)';
+
+		Execute Immediate
+		'ALTER TABLE STG_NC_HEADER MODIFY NC_PN_REV VARCHAR2(20 CHAR)';
 
 	  
 	  -- ----------------------------------------------------------------------
