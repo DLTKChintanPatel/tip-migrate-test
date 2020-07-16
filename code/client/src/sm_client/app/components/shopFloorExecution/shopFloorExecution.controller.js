@@ -1,4 +1,4 @@
-// LINT_TAG 6DC9D32B44D78D63061F9A77B5E788E045C9E0DB3B651C0B41FDF3EB870A1738
+// LINT_TAG 8A0FDB5A64F464208C873F5519DCAED8112AB4E68E10FC55DB34A08F6B2BF5F7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8359,6 +8359,7 @@ class ShopFloorExecutionController extends ComponentController {
                 "isRequired":     true,
                 "drawRedBorder":  false,
                 "dataSourceName": "tccData",
+                "maxlength":      20,
                 "bindValue":      "partRevision"
             },
             {

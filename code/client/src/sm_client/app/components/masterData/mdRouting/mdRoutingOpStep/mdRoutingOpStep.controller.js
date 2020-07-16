@@ -1,4 +1,4 @@
-// LINT_TAG 68C08E03A713B904CB535858894CB141199F984ED57E33C952B5C7EBE9E570CC
+// LINT_TAG 53038973BA643BE03A20D8C78190B285B768D66CAA39222CF380021C3B33BCEF
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -115,7 +115,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "launchExternalType":     "N",
                 "routingSequenceId":      self.domain.routingData.routeCode.routingSequenceId,
                 "opControlInspection":    'F',
-                "opControlManufacturing": 'T',
+                "opControlManufacturing": 'F',
                 "opControlOsp":           'F',
                 "fromHost":               'F',
                 "reworkStep":             'F',
@@ -368,7 +368,7 @@ class mdRoutingOpStepController extends mdRoutingController {
             e.data.launchExternalType = "N";
             e.data.routingSequenceId = this.domain.routingData.routeCode.routingSequenceId;
             e.data.opControlInspection = 'F';
-            e.data.opControlManufacturing = 'T';
+            e.data.opControlManufacturing = 'F';
             e.data.opControlOsp = 'F';
             e.data.fromHost = 'F';
         };
@@ -560,12 +560,6 @@ class mdRoutingOpStepController extends mdRoutingController {
                             self.selectedStepCopy = angular.copy(self.selectedStep);
                         }
                         e.setValue(args.value.toUpperCase());
-                        if (args.value == "N" || args.value == "P") {
-                            self.selectedStep.opControlManufacturing = 'T';
-                            self.selectedStep.opControlInspection = 'F';
-                        } else if (args.value == "I" || args.value == "S") {
-                            self.selectedStep.opControlInspection = 'T';
-                        }
                         self.opRecordedEdited = true;
                     };
                 } else if ( e.dataField == 'deptCode' ) {
@@ -763,9 +757,10 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "caption":   lang.SUB_STEP_ORDER
             },
             {
-                "alignment": 'center',
-                "dataField": 'operationCode',
-                "caption":   lang.OPERATION_CODE
+                "alignment":    'center',
+                "dataField":    'operationCode',
+                "caption":      lang.OPERATION_CODE,
+                "allowEditing": false
             },
             {
                 "alignment":    'center',
@@ -966,6 +961,7 @@ class mdRoutingOpStepController extends mdRoutingController {
             this.gridKey.opControlOsp = rows[0].opControlOsp;
             this.gridKey.operationDesc = rows[0].operationDesc;
             this.gridKey.businessUnit = rows[0].businessUnit;
+            this.gridKey.opcodeRevision = rows[0].revision;
             this.opRecordedEdited = true;
         }
     }

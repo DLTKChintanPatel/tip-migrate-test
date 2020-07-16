@@ -1,4 +1,4 @@
-// LINT_TAG 125705998188C117EA784ECEA4353706282BA54543BFC75212E5834700A568E0
+// LINT_TAG 440E66557D18A72CF901FF3E6048AC930753AA8AF6CE5BD7022B472D53D40834
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -544,6 +544,7 @@ class SerialAssignController extends ComponentController {
                 "drawRedBorder":   false,
                 "dataSourceName":  "workOrderData",
                 "bindValue":       "partRevision",
+                "maxlength":       20,
                 "ngBlurEventName": "partRevChanged"
             },
             {
@@ -698,6 +699,7 @@ class SerialAssignController extends ComponentController {
                 "isRequired":     true,
                 "drawRedBorder":  false,
                 "dataSourceName": "tccData",
+                "maxlength":      20,
                 "bindValue":      "partRevision"
             },
             {

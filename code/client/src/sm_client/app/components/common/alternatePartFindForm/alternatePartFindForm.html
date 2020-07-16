@@ -108,7 +108,7 @@
                             <label for="AlternatePart">{{vm.vari[0].SUPPLIER_PART_REVISION}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm " list="supplierPartRevisionMRUList" ng-model="vm.findForm.supplierPartRevision" capitalize="true" name="none" autocomplete="off"/>
+                            <input type="text" maxlength = "20"  class="form-control input-sm " list="supplierPartRevisionMRUList" ng-model="vm.findForm.supplierPartRevision" capitalize="true" name="none" autocomplete="off"/>
                             <datalist id="supplierPartRevisionMRUList">
                                 <option ng-repeat="supplierPartRevisionMRUData in vm.supplierPartRevisionMRUValues" value="{{supplierPartRevisionMRUData}}"></option>
                             </datalist>

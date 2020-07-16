@@ -92,7 +92,7 @@
                     <div class='form-group'>
                         <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulPartRev" type="text" ng-readonly="vm.configurationComplete || vm.lockPartRev(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulPartRev" type="text" ng-disabled="true" name="none" autocomplete="off"/>
+                        <input class="form-control" maxlength = "20" ng-model="vm.snUpperLevel.ulPartRev" type="text" ng-disabled="true" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
@@ -867,7 +867,7 @@
                                 <label ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_REVISION}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6">    
-                                <input class="form-control" ng-model="vm.newTcRecord.ulPartRevision" ng-disabled="vm.domain.snSetup.revFromBomRecv != 'N'" type="text" name="none" autocomplete="off">
+                                <input class="form-control" maxlength = "20" ng-model="vm.newTcRecord.ulPartRevision" ng-disabled="vm.domain.snSetup.revFromBomRecv != 'N'" type="text" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">

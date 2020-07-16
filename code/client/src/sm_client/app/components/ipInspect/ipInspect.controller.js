@@ -1,4 +1,4 @@
-// LINT_TAG 1DBDFAB9126C58209375CFFA8031846BEEA6D41C7B26F35F2F8A7A514B4AEFD2
+// LINT_TAG F1ADFECA285D6F166724A8C5032267A60017F4257AC386EB609F31B1ED2AD586
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -756,7 +756,7 @@ class IpInspectController extends ComponentController {
                 "drawRedBorder":  false,
                 "dataSourceName": "newRec",
                 "bindValue":      "partRevision",
-                "maxlength":      "10"
+                "maxlength":      "20"
             },
             {
                 "id":                "operationCode",

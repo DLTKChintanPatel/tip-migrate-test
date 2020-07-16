@@ -1,4 +1,4 @@
-// LINT_TAG 1332D238C79B2A6E37D3E2402771C749B7F5EB4BBD63B12EE36603B01B59D356
+// LINT_TAG 84428DDE3DD267557D05E8846862A2B0EB0D02A8F5BB209B215C506260C68B06
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -178,8 +178,9 @@ class CaListController extends CorrectiveActionController {
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
-
-        gridConfig.customizeColumns = (columns) => {
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, index) => {
+            superCustomizeColumns(columns, index);
             let detailedColumns = self.caListService.getDetailedPartListGridColumns( vari[0] );
             for (let column of gridConfig.columns) {
                 for (let detailedColumn of detailedColumns) {

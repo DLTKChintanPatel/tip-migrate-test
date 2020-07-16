@@ -1,4 +1,4 @@
-// LINT_TAG 24BFDD381F80C0944F479391F3E5E097EDFA1A497F064E77D884D789076BB300
+// LINT_TAG 444E3B38CA7CD24813E08037601615BD3E4884C6A0133FEAE352E669B7529E07
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -545,10 +545,7 @@ class NonTraceableResultController extends RIResultController {
         if (this.warningModalOpened) {
             return;
         }
-        if (!Number.isInteger(this.quantities[change])) {
-            this.quantities[change] = 0;
-            this.quantities[newQty] = 0;
-        } else if ((this.domain.modifiedRiIdentRec.riRecord[current] + this.quantities[change]) < 0) {
+        if ((this.domain.modifiedRiIdentRec.riRecord[current] + this.quantities[change]) < 0) {
             this.warningModalOpened = true;
             this.showWarningMessages("NEW_LESS_THEN_ZERO").then(()=>{
                 this.warningModalOpened = false;

@@ -1,4 +1,4 @@
-// LINT_TAG 8DE5EF7FC1D13C5C3342065930142C18031C7733684ED3AA8D7DE851D4CED775
+// LINT_TAG 72ADF7CA9FFB5A5CBA9ACEFD615A5B2C661DF37D6249951EC10DF68C5C3D174A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2399,7 +2399,7 @@ class NcIdentificationController extends NonconformanceController {
 
         // Tool related fields use the same Validate rule
         this.setElementState("ncToolNum", this.ncType.lockGageCode, this.ncType.gageValidate, "F");
-        this.setElementState("ncToolDesc", "T",this.ncType.activateGtFieldSection == 'T' ? 'O':'D' , "F");
+        this.setElementState("ncToolDesc", "T", this.ncType.activateGtFieldSection == 'T' ? 'O' : 'D', "F");
 
         this.setElementState("gtCommRefNum", "T", this.ncType.gtCommRefValidate, "F");
 
@@ -2635,7 +2635,7 @@ class NcIdentificationController extends NonconformanceController {
         }
     }
 
-    getGtMasterRecord(ncToolNum){
+    getGtMasterRecord(ncToolNum) {
         let params = {
             "toolNum":      ncToolNum,
             "businessUnit": this.userData.businessUnit
@@ -3217,7 +3217,7 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":              true, // never editable
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncPnRev",
-            "maxlength":               10,
+            "maxlength":               20,
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   true,
             "isLookupIconVisible":     false,
@@ -3893,7 +3893,7 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.ncStatus = 'NEW';
         }
 
-        if(this.ncRecord.ncToolNum) {
+        if (this.ncRecord.ncToolNum) {
             this.getGtMasterRecord(this.ncRecord.ncToolNum);
         }
         this.formatDate();

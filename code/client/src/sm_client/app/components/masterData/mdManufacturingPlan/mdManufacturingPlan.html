@@ -113,7 +113,7 @@
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
-            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partRevision"
+            <input type="text" class="form-control input-sm" maxlength = "20" ng-model="vm.domain.currentSelectedRecord.partRevision"
                 readonly>
         </div>
     </div>

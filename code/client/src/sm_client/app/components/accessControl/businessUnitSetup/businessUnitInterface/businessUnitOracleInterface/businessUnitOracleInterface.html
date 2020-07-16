@@ -104,6 +104,16 @@
                         </label>
                     </div>
                 </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            {{vm.vari[0].MRP_DISPOSITION_CODE_FOR_DISPOSITION}}
+                            <select class="form-control" ng-options="option.value as option.label for option in vm.mrpDispositionCode"
+                                    ng-model="vm.domain.currentBuRecord.mrpDispositionCode" ng-change="vm.dataModified()"
+                                    ng-disabled="vm.screenIsViewOnly" />
+                        </label>
+                    </div>
+                </div>
             </fieldset>
         </div>
     </div>

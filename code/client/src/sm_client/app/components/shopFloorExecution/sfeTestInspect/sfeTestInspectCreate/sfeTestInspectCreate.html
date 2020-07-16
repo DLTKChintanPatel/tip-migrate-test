@@ -161,7 +161,7 @@
                 <div class="col-lg-4 col-md-4 col-sm-12">
                     <div>
                         <label for="" ng-hide="vm.hideWorkOrderPartRev">{{vm.vari[0].WORK_ORDER_PART_REV}}</label>
-                        <input class="form-control input-sm" id="woPartRev" ng-model="vm.dataObject.gWorkOrders.partRevision" readonly ng-hide="vm.hideWorkOrderPartRev" ng-disabled="vm.inspectionViewOnly">
+                        <input class="form-control input-sm" id="woPartRev" maxlength = "20" ng-model="vm.dataObject.gWorkOrders.partRevision" readonly ng-hide="vm.hideWorkOrderPartRev" ng-disabled="vm.inspectionViewOnly">
                     </div>
                     <div>
                         <label for="" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'">{{vm.vari[0].INSPECTION_PART_REV}}</label><span ng-show="vm.validations.inspPartRev.required" class="required">*</span>
@@ -675,7 +675,7 @@
                 <div class="row">
                     <div class="col-sm-7">
                         <label for="”txtulPartRev">{{vm.vari[0].UPPER_LEVEL_PART_REVISION}}:</label>
-                        <input type="text" class="" id="”txtulPartRev" ng-model="vm.BOMulPartRev" ng-readonly="true" capitalize="true" name="”txtulPartRev" autocomplete="off">
+                        <input type="text" class="" id="”txtulPartRev" maxlength = "20" ng-model="vm.BOMulPartRev" ng-readonly="true" capitalize="true" name="”txtulPartRev" autocomplete="off">
                     </div>
                     <div class="col-sm-5">
                         <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}" ng-click="vm.clickCancelBOMRevision()">
