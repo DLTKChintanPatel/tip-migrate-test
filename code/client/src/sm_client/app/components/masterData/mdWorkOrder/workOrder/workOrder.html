@@ -38,7 +38,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="partRevision" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
-                <input class="form-control  input-sm" maxlength="10" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.partRevision" capitalize="true">
+                <input class="form-control  input-sm" maxlength="20" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.partRevision" capitalize="true">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="snPattern" ng-mouseenter="vm.openHelpInfo('SN_Pattern_Format', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>

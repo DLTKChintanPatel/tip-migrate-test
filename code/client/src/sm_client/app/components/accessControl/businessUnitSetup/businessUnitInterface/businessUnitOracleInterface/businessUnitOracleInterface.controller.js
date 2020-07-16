@@ -1,4 +1,4 @@
-// LINT_TAG EE3BA8592917C43CD275D3914533D326EA14BA5BA78730C80088245AEE6535B8
+// LINT_TAG 58F3CD0776A6094C39D4EEC6BAB03E17A41C66BDD6268B0D13722D7DD3B414A1
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
@@ -11,6 +11,16 @@ class businessUnitOracleInterfaceController extends BusinessUnitSetupController 
         this.domain = businessUnitSetupDomain;
         this.businessUnitOracleInterfaceService = businessUnitOracleInterfaceService;
         this.loadData();
+        this.mrpDispositionCode = [
+            {
+                "value": 'Reject',
+                "label": this.vari[0].REJECT
+            },
+            {
+                "value": 'Accept',
+                "label": this.vari[0].ACCEPT
+            }
+        ];
 
         let self = this;
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {

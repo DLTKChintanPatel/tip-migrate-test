@@ -47,9 +47,9 @@
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].PART_REVISION}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.partRevision" ng-disabled = "vm.findForm.disablePartRevision"  name="none" autocomplete="off"/>
+                                <input type="text" class="form-control" maxlength = "20" ng-model="vm.findForm.partRevision" ng-disabled = "vm.findForm.disablePartRevision"  name="none" autocomplete="off"/>
                             </div>
-                        </div>
+                        </div> 
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].SERIAL_NUMBER}}</label>

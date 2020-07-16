@@ -64,7 +64,7 @@
             </div>
             <div class="col-md-4">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
-                <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.partRevision" class="form-control" name="none" autocomplete="off">
+                <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.partRevision" class="form-control" maxlength = "20" name="none" autocomplete="off">
             </div>
             <div class="col-md-4 has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>

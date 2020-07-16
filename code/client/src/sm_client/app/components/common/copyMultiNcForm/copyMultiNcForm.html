@@ -135,7 +135,7 @@
                         </div>
                         <div class="col-md-1 col-sm-3" ng-hide="vm.typeCode.pnValidate == 'D'">
                             <label >{{vm.vari[0].PART_REVISION}}</label><span ng-show="vm.typeCode.forcePartRevision == 'T'" class="required">*</span>
-                            <input id="ncPnRev" type="text" class="form-control input-sm" ng-model="vm.newNc.ncPnRev" ng-class="[{'required-field': vm.redBorder['ncPnRev']}]" ng-change="vm.setChanged()" name="ncPnRev" autocomplete="off"/>
+                            <input id="ncPnRev" maxlength = "20" type="text" class="form-control input-sm" ng-model="vm.newNc.ncPnRev" ng-class="[{'required-field': vm.redBorder['ncPnRev']}]" ng-change="vm.setChanged()" name="ncPnRev" autocomplete="off"/>
                         </div>
                         <div class="col-md-2 col-sm-6" ng-hide="vm.typeCode.contractValidate == 'D'">
                             <label >{{vm.vari[0].CONTRACT}}</label>

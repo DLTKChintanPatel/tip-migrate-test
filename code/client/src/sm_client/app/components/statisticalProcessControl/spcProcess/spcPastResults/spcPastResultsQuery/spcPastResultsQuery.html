@@ -41,7 +41,7 @@
                     <label ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
                 </div>
                 <div class="col-sm-4 input-group add-on has-feedback">
-                    <input type="text" class="form-control input" ng-model="vm.domain.query.partRevision" capitalize="true" name="none" autocomplete="off">
+                    <input type="text" class="form-control input" maxlength = "20" ng-model="vm.domain.query.partRevision" capitalize="true" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row equal-margin">

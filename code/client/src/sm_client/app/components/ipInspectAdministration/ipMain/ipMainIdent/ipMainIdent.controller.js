@@ -1,4 +1,4 @@
-// LINT_TAG C3A8E943DAAE48293E46CBBA1A5F6756285E57DC330D772B669B5947798D7C4A
+// LINT_TAG 35353397134000C48116DE5361B84D63F15B70ECDEA7A6F99AF6AFC3ACD7A9BC
 'use strict';
 
 import $log from 'hlog';
@@ -810,6 +810,7 @@ class IpMainIdentController extends IpMainController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "partRevision",
+                "maxlength":         20,
                 "ngChangeEventName": "valChanged"
             },
             {

@@ -1,4 +1,4 @@
-// LINT_TAG E7EB9FA87A64C090C294DFE69C97D172376D6255D8D179AD6605F982334B19E2
+// LINT_TAG 808EDA3D1731E7B41CE60BAE2CB9CF199D6FFF0AA7349E4D796AC378046D9721
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -299,7 +299,7 @@ class RIInitiationController extends ReceivingInspectionController {
                 "isRequired":              false,
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['partRevision'],
                 "dataSourceName":          "inspectionParams",
-                "maxlength":               255,
+                "maxlength":               20,
                 "bindValue":               "partRevision",
                 "ngChangeEventName":       "",
                 "isLockIconVisible":       false,

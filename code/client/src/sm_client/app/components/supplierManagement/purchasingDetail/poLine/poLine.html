@@ -63,7 +63,7 @@
                     <label for="partRevision" style="float:right" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="partRevision" ng-model="vm.poLineService.currentPOLine.partRevision" name="none" autocomplete="off">
+                    <input type="text" readonly class="form-control input-sm" id="partRevision" maxlength = "20" ng-model="vm.poLineService.currentPOLine.partRevision" name="none" autocomplete="off">
                 </div>
                 <div class="col-sm-5">
                     <label for="altPartNumber" style="float:right" ng-mouseenter="vm.openHelpInfo('Alternate_Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALT_PART_NUMBER}}</label>

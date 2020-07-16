@@ -1,4 +1,4 @@
-// LINT_TAG 4C6257F9AB0CF216F4C24A46379FEA9ECC80F52E400A7698F2C46FDE912BFC7F
+// LINT_TAG 282800D939361F2C23E8E24B1C1B077CC18CD2437D171B4A20EA997804248F9A
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -418,6 +418,7 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "partRevision",
+                "maxlength":         20,
                 "ngChangeEventName": "valChanged"
             },
             {

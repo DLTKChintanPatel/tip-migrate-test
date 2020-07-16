@@ -1,4 +1,4 @@
-// LINT_TAG 7CAFF493CC3DA1D11B14F7AC783C03CBC0E46277C8397CFB7CDFF9101E33B85B
+// LINT_TAG E00EB380DDE38F047ECDE5D5A90A2BAE8A5E00486195B7EE260D3977C85C2CA8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -150,7 +150,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             "operationCode":          '',
             "routingSequenceId":      self.domain.routingData.gRouteCode.routingSequenceId,
             "opControlInspection":    'F',
-            "opControlManufacturing": 'T',
+            "opControlManufacturing": 'F',
             "opControlOsp":           'F',
             "fromHost":               'F',
             "reworkStep":             'F'
@@ -452,7 +452,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             e.data.launchExternalType = "N";
             e.data.routingSequenceId = this.domain.routingData.gRouteCode.routingSequenceId;
             e.data.opControlInspection = 'F';
-            e.data.opControlManufacturing = 'T';
+            e.data.opControlManufacturing = 'F';
             e.data.opControlOsp = 'F';
             e.data.fromHost = 'F';
         };
@@ -691,12 +691,6 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                             self.selectedStep.opControlInspection = false;
                             self.selectedStep.opControlManufacturing = true;
                             self.selectedStep.opControlOsp = false;
-                        }
-                        if (args.value == "N" || args.value == "P") {
-                            self.selectedStep.opControlManufacturing = 'T';
-                            self.selectedStep.opControlInspection = 'F';
-                        } else if (args.value == "I" || args.value == "S") {
-                            self.selectedStep.opControlInspection = 'T';
                         }
                     };
                 } else if ( e.dataField == 'deptCode' ) {

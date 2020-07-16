@@ -167,7 +167,7 @@
                 <div class="col-lg-4 col-md-4 col-sm-12">
                     <div>
                         <label for="" ng-hide="vm.hidePartRevision">{{vm.vari[0].PART_REVISION}}</label>
-                        <input class="form-control input-sm" id="partRev" size="20" ng-model="vm.dataObject.itemMasterPartRev" readonly ng-hide="vm.hidePartRevision" ng-disabled="vm.inspectionViewOnly">
+                        <input class="form-control input-sm" id="partRev" maxlength = "20" size = "20" ng-model="vm.dataObject.itemMasterPartRev" readonly ng-hide="vm.hidePartRevision" ng-disabled="vm.inspectionViewOnly">
                     </div>
                     <div>
                         <label for="">{{vm.vari[0].INSPECTION_QTY}}</label>
@@ -178,11 +178,11 @@
                 <div class="col-lg-4 col-md-4 col-sm-12">
                     <div ng-if="!vm.dataObject.isSerialOnly">
                         <label for="" ng-hide="vm.hideWorkOrderPartRev">{{vm.vari[0].WORK_ORDER_PART_REV}}</label>
-                        <input class="form-control input-sm" id="woPartRev" ng-model="vm.dataObject.workOrderpartRevision" readonly ng-hide="vm.hideWorkOrderPartRev" ng-disabled="vm.inspectionViewOnly">
+                        <input class="form-control input-sm" id="woPartRev" maxlength = "20" ng-model="vm.dataObject.workOrderpartRevision" readonly ng-hide="vm.hideWorkOrderPartRev" ng-disabled="vm.inspectionViewOnly">
                     </div>
                     <div>
                         <label for="" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'">{{vm.vari[0].INSPECTION_PART_REV}}</label><span ng-show="vm.validations.inspPartRev.required" class="required">*</span>
-                        <input class="form-control  input-sm" id="inspRev" ng-model="vm.dataObject.inspPartRevision" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'" ng-disabled="vm.inspectionViewOnly" capitalize="true">
+                        <input maxlength = "20" class="form-control  input-sm" id="inspRev" ng-model="vm.dataObject.inspPartRevision" ng-hide="vm.dataObject.snSetup.showInspectionPartRev === 'F'" ng-disabled="vm.inspectionViewOnly" capitalize="true">
                     </div>
                 </div>
             </div>
@@ -693,7 +693,7 @@
                 <div class="row">
                     <div class="col-sm-7">
                         <label for="”txtulPartRev">{{vm.vari[0].UPPER_LEVEL_PART_REVISION}}:</label>
-                        <input type="text" class="" id="”txtulPartRev" ng-model="vm.BOMulPartRev" ng-readonly="true" capitalize="true" name="”txtulPartRev" autocomplete="off">
+                        <input type="text" class="" maxlength = "20" id="”txtulPartRev" ng-model="vm.BOMulPartRev" ng-readonly="true" capitalize="true" name="”txtulPartRev" autocomplete="off">
                     </div>
                     <div class="col-sm-5">
                         <button type="button" class="btn input-sm" id="cancel" ng-class="{true: 'btn-primary', false: 'btn-default'}" ng-click="vm.clickCancelBOMRevision()">

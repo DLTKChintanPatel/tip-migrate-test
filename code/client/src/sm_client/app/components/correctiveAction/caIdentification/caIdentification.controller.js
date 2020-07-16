@@ -1,4 +1,4 @@
-// LINT_TAG 9CF413D8B2379E6BBC28146367D8FE38A0F3BBF03A32CEF542EB7B0289414E6C
+// LINT_TAG A6321E7EEDCC2EB4A1A3DF4C5CA446BD707CF9840D7A015B005BE7B4AC47C0F3
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -698,7 +698,7 @@ class CaIdentificationController extends CorrectiveActionController {
             "drawRedBorder":           false,
             "dataSourceName":          "caRecord",
             "bindValue":               "caPnRev",
-            "maxlength":               10,
+            "maxlength":               20,
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,

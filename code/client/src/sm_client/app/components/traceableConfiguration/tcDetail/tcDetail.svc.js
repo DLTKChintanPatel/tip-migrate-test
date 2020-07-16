@@ -1,4 +1,4 @@
-// LINT_TAG 123CCB09B02A900BFD13FE165D6159168B990D1F8B6CCEA553F3DC111BE8E561
+// LINT_TAG 7B7AAEFD4F214A51A974653403DDE60B77EB4676BDF300C16998CFB0B0F65D59
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -887,6 +887,7 @@ class tcDetailService {
                 "isRequired":     true,
                 "drawRedBorder":  false,
                 "dataSourceName": "tccData",
+                "maxlength":      20,
                 "bindValue":      "partRevision"
             },
             {

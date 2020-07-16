@@ -1,4 +1,4 @@
-// LINT_TAG 942E4370485DE6E011A0BE34184382B579CD3F1E25E888415054AC66A2E9B2A7
+// LINT_TAG 8DC868AB55FE128D42FA6F2504E9B1EA960BE2116D216AF2EF5F03C95EA3E279
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -1453,7 +1453,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "isRequired":              false,
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['partRevision'],
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
+                "maxlength":               20,
                 "bindValue":               "partRevision",
                 "ngChangeEventName":       "valueChanged",
                 "isLockIconVisible":       false,

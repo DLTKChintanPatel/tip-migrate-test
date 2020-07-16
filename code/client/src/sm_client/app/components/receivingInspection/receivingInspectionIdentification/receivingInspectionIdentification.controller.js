@@ -1,4 +1,4 @@
-// LINT_TAG F99FA04325629C842D60EE27A952A3672B09D66C2D604BCDF3E708BE307F0583
+// LINT_TAG 2ACE8184428196D085461E69FEC34754B33EA813AE879DECF435CEFFFCB964C5
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -1271,7 +1271,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isRequired":              false,
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['partRevision'],
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
+                "maxlength":               20,
                 "bindValue":               "partRevision",
                 "ngChangeEventName":       "valueChanged",
                 "isLockIconVisible":       false,
