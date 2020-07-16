@@ -1,4 +1,4 @@
-// LINT_TAG 40ADB40A2ABE4617826F3BEAE3A35B551026084D20005B442E270C6F65B3A152
+// LINT_TAG 45A154EAED42E258E8892C79366E39CA069BDF48B1E8CDAEEC6FC6E85AE34092
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -168,6 +168,7 @@ import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetter
 import chProcessReportType from './complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType';
 import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
 import chVoidComplaint from './complaintHandling/chAdministration/chGeneral/chVoidComplaint/chVoidComplaint';
+import './complaintHandling/chAdministration/chReports/chReports';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
 import './workOrderTraveller/workOrderTraveller';
@@ -327,6 +328,7 @@ export default angular.module('app.components', [
     'app.rimaintenance',
     'app.cacategory',
     'app.chlettertype',
+    'app.chreports',
     'app.cahumanfactorycategory',
     'app.cariskassessmentlevel',
     chProcessReportType.name,

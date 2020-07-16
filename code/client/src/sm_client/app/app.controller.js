@@ -1,4 +1,4 @@
-// LINT_TAG C323D44C98A0ADE16A5E75CF53BEC085272ADC189A38811551D12EF8D9DC84F6
+// LINT_TAG CC7E583B66AC8FE4E8618042444927BE8A01A3F4857EE6B148B852367CD5A0B3
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4267,9 +4267,50 @@ class AppController extends ComponentController {
                             }
                         ]
                     },
-                    /*{
-                        "menuName": lang.REPORTS
-                    },*/
+                    {
+                        "menuName": lang.REPORTS,
+                        "ul":       [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPage('CHfrmChStandardLetterRpt504'),
+                                        "name":       lang.CH_LETTER,
+                                        "url":        "app.chreports.chletter",
+                                        "parentName": "app.chreports.chletter",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChStandardLetterRpt504 ? this.userData.menuAccessMap.CHfrmChStandardLetterRpt504.accessType : "N")
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CHfrmChListingRpt504'),
+                                        "name":       lang.CH_LISTING,
+                                        "url":        "app.chreports.chlisting",
+                                        "parentName": "app.chreports.chlisting",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChListingRpt504 ? this.userData.menuAccessMap.CHfrmChListingRpt504.accessType : "N")
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CHfrmChParetoRpt504'),
+                                        "name":       lang.CH_PARETO,
+                                        "url":        "app.chreports.chpareto",
+                                        "parentName": "app.chreports.chpareto",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChParetoRpt504 ? this.userData.menuAccessMap.CHfrmChParetoRpt504.accessType : "N")
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CHfrmChRelaChToCaRpt504'),
+                                        "name":       lang.CH_TO_CA_RELATION,
+                                        "url":        "app.chreports.chtocarelation",
+                                        "parentName": "app.chreports.chtocarelation",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChRelaChToCaRpt504 ? this.userData.menuAccessMap.CHfrmChRelaChToCaRpt504.accessType : "N")
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CHfrmChRelaChToNcRpt504'),
+                                        "name":       lang.CH_TO_NC_RELATION,
+                                        "url":        "app.chreports.chtoncrelation",
+                                        "parentName": "app.chreports.chtoncrelation",
+                                        "accessType": (this.userData.menuAccessMap.CHfrmChRelaChToNcRpt504 ? this.userData.menuAccessMap.CHfrmChRelaChToNcRpt504.accessType : "N")
+                                    }
+                                ]
+                            }
+                        ]
+                    },
                     {
                         "menuName": lang.ADMINISTRATION,
                         "ul":       [

@@ -1,5 +1,5 @@
 
-// LINT_TAG 8F0043B4FA83263F0E2A47D09DAFDA1DA61B3A0E009E1C8495B100790B4BDB03
+// LINT_TAG A434AC1B20BC8EFBD33EB699E4E20932AED0C5D760222DAF710ED11E7649CE5F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2584,6 +2584,10 @@ class DataService {
 
     getChTypeList(params) {
         return this.doPut('ch/getChTypes', params);
+    }
+
+    getAllChTypeList(params) {
+        return this.doPut('ch/getAllChTypeList', params);
     }
 
     getChTypeHistory(params) {
@@ -7109,6 +7113,10 @@ class DataService {
         return this.doPut('ch/getChLetterTypeList', params);
     }
 
+    checkChIdentification(params) {
+        return this.doPut('ch/checkIdentification', params);
+    }
+
     updateSaveChLetterType(params) {
         return this.doPut('ch/updateSaveChLetterType', params);
     }
@@ -8544,6 +8552,26 @@ class DataService {
 
     dmPrintReportHeader(params) {
         return this.doPut("dm/printReportHeader", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getChLetterReport(params) {
+        return this.doPut("ch/getLetterReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getChListingReport(params) {
+        return this.doPut("ch/getListingReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getChParetoReport(params) {
+        return this.doPut("ch/getParetoReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getChToCaRelationReport(params) {
+        return this.doPut("ch/getCaRelationReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getChToNcRelationReport(params) {
+        return this.doPut("ch/getNcRelationReport", params, undefined, { "responseType": "arraybuffer" });
     }
 
     printIpLabel(params) {
