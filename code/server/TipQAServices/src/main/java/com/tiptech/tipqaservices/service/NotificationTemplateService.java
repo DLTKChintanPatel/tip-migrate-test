@@ -1,4 +1,4 @@
-// LINT_TAG C70C57987469F1280ABAA0AD9108FE32E2DB36559A36FC99EFC0C2A850891315
+// LINT_TAG 9D7816F6A4547B8645ABC096021C6D685DCE8A2EC48D664850C73C9B1CEC3BFB
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -880,16 +880,21 @@ public class NotificationTemplateService {
         return str == null ? "" : str;
     }
 
+    public boolean writeEmailRecordForCa(Correct caRecord, String templateDescription, String comments,
+                                         boolean escalation, String toId, String ccLoginId, boolean taskAssignee, boolean isProcessing) throws  Exception{
+        return writeEmailRecordForCa(caRecord, templateDescription,  comments, escalation, toId, ccLoginId, taskAssignee, isProcessing, null, null);
+    }
+
     @Transactional
     public boolean writeEmailRecordForCa(Correct caRecord, String templateDescription, String comments,
-                                         boolean escalation, String toId, String ccLoginId, boolean taskAssignee, boolean isProcessing) throws Exception {
+                                         boolean escalation, String toId, String ccLoginId, boolean taskAssignee, boolean isProcessing, String taskCode, String taskDescription) throws Exception {
         boolean res = false;
         Transaction tx = null;
         try (org.hibernate.Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
-            res = writeEmailRecordForCa(session, caRecord, templateDescription, comments, escalation, toId, ccLoginId, taskAssignee, isProcessing);
+            res = writeEmailRecordForCa(session, caRecord, templateDescription, comments, escalation, toId, ccLoginId, taskAssignee, isProcessing, taskCode, taskDescription);
 
             tx.commit();
         } catch (Exception e) {
@@ -1046,7 +1051,7 @@ public class NotificationTemplateService {
 
     public boolean writeEmailRecordForCa(org.hibernate.Session session, Correct caRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
-                                         String ccLoginId, boolean taskAssignee, boolean isProcessing) throws Exception {
+                                         String ccLoginId, boolean taskAssignee, boolean isProcessing, String taskCode, String taskDescription) throws Exception {
         boolean result = false;
         if (caRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
@@ -1150,7 +1155,7 @@ public class NotificationTemplateService {
             }
 
             result = sendCaEmail(notificationTemplate, templateDescription, escalation, caRecord, emailOptions, rtype,
-                    comments, primaryLogins, ccLogins, emailByLogin, nameByLogin);
+                    comments, primaryLogins, ccLogins, emailByLogin, nameByLogin, taskCode, taskDescription);
 
             if (!escalation && isProcessing) {
                 GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
@@ -1183,9 +1188,20 @@ public class NotificationTemplateService {
                                 boolean escalation, Correct caRecord, TEmailOptions emailOptions, String rtype,
                                 String comments, Set<String> primaryLogins, Set<String> ccLogins,
                                 Map<String, String> emailByLogin, Map<String, String> nameByLogin) throws SQLException {
+
+        return sendCaEmail(notificationTemplate, templateDescription, escalation, caRecord, emailOptions, rtype,
+                 comments, primaryLogins, ccLogins, emailByLogin, nameByLogin, null, null);
+
+
+    }
+
+    private boolean sendCaEmail(GNotificationTemplate notificationTemplate, String templateDescription,
+                                boolean escalation, Correct caRecord, TEmailOptions emailOptions, String rtype,
+                                String comments, Set<String> primaryLogins, Set<String> ccLogins,
+                                Map<String, String> emailByLogin, Map<String, String> nameByLogin, String taskCode, String taskDescription) throws SQLException {
         if (!primaryLogins.isEmpty()) {
             String formattedWhoResp = formatWhoResp(primaryLogins, emailByLogin, nameByLogin);
-            populateTemplateFieldsForCA(notificationTemplate, caRecord, comments, emailOptions, formattedWhoResp);
+            populateTemplateFieldsForCA(notificationTemplate, caRecord, comments, emailOptions, formattedWhoResp, taskCode, taskDescription);
 
             String sep = System.lineSeparator();
             String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
@@ -1304,11 +1320,11 @@ public class NotificationTemplateService {
     }
 
     public void populateTemplateFieldsForCA(GNotificationTemplate template, Correct caRecord, String comments,
-                                            TEmailOptions emailOptions, String formattedWhoResp) {
+                                            TEmailOptions emailOptions, String formattedWhoResp, String taskCode, String taskDescription) {
         template.setContentText(populateFieldsForCA(template.getContentText(), caRecord, false, comments, emailOptions,
-                formattedWhoResp));
+                formattedWhoResp, taskCode, taskDescription));
         template.setSubject(
-                populateFieldsForCA(template.getSubject(), caRecord, true, comments, emailOptions, formattedWhoResp));
+                populateFieldsForCA(template.getSubject(), caRecord, true, comments, emailOptions, formattedWhoResp, taskCode, taskDescription));
         // to handle default notifications
         if ("SMTP_USERNAME".equals(template.getFromEmail())) {
             template.setFromEmail(emailOptions.smtpUserName);
@@ -1316,7 +1332,7 @@ public class NotificationTemplateService {
     }
 
     public String populateFieldsForCA(String text, Correct caRecord, boolean forSubject, String comments,
-                                      TEmailOptions emailOptions, String formattedWhoResp) {
+                                      TEmailOptions emailOptions, String formattedWhoResp, String taskCode, String taskDescription) {
 
         if (text.contains(generateKeyForFields("Record Link"))) {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
@@ -1348,6 +1364,9 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields("Work Order"), sanitizeString(caRecord.getWorkOrder()));
         text = text.replace(generateKeyForFields("PO Number"), sanitizeString(caRecord.getCaPo()));
         text = text.replace(generateKeyForFields("Project"), sanitizeString(caRecord.getCaProject()));
+        text = text.replace(generateKeyForFields("Task Code"), sanitizeString(taskCode));
+        text = text.replace(generateKeyForFields("Task Description"), sanitizeString(taskDescription));
+
         if (!forSubject) {
             // Extra fields to support default Notifications
             text = text.replace(generateKeyForFields("CORRECT.CA_WHO_RESP"), sanitizeString(caRecord.getCaWhoResp()));
