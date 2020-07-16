@@ -1,4 +1,4 @@
-// LINT_TAG 83289167187631F9D7244AF487FAD9BE0D863286098DBA797147A59D501B36E9
+// LINT_TAG 9F8D87EC92810B740F35F83C120D9A2AA2379049A90499254D709A300D0CCA72
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -13,6 +13,7 @@ class CaTaskPlanController extends CorrectiveActionController {
         super( 'caTaskPlan', dataService, correctiveactiondomain, caTaskPlanService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile);
         this.fromState = $stateParams.fromState;
         this.state = $state;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.caTaskPlanService = caTaskPlanService;
         this.caTaskPlanGridContainer = 'caTaskPlanGridContainer';
         this.caCodesGridContainer = 'caCodesGridContainer';
@@ -364,7 +365,9 @@ class CaTaskPlanController extends CorrectiveActionController {
             let dataGrid = getGridInstance( this.caTaskPlanGridContainer );
             dataGrid.saveEditData().then( () => {
                 this.saveTaskPlans().then( () => {
-                    this.changeStateOnSaveOrCancel();
+                    if (!this.validFail) {
+                        this.changeStateOnSaveOrCancel();
+                    }
                 } );
             } );
         }
@@ -427,8 +430,21 @@ class CaTaskPlanController extends CorrectiveActionController {
     }
 
     saveTaskPlans ( hideLoadPanel, cleanup ) {
+        let deferred = this.$q.defer();
+        deferred.resolve([]);
+        this.validFail = false;
         $log.info( 'saveTaskPlans' );
         if ( this.isModified ) {
+            for (let i = 0; i < this.caTaskPlanGridData.length; i++) {
+                if (!this.isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) && this.caData.caTypes.caTypeExt.reqTaskActionDueDate == "T"
+                && this.isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue)) {
+                    let message = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE");
+                    message = message.replace("%1%", this.caTaskPlanGridData[i].correctCode);
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.validFail = true;
+                    return deferred.promise;
+                }
+            }
             this.dateToString();
             this.fillMemoText();
             let request = {
@@ -475,8 +491,6 @@ class CaTaskPlanController extends CorrectiveActionController {
                     } );
             }
         } else {
-            let deferred = this.$q.defer();
-            deferred.resolve([]);
             return deferred.promise;
         }
     }
