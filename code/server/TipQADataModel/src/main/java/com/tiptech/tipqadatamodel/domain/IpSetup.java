@@ -1,4 +1,4 @@
-// LINT_TAG AF027C7D7C2AE1A8F17294EC794D642BC6BEE94DD0E91421F0CFDDD386F7A061
+// LINT_TAG E1F7BF0C369431E324A6FEC166E2DF813B2396EAE53441BAD6D19190C4546C93
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -350,7 +350,7 @@ public class IpSetup  extends DomainBase {
     }
     
     public void setIpInitAutoLevel(String ipInitAutoLevel) {
-        if(ipInitAutoLevel == null || ipInitAutoLevel.length() <= 4) {
+        if(ipInitAutoLevel == null || ipInitAutoLevel.length() <= 20) {
             this.ipInitAutoLevel = ipInitAutoLevel;
         }
     }

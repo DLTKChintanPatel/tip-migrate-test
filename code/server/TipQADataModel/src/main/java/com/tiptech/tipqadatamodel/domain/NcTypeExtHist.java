@@ -1,4 +1,4 @@
-// LINT_TAG BA6BF09FBD245C3FD8A96854EC0BC9A09249F5097A72D5BE8A62543AB379CA04
+// LINT_TAG DA5DC0D9586B00926CCF16932356F4CFE9F26059B365E1C94FA84F53729CD706
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,8 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import java.math.BigDecimal;
 
 /**
  *
@@ -45,6 +47,7 @@ public class NcTypeExtHist {
     private String appliesToSfeIp;
     private String appliesToSfeSn;
     private String appliesToShopFloor;
+    private BigDecimal autoCloseBelowExtendedCost;
 
     // one-to-one
     @JsonIgnore
@@ -320,5 +323,13 @@ public class NcTypeExtHist {
 
     public void setAppliesToShopFloor(String appliesToShopFloor) {
         this.appliesToShopFloor = appliesToShopFloor;
+    }
+
+    public BigDecimal getAutoCloseBelowExtendedCost() {
+        return autoCloseBelowExtendedCost;
+    }
+
+    public void setAutoCloseBelowExtendedCost(BigDecimal autoCloseBelowExtendedCost) {
+        this.autoCloseBelowExtendedCost = autoCloseBelowExtendedCost;
     }
 }
