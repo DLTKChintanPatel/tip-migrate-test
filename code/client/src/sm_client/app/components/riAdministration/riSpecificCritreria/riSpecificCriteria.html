@@ -69,7 +69,7 @@
         </div>
         <div class="col-md-3 col-sm-3">
             <label ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_REVISION}}</label>
-            <input type="text" ng-model="vm.domain.headerData.partRevision" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" name="none" autocomplete="off" maxlength="10">
+            <input type="text" maxlength = "20" ng-model="vm.domain.headerData.partRevision" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" name="none" autocomplete="off" maxlength="10">
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SUPPLIER}}</label>
@@ -237,7 +237,7 @@
                             <label ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
                         </div>
                         <div class="col-sm-2">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partRevision"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm uppercase" maxlength = "20" ng-model="vm.copyWizQuery.partRevision"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -337,7 +337,7 @@
                             <label ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
                         </div>
                         <div class="col-sm-2">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partRevision"  name="none" autocomplete="off"/>
+                            <input type="text" maxlength = "20" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partRevision"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

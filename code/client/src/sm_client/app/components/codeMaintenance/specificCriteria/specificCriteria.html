@@ -59,7 +59,7 @@
         </div>
         <div class="col-md-3 col-sm-3">
             <label ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_REVISION}}</label>
-            <input type="text" ng-model="vm.domain.headerData.partRevision" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.ipSetup.ignorePartRev =='T' || vm.domain.headerDisable" capitalize="true" name="none" autocomplete="off">
+            <input type="text" ng-model="vm.domain.headerData.partRevision" maxlength = "20" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.ipSetup.ignorePartRev =='T' || vm.domain.headerDisable" capitalize="true" name="none" autocomplete="off">
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label ng-mouseenter="vm.openHelpInfo('Process_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PROCESS_CODE}}</label>
@@ -227,7 +227,7 @@
                             <label ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partRevision" capitalize="true" name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm uppercase" maxlength = "20" ng-model="vm.copyWizQuery.partRevision" capitalize="true" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -321,7 +321,7 @@
                             <label ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-disabled="vm.domain.ipSetup.ignorePartRev =='T'" ng-model="vm.newHeaderObj.partRevision"  capitalize="true"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm uppercase" maxlength = "20" ng-disabled="vm.domain.ipSetup.ignorePartRev =='T'" ng-model="vm.newHeaderObj.partRevision"  capitalize="true"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

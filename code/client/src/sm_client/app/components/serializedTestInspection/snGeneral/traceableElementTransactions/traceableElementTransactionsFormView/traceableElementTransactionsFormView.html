@@ -72,7 +72,7 @@
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION }}" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION
                         }}</label>
-                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.partRev" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.partRev" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row">
@@ -82,7 +82,7 @@
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSPECTION_PART_REV}}" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSPECTION_PART_REV}}</label>
-                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.inspectPartRevision" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.inspectPartRevision" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row">

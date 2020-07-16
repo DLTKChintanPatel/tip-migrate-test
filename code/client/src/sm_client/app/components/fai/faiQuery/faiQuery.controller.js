@@ -1,4 +1,4 @@
-// LINT_TAG 23C56FDA54E7CD82880B9C3C9BA8BCE835D09705724743544C40792F7FAD832B
+// LINT_TAG 530E43AE7C181A74AEEC5E8605CE8EA24724C72087D64AC25CF9FF84EDEA4901
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -164,6 +164,7 @@ class FaiQueryController extends FaiController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "domain.queryData",
+                "maxlength":      20,
                 "bindValue":      "partRevision"
             },
             {

@@ -1,4 +1,4 @@
-// LINT_TAG F668132ECF57A5522CCB1404060D2978EF32977D52D6460AABE6B3451DD82EBF
+// LINT_TAG 9E8C069E9FC3CD556A8FBC95866CBE28D627DE7FBAC5C99F51408D814099B5DB
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -1141,7 +1141,7 @@ class ItemMasterPartNumber extends ItemMasterController {
             "dataSourceName":          "itemMasterRecord",
             "bindValue":               "partRevision",
             "ngChangeEventName":       "dataChanged",
-            "maxlength":               10,
+            "maxlength":               20,
             "helpName":                "Part_Revision",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
