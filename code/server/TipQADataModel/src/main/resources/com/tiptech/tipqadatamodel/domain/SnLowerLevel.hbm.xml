@@ -36,7 +36,7 @@
             </column>
         </property>
         <property name="llPartRevision" type="string">
-            <column length="10" name="LL_PART_REVISION">
+            <column length="20" name="LL_PART_REVISION">
                 <comment>Lower Level Part Revision: The revision of the part number of a unit used to build an upper level part</comment>
             </column>
         </property>
