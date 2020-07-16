@@ -1117,7 +1117,7 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "WHERE     DMSN = :DMSN \n" );
         sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
         sb.append( "AND DM_STATUS = 'REL' \n" );
-        sb.append( "AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DM_STATUS = hist.DM_STATUS AND hist2.DOC_REV = hist.DOC_REV ) \n" );
+        sb.append( "AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DM_STATUS = hist.DM_STATUS AND hist2.DOC_REV = hist.DOC_REV AND hist2.BUSINESS_UNIT = hist.BUSINESS_UNIT) \n" );
         sb.append( "ORDER BY hist.DATE_RELEASED DESC, hist.REVISION DESC \n");
         
         if(session == null){
