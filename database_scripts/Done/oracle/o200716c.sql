@@ -1,6 +1,6 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2019
+   Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
        date: 15/07/2020
    versions: 10.0.0.14
@@ -15,7 +15,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o200715c';
+  filename := 'o200716c';
   res := update_begin_step(filename, '10.0.0.14');
   if res = 1 then
     Begin
@@ -31,7 +31,7 @@ BEGIN
 
 	  BEGIN
 		Execute Immediate
-		'ALTER TABLE G_BUSINESS_UNIT ADD MRP_DISPOSITION_CODE VARCHAR2(10 CHAR) DEFAULT ''Accept'' NOT NULL';
+		'ALTER TABLE G_BUSINESS_UNIT ADD MRP_DISPOSITION_CODE VARCHAR2(10 CHAR) DEFAULT ''Accept''';
 	  EXCEPTION
 		WHEN column_exists THEN
 		  NULL;

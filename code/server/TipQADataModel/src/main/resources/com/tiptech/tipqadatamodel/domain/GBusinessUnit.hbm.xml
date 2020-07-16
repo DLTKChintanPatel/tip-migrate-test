@@ -684,7 +684,7 @@
             </column>
         </property>
         <property name="mrpDispositionCode" type="string">
-            <column length="10" name="MRP_DISPOSITION_CODE" default="'Accept'" not-null="true">
+            <column length="10" name="MRP_DISPOSITION_CODE" default="'Accept'">
                 <comment>Controls the DIT Destroyed functionality during Receiver Completion</comment>
             </column>
         </property>

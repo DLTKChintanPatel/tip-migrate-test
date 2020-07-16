@@ -10186,4 +10186,8 @@ ENTID_LD_DO_DAAC = LD - DoDAAC
 ENTID_D_CAGE_CODE = D - Cage Code
 ENTID_UN_DUNS = UN - DUNS
 MRP_DISPOSITION_CODE_FOR_DISPOSITION = MRP Disposition Code for DIT Dispositions
-
+CA_STATUS_FOR_ASSIGNEE_EMAIL_NOTIFICATION = CA Status for Assignee Email Notification
+PRIOR_TO_WAITING_FOLLOW_UP = Prior To Waiting Follow-up
+WAITING_FOLLOW_UP = Waiting Follow-up
+SEND_EMAIL_WHEN_CA_APPROVED = Send Email When CA Approved
+AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE =  An Action Due Date is required for Task Code %1%

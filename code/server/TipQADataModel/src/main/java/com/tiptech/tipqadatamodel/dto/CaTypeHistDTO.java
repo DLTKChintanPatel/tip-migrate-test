@@ -1,4 +1,4 @@
-// LINT_TAG 3CAAFE18B2D1191B6FD4FF462EE5C96DD19B88414EF3F95CDFD6CE76DA6C9ACB
+// LINT_TAG 476EF658B189EEE81565A405276A6D0C1582332828D7D23302EBABBDE00A6154
 /*
  */
 package com.tiptech.tipqadatamodel.dto;
@@ -240,6 +240,12 @@ public class CaTypeHistDTO {
     private String notiTempltWarnUser;
     private String notiTempltReassigned;
     private String notiTempltEscalation;
+
+    private String reqTaskActionDueDate;
+    private String statusForTaskEmail;
+    private String sendTaskEmailAssigned;
+    private String sendTaskEmailApproved;
+    private String sendTaskEmailPrior;
 
     public CaTypeHistDTO() {
     }
@@ -2051,5 +2057,48 @@ public class CaTypeHistDTO {
     public void setNotiTempltEscalation(String notiTempltEscalation) {
         this.notiTempltEscalation = notiTempltEscalation;
     }
+
+
+
+    public String getReqTaskActionDueDate() {
+        return reqTaskActionDueDate;
+    }
+
+    public void setReqTaskActionDueDate(String reqTaskActionDueDate) {
+        this.reqTaskActionDueDate = reqTaskActionDueDate;
+    }
+
+    public String getStatusForTaskEmail() {
+        return statusForTaskEmail;
+    }
+
+    public void setStatusForTaskEmail(String statusForTaskEmail) {
+        this.statusForTaskEmail = statusForTaskEmail;
+    }
+
+    public String getSendTaskEmailAssigned() {
+        return sendTaskEmailAssigned;
+    }
+
+    public void setSendTaskEmailAssigned(String sendTaskEmailAssigned) {
+        this.sendTaskEmailAssigned = sendTaskEmailAssigned;
+    }
+
+    public String getSendTaskEmailApproved() {
+        return sendTaskEmailApproved;
+    }
+
+    public void setSendTaskEmailApproved(String sendTaskEmailApproved) {
+        this.sendTaskEmailApproved = sendTaskEmailApproved;
+    }
+
+    public String getSendTaskEmailPrior() {
+        return sendTaskEmailPrior;
+    }
+
+    public void setSendTaskEmailPrior(String sendTaskEmailPrior) {
+        this.sendTaskEmailPrior = sendTaskEmailPrior;
+    }
+
 
 }

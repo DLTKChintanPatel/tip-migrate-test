@@ -2417,7 +2417,7 @@ public class InterfaceToTipQaDataService {
             for (StgItemMaster stgItemMaster : stgItemMasters) {
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Item Master record: " + stgItemMaster.getPartNumber(), logs);
+                        "Item Master record: " + stgItemMaster.getPartNumber() + "; Warehouse: " + stgItemMaster.getWarehouse(), logs);
 
                 Boolean saveResult = true;
 
