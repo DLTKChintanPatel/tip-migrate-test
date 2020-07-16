@@ -52,7 +52,7 @@
         <property name="fracasIdentifier" type="string">
             <column name="FRACAS_IDENTIFIER" length="15"/>
         </property>
-        <property name="actualCost" type="java.lang.Long">
+        <property name="actualCost" type="big_decimal">
             <column name="ACTUAL_COST" precision="15" scale="4"/>
         </property>
         <property name="workSupervisor" type="string">
@@ -73,7 +73,7 @@
         <property name="warehouse" type="string">
             <column name="WAREHOUSE" length="8"/>
         </property>
-        <property name="totalIncurredCost" type="java.lang.Long">
+        <property name="totalIncurredCost" type="big_decimal">
             <column name="TOTAL_INCURRED_COST" precision="15" scale="4"/>
         </property>
         <property name="contract" type="string">

@@ -18,14 +18,14 @@ public class StgWorkOrder extends StgMasterBase {
     private String productGroup;
     private String productSubgroup;
     private String fracasIdentifier;
-    private Long actualCost;
+    private BigDecimal actualCost;
     private String workSupervisor;
     private String workOrderType;
     private String acctClassCode;
     private String repairNumber;
     private String workOrderStatus;
     private String warehouse;
-    private Long totalIncurredCost;
+    private BigDecimal totalIncurredCost;
     private String contract;
     private Date jobDate;
     private Date schCompleteDate;
@@ -40,39 +40,7 @@ public class StgWorkOrder extends StgMasterBase {
     private Long hostWorkOrderPriority;
 
     public StgWorkOrder() {
-    }
-
-    public StgWorkOrder(long workOrderId, String workOrder, String partNumber, BigDecimal orderQty, String project, String planner, String partRevision, BigDecimal partStdCost, String bomConfigId, String productGroup, String productSubgroup, String fracasIdentifier, Long actualCost, String workSupervisor, String workOrderType, String acctClassCode, String repairNumber, String workOrderStatus, String warehouse, Long totalIncurredCost, String contract, Date jobDate, Date schCompleteDate, Date configEffDate, String completionSubinventory, Long projectId, Long taskId, String planningGroup, String mrpRouteRev, String alternate) {
-        this.workOrderId = workOrderId;
-        this.workOrder = workOrder;
-        this.partNumber = partNumber;
-        this.orderQty = orderQty;
-        this.project = project;
-        this.planner = planner;
-        this.partRevision = partRevision;
-        this.partStdCost = partStdCost;
-        this.bomConfigId = bomConfigId;
-        this.productGroup = productGroup;
-        this.productSubgroup = productSubgroup;
-        this.fracasIdentifier = fracasIdentifier;
-        this.actualCost = actualCost;
-        this.workSupervisor = workSupervisor;
-        this.workOrderType = workOrderType;
-        this.acctClassCode = acctClassCode;
-        this.repairNumber = repairNumber;
-        this.workOrderStatus = workOrderStatus;
-        this.warehouse = warehouse;
-        this.totalIncurredCost = totalIncurredCost;
-        this.contract = contract;
-        this.jobDate = jobDate;
-        this.schCompleteDate = schCompleteDate;
-        this.configEffDate = configEffDate;
-        this.completionSubinventory = completionSubinventory;
-        this.projectId = projectId;
-        this.taskId = taskId;
-        this.planningGroup = planningGroup;
-        this.mrpRouteRev = mrpRouteRev;
-        this.alternate = alternate;
+        super();
     }
 
     public long getWorkOrderId() {
@@ -175,14 +143,6 @@ public class StgWorkOrder extends StgMasterBase {
         this.fracasIdentifier = fracasIdentifier;
     }
 
-    public Long getActualCost() {
-        return actualCost;
-    }
-
-    public void setActualCost(Long actualCost) {
-        this.actualCost = actualCost;
-    }
-
     public String getWorkSupervisor() {
         return workSupervisor;
     }
@@ -229,14 +189,6 @@ public class StgWorkOrder extends StgMasterBase {
 
     public void setWarehouse(String warehouse) {
         this.warehouse = warehouse;
-    }
-
-    public Long getTotalIncurredCost() {
-        return totalIncurredCost;
-    }
-
-    public void setTotalIncurredCost(Long totalIncurredCost) {
-        this.totalIncurredCost = totalIncurredCost;
     }
 
     public String getContract() {
@@ -334,6 +286,22 @@ public class StgWorkOrder extends StgMasterBase {
 
     public void setHostWorkOrderPriority(Long hostWorkOrderPriority) {
         this.hostWorkOrderPriority = hostWorkOrderPriority;
+    }
+
+    public BigDecimal getActualCost() {
+        return actualCost;
+    }
+
+    public void setActualCost(BigDecimal actualCost) {
+        this.actualCost = actualCost;
+    }
+
+    public BigDecimal getTotalIncurredCost() {
+        return totalIncurredCost;
+    }
+
+    public void setTotalIncurredCost(BigDecimal totalIncurredCost) {
+        this.totalIncurredCost = totalIncurredCost;
     }
 
     @Override
