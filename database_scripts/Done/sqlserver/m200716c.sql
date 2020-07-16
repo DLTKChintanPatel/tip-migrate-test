@@ -1,6 +1,6 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2019
+   Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
        date: 15/07/2020
    versions: 10.0.0.14
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm200715c'
+select @filename = 'm200716c'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.14';
 if @res = 1
@@ -29,7 +29,7 @@ Begin
 	set @ex = dbo.columnExists('G_BUSINESS_UNIT', 'MRP_DISPOSITION_CODE');
 	if @ex < 1
 	begin
-		ALTER TABLE G_BUSINESS_UNIT ADD MRP_DISPOSITION_CODE NVARCHAR(10) NOT NULL DEFAULT 'Accept';
+		ALTER TABLE G_BUSINESS_UNIT ADD MRP_DISPOSITION_CODE NVARCHAR(10) DEFAULT 'Accept';
 	end;
 
 	-- ----------------------------------------------------------------------
