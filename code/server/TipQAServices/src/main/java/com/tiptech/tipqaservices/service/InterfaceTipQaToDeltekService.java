@@ -1,4 +1,4 @@
-// LINT_TAG BAB6FB3E5AE54597E170092D7AA7BBA1703F8A791DA93A700A02CE5BA899C3FC
+// LINT_TAG DDA67BF020C990B862438B5FFE70CE1CFA445596CBBBBD4F6B5B38D69330A4BA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
@@ -565,7 +565,18 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found "+ hostTransList.size() + " records.", logs);
 
             for(GHostTrans hostTrans: hostTransList) {
-                processSingleReceiverOutHostTrans(agentInfo, logId, logs, hostTrans);
+                hostTrans.setTranstat("P"); // Processing
+                gHostTransDAO.saveOrUpdateGHostTrans(hostTrans, false);
+            }
+
+            for(GHostTrans hostTrans: hostTransList) {
+               try {
+                   processSingleReceiverOutHostTrans(agentInfo, logId, logs, hostTrans);
+               } catch (Exception processSingleException) {
+                   // it might not be possible to come here, still for safety as we are setting transtat to P earlier
+                   hostTrans.setTranstat("E");
+                   gHostTransDAO.saveOrUpdateGHostTrans(hostTrans, false);
+               }
             }
         } catch (Exception e) {
             putExceptionLog(agentInfo, logId, logs, "processAgentReceiverOut", e, null);
@@ -670,6 +681,8 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 }
             }
         } catch (Exception ex) {
+            hostTrans.setTranstat("E");
+            gHostTransDAO.saveOrUpdateGHostTrans(hostTrans, false);
             putExceptionLog(agentInfo, logId, logs, "processSingleReceiverOutHostTrans", ex, null);
         }
     }
