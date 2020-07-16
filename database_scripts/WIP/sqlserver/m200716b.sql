@@ -26,7 +26,7 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-	select @cnt = count(1) from Q_TYPE_FIELDS where Q_TYPE = 'SM' and Q_FIELD_ID = 901;
+	select @cnt = count(1) from Q_FIELD where ID = 901;
 	if @cnt < 1
 	BEGIN
 	  INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) VALUES(901, 'ENTID_LD_DO_DAAC', 'SUPPLIER_INFO_GROUP', 'text', 'G_VENDOR_SITES.ENTID_LD_DO_DAAC', 'F');
