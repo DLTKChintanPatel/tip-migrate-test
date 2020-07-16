@@ -1,4 +1,4 @@
-// LINT_TAG A8ADD9CD06386AF2EC306568BE3BA3A94D3E3AE64C92B3678EFF176B3105BA89
+// LINT_TAG 6DC5A595E3A786F3D8848FAA94FB0D15DDB5A92E6AD03B18CF39F2F60D5E7A85
 'use strict';
 import {
     cloneDeep,
@@ -341,7 +341,9 @@ class NotificationTemplateFindFormController {
                 { 'displayKey': 'CORRECT.CA_PRIORITY', 'displayValue': 'Priority' },
                 { 'displayKey': 'CORRECT.CA_END_ITEM_SN', 'displayValue': 'CA End Item SN' },
                 { 'displayKey': 'CORRECT.CA_DRAW_NUM', 'displayValue': 'Drawing Number' },
-                { 'displayKey': 'CORRECT.CA_DRAW_REV', 'displayValue': 'Drawing Revision' }
+                { 'displayKey': 'CORRECT.CA_DRAW_REV', 'displayValue': 'Drawing Revision' },
+                { 'displayKey': 'Task Code', 'displayValue': 'Task Code' },
+                { 'displayKey': 'Task Description', 'displayValue': 'Task Description' }
 
             ];
         }
