@@ -56,7 +56,7 @@
       <column name="FACTORY_CODE" length="10"/>
     </property>
     <property name="partRevision" type="string">
-      <column name="PART_REVISION" length="10"/>
+      <column name="PART_REVISION" length="20"/>
     </property>
     <property name="businessUnit" type="string">
       <column name="BUSINESS_UNIT" length="3" not-null="true"/>

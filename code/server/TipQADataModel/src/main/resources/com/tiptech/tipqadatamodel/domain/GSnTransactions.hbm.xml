@@ -33,7 +33,7 @@
             <column name="UNIT_OF_MEASURE" length="3"/>
         </property>
         <property name="partRevision" type="string">
-            <column name="PART_REVISION" length="3"/>
+            <column name="PART_REVISION" length="20"/>
         </property>
         <property name="subinventory" type="string">
             <column name="SUBINVENTORY" length="20" not-null="true"/>

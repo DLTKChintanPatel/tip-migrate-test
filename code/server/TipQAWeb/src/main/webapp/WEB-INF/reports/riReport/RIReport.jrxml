@@ -3,7 +3,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.2100000000000006"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="319"/>
+	<property name="ireport.y" value="0"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<subDataset name="dataset1" uuid="b963828b-54ab-4c82-a5c1-0a54735d0949"/>
@@ -475,7 +475,7 @@
 				<textFieldExpression><![CDATA[$F{startedBy}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="325" y="60" width="68" height="20" uuid="afd34155-cd53-429c-bf67-04dd58914792"/>
+				<reportElement x="267" y="60" width="68" height="20" uuid="afd34155-cd53-429c-bf67-04dd58914792"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
@@ -503,7 +503,7 @@
 				<textFieldExpression><![CDATA[$F{lotQty}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="399" y="60" width="100" height="20" uuid="4c1719f4-0d13-44a7-946c-12a784f355a9"/>
+				<reportElement x="333" y="59" width="217" height="20" uuid="4c1719f4-0d13-44a7-946c-12a784f355a9"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>

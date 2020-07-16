@@ -281,7 +281,7 @@
       </column>
     </property>
     <property name="partRev" type="string">
-      <column length="10" name="PART_REV">
+      <column length="20" name="PART_REV">
         <comment>Part Revision: Revision number for the part number.</comment>
       </column>
     </property>

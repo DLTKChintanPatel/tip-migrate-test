@@ -1,4 +1,4 @@
-// LINT_TAG B8D17BEA89052AA4FE7585E3BDDE940599FAF91978627DE95DF0C57F33B92781
+// LINT_TAG 979A9A04218BFDFFE41657392BEE79765C82BAF1FDA7A61C61957998D74F9314
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -194,6 +194,7 @@ public class GBusinessUnit  extends DomainBase {
      private String activateOpWitness;
     private Long escLevelLimit;
     private String escLimitExcContact;
+    private String mrpDispositionCode;
      
      //Non DB
      private String isCommentRevised;
@@ -1402,5 +1403,13 @@ public class GBusinessUnit  extends DomainBase {
 
     public void setActivateOpWitness(String activateOpWitness) {
         this.activateOpWitness = activateOpWitness;
+    }
+
+    public String getMrpDispositionCode() {
+        return mrpDispositionCode;
+    }
+
+    public void setMrpDispositionCode(String mrpDispositionCode) {
+        this.mrpDispositionCode = mrpDispositionCode;
     }
 }

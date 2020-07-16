@@ -26,14 +26,14 @@
 			</textField>
 		</band>
 		<band height="22" splitType="Stretch">
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="31" y="3" width="169" height="16" isRemoveLineWhenBlank="true" uuid="d3291b89-e6b0-4511-bb9e-0b72a16a0a3b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{label}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight">
-				<reportElement stretchType="ElementGroupHeight" x="202" y="4" width="338" height="16" uuid="cbbab19c-c9a2-4577-bd24-9095d75fabaf"/>
+			<textField isStretchWithOverflow="true">
+				<reportElement stretchType="RelativeToBandHeight" x="202" y="4" width="338" height="16" uuid="cbbab19c-c9a2-4577-bd24-9095d75fabaf"/>
 				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$F{html}]]></textFieldExpression>
 			</textField>
@@ -41,7 +41,7 @@
 		<band height="25" splitType="Stretch">
 			<printWhenExpression><![CDATA[$F{attachments} != null && $F{attachments}.size() > 0]]></printWhenExpression>
 			<subreport>
-				<reportElement stretchType="ElementGroupHeight" x="40" y="3" width="364" height="20" uuid="76900a5f-c98a-4901-96a0-18c0abfb5dcb"/>
+				<reportElement stretchType="RelativeToBandHeight" x="40" y="3" width="364" height="20" uuid="76900a5f-c98a-4901-96a0-18c0abfb5dcb"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource( $F{attachments} )]]></dataSourceExpression>
 				<subreportExpression><![CDATA["attachmentSubReport.jasper"]]></subreportExpression>
 			</subreport>

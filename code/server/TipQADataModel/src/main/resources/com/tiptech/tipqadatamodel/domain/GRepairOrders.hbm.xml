@@ -16,7 +16,7 @@
       <column length="50" name="PART_NUMBER" not-null="true"/>
     </property>
     <property name="partRevision" type="string">
-      <column length="10" name="PART_REVISION">
+      <column length="20" name="PART_REVISION">
         <comment>Part Revision: Revision number for the part number.</comment>
       </column>
     </property>

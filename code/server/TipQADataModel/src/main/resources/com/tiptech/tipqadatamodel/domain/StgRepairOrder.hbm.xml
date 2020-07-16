@@ -20,7 +20,7 @@
             <column name="PART_NUMBER" length="50" not-null="true"/>
         </property>
         <property name="partRevision" type="string">
-            <column name="PART_REVISION" length="10"/>
+            <column name="PART_REVISION" length="20"/>
         </property>
         <property name="serialNumber" type="string">
             <column name="SERIAL_NUMBER" length="40"/>
