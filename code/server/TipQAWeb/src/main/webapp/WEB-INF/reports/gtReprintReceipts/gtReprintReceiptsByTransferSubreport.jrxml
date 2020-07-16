@@ -72,8 +72,8 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="156" y="155" width="149" height="18" uuid="f0c8f97e-55b8-4a45-9328-ef30b99162f2"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="156" y="155" width="238" height="18" uuid="f0c8f97e-55b8-4a45-9328-ef30b99162f2"/>
 				<textElement>
 					<font size="9"/>
 				</textElement>

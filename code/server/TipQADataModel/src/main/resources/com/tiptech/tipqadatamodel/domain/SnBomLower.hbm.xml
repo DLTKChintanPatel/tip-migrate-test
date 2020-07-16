@@ -33,7 +33,7 @@
       </column>
     </property>
     <property name="llPnRev" type="string">
-      <column length="10" name="LL_PN_REV">
+      <column length="20" name="LL_PN_REV">
         <comment>Part Revision: Revision number for the part number.</comment>
       </column>
     </property>
