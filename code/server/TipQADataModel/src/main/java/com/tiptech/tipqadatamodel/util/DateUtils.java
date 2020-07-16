@@ -3,6 +3,11 @@ package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import org.hibernate.Session;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
+
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.ParseException;
@@ -11,10 +16,6 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.EnumSet;
 import java.util.Objects;
-import org.hibernate.Session;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Component;
 
 /**
  *
@@ -583,5 +584,31 @@ public class DateUtils {
         Date result = cal.getTime();
         return result;
     }
+
+    /**
+     *
+     * @param theDate the variable date
+     * @param rangeBegin beginning point of the range, not need to be less than rangeEnd
+     * @param rangeEnd ending point of the range
+     * @return true if thDate is within the range
+     * @throws NullPointerException if any of the parameters are null
+     */
+    public static boolean isTheDateWithinRange(Date theDate, Date rangeBegin, Date rangeEnd) throws NullPointerException {
+        if(theDate == null || rangeBegin == null || rangeEnd == null) {
+            throw new NullPointerException("One or more parameters are null");
+        }
+        Date dateRangeMin;
+        Date dateRangeMax;
+        if(rangeEnd.before(rangeBegin)) {
+            dateRangeMin = rangeEnd;
+            dateRangeMax = rangeBegin;
+        } else {
+            dateRangeMin = rangeBegin;
+            dateRangeMax = rangeEnd;
+        }
+        return (dateRangeMin.equals(theDate) || dateRangeMin.before(theDate))
+                && (dateRangeMax.equals(theDate) || dateRangeMax.after(theDate));
+    }
+
 
 }

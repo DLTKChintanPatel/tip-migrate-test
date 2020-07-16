@@ -456,6 +456,7 @@ public class AuditService {
         CreateOrUpdateAuditRequestDTO request = req;
         if(!isNullorEmpty(request.getAmRecord().getAuditType())){
             AmRecord amRecord = null;
+            AmRecord oldAmRecord = null;
             long amRecordPk = 0;
             if(request.isIsAuditUpdating()){
                 amRecord = auditDAO.getAmRecord(request.getAmRecord().getAmsn(), userInfo.getBusinessUnit());
@@ -469,6 +470,8 @@ public class AuditService {
 //                    if(!canSave){
 //                        return req;
 //                    }
+                    oldAmRecord = new AmRecord();
+                    BeanUtils.copyProperties(amRecord, oldAmRecord);
                     amRecordPk = amRecord.getAmRecordPk();
                     request.getAmRecord().setRevision((amRecord.getRevision()+1));
                 }
@@ -497,12 +500,22 @@ public class AuditService {
                     amRecord.setIsTextRevised("F");
                     if(request.isIsAuditCreating()){
                         this.initializeAuditRecord(req, amRecord);
+                        if ("C".equals(amRecord.getAuditStatus())) {
+                            clearEscalationFields(amRecord);
+                        } else if (shouldUpdateEscalationFields(amRecord, null, amType)) {
+                            setAmRecordEscalationFields(amRecord, amType);
+                        }
                         auditDAO.updateAmRecord(amRecord, true);
                         if(!isNull(amRecord.getAmsn()) && (amRecord.getAmsn() != 0)){
                             saveAttachedCodesList(req, amRecord);
                         }
                     }
                     else if(request.isIsAuditUpdating()){
+                        if ("C".equals(amRecord.getAuditStatus())) {
+                            clearEscalationFields(amRecord);
+                        } else if (shouldUpdateEscalationFields(amRecord, oldAmRecord, amType)) {
+                            setAmRecordEscalationFields(amRecord, amType);
+                        }
                         auditDAO.updateAmRecord(amRecord, false);
                     }
                     req.setAmRecord(amRecord);
@@ -1351,6 +1364,10 @@ public class AuditService {
         
         
         AmRecord amRecord = auditDAO.getAmRecord(req.getAmsn(), userInfo.getBusinessUnit());
+        AmRecord oldAmRecord = new AmRecord();
+        if (amRecord != null) {
+            BeanUtils.copyProperties(amRecord, oldAmRecord);
+        }
         if ( req.getAssignTo() != null && req.getAssignTo().length() > 0 ) {
             amRecord.setAssignedTo(req.getAssignTo());
             foundAssignTo = true;
@@ -1390,16 +1407,20 @@ public class AuditService {
             Date currentDBDate = dateUtils.getCurrentDBDate();
             amRecord.setDateModified(currentDBDate);
             // set escalation info
-            amRecord.setLastEscLoginid("");
+//            amRecord.setLastEscLoginid(""); // should clear the field without checking type parameter
             // escalation values
             List<String> buList = new ArrayList<>();
             buList.add(amRecord.getBusinessUnit());
             AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), buList);
-            if ( "T".equals(amType.getResetEscIfReassign()) && amType.getEscNotify() != null ) {
-                Date dateToday = dateUtils.getCurrentDBDate();
-                int escNotify = amType.getEscNotify().intValue();
-                amRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotify, amRecord.getBusinessUnit()));
+            if (shouldUpdateEscalationFields(amRecord, oldAmRecord, amType)) {
+                setAmRecordEscalationFields(amRecord, amType);
             }
+            // Moved to common function
+//            if ( "T".equals(amType.getResetEscIfReassign()) && amType.getEscNotify() != null ) {
+//                Date dateToday = dateUtils.getCurrentDBDate();
+//                int escNotify = amType.getEscNotify().intValue();
+//                amRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotify, amRecord.getBusinessUnit())); // should not calculate with current date
+//            }
             
             isSuccess = auditDAO.updateAmRecord(amRecord, false);        
         }
@@ -1435,16 +1456,14 @@ public class AuditService {
                 amTypeExObj = new AmTypeExt();
             }       
 
-            boolean result = notificationTemplateService.writeEmailRecordForAm(amRecord, amTypeExObj.getNotiTempltAssigned(), "", false, "", ""); 
-            if(result &&  "T".equals(amType.getResetEscIfReassign())){
-                 amRecord.setNextEscDate(null);
-                 amRecord.setLastEscLoginid(null);
-                 amRecord.setRevision(amRecord.getRevision() + 1);
-                 auditDAO.updateAmRecord(amRecord, false);
-            }
+            boolean result = notificationTemplateService.writeEmailRecordForAm(amRecord, amTypeExObj.getNotiTempltAssigned(), "", false, "", "");
+//            if(result &&  "T".equals(amType.getResetEscIfReassign())){ // we should reset the next esc date not clear. This operation has been done in above before saving the amRecord
+//                 amRecord.setNextEscDate(null);
+//                 amRecord.setLastEscLoginid(null);
+//                 amRecord.setRevision(amRecord.getRevision() + 1);
+//                 auditDAO.updateAmRecord(amRecord, false);
+//            }
         }
-        
-        //
         response.setIsSuccess(isSuccess);
          
         return response;
@@ -2752,16 +2771,21 @@ public class AuditService {
         response.setPwadmin(amPwAdmin);
         return response;
     }
-    
-    
+
     @Transactional
     public AmReverseAuditResponseDTO reverseAudit(AmReverseAuditRequestDTO request) throws Exception{
         AmReverseAuditResponseDTO response = new AmReverseAuditResponseDTO();
-        
+        AmRecord oldAmRecord = new AmRecord();
         Session session = sessionFactory.getCurrentSession();
         
         AmRecord amRecord = auditDAO.getAmRecord(session, request.getAmsn(), request.getBusinessUnit());
-        
+        if (amRecord != null) {
+            BeanUtils.copyProperties(amRecord, oldAmRecord);
+        }
+
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
+        AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), businessUnits);
+
         switch (amRecord.getAuditStatus()){
             case "C":
                 amRecord.setDateCompleted(null);
@@ -2771,7 +2795,11 @@ public class AuditService {
                 amRecord.setDateModified(utilDAO.getDBCurrentDate(session));
                 amRecord.setRevision(amRecord.getRevision() + 1);
                 amRecord.setEscsn((auditDAO.maxEscsn(session, request.getAmsn(), request.getBusinessUnit()) + 1));
-                
+
+                if (shouldUpdateEscalationFields(amRecord, oldAmRecord, amType)) {
+                    setAmRecordEscalationFields(amRecord, amType);
+                }
+
                 if(request.isClearReview()){
                     amRecord.setAuditApproved("F");
                     amRecord.setDateApproved(null);
@@ -2798,7 +2826,11 @@ public class AuditService {
                 amRecord.setAuditApproved("F");
                 amRecord.setWhoApproved(null);
                 amRecord.setDateApproved(null);
-                
+
+                if (shouldUpdateEscalationFields(amRecord, oldAmRecord, amType)) {
+                    setAmRecordEscalationFields(amRecord, amType);
+                }
+
                 auditDAO.deleteAmRecordHistory(session, request.getAmsn(), request.getBusinessUnit());
                 auditDAO.deleteAmResult(session, request.getAmsn(), request.getBusinessUnit());
                 auditDAO.deleteAmResultHistory(session, request.getAmsn(), request.getBusinessUnit());
@@ -2894,6 +2926,8 @@ public class AuditService {
                     auditDAO.updateAmResult(amResult, true);
                 }
                 AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
+                AmRecord oldAmRecord = new AmRecord();
+                BeanUtils.copyProperties(amRecord, oldAmRecord);
                 Date now = dateUtils.getCurrentDBDate();
                 amRecord.setAuditStatus("S");
                 amRecord.setStartedBy(userInfo.getLoginId());
@@ -2901,6 +2935,9 @@ public class AuditService {
                 amRecord.setDateModified( now );
                 amRecord.setDateStarted( now );
                 amRecord.setRevision(amRecord.getRevision() + 1);
+                if (shouldUpdateEscalationFields(amRecord, oldAmRecord, amType)) {
+                    setAmRecordEscalationFields(amRecord, amType);
+                }
                 if(!isNullorEmpty(request.getFactoryCode())){
                     amRecord.setFactoryCode(request.getFactoryCode());
                 }
@@ -3570,6 +3607,39 @@ public class AuditService {
         response.setDateModified(rec.getDateModified());
         
         return response;
+    }
+
+    private boolean shouldUpdateEscalationFields(AmRecord updatedAmRecord, AmRecord oldAmRecord, AmType amType) {
+        boolean shouldUpdateEscalation = false;
+        if (oldAmRecord != null) {
+            if (!isNullorEmpty(updatedAmRecord.getAssignedTo())) {
+                shouldUpdateEscalation |= isNullorEmpty(oldAmRecord.getAssignedTo())
+                        || (
+                        !oldAmRecord.getAssignedTo().equals(updatedAmRecord.getAssignedTo())
+                                && "T".equals(amType.getResetEscIfReassign())
+                );
+            }
+            if (updatedAmRecord.getScheduledDate() != null) {
+                shouldUpdateEscalation |= oldAmRecord.getScheduledDate() == null
+                        || oldAmRecord.getScheduledDate().compareTo(updatedAmRecord.getScheduledDate()) != 0;
+            }
+            shouldUpdateEscalation = shouldUpdateEscalation || updatedAmRecord.getNextEscDate() == null;
+        } else {
+            shouldUpdateEscalation = updatedAmRecord.getScheduledDate() != null
+                    && !isNullorEmpty(updatedAmRecord.getAssignedTo());
+        }
+        return shouldUpdateEscalation && amType.getEscNotify() != null;
+    }
+
+    private void setAmRecordEscalationFields(AmRecord amRecord, AmType amType) {
+        if(amRecord.getScheduledDate() != null && amType.getEscNotify() != null) {
+            amRecord.setLastEscLoginid(null);
+            amRecord.setNextEscDate(nextDateInRange.calculateNextDate(amRecord.getScheduledDate(), amType.getEscNotify().intValue(), amRecord.getBusinessUnit()));
+        }
+    }
+    private void clearEscalationFields(AmRecord amRecord) {
+        amRecord.setLastEscLoginid(null);
+        amRecord.setNextEscDate(null);
     }
 }
 

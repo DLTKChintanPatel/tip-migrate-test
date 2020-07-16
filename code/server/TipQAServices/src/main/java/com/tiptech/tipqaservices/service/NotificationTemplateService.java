@@ -1,4 +1,4 @@
-// LINT_TAG 94410DB2ECBD89F3EFDD3666C473F6096FE82D1BC30EEEA422DF50BEF43F541F
+// LINT_TAG 2FCEDDF77FF6EA1956BD552569988F413BBB323D364CF9F51A03158D32CA4804
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1384,7 +1384,9 @@ public class NotificationTemplateService {
          "Notification Template <NT>\n" + "\n";
         errorMsg = errorMsg.replace("<RT>", recordType);
         errorMsg = errorMsg.replace("<RN>", recordNumber);
-        errorMsg = errorMsg.replace("<USER>", user);
+        if(!StringHelper.isNullorEmpty(user)) {
+            errorMsg = errorMsg.replace("<USER>", user);
+        }
         errorMsg = errorMsg.replace("<NT>", templateDescription);
         return errorMsg;
     }
@@ -1395,7 +1397,9 @@ public class NotificationTemplateService {
          "Notification Template <NT>";
         msg = msg.replace("<RT>", recordType);
         msg = msg.replace("<RN>", recordNumber);
-        msg = msg.replace("<USER>", user);
+        if(!StringHelper.isNullorEmpty(user)) {
+            msg = msg.replace("<USER>", user);
+        }
         msg = msg.replace("<NT>", templateDescription);
         return msg;
     }
@@ -2251,7 +2255,7 @@ public class NotificationTemplateService {
 
     @Transactional
     public EmailResponseDTO writeEmailRecordForAm(AmRecord amRecord, String templateDescription, String comments,
-                                                  boolean escalation, boolean sendToSupervisor) throws Exception {
+                                                  boolean escalation, boolean sendToSupervisor, boolean useToBeAudited) throws Exception {
         Boolean response = false;
         EmailResponseDTO emailResponse = new EmailResponseDTO();
         emailResponse.setSentSuccess(false);
@@ -2264,18 +2268,22 @@ public class NotificationTemplateService {
                 toId = acIdsBums.getSupervisor();
             }
         } else {
-            toId = amRecord.getAssignedTo();
+            if(useToBeAudited) {
+                toId = amRecord.getToBeAudited();
+            } else {
+                toId = amRecord.getAssignedTo();
+            }
         }
 
         org.hibernate.Session session = sessionFactory.getCurrentSession();
         if (!StringHelper.isNullorEmpty(toId)) {
-            response = writeEmailRecordForAm(session, amRecord, templateDescription, comments, escalation, toId, "");
+            response = writeEmailRecordForAm(session, amRecord, templateDescription, comments, escalation, toId, "", useToBeAudited);
         } else {
             emailResponse.setSupervisorNotFound(true);
             emailResponse.setSentSuccess(true);
         }
         if(toId != null && !TipUtils.isApprovalGroup(toId)) {
-            acIds = businessUnitDAO.getAcIds(toId);
+            acIds = businessUnitDAO.getAcIds(session, toId);
         }
         if (response) {
             emailResponse.setLastSuccessfulSentId(acIds);
@@ -2295,6 +2303,11 @@ public class NotificationTemplateService {
     public boolean writeEmailRecordForAm(org.hibernate.Session session, AmRecord amRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
                                          String ccLoginId) throws Exception {
+        return writeEmailRecordForAm(session, amRecord, templateDescription, comments, escalation, toId, ccLoginId, false);
+    }
+    public boolean writeEmailRecordForAm(org.hibernate.Session session, AmRecord amRecord, String templateDescription,
+                                         String comments, boolean escalation, String toId,
+                                         String ccLoginId, boolean dontSendToAssignedUserIfNotAdded) throws Exception {
         boolean result = false;
         if (amRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
@@ -2351,7 +2364,7 @@ public class NotificationTemplateService {
                 }
             }
 
-            if (StringUtils.isNotBlank(toId) && !toId.equals(amRecord.getAssignedTo()) && !escalation) {
+            if (StringUtils.isNotBlank(toId) && !toId.equals(amRecord.getAssignedTo()) && !escalation && !dontSendToAssignedUserIfNotAdded) {
                 toId = amRecord.getAssignedTo();
                 if (TipUtils.isApprovalGroup(toId)) {
                     approvalGroupLogins(session, toId, amRecord.getBusinessUnit(), primaryLogins, ccLogins,
@@ -2433,14 +2446,14 @@ public class NotificationTemplateService {
 
                 Date today = dateUtils.getCurrentDBDate();
 
-                GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, amRecord.getAssignedTo(), rtype,
+                GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, StringHelper.isNullorEmpty(toId) ? "": toId, rtype,
                         primlog, cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
 
                 sendEmailAndInsertLogEmail(session, emailMsg, today,
                         getEmailErrorTextHeader(templateDescription, "Audit Management",
-                                Long.toString(amRecord.getAmsn()), amRecord.getAssignedTo()),
+                                Long.toString(amRecord.getAmsn()), StringHelper.isNullorEmpty(toId) ? "": toId),
                         getEmailSuccessfulMessage(templateDescription, "Audit Management",
-                                Long.toString(amRecord.getAmsn()), amRecord.getAssignedTo()), emailOptions);
+                                Long.toString(amRecord.getAmsn()), StringHelper.isNullorEmpty(toId) ? "": toId), emailOptions);
 
                 result = allFit && allFitCc;
             }
