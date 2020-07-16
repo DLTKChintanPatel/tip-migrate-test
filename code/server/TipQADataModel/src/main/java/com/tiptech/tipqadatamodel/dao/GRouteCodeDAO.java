@@ -1,4 +1,4 @@
-// LINT_TAG 2E9558333EE921CCAB01211DA6ECE4728B2DA570D5C788E49F8AAC1CC63882E9
+// LINT_TAG 9072DDAF8EE10D3399BAAD7B46B799FB50E08018F1DF4BC2E05874625475EC9E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -470,8 +470,9 @@ public class GRouteCodeDAO extends BaseDAO{
                 sql.append(" AND rc.WHO_MODIFIED = :whoModified "); 
             }
         }
-        
-        if(!Long.valueOf(0L).equals(req.getPlanNumber())){
+
+        //needs to be null because querying for 0 is a valid query
+        if(req.getPlanNumber() != null ){
             sql.append(" AND rc.PLAN_NUMBER = :planNumber "); 
         }
         
@@ -616,7 +617,7 @@ public class GRouteCodeDAO extends BaseDAO{
            query.setParameter("whoModified", req.getWhoModified()); 
         }
         
-        if(!Long.valueOf(0L).equals(req.getPlanNumber())){
+        if(req.getPlanNumber() != null){
             query.setParameter("planNumber", req.getPlanNumber()); 
         }
         if(req.getDateRevisedFrom() != null){
