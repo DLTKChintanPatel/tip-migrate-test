@@ -35,7 +35,7 @@
 		<band height="25" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport>
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="4" width="552" height="19" uuid="4ab658dc-bcd9-4ee7-9124-4d927f2e05c6">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="4" width="552" height="19" uuid="4ab658dc-bcd9-4ee7-9124-4d927f2e05c6">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{contents1})]]></dataSourceExpression>
@@ -45,7 +45,7 @@
 		<band height="27" splitType="Stretch">
 			<printWhenExpression><![CDATA[$F{custom1} != null && $F{custom1}.size() > 0]]></printWhenExpression>
 			<subreport>
-				<reportElement stretchType="ElementGroupHeight" x="0" y="3" width="552" height="23" uuid="24b762df-e459-48ec-9996-b96fb356818a"/>
+				<reportElement stretchType="RelativeToBandHeight" x="0" y="3" width="552" height="23" uuid="24b762df-e459-48ec-9996-b96fb356818a"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{custom1})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["customDataSubReport.jasper"]]></subreportExpression>
 			</subreport>

@@ -22,8 +22,8 @@
 			</textField>
 		</band>
 		<band height="20" splitType="Stretch">
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="31" y="3" width="200" height="16" isRemoveLineWhenBlank="true" uuid="d3291b89-e6b0-4511-bb9e-0b72a16a0a3b">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToBandHeight" x="31" y="3" width="200" height="16" isRemoveLineWhenBlank="true" uuid="d3291b89-e6b0-4511-bb9e-0b72a16a0a3b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{_THIS}]]></textFieldExpression>

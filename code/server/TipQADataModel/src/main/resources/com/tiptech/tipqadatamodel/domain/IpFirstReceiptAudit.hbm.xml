@@ -14,7 +14,7 @@
       <column length="50" name="PART_NUMBER" not-null="true"/>
     </property>
     <property name="partRevision" type="string">
-      <column length="10" name="PART_REVISION">
+      <column length="20" name="PART_REVISION">
         <comment>Part Revision: Revision number for the part number.</comment>
       </column>
     </property>
@@ -141,7 +141,7 @@
       <column length="50" name="SUPERSEDED_PART_NUMBER"/>
     </property>
     <property name="supersededPartRevision" type="string">
-      <column length="10" name="SUPERSEDED_PART_REVISION"/>
+      <column length="20" name="SUPERSEDED_PART_REVISION"/>
     </property>
     <property name="faiScopeMtsn" type="java.lang.Long">
       <column name="FAI_SCOPE_MTSN" precision="10" scale="0"/>

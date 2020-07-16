@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caProcessReport" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="85"/>
+	<property name="ireport.y" value="152"/>
 	<property name="net.sf.jasperreports.awt.ignore.missing.font" value="true"/>
 	<style name="BoldFont" isBold="true"/>
 	<subDataset name="Body" uuid="a9e3e80a-3d06-4729-aeb4-b2fd5c12e1a6">
@@ -53,6 +52,10 @@
 		<parameterDescription><![CDATA[]]></parameterDescription>
 	</parameter>
 	<parameter name="caApprovalData" class="com.tiptech.tipqadatamodel.dto.CaProcessReportDTO" isForPrompting="false"/>
+	<parameter name="printUseRiskAssessment" class="java.lang.Boolean"/>
+	<parameter name="printContainment" class="java.lang.Boolean"/>
+	<parameter name="printEmergencyResponse" class="java.lang.Boolean"/>
+	<parameter name="printEffectiveness" class="java.lang.Boolean"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -85,14 +88,14 @@
 					</textElement>
 					<textFieldExpression><![CDATA["Summary"]]></textFieldExpression>
 				</textField>
-				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-					<reportElement stretchType="ElementGroupHeight" x="90" y="20" width="463" height="25" uuid="8a975519-eaa3-4470-bc11-8aecd0f6b9dc">
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement stretchType="RelativeToBandHeight" x="90" y="20" width="463" height="25" uuid="8a975519-eaa3-4470-bc11-8aecd0f6b9dc">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<textFieldExpression><![CDATA[$P{summary}]]></textFieldExpression>
 				</textField>
 				<subreport>
-					<reportElement stretchType="ElementGroupHeight" x="1" y="49" width="552" height="22" uuid="841c2cd0-0b93-4a75-8534-1097f2d91699">
+					<reportElement stretchType="RelativeToBandHeight" x="1" y="49" width="552" height="22" uuid="841c2cd0-0b93-4a75-8534-1097f2d91699">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<dataSourceExpression><![CDATA[$P{caIdentDataSource}]]></dataSourceExpression>
@@ -117,7 +120,7 @@
 					<subreportExpression><![CDATA["caProcessReportHeaderSubreport1.jasper"]]></subreportExpression>
 				</subreport>
 			</frame>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="1" y="86" width="554" height="4" isRemoveLineWhenBlank="true" uuid="8d1a04f9-e691-40a9-89d4-7e4912b85cdd">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1L)]]></printWhenExpression>
 				</reportElement>
@@ -140,7 +143,7 @@
 				</reportElement>
 				<imageExpression><![CDATA[$P{companyLogo}]]></imageExpression>
 			</image>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Transparent" x="181" y="16" width="374" height="20" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
 				<textElement markup="html">
 					<font size="12" isBold="true"/>
@@ -157,7 +160,7 @@
 				<dataSourceExpression><![CDATA[$P{headerLines}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["blankLines.jasper"]]></subreportExpression>
 			</subreport>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Transparent" x="1" y="0" width="374" height="2" isRemoveLineWhenBlank="true" uuid="874c12f1-63e8-41de-99a3-762fec19ff6a">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1L)]]></printWhenExpression>
 				</reportElement>
@@ -166,7 +169,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{supplierName}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Transparent" x="1" y="4" width="374" height="2" isRemoveLineWhenBlank="true" uuid="612e7650-4374-43c8-999b-831fa296b735">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1L)]]></printWhenExpression>
 				</reportElement>
@@ -175,7 +178,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{supplierAddress}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Transparent" x="1" y="8" width="374" height="2" isRemoveLineWhenBlank="true" uuid="c7b1cc43-87f3-45d2-ae96-2d25c130777c">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1L)]]></printWhenExpression>
 				</reportElement>
@@ -189,42 +192,54 @@
 	<detail>
 		<band height="49" splitType="Stretch">
 			<subreport overflowType="Stretch">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="5" y="19" width="555" height="20" uuid="47b82070-a44f-4d98-b283-71858c3ce78a">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="5" y="19" width="555" height="20" uuid="47b82070-a44f-4d98-b283-71858c3ce78a">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<subreportParameter name="descriptionLabel1">
-					<subreportParameterExpression><![CDATA["Discrepancy Description"]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="descriptionLabel2">
-					<subreportParameterExpression><![CDATA["ERA Comments"]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="attachmentLabel1">
-					<subreportParameterExpression><![CDATA["Attachment"]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="attachmentLabel2">
-					<subreportParameterExpression><![CDATA["ERA Attachments"]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="descriptionLabel3">
-					<subreportParameterExpression><![CDATA["Containment Comments"]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="descriptionLabel4">
-					<subreportParameterExpression><![CDATA["Risk Assessment Comments"]]></subreportParameterExpression>
+				<subreportParameter name="attachmentLabel4">
+					<subreportParameterExpression><![CDATA["Risk Assessment Attachments"]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="attachmentLabel3">
 					<subreportParameterExpression><![CDATA["Containment Attachments"]]></subreportParameterExpression>
 				</subreportParameter>
-				<subreportParameter name="attachmentLabel4">
-					<subreportParameterExpression><![CDATA["Risk Assessment Attachments"]]></subreportParameterExpression>
+				<subreportParameter name="printContainment">
+					<subreportParameterExpression><![CDATA[$P{printContainment}]]></subreportParameterExpression>
 				</subreportParameter>
-				<subreportParameter name="sectionHeading2">
-					<subreportParameterExpression><![CDATA["Emergency Response Action"]]></subreportParameterExpression>
+				<subreportParameter name="attachmentLabel2">
+					<subreportParameterExpression><![CDATA["ERA Attachments"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="attachmentLabel1">
+					<subreportParameterExpression><![CDATA["Attachment"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="printUseRiskAssessment">
+					<subreportParameterExpression><![CDATA[$P{printUseRiskAssessment}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="printEmergencyResponse">
+					<subreportParameterExpression><![CDATA[$P{printEmergencyResponse}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="sectionHeading4">
+					<subreportParameterExpression><![CDATA["Risk Assessment"]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="sectionHeading3">
 					<subreportParameterExpression><![CDATA["Containment Action"]]></subreportParameterExpression>
 				</subreportParameter>
-				<subreportParameter name="sectionHeading4">
-					<subreportParameterExpression><![CDATA["Risk Assessment"]]></subreportParameterExpression>
+				<subreportParameter name="sectionHeading2">
+					<subreportParameterExpression><![CDATA["Emergency Response Action"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="parentReport">
+					<subreportParameterExpression><![CDATA["Discrepency"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="descriptionLabel4">
+					<subreportParameterExpression><![CDATA["Risk Assessment Comments"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="descriptionLabel1">
+					<subreportParameterExpression><![CDATA["Discrepancy Description"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="descriptionLabel3">
+					<subreportParameterExpression><![CDATA["Containment Comments"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="descriptionLabel2">
+					<subreportParameterExpression><![CDATA["ERA Comments"]]></subreportParameterExpression>
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[$P{caDiscrepancyDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["caTabsSubreport.jasper"]]></subreportExpression>
@@ -253,7 +268,7 @@
 		</band>
 		<band height="52" splitType="Stretch">
 			<subreport>
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="5" y="20" width="555" height="20" uuid="f242e204-4231-4aaa-95b8-153f323accff">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="5" y="20" width="555" height="20" uuid="f242e204-4231-4aaa-95b8-153f323accff">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -326,7 +341,7 @@
 				<textFieldExpression><![CDATA["Approvals"]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="4" y="20" width="556" height="22" uuid="9e9c0a12-ed0f-45ae-bda8-e81e5b71e8cb"/>
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="4" y="20" width="556" height="22" uuid="9e9c0a12-ed0f-45ae-bda8-e81e5b71e8cb"/>
 				<subreportParameter name="caApprovalAttachments">
 					<subreportParameterExpression><![CDATA[$P{caApprovalAttachments}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -361,17 +376,14 @@
 				<textFieldExpression><![CDATA["Follow Up"]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="5" y="21" width="555" height="20" uuid="8ab5db00-0e12-45fd-b765-4ccc9a499cff">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="5" y="21" width="555" height="20" uuid="8ab5db00-0e12-45fd-b765-4ccc9a499cff">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<subreportParameter name="descriptionLabel1">
-					<subreportParameterExpression><![CDATA["Followup Comments"]]></subreportParameterExpression>
+				<subreportParameter name="printEffectiveness">
+					<subreportParameterExpression><![CDATA[$P{printEffectiveness}]]></subreportParameterExpression>
 				</subreportParameter>
-				<subreportParameter name="descriptionLabel3">
-					<subreportParameterExpression><![CDATA["Effectiveness Comments"]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="attachmentLabel1">
-					<subreportParameterExpression><![CDATA["Attachment"]]></subreportParameterExpression>
+				<subreportParameter name="sectionHeading3">
+					<subreportParameterExpression><![CDATA["Effectiveness"]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="attachmentLabel3">
 					<subreportParameterExpression><![CDATA["Effectiveness Attachment"]]></subreportParameterExpression>
@@ -379,8 +391,17 @@
 				<subreportParameter name="sectionHeading2">
 					<subreportParameterExpression><![CDATA["Corrective Action Effectivity"]]></subreportParameterExpression>
 				</subreportParameter>
-				<subreportParameter name="sectionHeading3">
-					<subreportParameterExpression><![CDATA["Effectiveness"]]></subreportParameterExpression>
+				<subreportParameter name="attachmentLabel1">
+					<subreportParameterExpression><![CDATA["Attachment"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="parentReport">
+					<subreportParameterExpression><![CDATA["FollowUP"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="descriptionLabel1">
+					<subreportParameterExpression><![CDATA["Followup Comments"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="descriptionLabel3">
+					<subreportParameterExpression><![CDATA["Effectiveness Comments"]]></subreportParameterExpression>
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[$P{caFollowupDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["caTabsSubreport.jasper"]]></subreportExpression>
@@ -399,7 +420,7 @@
 		</band>
 		<band height="52" splitType="Stretch">
 			<subreport>
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="5" y="19" width="555" height="20" uuid="5c1b33e2-de8d-4c5c-a8e6-cd3b111f8a92">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="5" y="19" width="555" height="20" uuid="5c1b33e2-de8d-4c5c-a8e6-cd3b111f8a92">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<dataSourceExpression><![CDATA[$P{caTaskPlanDataSource}]]></dataSourceExpression>
@@ -430,7 +451,7 @@
 		</band>
 		<band height="44" splitType="Stretch">
 			<subreport>
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="5" y="20" width="555" height="20" uuid="122d91e6-c86a-4318-93f7-a3fd7ea32d81">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="5" y="20" width="555" height="20" uuid="122d91e6-c86a-4318-93f7-a3fd7ea32d81">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<subreportParameter name="descriptionLabel1">
@@ -468,7 +489,7 @@
 				<textFieldExpression><![CDATA["Action History"]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="5" y="21" width="555" height="20" uuid="ec406c83-3638-4074-b6f7-64caa57510b3">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="5" y="21" width="555" height="20" uuid="ec406c83-3638-4074-b6f7-64caa57510b3">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<dataSourceExpression><![CDATA[$P{caActionHistoryDataSource}]]></dataSourceExpression>
@@ -476,20 +497,20 @@
 			</subreport>
 		</band>
 		<band height="68" splitType="Stretch">
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="7" width="554" height="13" isRemoveLineWhenBlank="true" uuid="70123743-57c2-48b3-947f-8ea375cf6dcb"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="7" width="554" height="13" isRemoveLineWhenBlank="true" uuid="70123743-57c2-48b3-947f-8ea375cf6dcb"/>
 				<textElement markup="html">
 					<font fontName="SansSerif"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{closingText}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="25" width="554" height="15" isRemoveLineWhenBlank="true" uuid="1fae9dbd-5e12-433e-9da3-389e43dd92a0"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="25" width="554" height="15" isRemoveLineWhenBlank="true" uuid="1fae9dbd-5e12-433e-9da3-389e43dd92a0"/>
 				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$P{closingAuthor}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="44" width="554" height="16" isRemoveLineWhenBlank="true" uuid="0bf7cb9e-d7f6-4cfa-8ddb-d1d5b24e8825"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="44" width="554" height="16" isRemoveLineWhenBlank="true" uuid="0bf7cb9e-d7f6-4cfa-8ddb-d1d5b24e8825"/>
 				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$P{closingTitle}]]></textFieldExpression>
 			</textField>
@@ -511,7 +532,7 @@
 				<reportElement x="0" y="0" width="130" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" pattern="" isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" pattern="" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="0" y="17" width="570" height="50" isRemoveLineWhenBlank="true" uuid="a35ea8b8-b44d-4b9e-8e6a-b4c358b5d244"/>
 				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$P{reportFooter}]]></textFieldExpression>

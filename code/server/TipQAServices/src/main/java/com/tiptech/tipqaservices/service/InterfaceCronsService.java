@@ -1,4 +1,4 @@
-// LINT_TAG 5F8DA632751B7757A004D651404A43E24A484D5BB786D690798B5FECB3945A2B
+// LINT_TAG 757456EDF369317736006F287A98CEFD2C252E05B9BBC152DF1629826D4A85CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,6 +59,7 @@ import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.util.NextDateInRange;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -144,6 +145,9 @@ public class InterfaceCronsService extends InterfaceERPService {
     
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private NextDateInRange nextDateInRange;
     
     @Override
     Boolean processAgentRiROutings(AgentInfoDTO agentInfo, long logId) throws Exception {
@@ -384,7 +388,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                         "Started to send email for NonconformRecord  : " + record.getNcsn() + ".",
                                         logs);
-                                emailResponse = notificationTemplateService.writeEmailRecordForNc(nonconformRecord, templateDescription, null, true, true);
+                                emailResponse = notificationTemplateService.writeEmailRecordForNc(nonconformRecord, templateDescription, null, true, true, false);
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                                     if (emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
                                         clearEscFieldsForNC(nonconformRecord);
@@ -429,7 +433,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                         "Started to send email for NonconformRecord  : " + record.getNcsn() + ".",
                                         logs);
-                                emailResponse = notificationTemplateService.writeEmailRecordForNc(nonconformRecord, templateDescription, null, true, false);
+                                emailResponse = notificationTemplateService.writeEmailRecordForNc(nonconformRecord, templateDescription, null, true, false, false);
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                                     if (emailResponse.getLastSuccessfulSentId() != null) {
                                         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), nonconformRecord.getBusinessUnit());
@@ -475,202 +479,245 @@ public class InterfaceCronsService extends InterfaceERPService {
                 "Completed Agent EscalationForNc.",
                 logs);
     }
-    
-     private void processAgentEscalationForAm (AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception{
+
+    private boolean shouldSendNotificationToAssigneeForAM(AmRecord amRecord, AmType amType, Date currentDate) {
+        return (!"T".equals(amRecord.getAssigneeNotified()))
+                && amRecord.getScheduledDate() != null
+                && amType.getAssigneeDelay() != null
+                && (!StringHelper.isNullorEmpty(amRecord.getAssignedTo()))
+                && dateUtils.isTheDateWithinRange(
+                    amRecord.getScheduledDate(),
+                    currentDate,
+                    nextDateInRange.calculateNextDate(currentDate, amType.getAssigneeDelay().intValue(), amRecord.getBusinessUnit())
+                );
+    }
+
+    private boolean shouldSendNotificationToAuditedForAM(AmRecord amRecord, AmType amType, Date currentDate) {
+        return (!"T".equals(amRecord.getAuditedNotified()))
+                && amRecord.getScheduledDate() != null
+                && amType.getAuditedDelay() != null
+                && (!StringHelper.isNullorEmpty(amRecord.getToBeAudited()))
+                && dateUtils.isTheDateWithinRange(
+                    amRecord.getScheduledDate(),
+                    currentDate,
+                    nextDateInRange.calculateNextDate(currentDate, amType.getAuditedDelay().intValue(), amRecord.getBusinessUnit())
+                );
+    }
+
+    private EmailResponseDTO processNotificationToAssignedForAmRecord(AmRecord record,
+                                                                      AmType amType,
+                                                                      AmTypeExt amTypeExt,
+                                                                      Date currentDate,
+                                                                      AgentInfoDTO agentInfo,
+                                                                      long logId,
+                                                                      List<AgentLogDTO> logs) {
+        EmailResponseDTO emailResponseAssigned = null;
+        try {
+            if (shouldSendNotificationToAssigneeForAM(record, amType, currentDate)) {
+                String templateDescription = amTypeExt.getNotiTempltAssigned();
+
+                agentLog.addAgentLogDetails(agentInfo, logId,
+                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Started to send email for AmRecord : " + record.getAmsn() + ".",
+                        logs);
+                emailResponseAssigned = notificationTemplateService.writeEmailRecordForAm(record, templateDescription, null, false, false, false);
+                if (emailResponseAssigned != null && emailResponseAssigned.isSentSuccess()) {
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Email was sent  successfully.",
+                            logs);
+                } else if (emailResponseAssigned != null && !emailResponseAssigned.isSentSuccess()) {
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Email was not sent.",
+                            logs);
+                }
+
+            }
+        } catch (Exception ex) {
+            String stackTrace = AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceCronsService.processNotificationToAssignedForAmRecord Exception evaluating Email Writing: "
+                            + ex.getMessage(),
+                    logs, stackTrace);
+            java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return emailResponseAssigned;
+    }
+
+    private EmailResponseDTO processNotificationToAuditedForAmRecord(AmRecord record,
+                                                                     AmType amType,
+                                                                     AmTypeExt amTypeExt,
+                                                                     Date currentDate,
+                                                                     AgentInfoDTO agentInfo,
+                                                                     long logId,
+                                                                     List<AgentLogDTO> logs) {
+        EmailResponseDTO emailResponseAudited = null;
+        try {
+            if (shouldSendNotificationToAuditedForAM(record, amType, currentDate)) {
+                String templateDescription = amTypeExt.getNotiTempltAudited();
+                agentLog.addAgentLogDetails(agentInfo, logId,
+                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Started to send email for AmRecord  " + record.getAmsn() + ".",
+                        logs);
+                emailResponseAudited = notificationTemplateService.writeEmailRecordForAm(record, templateDescription, null, false, false, true);
+
+                if (emailResponseAudited != null && emailResponseAudited.isSentSuccess()) {
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Email was sent successfully.",
+                            logs);
+                } else if (emailResponseAudited != null && !emailResponseAudited.isSentSuccess()) {
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Email was not sent.",
+                            logs);
+                }
+            }
+        } catch (Exception ex) {
+            String stackTrace = AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceCronsService.processNotificationToAuditedForAmRecord Exception evaluating Email Writing: "
+                            + ex.getMessage(),
+                    logs, stackTrace);
+            java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return emailResponseAudited;
+    }
+
+    private void processNotificationForAmRecord(AmRecord record, AmType amType, AmTypeExt amTypeExt, Date currentDate,
+                                                AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+
+        try {
+            String assigneeNotified = record.getAssigneeNotified();
+            String auditedNotified = record.getAuditedNotified();
+
+            EmailResponseDTO emailResponseAssigned = processNotificationToAssignedForAmRecord(record, amType, amTypeExt, currentDate, agentInfo, logId, logs);
+            EmailResponseDTO emailResponseAudited = processNotificationToAuditedForAmRecord(record, amType, amTypeExt, currentDate, agentInfo, logId, logs);
+
+            boolean updateAmRecord = false;
+
+            if (emailResponseAssigned != null && emailResponseAssigned.isSentSuccess()) {
+                updateAmRecord = true;
+                assigneeNotified = "T";
+            }
+            if (emailResponseAudited != null && emailResponseAudited.isSentSuccess()) {
+                updateAmRecord = true;
+                auditedNotified = "T";
+            }
+            if (updateAmRecord) {
+                record.setRevision(record.getRevision() + 1);
+                record.setAssigneeNotified(assigneeNotified);
+                record.setAuditedNotified(auditedNotified);
+                auditDAO.updateAmRecord(record, false);
+            }
+        } catch (Exception ex) {
+            String stackTrace = AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceCronsService.processNotificationForAmRecord Exception updating AM Record: "
+                            + ex.getMessage(),
+                    logs, stackTrace);
+            java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+
+    private void processEscalationEmailForAmRecord(AmRecord record, AmType amType, AmTypeExt amTypeExt, Date currentDate,
+                                              AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+
+        try {
+            AmRecord recordEsc = auditDAO.getAmRecordEscalation(record.getAuditType(), record.getAuditStatus(), record.getBusinessUnit(), record.getAmsn());
+            if (recordEsc != null && recordEsc.getNextEscDate() != null && recordEsc.getNextEscDate().compareTo(currentDate) < 1) {
+                String templateDescription = StringHelper.isNullorEmpty(recordEsc.getLastEscLoginid()) ?
+                        amTypeExt.getNotiTempltWarnUser() : amTypeExt.getNotiTempltEscalation();
+                boolean sendToSupervisor = !StringHelper.isNullorEmpty(recordEsc.getLastEscLoginid());
+                agentLog.addAgentLogDetails(agentInfo, logId,
+                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Started to send email for Audit Record  : " + recordEsc.getAmsn() + ".",
+                        logs);
+                EmailResponseDTO emailResponse = notificationTemplateService.writeEmailRecordForAm(recordEsc,
+                        templateDescription,
+                        null,
+                        true,
+                        sendToSupervisor,
+                        false);
+                if (emailResponse != null && emailResponse.isSentSuccess()) {
+                    if (amType.getEscOverdue() == null
+                            || (sendToSupervisor && emailResponse.isSupervisorNotFound())
+                            || emailResponse.getLastSuccessfulSentId() == null) {
+                        clearEscFieldsForAM(recordEsc);
+                    } else {
+                        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(),
+                                recordEsc.getBusinessUnit());
+                        if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                            clearEscFieldsForAM(recordEsc);
+                        } else {
+                            recordEsc.setNextEscDate(nextDateInRange.calculateNextDate(currentDate, amType.getEscOverdue().intValue(), recordEsc.getBusinessUnit()));
+                            recordEsc.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                        }
+                    }
+                    recordEsc.setRevision(recordEsc.getRevision() + 1);
+                    recordEsc.setDateModified(currentDate);
+                    recordEsc.setWhoModified("system");
+                    auditDAO.updateAmRecord(recordEsc, false);
+
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Email sent successfully.",
+                            logs);
+                } else if (emailResponse != null && !emailResponse.isSentSuccess()) {
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Email was not sent.",
+                            logs);
+
+                }
+            }
+
+        } catch (Exception ex) {
+            String stackTrace = AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceCronsService.processEscalationEmailForAmRecord Exception evaluating Email Writing: "
+                            + ex.getMessage(),
+                    logs, stackTrace);
+            java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+
+    private void processAgentEscalationForAm(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
         List<String> amStatusList = new ArrayList<>();
         amStatusList.add("W");
         amStatusList.add("S");
         agentLog.addAgentLogDetails(agentInfo, logId,
-            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-            "Started Agent EscalationForAm.",
-            logs);
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Started Agent EscalationForAm.",
+                logs);
 
-        for(String amStatus : amStatusList){            
+        for (String amStatus : amStatusList) {
             List<AmRecord> amRecordList = auditDAO.getAmRecordList(amStatus, agentInfo.getBusinessUnit());
             Date currentDate = dateUtils.getCurrentDBDate();
-            if(amRecordList != null && amRecordList.size() > 0){
-                for(AmRecord record : amRecordList){
-                      
-                      AmType amType = auditDAO.getAmType(record.getAuditType(), record.getAuditTypeRev(), record.getBusinessUnit());
-                      AmTypeExt amTypeExt = auditDAO.getAmTypeExt(amType.getAmTypePk());
-                      if(amTypeExt == null){
-                        amTypeExt = new AmTypeExt(); 
-                      }
-                      
-                      if(amStatus == "W"){
-                          
-                          EmailResponseDTO emailResponseAssigned = null;
-                          EmailResponseDTO emailResponseAudited = null;
+            if (amRecordList != null && amRecordList.size() > 0) {
+                for (AmRecord record : amRecordList) {
 
-                          String assigneeNotified = record.getAssigneeNotified();
-                          String auditedNotified = record.getAuditedNotified();
-                          
-                          Long assigneeDelay = amType.getAssigneeDelay()!= null ? amType.getAssigneeDelay() : 0;                          
-                          Date compareDateAssignedTo = dateUtils.addDay(currentDate, assigneeDelay.intValue());
+                    AmType amType = auditDAO.getAmType(record.getAuditType(), record.getAuditTypeRev(), record.getBusinessUnit());
+                    AmTypeExt amTypeExt = auditDAO.getAmTypeExt(amType.getAmTypePk());
+                    if (amTypeExt == null) {
+                        amTypeExt = new AmTypeExt();
+                    }
 
-                          if (!"T".equals(assigneeNotified) && record.getScheduledDate() != null && (record.getScheduledDate().before(compareDateAssignedTo) || record.getScheduledDate().equals(compareDateAssignedTo))) {
-                              String templateDescription = amTypeExt.getNotiTempltAssigned();
-                              
-                              try {
-                               agentLog.addAgentLogDetails(agentInfo, logId,
-                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Started to send email for AmRecord : " + record.getAmsn() +".",
-                                            logs);
-                                emailResponseAssigned = notificationTemplateService.writeEmailRecordForAm(record, templateDescription, null, false, false);
-                                if(emailResponseAssigned != null && emailResponseAssigned.isSentSuccess()){
-                                    assigneeNotified = "T";
-                                    agentLog.addAgentLogDetails(agentInfo, logId,
-                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Email was sent  successfully.",
-                                            logs);
-                                } else if(emailResponseAssigned != null && !emailResponseAssigned.isSentSuccess()) {
-                                        agentLog.addAgentLogDetails(agentInfo, logId,
-                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Email was not sent.",
-                                            logs);
-                                }
-                                
-                              } catch (Exception ex){
-                                String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-                                agentLog.addAgentLogDetails(agentInfo, logId,
-                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                            "InterfaceCronsService.processAgentEscalationForAm Exception evaluating Email Writing: "
-                                            + ex.getMessage(),
-                                            logs, stackTrace);
-                                 java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
-                              }
-                          }
-                          
-                          Long auditedDelay = amType.getAuditedDelay()!= null ? amType.getAuditedDelay() : 0;                          
-                          Date compareDateAuditedTo = dateUtils.addDay(currentDate, auditedDelay.intValue());
-                          
-                          if (!"T".equals(auditedNotified) && record.getScheduledDate() != null && (record.getScheduledDate().before(compareDateAuditedTo) || record.getScheduledDate().equals(compareDateAuditedTo))) {
-                              String templateDescription = amTypeExt.getNotiTempltAudited();
-                              
-                              try {
-                               agentLog.addAgentLogDetails(agentInfo, logId,
-                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Started to send email for AmRecord  " + record.getAmsn() +".",
-                                            logs);
-                                emailResponseAudited = notificationTemplateService.writeEmailRecordForAm(record, templateDescription, null, false, false);
-                                
-                                if(emailResponseAssigned != null && emailResponseAssigned.isSentSuccess()){
-                                    auditedNotified = "T";
-                                    agentLog.addAgentLogDetails(agentInfo, logId,
-                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Email was sent successfully.",
-                                            logs);
-                                } else if(emailResponseAssigned != null && !emailResponseAssigned.isSentSuccess()) {
-                                        agentLog.addAgentLogDetails(agentInfo, logId,
-                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                            "Email was not sent.",
-                                            logs);
-                                }
-                              } catch (Exception ex){
-                                  String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-                                  agentLog.addAgentLogDetails(agentInfo, logId,
-                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                            "InterfaceCronsService.processAgentEscalationForAm Exception evaluating Email Writing: "
-                                            + ex.getMessage(),
-                                            logs, stackTrace);
-                                    java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
-                              }
-                          }
-                         
-                          try {
-                              if ((emailResponseAssigned != null && emailResponseAssigned.isSentSuccess())
-                                      || (emailResponseAudited != null && emailResponseAudited.isSentSuccess())) {
-//                                  record.setNextEscDate(nextEscDate);
-//                                  if (emailResponseAssigned != null && emailResponseAssigned.getLastSuccessfulSentId() != null && emailResponseAssigned.getLastSuccessfulSentId().getLoginid() != null && !emailResponseAssigned.getLastSuccessfulSentId().getLoginid().isEmpty()) {
-//                                      record.setLastEscLoginid(emailResponseAssigned.getLastSuccessfulSentId().getLoginid());
-//                                  } else if (emailResponseAudited != null && emailResponseAudited.getLastSuccessfulSentId() != null && emailResponseAudited.getLastSuccessfulSentId().getLoginid() != null && !emailResponseAudited.getLastSuccessfulSentId().getLoginid().isEmpty()) {
-//                                      record.setLastEscLoginid(emailResponseAudited.getLastSuccessfulSentId().getLoginid());
-//                                  }
-                                  record.setRevision(record.getRevision() + 1);
-                                  record.setAssigneeNotified(assigneeNotified);
-                                  record.setAuditedNotified(auditedNotified);
-                                  auditDAO.updateAmRecord(record, false);
-                              }
-                          } catch (Exception ex) {
-                              String stackTrace =  AgentUtil.getStackTraceMessage(ex);
-                                agentLog.addAgentLogDetails(agentInfo, logId,
-                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                            "InterfaceCronsService.processAgentEscalationForAm Exception evaluating update AM Record: "
-                                            + ex.getMessage(),
-                                            logs, stackTrace);
-                              java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
-                          }         
-                          
-                      } else {
-                          Long escOverdue = amType.getEscOverdue()!= null ? amType.getEscOverdue() : 0;
-                          Date dateEscalationDue = dateUtils.addDay(currentDate, escOverdue.intValue());
-                               
-                          AmRecord recordEsc = auditDAO.getAmRecordEscalation(record.getAuditType(), record.getAuditStatus(), record.getBusinessUnit(), record.getAmsn());
+                    processNotificationForAmRecord(record, amType, amTypeExt, currentDate, agentInfo, logId, logs);
 
-                          if (recordEsc != null && recordEsc.getNextEscDate() != null && recordEsc.getNextEscDate().compareTo(currentDate) < 1) {
-                              String templateDescription = StringHelper.isNullorEmpty(recordEsc.getLastEscLoginid()) ?
-                                      amTypeExt.getNotiTempltWarnUser(): amTypeExt.getNotiTempltEscalation();
-                              boolean sendToSupervisor = !StringHelper.isNullorEmpty(recordEsc.getLastEscLoginid());
-                              try {
-                                  agentLog.addAgentLogDetails(agentInfo, logId,
-                                          EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                          "Started to send email for Audit Record  : " + recordEsc.getAmsn() + ".",
-                                          logs);
-                                  EmailResponseDTO emailResponse = notificationTemplateService.writeEmailRecordForAm(recordEsc,
-                                          templateDescription,
-                                          null,
-                                          true,
-                                          sendToSupervisor);
-                                  if (emailResponse != null && emailResponse.isSentSuccess()) {
-                                      if ((sendToSupervisor && emailResponse.isSupervisorNotFound())
-                                              || emailResponse.getLastSuccessfulSentId() == null) {
-                                          clearEscFieldsForAM(recordEsc);
-                                      } else {
-                                          AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(),
-                                                  recordEsc.getBusinessUnit());
-                                          if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
-                                              clearEscFieldsForAM(recordEsc);
-                                          } else {
-                                              recordEsc.setNextEscDate(dateEscalationDue);
-                                              recordEsc.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
-                                          }
-                                      }
-                                      recordEsc.setRevision(recordEsc.getRevision() + 1);
-                                      recordEsc.setDateModified(currentDate);
-                                      recordEsc.setWhoModified("system");
-                                      auditDAO.updateAmRecord(recordEsc, false);
-
-                                      agentLog.addAgentLogDetails(agentInfo, logId,
-                                              EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                              "Email sent successfully.",
-                                              logs);
-                                  } else if (emailResponse != null && !emailResponse.isSentSuccess()) {
-                                      agentLog.addAgentLogDetails(agentInfo, logId,
-                                              EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                              "Email was not sent.",
-                                              logs);
-
-                                  }
-
-                              } catch (Exception ex) {
-                                  String stackTrace = AgentUtil.getStackTraceMessage(ex);
-                                  agentLog.addAgentLogDetails(agentInfo, logId,
-                                          EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                          "InterfaceCronsService.processAgentEscalationForAm Exception evaluating Email Writing: "
-                                                  + ex.getMessage(),
-                                          logs, stackTrace);
-                                  java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
-                              }
-
-                          }
-                      }
+                    processEscalationEmailForAmRecord(record, amType, amTypeExt, currentDate, agentInfo, logId, logs);
                 }
             }
         }
         agentLog.addAgentLogDetails(agentInfo, logId,
-            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-            "Completed Agent EscalationForAm.",
-            logs);
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Completed Agent EscalationForAm.",
+                logs);
     }
      
     private void processAgentEscalationForGt(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
