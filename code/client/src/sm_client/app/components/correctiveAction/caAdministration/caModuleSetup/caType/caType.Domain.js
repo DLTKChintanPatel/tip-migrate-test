@@ -1,4 +1,4 @@
-// LINT_TAG C1AD0DC737F17FDCBB39B7099F104CEF81C64D404FF3469D11C7AFBD7E30B231
+// LINT_TAG 8B8CAE9BF33AE1B7C5D025C7183BD4A6D0354D9A260502F307EFA6BA6925472D
 'use strict';
 import $log from 'hlog';
 
@@ -25,7 +25,12 @@ class CaTypeDomain {
                 "notiTempltApproved":      'Default CA Escalation Template',
                 "notiTempltTaskCompleted": 'Default CA Escalation Template',
                 "notiTempltReassigned":    'Default CA Notification Template',
-                "useEmailForCa":           'T'
+                "useEmailForCa":           'T',
+                'reqTaskActionDueDate':    'F',
+                'statusForTaskEmail':      'P',
+                'sendTaskEmailAssigned':   'T',
+                'sendTaskEmailApproved':   'F',
+                'sendTaskEmailPrior':      'F',
             }
         };
         this.caTypeGridOriginalData = [];

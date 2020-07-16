@@ -1,4 +1,4 @@
-// LINT_TAG 5FDB3BA980EB9F00694987CE35CEE4746AF63C56DA38AE82E248B46D3EF7727C
+// LINT_TAG D4AC0904F459318AEBF4680940F66AD9A45D419F9B21B3F5016E12FFDA667F9F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,7 +16,6 @@ import activation from './activation/activation';
 import integration from './integration/integration';
 import codeUsage from './codeUsage/codeUsage';
 import caPopUp from './caPopUp/caPopUp';
-import escalation from './escalation/escalation';
 import validation from './validation/validation';
 import uiConfig from './uiConfig/uiConfig';
 import voidRevisionReassignment from './voidRevisionReassignment/voidRevisionReassignment';
@@ -34,6 +33,7 @@ import caTypeRelReportType from './caTypeRelations/caTypeRelReportType/caTypeRel
 import caTypeComments from './caTypeComments/caTypeComments';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 import notificationTemplateFindForm from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm';
+import caNotifications from './caNotifications/caNotifications';
 
 let caType = angular.module('app.caType', [
     'ui.router',
@@ -43,7 +43,6 @@ let caType = angular.module('app.caType', [
     integration.name,
     codeUsage.name,
     caPopUp.name,
-    escalation.name,
     validation.name,
     voidRevisionReassignment.name,
     uiConfig.name,
@@ -60,7 +59,8 @@ let caType = angular.module('app.caType', [
     caTypeComments.name,
     messageDialogBox.name,
     notificationTemplateFindForm.name,
-    caTypeRelReportType.name
+    caTypeRelReportType.name,
+    caNotifications.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

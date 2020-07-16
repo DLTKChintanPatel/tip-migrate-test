@@ -1,4 +1,4 @@
-// LINT_TAG BF38AD9F126214C5B3A3D7D6FF9C20C5E52A6DDFDAFF3E843E3422BBBBCFFFED
+// LINT_TAG CD6DFEBC222DB4DBAFD461F4F6219D40F52A885D051B3ABCA166A537456D1902
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -445,7 +445,12 @@ class CaTypeController extends ComponentController {
                 'notiTempltApproved':      'Default CA Escalation Template',
                 'notiTempltTaskCompleted': 'Default CA Escalation Template',
                 'notiTempltReassigned':    'Default CA Notification Template',
-                'useEmailForCa':           'T'
+                'useEmailForCa':           'T',
+                'reqTaskActionDueDate':    'F',
+                'statusForTaskEmail':      'P',
+                'sendTaskEmailAssigned':   'T',
+                'sendTaskEmailApproved':   'F',
+                'sendTaskEmailPrior':      'F',
             }
         };
     }
@@ -530,6 +535,45 @@ class CaTypeController extends ComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    validateNotificationTemplate(field) {
+        if (!this.domain.currentSelectedRecord.caTypeExt[field]) {
+            return;
+        }
+        if (this.templateList && this.templateList.length > 0) {
+            this.checkTemplateExist(field);
+        } else {
+            let params = {
+                "moduleType":   'CA',
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.dataService.getNotificationTemplates(params).then(result => result.data).then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.templateList = data.notificationTemplateList ? data.notificationTemplateList : [];
+                    this.checkTemplateExist(field);
+                }
+            });
+        }
+    }
+
+    checkTemplateExist(field) {
+        for (let item of this.templateList) {
+            if (this.domain.currentSelectedRecord.caTypeExt[field] == item.description) {
+                return;
+            }
+        }
+
+        this.domain.currentSelectedRecord.caTypeExt[field] =  "";
+        this.dataModified();
+        this.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK)
+            .then(() => {
+                this.timeout(() => {
+                    $(`#${field}`).focus();
+                }, 0);
+            });
     }
 }
 
