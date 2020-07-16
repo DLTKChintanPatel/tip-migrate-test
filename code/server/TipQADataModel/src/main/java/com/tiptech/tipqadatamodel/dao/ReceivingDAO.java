@@ -1,4 +1,4 @@
-// LINT_TAG 3A14473098282ABD053316A77C1F175D84A80A657A9B5DBB5BA12BC3431ADEB2
+// LINT_TAG AE220CBECB5AA37716267FF1411957965D1171E3A7AED1F866E7E8A1A7F32C95
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3478,4 +3478,18 @@ public class ReceivingDAO extends BaseDAO {
         }
         return response;
     }
+
+    public List<RiRecord> getSourceInspectionRecords(String poNumber, String partNumber, String supplier, String siteCode, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplier", supplier));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        if(supplier != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
+        }
+        //TODO add remaining quantity > lotqty condition
+        return queryList(RiRecord.class, conditions);
+    }
+
 }
