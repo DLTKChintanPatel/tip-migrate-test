@@ -603,7 +603,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     for (Object[] queryResult : hostItemMasters) {
 
                         String partNumber = (String) queryResult[4];
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "ItemMaster record: " + partNumber, logs);
+                        String warehouse = (String) queryResult[1];
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "ItemMaster record: " + partNumber + "; Warehouse: " + warehouse, logs);
 
                         StgItemMaster stgItemMaster = new StgItemMaster();
                         stgItemMaster.setHostOrganization((String) queryResult[1]);

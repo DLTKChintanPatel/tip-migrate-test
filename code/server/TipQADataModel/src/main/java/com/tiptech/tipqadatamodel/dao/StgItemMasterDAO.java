@@ -84,7 +84,7 @@ public class StgItemMasterDAO {
 
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved itemMaster: " + itemMaster.getPartNumber(), logs);
+                        "Saved itemMaster: " + itemMaster.getPartNumber() + "; Warehouse: " + itemMaster.getWarehouse() , logs);
             }
             response = true;
         } 
