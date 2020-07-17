@@ -1,4 +1,4 @@
-// LINT_TAG 3A03F00DB44EEC29CEBE5B01644109EDFA378ADA88AB9407A87605DC2DBF60CF
+// LINT_TAG F9BD1F74636B31B827DA7F111807ED7CB5BEAA3C54569070CD68FCCB5A65833A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1134,14 +1134,26 @@ public class DMDocumentDAO extends BaseDAO {
             histList.add( record );
         }
 
-        for(int i = 0; i < histList.size(); i++) {
-            if ("T".equals(histList.get(i).getRevSupersedesPreRev()) && i < histList.size() - 1) {
-                DmDocumentHist hist = histList.get(i + 1);
-                hist.setDocSuperseded("T");
+        //Update the DM_RELEASED table if we want to supersedes the prior
+        for(int i = 1; i < histList.size(); i++) {
+            if ("T".equals(histList.get(0).getRevSupersedesPreRev())) {
+                DmDocumentHist hist = histList.get(i);
+                if("F".equals(histList.get(i).getDocSuperseded())) {
+                    hist.setDocSuperseded("T");
+                }
                 DmReleased released = getDmReleased(hist.getBusinessUnit(), hist.getDmsn(), hist.getDocRev());
-                if (released != null) {
+                if (released != null && "F".equals(released.getDocSuperseded())) {
                     released.setDocSuperseded("T");
                 }
+            }
+        }
+
+        //One we update the data then set correct flag in DmDocumentHist response dto
+        for(int i = 0; i < histList.size(); i++) {
+            DmDocumentHist hist = histList.get(i);
+            DmReleased released = getDmReleased(hist.getBusinessUnit(), hist.getDmsn(), hist.getDocRev());
+            if (released != null && "T".equals(released.getDocSuperseded())) {
+                hist.setDocSuperseded("T");
             }
         }
         
