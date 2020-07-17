@@ -1,4 +1,4 @@
-// LINT_TAG 7F9E31B998E5B961EF260DC93586332549B908E51DEBD4165B5D567457988661
+// LINT_TAG 162D62E8CD940E4F9AF5C441ED01E20864C2AFD8BEE5F31914FDE2AFDDBA271A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6,9 +6,11 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
+import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
 import com.tiptech.tipqadatamodel.dao.GAutoLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLettersDAO;
@@ -21,8 +23,11 @@ import com.tiptech.tipqadatamodel.dao.GWarehouseToItemRelDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.LocationDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.ProgramDAO;
+import com.tiptech.tipqadatamodel.dao.ProjectDAO;
 import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
 import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
 import com.tiptech.tipqadatamodel.dao.RiCommCritDAO;
@@ -49,12 +54,17 @@ import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
+import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GHostVendorPncert;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GLocationCodes;
+import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GPartGroup;
+import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GSampleLetters;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
@@ -154,6 +164,7 @@ import com.tiptech.tipqadatamodel.interfaces.MasterKeySelectIF;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -456,6 +467,21 @@ public class ReceivingInspectionService {
 
     @Autowired
     private RiRecordDAO riRecordDAO;
+
+    @Autowired
+    private GManufacturerDAO gManufacturerDAO;
+
+    @Autowired
+    private LocationDAO locationDAO;
+
+    @Autowired
+    private ProjectDAO projectDAO;
+
+    @Autowired
+    private FactoryDAO factoryDAO;
+
+    @Autowired
+    private ProgramDAO programDAO;
 
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -7448,27 +7474,28 @@ public class ReceivingInspectionService {
                             if(isFaiRequired) {
                                 continue;
                             }
+                            this.checkSkiplotPorcessForAutomation(receiverNumber, riRecord, riMaster, automatedReceivers, notAutomatedReceivers, gBusinessUnit);
 
-                            if (riRecord != null && "R".equals(riRecord.getInspOrigin()) && riMaster != null && "T".equals(riMaster.getUseAsSkipLot()) && riMaster.getQualLotsReq() != null && riMaster.getQualLotsReq() > -1) {
-                                Long qlotComplete = riMaster.getQualLotsCompl() != null ? riMaster.getQualLotsCompl() : 0;
-                                Long lotsSkipped = riMaster.getLotsSkipped() != null ? riMaster.getLotsSkipped() : 0;
-                                Long skipLots = riMaster.getSkipFrequency() != null ? riMaster.getSkipFrequency() : 0;
-                                if (qlotComplete >= riMaster.getQualLotsReq() && lotsSkipped < skipLots) {
-                                    //Close RI after all conditions are met for completion
-                                    boolean receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable());
-
-                                    if(receiverAutomated) {
-                                        riMaster.setLotsSkipped((riMaster.getLotsSkipped() != null) ? (riMaster.getLotsSkipped() + 1L) : 1L);
-                                        riMaster.setLastSkipDate(dateUtils.getCurrentDBDate());
-                                        riMaster.setLastSkipSn(riRecord.getRisn());
-                                        riMasterDAO.saveRiMaster(riMaster, userInfo.getLoginId());
-                                    }
-                                } else {
-                                    notAutomatedReceivers.put(riRecord.getReceiverNum(), "SKIP_LOT_NOT_ELIGIBLE");
-                                }
-                            } else {
-                                notAutomatedReceivers.put(riRecord.getReceiverNum(), "SKIP_LOT_NOT_ELIGIBLE");
-                            }
+//                            if (riRecord != null && "R".equals(riRecord.getInspOrigin()) && riMaster != null && "T".equals(riMaster.getUseAsSkipLot()) && riMaster.getQualLotsReq() != null && riMaster.getQualLotsReq() > -1) {
+//                                Long qlotComplete = riMaster.getQualLotsCompl() != null ? riMaster.getQualLotsCompl() : 0;
+//                                Long lotsSkipped = riMaster.getLotsSkipped() != null ? riMaster.getLotsSkipped() : 0;
+//                                Long skipLots = riMaster.getSkipFrequency() != null ? riMaster.getSkipFrequency() : 0;
+//                                if (qlotComplete >= riMaster.getQualLotsReq() && lotsSkipped < skipLots) {
+//                                    //Close RI after all conditions are met for completion
+//                                    boolean receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable());
+//
+//                                    if(receiverAutomated) {
+//                                        riMaster.setLotsSkipped((riMaster.getLotsSkipped() != null) ? (riMaster.getLotsSkipped() + 1L) : 1L);
+//                                        riMaster.setLastSkipDate(dateUtils.getCurrentDBDate());
+//                                        riMaster.setLastSkipSn(riRecord.getRisn());
+//                                        riMasterDAO.saveRiMaster(riMaster, userInfo.getLoginId());
+//                                    }
+//                                } else {
+//                                    notAutomatedReceivers.put(riRecord.getReceiverNum(), "SKIP_LOT_NOT_ELIGIBLE");
+//                                }
+//                            } else {
+//                                notAutomatedReceivers.put(riRecord.getReceiverNum(), "SKIP_LOT_NOT_ELIGIBLE");
+//                            }
                         } else {
                             notAutomatedReceivers.put(receiverNumber, "SKIP_LOT_NOT_ACTIVATED_RI_SETUP");
                         }
@@ -7716,8 +7743,7 @@ public class ReceivingInspectionService {
         return buList;
     }
 
-    public boolean preCheckForReceiverAutomation(RiRecord riRecord, String businessUnit) {
-        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit);
+    public boolean preCheckForReceiverAutomation(RiRecord riRecord, GBusinessUnit gBusinessUnit, List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > logs) {
         List<String> businessUnitList = this.getBusinessUnitList(gBusinessUnit);
         GWarehouse warehouse = this.getWareHouse(riRecord.getWarehouse(), businessUnitList);
 
@@ -7736,13 +7762,15 @@ public class ReceivingInspectionService {
             }
         }
 
-        RiSetup riSetup = riSetupDAO.getSiConfig(businessUnit);
+        RiSetup riSetup = riSetupDAO.getSiConfig(gBusinessUnit.getBusinessUnit());
         if(riSetup == null) {
+            logs.add(new Pair(EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "RI Setup Parameters could not be found, please contact your system Admin"));
             return false;
         }
 
-        RiRecord receiverRecord = riRecordDAO.getRiRecordByReceiver(riRecord.getReceiverNum(), businessUnit, "A");
+        RiRecord receiverRecord = riRecordDAO.getRiRecordByReceiver(riRecord.getReceiverNum(), gBusinessUnit.getBusinessUnit(), "A");
         if(receiverRecord == null) {
+            logs.add(new Pair(EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Could not Automate "+ riRecord.getReceiverNum() + " as it does not exist"));
             return false;
         }
 
@@ -7761,14 +7789,11 @@ public class ReceivingInspectionService {
         if(!isTraceble) {
             return true;
         }
-        if("T".equals(riRecord.getIsSerialized()) || "T".equals(riRecord.getIsLotControlled())) {
+        if(!"T".equals(riRecord.getIsSerialized()) && !"T".equals(riRecord.getIsLotControlled())) {
             return false;
         }
         BigDecimal traceableQty = calculateReceiverTraceableElements(riRecord);
-        if(traceableQty.equals(riRecord.getLotQty())) {
-            return true;
-        }
-        return false;
+        return traceableQty.equals(riRecord.getLotQty());
     }
 
     private boolean checkBusinessUnitAndWareHouseParamsForAutomation(GBusinessUnit businessUnit, GWarehouse warehouse) {
@@ -7803,12 +7828,17 @@ public class ReceivingInspectionService {
             return true;
         }
 
-        if(riSetup.getNewFaiMonthsNoReceipts() > 0) {
+        if(riSetup.getNewFaiMonthsNoReceipts() == null || riSetup.getNewFaiMonthsNoReceipts() <= 0) {
             return false;
         }
-        //TODO requirement no .AG-40186-0008.09
-        return true;
+
+        Date now = dateUtils.getCurrentDBDate();
+        Date rangeDate = DateUtils.addOrSubtractMonths(now, -riSetup.getNewFaiMonthsNoReceipts().intValue());
+        boolean hasRecordsInRange = receivingDAO.hasRecordsInRange(riRecord.getBusinessUnit(), riRecord.getPartNumber(), riRecord.getPartRevision(),
+                riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getManufacturer(), rangeDate);
+        return hasRecordsInRange;
     }
+
 
     private boolean checkTraceabilityForAutomation(GItemMaster itemMaster, GBusinessUnit businessUnit) {
         if(itemMaster == null){
@@ -7846,11 +7876,14 @@ public class ReceivingInspectionService {
 
     }
 
-    private boolean checkSupplierOrPartCertificationForReceiverAutomation(RiRecord riRecord,RiSetup riSetup, GBusinessUnit gBusinessUnit) {
+    private boolean checkSupplierOrPartCertificationForReceiverAutomation(RiRecord riRecord, RiSetup riSetup, GBusinessUnit gBusinessUnit) {
         boolean partCertificationStatus = false;
+        if(riSetup == null) {
+            return false;
+        }
         GHostVendorPncert gHostVendorPncert = supplierPartCertificationsDAO.getGHostVendorPnCert(riRecord.getSupplier(),
                 riRecord.getSupplierPartNumber(), riRecord.getBusinessUnit(),riRecord.getSiteCode(), riRecord.getHostOrganization());
-        boolean supplierCertificationStatus = "T".equals(gHostVendorPncert.getCertificationFlag());
+        boolean supplierCertificationStatus = !isNull(gHostVendorPncert) && "T".equals(gHostVendorPncert.getCertificationFlag());
 
         List<SrPnCert> partCertifications = supplierPartCertificationsDAO.getPartCertifications(riRecord.getSupplier(),
                 riRecord.getSiteCode(), riRecord.getBusinessUnit(), true);
@@ -7884,14 +7917,112 @@ public class ReceivingInspectionService {
 
 
     private boolean checkSourceInspectionForAutomation(RiRecord riRecord) {
-        List<RiRecord> sourceInspectionRecords = receivingDAO.getSourceInspectionRecords(riRecord.getPoNumber(), riRecord.getPartNumber(),
-                riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getBusinessUnit());
+        List<RiRecord> sourceInspectionRecords = receivingDAO.getMatchingSourceInspection(riRecord.getBusinessUnit(), riRecord.getPoNumber(), riRecord.getPartNumber(),
+                riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty());
         if(sourceInspectionRecords == null || sourceInspectionRecords.isEmpty()) {
             return false;
         }
-        //TODO criteria related code here.
         return true;
     }
 
+    public boolean validateReceiverForAutomation(RiRecord riRecord, RiSetup riSetup, GBusinessUnit businessUnit) {
+        List<String> businessUnitList = getBusinessUnitList(businessUnit);
+        if("T".equals(riSetup.getManPartNumValidate())) {
+            GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
+            if(itemMaster == null) {
+                return false;
+            }
+        }
+        if("T".equals(riSetup.getManufactrValidate())) {
+            GManufacturer gManufacturer = gManufacturerDAO.getManufacturer(riRecord.getManufacturer(), businessUnitList);
+            if(gManufacturer == null) {
+                return false;
+            }
+        }
+        if("T".equals(riSetup.getSupplierValidate())) {
+            GVendor gVendor = gVendorDAO.getGVendor(riRecord.getSupplier(), businessUnit.getBusinessUnit());
+            if(gVendor == null) {
+                return false;
+            }
+        }
+        if("T".equals(riSetup.getLocationValidate())) {
+            GLocationCodes locationCodes = locationDAO.getLocation(riRecord.getLocation(),businessUnitList);
+            if(locationCodes == null) {
+                return false;
+            }
+        }
+        if("T".equals(riSetup.getProjectValidate())) {
+            GProject project = projectDAO.getProject(riRecord.getWdsProject(), businessUnitList);
+            if(project == null) {
+                return false;
+            }
+        }
+        if("T".equals(riSetup.getFactoryValidate())) {
+            GFactoryCode factoryCode = factoryDAO.getFactory(riRecord.getFactoryCode(), businessUnitList);
+            if(factoryCode == null) {
+                return false;
+            }
+        }
+
+        if("T".equals(riSetup.getProgramValidate())) {
+            GProgramCode programCode = programDAO.getProgram(riRecord.getProgramCode(), businessUnitList);
+            if(programCode == null) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public void checkSkiplotPorcessForAutomation(String receiverNumber, RiRecord riRecord, RiMaster riMaster, Map<String, String> automatedReceivers,
+                                                Map<String, String> notAutomatedReceivers, GBusinessUnit gBusinessUnit) throws Throwable {
+        List<String> buList = getBusinessUnitList(gBusinessUnit);
+        if (riRecord != null && "R".equals(riRecord.getInspOrigin()) && riMaster != null && "T".equals(riMaster.getUseAsSkipLot()) && riMaster.getQualLotsReq() != null && riMaster.getQualLotsReq() > -1) {
+            Long qlotComplete = riMaster.getQualLotsCompl() != null ? riMaster.getQualLotsCompl() : 0;
+            Long lotsSkipped = riMaster.getLotsSkipped() != null ? riMaster.getLotsSkipped() : 0;
+            Long skipLots = riMaster.getSkipFrequency() != null ? riMaster.getSkipFrequency() : 0;
+            if (qlotComplete >= riMaster.getQualLotsReq() && lotsSkipped < skipLots) {
+                //Close RI after all conditions are met for completion
+                boolean receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable());
+
+                if (receiverAutomated) {
+                    riMaster.setLotsSkipped((riMaster.getLotsSkipped() != null) ? (riMaster.getLotsSkipped() + 1L) : 1L);
+                    riMaster.setLastSkipDate(dateUtils.getCurrentDBDate());
+                    riMaster.setLastSkipSn(riRecord.getRisn());
+                    riMasterDAO.saveRiMaster(riMaster, userInfo.getLoginId());
+                }
+            } else {
+                notAutomatedReceivers.put(riRecord.getReceiverNum(), "SKIP_LOT_NOT_ELIGIBLE");
+            }
+        } else {
+            notAutomatedReceivers.put(receiverNumber, "SKIP_LOT_NOT_ELIGIBLE");
+        }
+    }
+
+    @Transactional
+    public boolean isReceiverEligibleforAutomation(RiRecord riRecord, List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > logs) throws Throwable {
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(riRecord.getBusinessUnit());
+        Map<String, String > automatedReceiver = new HashMap<>();
+        Map<String, String > nonautomatedReceiver = new HashMap<>();
+        RiSetup riSetup = riSetupDAO.getSiConfig(riRecord.getBusinessUnit());
+        boolean automationPassed = false;
+
+        logs.add(new Pair(EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Reciever "+  riRecord.getReceiverNum() +" has begun processing for Automation"));
+        automationPassed = automationPassed || preCheckForReceiverAutomation(riRecord, gBusinessUnit, logs);
+        automationPassed = automationPassed || checkWarehouseForReceiverAutomation(riRecord, gBusinessUnit);
+        automationPassed = automationPassed ||checkSupplierOrPartCertificationForReceiverAutomation(riRecord, riSetup, gBusinessUnit);
+        if(!automationPassed) {
+            RiMaster riMaster = this.getRiMaster(riRecord, riSetup, riRecord.getBusinessUnit(), gBusinessUnit.getActivateSupplierBySiteCode(), "S");
+            checkSkiplotPorcessForAutomation(riRecord.getReceiverNum(),riRecord, riMaster, automatedReceiver, nonautomatedReceiver, gBusinessUnit);
+            if(nonautomatedReceiver.isEmpty()) {
+                automationPassed = true;
+            }
+        }
+        automationPassed = automationPassed || checkSourceInspectionForAutomation(riRecord);
+        automationPassed =  automationPassed && validateReceiverForAutomation(riRecord, riSetup, gBusinessUnit);
+        logs.add(new Pair(EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Reciever "+  riRecord.getReceiverNum() +
+                (automationPassed ? " is eligible " : "not eligible") + "for Automation"));
+        return automationPassed;
+
+    }
 
 }

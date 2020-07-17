@@ -1,9 +1,9 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2019
+   Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
        date: 07/17/2020
-   versions: WEB
+   versions: 10.0.0.14
       issue: TWJ-573
        desc: Setting MRP_DISPOSITION_CODE default value for existing business units
 */
