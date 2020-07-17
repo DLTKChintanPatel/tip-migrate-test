@@ -43,7 +43,7 @@ class inventoryController extends InventoryMasterController {
             self.memoText = '';
             self.memoEdited = false;
             self.partNumberOnly = false;
-            self.record.poReleaseNum = 0;
+            self.record.poReleaseNum = "";
             self.record.receivedBy = this.userData.loginId;
             self.record.inventoryStatus = this.domain.defaultForNewStatus;
             self.record.requalificationPerformed = 0;
@@ -76,7 +76,7 @@ class inventoryController extends InventoryMasterController {
                 self.record.containerOpened = 'F';
                 self.memoText = '';
                 self.memoEdited = false;
-                self.record.poReleaseNum = 0;
+                self.record.poReleaseNum = "";
                 self.record.receivedBy = this.userData.loginId;
                 self.record.requalificationPerformed = 0;
                 self.record.lifeLimitDays = 0;
@@ -931,6 +931,28 @@ class inventoryController extends InventoryMasterController {
         }
     }
 
+    findStorageLocationOnBlur() {
+        if (this.record && this.record.toolNum) {
+            let self = this;
+
+            if(self.domain.imSetup.toolNumValidate === 'O'){
+                return;
+            }
+            
+            let params = {
+                "toolNum":   this.record.toolNum,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.toolNumLookUp(params).then(data => {
+                if (!data.data.valid) {
+                    this.warningMessage = this.vari[0].INVALID_TOOL_NUMBER;
+                    this.record.toolNum = "";
+                    angular.element('#warningMess').modal('show');
+                }
+            });
+        }
+    }
+
     insertPartNumber() {
         openPartNumberFindForm(this, true);
     }
@@ -1186,6 +1208,14 @@ class inventoryController extends InventoryMasterController {
 
     disablePoNumberFields() {
         return this.disableFldBasedOnCondition() || this.record.workOrder || this.record.receiverNumber;
+    }
+
+    isOnlyNullOrEmpty(field) {
+        return ((field == null || field == "") && field != "0");
+    }
+
+    isPoNumberFieldsEmpty() {
+        return this.isOnlyNullOrEmpty(this.record.poNumber) && this.isOnlyNullOrEmpty(this.record.poReleaseNum) && this.isOnlyNullOrEmpty(this.record.poLine);
     }
 }
 

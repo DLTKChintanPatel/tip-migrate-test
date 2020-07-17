@@ -73,6 +73,7 @@ class TcmTransactionOutController extends ComponentController {
         this.currentSelectedAvailableMaterialRecord = {};
         this.availableMaterialList = [];
         this.availableMaterialAvailableQty = 0;
+        this.getLocationCodesList();
     }
 
     getTcmSetup() {
@@ -333,6 +334,42 @@ class TcmTransactionOutController extends ComponentController {
                 }).sort() : [];
             }
         });
+    }
+
+    isValidationRequired () {
+        return this.tcmSetup && this.tcmSetup.locateCodeValidate === 'V';
+    }
+
+    getLocationCodesList (){
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getLocationList(params).then(data => {
+            if ( data.data.locationCodesList && data.data.locationCodesList.length > 0 ) {
+                this.locationCodesList = data.data.locationCodesList;
+            }
+        });
+    }
+
+    findLocationCodeOnBlur() {
+        if(this.currentRecord && this.currentRecord.locationCode) {
+            if(this.tcmSetup && this.tcmSetup.locateCodeValidate === 'O'){
+                return;
+            }
+
+            let locationCodeExists = false;
+            if (this.locationCodesList && this.locationCodesList.length > 0) {
+                let filteredLocationCode = this.locationCodesList.filter(value => value.locateCode == this.currentRecord.locationCode)[0];
+                if (filteredLocationCode && filteredLocationCode.locateCode){
+                    locationCodeExists = true;
+                }
+            }
+            
+            if (!locationCodeExists) {
+                this.showWarningMessage('INVALID_LOCATION_CODE');
+                this.currentRecord.locationCode="";
+            }
+        }
     }
 
     //@Grid Methods
