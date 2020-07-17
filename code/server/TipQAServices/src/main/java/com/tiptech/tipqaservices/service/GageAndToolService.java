@@ -1,4 +1,4 @@
-// LINT_TAG B7AB66D89E453C253C59E0458981996114FE3B400FF645568EEB4279D41DA4C8
+// LINT_TAG 3C98B68E53DD1DF206315CDDA8AE3B79A0F6B09B7647F7BC6B6DA286E825D27D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3082,6 +3082,7 @@ public class GageAndToolService {
         List<GtPreventMaintenance> resultList =  gtPreventMaintenanceDAO.getGtPreventMaintenance(gtCalRecordFromReq.getBusinessUnit(), toolNum, gtsn);
         for(GtPreventMaintenance record: resultList){
             record.setCompleteDate(today);
+            record.setLastPmDate(gtCalRecordFromReq.getCompleteDate());
             if("Uses".equals(record.getPmType()) || "Interval".equals(record.getPmType())){
                 record.setPmDueDate(null);
                 if("Uses".equals(record.getPmType())){
@@ -3090,13 +3091,12 @@ public class GageAndToolService {
                 }
             }
             else{
-                this.calculateNextPmDueDateWhenCompleting(record, gtType, today);
+                this.calculateNextPmDueDateWhenCompleting(record, gtType, gtCalRecordFromReq.getCompleteDate());
             }
             if (!"Interval".equals(record.getPmType())) {
                 record.setPmIntervalsDue(record.getPmIntervalsDue() != null ? (record.getPmIntervalFrequency() != null ? record.getPmIntervalsDue().add(record.getPmIntervalFrequency()) : record.getPmIntervalsDue()) : record.getPmIntervalFrequency() != null ? record.getPmIntervalFrequency() : null);
             }
             record.setPmLastIntervalCompleted(record.getIntervalsQtyToDate() != null ? record.getIntervalsQtyToDate() : null);
-            record.setLastPmDate(today);
             record.setCertificateNum(gtCalRecordFromReq.getCertificateNum());
             record.setPmStatus("C");
             record.setPmComplete("T");
@@ -3139,7 +3139,7 @@ public class GageAndToolService {
                 baseDate = gtPreventMaintenance.getPmDueDate(); // DDD: As per discussion with NJP use PM_DUE_DATE
             }
             else if("D".equals(gtType.getCalDueConfig())){
-                baseDate = gtPreventMaintenance.getCompleteDate();
+                baseDate = gtPreventMaintenance.getLastPmDate();
             }
             if(baseDate != null){
                 Date newNextCalDue = null;
