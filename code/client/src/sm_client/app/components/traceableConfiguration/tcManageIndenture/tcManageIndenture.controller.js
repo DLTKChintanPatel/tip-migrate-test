@@ -1,4 +1,4 @@
-// LINT_TAG 67B67DB67A923BC3C4C57F00BBF2141F608F6D1FD8E7D1DC4F94A037A6DA43AD
+// LINT_TAG 35F0A13DA8A29BA21E5BC381AE3DF3719F80909142C5CD6F353EE40EED417BDF
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -194,13 +194,8 @@ class TcManageIndentureController extends TraceableConfigurationController {
             };
         } else {
             params = {
-                "llPartNumber":   data.llPartNumber,
-                "llSerialNumber": data.llSerialNumber,
-                "lotCode":        data.lotCode,
-                "heatCode":       data.heatCode,
-                "dateCode":       data.dateCode,
-                "businessUnit":   data.businessUnit,
-                "workOrder":      data.workOrder
+                "llsn":         data.llsn,
+                "businessUnit": data.businessUnit
             };
         }
 
