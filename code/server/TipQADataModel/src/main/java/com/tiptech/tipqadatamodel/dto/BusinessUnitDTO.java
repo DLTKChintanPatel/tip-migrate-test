@@ -1,4 +1,4 @@
-// LINT_TAG CD13B2CA1D08258A033BCBBE8EBDD8E06308AD2B4DD7133582DF72BE8CA69C18
+// LINT_TAG 9FDAB3275941346910C57216D66D5ED404273E83B33AF9AE5348D88D903E072B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -183,6 +183,7 @@ public class BusinessUnitDTO{
     private String hostOrganizationAslList;
     private String activateWoGroupProcessing;
     private String activateOpWitness;
+    private String mrpDispositionCode;
      
      // Non db field for tree list AC
      private String parentId;
@@ -1504,6 +1505,14 @@ public class BusinessUnitDTO{
 
     public void setActivateOpWitness(String activateOpWitness) {
         this.activateOpWitness = activateOpWitness;
+    }
+
+    public String getMrpDispositionCode() {
+        return mrpDispositionCode;
+    }
+
+    public void setMrpDispositionCode(String mrpDispositionCode) {
+        this.mrpDispositionCode = mrpDispositionCode;
     }
 
     @Override

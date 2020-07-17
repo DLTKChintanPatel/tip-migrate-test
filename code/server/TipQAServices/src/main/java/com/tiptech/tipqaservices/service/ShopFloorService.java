@@ -1,4 +1,4 @@
-// LINT_TAG 79B4BC1EBCE78345099B82FFA20B4A30458D73EA1891EBA14EE4251F4DB9D74F
+// LINT_TAG BA8FE6FE19FFDD7ADC218D423EF9BCCAE4A349125C1D003489E07793154D3141
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3683,13 +3683,13 @@ public class ShopFloorService {
         BeanUtils.copyProperties(req, instructionReq);
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
        List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getStepOrderSub(), businessUnitList, req.getRouteCode(), req.getRouteNumber());
-       if(instructionList.isEmpty()){
+       if(instructionList.isEmpty() || req.isManageByRoute()){
             instructionList = shopFloorDAO.getWorkinstructionListWithWoNA(req.getOperationCode(), 
                     req.getPartNumber(), req.getPartRevision(), 
                     req.getWorkOrder(), req.getStepOrder(), 
                     req.getStepOrderSub(), businessUnitList, 
                     req.getRouteCode(), req.getRouteNumber());
-           if(instructionList.isEmpty()) {
+           if(instructionList.isEmpty() && !req.isManageByRoute()) {
                instructionList = shopFloorDAO.getSpecificInstructions( instructionReq, businessUnitList );
            }
        }

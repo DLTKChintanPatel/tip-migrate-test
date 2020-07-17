@@ -1,4 +1,4 @@
-// LINT_TAG 48FDBF082BA4625C1033F718C6F8A7CBF543E9E55B892172D307EB05A1AAE7DC
+// LINT_TAG 3A03F00DB44EEC29CEBE5B01644109EDFA378ADA88AB9407A87605DC2DBF60CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1117,7 +1117,7 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "WHERE     DMSN = :DMSN \n" );
         sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
         sb.append( "AND DM_STATUS = 'REL' \n" );
-        sb.append( "AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DM_STATUS = hist.DM_STATUS AND hist2.DOC_REV = hist.DOC_REV ) \n" );
+        sb.append( "AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DM_STATUS = hist.DM_STATUS AND hist2.DOC_REV = hist.DOC_REV AND hist2.BUSINESS_UNIT = hist.BUSINESS_UNIT) \n" );
         sb.append( "ORDER BY hist.DATE_RELEASED DESC, hist.REVISION DESC \n");
         
         if(session == null){

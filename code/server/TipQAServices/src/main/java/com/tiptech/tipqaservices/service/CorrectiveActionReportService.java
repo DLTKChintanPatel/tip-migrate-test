@@ -1,4 +1,4 @@
-// LINT_TAG 3B4DCFEC53B09B836F6F2028ACA7DBAB779513E5214D98258E7852FA05B501E
+// LINT_TAG 8347D12E31CDBDFB7159F13C2476B1FB30D972466E94C34D3AD1E7460C94E335
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -556,6 +556,8 @@ public class CorrectiveActionReportService {
                                          AttachmentManager attachMgr) throws IOException, JRException,
                                           IllegalArgumentException, IllegalAccessException, SQLException {
         Correct caRecord = correctiveActionDAO.getCaRecords(session, request.getBusinessUnit(), request.getCasn());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        CaType caType = caTypeDAO.getCaType(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
         request.setCaNumber(caRecord.getCanumber());
         String webAppContextPath = context.getRealPath("");
         String fileForLabels =
@@ -754,6 +756,11 @@ public class CorrectiveActionReportService {
         parameters.put("status", caRecord.getCaStatus());  // not in report
         parameters.put("businessUnit", caRecord.getBusinessUnit());  // not in report
         parameters.put("caQty", caRecord.getCaLotQty());  // not in report
+
+        parameters.put("printUseRiskAssessment", "T".equals(caType.getUseRiskAssessment()));
+        parameters.put("printContainment", "T".equals(caType.getContainment()));
+        parameters.put("printEmergencyResponse", "T".equals(caType.getEmergencyResponse()));
+        parameters.put("printEffectiveness", "T".equals(caType.getEffectiveness()));
         //
         parameters.put("headerDataSource", headerDataSource);
         parameters.put("caIdentDataSource", caIdentDataSource);

@@ -1,4 +1,4 @@
-// LINT_TAG 296BDFB540CAE9DC82DE07FD073C8023079958C0E9AE904737B80655BBBE774C
+// LINT_TAG 3376B1EE1D5D23A6D2B19160A27F23A5EFC9C117A560341F195D458536C6F2EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2417,7 +2417,7 @@ public class InterfaceToTipQaDataService {
             for (StgItemMaster stgItemMaster : stgItemMasters) {
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Item Master record: " + stgItemMaster.getPartNumber(), logs);
+                        "Item Master record: " + stgItemMaster.getPartNumber() + "; Warehouse: " + stgItemMaster.getWarehouse(), logs);
 
                 Boolean saveResult = true;
 

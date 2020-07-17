@@ -1,4 +1,4 @@
-// LINT_TAG E47BC7164F8A8D2B0A773E124D7163173230EC68853DDB8C8FA7DC25FB0EA7BE
+// LINT_TAG D1E7B50BF05C75F2B222B401A6AD978748B62F6542BF87D0070287860EEA9292
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2751,14 +2751,21 @@ public class DMDocumentService {
         
         String curDocLevel = dmDocument.getDmStatus();
 
-        dmDocument.setDocRev(incrementDocRevNumber(dmDocument.getDocRev()));
-        dmDocument.setRevision(dmDocument.getRevision() + 1); 
+        dmDocument.setRevision(dmDocument.getRevision() + 1);
         
         switch(req.getToState()){
-            case "WE":
+            case "WE": {
+                DmReleased released = dmDocumentDAO.getDmReleased(dmDocument.getBusinessUnit(), dmDocument.getDmsn(),
+                        dmDocument.getDocRev());
+                if(!isNull(released)) {
+                    dmDocument.setDocRev(incrementDocRevNumber(dmDocument.getDocRev()));
+                } else {
+                    dmDocument.setDocRev(incrementDocRevLetter(dmDocument.getDocRev()));
+                }
                 dmDocument.setDmStatus("WE");
-                dmDocument.setNextEscDate(setDmEscDate("WE",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
+                dmDocument.setNextEscDate(setDmEscDate("WE", dmDocument.getDmTypeCode(), req.getBusinessUnit()));
                 break;
+            }
             case "WA":
                 //updateRelation approvals should not happen on reverse 40225
                 dmDocument.setDmStatus("WA");
@@ -2871,14 +2878,14 @@ public class DMDocumentService {
     }
     
     //ugly but works
-    private String incrementDocRevNumber(String docRev){
+    private String incrementDocRevNumber(String docRev) {
         String parts[] = docRev.split("");
         String leading = "";
         String trailing = "";
         boolean trailingTrigger = false;
-        for(String aPart : parts){
+        for (String aPart : parts) {
             boolean numeric = aPart.matches("-?\\d+(\\.\\d+)?");
-            if(numeric && !trailingTrigger){
+            if (numeric && !trailingTrigger) {
                 leading = leading + aPart;
             } else {
                 trailingTrigger = true;
@@ -2891,36 +2898,52 @@ public class DMDocumentService {
         } catch (NumberFormatException e) {
             return "1A";
         }
-//        StringBuilder end = new StringBuilder(trailing);
-//        char last = trailing.charAt(trailing.length()-1);
-//        if(last == 'Z'){
-//          if(trailing.length() > 1){
-//            char sndLast = trailing.charAt(trailing.length()-2);
-//            last ='A';
-//            end.setCharAt(trailing.length()-1, last);
-//            if(sndLast == 'Z'){
-//              if(trailing.length() > 2){
-//                char trdLast = trailing.charAt(trailing.length()-3);
-//                sndLast ='A';
-//                end.setCharAt(trailing.length()-2, sndLast);
-//                trdLast+=1;
-//                end.setCharAt(trailing.length()-3, trdLast);
-//              } else {
-//                end = new StringBuilder("AAA");
-//              }
-//            } else {
-//              sndLast+=1;
-//              end.setCharAt(trailing.length()-2, sndLast);
-//            }
-//          } else {
-//            end = new StringBuilder("AA");
-//          }
-//        } else {
-//          last+=1;
-//          end.setCharAt(trailing.length()-1, last);
-//        }
-//        String response = leading + end;
-//        return response;
+    }
+
+    private String incrementDocRevLetter(String docRev) {
+        String parts[] = docRev.split("");
+        String leading = "";
+        String trailing = "";
+        boolean trailingTrigger = false;
+        for (String aPart : parts) {
+            boolean numeric = aPart.matches("-?\\d+(\\.\\d+)?");
+            if (numeric && !trailingTrigger) {
+                leading = leading + aPart;
+            } else {
+                trailingTrigger = true;
+                trailing = trailing + aPart;
+            }
+        }
+        StringBuilder end = new StringBuilder(trailing);
+        char last = trailing.charAt(trailing.length()-1);
+        if(last == 'Z'){
+          if(trailing.length() > 1){
+            char sndLast = trailing.charAt(trailing.length()-2);
+            last ='A';
+            end.setCharAt(trailing.length()-1, last);
+            if(sndLast == 'Z'){
+              if(trailing.length() > 2){
+                char trdLast = trailing.charAt(trailing.length()-3);
+                sndLast ='A';
+                end.setCharAt(trailing.length()-2, sndLast);
+                trdLast+=1;
+                end.setCharAt(trailing.length()-3, trdLast);
+              } else {
+                end = new StringBuilder("AAA");
+              }
+            } else {
+              sndLast+=1;
+              end.setCharAt(trailing.length()-2, sndLast);
+            }
+          } else {
+            end = new StringBuilder("AA");
+          }
+        } else {
+          last+=1;
+          end.setCharAt(trailing.length()-1, last);
+        }
+        String response = leading + end;
+        return response;
      }
     
     public DmGetDocumentSubscriptionRelResponseDTO getDocumentSubscriptionRel(

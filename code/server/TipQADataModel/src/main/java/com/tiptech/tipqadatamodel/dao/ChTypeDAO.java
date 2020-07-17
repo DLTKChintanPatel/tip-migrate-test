@@ -1,4 +1,4 @@
-// LINT_TAG 2B3B0CCBE22DDC8C737BD53E5388BE03D31C8B017AE4C515569C3928E2DFE415
+// LINT_TAG 74B49AC37581D836541D128982890AA6C2C11157D0D9BAD5174F66F5E2A3ED35
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,13 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ChType;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.util.ArrayList;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -22,6 +15,15 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 /**
  *
@@ -86,6 +88,35 @@ public class ChTypeDAO {
         
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<ChType> chTypeList = session.createQuery(criteria).getResultList();
+        return chTypeList;
+    }
+
+    public List<ChType> getAllChTypeList(List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChType> criteria = builder.createQuery(ChType.class);
+        Root<ChType> root = criteria.from(ChType.class);
+        List<Predicate> predicates = new ArrayList<>(1);
+
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.select(root).orderBy(
+                builder.asc(root.get("chType")),
+                builder.desc(root.get("typeRev"))
+        );
+
+        List<ChType> chTypeList = new ArrayList<>();
+        String lstType = "";
+        List<ChType> tmpList = session.createQuery(criteria).getResultList();
+        for (ChType item : tmpList) {
+            if (!lstType.equals(item.getChType())) {
+                chTypeList.add(item);
+                lstType = item.getChType();
+            }
+        }
+
         return chTypeList;
     }
     

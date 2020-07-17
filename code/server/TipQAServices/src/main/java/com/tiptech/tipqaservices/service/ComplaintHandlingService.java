@@ -1,4 +1,4 @@
-// LINT_TAG C5FDFABD15A02FFF69B7C05AB694C0244284A38C6A8ED6B1E62002AFBB6E8D87
+// LINT_TAG D2697FAE4F9BF3D877ED2BAAB80C72A5CA6876B4F5E622CC0E2FD4D44E9131D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,6 @@
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-//import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChCostWorkTypeDAO;
@@ -107,9 +106,6 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.CHApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.CHApprovalCommentsResponseDTO;
@@ -211,25 +207,13 @@ import com.tiptech.tipqaservices.dto.ReassignChRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignChResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.ValidationResponse;
 import com.tiptech.tipqaservices.dto.VoidChIdentificationStatusRequestDTO;
 import com.tiptech.tipqaservices.enums.ComplaintHandlingStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
-import java.lang.reflect.InvocationTargetException;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import static java.util.Objects.isNull;
-
-import java.util.Set;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -241,7 +225,25 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-@Service(value = "ComplaintHnadlingService")
+import java.lang.reflect.InvocationTargetException;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
+
+//import com.tiptech.tipqadatamodel.dao.AgingDAO;
+
+@Service(value = "ComplaintHandlingService")
 @Scope("singleton")
 public class ComplaintHandlingService {
     
@@ -684,7 +686,31 @@ public class ComplaintHandlingService {
         return response;
     }
  
-    
+    public SuccessDTO checkIdentification(ChRecordGetRequestDTO request) throws Exception {
+        SuccessDTO response = new SuccessDTO();
+
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        //Update the allow deny map in userInfo
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        if (allowDenyMap == null || allowDenyMap.isEmpty()) {
+            allowDenyMap = userService.getAllowDenyMap(request.getBusinessUnit(), buList, userInfo.getSecurityGroups());
+            userInfo.setAllowDenyMap(allowDenyMap);
+        }
+        List<String> chTypesToView = allowDenyMap.get("CHTypesView");
+
+        ChIdentification chRecord = null;
+        if(request.getChnumber()!= null){
+            chRecord = complaintHandlingDAO.getChRecord(request.getChnumber(), request.getBusinessUnit());
+        }
+        else{
+            chRecord = complaintHandlingDAO.getChRecord(request.getChsn(), request.getBusinessUnit());
+        }
+        if (chRecord != null && chTypesToView != null && chTypesToView.contains(chRecord.getChType())) {
+            response.setSuccess(true);
+        }
+        return response;
+    }
+
     public ComplaintHandlingDTO getChRecord(ChRecordGetRequestDTO aRequest) throws Exception {
         ComplaintHandlingDTO chResponse = new ComplaintHandlingDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(aRequest.getBusinessUnit());
@@ -3382,6 +3408,40 @@ public class ComplaintHandlingService {
         }
         //response.setChTypeList(chTypeDAO.getChTypeList(request.getChType(), "A", businessUnitList));
         List<ChType> chTypeList = chTypeDAO.getChTypeList(request.getChType(), "A", businessUnitList);
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        if(chTypeList != null) {
+            for (ChType chType : chTypeList) {
+                if (chType.getChTypeExt() == null) {
+                    ChTypeExt chTypeExt = new ChTypeExt();
+                    chTypeExt.setUseEmailForCh(gBusinessUnit.getUseEmailForCh());
+                    chTypeExt.setNotiTempltEscalation("Default CH Escalation Template");
+                    chTypeExt.setNotiTempltReassigned("Default CH Notification Template");
+                    chTypeExt.setNotiTempltWarnUser("Default CH Escalation Template");
+                    chType.setChTypeExt(chTypeExt);
+                } else {
+                    chType.getChTypeExt().setChType(null);
+                    if (chType.getChTypeExt().getUseEmailForCh() == null) {
+                        chType.getChTypeExt().setUseEmailForCh(gBusinessUnit.getUseEmailForCh());
+                    }
+                }
+            }
+        }
+        response.setChTypeList(chTypeList);
+        return response;
+    }
+
+    public ChTypeListResponseDTO getAllChTypeList(ChTypeListRequestDTO request) {
+        ChTypeListResponseDTO response = new ChTypeListResponseDTO();
+        List<String> buList;
+
+        if ("T".equals(request.getAllowQueryLbu())) {
+            buList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            buList = new ArrayList<>(1);
+            buList.add(request.getBusinessUnit());
+        }
+        //response.setChTypeList(chTypeDAO.getChTypeList(request.getChType(), "A", businessUnitList));
+        List<ChType> chTypeList = chTypeDAO.getAllChTypeList(buList);
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         if(chTypeList != null) {
             for (ChType chType : chTypeList) {

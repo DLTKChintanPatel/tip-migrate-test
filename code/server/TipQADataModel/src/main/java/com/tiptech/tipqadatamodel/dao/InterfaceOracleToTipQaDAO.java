@@ -1,4 +1,4 @@
-// LINT_TAG 808C67704EB07F878DEF889BADA6B0B5CFDC79C8E7077C20F0A27C0936F14A71
+// LINT_TAG E18C739A0319ED6CDDB3B25453A6D38ACB7E2DB31C920541369C13DF0A7DE554
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -603,7 +603,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     for (Object[] queryResult : hostItemMasters) {
 
                         String partNumber = (String) queryResult[4];
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "ItemMaster record: " + partNumber, logs);
+                        String warehouse = (String) queryResult[1];
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "ItemMaster record: " + partNumber + "; Warehouse: " + warehouse, logs);
 
                         StgItemMaster stgItemMaster = new StgItemMaster();
                         stgItemMaster.setHostOrganization((String) queryResult[1]);
