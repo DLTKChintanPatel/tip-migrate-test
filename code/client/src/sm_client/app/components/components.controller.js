@@ -1593,7 +1593,8 @@ class ComponentController {
                 "enabled":        true
             },
             "toolbar": {
-                "items": [
+                "multiline": false,
+                "items":     [
                     "undo",
                     "redo",
                     "separator",
