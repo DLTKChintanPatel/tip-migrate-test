@@ -1,4 +1,4 @@
-// LINT_TAG B43435A770A32A69143A72388658D11D55433C0B8140ECAA4B7954228D36D269
+// LINT_TAG 6613D645C238DC60C25FBB2719C31D3840A5DDEFFF033EC386310776D2DBFD8A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1224,11 +1224,6 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public List<Long> getIp(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit) {
-        return getIp(pn, sn, lotCode, heatCode, dateCode, businessUnit, null);
-    }
-
-    @Transactional
-    public List<Long> getIp(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit, String workOrder) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT i.ipsn  \n");
         sb.append("FROM ip_record i, ip_transact ism  \n");
@@ -1249,9 +1244,6 @@ public class ItemDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty( dateCode ) ) {
           sb.append("AND ism.date_code = :dateCode  \n");  
         }
-        if (StringUtils.isNotEmpty(workOrder)) {
-            sb.append("AND i.work_order = :workOrder  \n");
-        }
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -1269,9 +1261,6 @@ public class ItemDAO extends BaseDAO {
         }
         if ( StringUtils.isNotEmpty( dateCode ) ) {
           query.setParameter("dateCode", dateCode);   
-        }
-        if (StringUtils.isNotEmpty(workOrder)) {
-            query.setParameter("workOrder", workOrder);
         }
 
         List<BigDecimal> resultTemp =  (query.getResultList());
@@ -3962,5 +3951,13 @@ public class ItemDAO extends BaseDAO {
             snBomUpper = snBomUpperList.get(0);
         }
         return snBomUpper;
+    }
+
+    @Transactional
+    public SnLowerLevel getSnLowerLevel(long llsn, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();;
+        conditions.add(new QueryCondition(ConditionType.EQ, "llsn", llsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(SnLowerLevel.class, conditions);
     }
 }

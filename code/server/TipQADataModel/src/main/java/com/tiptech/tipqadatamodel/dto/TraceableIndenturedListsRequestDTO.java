@@ -1,4 +1,4 @@
-// LINT_TAG 49AE868E638532D6299A4A70D4D877CC1FB01388997CF3ACC26548DADF576FF2
+// LINT_TAG C6A42B03122A9EE4789A69653B3A78368E7D925759DD1F7E75715116BABA1080
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,7 +18,7 @@ public class TraceableIndenturedListsRequestDTO extends BaseRequestDTO{
     private String lotCode;
     private String heatCode;
     private String dateCode;
-    private String workOrder;
+    private long llsn;
 
     public long getUlsn() {
         return ulsn;
@@ -68,11 +68,11 @@ public class TraceableIndenturedListsRequestDTO extends BaseRequestDTO{
         this.dateCode = dateCode;
     }
 
-    public String getWorkOrder() {
-        return workOrder;
+    public long getLlsn() {
+        return llsn;
     }
 
-    public void setWorkOrder(String workOrder) {
-        this.workOrder = workOrder;
+    public void setLlsn(long llsn) {
+        this.llsn = llsn;
     }
 }
