@@ -1,4 +1,4 @@
-// LINT_TAG 3376B1EE1D5D23A6D2B19160A27F23A5EFC9C117A560341F195D458536C6F2EB
+// LINT_TAG A3418DC8C3F7C62344166EC496C63D3207712D3C81035F0345EBA99858130529
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -270,6 +270,7 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ErrorHandler;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
@@ -280,6 +281,7 @@ import com.tiptech.tipqaservices.dto.NclineCListDTO;
 import com.tiptech.tipqaservices.dto.NclineClsListDTO;
 import com.tiptech.tipqaservices.dto.NclineDListDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.ReprocessForAutomationReqDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.StandaloneTcCreateRequestDTO;
@@ -684,6 +686,9 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private WorkOrderService workOrderService;
+
+    @Autowired
+    private ReceivingInspectionService receivingInspectionService;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (isNull(stgOp.getStepOrderDesc()) || isNull(stgOp.getOperationCode()) || isNull(stgOp.getDeptCode())) {
@@ -5806,8 +5811,10 @@ public class InterfaceToTipQaDataService {
     private void processSubAgentReceiver(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         List<AgentLogDTO> logs = new ArrayList<>();
         int agentRecordProcessCount = 0;
+        List<RiRecord> receiversToAutomate = new ArrayList<>();
         try {
             List<StgReceiver> stgReceivers = stgReceiverDAO.getReceiverList(businessUnit);
+
             if(stgReceivers != null) {
                 agentRecordProcessCount = stgReceivers.size();
             }
@@ -5826,7 +5833,7 @@ public class InterfaceToTipQaDataService {
                         processTransactionTypeReturnToReceiving(stgReceiver, agentInfo, logId, logs);
                     } else {// "RECEIVE" is default
                         Boolean response = processTransactionTypeReceive(stgReceiver, businessUnit, agentInfo, logId,
-                                logs);
+                                logs, receiversToAutomate);
                         if (response) {
                             updateTraceableTransactions(businessUnit, agentInfo, logId, stgReceiver, logs);
                             processSubAgentPoDistribution(businessUnit, agentInfo, logId, stgReceiver, logs);
@@ -5848,6 +5855,7 @@ public class InterfaceToTipQaDataService {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     agentRecordProcessCount + " Records have been processed by the Receiver Agent");
+            processReceiverAutomation(receiversToAutomate, agentInfo, logId);
         }
     }
 
@@ -6117,7 +6125,7 @@ public class InterfaceToTipQaDataService {
     }
 
     private Boolean processTransactionTypeReceive(StgReceiver stgReceiver, String businessUnit, AgentInfoDTO agentInfo,
-                                                  long logId, List<AgentLogDTO> logs) throws Exception {
+                                                  long logId, List<AgentLogDTO> logs, List<RiRecord> receiversToautomate) throws Exception {
         Boolean response = false;
         Boolean newRecord = false;
         boolean isCombined = false;
@@ -6382,6 +6390,7 @@ public class InterfaceToTipQaDataService {
             }
             response = true;
         }
+        receiversToautomate.add(riRecord);
         return response;
     }
 
@@ -9013,4 +9022,41 @@ stgSpecificCriteria.getSiteCode() : null,
                 agentRecordProcessCount + " Records have been processed by the Po Clause Agent");
         return response;
     }
+
+    public void processReceiverAutomation(List<RiRecord> receiverRecords, AgentInfoDTO agentInfo, long logId) throws IOException, SQLException {
+        List<String> eligibleReceiversForAutomation = new ArrayList<>();
+        List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > automationLogs = new ArrayList<>();
+        List<AgentLogDTO> logs = new ArrayList<>();
+        try {
+            for (RiRecord receiver : receiverRecords) {
+                boolean isEligible = false;
+                try {
+                    isEligible = receivingInspectionService.isReceiverEligibleforAutomation(receiver, automationLogs);
+
+                    //generating logs
+                    for (Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> logDetails : automationLogs) {
+                        agentLog.addAgentLogDetails(agentInfo, logId, logDetails.getLeft(), logDetails.getRight(), logs);
+                    }
+                    automationLogs.clear();
+                } catch (Throwable th) {
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            "Exception Occured while automating " + receiver.getReceiverNum(), logs);
+                }
+                if (isEligible) {
+                    eligibleReceiversForAutomation.add(receiver.getReceiverNum());
+                }
+            }
+            ReprocessForAutomationReqDTO request = new ReprocessForAutomationReqDTO();
+            request.setInspectionList(eligibleReceiversForAutomation);
+            request.setBusinessUnit(agentInfo.getBusinessUnit());
+            receivingInspectionService.reprocessForAutomation(request);
+        } catch (Throwable e) {
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Exception Occured while automating receivers", logs);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+        }
+
+    }
+
 }
