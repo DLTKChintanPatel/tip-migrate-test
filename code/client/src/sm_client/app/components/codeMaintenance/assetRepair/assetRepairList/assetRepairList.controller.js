@@ -157,7 +157,7 @@ class AssetRepairListController extends AssetRepairController {
             {
                 "alignment": 'center',
                 "dataField": 'ncRequired',
-                "caption":   lang.NON_CONFERENCE_REQUIRED
+                "caption":   lang.NONCONFORMANCE_REQ
             },
             {
                 "alignment": 'center',
