@@ -1,4 +1,4 @@
-// LINT_TAG 4A105D9AE39F45D7B25CD9E8767F33A7DF68E74EFB49EA77470DCCB1F8CD8DC6
+// LINT_TAG D507CA4B857ACFCD3F2B3243BB4FBAA98DB6FCA2B37EDC0DBB15F53F8118DC28
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -210,7 +210,8 @@ class BusinessUnitSetupDomain {
             "hostOrganizationAslList":     "F",
             "materialTransaction":         "F",
             "escLevelLimit":               0,
-            "escLimitExcContact":          null
+            "escLimitExcContact":          null,
+            "mrpDispositionCode":          'Accept'
         };
         this.dataModified = true;
         this.newRec = true;
