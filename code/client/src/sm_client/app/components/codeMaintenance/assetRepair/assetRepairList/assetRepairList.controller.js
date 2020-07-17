@@ -1,4 +1,4 @@
-// LINT_TAG AAE214EF664DFF6252789000E0937F25880912EAEF85BF4B0AEECF25911CFA39
+// LINT_TAG 36C99FD46B510C21FB60DD51D8C3F5A4DEDB2A10CBC3232B4C12C540CD223B33
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../AssetRepair.controller';
@@ -53,14 +53,27 @@ class AssetRepairListController extends AssetRepairController {
             $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
+                let filter = e.component.getCombinedFilter();
+                $log.info('filter', e.component);
+                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes( 0 );
+                    e.component.selectRowsByIndexes(0);
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
                 } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+                    e.component.selectRowsByIndexes(self.domain.currentRecordIndex);
+                }
+                self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+
+                self.domain.mapSource.filter(filter ? filter : null);
+                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
+                self.domain.currentGridResults = self.mapSource.store()._array;
+
+                if (filter || sortOptions) {
+                    self.domain.mapSource.load().done(items => {
+                        self.domain.currentGridResults = items;
+                        self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentRecordIndex];
+                    });
                 }
             }
         };

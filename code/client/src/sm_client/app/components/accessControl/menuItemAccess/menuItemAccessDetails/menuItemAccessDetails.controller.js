@@ -1,4 +1,4 @@
-// LINT_TAG 3F7732150CD4FEEC08D59D98B9AADE2BD87BD695B6C20FBF9D34BB3DAB98E147
+// LINT_TAG C9CCA0C2FD6A8762A4E04B352E6A7D59D05A94FC166307A3E8D657B152159220
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -137,30 +137,30 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
     }
 
     prevRecord() {
-        if (this.menuItemAccessGridData && this.menuItemAccessGridData.length > 1 && this.currentRecordIndex > 0) {
+        if (this.currentGridResults && this.currentGridResults.length > 1 && this.currentRecordIndex > 0) {
             this.currentRecordIndex--;
-            this.setRecord(this.menuItemAccessGridData[this.currentRecordIndex]);
+            this.setRecord(this.currentGridResults[this.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.menuItemAccessGridData && this.menuItemAccessGridData.length > 1 && this.currentRecordIndex < this.menuItemAccessGridData.length - 1) {
+        if (this.currentGridResults && this.currentGridResults.length > 1 && this.currentRecordIndex < this.currentGridResults.length - 1) {
             this.currentRecordIndex++;
-            this.setRecord(this.menuItemAccessGridData[this.currentRecordIndex]);
+            this.setRecord(this.currentGridResults[this.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.menuItemAccessGridData && this.menuItemAccessGridData.length > 1) {
+        if (this.currentGridResults && this.currentGridResults.length > 1) {
             this.currentRecordIndex = 0;
-            this.setRecord(this.menuItemAccessGridData[this.currentRecordIndex]);
+            this.setRecord(this.currentGridResults[this.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.menuItemAccessGridData && this.menuItemAccessGridData.length > 1) {
-            this.currentRecordIndex = this.menuItemAccessGridData.length - 1;
-            this.setRecord(this.menuItemAccessGridData[this.currentRecordIndex]);
+        if (this.currentGridResults && this.currentGridResults.length > 1) {
+            this.currentRecordIndex = this.currentGridResults.length - 1;
+            this.setRecord(this.currentGridResults[this.currentRecordIndex]);
         }
     }
 
@@ -247,6 +247,7 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             angular.element('#warningNoToolStockroom').modal('show');
             this.menuItemAccessListGridConfig = this.listGetGridConfig(this);
             this.menuItemAccessGridData = [];
+            this.currentGridResults = [];
             return;
         }
         let params = {
@@ -269,9 +270,14 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
                     this.menuItemAccessGridData = this.buildHierarchyList(filterMenuItemAccessList);
                     // this.menuItemAccessGridData = this.buildHierarchyList(data.menuItemAccessList);
                     this.unChangedMenuItemAccessData = lodash.cloneDeep(this.menuItemAccessGridData);
+                    this.mapSource = new DevExpress.data.DataSource({
+                        "store":    this.menuItemAccessGridData,
+                        "paginate": false
+                    });
                     this.menuItemAccessListGridConfig = this.listGetGridConfig(this);
                 } else {
                     this.menuItemAccessGridData = [];
+                    this.currentGridResults = [];
                 }
             }
         });
@@ -331,6 +337,31 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
+                }
+
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.currentGridResults = self.mapSource.store()._array;
+
+                if (filter || sortOptions) {
+                    self.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.currentGridResults = items;
+                            if (!self.firstLoad) {
+                                const newCurrentRecordIndex = items.indexOf(self.currentSelectedRecord);
+                                if (newCurrentRecordIndex === -1) {
+                                    self.currentRecordIndex = 0;
+                                } else {
+                                    self.currentRecordIndex = newCurrentRecordIndex;
+                                }
+                                self.currentSelectedRecord = self.currentGridResults[self.currentRecordIndex];
+                                self.changeSelectedRow(self);
+                            } else {
+                                self.firstLoad = false;
+                            }
+                        });
                 }
             }
         };

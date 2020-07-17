@@ -1,4 +1,4 @@
-// LINT_TAG 5FC7A3C31F22C42B92ED371503014AAE202BC5FFAA0FBE1B24CC7FEB70515702
+// LINT_TAG CCEE3866CB6738373A3EDAEEE011D84471FC1BC347F4FC234951D45B4BC37783
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -50,30 +50,30 @@ class AmTypeController extends ComponentController {
     }
 
     firstRecord() {
-        if (this.domain.amTypeGridData && this.domain.amTypeGridData.length > 1) {
+        if (this.domain.amTypeGridResults && this.domain.amTypeGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.amTypeGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.amTypeGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     prevRecord() {
-        if (this.domain.amTypeGridData && this.domain.amTypeGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.amTypeGridResults && this.domain.amTypeGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.amTypeGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.amTypeGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.amTypeGridData && this.domain.amTypeGridData.length > 1 && this.domain.currentRecordIndex < this.domain.amTypeGridData.length - 1) {
+        if (this.domain.amTypeGridResults && this.domain.amTypeGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.amTypeGridResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.amTypeGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.amTypeGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.amTypeGridData && this.domain.amTypeGridData.length > 1) {
+        if (this.domain.amTypeGridResults && this.domain.amTypeGridResults.length > 1) {
             this.domain.currentRecordIndex = this.domain.amTypeGridData.length - 1;
-            this.setRecord(this.domain.amTypeGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.amTypeGridResults[this.domain.currentRecordIndex]);
         }
     }
 

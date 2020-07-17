@@ -1,4 +1,4 @@
-// LINT_TAG D507BF6FE95E36EEB8B40CB4FC81AD6FF4A52EF96EAC825DCE40CAB5DB3BB4E1
+// LINT_TAG D547D2862DE8C937585713D6226717E6875B975D7FB6B75480D6458B2E4506DE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -228,8 +228,8 @@ class MotdController extends ComponentController {
             return false;
         }
         let result = false;
-        if (this.domain.motdListGridData) {
-            result = (this.domain.currentRecordIndex < (this.domain.motdListGridData.length - 1) ? true : false);
+        if (this.domain.currentMotdGridResults) {
+            result = (this.domain.currentRecordIndex < (this.domain.currentMotdGridResults.length - 1) ? true : false);
         }
         return result;
     }

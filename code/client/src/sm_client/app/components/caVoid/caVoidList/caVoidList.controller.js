@@ -1,4 +1,4 @@
-// LINT_TAG 4734262554E06E6D15BFF73D529CEB5738CF67D568B9A8FEB3A53FA6F67167BF
+// LINT_TAG 9873255576F4F467AA4B756AC4E458B20091E3105059EBB39B03C81B17259900
 'use strict';
 import $log from 'hlog';
 import caVoidController from '../caVoid.controller';
@@ -13,6 +13,11 @@ class caVoidListController extends caVoidController {
 
         this.caVoidGridContainer = "caVoidGridContainer";
         this.caVoidGridConfig = this.getCaVoidGridConfig(this);
+
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.voidGridData,
+            "paginate": false
+        });
 
         var self = this;
         $scope.$on('CA_VOID_CHANGED', function () {
@@ -52,6 +57,10 @@ class caVoidListController extends caVoidController {
             $log.info('onContentReady', e);
             superOnContentReady(e);
             if (self.domain.voidGridData.length > 0) {
+                let filter = e.component.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+
                 if (self.domain.currentVoidIndex < 0) {
                     e.component.selectRowsByIndexes([ 0 ]);
                     self.domain.currentVoidIndex = 0;
@@ -59,6 +68,16 @@ class caVoidListController extends caVoidController {
                 } else {
                     $log.info("currentVoidIndex:", self.domain.currentVoidIndex);
                     e.component.selectRows([ self.domain.currentVoidRecord ]);
+                }
+
+                self.domain.mapSource.filter(filter ? filter : null);
+                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
+                self.domain.currentGridResults = self.mapSource.store()._array;
+
+                if (filter || sortOptions) {
+                    self.domain.mapSource.load().done(items => {
+                        self.domain.currentGridResults = items;
+                    });
                 }
             }
         };

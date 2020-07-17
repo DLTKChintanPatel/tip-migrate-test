@@ -1,4 +1,4 @@
-// LINT_TAG 31F5C6E93DA3656EB0E81CE7D1FDFB386AA32F50546C1F834EAF57CEF6BD8A62
+// LINT_TAG 5CFA6E018FE3AC5092AEF87A1E323D5E6B3F2EF23242FEDA77C623055EAE6EA1
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../AssetInventory.controller';
@@ -28,6 +28,11 @@ class AssetInventoryListController extends AssetInventoryController {
         if (this.domain.originalGridData) {
             this.domain.assetListGridData = angular.copy(this.domain.originalGridData);
         }
+
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.assetListGridData,
+            "paginate": false
+        });
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.updateGridRow();
@@ -325,14 +330,27 @@ class AssetInventoryListController extends AssetInventoryController {
             $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.assetListGridData.length > 0) {
+                let filter = e.component.getCombinedFilter();
+                $log.info('filter', e.component);
+                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes( 0 );
+                    e.component.selectRowsByIndexes(0);
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.assetListGridData && self.domain.assetListGridData.length > 0) ? self.domain.assetListGridData[0] : {};
                 } else {
-                    e.component.selectRowsByIndexes(self.domain.assetListGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.assetListGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.assetListGridData[self.domain.assetListGridData.indexOf(self.domain.currentSelectedRecord)];
+                    e.component.selectRowsByIndexes(self.domain.currentRecordIndex);
+                }
+                self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+
+                self.domain.mapSource.filter(filter ? filter : null);
+                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
+                self.domain.currentGridResults = self.mapSource.store()._array;
+
+                if (filter || sortOptions) {
+                    self.domain.mapSource.load().done(items => {
+                        self.domain.currentGridResults = items;
+                        self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentRecordIndex];
+                    });
                 }
             }
         };
