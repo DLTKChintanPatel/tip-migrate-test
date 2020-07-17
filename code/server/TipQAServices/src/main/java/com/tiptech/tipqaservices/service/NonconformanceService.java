@@ -1100,6 +1100,10 @@ public class NonconformanceService {
             if (!"CLS".equals(fetched.getNcStatus()) && !previousResp.equals(fetched.getNcWhoResp())) {
                 NcTypeHistDTO ncType = ncTypeDAO.getNcTypeHistForBu(fetched.getNcType(), fetched.getNcTypeRev().longValue(), fetched.getBusinessUnit());
 //                createNcEmail(fetched, null, previousStatus, subscriptionNotificationType, "");
+                GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(updates.getBusinessUnit());
+                if((ncType.getUseEmailForNc() == null || ncType.getUseEmailForNc().isEmpty()) && gBusinessUnit != null) {
+                    ncType.setUseEmailForNc(gBusinessUnit.getUseEmailForNc());
+                }
                 if ( "T".equals(ncType.getUseEmailForNc()) ) {
                     String notiDesc = "";
                     switch( subscriptionNotificationType ) {
@@ -2919,6 +2923,10 @@ public class NonconformanceService {
         agingService.saveAgingInfo("NC", fetched.getNcsn(), previousStatus, fetched.getNcStatus(),
                                 fetched.getNcWhoResp(), fetched.getNcDeptResp(), fetched.getNcRev(),
                                 req.getComments(), userInfo.getLoginId(), fetched.getBusinessUnit());
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(fetched.getBusinessUnit());
+        if((ncType.getUseEmailForNc() == null || ncType.getUseEmailForNc().isEmpty()) && gBusinessUnit != null) {
+            ncType.setUseEmailForNc(gBusinessUnit.getUseEmailForNc());
+        }
         if ( "T".equals(ncType.getUseEmailForNc()) ) {
             notificationTemplateService.writeEmailRecordForNc(fetched, "", req.getComments(), false, "", "", true);
 //        createNcEmail(fetched, req.getComments(), previousStatus, "REVERSE", "");
@@ -4166,7 +4174,10 @@ public class NonconformanceService {
 
         if (doNotification) {
             NcTypeHistDTO ncTypeObj = ncTypeDAO.getNcTypeHistForBu(session, fetched.getNcType(), fetched.getNcTypeRev(), fetched.getBusinessUnit());
-            
+            GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(updates.getBusinessUnit());
+            if((ncTypeObj.getUseEmailForNc() == null || ncTypeObj.getUseEmailForNc().isEmpty()) && gBusinessUnit != null) {
+                ncTypeObj.setUseEmailForNc(gBusinessUnit.getUseEmailForNc());
+            }
             if("T".equals(ncTypeObj.getUseEmailForNc())) {
                 String notificationDesc = "";
                 switch( subscriptionNotificationType ) {
@@ -4229,7 +4240,10 @@ public class NonconformanceService {
 
         if (doNotification) {
             NcTypeHistDTO ncTypeObj = ncTypeDAO.getNcTypeHistForBu(fetched.getNcType(), fetched.getNcTypeRev(), fetched.getBusinessUnit());
-            
+            GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(updates.getBusinessUnit());
+            if((ncTypeObj.getUseEmailForNc() == null || ncTypeObj.getUseEmailForNc().isEmpty()) && gBusinessUnit != null) {
+                ncTypeObj.setUseEmailForNc(gBusinessUnit.getUseEmailForNc());
+            }
             if("T".equals(ncTypeObj.getUseEmailForNc())) {
                 String notificationDesc = "";
                 switch( subscriptionNotificationType ) {
@@ -5656,7 +5670,10 @@ public class NonconformanceService {
         if("T".equals(ncTypeObj.getResetEscIfReassign())){
             setNCEscalationInfo(session, ncTypeObj, nonconformance);
         }
-        
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(nonconformance.getBusinessUnit());
+        if((ncTypeObj.getUseEmailForNc() == null || ncTypeObj.getUseEmailForNc().isEmpty()) && gBusinessUnit != null) {
+            ncTypeObj.setUseEmailForNc(gBusinessUnit.getUseEmailForNc());
+        }
         if ( "T".equals(ncTypeObj.getUseEmailForNc()) ) {
             if (session == null) {
                 notificationTemplateService.writeEmailRecordForNc(nonconformance, ncTypeObj.getNotiTempltReassigned(), reassignComment, false, "", "", isProcessing);
