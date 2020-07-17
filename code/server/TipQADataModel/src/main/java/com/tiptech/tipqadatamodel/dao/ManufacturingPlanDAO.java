@@ -1,4 +1,4 @@
-// LINT_TAG 42DF83BB3A48429EC987CD04AB6EC8C5606308518C2B59A2736D9CFB356B324B
+// LINT_TAG 203FAE70EEB29FE4AC46F859A8F200DABBA4094033DD21114DD01717C70C9CCB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -739,7 +739,10 @@ public class ManufacturingPlanDAO extends BaseDAO{
                     returnVal = a.getItemValue().compareTo(b.getItemValue());
                 }
             } else {
-                returnVal = (int) (planItemMap.get(a.getPlanItem()) - planItemMap.get(b.getPlanItem()));
+                returnVal = 0;
+                if(planItemMap.get(a.getPlanItem()) != null && planItemMap.get(b.getPlanItem()) != null) {
+                    returnVal = (int) (planItemMap.get(a.getPlanItem()) - planItemMap.get(b.getPlanItem()));
+                }
             }
             return returnVal;
         });
